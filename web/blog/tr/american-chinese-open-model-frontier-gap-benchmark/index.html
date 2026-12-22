@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABD-Çin açık ağırlıklı ve en ileri düzey model kıyaslaması - WebBrain Blogu</title>
+  <meta name="description" content="OpenAI, Anthropic, Google, xAI, Poolside, MiniMax, Z.ai, DeepSeek, Thinking Machines, Qwen, Moonshot ve Tencent&#39;ten on üç OpenRouter modeline ilişkin, konsensüs sıralamalı ve maliyet duyarlı bir WebBrain planlayıcı testi.">
+  <meta name="keywords" content="WebBrain, OpenRouter, open-weight AI, American AI, Chinese AI, DeepSeek V4, Tencent HY3, GLM-5.2, Kimi K3, MiniMax M3, Claude Sonnet 5, GPT-5.6, Qwen 3.6 27B, Gemini 3.6 Flash, Grok 4.5, Poolside Laguna XS, browser agent, tool calling">
+  <meta property="og:title" content="İki yapay zekâ farkı daralıyor: on üç modellik planlayıcı kıyaslamamız">
+  <meta property="og:description" content="On üç OpenRouter modeli, 1,300 karşılaştırılabilir çağrı, referans model hakemi yok: konsensüs kalitesi, gecikme, modalite, mimari, parametre sayısı ve gerçek test maliyeti.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/tr/american-chinese-open-model-frontier-gap-benchmark">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="On üç modellik planlayıcı testi: iki yapay zekâ farkı daralıyor">
+  <meta name="twitter:description" content="DeepSeek ve HY3 konsensüste önde; Gemini operasyonel olarak kusursuz; Laguna XS ABD açık ağırlıklarını güçlendiriyor; Qwen 27B RTX 5090 tercihi olarak kalıyor.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/tr/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/american-chinese-open-model-frontier-gap-benchmark">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/american-chinese-open-model-frontier-gap-benchmark">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "İki yapay zekâ farkı daralıyor: Amerikan açık ağırlıkları ve Çin'in en ileri düzey modelleri",
+  "description": "OpenAI, Anthropic, Google, xAI, Poolside, MiniMax, Z.ai, DeepSeek, Thinking Machines, Qwen, Moonshot ve Tencent'ten on üç OpenRouter modeline ilişkin, konsensüs sıralamalı ve maliyet duyarlı bir WebBrain planlayıcı testi.",
+  "inLanguage": "tr-TR",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-08-02",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/tr/american-chinese-open-model-frontier-gap-benchmark"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/tr/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/tr/">Ana sayfa</a>
+        <a href="/docs/tr/">Belgeler</a>
+        <a href="/blog/tr" aria-current="page">Blog</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Dil seçin"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr" selected>Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Açık / koyu tema" title="Açık / koyu tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">2 Ağustos 2026 &middot; 22 dk okuma &middot; <a href="/blog/tr">&larr; Tüm yazılar</a></div>
+    <h1>İki yapay zekâ farkı daralıyor: Amerikan açık ağırlıkları ve Çin&#39;in en ileri düzey modelleri</h1>
+    <p class="lede"><strong>İki fark aynı anda daralıyor.</strong> Thinking Machines ve Poolside&#39;ın Amerikan açık ağırlıklı sürümleri, ucuz ve kendi sunucusunda çalıştırılabilir model sohbetini nihayet tek taraflı olmaktan çıkarıyor. En ileri düzeyde Çinli laboratuvarlar, Kimi K3 ve GLM-5.2 gibi modelleri Claude, Gemini, Grok ve GPT&#39;nin işgal ettiği operasyonel alana çok daha yaklaştırıyor. On üç OpenRouter rotasını aynı 100 vakalık WebBrain tarayıcı planlayıcı yükünde test ettik, ardından Sonnet 5&#39;i — veya başka tek bir modeli — hakem saymadan sıraladık. Sonuç cesaret verici, karmaşık ve tek sayılı bir liderlik tablosundan çok daha kullanışlı: ucuz Çinli metin planlayıcılar ilk eylem konsensüsünde önde, Gemini 3.6 Flash istisnai derecede temiz, çok küçük aktif parametreli Poolside Laguna XS gerçek bir Amerikan değer sonucu, Kimi K3 Sonnet 5&#39;in dağıtım güvenilirliğine yaklaşıyor ve Qwen 3.6 27B hâlâ tek bir RTX 5090 iş istasyonuna koyacağımız model.</p>
+    <ul class="post-tags post-tags--page" aria-label="Etiketler">
+      <li><a class="tag-pill" data-shade="1" href="/blog/tr/tag/deepseek-v4" aria-label="DeepSeek V4 etiketli yazılar"><img class="tag-pill-icon" src="/assets/providers/deepseek.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">DeepSeek V4</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tr/tag/tencent-hy3" aria-label="Tencent HY3 etiketli yazılar">Tencent HY3</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tr/tag/glm-5-2" aria-label="GLM-5.2 etiketli yazılar"><img class="tag-pill-icon" src="/assets/providers/z_ai.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">GLM-5.2</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tr/tag/kimi-k3" aria-label="Kimi K3 etiketli yazılar"><img class="tag-pill-icon" src="/assets/providers/kimi.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Kimi K3</a></li>
+    </ul>
+<h2 id="k-sa-versiyon">Kısa versiyon</h2>
+<p>Aynı WebBrain Chrome planlayıcı yükü üzerinden <strong>1,300 karşılaştırılabilir istek</strong> — model başına 100 — gönderdik. On üç sonuç kümesinin tamamı nihai bir API hatası olmadan tamamlandı. &quot;Claude Sonnet 5 ile uyum&quot;u ölçmek yerine, her modelin normalize edilmiş ilk eylemini her vakada diğer on iki modelle karşılaştırdık.</p>
+<p>Temel bulgular:</p>
+<ul><li><strong>DeepSeek V4 Flash 0731, birebir eylem akran konsensüsünde birinci sırada</strong>, ardından Tencent HY3 geliyor. İkisi de test ettiğimiz rotalarda son derece ucuz, yalnızca metin odaklı planlayıcılar; bu yüzden bu eksiksiz bir tarayıcı ajanı sıralaması değil.</li><li><strong>Claude Sonnet 5, daha basit test çatısı ölçütleriyle en temiz dağıtıcı olarak kalıyor</strong>: 98 şema açısından geçerli eylem ve 47 ideal araç adı seçimi, ikisi de grubun en iyisi. Ayrıca bu yeniden çalıştırmada hiçbir istem önbelleği okuması raporlanmadığı için $7.22 maliyetlendi.</li><li><strong>Gemini 3.6 Flash operasyonel sürpriz.</strong> 100 şema geçerli çağrı yayınladı, birebir akran konsensüsünde dördüncü oldu ve metin, görüntü, video, ses ve dosyaları kabul ederken 1.96 saniyelik medyanı korudu.</li><li><strong>Poolside Laguna XS 2.1 Amerikan açık ağırlık sürprizi.</strong> 33B/3B aktif metin modeli yedinci sırada yer alıyor, 1.15 saniyelik medyanla yanıt veriyor ve yeniden çalıştırma $0.073&#39;e mal oldu. Argüman hassasiyeti hâlâ çalışmaya ihtiyaç duyuyor ama bu artık bir merak köşesi satırı değil.</li><li><strong>Kimi K3, Çin&#39;in en ileri düzey farkının daraldığına dair en güçlü kanıt olarak kalıyor.</strong> 97 geçerli çağrı ve 44 ideal araç seçimi üretti — Sonnet&#39;in 98 ve 47&#39;sine yakın — ve 86 vakada Sonnet&#39;in araç ailesiyle aynı kararı verdi. Burada yavaştı ve test edilen OpenRouter liste fiyatı ucuz değildi.</li><li><strong>MiniMax M3, en dengeli Claude benzeri değer genelcimiz olarak kalıyor</strong>, bu dar ilk eylem ölçümünde Sonnet&#39;e en yakın model olmasa da. 1M bağlam, görüntü ve video girişi, 23B aktif MoE, 2.85 saniyelik medyan gecikme ve $0.504 yeniden çalıştırma maliyetini bir araya getiriyor.</li><li><strong>GPT-5.6 için iki turluk bir test gerekiyor, bir reddetme değil.</strong> Luna ve özellikle Terra sıklıkla <code>get_accessibility_tree</code> seçti; bu, yalnızca ilk eylemi ölçen test çatısının cezalandırdığı temkinli bir gözlem adımı. Bu test çatısının dışında GPT-5.6 ile ampirik deneyimiz oldukça güçlüydü; ağaç satırlarını düpedüz silmek de yine bir seçim yanlılığı yaratır.</li><li><strong>Qwen 3.6 27B tek RTX 5090 seçimimiz olarak kalıyor.</strong> Grubun tek yoğun (dense) 27B modeli, gerçekçi biçimde 32GB&#39;lık tüketici GPU&#39;suna kuantalanabiliyor, görüntü ve videoyu destekliyor ve jeton başına API maliyetinden kaçınıyor. Mevcut OpenRouter satırında şema pürüzleri vardı, bu yüzden yerel konuşlandırma hâlâ argüman doğrulamasından fayda görür.</li></ul>
+<p>Bu sonuçlar konuşlandırmaya özgü. Yalnızca metin odaklı bir planlayıcı, çoklu modalli bir bulut ajanı ve özel tek GPU&#39;lu bir ajan farklı ürünlerdir. Tek bir küresel sıra, gösterdiğinden fazlasını gizler.</p>
+<h2 id="on-uc-model-gercekte-ne">On üç model gerçekte ne</h2>
+<p>&quot;Açık kaynak&quot; model tartışmalarında gevşek kullanılır. İndirilebilir checkpoint&#39;ler için <strong>açık ağırlıklı</strong> diyoruz ve barındırılan kapalı modelleri ayrı tutuyoruz. Aşağıdaki parametre sayıları açıklandığında laboratuvarların model kartlarından gelir; em dash, geliştiricinin tam o model için güvenilir bir sayı yayımlamadığı anlamına gelir.</p>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Laboratuvar / erişim</th><th>Mimari</th><th>Toplam / aktif parametre</th><th>Test edilen rotadaki girişler</th></tr></thead><tbody><tr><td><a href="https://developers.openai.com/api/docs/guides/latest-model" target="_blank" rel="noopener">GPT-5.6 Luna Pro</a></td><td>OpenAI, ABD, kapalı</td><td>Açıklanmadı</td><td>— / —</td><td>Metin, görüntü, dosya</td></tr><tr><td><a href="https://huggingface.co/MiniMaxAI/MiniMax-M3" target="_blank" rel="noopener">MiniMax M3</a></td><td>MiniMax, Çin, açık ağırlıklı</td><td>Seyrek dikkatli MoE</td><td>428B / ~23B</td><td>Metin, görüntü, video</td></tr><tr><td><a href="https://www.anthropic.com/news/claude-sonnet-5" target="_blank" rel="noopener">Claude Sonnet 5</a></td><td>Anthropic, ABD, kapalı</td><td>Açıklanmadı</td><td>— / —</td><td>Metin, görüntü, dosya</td></tr><tr><td><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash" target="_blank" rel="noopener">Gemini 3.6 Flash</a></td><td>Google, ABD, kapalı</td><td>Açıklanmadı</td><td>— / —</td><td>Metin, görüntü, video, ses, dosya</td></tr><tr><td><a href="https://x.ai/news/grok-4-5" target="_blank" rel="noopener">Grok 4.5</a></td><td>xAI, ABD, kapalı</td><td>Açıklanmadı</td><td>— / —</td><td>Metin, görüntü, dosya</td></tr><tr><td><a href="https://huggingface.co/poolside/Laguna-XS-2.1" target="_blank" rel="noopener">Poolside Laguna XS 2.1</a></td><td>Poolside, ABD, açık ağırlıklı</td><td>Karma dikkatli MoE</td><td>33B / 3B</td><td><strong>Yalnızca metin</strong></td></tr><tr><td><a href="https://huggingface.co/zai-org/GLM-5.2" target="_blank" rel="noopener">GLM-5.2</a></td><td>Z.ai, Çin, açık ağırlıklı</td><td>MoE + MLA + DSA</td><td>744B / 40B</td><td><strong>Test edilen rotada yalnızca metin</strong></td></tr><tr><td><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash" target="_blank" rel="noopener">DeepSeek V4 Flash</a></td><td>DeepSeek, Çin, açık ağırlıklı</td><td>MoE</td><td>284B / 13B</td><td><strong>Yalnızca metin</strong></td></tr><tr><td><a href="https://thinkingmachines.ai/news/introducing-inkling/" target="_blank" rel="noopener">Inkling Small</a></td><td>Thinking Machines, ABD, barındırılan ön izleme; ağırlıklar bekliyor</td><td>MoE</td><td>276B / 12B</td><td>Metin, görüntü, ses</td></tr><tr><td><a href="https://huggingface.co/Qwen/Qwen3.6-27B" target="_blank" rel="noopener">Qwen 3.6 27B</a></td><td>Alibaba Qwen, Çin, açık ağırlıklı</td><td><strong>Yoğun</strong></td><td>27B / 27B</td><td>Metin, görüntü, video</td></tr><tr><td><a href="https://huggingface.co/moonshotai/Kimi-K3" target="_blank" rel="noopener">Kimi K3</a></td><td>Moonshot AI, Çin, açık ağırlıklı</td><td>MoE</td><td>2.8T / 104B</td><td>Bu rotada metin ve görüntü; resmî checkpoint çoklu modallı</td></tr><tr><td><a href="https://developers.openai.com/api/docs/guides/latest-model" target="_blank" rel="noopener">GPT-5.6 Terra Pro</a></td><td>OpenAI, ABD, kapalı</td><td>Açıklanmadı</td><td>— / —</td><td>Metin, görüntü, dosya</td></tr><tr><td><a href="https://huggingface.co/tencent/Hy3" target="_blank" rel="noopener">Tencent HY3</a></td><td>Tencent, Çin, açık ağırlıklı</td><td>MoE</td><td>295B + 3.8B MTP / 21B</td><td><strong>Yalnızca metin</strong></td></tr></tbody></table></div>
+<p>Parametre tablosu, &quot;küçük&quot; ifadesinin neden yanıltıcı olabileceğini açıklıyor. Laguna XS, 33B&#39;lik bir checkpoint&#39;ten yalnızca 3B parametreyi etkinleştiriyor. Inkling Small, yalnızca 12B parametre etkinleştirmesine rağmen toplamı 276B olan bir MoE. DeepSeek 284B içinden 13B, HY3 295B içinden 21B etkinleştiriyor ve MiniMax M3 yaklaşık 428B içinden 23B etkinleştiriyor. Kimi K3, toplam 2.8 trilyon ve 104B aktif parametreyle farklı bir altyapı sınıfında. Qwen ters yöndeki aykırı değer: 27B yoğun parametrenin tamamı katılıyor, ama tüm model kuantalamadan sonra tek kutulu yerel çıkarımı pratik kılacak kadar derli toplu.</p>
+<p>Ayrıca DeepSeek ve HY3&#39;ün neden düpedüz en iyi iki tarayıcı modeli ilan edilemeyeceğini de gösteriyor. Test edilen rotaları metinsel sayfa durumu ve araç şemaları aldı, ancak bir ekran görüntüsünü inceleyemiyor. Laguna XS de yalnızca metin odaklı. GLM-5.2&#39;nin test edilen OpenRouter rotası yalnızca metin odaklı, gerçi yayımlanan Vision NVFP4 checkpoint&#39;i daha geniş konuşlandırma hikâyesini değiştiriyor. Gemini, Grok, MiniMax, Sonnet, Inkling, Qwen, Kimi ve GPT-5.6 rotaları daha geniş bir giriş yüzeyine sahip. <strong>Bu kıyaslama hiçbir modele görüntü, video, ses veya dosya göndermedi</strong>, dolayısıyla çoklu modalite puanlanan bir avantaj değil, ürün bağlamıdır.</p>
+<h2 id="ne-cal-st-rd-k">Ne çalıştırdık</h2>
+<p>Bu, <code>7182c21f</code> commit&#39;indeki hâliyle <strong>tam kademe</strong>, dondurulmamış planlayıcı takımıydı: model başına 100 Chrome ilk eylem vakası, kullanılabilir 48 Act aracı, yerel yapılandırılmış araç çağrıları ve kaydedilmiş istek gövdesi yok. <a href="/blog/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">6 Ekim Ling 3.1 yeniden çalıştırma denetimi</a> önceki 41 araç sayısını düzeltti; sabitlenmiş kaynak bu Act modu vakaları için 48 araç dışa aktarıyor.</p>
+<pre><code class="language-text">cases per model:       100
+models:                13
+successful requests:   1,300
+API errors:            0
+retries:               0
+concurrency:            3
+max output:             4,096 tokens
+Act temperature:        0.15
+Ask temperature:        0.30
+reasoning override:     none
+API surface:            OpenRouter Chat Completions
+code checkout tested:   7182c21f</code></pre>
+<p>Checkout önemli. Orijinal on modeli <code>7182c21f</code> commit&#39;inde çalıştırdık, ardından depoyu <code>origin/main</code>&#39;den ileri sardık. Laguna XS, Grok ve Gemini eklerken Chrome istem/araç kaynağının değiştiğini fark ettik. Bu yüzden o üçünü ayrılmış (detached) bir <code>7182c21f</code> worktree&#39;inde yeniden çalıştırdık ve on üç model karşılaştırmasında yalnızca o <code>-7182</code> sonuç dizinlerini kullanıyoruz. Ham dosyalar çalıştırma üst verilerini koruyor; çekme sonrası örnekleri sıralamaya karıştırmıyoruz.</p>
+<p>&quot;Dondurulmamış&quot; da önemli. Önceki WebBrain yazıları Mayıs 2026 dondurulmuş bir taban çizgisi kullanıyor ve çoğu zaman kayıtlı bir Sonnet referansıyla uyumu raporluyordu. Bu çalıştırma o tarihî dondurulmuş anlık görüntü yerine tek bir sabitlenmiş kod checkout&#39;ı kullanıyor. Bu on üç aynı yüklü çalıştırmayı birbiryle karşılaştırmak için uygun, yüzdelerini eski dondurulmuş tablolara eklemek için değil.</p>
+<p>Son olarak, bu bir ilk eylem testi. Bir modelin doğru açılış aracını ve argümanlarını dağıtıp dağıtmadığını soruyor. Modelin yirmi tur gezmesine, temkinli bir gözlemden toparlanmasına, bir ekran görüntüsünü yorumlamasına, kod çalıştırmasına ya da bir araç sonucunu gördükten sonra planı revize etmesine izin vermiyor. Bunlar dipnot değil; GPT-5.6&#39;yı, çoklu modalli modelleri ve uzun ufuklu uzman ajanları önemli ölçüde etkiliyor.</p>
+<h2 id="konsensus-s-ralamas-sonnet-s-ralamas-degil">Konsensüs sıralaması, Sonnet sıralaması değil</h2>
+<p>Her vakada bir modeli diğer on iki modelin her biriyle karşılaştırdık. Birincil puan, o <strong>1,200 ikili karşılaştırmanın</strong> her iki modelin aynı normalize edilmiş tam eylemi (araç adı artı normalize argümanlar) seçtiği payıdır. İkincil puan yalnızca araç adını karşılaştırır.</p>
+<p>Bu, leave-one-out konsensüsüdür. Sonnet, başka bir model puanlanırken diğer her model gibi tek bir akran oyunu katıyor ve kendini puanlayamıyor. Hiçbir model referans olarak kayrılmıyor.</p>
+<div class="table-wrap"><table><thead><tr><th>Sıra</th><th>Model</th><th>Birebir eylem konsensüsü</th><th>Araç adı konsensüsü</th><th>Şema geçerli / yayınlanan</th><th>İdeal araç</th><th>Birebir ideal</th><th>Medyan</th><th>p95</th><th>Yeniden çalıştırma maliyeti</th></tr></thead><tbody><tr><td>1</td><td><strong>DeepSeek V4 Flash 0731</strong></td><td><strong>51.8%</strong></td><td>79.8%</td><td>90 / 90</td><td>39</td><td>18</td><td>1.56s</td><td>5.24s</td><td><strong>$0.050</strong></td></tr><tr><td>2</td><td><strong>Tencent HY3</strong></td><td><strong>48.3%</strong></td><td>78.3%</td><td>90 / 90</td><td>41</td><td>18</td><td>5.12s</td><td>8.98s</td><td>$0.246</td></tr><tr><td>3</td><td>Claude Sonnet 5</td><td>44.0%</td><td>74.6%</td><td>98 / 98</td><td><strong>47</strong></td><td>17</td><td>4.06s</td><td>8.28s</td><td>$7.222</td></tr><tr><td>4</td><td><strong>Gemini 3.6 Flash</strong></td><td><strong>43.5%</strong></td><td>74.7%</td><td><strong>100 / 100</strong></td><td>36</td><td>14</td><td>1.96s</td><td>3.71s</td><td>$1.209</td></tr><tr><td>5</td><td><strong>GLM-5.2</strong></td><td><strong>43.3%</strong></td><td>76.3%</td><td>86 / 89</td><td>39</td><td><strong>20</strong></td><td>1.73s</td><td>4.44s</td><td>$0.545</td></tr><tr><td>6</td><td>MiniMax M3</td><td>41.6%</td><td>74.8%</td><td>86 / 89</td><td>33</td><td>17</td><td>2.85s</td><td>7.34s</td><td>$0.504</td></tr><tr><td>7</td><td><strong>Poolside Laguna XS 2.1</strong></td><td><strong>41.3%</strong></td><td>73.5%</td><td>88 / 89</td><td>31</td><td>5</td><td>1.15s</td><td>2.15s</td><td>$0.073</td></tr><tr><td>8</td><td>Kimi K3</td><td>41.0%</td><td>78.4%</td><td>97 / 97</td><td>44</td><td>18</td><td>7.54s</td><td>26.15s</td><td>$1.563</td></tr><tr><td>9</td><td>Qwen 3.6 27B</td><td>38.1%</td><td>74.3%</td><td>83 / 92</td><td>36</td><td>17</td><td>2.23s</td><td>19.36s</td><td>$0.670</td></tr><tr><td>10</td><td>xAI Grok 4.5</td><td>34.8%</td><td><strong>79.7%</strong></td><td>94 / 94</td><td>36</td><td>17</td><td>2.61s</td><td>4.85s</td><td>$2.274</td></tr><tr><td>11</td><td>Inkling Small</td><td>34.8%</td><td>74.2%</td><td>84 / 84</td><td>32</td><td>15</td><td><strong>1.05s</strong></td><td><strong>2.06s</strong></td><td>$0.243</td></tr><tr><td>12</td><td>GPT-5.6 Luna Pro</td><td>13.5%</td><td>75.2%</td><td>89 / 89</td><td>32</td><td>3</td><td>5.12s</td><td>7.96s</td><td>$0.228</td></tr><tr><td>13</td><td>GPT-5.6 Terra Pro</td><td>8.6%</td><td>58.8%</td><td>94 / 94</td><td>12</td><td>2</td><td>4.91s</td><td>7.69s</td><td>$2.238</td></tr></tbody></table></div>
+<p>Konsensüs doğrunun kendisi değildir. On iki model aynı zayıf alışkanlığı paylaşabilir ve gerçekten daha iyi bir model haklı bir sebeple ayrışabilir. Bu yüzden tablo, test çatısının deterministik ideal-araç ve birebir-ideal sütunlarını koruyor. Yine de konsensüs, &quot;modeller topluca ne düşünüyor?&quot; sorusuna Sonnet 5&#39;i sessizce anayasa yapmaktan çok daha iyi bir cevaptır.</p>
+<p>Uyuşma sinyali gürültü değil. On üç modelin tamamı <strong>100 vakanın 30&#39;unda</strong> aynı araç ailesini seçti. On üçün en az on biri 73 vakada uyuştu. Yalnızca bir vakada birinci araç ailesini beş veya daha az model destekliyordu ve hiçbir vakada çoğunluk beraberliği çıkmadı. Ortalama çoğunluk on üç modelden 10.89&#39;ydu.</p>
+<p>Bazı ikili araç-ailesi uyuşmaları özellikle güçlüydü:</p>
+<div class="table-wrap"><table><thead><tr><th>Çift</th><th>Aynı araç ailesi</th></tr></thead><tbody><tr><td>GLM-5.2 ↔ DeepSeek V4 Flash</td><td>87%</td></tr><tr><td>Claude Sonnet 5 ↔ Kimi K3</td><td>86%</td></tr><tr><td>DeepSeek V4 Flash ↔ Grok 4.5</td><td>86%</td></tr><tr><td>Kimi K3 ↔ Tencent HY3</td><td>85%</td></tr><tr><td>DeepSeek V4 Flash ↔ Tencent HY3</td><td>84%</td></tr></tbody></table></div>
+<p>Bu, en ileri düzeye dair çekirdek sonuç. Kimi K3 ve Sonnet 5, 100 istemin 86&#39;sında bağımsız olarak aynı ilk aracı seçti. Grok ve DeepSeek da 86 kez aynı araç ailesini seçti, gerçi birebir normalize eylemleri yalnızca 47 kez örtüştü. Araç ailesi konsensüsü ile argüman hassasiyeti farklı yeteneklerdir.</p>
+<h2 id="deepseek-ve-hy3-onde-gemini-ortay-degistiriyor">DeepSeek ve HY3 önde; Gemini ortayı değiştiriyor</h2>
+<p>DeepSeek V4 Flash en temiz maliyet-performans sürprizi. Birebir eylem konsensüsüne liderlik ediyor, 90 geçerli çağrı yayınlıyor, 39 ideal araç adını tutturuyor ve 1.56 saniyelik medyanla bitiriyor. Tam 100 çağrılık yeniden çalıştırma beş sente mal oldu. 39.63 saniyelik azami değeri tek bir kuyruk aykırı değeriydi; p95 5.24 saniyede kaldı.</p>
+<p>HY3 daha istikrarlı bir ikinci sıra sonucu. DeepSeek&#39;in 3.5 konsensüs puanı gerisinde, 41 ideal araç seçiyor ve şema geçersiz çıktısı yok. Yeniden çalıştırmanın $0.246&#39;sıyla, yinelenen denemelerin veya bir doğrulayıcının arkasına koyacak kadar ucuz kalmaya devam ediyor.</p>
+<p>Üç yeni akran model konsensüs havuzuna katıldığında Sonnet üçüncülüğe yükseliyor. En güçlü basit dağıtım satırının sahibi yine o: 98 geçerli çağrı ve 47 ideal araç seçimi. Gemini 3.6 Flash hemen ardından dördüncü; grubun tek 100/100 çağrı oranı, 1.96 saniyelik medyan ve 3.71 saniyelik p95 ile.</p>
+<p>GLM-5.2 birebir konsensüste beşinciliğe yükseliyor ama grubun en iyi birebir-ideal sayısı olan 20&#39;yi koruyor. 1.73 saniyelik medyanla hızlı ve sıkı bir 4.44 saniyelik p95&#39;i var. Üç çağrı, erişilebilirlik filtresinde başıboş bir tırnak (<code>visible&quot;</code>) bulunduğu için şema doğrulamasını geçemedi; çağıran taraf argümanları doğrulamıyorsa bu, üretimde büyük sonucu olan küçük bir üretim kusurudur.</p>
+<p>DeepSeek ve HY3 önemli bir eksiği paylaşıyor: <strong>test edilen rotaları yalnızca metin odaklı</strong>. URL&#39;ler, erişilebilirlik ağaçları, çıkarılan sayfa metni ve önceki araç durumu üzerinden plan yapabiliyorlar; ama bir canvas uygulaması, grafik, bozuk bir erişilebilirlik ağacı veya ekran görüntüsü belirleyici bilgiyi içerdiğinde WebBrain&#39;in tek modeli olamıyorlar. Gemini bunu yapabiliyor. GLM&#39;in test edilen rotası yapamıyor, ama ayrı Vision NVFP4 checkpoint&#39;i bu kısıtı ilk göründüğünden daha az yapısal kılıyor.</p>
+<h2 id="gemini-3-6-flash-ve-grok-4-5">Gemini 3.6 Flash ve Grok 4.5</h2>
+<p><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash" target="_blank" rel="noopener">Google&#39;ın model sayfası</a> Gemini 3.6 Flash&#39;ı 1,048,576 jetonluk giriş penceresi, metin/görüntü/video/ses/PDF girişi, fonksiyon çağırma, yapılandırılmış çıktılar, düşünme ve ön izleme bilgisayar kullanımı olan bir üretim modeli olarak tanımlıyor. OpenRouter örneğimiz dağıtım tarafını olağanüstü temiz doğruluyor: 100 yayınlanan çağrı, 100 şema geçerli çağrı, 36 ideal araç seçimi, 14 birebir ideal ve hiç API hatası yok.</p>
+<p>Gemini yine de 59 vakada önce <code>get_accessibility_tree</code> seçti. 41 doğrudan eylem vakasında ideal aracı 36 kez seçti — 87.8%. 59 gözlem çağrısının kırk altısı akran çoğunluğuyla örtüştü. Bu profil zayıf bir yönlendiriciden çok, varsayılan politikası eylemden önce durumu tazelemeyi tercih eden hızlı bir modele benziyor. İki turluk bir değerlendirme, GPT-5.6 için beklediğimiz gibi, görünen kalitesini önemli ölçüde iyileştirebilir.</p>
+<p><a href="https://x.ai/news/grok-4-5" target="_blank" rel="noopener">Grok 4.5</a> farklı. Birebir konsensüste onuncu ama araç adı konsensüsünde 79.7% ile ikinci. Genellikle <strong>ne tür bir eylem</strong> yapılacağı konusunda hemfikir, sonra argümanlarda ayrışıyor. Rota 94 geçerli çağrı, 36 ideal araç adı, 17 birebir ideal, 2.61 saniyelik medyan ve $2.274 yeniden çalıştırma maliyeti üretti. 49 erişilebilirlik ağacı çağrısının kırk beşi akran çoğunluğuyla örtüştü. Tutarlı, hızlı, en ileri düzey bir planlayıcı; ama bu ilk eylem argüman puanı onu üst sıralara koymayı desteklemiyor.</p>
+<h2 id="kimi-k3-ileri-duzey-fark-n-n-sonucudur">Kimi K3 ileri düzey farkının sonucudur</h2>
+<p><a href="https://huggingface.co/moonshotai/Kimi-K3" target="_blank" rel="noopener">Kimi K3</a> devasa: 2.8T toplam parametre, 104B aktif, 93 katman ve 1M bağlam mimarisi. Rota, 100 vakanın 97&#39;sini geçerli araç çağrılarıyla tamamladı, ideal aracı 44 kez seçti ve 86 vakada Sonnet&#39;in araç ailesiyle uyuştu.</p>
+<p>Sonnet temel dağıtım ölçütlerinde — 98 geçerli çağrı ve 47 ideal araç — hâlâ önde ve bu örneklemde medyanda üç saniyeden fazla daha hızlıydı. Kimi&#39;nin 7.54 saniyelik medyanı ve 26.15 saniyelik p95&#39;i grubun en yavaşlarıydı. Ama kalite farkı artık kategorik değil. Bu görevde Kimi, ayrı bir model kademesi değil, daha kötü bir servis profili olan en ileri düzey çoklu modalli bir akran gibi görünüyor.</p>
+<p>Maliyet dikkatli bir ifade istiyor. Kimi&#39;nin <strong>gözlemlenen yeniden çalıştırma maliyeti</strong> $1.563&#39;e karşılık Sonnet&#39;in $7.222&#39;siydi, ama bu Kimi&#39;nin daha düşük liste fiyatına sahip olduğu anlamına gelmiyor. Test sırasında OpenRouter, Kimi&#39;yi milyon giriş/çıkış jetonu başına $3/$15 olarak listeliyordu; Sonnet 5 ise tanıtan $2/$10 fiyatlamasına sahipti. Kimi&#39;nin çalıştırması istem jetonlarının 91%&#39;ini önbellek okumaları olarak raporladı; Sonnet hiç raporlamadı. İş yükü faturası, rota yinelenen araç-şeması girişlerini önbelleğe aldığı için Kimi lehineydi, manşetteki jeton fiyatı daha düşük olduğu için değil.</p>
+<p>Fiyatı ve gözlemlenen maliyeti tam da bu yüzden birlikte veriyoruz.</p>
+<h2 id="minimax-m3-hala-en-dengeli-claude-benzeri-deger-genelcisi">MiniMax M3: hâlâ en dengeli Claude benzeri değer genelcisi</h2>
+<p>Öznel ürün değerlendirmemiz, MiniMax M3&#39;ü bu setin en çekici <strong>Claude benzeri değer genelcisi</strong> olarak görmeye devam ediyor. Bu, bu tabloyu kazandığını iddia etmek aynı şey değil.</p>
+<p>Ölçülen ilk eylem verileri M3&#39;ü Sonnet 5&#39;e en yakın model yapmıyor. 69 vakada aynı araç ailesini, 49 vakada aynı normalize eylemi seçtiler. Kimi, GLM, HY3 ve DeepSeek&#39;ın hepsi bu çalıştırmada Sonnet ile araç ailesi uyumunda daha yüksekti.</p>
+<p>M3&#39;ün gerekçesi daha geniş:</p>
+<ul><li>428B toplam parametre ama jeton başına yalnızca yaklaşık 23B aktif;</li><li>test edilen rotada metin, görüntü ve video girişi;</li><li>kabaca bir milyon jetonluk bağlam;</li><li>2.85 saniyelik medyan gecikme;</li><li>89 yayınlanan çağrı, 86 şema geçerli;</li><li>$0.504 gözlemlenen yeniden çalıştırma maliyeti.</li></ul>
+<p>Üç şema hatası koşulsuz bir öneriyi engelliyor: geçersiz bir <code>extract_data</code> enum&#39;ı, dize gerektiren yerlerde nesne değerli <code>clarify</code> seçenekleri ve geçersiz bir <code>press_keys</code> tuşu. Bunlar doğrulama ve yeniden denemeyle düzeltilebilir. Daha önemlisi, M3, Kimi&#39;nin gözlemlenen yeniden çalıştırma maliyetinin yaklaşık üçte biriyle ve medyan yanıtını 2.6 kat daha hızlı döndürerek yalnızca-metin liderlerden çok daha geniş bir yetenek yüzeyi sunuyor.</p>
+<p>Kanıt temelli ifade şu: <strong>M3 konsensüsün kazananı değil ve ilk eylemlerde Sonnet&#39;e en yakın olan da değildi, ama Claude benzeri ajan davranışı, çoklu modalite, gecikme, bağlam ve barındırılan maliyetin en iyi genel dengesi olarak kalıyor.</strong> Daha uzun yörüngeler, düzyazı kalitesi, görsel iş ve toparlanma davranışı farklı bir kıyaslama gerektirir.</p>
+<h2 id="gpt5-6-basitce-basar-s-z-olmuyor-temkinli-davran-yor">GPT-5.6 basitçe başarısız olmuyor, temkinli davranıyor</h2>
+<p>Ham sıra GPT-5.6 Luna ve Terra&#39;yı dibe koyuyor. Daha geniş kullanımda hissedilen bu değil. Kendi gündelik, ampirik çalışmamızda GPT-5.6, durumu incelediğinde, araç sonuçlarını aldığında ve bir yörüngeyi sürdürdüğünde çok iyi — çoğu zaman fevkalade iyi — performans gösteriyor. Bu gözlem bir kıyaslama puanından çok anekdot, ama tam olarak modelin daha fazla durum isteğinde duran bir test çatısını yorumlamak için önemli bağlam.</p>
+<div class="table-wrap"><table><thead><tr><th>GPT-5.6 rotası</th><th>Önce <code>get_accessibility_tree</code></th><th>Doğrudan eylem vakaları</th><th>Doğrudan eylemler içinde ideal araç</th><th>Doğrudan eylemler içinde birebir ideal</th></tr></thead><tbody><tr><td>Luna Pro</td><td>54</td><td>46</td><td>32 / 46 (69.6%)</td><td>3 / 46 (6.5%)</td></tr><tr><td>Terra Pro</td><td>80</td><td>20</td><td>12 / 20 (60.0%)</td><td>2 / 20 (10.0%)</td></tr></tbody></table></div>
+<p>Takımın ideal ilk eylemi asla <code>get_accessibility_tree</code> değil; modelin istemde hazır bulunan durumdan hareket etmesini bekliyor. GPT-5.6 yine de sıklıkla taze bir erişilebilirlik anlık görüntüsü istiyor. Diğer modeller de sık sık aynı şeyi yapıyor: Luna&#39;nın gözlem adımı 54 ağaç çağrısının 43&#39;ünde akran çoğunluğuyla örtüştü. Terra&#39;nınki 80&#39;in 46&#39;sında örtüştü. Gemini 59&#39;un 46&#39;sında, Grok 49&#39;un 45&#39;inde örtüştü. Önce-ağaç temkinliliği OpenAI&#39;a özgü değil; bu test tasarımı hemen eyleme geçen modelleri sistematik olarak ödüllendiriyor.</p>
+<p>O satırları çıkarırsak sayılar iyileşir miydi? Mekanik olarak evet: Luna&#39;nın ideal-araç oranı doğrudan eylem seçtiği 46 vakada 69.6%&#39;ya, Terra&#39;nınki 20 vakada 60%&#39;a çıkıyor. Ama bu, <strong>vakaları modelin cevabını gördükten sonra seçmek</strong>. Düşük kapsamı ödüllendiriyor ve ağacı aldıktan sonra iki modelin ne yapacağını ortaya çıkarmıyor.</p>
+<p>Doğru devam adımı, gözleme toleranslı iki turluk bir değerlendirme:</p>
+<ol><li><code>get_accessibility_tree</code>&#39;i geçici bir okuma adımı olarak kabul et;</li><li>deterministik veya gerçek bir ağaç sonucu döndür;</li><li>sonraki eylemi, toplam gecikmeyi, toplam jetonu ve ek gözlemin kararı değiştirip değiştirmediğini puanla.</li></ol>
+<p>Ayrıca açıklanmaya değer bir API uyumsuzluğu var. <a href="https://developers.openai.com/api/docs/guides/reasoning" target="_blank" rel="noopener">OpenAI&#39;ın akıl yürütme rehberi</a>, akıl yürütme modellerinin Chat Completions&#39;a göre Responses API üzerinden daha iyi zekâ ve performans elde ettiğini söylüyor ve akıl yürütme öğelerini fonksiyon çağrıları arasında taşımayı öneriyor. OpenRouter&#39;ın Chat Completions uyumlu <code>openai/gpt-5.6-luna-pro</code> ve <code>openai/gpt-5.6-terra-pro</code> rotalarını test ettik, açık bir akıl yürütme çabası geçersiz kılması kullanmadık ve ilk eylemde durduk. Düşük sıra <strong>bu yuva</strong> için gerçek; GPT-5.6&#39;nın eksiksiz bir ajanda ya da doğrudan OpenAI yığınında kötü performans gösterdiğine kanıt değil. Ampirik deneyimiz ters yöne işaret ediyor.</p>
+<p>Buna rağmen Luna ilgi çekici. OpenAI Luna kademesini verimli, yüksek hacimli iş için konumlandırıyor ve OpenRouter rotası 100 çağrının tamamı için yalnızca $0.228 tuttu. İki turluk test o temkinli gözlemleri iyi eylemlere dönüştürürse Luna, setin en ekonomik barındırılan planlayıcılarından biri olabilir.</p>
+<h2 id="guvenilirlik-kusursuz-api-teslimi-kusursuz-arac-teslimi-degildir">Güvenilirlik: kusursuz API teslimi kusursuz araç teslimi değildir</h2>
+<p>On üç karşılaştırılabilir sonuç kümesinin tamamı her HTTP isteğini nihai bir API hatası olmadan tamamladı. Bu alışılmadık şekilde temiz. Araç düzeyinde dağıtım daha az tutarlıydı.</p>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Araç yayınlanmadı</th><th>Şema geçersiz çağrılar</th><th>Ana kusur</th></tr></thead><tbody><tr><td>Gemini 3.6 Flash</td><td>0</td><td>0</td><td>—</td></tr><tr><td>Claude Sonnet 5</td><td>2</td><td>0</td><td>—</td></tr><tr><td>Kimi K3</td><td>3</td><td>0</td><td>—</td></tr><tr><td>GPT-5.6 Terra Pro</td><td>6</td><td>0</td><td>—</td></tr><tr><td>xAI Grok 4.5</td><td>6</td><td>0</td><td>—</td></tr><tr><td>Qwen 3.6 27B</td><td>8</td><td><strong>9</strong></td><td>Çoğunlukla tırnaklı veya bozuk erişilebilirlik <code>filter</code>; bir geçersiz tuş</td></tr><tr><td>DeepSeek V4 Flash</td><td>10</td><td>0</td><td>—</td></tr><tr><td>Tencent HY3</td><td>10</td><td>0</td><td>—</td></tr><tr><td>GPT-5.6 Luna Pro</td><td>11</td><td>0</td><td>—</td></tr><tr><td>MiniMax M3</td><td>11</td><td>3</td><td>Geçersiz enum/seçenek/tuş değerleri</td></tr><tr><td>GLM-5.2</td><td>11</td><td>3</td><td>Erişilebilirlik filtresinde başıboş tırnak</td></tr><tr><td>Poolside Laguna XS 2.1</td><td>11</td><td>1</td><td>Geçersiz <code>press_keys</code> tuşu</td></tr><tr><td>Inkling Small</td><td>16</td><td>0</td><td>—</td></tr></tbody></table></div>
+<p>&quot;Araç yok&quot; bir API hatası değil. Modelin düzyazıyla cevap verdiğini veya yapılandırılmış bir eylem dağıtmadan durduğunu gösterir. İsteme bağlı olarak bu makul bir sınır davranışı olabilir. Şema geçersiz bir eylem farklıdır: niyet bir insan için bariz olabilir ama katı bir ajan onu güvenle yürütemez.</p>
+<p>Qwen&#39;in dokuz doğrulama hatası takımın en büyük operasyonel uyarısı. Çoğu, tırnaklı bir <code>visible</code> erişilebilirlik filtresinin varyantları; tek derli toplu bir adaptör tarafı onarımın satırın büyük kısmını kurtarabileceğine işaret ediyor. O onarım var olana kadar ajan doğrulamalı, yalnızca belirsiz olmayan değerleri normalize etmeli ve bozuk argümanları tarayıcıya geçirmek yerine yeniden denemeli.</p>
+<h2 id="maliyet-liste-fiyat-ile-is-yuku-fiyat-farkl-seyler-anlat-yor">Maliyet: liste fiyatı ile iş yükü fiyatı farklı şeyler anlatıyor</h2>
+<p>Bunlar test sırasında görünen OpenRouter liste fiyatları, ardından kayıtlı yanıtlardaki gerçek <code>usage.cost</code> toplamı. Fiyatlar değişebilir ve model slug&#39;ı değişmese bile sağlayıcı yönlendirmesi veya önbellek politikası değişebilir.</p>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>1M jeton başına giriş / çıkış</th><th>Önbelleğe alınmış olarak raporlanan istem jetonları</th><th>Gerçek 100 çağrı maliyeti</th></tr></thead><tbody><tr><td>DeepSeek V4 Flash 0731</td><td>$0.09 / $0.18</td><td>96.8%</td><td><strong>$0.050</strong></td></tr><tr><td>Poolside Laguna XS 2.1</td><td>$0.06 / $0.12</td><td>98.6%</td><td><strong>$0.073</strong></td></tr><tr><td>GPT-5.6 Luna Pro</td><td>$0.10 / $0.60</td><td>80.0%</td><td>$0.228</td></tr><tr><td>Inkling Small</td><td>$0.50 / $1.20</td><td>98.3%</td><td>$0.243</td></tr><tr><td>Tencent HY3</td><td>$0.132 / $0.528</td><td>32.6%</td><td>$0.246</td></tr><tr><td>MiniMax M3</td><td>$0.30 / $1.20</td><td>36.3%</td><td>$0.504</td></tr><tr><td>GLM-5.2</td><td>$0.42 / $1.32</td><td>91.0%</td><td>$0.545</td></tr><tr><td>Qwen 3.6 27B</td><td>$0.30 / $2.00</td><td>87.4%</td><td>$0.670</td></tr><tr><td>Gemini 3.6 Flash</td><td>$1.50 / $7.50</td><td>75.0%</td><td>$1.209</td></tr><tr><td>Kimi K3</td><td>$3.00 / $15.00</td><td>91.0%</td><td>$1.563</td></tr><tr><td>GPT-5.6 Terra Pro</td><td>$1.00 / $6.00</td><td>80.3%</td><td>$2.238</td></tr><tr><td>xAI Grok 4.5</td><td>$2.00 / $6.00</td><td>62.9%</td><td>$2.274</td></tr><tr><td>Claude Sonnet 5</td><td>$2.00 / $10.00 tanıtan fiyat</td><td><strong>0%</strong></td><td><strong>$7.222</strong></td></tr></tbody></table></div>
+<p>On üç karşılaştırılabilir yeniden çalıştırma toplamda <strong>$17.065</strong> tuttu. Sonnet tek başına faturanın 42.3%&#39;ünü oluşturdu. DeepSeek, Sonnet&#39;in gözlemlenen maliyetinin 0.7%&#39;ine en yüksek birebir konsensüs puanını verdi, ama bu oran DeepSeek&#39;in 96.8%&#39;lik önbellek okuma payına ve Sonnet&#39;in sıfırına ağır şekilde bağımlı.</p>
+<p>Pratik maliyet dersleri daha dar:</p>
+<ul><li>DeepSeek bu rotada yinelenen şemalı metin planlaması için şaşırtıcı derecede ucuz.</li><li>Laguna XS neredeyse aynı derecede çarpıcı: ikinci en ucuz yeniden çalıştırma, 1.15 saniyelik medyan ve gerçekten rekabetçi bir konsensüs satırı.</li><li>HY3&#39;ün düşük liste fiyatı, devasa bir önbellek faydası raporlanmasa da işe yarıyor.</li><li>Luna güvenilir bir bütçe rotası, eğer iki turluk bir gözlem akışı davranışını doğrularsa.</li><li>Gemini, tek 100/100 geçerli-çağrı sonucunu tam giriş çoklu modalitesiyle ve tablonun ortasında bir iş yükü maliyetiyle birleştiriyor.</li><li>M3 kullanışlı bir orta işgal ediyor: ucuz, çoklu modalli ve Kimi&#39;den hızlı.</li><li>Grok araç ailesi düzeyinde hızlı ve tutarlı, ama $2.274&#39;lük yeniden çalıştırması burada üst kademe birebir eylem konsensüsü satın almadı.</li><li>Kimi&#39;nin gözlemlenen faturası Sonnet&#39;inkinden çok daha düşüktü, ama Sonnet&#39;in geçici tanıtan fiyatlandırması altında liste fiyatı daha yüksekti.</li><li>Yerel Qwen donanım ve elektrik maliyetine sahip, ama ölçümlü bir API jeton faturası ve sağlayıcı tarafı bir veri yolu yok.</li></ul>
+<h2 id="glm5-2-vision-gercek-bir-ekosistem-zaferi">GLM-5.2 Vision gerçek bir ekosistem zaferi</h2>
+<p>Bu testteki OpenRouter <code>z-ai/glm-5.2</code> rotası yalnızca metin odaklı. Ama <a href="https://huggingface.co/baseten/GLM-5.2-Vision-NVFP4" target="_blank" rel="noopener">Baseten&#39;ın GLM-5.2-Vision-NVFP4 checkpoint&#39;i</a>, spekülatif bir &quot;görüş gelebilir&quot; dipnotundan daha önemli. Kimi-K2.6&#39;nın MoonViT-3d kulesini, yeni eğitilmiş 49.5M parametreli bir PatchMerger projeksiyonu üzerinden dondurulmuş GLM-5.2 metin gövdesine monte eden, yayımlanmış ve sorgulanabilir bir görüntü-dil artefaktı. Kart, ne toplamı 744B / aktif 40B olan GLM gövdesinin ne de görüntü kulesinin değiştirildiğini söylüyor.</p>
+<p>Bu, GLM ekosistemi için önemli bir zafer. Checkpoint standart bir OpenAI çoklu modalli mesaj örneğine, 1M azami bağlama, MIT lisansına ve hazır SGLang/Baseten konuşlandırma dosyalarına sahip. Güçlü bir yalnızca-metin akıl yürütme gövdesinin tüm modeli yeniden eğitmeden görüş kazanabildiğini gösteriyor.</p>
+<p>Konuşlandırma yine de altyapı ölçeğinde: kabaca <strong>466GB</strong>, yalnızca Blackwell, 1M bağlam için 8×B200 veya 256K için 4×B200. Bu, puanladığımız OpenRouter rotası değil, tek RTX 5090&#39;lık bir model değil ve görüntü kıyaslamasını çalıştırmadık. Bu yüzden tabloda sayısal kredi almıyor.</p>
+<p>DeepSeek V4 Flash ve HY3 bu bakımdan GLM&#39;e karşı ürün genişliği kaybediyor: test edilen rotaları yalnızca metin odaklı ve işaret edebileceğimiz eşdeğer bir yayımlanmış görüntü checkpoint&#39;i yok. GLM yöntemi, onlar için benzer bir dondurulmuş-gövde görüntü eklemi yapılmasının teknik olarak mümkün olabileceğine işaret ediyor. Bu bir çıkarım, sunulmuş bir yetenek değil. Bir checkpoint ve değerlendirme var olana kadar bu ekosistem avantajı GLM&#39;de.</p>
+<h2 id="amerikan-ac-k-ag-rl-klar-sohbete-geri-dondu">Amerikan açık ağırlıkları sohbete geri döndü</h2>
+<p>Laguna XS 2.1 Amerikan açık ağırlık iddiasını çok daha somut kılıyor. <a href="https://huggingface.co/poolside/Laguna-XS-2.1" target="_blank" rel="noopener">Poolside&#39;ın model kartı</a> 40 katmanlı, 256 uzman artı bir paylaşılan uzmanlı, 262K bağlamlı, indirilebilir kuantalamaları olan ve 36GB RAM&#39;li bir Mac&#39;te yerel çalışabilen, toplamı 33B, aktif 3B bir MoE tanımlıyor. Aynı yüklü çalıştırmamızda birebir konsensüste yedinci, 88 şema geçerli çağrı üretiyor, 1.15 saniyelik medyanla yanıt veriyor ve $0.073&#39;e mal oluyor.</p>
+<p>Bu dikkat çekici derecede verimli bir satır. Yalnızca bir metinden-metine kodlama uzmanı, ideal aracı 31 kez seçiyor ve yalnızca beş birebir ideal eyleme ulaşıyor. Bir <code>press_keys</code> argümanı şema geçersiz. Yani Laguna XS evrensel bir tarayıcı modeli ya da argüman hassasiyeti şampiyonu değil. Bununla birlikte bu kohortta aynı anda rekabetçi, hızlı, yerel olarak makul ve neredeyse bedava barındırılabilir ilk derli toplu Amerikan açık ağırlıklı model.</p>
+<p>Inkling Small birebir konsensüste on birinci, 84 araç çağrısı yayınlıyor ve puan şampiyonu değil. Önemi farklı bir yetenek yüzeyinde: metin, görüntü ve ses girişi olan, test edilen barındırılan rotada 1.05 saniyelik medyan gecikme ve $0.243 yeniden çalıştırma maliyetine sahip 276B toplam / 12B aktif açık ağırlıklı bir ön izleme. Thinking Machines, testler tamamlandıktan sonra tam ağırlıkları yayımlayacağını söylüyor.</p>
+<p>Yalnız da değil. Önceki <a href="/blog/thinking-machines-inkling-openrouter-planner-benchmark/">tam boyutlu Inkling testimiz</a> görüntü ve ses girişini doğruladı ve son derece ayrıştırılabilir, geniş bir model buldu. Poolside&#39;ın <a href="/blog/poolside-laguna-s-openrouter-planner-benchmark/">Laguna S 2.1 testi</a> fevkalade ucuz 118B-A8B Amerikan kodlama modelini gösterdi; <a href="/blog/poolside-laguna-m1-openrouter-planner-benchmark/">Laguna M.1</a> ise 225B-A23B ile S&#39;nin araç-yok sorununun büyük kısmını çözdü.</p>
+<p>Eski Laguna S ve M.1 satırları dondurulmuş takımdan geldi ve bu konsensüs tablosuna sayısal olarak sokulmamalı. Laguna XS farklı: onu tam olarak burada kullanılan <code>7182c21f</code> yükünde yeniden çalıştırdık, dolayısıyla yedincilik konumu doğrudan karşılaştırılabilir. Altı ay önce ucuz açık ağırlıklı ajan sohbetine Qwen, MiniMax, Tencent, DeepSeek, StepFun ve Z.ai hakimdi. Thinking Machines ve Poolside artık ABD&#39;li geliştiricilere çeşitli ölçeklerde ve farklı modalite ödünleşimleriyle güvenilir indirilebilir seçenekler sunuyor.</p>
+<p>Fark daralıyor. <strong>Kapanmış değil.</strong> Çinli açık ağırlıklı modeller ilk iki konumu ve ilk dokuzun altısını tutuyor; Kimi ise en güçlü açık ağırlıklı çoklu modalli ileri düzey satırı sağlıyor. Ama Poolside&#39;ın artık birebir akran konsensüsünde MiniMax M3 ile Kimi K3 arasına yerleşen $0.073&#39;lük bir Amerikan modeli var. Bu, yalnızca birkaç model nesli önceki ucuz ajan pazarında hayal etmesi zor bir şey olurdu.</p>
+<h2 id="cin-in-en-ileri-duzey-modelleri-farkl-bir-fark-kapat-yor">Çin&#39;in en ileri düzey modelleri farklı bir farkı kapatıyor</h2>
+<p>İkinci fark, Çinli laboratuvarlarla önde gelen kapalı ABD ileri düzey API&#39;leri arasında. Bu test üç farklı kanıt türü sunuyor:</p>
+<ol><li><strong>Kimi K3, Sonnet&#39;in dağıtım güvenilirliğine yaklaşıyor</strong> ve açık ağırlıklı ile çoklu modalli kalarak vakaların 86%&#39;sında onun ilk aracıyla uyuşuyor.</li><li><strong>GLM-5.2 birebir-ideal sayısında her modeli geride bırakıyor</strong>, akran konsensüsünde beşinci ve artık görüntüye inanılır, yayımlanmış bir yolu var — gerçi burada test edilen OpenRouter rotası yalnızca metin odaklı ve üç şema hatası içeriyor.</li><li><strong>DeepSeek V4 Flash ve HY3, güçlü planlayıcı uyuşmasını emtia fiyatlı çıkarıma dönüştürüyor</strong>, yine yalnızca-metin kısıtıyla.</li></ol>
+<p>Bu yakınsama, eşdeğerlik değil. Sonnet hâlâ en iyi ideal araç adı sayısına sahip. Gemini 100 geçerli çağrılı tek model ve dördüncü sırada; Grok hızlı ve 79.7% araç ailesi konsensüsüne sahip. GPT-5.6 bu tek turluk tasarımla eksik ölçülüyor ve ampirik çok adımlı kullanımımızda çok daha iyi performans gösteriyor. Görüş, ses, bilgisayar kullanımı yörüngeleri, kodlama toparlanması, güvenlik sınırları, çok dilli düzyazı ve sağlayıcı güvenilirliği bir konuşlandırma tercihini tersine çevirebilir.</p>
+<p>Yine de &quot;Çinli modeller daha ucuz ama belirgin şekilde bir kademe geride&quot; artık kullanışlı bir varsayılan değil. İlk eylem planlamasında önde gelen Çinli açık ağırlıklı rotalar, farklı modalite ve servis ödünleşimleri olan akranlardır. Kimi K3 ve GLM-5.2 ileri düzey farkı gözle görülür şekilde daraltıyor; DeepSeek ve HY3 her barındırılan rakip için ekonomiyi zorlaştırıyor.</p>
+<h2 id="her-is-icin-kimi-konusland-r-rd-k">Her iş için kimi konuşlandırırdık</h2>
+<div class="table-wrap"><table><thead><tr><th>Konuşlandırma ihtiyacı</th><th>Bu gruptaki seçimimiz</th><th>Neden</th></tr></thead><tbody><tr><td>En ucuz barındırılan metin-durumu planlayıcısı</td><td><strong>DeepSeek V4 Flash</strong></td><td>En yüksek birebir konsensüs, 1.56s medyan, $0.050 yeniden çalıştırma</td></tr><tr><td>Temkinli yalnızca-metin alternatif</td><td><strong>Tencent HY3</strong></td><td>İkinci konsensüs sırası, 41 ideal araç, temiz şema, düşük liste fiyatı</td></tr><tr><td>Kapalı çoklu modalli dağıtım güvenilirliği</td><td><strong>Claude Sonnet 5</strong></td><td>98 geçerli çağrı ve 47 ideal araç seçimi</td></tr><tr><td>Hızlı kapalı çoklu modalli döngü</td><td><strong>Gemini 3.6 Flash</strong></td><td>100 geçerli çağrı, dördüncü konsensüs sırası, 1.96s medyan, geniş giriş modaliteleri</td></tr><tr><td>Açık ağırlıklı çoklu modalli ileri düzey</td><td><strong>Kimi K3</strong></td><td>97 geçerli çağrı, 44 ideal araç, Sonnet ile 86% araç uyuşması</td></tr><tr><td>En dengeli Claude benzeri değer genelcisi</td><td><strong>MiniMax M3</strong></td><td>Görüntü/video, 1M bağlam, 23B aktif, iyi gecikme ve gözlemlenen maliyet</td></tr><tr><td>Derli toplu ABD açık ağırlıklı metin/kodlama planlayıcısı</td><td><strong>Poolside Laguna XS 2.1</strong></td><td>33B/3B aktif, 1.15s medyan, $0.073 yeniden çalıştırma, yerel kuantalamalar</td></tr><tr><td>Altyapı ölçeğinde açık ağırlıklı görüntü</td><td><strong>GLM-5.2 Vision NVFP4</strong></td><td>Gerçek, yayımlanmış bir görüntü eklemi, ama 4–8 B200 GPU gerektiriyor ve burada puanlanmadı</td></tr><tr><td>Ses yetenekli ön izleme rotası</td><td><strong>Inkling Small</strong></td><td>276B toplam / 12B aktif MoE ayak iziyle metin, görüntü ve ses; ağırlıklar bekliyor</td></tr><tr><td>İki turda yeniden test edilecek yüksek hacimli rota</td><td><strong>GPT-5.6 Luna</strong></td><td>Çok düşük liste fiyatı; temkinli gözlem dışlandığında doğrudan eylemler sıklıkla mantıklıydı</td></tr><tr><td>Tek RTX 5090, özel ve çevrimdışı</td><td><strong>Qwen 3.6 27B kuantalanmış</strong></td><td>Yoğun 27B, çoklu modalli, pratik 32GB sınıfı yerel konuşlandırma</td></tr></tbody></table></div>
+<p>Son satır vurgulanmayı hak ediyor. <strong>Qwen 3.6 27B, tüketici RTX 5090 kutusunda çalıştırmak için bu setin hâlâ en iyi modeli.</strong> Bu yeni Qwen sonucu OpenRouter kullandı, yerel GPU&#39;muzu değil, dolayısıyla gecikmesi bir donanım karşılaştırması değil. Donanım önerisi ayrıca önceki <a href="/blog/qwen36-27b-nvfp4-planner-benchmark/">yerel Qwen 3.6 27B NVFP4 planlayıcı çalıştırmamıza</a> dayanıyor; orada model yerel yapılandırılmış araçlarla 1.76 saniyelik medyana ulaşmıştı.</p>
+<p>Model mükemmel değil. Barındırılan tam takım satırında dokuz şema geçersiz çağrı var ve 27B yoğun bir model, 32GB&#39;lık GPU&#39;da KV önbelleği ve eşzamanlılık için kullanışlı yer bırakmak adına BF16 yerine 4-bit sınıfı bir kuantalama gerektiriyor. Ama bu tablodaki 284B–2.8T MoE&#39;lerin hiçbiri gerçekçi bir tek kart alternatifi değil. Qwen, barındırılan ileri düzey kaliteden kısmen vazgeçip karşılığında gizlilik, çevrimdışı kullanılabilirlik, öngörülebilir marjinal maliyet, çoklu modalite ve bir bireyin gerçekten sahip olabileceği bir konuşlandırma veriyor.</p>
+<h2 id="sonuc">Sonuç</h2>
+<p>Bu kıyaslama tek bir evrensel kazanan üretmiyor. Çok daha ilginç bir harita üretiyor.</p>
+<p>DeepSeek V4 Flash ve Tencent HY3 referanssız ilk eylem konsensüsünde önde, ama test edilen rotaları yalnızca metin odaklı. Claude Sonnet 5, en yüksek gözlemlenen yeniden çalıştırma maliyetiyle ideal-araç lideri olarak kalıyor. Gemini 3.6 Flash, kusursuz 100 çağrılık geçerlilik satırı ve geniş çoklu modaliteyle dördüncü. GLM-5.2 beşinci, birebir ideal eylemlerde lider ve Baseten&#39;ın yayımlanan Vision NVFP4 ekleminden büyük bir ekosistem avantajı kazanıyor. Kimi K3, dağıtım davranışında Sonnet&#39;e, Çin&#39;in ileri düzey yakınsamasını somutlaştıracak kadar yakın, gerçi daha yavaş ve liste fiyatında ucuz değil. MiniMax M3, en dengeli Claude benzeri çoklu modalli değer genelcimiz olarak kalıyor.</p>
+<p>GPT-5.6&#39;nın temkinli önce-ağaç davranışı, geniş bir yetenek sonucu çıkarmadan önce adil bir iki turluk test gerektiriyor. Bu diplomatik bir dolgu değil: GPT-5.6 ampirik çok adımlı kullanımımızda çok iyi performans gösteriyor ve OpenAI, akıl yürütme modellerinin zekâ ve performansını iyileştirmek için Chat Completions yerine Responses API&#39;yi açıkça öneriyor. İlk eylem sonucu, test edilmeye değer bir test çatısı-politika uyumsuzluğunu işaret ediyor, model ailesi hakkında bir hüküm değil.</p>
+<p>Jeopolitik sonuç da aynı derecede hassas olmalı. <strong>Amerikan ve Çinli açık ağırlık ekosistemleri birbirine yaklaşıyor</strong>, çünkü Laguna XS artık 33B/3B aktif, $0.073&#39;lük bir metin planlayıcısı olarak yedinci sırada ve Inkling çoklu modalli genişlik sağlıyor. Çin ekosistemi bu belirli planlayıcı tablosunda hâlâ önde ve daha güçlü açık ağırlıklı çoklu modalli ileri düzeye sahip. Aynı anda, <strong>Çinli laboratuvarlar ileri düzey model farkını kapatıyor</strong>: Kimi K3 Sonnet&#39;in eylem güvenilirliğine yaklaşıyor; GLM, DeepSeek ve Tencent güçlü planlamayı dramatik şekilde ucuzlatıyor. Gemini&#39;nin mükemmel dördüncülük satırı ve Grok&#39;un yüksek araç ailesi konsensüsü, kapalı ABD alanının yerinde saymadığını gösteriyor.</p>
+<p>Barındırılan bir sistem için modalite, gecikme, önbellek davranışı ve araç güvenilirliğine göre seçin — milliyete veya tek bir kıyaslama sayısına değil. Bir tüketici iş istasyonu için cevap daha basit: <strong>Qwen 3.6 27B, tek bir RTX 5090 için burada hâlâ en ikna edici model.</strong> En büyük ya da en yüksek puanlı rota değil. Yetenek, modalite, sahiplik ve donanım gereksinimlerinin, insanların gerçekten bir masanın altına koyabileceği bir makinede buluştuğu model o.</p>
+<h2 id="ham-sonuclar">Ham sonuçlar</h2>
+<p>Commit&#39;lenmiş sonuç dizinleri şunlar:</p>
+<pre><code class="language-text">test/llm/results/2026-08-02-gpt56-luna-full_chrome_openai_gpt-5.6-luna-pro
+test/llm/results/2026-08-02-minimax-m3-full_chrome_minimax_minimax-m3
+test/llm/results/2026-08-02-claude-sonnet5-full_chrome_anthropic_claude-sonnet-5
+test/llm/results/2026-08-02-glm52-full_chrome_z-ai_glm-5.2
+test/llm/results/2026-08-02-deepseek-v4-flash-full_chrome_deepseek_deepseek-v4-flash-0731
+test/llm/results/2026-08-02-inkling-small-full_chrome_thinkingmachines_inkling-small
+test/llm/results/2026-08-02-qwen36-27b-full_chrome_qwen_qwen3.6-27b
+test/llm/results/2026-08-02-kimi-k3-full_chrome_moonshotai_kimi-k3
+test/llm/results/2026-08-02-gpt56-terra-full_chrome_openai_gpt-5.6-terra-pro
+test/llm/results/2026-08-02-tencent-hy3-full_chrome_tencent_hy3
+test/llm/results/2026-08-02-laguna-xs-full-7182_chrome_poolside_laguna-xs-2.1
+test/llm/results/2026-08-02-grok45-full-7182_chrome_x-ai_grok-4.5
+test/llm/results/2026-08-02-gemini36-flash-full-7182_chrome_google_gemini-3.6-flash</code></pre>
+<p>Türetilen referanssız sıralama, jeton toplamları, gecikme yüzdelikleri ve maliyet toplamları şurada kayıtlı:</p>
+<pre><code class="language-text">test/llm/results/2026-08-02-full-suite-consensus.json</code></pre>
+<p>Bu dosyalarda istek gövdeleri veya API anahtarları saklanmıyor.</p>
+<p>Tags: #OpenWeights #OpenRouter #DeepSeekV4 #TencentHY3 #GLM52 #KimiK3 #MiniMaxM3 #ClaudeSonnet5 #GPT56 #Gemini36 #Grok45 #Poolside #LagunaXS #Inkling #Qwen36 #RTX5090 #ToolCalling #BrowserAgent #WebBrain</p>
+
+    <div class="author-box">
+      Yazan: <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. WebBrain GPL-3.0-or-later lisanslıdır ve <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a> üzerinde açıktır.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">Misyonumuz: interneti daha akıllı hale getirmek.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> ve <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">katkıda bulunanlar</a> tarafından yapıldı.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/tr/">Tarayıcı uzantısı</a>
+      <details class="wb-footer-usecases">
+        <summary>Kullanım senaryoları<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/tr/" lang="tr" dir="auto">PyPI&#39;de bir Python paketini özetleyin</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/tr/" lang="tr" dir="auto">Bir Wikipedia makalesinden çalışma kartları oluşturun</a>
+          <a href="/use-cases/summarize-court-opinions/tr/" lang="tr" dir="auto">Justia&#39;da bir mahkeme kararını özetleyin</a>
+          <a href="/use-cases/read-sec-filings/tr/" lang="tr" dir="auto">SEC EDGAR&#39;da bir 10-K bildirimindeki net satışları kontrol edin</a>
+          <a href="/use-cases/summarize-pubchem-compounds/tr/" lang="tr" dir="auto">Bir PubChem bileşiğini özetleyin</a>
+          <a href="/use-cases/read-patent-claims/tr/" lang="tr" dir="auto">Patent istemlerini anlaşılır bir dille okuyun</a>
+          <a href="/use-cases/extract-job-requirements/tr/" lang="tr" dir="auto">Maaş ve iş gereksinimlerini çıkarın</a>
+          <a href="/use-cases/summarize-property-listings/tr/" lang="tr" dir="auto">Bir emlak ilanını özetleyin</a>
+          <a href="/use-cases/trace-news-sources/tr/" lang="tr" dir="auto">Bir haberi kaynağına kadar izleyin</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/tr/" lang="tr" dir="auto">Otel iptal kurallarını kontrol edin</a>
+        </div>
+      </details>
+        <a href="/websites/tr/">Web siteleri için</a>
+        <a href="/desktop/tr/">Masaüstü</a>
+        <a href="/research/">Araştırma</a>
+        <a href="/docs/tr/">Belgeler</a>
+        <a href="/docs/tr/faq/">SSS</a>
+        <a href="/blog/">Blog</a>
+        <a href="/ambassadors/">Elçiler</a>
+        <a href="/privacy">Gizlilik politikası</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">Hata bildir</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 Lisansı</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">Basın</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass Aboneliği</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="WebBrain Mastodon’da" title="WebBrain Mastodon’da" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="WebBrain Bluesky’da" title="WebBrain Bluesky’da" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="WebBrain Discord’da" title="WebBrain Discord’da" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain Hugging Face’de" title="WebBrain Hugging Face’de" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>Dil seç</span>
+      <a href="/blog/american-chinese-open-model-frontier-gap-benchmark" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/american-chinese-open-model-frontier-gap-benchmark" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/american-chinese-open-model-frontier-gap-benchmark" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/american-chinese-open-model-frontier-gap-benchmark" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/american-chinese-open-model-frontier-gap-benchmark" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/american-chinese-open-model-frontier-gap-benchmark" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/american-chinese-open-model-frontier-gap-benchmark" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/american-chinese-open-model-frontier-gap-benchmark" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/american-chinese-open-model-frontier-gap-benchmark" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/american-chinese-open-model-frontier-gap-benchmark" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/american-chinese-open-model-frontier-gap-benchmark" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/american-chinese-open-model-frontier-gap-benchmark" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/american-chinese-open-model-frontier-gap-benchmark" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/american-chinese-open-model-frontier-gap-benchmark" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/american-chinese-open-model-frontier-gap-benchmark" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/american-chinese-open-model-frontier-gap-benchmark" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/american-chinese-open-model-frontier-gap-benchmark" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/american-chinese-open-model-frontier-gap-benchmark" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/american-chinese-open-model-frontier-gap-benchmark" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/american-chinese-open-model-frontier-gap-benchmark" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/american-chinese-open-model-frontier-gap-benchmark" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/american-chinese-open-model-frontier-gap-benchmark" hreflang="de" lang="de">Deutsch</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/american-chinese-open-model-frontier-gap-benchmark","hi":"/blog/hi/american-chinese-open-model-frontier-gap-benchmark","es":"/blog/es/american-chinese-open-model-frontier-gap-benchmark","fr":"/blog/fr/american-chinese-open-model-frontier-gap-benchmark","tr":"/blog/tr/american-chinese-open-model-frontier-gap-benchmark","zh":"/blog/zh/american-chinese-open-model-frontier-gap-benchmark","ru":"/blog/ru/american-chinese-open-model-frontier-gap-benchmark","uk":"/blog/uk/american-chinese-open-model-frontier-gap-benchmark","ar":"/blog/ar/american-chinese-open-model-frontier-gap-benchmark","ja":"/blog/ja/american-chinese-open-model-frontier-gap-benchmark","ko":"/blog/ko/american-chinese-open-model-frontier-gap-benchmark","id":"/blog/id/american-chinese-open-model-frontier-gap-benchmark","th":"/blog/th/american-chinese-open-model-frontier-gap-benchmark","ms":"/blog/ms/american-chinese-open-model-frontier-gap-benchmark","tl":"/blog/tl/american-chinese-open-model-frontier-gap-benchmark","he":"/blog/he/american-chinese-open-model-frontier-gap-benchmark","pt":"/blog/pt/american-chinese-open-model-frontier-gap-benchmark","vi":"/blog/vi/american-chinese-open-model-frontier-gap-benchmark","bn":"/blog/bn/american-chinese-open-model-frontier-gap-benchmark","fa":"/blog/fa/american-chinese-open-model-frontier-gap-benchmark","nl":"/blog/nl/american-chinese-open-model-frontier-gap-benchmark","de":"/blog/de/american-chinese-open-model-frontier-gap-benchmark"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

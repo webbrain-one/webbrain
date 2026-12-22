@@ -12,7 +12,10 @@ test('the release gallery is one English post in both the archive and release ta
   assert.equal(post.headline, "What's new in 53.0.0");
   assert.equal(post.mainEntityOfPage['@id'], 'https://webbrain.one' + path);
   assert.ok(page.includes('<html lang="en">'));
-  assert.ok(page.includes('<nav aria-label="Blog"><a href="/blog">All posts</a></nav>'));
+  // The gallery header now carries the blog language picker next to the
+  // all-posts link, so the nav no longer closes right after it.
+  assert.ok(page.includes('<nav aria-label="Blog"><a href="/blog">All posts</a>'));
+  assert.ok(page.includes('<select class="lang-dropdown" id="lang-dropdown" aria-label="Select language">'));
   assert.ok(page.includes('<script defer src="/assets/blog/gallery.js"></script>'));
   for (const file of ['/blog/index.html', '/blog/tag/release/index.html']) {
     const index = read(file);

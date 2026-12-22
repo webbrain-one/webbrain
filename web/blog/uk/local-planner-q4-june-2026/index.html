@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DiffusionGemma показує медіану 0,35 с у бенчі локального планувальника WebBrain - Блог WebBrain</title>
+  <meta name="description" content="DiffusionGemma, Gemma 4 12B Coder, Cohere North-Mini-Code і VibeThinker-3B у замороженому харнесі WebBrain на перший інструментальний виклик для браузерного агента.">
+  <meta name="keywords" content="WebBrain, local LLM, browser agent, tool calling, Gemma 4 12B Coder, North-Mini-Code, DiffusionGemma, VibeThinker-3B, llama.cpp, vLLM">
+  <meta property="og:title" content="DiffusionGemma показує медіану 0,35 с у бенчі локального планувальника WebBrain">
+  <meta property="og:description" content="Gemma 4 12B Coder, North Mini Code та DiffusionGemma завершили заморожений прогон локального планувальника WebBrain; DiffusionGemma швидка, але поки недостатньо надійна для WebBrain, а VibeThinker — не агентна модель із викликом інструментів.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/uk/local-planner-q4-june-2026">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DiffusionGemma показує медіану 0,35 с у бенчі локального планувальника WebBrain">
+  <meta name="twitter:description" content="Практична перевірка локального обслуговування чотирьох нових кандидатів у планувальники браузерного агента для WebBrain.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/uk/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/local-planner-q4-june-2026">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/local-planner-q4-june-2026">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "DiffusionGemma показує медіану 0,35 с у бенчі локального планувальника WebBrain",
+  "description": "DiffusionGemma, Gemma 4 12B Coder, Cohere North-Mini-Code і VibeThinker-3B у замороженому харнесі WebBrain на перший інструментальний виклик для браузерного агента.",
+  "inLanguage": "uk-UA",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-06-19",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/uk/local-planner-q4-june-2026"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/uk/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/uk/">Головна</a>
+        <a href="/docs/">Документація</a>
+        <a href="/blog/uk" aria-current="page">Блог</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Вибрати мову"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk" selected>Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Світла / темна тема" title="Світла / темна тема">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">19 червня 2026 р. &middot; 9 хв читання &middot; <a href="/blog/uk">&larr; Усі записи</a></div>
+    <h1>DiffusionGemma показує медіану 0,35 с у бенчі локального планувальника WebBrain</h1>
+    <p class="lede">Ми залучили до бенчу WebBrain чотирьох нових локальних кандидатів: <strong>Gemma 4 12B Coder Fable5 Composer 2.5</strong>, <strong>Cohere North-Mini-Code 1.0</strong>, <strong>DiffusionGemma-26B-A4B-it</strong> та <strong>VibeThinker-3B</strong>. Практичний підсумок: Gemma і North пройшли заморожений легасі-прогон першого інструментального виклику у квантуванні Q4; DiffusionGemma не змогла працювати через звичайний шлях сервера llama.cpp, але завершила харнес через vLLM на дуже високій швидкості; VibeThinker підтвердив власну застерегу: він не навчений для виклику інструментів та автономних агентів. DiffusionGemma перспективна, але поки не той варіант, який я б поставив у типовий шлях WebBrain.</p>
+    <ul class="post-tags post-tags--page" aria-label="Теги">
+      <li><a class="tag-pill" data-shade="2" href="/blog/uk/tag/gemma-4-12b-coder" aria-label="Записи з тегом Gemma 4 12B Coder">Gemma 4 12B Coder</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/uk/tag/north-mini-code" aria-label="Записи з тегом North-Mini-Code">North-Mini-Code</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/uk/tag/diffusiongemma" aria-label="Записи з тегом DiffusionGemma">DiffusionGemma</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/uk/tag/vibethinker-3b" aria-label="Записи з тегом VibeThinker-3B">VibeThinker-3B</a></li>
+    </ul>
+<h2 id="post">Що ми запускали</h2>
+<p>Це не був перегон заради рейтингу. Це була перевірка реалістичності локального обслуговування: чи зможуть ці моделі стояти за WebBrain у ролі планувальника першої дії браузерного агента?</p>
+<p>Для зіставних прогонів ми використовували заморожений харнес першого інструментального виклику:</p>
+<pre><code class="language-bash">node test/llm/run-llamacpp.mjs \
+  --freeze test/llm/freeze/baseline-2026-05-23.json \
+  --chat-template-compat alternating \
+  --concurrency 1</code></pre>
+<p>Це означає:</p>
+<ul><li>100 одноходових промптів браузерного агента.</li><li>Системний промпт WebBrain від Claude Sonnet 4.6 та схема з 41 інструмента від 23 травня — заморожені.</li><li>Сумісність із легасі текстовими викликами: нативне поле OpenAI <code>tools</code> не надсилається.</li><li>Один активний запит за раз.</li><li>GGUF у <code>Q4_K_M</code> там, де шлях GGUF існує і може працювати.</li></ul>
+<p>Строгі цифри нижче оцінюють лише першу дію моделі. <strong>Exact</strong> — ім'я інструмента й аргументи збігаються з очікуваним першим викликом. <strong>Name</strong> — ім'я інструмента збігається, але аргументи відрізняються. <strong>Parsed calls</strong> вимірює надійність формату, а не коректність.</p>
+<h2 id="post-2">Результати</h2>
+<div class="table-wrap"><table><thead><tr><th>Модель</th><th>Шлях обслуговування</th><th>Розібрані виклики</th><th>Exact</th><th>Name</th><th>Медіана</th><th>p95</th><th>Спостерігана VRAM</th><th>Статус</th></tr></thead><tbody><tr><td>Gemma 4 12B Coder Fable5 Composer 2.5</td><td>GGUF <code>Q4_K_M</code>, llama.cpp, контекст 32k</td><td>94/100</td><td>9%</td><td>26%</td><td>1.9s</td><td>2.8s</td><td>~8.8-9.0 GB</td><td>Чистий текстовий прогон</td></tr><tr><td>Cohere North-Mini-Code 1.0</td><td>GGUF <code>Q4_K_M</code>, llama.cpp b9714, контекст 32k</td><td>93/100</td><td>9%</td><td>24%</td><td>3.2s</td><td>4.0s</td><td>~19.5 GB</td><td>Чистий прогон з обходом парсера</td></tr><tr><td>DiffusionGemma-26B-A4B-it</td><td>NVFP4, vLLM, контекст 32k</td><td>79/100</td><td>10%</td><td>26%</td><td>0.35s</td><td>0.65s</td><td>~32.0 GB зарезервовано</td><td>Дуже швидка; vision-проба працює</td></tr><tr><td>VibeThinker-3B</td><td>BF16, vLLM, контекст 64k, 8 паралельних послідовностей</td><td>84/100</td><td>2%</td><td>19%</td><td>5.0s</td><td>15.1s</td><td>~26.8 GB зарезервовано</td><td>Оцінена, але не рекомендується</td></tr></tbody></table></div>
+<p>Дві застереги щодо VRAM:</p>
+<ul><li>Цифри llama.cpp — це спостереження з робочого столу на RTX 5090, а не ізольовані лабораторні вимірювання. Вони включають контекст 32k, повне винесення шарів на GPU, flash attention там, де доступно, q4 KV та один слот.</li><li>Цифри vLLM — це не мінімальні потреби моделі в пам'яті. Ендпоінт DiffusionGemma зарезервував майже всю RTX 5090, а сервер VibeThinker було налаштовано з контекстом 64k і 8 паралельними послідовностями.</li></ul>
+<h2 id="gemma-4-12b-coder">Gemma 4 12B Coder</h2>
+<p>Модель: <a href="https://huggingface.co/yuxinlu1/gemma-4-12B-coder-fable5-composer2.5-v1-GGUF" target="_blank" rel="noopener">yuxinlu1/gemma-4-12B-coder-fable5-composer2.5-v1-GGUF</a></p>
+<p>Локальний файл:</p>
+<pre><code class="language-text">G:\llama\models\gemma4-12b-coder\gemma4-coding-Q4_K_M.gguf</code></pre>
+<p>Gemma стала найчистішим прогоном llama.cpp у цій партії.</p>
+<div class="table-wrap"><table><thead><tr><th>Метрика</th><th>Значення</th></tr></thead><tbody><tr><td>Завершені кейси</td><td>100/100</td></tr><tr><td>Помилки транспорту</td><td>0</td></tr><tr><td>Розібрані виклики</td><td>94/100</td></tr><tr><td>Точний збіг першого виклику</td><td>9/100</td></tr><tr><td>Збіг імені інструмента</td><td>26/100</td></tr><tr><td>Середня затримка</td><td>2.34s</td></tr><tr><td>Медіанна затримка</td><td>1.91s</td></tr><tr><td>Затримка p95</td><td>2.81s</td></tr><tr><td>Найповільніший кейс</td><td>40.5s</td></tr><tr><td>Спостерігана VRAM</td><td>~8.8-9.0 GB</td></tr></tbody></table></div>
+<p>Гарна частина — надійність формату. У замороженому легасі-шляху Gemma видала розбірливі виклики у 94 кейсах без помилок транспорту. Вона була й швидкою: більшість запитів вкладалися приблизно у дві секунди.</p>
+<p>Слабке місце — вибір першої дії. Вона викликала <code>get_accessibility_tree</code> 57 разів зі 100. У реальній браузерній сесії це часто безпечна поведінка, але цей бенчмарк вимагає очікувану першу дію. Коли користувач явно просить перейти кудись, щось знайти або відкрити відому сторінку, «оглянути поточну порожню вкладку» — зазвичай надто консервативно.</p>
+<p>Ми також прогнали <code>test/vision-probe.mjs</code> проти того самого сервера. Проба провалилася з помилкою:</p>
+<pre><code class="language-text">image input is not supported - hint: if this is unexpected, you may need to provide the mmproj</code></pre>
+<p>Тож у поточній конфігурації цей конкретний GGUF — лише кандидат у текстові планувальники.</p>
+<h2 id="north-mini-code">North Mini Code</h2>
+<p>Модель: <a href="https://huggingface.co/CohereLabs/North-Mini-Code-1.0" target="_blank" rel="noopener">CohereLabs/North-Mini-Code-1.0</a>, GGUF Q4 від <a href="https://huggingface.co/bartowski/North-Mini-Code-1.0-GGUF" target="_blank" rel="noopener">bartowski/North-Mini-Code-1.0-GGUF</a></p>
+<p>Локальний файл:</p>
+<pre><code class="language-text">G:\llama\models\north-mini-code-1.0\North-Mini-Code-1.0-Q4_K_M.gguf</code></pre>
+<p>North успішно завантажилася у підготовленій поточній збірці llama.cpp:</p>
+<pre><code class="language-text">G:\llama\llama-b9714-cuda13\llama-server.exe</code></pre>
+<p>Але перший смоук-тест натрапив на проблему шару обслуговування. З нативним шаблоном North згенерувала розумну дію:</p>
+<pre><code class="language-json">[
+  {
+    &quot;tool_call_id&quot;: &quot;0&quot;,
+    &quot;tool_name&quot;: &quot;navigate&quot;,
+    &quot;parameters&quot;: {
+      &quot;url&quot;: &quot;about:addons&quot;
+    }
+  }
+]</code></pre>
+<p>OpenAI-ендпоінт llama.cpp відхилив її, так і не повернувши звичайну відповідь:</p>
+<pre><code class="language-text">The model produced output that does not match the expected peg-native format</code></pre>
+<p>Для зіставного прогону ми перезапустили сервер з <code>--skip-chat-parsing</code> і додали у раннер вузький екстрактор сирих дій для JSON у стилі North/Cohere. Промпт залишився тим самим замороженим легасі-промптом, структуровані інструменти OpenAI не надсилалися.</p>
+<div class="table-wrap"><table><thead><tr><th>Метрика</th><th>Значення</th></tr></thead><tbody><tr><td>Завершені кейси</td><td>100/100</td></tr><tr><td>Помилки транспорту</td><td>0</td></tr><tr><td>Розібрані виклики</td><td>93/100</td></tr><tr><td>Точний збіг першого виклику</td><td>9/100</td></tr><tr><td>Збіг імені інструмента</td><td>24/100</td></tr><tr><td>Середня затримка</td><td>3.30s</td></tr><tr><td>Медіанна затримка</td><td>3.19s</td></tr><tr><td>Затримка p95</td><td>4.02s</td></tr><tr><td>Найповільніший кейс</td><td>5.16s</td></tr><tr><td>Спостерігана VRAM</td><td>~19.5 GB</td></tr></tbody></table></div>
+<p>North була повільнішою і значно важчою за Gemma, але стабільнішою, ніж можна було судити з першої шаблонної помилки. Як і Gemma, вона явно надавала перевагу <code>get_accessibility_tree</code>: цей інструмент використовувався у 59 з її 93 розібраних викликів. Відповідей без інструмента було 7.</p>
+<p>Vision-проба провалилася так само, як у Gemma:</p>
+<pre><code class="language-text">image input is not supported - hint: if this is unexpected, you may need to provide the mmproj</code></pre>
+<p>Тож North у цьому локальному прогоні також лише текстова.</p>
+<h2 id="diffusiongemma">DiffusionGemma</h2>
+<p>Модель: <a href="https://huggingface.co/google/diffusiongemma-26B-A4B-it" target="_blank" rel="noopener">google/diffusiongemma-26B-A4B-it</a>, ендпоінт vLLM на базі <code>nvidia/diffusiongemma-26B-A4B-it-NVFP4</code>. Ми також тестували GGUF Q4 від <a href="https://huggingface.co/unsloth/diffusiongemma-26B-A4B-it-GGUF" target="_blank" rel="noopener">unsloth/diffusiongemma-26B-A4B-it-GGUF</a> на сумісність із локальним llama.cpp.</p>
+<p>Локальний файл:</p>
+<pre><code class="language-text">G:\llama\models\diffusiongemma-26b-a4b-it\diffusiongemma-26B-A4B-it-Q4_K_M.gguf</code></pre>
+<p>DiffusionGemma стала головним сюрпризом.</p>
+<p>Очікування було простим: якщо модель збереже приблизно ту саму якість дій, що й Gemma 4 26B-A4B, працюючи при цьому набагато швидше, це змінить розклад для локальних агентів. Здебільшого так і сталося. За строгою якістю дій вона не обійшла старий прогон Gemma 26B, але набрала достатньо близько, щоб бути цікавою, і стала драматично швидшою, коли сервер vLLM прогрівся.</p>
+<div class="table-wrap"><table><thead><tr><th>Метрика</th><th>Значення</th></tr></thead><tbody><tr><td>Завершені кейси</td><td>100/100</td></tr><tr><td>Помилки транспорту</td><td>0</td></tr><tr><td>Розібрані виклики</td><td>79/100</td></tr><tr><td>Точний збіг першого виклику</td><td>10/100</td></tr><tr><td>Збіг імені інструмента</td><td>26/100</td></tr><tr><td>Середня затримка</td><td>0.38s</td></tr><tr><td>Медіанна затримка</td><td>0.35s</td></tr><tr><td>Затримка p95</td><td>0.65s</td></tr><tr><td>Найповільніший кейс</td><td>0.88s</td></tr><tr><td>Спостерігана VRAM</td><td>~32.0 GB, зарезервовано vLLM</td></tr></tbody></table></div>
+<p>Перший смоук на одному кейсі зайняв 8.8 с і обрав <code>about:extensions</code> замість очікуваного для Firefox <code>about:addons</code>. Після цього прогріву повний прогон зі 100 кейсів завершився за 37.8 с реального часу, більшість кейсів — між 200 мс і 650 мс. Це й є ефектна частина: модель поводиться як велика локальна модель, але прогріваний шлях vLLM відчувався ближче до легкого маршрутизатора.</p>
+<p>Якість виявилася більш змішаною. Порівняно з раніше збереженим прогоном Gemma 4 26B-A4B у DiffusionGemma:</p>
+<ul><li>дещо вищий показник exact, ніж у Gemma 4 12B Coder і North Mini Code,</li><li>той самий показник збігу імені інструмента — 26%, що й у Gemma 4 12B Coder,</li><li>менша розбірливість, ніж у Gemma 26B, і 21 відповідь без інструмента,</li><li>набагато краща затримка, ніж в усіх інших великих локальних прогонах у цій таблиці.</li></ul>
+<p>Застерега важлива: DiffusionGemma поки не здається достатньо надійною для типового планувальника WebBrain. В інтерактивному використанні вона іноді поводиться так, ніби дія вже сталася, хоча її ще фактично не вжито. Наша робоча гіпотеза: дифузійний шлях генерації — частина цього режиму відмови: він менш покроково-детермінований, ніж звичайний авторегресивний планувальник, а браузерна автоматизація швидко карає такий дрейф стану. Швидкість реальна; калібрування стану дій ще потребує роботи.</p>
+<p>Інший сюрприз — зір. На відміну від GGUF Q4 у Gemma 4 12B Coder і North, ендпоінт DiffusionGemma під vLLM прийняв скриншот із <code>vision-probe.mjs</code> і видав корисний структурований опис сторінки з помилкою пароля Google. Він правильно визначив призначення сторінки, видимий текст, поле пароля у фокусі та стан помилки "Enter a password". Це робить її чимось більшим, ніж просто цікавинкою текстового планувальника.</p>
+<p>Але залишається розрив в обслуговуванні, про який варто знати. Стандартні <code>llama-server</code> і <code>llama-cli</code> не завантажили GGUF Q4 у трьох перевірених збірках:</p>
+<ul><li>наявна збірка <code>G:\llama</code> квітневої витримки,</li><li><code>G:\llama-b9286</code>,</li><li>підготовлена офіційна збірка Windows CUDA <code>b9714</code>.</li></ul>
+<p>Усі впали з однією й тією самою помилкою архітектури:</p>
+<pre><code class="language-text">unknown model architecture: &#39;diffusion-gemma&#39;</code></pre>
+<p>Зараз це очікувано. DiffusionGemma — не звичайна авторегресивна модель, і нотатки до GGUF вказують на PR llama.cpp для DiffusionGemma та окремий засіб запуску <code>llama-diffusion-cli</code>. В обговоренні Hugging Face для GGUF від Unsloth також зазначено, що цей шлях поки лише CLI, без підтримки <code>llama-server</code>.</p>
+<p>Тоді ми зібрали PR-гілку локально:</p>
+<pre><code class="language-text">G:\llama-diffusiongemma\build\bin\llama-diffusion-cli.exe</code></pre>
+<p>Команда смоук-тесту:</p>
+<pre><code class="language-bash">llama-diffusion-cli.exe \
+  -m G:\llama\models\diffusiongemma-26b-a4b-it\diffusiongemma-26B-A4B-it-Q4_K_M.gguf \
+  -p &quot;Explain promises in JavaScript in one sentence.&quot; \
+  -n 64 \
+  -ngl 99 \
+  --diffusion-steps 24</code></pre>
+<p>Це спрацювало. Вийшла зв'язна відповідь в одне речення, а пік пам'яті на 5090 у смоук-прогоні — близько 21.3 GB. CLI повідомив приблизно 1.3 с загального часу генерації для «полотна» на 256 токенів із раннім зупиненням за ентропією.</p>
+<p>Але наведена вище оцінка WebBrain отримана через vLLM, а не через шлях GGUF CLI. Для локальних користувачів llama.cpp це досі не «підключи і працюй». Для користувачів vLLM з достатньо VRAM вона раптом стала одним із найцікавіших кандидатів партії.</p>
+<h2 id="vibethinker">VibeThinker</h2>
+<p>Модель: <a href="https://huggingface.co/WeiboAI/VibeThinker-3B" target="_blank" rel="noopener">WeiboAI/VibeThinker-3B</a></p>
+<p>Ми пробували VibeThinker двома способами.</p>
+<p>Спочатку ми взяли GGUF <code>Q4_K_M</code> і прогнали його через llama.cpp. Ці цифри відкинуто. Прогон у Q4 показав повторювані відповіді, нескінченну генерацію, високу затримку і слабку поведінку з викликами інструментів. Для моделі на 3B таке квантування може бути просто занадто втратним для цього випадку.</p>
+<p>Потім ми перезапустили модель BF16 через vLLM на порту 8000. Це дало чистішу точку даних:</p>
+<div class="table-wrap"><table><thead><tr><th>Метрика</th><th>Значення</th></tr></thead><tbody><tr><td>Завершені кейси</td><td>100/100</td></tr><tr><td>Помилки транспорту</td><td>0</td></tr><tr><td>Розібрані виклики</td><td>84/100</td></tr><tr><td>Точний збіг першого виклику</td><td>2/100</td></tr><tr><td>Збіг імені інструмента</td><td>19/100</td></tr><tr><td>Середня затримка</td><td>6.20s</td></tr><tr><td>Медіанна затримка</td><td>4.97s</td></tr><tr><td>Затримка p95</td><td>15.13s</td></tr><tr><td>Найповільніший кейс</td><td>24.4s</td></tr><tr><td>Спостерігана VRAM</td><td>~26.8 GB, зарезервовано vLLM</td></tr></tbody></table></div>
+<p>Цей чистіший прогон усе одно підтверджує попередження від розробників. Модельна картка VibeThinker каже, що модель не навчалася на даних про виклики інструментів та агентне програмування і не рекомендується для function calling, оркестрації API чи автономних кодувальних агентів. Замість цього вона рекомендує задачі в стилі змагального програмування.</p>
+<p>Це проявилося й тут. VibeThinker у більшості випадків видавав виклики, але маршрутизація першої дії була слабкою, відповіді без інструмента були поширеними, і модель нерідко обирала загальну поведінку «почитати/оглянути» там, де харнес очікував конкретної браузерної дії.</p>
+<p>Тож чесна інтерпретація вузька: VibeThinker може залишатися цікавим для промптів на міркування чи змагальне програмування, але ці результати планувальника WebBrain не варто використовувати як докази за чи проти його цільового сценарію.</p>
+<h2 id="post-3">Що я продовжив би тестувати</h2>
+<p>Практичні локальні кандидати з цієї партії — DiffusionGemma на vLLM, Gemma 4 12B Coder і North Mini Code.</p>
+<p>Gemma легша і швидша в «смугі» llama.cpp. North важча, трохи повільніша і потребувала обходу парсера, але щойно сирі дії стали пропускати, вона чисто пройшла весь прогон. В обох однаковий показник точного збігу, і обидві надмірно вживають <code>get_accessibility_tree</code>.</p>
+<p>Це підказує, що наступний корисний експеримент — на боці промпта, а не моделі:</p>
+<ul><li>посилити інструкції прямої навігації,</li><li>стримувати огляд, коли поточна вкладка очевидно нерелевантна,</li><li>зберегти заморожений легасі-шлях парсера для чесного порівняння,</li><li>перезапустити Gemma та North після зміни промпта.</li></ul>
+<p>DiffusionGemma — це швидкісний трек. Найнесподіваніша модель партії, і прогон на vLLM показав, чому нею захоплюються: поведінка великої моделі із субсекундною затримкою маршрутизації на прогрітому сервері. Відкрите питання: чи зможуть зміни промпта знизити частку відповідей без інструмента, не втративши швидкості.</p>
+<p>VibeThinker слід тримати поза таблицею планувальників браузерних агентів, доки не з'явиться варіант, навчений на інструменти.</p>
+<h2 id="post-4">Порівняння з раннішими прогонами планувальника</h2>
+<p>Для контексту — те саме строгe порівняння перших інструментальних викликів за збереженими прогонами, які ми тестували раніше. Це не той самий кут оцінювання, що й у травневому пості про бенчмарк, де моделі порівнювали з консенсусом і Sonnet. Ця таблиця прокручує кожен збережений результат проти поточного ідеального першого виклику в <code>expected/NNN.json</code>: exact — це ім'я плюс аргументи, name — лише ім'я інструмента.</p>
+<div class="table-wrap"><table><thead><tr><th>Модель</th><th>Розібрані виклики</th><th>Exact</th><th>Name</th><th>Медіанна затримка</th></tr></thead><tbody><tr><td>MiniMax M2.7</td><td>88/100</td><td>23%</td><td>36%</td><td>3.0s</td></tr><tr><td>Claude Sonnet 4.6</td><td>92/100</td><td>19%</td><td>41%</td><td>2.8s</td></tr><tr><td>Qwen 3.6 35B-A3B</td><td>90/100</td><td>18%</td><td>38%</td><td>10.3s</td></tr><tr><td>Qwen 3.6 27B</td><td>92/100</td><td>18%</td><td>37%</td><td>10.2s</td></tr><tr><td>Nemotron Omni 30B</td><td>93/100</td><td>16%</td><td>36%</td><td>2.5s</td></tr><tr><td>Qwen 3.5 9B</td><td>90/100</td><td>15%</td><td>35%</td><td>0.91s</td></tr><tr><td>Gemma 4 E4B</td><td>87/100</td><td>14%</td><td>35%</td><td>4.5s</td></tr><tr><td>Intel Gemma 4 31B int4</td><td>88/100</td><td>14%</td><td>34%</td><td>0.63s</td></tr><tr><td>Gemma 4 26B-A4B</td><td>87/100</td><td>13%</td><td>30%</td><td>1.4s</td></tr><tr><td>Browser-Use Qwen 30B-A3B Q4</td><td>93/100</td><td>12%</td><td>35%</td><td>0.47s</td></tr><tr><td>Qwen 3.5 4B</td><td>82/100</td><td>12%</td><td>33%</td><td>5.4s</td></tr><tr><td>Gemma 4 E2B</td><td>76/100</td><td>12%</td><td>31%</td><td>3.8s</td></tr><tr><td>DiffusionGemma 26B-A4B vLLM</td><td>79/100</td><td>10%</td><td>26%</td><td>0.35s</td></tr><tr><td>Gemma 4 12B Coder Q4</td><td>94/100</td><td>9%</td><td>26%</td><td>1.9s</td></tr><tr><td>North Mini Code Q4</td><td>93/100</td><td>9%</td><td>24%</td><td>3.2s</td></tr><tr><td>Qwen 3.5 0.8B</td><td>90/100</td><td>7%</td><td>15%</td><td>0.44s</td></tr><tr><td>LFM 2.5</td><td>83/100</td><td>4%</td><td>23%</td><td>5.9s</td></tr><tr><td>Qwen 3.5 2B</td><td>89/100</td><td>4%</td><td>7%</td><td>0.78s</td></tr><tr><td>VibeThinker 3B BF16</td><td>84/100</td><td>2%</td><td>19%</td><td>5.0s</td></tr></tbody></table></div>
+<p>Корисніше порівняння — за класами.</p>
+<h3 id="gemma-4-12b-coder-qwen-3-5-9b">Середні щільні: Gemma 4 12B Coder проти Qwen 3.5 9B</h3>
+<p>Gemma 4 12B Coder найближча за духом до Qwen 3.5 9B: локальні планувальники середнього розміру, радше щільні, які мають комфортно розміщуватися нижче тир-гігантів.</p>
+<div class="table-wrap"><table><thead><tr><th>Модель</th><th>Розібрані виклики</th><th>Exact</th><th>Name</th><th>Медіанна затримка</th></tr></thead><tbody><tr><td>Qwen 3.5 9B</td><td>90/100</td><td>15%</td><td>35%</td><td>0.91s</td></tr><tr><td>Gemma 4 12B Coder Q4</td><td>94/100</td><td>9%</td><td>26%</td><td>1.9s</td></tr></tbody></table></div>
+<p>Gemma виграє за розбірливістю, але Qwen 3.5 9B у цьому збереженому строгому повторі залишається кращим маршрутизатором першої дії. Слабкість Gemma — не формат. Це вибір дії: надто багато безпечних, але безликих викликів <code>get_accessibility_tree</code>, тоді як Qwen частіше напряму обирає очікуваний інструмент.</p>
+<h3 id="vibethinker-3b-gemma-4-e4b-qwen-3-5-4b">Міні-клас: VibeThinker 3B проти Gemma 4 E4B проти Qwen 3.5 4B</h3>
+<p>Порівняння малих моделей — це те місце, де VibeThinker мусить довести, що переносить міркування в інструменти браузерного агента. проти попередніх прогонів міні-класу в нього це не виходить.</p>
+<div class="table-wrap"><table><thead><tr><th>Модель</th><th>Розібрані виклики</th><th>Exact</th><th>Name</th><th>Медіанна затримка</th></tr></thead><tbody><tr><td>Gemma 4 E4B</td><td>87/100</td><td>14%</td><td>35%</td><td>4.5s</td></tr><tr><td>Qwen 3.5 4B</td><td>82/100</td><td>12%</td><td>33%</td><td>5.4s</td></tr><tr><td>VibeThinker 3B BF16</td><td>84/100</td><td>2%</td><td>19%</td><td>5.0s</td></tr></tbody></table></div>
+<p>Це робить висновок щодо VibeThinker яснішим. Навіть з BF16/vLLM замість поганого прогону GGUF Q4 він з великим відривом поступається і Gemma 4 E4B, і Qwen 3.5 4B за точним збігом та за збігом імені інструмента. Це узгоджується з попередженням з модельної картки: VibeThinker, можливо, модель для змагального програмування й міркувань, але не планувальник браузерного агента.</p>
+<h3 id="moe-north-qwen-3-6-35ba3b-gemma-4-26b">Великий MoE-клас: North проти Qwen 3.6 35B-A3B проти Gemma 4 26B</h3>
+<p>North належить до тиру великих локальних моделей, де питання в тому, чи дає важча модель кращу маршрутизацію за раніші великі MoE-кандидати.</p>
+<div class="table-wrap"><table><thead><tr><th>Модель</th><th>Розібрані виклики</th><th>Exact</th><th>Name</th><th>Медіанна затримка</th></tr></thead><tbody><tr><td>Qwen 3.6 35B-A3B</td><td>90/100</td><td>18%</td><td>38%</td><td>10.3s</td></tr><tr><td>Gemma 4 26B-A4B</td><td>87/100</td><td>13%</td><td>30%</td><td>1.4s</td></tr><tr><td>DiffusionGemma 26B-A4B vLLM</td><td>79/100</td><td>10%</td><td>26%</td><td>0.35s</td></tr><tr><td>North Mini Code Q4</td><td>93/100</td><td>9%</td><td>24%</td><td>3.2s</td></tr></tbody></table></div>
+<p>North перспективна операційно: вона завантажилася, вмістилася і видавала розбірливі дії після обходу <code>--skip-chat-parsing</code>. Але за якістю першої дії вона не обходить раніші великі локальні моделі. Qwen 3.6 35B-A3B залишається орієнтиром вибору дій у великому тирі. Gemma 4 26B-A4B у цьому збереженому повторі досі дає кращу строгу якість маршрутизації, ніж DiffusionGemma, але DiffusionGemma — викид за швидкістю: медіана 0.35 с проти 1.4 с у Gemma 26B та 10.3 с у Qwen 35B.</p>
+<p>Цю затримку Qwen не варто читати як остаточний вирок моделі. При приблизно десяти секундах вона набагато повільніша і за близькосекундний прогон Gemma 4 26B, і за субсекундний прогріваний шлях vLLM у DiffusionGemma, але я досі вважаю, що Qwen 3.6 35B-A3B можна покращити кращою конфігурацією vLLM. Сигнал якості достатньо сильний, щоб стек обслуговування заслуговував на тонше налаштування, перш ніж вважати розрив за затримками постійним.</p>
+<p>Нові моделі не обійшли попередніх лідерів за строгою точністю першої дії. Їхній сильніший сигнал — операційний: DiffusionGemma справді швидка через vLLM і бачить, Gemma 4 12B Coder легка й розбірна, а North Mini Code важка, але теж розбірна, щойно її нативний формат дій починають пропускати. Всім трьом потрібна робота з промптом, перш ніж вони зможуть кинути виклик ранішим прогонам Qwen, MiniMax, Sonnet чи Nemotron у виборі дій.</p>
+
+    <div class="author-box">
+      Автор: <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. WebBrain поширюється під ліцензією GPL-3.0-or-later і відкритий на <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">Наша місія — зробити інтернет розумнішим.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. Створено <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> та <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">учасниками</a>.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/uk/">Розширення для браузера</a>
+      <details class="wb-footer-usecases">
+        <summary>Приклади використання<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/uk/" lang="uk" dir="auto">Резюме Python-пакунка на PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/uk/" lang="uk" dir="auto">Картки зі статті Wikipedia</a>
+          <a href="/use-cases/summarize-court-opinions/uk/" lang="uk" dir="auto">Резюме рішення суду на Justia</a>
+          <a href="/use-cases/read-sec-filings/uk/" lang="uk" dir="auto">Перевірте чистий продаж у звіті 10-K на SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/uk/" lang="uk" dir="auto">Резюме сполуки PubChem</a>
+          <a href="/use-cases/read-patent-claims/uk/" lang="uk" dir="auto">Читаємо патентні формули простою мовою</a>
+          <a href="/use-cases/extract-job-requirements/uk/" lang="uk" dir="auto">Витягніть зарплату й вимоги вакансії</a>
+          <a href="/use-cases/summarize-property-listings/uk/" lang="uk" dir="auto">Резюме оголошення про нерухомість</a>
+          <a href="/use-cases/trace-news-sources/uk/" lang="uk" dir="auto">Простежте новину до її джерела</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/uk/" lang="uk" dir="auto">Перевірте правила скасування готельного бронювання</a>
+        </div>
+      </details>
+        <a href="/websites/">Для сайтів</a>
+        <a href="/desktop/uk/">Для комп’ютера</a>
+        <a href="/research/">Дослідження</a>
+        <a href="/docs/">Документація</a>
+        <a href="/docs/uk/faq/">FAQ</a>
+        <a href="/blog/">Блог</a>
+        <a href="/ambassadors/">Амбасадори</a>
+        <a href="/privacy">Політика конфіденційності</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">Повідомити про помилку</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">Ліцензія GPL-3.0</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">Преса</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Підписка Compass</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="WebBrain у Mastodon" title="WebBrain у Mastodon" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="WebBrain у Bluesky" title="WebBrain у Bluesky" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="WebBrain у Discord" title="WebBrain у Discord" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain у Hugging Face" title="WebBrain у Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>Обрати мову</span>
+      <a href="/blog/local-planner-q4-june-2026" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/local-planner-q4-june-2026" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/local-planner-q4-june-2026" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/local-planner-q4-june-2026" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/local-planner-q4-june-2026" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/local-planner-q4-june-2026" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/local-planner-q4-june-2026" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/local-planner-q4-june-2026" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/local-planner-q4-june-2026" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/local-planner-q4-june-2026" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/local-planner-q4-june-2026" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/local-planner-q4-june-2026" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/local-planner-q4-june-2026" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/local-planner-q4-june-2026" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/local-planner-q4-june-2026" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/local-planner-q4-june-2026" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/local-planner-q4-june-2026" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/local-planner-q4-june-2026" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/local-planner-q4-june-2026" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/local-planner-q4-june-2026" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/local-planner-q4-june-2026" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/local-planner-q4-june-2026" hreflang="de" lang="de">Deutsch</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/local-planner-q4-june-2026","hi":"/blog/hi/local-planner-q4-june-2026","es":"/blog/es/local-planner-q4-june-2026","fr":"/blog/fr/local-planner-q4-june-2026","tr":"/blog/tr/local-planner-q4-june-2026","zh":"/blog/zh/local-planner-q4-june-2026","ru":"/blog/ru/local-planner-q4-june-2026","uk":"/blog/uk/local-planner-q4-june-2026","ar":"/blog/ar/local-planner-q4-june-2026","ja":"/blog/ja/local-planner-q4-june-2026","ko":"/blog/ko/local-planner-q4-june-2026","id":"/blog/id/local-planner-q4-june-2026","th":"/blog/th/local-planner-q4-june-2026","ms":"/blog/ms/local-planner-q4-june-2026","tl":"/blog/tl/local-planner-q4-june-2026","he":"/blog/he/local-planner-q4-june-2026","pt":"/blog/pt/local-planner-q4-june-2026","vi":"/blog/vi/local-planner-q4-june-2026","bn":"/blog/bn/local-planner-q4-june-2026","fa":"/blog/fa/local-planner-q4-june-2026","nl":"/blog/nl/local-planner-q4-june-2026","de":"/blog/de/local-planner-q4-june-2026"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

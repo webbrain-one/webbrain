@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>53.0.0 में नई सुविधाएँ - WebBrain ब्लॉग</title>
+  <meta name="description" content="WebBrain 53.0.0 (Chrome और Firefox) के छह बदलाव देखें — पेज पर कोई उद्धरण जाँचने से लेकर स्क्रीनशॉट पर मार्कअप और प्रॉम्प्ट दोबारा इस्तेमाल करने तक।">
+  <meta name="keywords" content="WebBrain 53.0.0, page actions, saved prompts, screenshot markup, PDF navigation, translation">
+  <meta property="og:title" content="53.0.0 में नई सुविधाएँ">
+  <meta property="og:description" content="WebBrain 53.0.0 (Chrome और Firefox) के छह बदलाव देखें — पेज पर कोई उद्धरण जाँचने से लेकर स्क्रीनशॉट पर मार्कअप और प्रॉम्प्ट दोबारा इस्तेमाल करने तक।">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/hi/whats-new-in-53">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="53.0.0 में नई सुविधाएँ">
+  <meta name="twitter:description" content="WebBrain 53.0.0 (Chrome और Firefox) के छह बदलाव देखें — पेज पर कोई उद्धरण जाँचने से लेकर स्क्रीनशॉट पर मार्कअप और प्रॉम्प्ट दोबारा इस्तेमाल करने तक।">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/hi/whats-new-in-53">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/whats-new-in-53">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/whats-new-in-53">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/whats-new-in-53">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/whats-new-in-53">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/whats-new-in-53">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/whats-new-in-53">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/whats-new-in-53">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/whats-new-in-53">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/whats-new-in-53">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/whats-new-in-53">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/whats-new-in-53">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/whats-new-in-53">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/whats-new-in-53">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/whats-new-in-53">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/whats-new-in-53">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/whats-new-in-53">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/whats-new-in-53">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/whats-new-in-53">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/whats-new-in-53">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/whats-new-in-53">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/whats-new-in-53">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/whats-new-in-53">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/whats-new-in-53">
+  <link rel="stylesheet" href="/assets/blog/gallery.css">
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script defer src="/assets/blog/gallery.js"></script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "53.0.0 में नई सुविधाएँ",
+  "description": "WebBrain 53.0.0 (Chrome और Firefox) के छह बदलाव देखें — पेज पर कोई उद्धरण जाँचने से लेकर स्क्रीनशॉट पर मार्कअप और प्रॉम्प्ट दोबारा इस्तेमाल करने तक।",
+  "inLanguage": "hi-IN",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-12-19",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/hi/whats-new-in-53"
+  }
+}
+  </script>
+</head>
+<body id="top">
+  <header class="bar wrap">
+    <a class="brand" href="/hi/"><img src="/favicon.png" alt="">WebBrain</a>
+    <nav aria-label="ब्लॉग"><a href="/blog/hi">सभी पोस्ट</a>
+      <select class="lang-dropdown" id="lang-dropdown" aria-label="भाषा चुनें"><option value="en">English</option><option value="hi" selected>हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+    </nav>
+  </header>
+  <main class="wrap">
+    <article>
+      <header class="intro">
+        <div>
+          <h1>53.0.0 में नई सुविधाएँ</h1>
+          <p>WebBrain के Chrome और Firefox संस्करणों में छह बदलाव देखें। दोनों संस्करण बगल-बगल देखने के लिए कोई स्क्रीनशॉट चुनें।</p>
+        </div>
+        <div class="switch" role="group" aria-label="सभी स्क्रीनशॉट" hidden>
+          <button data-view="before" aria-pressed="false">Before</button>
+          <button data-view="after" aria-pressed="true">After</button>
+        </div>
+      </header>
+<section id="extension" class="grid" aria-label="एक्सटेंशन में बदलाव">
+  <section class="card" id="page-actions" aria-labelledby="page-actions-title">
+    <div class="row">
+      <h2 id="page-actions-title">पेज क्रियाएँ</h2>
+      <p class="origin">साइड पैनल · इतिहास के बगल में</p>
+    </div>
+    <figure class="before">
+      <img src="/assets/blog/53/chat-before.png" width="816" height="480" alt="इतिहास और नई चैट वाला चैट टूलबार" loading="lazy">
+      <figcaption>बातचीत शुरू होते ही पेज के सुझाव गायब हो जाते थे।</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/page-actions.png" width="816" height="562" alt="चैट के ऊपर खुला पेज क्रियाएँ मेनू">
+      <figcaption><h3>मेनू खोलें</h3><p>इतिहास के बगल में दिए पेज आइकॉन पर क्लिक करें; चैट छोड़े बिना इस पेज के टूल्स वापस पाएँ।</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/source-link.png" width="816" height="480" alt="कोट किए उत्तर के नीचे पेज पर दिखाएँ" loading="lazy">
+      <figcaption><h3>उद्धरण खोजें</h3><p>किसी उत्तर के नीचे पेज पर दिखाएँ चुनें और मूल दस्तावेज़ में शब्दों का सटीक मिलान देखें।</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/check-claims.png" width="816" height="510" alt="मेल खाता वाक्य और इन दावों की जाँच करें बटन" loading="lazy">
+      <figcaption><h3>दावे की जाँच करें</h3><p>मेल खाते अनुच्छेद को चुनें और उसे संदर्भ में पढ़ें। किसी उत्तर के पीछे के प्रमाण के बारे में पूछने के लिए इन दावों की जाँच करें का उपयोग करें।</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/saved-passages.png" width="816" height="1026" alt="तुलना के लिए चुके गए दो सहेजे गए अनुच्छेद" loading="lazy">
+      <figcaption><h3>अनुच्छेदों की तुलना करें</h3><p>हर साइट से एक अनुच्छेद सहेजें। सहेजे गए चयन में दो से छह चुनें और पूछें कि क्या अंतर है। तुलना में केवल चुने गए अंश और उनके स्रोत की जानकारी ही जाती है।</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/page-walkthrough.png" width="816" height="616" alt="पेज की गाइडेड टूर की पहली जगह" loading="lazy">
+      <figcaption><h3>हिस्सों में पढ़ें</h3><p>इस पेज में मुझे मार्गदर्शन करें चुनें और शीर्षकों या PDF पृष्ठों के बीच घूमें। किसी भी हिस्से पर रुककर उसके बारे में सवाल पूछें।</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/link-preview.png" width="816" height="524" alt="गंतव्य पता और आसपास के पाठ के साथ पूर्वावलोकन" loading="lazy">
+      <figcaption><h3>लिंक का पूर्वावलोकन</h3><p>लिंक किस जगह ले जाता है देखें और उसके आसपास का पाठ पढ़ें, फिर तय करें कि उसे फॉलो करना है या नहीं।</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/area-preview.png" width="816" height="1110" alt="समीक्षा के लिए तैयार ट्रैफिक चार्ट का चुना गया हिस्सा" loading="lazy">
+      <figcaption><h3>किसी हिस्से की व्याख्या करें</h3><p>चार्ट या डायग्राम के चारों ओर बॉक्स बनाएँ। छवि संभालने वाले मॉडल को भेजने से पहले ड्राफ्ट में क्रॉप की समीक्षा करें।</p></figcaption>
+    </figure>
+    <figure class="before">
+      <img src="/assets/blog/53/selection-before.png" width="668" height="660" alt="कॉपी और सहेजें के बिना पुराना सिलेक्शन मेनू" loading="lazy">
+      <figcaption>सिलेक्शन मेनू में सवाल और रीराइट मिलते थे। स्रोत के साथ उद्धरण सहेजने के लिए अलग कदम उठाना पड़ता था।</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/copy-source.png" width="668" height="876" alt="चुने गए अनुच्छेद का कॉपी और सहेजें मेनू" loading="lazy">
+      <figcaption><h3>स्रोत के साथ कॉपी</h3><p>पाठ चुनें और अधिक → कॉपी करें और सहेजें खोलें। उद्धरण स्रोत के साथ रखें, Markdown कॉपी करें, या इसे इस डिवाइस पर सहेजें।</p></figcaption>
+    </figure>
+  </section>
+  <section class="card" id="language" aria-labelledby="language-title">
+    <div class="row">
+      <h2 id="language-title">अनुवाद और लेखन</h2>
+      <p class="origin">पाठ चुनें · अनुवाद करें या शुद्धि करें</p>
+    </div>
+    <figure class="before">
+      <img src="/assets/blog/53/translation-before.png" width="872" height="438" alt="एक नतीजा दिखाने वाला पुराना अनुवाद कार्ड" loading="lazy">
+      <figcaption>कार्ड में एक अनुवाद और आगे के सवालों के लिए एक फील्ड दिखता था।</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/alternatives.png" width="872" height="704" alt="उपयोग संबंधी नोट्स के साथ दो अंग्रेज़ी अनुवाद">
+      <figcaption><h3>वैकल्पिक अनुवाद</h3><p>“atmosphere” और “mood” में से कौन सा ज़्यादा उपयुक्त है? वैकल्पिक अनुवाद चुनें और देखें कि कौन सा अनुवाद कब इस्तेमाल करना है।</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/translation.png" width="872" height="570" alt="स्टाइल मेनू के साथ मानक अनुवाद" loading="lazy">
+      <figcaption><h3>मानक अनुवाद</h3><p>भाषा और स्टाइल चुनें, फिर नतीजा कॉपी करें। इस कार्ड में पहले आज़माए गए किसी स्टाइल पर वापस जाकर उसका उत्तर दोबारा देखें।</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/dictionary.png" width="872" height="704" alt="परिभाषा और उदाहरण वाक्य वाला शब्दकोश दृश्य" loading="lazy">
+      <figcaption><h3>शब्दकोश</h3><p>120 अक्षरों तक के शब्द या मुहावरे के लिए शब्दकोश चुनें और अपने मॉडल से परिभाषा व उदाहरण मांगें।</p></figcaption>
+    </figure>
+    <figure class="before">
+      <img src="/assets/blog/53/proofread-before.png" width="872" height="540" alt="एक ही रीराइट वाला पुराना शुद्धि कार्ड" loading="lazy">
+      <figcaption>शुद्धि में सुधार सुझाया जाता था, पर लेखन शैलियों का विकल्प नहीं था।</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/proofread.png" width="872" height="628" alt="पार्कों के बारे में वाक्य का छोटा रीराइट" loading="lazy">
+      <figcaption><h3>ड्राफ्ट में सुधार करें</h3><p>वाक्य को स्पष्ट, छोटा, ज़्यादा औपचारिक या सौम्य बनाएँ। समर्थित टेक्स्ट फील्ड्स में, सुझाव की समीक्षा के दौरान आपका मूल ड्राफ्ट अपनी जगह बना रहता है।</p></figcaption>
+    </figure>
+  </section>
+  <section class="card" id="sources" aria-labelledby="sources-title" data-prior="शुरुआती पूर्वावलोकन">
+    <div class="row">
+      <h2 id="sources-title">स्रोत और PDF</h2>
+      <p class="origin">सहेजे गए लिंक · संदर्भ · PDF व्यूअर</p>
+    </div>
+    <figure class="before">
+      <img src="/assets/blog/53/links-before.png" width="816" height="498" alt="चेकबॉक्स के बिना लिंक सूची का शुरुआती पूर्वावलोकन" loading="lazy">
+      <figcaption>शुरुआती पूर्वावलोकन में आप लिंक खोज सकते थे और एक बार में एक गंतव्य देख सकते थे।</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/save-links.png" width="816" height="878" alt="सूची में चुके गए तीन सार्वजनिक लिंक">
+      <figcaption><h3>कई लिंक सहेजें</h3><p>लिंक के पूर्वावलोकन में एक साथ कई लिंक चुनें। इस डिवाइस पर 100 तक सार्वजनिक लिंक रखें और रीडिंग सूची Markdown के रूप में कॉपी करें।</p></figcaption>
+    </figure>
+    <figure class="before">
+      <img src="/assets/blog/53/references-before.png" width="816" height="662" alt="एक सहेजे गए चयन वाला पुराना पूर्वावलोकन" loading="lazy">
+      <figcaption>सहेजे गए अनुच्छेदों में स्रोत लिंक होता था। सभी संदर्भ एक साथ कॉपी करने का तरीका नहीं था।</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/references.png" width="816" height="978" alt="संदर्भ प्रारूप और इन-टेक्स्ट सिटेशन विकल्प" loading="lazy">
+      <figcaption><h3>अनुच्छेद का संदर्भ दें</h3><p>संदर्भ APA, MLA, BibTeX या Markdown के रूप में कॉपी करें। आप इन-टेक्स्ट सिटेशन भी तैयार कर सकते हैं। संदर्भ देने से पहले नाम, तारीखें और पृष्ठ संख्याएँ जाँच लें।</p></figcaption>
+    </figure>
+    <figure class="before">
+      <img src="/assets/blog/53/pdf-before.png" width="816" height="974" alt="पुराने PDF व्यूअर में एक आकृति" loading="lazy">
+      <figcaption>संदर्भ फॉलो करने के बाद आपको पढ़े जा रहे पृष्ठ पर वापस लौटना पड़ता था।</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/pdf-back.png" width="816" height="974" alt="पृष्ठ 3 की आकृति के नीचे पृष्ठ 1 पर वापस" loading="lazy">
+      <figcaption><h3>अपने पृष्ठ पर लौटें</h3><p>आकृति या सिटेशन फॉलो करें, फिर पृष्ठ पर वापस चुनें। 100 पृष्ठों तक के टेक्स्ट PDF में WebBrain अनूठी संख्यांकित संदर्भ और अंग्रेज़ी आकृति या तालिका लेबल भी खोज सकता है।</p></figcaption>
+    </figure>
+  </section>
+  <section class="card" id="screenshots" aria-labelledby="screenshots-title">
+    <div class="row">
+      <h2 id="screenshots-title">स्क्रीनशॉट मार्कअप</h2>
+      <p class="origin">स्क्रीनशॉट पूर्वावलोकन · मार्कअप करें</p>
+    </div>
+    <figure class="before">
+      <img src="/assets/blog/53/screenshot-before.png" width="816" height="626" alt="स्क्रीनशॉट के नीचे के रूप में सहेजें बटन" loading="lazy">
+      <figcaption>आप मूल PNG सहेजकर उसे मार्कअप के लिए किसी और ऐप में खोल सकते थे।</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/markup.png" width="816" height="922" alt="चार्ट में हाइलाइट किया गया कुल, तीर और ढका गया पता">
+      <figcaption><h3>कॉपी पर मार्कअप</h3><p>किसी स्पाइक की ओर इशारा करें, संख्या हाइलाइट करें या किसी डिटेल को ढक दें। PNG कॉपी सहेजें आपके संपादन निर्यात करता है। मूल फ़ाइल और चैट से पहले से जुड़ी कोई भी छवि अपरिवर्तित रहती है।</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/mark-up-button.png" width="816" height="626" alt="पूर्वावलोकन में के रूप में सहेजें के बगल में मार्कअप करें" loading="lazy">
+      <figcaption><h3>एडिटर खोलें</h3><p>/screenshot चलाएँ और के रूप में सहेजें के बगल में मार्कअप करें चुनें। आप तीर कुंजियों से ड्रॉ कर सकते हैं और Ctrl+Z या Cmd+Z से पूर्ववत कर सकते हैं।</p></figcaption>
+    </figure>
+  </section>
+  <section class="card" id="prompts" aria-labelledby="prompts-title">
+    <div class="row">
+      <h2 id="prompts-title">सहेजे गए प्रॉम्प्ट</h2>
+      <p class="origin">संदेश बॉक्स · /prompts</p>
+    </div>
+    <figure class="before">
+      <img src="/assets/blog/53/commands-before.png" width="816" height="488" alt="/pr के लिए पुराने कमांड सुझाव" loading="lazy">
+      <figcaption>/pr टाइप करने पर progress और print जैसे मौजूदा कमांड सुझाए जाते थे। बार-बार इस्तेमाल होने वाला प्रॉम्प्ट आपको खुद पेस्ट करना पड़ता था।</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/prompt-library.png" width="816" height="832" alt="साप्ताहिक रिपोर्ट और मीटिंग नोट्स के सहेजे गए प्रॉम्प्ट">
+      <figcaption><h3>प्रॉम्प्ट लाइब्रेरी</h3><p>इस डिवाइस पर 50 तक प्रॉम्प्ट सहेजें। नाम या प्रॉम्प्ट के किसी वाक्यांश से खोजें, फिर उन्हें अपने ड्राफ्ट में सम्मिलित करें।</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/prompts-command.png" width="816" height="488" alt="/prompts सहित कमांड सुझाव" loading="lazy">
+      <figcaption><h3>प्रॉम्प्ट खोजें</h3><p>लाइब्रेरी खोलने के लिए /prompts टाइप करें, या नतीजे संकुचित करने के लिए /prompts weekly जैसा खोज शब्द जोड़ें।</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/edit-prompt.png" width="816" height="828" alt="साप्ताहिक ट्रैफिक रिपोर्ट के निर्देश संपादित करते हुए" loading="lazy">
+      <figcaption><h3>निर्देश संपादित करें</h3><p>प्रॉम्प्ट को नाम दें और दोबारा इस्तेमाल करने योग्य निर्देश सहेजें। बाद में आप उसे संपादित या हटा सकते हैं।</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/insert-prompt.png" width="816" height="436" alt="संदेश बॉक्स में साप्ताहिक रिपोर्ट प्रॉम्प्ट" loading="lazy">
+      <figcaption><h3>भेजने से पहले समीक्षा</h3><p>पाठ संदेश बॉक्स में डालने के लिए सम्मिलित करें चुनें। तारीखें बदलें या मौजूदा पेज के लिए सवाल जोड़ें, फिर खुद भेजें।</p></figcaption>
+    </figure>
+  </section>
+  <section class="card" id="downloads" aria-labelledby="downloads-title">
+    <div class="row">
+      <h2 id="downloads-title">वीडियो डाउनलोड</h2>
+      <p class="origin">सार्वजनिक वीडियो पेज · डाउनलोड विकल्प</p>
+    </div>
+    <figure class="before">
+      <img src="/assets/blog/53/download-before.png" width="816" height="604" alt="मेनू के बिना डाउनलोड सुझाव" loading="lazy">
+      <figcaption>डाउनलोड सुझाव एक क्लिक में डिफ़ॉल्ट फ़ाइल देता था।</figcaption>
+    </figure>
+    <figure data-options>
+      <img src="/assets/blog/53/download-options.png" width="816" height="604" alt="सार्वजनिक वीडियो के डाउनलोड विकल्प">
+      <figcaption><h3>क्वालिटी और ऑडियो</h3><p>अधिकतम 360p या 720p चुनें, या केवल ऑडियो मांगें। इस पूर्वावलोकन में मेनू आज़माएँ। इससे डाउनलोड शुरू नहीं होगा।</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/download-button.png" width="816" height="604" alt="सामान्य डाउनलोड सुझाव के बगल में तीर" loading="lazy">
+      <figcaption><h3>डिफ़ॉल्ट रखें</h3><p>मुख्य बटन अब भी डिफ़ॉल्ट फ़ाइल मांगता है। समर्थित सार्वजनिक पोस्ट्स पर, बिल्ट-इन डाउनलोड सेवा उपलब्ध होने पर तीर दिखता है।</p></figcaption>
+    </figure>
+  </section>
+</section>
+<section class="notes" aria-labelledby="privacy-title">
+  <h2 id="privacy-title">साझाकरण में बदलाव</h2>
+  <p>WebBrain के सुधार में सहायता करें डिफ़ॉल्ट रूप से बंद है। आप सेटअप के दौरान या सेटिंग्स → उन्नत में इसे चुन सकते हैं। चुनने पर, पात्र स्क्रीनशॉट बिना मैस्किंग के सहेजे जाते हैं। संवेदनशील फील्ड या निजी बातचीत दिखने पर WebBrain कैप्चर छोड़ देता है। <a href="/privacy">गोपनीयता नीति पढ़ें</a>।</p>
+  <p class="origin">ये Chrome स्क्रीनशॉट नमूना डेटा और मॉडल के उदाहरण उत्तर उपयोग करते हैं। स्रोत और PDF की पुरानी स्क्रीन डेवलपमेंट पूर्वावलोकन से हैं। वीडियो मेनू यहाँ इंटरैक्टिव है, पर यह फ़ाइल डाउनलोड नहीं करेगा।</p>
+</section>
+      <div class="credits">
+        <span><a href="https://emresokullu.com">Emre Sokullu</a> &middot; <time datetime="2026-12-19">19 दिसंबर 2026</time></span>
+        <a href="#top">ऊपर जाएँ ↑</a>
+      </div>
+    </article>
+  </main>
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">हमारा मिशन: वेब को और स्मार्ट बनाना।</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. <a href="https://emresokullu.com" target="_blank">एमरे सोकुल्लू</a> और <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">योगदानकर्ताओं</a> द्वारा निर्मित.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/hi/">ब्राउज़र एक्सटेंशन</a>
+      <details class="wb-footer-usecases">
+        <summary>इस्तेमाल के उदाहरण<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/hi/" lang="hi" dir="auto">PyPI पर Python पैकेज का सारांश लें</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/hi/" lang="hi" dir="auto">Wikipedia आर्टिकल से फ़्लैशकार्ड बनाएं</a>
+          <a href="/use-cases/summarize-court-opinions/hi/" lang="hi" dir="auto">Justia पर कोर्ट ओपिनियन का सारांश लें</a>
+          <a href="/use-cases/read-sec-filings/hi/" lang="hi" dir="auto">SEC EDGAR पर 10-K फ़िलिंग में नेट सेल्स जांचें</a>
+          <a href="/use-cases/summarize-pubchem-compounds/hi/" lang="hi" dir="auto">PubChem कंपाउंड का सारांश लें</a>
+          <a href="/use-cases/read-patent-claims/hi/" lang="hi" dir="auto">पेटेंट क्लेम्स सादे अंग्रेज़ी में पढ़ें</a>
+          <a href="/use-cases/extract-job-requirements/hi/" lang="hi" dir="auto">सैलरी और जॉब रिक्वायरमेंट्स निकालें</a>
+          <a href="/use-cases/summarize-property-listings/hi/" lang="hi" dir="auto">प्रॉपर्टी लिस्टिंग का सारांश लें</a>
+          <a href="/use-cases/trace-news-sources/hi/" lang="hi" dir="auto">खबर को उसके स्रोत तक ले जाएं</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/hi/" lang="hi" dir="auto">होटल के कैंसलेशन रूल्स जांचें</a>
+        </div>
+      </details>
+        <a href="/websites/">वेबसाइटों के लिए</a>
+        <a href="/desktop/hi/">डेस्कटॉप</a>
+        <a href="/research/">शोध</a>
+        <a href="/docs/hi/">दस्तावेज़</a>
+        <a href="/docs/hi/faq/">अक्सर पूछे जाने वाले प्रश्न</a>
+        <a href="/blog/">ब्लॉग</a>
+        <a href="/ambassadors/">राजदूत</a>
+        <a href="/privacy">गोपनीयता नीति</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">बग की रिपोर्ट करें</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 लाइसेंस</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">प्रेस</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass सदस्यता</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon पर WebBrain" title="Mastodon पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky पर WebBrain" title="Bluesky पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord पर WebBrain" title="Discord पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face पर WebBrain" title="Hugging Face पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>भाषा चुनें</span>
+      <a href="/blog/whats-new-in-53" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/whats-new-in-53" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/whats-new-in-53" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/whats-new-in-53" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/whats-new-in-53" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/whats-new-in-53" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/whats-new-in-53" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/whats-new-in-53" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/whats-new-in-53" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/whats-new-in-53" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/whats-new-in-53" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/whats-new-in-53" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/whats-new-in-53" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/whats-new-in-53" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/whats-new-in-53" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/whats-new-in-53" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/whats-new-in-53" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/whats-new-in-53" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/whats-new-in-53" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/whats-new-in-53" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/whats-new-in-53" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/whats-new-in-53" hreflang="de" lang="de">Deutsch</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/whats-new-in-53","hi":"/blog/hi/whats-new-in-53","es":"/blog/es/whats-new-in-53","fr":"/blog/fr/whats-new-in-53","tr":"/blog/tr/whats-new-in-53","zh":"/blog/zh/whats-new-in-53","ru":"/blog/ru/whats-new-in-53","uk":"/blog/uk/whats-new-in-53","ar":"/blog/ar/whats-new-in-53","ja":"/blog/ja/whats-new-in-53","ko":"/blog/ko/whats-new-in-53","id":"/blog/id/whats-new-in-53","th":"/blog/th/whats-new-in-53","ms":"/blog/ms/whats-new-in-53","tl":"/blog/tl/whats-new-in-53","he":"/blog/he/whats-new-in-53","pt":"/blog/pt/whats-new-in-53","vi":"/blog/vi/whats-new-in-53","bn":"/blog/bn/whats-new-in-53","fa":"/blog/fa/whats-new-in-53","nl":"/blog/nl/whats-new-in-53","de":"/blog/de/whats-new-in-53"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>
