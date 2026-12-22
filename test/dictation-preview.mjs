@@ -5,7 +5,7 @@ import { chromium, firefox } from 'playwright';
 
 // Keep the UI, capture lifecycle, WAV encoding and transcription client real.
 // Supply deterministic worklet frames and manually release each HTTP response.
-async function installFixture({ language, prepare }) {
+async function installFixture({ language, prepare, detectLanguage }) {
   const { installDictation } = await import('/ui/dictation.js');
   const mic = document.querySelector('#mic');
   const input = document.querySelector('textarea');
@@ -43,7 +43,7 @@ async function installFixture({ language, prepare }) {
         close() {},
         postMessage(message) {
           if (message !== 'flush') throw Error('unexpected worklet message');
-          if (pending && !pending.aborted) errors.push('preview still running when the microphone flush begins');
+          if (pending?.kind === 'preview' && !pending.signal.aborted) errors.push('preview still running when the microphone flush begins');
           // Include a short last frame that was never available to a preview.
           window.emit(1, 0, 147);
           this.onmessage({ data: null });
@@ -73,7 +73,7 @@ async function installFixture({ language, prepare }) {
     if (url === origin + 'status' && method === 'GET') {
       if ([...sent].length !== 1) errors.push('extra header on model check');
       startup.push('status');
-      return Response.json({ ready: true, model: 'whisper-large-v3-turbo', prepare });
+      return Response.json({ ready: true, model: 'whisper-large-v3-turbo', prepare, detectLanguage });
     }
     if (url === origin + 'prepare' && method === 'POST') {
       startup.push('prepare');
@@ -89,14 +89,16 @@ async function installFixture({ language, prepare }) {
       errors.push('unexpected destination: ' + url);
       throw Error('offline only');
     }
-    if (pending && !pending.aborted) errors.push('overlapping live transcriptions');
-    pending = signal;
     const final = track.stopped;
     const header = sent.get('X-WebBrain-Dictation');
-    const marker = /^(preview|final) ([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/.exec(header);
-    if ([...sent].length !== 2 || marker?.[1] !== (final ? 'final' : 'preview')) {
+    const [, kind, id] = /^(detect|preview|final) ([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/.exec(header) || [];
+    if ([...sent].length !== 2 || !kind || final !== (kind === 'final')) {
       errors.push('invalid dictation priority header');
     }
+    if (pending && !pending.signal.aborted && !(pending.kind === 'detect' && final && pending.id === id)) {
+      errors.push('overlapping live transcriptions');
+    }
+    pending = { signal, kind, id };
     const bytes = await body.get('file').arrayBuffer();
     const view = new DataView(bytes);
     const pcm = new Int16Array(bytes, 44);
@@ -108,13 +110,19 @@ async function installFixture({ language, prepare }) {
     if (final && (pcm.length !== recorded.length || !pcm.every((sample, i) => sample === recorded[i]))) {
       errors.push('final WAV did not include the exact recording');
     }
+    if (kind === 'detect') {
+      // The generated tone has no zero samples, and all silence is zero.
+      const speech = recorded.filter(Boolean);
+      if (detectLanguage !== true || body.has('language') || pcm.length !== 20000
+          || !pcm.every((sample, i) => sample === speech[i])) errors.push('invalid language sample');
+    }
     // A transport may still deliver an answer after cancellation.
     const language = body.get('language');
     if ([...body.keys()].sort().join(',') !== (language ? 'file,language' : 'file')) {
       errors.push('unexpected multipart fields');
     }
-    const result = await new Promise(resolve => uploads.push({ final, signal, resolve, language, id: marker?.[2] }));
-    if (pending === signal) pending = undefined;
+    const result = await new Promise(resolve => uploads.push({ final, signal, resolve, language, id, kind }));
+    if (pending?.signal === signal) pending = undefined;
     return result;
   };
   const unexpected = () => errors.push('unexpected side effect');
@@ -139,7 +147,7 @@ async function installFixture({ language, prepare }) {
   mic.onclick = controller.toggle;
 }
 
-async function recording(t, browser, build, { language, prepare, startImmediately = true, expectedReports = [] } = {}) {
+async function recording(t, browser, build, { language, prepare, detectLanguage, startImmediately = true, expectedReports = [] } = {}) {
   const page = await browser.newPage();
   page.setDefaultTimeout(5000);
   const unexpected = [];
@@ -163,7 +171,7 @@ async function recording(t, browser, build, { language, prepare, startImmediatel
     return route.abort();
   });
   await page.goto(origin);
-  await page.evaluate(installFixture, { language, prepare });
+  await page.evaluate(installFixture, { language, prepare, detectLanguage });
   t.after(async () => {
     const { errors, reports } = await page.evaluate(() => ({ errors, reports }));
     await page.close();
@@ -178,20 +186,21 @@ async function recording(t, browser, build, { language, prepare, startImmediatel
     await page.locator('#mic.listening').waitFor();
   };
   const reply = (text, status = 200, index = -1) => page.evaluate(async ([text, status, index]) => {
-    uploads.at(index).resolve(Response.json({ text }, { status }));
+    uploads.at(index).resolve(status === 204 ? new Response(null, { status }) : Response.json({ text }, { status }));
     await new Promise(requestAnimationFrame);
   }, [text, status, index]);
   const waitForUpload = count => page.waitForFunction(n => uploads.length === n, count);
   if (startImmediately) await start();
   return {
     page, mic, draft, output, start, waitForUpload, reply,
+    kinds: () => page.evaluate(() => uploads.map(u => u.kind)),
     languages: () => page.evaluate(() => uploads.map(u => u.language)),
     ids: () => page.evaluate(() => uploads.map(u => u.id)),
     speak: (voice, quiet) => page.evaluate(([v, q]) => emit(v, q), [voice, quiet]),
-    async finish(expectedDraft, previews, attempts = 1) {
-      await waitForUpload(previews + attempts);
+    async finish(expectedDraft, interim, attempts = 1) {
+      await waitForUpload(interim + attempts);
       assert.deepEqual(await page.evaluate(() => uploads.map(u => u.final)),
-        [...Array(previews).fill(false), ...Array(attempts).fill(true)]);
+        [...Array(interim).fill(false), ...Array(attempts).fill(true)]);
       assert.deepEqual(await page.evaluate(() => edits), []);
       await reply('Finished transcript');
       await output.waitFor({ state: 'hidden' });
@@ -293,8 +302,75 @@ for (const [build, engine] of Object.entries({ chrome: chromium, firefox })) {
       });
     }
 
-    await t.test('continuous speech replaces previews and appends just the final text to the edited draft', async t => {
-      const r = await recording(t, browser, build, { language: 'tr' });
+    await t.test('Auto detects once from voiced audio and immediately resumes a due preview after 204', async t => {
+      const r = await recording(t, browser, build, { language: 'auto', detectLanguage: true, prepare: true });
+      const listening = await r.output.textContent();
+      await r.speak(0, 20);
+      await r.speak(8, 2);
+      await r.speak(4);
+      assert.deepEqual(await r.kinds(), [], 'silence cannot complete the sample');
+      await r.speak(1);
+      await r.waitForUpload(1);
+      await r.speak(20);
+      assert.deepEqual(await r.kinds(), ['detect'], 'the microphone keeps recording without sending overlapping previews');
+      await r.reply('', 204);
+      await r.waitForUpload(2);
+      assert.equal(await r.output.textContent(), listening);
+      await r.reply('partial');
+      await r.output.filter({ hasText: 'partial' }).waitFor();
+      assert.equal(await r.draft.inputValue(), 'Draft');
+      await r.speak(25);
+      await r.waitForUpload(3);
+      await r.reply('revised');
+      await r.mic.click();
+      await r.finish('Draft', 3);
+      assert.deepEqual(await r.kinds(), ['detect', 'preview', 'preview', 'final']);
+      assert.equal(new Set(await r.ids()).size, 1);
+      assert.deepEqual(await r.languages(), [null, null, null, null]);
+    });
+
+    await t.test('a failed detector releases the waiting pause preview without another frame', async t => {
+      const r = await recording(t, browser, build, { detectLanguage: true });
+      await r.speak(14, 5);
+      await r.waitForUpload(1);
+      await r.reply('unavailable', 503);
+      await r.waitForUpload(2);
+      assert.deepEqual(await r.kinds(), ['detect', 'preview']);
+      await r.reply('regular preview');
+      await r.output.filter({ hasText: 'regular preview' }).waitFor();
+      await r.mic.click();
+      await r.finish('Draft', 2);
+    });
+
+    await t.test('Stop sends the full recording without waiting for or aborting language detection', async t => {
+      const r = await recording(t, browser, build, { detectLanguage: true });
+      await r.speak(30);
+      await r.waitForUpload(1);
+      await r.mic.click();
+      await r.waitForUpload(2);
+      assert.deepEqual(await r.kinds(), ['detect', 'final']);
+      assert.equal(new Set(await r.ids()).size, 1);
+      assert.equal(await r.page.evaluate(() => track.stopped && !uploads[0].signal.aborted), true);
+      await r.finish('Draft', 1);
+      assert.equal(await r.page.evaluate(() => uploads[0].signal.aborted), true, 'release late work after the final succeeds');
+      await r.reply('ignore detector body', 200, 0);
+      assert.deepEqual(await r.kinds(), ['detect', 'final']);
+      assert.deepEqual(await r.page.evaluate(() => edits), ['Draft Finished transcript']);
+    });
+
+    await t.test('Escape cancels detection and discards any waiting preview', async t => {
+      const r = await recording(t, browser, build, { detectLanguage: true });
+      await r.speak(30);
+      await r.waitForUpload(1);
+      await r.page.keyboard.press('Escape');
+      assert.equal(await r.page.evaluate(() => track.stopped && uploads[0].signal.aborted), true);
+      await r.reply('', 204);
+      assert.deepEqual(await r.kinds(), ['detect']);
+      assert.equal(await r.draft.inputValue(), 'Draft');
+    });
+
+    await t.test('continuous speech in an explicit language bypasses detection and appends just the final text', async t => {
+      const r = await recording(t, browser, build, { language: 'tr', detectLanguage: true });
       await r.speak(27);
       await r.waitForUpload(1);
       await r.reply('first guess');
@@ -311,6 +387,7 @@ for (const [build, engine] of Object.entries({ chrome: chromium, firefox })) {
       assert.equal(await r.draft.inputValue(), 'My changes');
       await r.mic.click();
       await r.finish('My changes', 2);
+      assert.deepEqual(await r.kinds(), ['preview', 'preview', 'final']);
       assert.deepEqual(await r.languages(), ['tr', 'tr', 'tr']);
       assert.equal(new Set(await r.ids()).size, 1, 'all previews and the final share a recording ID');
     });

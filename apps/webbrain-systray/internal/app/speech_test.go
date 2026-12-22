@@ -3,6 +3,7 @@ package app
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"mime/multipart"
 	"net/http"
 	"net/http/httptest"
@@ -63,8 +64,18 @@ func TestSpeechRoutes(t *testing.T) {
 		r.Header.Set("Authorization", "Bearer "+a.Store.Get().APIKey)
 		w := httptest.NewRecorder()
 		e.ServeHTTP(w, r)
-		if w.Code != tc.code || (tc.code == http.StatusOK && !strings.Contains(w.Body.String(), `"ready":false`)) {
+		if w.Code != tc.code {
 			t.Errorf("%+v: %d %s", tc, w.Code, w.Body.String())
+		}
+		if tc.code == http.StatusOK {
+			var status map[string]any
+			if err := json.Unmarshal(w.Body.Bytes(), &status); err != nil {
+				t.Fatal(err)
+			}
+			detect, advertised := status["detectLanguage"]
+			if status["ready"] != false || advertised != speech.CanDetectLanguage || (advertised && detect != true) {
+				t.Errorf("unexpected speech status: %s", w.Body.String())
+			}
 		}
 	}
 }
@@ -95,11 +106,14 @@ func TestSpeechPrepareIsLocalAndOptional(t *testing.T) {
 	}
 }
 
-func dictationRequest(origin string, headers []string) *http.Request {
+func dictationRequest(origin string, headers []string, samples int, languages ...string) *http.Request {
 	var body bytes.Buffer
 	form := multipart.NewWriter(&body)
 	file, _ := form.CreateFormFile("file", "test.wav")
-	file.Write(speech.NewWAV(100))
+	file.Write(speech.NewWAV(samples))
+	for _, language := range languages {
+		form.WriteField("language", language)
+	}
 	form.Close()
 	req := httptest.NewRequest(http.MethodPost, "http://127.0.0.1:8327/v1/audio/transcriptions", &body)
 	req.RemoteAddr = "127.0.0.1:52210"
@@ -125,12 +139,15 @@ func TestDictationRecordingScope(t *testing.T) {
 			{[]string{"preview " + id}, speech.Recording{Origin: origin, ID: id, Preview: true}, 503},
 			{[]string{"final " + id}, speech.Recording{Origin: origin, ID: id}, 503},
 			{[]string{"preview " + id, "final " + id}, speech.Recording{}, 400},
+			{[]string{"detect " + id, "final " + id}, speech.Recording{}, 400},
+			{[]string{"detect "}, speech.Recording{}, 400},
+			{[]string{"detect not-a-uuid"}, speech.Recording{}, 400},
 			{[]string{"cancel " + id}, speech.Recording{}, 400},
 			{[]string{"final "}, speech.Recording{}, 400},
 			{[]string{"final not-a-uuid"}, speech.Recording{}, 400},
 			{[]string{""}, speech.Recording{}, 400},
 		} {
-			req := dictationRequest(origin, tc.headers)
+			req := dictationRequest(origin, tc.headers, 100)
 			if got, ok := recordingFromHeaders(req.Header); got != tc.want || ok != (tc.code != 400) {
 				t.Errorf("%q: recording = %+v, ok = %t", tc.headers, got, ok)
 			}
@@ -144,11 +161,82 @@ func TestDictationRecordingScope(t *testing.T) {
 				ctx, cancel := context.WithCancel(req.Context())
 				cancel()
 				w = httptest.NewRecorder()
-				e.ServeHTTP(w, dictationRequest(origin, tc.headers).WithContext(ctx))
+				e.ServeHTTP(w, dictationRequest(origin, tc.headers, 100).WithContext(ctx))
 				if w.Code != http.StatusNoContent || w.Body.Len() != 0 {
 					t.Errorf("cancelled preview: got %d %s", w.Code, w.Body.String())
 				}
 			}
+		}
+	}
+}
+
+func TestDictationDetection(t *testing.T) {
+	const id = "4a3a72c6-f67d-47c8-baf7-06387d3fb9a4"
+	const limit = 3 * 16000
+	_, e := speechTestApp(t)
+	// A supported request reaches the manager with no model installed.
+	valid := http.StatusBadRequest
+	if speech.CanDetectLanguage {
+		valid = http.StatusServiceUnavailable
+	}
+	for _, tc := range []struct {
+		origin    string
+		samples   int
+		languages []string
+		code      int
+	}{
+		{"chrome-extension://test", limit, nil, valid},
+		{"moz-extension://test", limit, []string{"auto"}, valid},
+		{"chrome-extension://test", limit + 1, nil, 400},
+		{"moz-extension://test", limit, []string{"tr"}, 400},
+		{"moz-extension://test", limit, []string{"en", "auto"}, 400},
+		{"", limit, nil, 403},
+		{"https://bad.test", limit, nil, 403},
+	} {
+		req := dictationRequest(tc.origin, []string{"detect " + id}, tc.samples, tc.languages...)
+		want := speech.Recording{Origin: tc.origin, ID: id, Detect: true}
+		if got, ok := recordingFromHeaders(req.Header); tc.code != http.StatusForbidden && (!ok || got != want) {
+			t.Errorf("recording = %+v, ok = %t, want %+v", got, ok, want)
+		}
+		w := httptest.NewRecorder()
+		e.ServeHTTP(w, req)
+		if w.Code != tc.code {
+			t.Errorf("%+v: got %d %s", tc, w.Code, w.Body.String())
+		}
+	}
+	req := dictationRequest("chrome-extension://test", []string{"detect " + id}, limit)
+	req.Header.Add("Origin", "moz-extension://test")
+	w := httptest.NewRecorder()
+	e.ServeHTTP(w, req)
+	if w.Code != http.StatusBadRequest {
+		t.Errorf("ambiguous detection origin: got %d", w.Code)
+	}
+	// The shorter limit and Auto requirement must not affect transcription.
+	for _, kind := range []string{"preview", "final"} {
+		w := httptest.NewRecorder()
+		e.ServeHTTP(w, dictationRequest("chrome-extension://test", []string{kind + " " + id}, limit+1, "tr"))
+		if w.Code != http.StatusServiceUnavailable {
+			t.Errorf("%s with explicit language: got %d", kind, w.Code)
+		}
+	}
+}
+
+func TestDictationDetectionResponse(t *testing.T) {
+	for _, tc := range []struct {
+		err  error
+		code int
+	}{
+		{nil, 204},
+		{context.Canceled, 204},
+		{speech.ErrBusy, 409},
+		{speech.ErrMissing, 503},
+	} {
+		w := httptest.NewRecorder()
+		c, _ := gin.CreateTestContext(w)
+		writeTranscription(c, speech.Recording{Detect: true}, "tr", tc.err)
+		c.Writer.WriteHeaderNow()
+		if w.Code != tc.code || (tc.code == http.StatusNoContent && w.Body.Len() != 0) {
+			t.Errorf("detection with %v: got %d %s", tc.err, w.Code, w.Body.String())
 		}
 	}
 }

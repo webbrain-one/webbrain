@@ -2,7 +2,9 @@ package speech
 
 import (
 	"context"
+	"encoding/binary"
 	"errors"
+	"math"
 	"os"
 	"os/exec"
 	"runtime"
@@ -13,6 +15,112 @@ import (
 
 	"golang.org/x/sys/windows"
 )
+
+// Alternating samples keep the test signal above the RMS floor without DC.
+func nativeProbeWAV(active int) []byte {
+	wav := NewWAV(20000)
+	for i := range active {
+		binary.LittleEndian.PutUint16(wav[44+2*i:], uint16(1024-2048*(i%2)))
+	}
+	return wav
+}
+
+func TestNativeLanguageGuard(t *testing.T) {
+	var w nativeWhisper // No native entry point may be reached.
+	var cancelled atomic.Bool
+	stuck := NewWAV(20000)
+	for i := 44; i < len(stuck); i += 2 {
+		binary.LittleEndian.PutUint16(stuck[i:], 3000)
+	}
+	short := NewWAV(15999)
+	copy(short[44:], nativeProbeWAV(16000)[44:])
+	for _, wav := range [][]byte{stuck, short, NewWAV(20000), nativeProbeWAV(9600)} {
+		if got, err := w.detectLanguage(job{WAV: wav, Language: "auto"}, &cancelled); err != nil || got != "" {
+			t.Fatalf("insufficient speech gave %q, %v", got, err)
+		}
+	}
+	for _, req := range []job{
+		{Language: "auto"},
+		{WAV: NewWAV((MaxDetectionBytes-44)/2 + 1), Language: "auto"},
+		{WAV: nativeProbeWAV(20000), Language: "tr"},
+	} {
+		if _, err := w.detectLanguage(req, &cancelled); !errors.Is(err, ErrInvalid) {
+			t.Fatalf("invalid probe: %v", err)
+		}
+	}
+	cancelled.Store(true)
+	if _, err := w.detectLanguage(job{WAV: nativeProbeWAV(20000), Language: "auto"}, &cancelled); !errors.Is(err, context.Canceled) {
+		t.Fatalf("already cancelled: %v", err)
+	}
+}
+
+func TestNativeLanguageConfidence(t *testing.T) {
+	var cancelled atomic.Bool
+	req := job{WAV: nativeProbeWAV(10400), Language: "auto"} // 650 ms above threshold
+	threads := int32(whisperThreads(runtime.GOMAXPROCS(0)))
+	for _, tc := range []struct {
+		code        string
+		probability float32
+		want        string
+	}{
+		{"tr", 0.85, "tr"},
+		{"tr", 0.849, ""},
+		{"tr", float32(math.NaN()), ""},
+		{"tr", 1.1, ""},
+		{"TR", 1, ""},
+		{"auto", 1, ""},
+		{"zz", 1, ""},
+	} {
+		freed, converted := false, false
+		w := nativeWhisper{
+			model: 7, state: 1, previousCtx: 384,
+			freeState: func(state uintptr) { freed = state == 1 },
+			initState: func(model uintptr) uintptr { return 2 },
+			pcmToMel: func(model, state uintptr, pcm *float32, count, n int32) int32 {
+				if !freed || state != 2 || model != 7 || n != threads || count != 20000 || *pcm != 1.0/32 {
+					t.Fatal("mel conversion used the wrong state, sample format or thread count")
+				}
+				converted = true
+				return 0
+			},
+			maxLanguageID: func() int32 { return 3 },
+			detect: func(model, state uintptr, offset, n int32, probs *float32) int32 {
+				if !converted || model != 7 || state != 2 || offset != 0 || n != threads {
+					t.Fatal("language detection did not use the converted audio at offset zero")
+				}
+				unsafe.Slice(probs, 4)[3] = tc.probability
+				return 3
+			},
+			languageCode: func(id int32) string { return tc.code },
+			languageID: func(code string) int32 {
+				if code == "zz" {
+					return -1
+				}
+				return 3
+			},
+		}
+		if got, err := w.detectLanguage(req, &cancelled); err != nil || got != tc.want {
+			t.Fatalf("%q at %v: got %q, %v, want %q", tc.code, tc.probability, got, err, tc.want)
+		}
+	}
+}
+
+func TestNativeLanguageCancelDuringDetection(t *testing.T) {
+	var cancelled atomic.Bool
+	w := nativeWhisper{
+		state:         1,
+		pcmToMel:      func(uintptr, uintptr, *float32, int32, int32) int32 { return 0 },
+		maxLanguageID: func() int32 { return 0 },
+		detect: func(_, _ uintptr, _, _ int32, probs *float32) int32 {
+			*probs = 1
+			cancelled.Store(true)
+			return 0
+		},
+	}
+	if got, err := w.detectLanguage(job{WAV: nativeProbeWAV(20000), Language: "auto"}, &cancelled); !errors.Is(err, context.Canceled) || got != "" {
+		t.Fatalf("cancelled detection returned %q, %v", got, err)
+	}
+}
 
 func TestNativeWhisperParamsLayout(t *testing.T) {
 	// b5907 whisper_full_params, Microsoft x64 layout.
@@ -91,6 +199,41 @@ func TestNativeWhisperScratchAndRetry(t *testing.T) {
 	}
 	if i != len(steps) || freed != allocated-1 {
 		t.Fatal("wrong number of decodes or leaked scratch state")
+	}
+}
+
+// Opt in with a WAV that starts with 1.25 seconds of unambiguous speech.
+// Exercise the real manager, child protocol and native backend together.
+func TestNativeLanguageRealSpeech(t *testing.T) {
+	sample, want := os.Getenv("TEST_NATIVE_WHISPER_WAV"), os.Getenv("TEST_NATIVE_WHISPER_LANGUAGE")
+	if sample == "" || want == "" {
+		t.Skip("requires installed Whisper, TEST_NATIVE_WHISPER_WAV and TEST_NATIVE_WHISPER_LANGUAGE")
+	}
+	wav, err := os.ReadFile(sample)
+	if err != nil {
+		t.Fatal(err)
+	}
+	prefix := NewWAV(20000)
+	if !ValidWAV(wav) || len(wav) < len(prefix) {
+		t.Fatal("language probe requires 1.25 seconds of speech")
+	}
+	copy(prefix[44:], wav[44:])
+	t.Setenv("WBC_TEST_WORKER", "native")
+	m := New(t.Context(), func() {})
+	defer m.CloseIdleWorker()
+	r := Recording{Origin: "moz-extension://test", ID: "speech", Detect: true}
+	if got, err := m.TranscribeRecording(t.Context(), prefix, "auto", r); err != nil || got != "" ||
+		m.detected == nil || m.detected.code != want || m.worker == nil {
+		t.Fatalf("expected a private language result for %q: %v", want, err)
+	}
+	child := m.worker
+	r.Detect = false
+	for _, preview := range []bool{true, false} {
+		r.Preview = preview
+		got, err := m.TranscribeRecording(t.Context(), wav, "auto", r)
+		if err != nil || got == "" || m.worker != child || (m.detected != nil) != preview {
+			t.Fatalf("wrong language lifetime or worker reuse (preview=%t): %v", preview, err)
+		}
 	}
 }
 

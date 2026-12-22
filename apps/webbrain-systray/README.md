@@ -171,16 +171,25 @@ language you speak to skip language detection. This setting applies to the
 next recording in that browser profile.
 
 While you speak, the extension sends short clips (up to 10 seconds each)
-to the local Whisper service. The first request starts after about 2.5 seconds
-of speech or a half-second pause. The text above the draft is provisional.
+to the local Whisper service. The first preview becomes due after about
+2.5 seconds of speech or a half-second pause. The text above the draft is provisional.
 Whisper can revise it as more speech arrives. On slower computers, updates
 come less often and a short recording may finish before the first preview.
 Choosing a specific language can reduce that delay.
 
+On Windows x64 with Auto selected, Chrome and Firefox can start language
+detection after 1.25 seconds of audible input. The CPU or CUDA worker
+reuses a result with at least 85% confidence for previews and the final
+transcript of that recording. A low score, insufficient speech or a failed
+request leaves normal Auto detection enabled. If a pause triggers a preview
+before enough speech has arrived, that preview uses normal Auto detection.
+
 Stop immediately cancels any outstanding preview, collects the last audio
 samples and releases the microphone. The extension sends the complete
 recording for the final transcript. Only that transcript is appended to the
-current draft. Escape cancels the recording and discards the preview.
+current draft. If language detection is still running, Companion lets it
+finish for that recording before decoding the full audio. Escape cancels
+the recording and discards the preview.
 
 On Windows x64 with an NVIDIA driver supporting CUDA 12.4 or newer, open
 **Models → Offline dictation** in Companion after installing Whisper. Choose
@@ -200,7 +209,7 @@ CUDA after two minutes. Whisper uses up to 12 CPU threads.
 On Windows x64, Stop signals the running preview to end at the next native
 cancellation check. Companion discards the interrupted decoding state and
 keeps the model loaded. If the worker stops responding, Companion restarts
-it after one second (three seconds for CPU language detection).
+it after one second (three seconds for regular CPU Auto transcriptions).
 
 For browser dictation Whisper uses a shorter processing window for recordings
 up to 6 seconds and an intermediate window up to 12 seconds. Apple Silicon
@@ -219,12 +228,15 @@ continues while the model loads. An extension origin can
 transcripts are never written to temporary files by the service. LAN access
 stays disabled for speech even with network sharing on.
 
-Companion runs one transcription at a time. For previews, the extension
-generates a fresh UUID per recording and sends `X-WebBrain-Dictation` with
-`preview <uuid>` or `final <uuid>`. A final request from the same extension
-origin and recording cancels its preview and takes the next turn as soon
-as Whisper exits. Other requests still receive HTTP 409 while busy. Older
-extensions can omit the header for independent transcriptions.
+Companion runs one transcription at a time. The extension generates a
+fresh UUID per recording and sends `X-WebBrain-Dictation` with
+`preview <uuid>` or `final <uuid>`. If status includes `detectLanguage: true`,
+an Auto recording can first send `detect <uuid>` with a WAV of up to three
+seconds. This request returns HTTP 204 with no transcript and has a
+12-second timeout. A matching final reserves the next turn, cancels an
+outstanding preview and consumes any detected language. The extension
+origin and recording ID must both match. Other requests receive HTTP 409
+while busy. Older extensions can omit the header for independent requests.
 
 ### Global voice commands on macOS
 

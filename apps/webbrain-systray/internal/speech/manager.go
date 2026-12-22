@@ -18,13 +18,14 @@ import (
 )
 
 const (
-	appleSilicon = runtime.GOOS == "darwin" && runtime.GOARCH == "arm64"
-	Model        = "whisper-large-v3-turbo"
-	modelFile    = "ggml-large-v3-turbo-q5_0.bin"
-	modelURL     = "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/" + modelFile
-	modelSHA     = "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2"
-	modelBytes   = 574041195
-	MaxBytes     = 44 + 5*60*16000*2
+	appleSilicon      = runtime.GOOS == "darwin" && runtime.GOARCH == "arm64"
+	Model             = "whisper-large-v3-turbo"
+	modelFile         = "ggml-large-v3-turbo-q5_0.bin"
+	modelURL          = "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/" + modelFile
+	modelSHA          = "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2"
+	modelBytes        = 574041195
+	MaxBytes          = 44 + 5*60*16000*2
+	MaxDetectionBytes = 44 + 3*16000*2
 )
 
 var (
@@ -93,6 +94,16 @@ type Status struct {
 type Recording struct {
 	Origin, ID string
 	Preview    bool
+	Detect     bool
+}
+
+func (r Recording) matches(other Recording) bool {
+	return r.ID != "" && r.Origin != "" && r.ID == other.ID && r.Origin == other.Origin
+}
+
+type recordingLanguage struct {
+	recording Recording
+	code      string
 }
 
 type activePreview struct {
@@ -108,6 +119,7 @@ type Manager struct {
 	mu             sync.Mutex
 	running        bool
 	preview        *activePreview
+	detected       *recordingLanguage
 	cancel         context.CancelFunc
 	progress       download.Progress
 	failure        string
@@ -263,7 +275,8 @@ func (m *Manager) Transcribe(ctx context.Context, wav []byte, language string) (
 	return m.TranscribeRecording(ctx, wav, language, Recording{})
 }
 
-// TranscribeRecording permits only a recording's final WAV to replace its preview.
+// TranscribeRecording permits only a matching final to supersede a preview
+// or reserve the engine while early language detection finishes.
 func (m *Manager) TranscribeRecording(ctx context.Context, wav []byte, language string, recording Recording) (string, error) {
 	return m.transcribe(ctx, wav, language, false, recording)
 }
@@ -279,18 +292,24 @@ func (m *Manager) beginTranscription(ctx context.Context, cancel context.CancelF
 	}
 	if m.running {
 		p := m.preview
-		if p == nil || p.reserved || recording.Preview || recording.ID == "" || recording.Origin == "" ||
-			p.recording.ID != recording.ID || p.recording.Origin != recording.Origin {
+		if p == nil || p.reserved || recording.Preview || recording.Detect || !recording.matches(p.recording) {
 			return ErrBusy
 		}
 		// Keep running true across teardown. The worker may need m.mu
 		// to close, so neither cancellation nor waiting holds it.
 		p.reserved = true
 		m.mu.Unlock()
-		p.cancel()
+		// A preview can be discarded. A detector is already doing the
+		// first part of the final's work, so let it publish its result.
+		if !p.recording.Detect {
+			p.cancel()
+		}
 		select {
 		case <-p.done:
 		case <-ctx.Done():
+			if p.recording.Detect {
+				p.cancel()
+			}
 		}
 		m.mu.Lock()
 		if m.preview == p {
@@ -306,7 +325,7 @@ func (m *Manager) beginTranscription(ctx context.Context, cancel context.CancelF
 		return ErrMissing
 	}
 	m.running = true
-	if recording.Preview {
+	if recording.Preview || recording.Detect {
 		m.preview = &activePreview{recording: recording, cancel: cancel, done: make(chan struct{})}
 	}
 	return nil
@@ -324,15 +343,36 @@ func (m *Manager) endTranscription() {
 	m.changed()
 }
 
+// Keep only one language code, never the audio. A final consumes the hint
+// even if it later fails. Closing the idle worker also drops abandoned hints.
+func (m *Manager) recordingLanguage(r Recording, language string) string {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if hint := m.detected; hint != nil {
+		if !r.Detect && language == "auto" && r.matches(hint.recording) {
+			language = hint.code
+		}
+		if !r.Preview || !r.matches(hint.recording) {
+			m.detected = nil
+		}
+	}
+	return language
+}
+
 func (m *Manager) transcribe(ctx context.Context, wav []byte, language string, command bool, recording Recording) (string, error) {
 	if language == "" {
 		language = "auto"
 	}
 	if !ValidWAV(wav) || !validLanguage(language) ||
+		(recording.Detect && (!CanDetectLanguage || recording.Preview || language != "auto" || len(wav) > MaxDetectionBytes)) ||
 		(recording != (Recording{}) && (recording.ID == "" || recording.Origin == "")) {
 		return "", ErrInvalid
 	}
-	ctx, cancel := context.WithTimeout(ctx, 3*time.Minute)
+	timeout := 3 * time.Minute
+	if recording.Detect {
+		timeout = 12 * time.Second
+	}
+	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 	stop := context.AfterFunc(m.parent, cancel)
 	defer stop()
@@ -340,6 +380,7 @@ func (m *Manager) transcribe(ctx context.Context, wav []byte, language string, c
 		return "", err
 	}
 	defer m.endTranscription()
+	language = m.recordingLanguage(recording, language)
 	// The parent's AfterFunc may still be queued when teardown completes.
 	if err := m.parent.Err(); err != nil {
 		return "", err
@@ -348,9 +389,21 @@ func (m *Manager) transcribe(ctx context.Context, wav []byte, language string, c
 		return "", err
 	}
 	m.changed()
-	request := job{WAV: wav, Language: language, Command: command}
+	request := job{WAV: wav, Language: language, Command: command, Detect: recording.Detect}
 	if CanPrepare {
 		text, err := m.runWorker(ctx, &request)
+		if recording.Detect {
+			// Never turn a failed or uncertain probe into a CLI decode.
+			// Normal Auto inference on the full recording is the fallback.
+			if err == nil && validLanguage(text) && text != "auto" {
+				m.mu.Lock()
+				if ctx.Err() == nil && m.worker != nil {
+					m.detected = &recordingLanguage{recording: recording, code: text}
+				}
+				m.mu.Unlock()
+			}
+			return "", err
+		}
 		if err == nil || appleSilicon || ctx.Err() != nil || m.parent.Err() != nil {
 			return text, err
 		}

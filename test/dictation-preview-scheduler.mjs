@@ -35,7 +35,7 @@ async function replyWithIds(f, first, last) {
   return ids;
 }
 
-function fixture(t, language = 'tr', { ignoreAbort = false } = {}) {
+function fixture(t, language = 'tr', { ignoreAbort = false, detectLanguage } = {}) {
   const session = new AbortController();
   const requests = [], shown = [], recording = [];
   let now = 0, overlap = false;
@@ -49,7 +49,7 @@ function fixture(t, language = 'tr', { ignoreAbort = false } = {}) {
     requests.push({ url, signal, file, dictation, frames: (file.size - 44) / 3200, resolve });
     if (!ignoreAbort) signal.addEventListener('abort', () => reject(signal.reason), { once: true });
   }));
-  const preview = createOfflinePreview({ ...target, language }, session.signal, text => shown.push(text));
+  const preview = createOfflinePreview({ ...target, language, detectLanguage }, session.signal, text => shown.push(text));
   t.after(() => {
     session.abort();
     assert.equal(overlap, false, 'Companion accepts only one transcription at a time');
@@ -77,13 +77,92 @@ function fixture(t, language = 'tr', { ignoreAbort = false } = {}) {
       const request = requests.at(-1);
       assert.ok(request && !request.replied && !request.signal.aborted, 'expected an outstanding request');
       request.replied = true;
-      request.resolve(Response.json({ text }, { status }));
+      request.resolve(status === 204 ? new Response(null, { status }) : Response.json({ text }, { status }));
       await tick();
     },
     stop: preview.stop,
     finish: () => preview.finish(recording),
   };
 }
+
+test('early Auto detection preserves the original 25-frame preview schedule', async t => {
+  const f = fixture(t, 'auto', { detectLanguage: true });
+  f.frames(12);
+  assert.equal(f.requests.length, 0);
+  f.frames(1);
+  assert.match(f.requests[0].dictation, /^detect /);
+  assert.equal(f.requests[0].frames, 12.5);
+  await f.reply('not a transcript');
+  assert.deepEqual(f.shown, []);
+  f.frames(11);
+  assert.equal(f.requests.length, 1);
+  f.frames(1);
+  assert.equal(f.requests[1].dictation, f.requests[0].dictation.replace('detect ', 'preview '));
+  await replyWithIds(f, 1, 25);
+});
+
+test('speech resuming during an early pause preview still starts exactly one detection', async t => {
+  const f = fixture(t, 'auto', { detectLanguage: true });
+  f.frames(8);
+  f.frames(5, 0);
+  assert.match(f.requests[0].dictation, /^preview /);
+  f.frames(5);
+  assert.equal(f.requests.length, 1);
+  await f.reply('short');
+  assert.match(f.requests[1].dictation, /^detect /);
+  assert.equal(f.requests[1].frames, 12.5);
+  await f.reply('', 204);
+  f.frames(25);
+  assert.match(f.requests[2].dictation, /^preview /);
+  await f.reply('longer');
+  assert.equal(f.requests.length, 3);
+  assert.deepEqual(f.shown, ['short', 'short longer']);
+});
+
+test('slow Auto detection keeps the first preview in the short window without skipping pending speech', async t => {
+  const f = fixture(t, 'auto', { detectLanguage: true });
+  f.frames(67);
+  await f.reply('', 204);
+  await replyWithIds(f, 1, 60);
+  f.frames(25);
+  await replyWithIds(f, 1, 92);
+  f.frames(25);
+  await replyWithIds(f, 93, 117);
+});
+
+test('a pause during detection remains due if the speaker starts again before the result', async t => {
+  const f = fixture(t, 'auto', { detectLanguage: true });
+  f.frames(13);
+  f.frames(5, 0);
+  f.frames(2);
+  assert.equal(f.requests.length, 1);
+  await f.reply('', 204);
+  assert.equal(f.requests.length, 2);
+  await replyWithIds(f, 1, 20);
+});
+
+test('an unrecognized capability never starts early language detection', async t => {
+  const f = fixture(t, 'auto', { detectLanguage: 'true' });
+  f.frames(25);
+  assert.match(f.requests[0].dictation, /^preview /);
+  await replyWithIds(f, 1, 25);
+});
+
+test('a stalled detector releases the due preview on timeout even when its fetch ignores abort', async t => {
+  const f = fixture(t, 'auto', { detectLanguage: true, ignoreAbort: true });
+  f.frames(30);
+  const detection = f.requests[0];
+  await f.advance(13999);
+  assert.equal(f.requests.length, 1);
+  await f.advance(1);
+  assert.ok(detection.signal.aborted);
+  assert.equal(f.requests.length, 2);
+  assert.match(f.requests[1].dictation, /^preview /);
+  detection.resolve(new Response(null, { status: 204 }));
+  await tick();
+  assert.equal(f.requests.length, 2);
+  await replyWithIds(f, 1, 30);
+});
 
 test('quiet input and short noises never generate a transcript request', t => {
   const f = fixture(t);

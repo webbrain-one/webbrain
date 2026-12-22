@@ -3,6 +3,7 @@ package speech
 import (
 	"context"
 	"os"
+	"sync/atomic"
 )
 
 // Select the device once in this child, before loading CUDA libraries.
@@ -22,5 +23,10 @@ func Worker() error {
 		return err
 	}
 	defer model.close()
-	return serveJobs(os.Stdin, os.Stdout, cuda, model.transcribe)
+	return serveJobs(os.Stdin, os.Stdout, cuda, func(req job, cancelled *atomic.Bool) (string, error) {
+		if req.Detect {
+			return model.detectLanguage(req, cancelled)
+		}
+		return model.transcribe(req, cancelled)
+	})
 }

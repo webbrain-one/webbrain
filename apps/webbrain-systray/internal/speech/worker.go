@@ -22,10 +22,14 @@ const workerLifetime = 2 * time.Minute
 // CanPrepare indicates that dictation can load a resident model during capture.
 const CanPrepare = appleSilicon || windowsWorker
 
+// CanDetectLanguage gates the optional, recording-scoped Auto probe.
+const CanDetectLanguage = windowsWorker
+
 type job struct {
 	WAV      []byte
 	Language string
 	Command  bool
+	Detect   bool `json:",omitempty"`
 	Cancel   bool `json:",omitempty"`
 }
 
@@ -119,6 +123,7 @@ func startWorker(ctx context.Context, cuda bool) (*worker, error) {
 // closeWorker is called with m.mu held. Wait reaps the process, including
 // when the worker has already exited after a cancelled or failed request.
 func (m *Manager) closeWorker() {
+	m.detected = nil
 	if w := m.worker; w != nil {
 		if w.timer != nil {
 			w.timer.Stop()
@@ -228,7 +233,7 @@ func (w *worker) exchange(ctx context.Context, req *job, sent chan struct{}) (st
 // a cancel message, then drain the reply before accepting another request.
 func (w *worker) process(ctx context.Context, req *job) (string, error) {
 	grace := time.Second
-	if !w.cuda && req != nil && req.Language == "auto" {
+	if !w.cuda && req != nil && req.Language == "auto" && !req.Detect {
 		// CPU language detection makes a full encoder pass even for a short
 		// clip. Allow it to reach its abort check without unloading the model.
 		grace = 3 * time.Second

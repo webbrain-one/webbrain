@@ -59,15 +59,19 @@ type nativeWhisper struct {
 	model, state uintptr
 	previousCtx  int32
 
-	initState  func(uintptr) uintptr
-	freeState  func(uintptr)
-	freeModel  func(uintptr)
-	defaults   func(int32) *nativeFullParams
-	freeParams func(*nativeFullParams)
-	languageID func(string) int32
-	full       func(uintptr, uintptr, *nativeFullParams, *float32, int32) int32
-	count      func(uintptr) int32
-	segment    func(uintptr, int32) string
+	initState     func(uintptr) uintptr
+	freeState     func(uintptr)
+	freeModel     func(uintptr)
+	defaults      func(int32) *nativeFullParams
+	freeParams    func(*nativeFullParams)
+	languageID    func(string) int32
+	languageCode  func(int32) string
+	maxLanguageID func() int32
+	pcmToMel      func(uintptr, uintptr, *float32, int32, int32) int32
+	detect        func(uintptr, uintptr, int32, int32, *float32) int32
+	full          func(uintptr, uintptr, *nativeFullParams, *float32, int32) int32
+	count         func(uintptr) int32
+	segment       func(uintptr, int32) string
 }
 
 // The dedicated worker loads one runtime. Restrict both explicit DLLs
@@ -134,6 +138,10 @@ func (w *nativeWhisper) open(dir string, cuda bool) error {
 		{w.dll, "whisper_full_default_params_by_ref", &w.defaults},
 		{w.dll, "whisper_free_params", &w.freeParams},
 		{w.dll, "whisper_lang_id", &w.languageID},
+		{w.dll, "whisper_lang_str", &w.languageCode},
+		{w.dll, "whisper_lang_max_id", &w.maxLanguageID},
+		{w.dll, "whisper_pcm_to_mel_with_state", &w.pcmToMel},
+		{w.dll, "whisper_lang_auto_detect_with_state", &w.detect},
 		{w.dll, "whisper_full_with_state", &w.full},
 		{w.dll, "whisper_full_n_segments_from_state", &w.count},
 		{w.dll, "whisper_full_get_segment_text_from_state", &w.segment},
@@ -187,6 +195,87 @@ func (w *nativeWhisper) close() {
 	*w = nativeWhisper{}
 }
 
+func nativeSamples(wav []byte) []float32 {
+	samples := make([]float32, (len(wav)-44)/2)
+	for i := range samples {
+		samples[i] = float32(int16(binary.LittleEndian.Uint16(wav[44+i*2:]))) / 32768
+	}
+	return samples
+}
+
+// Require one second of audio and 650 ms above the preview's RMS floor.
+// Remove the DC component so a stuck microphone cannot select a language.
+func enoughForLanguage(samples []float32) bool {
+	const frame = 800 // 50 ms at 16 kHz
+	if len(samples) < 16000 {
+		return false
+	}
+	active := 0
+	for len(samples) >= frame {
+		var sum, energy float64
+		for _, s := range samples[:frame] {
+			x := float64(s) * 32768
+			sum += x
+			energy += x * x
+		}
+		if energy-sum*sum/frame > frame*160*160 {
+			active++
+			if active >= 13 {
+				return true
+			}
+		}
+		samples = samples[frame:]
+	}
+	return false
+}
+
+// b5907's standalone detector returns probabilities but takes no abort
+// callback. Check cancellation on both sides of the native call.
+func (w *nativeWhisper) detectLanguage(req job, cancelled *atomic.Bool) (string, error) {
+	if cancelled.Load() {
+		return "", context.Canceled
+	}
+	if len(req.WAV) > MaxDetectionBytes || !ValidWAV(req.WAV) || req.Language != "auto" {
+		return "", ErrInvalid
+	}
+	samples := nativeSamples(req.WAV)
+	if !enoughForLanguage(samples) {
+		return "", nil
+	}
+	if w.state == 0 || w.previousCtx != 0 {
+		if err := w.resetState(); err != nil {
+			return "", err
+		}
+	}
+	threads := int32(whisperThreads(runtime.GOMAXPROCS(0)))
+	if w.pcmToMel(w.model, w.state, &samples[0], int32(len(samples)), threads) != 0 {
+		return "", errors.New("Whisper could not process speech")
+	}
+	if cancelled.Load() {
+		return "", context.Canceled
+	}
+	maxID := w.maxLanguageID()
+	if maxID < 0 {
+		return "", errors.New("Whisper has no supported languages")
+	}
+	// b5907 whisper.h requires one float per language, including ID zero.
+	probs := make([]float32, int(maxID)+1)
+	id := w.detect(w.model, w.state, 0, threads, &probs[0])
+	if cancelled.Load() {
+		return "", context.Canceled
+	}
+	if id < 0 || id > maxID {
+		return "", errors.New("Whisper could not detect language")
+	}
+	if p := probs[id]; p >= 0.85 && p <= 1 {
+		code := w.languageCode(id)
+		if validLanguage(code) && code != "auto" && w.languageID(code) == id {
+			return code, nil
+		}
+	}
+	return "", nil
+}
+
 func (w *nativeWhisper) transcribe(req job, cancelled *atomic.Bool) (string, error) {
 	if cancelled.Load() {
 		return "", context.Canceled
@@ -194,10 +283,7 @@ func (w *nativeWhisper) transcribe(req job, cancelled *atomic.Bool) (string, err
 	if !ValidWAV(req.WAV) || !validLanguage(req.Language) || (req.Language != "auto" && w.languageID(req.Language) < 0) {
 		return "", ErrInvalid
 	}
-	samples := make([]float32, (len(req.WAV)-44)/2)
-	for i := range samples {
-		samples[i] = float32(int16(binary.LittleEndian.Uint16(req.WAV[44+i*2:]))) / 32768
-	}
+	samples := nativeSamples(req.WAV)
 	lang := append([]byte(req.Language), 0)
 	var pins runtime.Pinner
 	defer pins.Unpin()
