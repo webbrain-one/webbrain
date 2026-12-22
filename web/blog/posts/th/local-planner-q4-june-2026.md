@@ -1,24 +1,24 @@
 ---
 title: >
-  DiffusionGemma ทำค่า median 0.35s ในการทดสอบ local planner ของ WebBrain
+  DiffusionGemma ทำค่ากลาง 0.35 วินาที ในการทดสอบ local planner bench ของ WebBrain
 slug: local-planner-q4-june-2026
 sortOrder: 0
 date: 2026-06-19
 readTime: 9 min read
 description: >
-  DiffusionGemma, Gemma 4 12B Coder, Cohere North-Mini-Code และ VibeThinker-3B ใน harness first-tool-call ของ browser agent แบบแช่แข็งของ WebBrain
+  DiffusionGemma, Gemma 4 12B Coder, Cohere North-Mini-Code และ VibeThinker-3B ใน harness first-tool-call ของ browser agent ที่ถูก freeze ไว้ของ WebBrain
 excerpt: >
-  Gemma 4 12B Coder, North Mini Code และ DiffusionGemma ต่างรันจบ bench tool-call legacy แบบแช่แข็งผ่านเส้นทาง serving ที่ต่างกัน DiffusionGemma คือความประหลาดใจด้านความเร็วภายใต้ vLLM และยังรับมือ vision probe ได้ แต่ generation แบบ diffusion ของมันยังต้องทำงานด้านความเชื่อถือได้เฉพาะ WebBrain อีกมาก VibeThinker ยืนยันคำเตือนใน model card ของตัวเอง: มันไม่ใช่โมเดล tool-calling สำหรับ browser agent
+  Gemma 4 12B Coder, North Mini Code และ DiffusionGemma ล้วนรันจบ bench tool-call แบบ legacy ที่ถูก freeze ไว้ ผ่านเส้นทาง serving ที่ต่างกัน DiffusionGemma คือความประหลาดใจด้านความเร็วเมื่อรันด้วย vLLM และยังผ่าน vision probe ด้วย แต่การสร้างแบบ diffusion ของมันยังต้องทำงานด้านความเชื่อถือได้ที่เฉพาะกับ WebBrain อีกมาก VibeThinker ยืนยันคำเตือนใน model card ของตัวเอง: มันไม่ใช่โมเดล tool-calling สำหรับ browser agent
 titleTag: >
-  DiffusionGemma ทำค่า median 0.35s ในการทดสอบ local planner ของ WebBrain - บล็อก WebBrain
+  DiffusionGemma ทำค่ากลาง 0.35 วินาที ในการทดสอบ local planner bench ของ WebBrain - บล็อก WebBrain
 ogTitle: >
-  DiffusionGemma ทำค่า median 0.35s ในการทดสอบ local planner ของ WebBrain
+  DiffusionGemma ทำค่ากลาง 0.35 วินาที ในการทดสอบ local planner bench ของ WebBrain
 ogDescription: >
-  Gemma 4 12B Coder, North Mini Code และ DiffusionGemma รันการทดสอบ local planner แบบแช่แข็งของ WebBrain จบ; DiffusionGemma เร็วแต่ยังไม่เชื่อถือได้พอสำหรับ WebBrain และ VibeThinker ไม่ใช่โมเดล agent แบบ tool-calling
+  Gemma 4 12B Coder, North Mini Code และ DiffusionGemma รันจบ local planner run ที่ถูก freeze ไว้ของ WebBrain; DiffusionGemma เร็วแต่ยังเชื่อถือได้ไม่พอสำหรับ WebBrain และ VibeThinker ไม่ใช่โมเดล agent แบบ tool-calling
 twitterTitle: >
-  DiffusionGemma ทำค่า median 0.35s ในการทดสอบ local planner ของ WebBrain
+  DiffusionGemma ทำค่ากลาง 0.35 วินาที ในการทดสอบ local planner bench ของ WebBrain
 twitterDescription: >
-  การทดสอบ serving ในเครื่องเชิงปฏิบัติต่อ candidate planner ของ browser agent ใหม่สี่ตัวสำหรับ WebBrain
+  การทดสอบ serving แบบโลคอลเชิงปฏิบัติกับ candidate planner ของ browser agent ใหม่ 4 ตัวสำหรับ WebBrain
 keywords:
   - WebBrain
   - local LLM
@@ -37,14 +37,14 @@ tags:
   - VibeThinker-3B
 html: true
 lede: >
-  เราดึง candidate ในเครื่องตัวใหม่สี่ตัวเข้าสู่ bench ของ WebBrain: **Gemma 4 12B Coder Fable5 Composer 2.5**, **Cohere North-Mini-Code 1.0**, **DiffusionGemma-26B-A4B-it** และ **VibeThinker-3B** ผลในทางปฏิบัติ: Gemma และ North รันการทดลอง first-tool-call แบบ legacy แช่แข็งจบทั้งคู่บน Q4, DiffusionGemma ใช้เส้นทาง llama.cpp server ธรรมดาไม่ได้ แต่รัน harness จบผ่าน vLLM ด้วยความเร็วสูงมาก และ VibeThinker สอดคล้องกับข้อจำกัดที่มันระบุเอง: ไม่ได้ train มากับ tool-calling หรือ autonomous agent DiffusionGemma มีแนวโน้มดี แต่ยังไม่ใช่สิ่งที่ผมจะใส่ในเส้นทาง default ของ WebBrain
+  เรานำ candidate แบบโลคอลใหม่สี่ตัวเข้าสู่ bench ของ WebBrain: **Gemma 4 12B Coder Fable5 Composer 2.5**, **Cohere North-Mini-Code 1.0**, **DiffusionGemma-26B-A4B-it** และ **VibeThinker-3B** ผลในทางปฏิบัติคือ Gemma และ North รันจบ first-tool-call run แบบ legacy ที่ถูก freeze ไว้บน Q4 ทั้งคู่, DiffusionGemma ใช้เส้นทาง llama.cpp server ธรรมดาไม่ได้ แต่รันผ่าน harness ได้ด้วย vLLM ในความเร็วสูงมาก และ VibeThinker สอดคล้องกับคำเตือนของมันเอง: มันไม่ได้ถูกฝึกมาเพื่อ tool-calling หรือ agent อัตโนมัติ DiffusionGemma มีแนวโน้มดี แต่ยังไม่ใช่สิ่งที่ผมจะใส่ในเส้นทาง default ของ WebBrain
 ---
 
 ## สิ่งที่เรารัน
 
-นี่ไม่ใช่การรันเพื่อจัดอันดับ แต่เป็นการตรวจสอบความจริงของการเสิร์ฟในเครื่อง: โมเดลเหล่านี้สามารถทำหน้าที่เป็น planner สำหรับ action แรกของ browser agent เบื้องหลัง WebBrain ได้หรือไม่
+นี่ไม่ใช่การรันเพื่อจัดอันดับ แต่เป็นการตรวจสอบความจริงของการ serving แบบโลคอล: โมเดลเหล่านี้สามารถยืนอยู่เบื้องหลัง WebBrain ในฐานะ planner สำหรับ action แรกของ browser ได้หรือไม่?
 
-สำหรับการรันที่เปรียบเทียบได้ เราใช้ harness first-tool-call แบบแช่แข็ง:
+สำหรับการรันที่เปรียบเทียบกันได้ เราใช้ harness first-tool-call ที่ถูก freeze ไว้:
 
 ```bash
 node test/llm/run-llamacpp.mjs \
@@ -53,84 +53,84 @@ node test/llm/run-llamacpp.mjs \
   --concurrency 1
 ```
 
-ซึ่งหมายความว่า:
+ความหมายคือ:
 
-- โพรมต์ browser agent แบบ single-turn 100 ข้อ
-- ซิสเทมโพรมต์ WebBrain ของ Claude Sonnet 4.6 และ schema 41 tool ฉบับวันที่ 23 พฤษภาคม แช่แข็ง
-- ความเข้ากันได้กับ text-call แบบ legacy: ไม่ส่งฟิลด์ `tools` แบบ native ของ OpenAI
-- คำขอที่ทำงานอยู่หนึ่งรายการต่อครั้ง
-- GGUF แบบ `Q4_K_M` ในกรณีที่เส้นทาง GGUF มีอยู่และรันได้
+- prompt browser agent แบบ single-turn 100 ข้อ
+- system prompt ของ WebBrain จาก Claude Sonnet 4.6 ฉบับ 23 พฤษภาคม และ schema 41 tool ถูก freeze ไว้
+- ความเข้ากันได้กับ text-call แบบ legacy: ไม่ส่ง field `tools` แบบ native ของ OpenAI
+- มีคำขอที่ทำงานอยู่หนึ่งคำขอในที
+- ใช้ GGUF `Q4_K_M` ในจุดที่มีเส้นทาง GGUF และรันได้
 
-ตัวเลขแบบเข้มด้านล่างให้คะแนนเฉพาะ action แรกของโมเดลเท่านั้น **Exact** หมายความว่าชื่อ tool และ args ตรงกับ first call ที่คาดหวัง **Name** หมายความว่าชื่อ tool ตรงแต่ args ต่างกัน **Parsed calls** วัดความเชื่อถือได้ของรูปแบบ ไม่ใช่ความถูกต้อง
+ตัวเลขแบบเข้มด้านล่างให้คะแนนเฉพาะ action แรกของโมเดลเท่านั้น **Exact** หมายความว่าทั้งชื่อ tool และ arg ตรงกับ first call ที่คาดหวัง **Name** หมายความว่าชื่อ tool ตรงแต่ arg ต่างกัน **Parsed calls** วัดความเชื่อถือได้ของ format ไม่ใช่ความถูกต้อง
 
 ## ผลลัพธ์
 
-| โมเดล | เส้นทางเสิร์ฟ | Parsed calls | Exact | Name | Median | p95 | VRAM ที่สังเกต | สถานะ |
+| โมเดล | เส้นทาง serving | call ที่ parse ได้ | Exact | Name | ค่ากลาง | p95 | VRAM ที่สังเกตได้ | สถานะ |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Gemma 4 12B Coder Fable5 Composer 2.5 | `Q4_K_M` GGUF, llama.cpp, 32k ctx | 94/100 | 9% | 26% | 1.9s | 2.8s | ~8.8-9.0 GB | รันแบบ text สะอาด |
-| Cohere North-Mini-Code 1.0 | `Q4_K_M` GGUF, llama.cpp b9714, 32k ctx | 93/100 | 9% | 24% | 3.2s | 4.0s | ~19.5 GB | รันสะอาดด้วย workaround ของ parser |
-| DiffusionGemma-26B-A4B-it | NVFP4, vLLM, 32k ctx | 79/100 | 10% | 26% | 0.35s | 0.65s | ~32.0 GB จองไว้ | เร็วมาก; vision probe ใช้งานได้ |
-| VibeThinker-3B | BF16, vLLM, 64k ctx, 8 server seqs | 84/100 | 2% | 19% | 5.0s | 15.1s | ~26.8 GB จองไว้ | ให้คะแนนแล้ว แต่ไม่แนะนำ |
+| Gemma 4 12B Coder Fable5 Composer 2.5 | `Q4_K_M` GGUF, llama.cpp, 32k ctx | 94/100 | 9% | 26% | 1.9s | 2.8s | ~8.8-9.0 GB | รันแบบข้อความเรียบร้อย |
+| Cohere North-Mini-Code 1.0 | `Q4_K_M` GGUF, llama.cpp b9714, 32k ctx | 93/100 | 9% | 24% | 3.2s | 4.0s | ~19.5 GB | รันเรียบร้อยพร้อม workaround ของ parser |
+| DiffusionGemma-26B-A4B-it | NVFP4, vLLM, 32k ctx | 79/100 | 10% | 26% | 0.35s | 0.65s | ~32.0 GB ถูกจองไว้ | เร็วมาก; vision probe ใช้งานได้ |
+| VibeThinker-3B | BF16, vLLM, 64k ctx, 8 server seqs | 84/100 | 2% | 19% | 5.0s | 15.1s | ~26.8 GB ถูกจองไว้ | ได้คะแนน แต่ไม่แนะนำ |
 
-ข้อควรระวังเรื่อง VRAM สองข้อ:
+ข้อควรระวังสองเรื่องเกี่ยวกับ VRAM:
 
-- ตัวเลข llama.cpp คือค่าที่วัดจริงบนเดสก์ท็อปด้วย RTX 5090 ไม่ใช่การวัดในห้องทดลองแบบแยกส่วน ตัวเลขเหล่านี้รวมถึง context 32k, GPU offload เต็ม, flash attention เมื่อมีให้, q4 KV และหนึ่ง slot
-- ตัวเลข vLLM ไม่ใช่ความต้องการหน่วยความจำขั้นต่ำของโมเดล endpoint ของ DiffusionGemma จอง VRAM เกือบทั้งใบของ RTX 5090 และเซิร์ฟเวอร์ของ VibeThinker ตั้งค่าด้วย context 64k และ 8 sequence พร้อมกัน
+- ตัวเลขของ llama.cpp คือค่าที่อ่านได้จากเดสก์ท็อปจริงบน RTX 5090 ไม่ใช่การวัดในห้องปฏิบัติการแบบแยกส่วน ตัวเลขเหล่านี้รวม context 32k, offload ไป GPU ทั้งหมด, flash attention เท่าที่มี, q4 KV และหนึ่ง slot
+- ตัวเลขของ vLLM ไม่ใช่ความต้องการหน่วยความจำขั้นต่ำของโมเดล endpoint ของ DiffusionGemma จอง RTX 5090 แทบทั้งใบ ส่วน server ของ VibeThinker ตั้งค่าไว้ที่ context 64k และ 8 sequence พร้อมกัน
 
 ## Gemma 4 12B Coder
 
 โมเดล: [yuxinlu1/gemma-4-12B-coder-fable5-composer2.5-v1-GGUF](https://huggingface.co/yuxinlu1/gemma-4-12B-coder-fable5-composer2.5-v1-GGUF)
 
-ไฟล์ในเครื่อง:
+ไฟล์โลคอล:
 
 ```text
 G:\llama\models\gemma4-12b-coder\gemma4-coding-Q4_K_M.gguf
 ```
 
-Gemma เป็นการรัน llama.cpp ที่สะอาดที่สุดในชุดนี้
+Gemma เป็นการรันบน llama.cpp ที่เรียบร้อยที่สุดในชุดนี้
 
 | ตัวชี้วัด | ค่า |
 | --- | ---: |
 | เคสที่รันจบ | 100/100 |
-| transport error | 0 |
-| Parsed calls | 94/100 |
-| ตรงกับ first call แบบ exact | 9/100 |
+| ข้อผิดพลาด transport | 0 |
+| call ที่ parse ได้ | 94/100 |
+| ตรงเป๊ะทั้ง first call | 9/100 |
 | ตรงชื่อ tool | 26/100 |
 | latency เฉลี่ย | 2.34s |
-| latency median | 1.91s |
+| latency ค่ากลาง | 1.91s |
 | latency p95 | 2.81s |
 | เคสที่ช้าที่สุด | 40.5s |
-| VRAM ที่สังเกต | ~8.8-9.0 GB |
+| VRAM ที่สังเกตได้ | ~8.8-9.0 GB |
 
-จุดที่ดีคือความเชื่อถือได้ของรูปแบบ ภายใต้เส้นทาง legacy แบบแช่แข็ง Gemma สร้าง call ที่ parse ได้ใน 94 เคสโดยไม่มี transport error และยังเร็วด้วย: คำขอส่วนใหญ่ใช้เวลาประมาณสองวินาที
+จุดที่ดีคือความเชื่อถือได้ของ format ภายใต้เส้นทาง legacy ที่ถูก freeze ไว้ Gemma สร้าง call ที่ parse ได้ใน 94 เคสโดยไม่มีข้อผิดพลาด transport และยังเร็วอีกด้วย: คำขอส่วนใหญ่ใช้เวลาประมาณสองวินาที
 
-จุดอ่อนคือการเลือก action แรก มันเรียก `get_accessibility_tree` ถึง 57 ครั้งจาก 100 ครั้ง ซึ่งมักเป็นพฤติกรรมที่ปลอดภัยในเซสชันเบราว์เซอร์จริง แต่ benchmark นี้ถามหา action แรกที่คาดหวัง เมื่อผู้ใช้สั่งชัดเจนว่าจะไปที่ไหน ค้นหาอะไร หรือเปิดหน้าที่รู้จัก การ "ตรวจสอบ tab ว่างปัจจุบัน" มักอนุรักษ์นิยมเกินไป
+จุดอ่อนคือการเลือก action แรก โมเดลเรียก `get_accessibility_tree` ถึง 57 ครั้งจาก 100 ครั้ง ซึ่งในการใช้งาน browser จริงมักเป็นพฤติกรรมที่ปลอดภัย แต่ benchmark นี้ถามหา action แรกที่คาดหวัง เมื่อผู้ใช้สั่งชัดเจนให้ไปที่ใดสักแห่ง ค้นหาอะไรสักอย่าง หรือเปิดหน้าที่รู้จักดี การ "ตรวจสอบ tab ว่างปัจจุบัน" มักจะ conservative เกินไป
 
-เรายังรัน `test/vision-probe.mjs` กับเซิร์ฟเวอร์เดียวกัน probe ล้มเหลวด้วย:
+เรายังรัน `test/vision-probe.mjs` กับ server เดียวกัน probe ล้มเหลวด้วยข้อความ:
 
 ```text
 image input is not supported - hint: if this is unexpected, you may need to provide the mmproj
 ```
 
-ดังนั้น GGUF ตัวนี้ในชุดปัจจุบันจึงเป็นเพียง candidate สำหรับ text planner เท่านั้น
+ดังนั้น GGUF ตัวนี้ในการตั้งค่าปัจจุบันเป็นได้แค่ candidate planner แบบข้อความเท่านั้น
 
 ## North Mini Code
 
-โมเดล: [CohereLabs/North-Mini-Code-1.0](https://huggingface.co/CohereLabs/North-Mini-Code-1.0), Q4 GGUF จาก [bartowski/North-Mini-Code-1.0-GGUF](https://huggingface.co/bartowski/North-Mini-Code-1.0-GGUF)
+โมเดล: [CohereLabs/North-Mini-Code-1.0](https://huggingface.co/CohereLabs/North-Mini-Code-1.0), GGUF Q4 จาก [bartowski/North-Mini-Code-1.0-GGUF](https://huggingface.co/bartowski/North-Mini-Code-1.0-GGUF)
 
-ไฟล์ในเครื่อง:
+ไฟล์โลคอล:
 
 ```text
 G:\llama\models\north-mini-code-1.0\North-Mini-Code-1.0-Q4_K_M.gguf
 ```
 
-North โหลดสำเร็จใน build llama.cpp เวอร์ชัน staged ปัจจุบัน:
+North โหลดสำเร็จบน build llama.cpp เวอร์ชันปัจจุบันที่เตรียมไว้:
 
 ```text
 G:\llama\llama-b9714-cuda13\llama-server.exe
 ```
 
-แต่ smoke test ครั้งแรกเจอปัญหาที่ชั้นการเสิร์ฟ ด้วย template แบบ native North สร้าง action ที่มีเหตุผล:
+แต่ smoke test ครั้งแรกเจอปัญหาที่ชั้น serving เมื่อใช้ template แบบ native North สร้าง action ที่สมเหตุสมผล:
 
 ```json
 [
@@ -144,28 +144,28 @@ G:\llama\llama-b9714-cuda13\llama-server.exe
 ]
 ```
 
-endpoint แบบ OpenAI ของ llama.cpp ปฏิเสธมันก่อนจะตอบกลับตามปกติ:
+endpoint แบบ OpenAI ของ llama.cpp ปฏิเสธมันก่อนจะส่ง response ปกติกลับมา:
 
 ```text
 The model produced output that does not match the expected peg-native format
 ```
 
-สำหรับการรันที่เปรียบเทียบได้ เราเริ่มเซิร์ฟเวอร์ใหม่ด้วย `--skip-chat-parsing` และเพิ่มตัวดึง raw action แบบเฉพาะทางสำหรับ JSON สไตล์ North/Cohere ใน runner โพรมต์ยังคงเป็นโพรมต์ legacy แบบแช่แข็งเดิม และไม่ส่ง structured OpenAI tools
+เพื่อการรันที่เปรียบเทียบกันได้ เราเริ่ม server ใหม่ด้วย `--skip-chat-parsing` และเพิ่มตัวดึง raw-action แบบแคบสำหรับ JSON สไตล์ North/Cohere ใน runner prompt ยังคงเป็น prompt legacy ที่ freeze ไว้แบบเดิม และไม่ส่ง structured OpenAI tools
 
 | ตัวชี้วัด | ค่า |
 | --- | ---: |
 | เคสที่รันจบ | 100/100 |
-| transport error | 0 |
-| Parsed calls | 93/100 |
-| ตรงกับ first call แบบ exact | 9/100 |
+| ข้อผิดพลาด transport | 0 |
+| call ที่ parse ได้ | 93/100 |
+| ตรงเป๊ะทั้ง first call | 9/100 |
 | ตรงชื่อ tool | 24/100 |
 | latency เฉลี่ย | 3.30s |
-| latency median | 3.19s |
+| latency ค่ากลาง | 3.19s |
 | latency p95 | 4.02s |
 | เคสที่ช้าที่สุด | 5.16s |
-| VRAM ที่สังเกต | ~19.5 GB |
+| VRAM ที่สังเกตได้ | ~19.5 GB |
 
-North ช้ากว่าและหนักกว่า Gemma มาก แต่เสถียรกว่าที่ความล้มเหลวของ template ครั้งแรกชี้แนะ เช่นเดียวกับ Gemma มันชอบ `get_accessibility_tree` อย่างชัดเจน: จาก parsed calls 93 ครั้ง มี 59 ครั้งใช้ tool นี้ มีคำตอบแบบ no-tool 7 ครั้ง
+North ช้ากว่าและหนักกว่า Gemma มาก แต่ก็เสถียรกว่าที่ความล้มเหลวของ template ครั้งแรกทำให้คิด เหมือนกับ Gemma มันชอบ `get_accessibility_tree` เป็นอย่างมาก: 59 จาก 93 call ที่ parse ได้ใช้ tool นี้ และมี 7 คำตอบที่ไม่เรียก tool ใดเลย
 
 vision probe ล้มเหลวแบบเดียวกับ Gemma:
 
@@ -173,13 +173,13 @@ vision probe ล้มเหลวแบบเดียวกับ Gemma:
 image input is not supported - hint: if this is unexpected, you may need to provide the mmproj
 ```
 
-ดังนั้น North จึงเป็น text-only ในการรันในเครื่องนี้เช่นกัน
+ดังนั้น North ในการรันโลคอลครั้งนี้ก็เป็นแบบข้อความล้วนเช่นกัน
 
 ## DiffusionGemma
 
-โมเดล: [google/diffusiongemma-26B-A4B-it](https://huggingface.co/google/diffusiongemma-26B-A4B-it), endpoint ของ vLLM rooted ที่ `nvidia/diffusiongemma-26B-A4B-it-NVFP4` เรายังทดสอบ Q4 GGUF จาก [unsloth/diffusiongemma-26B-A4B-it-GGUF](https://huggingface.co/unsloth/diffusiongemma-26B-A4B-it-GGUF) สำหรับความเข้ากันได้กับ llama.cpp ในเครื่อง
+โมเดล: [google/diffusiongemma-26B-A4B-it](https://huggingface.co/google/diffusiongemma-26B-A4B-it), endpoint ของ vLLM rooted ไว้ที่ `nvidia/diffusiongemma-26B-A4B-it-NVFP4` เรายังทดสอบ GGUF Q4 จาก [unsloth/diffusiongemma-26B-A4B-it-GGUF](https://huggingface.co/unsloth/diffusiongemma-26B-A4B-it-GGUF) สำหรับความเข้ากันได้กับ llama.cpp แบบโลคอล
 
-ไฟล์ในเครื่อง:
+ไฟล์โลคอล:
 
 ```text
 G:\llama\models\diffusiongemma-26b-a4b-it\diffusiongemma-26B-A4B-it-Q4_K_M.gguf
@@ -187,49 +187,49 @@ G:\llama\models\diffusiongemma-26b-a4b-it\diffusiongemma-26B-A4B-it-Q4_K_M.gguf
 
 DiffusionGemma คือความประหลาดใจที่เป็นพาดหัว
 
-ความคาดหวังก่อนเริ่มนั้นเรียบง่าย: ถ้าโมเดลรักษาคุณภาพ action ใกล้เคียงกับ Gemma 4 26B-A4B ขณะที่เร็วกว่ามาก มันจะเปลี่ยนสมดุลของ local agent ซึ่งส่วนใหญ่ก็เป็นเช่นนั้น มันไม่ได้ชนะการรัน Gemma 26B เดิมด้านคุณภาพ action แบบเข้ม แต่ใกล้เคียงพอที่น่าสนใจ และเร็วขึ้นอย่างมหาศาลเมื่อเซิร์ฟเวอร์ vLLM อุ่นแล้ว
+ความคาดหวังก่อนเริ่มง่ายมาก: ถ้าโมเดลรักษาคุณภาพ action ได้ใกล้เคียงกับ Gemma 4 26B-A4B ขณะที่รันเร็วกว่ามาก มันจะเปลี่ยนสมดุล tradeoff ของ agent แบบโลคอล และนั่นคือสิ่งที่เกิดขึ้นเป็นส่วนใหญ่ มันไม่ได้ชนะการรัน Gemma 26B เดิมในด้านคุณภาพ action แบบเข้ม แต่ก็ใกล้เคียงพอจนน่าสนใจ และเร็วขึ้นอย่างมหาศาลเมื่อ server vLLM อุ่นเครื่องแล้ว
 
 | ตัวชี้วัด | ค่า |
 | --- | ---: |
 | เคสที่รันจบ | 100/100 |
-| transport error | 0 |
-| Parsed calls | 79/100 |
-| ตรงกับ first call แบบ exact | 10/100 |
+| ข้อผิดพลาด transport | 0 |
+| call ที่ parse ได้ | 79/100 |
+| ตรงเป๊ะทั้ง first call | 10/100 |
 | ตรงชื่อ tool | 26/100 |
 | latency เฉลี่ย | 0.38s |
-| latency median | 0.35s |
+| latency ค่ากลาง | 0.35s |
 | latency p95 | 0.65s |
 | เคสที่ช้าที่สุด | 0.88s |
-| VRAM ที่สังเกต | ~32.0 GB จองโดย vLLM |
+| VRAM ที่สังเกตได้ | ~32.0 GB ที่ vLLM จองไว้ |
 
-smoke test หนึ่งเคสครั้งแรกใช้เวลา 8.8s และเลือก `about:extensions` แทน `about:addons` ที่ Firefox คาดหวัง หลังจาก warmup นั้น การรันครบ 100 เคสจบในเวลารวม 37.8s โดยเคสส่วนใหญ่อยู่ระหว่าง 200ms ถึง 650ms นั่นคือส่วนที่หวือหวา: มันมีพฤติกรรมเหมือนโมเดลใหญ่ในเครื่อง แต่เส้นทาง vLLM ที่อุ่นแล้วรู้สึกใกล้เคียงกับ router น้ำหนักเบา
+smoke หนึ่งเคสครั้งแรกใช้เวลา 8.8s และเลือก `about:extensions` แทน `about:addons` ที่ Firefox คาดหวัง หลังจากนั้นเมื่อ warm แล้ว การรันครบ 100 เคสจบในเวลารวม 37.8s โดยเคสส่วนใหญ่อยู่ระหว่าง 200ms ถึง 650ms นั่นคือส่วนที่หวือหวา: มันประพฤติตัวเหมือนโมเดลโลคอลขนาดใหญ่ แต่เส้นทาง vLLM ที่ warm แล้วให้ความรู้สึกใกล้เคียง router น้ำหนักเบามากกว่า
 
-คุณภาพปนกันมากกว่า เมื่อเทียบกับการรัน Gemma 4 26B-A4B ที่บันทึกไว้ก่อนหน้า DiffusionGemma มี:
+คุณภาพนั้นปนกันมากกว่า เมื่อเทียบกับรัน Gemma 4 26B-A4B ที่เก็บไว้ก่อนหน้า DiffusionGemma มี:
 
-- คะแนน exact ดีกว่า Gemma 4 12B Coder และ North Mini Code อยู่เล็กน้อย
-- คะแนน tool-name เท่ากับ Gemma 4 12B Coder ที่ 26%
-- parseability ต่ำกว่า Gemma 26B โดยมีคำตอบ no-tool 21 ครั้ง
-- latency ดีกว่าการรันในคลาสใหญ่ทั้งหมดในตารางนี้อย่างมาก
+- คะแนน exact ดีกว่า Gemma 4 12B Coder และ North Mini Code เล็กน้อย,
+- คะแนนตรงชื่อ tool เท่ากับ Gemma 4 12B Coder ที่ 26%,
+- parse ได้น้อยกว่า Gemma 26B โดยมี 21 คำตอบที่ไม่เรียก tool,
+- latency ดีกว่าการรันโลคอลคลาสใหญ่ทุกรันในตารางนี้มาก
 
-ข้อควรระวังสำคัญ: DiffusionGemma ยังไม่ดูเชื่อถือได้พอสำหรับ planner เริ่มต้นของ WebBrain ในการใช้งานแบบโต้ตอบ บางครั้งมันทำเหมือน action เกิดขึ้นแล้วทั้งที่ยังไม่ได้เกิดขึ้นจริง สมมติฐานเบื้องต้นของเราคือเส้นทาง generation แบบ diffusion เป็นส่วนหนึ่งของโหมดล้มเหลวนั้น: มัน stepwise-deterministic น้อยกว่า autoregressive planner ปกติ และการอัตโนมัติเบราว์เซอร์ลงโทษ state drift แบบนั้นอย่างรวดเร็ว ความเร็วมีจริง แต่การ calibrate action-state ยังต้องทำงานอีก
+ข้อควรระวังนั้นสำคัญ: DiffusionGemma ยังให้ความรู้สึกเชื่อถือได้ไม่พอสำหรับ planner ค่า default ของ WebBrain ในการใช้งานแบบโต้ตอบ บางครั้งมันประพฤติตัวราวกับว่า action เกิดขึ้นแล้วทั้งที่ยังไม่ได้ทำจริง สมมติฐานที่เราใช้ทำงานคือเส้นทาง generation แบบ diffusion เป็นส่วนหนึ่งของโหมดความล้มเหลวนั้น: มันมีความเป็น stepwise-deterministic น้อยกว่า planner แบบ autoregressive ปกติ และการ automation browser จะลงโทษ state drift แบบนั้นอย่างรวดเร็ว ความเร็วมีจริง แต่การ calibrate action-state ยังต้องทำงานอีกมาก
 
-ความประหลาดใจอีกอย่างคือ vision ต่างจาก Gemma 4 12B Coder และ North Q4 GGUF endpoint ของ vLLM DiffusionGemma ยอมรับ screenshot ของ `vision-probe.mjs` และสร้าง caption แบบ structured ที่มีประโยชน์ของหน้า error รหัสผ่านของ Google มันระบุจุดประสงค์ของหน้า ข้อความที่มองเห็น input รหัสผ่านที่กำลัง focus และสถานะ error "Enter a password" ได้อย่างถูกต้อง ซึ่งทำให้มันมากกว่าแค่ของแปลกสำหรับ text planner
+ความประหลาดใจอีกเรื่องคือ vision ไม่เหมือนกับ GGUF Q4 ของ Gemma 4 12B Coder และ North, endpoint vLLM ของ DiffusionGemma รับ screenshot จาก `vision-probe.mjs` แล้วสร้าง caption แบบ structured ที่มีประโยชน์สำหรับหน้า error รหัสผ่านของ Google มันระบุถูกต้องทั้งจุดประสงค์ของหน้า ข้อความที่มองเห็น input รหัสผ่านที่กำลัง focus และสถานะ error "Enter a password" นั่นทำให้มันมากกว่าแค่ของเล่น planner แบบข้อความ
 
-ยังมีการแบ่งชั้นการเสิร์ฟที่ควรทราบ `llama-server` และ `llama-cli` มาตรฐานโหลด Q4 GGUF ไม่สำเร็จในสาม build ที่เราตรวจสอบ:
+ยังมีการแยกส่วนของ serving ที่ต้องรับรู้ `llama-server` และ `llama-cli` มาตรฐานไม่สามารถโหลด GGUF Q4 ได้ทั้งในสาม build ที่เราตรวจสอบ:
 
-- build `G:\llama` เก่าช่วงเดือนเมษายน
-- `G:\llama-b9286`
-- build ทางการ Windows CUDA `b9714` แบบ staged
+- build `G:\llama` เก่าช่วงเดือนเมษายนที่มีอยู่เดิม,
+- `G:\llama-b9286`,
+- build ทางการ Windows CUDA `b9714` ที่เตรียมไว้
 
-ทั้งหมดล้มเหลวด้วย error สถาปัตยกรรมเดียวกัน:
+ทั้งสามล้มเหลวด้วย error ด้าน architecture เดียวกัน:
 
 ```text
 unknown model architecture: 'diffusion-gemma'
 ```
 
-นั่นเป็นสิ่งที่คาดไว้ในตอนนี้ DiffusionGemma ไม่ใช่โมเดล autoregressive ปกติ และบันทึกของ GGUF ชี้ไปยัง PR llama.cpp ของ DiffusionGemma และ runner `llama-diffusion-cli` เฉพาะทาง การสนทนาบน Hugging Face ของ Unsloth GGUF ยังระบุว่าเส้นทางนี้เป็น CLI-only ในตอนนี้ ยังไม่รองรับ `llama-server`
+นั่นเป็นสิ่งที่คาดไว้สำหรับตอนนี้ DiffusionGemma ไม่ใช่โมเดล autoregressive ปกติ และโน้ตของ GGUF ชี้ไปยัง PR llama.cpp ของ DiffusionGemma และ runner เฉพาะ `llama-diffusion-cli` การอภิปรายบน Hugging Face ของ GGUF จาก Unsloth ยังระบุว่าเส้นทางนี้เป็น CLI ล้วน ๆ ในตอนนี้ และยังไม่มี `llama-server` รองรับ
 
-เราจึง build branch ของ PR ในเครื่อง:
+เราจึง build branch ของ PR นั้นแบบโลคอล:
 
 ```text
 G:\llama-diffusiongemma\build\bin\llama-diffusion-cli.exe
@@ -246,9 +246,9 @@ llama-diffusion-cli.exe \
   --diffusion-steps 24
 ```
 
-มันใช้งานได้ มันสร้างคำตอบหนึ่งประโยคที่สอดคล้อง และใช้หน่วยความจำ 5090 รวมสูงสุดราว 21.3 GB ในการรัน smoke CLI รายงานเวลา generation รวมประมาณ 1.3s สำหรับ canvas 256 token โดยใช้ entropy-bound early stopping
+นั่นใช้ได้ผล มันสร้างคำตอบหนึ่งประโยคที่สอดคล้อง และใช้หน่วยความจำรวมของ 5090 สูงสุดราว 21.3 GB ในการรัน smoke CLI รายงานเวลา generation รวมราว 1.3s สำหรับ canvas 256 token โดยใช้ entropy-bound early stopping
 
-แต่คะแนน WebBrain ข้างบนมาจาก vLLM ไม่ใช่จากเส้นทาง GGUF CLI สำหรับผู้ใช้ llama.cpp ในเครื่อง นี่ยังไม่ drop-in สำหรับผู้ใช้ vLLM ที่มี VRAM เพียงพอ มันกลายเป็นหนึ่งใน candidate ที่น่าสนใจที่สุดในชุดนี้อย่างกะทันหัน
+แต่คะแนน WebBrain ข้างบนมาจาก vLLM ไม่ใช่จากเส้นทาง CLI ของ GGUF สำหรับผู้ใช้ llama.cpp แบบโลคอล นี่ยังไม่สามารถ drop-in ได้ ส่วนผู้ใช้ vLLM ที่มี VRAM เพียงพอ จู่ ๆ มันก็เป็นหนึ่งใน candidate ที่น่าสนใจที่สุดในชุดนี้
 
 ## VibeThinker
 
@@ -256,51 +256,51 @@ llama-diffusion-cli.exe \
 
 เราลอง VibeThinker สองทาง
 
-แรก เราดึง GGUF `Q4_K_M` มารันผ่าน llama.cpp ตัวเลขเหล่านั้นถูกทิ้ง การรัน Q4 แสดงคำตอบซ้ำ ๆ การตอบสนองที่ไม่จบ latency สูง และพฤติกรรม tool-call อ่อน สำหรับโมเดล 3B การ quantize นี้อาจสูญเสียข้อมูลมากเกินไปสำหรับ use case นี้
+แรกสุด เราดึง GGUF `Q4_K_M` มารันผ่าน llama.cpp ตัวเลขชุดนั้นถูกทิ้ง การรัน Q4 แสดงคำตอบซ้ำ ๆ, response ที่ไม่จบ, latency สูง และพฤติกรรม tool-call ที่อ่อน สำหรับโมเดล 3B การ quantize แบบนี้อาจ lossy เกินไปสำหรับ use case นี้
 
-จากนั้นเรารันโมเดล BF16 ใหม่ผ่าน vLLM บนพอร์ต 8000 ซึ่งให้ข้อมูลจุดที่สะอาดกว่า:
+จากนั้นเราเอารันโมเดล BF16 ใหม่ผ่าน vLLM บน port 8000 ซึ่งให้ข้อมูลจุดที่สะอาดกว่า:
 
 | ตัวชี้วัด | ค่า |
 | --- | ---: |
 | เคสที่รันจบ | 100/100 |
-| transport error | 0 |
-| Parsed calls | 84/100 |
-| ตรงกับ first call แบบ exact | 2/100 |
+| ข้อผิดพลาด transport | 0 |
+| call ที่ parse ได้ | 84/100 |
+| ตรงเป๊ะทั้ง first call | 2/100 |
 | ตรงชื่อ tool | 19/100 |
 | latency เฉลี่ย | 6.20s |
-| latency median | 4.97s |
+| latency ค่ากลาง | 4.97s |
 | latency p95 | 15.13s |
 | เคสที่ช้าที่สุด | 24.4s |
-| VRAM ที่สังเกต | ~26.8 GB จองโดย vLLM |
+| VRAM ที่สังเกตได้ | ~26.8 GB ที่ vLLM จองไว้ |
 
-การรันที่สะอาดกว่านี้ยังคงสนับสนุนคำเตือนจาก upstream model card ของ VibeThinker ระบุว่าไม่ได้ train กับข้อมูล tool-calling หรือ agent-based programming และไม่แนะนำสำหรับ function calling, API orchestration หรือ autonomous coding agent แต่แนะนำงานสไตล์ competitive-programming แทน
+รันที่สะอาดกว่านี้ก็ยังสนับสนุนคำเตือนของ upstream model card ของ VibeThinker ระบุว่าโมเดลนี้ไม่ได้ฝึกมากับข้อมูล tool-calling หรือ programming แบบ agent และไม่แนะนำให้ใช้กับ function calling, API orchestration หรือ agent เขียนโค้ดอัตโนมัติ แต่แนะนำงานสไตล์ competitive programming แทน
 
-สิ่งนั้นปรากฏที่นี่ VibeThinker สร้าง call ในส่วนใหญ่ของเวลา แต่ routing ของ action แรกอ่อน มีคำตอบ no-tool บ่อย และโมเดลมักเลือกพฤติกรรมอ่าน/ตรวจสอบทั่วไปในจุดที่ harness คาดหวัง action เฉพาะของเบราว์เซอร์
+และนั่นปรากฏชัดที่นี่ VibeThinker สร้าง call ในส่วนใหญ่ของเวลา แต่ routing ของ action แรกอ่อนมาก คำตอบที่ไม่เรียก tool พบได้บ่อย และโมเดลมักเลือกพฤติกรรมอ่าน/ตรวจสอบแบบ generic ในจุดที่ harness คาดหวัง action browser ที่ชัดเจน
 
-ดังนั้นการตีความที่ยุติธรรมจึงแคบ: VibeThinker อาจยังน่าสนใจสำหรับโพรมต์ reasoning หรือ competitive-programming แต่ผลลัพธ์ planner ของ WebBrain เหล่านี้ไม่ควรใช้เป็นหลักฐานเห็นด้วยหรือคัดค้าน use case ตั้งใจของมัน
+ดังนั้นการตีความที่แฟร์จึงแคบ: VibeThinker อาจยังน่าสนใจสำหรับ prompt ด้าน reasoning หรือ competitive programming แต่ผลลัพธ์ planner ของ WebBrain เหล่านี้ไม่ควรถูกใช้เป็นหลักฐานเห็นด้วยหรือคัดค้านต่อ use case ที่โมเดลตั้งใจไว้
 
-## สิ่งที่ผมจะทดสอบต่อ
+## สิ่งที่ผมจะทดสอบต่อไป
 
-candidate ในเครื่องในทางปฏิบัติจากชุดนี้คือ DiffusionGemma บน vLLM, Gemma 4 12B Coder และ North Mini Code
+candidate โลคอลที่ใช้ได้จริงจากชุดนี้คือ DiffusionGemma บน vLLM, Gemma 4 12B Coder และ North Mini Code
 
-Gemma เบากว่าและเร็วกว่าในเลน llama.cpp North หนักกว่า ช้ากว่าเล็กน้อย และต้องการ parser workaround แต่เมื่ออนุญาตให้ raw action ผ่านได้ มันก็รันครบทั้งหมดอย่างสะอาด ทั้งสองมีคะแนน exact เท่ากัน และทั้งคู่ใช้ `get_accessibility_tree` มากเกินไป
+Gemma เบากว่าและเร็วกว่าในเส้นทาง llama.cpp North หนักกว่า ช้ากว่าเล็กน้อย และต้องใช้ workaround ของ parser แต่เมื่อ raw actions ผ่านได้แล้ว มันก็รันจบครบทั้งชุดอย่างเรียบร้อย ทั้งคู่มีคะแนน exact match เท่ากัน และทั้งคู่ใช้ `get_accessibility_tree` มากเกินไป
 
-นั่นชี้ว่าการทดลองที่มีประโยชน์ถัดไปอยู่ฝั่งโพรมต์ ไม่ใช่ฝั่งโมเดล:
+นั่นชี้ว่าการทดลองที่มีประโยชน์ถัดไปอยู่ที่ฝั่ง prompt ไม่ใช่ฝั่งโมเดล:
 
-- ทำให้คำสั่ง navigate ตรง ๆ แข็งแกร่งขึ้น
-- ลดการ inspect เมื่อ tab ปัจจุบันชัดเจนว่าไม่เกี่ยวข้อง
-- คงเส้นทาง parser legacy แบบแช่แข็งไว้เพื่อเปรียบเทียบแบบ apples-to-apples
-- รัน Gemma และ North ใหม่หลังเปลี่ยนโพรมต์
+- ทำให้คำสั่ง navigate ตรง ๆ เข้มข้นขึ้น,
+- ลดการ inspect เมื่อ tab ปัจจุบันเห็นชัดว่าไม่เกี่ยวข้อง,
+- คงเส้นทาง parser legacy ที่ freeze ไว้เพื่อเปรียบเทียบแบบ apples-to-apples,
+- รัน Gemma และ North ใหม่หลังเปลี่ยน prompt
 
-DiffusionGemma คือเส้นทางความเร็ว มันเป็นโมเดลที่แปลกที่สุดในชุด และการรันบน vLLM แสดงว่าทำไมผู้คนถึงตื่นเต้นกับมัน: พฤติกรรมโมเดลใหญ่พร้อม latency การ routing ต่ำกว่าหนึ่งวินาทีเมื่ออุ่นแล้ว คำถามที่เหลือคือโพรมต์ที่เปลี่ยนไปจะลดอัตรา no-tool ได้โดยไม่เสียความเร็วไปหรือไม่
+DiffusionGemma คือเส้นทางด้านความเร็ว มันคือโมเดลที่แปลกที่สุดในชุดนี้ และการรันบน vLLM ก็แสดงให้เห็นว่าทำไมผู้คนถึงตื่นเต้นกับมัน: พฤติกรรมระดับโมเดลใหญ่แต่ latency การ routing ต่ำกว่าหนึ่งวินาทีเมื่อ warm แล้ว คำถามที่เหลือคือ การเปลี่ยน prompt จะลดอัตราไม่เรียก tool ลงได้โดยไม่สูญเสียความเร็วเช่นนั้นหรือไม่
 
-VibeThinker ควรอยู่นอกตาราง planner ของ browser agent จนกว่าจะปรากฏ variant ที่ train ด้วย tool
+VibeThinker ควรอยู่นอกตาราง planner ของ browser agent จนกว่าจะปรากฏ variant ที่ฝึกมากับ tool
 
-## เปรียบเทียบกับการรัน planner ก่อนหน้า
+## เปรียบเทียบกับรัน planner ก่อนหน้า
 
-เพื่อเป็นบริบท นี่คือการเปรียบเทียบ first-tool แบบเข้มเดียวกัน across การรันที่บันทึกไว้ซึ่งเราเคยทดสอบมาก่อน นี่ไม่ใช่เลนการให้คะแนนเดียวกันกับโพสต์ benchmark เดือนพฤษภาคม ซึ่งเปรียบเทียบโมเดลกับ consensus และ Sonnet ตารางนี้ replay ผลลัพธ์ที่บันทึกไว้แต่ละอันกับ first call ในอุดมคติ `expected/NNN.json` ปัจจุบัน: exact คือ name บวก args, name คือชื่อ tool เท่านั้น
+เพื่อเป็นบริบท นี่คือ comparison first-tool แบบเข้มชุดเดียวกันกับการรันที่เราเก็บไว้และเคยทดสอบมาก่อน นี่ไม่ใช่เลนส์ให้คะแนนแบบเดียวกับโพสต์ benchmark เดือนพฤษภาคม ซึ่งเปรียบเทียบโมเดลกับ consensus และ Sonnet ตารางนี้ replay ผลลัพธ์ที่เก็บไว้แต่ละตัวกับ first call ในอุดมคติ `expected/NNN.json` ปัจจุบัน: exact คือชื่อ tool บวก arg, name คือชื่อ tool อย่างเดียว
 
-| โมเดล | Parsed calls | Exact | Name | latency median |
+| โมเดล | call ที่ parse ได้ | Exact | Name | latency ค่ากลาง |
 | --- | ---: | ---: | ---: | ---: |
 | MiniMax M2.7 | 88/100 | 23% | 36% | 3.0s |
 | Claude Sonnet 4.6 | 92/100 | 19% | 41% | 2.8s |
@@ -322,44 +322,44 @@ VibeThinker ควรอยู่นอกตาราง planner ของ brow
 | Qwen 3.5 2B | 89/100 | 4% | 7% | 0.78s |
 | VibeThinker 3B BF16 | 84/100 | 2% | 19% | 5.0s |
 
-การเปรียบเทียบที่มีประโยชน์กว่าคือแยกตามคลาส
+การเปรียบเทียบที่เป็นประโยชน์กว่าคือเทียบตามคลาส
 
-### Mid dense: Gemma 4 12B Coder vs Qwen 3.5 9B
+### ระดับกลางแบบ dense: Gemma 4 12B Coder vs Qwen 3.5 9B
 
-Gemma 4 12B Coder ใกล้เคียงกับ Qwen 3.5 9B ในแง่แนวคิดที่สุด: local planner ขนาดกลางแบบ dense-ish ที่ควรอยู่ต่ำกว่าเทียร์โมเดลยักษ์อย่างสบาย
+Gemma 4 12B Coder คล้ายกับ Qwen 3.5 9B มากที่สุดในเชิงแนวทาง: planner โลคอลขนาดกลางแบบ dense-ish ที่ควรพอดีอย่างสบายใต้ tier โมเดลขนาดยักษ์
 
-| โมเดล | Parsed calls | Exact | Name | latency median |
+| โมเดล | call ที่ parse ได้ | Exact | Name | latency ค่ากลาง |
 | --- | ---: | ---: | ---: | ---: |
 | Qwen 3.5 9B | 90/100 | 15% | 35% | 0.91s |
 | Gemma 4 12B Coder Q4 | 94/100 | 9% | 26% | 1.9s |
 
-Gemma ชนะด้าน parseability แต่ Qwen 3.5 9B ยังเป็น router ของ action แรกที่ดีกว่าใน strict replay ที่บันทึกไว้นี้ จุดอ่อนของ Gemma ไม่ใช่รูปแบบ แต่คือการเลือก action: การเรียก `get_accessibility_tree` ที่ปลอดภัยแต่ทั่วไปมากเกินไปในจุดที่ Qwen มักเลือก tool ที่คาดหวังตรง ๆ มากกว่า
+Gemma ชนะด้าน parse ได้ แต่ Qwen 3.5 9B ก็ยังเป็น router ของ action แรกที่ดีกว่าใน strict replay ที่เก็บไว้ชุดนี้ จุดอ่อนของ Gemma ไม่ใช่ format แต่คือการเลือก action: มี call `get_accessibility_tree` ที่ปลอดภัยแต่ generic มากเกินไป ในจุดที่ Qwen มักเลือก tool ที่คาดหวังโดยตรงมากกว่า
 
-### Mini class: VibeThinker 3B vs Gemma 4 E4B vs Qwen 3.5 4B
+### คลาส mini: VibeThinker 3B vs Gemma 4 E4B vs Qwen 3.5 4B
 
-การเปรียบเทียบโมเดลเล็กคือจุดที่ VibeThinker ต้องพิสูจน์ว่าถ่ายโอน reasoning ไปสู่การใช้ tool ของ browser agent ได้ เมื่อเทียบกับการรัน mini class ก่อนหน้า มันทำไม่ได้
+การเปรียบเทียบโมเดลขนาดเล็กคือจุดที่ VibeThinker ต้องพิสูจน์ว่ามันถ่ายโอน reasoning ไปสู่การใช้ tool ของ browser agent ได้ เมื่อเทียบกับรันคลาส mini ก่อนหน้า มันทำไม่ได้
 
-| โมเดล | Parsed calls | Exact | Name | latency median |
+| โมเดล | call ที่ parse ได้ | Exact | Name | latency ค่ากลาง |
 | --- | ---: | ---: | ---: | ---: |
 | Gemma 4 E4B | 87/100 | 14% | 35% | 4.5s |
 | Qwen 3.5 4B | 82/100 | 12% | 33% | 5.4s |
 | VibeThinker 3B BF16 | 84/100 | 2% | 19% | 5.0s |
 
-สิ่งนี้ทำให้ข้อสรุปเรื่อง VibeThinker ชัดเจนขึ้น แม้ใช้ BF16/vLLM แทนการรัน Q4 GGUF ที่แย่ มันยังตามหลังทั้ง Gemma 4 E4B และ Qwen 3.5 4B อย่างห่างทั้งด้าน exact และ name-only matching ซึ่งสอดคล้องกับคำเตือนใน model card: VibeThinker อาจเป็นโมเดล competitive-programming/reasoning แต่ไม่ใช่โมเดล planner ของ browser agent
+นี่ทำให้ข้อสรุปเรื่อง VibeThinker ชัดเจนขึ้น แม้จะใช้ BF16/vLLM แทนการรัน GGUF Q4 ที่แย่ มันก็ยังตามหลังทั้ง Gemma 4 E4B และ Qwen 3.5 4B อยู่ไกลมากในด้าน exact และ name-only matching ซึ่งสอดคล้องกับคำเตือนใน model card: VibeThinker อาจเป็นโมเดล competitive-programming/reasoning แต่ไม่ใช่โมเดล planner ของ browser agent
 
-### Large MoE class: North vs Qwen 3.6 35B-A3B vs Gemma 4 26B
+### คลาส MoE ขนาดใหญ่: North vs Qwen 3.6 35B-A3B vs Gemma 4 26B
 
-North อยู่ในเทียร์ local ขนาดใหญ่ ซึ่งคำถามคือโมเดลที่หนักกว่าให้ routing ที่ดีกว่า candidate MoE ขนาดใหญ่รุ่นเก่าหรือไม่
+North อยู่ใน tier โลคอลขนาดใหญ่ ซึ่งคำถามคือโมเดลที่หนักกว่าให้ routing ดีกว่า candidate MoE ขนาดใหญ่รุ่นเก่าหรือไม่
 
-| โมเดล | Parsed calls | Exact | Name | latency median |
+| โมเดล | call ที่ parse ได้ | Exact | Name | latency ค่ากลาง |
 | --- | ---: | ---: | ---: | ---: |
 | Qwen 3.6 35B-A3B | 90/100 | 18% | 38% | 10.3s |
 | Gemma 4 26B-A4B | 87/100 | 13% | 30% | 1.4s |
 | DiffusionGemma 26B-A4B vLLM | 79/100 | 10% | 26% | 0.35s |
 | North Mini Code Q4 | 93/100 | 9% | 24% | 3.2s |
 
-North มีแนวโน้มดีในเชิงปฏิบัติการ เพราะโหลดได้ พอดี และสร้าง action ที่ parse ได้หลัง workaround `--skip-chat-parsing` แต่มันไม่ชนะโมเดล local ขนาดใหญ่รุ่นเก่าด้านคุณภาพ action แรก Qwen 3.6 35B-A3B ยังเป็นจุดอ้างอิงการเลือก action ของเทียร์ใหญ่ Gemma 4 26B-A4B ยังคุณภาพ routing แบบเข้มดีกว่า DiffusionGemma ใน replay ที่บันทึกไว้นี้ แต่ DiffusionGemma คือ outlier ด้านความเร็ว: median 0.35s เทียบกับ 1.4s ของ Gemma 26B และ 10.3s ของ Qwen 35B
+North มีแนวโน้มในเชิงปฏิบัติการ เพราะมันโหลดได้ พอดี และสร้าง action ที่ parse ได้หลังใช้ workaround `--skip-chat-parsing` แต่มันไม่ได้ชนะโมเดลโลคอลขนาดใหญ่รุ่นเก่าในด้านคุณภาพ action แรก Qwen 3.6 35B-A3B ยังคงเป็นบรรทัดฐานของการเลือก action ใน tier ใหญ่ Gemma 4 26B-A4B ยังมีคุณภาพ routing แบบเข้มดีกว่า DiffusionGemma ใน replay ที่เก็บไว้ชุดนี้ แต่ DiffusionGemma คือ outlier ด้านความเร็ว: ค่ากลาง 0.35s เทียบกับ 1.4s ของ Gemma 26B และ 10.3s ของ Qwen 35B
 
-latency ของ Qwen นั้นไม่ควรอ่านเป็นคำตัดสินสุดท้ายของโมเดล ที่ราวสิบวินาที มันช้ากว่าการรันราวหนึ่งวินาทีของ Gemma 4 26B และเส้นทาง vLLM ที่อุ่นแล้วต่ำกว่าหนึ่งวินาทีของ DiffusionGemma มาก แต่ผมยังเชื่อว่ามีพื้นที่ปรับปรุง Qwen 3.6 35B-A3B ด้วยการตั้งค่า vLLM ที่ดีกว่า สัญญาณคุณภาพแข็งแกร่งพอที่ serving stack ควรได้รับการ tuning เพิ่มก่อนที่เราจะมองช่องว่าง latency ว่าถาวร
+latency ของ Qwen นั้นไม่ควรอ่านเป็นคำตัดสินสุดท้ายของโมเดล ที่ราวสิบวินาที มันช้ากว่ารันราวหนึ่งวินาทีของ Gemma 4 26B และเส้นทาง vLLM ที่ warm แล้วต่ำกว่าหนึ่งวินาทีของ DiffusionGemma มาก แต่ผมยังเชื่อว่ามีพื้นที่ให้ปรับปรุง Qwen 3.6 35B-A3B ด้วยการตั้งค่า vLLM ที่ดีกว่านี้ สัญญาณด้านคุณภาพแข็งแรงพอที่ serving stack สมควรได้รับการ tuning เพิ่ม ก่อนที่เราจะมองว่าช่องว่างด้าน latency เป็นเรื่องถาวร
 
-โมเดลใหม่ไม่ชนะผู้นำก่อนหน้าด้านความแม่นยำของ action แรกแบบเข้ม สัญญาณที่แข็งแรงกว่าของพวกมันคือเชิงปฏิบัติการ: DiffusionGemma เร็วจริงผ่าน vLLM และมี vision, Gemma 4 12B Coder เบาและ parse ได้, North Mini Code หนักแต่ parse ได้เช่นกันเมื่อรูปแบบ action native ของมันผ่านได้ ทั้งสามต้องทำงานกับโพรมต์ก่อนจะท้าทายการรัน Qwen, MiniMax, Sonnet หรือ Nemotron รุ่นเก่าด้านการเลือก action
+โมเดลใหม่ไม่ได้ชนะผู้นำเดิมในด้านความแม่นของ action แรกแบบเข้ม สัญญาณที่แข็งแรงกว่าของพวกมันเป็นเชิงปฏิบัติการ: DiffusionGemma เร็วจริงผ่าน vLLM และมี vision, Gemma 4 12B Coder เบาและ parse ได้, ส่วน North Mini Code หนักแต่ก็ parse ได้เมื่อปล่อยให้ format action แบบ native ของมันผ่านเข้ามา ทั้งสามต้องทำงานด้าน prompt ก่อนจะมาท้าชิงการเลือก action ของรัน Qwen, MiniMax, Sonnet หรือ Nemotron ที่เก่ากว่า
