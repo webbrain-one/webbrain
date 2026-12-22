@@ -1,9 +1,11 @@
 package app
 
 import (
+	"context"
 	"errors"
 	"io"
 	"net/http"
+	"regexp"
 
 	"github.com/esokullu/webbrain-systray/internal/speech"
 	"github.com/gin-gonic/gin"
@@ -100,16 +102,43 @@ func readRecording(r *http.Request) ([]byte, string, error) {
 	return wav, lang, nil
 }
 
+// The extension generates a fresh UUID for each microphone session. Only the
+// final WAV from the same extension and session can interrupt its preview.
+var dictationHeader = regexp.MustCompile(`^(preview|final) ([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$`)
+
+func recordingFromHeaders(h http.Header) (speech.Recording, bool) {
+	values := h.Values("X-WebBrain-Dictation")
+	if len(values) == 0 {
+		return speech.Recording{}, true // Older extensions send only a final WAV.
+	}
+	if len(values) != 1 || len(h.Values("Origin")) != 1 {
+		return speech.Recording{}, false
+	}
+	fields := dictationHeader.FindStringSubmatch(values[0])
+	if fields == nil {
+		return speech.Recording{}, false
+	}
+	return speech.Recording{Origin: h.Get("Origin"), ID: fields[2], Preview: fields[1] == "preview"}, true
+}
+
 func (a *App) transcribe(c *gin.Context) {
 	r := c.Request
+	recording, ok := recordingFromHeaders(r.Header)
+	if !ok {
+		fail(c, http.StatusBadRequest, errors.New("invalid dictation header"))
+		return
+	}
 	r.Body = http.MaxBytesReader(c.Writer, r.Body, speech.MaxBytes+16384)
 	wav, language, err := readRecording(r)
 	if err != nil {
 		fail(c, http.StatusBadRequest, err)
 		return
 	}
-	text, err := a.Speech.Transcribe(r.Context(), wav, language)
+	text, err := a.Speech.TranscribeRecording(r.Context(), wav, language, recording)
 	switch {
+	case recording.Preview && errors.Is(err, context.Canceled):
+		// Stop superseding a preview is an expected end to the request.
+		c.Status(http.StatusNoContent)
 	case errors.Is(err, speech.ErrBusy):
 		fail(c, http.StatusConflict, err)
 	case errors.Is(err, speech.ErrMissing):

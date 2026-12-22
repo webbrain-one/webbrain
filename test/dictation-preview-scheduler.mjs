@@ -35,18 +35,19 @@ async function replyWithIds(f, first, last) {
   return ids;
 }
 
-function fixture(t, language = 'tr') {
+function fixture(t, language = 'tr', { ignoreAbort = false } = {}) {
   const session = new AbortController();
   const requests = [], shown = [], recording = [];
   let now = 0, overlap = false;
   t.mock.timers.enable({ apis: ['setTimeout'] });
   t.mock.method(performance, 'now', () => now);
-  t.mock.method(globalThis, 'fetch', (url, { signal, body }) => new Promise((resolve, reject) => {
+  t.mock.method(globalThis, 'fetch', (url, { signal, body, headers }) => new Promise((resolve, reject) => {
     const file = body.get('file');
     const last = requests.at(-1);
     if (last && !last.replied && !last.signal.aborted) overlap = true;
-    requests.push({ url, signal, file, frames: (file.size - 44) / 3200, resolve });
-    signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+    const dictation = new Headers(headers).get('X-WebBrain-Dictation');
+    requests.push({ url, signal, file, dictation, frames: (file.size - 44) / 3200, resolve });
+    if (!ignoreAbort) signal.addEventListener('abort', () => reject(signal.reason), { once: true });
   }));
   const preview = createOfflinePreview({ ...target, language }, session.signal, text => shown.push(text));
   t.after(() => {
@@ -79,6 +80,7 @@ function fixture(t, language = 'tr') {
       request.resolve(Response.json({ text }, { status }));
       await tick();
     },
+    stop: preview.stop,
     finish: () => preview.finish(recording),
   };
 }
@@ -267,36 +269,44 @@ test('a stuck preview times out independently and leaves the final recording int
   assert.equal(await result, 'Complete');
 });
 
-test('Stop ignores a preview that finishes while waiting and sends all captured audio', async t => {
-  const f = fixture(t);
+test('Stop immediately sends the full WAV even if the preview fetch ignores abort', async t => {
+  const f = fixture(t, 'tr', { ignoreAbort: true });
   f.frames(40);
+  const preview = f.requests[0];
   const result = f.finish();
-  await f.reply('late preview');
-  assert.deepEqual(f.shown, []);
+  assert.ok(preview.signal.aborted);
+  assert.equal(f.finish(), result);
   assert.equal(f.requests.length, 2);
+  assert.match(preview.dictation, /^preview [0-9a-f-]{36}$/);
+  assert.equal(f.requests[1].dictation, preview.dictation.replace('preview ', 'final '));
   assert.deepEqual(await frameIds(f.requests[1]), range(1, 40));
   await f.reply('Final transcript');
   assert.equal(await result, 'Final transcript');
+  preview.resolve(Response.json({ text: 'late preview' }));
+  await tick();
+  assert.deepEqual(f.shown, []);
+  assert.equal(f.requests.length, 2);
 });
 
-test('cancelling while Stop waits on an active preview suppresses the final upload', async t => {
+test('cancellation during the audio flush prevents the final upload', async t => {
   const f = fixture(t);
   f.frames(30);
-  const result = assert.rejects(f.finish(), { name: 'AbortError' });
-  f.session.abort();
-  await result;
-  await f.advance(1000);
+  f.stop();
   assert.ok(f.requests[0].signal.aborted);
+  f.frames(25);
+  f.session.abort();
+  await assert.rejects(f.finish(), { name: 'AbortError' });
+  await f.advance(1000);
   assert.equal(f.requests.length, 1);
   assert.deepEqual(f.shown, []);
 });
 
-test('Stop bounds the wait for an unfinished preview and the number of busy retries', async t => {
+test('legacy busy retries remain bounded and keep the same recording ID', async t => {
   const f = fixture(t);
   f.frames(30);
   const result = f.finish().catch(error => error);
-  await f.advance(250);
   assert.ok(f.requests[0].signal.aborted);
+  assert.equal(f.requests.length, 2);
   for (const delay of [100, 200, 400, 800]) {
     await f.reply('busy', 409);
     await f.advance(delay);
@@ -304,6 +314,8 @@ test('Stop bounds the wait for an unfinished preview and the number of busy retr
   await f.reply('busy', 409);
   assert.match((await result).message, /HTTP 409/);
   assert.deepEqual(f.requests.map(r => r.frames), [25, 30, 30, 30, 30, 30]);
+  const final = f.requests[0].dictation.replace('preview ', 'final ');
+  assert.ok(f.requests.slice(1).every(r => r.dictation === final));
   assert.ok(f.requests.every(r => r.url === target.url));
   assert.deepEqual(f.shown, []);
 });

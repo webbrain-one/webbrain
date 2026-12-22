@@ -105,7 +105,7 @@ export function wav(chunks, rate) {
   return new Blob([view, ...chunks], { type: 'audio/wav' });
 }
 
-export async function transcribe(target, chunks, signal) {
+export async function transcribe(target, chunks, signal, dictation) {
   const body = new FormData();
   body.append('file', wav(chunks, target.rate), 'dictation.wav');
   if (target.cloud) {
@@ -116,8 +116,10 @@ export async function transcribe(target, chunks, signal) {
     body.append('model', target.model);
     body.append('response_format', 'json');
   }
+  const headers = speechHeaders(target);
+  if (target.local && dictation) headers['X-WebBrain-Dictation'] = dictation;
   const res = await fetch(target.url, {
-    method: 'POST', body, headers: speechHeaders(target), signal,
+    method: 'POST', body, headers, signal,
     credentials: 'omit', redirect: 'error', cache: 'no-store',
   });
   if (!res.ok) throw Object.assign(new Error('HTTP ' + res.status), { status: res.status });

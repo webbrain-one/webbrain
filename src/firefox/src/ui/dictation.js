@@ -140,6 +140,7 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
   async function finish(session) {
     if (session !== active || session.state !== 'recording') return;
     session.state = 'processing';
+    session.preview?.stop();
     clearTimeout(session.timeout);
     status.textContent = t('st.providers.loading');
     mic.title = t('sp.plan.cancel');

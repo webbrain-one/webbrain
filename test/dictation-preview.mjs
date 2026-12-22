@@ -19,7 +19,7 @@ async function installFixture(language) {
   const uploads = window.uploads = [];
   window.reports = [];
   window.edits = [];
-  let track, port, recorded, busy = false;
+  let track, port, recorded, pending;
   navigator.mediaDevices.getUserMedia = async () => {
     recorded = [];
     track = { stopped: false, stop() { this.stopped = true; } };
@@ -39,6 +39,7 @@ async function installFixture(language) {
         close() {},
         postMessage(message) {
           if (message !== 'flush') throw Error('unexpected worklet message');
+          if (pending && !pending.aborted) errors.push('preview still running when the microphone flush begins');
           // Include a short last frame that was never available to a preview.
           window.emit(1, 0, 147);
           this.onmessage({ data: null });
@@ -62,19 +63,25 @@ async function installFixture(language) {
     const origin = 'http://127.0.0.1:9889/v1/audio/';
     const sent = new Headers(headers);
     if (credentials !== 'omit' || redirect !== 'error' || cache !== 'no-store'
-        || sent.get('X-WebBrain-Client') !== 'extension' || [...sent].length !== 1) {
+        || sent.get('X-WebBrain-Client') !== 'extension') {
       errors.push('unexpected credentials or headers');
     }
     if (url === origin + 'status' && method === 'GET') {
+      if ([...sent].length !== 1) errors.push('extra header on model check');
       return Response.json({ ready: true, model: 'whisper-large-v3-turbo' });
     }
     if (url !== origin + 'transcriptions' || method !== 'POST') {
       errors.push('unexpected destination: ' + url);
       throw Error('offline only');
     }
-    if (busy) errors.push('overlapping transcriptions');
-    busy = true;
+    if (pending && !pending.aborted) errors.push('overlapping live transcriptions');
+    pending = signal;
     const final = track.stopped;
+    const header = sent.get('X-WebBrain-Dictation');
+    const marker = /^(preview|final) ([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/.exec(header);
+    if ([...sent].length !== 2 || marker?.[1] !== (final ? 'final' : 'preview')) {
+      errors.push('invalid dictation priority header');
+    }
     const bytes = await body.get('file').arrayBuffer();
     const view = new DataView(bytes);
     const pcm = new Int16Array(bytes, 44);
@@ -91,8 +98,8 @@ async function installFixture(language) {
     if ([...body.keys()].sort().join(',') !== (language ? 'file,language' : 'file')) {
       errors.push('unexpected multipart fields');
     }
-    const result = await new Promise(resolve => uploads.push({ final, signal, resolve, language }));
-    busy = false;
+    const result = await new Promise(resolve => uploads.push({ final, signal, resolve, language, id: marker?.[2] }));
+    if (pending === signal) pending = undefined;
     return result;
   };
   const unexpected = () => errors.push('unexpected side effect');
@@ -155,15 +162,16 @@ async function recording(t, browser, build, { language, expectedReports = [] } =
     await mic.click();
     await page.locator('#mic.listening').waitFor();
   };
-  const reply = (text, status = 200) => page.evaluate(async ([text, status]) => {
-    uploads.at(-1).resolve(Response.json({ text }, { status }));
+  const reply = (text, status = 200, index = -1) => page.evaluate(async ([text, status, index]) => {
+    uploads.at(index).resolve(Response.json({ text }, { status }));
     await new Promise(requestAnimationFrame);
-  }, [text, status]);
+  }, [text, status, index]);
   const waitForUpload = count => page.waitForFunction(n => uploads.length === n, count);
   await start();
   return {
     page, mic, draft, output, start, waitForUpload, reply,
     languages: () => page.evaluate(() => uploads.map(u => u.language)),
+    ids: () => page.evaluate(() => uploads.map(u => u.id)),
     speak: (voice, quiet) => page.evaluate(([v, q]) => emit(v, q), [voice, quiet]),
     async finish(expectedDraft, previews, attempts = 1) {
       await waitForUpload(previews + attempts);
@@ -179,6 +187,22 @@ async function recording(t, browser, build, { language, expectedReports = [] } =
 }
 
 for (const [build, engine] of Object.entries({ chrome: chromium, firefox })) {
+  test(build + ' direct Companion calls, custom endpoints and Cloud never receive dictation priority', async t => {
+    const { transcribe, speechDestination } = await import(`../src/${build}/src/ui/dictation-audio.js`);
+    const sent = [];
+    t.mock.method(globalThis, 'fetch', async (_url, { headers }) => {
+      sent.push(new Headers(headers).has('X-WebBrain-Dictation'));
+      return Response.json({ text: 'test' });
+    });
+    const chunks = [new Int16Array(2400)];
+    const { signal } = new AbortController();
+    await transcribe({ local: true, rate: 16000 }, chunks, signal);
+    const priority = 'final ' + crypto.randomUUID();
+    await transcribe({ ...speechDestination(null), device: 'test' }, chunks, signal, priority);
+    await transcribe(speechDestination({ baseUrl: 'http://localhost:8327/v1', model: 'custom' }), chunks, signal, priority);
+    assert.deepEqual(sent, [false, false, false]);
+  });
+
   test(build + ' offline Companion dictation', async t => {
     const browser = await engine.launch({ headless: true });
     t.after(() => browser.close());
@@ -202,21 +226,23 @@ for (const [build, engine] of Object.entries({ chrome: chromium, firefox })) {
       await r.mic.click();
       await r.finish('My changes', 2);
       assert.deepEqual(await r.languages(), ['tr', 'tr', 'tr']);
+      assert.equal(new Set(await r.ids()).size, 1, 'all previews and the final share a recording ID');
     });
 
-    await t.test('a pause triggers a preview, and stopping releases the microphone before waiting for it', async t => {
+    await t.test('Stop sends the flushed recording even if a pause preview ignores the abort', async t => {
       const r = await recording(t, browser, build, { language: 'auto' });
       await r.speak(8, 6);
       await r.waitForUpload(1);
       await r.speak(30);
       await r.mic.click();
-      await r.page.waitForFunction(() => track.stopped);
-      assert.equal(await r.page.evaluate(() => uploads.length), 1);
-      await r.reply('too late');
       await r.waitForUpload(2);
-      assert.doesNotMatch(await r.output.textContent(), /too late/);
+      assert.equal(await r.page.evaluate(() => track.stopped && uploads[0].signal.aborted && !uploads[1].signal.aborted), true);
       await r.finish('Draft', 1);
+      await r.reply('too late', 200, 0);
+      assert.equal(await r.output.textContent(), '');
+      assert.deepEqual(await r.page.evaluate(() => edits), ['Draft Finished transcript']);
       assert.deepEqual(await r.languages(), [null, null], 'automatic detection omits language on both WAVs');
+      assert.equal(new Set(await r.ids()).size, 1);
     });
 
     await t.test('Escape during a preview cannot overwrite a fresh recording or trigger a final upload', async t => {
@@ -239,6 +265,9 @@ for (const [build, engine] of Object.entries({ chrome: chromium, firefox })) {
       await r.mic.click();
       await r.finish('Draft', 2);
       assert.deepEqual(await r.languages(), ['tr', 'en', 'en']);
+      const [cancelled, preview, final] = await r.ids();
+      assert.notEqual(cancelled, preview, 'a new recording gets a fresh ID');
+      assert.equal(preview, final);
     });
 
     await t.test('a tab change suppresses late previews and the final transcript in the other tab', async t => {
@@ -306,22 +335,22 @@ for (const [build, engine] of Object.entries({ chrome: chromium, firefox })) {
       await r.waitForUpload(1);
       await r.reply('busy', 409);
       await r.finish('Draft', 0, 2);
+      assert.equal(new Set(await r.ids()).size, 1);
     });
 
-    await t.test('Stop aborts a slow preview and keeps the selected language through a busy worker retry', async t => {
+    await t.test('legacy Companion busy retries keep the recording ID and language after Stop', async t => {
       const r = await recording(t, browser, build, { language: 'en' });
       await r.speak(27);
       await r.waitForUpload(1);
       await r.mic.click();
-      // Let the scheduler's grace period expire before delivering a stale response.
-      await r.page.waitForFunction(() => track.stopped && uploads[0].signal.aborted);
-      await r.reply('late guess');
       await r.waitForUpload(2);
+      await r.reply('late guess', 200, 0);
       assert.doesNotMatch(await r.output.textContent(), /late guess/);
       assert.equal(await r.page.evaluate(() => uploads[1].signal.aborted), false);
       await r.reply('busy', 409);
       await r.finish('Draft', 1, 2);
       assert.deepEqual(await r.languages(), ['en', 'en', 'en']);
+      assert.equal(new Set(await r.ids()).size, 1);
     });
 
     await t.test('a failed final transcription never promotes provisional text to the draft', async t => {

@@ -2,6 +2,7 @@ package app
 
 import (
 	"bytes"
+	"context"
 	"mime/multipart"
 	"net/http"
 	"net/http/httptest"
@@ -9,6 +10,7 @@ import (
 	"testing"
 
 	"github.com/esokullu/webbrain-systray/internal/settings"
+	"github.com/esokullu/webbrain-systray/internal/speech"
 	"github.com/gin-gonic/gin"
 )
 
@@ -63,6 +65,64 @@ func TestSpeechRoutes(t *testing.T) {
 		e.ServeHTTP(w, r)
 		if w.Code != tc.code || (tc.code == http.StatusOK && !strings.Contains(w.Body.String(), `"ready":false`)) {
 			t.Errorf("%+v: %d %s", tc, w.Code, w.Body.String())
+		}
+	}
+}
+
+func dictationRequest(origin string, headers []string) *http.Request {
+	var body bytes.Buffer
+	form := multipart.NewWriter(&body)
+	file, _ := form.CreateFormFile("file", "test.wav")
+	file.Write(speech.NewWAV(100))
+	form.Close()
+	req := httptest.NewRequest(http.MethodPost, "http://127.0.0.1:8327/v1/audio/transcriptions", &body)
+	req.RemoteAddr = "127.0.0.1:52210"
+	req.Header.Set("Content-Type", form.FormDataContentType())
+	req.Header.Set("X-WebBrain-Client", "extension")
+	req.Header.Set("Origin", origin)
+	for _, h := range headers {
+		req.Header.Add("X-WebBrain-Dictation", h)
+	}
+	return req
+}
+
+func TestDictationRecordingScope(t *testing.T) {
+	const id = "4a3a72c6-f67d-47c8-baf7-06387d3fb9a4"
+	_, e := speechTestApp(t)
+	for _, origin := range []string{"chrome-extension://test", "moz-extension://test"} {
+		for _, tc := range []struct {
+			headers []string
+			want    speech.Recording
+			code    int
+		}{
+			{nil, speech.Recording{}, 503},
+			{[]string{"preview " + id}, speech.Recording{Origin: origin, ID: id, Preview: true}, 503},
+			{[]string{"final " + id}, speech.Recording{Origin: origin, ID: id}, 503},
+			{[]string{"preview " + id, "final " + id}, speech.Recording{}, 400},
+			{[]string{"cancel " + id}, speech.Recording{}, 400},
+			{[]string{"final "}, speech.Recording{}, 400},
+			{[]string{"final not-a-uuid"}, speech.Recording{}, 400},
+			{[]string{""}, speech.Recording{}, 400},
+		} {
+			req := dictationRequest(origin, tc.headers)
+			if got, ok := recordingFromHeaders(req.Header); got != tc.want || ok != (tc.code != 400) {
+				t.Errorf("%q: recording = %+v, ok = %t", tc.headers, got, ok)
+			}
+			w := httptest.NewRecorder()
+			e.ServeHTTP(w, req)
+			// A valid recording reaches the manager, with no model in the test profile.
+			if w.Code != tc.code {
+				t.Errorf("%q: got %d, want %d", tc.headers, w.Code, tc.code)
+			}
+			if tc.want.Preview {
+				ctx, cancel := context.WithCancel(req.Context())
+				cancel()
+				w = httptest.NewRecorder()
+				e.ServeHTTP(w, dictationRequest(origin, tc.headers).WithContext(ctx))
+				if w.Code != http.StatusNoContent || w.Body.Len() != 0 {
+					t.Errorf("cancelled preview: got %d %s", w.Code, w.Body.String())
+				}
+			}
 		}
 	}
 }

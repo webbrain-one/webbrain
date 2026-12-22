@@ -173,9 +173,10 @@ Whisper can revise it as more speech arrives. On slower computers, updates
 come less often and a short recording may finish before the first preview.
 Choosing a specific language can reduce that delay.
 
-Stop releases the microphone and sends the complete recording for the final
-transcript. Only that transcript is appended to the current draft. Escape
-cancels the recording and discards the preview.
+Stop immediately cancels any outstanding preview, collects the last audio
+samples and releases the microphone. The extension sends the complete
+recording for the final transcript. Only that transcript is appended to the
+current draft. Escape cancels the recording and discards the preview.
 
 On Windows x64 with an NVIDIA driver supporting CUDA 12.4 or newer, open
 **Models → Offline dictation** in Companion after installing Whisper. Choose
@@ -201,9 +202,16 @@ The loopback-only API requires `X-WebBrain-Client: extension`. Check
 `GET /v1/audio/status` for `ready` and `model`. An extension origin can
 `POST /v1/audio/transcriptions` with multipart `file` (canonical mono PCM16
 16 kHz WAV, at most five minutes) and optional `language` (e.g. `tr`, default
-`auto`) for a JSON `text` result. One request at a time. There is no remote
-fallback. Audio and transcripts are never written to temporary files by the
-service. LAN access stays disabled for speech even with network sharing on.
+`auto`) for a JSON `text` result. There is no remote fallback. Audio and
+transcripts are never written to temporary files by the service. LAN access
+stays disabled for speech even with network sharing on.
+
+Companion runs one transcription at a time. For previews, the extension
+generates a fresh UUID per recording and sends `X-WebBrain-Dictation` with
+`preview <uuid>` or `final <uuid>`. A final request from the same extension
+origin and recording cancels its preview and takes the next turn as soon
+as Whisper exits. Other requests still receive HTTP 409 while busy. Older
+extensions can omit the header for independent transcriptions.
 
 ### Global voice commands on macOS
 

@@ -88,11 +88,26 @@ type Status struct {
 	CUDAError      string            `json:"cuda_error,omitempty"`
 }
 
+// Recording identifies one browser dictation. The zero value is an
+// independent request and cannot interrupt another transcription.
+type Recording struct {
+	Origin, ID string
+	Preview    bool
+}
+
+type activePreview struct {
+	recording Recording
+	cancel    context.CancelFunc
+	done      chan struct{}
+	reserved  bool // a matching final owns the next turn
+}
+
 type Manager struct {
 	parent         context.Context
 	changed        func()
 	mu             sync.Mutex
 	running        bool
+	preview        *activePreview
 	cancel         context.CancelFunc
 	progress       download.Progress
 	failure        string
@@ -239,42 +254,98 @@ func (m *Manager) Remove() error {
 
 // TranscribeCommand is only for the native push-to-talk gesture.
 func (m *Manager) TranscribeCommand(ctx context.Context, wav []byte) (string, error) {
-	return m.transcribe(ctx, wav, "auto", true)
+	return m.transcribe(ctx, wav, "auto", true, Recording{})
 }
 
 func (m *Manager) Transcribe(ctx context.Context, wav []byte, language string) (string, error) {
-	return m.transcribe(ctx, wav, language, false)
+	return m.TranscribeRecording(ctx, wav, language, Recording{})
 }
 
-func (m *Manager) transcribe(ctx context.Context, wav []byte, language string, command bool) (string, error) {
+// TranscribeRecording permits only a recording's final WAV to replace its preview.
+func (m *Manager) TranscribeRecording(ctx context.Context, wav []byte, language string, recording Recording) (string, error) {
+	return m.transcribe(ctx, wav, language, false, recording)
+}
+
+func (m *Manager) beginTranscription(ctx context.Context, cancel context.CancelFunc, recording Recording) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.cancel != nil || m.parent.Err() != nil {
+		return ErrBusy
+	}
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	if m.running {
+		p := m.preview
+		if p == nil || p.reserved || recording.Preview || recording.ID == "" || recording.Origin == "" ||
+			p.recording.ID != recording.ID || p.recording.Origin != recording.Origin {
+			return ErrBusy
+		}
+		// Keep running true across teardown. The worker may need m.mu
+		// to close, so neither cancellation nor waiting holds it.
+		p.reserved = true
+		m.mu.Unlock()
+		p.cancel()
+		select {
+		case <-p.done:
+		case <-ctx.Done():
+		}
+		m.mu.Lock()
+		if m.preview == p {
+			// The final was abandoned before the preview finished.
+			p.reserved = false
+			return ctx.Err()
+		}
+		// The preview already handed over ownership. Even a cancelled
+		// final must now release it via endTranscription.
+		return nil
+	}
+	if m.failure != "" || !ready() {
+		return ErrMissing
+	}
+	m.running = true
+	if recording.Preview {
+		m.preview = &activePreview{recording: recording, cancel: cancel, done: make(chan struct{})}
+	}
+	return nil
+}
+
+func (m *Manager) endTranscription() {
+	m.mu.Lock()
+	p := m.preview
+	m.preview = nil
+	m.running = p != nil && p.reserved
+	if p != nil {
+		close(p.done)
+	}
+	m.mu.Unlock()
+	m.changed()
+}
+
+func (m *Manager) transcribe(ctx context.Context, wav []byte, language string, command bool, recording Recording) (string, error) {
 	if language == "" {
 		language = "auto"
 	}
-	if !ValidWAV(wav) || !validLanguage(language) {
+	if !ValidWAV(wav) || !validLanguage(language) ||
+		(recording != (Recording{}) && (recording.ID == "" || recording.Origin == "")) {
 		return "", ErrInvalid
 	}
-	m.mu.Lock()
-	if m.running || m.cancel != nil || m.parent.Err() != nil {
-		m.mu.Unlock()
-		return "", ErrBusy
-	}
-	if m.failure != "" || !ready() {
-		m.mu.Unlock()
-		return "", ErrMissing
-	}
-	m.running = true
-	m.mu.Unlock()
-	m.changed()
-	defer func() {
-		m.mu.Lock()
-		m.running = false
-		m.mu.Unlock()
-		m.changed()
-	}()
 	ctx, cancel := context.WithTimeout(ctx, 3*time.Minute)
 	defer cancel()
 	stop := context.AfterFunc(m.parent, cancel)
 	defer stop()
+	if err := m.beginTranscription(ctx, cancel, recording); err != nil {
+		return "", err
+	}
+	defer m.endTranscription()
+	// The parent's AfterFunc may still be queued when teardown completes.
+	if err := m.parent.Err(); err != nil {
+		return "", err
+	}
+	if err := ctx.Err(); err != nil {
+		return "", err
+	}
+	m.changed()
 	request := job{WAV: wav, Language: language, Command: command}
 	if appleSilicon {
 		return m.apple(ctx, &request)

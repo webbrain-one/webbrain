@@ -14,6 +14,7 @@ function audible(frame) {
 
 export function createOfflinePreview(target, signal, show) {
   if (!target.local) throw new Error('Expected Companion');
+  const id = crypto.randomUUID().toLowerCase();
   const previews = new AbortController();
   const previewSignal = AbortSignal.any([signal, previews.signal]);
   // References to the current phrase and any audio received during inference.
@@ -21,7 +22,7 @@ export function createOfflinePreview(target, signal, show) {
   const frames = [];
   let prefix = '', displayed = '', covered = 0;
   let quiet = 0, elapsed = 0, cooldown = 0;
-  let stopped = false, pending;
+  let pending, final;
 
   function commitPhrase() {
     prefix = displayed;
@@ -36,8 +37,8 @@ export function createOfflinePreview(target, signal, show) {
     // Automatic language detection needs a second encoder pass on the CPU.
     const timeout = setTimeout(() => previews.abort(), target.language === 'auto' ? 12000 : 8000);
     try {
-      const text = await transcribe(target, clip, previewSignal);
-      if (stopped || previewSignal.aborted) return;
+      const text = await transcribe(target, clip, previewSignal, 'preview ' + id);
+      if (previewSignal.aborted) return;
       displayed = (prefix ? prefix + ' ' + text : text).slice(-4096);
       covered = clip.length;
       // Space slow requests apart, but never delay by more than a full
@@ -55,7 +56,7 @@ export function createOfflinePreview(target, signal, show) {
   }
 
   function send(frame) {
-    if (stopped || previewSignal.aborted) return;
+    if (previewSignal.aborted) return;
     ++elapsed;
     const voiced = audible(frame);
     quiet = voiced ? 0 : quiet + 1;
@@ -79,19 +80,22 @@ export function createOfflinePreview(target, signal, show) {
     pending = update(phrase.map(part => part.frame), seal);
   }
 
-  async function finish(recording) {
-    stopped = true;
-    if (pending) {
-      // Briefly let a nearly finished decode release Companion's single
-      // worker. A long preview must not delay the user's final transcript.
-      const timeout = setTimeout(() => previews.abort(), 250);
-      try { await pending; } finally { clearTimeout(timeout); }
-    }
-    // Only a 409 confirms that the recording was refused before decoding.
+  function stop() {
+    previews.abort();
+  }
+
+  function finish(recording) {
+    stop();
+    // A stalled preview must never hold up the complete recording.
+    return final ??= uploadFinal(recording);
+  }
+
+  async function uploadFinal(recording) {
+    // Older Companion builds refuse a busy worker with 409 before decoding.
     for (const delay of [100, 200, 400, 800, 0]) {
       signal.throwIfAborted();
       try {
-        return await transcribe(target, recording, signal);
+        return await transcribe(target, recording, signal, 'final ' + id);
       } catch (error) {
         if (error.status !== 409 || !delay) throw error;
         await new Promise(resolve => setTimeout(resolve, delay));
@@ -99,5 +103,5 @@ export function createOfflinePreview(target, signal, show) {
     }
   }
 
-  return { send, finish };
+  return { send, stop, finish };
 }
