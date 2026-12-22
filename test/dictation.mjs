@@ -34,7 +34,7 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
     const modules = new Map();
     for (const file of [
       'ui/dictation.js', 'ui/dictation-audio.js', 'ui/dictation-worklet.js',
-      'ui/dictation-live.js',
+      'ui/dictation-live.js', 'ui/dictation-preview.js',
       'providers/provider-compatibility.js', 'providers/deepseek-config.js',
     ]) {
       const url = '/src/' + name + '/src/' + file;

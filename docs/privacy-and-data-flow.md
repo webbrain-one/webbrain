@@ -31,10 +31,35 @@ service even if a custom transcription URL is saved. Only the configured
 loopback port is used, default 8327. If Companion or Whisper is unavailable
 recording does not start. The microphone audio stays on this computer.
 The selected dictation language is stored locally in the browser profile.
-An explicit selection sends its language code alongside the WAV to Companion.
-Auto leaves language detection to the local model. The optional Windows
-CUDA download starts only when requested in the Companion panel and uses
-generated silence for setup. GPU fallback stays on the local CPU.
+An explicit selection sends its language code with each WAV to Companion.
+Auto leaves language detection to the local model. On Windows x64, the
+extension can send 1.25 seconds of audible input to the same local service
+for early detection. Companion keeps a confident language code in memory
+for that recording only. The final request consumes the code. Starting a
+different recording's transcription or unloading the idle worker also
+clears it. The browser setting remains Auto.
+
+After microphone access is granted, Chrome and Firefox can send an empty
+preparation request to the local Companion. On Windows x64 and Apple Silicon
+the model stays in memory for up to two minutes after use. The worker does
+not open the microphone. Only the browser captures audio.
+
+While recording, Chrome and Firefox send overlapping WAV clips of up to
+10 seconds to the same loopback endpoint for provisional text. When the
+local worker confirms CUDA, the browser can send an additional early
+preview after 1.3 seconds of audible input. The browser keeps this device
+hint only for the current recording. A random ID links language detection,
+previews and the final request for one recording. The ID stays in
+memory and is sent only to Companion. A timeout disables previews for the
+rest of that recording. Stop cancels the pending preview and sends the
+complete recording to Companion for the final transcript. Companion can
+finish an ongoing language check for that same request. Cancelling the
+recording discards the preview and stops further requests. Audio already
+sent may have been processed locally.
+
+The optional Windows CUDA download starts only when requested in the
+Companion panel and uses generated silence for setup. GPU fallback stays
+on the local CPU.
 Sending the finished text to a chat provider is a separate action.
 
 Cloud dictation opens a single-use ticket and streams 100 ms PCM frames over

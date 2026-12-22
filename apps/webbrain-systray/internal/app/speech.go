@@ -1,9 +1,11 @@
 package app
 
 import (
+	"context"
 	"errors"
 	"io"
 	"net/http"
+	"regexp"
 
 	"github.com/esokullu/webbrain-systray/internal/speech"
 	"github.com/gin-gonic/gin"
@@ -28,7 +30,18 @@ func (a *App) speechRoutes(e *gin.Engine, panel *gin.RouterGroup) {
 	speechAPI := e.Group("/v1/audio", a.guardLocal, guardExtension)
 	speechAPI.GET("/status", func(c *gin.Context) {
 		s := a.Speech.Status()
-		c.JSON(http.StatusOK, gin.H{"ready": s.Ready, "model": s.Model})
+		status := gin.H{"ready": s.Ready, "model": s.Model, "prepare": speech.CanPrepare}
+		if speech.CanDetectLanguage {
+			status["detectLanguage"] = true
+		}
+		c.JSON(http.StatusOK, status)
+	})
+	speechAPI.POST("/prepare", func(c *gin.Context) {
+		if c.Request.ContentLength != 0 {
+			fail(c, http.StatusBadRequest, errors.New("expected an empty prepare request"))
+			return
+		}
+		writePreviewHint(c, a.Speech.Prepare(c.Request.Context()))
 	})
 	speechAPI.POST("/transcriptions", a.transcribe)
 	for path, action := range map[string]func() error{
@@ -60,9 +73,24 @@ func (a *App) speechRoutes(e *gin.Engine, panel *gin.RouterGroup) {
 	})
 }
 
+// Only successful prepare and detection requests can hint at the current
+// worker. The extension reads this header using its loopback host permission.
+func writePreviewHint(c *gin.Context, cuda bool) {
+	if cuda {
+		c.Header("X-WebBrain-Preview", "cuda")
+	}
+	c.Status(http.StatusNoContent)
+}
+
 // Read directly into bounded memory instead of ParseMultipartForm which can
 // spill private recordings into the user's temporary directory.
-func readRecording(r *http.Request) ([]byte, string, error) {
+func readRecording(c *gin.Context, detect bool) ([]byte, string, error) {
+	r := c.Request
+	maxBytes := int64(speech.MaxBytes)
+	if detect {
+		maxBytes = speech.MaxDetectionBytes
+	}
+	r.Body = http.MaxBytesReader(c.Writer, r.Body, maxBytes+16384)
 	reader, err := r.MultipartReader()
 	if err != nil {
 		return nil, "", speech.ErrInvalid
@@ -82,8 +110,8 @@ func readRecording(r *http.Request) ([]byte, string, error) {
 			if wav != nil {
 				return nil, "", speech.ErrInvalid
 			}
-			wav, err = io.ReadAll(io.LimitReader(p, speech.MaxBytes+1))
-			if err != nil || !speech.ValidWAV(wav) {
+			wav, err = io.ReadAll(io.LimitReader(p, maxBytes+1))
+			if err != nil || int64(len(wav)) > maxBytes || !speech.ValidWAV(wav) {
 				return nil, "", speech.ErrInvalid
 			}
 		case "language":
@@ -92,6 +120,9 @@ func readRecording(r *http.Request) ([]byte, string, error) {
 				return nil, "", speech.ErrInvalid
 			}
 			lang = string(field)
+			if detect && lang != "auto" {
+				return nil, "", speech.ErrInvalid
+			}
 		}
 	}
 	if wav == nil {
@@ -100,16 +131,51 @@ func readRecording(r *http.Request) ([]byte, string, error) {
 	return wav, lang, nil
 }
 
+// The extension generates a fresh UUID for each microphone session. Only the
+// final WAV from the same extension and session can interrupt its preview.
+var dictationHeader = regexp.MustCompile(`^(detect|preview|final) ([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$`)
+
+func recordingFromHeaders(h http.Header) (speech.Recording, bool) {
+	values := h.Values("X-WebBrain-Dictation")
+	if len(values) == 0 {
+		return speech.Recording{}, true // Older extensions send only a final WAV.
+	}
+	if len(values) != 1 || len(h.Values("Origin")) != 1 {
+		return speech.Recording{}, false
+	}
+	fields := dictationHeader.FindStringSubmatch(values[0])
+	if fields == nil {
+		return speech.Recording{}, false
+	}
+	return speech.Recording{
+		Origin: h.Get("Origin"), ID: fields[2],
+		Preview: fields[1] == "preview", Detect: fields[1] == "detect",
+	}, true
+}
+
 func (a *App) transcribe(c *gin.Context) {
 	r := c.Request
-	r.Body = http.MaxBytesReader(c.Writer, r.Body, speech.MaxBytes+16384)
-	wav, language, err := readRecording(r)
+	recording, ok := recordingFromHeaders(r.Header)
+	if !ok {
+		fail(c, http.StatusBadRequest, errors.New("invalid dictation header"))
+		return
+	}
+	wav, language, err := readRecording(c, recording.Detect)
 	if err != nil {
 		fail(c, http.StatusBadRequest, err)
 		return
 	}
-	text, err := a.Speech.Transcribe(r.Context(), wav, language)
+	text, err := a.Speech.TranscribeRecording(r.Context(), wav, language, recording)
+	writeTranscription(c, recording, text, err, a.Speech.CUDAPreviewReady)
+}
+
+func writeTranscription(c *gin.Context, recording speech.Recording, text string, err error, cudaPreviewReady func() bool) {
 	switch {
+	case recording.Detect && err == nil:
+		writePreviewHint(c, cudaPreviewReady())
+	case (recording.Preview || recording.Detect) && errors.Is(err, context.Canceled):
+		// Stop superseding work during recording is an expected end to the request.
+		c.Status(http.StatusNoContent)
 	case errors.Is(err, speech.ErrBusy):
 		fail(c, http.StatusConflict, err)
 	case errors.Is(err, speech.ErrMissing):

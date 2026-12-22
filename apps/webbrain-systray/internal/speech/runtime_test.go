@@ -11,6 +11,26 @@ import (
 	"testing"
 )
 
+func TestWhisperBackendEnvironment(t *testing.T) {
+	t.Setenv("GGML_BACKEND_PATH", "untrusted")
+	t.Setenv("CUDA_VISIBLE_DEVICES", "GPU-a")
+	for _, entry := range whisperEnv() {
+		if strings.HasPrefix(strings.ToUpper(entry), "GGML_BACKEND_PATH=") {
+			t.Fatal("inherited a backend override")
+		}
+	}
+	if runtime.GOOS == "windows" {
+		t.Setenv("WBC_HOME", t.TempDir())
+		for _, device := range []string{"", "GPU-a"} {
+			cmd := command(t.Context(), "tr", device, 384)
+			if cmd.Dir == "" || slices.Contains(cmd.Env, "GGML_BACKEND_PATH=untrusted") ||
+				!slices.Contains(cmd.Env, "CUDA_VISIBLE_DEVICES=GPU-a") {
+				t.Fatal("unsafe CLI fallback environment")
+			}
+		}
+	}
+}
+
 func TestWhisperThreads(t *testing.T) {
 	for cpus, want := range map[int]int{1: 1, 2: 2, 4: 4, 8: 4, 12: 6, 16: 8, 32: 12, 128: 12} {
 		if got := whisperThreads(cpus); got != want {
@@ -109,12 +129,27 @@ func TestWhisperCLIRealSpeech(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	m := New(t.Context(), func() {})
-	text, err := m.Transcribe(t.Context(), wav, "auto")
+	if !ValidWAV(wav) {
+		t.Fatal("expected mono PCM16 at 16 kHz")
+	}
+	text, err := runCLI(t.Context(), wav, "auto", "", job{WAV: wav}.audioContext())
 	if err != nil {
 		t.Fatal(err)
 	}
 	if strings.TrimSpace(text) == "" {
 		t.Fatal("Whisper succeeded but returned no transcript for the speech sample")
+	}
+	if windowsWorker {
+		t.Setenv("WBC_TEST_WORKER", "native")
+		m := New(t.Context(), func() {})
+		defer m.closeWorker()
+		m.Prepare(t.Context())
+		started := m.worker
+		for i := 0; i < 2; i++ {
+			got, err := m.Transcribe(t.Context(), wav, "auto")
+			if err != nil || got != text || started == nil || m.worker != started || !started.ready {
+				t.Fatalf("worker run %d failed to reuse the model or match the CLI: %v", i, err)
+			}
+		}
 	}
 }

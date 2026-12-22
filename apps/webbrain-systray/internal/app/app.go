@@ -339,6 +339,7 @@ func (a *App) Start() error {
 // Shutdown stops child servers and the proxy.
 func (a *App) Shutdown() {
 	a.cancel()
+	a.Speech.CloseIdleWorker()
 	a.Local.BeginShutdown()
 	a.D1.BeginShutdown()
 	if err := a.Local.StopExplicit(); err != nil {

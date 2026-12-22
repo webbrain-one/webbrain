@@ -158,13 +158,45 @@ this computer. Submitting a resulting prompt to a cloud model can send the
   for two minutes after use, then releases GPU memory.
 - Intel Mac: install Homebrew's `whisper-cpp` first. Companion uses
   `/usr/local/bin/whisper-cli` and never removes it.
-- Windows and Linux x64/arm64: uses upstream CPU CLI builds (4–11 MB).
+- Windows x64 uses the CPU or optional CUDA libraries from the existing
+  Whisper download. An isolated worker keeps the model in memory across
+  previews and recordings and unloads it after two idle minutes. If the
+  libraries cannot load, Companion can still run the local CLI.
+- Windows arm64 and Linux x64/arm64 use upstream CPU CLI builds (4–11 MB).
   Linux needs a compatible Ubuntu/glibc runtime.
 
 In Chrome or Firefox, select **Settings → Speech → WebBrain Companion ·
 Whisper**. Leave **Language** on **Auto** for multilingual use or select the
 language you speak to skip language detection. This setting applies to the
-next recording in that browser profile. Dictation sends one WAV after Stop.
+next recording in that browser profile.
+
+While you speak, the extension sends short clips (up to 10 seconds each)
+to the local Whisper service. During continuous speech, a Windows x64
+worker that confirms CUDA can start the first preview after 1.3 seconds
+of audible input. CPU and older Companions keep the usual 2.5-second
+threshold. A half-second pause can trigger an earlier preview on either
+device. Model startup, language detection and decoding add to the time
+before text appears.
+
+The text above the draft is provisional. Whisper can revise it as more
+speech arrives. The next update remains due around 2.5 seconds from the
+start of speech. On slower computers, updates come less often and a short
+recording may finish before the first preview. Choosing a specific language
+can reduce that delay.
+
+On Windows x64 with Auto selected, Chrome and Firefox can start language
+detection after 1.25 seconds of audible input. The CPU or CUDA worker
+reuses a result with at least 85% confidence for previews and the final
+transcript of that recording. A low score, insufficient speech or a failed
+request leaves normal Auto detection enabled. If a pause triggers a preview
+before enough speech has arrived, that preview uses normal Auto detection.
+
+Stop immediately cancels any outstanding preview, collects the last audio
+samples and releases the microphone. The extension sends the complete
+recording for the final transcript. Only that transcript is appended to the
+current draft. If language detection is still running, Companion lets it
+finish for that recording before decoding the full audio. Escape cancels
+the recording and discards the preview.
 
 On Windows x64 with an NVIDIA driver supporting CUDA 12.4 or newer, open
 **Models → Offline dictation** in Companion after installing Whisper. Choose
@@ -177,22 +209,45 @@ prepares kernels. **Remove CUDA support** keeps the model and CPU runtime.
 By default Companion selects the NVIDIA card with the most free memory
 when at least 2 GiB is available. An explicit `CUDA_VISIBLE_DEVICES` mask
 takes precedence. If the device is unavailable or the CUDA process fails,
-Companion uses the CPU within the original timeout. The CLI scales its thread
-count to the available CPUs, up to 12 threads.
+Companion uses the CPU within the original timeout. Device selection happens
+when a worker starts. After a temporary fallback, a new recording can retry
+CUDA after two minutes. Whisper uses up to 12 CPU threads.
 
-For browser dictation the CLI uses a shorter processing window for recordings
+On Windows x64, Stop signals the running preview to end at the next native
+cancellation check. Companion discards the interrupted decoding state and
+keeps the model loaded. If the worker stops responding, Companion restarts
+it after one second (three seconds for regular CPU Auto transcriptions).
+
+For browser dictation Whisper uses a shorter processing window for recordings
 up to 6 seconds and an intermediate window up to 12 seconds. Apple Silicon
 uses the intermediate window for both. Longer recordings keep the full
 window. On empty or looping output from a short window, Companion retries
 the complete audio with the full window.
 
 The loopback-only API requires `X-WebBrain-Client: extension`. Check
-`GET /v1/audio/status` for `ready` and `model`. An extension origin can
+`GET /v1/audio/status` for `ready` and `model`. If the response includes
+`prepare: true`, the extension sends an empty `POST /v1/audio/prepare` after
+microphone access is granted. Recording continues while the model loads.
+The HTTP 204 response can include `X-WebBrain-Preview: cuda` when the worker
+confirms CUDA within 2.5 seconds. This wait never holds the speech engine.
+Auto uses the same header from the language detection response instead, so
+a switch to CPU keeps the standard schedule. The device hint applies only
+to the current recording. An extension origin can
 `POST /v1/audio/transcriptions` with multipart `file` (canonical mono PCM16
 16 kHz WAV, at most five minutes) and optional `language` (e.g. `tr`, default
-`auto`) for a JSON `text` result. One request at a time. There is no remote
-fallback. Audio and transcripts are never written to temporary files by the
-service. LAN access stays disabled for speech even with network sharing on.
+`auto`) for a JSON `text` result. There is no remote fallback. Audio and
+transcripts are never written to temporary files by the service. LAN access
+stays disabled for speech even with network sharing on.
+
+Companion runs one transcription at a time. The extension generates a
+fresh UUID per recording and sends `X-WebBrain-Dictation` with
+`preview <uuid>` or `final <uuid>`. If status includes `detectLanguage: true`,
+an Auto recording can first send `detect <uuid>` with a WAV of up to three
+seconds. This request returns HTTP 204 with no transcript and has a
+12-second timeout. A matching final reserves the next turn, cancels an
+outstanding preview and consumes any detected language. The extension
+origin and recording ID must both match. Other requests receive HTTP 409
+while busy. Older extensions can omit the header for independent requests.
 
 ### Global voice commands on macOS
 

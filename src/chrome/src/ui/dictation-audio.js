@@ -64,13 +64,27 @@ export async function localSpeech(address, signal, language = 'auto') {
     local: true, rate: 16000, label: 'Companion · Whisper', model: 'whisper-large-v3-turbo',
     url: origin + '/v1/audio/transcriptions', language: normalizeCompanionDictationLanguage(language),
   };
-  const response = await fetch(origin + '/v1/audio/status', {
-    signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]),
+  const options = {
     credentials: 'omit', cache: 'no-store', redirect: 'error', headers: speechHeaders(target),
+  };
+  const response = await fetch(origin + '/v1/audio/status', {
+    ...options, signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]),
   });
   if (!response.ok) throw new Error('offline');
   const status = await response.json();
   if (status.ready !== true || status.model !== target.model) throw new Error('offline');
+  if (status.detectLanguage === true && target.language === 'auto') target.detectLanguage = true;
+  // Checking availability alone must never start the local worker.
+  if (status.prepare === true) {
+    target.prepare = async warmupSignal => {
+      const prepared = await fetch(origin + '/v1/audio/prepare', { ...options, method: 'POST', signal: warmupSignal });
+      // Auto gets the newer device decision from its language request.
+      // A delayed warmup must never overwrite a fallback to CPU.
+      if (!target.detectLanguage && !warmupSignal.aborted && prepared.status === 204) {
+        target.fastPreview = prepared.headers.get('X-WebBrain-Preview') === 'cuda';
+      }
+    };
+  }
   return target;
 }
 
@@ -105,7 +119,7 @@ export function wav(chunks, rate) {
   return new Blob([view, ...chunks], { type: 'audio/wav' });
 }
 
-export async function transcribe(target, chunks, signal) {
+export async function transcribe(target, chunks, signal, dictation) {
   const body = new FormData();
   body.append('file', wav(chunks, target.rate), 'dictation.wav');
   if (target.cloud) {
@@ -116,11 +130,17 @@ export async function transcribe(target, chunks, signal) {
     body.append('model', target.model);
     body.append('response_format', 'json');
   }
+  const headers = speechHeaders(target);
+  if (target.local && dictation) headers['X-WebBrain-Dictation'] = dictation;
   const res = await fetch(target.url, {
-    method: 'POST', body, headers: speechHeaders(target), signal,
+    method: 'POST', body, headers, signal,
     credentials: 'omit', redirect: 'error', cache: 'no-store',
   });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
+  if (!res.ok) throw Object.assign(new Error('HTTP ' + res.status), { status: res.status });
+  if (target.local && dictation?.startsWith('detect ')) {
+    if (!signal.aborted) target.fastPreview = res.status === 204 && res.headers.get('X-WebBrain-Preview') === 'cuda';
+    return;
+  }
   const { text } = await res.json();
   if (typeof text !== 'string' || !text.trim()) throw new Error('empty');
   return text.trim();

@@ -78,6 +78,7 @@ func (m *Manager) RemoveCUDA() error {
 		m.mu.Unlock()
 		return ErrBusy
 	}
+	m.closeWorker()
 	err := os.RemoveAll(cudaDir())
 	m.cudaFailure = ""
 	m.mu.Unlock()
