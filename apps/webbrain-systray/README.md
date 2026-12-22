@@ -164,7 +164,18 @@ this computer. Submitting a resulting prompt to a cloud model can send the
 In Chrome or Firefox, select **Settings → Speech → WebBrain Companion ·
 Whisper**. Leave **Language** on **Auto** for multilingual use or select the
 language you speak to skip language detection. This setting applies to the
-next recording in that browser profile. Dictation sends one WAV after Stop.
+next recording in that browser profile.
+
+While you speak, the extension sends short clips (up to 10 seconds each)
+to the local Whisper service. The first request starts after about 2.5 seconds
+of speech or a half-second pause. The text above the draft is provisional.
+Whisper can revise it as more speech arrives. On slower computers, updates
+come less often and a short recording may finish before the first preview.
+Choosing a specific language can reduce that delay.
+
+Stop releases the microphone and sends the complete recording for the final
+transcript. Only that transcript is appended to the current draft. Escape
+cancels the recording and discards the preview.
 
 On Windows x64 with an NVIDIA driver supporting CUDA 12.4 or newer, open
 **Models → Offline dictation** in Companion after installing Whisper. Choose

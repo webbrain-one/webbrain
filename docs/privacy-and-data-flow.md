@@ -31,10 +31,19 @@ service even if a custom transcription URL is saved. Only the configured
 loopback port is used, default 8327. If Companion or Whisper is unavailable
 recording does not start. The microphone audio stays on this computer.
 The selected dictation language is stored locally in the browser profile.
-An explicit selection sends its language code alongside the WAV to Companion.
-Auto leaves language detection to the local model. The optional Windows
-CUDA download starts only when requested in the Companion panel and uses
-generated silence for setup. GPU fallback stays on the local CPU.
+An explicit selection sends its language code with each WAV to Companion.
+Auto leaves language detection to the local model.
+
+While recording, Chrome and Firefox send overlapping WAV clips of up to
+10 seconds to the same loopback endpoint for provisional text. A timeout
+disables previews for the rest of that recording. Stop sends the complete
+recording to Companion for the final transcript. Cancelling discards the
+preview and stops further requests. Audio already sent may have been
+processed locally.
+
+The optional Windows CUDA download starts only when requested in the
+Companion panel and uses generated silence for setup. GPU fallback stays
+on the local CPU.
 Sending the finished text to a chat provider is a separate action.
 
 Cloud dictation opens a single-use ticket and streams 100 ms PCM frames over

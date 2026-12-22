@@ -1,4 +1,5 @@
 import { createLiveConnection } from './dictation-live.js';
+import { createOfflinePreview } from './dictation-preview.js';
 import { capture, localSpeech, MAX_SECONDS, speechDestination, transcribe } from './dictation-audio.js';
 
 const audioTypes = ['personallyIdentifyingInfo', 'personalCommunications'];
@@ -149,7 +150,9 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
       session.signal.throwIfAborted();
       const { target, chunks, signal } = session;
       if (session.samples < target.rate / 10) throw new Error('short');
-      const liveText = await session.live?.finish();
+      const liveText = session.preview
+        ? await session.preview.finish(chunks)
+        : await session.live?.finish();
       signal.throwIfAborted();
       const text = liveText ?? await transcribe(target, chunks, signal);
       if (active !== session) return;
@@ -206,22 +209,29 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
         session.samples += part.length;
         session.chunks.push(part);
         session.live?.send(part);
+        if (session.state === 'recording' && session.samples < target.rate * MAX_SECONDS) session.preview?.send(part);
       }
       if (session.samples >= target.rate * MAX_SECONDS) void finish(session);
     }, () => fail(session));
     await session.source.ready;
     signal.throwIfAborted();
     session.state = 'recording';
-    if (target.cloud) {
+    const showPreview = text => {
+      if (session !== active || session.state !== 'recording' || session.tab !== tabId() || document.hidden) return;
+      status.textContent = '● ' + text;
+      status.scrollTop = status.scrollHeight;
+    };
+    if (target.local) {
+      session.preview = createOfflinePreview(target, signal, showPreview);
+      for (const chunk of session.chunks) session.preview.send(chunk);
+    } else if (target.cloud) {
       let interim = '';
       session.live = connection.start(target, signal, {
         limit: () => void finish(session),
         failed: error => fail(session, error),
         preview: delta => {
-          if (session !== active) return;
           interim = (interim + delta).slice(-4096);
-          status.textContent = '● ' + interim;
-          status.scrollTop = status.scrollHeight;
+          showPreview(interim);
         },
       });
       for (const chunk of session.chunks) session.live.send(chunk);

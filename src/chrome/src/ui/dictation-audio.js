@@ -120,7 +120,7 @@ export async function transcribe(target, chunks, signal) {
     method: 'POST', body, headers: speechHeaders(target), signal,
     credentials: 'omit', redirect: 'error', cache: 'no-store',
   });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
+  if (!res.ok) throw Object.assign(new Error('HTTP ' + res.status), { status: res.status });
   const { text } = await res.json();
   if (typeof text !== 'string' || !text.trim()) throw new Error('empty');
   return text.trim();
