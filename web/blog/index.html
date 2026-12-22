@@ -892,6 +892,30 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "SmolSwarm-9B: Hugging Face's open recipe for training a model to be a swarm teammate",
+      "url": "https://webbrain.one/blog/smolswarm-9b-swarm-recipe",
+      "datePublished": "2026-12-22",
+      "description": "Hugging Face released SmolSwarm-9B on December 15, 2026: a 9B Qwen3.5 fine-tune trained on its own successful multi-agent collaborations, with a fully open recipe, Apache 2.0 weights, and GGUF quants from 5.68 GB. Four agents beat sixteen on the same math budget with 4.7x fewer tokens.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Loyal 6GB: a 27B ternary model in 6.16 GB for local planners",
+      "url": "https://webbrain.one/blog/loyal-6gb-ternary-27b",
+      "datePublished": "2026-12-21",
+      "description": "Loyal AI released Loyal 6GB on December 16, 2026: a 26.90B ternary model built on Qwen3.8-27B that fits in a single 6.16 GB GGUF. Full 262K context, thinking, and tool calls — with vendor benchmarks that beat both the 16-bit base and Ternary Bonsai 2.5.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "Nemotron 3.5 Decision 8B: NVIDIA's open decision model for agent gating",
       "url": "https://webbrain.one/blog/nemotron-3-5-decision-8b-architecture",
       "datePublished": "2026-12-20",
@@ -2049,14 +2073,38 @@
         <kbd class="search-key" aria-hidden="true">/</kbd>
       </div>
       <div class="archive-status" role="status" aria-live="polite" aria-atomic="true">
-        <span id="results-count">93 notes</span>
+        <span id="results-count">95 notes</span>
         <span class="archive-status-rule" aria-hidden="true"></span>
         <span id="page-status"></span>
       </div>
     </section>
 
     <div class="post-list" id="post-list">
-      <article class="post-card" data-search="Nemotron 3.5 Decision 8B: NVIDIA&#39;s open decision model for agent gating Nemotron 3.5 Decision 8B: NVIDIA&#39;s open decision model for agent gating Nemotron 3.5 Decision 8B is not a chat model. It reads state plus questions and returns structured JSON decisions in one forward pass — choice, boolean, and score outputs with probability vectors. Built on Ministral 3 with bidirectional attention, it ships under OpenMDW-1.1 with official GGUF quantizations from 5.77 GB, making it a candidate local gate for WebBrain-style tool routing and action review. NVIDIA released Nemotron 3.5 Decision 8B on December 15, 2026: an 8.49B dense decision model with bidirectional attention that returns JSON choices, probabilities, and scores instead of text. Official ggml-org GGUFs start at 5.77 GB, and independent Decision Index scores put it in the running for local agent routing. December 20, 2026 2026-12-20 Nemotron 3.5 Decision NVIDIA decision model agent gating model routing tool selection bidirectional attention Ministral 3 GGUF local LLM NVIDIA Nemotron" data-tags="nvidia nemotron">
+      <article class="post-card" data-search="SmolSwarm-9B: Hugging Face&#39;s open recipe for training a model to be a swarm teammate SmolSwarm-9B: Hugging Face&#39;s open recipe for training a model to be a swarm teammate SmolSwarm-9B is not a bigger planner — it is a 9B teammate model fine-tuned on 4,119 of its own collaboration transcripts. On AoPS-400, four of them hit 76.0% where four base agents hit 67.7%, and the gains hold for teams of 8 and 16. Apache 2.0, open dataset, open training code, and Q4_K_M GGUF at 5.68 GB make it cheap to test as a parallel-verification unit. Hugging Face released SmolSwarm-9B on December 15, 2026: a 9B Qwen3.5 fine-tune trained on its own successful multi-agent collaborations, with a fully open recipe, Apache 2.0 weights, and GGUF quants from 5.68 GB. Four agents beat sixteen on the same math budget with 4.7x fewer tokens. December 22, 2026 2026-12-22 SmolSwarm SmolSwarm-9B multi-agent agent swarm Hugging Face Qwen3.5 self-distillation message board Legion GGUF local LLM Hugging Face multi-agent" data-tags="hugging-face multi-agent">
+      <a href="/blog/smolswarm-9b-swarm-recipe" class="post-card-link">
+        <div class="post-meta">December 22, 2026 &middot; 8 min read</div>
+        <div class="post-title">SmolSwarm-9B: Hugging Face&#39;s open recipe for training a model to be a swarm teammate</div>
+        <div class="post-excerpt">SmolSwarm-9B is not a bigger planner — it is a 9B teammate model fine-tuned on 4,119 of its own collaboration transcripts. On AoPS-400, four of them hit 76.0% where four base agents hit 67.7%, and the gains hold for teams of 8 and 16. Apache 2.0, open dataset, open training code, and Q4_K_M GGUF at 5.68 GB make it cheap to test as a parallel-verification unit.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/hugging-face" aria-label="Posts tagged Hugging Face">Hugging Face</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/multi-agent" aria-label="Posts tagged multi-agent">multi-agent</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Loyal 6GB: a 27B ternary model in 6.16 GB for local planners Loyal 6GB: a 27B ternary model in 6.16 GB for local planners Loyal 6GB packs a 27B Qwen3.8-based model into one 6.16 GB file with ternary weights, keeping the full 262K context window plus thinking and tool calls. Vendor-reported scores lead Ternary Bonsai 2.5 on instruction following and tool calling. The catch: it needs a patched llama.cpp build, and no independent benchmarks exist yet. Loyal AI released Loyal 6GB on December 16, 2026: a 26.90B ternary model built on Qwen3.8-27B that fits in a single 6.16 GB GGUF. Full 262K context, thinking, and tool calls — with vendor benchmarks that beat both the 16-bit base and Ternary Bonsai 2.5. December 21, 2026 2026-12-21 Loyal 6GB ternary quantization Qwen3.8-27B local LLM GGUF tool calling planner benchmark Loyal AI ternary quantization local LLM Qwen 3.8" data-tags="loyal-ai ternary-quantization local-llm qwen-3-8">
+      <a href="/blog/loyal-6gb-ternary-27b" class="post-card-link">
+        <div class="post-meta">December 21, 2026 &middot; 6 min read</div>
+        <div class="post-title">Loyal 6GB: a 27B ternary model in 6.16 GB for local planners</div>
+        <div class="post-excerpt">Loyal 6GB packs a 27B Qwen3.8-based model into one 6.16 GB file with ternary weights, keeping the full 262K context window plus thinking and tool calls. Vendor-reported scores lead Ternary Bonsai 2.5 on instruction following and tool calling. The catch: it needs a patched llama.cpp build, and no independent benchmarks exist yet.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/loyal-ai" aria-label="Posts tagged Loyal AI">Loyal AI</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/ternary-quantization" aria-label="Posts tagged ternary quantization">ternary quantization</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/local-llm" aria-label="Posts tagged local LLM">local LLM</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/qwen-3-8" aria-label="Posts tagged Qwen 3.8"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.8</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Nemotron 3.5 Decision 8B: NVIDIA&#39;s open decision model for agent gating Nemotron 3.5 Decision 8B: NVIDIA&#39;s open decision model for agent gating Nemotron 3.5 Decision 8B is not a chat model. It reads state plus questions and returns structured JSON decisions in one forward pass — choice, boolean, and score outputs with probability vectors. Built on Ministral 3 with bidirectional attention, it ships under OpenMDW-1.1 with official GGUF quantizations from 5.77 GB, making it a candidate local gate for WebBrain-style tool routing and action review. NVIDIA released Nemotron 3.5 Decision 8B on December 15, 2026: an 8.49B dense decision model with bidirectional attention that returns JSON choices, probabilities, and scores instead of text. Official ggml-org GGUFs start at 5.77 GB, and independent Decision Index scores put it in the running for local agent routing. December 20, 2026 2026-12-20 Nemotron 3.5 Decision NVIDIA decision model agent gating model routing tool selection bidirectional attention Ministral 3 GGUF local LLM NVIDIA Nemotron" data-tags="nvidia nemotron">
       <a href="/blog/nemotron-3-5-decision-8b-architecture" class="post-card-link">
         <div class="post-meta">December 20, 2026 &middot; 8 min read</div>
         <div class="post-title">Nemotron 3.5 Decision 8B: NVIDIA&#39;s open decision model for agent gating</div>
