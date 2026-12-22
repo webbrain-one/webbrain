@@ -13,6 +13,7 @@
   <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
   <key>LSMinimumSystemVersion</key><string>12.0</string>
   <key>LSUIElement</key><true/>
+  <key>NSMicrophoneUsageDescription</key><string>Record speech while you hold the voice shortcut. Whisper transcribes it on this Mac.</string>
   <key>NSHighResolutionCapable</key><true/>
   <!-- The panel window loads http://127.0.0.1:<port>/companion/ -->
   <key>NSAppTransportSecurity</key>

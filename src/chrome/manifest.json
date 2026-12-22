@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "WebBrain",
-  "version": "54.0.2",
+  "version": "55.0.0",
   "default_locale": "en",
   "description": "__MSG_extDescription__",
   "permissions": [
@@ -44,7 +44,7 @@
     }
   },
   "content_security_policy": {
-    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src * data: blob:;"
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src * wss://api.webbrain.one data: blob:;"
   },
   "background": {
     "service_worker": "src/background.js",

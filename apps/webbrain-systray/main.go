@@ -28,11 +28,12 @@ import (
 	"github.com/esokullu/webbrain-systray/internal/panelwin"
 	"github.com/esokullu/webbrain-systray/internal/paths"
 	"github.com/esokullu/webbrain-systray/internal/settings"
+	"github.com/esokullu/webbrain-systray/internal/speech"
 	"github.com/esokullu/webbrain-systray/internal/tray"
 	"github.com/esokullu/webbrain-systray/internal/update"
 )
 
-var version = "0.1.0-dev"
+var version = "0.5.0-dev"
 
 type runtimeInfo struct {
 	PID  int `json:"pid"`
@@ -183,6 +184,12 @@ func isTerminal() bool {
 }
 
 func main() {
+	if len(os.Args) == 2 && os.Args[1] == "--whisper-worker" {
+		if err := speech.Worker(); err != nil {
+			os.Exit(1)
+		}
+		return
+	}
 	headless := flag.Bool("headless", false, "run the proxy and APIs without a tray icon (servers, CI)")
 	background := flag.Bool("background", false, "started at login: do not open the panel")
 	_ = flag.Bool("panel", false, "open the panel (the default unless --background)")

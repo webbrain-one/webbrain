@@ -1,7 +1,7 @@
 {
   "name": "murshid",
   "productName": "Murshid",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "description": "Murshid — a Chromium browser with the WebBrain agent built in.",
   "private": true,
   "main": "app/main.js",
@@ -9,7 +9,7 @@
   "author": "Emre Sokullu",
   "homepage": "https://github.com/webbrain-one/webbrain/tree/main/apps/murshid",
   "scripts": {
-    "test": "node --test test/review-fixes.test.cjs test/tab-navigation.test.cjs test/i18n.test.cjs test/history.test.cjs test/tab-strip.test.cjs test/adblock.test.cjs test/updates.test.cjs test/window-bounds.test.cjs test/crx-webrequest.test.cjs test/companion-quota.test.cjs test/workspace-features.test.cjs",
+    "test": "node --test test/review-fixes.test.cjs test/tab-navigation.test.cjs test/i18n.test.cjs test/history.test.cjs test/tab-strip.test.cjs test/adblock.test.cjs test/updates.test.cjs test/window-bounds.test.cjs test/crx-webrequest.test.cjs test/companion-quota.test.cjs test/bundled-companion.test.cjs test/workspace-features.test.cjs",
     "test:integration": "node test/run-smoke.cjs",
     "test:session": "node test/run-session-smoke.cjs",
     "test:workspace": "node test/run-workspace-smoke.cjs",
@@ -51,6 +51,7 @@
   },
   "build": {
     "appId": "one.webbrain.murshid",
+    "beforePack": "./scripts/before-pack.cjs",
     "productName": "Murshid",
     "copyright": "Copyright © 2026 Emre Sokullu",
     "directories": {
@@ -123,6 +124,11 @@
       "include": "packaging/murshid.nsh"
     },
     "mac": {
+      "entitlements": "packaging/entitlements.mac.plist",
+      "entitlementsInherit": "packaging/entitlements.mac.plist",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Murshid uses your microphone for voice input when you start dictation or allow a site to record."
+      },
       "icon": "assets/icons/murshid-1024.png",
       "category": "public.app-category.productivity",
       "target": [

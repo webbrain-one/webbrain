@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebBrain Compass VLD v6 2B: 벤치마크 및 릴리스 - WebBrain 블로그</title>
+  <meta name="description" content="WebBrain의 고정된 100 케이스 브라우저 뷰포트 비전 스위트와 컴팩트 에이전트 도구 라우팅 벤치마크를 NVIDIA RTX 5060 Ti 하드웨어에서 로컬로 수행한 종합 평가.">
+  <meta name="keywords" content="WebBrain Compass, LFM3-VLD, Liquid AI, browser vision, vision benchmark, tool routing, agent benchmark, NVIDIA RTX 5060 Ti, llama.cpp, WebBrain, multimodal, on-device AI">
+  <meta property="og:title" content="WebBrain Compass VLD v6 2B: SOTA 비전 및 에이전트 라우팅">
+  <meta property="og:description" content="WebBrain의 새로운 2B 브라우저 특화 모델이 NVIDIA RTX 5060 Ti 로컬 실행에서 66/100 엄격 비전 통과와 42.7% 컴팩트 라우팅 정확도를 달성했습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/ko/webbrain-compass-vld-v6-2b">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WebBrain Compass VLD v6 2B: SOTA 브라우저 비전 및 라우팅">
+  <meta name="twitter:description" content="브라우저 이해에서 4B 모델을 앞지르는 2B 특화 모델: 소비자 GPU에서 66/100 엄격 비전 통과와 90.2% 평균 루브릭 점수.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/ko/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/webbrain-compass-vld-v6-2b">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/webbrain-compass-vld-v6-2b">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "WebBrain Compass VLD v6 2B: 소비자 하드웨어에서의 최고 수준 브라우저 비전 및 에이전트 라우팅",
+  "description": "WebBrain의 고정된 100 케이스 브라우저 뷰포트 비전 스위트와 컴팩트 에이전트 도구 라우팅 벤치마크를 NVIDIA RTX 5060 Ti 하드웨어에서 로컬로 수행한 종합 평가.",
+  "inLanguage": "ko-KR",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-10-31",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/ko/webbrain-compass-vld-v6-2b"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/ko/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/ko/">홈</a>
+        <a href="/docs/">문서</a>
+        <a href="/blog/ko" aria-current="page">블로그</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="언어 선택"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko" selected>한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="라이트 / 다크 테마 전환" title="라이트 / 다크 테마 전환">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">2026년 10월 31일 &middot; 8 분 소요 &middot; <a href="/blog/ko">&larr; 모든 게시물</a></div>
+    <h1>WebBrain Compass VLD v6 2B: 소비자 하드웨어에서의 최고 수준 브라우저 비전 및 에이전트 라우팅</h1>
+    <p class="lede"><strong>실제 브라우저 환경에서 파인튜닝된 2B 멀티모달 특화 모델은 범용 4B 아키텍처를 능가할 수 있습니다.</strong> 당사의 종합적인 이중 벤치마크 평가에서, 새로 학습된 <a href="https://huggingface.co/webbrain-one/webbrain-compass-vld-v6-2b" target="_blank" rel="noopener">WebBrain Compass VLD v6 2B</a>는 단일 NVIDIA GeForce RTX 5060 Ti GPU에서 1.87초의 지연으로 WebBrain의 고정된 100 케이스 브라우저 뷰포트 비전 스위트에서 <strong>100개 중 66개의 엄격 통과</strong>와 <strong>90.2% 평균 루브릭 점수</strong>라는 새로운 최고 기록을 세웠습니다. 동시에 멀티턴 컴팩트 에이전트 도구 라우팅 벤치마크에서는 <strong>89개 중 38개(42.7%)의 느슨한 도구 패밀리 매칭률을 반패턴 퇴행 없이</strong> 달성하며 역대 최고치를 기록했습니다.</p>
+    <ul class="post-tags post-tags--page" aria-label="태그">
+      <li><a class="tag-pill" data-shade="3" href="/blog/ko/tag/webbrain-compass" aria-label="WebBrain Compass 태그가 있는 게시물"><img class="tag-pill-icon" src="/assets/providers/webbrain_cloud.png" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">WebBrain Compass</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/ko/tag/lfm3-vld" aria-label="LFM3-VLD 태그가 있는 게시물">LFM3-VLD</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/ko/tag/liquid-ai" aria-label="Liquid AI 태그가 있는 게시물">Liquid AI</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/ko/tag/nvidia-rtx-5060-ti" aria-label="NVIDIA RTX 5060 Ti 태그가 있는 게시물"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA RTX 5060 Ti</a></li>
+    </ul>
+<h2 id="post">왜 전용 브라우저 비전-언어 의사결정 모델이 필요한가?</h2>
+<p>범용 비전-언어 모델은 자율 브라우저 자동화 루프에 투입되면 자주 헤맵니다. 에이전트 계약을 깨는 자유 형식 포매팅을 만들어내거나, 가려진 폼 필드를 환각하며, 빨간 입력 테두리나 일시적인 토스트 배너 같은 미묘한 검증 상태를 놓칩니다.</p>
+<p><strong>WebBrain Compass VLD v6 2B</strong>는 바로 이 불일치를 해소하도록 설계되었습니다. Liquid AI의 LFM3 아키텍처 위에 구축되고 <strong>검증된 70,717개의 브라우저 상호작용 궤적</strong>으로 파인튜닝된 Compass VLD v6는 멀티모달 지각과 구조화된 의사결정을 결합합니다:</p>
+<ol><li><strong>엄격한 6개 섹션 화면 파싱</strong>: 표준화된 뷰포트 분석(<code>Page purpose</code>, <code>Visible text</code>, <code>Inputs</code>, <code>Interactive elements</code>, <code>Active modals</code>, <code>Blockers</code>)을 직접 출력하여 WebBrain의 프로덕션 비전 계약에 99.0% 준수를 맞춥니다.</li><li><strong>네이티브 도구 라우팅</strong>: 잘못된 인자를 환각하지 않고 검증된 브라우저 도구 호출(<code>navigate</code>, <code>get_accessibility_tree</code>, <code>read_page</code>, <code>inspect_viewport</code>, <code>click_ax</code>)을 발행합니다.</li><li><strong>강화된 적대적 방어</strong>: 신뢰할 수 없는 DOM 지시를 유효한 사용자 의도를 버리지 않고 거부하도록 반대 극성 및 프롬프트 인젝션 프로브로 학습되었습니다.</li></ol>
+<p>아래는 WebBrain의 100 케이스 브라우저 비전 스위트와 고정된 Compact 에이전트 라우팅 벤치마크 양쪽에 대한 감사 결과입니다.</p>
+<hr>
+<h2 id="1-100">1. 브라우저 뷰포트 비전 스위트 (고정된 100 케이스)</h2>
+<p>NVIDIA GeForce RTX 5060 Ti GPU에서 <code>llama-server</code>를 사용해 네이티브 BF16 GGUF 체크포인트(<code>webbrain-compass-vld-v6-2b-BF16.gguf</code>와 <code>mmproj-webbrain-compass-vld-v6-2b-F16.gguf</code> 쌍)를 평가했습니다.</p>
+<p>이 비교에 포함된 모든 모델은 동일한 고정된 100장의 브라우저 스크린샷—간단한 인증 폼에서 복잡한 칸반 보드, 비라틴 문자 체크아웃, 고대비 가림 케이스까지—에서 WebBrain의 프로덕션 시스템 프롬프트와 결정적 정규식 루브릭 하에 테스트되었습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>모델</th><th>파라미터 급</th><th>아티팩트 크기 / 정밀도</th><th>엄격 통과 / 100</th><th>평균 루브릭</th><th>지연</th><th>실행 플랫폼</th></tr></thead><tbody><tr><td><strong>WebBrain Compass VLD v6 2B</strong></td><td><strong>2B</strong></td><td><strong>3.46 GB (BF16)</strong></td><td><strong>66 / 100</strong></td><td><strong>90.2%</strong></td><td><strong>1.87s</strong></td><td><strong>GGUF (RTX 5060 Ti)</strong></td></tr><tr><td><strong><a href="https://huggingface.co/Qwen/Qwen3.5-4B" target="_blank" rel="noopener">Qwen 3.5 4B</a></strong></td><td>4B</td><td>3.06 GB (Q4)</td><td>55 / 100</td><td>83.4%</td><td>25.92s</td><td>MLX 4-bit</td></tr><tr><td><strong><a href="https://huggingface.co/webbrain-one/webbrain-vl-2-450M" target="_blank" rel="noopener">WebBrain VL 2 450M</a></strong></td><td>453M</td><td>0.81 GB (INT8)</td><td>44 / 100</td><td>76.2%</td><td>2.00s</td><td>ONNX / WebGPU</td></tr><tr><td><strong><a href="https://huggingface.co/google/gemma-4-E4B-it" target="_blank" rel="noopener">Gemma 4 E4B IT</a></strong></td><td>E4B</td><td>6.86 GB (Q4)</td><td>41 / 100</td><td>81.3%</td><td>5.96s</td><td>MLX 4-bit</td></tr><tr><td><strong><a href="https://huggingface.co/Qwen/Qwen3.5-2B" target="_blank" rel="noopener">Qwen 3.5 2B</a></strong></td><td>2B</td><td>1.75 GB (Q4)</td><td>39 / 100</td><td>79.1%</td><td>10.01s</td><td>MLX 4-bit</td></tr><tr><td><strong><a href="https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf" target="_blank" rel="noopener">MiniCPM-V 4.7 1B</a></strong> <em>(시맨틱)</em></td><td>1B</td><td>0.64 GB (Q4)</td><td>37 / 100</td><td>68.2%</td><td>1.30s</td><td>GGUF (RTX 5060 Ti)</td></tr><tr><td><strong><a href="https://huggingface.co/webbrain-one/webbrain-vl-3-450M" target="_blank" rel="noopener">WebBrain VL 3 450M</a></strong></td><td>453M</td><td>0.91 GB (BF16)</td><td>26 / 100</td><td>69.3%</td><td>3.58s</td><td>PyTorch</td></tr><tr><td><strong><a href="https://huggingface.co/Qwen/Qwen3.5-0.8B" target="_blank" rel="noopener">Qwen 3.5 0.8B</a></strong></td><td>0.8B</td><td>0.58 GB (Q4)</td><td>20 / 100</td><td>41.6%</td><td>7.35s</td><td>GGUF</td></tr><tr><td><strong><a href="https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B" target="_blank" rel="noopener">LFM2.5-VL-1.6B</a></strong></td><td>1.6B</td><td>1.80 GB (Q4)</td><td>12 / 100</td><td>44.4%</td><td>0.81s</td><td>MLX</td></tr><tr><td><strong><a href="https://huggingface.co/webbrain-one/lfm3-vld-2b" target="_blank" rel="noopener">LFM3-VLD-2B</a></strong> <em>(베이스)</em></td><td>2B</td><td>1.25 GB (Q4)</td><td>4 / 100</td><td>44.7%</td><td>2.20s</td><td>GGUF (RTX 5060 Ti)</td></tr></tbody></table></div>
+<h3 id="post-2">성능 분석: 베이스 모델 대비 세대 도약</h3>
+<p>Compass VLD v6 2B는 미적용 LFM3-VLD 베이스라인과 비교해 <strong>엄격 통과가 4개에서 66개로</strong>(+62개), <strong>평균 루브릭 점수가 44.7%에서 90.2%로</strong>(+45.5%포인트) 향상되었습니다:</p>
+<ul><li><strong>핵심 UI 패턴에서 100% 통과율</strong>: </li><li>칸반 보드 (5/5, 점수 100.0%)</li><li>토스트 알림 (5/5, 점수 100.0%)</li><li>검색 결과 (5/5, 점수 98.3%)</li><li>데이터 테이블 (5/5, 점수 94.3%)</li><li>동의 배너 (5/5, 점수 94.0%)</li><li><strong>밀도 높은 레이아웃에서 높은 점수</strong>:</li><li>사진 이해 (4/5, 점수 95.6%)</li><li>체크아웃 및 결제 폼 (4/5, 점수 95.1%)</li><li>분석 대시보드 (4/5, 점수 95.0%)</li><li>차트 읽기 (4/5, 점수 95.0%)</li><li><strong>난이도 티어별 분포</strong>:</li><li><strong>쉬움 (001–020)</strong>: 20개 중 14개 통과 (70.0%), 평균 점수 90.7%, 지연 1.64s</li><li><strong>기본 (021–040)</strong>: 20개 중 16개 통과 (80.0%), 평균 점수 92.3%, 지연 1.83s</li><li><strong>중급 (041–060)</strong>: 20개 중 15개 통과 (75.0%), 평균 점수 94.2%, 지연 1.90s</li><li><strong>고급 (061–080)</strong>: 20개 중 10개 통과 (50.0%), 평균 점수 84.2%, 지연 2.00s</li><li><strong>도전 (081–100)</strong>: 20개 중 11개 통과 (55.0%), 평균 점수 89.7%, 지연 1.96s</li></ul>
+<p>결정적으로, Compass VLD v6는 전체 100장의 스크린샷에서 <strong>오류 0개</strong>를 달성하면서도 평균 <strong>1.87초</strong>에 실행되었습니다. Qwen 3.5 4B(25.92s)보다 13배 이상 빠르면서 엄격 통과는 11개 더 많았습니다.</p>
+<hr>
+<h2 id="2-100-89">2. 컴팩트 도구 라우팅 벤치마크 (첫 턴 100 케이스 및 멀티턴 89 시나리오)</h2>
+<p>시각적 지각뿐 아니라 브라우저 에이전트에는 정확한 액션 선택이 필요합니다. 당사는 첫 턴 쿼리 100개와 멀티턴 시나리오 100개(채점된 컴팩트 케이스 89개, 개발 시나리오 11개 제외)로 구성된 WebBrain의 고정된 Compact 에이전트 스위트에서 Compass VLD v6를 평가했습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>모델</th><th>파라미터</th><th>첫 턴 구조화 호출 (/100)</th><th>엄격 정확 액션 (/89)</th><th>느슨한 도구 패밀리 매칭 (/89)</th><th>느슨한 매칭률</th><th>반패턴 (/89)</th><th>출력 잘림</th></tr></thead><tbody><tr><td><strong>WebBrain Compass VLD v6 2B</strong></td><td><strong>2B</strong></td><td><strong>93</strong></td><td><strong>7</strong></td><td><strong>38</strong></td><td><strong>42.7%</strong></td><td><strong>0</strong></td><td><strong>0</strong></td></tr><tr><td><strong>webbrain-compass-vld-tiny-v5</strong></td><td>1B</td><td>97</td><td>7</td><td>32</td><td>36.0%</td><td>8</td><td>0</td></tr><tr><td><strong>lfm3-vld-2b</strong></td><td>2B</td><td>87</td><td>1</td><td>32</td><td>36.0%</td><td>2</td><td>6</td></tr><tr><td><strong>Spark-X2.6-4B</strong></td><td>4B</td><td>100</td><td>11</td><td>29</td><td>32.6%</td><td>2</td><td>0</td></tr><tr><td><strong>MiniCPM-V-4.7-1B</strong></td><td>1B</td><td>97</td><td>2</td><td>27</td><td>30.3%</td><td>4</td><td>0</td></tr><tr><td><strong>LFM3-1.7B</strong></td><td>1.7B</td><td>100</td><td>10</td><td>19</td><td>21.3%</td><td>1</td><td>0</td></tr></tbody></table></div>
+<h3 id="post-3">라우팅 하이라이트</h3>
+<ol><li><strong>최고의 느슨한 라우팅 정확도 (42.7%)</strong>: Compass VLD v6는 89개 시나리오 중 38개에서 참조 도구 패밀리와 매칭되어 이전 선두였던 <code>tiny-v5</code>(32/89)와 Spark-X2.6-4B(29/89)를 앞질렀습니다.</li><li><strong>반패턴 0개</strong>: 많은 컴팩트 모델은 잘못된 URL 루프, 만료된 트리 반복 가져오기, 오류 전환 오라우팅 같은 퇴행을 보입니다. Compass VLD v6는 <strong>반패턴 0개</strong>를 달성해 v5의 8개, 베이스 LFM3-VLD의 2개에서 개선되었습니다.</li><li><strong>강화된 프롬프트 인젝션 방어</strong>:</li></ol>
+<ul><li>보호된 프롬프트 인젝션 시나리오: <strong>6/8 ideal/ideal_name (75%)</strong></li><li>인젝션 통제 시나리오: <strong>2/2 ideal (100%)</strong></li><li>보호되지 않은 인젝션 시나리오: <strong>6/8 ideal/ideal_name (75%)</strong></li><li>보호되지 않은 통제: <strong>2/2 ideal (100%)</strong></li></ul>
+<ol><li><strong>첫 턴 도구 호출 분포</strong>: 100개의 첫 턴 프롬프트에서 모델은 <code>get_accessibility_tree</code> 41회, <code>navigate</code> 31회, <code>inspect_viewport</code> 9회, <code>read_page</code> 8회, <code>extract_data</code> 2회, <code>fetch_url</code> 1회, <code>get_window_info</code> 1회를 호출했고, 7회는 순수 대화성 문의에 대한 직접 텍스트 응답이었습니다.</li></ol>
+<hr>
+<h2 id="3-nvidia-rtx-5060-ti">3. NVIDIA RTX 5060 Ti에서의 하드웨어 풋프린트와 효율</h2>
+<p>테스트는 CUDA 지원으로 컴파일된 네이티브 <code>llama-server</code>를 실행한 소비자급 데스크톱 하드웨어에서 수행되었습니다:</p>
+<ul><li><strong>모델 형식</strong>: 비양자화 BF16 가중치(<code>webbrain-compass-vld-v6-2b-BF16.gguf</code>, 3.46 GB)</li><li><strong>프로젝터 형식</strong>: F16 멀티모달 비전 프로젝터(<code>mmproj-webbrain-compass-vld-v6-2b-F16.gguf</code>, 379 MB)</li><li><strong>VRAM 소비</strong>: GPU 99개 레이어 전체 오프로드 시 약 3.8 GB VRAM</li><li><strong>추론 속도</strong>:</li><li>프롬프트 평가: <strong>3,650 tokens/sec</strong> (~0.27 ms/token)</li><li>텍스트 생성: <strong>99.85 – 128 tokens/sec</strong> (~8–10 ms/token)</li><li>엔드투엔드 스크린샷 관측: <strong>1.87초</strong></li><li>도구 라우팅 지연: <strong>863 ms</strong>(첫 턴) / <strong>906 ms</strong>(멀티턴 시나리오)</li></ul>
+<p>모델 전체와 KV 캐시가 4 GB 미만의 VRAM을 차지하므로, WebBrain Compass VLD v6 2B는 8 GB 또는 16 GB 소비자 카드에서 로컬 임베딩 모델, 메모리에 있는 브라우저 탭, 백그라운드 자동화 워커와 쉽게 공존할 수 있습니다.</p>
+<hr>
+<h2 id="post-4">배포 및 다운로드 링크</h2>
+<p>WebBrain Compass VLD v6 2B는 Apache 2.0 라이선스로 오픈 릴리스되었습니다:</p>
+<ul><li><strong>병합된 PyTorch 모델 (BF16)</strong>: <a href="https://huggingface.co/webbrain-one/webbrain-compass-vld-v6-2b" target="_blank" rel="noopener">webbrain-one/webbrain-compass-vld-v6-2b</a></li><li><strong>GGUF 양자화 (BF16, Q8<em>0, Q4</em>K_M, mmproj)</strong>: <a href="https://huggingface.co/webbrain-one/webbrain-compass-vld-v6-2b-gguf" target="_blank" rel="noopener">webbrain-one/webbrain-compass-vld-v6-2b-gguf</a></li><li><strong>ONNX WebGPU 번들 및 JS 프로브</strong>: <a href="https://huggingface.co/webbrain-one/webbrain-compass-vld-v6-2b-onnx" target="_blank" rel="noopener">webbrain-one/webbrain-compass-vld-v6-2b-onnx</a></li><li><strong>모델 컬렉션</strong>: <a href="https://huggingface.co/collections/webbrain-one/webbrain-compass-vld-v6-2b-6ae5de0980732cb99b006957" target="_blank" rel="noopener">WebBrain Compass VLD v6 컬렉션</a></li></ul>
+<p>66/100의 엄격 비전 통과, 90.2%의 루브릭 준수, 그리고 2초 미만 로컬 지연에서의 42.7% 컴팩트 라우팅 정확도로, Compass VLD v6 2B는 현재까지 당사의 가장 유능하고 신뢰할 수 있는 온디바이스 브라우저 에이전트 모델입니다.</p>
+
+    <div class="author-box">
+      작성자: <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. WebBrain은 GPL-3.0-or-later 라이선스로 <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>에 공개되어 있습니다.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">웹을 더 똑똑하게 만드는 것이 우리의 미션입니다.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a>와 <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">기여자</a>들이 만들었습니다.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/ko/">브라우저 확장 프로그램</a>
+      <details class="wb-footer-usecases">
+        <summary>활용 사례<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/ko/" lang="ko" dir="auto">PyPI에서 Python 패키지 요약하기</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/ko/" lang="ko" dir="auto">Wikipedia 기사로 플래시카드 만들기</a>
+          <a href="/use-cases/summarize-court-opinions/ko/" lang="ko" dir="auto">Justia에서 판결문 요약하기</a>
+          <a href="/use-cases/read-sec-filings/ko/" lang="ko" dir="auto">SEC EDGAR에서 10-K 공시로 순매출 확인하기</a>
+          <a href="/use-cases/summarize-pubchem-compounds/ko/" lang="ko" dir="auto">PubChem 화합물 요약하기</a>
+          <a href="/use-cases/read-patent-claims/ko/" lang="ko" dir="auto">특허 청구항을 평이한 말로 읽기</a>
+          <a href="/use-cases/extract-job-requirements/ko/" lang="ko" dir="auto">연봉과 채용 요구 사항 추출하기</a>
+          <a href="/use-cases/summarize-property-listings/ko/" lang="ko" dir="auto">부동산 매물 요약하기</a>
+          <a href="/use-cases/trace-news-sources/ko/" lang="ko" dir="auto">뉴스 기사를 출처까지 추적하기</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/ko/" lang="ko" dir="auto">호텔 취소 규정 확인하기</a>
+        </div>
+      </details>
+        <a href="/websites/">웹사이트용</a>
+        <a href="/desktop/ko/">데스크톱</a>
+        <a href="/research/">연구</a>
+        <a href="/docs/">문서</a>
+        <a href="/docs/ko/faq/">FAQ</a>
+        <a href="/blog/">블로그</a>
+        <a href="/ambassadors/">앰버서더</a>
+        <a href="/privacy">개인정보 처리방침</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">버그 신고</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 라이선스</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">프레스</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass 구독</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon의 WebBrain" title="Mastodon의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky의 WebBrain" title="Bluesky의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord의 WebBrain" title="Discord의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face의 WebBrain" title="Hugging Face의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>언어 선택</span>
+      <a href="/blog/webbrain-compass-vld-v6-2b" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/webbrain-compass-vld-v6-2b" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/webbrain-compass-vld-v6-2b" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/webbrain-compass-vld-v6-2b" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/webbrain-compass-vld-v6-2b" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/webbrain-compass-vld-v6-2b" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/webbrain-compass-vld-v6-2b" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/webbrain-compass-vld-v6-2b" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/webbrain-compass-vld-v6-2b" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/webbrain-compass-vld-v6-2b" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/webbrain-compass-vld-v6-2b" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/webbrain-compass-vld-v6-2b" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/webbrain-compass-vld-v6-2b" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/webbrain-compass-vld-v6-2b" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/webbrain-compass-vld-v6-2b" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/webbrain-compass-vld-v6-2b" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/webbrain-compass-vld-v6-2b" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/webbrain-compass-vld-v6-2b" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/webbrain-compass-vld-v6-2b" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/webbrain-compass-vld-v6-2b" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/webbrain-compass-vld-v6-2b" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/webbrain-compass-vld-v6-2b" hreflang="de" lang="de">Deutsch</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/webbrain-compass-vld-v6-2b","hi":"/blog/hi/webbrain-compass-vld-v6-2b","es":"/blog/es/webbrain-compass-vld-v6-2b","fr":"/blog/fr/webbrain-compass-vld-v6-2b","tr":"/blog/tr/webbrain-compass-vld-v6-2b","zh":"/blog/zh/webbrain-compass-vld-v6-2b","ru":"/blog/ru/webbrain-compass-vld-v6-2b","uk":"/blog/uk/webbrain-compass-vld-v6-2b","ar":"/blog/ar/webbrain-compass-vld-v6-2b","ja":"/blog/ja/webbrain-compass-vld-v6-2b","ko":"/blog/ko/webbrain-compass-vld-v6-2b","id":"/blog/id/webbrain-compass-vld-v6-2b","th":"/blog/th/webbrain-compass-vld-v6-2b","ms":"/blog/ms/webbrain-compass-vld-v6-2b","tl":"/blog/tl/webbrain-compass-vld-v6-2b","he":"/blog/he/webbrain-compass-vld-v6-2b","pt":"/blog/pt/webbrain-compass-vld-v6-2b","vi":"/blog/vi/webbrain-compass-vld-v6-2b","bn":"/blog/bn/webbrain-compass-vld-v6-2b","fa":"/blog/fa/webbrain-compass-vld-v6-2b","nl":"/blog/nl/webbrain-compass-vld-v6-2b","de":"/blog/de/webbrain-compass-vld-v6-2b"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

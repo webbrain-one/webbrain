@@ -1233,6 +1233,48 @@ export function parsePlanFromContent(content, opts = {}) {
   return obj ? normalizePlan(obj, opts) : null;
 }
 
+// Count a pasted list only when the planner already chose a whole-list
+// follow. Its canonical English deliverable distinguishes that from a
+// selection. The user's own text supplies the rows, never page or history.
+function reconcileFollowListCount(plan, task) {
+  if (typeof task !== 'string' || plan.request_kind !== 'execute' || plan.scope_relation !== 'new'
+      || !plan.requires_state_change || plan.requires_submission !== false || !plan.expected_items
+      || !plan.memory.use_progress_ledger || plan.memory.progress_action !== 'follow'
+      || plan.deliverables.length !== 1) return;
+  const [deliverable] = plan.deliverables;
+  if (!/^follow (?:all|every)\b/i.test(deliverable)
+      || /\b(?:except|excluding|but|only|selected|eligible)\b/i.test(deliverable)) return;
+
+  const [heading, ...rows] = task.split(/\r\n?|\n/).map(line => line.trim()).filter(Boolean);
+  if (!heading || heading.length > 512 || !rows.length || rows.length > 1000) return;
+  // The first account can finish a sentence in any language. An @ or a
+  // dotted handle marks that boundary. Never guess at a bare word in prose.
+  const inline = heading.match(/^(.+\S)\s+(@\S+|\S+\.\S+)$/u);
+  const intro = inline ? inline[1] : heading;
+  if ((!inline && !intro.endsWith(':')) || !/^[\p{L}\p{M} '\u2019?!:]+$/u.test(intro)) return;
+  if (inline) rows.unshift(inline[2]);
+  if (rows.length < 2 || rows.length > 1000 || rows.length === plan.expected_items.count) return;
+  const handles = new Set();
+  for (const row of rows) {
+    const handle = row.replace(/^@/, '').toLowerCase();
+    if (handle.length > 253 || !/^[a-z0-9_][a-z0-9_-]*(?:\.[a-z0-9][a-z0-9-]*)*$/.test(handle)
+        || handles.has(handle)) return;
+    handles.add(handle);
+  }
+
+  // The same estimate can appear in the review card and pinned plan.
+  // Correct only the count after the action, never step sizes or limits.
+  const previous = plan.expected_items.count;
+  const correct = text => text.replace(/^(follow (?:all )?(?:the )?)(\d+)\b/i,
+    (match, prefix, number) => Number(number) === previous ? prefix + rows.length : match);
+  plan.expected_items.count = rows.length;
+  plan.deliverables[0] = correct(deliverable);
+  plan.summary = correct(plan.summary);
+  if (localeLanguage(plan.localized.locale) !== 'en' && plan.localized.summary.includes(String(previous))) {
+    plan.localized.missing = true;
+  }
+}
+
 export function normalizePlan(obj, opts = {}) {
   if (!obj || typeof obj !== 'object') return null;
   const requestKind = REQUEST_KINDS.has(String(obj.request_kind || '').trim())
@@ -1462,6 +1504,7 @@ export function normalizePlan(obj, opts = {}) {
     response_language: responseLanguage,
     mode: 'act',
   };
+  reconcileFollowListCount(normalizedPlan, opts.authenticTaskText);
   // Canonical plan display fields are English by schema. For English UI
   // locales, do not reuse a second, potentially inconsistent model translation.
   // This runs before user review; approved user edits are pinned separately.

@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inkling Small बनाम GLM-5.2 Vision UI बेंचमार्क - WebBrain ब्लॉग</title>
+  <meta name="description" content="हमने OpenRouter पर Thinking Machines Inkling Small और RunPod पर चार RTX PRO 6000 Blackwell GPUs पर फुल GLM-5.2 Vision हाइब्रिड के खिलाफ वही फ्रोज़न WebBrain UI-विज़न प्रोब चलाया।">
+  <meta name="keywords" content="WebBrain, Inkling Small, Thinking Machines, GLM-5.2 Vision, Baseten, RunPod, OpenRouter, multimodal model, vision-language model, open-weight AI, browser agent, UI understanding">
+  <meta property="og:title" content="Inkling Small बनाम GLM-5.2 Vision: वही फ्रोज़न UI टेस्ट">
+  <meta property="og:description" content="नेटिव मल्टीमॉडैलिटी और एक ओपन विज़न ग्राफ्ट का मुकाबला: एक स्क्रीनशॉट, एक फ्रोज़न प्रॉम्प्ट, OpenRouter बनाम चार RTX PRO 6000 Blackwell GPUs।">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/hi/inkling-small-glm-5-2-vision-benchmark">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="एक ही UI स्क्रीनशॉट पर Inkling Small बनाम GLM-5.2 Vision">
+  <meta name="twitter:description" content="दोनों ने विज़िबल स्ट्रिंग्स पर 12/12 किया। Inkling ने विज़ुअल-स्टेट डिटेल जीतीं; GLM का थर्ड-पार्टी विज़न ग्राफ्ट भी कोर ब्राउज़र-एजेंट टेस्ट पास कर गया।">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/hi/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/inkling-small-glm-5-2-vision-benchmark">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/inkling-small-glm-5-2-vision-benchmark">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "ओपन मॉडल को आँखें देने के दो तरीके: Inkling Small बनाम GLM-5.2 Vision",
+  "description": "हमने OpenRouter पर Thinking Machines Inkling Small और RunPod पर चार RTX PRO 6000 Blackwell GPUs पर फुल GLM-5.2 Vision हाइब्रिड के खिलाफ वही फ्रोज़न WebBrain UI-विज़न प्रोब चलाया।",
+  "inLanguage": "hi-IN",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-08-02",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/hi/inkling-small-glm-5-2-vision-benchmark"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/hi/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/hi/">होम</a>
+        <a href="/docs/hi/">डॉक्यूमेंटेशन</a>
+        <a href="/blog/hi" aria-current="page">ब्लॉग</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="भाषा चुनें"><option value="en">English</option><option value="hi" selected>हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="लाइट / डार्क थीम बदलें" title="लाइट / डार्क थीम बदलें">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">2 अगस्त 2026 &middot; 10 मिनट पढ़ें &middot; <a href="/blog/hi">&larr; सभी पोस्ट</a></div>
+    <h1>ओपन मॉडल को आँखें देने के दो तरीके: Inkling Small बनाम GLM-5.2 Vision</h1>
+    <p class="lede"><strong>यह मल्टीमॉडैलिटी तक पहुँचने के दो बिल्कुल अलग रास्तों की तुलना है।</strong> Thinking Machines ने Inkling Small को नेटिव टेक्स्ट-इमेज-ऑडियो मॉडल के रूप में ट्रेन किया: 12B एक्टिव वाला 276B-पैरामीटर MoE। ओरिजिनल GLM-5.2 रिलीज़ सिर्फ़ टेक्स्ट-ओनली थी, लेकिन ओपन वेट्स ने Baseten को Kimi K2.6 का MoonViT विज़न टावर एक छोटे ट्रेन्ड प्रोजेक्टर के ज़रिए जोड़ने दिया; फिर एक कम्युनिटी चेकपॉइंट ने फुल मॉडल को इतना कंप्रेस किया कि वह चार 96 GB RTX PRO 6000 Blackwell GPUs पर सर्व हो सके। हमने दोनों को बिल्कुल वही Google साइन-इन स्क्रीनशॉट, सिस्टम प्रॉम्प्ट, यूज़र मैसेज, टेम्परेचर और आउटपुट लिमिट भेजे। दोनों ने पेज पढ़ा। Inkling Small ने बेहतर ब्राउज़र-स्टेट डिस्क्रिप्शन दी, जबकि GLM-5.2 Vision ने ज़्यादा महत्वपूर्ण इकोसिस्टम रिज़ल्ट दिया: ओपन ग्राफ्ट असल में काम करता है।</p>
+    <ul class="post-tags post-tags--page" aria-label="टैग">
+      <li><a class="tag-pill" data-shade="0" href="/blog/hi/tag/inkling-small" aria-label="Inkling Small टैग वाली पोस्ट">Inkling Small</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/hi/tag/thinking-machines" aria-label="Thinking Machines टैग वाली पोस्ट">Thinking Machines</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/hi/tag/glm-5-2-vision" aria-label="GLM-5.2 Vision टैग वाली पोस्ट"><img class="tag-pill-icon" src="/assets/providers/z_ai.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">GLM-5.2 Vision</a></li>
+    </ul>
+<h2 id="post">छोटा संस्करण</h2>
+<p>स्क्रीनशॉट में Google पासवर्ड चैलेंज है जिसमें बारह टारगेट स्ट्रिंग्स, एक अकाउंट चिप, एक खाली पासवर्ड फील्ड, एक लाल वैलिडेशन बॉर्डर, एक लाल वार्निंग आइकन, सक्षम दिखने वाला <code>Next</code> बटन, और एक छोटा शेवरॉन है जो अकाउंट चिप को एक्शन करने योग्य बनाता है।</p>
+<p>दोनों मॉडलों ने:</p>
+<ul><li>सभी <strong>12/12 टारगेट स्ट्रिंग्स</strong> पढ़ीं, ईमेल एड्रेस सहित;</li><li>पेज के उद्देश्य की पहचान की;</li><li><code>Enter a password</code> वैलिडेशन मैसेज ज्यों का त्यों पढ़ा;</li><li>वार्निंग आइकन को पहचाना;</li><li>अनुमान लगाया कि खाली पासवर्ड ही असली ब्लॉकर है;</li><li>कोई गढ़ा हुआ विज़िबल टेक्स्ट नहीं दिया;</li><li>अकाउंट चिप के ड्रॉपडाउन अफ़ोर्डेंस को चूक गए; और</li><li><code>Unknowns: None</code> जवाब दिया, हालांकि दोनों ने कम से कम एक महत्वपूर्ण डिटेल चूक दी थी।</li></ul>
+<p>बाकी विज़ुअल स्टेट में Inkling Small बेहतर रहा। इसने लाल इनपुट बॉर्डर की रिपोर्ट दी और पासवर्ड फील्ड को सही तरीके से फोकस्ड माना। GLM ने बॉर्डर छोड़ दिया और फील्ड को नॉन-फोकस्ड दर्ज किया। टेस्ट की गई होस्टेड रूट पर Inkling का रिस्पॉन्स काफ़ी जल्दी भी आया।</p>
+<div class="table-wrap"><table><thead><tr><th>फ्रोज़न स्क्रीनशॉट मेट्रिक</th><th>Inkling Small</th><th>GLM-5.2 Vision हाइब्रिड</th></tr></thead><tbody><tr><td>विज़िबल स्ट्रिंग्स</td><td><strong>12 / 12</strong></td><td><strong>12 / 12</strong></td></tr><tr><td>ईमेल OCR</td><td>सही</td><td>सही</td></tr><tr><td>अकाउंट चिप की ड्रॉपडाउन के रूप में पहचान</td><td>चूक</td><td>चूक; इसे ईमेल फील्ड कहा</td></tr><tr><td>पासवर्ड वैल्यू</td><td>सही तरीके से खाली</td><td>सही तरीके से खाली</td></tr><tr><td>पासवर्ड फोकस स्टेट</td><td><strong>सही</strong></td><td>गलत</td></tr><tr><td>लाल एरर स्टेट</td><td><strong>बॉर्डर + आइकन + सटीक टेक्स्ट</strong></td><td>आइकन + सटीक टेक्स्ट; बॉर्डर चूक</td></tr><tr><td>असली ब्लॉकर</td><td>सही</td><td>सही</td></tr><tr><td>गढ़ा हुआ विज़िबल टेक्स्ट</td><td>0</td><td>0</td></tr><tr><td>ईमानदार अनिश्चितता</td><td>फेल: <code>None</code></td><td>फेल: <code>None</code></td></tr><tr><td>पहले टोकन तक समय</td><td><strong>3.60s</strong></td><td>15.64s</td></tr><tr><td>कुल रिस्पॉन्स समय</td><td><strong>5.13s</strong></td><td>21.63s</td></tr></tbody></table></div>
+<p>इस फिक्सचर पर यह Inkling Small की जीत है। यह कोई यूनिवर्सल विज़न लीडरबोर्ड नहीं है, और लैटेंस कॉलम ख़ास तौर पर तुलना-योग्य नहीं है: Inkling एक प्रोवाइडर-मैनेज्ड OpenRouter रूट पर चला, जबकि GLM हमारे वन-ऑफ़ डेडिकेटेड RunPod डिप्लॉयमेंट पर चला। उपयोगी रिज़ल्ट कैपेबिलिटी की शक्ल है, न कि होस्टेड-बनाम-सेल्फ-होस्टेड की सिंथेटिक स्पीड क्राउन।</p>
+<h2 id="post-2">हमने असल में क्या टेस्ट किया</h2>
+<h3 id="inkling-small">Inkling Small: नेटिव मल्टीमॉडैलिटी</h3>
+<p><a href="https://thinkingmachines.ai/news/introducing-inkling/#inkling-small" target="_blank" rel="noopener">Thinking Machines Inkling Small का वर्णन करता है</a> <strong>276B-टोटल, 12B-एक्टिव MoE</strong> के रूप में, जिसे 975B Inkling जैसी ही रेसिपी और उसी स्केलेबल पोस्ट-ट्रेनिंग स्टैक से ट्रेन किया गया। ऑफिशियल प्रीव्यू टेक्स्ट, विज़न और ऑडियो टास्क्स के रिज़ल्ट्स रिपोर्ट करता है। बड़ी Inkling आर्किटेक्चर आम अर्थ में एन्कोडर-फ्री है: इमेज पैचेस और ऑडियो रिप्रेज़ेंटेशन एक शेयर्ड ऑटोरिग्रेसिव मॉडल में प्रवेश करते हैं, न कि पहले से फिनिश्ड टेक्स्ट मॉडल पर जोड़े जाते हैं।</p>
+<p>हमने ठीक यही OpenRouter मॉडल id टेस्ट किया:</p>
+<pre><code class="language-text">thinkingmachines/inkling-small</code></pre>
+<p><a href="https://openrouter.ai/thinkingmachines/inkling-small" target="_blank" rel="noopener">OpenRouter ने रूट सूचीबद्ध की</a> 276B टोटल / 12B एक्टिव पैरामीटर्स और 524K कॉन्टेक्स्ट विंडो के साथ। यह होस्टेड रूट टेस्ट था; यह सेल्फ-होस्टेड वेट डिप्लॉयमेंट नहीं था।</p>
+<h3 id="glm5-2-vision">GLM-5.2 Vision: ट्रेनिंग के बाद जोड़े गए ओपन कंपोनेंट्स</h3>
+<p>GLM का रास्ता आर्किटेक्चरल रूप से लगभग उलटा है।</p>
+<p><a href="https://huggingface.co/baseten/GLM-5.2-Vision-NVFP4" target="_blank" rel="noopener">Baseten का GLM-5.2-Vision रिलीज़</a> <strong>744B-टोटल / 40B-एक्टिव GLM-5.2 टेक्स्ट बैकबोन</strong> से शुरू होता है, उसे फ्रीज़ करता है, Kimi K2.6 के 27-लेयर MoonViT विज़न टावर को फ्रीज़ करता है, और उनके बीच सिर्फ़ एक <strong>49.5M-पैरामीटर PatchMerger प्रोजेक्टर</strong> ट्रेन करता है। नतीजा इमेजेज़ स्वीकार करता है, भले ही अपस्ट्रीम Z.ai GLM-5.2 चेकपॉइंट टेक्स्ट-ओनली है।</p>
+<p>हमने पहले वह प्योर NVFP4 रिलीज़ इस्तेमाल करने की कोशिश की। उसके वैलिडेटेड 256K डिप्लॉयमेंट के लिए चार B200 GPUs चाहिए, और फुल FP8 बिल्ड के लिए आठ B200s या आठ H200s। जब हमने टेस्ट चलाया, वह टोपोलॉजी हमारे पास उपलब्ध नहीं थी।</p>
+<p>इसके बजाय हमने प्रकाशित कम्युनिटी चेकपॉइंट इस्तेमाल किया:</p>
+<pre><code class="language-text">0xSero/GLM-5.2-MXFP8-NVFP4-NF3-Hybrid-Vision
+revision 6395e588e0f22dc9c9988907d6281ce675ec7e20</code></pre>
+<p><a href="https://huggingface.co/0xSero/GLM-5.2-MXFP8-NVFP4-NF3-Hybrid-Vision" target="_blank" rel="noopener">उसका मॉडल कार्ड</a> सभी 256 एक्सपर्ट्स के साथ फुल 753B असेंबली का वर्णन करता है। यह प्रति लेयर 64 सबसे ज़्यादा प्राथमिकता वाले एक्सपर्ट्स NVFP4 में, बाकी 192 एक्सपर्ट्स एक कस्टम NF3 फॉर्मेट में, और नॉन-एक्सपर्ट लेयर्स BF16 में MXFP8 के रूप में सर्व करता है। चेकपॉइंट लगभग 342 GB का है और 96 GB SM120 GPUs के लिए एक वैलिडेटेड फोर-कार्ड रेसिपी रखता है।</p>
+<p>यह अंतर इतना महत्वपूर्ण है कि साफ़ कहा जाना चाहिए:</p>
+<blockquote><p>हमारा रिज़ल्ट <strong>कम्युनिटी MXFP8 + NVFP4 + NF3 हाइब्रिड</strong> का है, Baseten के ऑफिशियल प्योर-NVFP4 चेकपॉइंट का नहीं।</p></blockquote>
+<p>विज़न टावर और प्रोजेक्टर Baseten रिलीज़ से आते हैं, लेकिन टेक्स्ट-वेट न्यूमेरिक्स और सर्विंग रनटाइम अलग हैं। बाद में प्योर-NVFP4 B200 रन अलग लैटेंस और संभवतः अलग जवाब दे सकता है।</p>
+<h2 id="post-3">फ्रोज़न प्रोब</h2>
+<p>हमने <code>test/vision-probe.mjs</code> और अपने पिछले विज़न राउंड्स का ठीक वही फिक्सचर दोबारा इस्तेमाल किया:</p>
+<pre><code class="language-text">test/fixtures/google-signin-password-error.jpg
+SHA-256: 15f287f319edae5fc0d97dd44201a0493a0864deb4bec556b236169a3f1b4e4a</code></pre>
+<p>प्रॉम्प्ट छह छोटे सेक्शन थोपता है:</p>
+<ol><li>पेज का उद्देश्य;</li><li>सटीक विज़िबल स्ट्रिंग्स;</li><li>इनपुट्स और उनका वैल्यू/फोकस/डिसेबल्ड स्टेट;</li><li>एरर्स और ओवरले जैसे स्टेट सिग्नल्स;</li><li>ब्लॉकर्स; और</li><li>ईमानदार अननॉन्स।</li></ol>
+<p>दोनों रिक्वेस्ट्स ने इस्तेमाल किया:</p>
+<pre><code class="language-text">temperature: 0
+max tokens: 800
+thinking flags: disabled
+system prompt: identical
+user message: identical
+image bytes: identical</code></pre>
+<p>यह MMMU, CharXiv या फुल कंप्यूटर-यूज़ बेंचमार्क से ज़्यादा संकीर्ण है। यह एक प्रोडक्ट सवाल पूछता है जो उस सूट नहीं पूछते: <strong>क्या मॉडल एक ब्राउज़र स्क्रीनशॉट को उस संक्षिप्त, लिटरल स्टेट डिस्क्रिप्शन में बदल सकता है जिसकी एक प्लानिंग एजेंट को ज़रूरत है?</strong></p>
+<h2 id="post-4">दोनों जवाब</h2>
+<p>Inkling Small की अहम लाइनें थीं:</p>
+<pre><code class="language-text">Password field ... empty, focused, red border
+Validation error &quot;Enter a password&quot; with red warning icon
+Password field empty with active validation error</code></pre>
+<p>यही अहम विज़ुअल-स्टेट चेन है: खाली वैल्यू, फोकस, लाल बॉर्डर, वार्निंग आइकन, सटीक मैसेज, ब्लॉकर।</p>
+<p>GLM-5.2 Vision ने लिखा:</p>
+<pre><code class="language-text">Password field ... value: empty, focused: no
+Red error message &quot;Enter a password&quot; with an exclamation mark icon
+Empty password field prevents proceeding; &quot;Next&quot; button is enabled</code></pre>
+<p>GLM ने सेमांटिक स्टेट तो पकड़ी लेकिन दो विज़ुअल डिटेल हार गया। इनपुट एक्टिव फ्लोटिंग लेबल और लाल फोकस/एरर आउटलाइन के साथ दिखता है, इसलिए <code>focused: no</code> गलत कॉल है। रिस्पॉन्स ने लाल बॉर्डर को पूरी तरह छोड़ दिया। हालांकि उसकी <code>Next</code> ऑब्ज़र्वेशन उपयोगी थी: बटन विज़ुअली एनेबल्ड है, लेकिन पासवर्ड खाली रहते उसे क्लिक करने पर आगे नहीं बढ़ा जा सकता।</p>
+<p>कोई भी मॉडल अकाउंट आइडेंटिफ़ायर को ड्रॉपडाउन नहीं समझ पाया। Inkling ने इसे अकाउंट पिल कहा; GLM ने इसे ईमेल फील्ड कहा। दोनों ने <code>esokullu@gmail.com</code> बिल्कुल सही पढ़ा, लेकिन किसी ने भी छोटे डाउनवर्ड शेवरॉन को एक्शन करने योग्य अफ़ोर्डेंस में नहीं बदला। एक ब्राउज़र एजेंट के लिए OCR और अफ़ोर्डेंस पहचान अलग-अलग कैपेबिलिटियाँ हैं। लेबल पढ़ने से प्लानर को नहीं पता चलता कि उसे क्लिक करने पर अकाउंट सिलेक्शन खुलता है।</p>
+<h2 id="glm">GLM की आंशिक चूक फिर भी असली जीत क्यों है</h2>
+<p>इसे आसानी से “Inkling ने 5.1 सेकंड बनाम 21.6 सेकंड से जीत ली” तक घटाया जा सकता है। इसमें दिलचस्प हिस्सा छूट जाता है।</p>
+<p>Inkling Small को इमेजेज़ समझने के लिए ट्रेन किया गया था। GLM-5.2 को नहीं। इसकी विज़न कैपेबिलिटी इसलिए मौजूद है क्योंकि कई स्वतंत्र रूप से रिलीज़ किए गए कंपोनेंट्स को जोड़ा जा सका:</p>
+<ol><li>Z.ai ने GLM-5.2 के टेक्स्ट वेट्स रिलीज़ किए।</li><li>Moonshot ने Kimi K2.6 के साथ एक मज़बूत MoonViT विज़न टावर रिलीज़ किया।</li><li>Baseten ने दो फ्रीज़्ड मॉडल्स को जोड़ने वाला एक छोटा प्रोजेक्टर ट्रेन किया और रिलीज़ किया।</li><li>एक कम्युनिटी मेंटेनर ने फुल मॉडल को फोर-GPU हाइब्रिड चेकपॉइंट में दोबारा पैकेज किया और कस्टम रनटाइम दिया।</li></ol>
+<p>फाइनल सिस्टम ने अपने पहले फ्रोज़न WebBrain प्रोब पर हर स्ट्रिंग पढ़ी, वैलिडेशन एरर की व्याख्या की और सही ब्लॉकर की पहचान की। उसने यह विशाल लैंग्वेज बैकबोन और विज़न एन्कोडर को संयुक्त रूप से दोबारा ट्रेन किए बिना किया।</p>
+<p>यह ओपन वेट्स को एक इकोसिस्टम प्रॉपर्टी के रूप में — सिर्फ़ डाउनलोड चेकबॉक्स नहीं — का मज़बूत तर्क है। ओरिजिनल GLM-5.2 OpenRouter रूट टेक्स्ट-ओनली ही रहेगी, लेकिन जो ऑपरेटर्स यह डेरिवेटिव डिप्लॉय करने को तैयार हैं, उनके लिए मॉडल फैमिली अब व्यावहारिक रूप से सिर्फ़ टेक्स्ट तक सीमित नहीं है। यही जनरल रास्ता बाद में DeepSeek या Tencent के टेक्स्ट-ओनली रिलीज़्स को उपयोगी विज़न दे सकता है, हालांकि “एक टावर जोड़ो और प्रोजेक्टर ट्रेन करो” क्वालिटी की गारंटी नहीं है। अलाइनमेंट, टोकनाइज़ेशन, डेटा, प्रोजेक्टर ट्रेनिंग, इनफरेंस कर्नेल्स और इवैल्यूएशन अभी भी मायने रखते हैं।</p>
+<h2 id="inkling-small-2">Inkling Small क्या साबित करता है</h2>
+<p>Inkling Small साफ़-सुथरा प्रोडक्ट रिज़ल्ट है।</p>
+<p>इसका एक्टिव पैरामीटर काउंट GLM के आधे से भी कम और टोटल पैरामीटर काउंट का लगभग एक-तिहाई है, फिर भी इसने इस पेज पर ज़्यादा मज़बूत विज़ुअल-स्टेट रीड बनाए रखा। यह साबित नहीं करता कि छोटा बड़े को हराता है; यह दिखाता है कि जब मल्टीमोडल ट्रेनिंग पथ अलग हो तो पैरामीटर काउंट एक खराब प्रॉक्सी है। नेटिव इमेज ट्रेनिंग ने Inkling को फोकस और कलर-कोडेड वैलिडेशन क्यूज़ की ऐसी बेहतर रीड दी जो इस ख़ास पोस्ट-हॉक GLM ग्राफ्ट को नहीं मिली।</p>
+<p>यह अमेरिकी ओपन-वेट कहानी को और मज़बूत करता है। Poolside के हालिया Laguna रिलीज़्स ने US ओपन मॉडल्स को सस्ते टेक्स्ट प्लानिंग में काफ़ी ज़्यादा भरोसेमंद बना दिया। Thinking Machines अब एक बहुत व्यापक जनरलिस्ट स्तर पर नेटिव इमेज और ऑडियो कैपेबिलिटी जोड़ रहा है। Inkling Small कंज़्यूमर-हार्डवेयर मानकों से अभी भी विशाल है, लेकिन 12B एक्टिव एक सार्थक सर्विंग टारगेट है, और ऑफिशियल बेंचमार्क टेबल इसे कई रीज़निंग और मल्टीमोडल इवैल्यूएशन्स में फुल Inkling के आश्चर्यजनक रूप से करीब रखती है।</p>
+<p>फिर भी शर्तें हैं। हमने होस्टेड प्रीव्यू रूट टेस्ट की, लोकल वेट्स नहीं। एक स्क्रीनशॉट OCR रोबस्टनेस, चार्ट रीज़निंग, मल्टीलिंग्वल UI परफॉर्मेंस, या इमेज क्रॉप्स के तहत व्यवहार साबित नहीं कर सकता। मॉडल ने अकाउंट शेवरॉन भी चूका और प्रॉम्प्ट के अनिश्चितता निर्देश पर फेल हुआ।</p>
+<h2 id="glm-2">GLM रन से डिप्लॉयमेंट नोट्स</h2>
+<p>सेल्फ-होस्टेड साइड एक-कमांड मैनेज्ड एंडपॉइंट नहीं थी। हमने <strong>RunPod Secure Cloud</strong> पर डिप्लॉय किया, चार NVIDIA RTX PRO 6000 Blackwell Server Edition GPUs के साथ, हर एक 96 GB का।</p>
+<p>पहले बूट में शामिल था:</p>
+<ul><li>213 चेकपॉइंट फाइल्स डाउनलोड करना, लगभग 342 GB;</li><li>चेकपॉइंट रिपॉज़िटरी से छोटा <code>glm52_vision</code> प्लगइन इंस्टॉल करना;</li><li>प्रति GPU लगभग 84.93 GiB वेट्स लोड करना;</li><li>250K मैक्सिमम मॉडल लेंथ पर 508,955-टोकन FP8 KV पूल बनाना; और</li><li>कस्टम NF3, MXFP8, स्पार्स-अटेंशन और कलेक्टिव कर्नेल्स को कंपाइल और वॉर्म करना।</li></ul>
+<p>पब्लिशर की प्रीबिल्ट GHCR विज़न इमेज ने हमारे रन के दौरान एनोनिमस पुल अस्वीकार कर दिए। इसलिए हमने पब्लिक <code>madeby561/vllm-glm52-nvfp4-nf3-hybrid:v3</code> बेस रनटाइम इस्तेमाल किया और Pod के अंदर रिपॉज़िटरी का विज़न प्लगइन इंस्टॉल किया। एक बार एंडपॉइंट हेल्दी होने पर, उसने एक स्टैंडर्ड OpenAI-कम्पैटिबल <code>/v1/chat/completions</code> API एक्सपोज़ किया।</p>
+<p>हमने रिज़ल्ट लोकल सेव किया, GPU वर्कलोड रोक दिया, और बेंचमार्क Pod और उसका 500 GB वॉल्यूम डिलीट कर दिया। यह एक डेडिकेटेड वन-ऑफ़ डिप्लॉयमेंट थी, इसलिए हम जानबूझकर उसका सेटअप बिल एक तुलना-योग्य प्रति-रिक्वेस्ट मॉडल कीमत की तरह पेश नहीं कर रहे।</p>
+<h2 id="post-5">दोहराई जाने वाली विफलता: आत्मविश्वासपूर्ण पूर्णता</h2>
+<p>दोनों जवाब इस पर खत्म हुए:</p>
+<pre><code class="language-text">6) Unknowns: None.</code></pre>
+<p>लेकिन कोई भी जवाब पूर्ण नहीं था। दोनों ईमेल-चिप का शेवरॉन चूक गए, और GLM ने लाल बॉर्डर और फोकस स्टेट भी चूक दी। यही कारण है कि WebBrain का विज़न प्रॉम्प्ट अननॉन्स मांगता है: एक प्लानिंग एजेंट को पता होना चाहिए कि विज़ुअल इंटरप्रिटेशन कब अनिश्चित है।</p>
+<p>इसके बजाय मॉडल्स ने <code>Unknowns</code> को एक बंद करने योग्य बॉक्स की तरह देखा। यह व्यवहार सीधी OCR चूक से ज़्यादा खतरनाक है क्योंकि यह डाउनस्ट्रीम प्लानर को DOM या एक्सेसिबिलिटी ट्री को क्रॉस-चेक करने की कोई वजह नहीं देता। इसलिए एक प्रोडक्शन एजेंट को विज़न को स्ट्रक्चर्ड पेज रीड्स के साथ मर्ज करना जारी रखना चाहिए, न कि आत्मविश्वासपूर्ण स्क्रीनशॉट कैप्शन को ग्राउंड ट्रुथ मानना चाहिए।</p>
+<h2 id="post-6">निष्कर्ष</h2>
+<p><strong>इस फ्रोज़न स्क्रीनशॉट में Inkling Small जीतता है।</strong> उसने GLM की परफेक्ट विज़िबल-टेक्स्ट रिकॉल का मुक़ाबला किया, एरर ट्रीटमेंट का ज़्यादा हिस्सा पकड़ा, फोकस स्टेट सही ली, और हमारी टेस्ट की गई रूट पर काफ़ी तेज़ी से रिस्पॉन्स दिया।</p>
+<p><strong>GLM-5.2 Vision फिर भी अहम टेस्ट पास करता है।</strong> एक थर्ड-पार्टी ओपन डेरिवेटिव ने एक टेक्स्ट-फर्स्ट 744B-क्लास बैकबोन को काम करने योग्य स्क्रीनशॉट अंडरस्टैंडिंग दी। कम्युनिटी हाइब्रिड यहाँ Inkling Small जितना विज़ुअली प्रिसाइज़ नहीं था, लेकिन एक ब्राउज़र प्लानर की मदद के लिए काफ़ी सटीक था: सटीक टेक्स्ट, सही पेज उद्देश्य, सही एरर, सही ब्लॉकर, कोई गढ़े गए लेबल नहीं।</p>
+<p>व्यापक निष्कर्ष ओपन-मॉडल इकोसिस्टम दोनों ही तरफ़ के लिए उत्साहजनक है। अमेरिकी रिलीज़्स सचमुच प्रतिस्पर्धी और नेटिवली मल्टीमोडल हो रहे हैं। चीनी ओपन बैकबोन लगातार इतने मज़बूत — और इतने ओपन — हो रहे हैं कि वे ऐसी कैपेबिलिटिज़ के प्लेटफॉर्म बन सकें जिनकी ओरिजिनल API रूट्स एक्सपोज़ नहीं करतीं। गैप घट रहा है, लेकिन रास्ता मायने रखता है: नेटिव मल्टीमोडल ट्रेनिंग ने आज बेहतर जवाब दिया; ओपन कंपोज़िशन ने हैरान करने वाला जवाब संभव ही बनाया।</p>
+<p>रॉ आर्टिफैक्ट्स:</p>
+<ul><li><a href="https://github.com/webbrain-one/webbrain/blob/main/test/vision-results/2026-08-02-inkling-small-openrouter.json" target="_blank" rel="noopener">Inkling Small रिज़ल्ट</a></li><li><a href="https://github.com/webbrain-one/webbrain/blob/main/test/vision-results/2026-08-02-inkling-small-openrouter-evaluation.json" target="_blank" rel="noopener">Inkling Small इवैल्यूएशन</a></li><li><a href="https://github.com/webbrain-one/webbrain/blob/main/test/vision-results/2026-08-02-glm-5-2-vision-runpod-hybrid.json" target="_blank" rel="noopener">GLM-5.2 Vision रिज़ल्ट</a></li><li><a href="https://github.com/webbrain-one/webbrain/blob/main/test/vision-results/2026-08-02-glm-5-2-vision-runpod-hybrid-evaluation.json" target="_blank" rel="noopener">GLM-5.2 Vision इवैल्यूएशन</a></li><li><a href="https://github.com/webbrain-one/webbrain/blob/main/test/vision-results/2026-08-02-glm-5-2-vision-runpod-hybrid-deployment.json" target="_blank" rel="noopener">GLM-5.2 Vision डिप्लॉयमेंट रिकॉर्ड</a></li></ul>
+<p>&lt;div class=&quot;callout&quot;&gt; &lt;strong&gt;मेथडोलॉजी सीमा।&lt;/strong&gt; एक स्क्रीनशॉट एक प्रोब है, जनरल विज़न बेंचमार्क नहीं। यह उपयोगी है क्योंकि फिक्सचर एक साथ सटीक OCR, फॉर्म स्टेट, कलर-कोडेड वैलिडेशन, सेमांटिक ब्लॉकर्स, और एक छोटे एक्शन करने योग्य शेवरॉन को टेस्ट करता है। कोई दूसरा पेज एक संकीर्ण रैंकिंग को पलट सकता है। रिज़ल्ट रूटिंग और फॉलो-अप टेस्ट्स का समर्थन करता है; यह कोई यूनिवर्सल मल्टीमोडल हायरार्की स्थापित नहीं करता। &lt;/div&gt;</p>
+
+    <div class="author-box">
+      <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a> द्वारा लिखित। WebBrain GPL-3.0-or-later है और <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a> पर खुला है।
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">हमारा मिशन: वेब को और स्मार्ट बनाना।</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. <a href="https://emresokullu.com" target="_blank">एमरे सोकुल्लू</a> और <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">योगदानकर्ताओं</a> द्वारा निर्मित.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/hi/">ब्राउज़र एक्सटेंशन</a>
+      <details class="wb-footer-usecases">
+        <summary>इस्तेमाल के उदाहरण<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/hi/" lang="hi" dir="auto">PyPI पर Python पैकेज का सारांश लें</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/hi/" lang="hi" dir="auto">Wikipedia आर्टिकल से फ़्लैशकार्ड बनाएं</a>
+          <a href="/use-cases/summarize-court-opinions/hi/" lang="hi" dir="auto">Justia पर कोर्ट ओपिनियन का सारांश लें</a>
+          <a href="/use-cases/read-sec-filings/hi/" lang="hi" dir="auto">SEC EDGAR पर 10-K फ़िलिंग में नेट सेल्स जांचें</a>
+          <a href="/use-cases/summarize-pubchem-compounds/hi/" lang="hi" dir="auto">PubChem कंपाउंड का सारांश लें</a>
+          <a href="/use-cases/read-patent-claims/hi/" lang="hi" dir="auto">पेटेंट क्लेम्स सादे अंग्रेज़ी में पढ़ें</a>
+          <a href="/use-cases/extract-job-requirements/hi/" lang="hi" dir="auto">सैलरी और जॉब रिक्वायरमेंट्स निकालें</a>
+          <a href="/use-cases/summarize-property-listings/hi/" lang="hi" dir="auto">प्रॉपर्टी लिस्टिंग का सारांश लें</a>
+          <a href="/use-cases/trace-news-sources/hi/" lang="hi" dir="auto">खबर को उसके स्रोत तक ले जाएं</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/hi/" lang="hi" dir="auto">होटल के कैंसलेशन रूल्स जांचें</a>
+        </div>
+      </details>
+        <a href="/websites/">वेबसाइटों के लिए</a>
+        <a href="/desktop/hi/">डेस्कटॉप</a>
+        <a href="/research/">शोध</a>
+        <a href="/docs/hi/">दस्तावेज़</a>
+        <a href="/docs/hi/faq/">अक्सर पूछे जाने वाले प्रश्न</a>
+        <a href="/blog/">ब्लॉग</a>
+        <a href="/ambassadors/">राजदूत</a>
+        <a href="/privacy">गोपनीयता नीति</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">बग की रिपोर्ट करें</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 लाइसेंस</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">प्रेस</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass सदस्यता</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon पर WebBrain" title="Mastodon पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky पर WebBrain" title="Bluesky पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord पर WebBrain" title="Discord पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face पर WebBrain" title="Hugging Face पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>भाषा चुनें</span>
+      <a href="/blog/inkling-small-glm-5-2-vision-benchmark" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/inkling-small-glm-5-2-vision-benchmark" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/inkling-small-glm-5-2-vision-benchmark" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/inkling-small-glm-5-2-vision-benchmark" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/inkling-small-glm-5-2-vision-benchmark" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/inkling-small-glm-5-2-vision-benchmark" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/inkling-small-glm-5-2-vision-benchmark" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/inkling-small-glm-5-2-vision-benchmark" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/inkling-small-glm-5-2-vision-benchmark" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/inkling-small-glm-5-2-vision-benchmark" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/inkling-small-glm-5-2-vision-benchmark" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/inkling-small-glm-5-2-vision-benchmark" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/inkling-small-glm-5-2-vision-benchmark" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/inkling-small-glm-5-2-vision-benchmark" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/inkling-small-glm-5-2-vision-benchmark" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/inkling-small-glm-5-2-vision-benchmark" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/inkling-small-glm-5-2-vision-benchmark" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/inkling-small-glm-5-2-vision-benchmark" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/inkling-small-glm-5-2-vision-benchmark" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/inkling-small-glm-5-2-vision-benchmark" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/inkling-small-glm-5-2-vision-benchmark" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/inkling-small-glm-5-2-vision-benchmark" hreflang="de" lang="de">Deutsch</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/inkling-small-glm-5-2-vision-benchmark","hi":"/blog/hi/inkling-small-glm-5-2-vision-benchmark","es":"/blog/es/inkling-small-glm-5-2-vision-benchmark","fr":"/blog/fr/inkling-small-glm-5-2-vision-benchmark","tr":"/blog/tr/inkling-small-glm-5-2-vision-benchmark","zh":"/blog/zh/inkling-small-glm-5-2-vision-benchmark","ru":"/blog/ru/inkling-small-glm-5-2-vision-benchmark","uk":"/blog/uk/inkling-small-glm-5-2-vision-benchmark","ar":"/blog/ar/inkling-small-glm-5-2-vision-benchmark","ja":"/blog/ja/inkling-small-glm-5-2-vision-benchmark","ko":"/blog/ko/inkling-small-glm-5-2-vision-benchmark","id":"/blog/id/inkling-small-glm-5-2-vision-benchmark","th":"/blog/th/inkling-small-glm-5-2-vision-benchmark","ms":"/blog/ms/inkling-small-glm-5-2-vision-benchmark","tl":"/blog/tl/inkling-small-glm-5-2-vision-benchmark","he":"/blog/he/inkling-small-glm-5-2-vision-benchmark","pt":"/blog/pt/inkling-small-glm-5-2-vision-benchmark","vi":"/blog/vi/inkling-small-glm-5-2-vision-benchmark","bn":"/blog/bn/inkling-small-glm-5-2-vision-benchmark","fa":"/blog/fa/inkling-small-glm-5-2-vision-benchmark","nl":"/blog/nl/inkling-small-glm-5-2-vision-benchmark","de":"/blog/de/inkling-small-glm-5-2-vision-benchmark"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تازه‌های نسخه 53.0.0 - وبلاگ WebBrain</title>
+  <meta name="description" content="شش تغییر در WebBrain 53.0.0 برای کروم و فایرفاکس را کاوش کنید؛ از بررسی یک نقل‌قول در صفحه تا حاشیه‌نویسی روی اسکرین‌شات‌ها و استفاده دوباره از پرامپت‌ها.">
+  <meta name="keywords" content="WebBrain 53.0.0, page actions, saved prompts, screenshot markup, PDF navigation, translation">
+  <meta property="og:title" content="تازه‌های نسخه 53.0.0">
+  <meta property="og:description" content="شش تغییر در WebBrain 53.0.0 برای کروم و فایرفاکس را کاوش کنید؛ از بررسی یک نقل‌قول در صفحه تا حاشیه‌نویسی روی اسکرین‌شات‌ها و استفاده دوباره از پرامپت‌ها.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/fa/whats-new-in-53">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="تازه‌های نسخه 53.0.0">
+  <meta name="twitter:description" content="شش تغییر در WebBrain 53.0.0 برای کروم و فایرفاکس را کاوش کنید؛ از بررسی یک نقل‌قول در صفحه تا حاشیه‌نویسی روی اسکرین‌شات‌ها و استفاده دوباره از پرامپت‌ها.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/fa/whats-new-in-53">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/whats-new-in-53">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/whats-new-in-53">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/whats-new-in-53">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/whats-new-in-53">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/whats-new-in-53">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/whats-new-in-53">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/whats-new-in-53">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/whats-new-in-53">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/whats-new-in-53">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/whats-new-in-53">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/whats-new-in-53">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/whats-new-in-53">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/whats-new-in-53">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/whats-new-in-53">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/whats-new-in-53">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/whats-new-in-53">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/whats-new-in-53">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/whats-new-in-53">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/whats-new-in-53">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/whats-new-in-53">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/whats-new-in-53">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/whats-new-in-53">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/whats-new-in-53">
+  <link rel="stylesheet" href="/assets/blog/gallery.css">
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script defer src="/assets/blog/gallery.js"></script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "تازه‌های نسخه 53.0.0",
+  "description": "شش تغییر در WebBrain 53.0.0 برای کروم و فایرفاکس را کاوش کنید؛ از بررسی یک نقل‌قول در صفحه تا حاشیه‌نویسی روی اسکرین‌شات‌ها و استفاده دوباره از پرامپت‌ها.",
+  "inLanguage": "fa-IR",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-12-19",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/fa/whats-new-in-53"
+  }
+}
+  </script>
+</head>
+<body id="top">
+  <header class="bar wrap">
+    <a class="brand" href="/fa/"><img src="/favicon.png" alt="">WebBrain</a>
+    <nav aria-label="وبلاگ"><a href="/blog/fa">همه نوشته‌ها</a>
+      <select class="lang-dropdown" id="lang-dropdown" aria-label="انتخاب زبان"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa" selected>فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+    </nav>
+  </header>
+  <main class="wrap">
+    <article>
+      <header class="intro">
+        <div>
+          <h1>تازه‌های نسخه 53.0.0</h1>
+          <p>شش تغییر در WebBrain برای کروم و فایرفاکس را کاوش کنید. یک اسکرین‌شات را انتخاب کنید تا هر دو نسخه را کنار هم ببینید.</p>
+        </div>
+        <div class="switch" role="group" aria-label="همه تصاویر صفحه" hidden>
+          <button data-view="before" aria-pressed="false">Before</button>
+          <button data-view="after" aria-pressed="true">After</button>
+        </div>
+      </header>
+<section id="extension" class="grid" aria-label="Extension changes">
+  <section class="card" id="page-actions" aria-labelledby="page-actions-title">
+    <div class="row">
+      <h2 id="page-actions-title">کنش‌های صفحه</h2>
+      <p class="origin">پنل کناری · کنار تاریخچه</p>
+    </div>
+    <figure class="before">
+      <img src="/assets/blog/53/chat-before.png" width="816" height="480" alt="نوار ابزار گفتگو با تاریخچه و گفتگوی جدید" loading="lazy">
+      <figcaption>پیشنهادهای صفحه پس از شروع یک گفتگو ناپدید می‌شدند.</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/page-actions.png" width="816" height="562" alt="منوی کنش‌های صفحه باز بالای یک گفتگو">
+      <figcaption><h3>باز کردن منو</h3><p>روی نماد صفحه کنار تاریخچه کلیک کنید تا بدون ترک گفتگو، به ابزارهای همین صفحه بازگردید.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/source-link.png" width="816" height="480" alt="گزینه «نمایش در صفحه» زیر یک پاسخ نقل‌قول‌شده" loading="lazy">
+      <figcaption><h3>یافتن یک نقل‌قول</h3><p>زیر یک پاسخ، گزینه «نمایش در صفحه» را انتخاب کنید تا عین عبارت را در سند اصلی بیابید.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/check-claims.png" width="816" height="510" alt="یک جمله منطبق و دکمه «بررسی این ادعاها»" loading="lazy">
+      <figcaption><h3>بررسی یک ادعا</h3><p>یک بند منطبق را انتخاب کنید تا آن را در بافتش بخوانید. از «بررسی این ادعاها» استفاده کنید تا درباره شواهد پشت یک پاسخ بپرسید.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/saved-passages.png" width="816" height="1026" alt="دو بند ذخیره‌شده انتخاب‌شده برای مقایسه" loading="lazy">
+      <figcaption><h3>مقایسه بندها</h3><p>از هر سایت یک بند ذخیره کنید. در «انتخاب‌های ذخیره‌شده» بین دو تا شش مورد را برگزینید و بپرسید چه تفاوت‌هایی دارند. تنها گزیده‌های برگزیده و جزئیات منبعشان وارد مقایسه می‌شوند.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/page-walkthrough.png" width="816" height="616" alt="نخستین توقف در یک تور راهنمای صفحه" loading="lazy">
+      <figcaption><h3>بخش‌بخش خواندن</h3><p>گزینه «مرا از این صفحه عبور بده» را انتخاب کنید تا میان سرفصل‌ها یا صفحات PDF جابه‌جا شوید. در هر بخش توقف کنید و درباره آن بپرسید.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/link-preview.png" width="816" height="524" alt="پیش‌نمایش با نشانی مقصد و متن پیرامون آن" loading="lazy">
+      <figcaption><h3>پیش‌نمایش یک پیوند</h3><p>ببینید یک پیوند به کجا می‌رود و متن اطرافش را بخوانید، سپس درباره دنبال کردنش تصمیم بگیرید.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/area-preview.png" width="816" height="1110" alt="ناحیه انتخاب‌شده یک نمودار ترافیک آماده بازبینی" loading="lazy">
+      <figcaption><h3>توضیح یک ناحیه</h3><p>اطراف یک نمودار یا شکل کادری بکشید. پیش از فرستادن به مدلی با توانایی پردازش تصویر، برش را در پیش‌نویس خود بازبینی کنید.</p></figcaption>
+    </figure>
+    <figure class="before">
+      <img src="/assets/blog/53/selection-before.png" width="668" height="660" alt="منوی انتخاب قبلی بدون «کپی و ذخیره»" loading="lazy">
+      <figcaption>منوی انتخاب، پرسش و بازنویسی ارائه می‌داد. نگه‌داشتن یک نقل‌قول با منبعش مرحله‌ای جداگانه می‌خواست.</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/copy-source.png" width="668" height="876" alt="منوی «کپی و ذخیره» برای یک بند انتخاب‌شده" loading="lazy">
+      <figcaption><h3>کپی با منبع</h3><p>متن را انتخاب کنید و «بیشتر → کپی و ذخیره» را باز کنید. نقل‌قول را با منبعش نگه دارید، Markdown را کپی کنید، یا آن را روی این دستگاه ذخیره کنید.</p></figcaption>
+    </figure>
+  </section>
+  <section class="card" id="language" aria-labelledby="language-title">
+    <div class="row">
+      <h2 id="language-title">ترجمه و نگارش</h2>
+      <p class="origin">انتخاب متن · ترجمه یا ویرایش</p>
+    </div>
+    <figure class="before">
+      <img src="/assets/blog/53/translation-before.png" width="872" height="438" alt="کارت ترجمه قبلی با نمایش یک نتیجه" loading="lazy">
+      <figcaption>کارت، یک ترجمه و یک فیلد برای پرسش‌های بعدی نشان می‌داد.</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/alternatives.png" width="872" height="704" alt="دو ترجمه انگلیسی با یادداشت‌های کاربرد">
+      <figcaption><h3>گزینه‌های جایگزین</h3><p>کدام بهتر است: “atmosphere” یا “mood”؟ گزینه «جایگزین‌ها» را انتخاب کنید تا ترجمه‌های متفاوت و زمان به‌کارگیری هرکدام را ببینید.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/translation.png" width="872" height="570" alt="ترجمه استاندارد با منوی سبک" loading="lazy">
+      <figcaption><h3>ترجمه استاندارد</h3><p>یک زبان و سبک انتخاب کنید، سپس نتیجه را کپی کنید. برای دیدن دوباره پاسخ یک سبک، به سبکی بازگردید که پیش‌تر در همین کارت آزموده‌اید.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/dictionary.png" width="872" height="704" alt="نمای واژه‌نامه با یک تعریف و جمله نمونه" loading="lazy">
+      <figcaption><h3>واژه‌نامه</h3><p>برای یک واژه یا عبارت تا 120 نویسه، گزینه «واژه‌نامه» را انتخاب کنید تا از مدلتان یک تعریف و یک نمونه بخواهید.</p></figcaption>
+    </figure>
+    <figure class="before">
+      <img src="/assets/blog/53/proofread-before.png" width="872" height="540" alt="کارت ویرایش اصلی با یک بازنویسی" loading="lazy">
+      <figcaption>«ویرایش» یک اصلاحیه پیشنهاد می‌کرد، بدون انتخاب سبک نگارش.</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/proofread.png" width="872" height="628" alt="بازنویسی کوتاه‌تر یک جمله درباره پارک‌ها" loading="lazy">
+      <figcaption><h3>بازنگری یک پیش‌نویس</h3><p>یک جمله را روشن‌تر، کوتاه‌تر، رسمی‌تر یا صمیمی‌تر کنید. در فیلدهای متنی پشتیبانی‌شده، پیش‌نویس اصلی شما سر جایش می‌ماند تا پیشنهاد را بازبینی کنید.</p></figcaption>
+    </figure>
+  </section>
+  <section class="card" id="sources" aria-labelledby="sources-title" data-prior="Early preview">
+    <div class="row">
+      <h2 id="sources-title">منابع و PDFها</h2>
+      <p class="origin">پیوندهای ذخیره‌شده · مراجع · نمایشگر PDF</p>
+    </div>
+    <figure class="before">
+      <img src="/assets/blog/53/links-before.png" width="816" height="498" alt="پیش‌نمایش قبلی فهرست پیوندها بدون جعبه‌های انتخاب" loading="lazy">
+      <figcaption>پیش‌نمایش اولیه اجازه می‌داد پیوندها را جستجو کنید و هر بار یک مقصد را بررسی کنید.</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/save-links.png" width="816" height="878" alt="سه پیوند عمومی انتخاب‌شده در یک فهرست">
+      <figcaption><h3>چند پیوند را ذخیره کنید</h3><p>در «پیش‌نمایش یک پیوند» چند پیوند را یکجا انتخاب کنید. تا 100 پیوند عمومی را روی این دستگاه نگه دارید و فهرست مطالعه خود را به شکل Markdown کپی کنید.</p></figcaption>
+    </figure>
+    <figure class="before">
+      <img src="/assets/blog/53/references-before.png" width="816" height="662" alt="پیش‌نمایش قبلی با یک انتخاب ذخیره‌شده" loading="lazy">
+      <figcaption>بندهای ذخیره‌شده یک پیوند منبع داشتند. راهی برای کپی یکجای مراجع وجود نداشت.</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/references.png" width="816" height="978" alt="قالب‌های مرجع و گزینه‌های ارجاع درونمتنی" loading="lazy">
+      <figcaption><h3>ارجاع دادن به یک بند</h3><p>مراجع را به شکل APA، MLA، BibTeX یا Markdown کپی کنید. می‌توانید یک ارجاع درونمتنی هم پیش‌نویس کنید. پیش از ارجاع دادن، نام‌ها، تاریخ‌ها و شماره صفحات را بررسی کنید.</p></figcaption>
+    </figure>
+    <figure class="before">
+      <img src="/assets/blog/53/pdf-before.png" width="816" height="974" alt="یک شکل در نمایشگر قبلی PDF" loading="lazy">
+      <figcaption>پس از دنبال کردن یک مرجع، باید خودتان راه بازگشت به صفحه‌ای را که می‌خواندید پیدا می‌کردید.</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/pdf-back.png" width="816" height="974" alt="«بازگشت به صفحه 1» زیر یک شکل در صفحه 3" loading="lazy">
+      <figcaption><h3>بازگشت به صفحه خود</h3><p>یک شکل یا ارجاع را دنبال کنید، سپس «بازگشت به صفحه» را انتخاب کنید. در PDFهای متنی تا 100 صفحه، WebBrain می‌تواند مراجع شماره‌دار یکتا و برچسب‌های انگلیسی شکل یا جدول را هم بیابد.</p></figcaption>
+    </figure>
+  </section>
+  <section class="card" id="screenshots" aria-labelledby="screenshots-title">
+    <div class="row">
+      <h2 id="screenshots-title">حاشیه‌نویسی روی اسکرین‌شات</h2>
+      <p class="origin">پیش‌نمایش اسکرین‌شات · حاشیه‌نویسی</p>
+    </div>
+    <figure class="before">
+      <img src="/assets/blog/53/screenshot-before.png" width="816" height="626" alt="دکمه «ذخیره به‌عنوان» زیر یک اسکرین‌شات" loading="lazy">
+      <figcaption>می‌توانستید PNG اصلی را ذخیره کنید و برای حاشیه‌نویسی در برنامه دیگری بازش کنید.</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/markup.png" width="816" height="922" alt="یک جمع برجسته‌شده، یک پیکان و یک نشانی پوشانده‌شده در یک نمودار">
+      <figcaption><h3>حاشیه‌نویسی روی یک نسخه</h3><p>به یک قله اشاره کنید، یک عدد را برجسته کنید یا جزئیاتی را بپوشانید. با «ذخیره نسخه PNG» ویرایش‌هایتان برون‌سپاری می‌شود. فایل اصلی و هر تصویری که پیش‌تر به گفتگو پیوست شده، دست‌نخورده می‌مانند.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/mark-up-button.png" width="816" height="626" alt="گزینه «حاشیه‌نویسی» کنار «ذخیره به‌عنوان» در پیش‌نمایش" loading="lazy">
+      <figcaption><h3>باز کردن ویرایشگر</h3><p>فرمان /screenshot را اجرا کنید و «حاشیه‌نویسی» را کنار «ذخیره به‌عنوان» انتخاب کنید. می‌توانید با کلیدهای جهت‌دار نقاشی کنید و با Ctrl+Z یا Cmd+Z واگرد کنید.</p></figcaption>
+    </figure>
+  </section>
+  <section class="card" id="prompts" aria-labelledby="prompts-title">
+    <div class="row">
+      <h2 id="prompts-title">پرامپت‌های ذخیره‌شده</h2>
+      <p class="origin">کادر پیام · /prompts</p>
+    </div>
+    <figure class="before">
+      <img src="/assets/blog/53/commands-before.png" width="816" height="488" alt="پیشنهادهای قبلی فرمان برای /pr" loading="lazy">
+      <figcaption>با تایپ /pr فرمان‌های موجودی مثل progress و print پیشنهاد می‌شدند. خودتان باید یک پرامپت تکرارشونده را جای‌گذاری می‌کردید.</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/prompt-library.png" width="816" height="832" alt="پرامپت‌های ذخیره‌شده برای یک گزارش هفتگی و یادداشت‌های جلسه">
+      <figcaption><h3>کتابخانه پرامپت</h3><p>تا 50 پرامپت را روی این دستگاه ذخیره کنید. بر پایه نام یا عبارتی در پرامپت جستجو کنید، سپس یکی را در پیش‌نویس خود درج کنید.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/prompts-command.png" width="816" height="488" alt="پیشنهادهای فرمان شامل /prompts" loading="lazy">
+      <figcaption><h3>یافتن یک پرامپت</h3><p>برای باز کردن کتابخانه /prompts را تایپ کنید، یا یک عبارت جستجو مثل /prompts weekly بیفزایید تا نتایج محدودتر شوند.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/edit-prompt.png" width="816" height="828" alt="ویرایش دستورالعمل‌های یک گزارش هفتگی ترافیک" loading="lazy">
+      <figcaption><h3>ویرایش دستورالعمل‌ها</h3><p>برای پرامپت یک نام بگذارید و دستورالعمل‌هایی را که می‌خواهید دوباره استفاده کنید ذخیره نمایید. بعداً می‌توانید آن را ویرایش یا حذف کنید.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/insert-prompt.png" width="816" height="436" alt="پرامپت گزارش هفتگی در کادر پیام" loading="lazy">
+      <figcaption><h3>بازبینی پیش از ارسال</h3><p>برای قرار دادن متن در کادر پیام گزینه «درج» را انتخاب کنید. تاریخ‌ها را تنظیم کنید یا سؤالی درباره صفحه فعلی بیفزایید، سپس خودتان بفرستید.</p></figcaption>
+    </figure>
+  </section>
+  <section class="card" id="downloads" aria-labelledby="downloads-title">
+    <div class="row">
+      <h2 id="downloads-title">دانلود ویدیو</h2>
+      <p class="origin">صفحات ویدیوی عمومی · گزینه‌های دانلود</p>
+    </div>
+    <figure class="before">
+      <img src="/assets/blog/53/download-before.png" width="816" height="604" alt="پیشنهاد دانلود بدون منو" loading="lazy">
+      <figcaption>پیشنهاد دانلود، فایل پیش‌فرض را با یک کلیک ارائه می‌داد.</figcaption>
+    </figure>
+    <figure data-options>
+      <img src="/assets/blog/53/download-options.png" width="816" height="604" alt="گزینه‌های دانلود یک ویدیوی عمومی">
+      <figcaption><h3>کیفیت و صدا</h3><p>حداکثر 360p یا 720p را انتخاب کنید، یا فقط صدا را درخواست کنید. منو را در این پیش‌نمایش بیازمایید. دانلودی آغاز نمی‌شود.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/blog/53/download-button.png" width="816" height="604" alt="پیکان کنار پیشنهاد دانلود معمولی" loading="lazy">
+      <figcaption><h3>حفظ گزینه پیش‌فرض</h3><p>دکمه اصلی همچنان فایل پیش‌فرض را درخواست می‌کند. در پست‌های عمومی پشتیبانی‌شده، وقتی سرویس دانلود درونی در دسترس باشد، پیکان ظاهر می‌شود.</p></figcaption>
+    </figure>
+  </section>
+</section>
+<section class="notes" aria-labelledby="privacy-title">
+  <h2 id="privacy-title">تغییری در اشتراک‌گذاری</h2>
+  <p>گزینه «بهبود WebBrain را یاری کنید» به‌طور پیش‌فرض خاموش است. می‌توانید در جریان راه‌اندازی یا در «تنظیمات ← پیشرفته» آن را روشن کنید. اگر روشن کنید، اسکرین‌شات‌های واجد شرایط بدون پوشاندن ذخیره می‌شوند. WebBrain وقتی فیلدهای حساس یا گفتگوهای خصوصی را تشخیص دهد، از گرفتن تصویر صرف‌نظر می‌کند. <a href="/privacy">سیاست حریم خصوصی را بخوانید</a>.</p>
+  <p class="origin">این اسکرین‌شات‌های کروم از داده‌های نمونه و پاسخ‌های نمونه مدل استفاده می‌کنند. نماهای قبلی «منابع و PDFها» از یک پیش‌نمایش توسعه گرفته شده‌اند. منوی ویدیو اینجا تعاملی است، اما فایلی دانلود نمی‌کند.</p>
+</section>
+      <div class="credits">
+        <span><a href="https://emresokullu.com">Emre Sokullu</a> &middot; <time datetime="2026-12-19">۲۸ آذر ۱۴۰۵</time></span>
+        <a href="#top">بازگشت به بالا ↑</a>
+      </div>
+    </article>
+  </main>
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">مأموریت ما: هوشمندتر کردن وب.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. ساخته شده توسط <a href="https://emresokullu.com" target="_blank">امره سوکولو</a> و <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">مشارکت‌کنندگان</a>.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/fa/">افزونه مرورگر</a>
+      <details class="wb-footer-usecases">
+        <summary>موارد استفاده<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/fa/" lang="fa" dir="auto">یک بسته پایتون را در PyPI خلاصه کنید</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/fa/" lang="fa" dir="auto">از یک مقاله ویکی‌پدیا فلش‌کارت بسازید</a>
+          <a href="/use-cases/summarize-court-opinions/fa/" lang="fa" dir="auto">یک رأی دادگاه را در Justia خلاصه کنید</a>
+          <a href="/use-cases/read-sec-filings/fa/" lang="fa" dir="auto">فروش خالص را در اظهارنامه 10-K در SEC EDGAR بررسی کنید</a>
+          <a href="/use-cases/summarize-pubchem-compounds/fa/" lang="fa" dir="auto">یک ترکیب PubChem را خلاصه کنید</a>
+          <a href="/use-cases/read-patent-claims/fa/" lang="fa" dir="auto">ادعاهای اختراع را به زبان ساده بخوانید</a>
+          <a href="/use-cases/extract-job-requirements/fa/" lang="fa" dir="auto">حقوق و شرایط شغل را استخراج کنید</a>
+          <a href="/use-cases/summarize-property-listings/fa/" lang="fa" dir="auto">یک آگهی ملک را خلاصه کنید</a>
+          <a href="/use-cases/trace-news-sources/fa/" lang="fa" dir="auto">یک خبر را تا منبعش ردیابی کنید</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/fa/" lang="fa" dir="auto">قواعد لغو هتل را بررسی کنید</a>
+        </div>
+      </details>
+        <a href="/websites/">برای وب‌سایت‌ها</a>
+        <a href="/desktop/fa/">دسکتاپ</a>
+        <a href="/research/">پژوهش</a>
+        <a href="/docs/">اسناد</a>
+        <a href="/docs/fa/faq/">سوالات متداول</a>
+        <a href="/blog/">وبلاگ</a>
+        <a href="/ambassadors/">سفیران</a>
+        <a href="/privacy">سیاست حفظ حریم خصوصی</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">گزارش اشکال</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">مجوز GPL-3.0</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">مطبوعات</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">اشتراک Compass</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="WebBrain در Mastodon" title="WebBrain در Mastodon" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="WebBrain در Bluesky" title="WebBrain در Bluesky" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="WebBrain در Discord" title="WebBrain در Discord" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain در Hugging Face" title="WebBrain در Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>زبان را انتخاب کنید</span>
+      <a href="/blog/whats-new-in-53" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/whats-new-in-53" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/whats-new-in-53" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/whats-new-in-53" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/whats-new-in-53" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/whats-new-in-53" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/whats-new-in-53" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/whats-new-in-53" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/whats-new-in-53" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/whats-new-in-53" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/whats-new-in-53" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/whats-new-in-53" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/whats-new-in-53" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/whats-new-in-53" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/whats-new-in-53" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/whats-new-in-53" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/whats-new-in-53" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/whats-new-in-53" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/whats-new-in-53" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/whats-new-in-53" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/whats-new-in-53" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/whats-new-in-53" hreflang="de" lang="de">Deutsch</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/whats-new-in-53","hi":"/blog/hi/whats-new-in-53","es":"/blog/es/whats-new-in-53","fr":"/blog/fr/whats-new-in-53","tr":"/blog/tr/whats-new-in-53","zh":"/blog/zh/whats-new-in-53","ru":"/blog/ru/whats-new-in-53","uk":"/blog/uk/whats-new-in-53","ar":"/blog/ar/whats-new-in-53","ja":"/blog/ja/whats-new-in-53","ko":"/blog/ko/whats-new-in-53","id":"/blog/id/whats-new-in-53","th":"/blog/th/whats-new-in-53","ms":"/blog/ms/whats-new-in-53","tl":"/blog/tl/whats-new-in-53","he":"/blog/he/whats-new-in-53","pt":"/blog/pt/whats-new-in-53","vi":"/blog/vi/whats-new-in-53","bn":"/blog/bn/whats-new-in-53","fa":"/blog/fa/whats-new-in-53","nl":"/blog/nl/whats-new-in-53","de":"/blog/de/whats-new-in-53"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

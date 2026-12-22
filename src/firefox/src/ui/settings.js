@@ -15,6 +15,7 @@ import { initD1Settings } from './d1-settings.js';
  */
 
 import { getLocale, t, translationsForKey } from './i18n.js';
+import { COMPANION_DICTATION_LANGUAGES, normalizeCompanionDictationLanguage } from './dictation-audio.js';
 import { escapeHtml } from './utils.js';
 import { formatQuotaUsd } from './compass-quota.js';
 import { MEDIA_PROVIDERS, FAL_SELF_HOST_EXAMPLE, mediaProvider, validateMediaConfig, falVideoResolution } from '../agent/media-config.js';
@@ -97,7 +98,7 @@ const SUBSCRIPTION_GUIDE_PRODUCTS = Object.freeze({
 
 // Version shown in the subtitle. Kept here so it only needs one update per
 // release; the subtitle string itself is translated.
-const EXT_VERSION = '54.0.2';
+const EXT_VERSION = '55.0.0';
 
 const providersContainer = document.getElementById('providers');
 const generalSearchInput = document.getElementById('input-general-search');
@@ -1554,6 +1555,71 @@ researchEscalationToggle?.addEventListener('change', async () => {
     researchEscalationEngine: 'chatgpt',
   }).catch(() => {});
 });
+
+const pairingInput = document.getElementById('voice-pairing-key');
+if (pairingInput) {
+  const save = document.getElementById('voice-pair');
+  const clear = document.getElementById('voice-unpair');
+  const status = document.getElementById('voice-paired');
+  const local = browser.storage.local;
+  const valid = value => /^[0-9a-f]{64}$/.test(value || '');
+  const render = paired => {
+    pairingInput.value = '';
+    pairingInput.placeholder = paired ? '••••••••' : '';
+    save.disabled = true;
+    clear.disabled = !paired;
+    status.textContent = paired ? t('dictation.paired') : '';
+  };
+  local.get('voicePairingKey').then(data => render(valid(data.voicePairingKey)));
+  pairingInput.addEventListener('input', () => { save.disabled = !valid(pairingInput.value); });
+  save.onclick = async () => {
+    if (!valid(pairingInput.value)) return;
+    await local.set({ voicePairingKey: pairingInput.value });
+    render(true);
+  };
+  clear.onclick = async () => {
+    await local.remove('voicePairingKey');
+    render(false);
+  };
+}
+
+const dictationEngine = document.getElementById('dictation-engine');
+const revokeDictation = document.getElementById('dictation-revoke');
+if (dictationEngine && revokeDictation) {
+  const install = document.getElementById('dictation-install');
+  const language = document.getElementById('companion-dictation-language');
+  const languages = Object.entries(COMPANION_DICTATION_LANGUAGES).sort((a, b) => a[1].localeCompare(b[1]));
+  for (const [code, name] of languages) language.add(new Option(name, code));
+  const renderEngine = () => {
+    const offline = dictationEngine.value === 'companion';
+    install.hidden = !offline;
+    language.closest('.field').hidden = !offline;
+  };
+  const local = browser.storage.local;
+  local.get(['dictationEngine', 'dictationPermission', 'companionDictationLanguage']).then(saved => {
+    dictationEngine.value = saved.dictationEngine || 'auto';
+    language.value = normalizeCompanionDictationLanguage(saved.companionDictationLanguage);
+    renderEngine();
+    revokeDictation.hidden = !saved.dictationPermission;
+  });
+  dictationEngine.addEventListener('change', () => {
+    renderEngine();
+    local.set({ dictationEngine: dictationEngine.value });
+  });
+  language.addEventListener('change', () => local.set({ companionDictationLanguage: language.value }));
+  revokeDictation.addEventListener('click', () => local.remove('dictationPermission'));
+  browser.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local') return;
+    if (changes.dictationEngine) {
+      dictationEngine.value = changes.dictationEngine.newValue || 'auto';
+      renderEngine();
+    }
+    if (changes.companionDictationLanguage) {
+      language.value = normalizeCompanionDictationLanguage(changes.companionDictationLanguage.newValue);
+    }
+    if (changes.dictationPermission) revokeDictation.hidden = !changes.dictationPermission.newValue;
+  });
+}
 
 voiceInputToggle?.addEventListener('change', async () => {
   await browser.storage.local.set({ voiceInputEnabled: voiceInputToggle.checked }).catch(() => {});

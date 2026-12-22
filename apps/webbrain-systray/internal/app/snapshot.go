@@ -14,6 +14,7 @@ import (
 	"github.com/esokullu/webbrain-systray/internal/localmodel"
 	"github.com/esokullu/webbrain-systray/internal/logx"
 	"github.com/esokullu/webbrain-systray/internal/osutil"
+	"github.com/esokullu/webbrain-systray/internal/speech"
 	"github.com/esokullu/webbrain-systray/internal/tray"
 )
 
@@ -56,6 +57,8 @@ type Snapshot struct {
 	Logins        []login             `json:"logins"`
 	Models        []string            `json:"models"`
 	Local         localmodel.Status   `json:"local"`
+	Voice         voiceStatus         `json:"voice"`
+	Speech        speech.Status       `json:"speech"`
 	Decision      d1.Status           `json:"decision"`
 	Autostart     bool                `json:"autostart"`
 	Language      string              `json:"language"`
@@ -91,6 +94,8 @@ func (a *App) Snapshot() Snapshot {
 		Providers:    accounts.Catalog,
 		Local:        a.Local.Status(),
 		Decision:     a.D1.Status(),
+		Speech:       a.Speech.Status(),
+		Voice:        a.voiceStatus(),
 		Autostart:    osutil.AutostartEnabled(),
 		Language:     i18n.Lang(),
 		LogPath:      logx.Path(),
@@ -101,6 +106,7 @@ func (a *App) Snapshot() Snapshot {
 		LocalContext: s.Local.Context,
 		Update:       a.UpdateStatus(),
 	}
+	snap.Speech.CUDAAvailable = speech.SupportsCUDA(snap.Local.System)
 	snap.Decision.Endpoint = base + "/companion/v1/decide"
 	// Checkout only when the tracked id is the inference identity Murshid
 	// shared; the panel hides the links otherwise.

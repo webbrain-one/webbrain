@@ -369,6 +369,10 @@ li.model .bar { grid-column: 1 / -1; margin: -2px 6px 9px 47px; }
 .setting, .kv { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; align-items: center; column-gap: 10px; font-size: 13px; }
 .setting > span, .kv .k { color: var(--muted); }
 .setting select { justify-self: start; }
+.voice-sharing { margin-top: 8px; color: var(--ink); overflow-wrap: anywhere; }
+.voice-models select { width: 100%; min-width: 0; }
+.voice-models .setting { grid-template-columns: 104px minmax(0, 1fr); }
+.voice-models .btn { justify-self: start; }
 .kv .v { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kv .v.mono { font: 12.5px/1.3 var(--code); }
 .kv-actions { display: flex; gap: 2px; }
@@ -446,7 +450,7 @@ details.more .providers { margin-top: 6px; }
   .addr.multi .addr-row { flex-wrap: wrap; row-gap: 2px; }
   .addr.multi .addr-label { flex-basis: 100%; }
   .meter { grid-template-columns: 60px 1fr 42px; }
-  .facts, .setting, .kv { grid-template-columns: 1fr; gap: 3px 0; }
+  .facts, .setting, .kv, .voice-models .setting { grid-template-columns: 1fr; gap: 3px 0; }
   .kv .btn, .kv .kv-actions, .setting select { justify-self: start; }
   li.model .bar { margin-left: 6px; }
 }

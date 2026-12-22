@@ -340,7 +340,7 @@ scripts/
   i18n/build.mjs      generate localized pages under web/<code>/ and verify markup
   serve.mjs           static server for web/ and assets/
   build-adblock.mjs   rebuild app/adblock/engine.bin.gz from the filter lists
-  fetch-companion.mjs download the Companion release into vendor/companion
+  fetch-companion.mjs stage Companion in vendor/companion
 test/
   workspace-features.test.cjs  unit tests for sleep, session, HTTPS-Only, Arc, MCP, etc.
   workspace-smoke.cjs  Electron integration smoke checks for layout, Peek, HTTPS & MCP/toast
@@ -416,29 +416,48 @@ npm run dist   # installers: NSIS (Windows), DMG (macOS), AppImage + deb (Linux)
 ```
 
 The WebBrain extension is copied into `resources/extensions/webbrain`. The
-Companion is embedded the same way: `npm run dist` runs `predist`, which is
-`scripts/fetch-companion.mjs` — it downloads the WebBrain Companion release
-named by `MURSHID_COMPANION_RELEASE` (default `systray-v0.4.0`) into
-`vendor/companion/<platform>-<arch>/`, and electron-builder copies that folder
-to `resources/companion`. `npm run companion` runs the fetch by itself;
-`MURSHID_COMPANION_SKIP=1` keeps what is already in `vendor/companion`, and
-you can always build it yourself from `../webbrain-systray` (see the README
-there). On Windows the fetch takes the executable out of the Companion setup
+Companion is copied from `vendor/companion/<platform>-<arch>/` to
+`resources/companion`.
+
+On macOS, `npm run companion`, `npm run pack`, `npm run dist` and direct
+electron-builder builds compile the checked-out `../webbrain-systray` with
+Go and Xcode command-line tools. The macOS packaging hook stages one universal
+Companion app for both architectures. Its version follows Murshid and the
+standalone updater is disabled for this embedded copy. Re-signing preserves
+the microphone entitlement for Murshid and its bundled app. Set
+`MURSHID_COMPANION_RELEASE` to explicitly package a published release instead.
+Use a build with voice support for dictation and global shortcuts.
+After staging the default Mac build, run `MURSHID_TEST_BUNDLED_VOICE=1 npm test`
+to verify its signature, CPU architectures, entitlements and version.
+
+To try voice input, quit older running copies of Companion, open Murshid and
+use the WebBrain microphone. For local transcription, install Whisper in
+Companion and select Companion under WebBrain's **Settings → Speech**.
+The [global shortcut and desktop controls](../webbrain-systray/README.md#global-voice-commands-on-macos)
+are optional. Their microphone and accessibility permissions belong to
+Companion.
+
+On Windows and Linux, `npm run dist` still downloads the release selected by
+`MURSHID_COMPANION_RELEASE` (default `systray-v0.4.0`). Set
+`MURSHID_COMPANION_SKIP=1` to keep a manually staged build on any platform.
+On Windows the fetch takes the executable out of the Companion setup
 with 7-Zip and checks its PE header, so the embedded build matches the
 installer's architecture. The Windows uninstaller stops a running
 `WebBrainCompanion.exe` before removing files (`packaging/murshid.nsh`), so
 uninstalling Murshid takes the tray app with it. Signing depends on the
 available build identity.
 
-Murshid 0.1.11 bundles WebBrain 52.0.0 and WebBrain Companion 0.4.0.
-For this release, build each platform in its own directory and keep publishing
-disabled until the packages have been verified.
+Murshid 0.1.12 packages WebBrain 55.0.0. On macOS, the bundled Companion
+is built from the same source as the standalone 0.5.0 build and reports
+`murshid-0.1.12` so it updates with its parent app. Build each platform
+in its own directory and keep publishing disabled until the packages have
+been verified.
 
 ```sh
 node scripts/fetch-companion.mjs darwin-x64 darwin-arm64 win32-x64 linux-x64
-npx electron-builder --mac dmg zip --universal --publish never -c.directories.output=dist/mac011
-npx electron-builder --win nsis --x64 --publish never -c.directories.output=dist/win011
-npx electron-builder --linux AppImage deb --x64 --publish never -c.directories.output=dist/linux011
+npx electron-builder --mac dmg zip --universal --publish never -c.directories.output=dist/mac012
+npx electron-builder --win nsis --x64 --publish never -c.directories.output=dist/win012
+npx electron-builder --linux AppImage deb --x64 --publish never -c.directories.output=dist/linux012
 ```
 
 For the macOS build and update checks, see the [0.1.11 Mac handoff](docs/macos-0.1.11.md).

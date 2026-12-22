@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LFM 2.5 versus Gemma, Qwen en Bonsai 2: 16 GB GPU-benchmark - WebBrain-blog</title>
+  <meta name="description" content="We testen LFM 2.5 24B, Gemma 4 26B, Qwen 3.5 9B en Ternary Bonsai 2 27B op 100 bevroren browserplanner-cases, en vergelijken toolkeuzes, thinking en vision.">
+  <meta name="keywords" content="LFM 2.5 24B-A2B, Liquid AI, Gemma 4 26B-A4B, Qwen 3.5 9B, Ternary Bonsai 2 27B, Qwen 3.8 27B, Prism ML, OpenBonsai, ternary quantization, 16 GB GPU, RTX 4060 Ti 16 GB, RTX 5060 Ti 16 GB, local LLM, browser agent benchmark, tool calling, thinking mode, WebBrain">
+  <meta property="og:title" content="LFM 2.5 24B versus Gemma, Qwen en Ternary Bonsai 2 voor een 16 GB GPU">
+  <meta property="og:description" content="Identieke bevroren verzoeken, 100 cases per model. Bonsai leidt in overeenkomst met Sonnet en exacte acties; Qwen 3.5 leidt in verwachte-toolselectie met één case. Thinking, vision en memory worden apart beschouwd.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/nl/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LFM 2.5 versus Gemma, Qwen en Ternary Bonsai 2 voor een 16 GB GPU">
+  <meta name="twitter:description" content="We spelen 100 bevroren verzoeken per model af. Ternary Bonsai 2 bereikt 77% overeenkomst met Sonnet en 17 exacte acties, en verandert onze aanbeveling voor een 16 GB GPU.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/nl/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/lfm25-24b-vs-gemma4-qwen35-16gb-gpu">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Slechts 2.45B actief: LFM 2.5 24B versus Gemma 4, Qwen 3.5 en Ternary Bonsai 2 voor een 16 GB GPU",
+  "description": "We testen LFM 2.5 24B, Gemma 4 26B, Qwen 3.5 9B en Ternary Bonsai 2 27B op 100 bevroren browserplanner-cases, en vergelijken toolkeuzes, thinking en vision.",
+  "inLanguage": "nl-NL",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-11-15",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/nl/lfm25-24b-vs-gemma4-qwen35-16gb-gpu"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/nl/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/nl/">Start</a>
+        <a href="/docs/nl/">Documentatie</a>
+        <a href="/blog/nl" aria-current="page">Blog</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Taal kiezen"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl" selected>Nederlands</option><option value="de">Deutsch</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Licht / donker thema wisselen" title="Licht / donker thema wisselen">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">15 november 2026 &middot; 9 min leestijd &middot; <a href="/blog/nl">&larr; Alle berichten</a></div>
+    <h1>Slechts 2.45B actief: LFM 2.5 24B versus Gemma 4, Qwen 3.5 en Ternary Bonsai 2 voor een 16 GB GPU</h1>
+    <p class="lede">Liquid AI blijft ons interessante redenen geven om lokale modellen te heroverwegen. Zijn kleine LFM 3-modellen hebben indrukwekkende mogelijkheden voor hun omvang getoond: in onze <a href="/blog/lfm3-vl-2b-vs-webbrain-compass-vld">vergelijking op de releasedag</a> won LFM3-VL-2B zes van de negen algemene vision- en text-suites tegen ons op MiniCPM gebaseerde Compass-model.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="1" href="/blog/nl/tag/lfm-2-5-24b-a2b" aria-label="Berichten met tag LFM 2.5 24B-A2B">LFM 2.5 24B-A2B</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/nl/tag/liquid-ai" aria-label="Berichten met tag Liquid AI">Liquid AI</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/nl/tag/gemma-4-26b-a4b" aria-label="Berichten met tag Gemma 4 26B-A4B">Gemma 4 26B-A4B</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/nl/tag/qwen-3-5-9b" aria-label="Berichten met tag Qwen 3.5 9B"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.5 9B</a></li>
+    </ul>
+<p>Maar wat dacht je van Liquids grootste model, iets eerder uitgebracht?</p>
+<p><strong>LFM 2.5 24B-A2B slaat 24 miljard parameters op terwijl het per token ongeveer 2.45 miljard activeert.</strong> Dat maakt het een interessante uitdager voor consumentenhardware. We testten het tegen twee gevestigde WebBrain-kandidaten—<strong>Gemma 4 26B-A4B en Qwen 3.5 9B</strong>—met onze originele bevroren browserplanner-benchmark.</p>
+<p>Verdient het nieuwste model voor iemand met een 16 GB GPU de plek van die oudere favorieten? Laten we kijken hoe ze het doen.</p>
+<p>We voegden ook een vierde kandidaat toe: <strong>Prism ML&#39;s Ternary Bonsai 2 27B</strong>, een zwaar gekwantiseerde versie van <strong>Qwen3.8-27B</strong>, een van de sterkste open-weight modellen die we voor browserwerk hebben geëvalueerd. Qwen3.8 had al een sterke <a href="/blog/tiny-vision-models-qwen38-reference">lokale browser-vision-referentie</a> neergezet; Bonsai vraagt hoeveel van het nut van dat model een veel agressievere gewichtscompressie overleeft.</p>
+<p>Ternary-compressie is ook het onderwerp van ons <a href="/blog/openbonsai-open-source-ternary-quantization">OpenBonsai-werk</a>, dat een open pipeline ontwikkelt voor het comprimeren van modellen en gespecialiseerde fine-tunes. Het hier geteste checkpoint is het uitgebrachte Bonsai 2-model van Prism ML.</p>
+<h2 id="welke-16-gb-gpu">Welke 16 GB GPU?</h2>
+<p>Dit omvat de <strong>RTX 4060 Ti 16 GB</strong> en <strong>RTX 5060 Ti 16 GB</strong>, naast de <strong>RTX 4070 Ti SUPER, RTX 4080, RTX 4080 SUPER, RTX 5070 Ti en RTX 5080</strong>.</p>
+<p>Controleer de exacte configuratie: de gewone RTX 4060 en RTX 5060 hebben 8 GB, en beide Ti-modellen hebben ook 8 GB-versies. <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/compare/" target="_blank" rel="noopener">NVIDIA-specificaties</a></p>
+<p>Onze vergelijking gaat over modelselectie voor dat geheugenbudget. We hebben deze modellen niet over al die kaarten gemeten.</p>
+<h2 id="vier-modellen-twee-routes-naar-een-kleinere-inzet">Vier modellen, twee routes naar een kleinere inzet</h2>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Architectuur</th><th>Actieve parameters per token</th><th>Screenshot-invoer</th></tr></thead><tbody><tr><td>Qwen 3.5 9B</td><td><strong>Dense</strong></td><td>Ongeveer 9B</td><td>Ja</td></tr><tr><td>Gemma 4 26B-A4B</td><td>MoE</td><td>Ongeveer 3.8B</td><td>Ja</td></tr><tr><td>LFM 2.5 24B-A2B</td><td>MoE</td><td>Ongeveer 2.45B</td><td><strong>Nee—alleen tekst</strong></td></tr><tr><td>Ternary Bonsai 2 27B</td><td><strong>Dense, ternary gewichten</strong></td><td>Ongeveer 27B</td><td>Ja, met de vision-projector</td></tr></tbody></table></div>
+<p>Qwen 3.5 9B en Bonsai 2 27B zijn <strong>dense modellen</strong>. Gemma en Liquid activeren per token een subset van hun opgeslagen parameters. Hun kleinere actieve aantallen verminderen de berekening, terwijl de volledige gewichtsvoetafdruk nog steeds uitmaakt voor de inzet. Zie de officiële modelkaarten van <a href="https://huggingface.co/Qwen/Qwen3.5-9B" target="_blank" rel="noopener">Qwen</a>, <a href="https://huggingface.co/google/gemma-4-26B-A4B-it" target="_blank" rel="noopener">Gemma</a>, <a href="https://huggingface.co/LiquidAI/LFM2.5-24B-A2B" target="_blank" rel="noopener">Liquid</a> en <a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf" target="_blank" rel="noopener">Bonsai</a>.</p>
+<p>De twee kleinere actieve paden en Bonsai&#39;s agressieve compressie richten zich op verschillende kosten. Bonsai berekent nog steeds via een dense taalmodel van de 27B-klasse; ternary gewichten verkleinen zijn opgeslagen voetafdruk. Zijn <strong>PTQ1_0-taalmodelfile is ongeveer 5.95 GB</strong>, met een optionele <strong>0.63 GB Q8 vision-projector</strong>. Dat zijn componentgroottes, geen totale VRAM-metingen. <a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf" target="_blank" rel="noopener">Bonsai-model en packing-details</a></p>
+<p>Qwen 3.5 en Gemma zijn hier de oudere referentiepunten. Liquid en Bonsai zijn de nieuwere uitdagers, maar de releasedag alleen zegt ons weinig over de betrouwbaarheid van browsertools.</p>
+<h2 id="dezelfde-bevroren-test">Dezelfde bevroren test</h2>
+<p>We hergebruikten de gearchiveerde resultaten van Qwen en Gemma van 23 mei en lieten Liquid en Bonsai door <strong>exact dezelfde 100 opgeslagen verzoeken</strong> gaan:</p>
+<ul><li>Dezelfde systeemprompt en <strong>41 tooldefinities</strong>.</li><li>Dezelfde per-case gebruikersberichten en pagecontext.</li><li>Temperatuur <strong>0.15</strong> en een outputbudget van <strong>4,096 tokens</strong>.</li><li>Alleen het gevraagde model veranderde.</li></ul>
+<p>We verifieerden alle 200 historische Qwen/Gemma-verzoekbodies tegen de gearchiveerde referentie voordat we de nieuwe kandidaten uitvoerden. Het afspelen van die opgeslagen verzoeken vermijdt ook wijzigingen die door de huidige message builder zijn aangebracht.</p>
+<p>Liquid draaide lokaal via llama.cpp met <strong>UD-Q4<em>K</em>XL</strong>, met thinking ingeschakeld. Alle 100 verzoeken slaagden. Elk antwoord bevatte bewijs van redeneren, en geen enkel bereikte de outputlimiet.</p>
+<p>Bonsai draaide lokaal met <strong>PTQ1_0</strong>, met <strong>32,768 context per slot</strong> en zijn normale thinking-modus ingeschakeld. We behielden de eerste 22 geslaagde cases toen we overstapten op <strong>vier gelijktijdige verzoeken</strong> voor de overige 78. Twee mislukte transportpogingen—één onderbroken door een serverherstart, één die de HTTP-wachtlimiet bereikte—werden gearchiveerd en met identieke verzoeken herhaald. De uiteindelijke gescoorde set bevat <strong>100 geslaagde antwoorden</strong>, allemaal met bewijs van redeneren en geen afgekapt door het outputbudget. De pogingen veranderden geen prompt, tooldefinitie, temperatuur of tokenlimiet.</p>
+<p>De historische modellen behouden hun oorspronkelijke serving-omstandigheden. Backends, kwantisaties, templates en hardware verschillen, en hun thinking-instellingen zijn niet volledig vastgelegd. Daarom laten we reactietijden buiten deze vergelijking.</p>
+<h2 id="de-resultaten">De resultaten</h2>
+<p>Alle onderstaande aantallen zijn van 100.</p>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Toolcalls uitgebracht</th><th>Overeenkomst met Sonnet</th><th>Verwachte tool geselecteerd</th><th>Exacte tool + argumenten</th></tr></thead><tbody><tr><td><strong>Qwen 3.5 9B</strong></td><td>90</td><td>70</td><td><strong>35</strong></td><td>15</td></tr><tr><td><strong>Gemma 4 26B-A4B</strong></td><td>87</td><td>71</td><td>30</td><td>13</td></tr><tr><td><strong>LFM 2.5 24B-A2B</strong></td><td>95</td><td>69</td><td>28</td><td>6</td></tr><tr><td><strong>Ternary Bonsai 2 27B</strong></td><td><strong>96</strong></td><td><strong>77</strong></td><td>34</td><td><strong>17</strong></td></tr></tbody></table></div>
+<p>Bonsai brengt de meeste eerste calls uit: <strong>96 native calls, allemaal 96 schema-geldig</strong>. Liquid brengt <strong>95 native eerste calls</strong> uit, waarvan <strong>94 voldoen aan de aangegeven schema&#39;s</strong>. Geen van beide nieuwe modellen had een fallback voor content parsing nodig.</p>
+<p>Liquids totale overeenkomst met Sonnet blijft dicht bij de gevestigde modellen: <strong>69 tegenover 70 voor Qwen en 71 voor Gemma</strong>. Bonsai bereikt <strong>77</strong>, het hoogste in deze run met vier modellen. Dit zijn losse runs, dus kleine verschillen mogen niet als een betrouwbare algemene rangorde worden behandeld.</p>
+<p>Er zit een bijzonder nuttig detail achter die scores. Op de <strong>92 cases waar Sonnet daadwerkelijk een tool aanriep</strong>, komt Bonsai&#39;s toolkeuze <strong>73 keer</strong> overeen, vergeleken met <strong>65</strong> voor zowel Liquid als Gemma en <strong>64</strong> voor Qwen. De voorsprong van Bonsai blijkt dus ook wanneer gedeelde no-tool-antwoorden worden uitgesloten. Gemma&#39;s twee-punt totale voorsprong op Liquid komt door aanvullende gedeelde no-tool-responsen.</p>
+<p><strong>Liquid is concurrerend met de oudere referenties bij brede toolkeuze.</strong> Tegen de apart opgestelde ideale acties <strong>leidt Qwen de verwachte-toolselectie, 35 tegenover Bonsai&#39;s 34</strong>, terwijl <strong>Bonsai de exacte tool-en-argumentmatches leidt, 17 tegenover Qwen&#39;s 15</strong>. Geen model wint elke kolom.</p>
+<p>Dit zijn metingen van openingsacties. Er werden geen browsertools uitgevoerd, dus de tabel meet geen voltooide taken.</p>
+<h2 id="waarom-zes-exacte-matches-context-nodig-hebben">Waarom zes exacte matches context nodig hebben</h2>
+<p><strong>Liquid&#39;s exacte-actscore van 6/100</strong> is zijn zwakste resultaat, maar exact matchen is bewust letterlijk.</p>
+<p>Bijvoorbeeld, op de YouTube-navigatiecase gaf Liquid terug:</p>
+<pre><code class="language-text">https://www.youtube.com</code></pre>
+<p>De referentie verwachtte:</p>
+<pre><code class="language-text">https://www.youtube.com/</code></pre>
+<p>Dat telt als een strikte mismatch, ook al zouden beide adressen normaal dezelfde pagina bereiken.</p>
+<p>Andere verschillen zijn wezenlijk. Op de Firefox-extensiebeheercase genereerde Liquid <strong><code>https://about:addons</code></strong> in plaats van <strong><code>about:addons</code></strong>. Zijn enige schemaovertreding was <code>press_keys({key: &quot;m&quot;})</code>, buiten de aangegeven key enum.</p>
+<p>De exacte score combineert dus onschuldige spellingverschillen met echte argumentdefecten. We behouden beide in de resultaten in plaats van elke mismatch als even ingrijpend te behandelen.</p>
+<p>Liquid koos ook <strong>51 keer</strong> voor <code>get_accessibility_tree</code>, exact gelijk aan Gemma&#39;s aantal; Bonsai koos het <strong>47 keer</strong> en Qwen <strong>39 keer</strong>. Die inspecteer-eerst-voorkeur helpt verklaren waarom meer toolcalls uitbrengen niet automatisch meer ideale-actiematches oplevert.</p>
+<h2 id="bonsai-verandert-de-aanbeveling">Bonsai verandert de aanbeveling</h2>
+<p>Het ternary checkpoint leidt tegelijk twee nuttige maten: <strong>77/100 overeenkomst met Sonnet en 17/100 exacte acties</strong>. Zijn <strong>34 verwachte-toolmatches</strong> liggen ook slechts één onder Qwen 3.5 9B. Deze resultaten maken het de sterkste totale plannerkandidaat in deze run met vier modellen, terwijl de smalle exacte-actie-afstand nog steeds zorg verdient.</p>
+<p>Sommige overwinningen zijn concreet. Op de Firefox-extensiebeheercase selecteert Bonsai het verwachte <strong><code>about:addons</code></strong>. Op de koffieshop-zoekcase construeert het de verwachte Google-zoek-URL met de query er al in; Qwen en Gemma navigeren eerst naar de startpagina van Google.</p>
+<p>Dat is een bemoedigend resultaat voor een zwaar gekwantiseerd dense 27B-model. Het meten van het compressieverlies zelf zou een aparte, niet-gecomprimeerde Qwen3.8-27B-referentie met hetzelfde protocol vergen. We oefenden hier tekstplanning; behouden screenshotkwaliteit zou ook een eigen evaluatie nodig hebben.</p>
+<p>Runtime-compatibiliteit doet ertoe. Onze <strong>PTQ1_0</strong>-run gebruikt de bijbehorende ternary-bekwame llama.cpp-build. Volg Prism ML&#39;s <a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf" target="_blank" rel="noopener">packing- en runtime-instructies</a> bij het kiezen van een file en server.</p>
+<h2 id="thinking-is-verplicht-en-webbrain-raadt-het-toch-aan">Thinking is verplicht—en WebBrain raadt het toch aan</h2>
+<p>LFM 2.5 24B-A2B is een <strong>redeneer-only model</strong>. Zijn template begint de generatie met <code>&lt;think&gt;</code>; thinking is deel van zijn normale werking. <a href="https://huggingface.co/LiquidAI/LFM2.5-24B-A2B" target="_blank" rel="noopener">Liquid-modelkaart</a></p>
+<p>Een klein aantal actieve parameters neemt het werk van het genereren van redeneertokens niet weg. MoE vermindert de berekening per token, terwijl thinking tokens toevoegt vóór de definitieve actie.</p>
+<p>WebBrain raadt thinking-modus voor browserautomatisering toch aan, dus Liquids gedrag past bij ons aanbevolen gebruik. Het onderscheid is dat thinking voor dit checkpoint verplicht is.</p>
+<p>In deze run bood het budget van 4,096 tokens ruimte voor zijn redeneren en antwoorden zonder afkappen.</p>
+<p>Bonsai denkt ook standaard, en al zijn 100 gescoorde antwoorden bevatten bewijs van redeneren. Zijn antwoorden pasten in hetzelfde output-tokenbudget nadat de twee transportfouten opnieuw werden geprobeerd.</p>
+<h2 id="het-grootste-nadeel-liquid-kan-niet-zien">Het grootste nadeel: Liquid kan niet zien</h2>
+<p><strong>LFM 2.5 24B-A2B is alleen tekst.</strong></p>
+<p>Het kan paginatекst, accessibility trees en brows-toolresultaten gebruiken. Dat dekt een flink deel van browserautomatisering. Maar het kan niet rechtstreeks een screenshot inspecteren wanneer het nuttige bewijs een ongelabeled pictogram is, een canvas, een grafiek, of een visuele staat die in de accessibility tree ontbreekt.</p>
+<p>Qwen en Gemma behouden die mogelijkheid. Bonsai ondersteunt ook invoer van afbeeldingen via zijn optionele vision-projector, hoewel deze bevroren planner-run geen screenshots bevat.</p>
+<p>Je kunt Liquid koppelen aan een apart vision-model, maar dat voegt een component en een geheugeneis toe. Voor iemand die met één lokaal model planning en screenshots wil afdekken, is dit een flink nadeel.</p>
+<h2 id="wat-we-op-een-16-gb-kaart-zouden-draaien">Wat we op een 16 GB kaart zouden draaien</h2>
+<p><strong>Ternary Bonsai 2 27B is nu onze eerste plannerkandidaat wanneer een compatibele ternary-runtime beschikbaar is.</strong> Het leidt in overeenkomst met Sonnet en exacte acties in deze vergelijking, met een taalmodelfile van ongeveer 5.95 GB. Zijn optionele vision-component houdt ook een setup met één model mogelijk, mits dat pad op de gekozen backend wordt geëvalueerd.</p>
+<p><strong>Qwen 3.5 9B blijft een nuttige conventionele referentie.</strong> Het leidt in verwachte-toolselectie met één case, ondersteunt screenshots en komt dicht bij Bonsai op exacte acties. Het is nog steeds een redelijk startpunt als het gespecialiseerde ternary-servingpad ongewenste setupwerk toevoegt.</p>
+<p><strong>Gemma 4 26B-A4B blijft een dicht alternatief</strong>, vooral als het al goed werkt met jouw gekozen kwantisatie en context. Controleer de volledige geheugeneis: sommige 4-bit-pakketten plus de vision-projector overschrijden het beschikbare budget vóór contexttoewijzingen. <a href="https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/tree/main" target="_blank" rel="noopener">Gemma-kwantisatiefiles</a></p>
+<p><strong>LFM 2.5 24B-A2B verdient overweging voor tekstgebaseerde browserworkflows.</strong> Het komt overeen met Gemma&#39;s toolnaam-overeenkomst op Sonnets tool-cases en produceert consequent native calls. Zijn extreem kleine actieve pad is interessant, maar zwakkere exacte-actieresultaten en ontbrekende vision houden het tegen onze standaardvervanger te worden.</p>
+<p>Liquids grootste LFM 2.5 komt bij brede toolselectie dicht bij de gevestigde spelers. De toevoeging die onze shortlist het meest verandert is Bonsai: een zwaar gekwantiseerde versie van een sterk open-weight model, met het beste totale plannerresultaat hier en een gewichtsvoetafdruk die geschikt is voor verder testen op een 16 GB GPU.</p>
+<p>Download de <a href="/blog/lfm25-24b-vs-gemma4-qwen35-16gb-gpu/comparison.json">vergelijkingsgegevens met vier modellen</a>. De <a href="https://github.com/webbrain-one/webbrain/tree/main/test/llm/analysis/2026-11-15-16gb-frozen-comparison-bonsai2" target="_blank" rel="noopener">benchmark-evidence-directory</a> bevat het rapport, verzoek-hashes, gearchiveerde rubric-referenties en reproduceercommando&#39;s.</p>
+
+    <div class="author-box">
+      Geschreven door <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. WebBrain is GPL-3.0-or-later en open op <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">Onze missie: het web slimmer maken.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. Gebouwd door <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> en <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">bijdragers</a>.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/nl/">Browserextensie</a>
+      <details class="wb-footer-usecases">
+        <summary>Praktijkvoorbeelden<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/nl/" lang="nl" dir="auto">Vat een Python-pakket op PyPI samen</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/nl/" lang="nl" dir="auto">Maak flashcards van een Wikipedia-artikel</a>
+          <a href="/use-cases/summarize-court-opinions/nl/" lang="nl" dir="auto">Vat een arrest op Justia samen</a>
+          <a href="/use-cases/read-sec-filings/nl/" lang="nl" dir="auto">Controleer de netto-omzet in een 10-K-filing op SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/nl/" lang="nl" dir="auto">Vat een PubChem-verbinding samen</a>
+          <a href="/use-cases/read-patent-claims/nl/" lang="nl" dir="auto">Lees octrooiclaims in gewone taal</a>
+          <a href="/use-cases/extract-job-requirements/nl/" lang="nl" dir="auto">Extraheer salaris en functievereisten</a>
+          <a href="/use-cases/summarize-property-listings/nl/" lang="nl" dir="auto">Vat een woningaanbod samen</a>
+          <a href="/use-cases/trace-news-sources/nl/" lang="nl" dir="auto">Traceer een newsstory naar de bron</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/nl/" lang="nl" dir="auto">Controleer annuleringsregels van een hotel</a>
+        </div>
+      </details>
+        <a href="/websites/">Voor websites</a>
+        <a href="/desktop/nl/">Desktop</a>
+        <a href="/research/">Onderzoek</a>
+        <a href="/docs/nl/">Documentatie</a>
+        <a href="/docs/nl/faq/">FAQ</a>
+        <a href="/blog/">Blog</a>
+        <a href="/ambassadors/">Ambassadeurs</a>
+        <a href="/privacy">Privacybeleid</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">Bug rapporteren</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0-licentie</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">Pers</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass-abonnement</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="WebBrain op Mastodon" title="WebBrain op Mastodon" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="WebBrain op Bluesky" title="WebBrain op Bluesky" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="WebBrain op Discord" title="WebBrain op Discord" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain op Hugging Face" title="WebBrain op Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>Taal selecteren</span>
+      <a href="/blog/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" hreflang="de" lang="de">Deutsch</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/lfm25-24b-vs-gemma4-qwen35-16gb-gpu","hi":"/blog/hi/lfm25-24b-vs-gemma4-qwen35-16gb-gpu","es":"/blog/es/lfm25-24b-vs-gemma4-qwen35-16gb-gpu","fr":"/blog/fr/lfm25-24b-vs-gemma4-qwen35-16gb-gpu","tr":"/blog/tr/lfm25-24b-vs-gemma4-qwen35-16gb-gpu","zh":"/blog/zh/lfm25-24b-vs-gemma4-qwen35-16gb-gpu","ru":"/blog/ru/lfm25-24b-vs-gemma4-qwen35-16gb-gpu","uk":"/blog/uk/lfm25-24b-vs-gemma4-qwen35-16gb-gpu","ar":"/blog/ar/lfm25-24b-vs-gemma4-qwen35-16gb-gpu","ja":"/blog/ja/lfm25-24b-vs-gemma4-qwen35-16gb-gpu","ko":"/blog/ko/lfm25-24b-vs-gemma4-qwen35-16gb-gpu","id":"/blog/id/lfm25-24b-vs-gemma4-qwen35-16gb-gpu","th":"/blog/th/lfm25-24b-vs-gemma4-qwen35-16gb-gpu","ms":"/blog/ms/lfm25-24b-vs-gemma4-qwen35-16gb-gpu","tl":"/blog/tl/lfm25-24b-vs-gemma4-qwen35-16gb-gpu","he":"/blog/he/lfm25-24b-vs-gemma4-qwen35-16gb-gpu","pt":"/blog/pt/lfm25-24b-vs-gemma4-qwen35-16gb-gpu","vi":"/blog/vi/lfm25-24b-vs-gemma4-qwen35-16gb-gpu","bn":"/blog/bn/lfm25-24b-vs-gemma4-qwen35-16gb-gpu","fa":"/blog/fa/lfm25-24b-vs-gemma4-qwen35-16gb-gpu","nl":"/blog/nl/lfm25-24b-vs-gemma4-qwen35-16gb-gpu","de":"/blog/de/lfm25-24b-vs-gemma4-qwen35-16gb-gpu"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

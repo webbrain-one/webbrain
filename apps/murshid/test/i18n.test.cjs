@@ -15,7 +15,7 @@ const emphasis = (text) => (text.match(/\*/g) || []).length;
 afterEach(() => i18n.setLocale('en'));
 
 test('every language has exactly the English keys, with the same placeholders', () => {
-  assert.deepEqual(i18n.SUPPORTED, ['en', 'tr', 'ar', 'fa', 'hi', 'az', 'he', 'el', 'ru', 'uk']);
+  assert.deepEqual(i18n.SUPPORTED, ['en', 'tr', 'ar', 'fa', 'hi', 'az', 'he', 'el', 'ru', 'uk', 'ku', 'bg', 'ro', 'ka']);
   const english = LOCALES.en;
   for (const [code, dict] of Object.entries(LOCALES)) {
     assert.deepEqual(Object.keys(dict).sort(), Object.keys(english).sort(), `${code} keys`);

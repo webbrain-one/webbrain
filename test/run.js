@@ -5200,6 +5200,22 @@ test('matches twitter.com and x.com', () => {
   }
 });
 
+test('X and Bluesky follow guidance checks the intended profile and resolves incomplete handles safely', () => {
+  for (const adapter of [getActiveAdapter, getActiveAdapterFx]) {
+    const x = adapter('https://x.com/home').notes;
+    const bluesky = adapter('https://bsky.app/').notes;
+    for (const notes of [x, bluesky]) {
+      assert.match(notes, /exact @?handle in the profile header.*"Follow" once.*verify "Following"/);
+      assert.match(notes, /Never click .* to follow/);
+      assert.ok(notes.split('\n').filter(line => line.startsWith('- ')).length <= 8);
+    }
+    assert.match(x, /"Requested" as awaiting approval/);
+    assert.match(bluesky, /bare name or XRPC error, search for the account/i);
+    assert.match(bluesky, /Never guess a \.bsky\.social suffix or retry a broken profile URL/);
+    assert.match(bluesky, /Ask the user to confirm incomplete or ambiguous handles before acting/);
+  }
+});
+
 test('matches Bluesky and exposes a mirrored publish-post workflow', () => {
   const chromeAdapter = getActiveAdapter('https://bsky.app/');
   const firefoxAdapter = getActiveAdapterFx('https://www.bsky.app/profile/webbrain.one');
@@ -45934,7 +45950,7 @@ test('web language dropdowns pin English, Hindi and Chinese before alphabetical 
   }
 });
 
-test('sidepanel language picker uses the provider-style accessible listbox with bundled SVG flags', async () => {
+test('sidepanel language picker uses the provider-style accessible listbox in two columns without flags', async () => {
   const expectedFlagCodes = {
     en: 'us', zh: 'cn', ar: 'sa', bn: 'bd', nl: 'nl', tl: 'ph', fr: 'fr', de: 'de',
     he: 'il', hi: 'in', id: 'id', ja: 'jp', ko: 'kr', ms: 'my', fa: 'ir', pl: 'pl',
@@ -45959,12 +45975,13 @@ test('sidepanel language picker uses the provider-style accessible listbox with 
     assert.match(panel, /function focusLanguagePickerByPrefix\(key\)/, `${label}: language picker should support typeahead`);
     assert.match(panel, /moveLanguagePickerFocus\(1\)[\s\S]*?moveLanguagePickerFocus\(-1\)[\s\S]*?activateFocusedLanguagePickerOption\(\)[\s\S]*?event\.key === 'Escape'/, `${label}: language picker should support arrow, activation, and Escape keys`);
     assert.match(panel, /btn\.setAttribute\('aria-selected', btn\.dataset\.value === code \? 'true' : 'false'\)/, `${label}: current language should stay selected in the custom list`);
-    assert.match(panel, /function languageFlagSrc\(flagCode\) \{[\s\S]*?`..\/..\/icons\/flags\/\$\{flagCode\}\.svg`/, `${label}: flag assets should resolve locally inside the extension`);
-    assert.match(panel, /flag\.className = 'language-picker-option-flag';[\s\S]*?flag\.setAttribute\('aria-hidden', 'true'\)/, `${label}: each option should render a decorative SVG flag`);
+    assert.doesNotMatch(panel, /languageFlagSrc|language-picker-option-flag/, `${label}: language options should render without flags`);
+    assert.match(css, /\.language-picker-menu \{[\s\S]*?display: grid;[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/, `${label}: the language menu should lay its options out in two columns`);
+    assert.match(css, /\.language-picker-separator \{[\s\S]*?grid-column: 1 \/ -1;/, `${label}: the separator should span both columns`);
     assert.match(css, /\.language-picker-menu \{[\s\S]*?right: 0;[\s\S]*?left: auto;/, `${label}: menu should open inward from the right header edge`);
     assert.match(css, /\.language-picker-menu \{[\s\S]*?direction: ltr;/, `${label}: RTL locales should not reverse the picker row layout`);
     assert.match(css, /\.language-picker-option-native \{[\s\S]*?unicode-bidi: plaintext;/, `${label}: RTL native names should retain correct script shaping`);
-    assert.match(css, /\.language-picker-option-flag \{[\s\S]*?width: 24px;[\s\S]*?height: 18px;/, `${label}: option flags should keep the library's 4:3 ratio`);
+    assert.doesNotMatch(css, /\.language-picker-option-flag\b/, `${label}: the menu should not keep flag image styles`);
     assert.doesNotMatch(`${html}\n${panel}\n${css}`, /[\u{1F1E6}-\u{1F1FF}]/u, `${label}: language picker should not use flag emoji`);
 
     const languageNames = i18n.LANGUAGES.map(({ englishLabel }) => englishLabel);
@@ -46860,9 +46877,23 @@ test('every webbrain.one page shares one footer', () => {
     // The homepage adds a no-JavaScript language list.
     return block[0].replace(/\n\s*<div class="wb-footer-languages">[\s\S]*?<\/div>/, '');
   };
-  const blogPosts = fs.readdirSync(path.join(ROOT, 'web/blog'), { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(ROOT, 'web/blog', entry.name, 'index.html')))
-    .map((entry) => `web/blog/${entry.name}/index.html`);
+  // Blog pages include the English archive plus every /blog/<lang>/ tree.
+  const blogLocales = new Set(
+    JSON.parse(fs.readFileSync(path.join(ROOT, 'web/build/languages.json'), 'utf8')).map((l) => l.code),
+  );
+  const blogPosts = [];
+  for (const entry of fs.readdirSync(path.join(ROOT, 'web/blog'), { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name === 'posts' || entry.name === 'tag') continue;
+    const base = path.join(ROOT, 'web/blog', entry.name);
+    if (fs.existsSync(path.join(base, 'index.html'))) blogPosts.push(`web/blog/${entry.name}/index.html`);
+    if (!blogLocales.has(entry.name)) continue;
+    for (const sub of fs.readdirSync(base, { withFileTypes: true })) {
+      if (sub.isDirectory() && sub.name !== 'tag'
+          && fs.existsSync(path.join(base, sub.name, 'index.html'))) {
+        blogPosts.push(`web/blog/${entry.name}/${sub.name}/index.html`);
+      }
+    }
+  }
   const docsPages = [];
   const walk = (dir) => {
     for (const entry of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
@@ -46886,7 +46917,7 @@ test('every webbrain.one page shares one footer', () => {
     ...blogPosts,
     ...docsPages,
   ]) {
-    const locale = rel.match(/^web\/docs\/([a-z]{2})\//)?.[1];
+    const locale = rel.match(/^web\/(?:docs|blog)\/([a-z]{2})\//)?.[1];
     const localizedHome = locale && `web/${locale}/index.html`;
     const expectedFooter = localizedHome && fs.existsSync(path.join(ROOT, localizedHome)) ? footerOf(localizedHome) : reference;
     assert.equal(footerOf(rel), expectedFooter, `${rel}: footer differs from its homepage footer`);
@@ -46926,6 +46957,46 @@ test('the Desktop page moves its language options into a top select box', () => 
     assert.match(html, /window\.location\.assign\(route\)/, `${rel}: the select should navigate on change`);
     // The header wraps on narrow viewports so the picker and link fit.
     assert.match(html, /@media \(max-width: 520px\)[\s\S]*?\.desktop-nav \{ flex-wrap: wrap/, `${rel}: header should wrap on narrow screens`);
+  }
+});
+
+test('the blog is localized into every site language with a top language picker', () => {
+  const locales = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/build/languages.json'), 'utf8'));
+  const codes = locales.map((l) => l.code);
+  const optionPattern = new RegExp(
+    codes.map((code) => `<option value="${code}"`).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'),
+    'g',
+  );
+  // The blog index and every locale's blog index exist and carry the picker.
+  const blogIndexPages = ['web/blog/index.html'].concat(
+    codes.filter((code) => code !== 'en').map((code) => `web/blog/${code}/index.html`),
+  );
+  for (const rel of blogIndexPages) {
+    const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    const optionCodes = [...html.matchAll(/<select class="lang-dropdown"[\s\S]*?<\/select>/g)]
+      .flatMap((m) => [...m[0].matchAll(/<option value="([a-z]{2})"/g)].map((o) => o[1]));
+    assert.ok(optionCodes.length, `${rel}: top language select missing`);
+    assert.deepEqual([...new Set(optionCodes)].sort(), [...codes].sort(), `${rel}: picker should list every site language`);
+  }
+  // Every English post exists in every locale with matching hreflang alternates.
+  const englishPosts = fs.readdirSync(path.join(ROOT, 'web/blog'), { withFileTypes: true })
+    .filter((e) => e.isDirectory() && !['posts', 'tag', ...codes].includes(e.name)
+      && fs.existsSync(path.join(ROOT, 'web/blog', e.name, 'index.html')))
+    .map((e) => e.name);
+  assert.ok(englishPosts.length > 10, 'blog: English posts should be found');
+  for (const slug of englishPosts) {
+    for (const code of codes) {
+      const rel = code === 'en' ? `web/blog/${slug}/index.html` : `web/blog/${code}/${slug}/index.html`;
+      assert.ok(fs.existsSync(path.join(ROOT, rel)), `blog: ${slug} missing in ${code}`);
+      const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+      const language = locales.find((l) => l.code === code);
+      assert.ok(html.startsWith('<!DOCTYPE html>\n<html lang="' + code + '"'), `${rel}: wrong html lang`);
+      if (language.dir === 'rtl') assert.ok(html.includes(`<html lang="${code}" dir="rtl">`), `${rel}: RTL locale should set dir="rtl"`);
+      const hreflangs = [...html.matchAll(/<link rel="alternate" hreflang="([a-z-]+)"/g)].map((m) => m[1]);
+      assert.ok(hreflangs.includes('en') && hreflangs.includes(code) && hreflangs.includes('x-default'),
+        `${rel}: hreflang alternates incomplete`);
+      assert.ok(html.includes(`"inLanguage": "${language.bcp47}"`), `${rel}: JSON-LD inLanguage missing`);
+    }
   }
 });
 

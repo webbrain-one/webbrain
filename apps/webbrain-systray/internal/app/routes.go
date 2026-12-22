@@ -29,7 +29,7 @@ import (
 // carries the API key) or the decision API. Browser extensions with host
 // permissions do not need CORS.
 func noCORS(c *gin.Context) {
-	if !strings.HasPrefix(c.Request.URL.Path, "/companion") {
+	if !strings.HasPrefix(c.Request.URL.Path, "/companion") && !strings.HasPrefix(c.Request.URL.Path, "/v1/audio/") {
 		c.Next()
 		return
 	}
@@ -151,7 +151,7 @@ func fail(c *gin.Context, status int, err error) {
 
 // PanelURL is the address the tray opens (the token rides in the fragment).
 // view picks what the panel shows first: "add", "settings", "local",
-// "decision" or "account:<name>".
+// "speech", "decision" or "account:<name>".
 func (a *App) PanelURL(view string) string {
 	u := fmt.Sprintf("%s/companion/#k=%s", a.Proxy.BaseURL(), a.Store.Get().PanelToken)
 	if view != "" {
@@ -231,6 +231,8 @@ func (a *App) routes(e *gin.Engine) {
 	})
 
 	api := e.Group("/companion/api", a.guardPanel)
+	a.speechRoutes(e, api)
+	a.voiceRoutes(e, api)
 	api.GET("/state", func(c *gin.Context) { c.JSON(http.StatusOK, a.Snapshot()) })
 	api.GET("/events", func(c *gin.Context) {
 		ch, done := a.Subscribe()

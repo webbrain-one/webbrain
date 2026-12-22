@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ब्राउज़र कार्यों के लिए LFM2.5-VL-450M का फाइन-ट्यूनिंग - WebBrain ब्लॉग</title>
+  <meta name="description" content="WebBrain ने Liquid AI के 450M विज़न-लैंग्वेज मॉडल को एक ब्राउज़र विशेषज्ञ में कैसे बदला — समीक्षित 16,646-उदाहरण वाली पहली डेटासेट, लक्षित 50,000-उदाहरण वाली दूसरी डेटासेट, LoRA और 100-वका होल्ड-आउट टेस्ट का उपयोग करके।">
+  <meta name="keywords" content="WebBrain VL 2 450M, LFM2.5-VL-450M, Liquid AI, fine-tuning, LoRA, browser screenshots, GUI dataset, WebGPU, ONNX, teacher distillation">
+  <meta property="og:title" content="16K से 50K स्क्रीनशॉट: WebBrain VL 2 450M का निर्माण">
+  <meta property="og:description" content="WebBrain के 450M WebGPU विज़न मॉडल के पीछे के डेटा, LoRA प्रशिक्षण, सत्यापन, ONNX एक्सपोर्ट और ब्राउज़र बेंचमार्क की पुनरुत्पादक कहानी।">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/hi/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WebBrain VL 2 450M के पीछे की फाइन-ट्यूनिंग कहानी">
+  <meta name="twitter:description" content="बेस मॉडल: सख्त पास लगभग शून्य। पहली डेटासेट: 30/100। 50K डेटासेट: PyTorch में 36/100 और तैनात WebGPU पैकेज में 44/100।">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/hi/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/fine-tuning-lfm25-vl-450m-for-browser-tasks">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "16K से 50K ब्राउज़र स्क्रीनशॉट: LFM2.5-VL-450M का फाइन-ट्यूनिंग",
+  "description": "WebBrain ने Liquid AI के 450M विज़न-लैंग्वेज मॉडल को एक ब्राउज़र विशेषज्ञ में कैसे बदला — समीक्षित 16,646-उदाहरण वाली पहली डेटासेट, लक्षित 50,000-उदाहरण वाली दूसरी डेटासेट, LoRA और 100-वका होल्ड-आउट टेस्ट का उपयोग करके।",
+  "inLanguage": "hi-IN",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-08-22",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/hi/fine-tuning-lfm25-vl-450m-for-browser-tasks"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/hi/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/hi/">होम</a>
+        <a href="/docs/hi/">डॉक्यूमेंटेशन</a>
+        <a href="/blog/hi" aria-current="page">ब्लॉग</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="भाषा चुनें"><option value="en">English</option><option value="hi" selected>हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="लाइट / डार्क थीम बदलें" title="लाइट / डार्क थीम बदलें">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">22 अगस्त 2026 &middot; 10 मिनट पढ़ें &middot; <a href="/blog/hi">&larr; सभी पोस्ट</a></div>
+    <h1>16K से 50K ब्राउज़र स्क्रीनशॉट: LFM2.5-VL-450M का फाइन-ट्यूनिंग</h1>
+    <p class="lede"><strong>पहला बेंचमार्क परिणाम उपयोगी होने लायक पर्याप्त बुरा था।</strong> स्टॉक LFM2.5-VL-450M ब्राउज़र स्थिति के टुकड़े तो कुरेद सकता था, लेकिन WebBrain के सटीक छह-सेक्शन स्क्रीनशॉट कॉन्ट्रैक्ट को लगभग कभी संतुष्ट नहीं करता था। हमने मॉडल को छोटा रखा और इसके बजाय डेटा बदला। 20K के लक्ष्य के चारों ओर बने पहले प्रशिक्षण दौर ने 16,646 स्वीकृत उदाहरण उत्पादित किए। दूसरे दौर ने कॉर्पस को ठीक 50,000 स्क्रीनशॉट तक विस्तारित किया और शेष विफलताओं पर निशाना साधा। तैनात परिणाम अब उन्हीं 100 होल्ड-आउट वकों में से 44 को पास करता है — और WebGPU के माध्यम से ब्राउज़र के अंदर चलता है।</p>
+    <ul class="post-tags post-tags--page" aria-label="टैग">
+      <li><a class="tag-pill" data-shade="5" href="/blog/hi/tag/webbrain-vl-2-450m" aria-label="WebBrain VL 2 450M टैग वाली पोस्ट">WebBrain VL 2 450M</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/hi/tag/lfm2-5-vl-450m" aria-label="LFM2.5-VL-450M टैग वाली पोस्ट">LFM2.5-VL-450M</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/hi/tag/liquid-ai" aria-label="Liquid AI टैग वाली पोस्ट">Liquid AI</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/hi/tag/lora" aria-label="LoRA टैग वाली पोस्ट">LoRA</a></li>
+    </ul>
+<h2 id="lfm2-5vl450m">LFM2.5-VL-450M से शुरुआत क्यों?</h2>
+<p>दृष्टि की गुणवत्ता सुधारने का सहज तरीका बड़े मॉडल का उपयोग करना है। WebBrain के लोकल फॉलबैक के लिए यह जवाब अधूरा है। मॉडल को एक एक्सटेंशन में डाउनलोड होना होगा, मुख्य ब्राउज़र वर्कलोड के साथ फिट होना होगा, स्क्रीनशॉट डिवाइस पर रखने होंगे और कंज्यूमर WebGPU इम्प्लीमेंटेशन पर चलना होगा।</p>
+<p><a href="https://huggingface.co/LiquidAI/LFM2.5-VL-450M" target="_blank" rel="noopener">Liquid AI का LFM2.5-VL-450M</a> हमें एक उपयोगी शुरुआती आकार देता है: सचमुच छोटा मल्टीमोडल चेकपॉइंट, एक आर्किटेक्चर जिसे ब्राउज़र इन्फरेंस के लिए एक्सपोर्ट किया जा सकता है, और एक मॉडल फैमिली जिसे अनुकूलित करने के लिए डिज़ाइन किया गया है। कच्चा चेकपॉइंट हमारे विशेष रिस्पॉन्स कॉन्ट्रैक्ट में पहले से अच्छा नहीं था। यही प्रयोग था।</p>
+<p>लक्ष्य जानबूझकर संकीर्ण था। 1280×720 ब्राउज़र व्यूपोर्ट देखते हुए, एक ब्राउज़र-ऑटोमेशन एजेंट के लिए छह सेक्शन तैयार करें:</p>
+<ol><li>पेज का उद्देश्य और वर्तमान कार्य;</li><li>सटीक दृश्यमान टेक्स्ट;</li><li>कार्रवाई-योग्य नियंत्रण और इनपुट;</li><li>स्थिति, चयन, लोडिंग या वैलिडेशन संकेत;</li><li>मोडल, सहमति परतें और सुरक्षा चुनौतियों जैसे अवरोधक;</li><li>अज्ञात बातें, पढ़ने में असमर्थ टेक्स्ट और अनिश्चितता।</li></ol>
+<p>लक्ष्य 450M मॉडल को कंप्यूटर विजन की हर बात सिखाना नहीं था। इसे इस एक प्रोडक्शन कॉल में बहुत बेहतर बनाना था।</p>
+<h2 id="post">अपरिवर्तित मूल्यांकन गेट</h2>
+<p>हमने अंतिम चेकपॉइंट चुनने से पहले 100-वका सूट फ्रीज कर दिया। इसमें ऑथेंटिकेशन स्क्रीन, खोज परिणाम, चेकआउट, वैलिडेशन, मोडल, टोस्ट संदेश, लोडिंग स्थितियाँ, सहमति बैनर, डैशबोर्ड, चार्ट, टेबल, ईमेल, कानबान, कैलेंडर, मानचित्र, फोटो, बहुभाषी OCR, ओक्लूज़न, सुरक्षा चुनौतियाँ और अनिश्चितता कैलिब्रेशन शामिल हैं।</p>
+<p><a href="https://github.com/webbrain-one/webbrain/tree/main/test/vision" target="_blank" rel="noopener">सूट GitHub पर सार्वजनिक है</a>। प्रशिक्षण और सत्यापन छवियों की उन 100 वकों से सटीक और धारणात्मक ओवरलैप के लिए जाँच की गई। बेंचमार्क केवल चेकपॉइंट चयन के बाद चलाया गया; इसका उपयोग प्रशिक्षण हानि या अर्ली-स्टॉपिंग ओरेकल के रूप में नहीं किया गया।</p>
+<p>यह अलगाव मायने रखता है। इसके बिना, “44/100” का सीधा अर्थ यह हो सकता था कि मॉडल ने हमारा रिलीज़ टेस्ट याद कर लिया।</p>
+<h2 id="20k-16-646">पहला दौर: 20K का लक्ष्य, 16,646 स्वीकृत उदाहरण</h2>
+<p>पहली कॉर्पस को लगभग 20K ब्राउज़र-GUI डेटासेट के रूप में नियोजित किया गया था। लाइसेंसिंग जाँच, डीडुप्लिकेशन, संरचनात्मक सत्यापन और लेबल समीक्षा के बाद <strong>16,646 स्वीकृत पंक्तियाँ</strong> बचीं:</p>
+<div class="table-wrap"><table><thead><tr><th>स्रोत</th><th>स्वीकृत पंक्तियाँ</th><th>भूमिका</th></tr></thead><tbody><tr><td>HuggingFaceM4/WebSight</td><td>9,561</td><td>व्यापक वेबपेज लेआउट और टेक्स्ट</td></tr><tr><td>Farama Foundation MiniWoB++</td><td>4,592</td><td>संक्षिप्त ब्राउज़र कार्य और नियंत्रण</td></tr><tr><td>docling-project/ScreenParse</td><td>2,493</td><td>स्क्रीन पार्सिंग और GUI संरचना</td></tr><tr><td><strong>कुल</strong></td><td><strong>16,646</strong></td><td>पहली फ्रीज की गई प्रशिक्षण कॉर्पस</td></tr></tbody></table></div>
+<p>हर स्क्रीनशॉट को WebBrain के प्रोडक्शन सिस्टम प्रॉम्प्ट और छह-सेक्शन टीचर रिस्पॉन्स के साथ जोड़ा गया। रिस्पॉन्स उतना ही मायने रखता था जितनी छवि: एक मॉडल लॉगिन स्क्रीन को पहचान सकता है फिर भी WebBrain में फेल हो सकता है यदि वह लेबल गढ़ दे, अवरोधक छोड़ दे, या आवश्यक सेक्शन नज़रअंदाज़ करे।</p>
+<p>इस पहले LoRA फाइन-ट्यून ने रिलीज़-लाइनेज परिणाम को उसी PyTorch/Transformers मूल्यांकन पथ पर <strong>0/100 सख्त पास और 4.17% औसत रूब्रिक</strong> से <strong>30/100 और 70.06%</strong> तक ले गया। वह प्रोडक्शन-रेडी नहीं था, लेकिन इसने साबित किया कि छोटे बेस में पर्याप्त टास्क-विशिष्ट क्षमता थी।</p>
+<h2 id="post-2">दूसरा दौर: उपयोगी पंक्तियाँ रखें, विफलताओं पर निशाना साधें</h2>
+<p>50K कॉर्पस ने पहला दौर नहीं फेंका। उसने 16,646 समीक्षित उदाहरण रखे और <strong>33,354 लक्षित ब्राउज़र-GUI स्क्रीनशॉट</strong> जोड़े, जिससे ठीक 50,000 अद्वितीय पंक्तियाँ बनीं:</p>
+<div class="table-wrap"><table><thead><tr><th>घटक</th><th>पंक्तियाँ</th></tr></thead><tbody><tr><td>समीक्षित पहले दौर की कॉर्पस</td><td>16,646</td></tr><tr><td>लक्षित ब्राउज़र-GUI सिंथेटिक कॉर्पस</td><td>33,354</td></tr><tr><td><strong>कुल</strong></td><td><strong>50,000</strong></td></tr></tbody></table></div>
+<p>यहाँ “सिंथेटिक” का अर्थ यह नहीं कि एक इमेज जेनरेटर ने अनुमानित वेबसाइटें पेंट कर दीं। हमने नियंत्रित HTML/CSS ब्राउज़र इंटरफेस बनाए और उन्हें एक असली ब्राउज़र में स्क्रीनशॉट के रूप में रेंडर किया। इससे हर सीन में मौजूद लेबल, स्थितियाँ, अवरोधक, निष्क्रिय नियंत्रण, ओवरले, कंट्रास्ट और बहुभाषी स्ट्रिंग्स की सटीक जानकारी मिली।</p>
+<p>लक्षित मिश्रण पहले दौर से उजागर विफलता मोड्स पर केंद्रित था: 8,000 बहुभाषी OCR उदाहरण, 4,500 फॉर्म, 3,500 मोडल और सहमति स्थितियाँ, 3,500 टेबल, 2,500 ऑथेंटिकेशन सीन, 2,500 लोडिंग स्थितियाँ, 2,500 डैशबोर्ड, 2,500 कैलेंडर, 1,500 ओक्लूज़न और कंट्रास्ट उदाहरण, प्लस सामान्य ब्राउज़र अवलोकन।</p>
+<p>टीचर लेबल मुख्य रूप से <code>qwen/qwen3.6-35b-a3b</code> द्वारा उत्पन्न किए गए, स्थानीय Q4 वेरिएंट से 366 स्वीकृत लेबल के साथ। संरचनात्मक और ग्राउंडिंग फ़िल्टर ने खराब आउटपुट अस्वीकार किए, लेकिन टीचर लेबल में अभी भी OCR गलतियाँ या हॉल्युसिनेशन हो सकती हैं; डेटासेट कार्ड इसे स्पष्ट रूप से कहता है।</p>
+<p>अंतिम स्प्लिट में <strong>46,879 प्रशिक्षण पंक्तियाँ और 3,121 सत्यापन पंक्तियाँ</strong> हैं, जिन्हें टास्क/साइट के अनुसार समूहीकृत और छवि पहचान से डीडुप्लिकेट किया गया।</p>
+<p><a href="https://huggingface.co/datasets/webbrain-one/webbrain-vl-2-450M-dataset" target="_blank" rel="noopener">50K डेटासेट Hugging Face पर प्रकाशित है</a>, जिसकी डेटासेट कार्ड में पंक्ति-स्तरीय प्रोवेनेंस, स्प्लिट मेटाडेटा, टीचर पहचानकर्ता और लीकेज जाँच दस्तावेज़ हैं।</p>
+<h2 id="post-3">मॉडल के एक प्रतिशत से भी कम का प्रशिक्षण</h2>
+<p>दूसरे दौर में 24 GB VRAM वाले एक RTX 4090 पर सुपरवाइज़्ड LoRA फाइन-ट्यूनिंग का उपयोग किया गया:</p>
+<div class="table-wrap"><table><thead><tr><th>सेटिंग</th><th>मान</th></tr></thead><tbody><tr><td>बेस चेकपॉइंट</td><td>LiquidAI/LFM2.5-VL-450M</td></tr><tr><td>कुल पैरामीटर</td><td>452,847,616</td></tr><tr><td>प्रशिक्षण-योग्य LoRA पैरामीटर</td><td>4,128,768, लगभग 0.91%</td></tr><tr><td>LoRA कॉन्फ़िगरेशन</td><td>rank 16, alpha 32, dropout 0.05</td></tr><tr><td>प्रभावी बैच साइज़</td><td>16</td></tr><tr><td>प्रिसिज़न</td><td>BF16</td></tr><tr><td>प्रशिक्षण अवधि</td><td>एक इपॉक, 2,929 चरण</td></tr><tr><td>पीक VRAM</td><td>23,272 MiB</td></tr></tbody></table></div>
+<p>सत्यापन हानि अंत तक सुधारती रही। डिटर्मिनिस्टिक पोस्ट-ट्रेनिंग इवैल्यूएटर ने स्टेप 2,500 पर 0.326301 और स्टेप 2,929 पर 0.324976 मापा, इसलिए हमने जल्दी रोकने के बजाय अंतिम चेकपॉइंट चुना।</p>
+<p>केवल एडাপ्टर छोटा है। मर्ज होने के बाद, रिलीज़ किया गया मॉडल उसके बेस जैसा ही 453M पैरामीटर वर्ग रहता है; अधिक प्रशिक्षण उदाहरण जोड़ने से वेट बदलते हैं, पैरामीटरों की संख्या नहीं।</p>
+<h2 id="post-4">दोनों दौरों के बीच क्या बदला</h2>
+<p>स्वच्छतम लाइनेज तुलना उसी PyTorch/Transformers इवैल्यूएटर का उपयोग करती है:</p>
+<div class="table-wrap"><table><thead><tr><th>चेकपॉइंट</th><th>प्रशिक्षण उदाहरण</th><th>सख्त पास</th><th>औसत रूब्रिक</th><th>त्रुटियाँ</th></tr></thead><tbody><tr><td>स्टॉक LFM2.5-VL-450M</td><td>0</td><td>0/100</td><td>4.17%</td><td>0</td></tr><tr><td>WebBrain V1</td><td>16,646</td><td>30/100</td><td>70.06%</td><td>0</td></tr><tr><td><strong>WebBrain V2</strong></td><td><strong>50,000</strong></td><td><strong>36/100</strong></td><td><strong>74.99%</strong></td><td><strong>0</strong></td></tr></tbody></table></div>
+<p>पहले डेटा दौर ने नाटकीय लाभ दिया। दूसरे दौर ने उसी होल्ड-आउट सूट पर छोटी लेकिन वास्तविक सुधार दिया: छह अतिरिक्त पूर्ण पास और 4.93 औसत-रूब्रिक अंक। यह एक परिचित फाइन-ट्यूनिंग वक्र है। एक बार जब छोटा मॉडल व्यापक कार्य और आउटपुट व्याकरण सीख लेता है, तो अधिक डेटा मुख्यतः कठिन किनारे के मामलों को सुधारता है, पहली छलांग को दोहराता नहीं।</p>
+<p>पहले के <a href="/blog/tiny-vision-models-qwen38-reference/">छोटे-मॉडल बेंचमार्क</a> ने MLX के माध्यम से कच्चे 450M चेकपॉइंट को 1/100 और 21.6% पर रिपोर्ट किया। यह ऊपर वाली रिलीज़-लाइनेज PyTorch पंक्ति से अलग इन्फरेंस और डिकोडिंग स्टैक है, इसलिए हम एक संख्या को दूसरी से घटाते नहीं हैं। दोनों माप एक ही व्यावहारिक कहानी कहते हैं: बिना फाइन-ट्यून्ड मॉडल ब्राउज़र-विशिष्ट चेकपॉइंट्स से बहुत पीछे था।</p>
+<h2 id="webgpu">तैनात WebGPU परिणाम</h2>
+<p>यदि ब्राउज़र एक्सपोर्ट टूट जाए तो प्रशिक्षण की सफलता काफ़ी नहीं। हमने एडাপ्टर मर्ज किया, मॉडल को ONNX में एक्सपोर्ट किया, छोटे-टेक्स्ट और GUI विवरण बनाए रखने के लिए इम्बेडिंग्स और विज़न एन्कोडर को FP16 में रखा, और मर्ज किए डिकोडर को सिमेट्रिक Q4 में क्वांटाइज़ किया।</p>
+<p>तैनात पैकेज ने एक असली Transformers.js/WebGPU स्मोक टेस्ट पास किया और यह रिलीज़-गेट परिणाम दिया:</p>
+<div class="table-wrap"><table><thead><tr><th>डिप्लॉयमेंट</th><th>सख्त पास</th><th>औसत रूब्रिक</th><th>छह-सेक्शन पूर्णता</th><th>त्रुटियाँ</th></tr></thead><tbody><tr><td>WebBrain V2, PyTorch</td><td>36/100</td><td>74.99%</td><td>—</td><td>0</td></tr><tr><td><strong>WebBrain V2, ONNX Q4/FP16</strong></td><td><strong>44/100</strong></td><td><strong>76.24%</strong></td><td><strong>87/100</strong></td><td><strong>0</strong></td></tr></tbody></table></div>
+<p><img src="/assets/browser-vision-benchmark-strict-passes.png" alt="webbrainvl2, तीन Qwen 3.5 आकार, gemma4e4b और lfm2.5vl1.6b के सख्तपास परिणाम"></p>
+<p><em>तैनात WebGPU पंक्ति हमारे विस्तारित तुलना में उपयोग किए गए उसी कॉम्पैक्ट-मॉडल बेंचमार्क परिणामों के साथ दिखाई गई है।</em></p>
+<p>क्वांटाइज़ेशन आम तौर पर बेहतर गुणवत्ता का वादा नहीं करता। ऑटोरिग्रेसिव जनरेशन न्यूमेरिकल फॉर्मेट, रनटाइम कर्नेल और डिकोडिंग व्यवहार के साथ बदल सकती है, और इस सूट में वे बदलाव संयोग से अधिक सख्त थ्रेशोल्ड पार कर गए। हम दोनों पंक्तियाँ प्रकाशित करते हैं, बजाय इसका नाटक करने के कि एक रनटाइम चेकपॉइंट का सार्वभौमिक गुण है।</p>
+<p><a href="https://huggingface.co/webbrain-one/webbrain-vl-2-450M" target="_blank" rel="noopener">मर्ज किया गया मॉडल</a> और <a href="https://huggingface.co/webbrain-one/webbrain-vl-2-450M-onnx" target="_blank" rel="noopener">WebGPU-तैयार ONNX पैकेज</a> दोनों Hugging Face पर उपलब्ध हैं।</p>
+<h2 id="450m">450M विशेषज्ञ बनाम बहुत बड़े मॉडल</h2>
+<p>फाइन-ट्यून्ड 450M मॉडल ने ऐसा कुछ किया जो कच्चे आकार से अनुमानित नहीं था। इसका तैनात 44/100 परिणाम 39/100 पर Qwen 3.5 2B और 41/100 पर Gemma 4 E4B के साथ एक ही सख्त-पास बैंड में बैठता है। Qwen और Gemma के औसत रूब्रिक स्कोर ऊँचे रहते हैं, इसलिए सही दावा टास्क-विशिष्ट बराबरी है, सार्वभौमिक श्रेष्ठता नहीं।</p>
+<p><img src="/assets/browser-vision-model-size.png" alt="webbrainvl2, Qwen 3.5, gemma4e4b और lfm2.5vl1.6b के लिए प्रदर्शनबनामपैरामीटर स्कैटर प्लॉट"></p>
+<p><em>X अक्ष पर पैरामीटर और Y अक्ष पर सख्त पास के साथ, ब्राउज़र-विशिष्ट 450M मॉडल ऊपरी-बाएँ में अलग दिखता है। Gemma E4B उसके प्रभावी 4B वर्ग में दिखाया गया है।</em></p>
+<p>LFM2.5-VL-3B के खिलाफ परिणाम और नाटकीय है। 3B MLX रन ने 0/100 सख्त पास और 7.76% औसत स्कोर किया क्योंकि उसने बार-बार आवश्यक क्रमांकित छह-सेक्शन कॉन्ट्रैक्ट की अनदेखी की। WebBrain V2 ने उस कॉन्ट्रैक्ट का कहीं अधिक विश्वसनीयता से पालन किया और लगभग एक-सातवें पैरामीटर होने के बावजूद 44/100 स्कोर किया।</p>
+<p>यह यह <strong>नहीं</strong> सिद्ध करता कि 450M सामान्यतः LFM 3B से मज़बूत विज़न मॉडल है। यह अधिक उपयोगी कुछ सिद्ध करता है: WebBrain के सटीक ब्राउज़र-अवलोकन प्रॉम्प्ट और ग्रेडर के तहत, छोटा विशेषज्ञ बड़े स्टॉक चेकपॉइंट से कहीं अधिक प्रभावी है।</p>
+<p>Liquid AI को सादर। फाइन-ट्यून केवल वह क्षमता और अनुकूलनशीलता उजागर कर सकता है जो फाउंडेशन में मौजूद है। LFM2.5-VL-450M ने दोनों पर्याप्त दिए ताकि एक उपयोगी ब्राउज़र विशेषज्ञ बनाया जा सके, एक्सटेंशन को कई गीगाबाइट इन्फरेंस उपकरण बनाए बिना।</p>
+<h2 id="webbrain">बहुत कम महंगा WebBrain स्टैक</h2>
+<p>WebBrain हर टर्न के लिए मल्टीमोडल API को भुगतान करने के बजाय प्लानिंग और विज़न को अलग कर सकता है:</p>
+<ol><li>एक सस्ते होस्टेड प्लानर के माध्यम से मुख्य टेक्स्ट-और-टूल लूप चलाएँ, जैसे <a href="/blog/poolside-laguna-s-openrouter-planner-benchmark/">OpenRouter पर Poolside Laguna S 2.1</a>।</li><li>उन अल्पसंख्यक कॉल्स को जो वास्तव में पिक्सल चाहते हैं, WebGPU के माध्यम से स्थानीय रूप से WebBrain VL 2 450M पर रूट करें।</li><li>प्रभावशाली अवलोकनों को DOM, एक्सेसिबिलिटी और ब्राउज़र-नेटिव स्टेट से सह-प्रमाणित करते रहें।</li></ol>
+<p>अर्थव्यवस्था आकर्षक है। हमारे सेव 100-वका Laguna S हाई-रीज़निंग प्लानर रीप्ले ने <strong>$0.0227</strong> रिपोर्ट किया, जबकि एक अलग GPT-5.6 Luna Pro 100-वका प्लानर रीप्ले ने <strong>$0.228</strong> रिपोर्ट किया — लगभग दस गुना अधिक। उन रन ने अलग-अलग बेंचमार्क संशोधन उपयोग किए और उन्हें नियंत्रित बिलिंग तुलना नहीं माना जाना चाहिए, लेकिन वे उपलब्ध बजट टियर के पैमाने को दिखाते हैं। OpenRouter की कीमतें और कैश व्यवहार भी बदल सकते हैं।</p>
+<p>मॉडल डाउनलोड के बाद स्थानीय विज़न पक्ष कोई रिमोट इमेज-टोकन बिल नहीं जोड़ता। इससे WebBrain को एक सस्ते टेक्स्ट-ओनली API और निजी लोकल स्क्रीनशॉट फॉलबैक के साथ चलाना उचित लगता है, जिसमें देखा गया प्लानर लागत Luna जैसे पहले से किफायती होस्टेड मार्ग की तुलना में लगभग एक ऑर्डर-ऑफ-मैग्निट्यूड कम है, पूरी तरह दृश्य पुनर्प्राप्ति छोड़े बिना।</p>
+<p>यदि आप एक मज़बूत लोकल मल्टीमोडल मॉडल चला सकते हैं या एक फ्रंटियर विज़न API पसंद करते हैं, वे उत्कृष्ट विकल्प बने रहते हैं। बात यह है कि वे अब ब्राउज़र एजेंट को आँखें देने का एकमात्र सुसंगत तरीका नहीं रहे।</p>
+<h2 id="post-5">इस प्रयोग ने हमें क्या सिखाया</h2>
+<p>अधिक पैरामीटर एक शक्तिशाली सामान्य-उद्देश्य प्रायर हैं। बेहतर डेटा एक शक्तिशाली उत्पाद-विशिष्ट प्रायर हैं।</p>
+<p>स्टॉक 450M मॉडल WebBrain के स्क्रीनशॉट कॉन्ट्रैक्ट के लिए काफ़ी अच्छा नहीं था। पहले 16,646 स्वीकृत उदाहरणों ने उसे कार्य सिखाया। 50K कॉर्पस ने कठिन ब्राउज़र स्थितियों को विस्तार दिया और होल्ड-आउट परिणाम को फिर सुधारा। ONNX एक्सपोर्ट ने उस व्यवहार को बनाए रखा — और इस रिलीज़ रन में थोड़ा सुधारा — जो उपयोगकर्ता वास्तव में निष्पादित करेंगे।</p>
+<p>यही फाइन-ट्यूनिंग की शक्ति है: 450M को सार्वभौमिक रूप से 4B के बराबर बनाना नहीं, बल्कि 450M को आपके सिस्टम की आवश्यक सटीक नौकरी में असामान्य रूप से अच्छा बनाना।</p>
+<p>टैग: #WebBrain #LFM25VL #LiquidAI #FineTuning #LoRA #WebGPU #ONNX #BrowserVision #LocalAI #TeacherDistillation</p>
+
+    <div class="author-box">
+      <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a> द्वारा लिखित। WebBrain GPL-3.0-or-later है और <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a> पर खुला है।
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">हमारा मिशन: वेब को और स्मार्ट बनाना।</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. <a href="https://emresokullu.com" target="_blank">एमरे सोकुल्लू</a> और <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">योगदानकर्ताओं</a> द्वारा निर्मित.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/hi/">ब्राउज़र एक्सटेंशन</a>
+      <details class="wb-footer-usecases">
+        <summary>इस्तेमाल के उदाहरण<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/hi/" lang="hi" dir="auto">PyPI पर Python पैकेज का सारांश लें</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/hi/" lang="hi" dir="auto">Wikipedia आर्टिकल से फ़्लैशकार्ड बनाएं</a>
+          <a href="/use-cases/summarize-court-opinions/hi/" lang="hi" dir="auto">Justia पर कोर्ट ओपिनियन का सारांश लें</a>
+          <a href="/use-cases/read-sec-filings/hi/" lang="hi" dir="auto">SEC EDGAR पर 10-K फ़िलिंग में नेट सेल्स जांचें</a>
+          <a href="/use-cases/summarize-pubchem-compounds/hi/" lang="hi" dir="auto">PubChem कंपाउंड का सारांश लें</a>
+          <a href="/use-cases/read-patent-claims/hi/" lang="hi" dir="auto">पेटेंट क्लेम्स सादे अंग्रेज़ी में पढ़ें</a>
+          <a href="/use-cases/extract-job-requirements/hi/" lang="hi" dir="auto">सैलरी और जॉब रिक्वायरमेंट्स निकालें</a>
+          <a href="/use-cases/summarize-property-listings/hi/" lang="hi" dir="auto">प्रॉपर्टी लिस्टिंग का सारांश लें</a>
+          <a href="/use-cases/trace-news-sources/hi/" lang="hi" dir="auto">खबर को उसके स्रोत तक ले जाएं</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/hi/" lang="hi" dir="auto">होटल के कैंसलेशन रूल्स जांचें</a>
+        </div>
+      </details>
+        <a href="/websites/">वेबसाइटों के लिए</a>
+        <a href="/desktop/hi/">डेस्कटॉप</a>
+        <a href="/research/">शोध</a>
+        <a href="/docs/hi/">दस्तावेज़</a>
+        <a href="/docs/hi/faq/">अक्सर पूछे जाने वाले प्रश्न</a>
+        <a href="/blog/">ब्लॉग</a>
+        <a href="/ambassadors/">राजदूत</a>
+        <a href="/privacy">गोपनीयता नीति</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">बग की रिपोर्ट करें</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 लाइसेंस</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">प्रेस</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass सदस्यता</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon पर WebBrain" title="Mastodon पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky पर WebBrain" title="Bluesky पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord पर WebBrain" title="Discord पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face पर WebBrain" title="Hugging Face पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>भाषा चुनें</span>
+      <a href="/blog/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/fine-tuning-lfm25-vl-450m-for-browser-tasks" hreflang="de" lang="de">Deutsch</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/fine-tuning-lfm25-vl-450m-for-browser-tasks","hi":"/blog/hi/fine-tuning-lfm25-vl-450m-for-browser-tasks","es":"/blog/es/fine-tuning-lfm25-vl-450m-for-browser-tasks","fr":"/blog/fr/fine-tuning-lfm25-vl-450m-for-browser-tasks","tr":"/blog/tr/fine-tuning-lfm25-vl-450m-for-browser-tasks","zh":"/blog/zh/fine-tuning-lfm25-vl-450m-for-browser-tasks","ru":"/blog/ru/fine-tuning-lfm25-vl-450m-for-browser-tasks","uk":"/blog/uk/fine-tuning-lfm25-vl-450m-for-browser-tasks","ar":"/blog/ar/fine-tuning-lfm25-vl-450m-for-browser-tasks","ja":"/blog/ja/fine-tuning-lfm25-vl-450m-for-browser-tasks","ko":"/blog/ko/fine-tuning-lfm25-vl-450m-for-browser-tasks","id":"/blog/id/fine-tuning-lfm25-vl-450m-for-browser-tasks","th":"/blog/th/fine-tuning-lfm25-vl-450m-for-browser-tasks","ms":"/blog/ms/fine-tuning-lfm25-vl-450m-for-browser-tasks","tl":"/blog/tl/fine-tuning-lfm25-vl-450m-for-browser-tasks","he":"/blog/he/fine-tuning-lfm25-vl-450m-for-browser-tasks","pt":"/blog/pt/fine-tuning-lfm25-vl-450m-for-browser-tasks","vi":"/blog/vi/fine-tuning-lfm25-vl-450m-for-browser-tasks","bn":"/blog/bn/fine-tuning-lfm25-vl-450m-for-browser-tasks","fa":"/blog/fa/fine-tuning-lfm25-vl-450m-for-browser-tasks","nl":"/blog/nl/fine-tuning-lfm25-vl-450m-for-browser-tasks","de":"/blog/de/fine-tuning-lfm25-vl-450m-for-browser-tasks"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

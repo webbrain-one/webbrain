@@ -249,6 +249,36 @@
         </svg>
         <span data-i18n="st.transcription.heading"></span>
       </h3>
+      <div class="provider-card" id="dictation-card">
+        <div class="field">
+          <label for="dictation-engine" data-i18n="st.display.voice_input.label"></label>
+          <select id="dictation-engine" style="max-width:100%">
+            <option value="auto" data-i18n="dictation.auto"></option>
+            <option value="companion">WebBrain Companion · Whisper (offline)</option>
+            <option value="browser">Web Speech API</option>
+          </select>
+        </div>
+        <div class="field" hidden>
+          <label for="companion-dictation-language" data-i18n="sp.btn.language"></label>
+          <select id="companion-dictation-language" style="max-width:100%">
+            <option value="auto" data-i18n="st.providers.compat.value.auto"></option>
+          </select>
+        </div>
+        <p class="setting-desc" id="dictation-install" data-i18n="dictation.install" hidden></p>
+        <button type="button" class="btn-secondary" id="dictation-revoke" data-i18n="dictation.revoke" hidden></button>
+      </div>
+      <div class="provider-card" id="voice-pairing-card">
+        <div class="field">
+          <label for="voice-pairing-key">Companion · macOS · Ctrl + Shift + Space</label>
+          <p class="setting-desc" data-i18n="dictation.pair"></p>
+          <input id="voice-pairing-key" type="password" maxlength="64" autocomplete="off" spellcheck="false" aria-describedby="voice-paired">
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="voice-pair" data-i18n="st.transcription.save" disabled></button>
+          <button type="button" class="btn-secondary" id="voice-unpair" data-i18n="st.transcription.clear" disabled></button>
+          <span id="voice-paired" role="status"></span>
+        </div>
+      </div>
       <div class="provider-card" id="transcription-card">
         <div style="font-size:12px;color:var(--text2);margin-bottom:12px;line-height:1.5;" data-i18n="st.transcription.desc"></div>
         <div class="field">

@@ -1,3 +1,4 @@
+import { installVoiceCommands } from './voice-commands.js';
 import { registerSelectionSaving } from './ui/saved-selections.js';
 import { getChatHistoryRecord } from './ui/chat-history-store.js';
 import { resolveDecisionConfig, listDecisionModels, DECISION_SETTINGS_KEYS, BROWSER_DECISION_PREFERENCE_KEYS, browserDecisionRunOptions } from './agent/decision-config.js';
@@ -29,6 +30,7 @@ function releaseD1OnDecisionChange(changes, area) {
   }
 }
 chrome.storage.onChanged.addListener(releaseD1OnDecisionChange);
+installVoiceCommands(chrome);
 import { probeDecisionVision } from './agent/decision-vision-probe.js';
 import { installSafeSocialBackground } from './safesocial/background.js';
 import { createFeedbackHandoff } from './feedback-handoff.js';
@@ -2817,6 +2819,28 @@ function acquireRunKeepalive() {
   };
 }
 
+function isGuardChoicePanel(sender) {
+  return !!sender?.id && sender.id === chrome.runtime.id
+    && sender.url === chrome.runtime.getURL('src/ui/sidepanel.html');
+}
+
+function validGuardChoiceId(value) {
+  return typeof value === 'string' && /^[a-zA-Z0-9_.:-]{1,256}$/.test(value);
+}
+
+function handleGuardSupervisionResponse(msg, sender) {
+  const { tabId, requestId, choiceId, decision } = msg;
+  const owner = detachedRunStarts.get(tabId);
+  if (!isGuardChoicePanel(sender) || !Number.isSafeInteger(tabId) || tabId <= 0
+      || !validGuardChoiceId(requestId) || !validGuardChoiceId(choiceId) || !['disable', 'keep'].includes(decision)
+      || !owner?.guardChoiceMessage || owner.cancelled || owner.requestId !== requestId) {
+    return { accepted: false };
+  }
+  // The agent consumes the pending choice synchronously. A stale response
+  // must never start a continuation or affect any subsequent request.
+  return agent.respondToGuardNotice(tabId, { requestId, choiceId, decision });
+}
+
 function launchDetachedRun(action, msg, sender) {
   const tabId = msg.tabId || sender.tab?.id;
   if (!tabId) throw new Error('No tab ID');
@@ -2832,6 +2856,17 @@ function launchDetachedRun(action, msg, sender) {
       requestId,
       __detachedRunRequestId: requestId,
     };
+    // Only this in-memory message can carry the panel's capability through
+    // internal dispatch. Reconnect also uses continue_start, without the
+    // manual marker. No previous decision follows a new request.
+    const manualStart = (action === 'chat' && msg.action === 'chat_start')
+      || (action === 'continue' && msg.action === 'continue_start' && msg.manualContinue === true && !msg.recoveryId);
+    if (manualStart && isGuardChoicePanel(sender)
+        && Number.isSafeInteger(tabId) && tabId > 0 && validGuardChoiceId(msg.requestId)
+        && !msg.standaloneChat && !msg.workflowId && !msg.contextMenuClaim && !msg.contextMenuClear
+        && !msg.sourceGrounding && !msg.selectionAction) {
+      entry.guardChoiceMessage = detachedMessage;
+    }
     assertDetachedRunStartNotCancelled(tabId, detachedMessage);
     return handleMessage(detachedMessage, sender);
   });
@@ -3636,6 +3671,7 @@ async function activeInBrowserModels() {
 }
 
 async function handleMessage(msg, sender) {
+  if (msg.action === 'guard_supervision_response') return handleGuardSupervisionResponse(msg, sender);
   if (msg.action === 'failure_recovery_response') return handleFailureRecoveryResponse(msg, sender);
   if (['chat_start', 'chat', 'chat_stream'].includes(msg.action)) assertChatRequestInput(msg);
   if (msg.action === 'get_page_monitor_state') return agent.pageMonitorState(sender, msg.documentToken, msg.frameName);
@@ -4220,6 +4256,7 @@ async function handleMessage(msg, sender) {
           interactiveChat: true,
           askStreamingEnabled: askStreamingSettings.openaiAskStreamingEnabled !== false,
           detachedRequestId: runUi.requestId,
+          ...(detachedRunStarts.get(tabId)?.guardChoiceMessage === msg ? { allowGuardChoice: true } : {}),
           isDetachedStartCancelled: () => isDetachedRunStartCancelled(tabId, msg),
           parallelReadCheckpoints: true,
           beforeConsequentialTool: () => flushRunUiSnapshot(tabId, runUi.requestId),
@@ -4461,6 +4498,7 @@ async function handleMessage(msg, sender) {
           ...(msg.standaloneChat === true ? { standaloneChat: true } : {}),
           ...(msg.standaloneChat === true && msg.standaloneWebTools === true ? { standaloneWebTools: true } : {}),
           detachedRequestId: runUi.requestId,
+          ...(detachedRunStarts.get(tabId)?.guardChoiceMessage === msg ? { allowGuardChoice: true } : {}),
           isDetachedStartCancelled: () => isDetachedRunStartCancelled(tabId, msg),
           parallelReadCheckpoints: true,
           beforeConsequentialTool: () => flushRunUiSnapshot(tabId, runUi.requestId),
@@ -4645,6 +4683,12 @@ async function handleMessage(msg, sender) {
       const pendingFailureRecovery = agent._pendingFailureRecoveryForUi?.(tabId) || null;
       const pendingClarification = activeState.pendingCurrentClarification;
       const currentRunUi = runUiJournal.get(tabId);
+      if (activeState.guardChoiceId && (!isGuardChoicePanel(sender) || !activeState.running
+          || !starting?.guardChoiceMessage || starting.cancelled || detachedRunStarts.get(tabId) !== starting
+          || currentRunUi !== runUiSnapshot || requestedRunUi?.requestId !== starting.requestId
+          || requestedRunUi.status !== 'running')) {
+        activeState.guardChoiceId = '';
+      }
       if (pendingClarification && (!activeState.running || currentRunUi !== runUiSnapshot
           || !requestedRunUi || pendingClarification.requestId !== requestedRunUi.requestId
           || pendingClarification.runId !== activeState.runId

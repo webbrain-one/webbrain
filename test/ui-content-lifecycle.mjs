@@ -32,7 +32,8 @@ function panelHarness(build) {
   const restored = [];
   const handledUpdates = [];
   const context = {
-    currentTabId: 1, renderedTabId: 1, tabSwitchGeneration: 0, document: { visibilityState: 'visible' },
+    currentTabId: 1, renderedTabId: 1, tabSwitchGeneration: 0, document: { visibilityState: 'visible', querySelector: () => null },
+    dictation: { cancellations: 0, cancel() { this.cancellations++; } },
     tabSwitchTransitionId: null, queuedTabSwitchMessages: [],
     newConversationConfirmationState: null, visibleStateRefreshPending: false,
     currentAssistantEl: null, historyPopover: null, newtabHandoff: { consume: async () => {} },
@@ -71,9 +72,11 @@ if (!process.argv.includes('--dom')) for (const build of ['chrome', 'firefox']) 
   {
     const h = panelHarness(build);
     const toB = h.switchToTab(2);
+    assert.equal(h.context.dictation.cancellations, 1, 'cancel outgoing dictation before waiting for tab data');
     await tick();
     assert.equal(h.context.tabSwitchTransitionId, 2, 'preflight blocks sending to the outgoing tab');
     await h.switchToTab(1);
+    assert.equal(h.context.dictation.cancellations, 1, 'refocusing the same tab does not cancel a new recording');
     h.pending.get(2).resolve({});
     await toB;
     assert.equal(h.context.currentTabId, 1, `${build}: A → B → A keeps A authoritative`);

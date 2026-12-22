@@ -128,9 +128,14 @@ func FindExecutable(name string, extra ...string) string {
 
 var cudaRe = regexp.MustCompile(`CUDA(?:\s+UMD)?\s+Version:\s+(\d+)\.(\d+)`)
 
-func nvidia() *GPU {
-	smi := FindExecutable("nvidia-smi",
+// NvidiaSMI locates the NVIDIA utility without probing any devices.
+func NvidiaSMI() string {
+	return FindExecutable("nvidia-smi",
 		`${SystemRoot}\System32`, `${ProgramFiles}\NVIDIA Corporation\NVSMI`, "/usr/bin", "/usr/local/bin", "/usr/lib/wsl/lib")
+}
+
+func nvidia() *GPU {
+	smi := NvidiaSMI()
 	if smi == "" {
 		return nil
 	}

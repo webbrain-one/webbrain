@@ -108,7 +108,7 @@ by itself; *Update now* tries again, and a newer release is installed as usual.
 reported, and *Update now* (also in the tray menu) installs them. With
 `--headless` the companion only reports new versions; run
 `webbrain-companion --update` and restart it. Development builds (a version
-with a suffix, such as `0.1.0-dev`) never update. Releases before 0.1.3 have no
+with a suffix, such as `0.5.0-dev`) never update. Releases before 0.1.3 have no
 updater: download 0.1.3 or later once by hand.
 
 ## Connect WebBrain
@@ -140,6 +140,205 @@ Wi-Fi.
 provide. The local model's ID is `bonsai-2.5-27b` for Bonsai or `lingloop` for
 LingLoop, whichever is selected in the panel. Existing clients can keep using
 `bonsai-2-27b` as a compatibility alias once 2.5 is running.
+
+## Offline dictation
+
+Open **Models → Offline dictation** and choose **Install**. Then choose
+Companion in WebBrain’s speech settings. Installation downloads a pinned,
+SHA-256-checked multilingual Whisper Large V3 Turbo Q5 model (574 MB,
+[model card](https://huggingface.co/ggerganov/whisper.cpp)) and
+[whisper.cpp b5907](https://github.com/ggml-org/whisper.cpp/releases/tag/b5907)
+from the upstream publishers. Cancel to pause the download, install again to
+resume, or remove the downloaded files from the same panel. Audio stays on
+this computer. Submitting a resulting prompt to a cloud model can send the
+**text** to that provider.
+
+- Apple Silicon (macOS 13.3+): the Metal framework adds a 67 MB download.
+  Initial shader preparation may take a minute. An isolated worker stays warm
+  for two minutes after use, then releases GPU memory.
+- Intel Mac: install Homebrew's `whisper-cpp` first. Companion uses
+  `/usr/local/bin/whisper-cli` and never removes it.
+- Windows x64 uses the CPU or optional CUDA libraries from the existing
+  Whisper download. An isolated worker keeps the model in memory across
+  previews and recordings and unloads it after two idle minutes. If the
+  libraries cannot load, Companion can still run the local CLI.
+- Windows arm64 and Linux x64/arm64 use upstream CPU CLI builds (4–11 MB).
+  Linux needs a compatible Ubuntu/glibc runtime.
+
+In Chrome or Firefox, select **Settings → Speech → WebBrain Companion ·
+Whisper**. Leave **Language** on **Auto** for multilingual use or select the
+language you speak to skip language detection. This setting applies to the
+next recording in that browser profile.
+
+While you speak, the extension sends short clips (up to 10 seconds each)
+to the local Whisper service. During continuous speech, a Windows x64
+worker that confirms CUDA can start the first preview after 1.3 seconds
+of audible input. CPU and older Companions keep the usual 2.5-second
+threshold. A half-second pause can trigger an earlier preview on either
+device. Model startup, language detection and decoding add to the time
+before text appears.
+
+The text above the draft is provisional. Whisper can revise it as more
+speech arrives. The next update remains due around 2.5 seconds from the
+start of speech. On slower computers, updates come less often and a short
+recording may finish before the first preview. Choosing a specific language
+can reduce that delay.
+
+On Windows x64 with Auto selected, Chrome and Firefox can start language
+detection after 1.25 seconds of audible input. The CPU or CUDA worker
+reuses a result with at least 85% confidence for previews and the final
+transcript of that recording. A low score, insufficient speech or a failed
+request leaves normal Auto detection enabled. If a pause triggers a preview
+before enough speech has arrived, that preview uses normal Auto detection.
+
+Stop immediately cancels any outstanding preview, collects the last audio
+samples and releases the microphone. The extension sends the complete
+recording for the final transcript. Only that transcript is appended to the
+current draft. If language detection is still running, Companion lets it
+finish for that recording before decoding the full audio. Escape cancels
+the recording and discards the preview.
+
+On Windows x64 with an NVIDIA driver supporting CUDA 12.4 or newer, open
+**Models → Offline dictation** in Companion after installing Whisper. Choose
+**Install CUDA support** to download the optional [whisper.cpp b5907 CUDA
+bundle](https://github.com/ggml-org/whisper.cpp/releases/tag/b5907) (736 MB).
+Companion verifies the archive and prepares CUDA using generated silence
+when GPU memory is available. The first run can take longer while the driver
+prepares kernels. **Remove CUDA support** keeps the model and CPU runtime.
+
+By default Companion selects the NVIDIA card with the most free memory
+when at least 2 GiB is available. An explicit `CUDA_VISIBLE_DEVICES` mask
+takes precedence. If the device is unavailable or the CUDA process fails,
+Companion uses the CPU within the original timeout. Device selection happens
+when a worker starts. After a temporary fallback, a new recording can retry
+CUDA after two minutes. Whisper uses up to 12 CPU threads.
+
+On Windows x64, Stop signals the running preview to end at the next native
+cancellation check. Companion discards the interrupted decoding state and
+keeps the model loaded. If the worker stops responding, Companion restarts
+it after one second (three seconds for regular CPU Auto transcriptions).
+
+For browser dictation Whisper uses a shorter processing window for recordings
+up to 6 seconds and an intermediate window up to 12 seconds. Apple Silicon
+uses the intermediate window for both. Longer recordings keep the full
+window. On empty or looping output from a short window, Companion retries
+the complete audio with the full window.
+
+The loopback-only API requires `X-WebBrain-Client: extension`. Check
+`GET /v1/audio/status` for `ready` and `model`. If the response includes
+`prepare: true`, the extension sends an empty `POST /v1/audio/prepare` after
+microphone access is granted. Recording continues while the model loads.
+The HTTP 204 response can include `X-WebBrain-Preview: cuda` when the worker
+confirms CUDA within 2.5 seconds. This wait never holds the speech engine.
+Auto uses the same header from the language detection response instead, so
+a switch to CPU keeps the standard schedule. The device hint applies only
+to the current recording. An extension origin can
+`POST /v1/audio/transcriptions` with multipart `file` (canonical mono PCM16
+16 kHz WAV, at most five minutes) and optional `language` (e.g. `tr`, default
+`auto`) for a JSON `text` result. There is no remote fallback. Audio and
+transcripts are never written to temporary files by the service. LAN access
+stays disabled for speech even with network sharing on.
+
+Companion runs one transcription at a time. The extension generates a
+fresh UUID per recording and sends `X-WebBrain-Dictation` with
+`preview <uuid>` or `final <uuid>`. If status includes `detectLanguage: true`,
+an Auto recording can first send `detect <uuid>` with a WAV of up to three
+seconds. This request returns HTTP 204 with no transcript and has a
+12-second timeout. A matching final reserves the next turn, cancels an
+outstanding preview and consumes any detected language. The extension
+origin and recording ID must both match. Other requests receive HTTP 409
+while busy. Older extensions can omit the header for independent requests.
+
+### Global voice commands on macOS
+
+Install Whisper in **Local models → Offline dictation** in the packaged Mac app.
+Then choose **Enable voice commands** from the Companion menu bar icon or
+**Enable until quit** in Offline dictation. Grant microphone access when asked.
+The menu also opens voice settings for installation, pairing and errors. Hold
+**Control + Shift + Space**, speak, and release. A dot in the menu bar marks
+recording. The recording stays in memory and is discarded if the key is
+held for 60 seconds. Stop from the panel or the tray menu. After a restart
+the shortcut remains off until enabled again. This global shortcut belongs
+to Companion on macOS. The browser microphone button starts dictation
+independently and does not register a global shortcut on Windows or Linux.
+
+- **Open Finder** / **Finder aç** activates a listed app by its bundle ID.
+  Finder, Safari, Notes, Mail, Calendar, Spotify, Chrome, Firefox and Murshid
+  are supported. There is no arbitrary command, path or URL input.
+- To control a browser, choose **Create pairing key**, then **Copy pairing
+  key**. Paste it into WebBrain's Speech settings in **one** browser profile.
+  Keep the key private. **Unpair browser** revokes it immediately. Pairing
+  persists independently of the shortcut and does not grant microphone access.
+- With Chrome, Firefox or Murshid focused, say **next tab** / **sonraki sekme**,
+  **previous tab** / **önceki sekme**, **scroll down** / **aşağı kaydır**, or
+  **scroll up** / **yukarı kaydır**. These commands run immediately. For
+  **Ask** / **Sor** and **Act** / **Yap**, keep the WebBrain panel open with an
+  empty draft. The extension shows the request for review before sending.
+  The prompt may reach the selected model when you submit it.
+- The extension receives commands over an authenticated loopback-only long
+  poll. Polls and replies are signed with HMAC-SHA256 using a new nonce each
+  time. Only a live poll can receive a command. There is no history or queue.
+
+On Apple Silicon, enabling the shortcut or starting a recording prepares
+the installed Whisper model in the background. The worker releases its
+memory after two idle minutes. Commands of up to five seconds use a shorter
+audio window with automatic language detection. Empty or looping results
+get one retry at full size. Longer voice commands use the full window.
+
+### Natural voice requests
+
+Whisper detects the language locally. Exact shortcuts still work without a
+language model. Explicit Ask, Act and Desktop requests go directly to their
+review flows. For anything else, try **Bir sonraki sekmeye geçebilir misin?**
+or **Pasa el resumen de esta página a Notas**.
+
+WebBrain Compass is the default for language and vision. With voice commands
+enabled, unmatched command text goes to Compass and uses this device's
+weekly allowance, including on Free. Approved desktop tasks use the same
+allowance. The dedicated voice endpoint cannot serve arbitrary chat and
+does not enable the paid **Serve WebBrain Compass** option for other apps.
+
+When Compass is the language model, Companion starts a TLS connection to
+WebBrain Cloud while Whisper transcribes speech on the Mac. The handshake
+reveals the network address but sends no recording, transcript or device ID.
+Exact shortcuts close the connection without making an HTTP request.
+Choosing a different language model or **Off** disables this preparation.
+Browser dictation uses the transcription provider chosen in the extension.
+
+See [how we reduced voice command latency](../../docs/companion-voice-latency.md)
+for the measurements and steps to repeat the comparison.
+
+Use **Local models → Offline dictation → Command models** to change the
+language or vision model, or turn either **Off**. Save your choices. They
+survive restarts. Choose a local model to keep unmatched request text on
+your Mac. Companion never substitutes another model when one is unavailable.
+
+The classifier receives no audio, screenshots or app list. Long or sensitive text can be rejected locally.
+If the model cannot tell what to do, Companion stops. Tab changes, scrolling
+and unambiguous launches from standard app directories can run immediately.
+Choose among ambiguous apps and check nonstandard paths before launch.
+
+A small indicator beside the pointer shows microphone levels, progress and
+reviews. It stays still while you aim at its controls. Use **×** or **Escape**
+to stop the current command without disabling the shortcut. Escape is only
+registered during a command and can be unavailable if another app uses it.
+
+### Desktop control on macOS 14 and later
+
+In a blank TextEdit window, hold **Control + Shift + Space** and say
+**Desktop, type hello in this document** or **Masaüstü, bu belgeye merhaba yaz**.
+The Mac needs Accessibility and screen
+recording permission for Companion. Review each single-window preview before
+sharing it with the selected provider. Scrolling a verified scroll bar
+and focusing a uniquely matched open window can run automatically.
+Button presses, selections, text changes and notes carried between apps
+require approval.
+Choose **Switch window** to skip the current upload and select another
+window or launch an app. You can also review a model-suggested switch and
+a short note to carry between windows. A hosted model receives the task,
+approved screenshots, app IDs and reviewed actions including those notes.
+The list of available windows and apps stays local. Choose **×** to end.
+See [supported apps, permissions and limitations](internal/desktop/README.md).
 
 ## Local model: Bonsai 2.5 27B
 
@@ -281,7 +480,7 @@ any host:
 
 ```bash
 cd apps/webbrain-systray                       # from the WebBrain repository root
-VERSION=0.1.2 ./scripts/build.sh          # Windows installer, macOS (universal .app), Linux packages in dist/
+VERSION=0.5.0 ./scripts/build.sh          # Windows installer, macOS (universal .app), Linux packages in dist/
 go run . --headless                       # run locally without a tray
 WBC_DEMO=1 go run . --headless            # panel with sample data (screenshots, UI work)
 ```
@@ -291,7 +490,7 @@ The Windows installer needs NSIS (`apt install nsis` or `brew install makensis`)
 when a code-signing certificate is available.
 
 The repository's `.github/workflows/systray-build.yml` tests and packages this
-app separately. Push a `systray-v<version>` tag (for example `systray-v0.1.2`)
+app separately. Push a `systray-v<version>` tag (for example `systray-v0.5.0`)
 to draft a companion release in this repository; extension releases use their
 own tags.
 
@@ -301,6 +500,12 @@ the Compass image processor, prompts and answers against the extension's
 values, which decision model is in use,
 archive extraction and who may use the endpoints (keyless local apps,
 extensions, refused web pages, DNS rebinding, network access with the key).
+
+To check transcription with the installed Whisper CLI on Windows, Linux or
+Intel macOS, set `TEST_SPEECH_WAV` to the absolute path of a spoken sample
+(mono PCM16, 16 kHz, 44-byte WAV header). Run
+`go test -count=1 -run TestWhisperCLI ./internal/speech` from this directory.
+The real speech test uses the existing model and skips when no sample is set.
 
 The product site lives in `web/` (the main website's 22 languages, built by
 `python3 web/build.py`); see `web/README.md`.

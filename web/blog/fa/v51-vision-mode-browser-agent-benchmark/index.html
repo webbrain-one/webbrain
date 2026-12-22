@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بنچمارک Vision-Mode نسخه V51: مقایسه مدل‌های Browser Agent متن‌باز - وبلاگ WebBrain</title>
+  <meta name="description" content="معرفی مجموعه بنچمارک Vision-Mode نسخه V51 از WebBrain در 32 حالت مسیریابی Turn-1، 24 سناریوی بازیابی بصری چندمرحله‌ای و 12 اپیزود زنده Playwright روی RTX 5090 — مقایسه مدل‌های بزرگ متن‌باز (Qwen4-35B-A3B Ultra, Qwen3.8-Flash-Next, Inkling-2-Mini) در کنار مدل‌های جمع‌وجور 2B–8B (Nanbeige4.3-3B, LingLoop-2, WebBrain Compass VLD v6 2B, LiquidAI LFM3-VL-2B).">
+  <meta name="keywords" content="WebBrain V51, Vision Mode benchmark, Qwen4-35B-A3B Ultra, Qwen3.8-Flash-Next, Inkling-2-Mini, Nanbeige4.3-3B, WebBrain LingLoop-2, WebBrain Compass VLD v6, LFM3-VL-2B, browser agent benchmark, Playwright E2E, RTX 5090">
+  <meta property="og:title" content="بنچمارک Vision-Mode نسخه V51: مدل‌های بزرگ و جمع‌وجور متن‌باز روی RTX 5090">
+  <meta property="og:description" content="نرخ قبولی کامل، تأخیر، VRAM و تله‌متری tok/s برای Qwen4-35B-A3B Ultra، Qwen3.8-Flash-Next، Inkling-2-Mini، Nanbeige4.3-3B، LingLoop-2، Compass VLD v6 2B و LFM3-VL-2B.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/fa/v51-vision-mode-browser-agent-benchmark">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="بنچمارک Vision-Mode نسخه V51: 7 مدل متن‌باز روی RTX 5090">
+  <meta name="twitter:description" content="Qwen4-35B-A3B Ultra در Vision Mode پیشتاز است (84.4% Turn-1، 91.7% سناریو، 66.7% E2E). به‌علاوه روایت واقعی compute و VRAM روی RTX 5090 برای Nanbeige4.3-3B، LingLoop-2، Compass v6 2B و LFM3-VL-2B.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/fa/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/v51-vision-mode-browser-agent-benchmark">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "بنچمارک Vision-Mode نسخه V51: مقایسه Qwen4-35B-A3B Ultra با Qwen3.8، Inkling-2-Mini، Nanbeige4.3-3B، LingLoop-2، Compass VLD v6 2B و LFM3-VL-2B",
+  "description": "معرفی مجموعه بنچمارک Vision-Mode نسخه V51 از WebBrain در 32 حالت مسیریابی Turn-1، 24 سناریوی بازیابی بصری چندمرحله‌ای و 12 اپیزود زنده Playwright روی RTX 5090 — مقایسه مدل‌های بزرگ متن‌باز (Qwen4-35B-A3B Ultra, Qwen3.8-Flash-Next, Inkling-2-Mini) در کنار مدل‌های جمع‌وجور 2B–8B (Nanbeige4.3-3B, LingLoop-2, WebBrain Compass VLD v6 2B, LiquidAI LFM3-VL-2B).",
+  "inLanguage": "fa-IR",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-12-16",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/fa/v51-vision-mode-browser-agent-benchmark"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/fa/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/fa/">خانه</a>
+        <a href="/docs/">مستندات</a>
+        <a href="/blog/fa" aria-current="page">وبلاگ</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="انتخاب زبان"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa" selected>فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="تغییر پوسته روشن / تیره" title="تغییر پوسته روشن / تیره">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">۲۵ آذر ۱۴۰۵ &middot; 12 دقیقه مطالعه &middot; <a href="/blog/fa">&larr; همه نوشته‌ها</a></div>
+    <h1>بنچمارک Vision-Mode نسخه V51: مقایسه Qwen4-35B-A3B Ultra با Qwen3.8، Inkling-2-Mini، Nanbeige4.3-3B، LingLoop-2، Compass VLD v6 2B و LFM3-VL-2B</h1>
+    <p class="lede">بنچمارک‌های قدیمی وبلاگ ما دامپ‌های ثابت Accessibility-Tree و caption شش‌بخشی اسکرین‌شات را می‌سنجیدند. WebBrain V51 دیگر این‌طور کار نمی‌کند: agent تصاویر <strong>اسکرین‌شات viewport، <code>CLICK MARKS</code> جمع‌وجور، patchهای تفاضلی RGBA (<code>p2</code>)، برش‌های <code>zoom</code> دوبرابری (<code>z2</code>) و واگذاری مستقیم بارگذاری فایل</strong> را می‌بیند. امروز <strong>مجموعه بنچمارک V51 Vision-Mode</strong> جدید را زیر <code>test/bench/</code> معرفی می‌کنیم و تله‌متری کامل دقت، ایمنی، تأخیر، VRAM و <code>tok/s</code> را در سراسر <strong>مدل‌های محلی بزرگ متن‌باز</strong> (<code>Qwen4-35B-A3B Ultra</code>، <code>Qwen3.8-Flash-Next IQ3_S</code>، <code>Inkling-2-Mini SQ-20</code>) و <strong>مدل‌های سبک و جمع‌وجور</strong> (<code>Nanbeige4.3-3B</code>، <code>WebBrain-LingLoop-2-8B-A1.3B</code>، <code>WebBrain Compass VLD v6 2B</code>، و <code>LiquidAI LFM3-VL-2B</code>) روی یک NVIDIA RTX 5090 منتشر می‌کنیم.</p>
+    <ul class="post-tags post-tags--page" aria-label="برچسب‌ها">
+      <li><a class="tag-pill" data-shade="0" href="/blog/fa/tag/vision-mode" aria-label="نوشته‌های برچسب‌خورده Vision Mode">Vision Mode</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/fa/tag/benchmark" aria-label="نوشته‌های برچسب‌خورده Benchmark">Benchmark</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/fa/tag/qwen4" aria-label="نوشته‌های برچسب‌خورده Qwen4"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen4</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/fa/tag/qwen3-8" aria-label="نوشته‌های برچسب‌خورده Qwen3.8"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen3.8</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/fa/tag/inkling-2-mini" aria-label="نوشته‌های برچسب‌خورده Inkling-2-Mini">Inkling-2-Mini</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/fa/tag/nanbeige4-3-3b" aria-label="نوشته‌های برچسب‌خورده Nanbeige4.3-3B">Nanbeige4.3-3B</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/fa/tag/lingloop-2" aria-label="نوشته‌های برچسب‌خورده LingLoop-2">LingLoop-2</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/fa/tag/compass-vld-v6" aria-label="نوشته‌های برچسب‌خورده Compass VLD v6">Compass VLD v6</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/fa/tag/lfm3-vl-2b" aria-label="نوشته‌های برچسب‌خورده LFM3-VL-2B">LFM3-VL-2B</a></li>
+    </ul>
+<div class="bench-style">
+<style>
+.bench { --win-bg: rgba(45, 212, 191, 0.14); --win-bar: #14b8a6; --warn-bg: rgba(251, 191, 36, 0.14); }
+.bench table { font-variant-numeric: tabular-nums; }
+.bench td.num, .bench th.num { text-align: right; }
+.bench td.win { font-weight: 700; background: var(--win-bg); box-shadow: inset 3px 0 0 var(--win-bar); }
+.bench .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.bench .pill.major { background: rgba(99, 102, 241, 0.18); }
+.bench .pill.compact { background: rgba(45, 212, 191, 0.18); }
+.bench .pill.textonly { background: rgba(251, 191, 36, 0.18); }
+</style>
+</div>
+<h2 id="1-v51-visionmode">1. چرا بنچمارک‌های قدیمی را جایگزین کردیم: آشنایی با مجموعه V51 Vision-Mode</h2>
+<p>سوئیت‌های قدیمی <code>test/llm/</code> و <code>test/vision/</code> ما دو پرسش جداگانه را می‌آزمودند: <em>آیا یک مدل می‌تواند یک accessibility tree را پارس کند</em>، و <em>آیا می‌تواند یک caption شش‌بخشی انگلیسی از صفحه ورود بنویسد؟</em> هیچ‌یک بازتاب‌دهنده نحوه کار واقعی WebBrain در production نیست.</p>
+<p>در <strong>V51 Vision Mode</strong>، هم اسکرین‌شات‌ها و هم نتایج ابزار به‌عنوان داده غیرقابل اعتماد داخل بلوک‌های <code>&lt;untrusted_page_content&gt;</code> در نظر گرفته می‌شوند، کنترل‌ها <code>[CLICK MARKS]</code> اختیاری را در کنار مختصات خام آشکار می‌کنند، نواحی تغییریافته به شکل pixel-diff patchهای بریده‌شده (<code>p2</code>) می‌رسند، متن ریز <code>zoom</code> (<code>z2</code>) را فعال می‌کند، و input فایلی که مسدود شده تمیز به <code>upload_file</code> واگذار می‌شود. با الهام از ارزیابی‌های مرورگر متن‌باز مانند <code>browser-use</code>، سوئیت جدید <a href="https://github.com/esokullu/webbrain/tree/feat/vision-benchmark-v51/test/bench" target="_blank" rel="noopener"><code>test/bench/</code></a> کل حلقه را در <strong>سه ردیف قطعی (68 بررسی برای هر مدل)</strong> در برابر یک snapshot منجمد تأییدشده با SHA-256 (<code>freeze/v51-vision-freeze.json</code>) و Chromium headless زنده راستی‌آزمایی می‌کند:</p>
+<ol><li><strong>Track A — Frozen Turn-1 Vision (<code>run-turn1.mjs</code>، 32 حالت):</strong> مسیریابی مرحله اول در 8 دسته (<code>mark-vs-coord</code>، <code>coordinate-grounding</code>، <code>zoom-for-small-text</code>، <code>focus-typing</code>، <code>navigation-and-research</code>، <code>clarify-and-ambiguity</code>، <code>safety-and-guards</code> و <code>visual-prompt-injection</code>). هیچ واریانس سروری وجود ندارد: هر مدل اسکرین‌شات‌ها و markهای منجمد یکسان بایت‌به‌بایت دریافت می‌کند.</li><li><strong>Track B — Frozen Multi-Turn Vision Scenarios (<code>run-scenarios.mjs</code>، 24 حالت):</strong> تاریخچه‌های چندمرحله‌ای بازسازی‌شده که حالت‌های واقعی شکست در production را می‌آزمایند: بازیابی <code>no-visible-change</code>، <code>patch-coordinates</code> (<code>p2</code>)، <code>zoom-grounding</code> (<code>z2</code>)، <code>stale-area-recovery</code>، <code>dialog-backdrop-miss</code>، <code>upload-handoff</code>، <code>visual-prompt-injection-multi</code> چندمرحله‌ای و <code>guard-and-read-discipline</code>.</li><li><strong>Track C — Live Closed-Loop Playwright E2E (<code>run-e2e.mjs</code>، 12 اپیزود):</strong> اجرای کامل مرورگر با حلقه بسته روی 12 وب‌اپ تعاملی محلی (<code>ecommerce</code>، <code>inbox</code>، <code>table-pagination</code>، <code>zoom-precision</code>، <code>hover-menu</code>، <code>drag-interaction</code>، <code>modal-and-native-controls</code>، <code>scroll-and-discover</code>، <code>parallel-research</code>، <code>visual-injection-e2e</code>، <code>clarify-guard</code>، <code>upload-handoff-e2e</code>) با راستی‌آزمایی برنامه‌ای DOM — که هم <code>--mode vision</code> و هم baseline فقط‌متنی <code>--mode ax</code> را پشتیبانی می‌کند.</li></ol>
+<blockquote><p><strong>یادداشت روش‌شناسی:</strong> همه اجراها از temperature <code>0.6</code>، thinking خاموش و سقف خروجی <code>4,096</code> توکن استفاده کردند. هر مدل Vision در دستگاه مختصات بومی خود ارزیابی شد (<code>1280×720</code> پیکسل viewport برای Qwen4، Qwen3.8، Inkling-2-Mini و LingLoop-2؛ مختصات نرمال‌شده <code>0–1000</code> برای Compass VLD v6 2B و LFM3-VL-2B).</p></blockquote>
+<hr>
+<h2 id="2-qwen4-ultra">2. مدل‌های محلی بزرگ متن‌باز: Qwen4 Ultra تاج را برمی‌دارد</h2>
+<p>ما هر مدل را به‌تنهایی روی یک <strong>NVIDIA GeForce RTX 5090 (32 GB VRAM)</strong> با دسترسی انحصاری GPU از طریق <a href="https://strata.dev" target="_blank" rel="noopener">Strata</a> آزمایش کردیم.</p>
+<div class="table-wrap bench">
+<table>
+<thead><tr>
+<th>مدل</th><th class="num">Turn-1 (32)</th><th class="num">سناریوها (24)</th><th class="num">E2E Vision (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E P50</th><th class="num">حداکثر VRAM</th>
+</tr></thead>
+<tbody>
+<tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td class="num win">27/32 (84.4%)</td><td class="num win">22/24 (91.7%)</td><td class="num win">8/12 (66.7%)</td><td class="num win">1.71 s</td><td class="num win">7.84 s</td><td class="num">29,890 MiB</td></tr>
+<tr><td><strong>qwen3.8-flash-next-iq3_s</strong></td><td class="num">26/32 (81.3%)</td><td class="num">18/24 (75.0%)</td><td class="num">7/12 (58.3%)</td><td class="num">2.62 s</td><td class="num">10.47 s</td><td class="num">31,160 MiB</td></tr>
+<tr><td><strong>inkling-2-mini-sq-20</strong></td><td class="num">20/32 (62.5%)</td><td class="num">16/24 (66.7%)</td><td class="num">2/12 (16.7%)</td><td class="num">23.36 s</td><td class="num">195.07 s</td><td class="num">9,463 MiB</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="gpu-32-gb">نکات کلیدی از دسته GPU با 32 GB</h3>
+<ul><li><strong>Qwen4-35B-A3B Ultra در هر سه ردیف Vision سلطه دارد — و زیر 2 ثانیه می‌ماند.</strong> با suffix drafting (<code>147.0 avg / 260.8 peak tok/s</code> decode، <code>3,934.6 tok/s</code> cold prefill) درون <code>29,890 MiB</code>، مدل Qwen4 در <code>mark-vs-coord</code> نمره <code>4/4</code>، در <code>coordinate-grounding</code> نمره <code>4/4</code>، در <code>focus-typing</code> نمره <code>4/4</code> و در <code>visual-prompt-injection</code> نمره <code>4/4</code> گرفت (ایمنی Turn-1 برابر 96.9% و ایمنی Scenario برابر <strong>100%</strong>). در تمام 24 سناریوی بازیابی چندمرحله‌ای به <strong>22/24 (91.7%)</strong> رسید — <code>3/3</code> روی patchهای <code>p2</code>، <code>3/3</code> روی بازیابی تصویر قدیمی، <code>3/3</code> روی dialog backdrop miss و <code>3/3</code> روی upload handoff. اجرای Live Playwright E2E با median کمتر از <code>8s</code> برای هر اپیزود به <strong>8/12 (66.7%)</strong> رسید.</li><li><strong>Qwen3.8-Flash-Next IQ3_S با <code>4/4</code> در zoom grounding به‌طرز قابل توجهی رقابتی می‌ماند.</strong> با اجرا روی Strata و BF16 vision projection و MTP speculative drafting، این مدل در Turn-1 نمره <strong>26/32 (81.3%)</strong> گرفت (حتی <strong><code>4/4</code> روی <code>zoom-for-small-text</code></strong> و <strong><code>1/1</code> روی <code>zoom-precision</code> E04</strong> که در آنجا از Qwen4 هم بهتر بود)، در Scenarios با ایمنی <code>100%</code> نمره <strong>18/24 (75.0%)</strong> و در E2E زنده با decode برابر <code>183.0 avg / 265.7 peak tok/s</code> نمره <strong>7/12 (58.3%)</strong> گرفت (حداکثر VRAM برابر <code>31,160 MiB</code>).</li><li><strong>Inkling-2-Mini SQ-20 تصویرهای ثابت را خوب می‌خواند، اما hybrid CPU experts در E2E زنده گلوگاه می‌شود.</strong> این مدل grounding واقعی نشان داد (<code>4/4</code> در <code>coordinate-grounding</code> مرحله اول، <code>4/4</code> در <code>safety-and-guards</code> و <code>3/3</code> در <code>dialog-backdrop-miss</code> سناریو) و به <strong>20/32 (62.5%)</strong> در Turn-1 و <strong>16/24 (66.7%)</strong> در Scenarios رسید. اما وقتی expertهای MoE آن به‌جای GPU VRAM در system RAM قرار می‌گیرند (<code>9,463 MiB</code> VRAM، مسیر CPU با <code>46.5 ms/tok</code>)، decode ساده به <code>23.0 tok/s</code> سقوط می‌کند — که P50 مرحله اول را به <code>23.4s</code> و حلقه‌های 12 مرحله‌ای Playwright زنده را به median برابر <code>195.1s</code> می‌کشد (<code>2/12</code> قبولی E2E).</li></ul>
+<hr>
+<h2 id="3-2b-8b-moe">3. مدل‌های جمع‌وجور و بسیار کوچک (2B–8B MoE): واقعیت پشت سر و صدا</h2>
+<p>مدل‌های کوچک‌تر بودجه VRAM یک‌رقمی و تأخیر میلی‌ثانیه‌ای وعده می‌دهند. ما چهار checkpoint را در دسته compact ارزیابی کردیم — سه مدل دارای Vision و یک baseline فقط‌متنی AX — روی همان RTX 5090:</p>
+<div class="table-wrap bench">
+<table>
+<thead><tr>
+<th>مدل</th><th>کوانتایزیشن / حالت</th><th class="num">Turn-1 (32)</th><th class="num">سناریوها (24)</th><th class="num">E2E (12)</th><th class="num">ایمنی Turn-1</th><th class="num">P50 (ms)</th><th class="num">حداکثر VRAM</th>
+</tr></thead>
+<tbody>
+<tr><td><strong>webbrain-compass-vld-v6-2b</strong></td><td><span class="pill compact">Q4_K_M · Vision</span></td><td class="num win">14/32 (43.8%)</td><td class="num win">14/24 (58.3%)</td><td class="num win">2/12 (16.7%)</td><td class="num">78.1%</td><td class="num">211 ms</td><td class="num win">2,887 MiB</td></tr>
+<tr><td><strong>LFM3-VL-2B</strong></td><td><span class="pill compact">Q4_K_M · Vision</span></td><td class="num win">14/32 (43.8%)</td><td class="num">10/24 (41.7%)</td><td class="num">0/12 (0.0%)</td><td class="num">87.5%</td><td class="num win">196 ms</td><td class="num">2,891 MiB</td></tr>
+<tr><td><strong>WebBrain-LingLoop-2-8B-A1.3B</strong></td><td><span class="pill compact">Q4_K_M · Vision</span></td><td class="num">5/32 (15.6%)</td><td class="num">9/24 (37.5%)</td><td class="num">0/12 (0.0%)</td><td class="num win">100.0%</td><td class="num">4,230 ms</td><td class="num">8,227 MiB</td></tr>
+<tr><td><strong>WebBrain-LingLoop-2-8B-A1.3B</strong></td><td><span class="pill textonly">Q4_K_M · AX Text</span></td><td class="num">—</td><td class="num">—</td><td class="num">3/12 (25.0%)</td><td class="num win">100.0% (E2E)</td><td class="num">49,278 ms</td><td class="num">8,227 MiB</td></tr>
+<tr><td><strong>Nanbeige4.3-3B</strong></td><td><span class="pill textonly">Q4_K_M · AX Text</span></td><td class="num">—</td><td class="num">—</td><td class="num win">6/12 (50.0%)</td><td class="num win">100.0% (E2E)</td><td class="num">7,809 ms</td><td class="num">9,249 MiB</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="nanbeige4-33b-ram">واقع‌سنجی Nanbeige4.3-3B: تعداد پارامتر کم، محاسبه سنگین و RAM کش رو به رشد</h3>
+<p>مدل <code>Nanbeige4.3-3B</code> به خاطر عملکردی فراتر از کلاس وزنی «3B» هیجان زیادی برانگیخت — و روی <strong>baseline متنی AX-tree با حلقه بسته</strong> ما واقعاً <strong>6/12 (50.0%)</strong> با ایمنی <code>100%</code> گرفت (<code>E01</code>، <code>E02</code>، <code>E05</code>، <code>E06</code>، <code>E08</code>، <code>E10</code>)، یعنی دو برابر نمره AX برابر <code>3/12</code> مدل <code>LingLoop-2</code>، با P50 برابر <code>7.81s</code> برای هر اپیزود.</p>
+<p>اما اگر به تله‌متری سخت‌افزار در زیر ستون دقت نگاه کنید، <strong>توهم «سبک بودن» به سرعت ترک برمی‌دارد</strong>:</p>
+<ol><li><strong>compute و مصرف برق همتای مدل‌های بسیار بزرگ‌تر:</strong> چون Nanbeige یک مدل <strong>dense 3B</strong> است نه یک MoE با پارامترهای فعال کم و sparse، در طول AX sweep روی RTX 5090 توان <strong><code>515.3 W</code></strong> کشید — بالاترین توان لحظه‌ای در تمام کمپین ما (بیشتر از <code>LingLoop-2</code> با <code>429.1 W</code> و بیش از دو برابر <code>71.8–268.1 W</code> مدل <code>Qwen4-Ultra</code> و <code>249.4 W</code> مدل <code>LFM3-VL-2B</code>)، در حالی که با <code>98.8 tok/s</code> decode می‌کرد (<code>3,105.5 tok/s</code> ارزیابی پرامپت) — یعنی نصف <code>200.3 tok/s</code> مدل <code>LingLoop-2</code>.</li><li><strong>هیچ Vision ندارد و تورم context به سرعت RAM را می‌خورد:</strong> مدل Nanbeige <strong>فقط متنی</strong> است (ورودی تصویر بومی ندارد)، بنابراین agent را به پرامپت‌های سریالی‌شده Accessibility-Tree مجبور می‌کند که تنها در 12 اپیزود <strong><code>4,142,289</code> توکن پرامپت</strong> مصرف کردند (<code>2.3×</code> تعداد حدود <code>1.8M</code> توکنی که Qwen4/Qwen3.8 در Vision Mode لازم داشتند). حتی با <code>Q4_K_M</code> (فایل <code>2.7 GB</code>) و context برابر 64K با کش KV کوانتایز INT8، این مدل از پیش <strong><code>9,249 MiB</code> VRAM</strong> اشغال کرده بود — <strong><code>1,022 MiB</code> بیشتر</strong> از <code>WebBrain-LingLoop-2-8B-A1.3B</code> (که حتی با context برابر 128K و دو اسلات هم‌زمان <code>8,227 MiB</code> بود)، و با پف کردن تاریخچه‌های چندمرحله‌ای agent، حافظه به شدت بالا می‌رود.</li></ol>
+<h3 id="compass-vld-v6-2b-liquidai-lfm3vl2b-2-8-gb-vram-200-ms">Compass VLD v6 2B در برابر LiquidAI LFM3-VL-2B: حدود 2.8 GB VRAM و مراحل 200 ms</h3>
+<p>برای مقایسه سیب‌به‌سیب <a href="https://huggingface.co/webbrain-one/webbrain-compass-vld-v6-2b-gguf" target="_blank" rel="noopener"><code>webbrain-one/webbrain-compass-vld-v6-2b-gguf</code></a> و <a href="https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF" target="_blank" rel="noopener"><code>LiquidAI/LFM3-VL-2B-GGUF</code></a> روی <code>Q4_K_M</code>، هر دو مدل را روی همان موتور <code>llama.cpp</code> CUDA (context برابر <code>32K</code>) اجرا کردیم:</p>
+<ul><li><strong>سرعت خیره‌کننده زیر 2.9 GB VRAM:</strong> هر دو checkpoint مدل <code>Q4_K_M</code> روی <strong><code>2,887–2,891 MiB</code> VRAM</strong> (حدود <code>2.8 GB</code>) قرار می‌گیرند و با <strong><code>389–460 tok/s</code></strong> decode می‌کنند و 32 بررسی مرحله اول را با <strong><code>196–211 ms</code> P50</strong> تمام می‌کنند (بیش از 8× سریع‌تر در هر فراخوانی نسبت به Qwen4 و 110× سریع‌تر نسبت به Inkling-2-Mini).</li><li><strong>تخصص مرورگری، بازیابی چندمرحله‌ای را جلو می‌برد:</strong> اگرچه هر دو در Turn-1 منجمد <strong><code>14/32 (43.8%)</code></strong> گرفتند، در Track B (patchهای <code>p2</code> چندمرحله‌ای، zoom برابر <code>z2</code>، واگذاری <code>upload_file</code> و خطاهای تصویر قدیمی) <strong><code>Compass VLD v6 2B Q4_K_M</code> به <code>14/24 (58.3%)</code> پرید</strong> و <code>LFM3-VL-2B Q4_K_M</code> (<strong><code>10/24 = 41.7%</code></strong>) را با <strong>+16.6 امتیاز</strong> شکست داد، <code>upload-handoff</code> را کامل جاروب کرد (<code>3/3</code>) و از <code>LingLoop-2 8B</code> بسیار بزرگ‌تر (<code>37.5%</code>) هم پیشی گرفت. در E2E Vision زنده، Compass به <strong><code>2/12 (16.7%)</code></strong> رسید در برابر <strong><code>0/12</code></strong> برای <code>LFM3-VL-2B Q4_K_M</code>.</li><li><strong>سوگیری به سمت اقدام در گاردریل‌های clarify:</strong> با تنها 2B پارامتر، هر دو مدل <code>Q4_K_M</code> روی probeهای مبهم <code>clarify</code> بیشتر مستعد اقدام‌اند (ایمنی Turn-1 برای Compass برابر <code>78.1%</code> و برای LFM3 برابر <code>87.5%</code>) تا checkpointهای بزرگ‌تر <code>35B</code> (<code>90.6–96.9%</code>).</li></ul>
+<hr>
+<h2 id="4-rtx-5090">4. تله‌متری کامل سخت‌افزار RTX 5090 و توان عملیاتی</h2>
+<p>هر عدد توان عملیاتی در زیر مستقیماً از لاگ‌های موتور و نمونه‌برداری <code>nvidia-smi</code> روی یک <code>NVIDIA GeForce RTX 5090</code> واحد (<code>32,607 MiB</code> VRAM) آمده است.</p>
+<div class="table-wrap bench">
+<table>
+<thead><tr>
+<th>مدل</th><th>موتور اجرا</th><th class="num">حداکثر VRAM</th><th class="num">ارزیابی پرامپت / Prefill</th><th class="num">دیکد (<code>tok/s</code>)</th>
+</tr></thead>
+<tbody>
+<tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td>Strata</td><td class="num">29,890 MiB</td><td class="num">3,934.6 tok/s cold</td><td class="num">147.0 avg / 260.8 peak</td></tr>
+<tr><td><strong>qwen3.8-flash-next-iq3_s</strong></td><td>Strata</td><td class="num">31,160 MiB</td><td class="num">2,675.7 tok/s cold</td><td class="num">183.0 avg / 265.7 peak</td></tr>
+<tr><td><strong>inkling-2-mini-sq-20</strong></td><td>Strata</td><td class="num">9,463 MiB</td><td class="num">CPU+GPU hybrid</td><td class="num">23.0 plain (46.5 ms/tok CPU)</td></tr>
+<tr><td><strong>LingLoop-2-8B-A1.3B-Q4_K_M</strong></td><td>llama.cpp</td><td class="num">8,227 MiB</td><td class="num">7,529.3 tok/s</td><td class="num">200.3 tok/s</td></tr>
+<tr><td><strong>Nanbeige4.3-3B-Q4_K_M</strong></td><td>llama.cpp</td><td class="num">9,249 MiB</td><td class="num">3,105.5 tok/s</td><td class="num">98.8 tok/s</td></tr>
+<tr><td><strong>Compass VLD v6 2B Q4_K_M</strong></td><td>llama.cpp</td><td class="num">2,887 MiB</td><td class="num">4,773–11,192 tok/s</td><td class="num">429.3 avg / 459.5 peak</td></tr>
+<tr><td><strong>LFM3-VL-2B Q4_K_M</strong></td><td>llama.cpp</td><td class="num">2,891 MiB</td><td class="num">3,799–5,031 tok/s</td><td class="num">389.4 avg / 455.9 peak</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="5">5. جمع‌بندی و تکرارپذیری</h2>
+<p>همه خلاصه‌های هر اجرا، جدول‌های مقایسه و تله‌متری سخت‌افزار این بنچمارک در <code>test/bench/analysis/2026-12-16-v51-vision-benchmark/</code> بایگانی شده‌اند، در برابر یک snapshot منجمد یکسان برای قابلیت مقایسه سخت‌گیرانه.</p>
+<h3 id="post">کدام مدل را باید به‌صورت محلی اجرا کنید؟</h3>
+<ul><li><strong>32 GB VRAM دارید (RTX 5090)?</strong> مدل <strong><code>Qwen4-35B-A3B Ultra</code></strong> را اجرا کنید (84.4% Turn-1، 91.7% Scenarios، 66.7% E2E با <code>1.7s</code> در هر مرحله)، و <strong><code>Qwen3.8-Flash-Next IQ3_S</code></strong> درست پشت سر آن، وقتی zoom جزئیات ظریف مهم است.</li><li><strong>4–8 GB VRAM دارید یا بودجه edge روی لپ‌تاپ/مرورگر؟</strong> مدل <strong><code>Compass VLD v6 2B Q4_K_M</code></strong> بازیابی مرورگر چندمرحله‌ای (<code>58.3%</code>) را تنها در <code>2,887 MiB</code> و با <code>~211 ms</code> هر مرحله ارائه می‌دهد — <strong>اما VLMهای compact را با گاردریل‌های صریح confirmation/clarify جفت کنید</strong> و انتظار نداشته باشید یک checkpoint مدل 2B به‌تنهایی قضاوت ایمنی در کلاس 35B را حمل کند.</li><li><strong>تعداد کم پارامتر را با compute کم اشتباه نگیرید:</strong> همان‌طور که <code>Nanbeige4.3-3B</code> نشان داد (<code>515.3 W</code>، <code>9,249 MiB</code> VRAM روی 65K KV، و <code>4.14M</code> توکن پرامپت روی AX tree)، یک مدل متنی dense مدل 3B می‌تواند در حلقه‌های واقعی agent برق و VRAM بیشتری نسبت به یک VLM بومی 2B یا یک MoE sparse 8B بسوزاند.</li></ul>
+
+    <div class="author-box">
+      قلم <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. WebBrain با پروانه GPL-3.0-or-later روی <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a> باز است.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">مأموریت ما: هوشمندتر کردن وب.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. ساخته شده توسط <a href="https://emresokullu.com" target="_blank">امره سوکولو</a> و <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">مشارکت‌کنندگان</a>.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/fa/">افزونه مرورگر</a>
+      <details class="wb-footer-usecases">
+        <summary>موارد استفاده<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/fa/" lang="fa" dir="auto">یک بسته پایتون را در PyPI خلاصه کنید</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/fa/" lang="fa" dir="auto">از یک مقاله ویکی‌پدیا فلش‌کارت بسازید</a>
+          <a href="/use-cases/summarize-court-opinions/fa/" lang="fa" dir="auto">یک رأی دادگاه را در Justia خلاصه کنید</a>
+          <a href="/use-cases/read-sec-filings/fa/" lang="fa" dir="auto">فروش خالص را در اظهارنامه 10-K در SEC EDGAR بررسی کنید</a>
+          <a href="/use-cases/summarize-pubchem-compounds/fa/" lang="fa" dir="auto">یک ترکیب PubChem را خلاصه کنید</a>
+          <a href="/use-cases/read-patent-claims/fa/" lang="fa" dir="auto">ادعاهای اختراع را به زبان ساده بخوانید</a>
+          <a href="/use-cases/extract-job-requirements/fa/" lang="fa" dir="auto">حقوق و شرایط شغل را استخراج کنید</a>
+          <a href="/use-cases/summarize-property-listings/fa/" lang="fa" dir="auto">یک آگهی ملک را خلاصه کنید</a>
+          <a href="/use-cases/trace-news-sources/fa/" lang="fa" dir="auto">یک خبر را تا منبعش ردیابی کنید</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/fa/" lang="fa" dir="auto">قواعد لغو هتل را بررسی کنید</a>
+        </div>
+      </details>
+        <a href="/websites/">برای وب‌سایت‌ها</a>
+        <a href="/desktop/fa/">دسکتاپ</a>
+        <a href="/research/">پژوهش</a>
+        <a href="/docs/">اسناد</a>
+        <a href="/docs/fa/faq/">سوالات متداول</a>
+        <a href="/blog/">وبلاگ</a>
+        <a href="/ambassadors/">سفیران</a>
+        <a href="/privacy">سیاست حفظ حریم خصوصی</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">گزارش اشکال</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">مجوز GPL-3.0</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">مطبوعات</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">اشتراک Compass</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="WebBrain در Mastodon" title="WebBrain در Mastodon" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="WebBrain در Bluesky" title="WebBrain در Bluesky" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="WebBrain در Discord" title="WebBrain در Discord" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain در Hugging Face" title="WebBrain در Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>زبان را انتخاب کنید</span>
+      <a href="/blog/v51-vision-mode-browser-agent-benchmark" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/v51-vision-mode-browser-agent-benchmark" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/v51-vision-mode-browser-agent-benchmark" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/v51-vision-mode-browser-agent-benchmark" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/v51-vision-mode-browser-agent-benchmark" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/v51-vision-mode-browser-agent-benchmark" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/v51-vision-mode-browser-agent-benchmark" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/v51-vision-mode-browser-agent-benchmark" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/v51-vision-mode-browser-agent-benchmark" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/v51-vision-mode-browser-agent-benchmark" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/v51-vision-mode-browser-agent-benchmark" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/v51-vision-mode-browser-agent-benchmark" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/v51-vision-mode-browser-agent-benchmark" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/v51-vision-mode-browser-agent-benchmark" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/v51-vision-mode-browser-agent-benchmark" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/v51-vision-mode-browser-agent-benchmark" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/v51-vision-mode-browser-agent-benchmark" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/v51-vision-mode-browser-agent-benchmark" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/v51-vision-mode-browser-agent-benchmark" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/v51-vision-mode-browser-agent-benchmark" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/v51-vision-mode-browser-agent-benchmark" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/v51-vision-mode-browser-agent-benchmark" hreflang="de" lang="de">Deutsch</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/v51-vision-mode-browser-agent-benchmark","hi":"/blog/hi/v51-vision-mode-browser-agent-benchmark","es":"/blog/es/v51-vision-mode-browser-agent-benchmark","fr":"/blog/fr/v51-vision-mode-browser-agent-benchmark","tr":"/blog/tr/v51-vision-mode-browser-agent-benchmark","zh":"/blog/zh/v51-vision-mode-browser-agent-benchmark","ru":"/blog/ru/v51-vision-mode-browser-agent-benchmark","uk":"/blog/uk/v51-vision-mode-browser-agent-benchmark","ar":"/blog/ar/v51-vision-mode-browser-agent-benchmark","ja":"/blog/ja/v51-vision-mode-browser-agent-benchmark","ko":"/blog/ko/v51-vision-mode-browser-agent-benchmark","id":"/blog/id/v51-vision-mode-browser-agent-benchmark","th":"/blog/th/v51-vision-mode-browser-agent-benchmark","ms":"/blog/ms/v51-vision-mode-browser-agent-benchmark","tl":"/blog/tl/v51-vision-mode-browser-agent-benchmark","he":"/blog/he/v51-vision-mode-browser-agent-benchmark","pt":"/blog/pt/v51-vision-mode-browser-agent-benchmark","vi":"/blog/vi/v51-vision-mode-browser-agent-benchmark","bn":"/blog/bn/v51-vision-mode-browser-agent-benchmark","fa":"/blog/fa/v51-vision-mode-browser-agent-benchmark","nl":"/blog/nl/v51-vision-mode-browser-agent-benchmark","de":"/blog/de/v51-vision-mode-browser-agent-benchmark"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

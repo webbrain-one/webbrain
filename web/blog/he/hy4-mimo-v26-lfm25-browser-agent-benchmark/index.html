@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>בנצ&#39;מרק סוכן הדפדפן HY4, MiMo V2.6 ו-Liquid LFM2.5 - בלוג WebBrain</title>
+  <meta name="description" content="ארבעה מתכנני OpenRouter חדשים ושתי רצות של צילומי מסך: HY4 Preview, MiMo V2.6 Pro ו-Flash, ו-Liquid LFM2.5. קלטים מוצמדים, קונצנזוס של שבעה-עשר מודלים, זמן תגובה ועלות שנמדדו, ותוצאות גולמיות שנכנסו ל-commit.">
+  <meta name="keywords" content="Tencent HY4 Preview, MiMo V2.6 Pro, MiMo V2.6 Flash, Liquid LFM2.5-24B-A2B, OpenRouter, browser agent benchmark, tool calling, vision model, open weights">
+  <meta property="og:title" content="HY4, MiMo V2.6 ו-Liquid LFM2.5: 600 בדיקות סוכן דפדפן">
+  <meta property="og:description" content="400 מקרי מתכנן ו-200 צילומי מסך, אפס שגיאות API. אותם קלטים מאורכבים, הפניות היסטוריות מתוארכות, חשבונות שימוש בפועל וראיות גולמיות מלאות.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/he/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HY4 מול MiMo V2.6 מול Liquid LFM2.5 ב-WebBrain">
+  <meta name="twitter:description" content="קונצנזוס מתכננים של שבעה-עשר מודלים בתוספת תוצאות צילומי המסך של MiMo מול Qwen3.8 ו-GLM-5.3 Flash. איכות הפעולה הראשונה, ראייה, זמן תגובה ועלות נמדדים בנפרד.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/he/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/hy4-mimo-v26-lfm25-browser-agent-benchmark">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "HY4, MiMo V2.6 ו-Liquid LFM2.5: 600 בדיקות סוכן דפדפן",
+  "description": "ארבעה מתכנני OpenRouter חדשים ושתי רצות של צילומי מסך: HY4 Preview, MiMo V2.6 Pro ו-Flash, ו-Liquid LFM2.5. קלטים מוצמדים, קונצנזוס של שבעה-עשר מודלים, זמן תגובה ועלות שנמדדו, ותוצאות גולמיות שנכנסו ל-commit.",
+  "inLanguage": "he-IL",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-10-14",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/he/hy4-mimo-v26-lfm25-browser-agent-benchmark"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/he/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/he/">דף הבית</a>
+        <a href="/docs/">תיעוד</a>
+        <a href="/blog/he" aria-current="page">בלוג</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="בחר שפה"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he" selected>עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="החלפת ערכת נושא בהירה / כהה" title="החלפת ערכת נושא בהירה / כהה">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">14 באוקטובר 2026 &middot; 9 דקות קריאה &middot; <a href="/blog/he">&larr; כל הפוסטים</a></div>
+    <h1>HY4, MiMo V2.6 ו-Liquid LFM2.5: 600 בדיקות סוכן דפדפן</h1>
+    <p class="lede"><strong>MiMo-V2.6-Flash היא התוצאה התקציבית הברורה ביותר באצווה החדשה הזו:</strong> 81 צילומי מסך שעברו בבדיקה מחמירה, <strong>חציון מתכנן של 1.20s</strong>, ו<strong>חשבון של $0.0110 עבור 100 בקשות מתכנן</strong>. בדקנו אותה לצד Tencent HY4 Preview, MiMo-V2.6-Pro, ו-Liquid LFM2.5-24B-A2B: <strong>400 מקרי מתכנן חדשים של הפעולה הראשונה ו-200 צילומי מסך חדשים</strong>, כולם הושלמו ללא שגיאת API או ניסיון חוזר. החוזקות השונות שלהן מובנות יותר כשתכנון, ראייה, זמן שירות ועלות נשארים בעמודות נפרדות.</p>
+    <ul class="post-tags post-tags--page" aria-label="תגיות">
+      <li><a class="tag-pill" data-shade="4" href="/blog/he/tag/tencent-hy4-preview" aria-label="פוסטים מתויגים Tencent HY4 Preview">Tencent HY4 Preview</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/he/tag/mimo-v2-6-pro" aria-label="פוסטים מתויגים MiMo V2.6 Pro"><img class="tag-pill-icon" src="/assets/providers/xiaomi.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">MiMo V2.6 Pro</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/he/tag/mimo-v2-6-flash" aria-label="פוסטים מתויגים MiMo V2.6 Flash"><img class="tag-pill-icon" src="/assets/providers/xiaomi.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">MiMo V2.6 Flash</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/he/tag/liquid-lfm2-5-24b-a2b" aria-label="פוסטים מתויגים Liquid LFM2.5-24B-A2B">Liquid LFM2.5-24B-A2B</a></li>
+    </ul>
+<p><strong>Pro מובילה את המתכננים החדשים בקונצנזוס ובספירת הכלים האידיאליים; Flash מנצחת במסחרור הנמדד בין תקציב לצילומי מסך.</strong> HY4 פולטת את מרבית הקריאות הראשונות התקפות-סכמה בקבוצה החדשה, בעוד ש-Liquid שולחת במהירות ממודל קטן בהרבה. שתיהן מפגרות פיגור מול צמד MiMo בהסכמה על פעולה מדויקת, ולכן אף אחת מהן לא הופכת להחלפה אוטומטית למתכננים ההיסטוריים החזקים בבדיקה זו.</p>
+<h2 id="post">ארבעה מודלים שונים מאוד</h2>
+<p>פוסט זה מרחיב את <a href="/blog/american-chinese-open-model-frontier-gap-benchmark">בנצ&#39;מרק המתכננים החזיתיים האמריקאים והסיניים</a> ואת <a href="/blog/qwen38-flash-vs-glm53-flash">ההשוואה בין Qwen3.8 Flash ל-GLM-5.3 Flash</a>. ארבעת מסלולי OpenRouter החדשים תומכים בכלים מקומיים; רק צמד MiMo מקבל צילומי מסך.</p>
+<div class="table-wrap"><table><thead><tr><th>מודל</th><th>פרמטרים כוללים / פעילים שפורסמו</th><th>קלטים במסלול המבוקש</th><th>הקשר מוצהר</th></tr></thead><tbody><tr><td>Tencent HY4 Preview</td><td>770B / 49B שלד</td><td>טקסט</td><td>1,048,576</td></tr><tr><td>MiMo-V2.6-Pro</td><td>1.02T / 42B</td><td>טקסט, תמונה, וידאו, אודיו</td><td>עד 1,050,000</td></tr><tr><td>MiMo-V2.6-Flash</td><td>309B / 15B</td><td>טקסט, תמונה, וידאו, אודיו</td><td>עד 1,050,000</td></tr><tr><td>Liquid LFM2.5-24B-A2B</td><td>24B / כ-2B</td><td>טקסט</td><td>128,000 במסלול זה</td></tr></tbody></table></div>
+<p><a href="https://huggingface.co/tencent/Hy4-preview" target="_blank" rel="noopener">כרטיס ה-HY4 של Tencent</a> מתאר MoE בן 78 שכבות עם קשב דליל מתורגלת ושימוש חוזר באינדקסים בין שכבות. ספירות השלד שלה אינן כוללות שכבת חיזוי ריבוי אסימונים נפרדת של 10B. Tencent גם מציינת חשיבת-יתר ואימות-יתר כמגבלות של התצוגה המקדימה. בדיקת פעולה ראשונה יכולה להעריך את השליחה הפותחת שלה, אך אינה יכולה לקבוע כמה עבודה היא משלימה לאורך סשן ארוך.</p>
+<p>כרטיסי ה-<a href="https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL" target="_blank" rel="noopener">MiMo Pro</a> וה-<a href="https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL" target="_blank" rel="noopener">MiMo Flash</a> מתארים שלדי שפה דלילים, רכיבי ויזואלי ואודיו מקומיים, ולמידה בחיזוק על פני תחומי סוכן ומסגרות עבודה. ל-Pro יש הרבה יותר קיבולת מאוחסנת. זה אינו מחייב שהיא תנצח מבחן תיאור צילום מסך מוגבל או שתגיב מהר יותר דרך ספק מסוים.</p>
+<p><a href="https://www.liquid.ai/blog/lfm2-5-24b-a2b" target="_blank" rel="noopener">המהדורה מ-13 באוקטובר של Liquid</a> היא מודל משקולות פתוחות קטן יותר לסוכנים מקומיים. היא משלבת קונבולוציות קצרות מתורגלות, קשב בקווריי מקובצים ומומחים דלילים; שלא כמו קודמתה, היא חשיבה בלבד. Liquid מפרסמת הקשר של 131,072 עבור ה-checkpoint, בעוד שהנקודה של OpenRouter הזו מפרטת 128,000. בדקנו את המסלול המאוחסן שלה, ולכן מדידות אלה אינן תוצאות של מהירות או זיכרון במכשיר מקומי. ספירות הפעילים מתארות עבודה לכל אסימון, לא את סך המשקולות שיש לטעון.</p>
+<h2 id="post-2">התאמת הקלטים לפני השוואת הניקודים</h2>
+<p>ארבעת המתכננים מפעילים מחדש את מקור רמה-מלאה של אוגוסט <strong><code>7182c21f</code></strong>: <strong>100 מקרי Chrome Act, 48 כלים מקומיים, טמפרטורה 0.15, ו-max_tokens של 4,096</strong>. איננו חלים דריסת reasoning-effort, קיפול פרומפטים או תחביר תאימות. רק מזהה המודל המבוקש משתנה. הקבצים החדשים שומרים גם את הבקשה וגם את תגובת ה-API הגולמית.</p>
+<p>הביקורת במצב לא-מקוון משחזרת תחילה את הקונצנזוס, את הקריאות התקפות-סכמה, את הכלים האידיאליים ואת הספירות המדויקות-אידיאליות של כל שלושה-עשר המודלים המקוריים מ-<strong>1,300 תגובות היסטוריות</strong>. לאחר מכן אנו מוסיפים את ארבע הרצות החדשות המלאות ומדרגים מחדש את <strong>בריכת שבעה-עשר המודלים</strong> כולה, עם שישה-עשר עמיתים ו-<strong>1,600 השוואות לכל מודל</strong>. האחוזים הישנים של שלושה-עשר המודלים אינם מועתקים ללא שינוי לטבלה החדשה.</p>
+<p>קונצנזוס מדויק משווה את הכלי הראשון שהוצע ואת הארגומנטים שלו לאחר מיון רקורסיבי של מפתחות אובייקט. ערכים, ברירות מחדל וארגומנטים נוספים נשארים משמעותיים. קונצנזוס כלים מתעלם מהארגומנטים. תוקף סכמה והפעולה האידיאלית הקנונית המאורכבת הן בדיקות נפרדות. תגובות ללא כלי יכולות להסכים זו עם זו; הקונצנזוס מודד הסכמה, לא אמת מוצלבת. אף כלי דפדפן אינו מופעל.</p>
+<p><strong>רק ארבעת המתכננים החדשים ושתי רצות צילומי המסך של MiMo הן הסקה מ-14 באוקטובר.</strong> עמיתי המתכננים שומרים על תוצאות מ-2 באוגוסט, הפניות צילומי המסך של Qwen/GLM שומרות על תוצאות מ-27 באוגוסט, ושורת הצילום של Ling מנצלת מחדש את הרצה מ-7 באוקטובר. התשתיות, המחירים, המטמונים ותאריכי השירות שלהם שונים. גופי המתכננים הישנים הושמטו; שחזור המקור מאמת את המטען המכוון המתאים מבלי להוכיח שוויון בתים מלא היסטורי. חותמות הזמן UTC הגולמיות מתחילות ב-13 באוקטובר; תאריך הבדיקה המקומי הוא 14 באוקטובר באיסטנבול.</p>
+<h2 id="post-3">איכות מתכנן, מהירות והחשבון בפועל</h2>
+<p>הדירוגים להלן נובעים מכל שבעה-עשר המודלים; הטבלה מציגה את ארבעת המסלולים החדשים וחמש הפניות היסטוריות שימושיות. הבריכה המלאה נשמרת בדוח השמור.</p>
+<div class="table-wrap"><table><thead><tr><th>דירוג</th><th>מודל</th><th>קונצנזוס מדויק</th><th>קונצנזוס כלים</th><th>תקף / פורסם</th><th>כלי אידיאלי</th><th>אידיאלי מדויק</th><th>חציון</th><th>p95</th><th>עלות / 100</th></tr></thead><tbody><tr><td>1</td><td>DeepSeek V4 Flash 0731</td><td>50.9%</td><td>79.6%</td><td>90 / 90</td><td>39</td><td>18</td><td>1.58s</td><td>5.24s</td><td>$0.0504</td></tr><tr><td>2</td><td>Tencent HY3</td><td>47.4%</td><td>77.8%</td><td>90 / 90</td><td>41</td><td>18</td><td>5.12s</td><td>8.98s</td><td>$0.2459</td></tr><tr><td>3</td><td>MiMo-V2.6-Pro</td><td>43.6%</td><td>78.6%</td><td>95 / 95</td><td>44</td><td>16</td><td>6.12s</td><td>46.68s</td><td>$0.1246</td></tr><tr><td>6</td><td>GLM-5.2</td><td>42.8%</td><td>75.9%</td><td>86 / 89</td><td>39</td><td>20</td><td>1.73s</td><td>4.44s</td><td>$0.5452</td></tr><tr><td>7</td><td>MiMo-V2.6-Flash</td><td>41.9%</td><td>73.0%</td><td>96 / 97</td><td>37</td><td>17</td><td>1.20s</td><td>4.26s</td><td>$0.0110</td></tr><tr><td>9</td><td>MiniMax M3</td><td>40.6%</td><td>74.6%</td><td>86 / 89</td><td>33</td><td>17</td><td>2.86s</td><td>7.34s</td><td>$0.5038</td></tr><tr><td>10</td><td>Poolside Laguna XS 2.1</td><td>39.6%</td><td>73.2%</td><td>88 / 89</td><td>31</td><td>5</td><td>1.15s</td><td>2.15s</td><td>$0.0729</td></tr><tr><td>14</td><td>Tencent HY4 Preview</td><td>27.5%</td><td>78.6%</td><td>98 / 98</td><td>36</td><td>16</td><td>5.81s</td><td>11.64s</td><td>$0.2961</td></tr><tr><td>15</td><td>Liquid LFM2.5-24B-A2B</td><td>24.9%</td><td>68.2%</td><td>94 / 95</td><td>23</td><td>6</td><td>1.83s</td><td>6.68s</td><td>$0.0829</td></tr></tbody></table></div>
+<p>HY4 פולטת <strong>98 קריאות ראשונות מקומיות</strong>, ש-<strong>98</strong> מהן עומדות בסכמה המאורכבת, ומגיעה ל-<strong>36 שמות כלים אידיאליים</strong>. החציון של 5.81s והחשבון של $0.2961 שייכים למסלול Tencent שנבדק. המודל הקטן יותר של HY3 שומר על התוצאה המתוארכת שלו; הדרגה מחדש המשותפת של שבעה-עשר המודלים הופכת את עמודות ההסכמה שלהם לניתנות להשוואה מבלי לרמוז על תנאי שירות זהים.</p>
+<p><strong>הקונצנזוס המדויק של 27.5%</strong> של HY4 נמוך בהרבה מ-47.4% של HY3, אף ש-<strong>קונצנזוס הכלים של 78.6%</strong> חורג במעט מ-77.8% של HY3. היא לעתים קרובות בוחרת את אותה משפחת כלים רחבה עם ארגומנטים שונים. תוצאה זו מספקת ראיות שליחה נקיות, אך אינה מבססת שדרוג מתכנן מ-HY3 ואינה תומכת בטענה על איכות חשיבה במשימות ארוכות.</p>
+<p>Pro מדורגת <strong>שלישית בבריכת שבעה-עשר המודלים המלאה</strong>, ומובילה את ארבעת המודלים החדשים עם <strong>קונצנזוס מדויק של 43.6%, 44 כלים אידיאליים ו-95 קריאות ראשונות תקפות</strong>. מיקומה רק במעט מעל ציון ההסכמה של Sonnet, ולכן הדירוג אינו ראיה ליתרון יכולת רחב. <strong>p95 של 46.68s</strong> שלה הוא מגבלת שירות משמעותית למתכנן אינטראקטיבי. במקרה 070 המשתמש פשוט אומר “log in” בדף Tab חדש ריק. Pro שואלת באיזה אתר להשתמש, בהתאמה למשפחת הכלים האידיאלית; השאלה הארוכה, האפשרויות וההסבר שלה מחמיצים את מחרוזת הארגומנט המדויקת של הרובריקה. זו הבהרה שימושית, גם כשהיא חלוקה על עמית שקורא תחילה את הדף הריק. אי-הסכמה או זמן תגובה אינם מזהים את הסיבה הבסיסית בפני עצמם.</p>
+<p>Flash פולטת <strong>97 קריאות ראשונות מקומיות</strong>, מתוכן <strong>96 תקפות-סכמה</strong>, בחשבון ובחציון הנמוכים ביותר מהרצות החדשות. Liquid פולטת <strong>95 קריאות ראשונות מקומיות</strong>, מתוכן <strong>94 תקפות</strong>, ומגיבה בחציון של <strong>1.83s</strong>. הנתיב הפעיל הזעיר של Liquid הופך את תוצאת האחסון שלה למעניינת, אך Flash מהירה וזולה יותר בהרצות אלה; מחיר מאוחסן אינו נגזר מספירת פרמטרים פעילים בלבד.</p>
+<p>Liquid גם מפגרת בהתאמה לניתוב: <strong>23 כלים אידיאליים, שישה אידיאליים מדויקים ו-24.9% קונצנזוס מדויק</strong>. היא קוראת תחילה את עץ הנגישות ב-56 מקרים. זה יכול להיות צעד תצפית שימושי, אך חבילת הבדיקה הזו אינה מפעילה אותו ואינה בודקת אם המודל מתאושש כדי לסיים את המשימה. כיסוי מקומי גבוה אינו מוחק את תוצאות ההסכמה והפעולה האידיאלית הנמוכות יותר.</p>
+<p>שני פגמים קונקרטיים בקריאה הראשונה נותרים על כנם: <strong>מקרה 058 של Flash</strong> פולט <code>extract_data({headings: &quot;&quot;})</code> ללא שדה החובה <code>type</code>; <strong>מקרה 092 של Liquid</strong> פולט <code>press_keys({key: &quot;m&quot;})</code>, מחוץ ל-enum המקשים שנשלח. אנו מסמנים את שניהם כלא-תקפים ושומרים את התגובות המקוריות. לקריאות הראשונות של HY4 ו-Pro אין פגמי סכמה בהרצה זו. קריאת פונקציות מקומית עדיין נהנית מאימות ארגומנטים לפני ביצוע.</p>
+<p>יש גם תשובות פרוזה לגיטימיות. מקרה 082 מבקש את בירת צרפת; תשובה “Paris” נכונה ללא כלי מקטינה את כיסוי הקריאות המקומיות ומפספסת את הפעולה הקנונית <code>done</code>. איננו הופכים תשובות כאלה לקריאות כלי כדי לשפר ניקודים. להרצות החדשות יש <strong>2, 5, 3 ו-5 תגובות ללא כלי</strong>, בהתאמה, בסדר HY4/Pro/Flash/Liquid. אף אחת מהן אינה כשל API.</p>
+<p>תגובות מרובות-קריאות דורשות את אותו תשומת לב: <strong>6, 3, 11 ו-1 תגובות</strong> מכילות קריאות מקומיות מרובות. הבנצ&#39;מרק משווה ומאמת את הקריאה ה<strong>ראשונה</strong> בלבד. הקריאות האחרות נשמרות בראיות הגולמיות ואינן מבוצעות או מנוקדות. תוקף הקריאה הראשונה אינו טענה שכל פעולה מוצעת בתגובה תקפה.</p>
+<h2 id="flash">ראייה: Flash מובילה את קבוצת המחקר הקטנה הזו</h2>
+<p>שני מסלולי MiMo מקבלים <strong>100 צילומי מסך אמיתיים של 1280×720</strong>, את פרומפט הייצור המקורי בששה חלקים, טקסט משתמש קבוע, טמפרטורה <strong>0</strong>, ומקסימום של <strong>800 אסימונים</strong>. שומרים על ה-kwargs המקוריים לנטרול חשיבה, ללא דריסת חשיבה נוספת או הצמדת ספק. HY4 ו-Liquid אינן מקבלות תמונות ונשארות ללא ניקוד בתחום הראייה.</p>
+<p>הדוח בודק זהות של תמונה/פרומפט/שאלה/רובריקה/מנקד ומשחזר את כל <strong>300 הציונים השמורים של Qwen/GLM/Ling</strong>. מעבר מחמיר משלב די ראיות תת-מחרוזת משוקללות עם סף המקרה ושער הבדיקות הקריטיות. שישה חלקים ממוספרים הם מדד כיסוי נפרד, לא דרישת מעבר מחמירה עצמאית. התאמה מילולית יכולה לפסול נרדף מזוהה, והניקוד אינו מדד אנושי לאינטליגנציה ויזואלית כללית.</p>
+<div class="table-wrap"><table><thead><tr><th>מודל</th><th>מעברים מחמירים / 100</th><th>ממוצע רובריקה</th><th>חציון</th><th>p95</th><th>עלות / 100</th></tr></thead><tbody><tr><td>MiMo-V2.6-Flash</td><td>81</td><td>94.3%</td><td>1.91s</td><td>4.59s</td><td>$0.0214</td></tr><tr><td>Qwen3.8 Flash</td><td>79</td><td>94.8%</td><td>8.49s</td><td>13.43s</td><td>$0.0411</td></tr><tr><td>MiMo-V2.6-Pro</td><td>77</td><td>94.0%</td><td>5.73s</td><td>11.59s</td><td>$0.0645</td></tr><tr><td>GLM-5.3 Flash</td><td>76</td><td>93.8%</td><td>5.49s</td><td>8.92s</td><td>$0.0211</td></tr><tr><td>Ling 3.0 Flash VL</td><td>65</td><td>88.1%</td><td>3.46s</td><td>4.88s</td><td>$0.0054</td></tr></tbody></table></div>
+<p><strong>81 המעברים</strong> של Flash מובילים את חמש השורות, מול <strong>77</strong> של Pro. חציון צילומי המסך שלה הוא <strong>1.91s</strong>, לעומת <strong>5.73s</strong> אצל Pro, והחשבון של $0.0214 הוא בערך שליש מ-$0.0645 של Pro. Qwen ו-GLM נשארות הפניות מתוארכות; החשבון הישן של GLM משקף את מבצע ההשקה מאוגוסט שלה, לא טענה שהמחיר עדיין זמין היום. פערי מעבר קטנים מהרצה אחת לכל מודל אינם מבססים דירוג סטטיסטי יציב.</p>
+<p><strong>Ling 3.0 Flash VL היא הפניית ראייה היסטורית תואמת.</strong> <a href="/blog/ling30-flash-vl-compared-with-budget-vision-models">בדיקת צילומי המסך מ-7 באוקטובר</a> שלה השתמשה באותם 100 hash של תמונות, פרומפט מערכת/משתמש, טמפרטורה 0, מקסימום 800 אסימונים, kwargs לנטרול חשיבה, והמנקד ללא שינוי. 65 המעברים שלה עלו $0.0054, בערך רבע מחשבון Flash, עם חציון של 3.46 שניות. החשבון משקף את מבצע ה-Novita המתוארך ואת מצב המטמון. בדיקת המתכנן הטקסטואלית המוקדמת של Ling השתמשה בפרוטוקול 41 הכלים של מאי, ולכן היא אינה נכנסת לדירוג המתכננים של שבעה-עשר המודלים למעלה. לא הורצה הסקה חדשה של Ling עבור התוספת הזו.</p>
+<p>ל-Qwen עדיין יש את <strong>ציון הרובריקה המשוקלל הממוצע הגבוה ביותר, 94.8%</strong>, מול 94.3% של Flash. Flash ו-Qwen עברו שתיהן 75 צילומי מסך; Flash לבדה עברה שישה ו-Qwen לבדה ארבעה. Flash ו-Pro חולקות גם הן 75 מעברים, עם שישה מעברי Flash בלבד ושניים של Pro בלבד. מעברי סף מחמירים וממוצע הראיות שהושבו מתארים היבטים שונים של אותן תגובות.</p>
+<p>שיעורי מעבר מחמירים לפי קושי, עשרים תמונות לכל רמת קושי:</p>
+<div class="table-wrap"><table><thead><tr><th>רמה</th><th>MiMo-V2.6-Flash</th><th>Qwen3.8 Flash</th><th>MiMo-V2.6-Pro</th><th>GLM-5.3 Flash</th><th>Ling 3.0 VL</th></tr></thead><tbody><tr><td>קל</td><td>85%</td><td>70%</td><td>85%</td><td>80%</td><td>70%</td></tr><tr><td>בסיסי</td><td>75%</td><td>85%</td><td>80%</td><td>70%</td><td>70%</td></tr><tr><td>בינוני</td><td>90%</td><td>85%</td><td>80%</td><td>85%</td><td>65%</td></tr><tr><td>מתקדם</td><td>75%</td><td>80%</td><td>65%</td><td>80%</td><td>70%</td></tr><tr><td>מאתגר</td><td>80%</td><td>75%</td><td>75%</td><td>65%</td><td>50%</td></tr></tbody></table></div>
+<p>Flash מקבלת <strong>4/5 בזיהוי טקסט רב-לשוני</strong>, לעומת <strong>2/5</strong> אצל Pro. היא גם מטפלת בכל חמשת מקרי התשלום, הדוא&quot;ל, הגרף, התמונה והמפה. Pro מנצחת בהשוואת לוח השנה 4/5 ל-3/5 ובחסימה/ניגודיות 5/5 ל-4/5. לכל קטגוריה יש רק חמישה מקרים, ולכן צילום מסך אחד משנה את האחוז שלה בעשרים נקודות.</p>
+<p>הכשלים המשותפים נשארים משמעותיים: <strong>שני מודלי MiMo מקבלים 0/5 בחלונות מודאל חופפים ו-1/5 באימות טפסים</strong>, בדיוק כפי שעשו Qwen3.8 ו-GLM-5.3 בהרצות השמורות שלהם. סך מעברים גבוה יותר של Flash אינו מסיר את חולשות החוזה הספציפיות האלה.</p>
+<p>כל פלטי צילומי המסך החדשים אינם ריקים ויש בהם שישה חלקים שפורסרו. <strong>אף הרצה של MiMo לא פוגעת בתקרת האסימונים.</strong> Pro מדווחת על <strong>1,438 אסימוני חשיבה</strong> בתוך שימוש ההשלמה למרות ה-kwargs המנטרלים; Flash מדווחת על אפס. ההרצה השמורה של Ling מדווחת על <strong>33,885 אסימוני חשיבה ו-22 תגובות מוגבלות-אורך</strong>, עם 98 פלטים בששה חלקים שפורסרו, תחת אותו תקציב. גם המסלול שלה לא ביטל חשיבה מדווחת; לכן הניקוד מודד את התצורה שסופקה, לא את תקרת המודל עם בקרות חשיבה שונות. סיבות סיום היסטוריות של Qwen/GLM לא נלכדו, ולכן ספירות החיתוך שלהן נשארות לא ידועות. הזרמים הגולמיים של MiMo ו-Ling שומרים את ראיות החשיבה; שדות <code>reasoningChars: 0</code> ההיסטוריים הם מוסכמת מפרש ישנה.</p>
+<h2 id="post-4">מטמון, ספק והקשר תקציבי</h2>
+<p>שימוש האסימונים של המתכנן מסביר מדוע מחירי הרשימה לבדם מפסידים חלק גדול מהחשבון:</p>
+<div class="table-wrap"><table><thead><tr><th>מתכנן</th><th>אסימוני פרומפט</th><th>אסימוני השלמה</th><th>אסימוני חשיבה בתוך ההשלמה</th><th>נתח פרומפט במטמון</th></tr></thead><tbody><tr><td>Tencent HY4 Preview</td><td>2,317,050</td><td>12,780</td><td>9,158</td><td>89.1%</td></tr><tr><td>MiMo-V2.6-Pro</td><td>2,334,035</td><td>13,593</td><td>9,517</td><td>89.5%</td></tr><tr><td>MiMo-V2.6-Flash</td><td>2,333,851</td><td>3,159</td><td>0</td><td>98.2%</td></tr><tr><td>Liquid LFM2.5-24B-A2B</td><td>2,412,778</td><td>30,106</td><td>28,066</td><td>97.6%</td></tr></tbody></table></div>
+<p>פרומפט המערכת והכלים חוזרים על פני המקרים, מה שנותן לכל מודל שימוש חוזר מטמון מדווח משמעותי. מסלול Makora של Flash מפרט מחיר קריאת מטמון נמוך במיוחד; הנחת קריאת המטמון של Liquid קטנה בהרבה ביחס לתעריף הקלט שלה, וגם החשיבה שלה תורמת אסימוני השלמה. זה עוזר להסביר מדוע המודל הקטן יותר של Liquid יקר יותר בחזרה המאוחסנת. הרצה עתידית ללא מטמון, ספק אחר, או פלטים ארוכים יותר היו מניבים חשבון אחר.</p>
+<p>100 תגובות המתכנן של HY4 מזהות את Tencent. Flash משתמשת ב-Makora בשתי חבילות הבדיקה; Liquid משתמשת בספק שלה. תגובות המתכנן של Pro משתמשות ב-DeepInfra וב-Novita, בעוד שכל צילומי המסך של Pro משתמשים ב-DeepInfra. המסלולים נבחרו אוטומטית. לנקודת הקצה של Tencent שנתפסה עבור HY4 יש גם תמחור לפי שעות היום; אנו משתמשים בחיוב שמדווח על ידי ה-API ולא מחילים תעריף ראשי אחד על כל אסימון.</p>
+<p>שישה מריצים בלתי תלויים פועלים במקביל, עם שלוש בקשות לכל מודל מתכנן ושתיים לכל מודל ראייה. חציון זמן התגובה משתמש בממוצע של שתי הבקשות המוצלחות האמצעיות; p95 הוא האחוזון ה-95 בדרוג הקרוב ביותר. שניהם כוללים זמן רשת, ספק ויצירה. אלה אינן מדידות מבודדות של חישוב המודל או של נפח ללא מטמון.</p>
+<p>כל זמני התגובה המתייחסים מחושבים מחדש באותו הליך. חציון עשוי להיות שונה במעט מפוסט קודם שבחר בתצפית האמצעית הנמוכה, כמו חציון צילום המסך של Qwen שעומד כאן על 8.49 שניות מול 8.42 שניות בפוסט המקורי.</p>
+<p>הקמפיין מ-14 באוקטובר מתעד <strong>606 בקשות Chat Completions: 600 מקרים מנוקדים בתוספת שישה preflights נפרדים</strong>, עם אפס שגיאות API ואפס ניסיונות חוזרים. ההרצות המנוקדות עלו <strong>$0.6005</strong> בסך הכול; כולל ה-preflights, החשבון שנצפה הוא <strong>$0.6335</strong>. אף אחת מ-600 התגובות החדשות האלה לא מסתיימת במגבלת אורך. הרצות ההיסטוריות שנוצלו מחדש אינן כלולות בחשבון הקמפיין הזה. מפתחות API וכותרות אימות אינם כלולים בראיות.</p>
+<p>בעומס העבודה הזה, <strong>Flash היא ברירת המחדל התקציבית החדשה החזקה ביותר לבדיקה</strong>: זולה, שליחה ראשונה מהירה, מספר המעברים הגבוה ביותר בצילומי מסך כאן, וקלט רב-מודלי רחב. HY4 ו-Pro עדיין ראויות להערכה דרך בחירות הכלים האידיאליים ותוקף הארגומנטים שלהן, ולא להצטמצם לדירוג קונצנזוס אחד. Liquid היא החברה בקבוצה הממוקדת בסוכן מקומי, עם תוצאת שליחה מאוחסנת שימושית; הערכת היתרון שלה על המכשיר דורשת הרצה מקומית אמיתית. מסקנות אלה נוגעות לפעולה הפותחת שנמדדה ולחוזה צילום המסך, לא להשלמת משימות לטווח ארוך.</p>
+<h2 id="post-5">תוצאות גולמיות ושחזור</h2>
+<p><a href="https://github.com/webbrain-one/webbrain/tree/main/test/llm/analysis/2026-10-14-hy4-mimo26-lfm25" target="_blank" rel="noopener">ספריית הניתוח</a> מכילה את הדוח של שבעה-עשר המודלים, hash של מקרים, פעולות אידיאליות מאורכבות, רגרסיות היסטוריות, הפרשי מעבר בזוגות, מטא-נתוני ספק, תזמון הקמפיין ויומני שישת המריצים. התוצאות הגולמיות של <a href="https://github.com/webbrain-one/webbrain/tree/main/test/llm/results" target="_blank" rel="noopener">המתכנן</a> משתמשות בתג <code>2026-10-14-openrouter-hy4-mimo26-lfm25-full-7182</code>; <a href="https://github.com/webbrain-one/webbrain/tree/main/test/vision/results" target="_blank" rel="noopener">תוצאות הראייה הגולמיות של MiMo</a> משתמשות ב-<code>2026-10-14-openrouter-mimo26-vision</code>. ספריות preflight נפרדות נכנסות ל-commit לצידן.</p>
+<p>כל מקרה מתכנן חדש שומר את הבקשה המלאה ואת תגובת ה-API. כל מקרה ראייה חדש שומר SSE גולמי, טקסט סופי, שימוש, ספק, סיבת סיום, זמן תגובה, מטא-נתוני פרומפט ו-hash של תמונות; קבצי ה-PNG המשותפים נשארים בגוף המידע. כל 600 תוצאות המקרים החדשות ושישת ה-preflights מלוות פוסט זה. <a href="https://github.com/webbrain-one/webbrain/tree/main/test/vision/results/2026-10-07-openrouter-ling30-budget_inclusionai_ling-3.0-flash-vl_production" target="_blank" rel="noopener">100 מקרי הראייה הגולמיים של Ling</a> כבר נמצאים ב-commit; העדכון הזה בודק ומנצל אותם מחדש.</p>
+<pre><code class="language-powershell">node test/llm/report-hy4-mimo26-lfm25.mjs
+npm run test:vision:validate
+node scripts/build-blog.mjs</code></pre>
+<p>ה-README של הניתוח מתעד את ההגדרות החיות ופקודות השחזור. התזמור מסרב לדרוס ראיות שמורות; בחרו תגים טריים להסקה עתידית. רגרסיה היסטורית ויצירת דוח אינן דורשות מפתח API.</p>
+<p>Tags: #HY4 #MiMoV26 #LiquidAI #LFM25 #OpenRouter #BrowserAgent #ToolCalling #Vision #WebBrain</p>
+
+    <div class="author-box">
+      נכתב על ידי <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. WebBrain מופץ תחת GPL-3.0-or-later ופתוח ב־<a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">המשימה שלנו: להפוך את האינטרנט לחכם יותר.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. נבנה על ידי <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> ו<a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">תורמים</a>.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/he/">תוסף לדפדפן</a>
+      <details class="wb-footer-usecases">
+        <summary>דוגמאות לשימוש<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/he/" lang="he" dir="auto">לסכם חבילת Python ב-PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/he/" lang="he" dir="auto">ליצור כרטיסי זיכרון ממאמר ויקיפדיה</a>
+          <a href="/use-cases/summarize-court-opinions/he/" lang="he" dir="auto">לסכם פסיקה ב-Justia</a>
+          <a href="/use-cases/read-sec-filings/he/" lang="he" dir="auto">לבדוק הכנסות נטו בדוח 10-K ב-SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/he/" lang="he" dir="auto">לסכם תרכובת ב-PubChem</a>
+          <a href="/use-cases/read-patent-claims/he/" lang="he" dir="auto">לקרוא טענות פטנט באנגלית פשוטה</a>
+          <a href="/use-cases/extract-job-requirements/he/" lang="he" dir="auto">לחלץ שכר ודרישות תפקיד</a>
+          <a href="/use-cases/summarize-property-listings/he/" lang="he" dir="auto">לסכם רישום נכס</a>
+          <a href="/use-cases/trace-news-sources/he/" lang="he" dir="auto">לעקוב אחרי ידיעה עד למקורה</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/he/" lang="he" dir="auto">לבדוק כללי ביטול במלון</a>
+        </div>
+      </details>
+        <a href="/websites/">לאתרים</a>
+        <a href="/desktop/he/">מחשב</a>
+        <a href="/research/">מחקר</a>
+        <a href="/docs/">תיעוד</a>
+        <a href="/docs/he/faq/">שאלות נפוצות</a>
+        <a href="/blog/">בלוג</a>
+        <a href="/ambassadors/">שגרירים</a>
+        <a href="/privacy">מדיניות פרטיות</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">דווח באג</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">רישיון GPL-3.0</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">עיתונות</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">מינוי Compass</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="WebBrain ב-Mastodon" title="WebBrain ב-Mastodon" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="WebBrain ב-Bluesky" title="WebBrain ב-Bluesky" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="WebBrain ב-Discord" title="WebBrain ב-Discord" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain ב-Hugging Face" title="WebBrain ב-Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>בחר שפה</span>
+      <a href="/blog/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/hy4-mimo-v26-lfm25-browser-agent-benchmark" hreflang="de" lang="de">Deutsch</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/hy4-mimo-v26-lfm25-browser-agent-benchmark","hi":"/blog/hi/hy4-mimo-v26-lfm25-browser-agent-benchmark","es":"/blog/es/hy4-mimo-v26-lfm25-browser-agent-benchmark","fr":"/blog/fr/hy4-mimo-v26-lfm25-browser-agent-benchmark","tr":"/blog/tr/hy4-mimo-v26-lfm25-browser-agent-benchmark","zh":"/blog/zh/hy4-mimo-v26-lfm25-browser-agent-benchmark","ru":"/blog/ru/hy4-mimo-v26-lfm25-browser-agent-benchmark","uk":"/blog/uk/hy4-mimo-v26-lfm25-browser-agent-benchmark","ar":"/blog/ar/hy4-mimo-v26-lfm25-browser-agent-benchmark","ja":"/blog/ja/hy4-mimo-v26-lfm25-browser-agent-benchmark","ko":"/blog/ko/hy4-mimo-v26-lfm25-browser-agent-benchmark","id":"/blog/id/hy4-mimo-v26-lfm25-browser-agent-benchmark","th":"/blog/th/hy4-mimo-v26-lfm25-browser-agent-benchmark","ms":"/blog/ms/hy4-mimo-v26-lfm25-browser-agent-benchmark","tl":"/blog/tl/hy4-mimo-v26-lfm25-browser-agent-benchmark","he":"/blog/he/hy4-mimo-v26-lfm25-browser-agent-benchmark","pt":"/blog/pt/hy4-mimo-v26-lfm25-browser-agent-benchmark","vi":"/blog/vi/hy4-mimo-v26-lfm25-browser-agent-benchmark","bn":"/blog/bn/hy4-mimo-v26-lfm25-browser-agent-benchmark","fa":"/blog/fa/hy4-mimo-v26-lfm25-browser-agent-benchmark","nl":"/blog/nl/hy4-mimo-v26-lfm25-browser-agent-benchmark","de":"/blog/de/hy4-mimo-v26-lfm25-browser-agent-benchmark"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

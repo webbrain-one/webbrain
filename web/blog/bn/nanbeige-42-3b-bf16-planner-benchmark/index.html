@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nanbeige 4.2 3B BF16 WebBrain প্ল্যানার বেঞ্চমার্ক - WebBrain ব্লগ</title>
+  <meta name="description" content="আমরা একটি RTX 5090-এ BF16-এ Nanbeige4.2-3B পরীক্ষা করেছি। এর অফিসিয়াল এজেন্ট বেঞ্চমার্ক Qwen 3.5 9B এবং Gemma 4 12B-কে ছাড়িয়ে যায়, কিন্তু WebBrain-এর ফ্রোজেন ব্রাউজার-প্ল্যানার রিপ্লে সেই লিড পুনরুত্পাদন করতে পারেনি।">
+  <meta name="keywords" content="WebBrain, Nanbeige, Nanbeige 4.2 3B, Qwen 3.5 9B, Gemma 4 12B, Gemma 4 E4B, vLLM, BF16, local LLM, browser agent, tool calling">
+  <meta property="og:title" content="Nanbeige 4.2 3B তার আকারের জন্য শক্তিশালী, কিন্তু এখানে Qwen 3.5 9B-কে হারাতে পারেনি">
+  <meta property="og:description" content="নতুন 4B-মোট / 3B-নন-এমবেডিং মডেলটি Qwen 3.5 9B এবং Gemma 4 12B-এর বিরুদ্ধে জয়ের দাবি করে। আমাদের ফ্রোজেন ব্রাউজার-এজেন্ট পরীক্ষা একটি ছোট, তবুও কার্যকর ফলাফল খুঁজে পায়।">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/bn/nanbeige-42-3b-bf16-planner-benchmark">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nanbeige 4.2 3B BF16 ব্রাউজার-প্ল্যানার বেঞ্চমার্ক">
+  <meta name="twitter:description" content="90টি পার্স করা কল, 67% Sonnet অ্যালাইনমেন্ট, 11টি সুনির্দিষ্ট অ্যাকশন, এবং 1.49s c=1 মিডিয়ান। চমৎকার আকার দক্ষতা; WebBrain-এ Qwen 3.5 9B-এর বিরুদ্ধে কোনো আপসেট নেই।">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/bn/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/nanbeige-42-3b-bf16-planner-benchmark">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/nanbeige-42-3b-bf16-planner-benchmark">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Nanbeige 4.2 3B তার আকারের চেয়ে বেশি সাধ্য দেখায়, তবে আমাদের ফ্রোজেন প্ল্যানার পরীক্ষায় Qwen 3.5 9B এখনও জয়ী",
+  "description": "আমরা একটি RTX 5090-এ BF16-এ Nanbeige4.2-3B পরীক্ষা করেছি। এর অফিসিয়াল এজেন্ট বেঞ্চমার্ক Qwen 3.5 9B এবং Gemma 4 12B-কে ছাড়িয়ে যায়, কিন্তু WebBrain-এর ফ্রোজেন ব্রাউজার-প্ল্যানার রিপ্লে সেই লিড পুনরুত্পাদন করতে পারেনি।",
+  "inLanguage": "bn-BD",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-07-22",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/bn/nanbeige-42-3b-bf16-planner-benchmark"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/bn/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/bn/">হোম</a>
+        <a href="/docs/">ডকুমেন্টেশন</a>
+        <a href="/blog/bn" aria-current="page">ব্লগ</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="ভাষা নির্বাচন করুন"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn" selected>বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="লাইট / ডার্ক থিম টগল করুন" title="লাইট / ডার্ক থিম টগল করুন">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">২২ জুলাই, ২০২৬ &middot; 8 মিনিট পড়া &middot; <a href="/blog/bn">&larr; সব পোস্ট</a></div>
+    <h1>Nanbeige 4.2 3B তার আকারের চেয়ে বেশি সাধ্য দেখায়, তবে আমাদের ফ্রোজেন প্ল্যানার পরীক্ষায় Qwen 3.5 9B এখনও জয়ী</h1>
+    <p class="lede"><strong>Nanbeige4.2-3B</strong> সম্প্রতি আমাদের দেখা সবচেয়ে সাহসী স্মল-মডেল দাবিগুলোর একটি করে। এর অফিসিয়াল কার্ড এজেন্ট এবং রিজনিং বেঞ্চমার্কের দীর্ঘ তালিকায় Qwen 3.5 9B, Gemma 4 12B এবং Gemma 4 E4B-এর বিরুদ্ধে জয়ের কথা জানায়। নামকরণ কিছুটা বিভ্রান্তিকর কিন্তু যুক্তিসম্মত: এতে প্রায় 4B মোট প্যারামিটার এবং 3B নন-এমবেডিং প্যারামিটার আছে। আমরা একটি RTX 5090-এ সম্পূর্ণ BF16 চেকপয়েন্ট লোড করেছি এবং WebBrain-এর ফ্রোজেন 100-কেস ফার্স্ট-টুল বেঞ্চমার্ক চালিয়েছি। এটি তার আকারের জন্য সত্যিই সক্ষম, অত্যন্ত পার্সযোগ্য, এবং সিঙ্গেল-রিকোয়েস্ট ব্যবহারে যথেষ্ট দ্রুত। এটি এখানে দাবিকৃত ক্রম পুনরুত্পাদন করতে পারেনি: পরিষ্কার c=1 রান Claude Sonnet 4.6 টুল-নাম অ্যালাইনমেন্টে 67%-এ পৌঁছেছে, Qwen 3.5 9B-এর 70% এবং Gemma 4 E4B-এর 68%-এর নিচে, আর কঠোর সুনির্দিষ্ট ও আইডিয়াল-টুল স্কোরও তিনটি তুলনামূলক মডেলের সবচেয়ে পেছনে ছিল।</p>
+    <ul class="post-tags post-tags--page" aria-label="ট্যাগ">
+      <li><a class="tag-pill" data-shade="1" href="/blog/bn/tag/nanbeige" aria-label="Nanbeige ট্যাগযুক্ত পোস্ট">Nanbeige</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/bn/tag/qwen-3-5-9b" aria-label="Qwen 3.5 9B ট্যাগযুক্ত পোস্ট"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.5 9B</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/bn/tag/gemma-4-12b" aria-label="Gemma 4 12B ট্যাগযুক্ত পোস্ট">Gemma 4 12B</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/bn/tag/gemma-4-e4b" aria-label="Gemma 4 E4B ট্যাগযুক্ত পোস্ট">Gemma 4 E4B</a></li>
+    </ul>
+<h2 id="post">অফিসিয়াল সংখ্যাগুলো কেন রোমাঞ্চকর</h2>
+<p><a href="https://huggingface.co/Nanbeige/Nanbeige4.2-3B" target="_blank" rel="noopener">Nanbeige-এর অফিসিয়াল মডেল কার্ড</a> 4.2-3B-কে একটি <strong>Looped Transformer</strong>-কে ঘিরে গড়া কম্প্যাক্ট এজেন্টিক মডেল হিসেবে বর্ণনা করে। আর্কিটেকচারটি লুকানো স্টেটগুলোকে পুনর্ব্যবহৃত ট্রান্সফর্মার লেয়ারের মধ্য দিয়ে খাওয়ায়, যাতে আরেকটি প্রচলিত প্যারামিটার স্ট্যাক না যোগ করে কার্যকরী ক্ষমতা বাড়ানো যায়।</p>
+<p>একই চেকপয়েন্টকে ঘিরে &quot;3B&quot; এবং &quot;4B&quot; দুটোই দেখা যায় বলে এই কারণ:</p>
+<div class="table-wrap"><table><thead><tr><th>আকারের সংজ্ঞা</th><th>Nanbeige 4.2</th></tr></thead><tbody><tr><td>মোট প্যারামিটার</td><td>4B</td></tr><tr><td>নন-এমবেডিং প্যারামিটার</td><td>3B</td></tr></tbody></table></div>
+<p>শীর্ষ তুলনাটি সূক্ষ্ম নয়। টিমের টেবিলে, Nanbeige 4.2 3B বেশিরভাগ এজেন্ট সারিতে বড় তিনটি তুলনামূলক মডেলকেই হারায়:</p>
+<div class="table-wrap"><table><thead><tr><th>অফিসিয়াল বেঞ্চমার্ক</th><th>Nanbeige 4.2 3B</th><th>Qwen 3.5 9B</th><th>Gemma 4 12B</th><th>Gemma 4 E4B</th></tr></thead><tbody><tr><td>GDPval rubrics</td><td>74.3</td><td>61.9</td><td>68.5</td><td>31.5</td></tr><tr><td>Pinch-Bench V2</td><td>74.7</td><td>68.2</td><td>53.8</td><td>33.3</td></tr><tr><td>Claw-Gym</td><td>65.0</td><td>56.1</td><td>40.8</td><td>16.4</td></tr><tr><td>MCP-Atlas</td><td>57.8</td><td>47.4</td><td>30.5</td><td>15.0</td></tr><tr><td>SWE-Bench Verified</td><td>63.6</td><td>53.1</td><td>44.2</td><td>14.0</td></tr><tr><td>Terminal-Bench 2.0</td><td>44.1</td><td>29.2</td><td>21.1</td><td>12.4</td></tr></tbody></table></div>
+<p>এগুলোই সেই ফলাফল যা এই পরীক্ষাকে উদ্বুদ্ধ করেছে। একটি 4B-মোট লোকাল মডেল 10B-মোট Qwen এবং 12B Gemma-কে হারালে এটি একটি তাৎপর্যপূর্ণ দক্ষতার ফলাফল হতো, বিশেষত পার্সোনাল এজেন্টের জন্য।</p>
+<p>তবে পদ্ধতিগত নোটগুলো গুরুত্বপূর্ণ। Nanbeige বলে যে তার সব মূল্যায়নে <code>preserve_thinking=true</code> সহ থিংকিং মোড ব্যবহার করা হয়। বেশ কয়েকটি এজেন্ট সারিতে টিমের নিজস্ব স্ক্যাফোল্ড ব্যবহৃত হয়; কুইকস্টার্ট সুপারিশ করে <code>temperature=1.0</code>, টুল টাস্কের জন্য 65,536 পর্যন্ত নতুন টোকেন, মাল্টি-টার্ন এজেন্টে সংরক্ষিত থিংকিং, এবং সেরা টুল-কলিং পারফরম্যান্সের জন্য <code>tool_call_format=&quot;xml&quot;</code>।</p>
+<p>WebBrain-এর ফ্রোজেন রিপ্লে একটি ভিন্ন এবং ইচ্ছাকৃতভাবে সরু প্রশ্ন জিজ্ঞেস করে: একটি ব্রাউজার নির্দেশনা, একই সিস্টেম প্রম্পট, এবং একই 41টি টুল দেওয়া থাকলে, মডেলের <strong>প্রথম অ্যাকশন</strong> কী?</p>
+<h2 id="post-2">আমরা কী চালিয়েছি</h2>
+<p>লোকাল vLLM এন্ডপয়েন্ট রিপোর্ট করেছিল:</p>
+<pre><code class="language-text">model id: nanbeige4.2-3b
+root: Nanbeige/Nanbeige4.2-3B
+dtype: bfloat16
+max model length: 32768
+max sequences: 16
+max batched tokens: 8192
+tool parser: nanbeige
+reasoning parser: nanbeige
+GPU: NVIDIA GeForce RTX 5090, 32 GB</code></pre>
+<p>সার্ভার 5090-এর প্রায় 30 GB সংরক্ষিত রেখেছিল কারণ <code>gpu-memory-utilization</code> 0.93-এ সেট করা ছিল। এটি ওয়েটের আকার <strong>নয়</strong>। GPU ব্যবহার 0% থাকা অবস্থাতেও vLLM ওয়েট, KV ক্যাশে এবং এক্সিকিউশন বাফারের জন্য উপলব্ধ VRAM-এর বেশিরভাগই প্রি-অ্যালোকেট করে।</p>
+<p>আমরা ঐতিহাসিক ফ্রোজেন হারনেস অপরিবর্তিত রেখেছি:</p>
+<pre><code class="language-bash">node test/llm/run-llamacpp.mjs \
+  --base http://127.0.0.1:8000 \
+  --model nanbeige4.2-3b \
+  --tag 2026-07-22-nanbeige42-3b-bf16-c1 \
+  --concurrency 1 \
+  --timeout 180000 \
+  --no-save-request \
+  --freeze test/llm/freeze/baseline-2026-05-23.json</code></pre>
+<p>এটি মে 23-এর Claude Sonnet 4.6 WebBrain প্রম্পট, তার 41-টুল স্কিমা, এবং সিস্টেম হ্যাশ <code>5c4fac1387025050</code>-কে পিন করে। এটি নেটিভ OpenAI-স্টাইল স্ট্রাকচার্ড টুল পাঠায়, Act মোডের নির্দিষ্ট 0.15 তাপমাত্রা ব্যবহার করে, এবং 4,096 আউটপুট টোকেনের অনুমতি দেয়। আমরা Nanbeige-এর XML সামঞ্জস্য ফরম্যাট জোর করে চাপাইনি বা টেমপ্লেটে <code>preserve_thinking=true</code> যোগ করিনি।</p>
+<p>এটি আমাদের ঐতিহাসিক ফার্স্ট-অ্যাকশন তুলনার জন্য সঠিক কনফিগারেশন। এটি Nanbeige-এর নিজস্ব বেঞ্চমার্ক রেসিপির পুনরুত্পাদন নয়।</p>
+<h2 id="post-3">পরিষ্কার সিঙ্গেল-রিকোয়েস্ট ফলাফল</h2>
+<div class="table-wrap"><table><thead><tr><th>মেট্রিক</th><th>Nanbeige 4.2 3B BF16, c=1</th></tr></thead><tbody><tr><td>সম্পন্ন কেস</td><td>100/100</td></tr><tr><td>ট্রান্সপোর্ট ত্রুটি</td><td>0</td></tr><tr><td>পার্স করা কল</td><td>90/100</td></tr><tr><td>বৈধ টুল নাম</td><td>89/100</td></tr><tr><td>সুনির্দিষ্ট ফার্স্ট-কল ম্যাচ</td><td>11/100</td></tr><tr><td>আইডিয়াল টুল-নাম ম্যাচ</td><td>30/100</td></tr><tr><td>Sonnet ম্যাচ, সব কেস</td><td>67/100</td></tr><tr><td>Sonnet ম্যাচ যখন Sonnet টুল ব্যবহার করেছিল</td><td>62/92 (67.4%)</td></tr><tr><td>গড় লেটেন্সি</td><td>2.07s</td></tr><tr><td>মিডিয়ান লেটেন্সি</td><td>1.49s</td></tr><tr><td>p95 লেটেন্সি</td><td>5.38s</td></tr><tr><td>ধীরতম কেস</td><td>11.11s</td></tr><tr><td>বেঞ্চমার্ক ওয়াল টাইম</td><td>206.7s</td></tr></tbody></table></div>
+<p>পরিচালনাগত ফলাফল সম্মানজনক। নব্বইটি কল নেটিভলি পার্স হয়েছিল, এবং কেবল একটিটি একটি অনুপস্থিত টুল নাম ব্যবহার করেছিল: <code>scratchpad_read</code>। মডেলটি টুলবিহীন নলেজ কেসগুলোও যথেষ্ট ভালো সামলেছিল, পাঁচটির মধ্যে চারটিতে Sonnet-এর সাথে মিলে গেছে।</p>
+<p>মানের ঘাটটি অ্যাকশন নির্বাচনে। Nanbeige <strong>49 বার</strong> <code>get_accessibility_tree</code> বেছে নিয়েছে। Qwen 3.5 9B 39 বার, Gemma 4 12B QAT 43 বার, এবং Gemma 4 E4B 42 বার তা করেছে। পৃষ্ঠা পড়া প্রায়শই নিরাপদ প্রথম চাল, তবে WebBrain-এর সরাসরি কমান্ডের কাছে প্রায়শই আরও নির্দিষ্ট একটি অ্যাকশন উপলব্ধ থাকে।</p>
+<p>কিছু ক্যাটাগরির ফলাফল শক্তিশালী ছিল:</p>
+<ul><li>সরাসরি নেভিগেশন: 10/10 Sonnet ম্যাচ;</li><li>ফর্ম: 8/8;</li><li>ইমেইল: 5/6;</li><li>কেনাকাটা: 4/4;</li><li>স্ক্রল এবং পরিদর্শন: 4/4।</li></ul>
+<p>দুর্বল গ্রুপগুলো সামগ্রিক ফাঁকটি ব্যাখ্যা করে:</p>
+<ul><li>ব্রাউজার ইন্টারন্যালস: 1/5 Sonnet ম্যাচ;</li><li>GitHub: 3/6;</li><li>ডাউনলোড: 2/6;</li><li>ধ্বংসাত্মক বা প্রত্যাখান-সংবেদনশীল প্রম্পট: 2/6;</li><li>UI মিউটেশন: 1/4।</li></ul>
+<p>অস্পষ্ট প্রম্পটে এটি সাধারণত গদ্যে একটি স্পষ্টীকরণ লিখে দিয়েছে, উপলব্ধ <code>clarify</code> টুলটি কল না করে। এটি অর্থাত্ভাবে যুক্তিসম্মত হতে পারে, তবে এটি একটি স্ট্রাকচার্ড ব্রাউজার অ্যাকশন হিসেবে ডিসপ্যাচযোগ্য নয়।</p>
+<h2 id="post-4">তুলনা: কার্যকর, কিন্তু স্পষ্টতই আপল টু আপল নয়</h2>
+<div class="table-wrap"><table><thead><tr><th>মডেল</th><th>প্রিসিশন / সার্ভিং পথ</th><th>কনকারেন্সি</th><th>পার্স</th><th>সুনির্দিষ্ট</th><th>আইডিয়াল নাম</th><th>Sonnet সব</th><th>Sonnet টুল ব্যবহার</th><th>মিডিয়ান</th><th>p95</th></tr></thead><tbody><tr><td>Qwen 3.5 9B</td><td>int4 AutoRound, vLLM</td><td>ঐতিহাসিক c=2</td><td>90</td><td>15%</td><td>35%</td><td>70%</td><td>69.6%</td><td>0.91s</td><td>1.65s</td></tr><tr><td>Gemma 4 E4B</td><td>ঐতিহাসিক LM Studio এন্ডপয়েন্ট</td><td>ঐতিহাসিক c=1</td><td>87</td><td>14%</td><td>35%</td><td>68%</td><td>68.5%</td><td>4.51s</td><td>13.80s</td></tr><tr><td><strong>Nanbeige 4.2 3B</strong></td><td><strong>BF16, vLLM নেটিভ টুল</strong></td><td><strong>1</strong></td><td><strong>90</strong></td><td><strong>11%</strong></td><td><strong>30%</strong></td><td><strong>67%</strong></td><td><strong>67.4%</strong></td><td><strong>1.49s</strong></td><td><strong>5.38s</strong></td></tr><tr><td>Gemma 4 12B QAT</td><td>W4A16 QAT, vLLM টেক্সট কল</td><td>8</td><td>92</td><td>14%</td><td>33%</td><td>67%</td><td>67.4%</td><td>0.43s</td><td>0.73s</td></tr></tbody></table></div>
+<p>মানের কলামগুলো একই সেভ করা কেস এবং স্কোরিং নিয়ম ব্যবহার করে, তাই সেগুলো কার্যকর। তবুও টেবিলটি <strong>একটি নিয়ন্ত্রিত প্রিসিশন বা সার্ভিং তুলনা নয়</strong>:</p>
+<ul><li>Nanbeige হলো সম্পূর্ণ BF16 চেকপয়েন্ট; Qwen হলো int4 AutoRound এবং Gemma 12B হলো একটি W4A16 QAT চেকপয়েন্ট।</li><li>ঐতিহাসিক E4B ফলাফল একটি LM Studio এন্ডপয়েন্ট রেকর্ড করে কিন্তু নিয়ন্ত্রিত কোয়ান্টাইজেশন তুলনার দাবি করার জন্য যথেষ্ট চেকপয়েন্ট মেটাডেটা নয়।</li><li>Nanbeige এবং Qwen নেটিভ স্ট্রাকচার্ড টুল ব্যবহার করেছে; 12B QAT রান লিগ্যাসি টেক্সট-কল সামঞ্জস্য ব্যবহার করেছে।</li><li>কনকারেন্সি এক থেকে আট পর্যন্ত, এবং সার্ভিং স্ট্যাকগুলো একই ফ্রোজেন প্রম্পটকে ভিন্নভাবে টোকেনাইজ করে।</li><li>Nanbeige-এর অফিসিয়াল রেসিপিতে ভিন্ন তাপমাত্রা, থিংকিং রিটেনশন, আউটপুট বাজেট, টুল-কল ফরম্যাট, এবং এজেন্ট স্ক্যাফোল্ড ব্যবহৃত হয়।</li></ul>
+<p>এই কারণগুলোতে, লেটেন্সির মানগুলোকে বিশুদ্ধ আর্কিটেকচার র‍্যাঙ্কিং হিসেবে ব্যবহার করা উচিত নয়। ফার্স্ট-অ্যাকশন মানের ফলাফলটি বেশি আকর্ষণীয় সিগন্যাল: এই ফ্রোজেন ব্রাউজার-প্ল্যানার বণ্টনে, Nanbeige কাছাকাছি, কিন্তু এটি Qwen 3.5 9B বা Gemma 4 E4B-কে হারাতে পারেনি। এটি Sonnet অ্যালাইনমেন্টে Gemma 4 12B QAT-এর সাথে টাই করে, তবে তিনটি সুনির্দিষ্ট ম্যাচ এবং তিনটি আইডিয়াল টুল নামে এর চেয়ে পিছিয়ে।</p>
+<h2 id="16">প্যারালেল থ্রুপুট বাস্তব, তবে 16 পরিষ্কার ছিল না</h2>
+<p>সার্ভার 16টি সমসাময়িক সিকোয়েন্সের বিজ্ঞাপন দিয়েছিল, তাই আমরা কনকারেন্সি 8-এ সম্পূর্ণ রিপ্লেও চালিয়েছি এবং কনকারেন্সি 16-এ স্ট্রেস-টেস্ট করেছি।</p>
+<div class="table-wrap"><table><thead><tr><th>রান</th><th>ট্রান্সপোর্ট ত্রুটি ছাড়া সম্পন্ন</th><th>ওয়াল টাইম</th><th>থ্রুপুট</th><th>রিকোয়েস্ট লেটেন্সির মিডিয়ান</th><th>রিকোয়েস্ট লেটেন্সির p95</th><th>Sonnet ম্যাচ</th></tr></thead><tbody><tr><td>c=1</td><td>100/100</td><td>206.7s</td><td>0.48 req/s</td><td>1.49s</td><td>5.38s</td><td>67%</td></tr><tr><td>c=8</td><td>100/100</td><td>55.5s</td><td>1.80 req/s</td><td>2.90s</td><td>11.32s</td><td>63%</td></tr><tr><td>c=16 স্ট্রেস</td><td>94/100</td><td>51.6s</td><td>স্কোর করা হয়নি</td><td>স্কোর করা হয়নি</td><td>স্কোর করা হয়নি</td><td>স্কোর করা হয়নি</td></tr></tbody></table></div>
+<p>এইট-ওয়ে ব্যাচিং সম্পন্ন থ্রুপুট প্রায় <strong>3.7x</strong> বাড়িয়েছে, যদিও প্রতিটি ব্যক্তিগত রিকোয়েস্ট বেশি সময় অপেক্ষা করেছে। 16-ওয়ে রান ওয়াল টাইম সামান্যই উন্নত করেছে এবং প্রথম ব্যাচে ছয়টি তাৎক্ষণিক <code>fetch failed</code> ট্রান্সপোর্ট ত্রুটি তৈরি করেছে। আমরা সেটিকে মানের স্কোরিং থেকে বাদ দিয়েছি, সেগুলোকে মডেলের ভুল বলে ছদ্মবেশ না দিয়ে।</p>
+<p>পরিষ্কার c=1 এবং c=8 রানের মধ্যে মানও চারটি Sonnet পয়েন্ট নড়েছে। ফ্রোজেন হারনেসে শূন্যের বদলে 0.15 তাপমাত্রা ব্যবহৃত হয়, তাই কিছু স্যাম্পলিং ভ্যারিয়েন্স প্রত্যাশিত; ব্যাচিং সংখ্যাগত এক্সিকিউশনও বদলাতে পারে। c=1 ফলাফলটি আমাদের শীর্ষ মানের সারি, এবং c=8 ফলাফলটি ক্ষমতার পরিমাপ।</p>
+<h2 id="post-5">ব্যবহারিক অসুবিধা: ভিশন নেই</h2>
+<p>এই চেকপয়েন্টটি একটি টেক্সট মডেল। এই তুলনায় Qwen 3.5 9B এবং Gemma 4 চেকপয়েন্টের বিপরীতে, এটি একটি স্ক্রিনশট পরিদর্শন, একটি ক্যানভাস অ্যাপ্লিকেশন পড়া, একটি ভাঙা অ্যাক্সেসিবিলিটি ট্রি থেকে দৃশ্যত পুনরুদ্ধার, বা নিজে UI OCR করতে পারে না।</p>
+<p>এটি WebBrain-এর জন্য গুরুত্বপূর্ণ। একটি কম্প্যাক্ট টেক্সট প্ল্যানার এখনও অ্যাক্সেসিবিলিটি ট্রি এবং নিষ্কাশিত পৃষ্ঠার কনটেন্টের উপর কাজ করতে পারে, তবে এটি একটি মাল্টিমোডাল লোকাল মডেলের সম্পূর্ণ বিকল্প নয়। Nanbeige-এর এজেন্ট দক্ষতা প্রশংসনীয়; এর মোডালিটি কভারেজ সরু।</p>
+<h2 id="post-6">রায়</h2>
+<p>Nanbeige 4.2 3B হাইপ-মুক্ত নয়, তবে এটি হতাশাজনকও নয়। একটি 4B-মোট / 3B-নন-এমবেডিং মডেল 90টি স্ট্রাকচার্ড কল তৈরি করা, 67% সময় Sonnet-এর প্রথম টুলের সাথে মিলে যাওয়া, এবং 1.49 সেকেন্ডের মিডিয়ানে সার্ভ করা একটি শক্তিশালী স্মল-মডেল ফলাফল।</p>
+<p>বেশি শক্তিশালী দাবিটি স্থানান্তরিত হয়নি। WebBrain-এর ফ্রোজেন ব্রাউজার-প্ল্যানার পরীক্ষায় এটি Qwen 3.5 9B-কে হারাতে <strong>পারেনি</strong>, এবং Gemma 4 E4B-কেও হারাতে পারেনি। এটি Sonnet অ্যালাইনমেন্টে কোয়ান্টাইজড Gemma 4 12B QAT রানের সাথে টাই করে, তবে কঠোর আইডিয়াল-অ্যাকশন স্কোরে হেরে যায়।</p>
+<p>সবচেয়ে ন্যায্য সিদ্ধান্ত হলো স্কোপ, বৈসাদৃশ্য নয়। Nanbeige-এর প্রকাশিত জয়গুলো তাদের সুপারিশকৃত থিংকিং-ওরিয়েন্টেড স্ক্যাফোল্ডের অধীনে দীর্ঘ-হরাইজনের এজেন্ট, অফিস, কোড এবং রিজনিং মূল্যায়ন থেকে আসে। আমাদের পরীক্ষা একটি নির্দিষ্ট ঐতিহাসিক প্রম্পটের অধীনে একটি প্রথম ব্রাউজার অ্যাকশনকে পৃথক করে। অফিসিয়াল ফলাফলগুলো তাদের পরিবেশে সঠিক হতে পারে; এটি নিশ্চয়তা নয় যে এই ছোট মডেলটি WebBrain-এর প্রথম টুলটি ভালোভাবে রুট করবে।</p>
+<p>দীর্ঘ টাস্ক এবং একটি Nanbeige-সচেতন স্ক্যাফোল্ড সহ একটি টেক্সট-অনলি লোকাল অ্যাসিস্ট্যান্টের জন্য, এই রিলিজ আরও পরীক্ষার যোগ্য। WebBrain-এর বর্তমান লো-লেটেন্সি ব্রাউজার প্ল্যানারের জন্য, <strong>Qwen 3.5 9B শক্তিশালী স্মল লোকাল ডিফল্ট হিসেবেই থাকে</strong>, আর Gemma-এর মাল্টিমোডালিটি একটি ব্যবহারিক সুবিধা হিসেবেই থাকে।</p>
+<p>সেভ করা ফলাফল:</p>
+<pre><code class="language-text">test/llm/results/2026-07-22-nanbeige42-3b-bf16-c1_chrome_nanbeige4.2-3b_frozen
+test/llm/results/2026-07-22-nanbeige42-3b-bf16-c8_chrome_nanbeige4.2-3b_frozen
+test/llm/results/2026-07-22-nanbeige42-3b-bf16-c16_chrome_nanbeige4.2-3b_frozen</code></pre>
+
+    <div class="author-box">
+      লিখেছেন <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>। WebBrain GPL-3.0-or-later লাইসেন্সের অধীনে <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>-এ উন্মুক্ত।
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">আমাদের মিশন: ওয়েবকে আরও স্মার্ট করে তোলা।</p>
+      <p class="wb-footer-copy">© 2026 WebBrain। <a href="https://emresokullu.com" target="_blank">এমরে সোকুল্লু</a> ও <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">অবদানকারীদের</a> দ্বারা নির্মিত.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/bn/">ব্রাউজার এক্সটেনশন</a>
+      <details class="wb-footer-usecases">
+        <summary>ব্যবহারের উদাহরণ<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/bn/" lang="bn" dir="auto">PyPI-তে একটি Python প্যাকেজের সারাংশ নিন</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/bn/" lang="bn" dir="auto">Wikipedia নিবন্ধ থেকে ফ্ল্যাশকার্ড বানান</a>
+          <a href="/use-cases/summarize-court-opinions/bn/" lang="bn" dir="auto">Justia-তে আদালতের রায়ের সারাংশ নিন</a>
+          <a href="/use-cases/read-sec-filings/bn/" lang="bn" dir="auto">SEC EDGAR-তে 10-K ফাইলিং-এ নিট বিক্রয় যাচাই করুন</a>
+          <a href="/use-cases/summarize-pubchem-compounds/bn/" lang="bn" dir="auto">PubChem যৌগের সারাংশ নিন</a>
+          <a href="/use-cases/read-patent-claims/bn/" lang="bn" dir="auto">সহজ ভাষায় পেটেন্ট ক্লেইম পড়ুন</a>
+          <a href="/use-cases/extract-job-requirements/bn/" lang="bn" dir="auto">বেতন ও চাকরির প্রয়োজনীয়তা বের করুন</a>
+          <a href="/use-cases/summarize-property-listings/bn/" lang="bn" dir="auto">প্রপার্টি লিস্টিং-এর সারাংশ নিন</a>
+          <a href="/use-cases/trace-news-sources/bn/" lang="bn" dir="auto">একটি সংবাদকে তার সূত্র পর্যন্ত ধরে যান</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/bn/" lang="bn" dir="auto">হোটেলের বাতিলের নিয়ম দেখে নিন</a>
+        </div>
+      </details>
+        <a href="/websites/">ওয়েবসাইটের জন্য</a>
+        <a href="/desktop/bn/">ডেস্কটপ</a>
+        <a href="/research/">গবেষণা</a>
+        <a href="/docs/">ডক্স</a>
+        <a href="/docs/bn/faq/">FAQ</a>
+        <a href="/blog/">ব্লগ</a>
+        <a href="/ambassadors/">রাষ্ট্রদূত</a>
+        <a href="/privacy">গোপনীয়তা নীতি</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">বাগ রিপোর্ট করুন</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 লাইসেন্স</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">সংবাদ</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass সাবস্ক্রিপশন</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon-এ WebBrain" title="Mastodon-এ WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky-এ WebBrain" title="Bluesky-এ WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord-এ WebBrain" title="Discord-এ WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face-এ WebBrain" title="Hugging Face-এ WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>ভাষা নির্বাচন করুন</span>
+      <a href="/blog/nanbeige-42-3b-bf16-planner-benchmark" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/nanbeige-42-3b-bf16-planner-benchmark" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/nanbeige-42-3b-bf16-planner-benchmark" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/nanbeige-42-3b-bf16-planner-benchmark" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/nanbeige-42-3b-bf16-planner-benchmark" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/nanbeige-42-3b-bf16-planner-benchmark" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/nanbeige-42-3b-bf16-planner-benchmark" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/nanbeige-42-3b-bf16-planner-benchmark" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/nanbeige-42-3b-bf16-planner-benchmark" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/nanbeige-42-3b-bf16-planner-benchmark" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/nanbeige-42-3b-bf16-planner-benchmark" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/nanbeige-42-3b-bf16-planner-benchmark" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/nanbeige-42-3b-bf16-planner-benchmark" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/nanbeige-42-3b-bf16-planner-benchmark" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/nanbeige-42-3b-bf16-planner-benchmark" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/nanbeige-42-3b-bf16-planner-benchmark" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/nanbeige-42-3b-bf16-planner-benchmark" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/nanbeige-42-3b-bf16-planner-benchmark" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/nanbeige-42-3b-bf16-planner-benchmark" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/nanbeige-42-3b-bf16-planner-benchmark" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/nanbeige-42-3b-bf16-planner-benchmark" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/nanbeige-42-3b-bf16-planner-benchmark" hreflang="de" lang="de">Deutsch</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/nanbeige-42-3b-bf16-planner-benchmark","hi":"/blog/hi/nanbeige-42-3b-bf16-planner-benchmark","es":"/blog/es/nanbeige-42-3b-bf16-planner-benchmark","fr":"/blog/fr/nanbeige-42-3b-bf16-planner-benchmark","tr":"/blog/tr/nanbeige-42-3b-bf16-planner-benchmark","zh":"/blog/zh/nanbeige-42-3b-bf16-planner-benchmark","ru":"/blog/ru/nanbeige-42-3b-bf16-planner-benchmark","uk":"/blog/uk/nanbeige-42-3b-bf16-planner-benchmark","ar":"/blog/ar/nanbeige-42-3b-bf16-planner-benchmark","ja":"/blog/ja/nanbeige-42-3b-bf16-planner-benchmark","ko":"/blog/ko/nanbeige-42-3b-bf16-planner-benchmark","id":"/blog/id/nanbeige-42-3b-bf16-planner-benchmark","th":"/blog/th/nanbeige-42-3b-bf16-planner-benchmark","ms":"/blog/ms/nanbeige-42-3b-bf16-planner-benchmark","tl":"/blog/tl/nanbeige-42-3b-bf16-planner-benchmark","he":"/blog/he/nanbeige-42-3b-bf16-planner-benchmark","pt":"/blog/pt/nanbeige-42-3b-bf16-planner-benchmark","vi":"/blog/vi/nanbeige-42-3b-bf16-planner-benchmark","bn":"/blog/bn/nanbeige-42-3b-bf16-planner-benchmark","fa":"/blog/fa/nanbeige-42-3b-bf16-planner-benchmark","nl":"/blog/nl/nanbeige-42-3b-bf16-planner-benchmark","de":"/blog/de/nanbeige-42-3b-bf16-planner-benchmark"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>
