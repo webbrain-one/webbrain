@@ -833,6 +833,8 @@ export default {
   "st.providers.ollama_warning.restart": "포트 11434를 사용 중인 Ollama 데스크톱 앱을 종료한 다음, 다음 명령으로 Ollama를 시작하세요:",
   "st.providers.ollama_warning.base_url": "WebBrain의 Ollama 기본 URL을 http://localhost:11434/v1로 유지하세요. 터미널의 curl 테스트는 브라우저 확장 프로그램 origin을 보내지 않으므로 이 설정 없이도 성공할 수 있습니다.",
   "st.providers.ollama_warning.link": "Ollama 연동 공지 읽기",
+  "st.providers.inception_wind_down.body": "Inception의 직접 Mercury API와 대시보드는 2026년 12월 28일까지 이용할 수 있습니다. 그 이후에는 이 엔드포인트가 요청에 응답하지 않습니다.",
+  "st.providers.inception_wind_down.link": "Inception 종료 공지 읽기",
   "st.provider.field.model_custom": "사용자 지정...",
   "st.vision.heading": "비전",
   "st.transcription.heading": "음성을 텍스트로",

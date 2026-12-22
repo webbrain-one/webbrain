@@ -1359,6 +1359,8 @@ export default {
   'st.providers.ollama_warning.restart': 'Sluit elke Ollama-desktopapp...',
   'st.providers.ollama_warning.base_url': 'Houd WebBrain\'s Ollama basis-URL ingesteld op http://localhost:11434/v1...',
   'st.providers.ollama_warning.link': 'Lees de Ollama-startoverdracht',
+  "st.providers.inception_wind_down.body": "De directe Mercury-API van Inception en het dashboard zijn beschikbaar tot en met 28 december 2026. Daarna verwerkt dit eindpunt geen verzoeken meer.",
+  "st.providers.inception_wind_down.link": "Lees de kennisgeving over de sluiting van Inception",
   'st.skills.cws.heading': 'Chrome Web Store releaseconfiguratie',
   'st.skills.cws.desc_html': 'Deze instellingen verschijnen alleen terwijl de verpakte releaseskill is ingeschakeld...',
   'st.skills.cws.publisher_id': 'Uitgever-ID',

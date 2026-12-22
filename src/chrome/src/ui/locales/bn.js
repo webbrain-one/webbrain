@@ -1025,6 +1025,8 @@ export default {
   'st.providers.ollama_warning.restart': "যেকোনও Ollama ডেস্কটপ অ্যাপটি ইতিমধ্যেই 11434 পোর্ট ধারণ করে ছেড়ে দিন, তারপর এই কমান্ড দিয়ে Ollama শুরু করুন:",
   'st.providers.ollama_warning.base_url': "WebBrain-এর Ollama বেস URL http://localhost:11434/v1. টার্মিনাল কার্ল চেকগুলি এখনও এই সেটিং ছাড়াই কাজ করতে পারে কারণ তারা ব্রাউজার-এক্সটেনশন উত্স পাঠায় না৷",
   'st.providers.ollama_warning.link': "Ollama লঞ্চ হ্যান্ডঅফ পড়ুন",
+  "st.providers.inception_wind_down.body": "Inception-এর সরাসরি Mercury API এবং ড্যাশবোর্ড 28 ডিসেম্বর 2026 পর্যন্ত উপলব্ধ। এরপর এই এন্ডপয়েন্টটি অনুরোধ গ্রহণ করা বন্ধ করবে।",
+  "st.providers.inception_wind_down.link": "Inception-এর বন্ধের নোটিশ পড়ুন",
   'st.providers.compat.title': "উন্নত মডেল সামঞ্জস্য",
   'st.providers.compat.blurb': "এইগুলিকে অটোতে রাখুন যদি না মডেল বা এন্ডপয়েন্ট নথি একটি ভিন্ন অনুরোধের চুক্তি না করে।",
   'st.providers.compat.preset': "সামঞ্জস্য প্রিসেট",
