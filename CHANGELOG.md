@@ -6,6 +6,26 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+## [56.0.0] - 2026-12-22
+
+### Added
+- **Near-live offline Whisper previews**: Chrome and Firefox show a provisional transcript centered above the composer while you speak to offline Whisper in Companion. Unconfirmed audio stays in order, only the final transcript is appended to the draft, and Stop cancels a pending preview and prioritizes the full recording. (#808, #821)
+- **Faster Companion Whisper on Windows**: Companion adds optional CUDA support for Windows x64 with an NVIDIA driver supporting CUDA 12.4 or newer (736 MB bundle, Install CUDA support under Models → Offline dictation; removing it keeps the CPU runtime), an isolated worker that keeps the model loaded across previews and finals and unloads after two idle minutes, adaptive CPU threads and shorter processing windows with a full-window retry on empty or looping output, a Settings → Speech language choice for Companion dictation (Auto by default), early Auto language detection shared within one recording at 85% confidence or better, and a first preview after 1.3 seconds when CUDA is confirmed instead of the usual 2.5 seconds on CPU. (#820, #821)
+- **Natural macOS voice commands and reviewed app switching**: exact shortcuts still run locally, while unrecognized multilingual commands go to the selected language model and explicit Ask, Act, and Desktop requests go straight to their review flows. Companion can switch between reviewed macOS apps and windows, rechecks ambiguous switches, gives each running app its own discovery timeout, and distinguishes browser delivery in the HUD; scrolling a verified scroll bar and focusing a uniquely matched open window can run automatically, while button presses, selections, text changes, and notes carried between windows need approval. (#811, #812)
+- **Voice tray, cursor HUD, and saved command models**: enable the macOS shortcut from the Companion menu bar, follow microphone levels, progress, and reviews in a small indicator beside the pointer that stops the current command with × or Escape without disabling the shortcut, and save language and vision model choices (including Off) under Offline dictation so they persist across restarts; setup now leads with the active provider and sharing notice. (#809, #813)
+- **Faster Compass voice commands**: enabling the shortcut or holding push-to-talk preloads the verified Whisper worker, brief Mac commands use a shorter audio context with a full-window retry, and Companion starts the Compass TLS connection while Whisper transcribes (no audio, transcript, or device ID is sent; exact shortcuts discard it and unused connections expire after two seconds). The benchmark and method are published in `docs/companion-voice-latency.md`. (#814, #815)
+- **Resume a guard-blocked run from the side panel**: when a pre-dispatch action guard first blocks a step in an interactive run, the panel pauses with **Turn off guards and continue this run** for that run only or **Keep guards on**, keeping completed work and resuming with a fresh decision from the blocked step. The choice binds to the current request and tab, Stop, a correction, or clearing the conversation dismisses it, saved messages cannot grant it, and the next run reads the saved preference again; site permissions, explicit refusals, and page errors never offer it, and scheduled and cloud runs never wait for it. Chrome and Firefox. (#816)
+- **Language menus and Murshid hero**: the homepage and both side panels list languages in two columns without flag images, and the Murshid site hero background gains a subtle 3D tensor hover effect. (#806, #3546)
+
+### Changed
+- **Compass is the default voice model**: metered WebBrain Compass voice commands are now the default for language and vision and use the weekly allowance, including on Free, while the dedicated voice endpoint cannot serve arbitrary chat and does not enable the paid **Serve WebBrain Compass** option for other apps. (#812)
+- **Companion 0.5.0 and Murshid 0.1.12**: released for macOS voice support. (#807)
+
+### Fixed
+- **X and Bluesky action checks and list progress**: Follow and Unfollow now count as consequential profile actions separate from publishing, profile menus and conversation openers stay preparatory, and a planned private Send click or Enter is classified only after the recipient, native editor, and draft are verified and rechecked before dispatch, with a delivery receipt still required. Repeated actions preserve list progress: untouched accounts stay pending on a partial outcome instead of failing in a blanket update, pasted whole-list follow counts are reconciled to the rows in the task, and refused vision clicks are matched to the same nearby mark across incidental updates such as Tab focus. Chrome and Firefox. (#816)
+- **Offline transcripts from stdin**: restored Companion transcripts when `whisper-cli` reads audio from stdin. (#818)
+- **Saved pairing key display**: a saved Companion voice pairing key now shows masked in Settings. Chrome and Firefox. (#810)
+
 ## [55.0.0] - 2026-12-20
 
 ### Added
