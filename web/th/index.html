@@ -619,13 +619,6 @@
       flex: 0 0 auto;
       color: var(--text);
     }
-    .language-picker-option-flag {
-      display: block;
-      flex: 0 0 auto;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      background: var(--tint-soft);
-    }
     .language-picker-code {
       min-width: 18px;
       color: var(--text);
@@ -649,10 +642,13 @@
       z-index: 110;
       top: calc(100% + 8px);
       right: 0;
-      width: 236px;
+      width: 320px;
       max-width: calc(100vw - 20px);
       max-height: min(384px, 68vh);
       overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2px;
       padding: 6px;
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -692,11 +688,11 @@
       z-index: 1;
       width: 100%;
       display: grid;
-      grid-template-columns: 24px minmax(0, 1fr) 24px 14px;
+      grid-template-columns: minmax(0, 1fr) auto 12px;
       align-items: center;
-      gap: 9px;
-      min-height: 38px;
-      padding: 7px 8px;
+      gap: 6px;
+      min-height: 34px;
+      padding: 6px 8px;
       background: transparent;
       color: var(--text);
       border: 0;
@@ -716,11 +712,6 @@
     .language-picker-option[aria-selected="true"] {
       background: transparent;
       box-shadow: inset 2px 0 0 var(--accent);
-    }
-    .language-picker-option-flag {
-      width: 24px;
-      height: 18px;
-      border-radius: 3px;
     }
     .language-picker-option-name {
       min-width: 0;
@@ -4782,7 +4773,7 @@
     })();
   </script>
 
-  <!-- Progressive enhancement: the flag picker is JS-only, so without scripting
+  <!-- Progressive enhancement: the language picker is JS-only, so without scripting
        we hide it and reveal a real <a href> language list in the footer. -->
   <noscript>
     <style>
@@ -7048,12 +7039,12 @@
 
   <!-- Translate-glyph trigger, path-preserving language picker. The closed
        button shows a language glyph plus the locale code; the open listbox
-       still lists every language with its flag. The native select remains a
-       hidden value source while the visible listbox mirrors the extension UI. -->
+       lists every language in two columns without flags. The native select
+       remains a hidden value source while the visible listbox mirrors the
+       extension UI. -->
 <script>
   (function () {
     const LOCALES = ['en', 'es', 'fr', 'tr', 'zh', 'ru', 'uk', 'ar', 'ja', 'ko', 'id', 'th', 'ms', 'tl', 'he', 'hi', 'pt', 'vi', 'bn', 'fa', 'nl', 'de', 'az', 'el', 'ku', 'bg', 'ro', 'ka'];
-    const FLAG_CODES = {"en":"us","es":"es","fr":"fr","tr":"tr","zh":"cn","ru":"ru","uk":"ua","ar":"sa","ja":"jp","ko":"kr","id":"id","th":"th","ms":"my","tl":"ph","he":"il","hi":"in","pt":"br","vi":"vn","bn":"bd","fa":"ir","nl":"nl","de":"de","az":"az","el":"gr","ku":"ku","bg":"bg","ro":"ro","ka":"ge"};
     const picker = document.getElementById('language-picker');
     const sel = document.getElementById('lang-dropdown');
     const trigger = document.getElementById('language-picker-btn');
@@ -7064,10 +7055,6 @@
     const controlLabel = trigger.getAttribute('aria-label') || 'Select language';
     let typeahead = '';
     let typeaheadTimer = null;
-
-    function flagSrc(code) {
-      return '/assets/flags/' + FLAG_CODES[code] + '.svg';
-    }
 
     function options() {
       return Array.from(menu.querySelectorAll('.language-picker-option'));
@@ -7161,13 +7148,6 @@
       button.setAttribute('aria-selected', 'false');
       button.dataset.value = code;
       button.dataset.search = (code + ' ' + option.textContent).toLocaleLowerCase();
-
-      const flag = document.createElement('img');
-      flag.className = 'language-picker-option-flag';
-      flag.src = flagSrc(code);
-      flag.alt = '';
-      flag.setAttribute('aria-hidden', 'true');
-      button.appendChild(flag);
 
       const name = document.createElement('span');
       name.className = 'language-picker-option-name';
