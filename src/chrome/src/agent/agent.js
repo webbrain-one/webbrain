@@ -11998,6 +11998,8 @@ export class Agent extends LoopDetector {
             function: { name: chunk.content?.name || '', arguments: '' },
           });
         } else if (chunk?.type === 'tool_call_delta') {
+          // Synthesized index of the latest call. It assumes a stream never mixes
+          // tool_call_start/_delta with tool_call chunks; only Anthropic sends these.
           const index = Math.max(0, toolCalls.size - 1);
           mergeToolCall({
             index,
