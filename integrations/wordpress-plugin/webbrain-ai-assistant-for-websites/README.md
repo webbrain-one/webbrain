@@ -18,13 +18,13 @@ A production-ready WordPress plugin that integrates the official [WebBrain for W
 
 ## Structure
 
-- `webbrain-ai-assistant.php` — Plugin header, constants, activation hook, bootstrap.
+- `webbrain-ai-assistant-for-websites.php` — Plugin header, constants, activation hook, bootstrap.
 - `includes/class-settings.php` — Native Settings API page, onboarding, validation, privacy policy guide content.
 - `includes/class-embed.php` — Script registration/enqueuing, exclusions, targeting, deduplication, consent gate loader.
 - `includes/class-ask-button.php` — Gutenberg block and `[webbrain_ask]` shortcode renderer.
 - `blocks/ask-button/` — `block.json`, editor script (`index.js`), shared button stylesheet (`style.css`).
 - `assets/css/` & `assets/js/` — Admin settings UI and local visitor consent gate.
-- `languages/webbrain-ai-assistant.pot` — Translation template.
+- `languages/webbrain-ai-assistant-for-websites.pot` — Translation template.
 - `uninstall.php` — Single-site and Multisite cleanup.
 - `readme.txt` — WordPress.org directory readme.
 
@@ -41,7 +41,7 @@ Optional `class` attribute accepts extra CSS classes.
 Syntax check:
 
 ```bash
-find webbrain-ai-assistant -name '*.php' -exec php -l {} +
+find webbrain-ai-assistant-for-websites -name '*.php' -exec php -l {} +
 ```
 
 Filter hook for overriding targeting on eligible public pages (cannot bypass missing consent or excluded contexts):

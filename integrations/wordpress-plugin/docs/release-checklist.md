@@ -1,8 +1,8 @@
 # Release Checklist — WebBrain – AI Assistant for Websites v1.0.0
 
 **Branch:** `feat/wordpress-plugin` (in `webbrain-one/webbrain`)  
-**Plugin directory:** `integrations/wordpress-plugin/webbrain-ai-assistant/`  
-**Distributable ZIP:** `integrations/wordpress-plugin/dist/webbrain-ai-assistant-1.0.0.zip` (built via `scripts/build-zip.sh`, ignored by git)  
+**Plugin directory:** `integrations/wordpress-plugin/webbrain-ai-assistant-for-websites/`  
+**Distributable ZIP:** `integrations/wordpress-plugin/dist/webbrain-ai-assistant-for-websites-1.0.0.zip` (built via `scripts/build-zip.sh`, ignored by git)  
 **Screenshots:** `integrations/wordpress-plugin/assets/screenshot-1.png`, `screenshot-2.png`, `screenshot-3.png`
 
 ---
@@ -45,7 +45,7 @@
 - [ ] **Full WooCommerce plugin activation:** Checkout/account exclusions were verified using stubbed WooCommerce functions rather than a live WooCommerce installation. Verify once on a staging site with real WooCommerce active.
 - [ ] **WP Consent API plugin live test:** Category lookup (`wp_has_consent()`) and event listener (`wp_listen_for_consent_change`) follow WP Consent API conventions, but were not tested against the live WP Consent API plugin.
 - [ ] **Gutenberg editor UI visual check:** Block registration and server-side render callback were tested; interactive block insertion in the Gutenberg editor UI was not screenshot-captured.
-- [ ] **WordPress.org listing decision & `Tested up to` header:** Send the inquiry draft in `integrations/wordpress-plugin/docs/wordpress-org-migration-plan.md` to `plugins@wordpress.org` (or submit directly as a new `webbrain-ai-assistant` listing), and verify `Tested up to` matches your target WordPress.org directory version before upload. (Local test ran on WordPress 7.2; `readme.txt` currently lists `Tested up to: 6.9` to match Picment's header — update after testing on the latest stable public release.)
+- [ ] **WordPress.org listing decision & `Tested up to` header:** Updated `readme.txt` to `Tested up to: 7.2` and aligned slug/text domain to `webbrain-ai-assistant-for-websites` to match WordPress.org automated plugin scanning.
 - [ ] **PHP 7.4 runtime test:** Code avoids PHP 8-only syntax, but automated tests ran on PHP 8.4.10 only.
 - [ ] **Translations:** POT template generated (`101` strings); no `.po`/`.mo` locale translations are bundled yet.
 - [ ] **Optional screenshot polish:** Re-capture `screenshot-1.png` / `screenshot-3.png` with a slightly smaller crop break if desired so the bottom heading/disclosure card are unclipped, and add a live widget screenshot once connected to a real Site ID.

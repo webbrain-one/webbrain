@@ -145,10 +145,10 @@ class WebBrain_AI_Assistant_Ask_Button {
 		$question = trim( sanitize_textarea_field( $question ) );
 
 		if ( '' === $label ) {
-			$label = __( 'Ask about this page', 'webbrain-ai-assistant' );
+			$label = __( 'Ask about this page', 'webbrain-ai-assistant-for-websites' );
 		}
 		if ( '' === $question ) {
-			$question = __( 'Summarize this page and explain its key points.', 'webbrain-ai-assistant' );
+			$question = __( 'Summarize this page and explain its key points.', 'webbrain-ai-assistant-for-websites' );
 		}
 
 		$classes = array( 'webbrain-ask-button' );

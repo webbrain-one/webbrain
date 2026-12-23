@@ -4,10 +4,10 @@ Official WordPress integration for [WebBrain for Websites](https://www.webbrain.
 
 ## Directory Layout
 
-- [`webbrain-ai-assistant/`](webbrain-ai-assistant/) — WordPress plugin source (GPL v2 or later).
+- [`webbrain-ai-assistant-for-websites/`](webbrain-ai-assistant-for-websites/) — WordPress plugin source (GPL v2 or later).
 - [`assets/`](assets/) — WordPress.org Plugin Directory screenshots (`screenshot-1.png` – `screenshot-3.png`).
 - [`docs/`](docs/) — [Release checklist](docs/release-checklist.md) and [WordPress.org migration plan / inquiry draft](docs/wordpress-org-migration-plan.md).
-- [`scripts/build-zip.sh`](scripts/build-zip.sh) — Builds a clean distributable ZIP at `dist/webbrain-ai-assistant-<version>.zip` (ignored by git).
+- [`scripts/build-zip.sh`](scripts/build-zip.sh) — Builds a clean distributable ZIP at `dist/webbrain-ai-assistant-for-websites-<version>.zip` (ignored by git).
 
 ## Build Distributable ZIP
 
@@ -18,7 +18,7 @@ Official WordPress integration for [WebBrain for Websites](https://www.webbrain.
 ## Lint PHP Files
 
 ```bash
-find integrations/wordpress-plugin/webbrain-ai-assistant -name '*.php' -exec php -l {} +
+find integrations/wordpress-plugin/webbrain-ai-assistant-for-websites -name '*.php' -exec php -l {} +
 ```
 
 ## Links

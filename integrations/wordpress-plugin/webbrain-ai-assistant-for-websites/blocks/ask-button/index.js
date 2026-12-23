@@ -23,10 +23,10 @@
 				className: 'wp-block-webbrain-ai-assistant-ask-button',
 			} );
 
-			var label = attributes.label || __( 'Ask about this page', 'webbrain-ai-assistant' );
+			var label = attributes.label || __( 'Ask about this page', 'webbrain-ai-assistant-for-websites' );
 			var question =
 				attributes.question ||
-				__( 'Summarize this page and explain its key points.', 'webbrain-ai-assistant' );
+				__( 'Summarize this page and explain its key points.', 'webbrain-ai-assistant-for-websites' );
 
 			return el(
 				Fragment,
@@ -37,18 +37,18 @@
 					el(
 						PanelBody,
 						{
-							title: __( 'Ask Button Settings', 'webbrain-ai-assistant' ),
+							title: __( 'Ask Button Settings', 'webbrain-ai-assistant-for-websites' ),
 							initialOpen: true,
 						},
 						el( TextControl, {
-							label: __( 'Button Label', 'webbrain-ai-assistant' ),
+							label: __( 'Button Label', 'webbrain-ai-assistant-for-websites' ),
 							value: attributes.label,
 							onChange: function ( value ) {
 								setAttributes( { label: value } );
 							},
 						} ),
 						el( TextareaControl, {
-							label: __( 'Question to Ask', 'webbrain-ai-assistant' ),
+							label: __( 'Question to Ask', 'webbrain-ai-assistant-for-websites' ),
 							help: __(
 								'Sent only when a visitor clicks the button. Uses WebBrain Ask mode (read-only).',
 								'webbrain-ai-assistant'

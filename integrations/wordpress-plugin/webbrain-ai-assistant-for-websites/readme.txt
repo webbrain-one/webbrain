@@ -2,7 +2,7 @@
 Contributors:      baracksokullu
 Tags:              ai, assistant, chatbot, page assistant, webbrain
 Requires at least: 6.0
-Tested up to:      6.9
+Tested up to:      7.2
 Requires PHP:      7.4
 Stable tag:        1.0.0
 License:           GPLv2 or later
@@ -35,7 +35,7 @@ Public development repository: https://github.com/webbrain-one/webbrain/tree/mai
 
 == Installation ==
 
-1. Upload the `webbrain-ai-assistant` folder to `/wp-content/plugins/`, or install the plugin ZIP via **Plugins → Add New Plugin → Upload Plugin**.
+1. Upload the `webbrain-ai-assistant-for-websites` folder to `/wp-content/plugins/`, or install the plugin ZIP via **Plugins → Add New Plugin → Upload Plugin**.
 2. Activate **WebBrain – AI Assistant for Websites** through the **Plugins** menu in WordPress.
 3. Go to **Settings → WebBrain**.
 4. Create a free site in the [WebBrain dashboard](https://sites.webbrain.one/dashboard), add your domain, and keep Behavior set to **Ask only** for initial setup.

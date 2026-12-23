@@ -8,7 +8,7 @@
 	"icon": "format-chat",
 	"description": "Add an explicit visitor-triggered button that asks WebBrain about the current page (no automatic AI requests on page load).",
 	"keywords": [ "webbrain", "ai", "assistant", "ask", "explain" ],
-	"textdomain": "webbrain-ai-assistant",
+	"textdomain": "webbrain-ai-assistant-for-websites",
 	"attributes": {
 		"label": {
 			"type": "string",

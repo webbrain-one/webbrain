@@ -354,7 +354,7 @@ class WebBrain_AI_Assistant_Embed {
 		);
 
 		$custom_label = isset( $settings['visitor_consent_label'] ) ? trim( (string) $settings['visitor_consent_label'] ) : '';
-		$button_label = '' !== $custom_label ? $custom_label : __( 'Enable AI Assistant', 'webbrain-ai-assistant' );
+		$button_label = '' !== $custom_label ? $custom_label : __( 'Enable AI Assistant', 'webbrain-ai-assistant-for-websites' );
 
 		$config = array(
 			'embedUrl'   => WEBBRAIN_AI_ASSISTANT_EMBED_URL,
@@ -363,11 +363,11 @@ class WebBrain_AI_Assistant_Embed {
 			'storageKey' => 'webbrain_ai_assistant_consent',
 			'strings'    => array(
 				'toggleLabel' => $button_label,
-				'title'       => __( 'Load WebBrain AI Assistant?', 'webbrain-ai-assistant' ),
-				'message'     => __( 'This assistant is provided by WebBrain (sites.webbrain.one). Loading it connects to WebBrain servers. When you ask a question, your message and relevant page content are sent to WebBrain and its configured AI provider. Chats may be saved by the site manager if enabled.', 'webbrain-ai-assistant' ),
-				'acceptLabel' => __( 'Load Assistant', 'webbrain-ai-assistant' ),
-				'cancelLabel' => __( 'Not now', 'webbrain-ai-assistant' ),
-				'privacyText' => __( 'Privacy Policy', 'webbrain-ai-assistant' ),
+				'title'       => __( 'Load WebBrain AI Assistant?', 'webbrain-ai-assistant-for-websites' ),
+				'message'     => __( 'This assistant is provided by WebBrain (sites.webbrain.one). Loading it connects to WebBrain servers. When you ask a question, your message and relevant page content are sent to WebBrain and its configured AI provider. Chats may be saved by the site manager if enabled.', 'webbrain-ai-assistant-for-websites' ),
+				'acceptLabel' => __( 'Load Assistant', 'webbrain-ai-assistant-for-websites' ),
+				'cancelLabel' => __( 'Not now', 'webbrain-ai-assistant-for-websites' ),
+				'privacyText' => __( 'Privacy Policy', 'webbrain-ai-assistant-for-websites' ),
 				'privacyUrl'  => WEBBRAIN_AI_ASSISTANT_PRIVACY_URL,
 			),
 		);

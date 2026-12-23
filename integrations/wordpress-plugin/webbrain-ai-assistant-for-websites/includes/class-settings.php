@@ -132,8 +132,8 @@ class WebBrain_AI_Assistant_Settings {
 	 */
 	public function add_options_page() {
 		add_options_page(
-			__( 'WebBrain – AI Assistant for Websites', 'webbrain-ai-assistant' ),
-			__( 'WebBrain', 'webbrain-ai-assistant' ),
+			__( 'WebBrain – AI Assistant for Websites', 'webbrain-ai-assistant-for-websites' ),
+			__( 'WebBrain', 'webbrain-ai-assistant-for-websites' ),
 			'manage_options',
 			self::PAGE_SLUG,
 			array( $this, 'render_settings_page' )
@@ -151,7 +151,7 @@ class WebBrain_AI_Assistant_Settings {
 		$link         = sprintf(
 			'<a href="%s">%s</a>',
 			esc_url( $settings_url ),
-			esc_html__( 'Settings', 'webbrain-ai-assistant' )
+			esc_html__( 'Settings', 'webbrain-ai-assistant-for-websites' )
 		);
 		array_unshift( $links, $link );
 		return $links;
@@ -202,14 +202,14 @@ class WebBrain_AI_Assistant_Settings {
 
 		add_settings_section(
 			'webbrain_ai_assistant_connection',
-			__( 'Connection & Opt-In', 'webbrain-ai-assistant' ),
+			__( 'Connection & Opt-In', 'webbrain-ai-assistant-for-websites' ),
 			array( $this, 'render_connection_section_intro' ),
 			self::PAGE_SLUG
 		);
 
 		add_settings_field(
 			'webbrain_ai_assistant_enabled',
-			__( 'Enable Assistant', 'webbrain-ai-assistant' ),
+			__( 'Enable Assistant', 'webbrain-ai-assistant-for-websites' ),
 			array( $this, 'field_enabled' ),
 			self::PAGE_SLUG,
 			'webbrain_ai_assistant_connection'
@@ -217,7 +217,7 @@ class WebBrain_AI_Assistant_Settings {
 
 		add_settings_field(
 			'webbrain_ai_assistant_site_id',
-			__( 'WebBrain Site ID', 'webbrain-ai-assistant' ),
+			__( 'WebBrain Site ID', 'webbrain-ai-assistant-for-websites' ),
 			array( $this, 'field_site_id' ),
 			self::PAGE_SLUG,
 			'webbrain_ai_assistant_connection'
@@ -225,7 +225,7 @@ class WebBrain_AI_Assistant_Settings {
 
 		add_settings_field(
 			'webbrain_ai_assistant_consent',
-			__( 'External Service Consent', 'webbrain-ai-assistant' ),
+			__( 'External Service Consent', 'webbrain-ai-assistant-for-websites' ),
 			array( $this, 'field_external_service_consent' ),
 			self::PAGE_SLUG,
 			'webbrain_ai_assistant_connection'
@@ -233,14 +233,14 @@ class WebBrain_AI_Assistant_Settings {
 
 		add_settings_section(
 			'webbrain_ai_assistant_targeting',
-			__( 'Page Targeting', 'webbrain-ai-assistant' ),
+			__( 'Page Targeting', 'webbrain-ai-assistant-for-websites' ),
 			array( $this, 'render_targeting_section_intro' ),
 			self::PAGE_SLUG
 		);
 
 		add_settings_field(
 			'webbrain_ai_assistant_targeting_mode',
-			__( 'Where to Load', 'webbrain-ai-assistant' ),
+			__( 'Where to Load', 'webbrain-ai-assistant-for-websites' ),
 			array( $this, 'field_targeting_mode' ),
 			self::PAGE_SLUG,
 			'webbrain_ai_assistant_targeting'
@@ -248,7 +248,7 @@ class WebBrain_AI_Assistant_Settings {
 
 		add_settings_field(
 			'webbrain_ai_assistant_selected_pages',
-			__( 'Selected Pages', 'webbrain-ai-assistant' ),
+			__( 'Selected Pages', 'webbrain-ai-assistant-for-websites' ),
 			array( $this, 'field_selected_pages' ),
 			self::PAGE_SLUG,
 			'webbrain_ai_assistant_targeting'
@@ -256,14 +256,14 @@ class WebBrain_AI_Assistant_Settings {
 
 		add_settings_section(
 			'webbrain_ai_assistant_visitor_consent',
-			__( 'Visitor Consent Controls', 'webbrain-ai-assistant' ),
+			__( 'Visitor Consent Controls', 'webbrain-ai-assistant-for-websites' ),
 			array( $this, 'render_visitor_consent_section_intro' ),
 			self::PAGE_SLUG
 		);
 
 		add_settings_field(
 			'webbrain_ai_assistant_require_visitor_consent',
-			__( 'Load After Consent', 'webbrain-ai-assistant' ),
+			__( 'Load After Consent', 'webbrain-ai-assistant-for-websites' ),
 			array( $this, 'field_require_visitor_consent' ),
 			self::PAGE_SLUG,
 			'webbrain_ai_assistant_visitor_consent'
@@ -271,7 +271,7 @@ class WebBrain_AI_Assistant_Settings {
 
 		add_settings_field(
 			'webbrain_ai_assistant_visitor_consent_category',
-			__( 'WP Consent API Category', 'webbrain-ai-assistant' ),
+			__( 'WP Consent API Category', 'webbrain-ai-assistant-for-websites' ),
 			array( $this, 'field_visitor_consent_category' ),
 			self::PAGE_SLUG,
 			'webbrain_ai_assistant_visitor_consent'
@@ -279,7 +279,7 @@ class WebBrain_AI_Assistant_Settings {
 
 		add_settings_field(
 			'webbrain_ai_assistant_visitor_consent_label',
-			__( 'Consent Prompt Button Label', 'webbrain-ai-assistant' ),
+			__( 'Consent Prompt Button Label', 'webbrain-ai-assistant-for-websites' ),
 			array( $this, 'field_visitor_consent_label' ),
 			self::PAGE_SLUG,
 			'webbrain_ai_assistant_visitor_consent'
@@ -319,7 +319,7 @@ class WebBrain_AI_Assistant_Settings {
 				add_settings_error(
 					WEBBRAIN_AI_ASSISTANT_OPTION_KEY,
 					'webbrain_site_id_prefix_notice',
-					__( 'Site ID saved. Note: Site IDs created in the WebBrain dashboard typically start with "site_". Double-check your ID if the launcher does not appear.', 'webbrain-ai-assistant' ),
+					__( 'Site ID saved. Note: Site IDs created in the WebBrain dashboard typically start with "site_". Double-check your ID if the launcher does not appear.', 'webbrain-ai-assistant-for-websites' ),
 					'info'
 				);
 			}
@@ -328,7 +328,7 @@ class WebBrain_AI_Assistant_Settings {
 			add_settings_error(
 				WEBBRAIN_AI_ASSISTANT_OPTION_KEY,
 				'webbrain_invalid_site_id',
-				__( 'Invalid Site ID. Enter only your WebBrain Site ID (for example, site_abc123), not a URL or script tag.', 'webbrain-ai-assistant' ),
+				__( 'Invalid Site ID. Enter only your WebBrain Site ID (for example, site_abc123), not a URL or script tag.', 'webbrain-ai-assistant-for-websites' ),
 				'error'
 			);
 		}
@@ -344,7 +344,7 @@ class WebBrain_AI_Assistant_Settings {
 				add_settings_error(
 					WEBBRAIN_AI_ASSISTANT_OPTION_KEY,
 					'webbrain_missing_site_id',
-					__( 'The assistant could not be enabled because a valid WebBrain Site ID is required.', 'webbrain-ai-assistant' ),
+					__( 'The assistant could not be enabled because a valid WebBrain Site ID is required.', 'webbrain-ai-assistant-for-websites' ),
 					'error'
 				);
 			} elseif ( ! $output['external_service_consent'] ) {
@@ -352,7 +352,7 @@ class WebBrain_AI_Assistant_Settings {
 				add_settings_error(
 					WEBBRAIN_AI_ASSISTANT_OPTION_KEY,
 					'webbrain_missing_consent',
-					__( 'The assistant could not be enabled until you confirm the external service processing disclosure.', 'webbrain-ai-assistant' ),
+					__( 'The assistant could not be enabled until you confirm the external service processing disclosure.', 'webbrain-ai-assistant-for-websites' ),
 					'error'
 				);
 			} else {
@@ -412,14 +412,14 @@ class WebBrain_AI_Assistant_Settings {
 			'<p>%3$s</p>' .
 			'<p>%4$s</p>' .
 			'<p>%5$s</p>',
-			esc_html__( 'WebBrain for Websites AI Assistant', 'webbrain-ai-assistant' ),
-			esc_html__( 'When enabled, this website loads the WebBrain for Websites embed script from https://sites.webbrain.one/embed.js to provide a visitor-facing AI assistant that can answer questions about the page being viewed. This is a hosted external service, not a local-only widget.', 'webbrain-ai-assistant' ),
-			esc_html__( 'On pages where the assistant loads, the browser fetches public widget configuration from sites.webbrain.one (and may send a one-time installation confirmation if pending). No AI question is sent automatically on page load.', 'webbrain-ai-assistant' ),
-			esc_html__( 'When a visitor submits a question, the visitor message, current conversation context, page URL and title, and relevant page content (read as an accessibility tree with password, hidden, and credential field values redacted) are transmitted to sites.webbrain.one and forwarded to the AI model provider configured for the site.', 'webbrain-ai-assistant' ),
+			esc_html__( 'WebBrain for Websites AI Assistant', 'webbrain-ai-assistant-for-websites' ),
+			esc_html__( 'When enabled, this website loads the WebBrain for Websites embed script from https://sites.webbrain.one/embed.js to provide a visitor-facing AI assistant that can answer questions about the page being viewed. This is a hosted external service, not a local-only widget.', 'webbrain-ai-assistant-for-websites' ),
+			esc_html__( 'On pages where the assistant loads, the browser fetches public widget configuration from sites.webbrain.one (and may send a one-time installation confirmation if pending). No AI question is sent automatically on page load.', 'webbrain-ai-assistant-for-websites' ),
+			esc_html__( 'When a visitor submits a question, the visitor message, current conversation context, page URL and title, and relevant page content (read as an accessibility tree with password, hidden, and credential field values redacted) are transmitted to sites.webbrain.one and forwarded to the AI model provider configured for the site.', 'webbrain-ai-assistant-for-websites' ),
 			sprintf(
 				wp_kses(
 					/* translators: 1: Privacy policy link, 2: Documentation privacy link */
-					__( 'By default, WebBrain keeps usage counts and saves visitor messages and replies so authorized site managers can review Chat History in the WebBrain dashboard (site managers can turn off future saving under Settings → Save visitor chats). Review the <a href="%1$s" target="_blank" rel="noopener noreferrer">WebBrain Privacy Policy</a> and <a href="%2$s" target="_blank" rel="noopener noreferrer">WebBrain for Websites privacy documentation</a> for full details.', 'webbrain-ai-assistant' ),
+					__( 'By default, WebBrain keeps usage counts and saves visitor messages and replies so authorized site managers can review Chat History in the WebBrain dashboard (site managers can turn off future saving under Settings → Save visitor chats). Review the <a href="%1$s" target="_blank" rel="noopener noreferrer">WebBrain Privacy Policy</a> and <a href="%2$s" target="_blank" rel="noopener noreferrer">WebBrain for Websites privacy documentation</a> for full details.', 'webbrain-ai-assistant-for-websites' ),
 					array(
 						'a' => array(
 							'href'   => array(),
@@ -434,7 +434,7 @@ class WebBrain_AI_Assistant_Settings {
 		);
 
 		wp_add_privacy_policy_content(
-			__( 'WebBrain – AI Assistant for Websites', 'webbrain-ai-assistant' ),
+			__( 'WebBrain – AI Assistant for Websites', 'webbrain-ai-assistant-for-websites' ),
 			$content
 		);
 	}
@@ -445,7 +445,7 @@ class WebBrain_AI_Assistant_Settings {
 	 * @return void
 	 */
 	public function render_connection_section_intro() {
-		echo '<p>' . esc_html__( 'No external scripts or network requests are made until you provide a valid Site ID, confirm the disclosure below, and enable the assistant.', 'webbrain-ai-assistant' ) . '</p>';
+		echo '<p>' . esc_html__( 'No external scripts or network requests are made until you provide a valid Site ID, confirm the disclosure below, and enable the assistant.', 'webbrain-ai-assistant-for-websites' ) . '</p>';
 	}
 
 	/**
@@ -454,7 +454,7 @@ class WebBrain_AI_Assistant_Settings {
 	 * @return void
 	 */
 	public function render_targeting_section_intro() {
-		echo '<p>' . esc_html__( 'Choose which public pages should load the WebBrain assistant. Admin screens, login/registration pages, previews, private or password-protected content, and WooCommerce checkout/account pages are always excluded by default.', 'webbrain-ai-assistant' ) . '</p>';
+		echo '<p>' . esc_html__( 'Choose which public pages should load the WebBrain assistant. Admin screens, login/registration pages, previews, private or password-protected content, and WooCommerce checkout/account pages are always excluded by default.', 'webbrain-ai-assistant-for-websites' ) . '</p>';
 	}
 
 	/**
@@ -463,7 +463,7 @@ class WebBrain_AI_Assistant_Settings {
 	 * @return void
 	 */
 	public function render_visitor_consent_section_intro() {
-		echo '<p>' . esc_html__( 'Optionally hold back the external embed.js script in visitors’ browsers until they give explicit consent. When active, the plugin serves a lightweight local prompt or honors the WP Consent API if installed.', 'webbrain-ai-assistant' ) . '</p>';
+		echo '<p>' . esc_html__( 'Optionally hold back the external embed.js script in visitors’ browsers until they give explicit consent. When active, the plugin serves a lightweight local prompt or honors the WP Consent API if installed.', 'webbrain-ai-assistant-for-websites' ) . '</p>';
 	}
 
 	/**
@@ -483,10 +483,10 @@ class WebBrain_AI_Assistant_Settings {
 				value="1"
 				<?php checked( $settings['enabled'] ); ?>
 			/>
-			<?php esc_html_e( 'Load the WebBrain assistant on matching public pages', 'webbrain-ai-assistant' ); ?>
+			<?php esc_html_e( 'Load the WebBrain assistant on matching public pages', 'webbrain-ai-assistant-for-websites' ); ?>
 		</label>
 		<p class="description">
-			<?php esc_html_e( 'Disabled by default after installation. Requires both a valid Site ID and external service consent.', 'webbrain-ai-assistant' ); ?>
+			<?php esc_html_e( 'Disabled by default after installation. Requires both a valid Site ID and external service consent.', 'webbrain-ai-assistant-for-websites' ); ?>
 		</p>
 		<?php
 	}
@@ -515,7 +515,7 @@ class WebBrain_AI_Assistant_Settings {
 			printf(
 				wp_kses(
 					/* translators: %s: WebBrain dashboard URL */
-					__( 'Copy your Site ID from Settings or Install in the <a href="%s" target="_blank" rel="noopener noreferrer">WebBrain dashboard</a>. Paste only the ID, not the full script tag.', 'webbrain-ai-assistant' ),
+					__( 'Copy your Site ID from Settings or Install in the <a href="%s" target="_blank" rel="noopener noreferrer">WebBrain dashboard</a>. Paste only the ID, not the full script tag.', 'webbrain-ai-assistant-for-websites' ),
 					array(
 						'a' => array(
 							'href'   => array(),
@@ -548,10 +548,10 @@ class WebBrain_AI_Assistant_Settings {
 				value="1"
 				<?php checked( $settings['external_service_consent'] ); ?>
 			/>
-			<?php esc_html_e( 'I understand WebBrain for Websites is a hosted external service (sites.webbrain.one) and consent to loading embed.js and sending visitor questions and page context when visitors interact with it.', 'webbrain-ai-assistant' ); ?>
+			<?php esc_html_e( 'I understand WebBrain for Websites is a hosted external service (sites.webbrain.one) and consent to loading embed.js and sending visitor questions and page context when visitors interact with it.', 'webbrain-ai-assistant-for-websites' ); ?>
 		</label>
 		<p class="description">
-			<?php esc_html_e( 'This widget is not local-only. See the full hosted processing and chat history disclosure below.', 'webbrain-ai-assistant' ); ?>
+			<?php esc_html_e( 'This widget is not local-only. See the full hosted processing and chat history disclosure below.', 'webbrain-ai-assistant-for-websites' ); ?>
 		</p>
 		<?php
 	}
@@ -566,21 +566,21 @@ class WebBrain_AI_Assistant_Settings {
 		$name     = WEBBRAIN_AI_ASSISTANT_OPTION_KEY . '[targeting_mode]';
 		$choices  = array(
 			'all'      => array(
-				'label' => __( 'All public pages', 'webbrain-ai-assistant' ),
-				'desc'  => __( 'Loads on public posts, pages, archives, and front page (excluding default protected contexts).', 'webbrain-ai-assistant' ),
+				'label' => __( 'All public pages', 'webbrain-ai-assistant-for-websites' ),
+				'desc'  => __( 'Loads on public posts, pages, archives, and front page (excluding default protected contexts).', 'webbrain-ai-assistant-for-websites' ),
 			),
 			'posts'    => array(
-				'label' => __( 'Posts only', 'webbrain-ai-assistant' ),
-				'desc'  => __( 'Loads only on single published blog posts.', 'webbrain-ai-assistant' ),
+				'label' => __( 'Posts only', 'webbrain-ai-assistant-for-websites' ),
+				'desc'  => __( 'Loads only on single published blog posts.', 'webbrain-ai-assistant-for-websites' ),
 			),
 			'selected' => array(
-				'label' => __( 'Selected pages only', 'webbrain-ai-assistant' ),
-				'desc'  => __( 'Loads only on the specific published pages checked below.', 'webbrain-ai-assistant' ),
+				'label' => __( 'Selected pages only', 'webbrain-ai-assistant-for-websites' ),
+				'desc'  => __( 'Loads only on the specific published pages checked below.', 'webbrain-ai-assistant-for-websites' ),
 			),
 		);
 		?>
 		<fieldset id="webbrain-targeting-modes">
-			<legend class="screen-reader-text"><?php esc_html_e( 'Page targeting mode', 'webbrain-ai-assistant' ); ?></legend>
+			<legend class="screen-reader-text"><?php esc_html_e( 'Page targeting mode', 'webbrain-ai-assistant-for-websites' ); ?></legend>
 			<?php foreach ( $choices as $mode => $info ) : ?>
 				<label class="webbrain-radio-option">
 					<input
@@ -616,7 +616,7 @@ class WebBrain_AI_Assistant_Settings {
 		?>
 		<div id="webbrain-selected-pages-wrap" class="webbrain-selected-pages">
 			<?php if ( empty( $pages ) ) : ?>
-				<p class="description"><?php esc_html_e( 'No published pages found yet.', 'webbrain-ai-assistant' ); ?></p>
+				<p class="description"><?php esc_html_e( 'No published pages found yet.', 'webbrain-ai-assistant-for-websites' ); ?></p>
 			<?php else : ?>
 				<div class="webbrain-page-checklist">
 					<?php foreach ( $pages as $page ) : ?>
@@ -624,7 +624,7 @@ class WebBrain_AI_Assistant_Settings {
 						$page_id = (int) $page->ID;
 						$title   = '' !== trim( $page->post_title ) ? $page->post_title : sprintf(
 							/* translators: %d: post ID */
-							__( '(no title — #%d)', 'webbrain-ai-assistant' ),
+							__( '(no title — #%d)', 'webbrain-ai-assistant-for-websites' ),
 							$page_id
 						);
 						?>
@@ -641,7 +641,7 @@ class WebBrain_AI_Assistant_Settings {
 				</div>
 			<?php endif; ?>
 			<p class="description">
-				<?php esc_html_e( 'Used when "Selected pages only" is chosen above. WooCommerce checkout and account pages remain excluded even if selected.', 'webbrain-ai-assistant' ); ?>
+				<?php esc_html_e( 'Used when "Selected pages only" is chosen above. WooCommerce checkout and account pages remain excluded even if selected.', 'webbrain-ai-assistant-for-websites' ); ?>
 			</p>
 		</div>
 		<?php
@@ -664,10 +664,10 @@ class WebBrain_AI_Assistant_Settings {
 				value="1"
 				<?php checked( $settings['require_visitor_consent'] ); ?>
 			/>
-			<?php esc_html_e( 'Wait for visitor consent before loading embed.js', 'webbrain-ai-assistant' ); ?>
+			<?php esc_html_e( 'Wait for visitor consent before loading embed.js', 'webbrain-ai-assistant-for-websites' ); ?>
 		</label>
 		<p class="description">
-			<?php esc_html_e( 'Recommended for GDPR/ePrivacy regions. No request goes to sites.webbrain.one until the visitor clicks the local consent trigger or approves the matching WP Consent API category.', 'webbrain-ai-assistant' ); ?>
+			<?php esc_html_e( 'Recommended for GDPR/ePrivacy regions. No request goes to sites.webbrain.one until the visitor clicks the local consent trigger or approves the matching WP Consent API category.', 'webbrain-ai-assistant-for-websites' ); ?>
 		</p>
 		<?php
 	}
@@ -681,9 +681,9 @@ class WebBrain_AI_Assistant_Settings {
 		$settings   = $this->get_settings();
 		$name       = WEBBRAIN_AI_ASSISTANT_OPTION_KEY . '[visitor_consent_category]';
 		$categories = array(
-			'preferences' => __( 'Preferences (recommended)', 'webbrain-ai-assistant' ),
-			'functional'  => __( 'Functional', 'webbrain-ai-assistant' ),
-			'marketing'   => __( 'Marketing', 'webbrain-ai-assistant' ),
+			'preferences' => __( 'Preferences (recommended)', 'webbrain-ai-assistant-for-websites' ),
+			'functional'  => __( 'Functional', 'webbrain-ai-assistant-for-websites' ),
+			'marketing'   => __( 'Marketing', 'webbrain-ai-assistant-for-websites' ),
 		);
 		?>
 		<select id="webbrain_ai_assistant_visitor_consent_category" name="<?php echo esc_attr( $name ); ?>">
@@ -696,9 +696,9 @@ class WebBrain_AI_Assistant_Settings {
 		<p class="description">
 			<?php
 			if ( function_exists( 'wp_has_consent' ) ) {
-				esc_html_e( 'WP Consent API detected. The plugin will check this consent category automatically.', 'webbrain-ai-assistant' );
+				esc_html_e( 'WP Consent API detected. The plugin will check this consent category automatically.', 'webbrain-ai-assistant-for-websites' );
 			} else {
-				esc_html_e( 'Used when the WP Consent API plugin is active. Otherwise, the built-in local click-to-load consent prompt controls loading.', 'webbrain-ai-assistant' );
+				esc_html_e( 'Used when the WP Consent API plugin is active. Otherwise, the built-in local click-to-load consent prompt controls loading.', 'webbrain-ai-assistant-for-websites' );
 			}
 			?>
 		</p>
@@ -721,10 +721,10 @@ class WebBrain_AI_Assistant_Settings {
 			value="<?php echo esc_attr( $settings['visitor_consent_label'] ); ?>"
 			class="regular-text"
 			maxlength="120"
-			placeholder="<?php esc_attr_e( 'Enable AI Assistant', 'webbrain-ai-assistant' ); ?>"
+			placeholder="<?php esc_attr_e( 'Enable AI Assistant', 'webbrain-ai-assistant-for-websites' ); ?>"
 		/>
 		<p class="description">
-			<?php esc_html_e( 'Optional label for the local floating consent button shown before embed.js loads. Leave blank to use the default text.', 'webbrain-ai-assistant' ); ?>
+			<?php esc_html_e( 'Optional label for the local floating consent button shown before embed.js loads. Leave blank to use the default text.', 'webbrain-ai-assistant-for-websites' ); ?>
 		</p>
 		<?php
 	}
@@ -744,35 +744,35 @@ class WebBrain_AI_Assistant_Settings {
 		$status_class = $is_active ? 'is-active' : ( '' === $settings['site_id'] ? 'is-setup' : 'is-disabled' );
 		?>
 		<div class="wrap webbrain-settings-wrap">
-			<h1><?php esc_html_e( 'WebBrain – AI Assistant for Websites', 'webbrain-ai-assistant' ); ?></h1>
+			<h1><?php esc_html_e( 'WebBrain – AI Assistant for Websites', 'webbrain-ai-assistant-for-websites' ); ?></h1>
 			<p class="webbrain-subtitle">
-				<?php esc_html_e( 'Give visitors an AI assistant powered by the official WebBrain for Websites embed service to explain and answer questions about the page they are reading.', 'webbrain-ai-assistant' ); ?>
+				<?php esc_html_e( 'Give visitors an AI assistant powered by the official WebBrain for Websites embed service to explain and answer questions about the page they are reading.', 'webbrain-ai-assistant-for-websites' ); ?>
 			</p>
 
 			<div class="webbrain-status-banner <?php echo esc_attr( $status_class ); ?>">
 				<span class="webbrain-status-dot" aria-hidden="true"></span>
 				<div>
 					<?php if ( $is_active ) : ?>
-						<strong><?php esc_html_e( 'Assistant is Active', 'webbrain-ai-assistant' ); ?></strong>
+						<strong><?php esc_html_e( 'Assistant is Active', 'webbrain-ai-assistant-for-websites' ); ?></strong>
 						<p>
 							<?php
 							printf(
 								/* translators: %s: configured WebBrain site ID */
-								esc_html__( 'Connected to Site ID %s. Appearance, starter questions, Ask/Act mode, and chat saving are managed in your WebBrain dashboard.', 'webbrain-ai-assistant' ),
+								esc_html__( 'Connected to Site ID %s. Appearance, starter questions, Ask/Act mode, and chat saving are managed in your WebBrain dashboard.', 'webbrain-ai-assistant-for-websites' ),
 								'<code>' . esc_html( $settings['site_id'] ) . '</code>'
 							);
 							?>
 						</p>
 					<?php elseif ( '' === $settings['site_id'] ) : ?>
-						<strong><?php esc_html_e( 'Setup Required — Assistant Disabled', 'webbrain-ai-assistant' ); ?></strong>
-						<p><?php esc_html_e( 'No external scripts are loaded. Follow the 3 steps below to connect your WebBrain site and opt in.', 'webbrain-ai-assistant' ); ?></p>
+						<strong><?php esc_html_e( 'Setup Required — Assistant Disabled', 'webbrain-ai-assistant-for-websites' ); ?></strong>
+						<p><?php esc_html_e( 'No external scripts are loaded. Follow the 3 steps below to connect your WebBrain site and opt in.', 'webbrain-ai-assistant-for-websites' ); ?></p>
 					<?php else : ?>
-						<strong><?php esc_html_e( 'Assistant is Disabled', 'webbrain-ai-assistant' ); ?></strong>
-						<p><?php esc_html_e( 'No external scripts are loaded on public pages until you confirm consent and enable the assistant.', 'webbrain-ai-assistant' ); ?></p>
+						<strong><?php esc_html_e( 'Assistant is Disabled', 'webbrain-ai-assistant-for-websites' ); ?></strong>
+						<p><?php esc_html_e( 'No external scripts are loaded on public pages until you confirm consent and enable the assistant.', 'webbrain-ai-assistant-for-websites' ); ?></p>
 					<?php endif; ?>
 				</div>
 				<a class="button button-secondary" href="<?php echo esc_url( WEBBRAIN_AI_ASSISTANT_DASHBOARD_URL ); ?>" target="_blank" rel="noopener noreferrer">
-					<?php esc_html_e( 'Open WebBrain Dashboard', 'webbrain-ai-assistant' ); ?>
+					<?php esc_html_e( 'Open WebBrain Dashboard', 'webbrain-ai-assistant-for-websites' ); ?>
 				</a>
 			</div>
 
@@ -782,7 +782,7 @@ class WebBrain_AI_Assistant_Settings {
 						<?php
 						printf(
 							/* translators: %d: current blog/site ID */
-							esc_html__( 'WordPress Multisite detected: these settings apply only to this site (Site ID %d). Other sites in your network maintain their own separate WebBrain Site ID and opt-in status.', 'webbrain-ai-assistant' ),
+							esc_html__( 'WordPress Multisite detected: these settings apply only to this site (Site ID %d). Other sites in your network maintain their own separate WebBrain Site ID and opt-in status.', 'webbrain-ai-assistant-for-websites' ),
 							(int) get_current_blog_id()
 						);
 						?>
@@ -791,15 +791,15 @@ class WebBrain_AI_Assistant_Settings {
 			<?php endif; ?>
 
 			<div class="webbrain-card">
-				<h2><?php esc_html_e( 'Quick Onboarding (Recommended: Ask-Only Mode)', 'webbrain-ai-assistant' ); ?></h2>
+				<h2><?php esc_html_e( 'Quick Onboarding (Recommended: Ask-Only Mode)', 'webbrain-ai-assistant-for-websites' ); ?></h2>
 				<ol class="webbrain-onboarding-steps">
 					<li>
-						<strong><?php esc_html_e( 'Create your site at sites.webbrain.one', 'webbrain-ai-assistant' ); ?></strong> —
+						<strong><?php esc_html_e( 'Create your site at sites.webbrain.one', 'webbrain-ai-assistant-for-websites' ); ?></strong> —
 						<?php
 						printf(
 							wp_kses(
 								/* translators: %s: WebBrain dashboard URL */
-								__( 'Open the <a href="%s" target="_blank" rel="noopener noreferrer">WebBrain dashboard</a>, add your site domain, and keep Behavior set to <strong>Ask only</strong> for initial setup. Ask-only mode reads and answers questions about the page without clicking or typing.', 'webbrain-ai-assistant' ),
+								__( 'Open the <a href="%s" target="_blank" rel="noopener noreferrer">WebBrain dashboard</a>, add your site domain, and keep Behavior set to <strong>Ask only</strong> for initial setup. Ask-only mode reads and answers questions about the page without clicking or typing.', 'webbrain-ai-assistant-for-websites' ),
 								array(
 									'a'      => array(
 										'href'   => array(),
@@ -814,17 +814,17 @@ class WebBrain_AI_Assistant_Settings {
 						?>
 					</li>
 					<li>
-						<strong><?php esc_html_e( 'Paste your Site ID below', 'webbrain-ai-assistant' ); ?></strong> —
-						<?php esc_html_e( 'Copy the Site ID (such as site_abc123) from Settings or Install in your WebBrain dashboard.', 'webbrain-ai-assistant' ); ?>
+						<strong><?php esc_html_e( 'Paste your Site ID below', 'webbrain-ai-assistant-for-websites' ); ?></strong> —
+						<?php esc_html_e( 'Copy the Site ID (such as site_abc123) from Settings or Install in your WebBrain dashboard.', 'webbrain-ai-assistant-for-websites' ); ?>
 					</li>
 					<li>
-						<strong><?php esc_html_e( 'Review disclosure, opt in, and save', 'webbrain-ai-assistant' ); ?></strong> —
-						<?php esc_html_e( 'Check the external service consent box, enable the assistant, choose target pages, and save changes.', 'webbrain-ai-assistant' ); ?>
+						<strong><?php esc_html_e( 'Review disclosure, opt in, and save', 'webbrain-ai-assistant-for-websites' ); ?></strong> —
+						<?php esc_html_e( 'Check the external service consent box, enable the assistant, choose target pages, and save changes.', 'webbrain-ai-assistant-for-websites' ); ?>
 					</li>
 				</ol>
 				<p class="webbrain-dashboard-note">
-					<strong><?php esc_html_e( 'Single source of truth:', 'webbrain-ai-assistant' ); ?></strong>
-					<?php esc_html_e( 'Appearance, launcher position and label, greeting, starter questions, site instructions, Highlight to ask, Ask/Act mode, and Chat History saving are configured in the WebBrain dashboard—not duplicated in WordPress. Enable Ask + Act later in the dashboard only if you want visitors to let the assistant fill forms or click buttons.', 'webbrain-ai-assistant' ); ?>
+					<strong><?php esc_html_e( 'Single source of truth:', 'webbrain-ai-assistant-for-websites' ); ?></strong>
+					<?php esc_html_e( 'Appearance, launcher position and label, greeting, starter questions, site instructions, Highlight to ask, Ask/Act mode, and Chat History saving are configured in the WebBrain dashboard—not duplicated in WordPress. Enable Ask + Act later in the dashboard only if you want visitors to let the assistant fill forms or click buttons.', 'webbrain-ai-assistant-for-websites' ); ?>
 				</p>
 			</div>
 
@@ -833,57 +833,57 @@ class WebBrain_AI_Assistant_Settings {
 					<?php
 					settings_fields( self::SETTINGS_GROUP );
 					do_settings_sections( self::PAGE_SLUG );
-					submit_button( __( 'Save Settings', 'webbrain-ai-assistant' ) );
+					submit_button( __( 'Save Settings', 'webbrain-ai-assistant-for-websites' ) );
 					?>
 				</form>
 			</div>
 
 			<div class="webbrain-grid">
 				<div class="webbrain-card">
-					<h2><?php esc_html_e( 'Hosted Processing & Privacy Disclosure', 'webbrain-ai-assistant' ); ?></h2>
+					<h2><?php esc_html_e( 'Hosted Processing & Privacy Disclosure', 'webbrain-ai-assistant-for-websites' ); ?></h2>
 					<p>
-						<strong><?php esc_html_e( 'This plugin connects to an external hosted service — it is not local-only.', 'webbrain-ai-assistant' ); ?></strong>
+						<strong><?php esc_html_e( 'This plugin connects to an external hosted service — it is not local-only.', 'webbrain-ai-assistant-for-websites' ); ?></strong>
 					</p>
 					<ul class="webbrain-disclosure-list">
 						<li>
-							<strong><?php esc_html_e( 'On page load (when enabled):', 'webbrain-ai-assistant' ); ?></strong>
-							<?php esc_html_e( 'Loads embed.js from https://sites.webbrain.one/embed.js and fetches your site’s public widget configuration from sites.webbrain.one (plus a one-time installation-check ping if pending). No AI question is sent automatically on page load.', 'webbrain-ai-assistant' ); ?>
+							<strong><?php esc_html_e( 'On page load (when enabled):', 'webbrain-ai-assistant-for-websites' ); ?></strong>
+							<?php esc_html_e( 'Loads embed.js from https://sites.webbrain.one/embed.js and fetches your site’s public widget configuration from sites.webbrain.one (plus a one-time installation-check ping if pending). No AI question is sent automatically on page load.', 'webbrain-ai-assistant-for-websites' ); ?>
 						</li>
 						<li>
-							<strong><?php esc_html_e( 'When a visitor asks a question:', 'webbrain-ai-assistant' ); ?></strong>
-							<?php esc_html_e( 'Sends the visitor’s message, active conversation history, current page URL and title, and parts of the page read as an accessibility tree to sites.webbrain.one and on to the AI model provider configured for your site. Password, hidden, and credential field values are redacted before sending.', 'webbrain-ai-assistant' ); ?>
+							<strong><?php esc_html_e( 'When a visitor asks a question:', 'webbrain-ai-assistant-for-websites' ); ?></strong>
+							<?php esc_html_e( 'Sends the visitor’s message, active conversation history, current page URL and title, and parts of the page read as an accessibility tree to sites.webbrain.one and on to the AI model provider configured for your site. Password, hidden, and credential field values are redacted before sending.', 'webbrain-ai-assistant-for-websites' ); ?>
 						</li>
 						<li>
-							<strong><?php esc_html_e( 'Chat history behavior:', 'webbrain-ai-assistant' ); ?></strong>
-							<?php esc_html_e( 'WebBrain keeps usage counts and, by default, saves visitor messages and replies for authorized site managers to review in Chat History. Site managers can turn off future saving in the WebBrain dashboard under Settings → Save visitor chats. While chat saving is on, the widget displays a notice to visitors.', 'webbrain-ai-assistant' ); ?>
+							<strong><?php esc_html_e( 'Chat history behavior:', 'webbrain-ai-assistant-for-websites' ); ?></strong>
+							<?php esc_html_e( 'WebBrain keeps usage counts and, by default, saves visitor messages and replies for authorized site managers to review in Chat History. Site managers can turn off future saving in the WebBrain dashboard under Settings → Save visitor chats. While chat saving is on, the widget displays a notice to visitors.', 'webbrain-ai-assistant-for-websites' ); ?>
 						</li>
 						<li>
-							<strong><?php esc_html_e( 'Default exclusions:', 'webbrain-ai-assistant' ); ?></strong>
-							<?php esc_html_e( 'Never loads inside wp-admin, login/registration pages, previews, drafts/private posts, password-protected content, REST/AJAX/cron requests, feeds, or WooCommerce checkout and account pages.', 'webbrain-ai-assistant' ); ?>
+							<strong><?php esc_html_e( 'Default exclusions:', 'webbrain-ai-assistant-for-websites' ); ?></strong>
+							<?php esc_html_e( 'Never loads inside wp-admin, login/registration pages, previews, drafts/private posts, password-protected content, REST/AJAX/cron requests, feeds, or WooCommerce checkout and account pages.', 'webbrain-ai-assistant-for-websites' ); ?>
 						</li>
 					</ul>
 					<p class="webbrain-legal-links">
-						<a href="<?php echo esc_url( WEBBRAIN_AI_ASSISTANT_PRIVACY_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Privacy Policy', 'webbrain-ai-assistant' ); ?></a>
+						<a href="<?php echo esc_url( WEBBRAIN_AI_ASSISTANT_PRIVACY_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Privacy Policy', 'webbrain-ai-assistant-for-websites' ); ?></a>
 						&middot;
-						<a href="<?php echo esc_url( WEBBRAIN_AI_ASSISTANT_PRIVACY_DOCS_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Websites Privacy & Safety Docs', 'webbrain-ai-assistant' ); ?></a>
+						<a href="<?php echo esc_url( WEBBRAIN_AI_ASSISTANT_PRIVACY_DOCS_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Websites Privacy & Safety Docs', 'webbrain-ai-assistant-for-websites' ); ?></a>
 						&middot;
-						<a href="<?php echo esc_url( WEBBRAIN_AI_ASSISTANT_DOCS_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Documentation', 'webbrain-ai-assistant' ); ?></a>
+						<a href="<?php echo esc_url( WEBBRAIN_AI_ASSISTANT_DOCS_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Documentation', 'webbrain-ai-assistant-for-websites' ); ?></a>
 						&middot;
-						<a href="<?php echo esc_url( WEBBRAIN_AI_ASSISTANT_LICENSE_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Embed Widget License (GPL-3.0)', 'webbrain-ai-assistant' ); ?></a>
+						<a href="<?php echo esc_url( WEBBRAIN_AI_ASSISTANT_LICENSE_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Embed Widget License (GPL-3.0)', 'webbrain-ai-assistant-for-websites' ); ?></a>
 					</p>
 					<p class="description">
-						<?php esc_html_e( 'Terms note: WebBrain does not currently publish a separate Terms of Service page URL for websites. Review the Documentation and Privacy Policy linked above before enabling.', 'webbrain-ai-assistant' ); ?>
+						<?php esc_html_e( 'Terms note: WebBrain does not currently publish a separate Terms of Service page URL for websites. Review the Documentation and Privacy Policy linked above before enabling.', 'webbrain-ai-assistant-for-websites' ); ?>
 					</p>
 				</div>
 
 				<div class="webbrain-card">
-					<h2><?php esc_html_e( 'Optional “Ask About This Page” Button', 'webbrain-ai-assistant' ); ?></h2>
-					<p><?php esc_html_e( 'Add explicit visitor-triggered buttons inside any post or page using either the Gutenberg block or shortcode. Buttons use WebBrain’s read-only data-webbrain-ask API and never trigger AI requests on page load.', 'webbrain-ai-assistant' ); ?></p>
-					<p><strong><?php esc_html_e( 'Gutenberg Block:', 'webbrain-ai-assistant' ); ?></strong> <?php esc_html_e( 'Search for “WebBrain Ask Button” in the block inserter.', 'webbrain-ai-assistant' ); ?></p>
-					<p><strong><?php esc_html_e( 'Shortcode:', 'webbrain-ai-assistant' ); ?></strong></p>
+					<h2><?php esc_html_e( 'Optional “Ask About This Page” Button', 'webbrain-ai-assistant-for-websites' ); ?></h2>
+					<p><?php esc_html_e( 'Add explicit visitor-triggered buttons inside any post or page using either the Gutenberg block or shortcode. Buttons use WebBrain’s read-only data-webbrain-ask API and never trigger AI requests on page load.', 'webbrain-ai-assistant-for-websites' ); ?></p>
+					<p><strong><?php esc_html_e( 'Gutenberg Block:', 'webbrain-ai-assistant-for-websites' ); ?></strong> <?php esc_html_e( 'Search for “WebBrain Ask Button” in the block inserter.', 'webbrain-ai-assistant-for-websites' ); ?></p>
+					<p><strong><?php esc_html_e( 'Shortcode:', 'webbrain-ai-assistant-for-websites' ); ?></strong></p>
 					<pre class="webbrain-code-sample">[webbrain_ask label="Ask about this page" question="Summarize the key points on this page."]</pre>
 					<p class="description">
-						<?php esc_html_e( 'Buttons are automatically hidden on excluded pages or when the assistant is disabled.', 'webbrain-ai-assistant' ); ?>
+						<?php esc_html_e( 'Buttons are automatically hidden on excluded pages or when the assistant is disabled.', 'webbrain-ai-assistant-for-websites' ); ?>
 					</p>
 				</div>
 			</div>

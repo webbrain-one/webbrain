@@ -10,7 +10,7 @@
  * Author URI:        https://emresokullu.com
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       webbrain-ai-assistant
+ * Text Domain:       webbrain-ai-assistant-for-websites
  * Domain Path:       /languages
  *
  * @package WebBrain_AI_Assistant
