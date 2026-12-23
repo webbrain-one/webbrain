@@ -436,6 +436,14 @@ function blogUrlFor(locale) {
   return `${SITE_ORIGIN}${blogPathFor(locale)}`;
 }
 
+// Localized blog archives are only built for these non-English locales
+// (see builtCodes in scripts/build-blog.mjs); other site languages fall
+// back to the English archive, so the sitemap must not advertise them.
+const BLOG_LOCALES = new Set([
+  'ar', 'bn', 'de', 'es', 'fa', 'fr', 'he', 'hi', 'id', 'ja', 'ko',
+  'ms', 'nl', 'pt', 'ru', 'th', 'tl', 'tr', 'uk', 'vi', 'zh',
+]);
+
 // Locales that have a full translated user-guide set under /docs/<code>/.
 const TRANSLATED_DOCS_LANGS = ['zh', 'hi', 'fr', 'es', 'de', 'ar', 'tr', 'nl', 'id', 'tl'];
 const TRANSLATED_DOCS = Object.fromEntries(TRANSLATED_DOCS_LANGS.map((code) => [code, `/docs/${code}/`]));
@@ -1348,7 +1356,7 @@ async function main() {
     { loc: `${SITE_ORIGIN}/privacy` },
     { loc: `${SITE_ORIGIN}/terms` },
     { loc: `${SITE_ORIGIN}/subscribe/` },
-    ...LOCALES.map((l) => ({ loc: blogUrlFor(l), alternates: 'blog' })),
+    ...LOCALES.filter((l) => l.isDefault || BLOG_LOCALES.has(l.code)).map((l) => ({ loc: blogUrlFor(l), alternates: 'blog' })),
     { loc: `${SITE_ORIGIN}/ambassadors/` },
     { loc: `${SITE_ORIGIN}/docs/` },
     { loc: `${SITE_ORIGIN}/docs/settings/` },
@@ -1390,7 +1398,9 @@ async function main() {
       }[u.alternates];
       const alternateLocales = u.alternates === 'websites'
         ? LOCALES.filter((l) => l.isDefault || WEBSITES_LANGS.includes(l.code))
-        : LOCALES;
+        : u.alternates === 'blog'
+          ? LOCALES.filter((l) => l.isDefault || BLOG_LOCALES.has(l.code))
+          : LOCALES;
       const alts = u.alternates === 'easy-cli-proxy'
         ? ['en', ...TRANSLATED_DOCS_LANGS]
             .map((code) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${SITE_ORIGIN}/docs/${code === 'en' ? '' : `${code}/`}easy-cli-proxy/"/>`)

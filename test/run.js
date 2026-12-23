@@ -45507,7 +45507,7 @@ test('new locales are registered in extension and web language dropdowns', () =>
   }
 });
 
-test('web landing language picker mirrors the extension flag listbox', () => {
+test('web landing language picker mirrors the extension two-column listbox', () => {
   const template = fs.readFileSync(path.join(ROOT, 'web/build/template.html'), 'utf8');
   const build = fs.readFileSync(path.join(ROOT, 'web/build/build.mjs'), 'utf8');
   const generated = fs.readFileSync(path.join(ROOT, 'web/index.html'), 'utf8');
@@ -45542,15 +45542,20 @@ test('web landing language picker mirrors the extension flag listbox', () => {
     /<img class="language-picker-flag"/,
     'web: closed picker should no longer render a country flag in the header',
   );
+  assert.doesNotMatch(
+    template,
+    /language-picker-option-flag|flagSrc\(/,
+    'web: picker rows should render without flag images',
+  );
   assert.match(
     template,
-    /flag\.className = 'language-picker-option-flag';[\s\S]*?flag\.setAttribute\('aria-hidden', 'true'\)/,
-    'web: every picker row should render a decorative SVG flag',
+    /\.language-picker-menu \{[\s\S]*?width: 320px;[\s\S]*?display: grid;[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/,
+    'web: language menu should lay its options out in two columns',
   );
   assert.match(
     template,
     /event\.key === 'ArrowDown'[\s\S]*?event\.key === 'ArrowUp'[\s\S]*?event\.key === 'Home'[\s\S]*?event\.key === 'End'[\s\S]*?event\.key === 'Enter'[\s\S]*?event\.key === 'Escape'/,
-    'web: flag listbox should support arrow, boundary, activation, and Escape keys',
+    'web: language listbox should support arrow, boundary, activation, and Escape keys',
   );
   assert.match(
     template,
