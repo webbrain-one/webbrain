@@ -230,7 +230,7 @@ msgid "Optional “Ask About This Page” Button"
 msgstr ""
 
 #: includes/class-settings.php:467
-msgid "Optionally hold back the external embed.js script in visitors’ browsers until they give explicit consent. When active, the plugin serves a lightweight local prompt or honors the WP Consent API if installed."
+msgid "Optionally hold back the external embed.js script until the visitor explicitly approves loading. The local gate also honors affirmative WP Consent API grants in opt-in mode."
 msgstr ""
 
 #: includes/class-settings.php:236
@@ -266,7 +266,7 @@ msgid "Quick Onboarding (Recommended: Ask-Only Mode)"
 msgstr ""
 
 #: includes/class-settings.php:671
-msgid "Recommended for GDPR/ePrivacy regions. No request goes to sites.webbrain.one until the visitor clicks the local consent trigger or approves the matching WP Consent API category."
+msgid "No request goes to sites.webbrain.one until the visitor approves the local prompt or the selected WP Consent API category has affirmative consent in opt-in mode."
 msgstr ""
 
 #: includes/class-settings.php:822
@@ -346,7 +346,7 @@ msgid "Used when \"Selected pages only\" is chosen above. WooCommerce checkout a
 msgstr ""
 
 #: includes/class-settings.php:702
-msgid "Used when the WP Consent API plugin is active. Otherwise, the built-in local click-to-load consent prompt controls loading."
+msgid "Used with the WP Consent API in opt-in mode. Otherwise, visitors must approve the local click-to-load prompt."
 msgstr ""
 
 #: includes/class-settings.php:259
@@ -358,7 +358,7 @@ msgid "WP Consent API Category"
 msgstr ""
 
 #: includes/class-settings.php:700
-msgid "WP Consent API detected. The plugin will check this consent category automatically."
+msgid "WP Consent API detected. Only affirmative consent in opt-in mode automatically unlocks the assistant; default allowances do not."
 msgstr ""
 
 #: includes/class-settings.php:668

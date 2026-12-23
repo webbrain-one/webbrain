@@ -11,7 +11,7 @@ A production-ready WordPress plugin that integrates the official [WebBrain for W
 - **Targeting & exclusions:** All public pages, posts only, or selected pages. Excludes `wp-admin`, AJAX/cron/REST, login/register screens, previews, private/password-protected posts, feeds, and WooCommerce checkout/account pages by default.
 - **Duplicate script prevention:** Checks per-request state and queued script URLs before enqueueing `embed.js`.
 - **Optional Ask Button:** Gutenberg block (`webbrain-ai-assistant/ask-button`) and `[webbrain_ask]` shortcode using WebBrain's documented `data-webbrain-ask` attribute (no automatic AI requests on page load).
-- **Visitor consent gate:** Optional local click-to-load prompt and WP Consent API integration.
+- **Visitor consent gate:** Optional explicit local click-to-load prompt and affirmative WP Consent API opt-in integration.
 - **Multisite safe:** Settings are stored per site (`webbrain_ai_assistant_settings`).
 - **Clean uninstall:** Removes plugin options on single-site and Multisite installs.
 - **No billing, no API keys, no telemetry:** Appearance, greeting, starter questions, Ask/Act mode, and Chat History saving stay in the WebBrain dashboard.
