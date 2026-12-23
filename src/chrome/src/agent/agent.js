@@ -48,7 +48,7 @@ import { AGENT_TOOLS, AGENT_TOOL_NAMES, RESERVED_AGENT_TOOL_NAMES, RETIRED_AGENT
 import { installVisionRuntime } from './vision-runtime.js';
 import { beginVisualRun, bindVisualClick, managedVisualRunId, modelVisualFrame, noteVisualDispatch, rememberVisualDecision, visualDecision } from './visual-training.js';
 import { planDomStep, startDomStep, finishDomStep, pendingDomCapture } from './visual-training-dom.js';
-import { VISION_CAPTCHA_MANUAL_NOTE, VISION_CAPTCHA_UNAPPLIED_NOTE, VISION_NATIVE_TOOLS, visionCaptchaSolverNote, visionFilePickerBlockedResult, visionSiteNotesPreface, visionUniversalPreamble } from './vision-tools.js';
+import { VISION_CAPTCHA_MANUAL_NOTE, VISION_CAPTCHA_UNAPPLIED_NOTE, VISION_NATIVE_TOOLS, visionCaptchaSolverNote, visionFilePickerBlockedResult, visionSiteNotesPreface, visionTypeTextResult, visionUniversalPreamble } from './vision-tools.js';
 import { visionDomProbeExpression } from './vision-dom-probe.js';
 import { normalizeVisionModeSetting } from './vision-mode.js';
 import { rejectedCompletionRecovery } from './completion-recovery.js';
@@ -21448,9 +21448,11 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
           content: toolResult.pageContent, viewport: JSON.stringify(toolResult.viewport) };
       }
       const toolMessage = this._pageFeedbackToolMessage(tc.id, fnName, fnArgs, toolResult);
+      const modelResult = fnName === 'type_text' && this._visionRunState(tabId).active
+        ? visionTypeTextResult(fnArgs.text, toolResult) : toolResult;
       let resultContent = this._wrapUntrusted(
         resultTrustName,
-        this._limitToolResult(toolResult, modelResultChars, { args: fnArgs }),
+        this._limitToolResult(modelResult, modelResultChars, { args: fnArgs }),
       );
       if (toolResult?.errorCode === 'chrome_protected_page') {
         const isGallery = toolResult.protectedPage === CHROME_WEB_STORE_GALLERY_PAGE;

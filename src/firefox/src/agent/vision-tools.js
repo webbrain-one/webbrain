@@ -181,6 +181,26 @@ export function visionToolDefinitions({ coordinates = 'pixel' } = {}) {
 
 const VISION_TYPE_TEXT_DESCRIPTION = 'Type into the focused field. If the browser reports that the intended editor is already focused, type directly. Otherwise focus it with click_at first. clear:true replaces the field\'s current content (WebBrain proves the field empty first; if it cannot, nothing is typed). For a native dropdown, click it and type the option label. For a native date or time field (a calendar or clock picker), click it and type one ISO value, whatever order the screen shows: YYYY-MM-DD, HH:MM (24-hour), YYYY-MM-DDTHH:MM, YYYY-MM or YYYY-Www.';
 
+// The focused Chrome path echoes the input prefix. Content scripts can
+// instead return a prefix of the field value. Neither preview proves a write.
+export function visionTypeTextResult(text, result) {
+  if (typeof text !== 'string' || text.length <= 100 || result?.success !== true
+      || result.error || result.noDispatch || result.dispatched === false || result.outcomeUnknown
+      || result.cancelled || result.skipped || result.verified === false) return result;
+
+  const prefix = text.slice(0, 100);
+  const inputPreview = result.method === 'cdp-insert-focused' && result.text === prefix;
+  const fieldPreview = result.verified === true && result.value === prefix;
+  if (!inputPreview && !fieldPreview) return result;
+  if (result.verified !== true && !(result.dispatched === true && result.unverified?.reason === 'readback_unproven')) return result;
+
+  return {
+    ...result,
+    previewNote: `WebBrain sent ${Array.from(text).length} characters to the editor. "${inputPreview ? 'text' : 'value'}" shows only the first ${Array.from(prefix).length} characters as a preview. `
+      + 'For prose, a distinctive visible match in the intended field is enough unless you see an error or the user requested full verification. Check recipients and amounts exactly.',
+  };
+}
+
 /** type_text without selector targeting: in vision mode the focus decides. */
 export function visionTypeTextTool(baseTool) {
   const properties = baseTool?.function?.parameters?.properties || {};

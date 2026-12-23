@@ -14,7 +14,7 @@ import { BidiSession } from '../src/firefox-companion/session.mjs';
 import { firefoxBinary } from './firefox-binary.mjs';
 import { fixtureFixedChoiceReply } from './semantic-decision-stub.mjs';
 
-const draft = 'Local composer draft 123';
+const draft = 'Local composer draft 123. '.repeat(5).trim();
 const successSummary = 'Entered the requested local draft.';
 const replacedSummary = 'Stopped after the editor changed.';
 const sourceHtml = '<!doctype html><title>Start</title><h1>Start</h1><button>Directory</button>';
@@ -352,7 +352,9 @@ async function startFixture(t) {
             const later = await run.page.evaluate('window.snapshot()');
             run.churn = later.ticks - snap.ticks;
             call = { name: 'type_text', args: { text: draft } };
-          } else
+          } else {
+            const receipt = messages.findLast((m) => m.role === 'tool' && m.tool_call_id === 'fixture-' + run.calls.length);
+            run.typingResult = receipt && textOf(receipt);
             call = {
               name: 'done',
               args: {
@@ -360,6 +362,7 @@ async function startFixture(t) {
                 summary: run.changed ? replacedSummary : successSummary,
               },
             };
+          }
         }
         run.calls.push(call.name);
       }
@@ -513,10 +516,13 @@ for (const [name, driver] of [
           .filter((u) => u.type === 'tool_result' && u.data.name === 'type_text')
           .map((u) => u.data.result);
         assert.equal(receipts.length, 1, 'one typing receipt');
+        assert.equal(receipts[0].previewNote, undefined, 'the original browser receipt stays unchanged');
         if (changed) {
+          assert.doesNotMatch(run.typingResult, /previewNote/);
           assert.equal(receipts[0].success, false);
           assert.equal(receipts[0].noDispatch, true, 'replacement was refused before input');
         } else {
+          assert.match(run.typingResult, new RegExp(draft.length + ' characters to the editor.*first 100 characters'));
           assert.equal(receipts[0].success, true);
           assert.equal(receipts[0].verified, true, 'the extension read back the correct field');
         }

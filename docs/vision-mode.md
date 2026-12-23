@@ -48,6 +48,8 @@ The vision prompt (`buildVisionActPrompt`, used through `getVisionActPrompt` in 
 
 For prose the agent just entered, the prompt asks it to compare a distinctive visible passage in the intended field with the text it typed. A clipped preview alone does not call for another screenshot or a rewrite. The agent should investigate a specific discrepancy, honor requests for a full review and report only what it checked. It still checks recipients and amounts exactly and confirms submission separately.
 
+When a long `type_text` result shows only the start of the input, the model gets a `previewNote` with the input and preview lengths. The note describes what WebBrain sent to the editor. It leaves the browser's verification status and warnings intact and requires no additional page reads.
+
 ## Click marks
 
 The main model receives a short text key alongside the unmodified image, including when Lightning is off. It uses the same hit-tested DOM candidate selection as the decision model, with up to 24 controls. Each entry gives an ID, role, label and approximate viewport position. The key is attached to the current request only. Labels are untrusted page data. Sensitive controls, duplicate names within a role on the shortlist, and controls without a usable name are omitted. Password screens, Strict Secret mode and screenshot redaction use coordinates alone.
