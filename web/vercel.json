@@ -4,8 +4,8 @@
     { "source": "/companion/tr", "destination": "/companion/tr/", "permanent": true },
     { "source": "/browser", "destination": "/", "permanent": true },
     { "source": "/browser/", "destination": "/", "permanent": true },
-    { "source": "/:locale(es|fr|tr|zh|ru|uk|ar|ja|ko|id|th|ms|tl|he|hi|pt|vi|bn|fa|nl|de)/browser", "destination": "/:locale/", "permanent": true },
-    { "source": "/:locale(es|fr|tr|zh|ru|uk|ar|ja|ko|id|th|ms|tl|he|hi|pt|vi|bn|fa|nl|de)/browser/", "destination": "/:locale/", "permanent": true }
+    { "source": "/:locale(es|fr|tr|zh|ru|uk|ar|ja|ko|id|th|ms|tl|he|hi|pt|vi|bn|fa|nl|de|az|el|ku|bg|ro|ka)/browser", "destination": "/:locale/", "permanent": true },
+    { "source": "/:locale(es|fr|tr|zh|ru|uk|ar|ja|ko|id|th|ms|tl|he|hi|pt|vi|bn|fa|nl|de|az|el|ku|bg|ro|ka)/browser/", "destination": "/:locale/", "permanent": true }
   ],
   "rewrites": [
     { "source": "/workflow-editor", "destination": "/workflow-editor/index.html" },
@@ -114,10 +114,10 @@
     { "source": "/docs/zh/:page/", "destination": "/docs/zh/:page/index.html" },
     { "source": "/docs/:page", "destination": "/docs/:page/index.html" },
     { "source": "/docs/:page/", "destination": "/docs/:page/index.html" },
-    { "source": "/use-cases/:slug/:locale(es|fr|tr|zh|ru|uk|ar|ja|ko|id|th|ms|tl|he|hi|pt|vi|bn|fa|nl|de)", "destination": "/use-cases/:slug/:locale/index.html" },
-    { "source": "/use-cases/:slug/:locale(es|fr|tr|zh|ru|uk|ar|ja|ko|id|th|ms|tl|he|hi|pt|vi|bn|fa|nl|de)/", "destination": "/use-cases/:slug/:locale/index.html" },
-    { "source": "/:slug/:locale(es|fr|tr|zh|ru|uk|ar|ja|ko|id|th|ms|tl|he|hi|pt|vi|bn|fa|nl|de)", "destination": "/:slug/:locale/index.html" },
-    { "source": "/:slug/:locale(es|fr|tr|zh|ru|uk|ar|ja|ko|id|th|ms|tl|he|hi|pt|vi|bn|fa|nl|de)/", "destination": "/:slug/:locale/index.html" },
+    { "source": "/use-cases/:slug/:locale(es|fr|tr|zh|ru|uk|ar|ja|ko|id|th|ms|tl|he|hi|pt|vi|bn|fa|nl|de|az|el|ku|bg|ro|ka)", "destination": "/use-cases/:slug/:locale/index.html" },
+    { "source": "/use-cases/:slug/:locale(es|fr|tr|zh|ru|uk|ar|ja|ko|id|th|ms|tl|he|hi|pt|vi|bn|fa|nl|de|az|el|ku|bg|ro|ka)/", "destination": "/use-cases/:slug/:locale/index.html" },
+    { "source": "/:slug/:locale(es|fr|tr|zh|ru|uk|ar|ja|ko|id|th|ms|tl|he|hi|pt|vi|bn|fa|nl|de|az|el|ku|bg|ro|ka)", "destination": "/:slug/:locale/index.html" },
+    { "source": "/:slug/:locale(es|fr|tr|zh|ru|uk|ar|ja|ko|id|th|ms|tl|he|hi|pt|vi|bn|fa|nl|de|az|el|ku|bg|ro|ka)/", "destination": "/:slug/:locale/index.html" },
     { "source": "/:path*\\.(png|jpg|jpeg|gif|webp|svg|ico|css|js|map|txt|xml|json|woff|woff2|ttf|otf|mp4|webm|vtt)", "destination": "/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],

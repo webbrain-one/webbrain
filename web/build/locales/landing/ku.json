@@ -1,0 +1,2785 @@
+{
+  "chrome": {
+    "star_github": "Li ser GitHub stêrk bide",
+    "how_title": "Çawa dixebite",
+    "what_it_does": "Çi dike",
+    "what_people_use": "Mirov ji bo çi bikar tînin",
+    "go_deeper": "Kûrtir biçe",
+    "tutorial_kicker": "Rêberî û entegrasyon",
+    "questions_answered": "Pirs û bersiv",
+    "spotlight_watch_duration": "Rêberiya vîdyoyê ya {duration} çirkeyan temaşe bike",
+    "spotlight_offline": "Kîta negirêdayî keşf bike",
+    "spotlight_apocalypse_title": "Moda Qiyametê",
+    "main_nav_aria": "Navîgasyona sereke",
+    "firefox_label": "Li Firefox zêde bike — belaş",
+    "edge_label": "Li Edge zêde bike — belaş",
+    "edge_label_other": "Vebijêrkên daxistinê bibîne",
+    "watch_film": "Fîlmê temaşe bike",
+    "film_aria": "Fîlma Moda Qiyametê",
+    "close_video_aria": "Vîdyoyê bigire",
+    "film_video_aria": "WebBrain di Moda Qiyametê de",
+    "film_note_before": "Di guhertoya heyî de, biçe",
+    "film_note_link": "Mîheng → Negirêdayî → Moda Qiyametê veke",
+    "kit_heading": "Kîta te ya negirêdayî",
+    "kit_aria": "Kîta negirêdayî keşf bike",
+    "kit_tab_prepare": "Berî ku biçî",
+    "kit_tab_offline": "Negirêdayî",
+    "kit_chat_title": "Sohbeta herêmî",
+    "kit_chat_prepared": "Di Moda Qiyametê de modelek nivîsê hilbijêre û bihêle daxistina wê biqede. Berî ku derkevî pirsekê biceribîne.",
+    "kit_chat_disconnected": "Ji modela xwe ya herêmî bixwaze ku parçeyekê rave bike an reşnivîsekê amade bike. Modelên mêvandar hîn jî hewcedarê girêdanê ne.",
+    "kit_vision_title": "Dîtina herêmî",
+    "kit_vision_prepared": "Modelek ku dikare wêneyan bixwîne hilbijêre an li ser cîhazek piştgirîkirî modelek dîtinê ya herêmî ya cuda saz bike.",
+    "kit_vision_disconnected": "Bi modelek xwedî şiyana wêneyan a ku li ser cîhaza te dixebite diyagramekê bixwîne an li ser dîmena ekranê bipirse.",
+    "kit_wiki_title": "Wikipedia",
+    "kit_wiki_prepared": "Zimanekî hilbijêre, mezinahiya pelê kontrol bike û daxistinê piştrast bike. Tu dikarî arşîva xwe ya ZIM jî derbas bikî.",
+    "kit_wiki_disconnected": "Di guhertoya xwe ya daxistî de bigere û gotarên tevahî bixwîne. Arşîv wê demê jî dixebite dema ku tu modela AI naxebite.",
+    "kit_emergency_title": "Qutiya Awarte",
+    "kit_emergency_prepared": "Gava ku sazkirina bingehîn amade be, Qutiya Awarte veke û çavkaniyên zêde yên ku tu dixwazî biparêzî hilbijêre.",
+    "kit_emergency_disconnected": "Pirtûkên dersê, PDF yên çavkaniyê û guhertoyên zêde yên Wikipedia yên ku te berê tomarkirine veke.",
+    "kit_setup_before": "Di WebBrain de dema ku tu girêdayî yî",
+    "kit_setup_strong": "Mîheng → Negirêdayî → Moda Qiyametê veke",
+    "kit_setup_after": "veke.",
+    "kit_setup_guide": "Rêbera sazkirinê",
+    "uc_feature_preview": "Pêşdîtina taybetmendiyê",
+    "uc_read_docs": "Belgeyan bixwîne",
+    "uc_follow_along": "Li pey biçe",
+    "uc_demo_details": "Hûrguliyên demoyê",
+    "uc_transcript_credits": "Nivîs û kredî",
+    "uc_video_transcript": "Nivîsa vîdyoyê",
+    "uc_what_video_shows": "Vîdyo çi nîşan dide",
+    "uc_more_use_cases": "Zêdetir mînakên bikaranînê",
+    "uc_open_video": "Vîdyoyê veke",
+    "uc_caption_narrated": "{duration} çirke · deng û binnivîsa Îngilîzî",
+    "uc_caption_plain": "{duration} çirke · binnivîsa Îngilîzî",
+    "uc_music_prefix": "Muzîka “Switch” ji WebBrain, birî û tevlihevkirî di bin",
+    "uc_disclosure": "Ev rêberiya birêkxistî dengekî ku bi AI hatiye çêkirin bikar tîne."
+  },
+  "relatedTitle": "Rêyên zêdetir ji bo bikaranîna WebBrain",
+  "closing": {
+    "title": "Belaş, çavkanî-vekirî, di kêmtir ji xulekekê de di geroka te de",
+    "body": "WebBrain bi lîsansa GPL-3.0-or-later e, di Chrome, Edge û Firefox de dixebite û hewcedarê hesabê nîne. Her modela ku tu hez dikî bîne — tevî modelek herêmî.",
+    "cta": "Li Chrome zêde bike — belaş",
+    "github": "Li ser GitHub stêrk bide"
+  },
+  "pages": [
+    {
+      "slug": "ai-browser-agent",
+      "comparisons": [
+        {
+          "id": "monica",
+          "product": "Monica",
+          "heading": "WebBrain li hember Monica ji bo ji nû ve bikaranîna fermanan di gerokê de",
+          "columns": [
+            "Kar",
+            "WebBrain",
+            "Monica"
+          ],
+          "rows": [
+            [
+              "Fermanekê tomar bike",
+              "Navekî bide fermanê û nivîsa wê tomar bike. Heta 50 fermanan li ser vê cîhazê biparêze.",
+              "Fermanên şexsî biafirîne yan jî fermanên giştî li bijareyên xwe zêde bike."
+            ],
+            [
+              "Wê dîsa bibîne",
+              "`/prompts review` binivîse da ku li \"review\" di nav û nivîsên fermanan de bigerî.",
+              "`/` binivîse yan jî bişkoja pirtûkxaneya fermanan di qutiya sohbetê de bi kar bîne."
+            ],
+            [
+              "Wê biguherîne",
+              "Fermanê wekî reşnivîs têxe, ji bo rûpela heyî biguherîne û dema amade bû bişîne.",
+              "Bersiva pirsên şablonê bide, wekî kîjan mijar were girtin yan kîjan ziman were bikaranîn."
+            ]
+          ],
+          "note": "Bo nimûne, vê tomar bike: \"Dîroka nûkirinê, dema betalkirinê û xercan lîste bike.\" Li ser rûpela her dabînkerî têxe û her şertê ku dixwazî kontrol bikî lê zêde bike.",
+          "sources": "Li [rêbernameya sohbet û pirtûkxaneya fermanan a Monica](https://monica.im/help/Features/Chat) û [şablonên fermanan ên Monica](https://monica.im/help/Features/Prompt/Prompt_template) binêre."
+        }
+      ],
+      "featuredGuide": "make-flashcards-from-wikipedia",
+      "featureTools": true,
+      "intent": "Ajantê gerokê yê AI",
+      "title": "Ajantekî gerokê yê AI ku li cihê tu jixwe lê dixebitî dixebite",
+      "metaTitle": "Ajantê Gerokê yê AI — Belaş, Çavkaniya Vekirî ji bo Chrome, Edge û Firefox | WebBrain",
+      "metaDescription": "WebBrain ajantekî gerokê yê AI yê belaş û çavkaniya vekirî ye ji bo Chrome, Edge û Firefox. Rûpelan dixwîne, bersiva pirsan dide, daneyan derdixe û bi erêkirina te karan pêk tîne. Bi modelên herêmî (Ollama, LM Studio, llama.cpp) yan her API-yek bi OpenAI re hevaheng dixebite.",
+      "lede": "WebBrain di panela kêlekê ya geroka te de dijî. Rûpela ku tu li ser î dixwîne, bersiva pirsên li ser wê dide, daneyên birêkûpêk jê derdixe û karên pir-gav pêk tîne — li şûna te ditikîne, dinivîse û digere. Belaş, çavkaniya vekirî û ya te ye ku li ser modelên herêmî bixebitînî.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-browser-agent.mp4",
+        "poster": "/assets/landing/ai-browser-agent-poster.jpg",
+        "caption": "Temaşe bike ka WebBrain çawa formeke atolyeyê ya mînak ji bo nirxandinê tije dike, paşê xercê xizmeta salane di reklameke milkî ya Londonê de dibîne."
+      },
+      "steps": [
+        {
+          "title": "Pêvekê saz bike",
+          "body": "Bi yek tikandinê WebBrain li Chrome, Edge, yan Firefox zêde bike. Bê hesab, bê sêrbazê sazkirinê. Panela kêlekê veke û li ser her rûpela ku tu lê dinêrî amade ye."
+        },
+        {
+          "title": "Bipirse yan tevbigere",
+          "body": "Moda Pirsê (Ask Mode) rûpela heyî dixwîne û bêyî guhertina tiştekî bersiv dide. Moda Çalakiyê (Act Mode) kar dike: ditikîne, dinivîse, digerîne, derbas dibe, taban vedike. Mod li gorî tiştê ku tu dipirsî tê hilbijartin — rûpelek tu carî nikare ajantê qane bike ku tevbigere."
+        },
+        {
+          "title": "Di bin kontrolê de bimîne",
+          "body": "Gavên girîng — şandina forman, xerckirina pereyan, weşandin, jêbirin — li benda erêkirina te dimînin. Her xebat gavên xwe nîşan dide û tu dikarî her gav rawestînî û tam bibînî ka çi qewimî."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Her rûpelê fêm dike",
+          "body": "Gotar, panel, form, SPA û PDF — WebBrain dara gihîştinê ya rastîn dixwîne, ne tenê çavkaniya HTML, ji ber vê yekê ew tiştê ku tu dibînî dibîne."
+        },
+        {
+          "title": "Karên pir-gav",
+          "body": "Yek ferman dibe xebatek: bigere, tije bike, derxe, di nav taban de bide ber hev û bi çavkaniyan rapor bide."
+        },
+        {
+          "title": "Her modelê bîne",
+          "body": "Ollama, LM Studio, llama.cpp, OpenAI, Claude, OpenRouter, yan her xala dawî ya bi OpenAI re hevaheng — her gav biguherîne."
+        },
+        {
+          "title": "Çavkaniya vekirî",
+          "body": "GPL-3.0-or-later. Kodê binirxîne, kontrol bike ka çi ji makîneya te derdikeve, fork bike, bi xwe mêvandarî bike."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Lêkolîn û berawirdkirin",
+          "body": "Çend malperan veke, wan bixwîne û li şûna texmînekê bersiveke bi çavkanî bistîne."
+        },
+        {
+          "title": "Form û karên nivîsgehê",
+          "body": "Têketinên dubarekirî, nûvekirinên CMS, qadên bilêtan — kar carekê tarîf bike."
+        },
+        {
+          "title": "Daneyên li gorî daxwazê",
+          "body": "Tablo, lîste û katalog ji her rûpelê, amade ji bo kopîkirinê."
+        },
+        {
+          "title": "Alîkariya xwendinê",
+          "body": "Kurte, werger û pirsên ku ji rûpela li ber te tên bersivandin."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ajantê gerokê yê AI çi ye?",
+          "a": "Nermalavek e ku modelekî zimanî bi kar tîne da ku gerokeke webê wekî mirovekî bixebitîne: xwendina rûpelan, tikandin, nivîsandin, gerîn û raporkirina encaman. WebBrain wekî pêvekek di nav geroka te ya rastîn de dixebite, ji ber vê yekê têketin, cookie û nîşankerên te bi kar tîne — bêyî mînakeke cuda ya headless ji bo mîhengkirinê."
+        },
+        {
+          "q": "WebBrain çawa ji Claude di Chrome de yan ajantê OpenAI cuda ye?",
+          "a": "WebBrain belaş û çavkaniya vekirî ye, di Chrome, Edge û Firefox de dixebite û li ser modela ku tu hildibijêrî — di nav de yên bi tevahî herêmî — dixebite. Tu bi ewra dabînkerekî tenê nehatiyî girêdan û ji bo bikaranîna ajantê tu abonetî tune ye."
+        },
+        {
+          "q": "Ma ajantê gerokê yê AI hewceyî abonetiyê ye?",
+          "a": "Na. WebBrain bi xwe belaş e (GPL-3.0). Tu tenê ji bo modela ku tu tînî didî — û bi Ollama, LM Studio, yan llama.cpp re model jî belaş e."
+        },
+        {
+          "q": "Ma ewle ye ku bihêlim AI geroka min kontrol bike?",
+          "a": "WebBrain wekî xwerû li Moda Pirsê ya tenê-xwendinê ye. Xebatên çalakiyê gav bi gav xuya ne û dikarin werin rawestandin, û parastinên hişk çend kiryarên rîskdar red dikin: wergirê sohbetê yê şaş, jêbirina daneyan, xerckirina pereyan, destdana agahiyên têketinê û weşandina tiştekî ku te nexwestiye. [Modêla ewlehiyê](/docs/safety/) her kontrolê belge dike."
+        },
+        {
+          "q": "Ma dikare li ser malperên ku têketin hewce dikin bixebite?",
+          "a": "Erê — ew di nav geroka te ya têketî de dixebite. Gmail, LinkedIn, panelên hundirîn û rûpelên bi dîwarê dravî hemî bi rûniştina ku te jixwe heye re dixebitin."
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain di çend deqîqeyan de saz bike",
+        "href": "/docs/settings/",
+        "body": "Saz bike, modelekê hilbijêre û karê xwe yê yekem bimeşîne — bi wêneyên ekranê."
+      }
+    },
+    {
+      "slug": "automate-chrome-with-ai",
+      "featureTools": true,
+      "intent": "Otomatîkkirina gerokê",
+      "title": "Chrome bi AI otomatîk bike — bê kod, bê Selenium",
+      "metaTitle": "Chrome bi AI Otomatîk Bike — Otomatîkkirina Gerokê ya Belaş û Çavkaniya Vekirî | WebBrain",
+      "metaDescription": "Chrome bi AI ji paneleke kêlekê otomatîk bike: WebBrain di geroka te ya rastîn û têketî de ditikîne, dinivîse, digere, pankartên cookie digire û forman tije dike. Bê skrîpt, bê ajokar, bê lênêrîn. Belaş û çavkaniya vekirî.",
+      "lede": "Kar bi zimanekî hêsan tarîf bike. WebBrain bi rêya heman protokola çewtîdîtinê (debugging) ku çarçoveyên otomatîkkirinê bi kar tînin Chrome (û Edge, Brave, Vivaldi û Firefox) dajo — lê ji paneleke kêlekê, bi têketinên te yên heyî û bêyî tiştekî ku binivîsî yan biparêzî.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/automate-chrome-with-ai.mp4",
+        "poster": "/assets/landing/automate-chrome-with-ai-poster.jpg",
+        "caption": "WebBrain 60 şandiyên Show HN li ser du rûpelan dide ber hev, wekheviya xalan dişikîne û nîqaşa bi herî zêde şîroveyan vedike."
+      },
+      "steps": [
+        {
+          "title": "Bibêje çi divê were kirin",
+          "body": "\"Vê forma dabînkerî bi profîla min tije bike û bişîne.\" Yek ferman di panela kêlekê de — bê hilbijêrer, bê alavên ceribandinê."
+        },
+        {
+          "title": "WebBrain rûpelê dajo",
+          "body": "Ew kontrolên rastîn ên rûpelê — bişkoj, qadên nivîsê, lîsteyên hilbijartinê, pêşek, diyalog — dixwîne û bi rêya protokola çewtîdîtinê ya Chrome ditikîne, dinivîse û dişîne. Pankartên cookie berî ku li ser rûpelê bifikire tên girtin."
+        },
+        {
+          "title": "Tiştên girîng erê bike",
+          "body": "Wekî xwerû tenê-xwendin; şandin, dravdan û weşandin li benda erêkirina te dimînin. Her xebatê di nîvî de rawestîne û karên dubarekirî wekî herikên kar (workflows) ji bo dubarekirina bi yek tikandinê tomar bike."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Geroka te ya rastîn",
+          "body": "Rûniştinên têketî, pêvek, nîşanker û dîrok — otomatîkkirinek ku ji cihê te hiştiye dest pê dike, ne ji profîleke headless a vala."
+        },
+        {
+          "title": "Form, diyalog, barkirin",
+          "body": "Hilbijêrerên dîrokê yên xwemalî, pêşekên daketî, diyalogên pejirandinê û barkirina pelan wekî çalakiyên asta yekem tên birêvebirin, ne bi fêlan."
+        },
+        {
+          "title": "Herikên kar ên dubarekirî",
+          "body": "Xebateke serketî veguherîne herikeke kar a bi parametre û paşê ji panela kêlekê yan [sererastkera herika kar](/workflow-editor/) dubare bike."
+        },
+        {
+          "title": "Her model",
+          "body": "Otomatîkkirinê li ser modelekî Ollama yê herêmî belaş bimeşîne, yan jî ji bo malperên aloz modelekî pêşkeftî bi kar bîne."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Dagirtina formên dubarekirî",
+          "body": "Portalên dabînkeran, pergalên HR, rêzên bilêtan — carekê têxe, her dem dubare bike."
+        },
+        {
+          "title": "Nûvekirinên CMS û nivîsgehê",
+          "body": "Adapterên malperan ên ji bo WordPress, Ghost, Drupal, Shopify û hîn zêdetir dema ku ewle be API-ya fermî tercîh dikin."
+        },
+        {
+          "title": "Karên di nav malperan de",
+          "body": "Bihayan bide ber hev, hûrguliyan ji e-nameyekê kopî bike nav formekê, heman tiştî li ser sê taban tije bike."
+        },
+        {
+          "title": "Ajantên kodkirinê, geroka te dajon",
+          "body": "[Pêşkêşkara MCP](/docs/mcp/) dihêle ku Claude Code, Codex, yan Cursor di tabên te yên têketî de karan bimeşînin."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ez çawa bê nivîsandina kodê Chrome bi AI otomatîk dikim?",
+          "a": "Pêveka WebBrain saz bike û kar di panela kêlekê de tarîf bike. Berevajî skrîptên Playwright, Selenium, yan browser-use, tu tişt tune ku binivîsî, bimeşînî yan biparêzî: ajant rûpela zindî dixwîne û dema diguhere xwe lê diguncîne."
+        },
+        {
+          "q": "Ma AI dikare Chrome otomatîk bike dema ez têketî me?",
+          "a": "Erê. WebBrain di nav profîla te ya Chrome de dixebite, ji ber vê yekê Gmail, LinkedIn, panel û intranet bi rûniştina ku te jixwe heye re dixebitin — bê têketinên headless, bê lîstika pisîk û mişkan a tespîtkirina botê."
+        },
+        {
+          "q": "Ma pankartên cookie û pencereyên pop-up çareser dike?",
+          "a": "Pankartên razîbûnê (OneTrust, Cookiebot, Didomi, Quantcast) berî ku ajant li ser rûpelê bifikire bixweber tên girtin. Dîwarên dravî tên tespîtkirin û bi duristî tên ragihandin li şûna ku bi xeyalan derbasî wan bibin."
+        },
+        {
+          "q": "Ma ez dikarim otomatîkkirinekê paşê dubare bikim?",
+          "a": "Erê. Xebatên serketî bi parametreyên diyarkirî vediguherin herikên kar, paşê di Chrome yan Firefox de tên dubarekirin — heman pênase di her duyan de jî dixebite."
+        },
+        {
+          "q": "Mesrefa wê çi ye?",
+          "a": "WebBrain belaş û çavkaniya vekirî ye (GPL-3.0). Her modelê bîne: Ollama, LM Studio, yan llama.cpp yên herêmî belaş in; modelên ewrî wekî her gav te fatûre dikin."
+        }
+      ],
+      "tutorial": {
+        "title": "Pêşkêşkara MCP ya WebBrain",
+        "href": "/docs/mcp/",
+        "body": "Heman otomatîkkirinê ji Claude, ChatGPT, yan her muşteriyekî MCP bimeşîne."
+      }
+    },
+    {
+      "slug": "apocalypse-mode",
+      "intent": "AI û Wikipedia ya bê înternet",
+      "title": "Moda Qiyametê (Apocalypse Mode)",
+      "metaTitle": "Moda Qiyametê — Wikipedia ya Bê Înternet û AI ya Herêmî | WebBrain",
+      "metaDescription": "WebBrain ji bo qutbûna înternetê amade bike. Wikipedia daxe, sohbet û dîtina herêmî saz bike û pirtûkên referansê bê înternet di geroka xwe de amade bihêle.",
+      "lede": "Dema ku tu girêdayî yî Wikipedia û modelekî AI yê herêmî daxe. Dema ku sînyal winda dibe xwendin û pirsînê bidomîne.",
+      "faq": [
+        {
+          "q": "Berî ku înternetê winda bikim divê ez çi bikim?",
+          "a": "Dema ku tu online yî Moda Qiyametê (Apocalypse Mode) çalak bike. Daxistinên ku hewce ne biqedîne, paşê Wi-Fi bigire û biceribîne ku gotarekê vekî û pirsekê bipirsî. Hîn jî ji bo cîhaza xwe hewceyî te bi elektrîkê heye."
+        },
+        {
+          "q": "Ma ez dikarim wê bêyî modelekî AI bi kar bînim?",
+          "a": "Erê. Tu dikarî bêyî modelekî li arşîveke Wikipedia ya daxistî bigerî û bixwînî. Hilberandina bersivekê bê înternet hewceyî modelekî herêmî yê xebitî ye. Malperên zindî, modelên ewrî û daxistinên nû hîn jî înternetê dixwazin."
+        },
+        {
+          "q": "Min çiqas cîhê hilanînê dê hewce be?",
+          "a": "Berî erêkirina her daxistinê mezinahiyên ku tên nîşandan kontrol bike. Modelek dikare çend gigabaytan bigire. Çapên Wikipedia li gorî ziman û ka wêneyan dihewînin yan na diguherin. Tu dikarî pelekî .zim yê hevaheng ku te jixwe heye jî têxî."
+        },
+        {
+          "q": "Ma Moda Qiyametê di Firefox de dixebite?",
+          "a": "Firefox piştgiriya pirtûkxaneya bê înternet dike. Modelên WebGPU yên çêkirî hewceyî gerokeke Chromium ya piştgirîkirî û alavên hevaheng in. Ji bo sohbeta bê înternet di Firefox de, [dabînkerekî modela herêmî](/local-ai-browser/) girêde."
+        },
+        {
+          "q": "Çima amûreke gerokê ya bê înternet were avakirin?",
+          "a": "Qutbûna înternetê hem lêgerînê û hem jî AI ya ewrî qut dike. [Çîroka li pişt Moda Qiyametê bixwîne](/blog/why-we-built-apocalypse-mode/) û bibîne ka pirtûkxaneya bê înternet çawa hat cem hev."
+        }
+      ],
+      "closing": {
+        "title": "Berî ku sînyal qut bibe biceribîne.",
+        "body": "Di WebBrain de Mîheng → Bê înternet (Settings → Offline) veke. [Rêbernameya me ya amadekariya roja qiyametê](/blog/doomsday-preparedness-guide) wêneyên ekranê yên sazkirinê û planeke acîl a malbatê ya çapkirinê dihewîne."
+      }
+    },
+    {
+      "slug": "local-ai-browser",
+      "offlineGuide": true,
+      "intent": "Geroka AI ya herêmî",
+      "title": "Ajantekî AI li ser cîhazê bixebitîne — rûpel tu carî ji makîneya te dernakevin",
+      "metaTitle": "Ajantê Gerokê yê AI li ser Cîhazê Bixebitîne — Taybet, Bê Înternet, Belaş | WebBrain",
+      "metaDescription": "Ajantekî AI yê gerokê bi Ollama, LM Studio, yan llama.cpp bi tevahî bê înternet bixebitîne. WebBrain rûpel, ferman û dîrokê li ser cîhaza te dihêle — bê ewr, bê mifteyên API, bê abonetî. Di Moda Qiyametê de bê înternet jî dixebite.",
+      "lede": "WebBrain ber bi modelekî herêmî ve bişîne û tevahiya xeleka ajantê — xwendin, plankirin, çalakî — li ser alavên te dixebite. Bê mifteyên API, bê mesrefa her tokenî, bê naveroka rûpelê ku ji makîneyê derkeve. Dema ku înternet tune be jî bi çapeke daxistî ya Wikipedia re xebata xwe didomîne.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/local-ai-browser.mp4",
+        "poster": "/assets/landing/local-ai-browser-poster.jpg",
+        "caption": "Mîhengên WebBrain veke, modelekê ji pêşkêşkara llama.cpp ya ku dixebite bar bike, girêdanê biceribîne û ji bo sohbetê hilbijêre."
+      },
+      "steps": [
+        {
+          "title": "Jîngeheke xebitandinê ya herêmî saz bike",
+          "body": "Ollama, LM Studio, yan llama.cpp. Yek ferman — `ollama pull gemma3:27b` — yan serlêdaneke sermaseyê. [Rêbernameya dabînkeran](/docs/providers/) modelên ceribandî û VRAM lîste dike."
+        },
+        {
+          "title": "WebBrain ber bi wê ve bişîne",
+          "body": "Di Mîhengan de dabînkerê hilbijêre û xala dawî ya loopback (`http://localhost:11434`) pêve bike. Tiştekî din naguhere: heman ajant niha li ser GPU-ya te dixebite."
+        },
+        {
+          "title": "Pêşî bê înternet bixebite",
+          "body": "Bipirse, derxe û otomatîk bike dema ku her tişt li ser cîhazê dimîne. Fermanên li ser tokenan hişyar, wêneyên ekranê yên pêçandî û naveroka kurtkirî GPU-yên biçûk pratîk dikin."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Bi avakirina xwe taybet",
+          "body": "Bi dabînkerekî herêmî re, naveroka rûpelê, ferman û dîrok tu carî ji makîneyê dernakevin. [Belgeyeke nepenîtî û herika daneyan](https://github.com/webbrain-one/webbrain/blob/main/docs/privacy-and-data-flow.md) heye ku her baytî nexşe dike."
+        },
+        {
+          "title": "Dîtina herêmî jî",
+          "body": "Ji bo plankirinê modelekî nivîsê yê bilez bi modelekî dîtinê yê herêmî re ji bo xwendina wêneyên ekranê re cot bike — mîhenga dîtinê ya taybet bi modelên pir-mod ên llama.cpp û Ollama re dixebite."
+        },
+        {
+          "title": "Bê abonetî",
+          "body": "Elektrîka te fatûreya API-yê ye. Xebatên bêsînor li ser alavên te bi xwe."
+        },
+        {
+          "title": "Moda Qiyametê",
+          "body": "Di dema qutbûnê de Wikipedia, sohbeta herêmî û pirtûkên referansê yên bijartî amade bihêle. [Rêbernameya sazkirinê bixwîne](/docs/apocalypse-mode/)."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Karên hesas",
+          "body": "Tenduristî, hiqûq, darayî: belge û panelên ku divê neçin API-yeke aliyê sêyem."
+        },
+        {
+          "title": "Makîneyên girtî",
+          "body": "Sazkirinên şîrketî yan ji torê veqetandî (air-gapped) ku tenê xalên dawî yên loopback têne destûrdan."
+        },
+        {
+          "title": "Mesrefa marjînal a sifir",
+          "body": "Tevahiya rojê otomatîk bike bêyî ku li pîvana tokenan binêrî."
+        },
+        {
+          "title": "Ceribandina modelan",
+          "body": "GGUF û kuantîzasyonan bi azadî biguherîne — peymana ajantê wekî xwe dimîne."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kîjan modelên herêmî bi ajantê gerokê re dixebitin?",
+          "a": "Modelên ku bangî amûran dikin (tool-calling) û li gorî alavên te ne: Gemma 3/4, Qwen 3, Mistral, DeepSeek, û LFM2.5-VL yan Qwen-VL yên bi şiyana dîtinê — her tiştê ku ji hêla Ollama, LM Studio, yan llama.cpp ve tê pêşkêşkirin. [Rêbernameya dabînkeran](/docs/providers/) hilbijartinên ceribandî li gorî VRAM lîste dike."
+        },
+        {
+          "q": "Ma min GPU hewce ye?",
+          "a": "Ew alîkarî dike, lê ne mecbûrî ye. WebBrain li ser tokenan hişyar e: fermanên kurt, rûyên amûran ên biçûktir, wêneyên ekranê yên bi gav bi gav pêçandî û kurtkirina naverokê GPU-yên 8–12 GB — û makîneyên tenê-CPU yên bi sebir — bikêrhatî dikin."
+        },
+        {
+          "q": "Ollama daxwazên WebBrain red dike — çima?",
+          "a": "Ollama wekî xwerû çavkaniyên gerokê (origins) sînordar dike. `OLLAMA_ORIGINS` saz bike da ku destûrê bide pêvekê; [rêbernameya Ollama](/docs/ollama/) û FAQ nirxa tam didin."
+        },
+        {
+          "q": "Ma bi rastî dikare bê înternet bixebite?",
+          "a": "Erê. Moda Qiyametê (Apocalypse Mode) modelekî herêmî, modelekî dîtinê yê herêmî, çapeke Wikipedia ya bê înternet û Qutiya Acîl (Emergency Box) dicivîne da ku zanîn û sohbet bê înternet jî bixebitin."
+        },
+        {
+          "q": "Dema ku ez di navbera modelên herêmî û ewrî de diguherînim çi diguhere?",
+          "a": "Tenê dabînker. Rûpel, ferman, amûr û şopên te wekî hev dimînin, ji ber vê yekê tu dikarî karên hêsan li ser cîhazê bimeşînî û yên dijwar di nîvê sohbetê de bibî ser modelekî ewrî."
+        }
+      ],
+      "tutorial": {
+        "title": "Dabînker û model",
+        "href": "/docs/providers/",
+        "body": "Kîjan modelên herêmî û ewrî dixebitin, û her yek çi hewce dike."
+      }
+    },
+    {
+      "slug": "ollama-browser-agent",
+      "offlineGuide": true,
+      "intent": "Ajantê gerokê yê Ollama",
+      "title": "WebBrain + Ollama: ajantekî gerokê li ser modelên te yên herêmî",
+      "metaTitle": "WebBrain + Ollama — Ajantê Gerokê yê AI li ser Modelên Herêmî | WebBrain",
+      "metaDescription": "WebBrain, ajantekî gerokê yê AI yê belaş û çavkaniya vekirî, li ser her modela Ollama bixebitîne. Modelekê bikişîne, WebBrain ber bi localhost:11434 ve bişîne û Chrome yan Firefox bi AI ya herêmî ya taybet otomatîk bike — bê mifteyên API, bê ewr.",
+      "lede": "Ollama modelê dimeşîne; WebBrain gerokê dimeşîne. Her modelekî ku bangî amûran dike bikişîne û WebBrain rûpelan dixwîne, daneyan derdixe û karan otomatîk dike dema ku her tişt li ser makîneya te dimîne — belaş, herêmî û ya te.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ollama-browser-agent.mp4",
+        "poster": "/assets/landing/ollama-browser-agent-poster.jpg",
+        "caption": "Di Mîhengan de derbasî Ollama bibe, modelekî Qwen yê li ser cîhazê sazkirî hilbijêre, girêdanê biceribîne û ji bo sohbetê hilbijêre."
+      },
+      "steps": [
+        {
+          "title": "Modelekê bikişîne",
+          "body": "`ollama pull gemma3:27b` — yan her tiştê ku li GPU-ya te tê. Bangkirina amûran (tool-calling) şert e; [rêbernameya Ollama](/docs/ollama/) hilbijartinan lîste dike."
+        },
+        {
+          "title": "Wê bide WebBrain",
+          "body": "Di Mîheng → Dabînker (Settings → Providers) de Ollama hilbijêre û xala dawî saz bike. Destpêkek ji şaxê Ollama dikare WebBrain bi yek fermana termînalê ji bo modelekî bijartî mîheng bike — [li ser blogê hat ragihandin](/blog/ollama-launch-handoff/)."
+        },
+        {
+          "title": "Bi mejiyekî herêmî bigere",
+          "body": "Bipirse, derxe, tevbigere. Temaşe bike ka panel çawa difikire, karanîna tokenan di `ollama stats` de kontrol bike û naveroka rûpelê li ser cîhazê bihêle."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Her modela Ollama",
+          "body": "Di navbera xebatan de modelan biguherîne — Gemma, Qwen, Mistral, DeepSeek — peymana ajantê wekî hev e."
+        },
+        {
+          "title": "Modelên dîtinê jî",
+          "body": "Modelên pir-mod ên Ollama (LFM2.5-VL, Qwen3-VL) di mîhenga dîtinê ya taybet de bi plankerekî nivîsê yê bilez re tên cotkirin."
+        },
+        {
+          "title": "Çavkaniyên belgekirî",
+          "body": "Pirsgirêkên `OLLAMA_ORIGINS`, cudahiyên Chrome li hember Firefox û mîhengên ceribandî — hemî di [rêbernameya Ollama](/docs/ollama/) de ne."
+        },
+        {
+          "title": "LM Studio û llama.cpp jî",
+          "body": "Eger tu jîngeheke din tercîh bikî, heman çîroka pêşî-herêmî bi rêya xalên dawî yên bi OpenAI re hevaheng."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Lêkolîna taybet",
+          "body": "Rûpelên hesas bêyî derketina ewrî bixwîne û bide ber hev."
+        },
+        {
+          "title": "Otomatîkkirina belaş",
+          "body": "Dagirtina forman û xebatên daneyan bi her qebareyê — bê tokenên pîvandî."
+        },
+        {
+          "title": "Ceribandin",
+          "body": "Her derxistina nû ya Ollama bi guhertina yek mîhengî wekî mejiyê ajantê geroka xwe biceribîne."
+        },
+        {
+          "title": "Fêrkirin û demo",
+          "body": "Ajantekî gerokê ku tu dikarî li ser GPU-ya laptopekê bimeşînî, rawestînî û şîrove bikî."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kîjan modelên Ollama wekî ajantê gerokê herî baş dixebitin?",
+          "a": "Modelên ku bangî amûran dikin û bi rehetî di VRAM de cîh digirin: Gemma 3/4 li 12B–31B, Qwen 3 li 14B–32B, û LFM2.5-VL ya bi şiyana dîtinê ji bo xebatên li ser wêneyên ekranê. Bi ya herî mezin ku bi nermî cîh digire dest pê bike û eger zehmetiyê bikişîne dakeve."
+        },
+        {
+          "q": "Ollama daxwazên WebBrain red dike — ez çawa çareser bikim?",
+          "a": "Ollama wekî xwerû çavkaniyên gerokê sînordar dike. `OLLAMA_ORIGINS` saz bike da ku çavkaniya pêvekê têxe nav xwe ([rêbername](/docs/ollama/) û FAQ nirxa tam nîşan didin), yan jî Ollama bi CORS-a ji bo localhost mîhengkirî pêşkêş bike."
+        },
+        {
+          "q": "Ma WebBrain dikare modelên dîtinê bi rêya Ollama bi kar bîne?",
+          "a": "Erê. Ollama modelên pir-mod pêşkêş dike; yekê wekî modela dîtinê ya taybet saz bike û modelekî tenê-nivîsê yê bilez ji bo plankirinê bihêle — ji modelekî mezin ku her duyan dike erzantir û bileztir e."
+        },
+        {
+          "q": "Ma ajantê Ollama di Firefox de dixebite?",
+          "a": "Erê. WebBrain guhertoyên Chrome û Firefox bi heman piştgiriya dabînkeran, di nav de Ollama û xalên dawî yên herêmî, belav dike."
+        },
+        {
+          "q": "Ma tu mesref heye?",
+          "a": "WebBrain û Ollama her du jî belaş in. GPU û elektrîka te tevahiya fatûreyê ne."
+        }
+      ],
+      "tutorial": {
+        "title": "Rêbernameya Ollama",
+        "href": "/docs/ollama/",
+        "body": "Gav bi gav WebBrain ber bi Ollama li ser localhost ve bişîne."
+      }
+    },
+    {
+      "slug": "ai-web-research",
+      "comparisons": [
+        {
+          "id": "mendeley-web-importer",
+          "product": "Mendeley Web Importer",
+          "heading": "WebBrain li hember Mendeley Web Importer ji bo berhevkirina çavkaniyan",
+          "columns": [
+            "Kar",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "Çavkaniyan berhev bike",
+              "**Pêşdîtina girêdanekê** (**Preview a link**) veke, çend girêdanên giştî hilbijêre û wan bi hev re tomar bike.",
+              "Referansan ji rûpela gotarekê yan ji lîsteya kaxezan têxe."
+            ],
+            [
+              "Delîlan biparêze",
+              "Dema ku hebe beşekê bi çavkaniya wê û rûpela PDF re tomar bike.",
+              "Hûrguliyên referansê û PDF-yên tam-nivîs ên berdest li pirtûkxaneya xwe ya Mendeley zêde bike."
+            ],
+            [
+              "Lîsteyekê parve bike",
+              "**Girêdanên tomarkirî** (**Saved links**) wekî lîsteyeke Markdown kopî bike.",
+              "Referans û PDF-yan bi komeke Mendeley re parve bike."
+            ]
+          ],
+          "note": "WebBrain heta 100 girêdanên cuda li ser vê cîhazê dihêle. Tomarkirina girêdanekê sernav û navnîşana wê bêyî daxistina kaxezê tomar dike.",
+          "sources": "Li [Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) û [pêveka Chrome ya Mendeley](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB) binêre."
+        }
+      ],
+      "featuredGuide": "trace-news-sources",
+      "intent": "Lêkolîna webê ya AI",
+      "title": "Malperan bi AI lêkolîn bike — ji çavkaniyan bi xwe",
+      "metaTitle": "Malperan bi AI Lêkolîn Bike — Bersivên bi Çavkanî di Geroka Te de | WebBrain",
+      "metaDescription": "Beşên bijartî ji malperên cuda bide ber hev, jêgirtinan bi URL-yên wan biparêze û îdiayekê di panela kêlekê ya WebBrain de heta çavkaniya orîjînal bişopîne.",
+      "lede": "Ma kirêya bisîkletê ya erzantir kumê parastinê (helmet) jî dihewîne? Rêzikên têkildar ji rûpela her dikanê tomar bike û ji WebBrain bixwaze ku mesrefa giştî bide ber hev. Berî ku rezervasyonê bikî şertên orîjînal kontrol bike.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-web-research.mp4",
+        "poster": "/assets/landing/ai-web-research-poster.jpg",
+        "caption": "Du bihayên kirêyê, tevî xercê kumê parastinê, bide ber hev da ku bibînî kîjan dikana bisîkletan erzantir e."
+      },
+      "steps": [
+        {
+          "title": "Şertan tomar bike",
+          "body": "Li ser her malperê biha û şertan hilbijêre. Di pêşeka WebBrain de, **Zêdetir… → Kopî bike û tomar bike → Hilbijartinê tomar bike** (**More… → Copy & save → Save selection**) hilbijêre."
+        },
+        {
+          "title": "Beşan bide ber hev",
+          "body": "**Çalakiyên rûpelê → Hilbijartinên tomarkirî** (**Page actions → Saved selections**) veke. Her du beşan hilbijêre û **Bide ber hev** (**Compare**) bitikîne."
+        },
+        {
+          "title": "Giştî kontrol bike",
+          "body": "Bipirse \"Li her dikanê rojeke tam bi kumê parastinê çiqas e?\" Mîqdaran li gorî şertên orîjînal kontrol bike."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Hilbijartinên tomarkirî",
+          "body": "Di sohbetekê de du heta şeş beşan bide ber hev. WebBrain ji modela te dixwaze ku her çavkaniyê bi hejmarê jêgirtin bike."
+        },
+        {
+          "title": "Bi çavkanî kopî bike",
+          "body": "Jêgirtinekê bi sernav û girêdana wê wekî nivîsa sade yan Markdown biparêze. Ji bo karên dersê, [jêgirtinên WebBrain û Scribbr bide ber hev](/ai-for-students/#webbrain-vs-scribbr)."
+        },
+        {
+          "title": "Nivîsa orîjînal bibîne",
+          "body": "Li ser rûpelên piştgirîkirî, jêgirtineke lihevhatî ji bersivekê bibîne û rêzikên li dora wê bixwîne."
+        },
+        {
+          "title": "Herêmî yan ewrî",
+          "body": "Modela ku beşên tu dişînî dixwîne hilbijêre. Ji bo sazkirina herêmî, li [rêbernameya Ollama](/docs/ollama/) binêre."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Pêşniyaran bide ber hev",
+          "body": "Kontrol bike ka kîjan xerc, îstîsna û şertên nûkirinê mesrefa giştî diguherînin."
+        },
+        {
+          "title": "Wêjeyê binirxîne",
+          "body": "Du pênaseyên heman pîvanê tomar bike û bipirse ka çawa ji hev cuda ne. Li [WebBrain li hember Citeasy ji bo jêgirtinan](/ai-research-assistant/#webbrain-vs-citeasy) binêre."
+        },
+        {
+          "title": "Nûçeyekê bişopîne",
+          "body": "**Pêşdîtina girêdanekê** (**Preview a link**) hilbijêre da ku berî şopandina referansa gotareke nûçeyê navnîşan û nivîsa nêzîk a lêkolînekê binirxînî."
+        },
+        {
+          "title": "Guhertina siyasetekê kontrol bike",
+          "body": "Du guhertoyên weşandî yên siyasetekê bide ber hev û bendên ku hatine guhertin diyar bike."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ma ez dikarim agahiyên ji malperên cuda bidim ber hev?",
+          "a": "Erê. Nivîsa têkildar ji her malperê tomar bike, paşê beşên ku dixwazî bidî ber hev hilbijêre. Yekîne, dîrok û îstîsnayan têxe nav xwe da ku model bizanibe kengê şert ji hev cuda ne."
+        },
+        {
+          "q": "Ma divê WebBrain hemî tabên min bixwîne?",
+          "a": "Na. Tu hildibijêrî ka çi tomar bikî. Tu dikarî pirsekê li ser rûpela heyî jî bipirsî yan URL-yeke taybet bidî."
+        },
+        {
+          "q": "WebBrain beşan li ku tomar dike?",
+          "a": "WebBrain beşan di vê gerokê de tomar dike. Berawirdkirina wan nivîsa bijartî û hûrguliyên çavkaniyê ji modela te ya mîhengkirî re dişîne. Tomarkirin di pencereyên taybet (private) de tune ye."
+        },
+        {
+          "q": "Ma ez dikarim modelekî herêmî bi kar bînim?",
+          "a": "Erê. WebBrain bi Ollama, LM Studio û llama.cpp re dixebite. Serdana malperan û anîna çavkaniyên girêdayî hîn jî torê bi kar tînin."
+        },
+        {
+          "q": "Ma jêgirtineke lihevhatî îsbat dike ku bersiv rast e?",
+          "a": "Na. Lihevhatinek alîkarî dike ku tu nivîsê bibînî. Paragrafa derdorê bixwîne da ku bibînî ka encam jê derdikeve û kîjan îstîsna derbasdar in."
+        },
+        {
+          "q": "Ma ez dikarim lêkolînên ku encama kaxezekê red kirine bibînim?",
+          "a": "Li ser kaxezeke piştgirîkirî, **Zêdetir çalakiyên kaxezê** (**More paper actions**) veke û bipirse kî îdiaya sereke ceribandiye. Kontrol bike ka kîjan lêkolînan ceribandineke rasterast kirine û kîjan tenê jêgirtin kirine. [WebBrain û alphaXiv ji bo lêkolînê bide ber hev](/ai-research-assistant/#webbrain-vs-alphaxiv)"
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain ji bo malperan",
+        "href": "/docs/websites/",
+        "body": "Heman motora xwendinê, di malpera te bi xwe de cihgirtî."
+      }
+    },
+    {
+      "slug": "web-data-extraction",
+      "intent": "Derxistina daneyên webê",
+      "title": "Daneyan ji her malperê derxe — tablo, lîste, katalog",
+      "metaTitle": "Daneyan ji Her Malperê Derxe — Web Scraping a AI Bê Kod | WebBrain",
+      "metaDescription": "Bi AI daneyên birêkûpêk ji her rûpela webê bikişîne: tablo, lîste, katalogên berheman, encamên lêgerînê. Bê hilbijêrer, bê lênêrîna scraperê — dema rûpel diguherin xwe diguncîne, di geroka te ya têketî de dixebite û li ser modelên herêmî dixebite.",
+      "lede": "Daneyan bixwaze, daneyan bistîne. WebBrain rûpelan heta dara gihîştinê dixwîne, tablo, lîste û tiştên dubarekirî dibîne û wan birêkûpêk vedigerîne — amade ji bo kopîkirina nav tabloyekê. Bê hilbijêrerên ku binivîsî, bê scraperê ku çavdêriya wê bikî.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/web-data-extraction.mp4",
+        "poster": "/assets/landing/web-data-extraction-poster.jpg",
+        "caption": "Çar reklamên berheman veguherîne tabloyeke navên tiştan, mezinahî û bihayan."
+      },
+      "steps": [
+        {
+          "title": "Navê daneyên ku tu dixwazî bide",
+          "body": "\"Her navê berhemê, biha û rewşa stokê ji vê rûpelê derxe.\" Zimanê sade, ne hilbijêrerên CSS yan XPath."
+        },
+        {
+          "title": "Ew avahiya rastîn dixwîne",
+          "body": "Tablo, kart, lîsteyên pênaseyan, heta SPA-yên giran ên JS — WebBrain ji dara gihîştinê ya rûpelê dixebite, ji ber vê yekê sêwiranên nû derxistina te xira nakin."
+        },
+        {
+          "title": "Bi xwe re bibe",
+          "body": "Encam wekî tabloyên paqij tên ku tu dikarî kopî bikî. Bi tomarkirina xebatê wekî herikeke kar a bi parametre kar li ser rûpelên nûvekirî dubare bike."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Bê hilbijêrerên ku biparêzî",
+          "body": "Daneyan tarîf bike, ne rêya wan a DOM. Dema malper diguhere, ajant wekî mirovekî xwe lê diguncîne."
+        },
+        {
+          "title": "Rûpelên dînamîk çareser dike",
+          "body": "Ji bo çalakkirina barkirina hêdî (lazy loading) digerîne, li benda dagirtina tabloyan dimîne û dema tu bixwazî rûpelan derbas dike."
+        },
+        {
+          "title": "Dema hewce be birêkûpêk",
+          "body": "Dema ku ji skrîptan bi rêya MCP yan Cloud tê ajotin, xebatên derxistinê li gorî şemayeke JSON tên piştrastkirin — encamên bi tîp, ne pexşan."
+        },
+        {
+          "title": "Daneyên têketî",
+          "body": "Panel, dîrokên fermanan û amûrên hundirîn: ew tiştê ku rûniştina te dikare bibîne derdixe."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Katalogên berhem û bihayan",
+          "body": "Nav, biha, hebûn — ji her rûpela firoşgehê."
+        },
+        {
+          "title": "Encamên lêgerînê û rêber",
+          "body": "Lîsteyeke encaman veguherîne lîsteyeke daneyan."
+        },
+        {
+          "title": "Tablo di gotar û raporan de",
+          "body": "Hejmaran bêyî ji nû ve nivîsandinê bigire."
+        },
+        {
+          "title": "PDF û belge",
+          "body": "Tabloyên di nav PDF û belgeyên dirêj de bi pêşketin tên xwendin, ne bi texmîn."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Derxistina daneyan a AI çawa ji web scraperekê cuda ye?",
+          "a": "Dema ku rûpel diguhere scraperek dişkê. WebBrain tiştê ku bi rastî tê nîşandan — dara gihîştinê — dixwîne, ji ber vê yekê xwe li sêwiranên nû diguncîne û tu li şûna nivîsandina hilbijêreran daneyan bi zimanê sade tarîf dikî."
+        },
+        {
+          "q": "Ma dikare ji malperên giran ên JavaScript derxe?",
+          "a": "Erê. Ew di nav gerokeke rastîn de dixebite, ji ber vê yekê SPA berî xwendinê bi tevahî tên nîşandan. Ew digerîne da ku naveroka bi barkirina hêdî çalak bike û li benda dagirtina tabloyan dimîne."
+        },
+        {
+          "q": "Ma rêzê li rêzikên malperê digire?",
+          "a": "Tu dajoyî: WebBrain gerîna te bi xwe otomatîk dike, ne çandiniyeke proxy. Eger malperek dîwarekî dravî yan captchayekê nîşan bide, ew ji te re dibêje li şûna ku xwe wisa nîşan bide ku xwendiye."
+        },
+        {
+          "q": "Ma ez dikarim daneyên derxistî hinarde bikim?",
+          "a": "Encaman rasterast ji panela kêlekê kopî bike, yan jî WebBrain ji skrîptan (MCP yan Cloud) bi şemayeke derketinê ji bo JSON-a piştrastkirî ku tu dikarî bişînî her derê bimeşîne."
+        },
+        {
+          "q": "Ma bi modelên herêmî re dixebite?",
+          "a": "Derxistin yek ji baştirîn cîhan e ji bo modelên herêmî yên biçûk: fermanên kurt, xwendinên li ser tokenan hişyar û bê naveroka rûpelê ku ji makîneya te derkeve."
+        }
+      ],
+      "tutorial": {
+        "title": "Formatên hinardekirin û herika kar",
+        "href": "/docs/formats/",
+        "body": "Rêzên birêkûpêk ku tu dikarî kopî bikî, hinarde bikî yan wekî herikeke kar a tomarkirî dubare bikî."
+      }
+    },
+    {
+      "slug": "ai-page-summarizer",
+      "comparisons": [
+        {
+          "id": "deepl",
+          "product": "DeepL",
+          "heading": "WebBrain li hember DeepL ji bo wergerandin û sererastkirina nivîsa bijartî",
+          "columns": [
+            "Kar",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "Hevokekê wergerîne",
+              "Ji bo ku ji modela xwe awayên din ên gotina beşekê bixwazî, **Werger → Şêwaz → Alternatîf** hilbijêre.",
+              "Nivîsê hilbijêre, zimanê armanc hilbijêre û di pencereya wergerê de alternatîfan binirxîne."
+            ],
+            [
+              "Têgehekê kontrol bike",
+              "Ji bo bijartinên heta 120 tîpan, **Ferheng** ji modela te dixwaze ku têgehê şîrove bike.",
+              "Peyvekê di ferhengê de bigere an wergerên alternatîf binirxîne."
+            ],
+            [
+              "Bersivekê sererast bike",
+              "Ji bo guhertoyeke kurttir, zelaltir, fermî an dostane **Sererastkirin** hilbijêre. Dema amade be encamê kopî bike.",
+              "Ji bo sererastkirina rêziman û şêwazê DeepL Write bi kar bîne, paşê nivîsa di qadê de biguherîne."
+            ]
+          ],
+          "note": "WebBrain nivîsa bijartî dişîne modela ku te mîheng kiriye. Dema ku tu pêşniyarê dinirxînî, reşnivîsa resen li cihê xwe dimîne.",
+          "sources": "Binêre [rêbera wergerê ya DeepL](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), [rêbera DeepL Write](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions) û [pêveka Chrome ya DeepL](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)."
+        }
+      ],
+      "featuredGuide": "check-hotel-cancellation-rules",
+      "intent": "Kurtekerê rûpelan bi AI",
+      "title": "Her rûpeleke webê kurte bike — gotar, rapor, PDF",
+      "metaTitle": "Her Rûpeleke Webê bi AI Kurte Bike — Belaş, Çavkanî-Vekirî | WebBrain",
+      "metaDescription": "Rûpelên webê û PDF-an di panela kêlekê de kurte bike. Gotarekê li gorî sernavan bixwîne, beşeke jêgirtî bibîne an ji modelekê bixwaze grafîkekê şîrove bike.",
+      "lede": "Xalên sereke yên gotarekê an raporekê bixwaze. Dema ku hûrguliyek girîng be, vegere wî beşî, beşa derdorê bixwîne an ji bo nêrîneke hûrtir grafîkekê hilbijêre.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-page-summarizer.mp4",
+        "poster": "/assets/landing/ai-page-summarizer-poster.jpg",
+        "caption": "Bi kurteyeke sê-xalî ya gotareke kurt hîn bibe ka çima qaz bi şiklê V difirin."
+      },
+      "steps": [
+        {
+          "title": "Rûpelê veke",
+          "body": "Bi gotarek, raporek an PDF-eke ku tu dikarî di geroka xwe de bixwînî dest pê bike."
+        },
+        {
+          "title": "Kurteyeke kurt bixwaze",
+          "body": "Biceribîne: “Sê encamên sereke bide min û hevoka ku piştgiriya her yekê dike jêbigire.”"
+        },
+        {
+          "title": "Gotinê kontrol bike",
+          "body": "Li bin bersivekê **Li ser rûpelê nîşan bide** hilbijêre da ku li ser rûpeleke piştgirîkirî beşê lihevhatî bibînî. Bixwîne ka çi berî wê û çi piştî wê tê."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Xwendina bi rêberî",
+          "body": "Di **Kiryarên rûpelê** de **Di vê rûpelê de rêberiya min bike** hilbijêre da ku di navbera sernavan de biçî û li ser beşekê bipirsî."
+        },
+        {
+          "title": "Kurteyên PDF",
+          "body": "Li ser rûpelek an beşekî taybetî yê PDF-eke ku nivîsa wê tê derxistin bipirse."
+        },
+        {
+          "title": "Qadekê şîrove bike",
+          "body": "Grafîkekê û nîşandeka wê hilbijêre, qutkirinê binirxîne û bişîne modelekê dîtinê (vision). Bipirse ka çi guherî û grafîk kîjan yekîneyan bi kar tîne."
+        },
+        {
+          "title": "Kurteyên pirzimanî",
+          "body": "Bi zimanê xwe kurteyekê bixwaze û têgehên sereke bi gotina resen bihêle."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Gotarên dirêj û nûçename",
+          "body": "Angaşt û argumana sereke bibîne û biryar bide ka kîjan beş hêjayî nêrîneke hûrtir in."
+        },
+        {
+          "title": "Gotarên zanistî û rapor",
+          "body": "Li ser gotarên piştgirîkirî, lîsteyeke kontrolê ya ji-nû-ve-hilberînê bixwaze û kontrol bike ka kîjan rêbaz an mîheng kêm in. Binêre [WebBrain li hember Moonlight ji bo xwendina gotarên zanistî](/ai-research-assistant/#webbrain-vs-moonlight)."
+        },
+        {
+          "title": "Şert û polîtîka",
+          "body": "Maweya betalkirinê bibîne, paşê kontrol bike ka kîjan îstîsna derbasdar in."
+        },
+        {
+          "title": "Zîncîrên şîroveyan",
+          "body": "Îdiayên nivîskar ji nerazîbûnên di bersivên xuya de cuda bike."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ma dikare PDF-an kurte bike?",
+          "a": "Erê, dema ku PDF nivîsa xwendî dihewîne. Ji bo wêne an skenekê, modelekê dîtinê (vision) dikare bibe alîkar ku qadeke xuya şîrove bike."
+        },
+        {
+          "q": "Ma li ser gotarên pir dirêj çi dibe?",
+          "a": "WebBrain rûpelên dirêj bi beşan dixwîne. Bipirse ka kîjan beş xwendine, paşê ji bo her beşê ku ji dest çûbe xwendineke hûrtir bixwaze."
+        },
+        {
+          "q": "Ma li ser rûpelên bi pere (paywall) dixebite?",
+          "a": "WebBrain tenê dikare nivîsa ku digihîje wê kurte bike. Heke tu pêşdîtinekê dibînî, kontrol bike ka bersiv hemû gotarê vedihewîne."
+        },
+        {
+          "q": "Ma kurtekirin dê rûpelê biguherîne?",
+          "a": "Moda Pirsê (Ask) tenê ji bo xwendinê ye. Tu dikarî kurteyekê binirxînî û pirsên şopandinê bipirsî bêyî ku formekê bişînî an rûpelê sererast bikî."
+        },
+        {
+          "q": "Divê ez kîjan modelê bi kar bînim?",
+          "a": "Tu dikarî nivîsê bi modelekê herêmî bi rêya Ollama an LM Studio kurte bikî. Ji bo pirsîna li ser şêweyekê qutkirî, modelekê ku wêneyan qebûl dike hilbijêre."
+        }
+      ],
+      "tutorial": {
+        "title": "Xwendina rûpelan çawa dixebite",
+        "href": "/docs/faq/",
+        "body": "Moda Pirsê (Ask Mode), dara gihîştinê (accessibility tree) û çarçoveya rûpelê, bi zelalî hatine şîrovekirin."
+      }
+    },
+    {
+      "slug": "open-source-browser-automation",
+      "featureTools": true,
+      "intent": "Otomasyona gerokê ya çavkanî-vekirî",
+      "title": "Otomasyona gerokê ya çavkanî-vekirî ku tu dikarî bixwînî",
+      "metaTitle": "Otomasyona Gerokê ya Çavkanî-Vekirî ji bo Chrome û Firefox | WebBrain",
+      "metaDescription": "WebBrain otomasyoneke gerokê ya çavkanî-vekirî ya GPL-3.0 e: ajanekî AI yê tam di nav pêveka gerokê de — plankar, amûr, parêzvan û navrû — ji serî heta binî kontrolkirî û li ser modelên herêmî dixebite. Bê çewliga bêserî, bê qutiya reş.",
+      "lede": "Piraniya \"otomasyona gerokê ya AI\" xizmeteke ewr a girtî ye ku gerokeke bêserî dimeşîne ku tu qet nabînî. WebBrain vê yekê berevajî dike: tevahiya ajan — plankar, amûr, parêzvan, navrû — wekî yek pêveka GPL-3.0 tê ku di geroka te de dixebite. Kodê bixwîne, bi modelekê herêmî ve girêbide û tiştek ji makîneya te dernakeve heta ku tu nebêjî.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/open-source-browser-automation.mp4",
+        "poster": "/assets/landing/open-source-browser-automation-poster.jpg",
+        "caption": "Temaşe bike ka WebBrain çawa li ser forkekê WebBrain daxwaza kişandinê (pull request) vedike."
+      },
+      "steps": [
+        {
+          "title": "Tevahiyê bixwîne",
+          "body": "Yek depo (repo), GPL-3.0-or-later: çerxa ajan, her amûr, pergala parêzvan û navrû. Bê raza aliyê pêşkêşkar — [belgeya mîmariyê](/docs/settings/) ji serî heta binî şîrove dike."
+        },
+        {
+          "title": "Li gorî xwe bimeşîne",
+          "body": "Ji Chrome Web Store saz bike an ji çavkaniyê bê-pakêt bar bike. Her modelê bîne: OpenAI, Claude, OpenRouter, an bi tevahî herêmî bi rêya Ollama, LM Studio, an llama.cpp."
+        },
+        {
+          "title": "Her kiryarê kontrol bike",
+          "body": "Her xebitandin şopekê dihêle: her ferman, banga amûrê û xwendina rûpelê, di gerokê de xuya ye û tê hinardekirin. Fork bike, yama bike, modelan bi xwe mêvandar bike — ew ya te ye."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Geroka te, ne çewligeke bêserî",
+          "body": "Ew Chrome, Edge an Firefox-a rastîn a ku tu jixwe bi kar tînî otomatîk dike — têketin, kûkî û pêvekên te jî di nav de."
+        },
+        {
+          "title": "Her tişt dikare were kontrolkirin",
+          "body": "Ferman, şemayên amûran û parêzvan di koda çavkanî ya sade de ne. Nirxandinên ewlehiyê û pirsên lihevhatinê bersiveke rastîn distînin."
+        },
+        {
+          "title": "Vebijarka pêşî-herêmî",
+          "body": "Modelê li ser amûrên xwe bimeşîne û naveroka rûpelê li ser makîneyê bihêle. Sedemeke hevpar a forkê, ku li jor tê piştgirîkirin."
+        },
+        {
+          "title": "Ji bo berfirehkirinê hatiye çêkirin",
+          "body": "Zêdekirina amûrekê karekî belgekirî û ceribandinî ye — yek şema, yek rêvebir, yek rêzika zimanî."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Tîmên hesas ên lihevhatinê",
+          "body": "Webê li cihê ku dane qet ne hewce ye ji tora te derkevin otomatîk bike."
+        },
+        {
+          "title": "Guherkar û forkker",
+          "body": "Navê wê biguherîne, modelê biguherîne, avahiyeke taybet biweşîne — GPL, bêyî ku destûr hewce be."
+        },
+        {
+          "title": "Fêrbûna ka ajan çawa dixebitin",
+          "body": "Pêkanîna referans a herî zelal û xwendî ya ajanekî gerokê ku heye."
+        },
+        {
+          "title": "Komên xwe-mêvandarkirî",
+          "body": "Ji bo komeke otomasyonê ya bi tevahî herêmî, wê bi llama.cpp an Ollama li ser GPU-ya xwe re bike yek."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ma WebBrain bi rastî çavkanî-vekirî ye?",
+          "a": "Erê — GPL-3.0-or-later, bi awayekî vekirî li [github.com/webbrain-one/webbrain](https://github.com/webbrain-one/webbrain) tê pêşvebirin. Heman kod diçe Chrome Web Store."
+        },
+        {
+          "q": "Ma ez dikarim wê bêyî API-ya ewr bimeşînim?",
+          "a": "Erê. Ollama, LM Studio, llama.cpp û heta modelên nav-gerokê yên WebGPU hemwelatiyên pola yekem in."
+        },
+        {
+          "q": "Çawa ji Playwright an Selenium cuda ye?",
+          "a": "Ew pirtûkxaneyên kodê ne ku tu skrîpt dinivîsî û diparêzî. WebBrain ajanek e ku tu ferman didî wê — û di nav geroka te ya rastîn de, bi danişînên te re dixebite."
+        },
+        {
+          "q": "Ma ez dikarim beşdar bibim?",
+          "a": "Depo daxwazên kişandinê (pull requests) qebûl dike û belgeya civakê cihên asayî navnîş dike. Zêdekirina amûran û herêmîkirin herî zêde bi xêr hatin."
+        },
+        {
+          "q": "Ma çavkanî-vekirî tê wateya bê piştgirî?",
+          "a": "Pêvek belaş e û ji hêla civakê ve tê piştgirîkirin; heman nivîskar WebBrain Cloud û sepana Sermaseyê dimeşînin, ku pêşveçûnê fînanse dikin."
+        }
+      ],
+      "tutorial": {
+        "title": "Çima WebBrain GPL e",
+        "href": "/blog/why-webbrain-33-is-gpl/",
+        "body": "Biryara lîsansê bi gotinên sade — û wateya wê ji bo fork û beşdariyan."
+      }
+    },
+    {
+      "slug": "video-downloader",
+      "comparisons": [
+        {
+          "id": "cococut",
+          "product": "CocoCut",
+          "heading": "WebBrain li hember CocoCut ji bo vebijarkên daxistina vîdyoyê",
+          "columns": [
+            "Kar",
+            "WebBrain",
+            "CocoCut"
+          ],
+          "rows": [
+            [
+              "Vîdyoyekê hilbijêre",
+              "Posteke vîdyoyê ya giştî ya piştgirîkirî veke û pêşniyara daxistinê ya di panela kêlekê de bi kar bîne.",
+              "Îkona darika amûran veke û pelekî hatî dîtin hilbijêre. Hin rûpel pêşî lîstinê dixwazin."
+            ],
+            [
+              "Kalîteyê mîheng bike",
+              "**Vebijarkên daxistinê** veke û bilindahiya herî zêde wekî 360p an 720p destnîşan bike.",
+              "Ji herikên hatine dîtin çareseriyeke berdest hilbijêre."
+            ],
+            [
+              "Deng tomar bike",
+              "Ji bo daxwazkirina dengê vîdyoyê **Tenê deng** hilbijêre.",
+              "Ji vebijarkên berdest formatekî dengî hilbijêre."
+            ]
+          ],
+          "note": "WebBrain URL-ya giştî û bijartinên te dişîne FreeSkillz.xyz. Pêşek vê xizmeta hundirîn hewce dike. Çavkanî format û kalîteyên berdest diyar dike, lewma sînorekî 720p dikare vîdyoyeke piçûktir vegerîne.",
+          "sources": "Binêre [rêbera daxistinê ya CocoCut](https://cococut.net/tutorial.html) û [format û çareseriyên piştgirîkirî](https://cococut.net/articles/supported-formats.html)."
+        }
+      ],
+      "relatedGroup": "browser-tools",
+      "intent": "Daxistkerê vîdyoyê",
+      "title": "Vîdyoyeke giştî wekî MP4 tomar bike",
+      "metaTitle": "Daxistkerê Vîdyoyê ji bo Chrome, Edge û Firefox | WebBrain",
+      "metaDescription": "Vîdyoyekê ji posteke giştî ya piştgirîkirî wekî yek MP4 bi deng daxe. Fêr bibe ka meriv çawa entegrasyona FreeSkillz.xyz ya WebBrain bi kar tîne û çi parve dike.",
+      "lede": "Posteke giştî veke û ji WebBrain bixwaze **vê vîdyoyê daxe**. Li ser malperên piştgirîkirî, daxistina xwerû MP4-ek bi wêne û deng e. Tu dikarî tenê deng bixwazî an sînorê çareseriya vîdyoyê destnîşan bikî.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/video-downloader.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Mînaka vîdyoyeke rojavabûnê ku wekî london-sunset.mp4 di Daxistinan de hatiye tomarkirin."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Postê veke",
+          "body": "Post an vîdyoya kesane di tabloya xwe de veke. Vîdyoyeke ku ya te ye an destûra te ya daxistinê heye hilbijêre."
+        },
+        {
+          "title": "Ji WebBrain bixwaze ku tomar bike",
+          "body": "Di sohbeteke nû de **Çalakî (Act)** hilbijêre. Ji bo MP4-a xwerû bipirse “Vê vîdyoyê daxe”, an ji bo tenê deng an sînorê çareseriyê tîra li kêleka pêşniyarê bi kar bîne. Dema hat xwestin destûr bide daxistinan."
+        },
+        {
+          "title": "Pelê bibîne",
+          "body": "Dema FreeSkillz.xyz amadekirina pelê qedand, lîsteya Daxistinên geroka xwe veke da ku wê bilîzî an li ser dîskê bibînî."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kîjan malper dixebitin?",
+          "a": "WebBrain dikare postên vîdyoyê yên giştî li ser malperên wekî Instagram, TikTok, Reddit, X û Bluesky biceribîne. Berdestî bi posta kesane û formata ku malper pêşkêş dike ve girêdayî ye."
+        },
+        {
+          "q": "Ma ez dikarim vîdyoyeke taybet daxim heke ez têketî bim?",
+          "a": "Na. Xizmeta daxistinê tenê dikare bigihîje girêdanên giştî. Ew nikare danişîna te ya têketî bi kar bîne an herikên parastî daxe."
+        },
+        {
+          "q": "FreeSkillz.xyz çi werdigire?",
+          "a": "WebBrain URL-ya vîdyoyê û vebijarkên daxistinê dişîne FreeSkillz.xyz, xizmeteke ku em dimeşînin. Ew kûkiyên geroka te an agahiyên têketinê naşîne. Piştî tomarkirina pelê, WebBrain ji xizmetê dixwaze ku karê demkî jê bibe. [Polîtîkaya nepenîtiyê bixwîne](/privacy)."
+        },
+        {
+          "q": "Çima amûra daxistinê tune ye?",
+          "a": "Kontrol bike ka FreeSkillz.xyz di bin Mîheng → Jêhatîbûn (Settings → Skills) de çalak e û ka tu moda Çalakî (Act) bi kar tînî. Amûra daxistinê bi pêşkêşkerên asta Compact re ne berdest e."
+        }
+      ]
+    },
+    {
+      "slug": "full-page-screenshot",
+      "comparisons": [
+        {
+          "id": "scrnli",
+          "product": "Scrnli",
+          "heading": "WebBrain li hember Scrnli ji bo nîşankirina wêneyên dîmenderê",
+          "columns": [
+            "Kar",
+            "WebBrain",
+            "Scrnli"
+          ],
+          "rows": [
+            [
+              "Rûpelekê bikişîne",
+              "Tabloya xuya an tevahiya rûpelê, tevî panelên şemitîn ên piştgirîkirî, bikişîne.",
+              "Tevahiya rûpelê, qada xuya an herêmeke bijartî hilbijêre."
+            ],
+            [
+              "Hûrguliyekê nîşan bike",
+              "Ji bo kişandina tîrekê, ronîkirina nivîsê an girtina hûrguliyekê bi qutiyeke tije **Nîşan bike (Mark up)** veke.",
+              "Di sererastkerê wêneyên dîmenderê de tîr, ronîkirin, xêzkirin an nivîsê zêde bike."
+            ],
+            [
+              "Encamê parve bike",
+              "PNG-yeke cuda bi guhertinên xwe tomar bike û wî pelî parve bike.",
+              "Wêneyê dîmenderê yê sererastkirî daxe an girêdaneke parvekirinê biafirîne."
+            ]
+          ],
+          "note": "Qutiyên girtinê tenê li ser kopiya hinardekirî derbas dibin. Resen û her wêneyê ku jixwe bi sohbeta te ve hatiye girêdan neguhêrbar dimînin.",
+          "sources": "Binêre [amûrên wêneyên dîmenderê yên Scrnli](https://scrnli.com/) û [rêbera pêveka Scrnli](https://scrnli.com/how-to-use-scrnli-extension)."
+        }
+      ],
+      "relatedGroup": "browser-tools",
+      "intent": "Wêneyê dîmenderê yê tevahiya rûpelê",
+      "title": "Tevahiya rûpelê di yek PNG de bikişîne",
+      "metaTitle": "Pêveka Wêneyê Dîmenderê ya Tevahiya Rûpelê ji bo Chrome | WebBrain",
+      "metaDescription": "Tevahiya rûpeleke webê wekî yek PNG tomar bike, tevî naveroka li binê dîmenderê û panelên şemitîn ên piştgirîkirî. Berî ku tomar bikî an parve bikî wêneyê pêşdîtin bike.",
+      "lede": "Tevahiya gotar, fatûre an sohbetê di yek wêneyî de bihêle. WebBrain rûpelê ji bo te dişemitîne, tevî panelên piştgirîkirî yên ku bi serê xwe dişemitin.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/full-page-screenshot.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Wêneyê gotareke dirêj ku ji sernavê heta paragrafa dawî di yek PNG de hatiye kişandin."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Rûpelê bar bike",
+          "body": "Rûpelê veke û her beşê ku tu dixwazî bihêlî berfireh bike. Li benda barkirina wêne û naverokên din bisekine."
+        },
+        {
+          "title": "Tevahiya dirêjahiyê bikişîne",
+          "body": "Di WebBrain de `/screenshot --full-page` binivîse. Dema WebBrain dişemitîne û cihê te vedigerîne, tabloyê bêliv bihêle."
+        },
+        {
+          "title": "Pêşdîtinê kontrol bike",
+          "body": "Ji bo PNG-ya resen **Tomar bike wekî…** an ji bo tomarkirina kopiyeke sererastkirî **Nîşan bike (Mark up)** hilbijêre. Berî şandinê her pêveka sohbetê cuda kontrol bike."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ez çawa dikarim tenê tiştê ku li ser dîmenderê ye bikişînim?",
+          "a": "Ji bo kişandina beşa xuya ya tabloyê bi tenê /screenshot bi kar bîne. Ji bo naveroka ku li binê pencereyê dirêj dibe /screenshot --full-page bi kar bîne."
+        },
+        {
+          "q": "Li ser rûpelên pir dirêj çi dibe?",
+          "a": "WebBrain dibe ku wêneyekî pir dirêj piçûk bike da ku li yek PNG bicih bibe. Rûpeleke ku her tim naveroka nû bar dike dikare bigihîje sînorê kişandinê. Li hişyariyekê binêre û binê pêşdîtinê kontrol bike."
+        },
+        {
+          "q": "Ma ez dikarim li ser Firefox bi kar bînim?",
+          "a": "Erê. Ji bo kişandina tevahiya rûpelê, hevalbendê herêmî saz bike û di bin [Mîheng → Pir (Settings → Bridge)](/docs/settings/#bridge) de otomasyona pêbawer a Firefox çalak bike. Wêneyên dîmenderê yên qada xuya bêyî hevalbend dixebitin."
+        }
+      ]
+    },
+    {
+      "slug": "screen-recorder",
+      "relatedGroup": "browser-tools",
+      "intent": "Tomarkerê dîmenderê yê Chrome",
+      "title": "Tabloyek, pencereyek an tevahiya dîmendera xwe tomar bike",
+      "metaTitle": "Tomarkerê Dîmenderê ji bo Chrome Bi Deng | WebBrain",
+      "metaDescription": "Bi WebBrain tabloyek, pencereyek an dîmendereke Chrome di pelekî WebM de tomar bike. Fêr bibe ka meriv çawa deng tomar dike, tomarkirinê disekinîne û nivîsara dengî (transcript) ya vebijarkî dixwaze.",
+      "lede": "Ji hevalekî tîmê re nîşan bide ka çawa çewtiyekê ji nû ve biafirîne an wan di nav taybetmendiyeke nû de bibin. Di Chrome de dest pê bike û tomarkirinê wekî pelekî WebM tomar bike.",
+      "chromeOnly": true,
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/screen-recorder.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Mînaka tomarkirina tabloyeke Chrome ku bi demjimêr û pêla dengî didome."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Hilbijêre ka çi parve bikî",
+          "body": "Ji bo tomarkirina tabloya Chrome ya niha di WebBrain de `/record` binivîse. Ji bo hilbijartina pencereyekê an tevahiya dîmenderê `/record --full-screen` bi kar bîne."
+        },
+        {
+          "title": "Dengê xwe kontrol bike",
+          "body": "Dengê tabloyê û têketina mîkrofonê bi çavkanî û destûrên te ve girêdayî ne. Pêşî klîpeke ceribandinê ya kurt çêbike. Ji her kesê ku tu plan dikî tomar bikî destûr bistîne."
+        },
+        {
+          "title": "Bisekine û tomar bike",
+          "body": "**Rawestîne (Stop)** bitikîne an du caran Escape bitikîne. Li benda xuyabûna pelê WebM di lîsteya Daxistinên Chrome de bisekine."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ma ez dikarim tabloyeke tenê bêyî nîşandana tabloyên din tomar bikim?",
+          "a": "Erê. Di tabloya ku tu dixwazî nîşan bidî de bi /record dest pê bike. Kişandina pencere an dîmenderê tenê dema ku hewce be ji yekê zêdetir tabloyan nîşan bidî bi kar bîne."
+        },
+        {
+          "q": "Ez çiqas dem dikarim tomar bikim?",
+          "a": "Tomarkirin piştî du saetan bixweber disekine. Berî destpêkirina danişîneke dirêj kontrol bike ka cihê te yê vala yê têra xwe ji bo vîdyoyê heye."
+        },
+        {
+          "q": "Ma ez dikarim nivîsara dengî (transcript) bistînim?",
+          "a": "Bi /record --transcribe dest pê bike. Piştî ku tu disekinî, WebBrain deng dişîne pêşkêşkerê nivîsandina dengî yê te yê mîhengkirî û nivîsarê wekî pelekî nivîsê tomar dike. Ev pêşkêşkerekî lihevhatî hewce dike."
+        },
+        {
+          "q": "Ma tomarkirin di Firefox de dixebite?",
+          "a": "Tomarkirina dîmenderê niha tenê di Chrome de berdest e. Ji bo wêneyekî sabit, tu dikarî di Firefox de [wêneyê dîmenderê bikişînî](/full-page-screenshot/)."
+        }
+      ],
+      "closing": {
+        "title": "Tomarkirina xwe ya yekem di Chrome de çêbike",
+        "body": "WebBrain saz bike, tabloya ku tu dixwazî parve bikî veke û di panela kêlekê de `/record` binivîse."
+      }
+    },
+    {
+      "slug": "ai-form-filler",
+      "relatedGroup": "browser-tools",
+      "intent": "Dagirtkerê forman bi AI",
+      "title": "Forman bi hûrguliyên xwe yên tomarkirî dagire",
+      "metaTitle": "Dagirtkerê Forman bi AI ji bo Chrome — Belaş û Çavkanî-Vekirî | WebBrain",
+      "metaDescription": "WebBrain bi kar bîne da ku qadên forman ji fermanekê an profîleke tomarkirî ya vebijarkî di Chrome, Edge û Firefox de dagirî. Fêr bibe ka meriv çawa bersivan dinirxîne û daneyên xwe birêve dibe.",
+      "lede": "Hûrguliyên ji bo yek formê bide WebBrain, an bersivên ku tu her hefte bi kar tînî tomar bike. Jê bixwaze ku qadan dagire û formê ji bo nirxandinê vekirî bihêle.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/ai-form-filler.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Mînaka formeke qeydkirinê ku bi hûrguliyên têkiliyê yên xeyalî hatiye dagirtin, ji bo nirxandinê amade ye."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Hûrguliyên xwe hilbijêre",
+          "body": "Bersivan rasterast di daxwaza xwe de binivîse, an **Mîheng → Bîr → Dagirtina xweber a profîlê (Settings → Memory → Profile auto-fill)** veke. Profîleke kurt tomar bike û heke tu dixwazî dîsa bi kar bînî çalak bike."
+        },
+        {
+          "title": "Jê bixwaze ku formê dagire",
+          "body": "Formê veke, **Çalakî (Act)** hilbijêre û biceribîne: “Vê formê bi profîla min a tomarkirî dagire. Tiştên ku tu ne piştrast î vala bihêle. Berî şandinê bipirse.”"
+        },
+        {
+          "title": "Her bersivê binirxîne",
+          "body": "Qad, lîsteyên daketinê û qutiyên nîşankirinê kontrol bike. Her çewtiyê rast bike û berî şandinê şertan bixwîne."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ma pêdiviya min bi profîleke tomarkirî heye?",
+          "a": "Na. Dagirtina xweber a profîlê bi awayê xwerû girtî ye. Tu dikarî bersivên yek-car rasterast di daxwaza xwe de binivîsî."
+        },
+        {
+          "q": "Kî dikare agahiyên min ên tomarkirî bibîne?",
+          "a": "WebBrain nivîsa profîlê bêşîfre di geroka te de tomar dike. Dema çalak be, profîl di daxwazên asayî yên ji bo pêşkêşkerê modela te ya bijartî de tê zêdekirin, heta dema ku tu formekê danagirinî jî. Şîfre û razên din jê dûr bixe."
+        },
+        {
+          "q": "Ez çawa dagirtina xweber a profîlê digirim?",
+          "a": "Ji bo vekirin/girtinê /profile bi kar bîne, an [Mîheng → Bîr (Settings → Memory)](/docs/settings/#memory) veke. Girtina wê nivîsa te ya tomarkirî diparêze. Ji bo jêbirinê Paqij bike (Clear) hilbijêre."
+        },
+        {
+          "q": "Ma WebBrain dikare formekê li pişt têketinekê dagire?",
+          "a": "Erê, heke tu jixwe têketî bî û WebBrain dikaribe bigihîje rûpelê. Hin qadên taybet an gavên piştrastkirinê dibe ku alîkariya te bixwazin."
+        }
+      ]
+    },
+    {
+      "slug": "ai-web-scraping-extension",
+      "intent": "Pêveka derxistina daneyên webê bi AI",
+      "title": "Pêvekeke derxistina daneyên webê bi AI ku rûpelan dixwîne, ne tenê HTML",
+      "metaTitle": "Pêveka Derxistina Daneyên Webê bi AI ji bo Chrome — Bê Hilbijarker (Selector) | WebBrain",
+      "metaDescription": "WebBrain pêvekeke derxistina daneyên webê bi AI ji bo Chrome ye: navê qadan bi zimanê sade bêje û ew tablo, lîste û daneyên berheman ji her rûpelê dikişîne. Dara gihîştinê dixwîne, SPA û rûpelkirinê birêve dibe, rêzikên paqij hinarde dike. Bê hilbijarkerên ku werin parastin.",
+      "lede": "Derxistkerên li ser bingeha hilbijarkeran (selectors) di hefta ku malperek ji nû ve tê sêwirandin de dişikên û SPA daneyan li pişt JavaScript vedişêrin ku derxistkerê te qet nabîne. WebBrain bi awayê ku mirovek dixwîne daneyan derdixe: ew li tiştê ku rûpel bi rastî nîşan dide dinêre — shadow DOM û naveroka dînamîk jî di nav de — qadên ku tu nav lê dikî dikişîne û rêzikên paqij vedigerîne.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-web-scraping-extension.mp4",
+        "poster": "/assets/landing/ai-web-scraping-extension-poster.jpg",
+        "caption": "Tenê komên cazê ji bernameyeke festîvalê ya mînak, bi cih û deman di formata CSV de derxe."
+      },
+      "steps": [
+        {
+          "title": "Rûpelê veke",
+          "body": "Her rûpelek ku tu jixwe dikarî bibînî — panelên têketî jî di nav de. Bê projeyeke derxistinê ya ku were mîhengkirin."
+        },
+        {
+          "title": "Navê tiştê ku tu dixwazî bêje",
+          "body": "\"Her pirtûk bi sernav, biha û nirxandina xwe.\" WebBrain avahiya dubarekirî bi xwe dibîne û her rêzikê dixwîne."
+        },
+        {
+          "title": "Daneyan bi xwe re bibe",
+          "body": "Encamê kopî bike, hinarde bike, an xebitandinê wekî herikîna kar (workflow) tomar bike ku li ser her rûpeleke wekhev dîsa bilîzî."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Bê hilbijarkerên CSS",
+          "body": "Dema ku HTML diguhere tiştek tune ye ku were parastin — ajan her carê rûpelê wekî mirovekî ji nû ve dixwîne."
+        },
+        {
+          "title": "Rûpelên dînamîk dibîne",
+          "body": "Naveroka ku bi JavaScript hatiye afirandin, şemitîna bêdawî û rûpelkirin tenê beşek ji rûpelê ne ku ew dixwîne."
+        },
+        {
+          "title": "Encama birêkûpêk",
+          "body": "Rêzikan bixwaze û rêzikan bistîne: qadên domdar ên ku tu dikarî di tabloyekê de pêve bikî an paşê veqetînî."
+        },
+        {
+          "title": "Derxistina di navbera tabloyan de",
+          "body": "Ji gelek tabloyên vekirî berhev bike û bike yek — di yek xebitandinê de bihayan di navbera firotgehan de bidin ber hev."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Şopandina biha û stokê",
+          "body": "Derxistineke tomarkirî her hefte dîsa bilîze û cudahiyan derxe."
+        },
+        {
+          "title": "Lîsteyên pêşeng ji rêbernameyan",
+          "body": "Nav, girêdan û hûrguliyan ji rûpelên lîsteyê yên ku qet API nadin bikişîne."
+        },
+        {
+          "title": "Tabloyên lêkolînê",
+          "body": "Amarên gotaran, tablo û zîncîrên şîroveyan veguherîne daneyên paqij."
+        },
+        {
+          "title": "Arşîvkirina kesane",
+          "body": "Beşên rûpelê yên ku hêjayî tomarkirinê ne, bêyî kîta amûrên pêveka derxistinê bigire."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ev çawa ji Web Scraper an ParseHub cuda ye?",
+          "a": "Ew hewce dikin ku tu projeyeke li ser bingeha hilbijarkeran ava bikî û biparêzî. WebBrain hevokekê bi zimanê sade distîne û her carê rûpelê ji nû ve dixwîne."
+        },
+        {
+          "q": "Ma dikare daneyan ji malperên ku têketinê dixwazin derxe?",
+          "a": "Erê — ew di nav geroka te ya rastîn de dixebite, lewma rûpelên pejirandî, panel û naverokên bi pere (paywall) bi danişîna te ya heyî dixebitin."
+        },
+        {
+          "q": "Ma şemitîna bêdawî û rûpelkirinê birêve dibe?",
+          "a": "Ew wekî mirovekî dişemitîne û rûpelan vedigerîne heta ku koma ku te xwestî temam bibe."
+        },
+        {
+          "q": "Ma ez dikarim ji bo CSV an JSON hinarde bikim?",
+          "a": "Encam rêzikên birêkûpêk in ku tu dikarî kopî bikî an hinarde bikî û xebitandinên tomarkirî wekî herikînên kar (workflows) dîsa têne lîstin — binêre [formatên hinardekirin û herikîna kar](/docs/formats/)."
+        },
+        {
+          "q": "Ma belaş e?",
+          "a": "Pêvek belaş û çavkanî-vekirî ye (GPL-3.0). Tu tenê ji bo modela ku tu tînî didî — an tiştek nadî, bi modelekê herêmî."
+        }
+      ],
+      "tutorial": {
+        "title": "Formatên hinardekirin û herikîna kar",
+        "href": "/docs/formats/",
+        "body": "Tiştê ku WebBrain vedigerîne — û meriv çawa derxistinekê wekî herikîneke kar a tomarkirî dîsa dilîze."
+      }
+    },
+    {
+      "slug": "browser-agent-existing-tabs",
+      "featuredGuide": "trace-news-sources",
+      "intent": "Ajana gerokê ji bo tabloyên te yên heyî",
+      "title": "Ajanek gerokê ku bi tabloyên te yên jixwe vekirî re dixebite",
+      "metaTitle": "Ajana AI ji bo Tabloyên Gerokê yên Heyî | WebBrain",
+      "metaDescription": "WebBrain di nav geroka te ya rastîn de dixebite — tabloyên ku jixwe vekirî ne, têketin, cookie û bijarteyên te. Derbarê rûpela heyî de bipirse, di navbera tabloyan de bide ber hev, an daneyan di navbera wan de veguhezîne. Chrome, Edge, Firefox. Belaş û çavkaniya vekirî.",
+      "lede": "Piraniya gerokên AI dixwazin tu derbasî geroka wan bibî. WebBrain derbasî geroka te dibe: tabloya ku tu lê dinêrî dixwîne, li ser tabloyên jixwe vekirî dixebite û danişînên ku tu jixwe tê de ketî bi kar tîne — Gmail, LinkedIn, ew panela navxweyî.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/browser-agent-existing-tabs.mp4",
+        "poster": "/assets/landing/browser-agent-existing-tabs-poster.jpg",
+        "caption": "Di paneleke nimûne ya vekirî de dravdanên qismî bi fatûreyan re li hev bîne. Bibîne ka kîjan xerîdar hêj deyndar e û çiqas dema wî derbas bûye."
+      },
+      "steps": [
+        {
+          "title": "Wek berê li ser webê bigere",
+          "body": "Tabloyên te, bijarteyên te, têketinên te. WebBrain di panela kêlekê ya geroka ku tu jixwe bi kar tînî de cih digire."
+        },
+        {
+          "title": "Derbarê vê rûpelê de bipirse",
+          "body": "Moda Ask tabloya heyî dixwîne û bersiv dide — bê gerîn, bê guherîn, bê rîsk."
+        },
+        {
+          "title": "Di navbera tabloyan de bixebite",
+          "body": "Tabloyên vekirî bide ber hev, tiştekî ji yekê kopî bike nav formekê li ya din, an di yek xebatê de ji çend çavkaniyan berhev bike."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Haybûna ji rûpela heyî",
+          "body": "Panel dizane tu li çi dinêrî — gotar, panelên kontrolê, PDF û tabloyên hesabê di gerokê de."
+        },
+        {
+          "title": "Danişînên te, ne yên nû",
+          "body": "Malperên ku tu tê de ketî rasterast dixebitin. Bê dubare-têketin û bê prosesa 2FA ji bo ajanê."
+        },
+        {
+          "title": "Gotûbêjên girêdayî tabloyê",
+          "body": "Her tablo çarçoveya sohbeta xwe diparêze, lewma pirsên derbarê banka te de tu carî bi pirsên nûçeyan re tevlihev nabin."
+        },
+        {
+          "title": "Daneyan di navbera tabloyan de veguhezîne",
+          "body": "Ji tabloyekê bixwîne, li ya din binivîse — ew karê girêdanê ku her bikarhênerê gerokê yê bi destan pê dizane."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Kirîna bi berawirdkirinê",
+          "body": "Pênc tabloyên berheman vekirî ne, yek pirs: bi şandinê ve kîjan bi rastî ya herî erzan e?"
+        },
+        {
+          "title": "Lêkolîn di nav çavkaniyan de",
+          "body": "Çavkaniyan vekirî bihêle û bila ajan ji nav hemûyan jêderan nîşan bide."
+        },
+        {
+          "title": "Otomasyona kopî-pêvekirinê",
+          "body": "Ji tabloya fatûreyan bo tabloya hesabdariyê, bi dubare."
+        },
+        {
+          "title": "Panelên te bi xwe",
+          "body": "Ji tabloya analîzan bipirse ka vê hefteyê çi guherî."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gelo divê ez derbasî gerokeke nû bibim?",
+          "a": "Na. WebBrain pêvekek ji bo Chrome, Edge û Firefox e — ew di nav geroka ku tu jixwe bi kar tînî de, li ser tabloyên jixwe vekirî dixebite."
+        },
+        {
+          "q": "Gelo dikare rûpelên ku têketin hene bixwîne?",
+          "a": "Erê — ew danişîna te ya gerokê ya rastîn bi kar tîne, lewma Gmail, LinkedIn û amûrên navxweyî bê têketinên zêde têne xwendin."
+        },
+        {
+          "q": "Gelo ew ê tabloyên min bigire an xera bike?",
+          "a": "Ew tenê li cihê ku tu nîşan didî tevdigere. Xebat xuya ne û dikarin werin rawestandin, û kiryarên girîng li benda pejirandina te dimînin — li [modela ewlehiyê](/docs/safety/) binêre."
+        },
+        {
+          "q": "Ew çawa tabloya rast hildibijêre?",
+          "a": "Bi pêşdestî tabloya heyî; tu dikarî di daxwaza xwe de tabloyeke din a vekirî jî bi nav bikî an nîşan bidî."
+        },
+        {
+          "q": "Gelo di pencereyên taybet/incognito de dixebite?",
+          "a": "Erê, gava ku tu destûr bidî pêvekê ku di incognito de bixebite — mîna her pêveka gerokê."
+        }
+      ],
+      "tutorial": {
+        "title": "Modela ewlehiyê",
+        "href": "/docs/safety/",
+        "body": "Çawa naveroka rûpelê wekî daneya nebawer tê nirxandin û pejirandina te bi rastî çi vedigire."
+      }
+    },
+    {
+      "slug": "no-code-browser-automation",
+      "featureTools": true,
+      "intent": "Otomasyona gerokê bê kodnivîsandin",
+      "title": "Otomasyona gerokê bêyî nivîsandina rêzeke kodê",
+      "metaTitle": "Otomasyona Gerokê Bê Kod — Vebêje, Bila Bibe | WebBrain",
+      "metaDescription": "Geroka xwe bi vegotina karî bi zimanekî hêsan otomatîk bike. WebBrain ji bo te tik dike, dinivîse, digere û derdixe — bê skrîpt, bê selektor, bê sazkirin. Pêveka Chrome ya belaş, çavkaniya vekirî, têketinên te yên heyî bi kar tîne.",
+      "lede": "Playwright û Selenium bihêz in — lê pêwîstiya wan bi pêşdebir, xebatkerek û lênêrîna domdar heye. WebBrain vebijarka din e: karî bi hevokekê vebêje, bibîne ka çawa pêk tê, û beşên bi rîsk bipejirîne. Karên ku hêjayî dubarekirinê ne dibin herikînên kar ên tomarkirî ku bi tikandinekê dubare dibin.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/no-code-browser-automation.mp4",
+        "poster": "/assets/landing/no-code-browser-automation-poster.jpg",
+        "caption": "Formeke atolyeyê bi hûrguliyên nimûne tijî bike û veqetandinê ji bo nirxandina xwe bihêle."
+      },
+      "steps": [
+        {
+          "title": "Karî vebêje",
+          "body": "\"Vê formê bi daneyên testê yên rasthatinî tijî bike û bişîne.\" \"Her Duşemê vê panelê kontrol bike û bêje çi guheriye.\" Bê sîntaks."
+        },
+        {
+          "title": "Temaşe bike û araste bike",
+          "body": "Her gav gava pêk tê xuya ye. Di nav xebatê de bi zimanekî hêsan sererast bike — ew sererastkirina te fam dike."
+        },
+        {
+          "title": "Bike ku dubare bibe",
+          "body": "Xebateke ku baş derbas bû wekî herikîna kar tê tomarkirin: dubare bike, bi parametreyan saz bike an bername bike — dîsa bê kod."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Xebatên bi zimanê hêsan",
+          "body": "Ferman bi xwe skrîpt e. Rûpel diguherin; lê hevoka te hewceyî lênêrînê nabe."
+        },
+        {
+          "title": "Herikînên kar ên tomarkirî",
+          "body": "Carekê tomar bike, her dem dubare bike — hevwateya bê-kod a skrîpta testê, bêyî skrîptê."
+        },
+        {
+          "title": "Bersivên birêkûpêk",
+          "body": "Daneyan di şêwazekî diyarkirî de bixwaze û bêyî nivîsandina parserê rêzên paqij bistîne."
+        },
+        {
+          "title": "Bi pêşdestî parastî",
+          "body": "Tenê-xwendin e heta ku tu nexwazî tevbigere; şandin, dravdan û jêbirin li benda pejirandina te dimînin."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Raporên heftane",
+          "body": "Kurteya panelê bername bike an ji bo raporeke yek-carî prompteke tomarkirî dîsa bi kar bîne. [Pirtûkxaneyên promptan di WebBrain û Monica de bide ber hev](/ai-browser-agent/#webbrain-vs-monica)."
+        },
+        {
+          "title": "Têketina dubare",
+          "body": "Forma ku tu hefteyê panzdeh caran tijî dikî, bi hevokekê tê tijîkirin."
+        },
+        {
+          "title": "Şopandina guherînan",
+          "body": "Rûpelekê ji bo guherînên biha, stok an daxuyaniyan bişopîne."
+        },
+        {
+          "title": "Karên şexsî",
+          "body": "Rêz bike, abonetiyê betal bike, arşîv bike — lênêrîna qutiya nameyan û hesaban bi peyvên hêsan."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gelo bi rastî bê kod e?",
+          "a": "Erê — kar hevokek e, û karên dubare herikînên kar ên tomarkirî ne ku tu ji panelê dubare dikî. Bê selektor, bê edîtorê skrîptan."
+        },
+        {
+          "q": "Gelo ez dikarim li ser hesabên xwe yên rastîn baweriyê pê bînim?",
+          "a": "Ew bi pêşdestî di moda Ask a tenê-xwendin de ye; xebatên kiryarî xuya ne, dikarin werin rawestandin û di gavên girîng de parastî ne — [modela ewlehiyê](/docs/safety/) hemû kontrolan rêz dike."
+        },
+        {
+          "q": "Çi nikare otomatîk bike?",
+          "a": "Tenê webê. Sepanên xwemalî yên sermaseyê ne di çarçoveyê de ne; her tiştê di Chrome, Edge an Firefox de gengaz e."
+        },
+        {
+          "q": "Bihayê wê çi qas e?",
+          "a": "Pêvek belaş û çavkaniya vekirî ye (GPL-3.0). Tu tenê ji bo bikaranîna modelê didî — heke tu modeleke herêmî bi kar bînî qet tiştekî nadî."
+        },
+        {
+          "q": "Ev ji Zapier çawa cuda ye?",
+          "a": "Zapier di navbera API-yên sepanan de otomatîk dike. WebBrain di nav geroka te de otomatîk dike — tevî malper û amûrên navxweyî yên ku API-ya wan tune."
+        }
+      ],
+      "tutorial": {
+        "title": "Formatên hinardekirin û herikînên kar",
+        "href": "/docs/formats/",
+        "body": "Çawa herikînên kar ên tomarkirî têne hilanîn û dubarekirin — bişkoka dubarekirinê ya bê kod."
+      }
+    },
+    {
+      "slug": "ai-for-developers",
+      "intent": "AI ji bo pêşdebiran",
+      "title": "Ajaneke gerokê ya AI ji bo pêşdebiran, belgeyan û girêdayiyan",
+      "metaTitle": "AI ji bo Pêşdebiran — Belge, Pakêt û Çewtiyan di Gerokê de Bixwîne | WebBrain",
+      "metaDescription": "WebBrain ajaneke gerokê ya AI ya belaş û çavkaniya vekirî ye ji bo pêşdebiran. Pakêtên npm/PyPI/crates.io kurt bike, guherto û hişyariyên ewlehiyê kontrol bike, bersivên Stack Overflow, pirsgirêkên GitHub û têkçûnên CI rave bike û stack trace-an şîrove bike — tenê-xwendin, bi modelên herêmî.",
+      "lede": "WebBrain weba pêşdebiran ji bo te dixwîne: qeydên pakêtan, malperên belgeyan, Stack Overflow, pirsgirêkên GitHub û xebatên Actions, û stack trace-ên xav. Ew kurt dike, guherto û hişyariyan kontrol dike û çewtiyan ji rûpela ku te jixwe vekiriye rave dike — tenê-xwendin, lewma tu carî saz nake û naşîne.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-python-packages"
+      },
+      "steps": [
+        {
+          "title": "Rûpela ku tu lê yî veke",
+          "body": "Pakêtek, rûpeleke belgeyan, mijareke Stack Overflow, xebateke CI ya têkçûyî, an çewtiyeke konsolê — WebBrain rûpela rastîn dixwîne, ne tenê HTML."
+        },
+        {
+          "title": "Kiryareke pêşniyarkirî hilbijêre",
+          "body": "Tikandinek pirtûkxaneyê kurt dike, guherto û hişyariyan kontrol dike, pirs-bersiv an avakirinê rave dike, an stack trace-ê şîrove dike."
+        },
+        {
+          "title": "Tenê-xwendin bimîne",
+          "body": "Moda Ask tu carî saz nake, naxebitîne, şîrove nake û push nake. Navê API-yên JSON ên belaş ên ku bi kar tîne dide, da ku modelek herêmî jî karibe wê bixebitîne."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Agahiya pakêtan",
+          "body": "Pakêtên npm, PyPI, crates.io, Go, RubyGems û Packagist kurt bike — armanc, lîsans, populerbûn, girêdayî û lênêrîn."
+        },
+        {
+          "title": "Guherto û hişyarî",
+          "body": "Guhertoya herî dawî bide ber hev û hişyariyên ewlehiyê yên naskirî ji GitHub Advisory Database bikişîne."
+        },
+        {
+          "title": "Çewtî û mijaran rave bike",
+          "body": "Stack trace-ekê şîrove bike, bersiveke Stack Overflow, pirsgirêkeke GitHub, an xebateke Actions a têkçûyî kurt bike."
+        },
+        {
+          "title": "Her modelê bîne",
+          "body": "Bi Ollama, LM Studio, llama.cpp an her xala dawî ya lihevhatî bi OpenAI re, û bi modelên ewrê re dixebite."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Girêdayiyekê binirxîne",
+          "body": "Beriya ku tu lê zêde bikî biryar bide ka pirtûkxane tê lênêrîn, lîsanskirî û ewle ye."
+        },
+        {
+          "title": "Zûtir debug bike",
+          "body": "Dîwarekî sor ê nivîsa stack-trace veguherîne sedem û gavên çareseriyê."
+        },
+        {
+          "title": "Pirsgirêk û CI veqetîne",
+          "body": "Raporeke çewtiyê an avakirineke têkçûyî binirxîne. Ji bo nîşandana pirsgirêkê, [nîşankirina dîmendera ekranê di WebBrain û Scrnli de bide ber hev](/full-page-screenshot/#webbrain-vs-scrnli)."
+        },
+        {
+          "title": "API-yeke nû fêr bibe",
+          "body": "Mînakên bikaranîna rastîn û belgeyan bêyî derketina ji tabloyê bikişîne."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gelo ew tiştekî saz dike an dixebitîne?",
+          "a": "Na. Kiryarên pêşdebiran xebatên Ask ên tenê-xwendin in — kurt dike û rave dike, tu carî saz nake, naxebitîne û push nake."
+        },
+        {
+          "q": "Kontrolên qelsbûnan ji ku tên?",
+          "a": "Ji GitHub Advisory Database ya belaş, bi rêya daxwazeke GET ya ku di moda tenê-xwendin de dixebite."
+        },
+        {
+          "q": "Gelo bi modelek herêmî re dixebite?",
+          "a": "Erê. Prompt xalên dawî yên rast bi nav dikin, lewma modelên herêmî yên biçûk dikarin hemû herikînê bixebitînin."
+        }
+      ],
+      "tutorial": {
+        "title": "Weşaneke PyPI heta GitHub bişopîne",
+        "href": "/use-cases/summarize-python-packages",
+        "body": "Rêbera 30-çirkeyî bişopîne û hash-a commit-ê ya ji bo Requests bi pelên weşana wê re bide ber hev."
+      }
+    },
+    {
+      "slug": "ai-for-lawyers",
+      "featuredGuide": "read-patent-claims",
+      "intent": "AI ji bo parêzeran",
+      "title": "Ajaneke gerokê ya AI ji bo biryarên dadgehê, dosyeyan, qanûnan û pêşnûmeyên qanûnê",
+      "metaTitle": "AI ji bo Parêzeran — Biryarên Dadgehê, Qanûn û Pêşnûmeyan di Gerokê de Bixwîne | WebBrain",
+      "metaDescription": "WebBrain ajaneke gerokê ya AI ya belaş û çavkaniya vekirî ye ji bo karê hiqûqî. Biryarên dadgehê li ser CourtListener, Google Scholar Case Law û Cornell LII kurt bike, pêşnimûne û dozên wekhev bibîne, jêderan derxe û dosye, qanûn û pêşnûmeyan kurt bike — tenê-xwendin, ne şîreta hiqûqî ye.",
+      "lede": "WebBrain qanûnê bi te re dixwîne: biryarên dadgehê, dosyeyan, qanûn û rêziknameyan, û pêşnûmeyên qanûnê yên meclîsê. Ew biryaran kurt dike, pêşnimûneyan dibîne, çavkaniyên ku belge xwe dispêre wan derdixe û demên dawî radigihîne — tenê-xwendin, û her kurte bi eşkereyî dibêje ku ne şîreta hiqûqî ye.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-court-opinions"
+      },
+      "steps": [
+        {
+          "title": "Belgeyê veke",
+          "body": "Biryarek li ser CourtListener an Google Scholar, qanûnek li ser eCFR an Cornell LII, an pêşnûmeyek li ser congress.gov — WebBrain rûpelê dixwîne (biryareke PDF bi read_pdf tê xwendin)."
+        },
+        {
+          "title": "Kiryarekê hilbijêre",
+          "body": "Dozê kurt bike, pêşnimûne bibîne, jêderên sereke derxe, demên dawî yên dosyeyekê kurt bike, an nivîsa heyî ya qanûnekê kontrol bike."
+        },
+        {
+          "title": "Bê citator-a sexte",
+          "body": "Ew lêgerîna case-law ya nîşandayî bi kar tîne û dibêje gava pêvajoya paşê nehatiye piştrastkirin — ew xwe wekî KeyCite an Shepard's nîşan nade."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Kurteyên dozan",
+          "body": "Aliyên dozê û rewşa wê, pirsên hiqûqî, biryar û hincet, nerînên muxalif û encam ligel referansên rûpelan."
+        },
+        {
+          "title": "Pêşnimûne û jêder",
+          "body": "Biryarên ku jêder dane û yên wekhev bibîne, û çavkaniyên ku belge xwe dispêre wan rêz bike."
+        },
+        {
+          "title": "Dosye, qanûn û pêşnûme",
+          "body": "Kurteyên dosyeyan ên kronolojîk ligel demên dawî, û xwendina nivîsa heyî û rewşa qanûn û pêşnûmeyan."
+        },
+        {
+          "title": "Tenê-xwendin û taybet",
+          "body": "Ew tu carî tomar nake, îmze nake û naguhere, û heke tu nexwazî tiştek ji cîhaza te derkeve li ser modelên herêmî dixebite."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Xwendina yekem",
+          "body": "Beriya ku tu hemû nivîsê bixwînî şêweyê biryareke dirêj bistîne."
+        },
+        {
+          "title": "Rêzkirina demên dawî",
+          "body": "Bi nihêrînekê dîrokên nêzîk ji dosyeyekê bikişîne."
+        },
+        {
+          "title": "Destpêka lêkolînê",
+          "body": "Çavkaniyên têkildar û qanûnên jêderkirî ligel girêdanan derxe pêş."
+        },
+        {
+          "title": "Şopandina qanûnsaziyê",
+          "body": "Pêşnûmeyekê û rewşa wê ya heyî kurt bike."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gelo ev şîreta hiqûqî ye?",
+          "a": "Na. Her kurte wekî \"ne şîreta hiqûqî ye\" tê nîşankirin, û WebBrain tu carî tiştekî tomar nake û îmze nake."
+        },
+        {
+          "q": "Gelo kontrol dike ka dozek hêj derbasdar e?",
+          "a": "Ew biryarên ku jêder dane û yên wekhev dibîne lê dibêje gava pêvajoya paşê nehatiye piştrastkirin — citator hêj hewceyî mirovekî ye."
+        },
+        {
+          "q": "Kîjan malperan dixwîne?",
+          "a": "Di nav wan de CourtListener, Google Scholar Case Law, Cornell LII, Justia, eCFR, EUR-Lex, legislation.gov.uk, Legifrance û congress.gov."
+        }
+      ],
+      "tutorial": {
+        "title": "Gotinekê ji biryareke dadgehê piştrast bike",
+        "href": "/use-cases/summarize-court-opinions",
+        "body": "Hinceta di Brown v. Board of Education de bişopîne û parçeya li ser rûpela 495 kontrol bike."
+      }
+    },
+    {
+      "slug": "ai-for-students",
+      "comparisons": [
+        {
+          "id": "scribbr",
+          "product": "Scribbr Citation Generator",
+          "heading": "WebBrain li hember Scribbr Citation Generator ji bo jêderên dersan",
+          "columns": [
+            "Kar",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "Çavkaniyekê nas bike",
+              "Parçeyekê ligel sernav, nivîskar û dîroka ku rûpel an PDF dide tomar bike.",
+              "Çavkaniyekê li gorî sernav, URL, ISBN an DOI bibîne."
+            ],
+            [
+              "Parçeyekê jêder bike",
+              "Dema ku hebe ligel rûpela PDF pêşnûmeya jêdera nav-nivîsê ya APA an MLA kopî bike.",
+              "Di şêwazên mîna APA, MLA, Chicago û Harvard de jêderên nav-nivîsê biafirîne."
+            ],
+            [
+              "Çavkaniyan rêz bike",
+              "Ji bo kopîkirina lîsteyeke bê dubare **Bijarteyên tomarkirî → Referansan kopî bike** hilbijêre.",
+              "Lîsteya referansên xwe hinardeyî Word an Bib(La)TeX bike."
+            ]
+          ],
+          "note": "Têketinên bîbliyografiyê yên APA, MLA û BibTeX di WebBrain de sernav, nivîskar û salê hewce dikin. Ji bo tevlîkirina çavkaniyên kêm Markdown hilbijêre. Beriya şandinê nav, dîrok û hejmarên rûpelên çapkirî kontrol bike.",
+          "sources": "Li [Scribbr Citation Generator](https://www.scribbr.com/citation/generator/) binêre."
+        }
+      ],
+      "intent": "AI ji bo xwendekaran",
+      "title": "Alîkareke xwendinê ya AI ya belaş: ravekirin, qertên bîranînê û ceribandin",
+      "metaTitle": "Alîkara Xwendinê ya AI — Ravekirin, Qert û Ceribandin ji Her Rûpelê | WebBrain",
+      "metaDescription": "WebBrain alîkareke xwendinê ya AI ya belaş û çavkaniya vekirî ye ji bo Chrome û Firefox. Dersekê an gotareke Wikipedia bi hêsanî rave bike, qertên bîranînê çêke, xwe biceribîne, vîdyoya dersê kurt bike û ji demên dawî yên Canvas an Google Classroom planeke xwendinê ava bike — tenê-xwendin.",
+      "lede": "WebBrain her ders, gotar, vîdyoya dersê an bernameyê vediguherîne materyalê xwendinê: ravekirineke bi zimanê hêsan, qertên bîranînê, ceribandineke xwe û planeke xwendinê ya li gorî demên dawî. Ew dixwîne û pratîk dike — tu carî ceribandinê li şûna te nabersivîne û peywirekê naşîne.",
+      "media": {
+        "type": "use-case",
+        "slug": "make-flashcards-from-wikipedia"
+      },
+      "steps": [
+        {
+          "title": "Tiştê ku tu dixwînî veke",
+          "body": "Derseke Khan Academy, gotareke Wikipedia, rûpeleke Coursera an MIT OCW, xwendineke PDF, an derseke tomarkirî."
+        },
+        {
+          "title": "Kiryareke xwendinê hilbijêre",
+          "body": "Bi hêsanî rave bike, qertên bîranînê çêke, min biceribîne, dersê kurt bike, an ji demên dawî yên LMS planeke xwendinê ava bike."
+        },
+        {
+          "title": "Tu fêr dibî",
+          "body": "Ew rave dike, pratîk dike û plan dike — tu carî bersiva te nanivîse û peywirekê naşîne."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Bi hêsanî rave bike",
+          "body": "Zimanê hêsan, mînakeke şênber, têgehên pêşwext ên pênasekirî û xalên sereke."
+        },
+        {
+          "title": "Qertên bîranînê û ceribandin",
+          "body": "Her carê bersivekê eşkere bike. Derbasî tabloyê bibe da ku hemû pirs û bersivan binirxînî, paşê vegere heman qertê."
+        },
+        {
+          "title": "Kurteyên dersan",
+          "body": "Dersekê kurt bike an ji transkrîpta wê qertên bîranînê çêke. Ji bo dersên gelemperî yên ku destûra te heye tomar bikî, [daxistina dengê di WebBrain û CocoCut de bide ber hev](/video-downloader/#webbrain-vs-cococut)."
+        },
+        {
+          "title": "Plana li gorî demên dawî",
+          "body": "Canvas, Google Classroom, Schoology an D2L bixwîne û planeke roj bi roj ava bike."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Dubarekirina ezmûnê",
+          "body": "Beşekê an dersekê veguherîne qertan û ceribandineke pratîkê."
+        },
+        {
+          "title": "Mijareke dijwar fam bike",
+          "body": "Ravekirineke bi zimanê hêsan ligel pêdiviyên pêşwext bistîne."
+        },
+        {
+          "title": "Li ser demên dawî serdest bimîne",
+          "body": "Bibîne ka di dersên te de çi nêzîk e û çi di bin rîskê de ye."
+        },
+        {
+          "title": "Xwendina xwe plan bike",
+          "body": "Bi gotarekê dest pê bike û pênc gotarên têkildar di rêza xwendina pêşniyarkirî de bixwaze. [Gerîna PDF di WebBrain û Google Scholar PDF Reader de bide ber hev](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gelo ew ê karê min ê malê bike?",
+          "a": "Ew rave dike û pratîk dike, lê li şûna te naşîne û bersiv nade — fêrbûn ya te dimîne."
+        },
+        {
+          "q": "Gelo li ser vîdyoyên dersan dixebite?",
+          "a": "Erê. Ew transkrîptê ji bo kurtkirin û çêkirina qertên bîranînê bi kar tîne û dibêje gava transkrîpt tune be."
+        },
+        {
+          "q": "Gelo belaş û taybet e?",
+          "a": "Belaş û çavkaniya vekirî ye; bi modelek herêmî tiştek ji cîhaza te dernakeve."
+        }
+      ],
+      "tutorial": {
+        "title": "Ji Wikipedia qertên bîranînê çêke",
+        "href": "/use-cases/make-flashcards-from-wikipedia",
+        "body": "Gotara fotosentezê veguherîne ceribandineke kurt û bersivên xwe li gorî çavkaniyê kontrol bike."
+      }
+    },
+    {
+      "slug": "ai-research-assistant",
+      "comparisons": [
+        {
+          "id": "moonlight",
+          "product": "Moonlight",
+          "heading": "WebBrain li hember Moonlight ji bo xwendina gotarên lêkolînê",
+          "columns": [
+            "Kar",
+            "WebBrain",
+            "Moonlight"
+          ],
+          "rows": [
+            [
+              "Gotarekê bi lez binêre",
+              "Pirs, rêbaz, hejmarên sereke û sînoran bixwaze.",
+              "Bi kurteyeke sê-rêzî û ronîkirinên PDF ên otomatîk dest pê bike."
+            ],
+            [
+              "Grafîkekê bixwîne",
+              "Grafîkekê bibire û ji modeleke dîtinê bipirse ka tewere çi nîşan didin.",
+              "Ji bo ravekirina di çarçoveyê de grafîk, tablo an hevkêşeyekê hilbijêre."
+            ],
+            [
+              "Jêderan bişopîne",
+              "Li referansên gotarê û lêkolînên paşê yên ku jêder dane wê binêre.",
+              "Dema ku tu dixwînî pêşdîtina kurteyên gotarên jêderkirî bibîne."
+            ]
+          ],
+          "sources": "Li [taybetmendiyên xwendevanê Moonlight](https://www.themoonlight.io/en), [rêbera wê ya xwendina gotaran](https://www.themoonlight.io/en/reading-guide) û [tomara wê ya Chrome Web Store](https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi) binêre."
+        },
+        {
+          "id": "citeasy",
+          "product": "Citeasy",
+          "heading": "WebBrain li hember Citeasy ji bo jêder û referansan",
+          "columns": [
+            "Kar",
+            "WebBrain",
+            "Citeasy"
+          ],
+          "rows": [
+            [
+              "Çavkaniyekê tomar bike",
+              "Nivîsa hilbijartî di geroka xwe de tomar bike an ligel çavkaniya wê kopî bike.",
+              "Referansên gotar, tez, pirtûk û raporan di Citeasy de tomar bike."
+            ],
+            [
+              "Jêderekê bistîne",
+              "Dema ku rûpel xwedî metadaneya têr be pêşnûmeyeke APA, MLA an BibTeX kopî bike.",
+              "Ji hûrguliyên çavkaniyê yên ku Citeasy nas dike jêderên APA an MLA kopî bike."
+            ],
+            [
+              "Nirxandinekê binivîse",
+              "Parçeyên tomarkirî bide ber hev da ku bibînî ka du çavkanî li ku li hev nakin.",
+              "Bi sepana sermaseyê jêderan têxe navê û referansan rêz bike."
+            ]
+          ],
+          "sources": "Li [tomara Citeasy ya Chrome Web Store](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (bi Koreyî) binêre."
+        },
+        {
+          "id": "google-scholar-pdf-reader",
+          "product": "Google Scholar PDF Reader",
+          "heading": "WebBrain li hember Google Scholar PDF Reader ji bo gerîna di gotarekê de",
+          "columns": [
+            "Kar",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "Jêderekê bişopîne",
+              "Ji jêdereke hejmarkirî ya wekî [3] bazde ser referansa wê ya lihevhatî di PDF de.",
+              "Pêşdîtina gotara jêderkirî bibîne û li girêdana PDF ya wê bigere."
+            ],
+            [
+              "Grafîkekê bibîne",
+              "Hejmara grafîk an tabloyê ya lihevhatî bişopîne. Ji bo berdewamiya xwendinê **Vegere rûpelê** hilbijêre.",
+              "Ji bo dîtina grafîkê li ser navê wê bitike, paşê vegere nivîsê."
+            ],
+            [
+              "Dîsa li parçeyekê binêre",
+              "Parçeyan li herêmê tomar bike û du heta şeşan hilbijêre da ku di navbera gotaran de bidî ber hev.",
+              "Parçeyan ronî bike û şîroveyan lê zêde bike. Ronîkirinên xwe di pirtûkxaneya xwe ya Scholar de bibîne."
+            ]
+          ],
+          "note": "Dîtkerê PDF yê WebBrain girêdanên navxweyî dişopîne. Di PDF-ên nivîsê yên heta 100 rûpelî de, ew dikare etîketeke hejmarkirî jî bi cihê yekta ve girê bide. Etîketên grafîk û tabloyan ên bêgirêdan divê bi Îngilîzî bin.",
+          "sources": "Li [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) û [rêbera xwendinê ya Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html) binêre."
+        },
+        {
+          "id": "alphaxiv",
+          "product": "alphaXiv",
+          "heading": "WebBrain li hember alphaXiv ji bo xwendina gotarên lêkolînê",
+          "columns": [
+            "Kar",
+            "WebBrain",
+            "alphaXiv"
+          ],
+          "rows": [
+            [
+              "Encaman bide ber hev",
+              "Grafîkeke nivîsê ligel pîvanên berawirdkirî û nirxên rast bixwaze.",
+              "Di sohbetê de bi @ gotarên din bi nav bike da ku pîvanan bidî ber hev."
+            ],
+            [
+              "Delîlan kontrol bike",
+              "Bipirse ka kîjan lêkolînên paşê îdiaya sereke ceribandine an rexne kirine.",
+              "Bi rakirina mişkê li ser referansa wê pêşdîtina gotara jêderkirî bibîne û ji bo paşê tomar bike."
+            ],
+            [
+              "Hilbijêre ka dûre çi bixwînî",
+              "Pênc gotaran di rêza xwendinê de bixwaze, ligel sedema her yekê.",
+              "Nivîskar û laboratuwaran bişopîne da ku karên wan ên nû bibînî."
+            ]
+          ],
+          "note": "Her du alîkar dikarin pîvanan bidin ber hev, lîsteya kontrolê ya dubare-hilberînê amade bikin, rêya xwendinê ya pênc-gotarî pêşniyar bikin û li lêkolînên şopîner bigerin.",
+          "sources": "[alphaXiv li ser Chrome Web Store](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [Derbarê alphaXiv](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
+        }
+      ],
+      "featuredGuide": "trace-news-sources",
+      "intent": "Alîkara lêkolînê ya AI",
+      "title": "Alîkareke lêkolînê ya AI ji bo gotar, pêş-çap û PDF-an",
+      "metaTitle": "Alîkara Lêkolînê ya AI ji bo Gotar, PDF û Jêderan | WebBrain",
+      "metaDescription": "Gotaran bixwîne, agahdariyên paşvekişandinê kontrol bike û di geroka xwe de BibTeX bistîne. WebBrain bi Moonlight re ji bo xwendina PDF û bi Citeasy re ji bo jêderan bide ber hev.",
+      "lede": "Gotarekê li ser arXiv an PubMed veke. Bipirse ka nivîskaran çawa encam pîvane, li sererastkirinan bigere û ji bo notên xwe jêderekê bistîne. WebBrain bi modela herêmî an ewrê ya bijarteya te di panela kêlekê de dixebite.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-pubchem-compounds"
+      },
+      "steps": [
+        {
+          "title": "Gotarekê veke",
+          "body": "Li ser rûpela kovareke piştgirîkirî an pêş-çapekê dest pê bike. Di panela kêlekê de **Kiryarên rûpelê** veke da ku di dema sohbetê de vegerî amûrên gotarê."
+        },
+        {
+          "title": "Encamê kontrol bike",
+          "body": "Di bin şeş kurteriyan de **Kiryarên gotarê yên zêde** berfireh bike. Hejmarên ragihandî bide ber hev an lîsteya kontrolê ya dubare-hilberînê çêke ku hûrguliyên kêm nîşan dide."
+        },
+        {
+          "title": "Beriya ku tu jêder bikî",
+          "body": "**Paşvekişandin û rewşê kontrol bike** bi kar bîne, paşê **Jêder û BibTeX bistîne**. Sernav, nivîskar û DOI li gorî guhertoya ku te xwendiye piştrast bike."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Rêbaz û encam",
+          "body": "Encama sereke li hember pîvana herî bihêz a ku di heman şertan de hatiye ceribandin nexşe bike. Nirx û yekîneyan li gorî tabloya resen kontrol bike."
+        },
+        {
+          "title": "Lêkolîna nivîskaran",
+          "body": "Li girêdanên saziyan, profîlên ORCID û hejmarên jêderan binêre. Saziyan bide ber hev da ku nivîskarên bi navên wekhev ji hev cuda bikî."
+        },
+        {
+          "title": "Sererastkirin û paşvekişandin",
+          "body": "OpenAlex û Crossref ji bo agahdariyan kontrol bike. Bergirî diguhere, lewma rûpela weşanxaneyê jî kontrol bike."
+        },
+        {
+          "title": "Gotar û kodên têkildar",
+          "body": "Gotarên jêderkirî, dane û kodê bibîne. [WebBrain û Mendeley Web Importer ji bo tomarkirina çavkaniyan bide ber hev](/ai-web-research/#webbrain-vs-mendeley-web-importer)."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Nirxandina wêjeyê plan bike",
+          "body": "Pênc gotarên têkildar di rêza xwendinê de bixwaze, ji karê bingehîn heta testên paşê. Her pêşniyar rave dike ka di gotarê de li çi bigerî."
+        },
+        {
+          "title": "Grafîkekê bixwîne",
+          "body": "**Qadekê rave bike** hilbijêre, grafîk û ravekerê wê hilbijêre, paşê beriya şandina bo modeleke dîtinê birînê binirxîne."
+        },
+        {
+          "title": "Du lêkolînan bide ber hev",
+          "body": "Parçeyekê ji her gotarê tomar bike, paşê [bijarteyan bide ber hev](/ai-web-research/) da ku bibînî ka nivîskaran heman encam pîvane."
+        },
+        {
+          "title": "Gotinekê di çarçoveyê de bihêle",
+          "body": "Ji bo parastina gotina resen ligel sernavê rûpelê û dema ku hebe girêdanê **Bi çavkaniyê kopî bike** bi kar bîne."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gelo WebBrain dikare PDF-ekê an gotareke bi drav kurt bike?",
+          "a": "WebBrain dikare nivîsê ji PDF-eke gihîştbar derxe. Rûpeleke skankirî dibe ku hewceyî modeleke dîtinê be. Heke tenê kurte (abstract) hebe, kurteyê wekî xwendina wê kurteyê bihesibîne."
+        },
+        {
+          "q": "WebBrain çawa paşvekişandinan kontrol dike?",
+          "a": "Li ser gotarên piştgirîkirî, kiryara rewşê li agahdariyên girêdayî nasnameya gotarê digere. Lêgerîneke vala dikare were wateya ku tomar kêm e an tune ye. Beriya jêderkirinê rûpela kovarê kontrol bike."
+        },
+        {
+          "q": "Gelo ez dikarim jêdereke APA, MLA an BibTeX kopî bikim?",
+          "a": "Erê. Nivîsê li ser rûpeleke ku sernav, nivîskar û sala weşanê dide hilbijêre. Ji bo kopîkirina pêşnûmeya jêderê Zêdetir… → Kopî bike û tomar bike hilbijêre. Beriya bikaranînê nav, dîrok û formatê li gorî resenê kontrol bike."
+        },
+        {
+          "q": "Kîjan malper çar kiryarên gotarê yên zêde nîşan didin?",
+          "a": "Li ser gotarên kesane yên li alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar û malperên weşanxaneyên piştgirîkirî li wan binêre. URL-ya rûpelê girîng e. Encamên Google Scholar, tomarên ceribandinan û PDF-ên asayî xwedî menûyên cuda ne."
+        }
+      ],
+      "tutorial": {
+        "title": "Gotara taybetmendiya lêkolînê bixwîne",
+        "href": "/blog/scientific-paper-suggested-actions",
+        "body": "Çawa kiryarên gotarê yên WebBrain çavkaniyan nas dikin û PDF-ên vekirî dixwînin."
+      }
+    },
+    {
+      "slug": "ai-for-investors",
+      "intent": "AI ji bo veberhêneran",
+      "title": "Ajaneke gerokê ya AI ji bo tomarên SEC û rûpelên bazarê",
+      "metaTitle": "AI ji bo Veberhêneran — Tomarên 10-K û Bihayên Bûrsê di Gerokê de Bixwîne | WebBrain",
+      "metaDescription": "WebBrain ajaneke gerokê ya AI ya belaş û çavkaniya vekirî ye ji bo veberhêneran. Tomarên SEC EDGAR kurt bike, daneyên darayî yên sereke û faktorên rîskê bikişîne, bi rêya data.sec.gov bi tomarên berê re bide ber hev û darayîya şîrketê û rûpelên bihayan bixwîne — tenê-xwendin, ne şîreta veberhênanê ye.",
+      "lede": "WebBrain tomar û bihayên te dixwîne: 10-K an 10-Q kurt bike, daneyên darayî yên sereke û faktorên rîskê bikişîne, bi rêya API-ya daneyan a belaş a SEC bi serdema berê re bide ber hev, û darayîya şîrketekê û tiştê ku hîseya wê dilivîne bixwîne — tenê-xwendin, û tu carî kirîn û firotinê nake.",
+      "media": {
+        "type": "use-case",
+        "slug": "read-sec-filings"
+      },
+      "steps": [
+        {
+          "title": "Belge an bihayê veke",
+          "body": "10-K, 10-Q an 8-K li ser SEC EDGAR, an rûpeleke bihayan li ser Yahoo Finance, Nasdaq û hêj bêtir."
+        },
+        {
+          "title": "Kiryarekê hilbijêre",
+          "body": "Tomarê kurt bike, daneyên darayî û rîskan derxe, bi tomara berê re bide ber hev, an bibîne ka çi hîseyê dilivîne."
+        },
+        {
+          "title": "Tu carî bazirganiyê nake",
+          "body": "Kiryarên Ask ên tenê-xwendin; her hejmar bi beşa xwe ve girêdayî ye û wekî \"ne şîreta veberhênanê ye\" tê nîşankirin."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Kurteyên tomaran",
+          "body": "Tomarkar, form û serdem, pêşveçûnên girîng, hejmarên sereke û faktorên rîskê ligel referansên beşan."
+        },
+        {
+          "title": "Darayî û rîsk",
+          "body": "Dahat, qezenc, drav û deyn, pêşbînî û rîskên bingehîn bi peyvên hêsan."
+        },
+        {
+          "title": "Berawirdkirina serdema berê",
+          "body": "Bi rêya data.sec.gov tomara berawirdkirî dibîne û guherînên sal-bi-sal radigihîne."
+        },
+        {
+          "title": "Çarçoveya bihayê",
+          "body": "Bingehên şîrketê û tomar û nûçeyên dawî yên ku livînekê rave dikin."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "10-K-yekê bi lez binêre",
+          "body": "Beriya ku tu bi tevahî bixwînî naveroka sereke ya tomareke dirêj bistîne."
+        },
+        {
+          "title": "Guherînên rîskê bişopîne",
+          "body": "Di navbera tomaran de faktorên rîskê yên nû an rakirî bibîne."
+        },
+        {
+          "title": "Livînekê fam bike",
+          "body": "Tomar û nûçeyên li pişt guherîna bihayê derxe pêş."
+        },
+        {
+          "title": "Serdeman bide ber hev",
+          "body": "Îsal li hember par li ser pîvanên sereke rêz bike."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gelo ev şîreta veberhênanê ye?",
+          "a": "Na. Her xwendin wekî \"ne şîreta veberhênanê ye\" tê nîşankirin, û tu carî bazirganiyekê nake."
+        },
+        {
+          "q": "Dane ji ku tên?",
+          "a": "Ji API-ya daneyan a belaş a SEC EDGAR û rûpela vekirî ya ku di tabloya te de ye."
+        },
+        {
+          "q": "Gelo tomarên derveyî DYA vedigire?",
+          "a": "Ew li ser SEC EDGAR û malperên mezin ên bazarê disekine; tomarên din wekî belgeyên asayî têne xwendin."
+        }
+      ],
+      "tutorial": {
+        "title": "Di 10-K de firotana net bibîne",
+        "href": "/use-cases/read-sec-filings",
+        "body": "Hejmaran heta tomara salane ya Apple bişopîne û serdema raporkirinê û yekîneyan kontrol bike."
+      }
+    },
+    {
+      "slug": "ai-for-doctors",
+      "intent": "AI ji bo bijîşk û klînîsyenan",
+      "title": "Ajaneke AI ya gerokê ji bo etîketên dermanan, pêkhateyan û rûpelên tenduristiyê",
+      "metaTitle": "AI ji bo Bijîşkan — Etîketên Dermanan, Pêkhate û Rêberiyan di Gerokê de Bixwîne | WebBrain",
+      "metaDescription": "WebBrain ajaneke AI ya gerokê ya belaş û çavkanî-vekirî ye ji bo çavkaniyên bijîşkî. Etîketên dermanên FDA yên li ser DailyMed kurt dike, bandorên alî û têkiliyan derdixe, pêkhateyên PubChem kurt dike, rewşeke MedlinePlus şîrove dike, û rêberiyên CDC/WHO kurt dike — tenê-xwendin e, ne şîreta bijîşkî ye.",
+      "lede": "WebBrain malperên çavkaniyên bijîşkî dixwîne: etîketên dermanên FDA, pêkhateyên PubChem, rewşên MedlinePlus û rêberiyên CDC/WHO. Ew nîşan (endîkasyon), doz, dij-nîşan (kontraendîkasyon), bandorên alî û têkiliyan kurt dike — tenê-xwendin e, û her kurte bi zelalî dibêje ku ev ne şîreta bijîşkî ye.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-pubchem-compounds"
+      },
+      "steps": [
+        {
+          "title": "Çavkaniyê veke",
+          "body": "Etîketeke DailyMed, pêkhateyeke PubChem, rûpeleke MedlinePlus, an belgeya rêberiyê ya CDC/WHO."
+        },
+        {
+          "title": "Çalakiyekê hilbijêre",
+          "body": "Etîketê kurt bike, bandorên alî û têkiliyan derxe, pêkhateyê kurt bike, an rewşê bi zimanekî hêsan şîrove bike."
+        },
+        {
+          "title": "Tu carî dozê nade",
+          "body": "Tenê-xwendin e; reçete nanivîse û bi zelalî nîşan dide ku ne şîreta bijîşkî ye."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Kurteyên etîketên dermanan",
+          "body": "Nîşan, doz, dij-nîşan, hişyarî, têkilî û komên taybet li gorî beşan."
+        },
+        {
+          "title": "Profîla ewlehiyê",
+          "body": "Bandorên neyînî yên gelemperî û giran, hişyariyên di qutiyê de û têkiliyên sereke."
+        },
+        {
+          "title": "Rastiyên pêkhateyê",
+          "body": "Nasnameya pêkhateyê bi tomara PubChem re li hev bîne. Formul û giraniyê hilbijêre, paşê **Bi çavkaniyê kopî bike** hilbijêre da ku yekîne û lînka tomarê di têbîniyên xwe de bihêlî."
+        },
+        {
+          "title": "Rewş bi zimanekî hêsan",
+          "body": "Sedem, nîşan, dermankirin û kengî divê alîkariya bijîşkî were xwestin."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Xwendina bilez a etîketê",
+          "body": "Xalên sereke yên etîketa dermanekî bêyî xwendina tevahiya PDFê bistîne."
+        },
+        {
+          "title": "Kontrola têkiliyan",
+          "body": "Têkiliyên klînîkî yên girîng ên ku etîket rêz dike derxe pêş."
+        },
+        {
+          "title": "Şîroveya ji bo nexweş",
+          "body": "Rûpeleke rewşekê bi zimanekî hêsan ji nû ve binivîse."
+        },
+        {
+          "title": "Kurteya rêberiyê",
+          "body": "Pêşniyarên CDC/WHO ligel dîrokan kurt bike."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gelo ev şîreta bijîşkî ye?",
+          "a": "Na. Her çalakî wekî ne şîreta bijîşkî tê nîşankirin û tu carî dozê nade an teşhîsê nake."
+        },
+        {
+          "q": "Gelo ceribandinên klînîkî jî vedigire?",
+          "a": "Tomarên ClinicalTrials.gov xwedî amûrên jêder û rewşê ne. Lêkolîna weşandî li ser PubMed veke da ku li lêkolînên şopandinê bigerî an lîsteya kontrolê ya dubarekirinê bixwazî."
+        },
+        {
+          "q": "Dane ji ku têne?",
+          "a": "WebBrain rûpela vekirî dixwîne û taybetmendiyên hesabkirî ji PubChem dixwaze. Berî bikaranîna nirxan, nasnameya pêkhateyê û yekîneyan li gorî tomara resen kontrol bike."
+        }
+      ],
+      "tutorial": {
+        "title": "Pêkhateyekê li ser PubChem kontrol bike",
+        "href": "/use-cases/summarize-pubchem-compounds",
+        "body": "Rêbera 30-çirkeyî bişopîne da ku formula û giraniya molekulî ya kafeyînê li gorî tomara wê piştrast bikî."
+      }
+    },
+    {
+      "slug": "ai-patent-search",
+      "intent": "AI ji bo patentan",
+      "title": "Ajaneke AI ya gerokê ji bo xwendin û lêgerîna patentan",
+      "metaTitle": "AI ji bo Patentan — Daxwazan Kurt Bike û Berhema Berê di Gerokê de Bibîne | WebBrain",
+      "metaDescription": "WebBrain ajaneke AI ya gerokê ya belaş û çavkanî-vekirî ye ji bo patentan. Patentekê li ser Google Patents, Espacenet an USPTO kurt bike, berhema berê û patentên wekhev bibîne, û daxwazan û rewşa qanûnî derxe — tenê-xwendin e, ne nerîna qanûnî ye.",
+      "lede": "WebBrain belgeyên herî tîr dixwîne: patentan. Ew nasname, alî, dîrok û daxwazên serbixwe kurt dike, berhema berê û patentên wekhev dibîne, û daxwaz û rewşa qanûnî ya ku rûpel nîşan dide rêz dike — tenê-xwendin e, û ne nerîna qanûnî ya li ser berfirehî an derbasdariyê ye.",
+      "media": {
+        "type": "use-case",
+        "slug": "read-patent-claims"
+      },
+      "steps": [
+        {
+          "title": "Patentê veke",
+          "body": "Rûpelek li ser Google Patents, Espacenet, FreePatentsOnline an USPTO (PDFya patentekê read_pdf bi kar tîne)."
+        },
+        {
+          "title": "Çalakiyekê hilbijêre",
+          "body": "Patentê kurt bike, berhema berê û patentên wekhev bibîne, an daxwaz û rewşa qanûnî derxe."
+        },
+        {
+          "title": "Bê şîroveya qanûnî ya sexte",
+          "body": "Ew dibêje rûpel kîjan rewşê nîşan dide û berfirehî û derbasdarî bi serbixwe nehatine piştrastkirin."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Kurteyên patentan",
+          "body": "Nasname, xwedî û dahêner, dîrok, qad, pirsgirêk û daxwazên serbixwe."
+        },
+        {
+          "title": "Berhema berê (prior art)",
+          "body": "Lêgerînên Espacenet û Google Patents pêşkêş dike û belgeyên têkildar kom dike."
+        },
+        {
+          "title": "Daxwaz û rewş",
+          "body": "Daxwazên serbixwe peyv bi peyv, daxwazên girêdayî kurtkirî, ligel rewş û bûyerên malbatê."
+        },
+        {
+          "title": "Tenê-xwendin",
+          "body": "Tu carî serlêdan nake, heq nade an tomarekê naguherîne."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Patentekê fêm bike",
+          "body": "Berî xwendina tevahiya pênaseyê, daxwazan bi zimanekî hêsan bistîne."
+        },
+        {
+          "title": "Destpêka lêgerîna berhema berê",
+          "body": "Belgeyên kevntir û têkildar ligel lînkan derxe pêş."
+        },
+        {
+          "title": "Rewşê kontrol bike",
+          "body": "Bibîne ka rûpel wê çalak, bidawîbûyî an devjêberdayî nîşan dide."
+        },
+        {
+          "title": "Nexşeya malbatê derxe",
+          "body": "Serlêdanên têkildar û bûyerên parastinê yên li ser rûpelê tomar bike."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gelo ev nerîna qanûnî ye?",
+          "a": "Na. Belgeyê kurt dike û wekî ne nerîna qanûnî ya li ser berfirehî an derbasdariyê nîşan dide."
+        },
+        {
+          "q": "Gelo lêgerîneke fermî ya berhema berê dike?",
+          "a": "Ev lêgerîneke destpêkê ye di nav danegehên giştî de, ne nerîneke fermî ye."
+        },
+        {
+          "q": "Kîjan malperan dixwîne?",
+          "a": "Google Patents, Espacenet, FreePatentsOnline û USPTO."
+        }
+      ],
+      "tutorial": {
+        "title": "Daxwaza yekem a patenta kerpîçê lîstikê bixwîne",
+        "href": "/use-cases/read-patent-claims",
+        "body": "Kurteyê bi daxwaza resen re bide ber hev da ku bibînî ka pêçik çawa kerpîçan bi hev ve digirin."
+      }
+    },
+    {
+      "slug": "ai-job-search",
+      "intent": "AI ji bo lêgerîna kar",
+      "title": "Ajaneke AI ya gerokê ji bo îlanên kar, lîste û şîrketan",
+      "metaTitle": "AI ji bo Lêgerîna Kar — Îlan, Mûçe û Şîrketê di Gerokê de Bixwîne | WebBrain",
+      "metaDescription": "WebBrain ajaneke AI ya gerokê ya belaş û çavkanî-vekirî ye ji bo lêgerîna kar. Îlanekê kurt bike û li gorî profîla xwe ya tomarkirî bipîve, mûçe û şertan derxe, reşnivîsa serlêdaneke guncaw amade bike, lîsteya îlanan rêz bike û şîrketekê lêkolîn bike — tenê-xwendin e û tu carî li şûna te serlêdan nake.",
+      "lede": "WebBrain îlanên kar ji bo te dixwîne: rolekê kurt dike û li gorî profîla te ya tomarkirî dipîve, mûçe û şertan derdixe, bêyî şandinê reşnivîsa serlêdaneke guncaw amade dike, lîsteyên panelê rêz dike û şîrketê lêkolîn dike — tenê-xwendin e, lewra tu carî li şûna te serlêdan nake.",
+      "media": {
+        "type": "use-case",
+        "slug": "extract-job-requirements"
+      },
+      "steps": [
+        {
+          "title": "Îlanê veke",
+          "body": "Karek li ser Indeed, Greenhouse, Lever, Workday, LinkedIn Jobs an Glassdoor."
+        },
+        {
+          "title": "Çalakiyekê hilbijêre",
+          "body": "Kurt bike û li gorî profîla xwe bipîve, mûçe û şertan derxe, an reşnivîsa serlêdaneke guncaw amade bike."
+        },
+        {
+          "title": "Kontrol di destê te de dimîne",
+          "body": "Ew dixwîne û reşnivîs dike; tu carî formê tijî nake, serlêdan nake, naşopîne an peyam naşîne."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Lihevanîna bi profîla te re",
+          "body": "Rol, şert, asta ezmûnê — û li ku derê tu li hev dikî û kêmasiyên heyî."
+        },
+        {
+          "title": "Derxistina mercan",
+          "body": "Rêjeya mûçe û dirav, jêhatîbûnên pêwîst, feyde û gavên serlêdanê."
+        },
+        {
+          "title": "Reşnivîsa guncaw",
+          "body": "Nameya pêşîn û xalên CVyê bi bikaranîna peyvên sereke yên îlanê."
+        },
+        {
+          "title": "Rêzkirin û lêkolîn",
+          "body": "Lîsteya îlanan binirxîne û şîrket û nirxandinên wê lêkolîn bike."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Herikînê parzûn bike",
+          "body": "Gelek îlanan li gorî guncawbûn, mûçe û cih rêz bike."
+        },
+        {
+          "title": "Her serlêdanê biguncîne",
+          "body": "Ezmûna xwe bi zimanê îlanê re bide ber hev."
+        },
+        {
+          "title": "Mûçeyê bibîne",
+          "body": "Rêjeya mûçeyê derxe, heta dema ku veşartî be jî."
+        },
+        {
+          "title": "Xwediyê kar binirxîne",
+          "body": "Mezinahî, fînansekirin, çand û nirxandinan kurt bike."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gelo dê li şûna min serlêdan bike?",
+          "a": "Na. Nivîsê reşnivîs dike û dixwîne; heta ku tu nexwazî formê tijî nake an naşîne."
+        },
+        {
+          "q": "Gelo li ser LinkedIn dixebite?",
+          "a": "Erê — rûpelên kar çalakiyên kar distînin, rûpelên şîrketan lêkolînê distînin û profîlên /in/ çalakiya lêkolîna kesê diparêzin."
+        },
+        {
+          "q": "Kîjan panelên kar?",
+          "a": "Indeed, Greenhouse, Lever, Workday, LinkedIn Jobs, Glassdoor, Wellfound, RemoteOK, We Work Remotely, Dice û hêj bêtir."
+        }
+      ],
+      "tutorial": {
+        "title": "Rêjeya mûçeyê ji bo bajarê xwe kontrol bike",
+        "href": "/use-cases/extract-job-requirements",
+        "body": "Bibîne ka rêjeya mûçeyê ya îlankirî kîjan ji du cihan vedigire."
+      }
+    },
+    {
+      "slug": "ai-real-estate",
+      "intent": "AI ji bo milk û xanî",
+      "title": "Ajaneke AI ya gerokê ji bo îlanên milkan û portalan",
+      "metaTitle": "AI ji bo Milk û Xanî — Îlan, Nirx û Beramberiyan di Gerokê de Bixwîne | WebBrain",
+      "metaDescription": "WebBrain ajaneke AI ya gerokê ya belaş û çavkanî-vekirî ye ji bo lêgerîna xanî. Îlaneke milkê kurt bike, nirxê texmîn bike û xalên xeterê nîşan bide, bi îlanên nêzîk re bide ber hev û encamên lêgerîna portalekê rêz bike — tenê-xwendin e, li ser Zillow, Redfin, Rightmove, Idealista, Hepsiemlak û hêj bêtir.",
+      "lede": "WebBrain di îlanekê de rêberiya te dike: buha, mezinahî, taybetmendî û heqan kurt dike, nirxê texmîn dike û xalên xeterê nîşan dide, bi îlanên nêzîk re dide ber hev û lêgerîna portalekê li gorî pîvanên te rêz dike — tenê-xwendin e û tu carî bi ajanê re têkilî danayne an serdanekê tomar nake.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-property-listings"
+      },
+      "steps": [
+        {
+          "title": "Îlanê veke",
+          "body": "Milkek li ser Zillow, Redfin, Realtor, Rightmove, Zoopla, Idealista, Hepsiemlak, Sahibinden û hêj bêtir."
+        },
+        {
+          "title": "Çalakiyekê hilbijêre",
+          "body": "Îlanê kurt bike, nirxê texmîn bike û xalên xeterê nîşan bide, an bi îlanên nêzîk re bide ber hev."
+        },
+        {
+          "title": "Têkilî danayne",
+          "body": "Tenê-xwendin e; tu carî bi ajanê re têkilî danayne, serdanekê tomar nake an tiştekî naguherîne."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Kurteyên îlanan",
+          "body": "Buha û dirav, ode/hemam, rûber, taybetmendî, dîroka buhayê û heq, rasterast ji rûpelê."
+        },
+        {
+          "title": "Nirx û xalên xeterê",
+          "body": "Dîroka buhayê, buhayê li gorî rûberê, hişyariyên rewş û lêçûnê — xwendineke texmînî ye, ne nirxandineke fermî ye."
+        },
+        {
+          "title": "Beramberî",
+          "body": "Di portalê de li îlanên wekhev digere û buha, dem û nermbûnê dinirxîne."
+        },
+        {
+          "title": "Lêgerînekê rêz bike",
+          "body": "Gelek îlanan li gorî pîvanên xwe yên tomarkirî binirxîne."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Îlanekê bipelîne",
+          "body": "Berî ku bipirsî, rastî û heqan bistîne."
+        },
+        {
+          "title": "Buhayê zêde bibîne",
+          "body": "Buhayê daxwazkirî bi dîrok û buhayê li gorî rûberê re bide ber hev."
+        },
+        {
+          "title": "Lîsteya kurt çêke",
+          "body": "Gelek encaman li gorî guncawbûnê rêz bike."
+        },
+        {
+          "title": "Li seranserê bazaran",
+          "body": "Portalên DY, Keyaniya Yekbûyî, YE û Tirkiyeyê."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gelo ev nirxandineke fermî ye?",
+          "a": "Na. Xwendineke texmînî ye ji rûpelê, û wekî ne şîreta darayî tê nîşankirin."
+        },
+        {
+          "q": "Gelo dê bi ajanê re têkilî dayne?",
+          "a": "Na. Dixwîne û dide ber hev; tu carî pirs naşîne an serdanekê tomar nake."
+        },
+        {
+          "q": "Kîjan portal?",
+          "a": "Zillow, Redfin, Realtor, Trulia, Rightmove, Zoopla, Idealista, ImmoScout24, SeLoger, Hepsiemlak, Sahibinden, Emlakjet û hêj bêtir."
+        }
+      ],
+      "tutorial": {
+        "title": "Xerca xizmetê ya salane bibîne",
+        "href": "/use-cases/summarize-property-listings",
+        "body": "Îlaneke Rightmove ji bo heqên dubarekirî kontrol bike û bibîne ka mîqdar texmîn e yan na."
+      }
+    },
+    {
+      "slug": "ai-news-digest",
+      "intent": "AI ji bo xwendina nûçeyan",
+      "title": "Ajaneke AI ya gerokê ji bo xwendina rexneyî ya nûçeyan",
+      "metaTitle": "Kurteya Nûçeyan a AI — Çavkaniyan Bişopîne, Fînansekirinê Kontrol Bike û Îddîayan Nîşan Bide | WebBrain",
+      "metaDescription": "WebBrain ajaneke AI ya gerokê ya belaş û çavkanî-vekirî ye ji bo nûçeyan. Nûçeyekê heta çavkaniya wê ya sereke bişopîne, kontrol bike ka kî dezgehê fînanse dike an xwediyê wê ye, û gotarekê kurt bike dema ku îddîayên bi çavkanî ji yên bêpiştgirî vediqetîne — tenê-xwendin e, li ser dezgehên sereke.",
+      "lede": "WebBrain ji sernavê wêdetir dixwîne: nûçeyekê heta lêkolîn, rapor an daxuyaniya çapemeniyê ya ku xwe dispêre wê dişopîne, kontrol dike ka kî dezgehê fînanse dike an xwediyê wê ye, û kurteyekê dide ku îddîayên bi çavkanî ji yên bêpiştgirî vediqetîne — tenê-xwendin e û ne piştrastkirina fermî ya rastiyan e.",
+      "media": {
+        "type": "use-case",
+        "slug": "trace-news-sources"
+      },
+      "steps": [
+        {
+          "title": "Gotarê veke",
+          "body": "Nûçeyek li ser NYT, Guardian, BBC, Reuters, AP û dezgehên din ên sereke."
+        },
+        {
+          "title": "Çalakiyekê hilbijêre",
+          "body": "Heta çavkaniya wê bişopîne, fînansekirin û xwedîtiyê kontrol bike, an kurt bike û îddîayên nepiştrastkirî nîşan bide."
+        },
+        {
+          "title": "Bê biryarname",
+          "body": "Ew nîşan dide ka çi bi çavkanî ye û çavkaniya sereke li ku ye; biryar a te ye."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Şopandina çavkaniyan",
+          "body": "Lêkolîn, belge, setê daneyan an daxuyaniya çapemeniyê dibîne û gotarê li gorî wê kontrol dike."
+        },
+        {
+          "title": "Fînansekirin û xwedîtî",
+          "body": "Sponsorî, daxuyanî û xwedîtiya dezgehê derdixe pêş."
+        },
+        {
+          "title": "Nîşankirina îddîayan",
+          "body": "Her îddîaya sereke bê şîrove wekî bi çavkanî an bêpiştgirî nîşan dide."
+        },
+        {
+          "title": "Hestiyarê beşê",
+          "body": "Tenê rûpelên gotaran dikevin ber; rûpela sereke û yên mijaran nayên guhertin."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Nûçeyeke li ser lêkolînê bixwîne",
+          "body": "Bibîne ka îddîa bi rastî xwe dispêre çi."
+        },
+        {
+          "title": "Sponsoriyê kontrol bike",
+          "body": "Naveroka bidirav an nerînê bibîne."
+        },
+        {
+          "title": "Kurteya bêalî",
+          "body": "Îddîayên gotarê, îddîa bi îddîa bistîne."
+        },
+        {
+          "title": "Xwendewariya medyayê",
+          "body": "Fêm bike ka kî li pişt dezgehê ye."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gelo ev piştrastkirina rastiyan e?",
+          "a": "Na. Nîşan dide ka çi bi çavkanî ye û çi ne wisa ye; biryarnameyê nade."
+        },
+        {
+          "q": "Kîjan dezgeh?",
+          "a": "Lîsteyeke bijartî ya dezgehên sereke yên îngilîzî ligel hin dezgehên tirkî."
+        },
+        {
+          "q": "Gelo li ser her blogê dixebite?",
+          "a": "Na — tenê rûpelên gotarên dezgehên naskirî, ne rûpela sereke an rûpelên beşan."
+        }
+      ],
+      "tutorial": {
+        "title": "Sernavekê heta NASAyê bişopîne",
+        "href": "/use-cases/trace-news-sources",
+        "body": "Nûçeyeke li ser xelekên Neptûnê bi daxuyaniya resen re bide ber hev."
+      }
+    },
+    {
+      "slug": "ai-travel-planning",
+      "intent": "AI ji bo rêwîtiyê",
+      "title": "Ajaneke AI ya gerokê ji bo firîn, otêl û planên rêwîtiyê",
+      "metaTitle": "AI ji bo Rêwîtiyê — Vebijark, Rêzikên Bilêtê û Planên Rêwîtiyê di Gerokê de Bixwîne | WebBrain",
+      "metaDescription": "WebBrain ajaneke AI ya gerokê ya belaş û çavkanî-vekirî ye ji bo rêwîtiyê. Vebijarkeke firîn an otêlê û heqên wê kurt bike, rêzikên bilêt û betalkirinê şîrove bike, bi alternatîfan re bide ber hev û pejirandinekê û demên wê yên dawî kurt bike — tenê-xwendin e û tu carî rezervasyon nake an dirav nade.",
+      "lede": "WebBrain tevliheviya rezervasyonan dixwîne: firîn an otêlekê û heqên ku di dema dayînê de derdikevin kurt dike, rêzikên betalkirin û guhertinê şîrove dike, bi alternatîfan re dide ber hev û dîrokên sereke ji pejirandinekê derdixe — tenê-xwendin e û tu carî rezervasyon nake, dirav nade an dest nade karta te.",
+      "media": {
+        "type": "use-case",
+        "slug": "check-hotel-cancellation-rules"
+      },
+      "steps": [
+        {
+          "title": "Rûpela rêwîtiyê veke",
+          "body": "Firîn, otêl an kirêkirinek li ser Booking.com, Expedia, Kayak, Skyscanner, Airbnb an Google Travel."
+        },
+        {
+          "title": "Çalakiyekê hilbijêre",
+          "body": "Vebijarkê kurt bike, rêzikên bilêt û betalkirinê şîrove bike, bi alternatîfan re bide ber hev an pejirandinekê kurt bike."
+        },
+        {
+          "title": "Rezervasyon nake",
+          "body": "Tenê-xwendin e; tu carî rezervasyon nake, dirav nade an kartê nanivîse, û buha wekî guherbar têne nîşankirin."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Kurteyên vebijarkan",
+          "body": "Buha û vegirtin, dîrok, rê an cih, cure û heqên ku di dema dayînê de têne zêdekirin."
+        },
+        {
+          "title": "Rêzikên bilêt û betalkirinê",
+          "body": "Demên dawî û heqên guhertin û betalkirinê, vegerandina dirav, bagaj û depozît."
+        },
+        {
+          "title": "Beramberî",
+          "body": "Di malperê de li vebijarkên wekhev ên di dîrokên te de digere."
+        },
+        {
+          "title": "Plan û demên dawî",
+          "body": "Hejmarên pejirandinê, demên têketin û siwarbûnê û demên dawî yên dayîn û betalkirinê."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Nivîsa hûr bixwîne",
+          "body": "Berî ku biryarê bidî, rêzikên betalkirinê bizane."
+        },
+        {
+          "title": "Buhayê rastîn bibîne",
+          "body": "Bac û heqên ku di dema dayînê de derdikevin nîşan bide."
+        },
+        {
+          "title": "Vebijarkan bide ber hev",
+          "body": "Buhayê giştî, dem û nermbûnê binirxîne."
+        },
+        {
+          "title": "Rezervasyonekê kurt bike",
+          "body": "Pejirandinekê veguherîne dîrok û demên dawî."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gelo dê rezervasyon bike an dirav bide?",
+          "a": "Na. Dixwîne û dide ber hev; tu carî rezervasyon nake an agahiyên dayînê nanivîse."
+        },
+        {
+          "q": "Gelo buha dawî ne?",
+          "a": "Wekî ku li ser rûpelê têne nîşankirin in û wekî guherbar têne destnîşankirin."
+        },
+        {
+          "q": "Kîjan malper?",
+          "a": "Booking.com, Expedia, Kayak, Skyscanner, Airbnb, Hotels.com, TripAdvisor, Priceline, Agoda û Google Travel."
+        }
+      ],
+      "tutorial": {
+        "title": "Siyaseta betalkirinê ya otêlekê kontrol bike",
+        "href": "/use-cases/check-hotel-cancellation-rules",
+        "body": "Bibîne ka buhayekî bi tevahî vegerdar taştê û Wi-Fi ya bidirav vedigire yan na."
+      }
+    },
+    {
+      "slug": "ai-customer-support",
+      "intent": "AI ji bo tîmên piştgiriyê",
+      "title": "Ajaneke AI ya gerokê ji bo rêza bilêtên piştgiriyê",
+      "metaTitle": "AI ji bo Piştgiriya Mişteriyan — Bilêtan Kurt Bike û di Navenda Alîkariyê de Bigere | WebBrain",
+      "metaDescription": "WebBrain ajaneke AI ya gerokê ya belaş û çavkanî-vekirî ye ji bo tîmên piştgiriyê. Bilêteke Zendesk, Intercom, Freshdesk an Help Scout ligel gava wê ya din kurt bike, bersivekê reşnivîs bike û di navenda alîkariyê ya şîrketê de li çewtiya ragihandî bigere — tenê-xwendin e û tu carî bilêtekê naşîne an nagire.",
+      "lede": "WebBrain li ser rêza bilêtan dixebite: bilêteke piştgiriyê û gava wê ya din kurt dike, bersivekê bêyî şandinê reşnivîs dike û di navenda alîkariyê ya şîrketê de li çewtiya rast digere — tenê-xwendin e, lewra kontrola her şandinê di destê ajan de dimîne.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-customer-support.mp4",
+        "poster": "/assets/landing/ai-customer-support-poster.jpg",
+        "caption": "Ji bilêteke piştgiriyê ya mînak û hûrgiliyên şopandina wê nûvekirineke radestkirinê ya ji bo nirxandinê amade reşnivîs bike."
+      },
+      "steps": [
+        {
+          "title": "Bilêtê veke",
+          "body": "Axaftinek di Zendesk, Intercom, Freshdesk an Help Scout de."
+        },
+        {
+          "title": "Çalakiyekê hilbijêre",
+          "body": "Bilêtê û gavên din kurt bike, bersivekê reşnivîs bike, an di navenda alîkariyê de bigere."
+        },
+        {
+          "title": "Tu tişt bixweber naçe",
+          "body": "Dixwîne û reşnivîs dike; bêyî te tu carî naşîne, tayîn nake, nîşan nake an nagire."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Polînkirina bilêtan",
+          "body": "Pirsgirêk, jîngeh, tiştê ku hatiye ceribandin, rewş û gava yekem a din."
+        },
+        {
+          "title": "Reşnivîsên bersivê",
+          "body": "Bersiveke kurt û nazik ji bo peyama herî dawî, tenê wekî nivîs."
+        },
+        {
+          "title": "Lêgerîna navenda alîkariyê",
+          "body": "Gotara bingeha zanînê ya ji bo çewtî an nîşana ragihandî dibîne."
+        },
+        {
+          "title": "Ewle ji bo rêzê",
+          "body": "Tenê-xwendin e; kontrola şandinê di destê ajan de dimîne."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Mijarekê bişopîne",
+          "body": "Bilêteke dirêj bixwîne û rewş û gava din bistîne."
+        },
+        {
+          "title": "Ji bingeha zanînê bersiv bide",
+          "body": "Gotara alîkariyê ya heyî ji bo pirsgirêkê derxe pêş."
+        },
+        {
+          "title": "Bersivê reşnivîs bike",
+          "body": "Bersivekê bistîne ku tu dikarî sererast bikî û bişînî. [WebBrain û DeepL ji bo bersivên pirzimanî bide ber hev](/ai-page-summarizer/#webbrain-vs-deepl)."
+        },
+        {
+          "title": "Zûtir hîn bibe",
+          "body": "Ajanên nû bêyî ku di tevahiya axaftinê de bitikînin çarçoveyê distînin."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gelo bersiva mişteriyan dide?",
+          "a": "Reşnivîs dike; heta ku tu nexwazî tu carî naşîne, tayîn nake an nagire."
+        },
+        {
+          "q": "Kîjan konsol?",
+          "a": "Rûpelên bilêtên ajanan ên Zendesk, Intercom, Freshdesk û Help Scout."
+        },
+        {
+          "q": "Gelo dê li ser lîsteya qutiya nameyan bixebite?",
+          "a": "Na — tenê axaftineke vekirî ya bi nasnameyê ve dikeve ber."
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain çawa bi ewlehî dixebite",
+        "href": "/docs/",
+        "body": "Bi xwerû tenê-xwendin, çalakiyên bi erêkirinê ve girêdayî û her xebat gavên xwe nîşan dide — çima li kêleka rêza bilêtên te ewle ye."
+      }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "Alîkarê e-nameya piştgiriyê",
+      "title": "E-nameyeke piştgiriyê bixe meriyetê",
+      "metaTitle": "Rênîşanên e-nameya piştgiriyê bi AI bişopîne | WebBrain",
+      "metaDescription": "Rênîşanên piştgiriyê yên ji Gmail an Outlook bi WebBrain bişopîne. Mîhengekî hesabê bibîne, sînoreke nû ya dayînê amade bike û berî tomarkirinê binirxîne.",
+      "lede": "Piştgiriyê şîrove kir ka mîhengek çawa tê guhertin. Niha ji WebBrain bixwaze ku wê li ser malperê bibîne û guhertinê ji bo te amade bike.",
+      "example": {
+        "type": "support-reply",
+        "label": "Bersiva piştgiriyê ya mînak",
+        "reply": "Tu dikarî sînorê dayînê di mîhengên hesabê xwe de biguherînî. Nirxa herî kêm 0.11 XMR e. Ji bo tomarkirinê dê şîfreya te pêwîst be.",
+        "requestLabel": "Daxwaza te",
+        "prompt": "Tu dikarî tiştê ku piştgiriyê pêşniyar kiriye bikî û sînorê min ê dayînê daxî 0.11 XMR? Berî tomarkirinê raweste. Ger guhertin bixweber têne tomarkirin, tenê qadê nîşanî min bide.",
+        "copy": "Daxwazê kopî bike",
+        "copied": "Hat kopîkirin",
+        "fallback": "Ji bo kopîkirinê nivîsê hilbijêre",
+        "sites": "Gmail · Outlook"
+      },
+      "steps": [
+        {
+          "title": "Malperê bi xwe veke",
+          "body": "Nîşankereke pêbawer bi kar bîne, têkeve û piştrast bike ku tu di hesabê rast de yî. WebBrain li kêleka rûpela mîhengan veke."
+        },
+        {
+          "title": "Yek rênîşan bide wê",
+          "body": "Tenê hevoka têkildar ji Gmail an Outlook li WebBrain kopî bike, paşê daxwaza xwe lê zêde bike. Nav, hejmarên bilêtan û hûrgiliyên hesabê derxe."
+        },
+        {
+          "title": "Sînorê nû kontrol bike",
+          "body": "Di vê mînakê de sînor ji 1 dadikeve 0.11 XMR. Mîqdar, yekîne û rêjeya destûrdayî piştrast bike. Şîfreya xwe rasterast li ser malperê binivîse û Tomar bike bitikîne."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gelo e-nameyek dikare guhertinekê erê bike?",
+          "a": "Na. Tu çalakiyê hildibijêrî. Ger peyamek şîfreyê bixwaze an lînkeke nenas gumanbar xuya bike, wê bi rêya rûpela alîkariyê ya fermî ya xizmetê piştrast bike."
+        },
+        {
+          "q": "Ger mîheng tune be çi dibe?",
+          "a": "Ji WebBrain bixwaze ku nîşanî te bide ka çi dîtiye. Ger hesab xwedî sînorên cuda be, dest nede mîhengê û bi piştgiriyê re kontrol bike."
+        },
+        {
+          "q": "Gelo divê ez tevahiya e-nameyê parve bikim?",
+          "a": "Na. Vegotineke kurt bes e. Şîfre, navnîşanên berîkê û kodên piştrastkirinê li derveyî sohbetê bihêle. Li ser [destûr û gihîştina rûpelan](/docs/safety/) bixwîne."
+        }
+      ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "Dîtina kuponan ji bo kirîna serhêl",
+      "title": "Kodên kuponan bi yek tikandinê bibîne",
+      "metaTitle": "Dîtina kuponan bi yek tikandinê ji bo Chrome û Firefox | WebBrain",
+      "metaDescription": "Bi WebBrain li ser Amazon, Hepsiburada û Trendyol li kodên kuponan bigere. Berî ku dirav bidî, selikên guncaw ji bo teserûfa rastîn kontrol bike.",
+      "lede": "Serhêl dikirî? Ji panela kêlekê ya WebBrain lêgerîna kuponan dest pê bike. Berî ku dirav bidî, bibîne ka firoşgeh kîjan kodan qebûl dike û tu çiqas teserûf dikî.",
+      "example": {
+        "type": "coupon",
+        "label": "Selika mînak",
+        "item": "Çenteyê piştê yê kanvas",
+        "shipping": "Şandin",
+        "action": "Kodên kuponan bibîne",
+        "expired": "Dema wê derbas bûye",
+        "discount": "10% daxistin li ser berhemê",
+        "total": "Tevahî",
+        "saving": "Tu $6 teserûf dikî",
+        "sites": "Amazon · Hepsiburada · Trendyol"
+      },
+      "steps": [
+        {
+          "title": "Rûpeleke kirînê veke",
+          "body": "Rûpela berhemekê, selikê an dayînê li ser firoşgeheke piştgirîkirî wekî Best Buy, Etsy an Trendyol biceribîne. Di WebBrain de sohbeteke nû dest pê bike."
+        },
+        {
+          "title": "Kodên kuponan bibîne bitikîne",
+          "body": "Di bin Çalakiyên pêşniyarkirî de binêre. WebBrain pêşî pêşniyarên firoşgehê kontrol dike, paşê heta pênc kodên din digere. Destûrên xwestî erê bike."
+        },
+        {
+          "title": "Buhayê dawî binirxîne",
+          "body": "Bi qadeke promosyonê ya xuya, WebBrain dikare yek bi yek kodan biceribîne. Kontrol bike ka firoşgeh kodê qebûl dike û daxistin an tevahiyê diguherîne."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ez çawa kuponekê li ser Amazon, Hepsiburada an Trendyol kontrol bikim?",
+          "a": "Li ser Amazon, kontrol bike ka pêşniyar li gorî model û firoşkarê te ye. Li ser Hepsiburada an Trendyol, tevahiyê selika dawî bi daxistina ku jixwe hebû re bide ber hev. Kurterê bi rûpelê ve girêdayî ye."
+        },
+        {
+          "q": "Çima ez kurterêyê nabînim?",
+          "a": "Ew bi firoşgeh û rûpelê ve girêdayî ye. Selikeke tije veke û sohbeteke nû dest pê bike, an bipirse “Kodên promosyonê yên giştî ji bo vê firoşgehê bibîne.”"
+        },
+        {
+          "q": "Ger qutiyeke kuponê tune be çi dibe?",
+          "a": "WebBrain dikare kodên nepiştrastkirî rêz bike. Tenê ji bo ceribandina yekê, berhemekê lê zêde nake an dayînê dest pê nake."
+        },
+        {
+          "q": "Gelo dê daxistinekê biguherîne an tiştekî bikire?",
+          "a": "Divê tenê kodeke ku dikare vegerîne biguherîne. Berî ku dirav bidî daxistinên heyî binirxîne. Çalakiya kuponê berî dayîna fermanê raweste."
+        }
+      ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "Alîkarê kirîna fêkî û xwarinê yê AI",
+      "title": "Fikreke xwarinê veguherîne selika kirînê",
+      "metaTitle": "Ji bo malzemeyên xwarinê bi AI bikire | WebBrain",
+      "metaDescription": "Li ser malperên wekî Walmart an Getir ji reçeteyekê selikeke kirînê çêke. Budce û markayên xwe yên bijare ji WebBrain re bêje, paşê berî dayînê malzemeyan binirxîne.",
+      "lede": "Ji WebBrain re bêje ka tu çi çêdikî û çawa hez dikî bikirî. Heman fermana sandwîça penêrê biraştî bi budceyeke kêm an bi markayên xwe yên bijare biceribîne.",
+      "example": {
+        "type": "groceries",
+        "label": "Selika kirînê ya mînak",
+        "options": [
+          {
+            "label": "Budceyî",
+            "prompt": "Malzemeyên du sandwîçên penêrê biraştî ji min re bikire. Markayên firoşgehê di bin $12 de li selika min zêde bike. Berî guhertinê bipirse û berî dayînê raweste.",
+            "items": [
+              "Nanê sandwîçê",
+              "Çedarê qetkirî",
+              "Rûnê markaya firoşgehê"
+            ]
+          },
+          {
+            "label": "Bilindkalîte",
+            "prompt": "Malzemeyên du sandwîçên penêrê biraştî ji min re bikire. Nanê tirş (sourdough), çedarê kevn û markaya min a her tim a rûn lê zêde bike. Berî guhertinê bipirse û berî dayînê raweste.",
+            "items": [
+              "Nanê tirş (sourdough)",
+              "Çedarê kevn",
+              "Rûnê bijare"
+            ]
+          }
+        ],
+        "subtotal": "Bin-tevahî berî heqan",
+        "copy": "Daxwazê kopî bike",
+        "copied": "Hat kopîkirin",
+        "fallback": "Ji bo kopîkirinê nivîsê hilbijêre",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "Firoşgeheke herêmî hilbijêre",
+          "body": "Malpera xwe ya radestkirina xwarinê veke û herêma radestkirinê diyar bike. Kontrol bike ka kîjan firoşgeh vekirî ye û gelo tu dikarî di gerokê de ferman bidî."
+        },
+        {
+          "title": "Xwarina xwe tarîf bike",
+          "body": "Ji WebBrain bixwaze ku malzemeyan bibîne û li selika te zêde bike. Hejmara porsiyonan, navên markayan û budceyekê binivîse. Jixwe rûnê te heye? Wisa bêje."
+        },
+        {
+          "title": "Selikê binirxîne",
+          "body": "Mezinahî, hebûn û guhertinan kontrol bike. Berî ku fermanê bi xwe bidî, li lêçûna herî kêm, heqên radestkirinê û tevahiyê dawî binêre."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gelo ez dikarim tercîhên xwe tomar bikim?",
+          "a": "Erê. [Bîra bikarhêner](/docs/settings/#memory) çalak bike û `/memory --add` li pey tercîheke wekî “Markayên firoşgehê ji bo yên bingehîn, çedarê kevn ji bo sandwîçan” bi kar bîne."
+        },
+        {
+          "q": "Gelo ev bi xizmetên radestkirinê yên herêmî re dixebite?",
+          "a": "Li cihên ku fermana webê heye, firoşgeheke taxê, Walmart, Getir an Yemeksepeti Mahalle biceribîne. Li Hindistanê, Swiggy Instamart biceribîne. Pêşî herêma radestkirinê diyar bike. Gavên tenê-sepanê hewcedarî alîkariya te ne."
+        },
+        {
+          "q": "Ger markayek qediyabe çi dibe?",
+          "a": "Ji WebBrain bixwaze ku du alternatîfan bi buhayên yekîneyan re nîşan bide û li benda hilbijartina te bimîne. Ji bo sînorkirinên parêzê, etîketa berhemê bi xwe kontrol bike."
+        }
+      ]
+    }
+  ]
+}

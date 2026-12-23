@@ -1,0 +1,382 @@
+[
+  {
+    "pr": 733,
+    "slug": "summarize-python-packages",
+    "title": "PyPI-də Python paketini xülasə et",
+    "description": "Requests 2.34.2 hansı GitHub commit-indən hazırlanıb? Quraşdırmadan əvvəl PyPI səhifəsindən Python paketinin mənbəyinə qədər necə izləyəcəyinizi görün.",
+    "category": "Proqramlaşdırma",
+    "demoTitle": "Quraşdırmadan əvvəl PyPI-də Requests paketini yoxla",
+    "steps": [
+      {
+        "title": "PyPI-də Requests səhifəsini aç",
+        "body": "Layihə səhifəsinin yuxarısındakı versiyanı yoxla. Bu nümunədə Requests 2.34.2 istifadə olunur. Yanında WebBrain yan panelini aç."
+      },
+      {
+        "title": "“Bu kitabxananı xülasə et” seçimini et",
+        "body": "WebBrain yan panelini aç. Xülasədə repozitoriya, hər iki buraxılış faylı və naşirin istifadə etdiyi commit göstərilir."
+      },
+      {
+        "title": "Buraxılışı mənbə ilə uyğunlaşdır",
+        "body": "Bu nümunədə xülasə psf/requests repozitoriyasındakı 6e83187 commit-inə işarə edir. PyPI-də buraxılış fayllarını aç və hər faylın mənşə məlumatlarındakı tam commit hash-ini müqayisə et."
+      }
+    ],
+    "transcript": "Requests 2.34.2 hansı commit ilə buraxılıb?\nPyPI səhifəsində “Bu kitabxananı xülasə et” seçimini et.\nWebBrain repozitoriyanı və hər iki buraxılış faylının arxasındakı commit-i tapdı.\nBütün 40 simvolu PyPI-dəki buraxılış commit-i ilə müqayisə et. Onlar eynidir.",
+    "sourceUrl": "https://pypi.org/project/requests/2.34.2/",
+    "sourceLabel": "PyPI-də Requests 2.34.2-ni aç",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "WebBrain paketi quraşdırırmı?",
+        "answer": "Xeyr. Bu əməliyyat layihə səhifəsini və ictimai reyestr məlumatlarını oxuyur. Python mühitinizə və layihə fayllarınıza toxunmur."
+      },
+      {
+        "question": "PyPI-dən kənar paketləri də xülasə edə bilərəmmi?",
+        "answer": "Bəli. Eyni əməliyyat npm, crates.io, RubyGems, Packagist və digər dəstəklənən paket səhifələrində də görünür."
+      }
+    ]
+  },
+  {
+    "pr": 734,
+    "slug": "make-flashcards-from-wikipedia",
+    "title": "Wikipedia məqaləsindən fləşkartlar hazırla",
+    "description": "Fotosintezi yaddaşdan izah edə bilərsinizmi? Wikipedia məqaləsini məşq suallarına çevirin, sonra cavablarınızı mənbənin yanında yoxlayın.",
+    "category": "Təhsil",
+    "demoTitle": "Fotosintez məqaləsini dərs kartlarına çevir",
+    "previewNote": "İnteraktiv kartlar önizləmə mərhələsindədir. Əvvəlki versiyalar sual və cavabları cədvəl şəklində göstərir.",
+    "productionNote": "Önizləmədə WebBrain-in fləşkart interfeysində nümunə dəst göstərilir.",
+    "steps": [
+      {
+        "title": "Məqaləni aç",
+        "body": "Fotosintez haqqında Wikipedia məqaləsi ilə başla. Həmin səhifə üçün dərs əməliyyatlarını görmək üçün WebBrain yan panelini aç."
+      },
+      {
+        "title": "“Fləşkartlar hazırla” seçimini et",
+        "body": "“Fləşkartlar hazırla” seçimini et və ilk sualı oxu. “Cavabı göstər” düyməsinə basmazdan əvvəl ucadan cavab verməyə çalış."
+      },
+      {
+        "title": "Kartları tək-tək və ya bütün dəstlə nəzərdən keçir",
+        "body": "Dəstdə irəliləmək üçün “Növbəti” və “Əvvəlki” düymələrindən istifadə et. Bütün sual və cavabları birlikdə görmək üçün “Cədvəl”, məşqə qayıtmaq üçün isə “Kartlar” seçimini et."
+      }
+    ],
+    "transcript": "Fotosintez haqqında Wikipedia məqaləsini fləşkartlara çevir.\nBitkilər niyə yaşıl görünür? Düşün, sonra cavabı aç.\nXlorofil yaşıl işığı əks etdirir. Başqa sual sınamaq üçün növbəti karta keç.\nHər kartın hər iki tərəfini yoxlamaq üçün cədvələ keç.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Photosynthesis",
+    "sourceLabel": "Wikipedia-da Fotosintez məqaləsini oxu",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Cavabları gizli saxlaya bilərəmmi?",
+        "answer": "Bəli. “Kartlar” görünüşündə hər sualın cavabı gizli başlayır. Yoxlamağa hazır olduqda “Cavabı göstər” seçimini et."
+      },
+      {
+        "question": "Kurs dərsindən fləşkartlar hazırlaya bilərəmmi?",
+        "answer": "Bəli. Khan Academy, Coursera, edX və MIT OpenCourseWare-in dəstəklənən dərs səhifələrində “Fləşkartlar hazırla” seçiminə baxın."
+      }
+    ]
+  },
+  {
+    "pr": 735,
+    "slug": "summarize-court-opinions",
+    "title": "Justia-da məhkəmə qərarını xülasə et",
+    "description": "Məhkəmə nəyə və niyə qərar verdi? Qərarı oxuyarkən əsas hökmü əsaslandırmadan ayırmaq üçün Brown v. Board of Education işindən istifadə et.",
+    "category": "Hüquqi araşdırma",
+    "demoTitle": "WebBrain ilə Brown v. Board of Education qərarını oxu",
+    "steps": [
+      {
+        "title": "1954-cü il qərarını aç",
+        "body": "Justia-da Brown v. Board of Education işini tap. Doğru qərarı oxuduğundan əmin olmaq üçün 347 U.S. 483 istinadını yoxla."
+      },
+      {
+        "title": "“Bu işi xülasə et” seçimini et",
+        "body": "WebBrain yan panelində hüquqi suala, məhkəmənin cavabına və arxasındakı səbəblərə bax. Xülasə işin məhkəməyə necə gəlib çıxdığını da əhatə edir."
+      },
+      {
+        "title": "Hökmü qərarın mətnində izlə",
+        "body": "Mac-də Command+F və ya Windows-da Ctrl+F ilə qərarda “inherently unequal” ifadəsini axtar. İşin xülasəsində sitat gətirməzdən əvvəl 495-ci səhifədəki tam abzası oxu."
+      }
+    ],
+    "transcript": "Məhkəmə Brown v. Board of Education işində niyə belə qərar verdi?\nTərəfləri və hökmü müəyyən etmək üçün WebBrain-dən istifadə et.\n495-ci səhifədə ayrı-seçkilikli məktəblər barədə hissəni tap.\nMəhkəmədən sitat gətirməzdən əvvəl ilkin qərardakı bütün abzası oxu.",
+    "sourceUrl": "https://supreme.justia.com/cases/federal/us/347/483/",
+    "sourceLabel": "Justia-da Brown v. Board of Education işini oxu",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Xülasədən oxu köməkçisi kimi istifadə edin. Hər hansı hüquqi müddəaya əsaslanmazdan əvvəl qərarı və sonrakı hökmləri yoxlayın.",
+    "faq": [
+      {
+        "question": "Məhkəmənin istinad etdiyi işləri görə bilərəmmi?",
+        "answer": "Qərarda müzakirə olunan mənbələri və hər birinin dəstəklədiyi məqamı görmək üçün “Əsas istinadları çıxar” seçimini et. İstinadları ilkin mətnlə yoxla."
+      },
+      {
+        "question": "Xülasə qərarın hələ də qüvvədə olub-olmadığını deyirmi?",
+        "answer": "Xeyr. WebBrain açdığınız sənədi xülasə edir. Sonrakı məhkəmələrin bu qərara necə yanaşdığını yoxlamaq üçün hüquqi istinad alətindən istifadə edin."
+      }
+    ]
+  },
+  {
+    "pr": 736,
+    "slug": "read-sec-filings",
+    "title": "SEC EDGAR-da 10-K hesabatındakı xalis satışı yoxla",
+    "description": "Apple-ın 2024 maliyyə ilində xalis satışı nə qədər idi? WebBrain ilə Form 10-K hesabatını xülasə et, sonra SEC EDGAR-da hesabat dövrünü, vahidləri və yekun məbləği yoxla.",
+    "category": "Maliyyə araşdırması",
+    "demoTitle": "Apple-ın 2024 maliyyə ili xalis satışını Form 10-K-da yoxla",
+    "steps": [
+      {
+        "title": "Apple-ın Form 10-K hesabatını aç",
+        "body": "SEC EDGAR-da Apple-ın illik hesabatına keç. Üz qabığında maliyyə ilinin 28 sentyabr 2024-cü ildə başa çatdığını yoxla."
+      },
+      {
+        "title": "“Bu hesabatı xülasə et” seçimini et",
+        "body": "Hesabatın yanında WebBrain-i aç. “Əsas maliyyə göstəriciləri” altında xülasə 391,035 milyard dollar xalis satış göstərir və 8-ci bənd, 29-cu səhifəyə işarə edir."
+      },
+      {
+        "title": "29-cu səhifədəki cəmi yoxla",
+        "body": "Birləşdirilmiş Əməliyyat Hesabatında “Total net sales” sətrini tap. 2024 sütununda 391,035 yazılıb. Başlıqda “In millions” qeyd olunduğu üçün 391,035 milyard dollar almaq üçün 1,000-ə böl."
+      }
+    ],
+    "transcript": "Apple-ın 2024 maliyyə ilində xalis satışı nə qədər idi?\nWebBrain-dən illik hesabatı xülasə etməsini istə. İli yoxla.\n29-cu səhifə rəqəmləri milyon dollarla göstərir.\nCəmə bax. Bu, 391 milyard dollardan bir qədər çoxdur.",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "sourceLabel": "SEC EDGAR-da Apple-ın 2024 Form 10-K hesabatını aç",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "WebBrain bu uzun hesabatın yalnız bir hissəsini oxuyub. Hər rəqəmi ilkin maliyyə hesabatlarında yoxlayın. Bu bələdçi investisiya məsləhəti vermir.",
+    "faq": [
+      {
+        "question": "Maliyyə hesabatlarına və risklərə fokuslana bilərəmmi?",
+        "answer": "Şirkətin təsvir etdiyi risklərlə yanaşı gəlir, xalis mənfəət, nağd pul və borc kimi rəqəmlərə fokuslanmaq üçün “Əsas maliyyə göstəriciləri və risk amilləri” seçimini et."
+      },
+      {
+        "question": "Bu hesabatı əvvəlki hesabatla müqayisə edə bilərəmmi?",
+        "answer": "SEC hesabat URL-ində şirkətin Central Index Key (CIK) kodu olduqda “Əvvəlki hesabatla müqayisə et” seçiminə baxın. WebBrain həmin növdəki əvvəlki hesabatı tapmaq üçün bu identifikatordan istifadə edir."
+      }
+    ]
+  },
+  {
+    "pr": 737,
+    "slug": "summarize-pubchem-compounds",
+    "title": "PubChem birləşməsini xülasə et",
+    "description": "Bu formul hansı qeyddən gəlib? WebBrain-in kofeinin PubChem ID-sini, molekulyar formulunu və kütləsini yan paneldə necə bir araya gətirdiyinə baxın.",
+    "category": "Kimya",
+    "demoTitle": "PubChem-də kofeini axtar",
+    "steps": [
+      {
+        "title": "Birləşmə qeydini aç",
+        "body": "PubChem-də kofeini axtar və birləşmə ID-si 2519 olan nəticəni aç. Bu rəqəm oxuduğun dəqiq qeydi müəyyən edir."
+      },
+      {
+        "title": "“Bu birləşməni xülasə et” seçimini et",
+        "body": "Təklif olunan əməliyyatı seç və ya söhbət zamanı “Səhifə əməliyyatları” altında yenidən aç. Cavabdakı PubChem ID-ni qeyddəki rəqəmlə uyğunlaşdır."
+      },
+      {
+        "title": "Dəyərləri mənbə ilə yoxla",
+        "body": "Kofein səhifəsində C₈H₁₀N₄O₂ və 194.19 g/mol dəyərlərini axtar. Dəyəri vahidi ilə birlikdə seç, sonra qeydin keçidini saxlamaq üçün Daha çox… → Kopyala və saxla → Mənbə ilə kopyala yolunu seç."
+      }
+    ],
+    "transcript": "Kofeinin molekulyar kütləsi nə qədərdir? Onun PubChem qeydini aç.\n“Bu birləşməni xülasə et” seçimini et və qeyd rəqəmlərinin uyğun gəldiyini yoxla.\nWebBrain formulu və 194.19 qram/mol kütləsini göstərir.\nHər iki dəyəri ilkin qeydlə müqayisə et. Vahidləri rəqəmlə birlikdə saxla.",
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/2519",
+    "sourceLabel": "PubChem-də kofeini aç",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Niyə bu əməliyyatı PubChem-in ana səhifəsində görmürəm?",
+        "answer": "WebBrain tək bir birləşmə qeydini axtarır. Ünvanında /compound/ olan nəticəni aç, sonra yan paneli yoxla."
+      },
+      {
+        "question": "WebBrain birbaşa PubChem ilə əlaqə saxlayırmı?",
+        "answer": "Bəli. Əməliyyat birləşmənin adından istifadə edərək PubChem-in PUG REST xidmətindən hesablanmış xassələri sorğulayır."
+      }
+    ]
+  },
+  {
+    "pr": 738,
+    "slug": "read-patent-claims",
+    "title": "Patent iddialarını sadə dildə oxu",
+    "description": "İki oyuncaq kubik bir-birinə necə birləşir? WebBrain-in 1961-ci il patenti barədə izahını nömrələnmiş iddia və çertyojla izləyin.",
+    "category": "Patent araşdırması",
+    "demoTitle": "Oyuncaq tikinti kubiki patentini oxu",
+    "steps": [
+      {
+        "title": "Google Patents-də patenti aç",
+        "body": "US3005282A, “Toy building brick” patentini axtar. İddialardakı sözləri təsvir etdikləri hissələrlə müqayisə edə bilmək üçün çertyojları görünən saxla."
+      },
+      {
+        "title": "“Bu patenti xülasə et” seçimini et",
+        "body": "WebBrain sənədi oxuyur və ixtiraçının həll etməyə çalışdığı problemi izah edir. Xülasədə müstəqil iddia nömrələrinə bax."
+      },
+      {
+        "title": "1-ci iddiada birləşməni tap",
+        "body": "1-ci iddianın ifadəsini 2-ci şəkillə müqayisə et. Hər borunun ətrafında qruplaşmış dörd çıxıntıya bax və onların yan divarlara harada toxunduğuna diqqət yetir."
+      }
+    ],
+    "transcript": "İki oyuncaq kubik bir-birinə necə kilidlənir? İlkin patenti aç.\nWebBrain-dən xülasə istə. Birinci iddianın təsvirini tap.\nİddia bir boru ilə yan divar arasında saxlanan çıxıntını təsvir edir.\nİkinci şəklə bax. Hər dörd çıxıntı qrupu ortadakı borunu tutur.",
+    "sourceUrl": "https://patents.google.com/patent/US3005282A/en",
+    "sourceLabel": "Google Patents-də US3005282A-nı aç",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Bu hissə 1-ci iddiaya fokuslanır. Xülasə səhifənin bir hissəsini əhatə edib. Hüquqi əhatə barədə nəticə çıxarmazdan əvvəl tam patenti və imtina qeydini oxuyun.",
+    "faq": [
+      {
+        "question": "İddiaların dəqiq mətnini görə bilərəmmi?",
+        "answer": "Müstəqil iddiaların ilkin mətnini və asılı iddiaların xülasəsini almaq üçün “İddiaları və hüquqi statusu çıxar” seçimini et. İfadələri dərc olunmuş sənəddə yoxla."
+      },
+      {
+        "question": "Oxşar ixtiraları müqayisə etmək istəsəm necə?",
+        "answer": "Google Patents və Espacenet-də axtarış üçün “Əvvəlki texnikanı və oxşar patentləri tap” seçimini et. Perspektivli nəticələri açmaq üçün nəşr nömrələrindən istifadə et."
+      }
+    ]
+  },
+  {
+    "pr": 739,
+    "slug": "extract-job-requirements",
+    "title": "Maaş və iş tələblərini çıxar",
+    "description": "San-Fransiskodakı bu hibrid mühəndislik vəzifəsi nə qədər ödəyir? Greenhouse elanında maaş aralığını, ofis qrafikini və imtiyazları tapın.",
+    "category": "İş axtarışı",
+    "demoTitle": "Greenhouse elanında maaş aralığını yoxla",
+    "steps": [
+      {
+        "title": "Tək bir iş elanını aç",
+        "body": "Nümunə Vercel şirkətində Next.js mühəndisliyi vəzifəsidir. Elanda həm San-Fransisko, həm də Nyu-York qeyd olunduğu üçün maaşa bağlı olan yer vacibdir."
+      },
+      {
+        "title": "“Maaş, tələblər və imtiyazları çıxar” seçimini et",
+        "body": "WebBrain cari tabdakı elanı oxuyur. İşəgötürənin maaş və ixtisaslarla bağlı ifadələrini saxlayaraq maaş aralığını, tələb olunan təcrübəni və imtiyazları çıxarır."
+      },
+      {
+        "title": "Aralığın hansı şəhəri əhatə etdiyini yoxla",
+        "body": "Maaş sitatını kompensasiya bölməsi ilə müqayisə et. Vercel San-Fransisko üçün 196,000–294,000 dollar əsas maaş göstərir və digər yerlərdə fərqli ola biləcəyini bildirir. İşəgötürəndən Nyu-York aralığını soruş."
+      }
+    ],
+    "transcript": "San-Fransiskodakı bu proqram mühəndisliyi işi nə qədər ödəyir?\nWebBrain-dən maaş aralığını, tələbləri və imtiyazları çıxarmasını istə.\nVəzifə hibriddir, həftədə üç gün ofisdədir.\nElan San-Fransiskoda 196,000-dən 294,000 dollara qədər əsas maaşı təsdiqləyir.",
+    "sourceUrl": "https://job-boards.greenhouse.io/vercel/jobs/6137958004",
+    "sourceLabel": "Greenhouse-da Vercel elanını aç",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "İş elanları dəyişə və ya bağlana bilər. Bu elan artıq aktiv deyilsə, Greenhouse və ya Lever-də başqa açıq vəzifə sınayın.",
+    "faq": [
+      {
+        "question": "İşəgötürən maaşı göstərməyibsə nə olur?",
+        "answer": "Əməliyyat WebBrain-dən maaşı “göstərilməyib” kimi qeyd etməsini istəyir. Bazar təxmini istəmir."
+      },
+      {
+        "question": "Bu, müraciət göndərirmi?",
+        "answer": "Xeyr. Bu əməliyyat yalnız elanı oxuyur. Tələbləri nəzərdən keçirib müraciət edib-etməyəcəyinizə özünüz qərar verə bilərsiniz."
+      }
+    ]
+  },
+  {
+    "pr": 740,
+    "slug": "summarize-property-listings",
+    "title": "Daşınmaz əmlak elanını xülasə et",
+    "description": "Tələb olunan qiyməti görmək asandır. Bəs təkrarlanan haqlar necə? Evin qiyməti, sahəsi və xüsusiyyətləri ilə yanaşı göstərilən haqları tapmaq üçün WebBrain-dən istifadə edin.",
+    "category": "Daşınmaz əmlak",
+    "demoTitle": "Əmlak elanında təkrarlanan haqları tap",
+    "steps": [
+      {
+        "title": "Bir əmlakı aç",
+        "body": "WebBrain-in təsvir və əmlak təfərrüatlarını birlikdə oxuması üçün tam elanı aç. Bu Rightmove nümunəsi Londonda iki otaqlı mənzili göstərir."
+      },
+      {
+        "title": "“Bu elanı xülasə et” seçimini et",
+        "body": "WebBrain yan panelində £1,095,000 tələb olunan qiymətlə başla. Xidmət haqqını və ödəniş dövrünü görmək üçün “Göstərilən xərclər” bölməsinə en."
+      },
+      {
+        "title": "Hər haqqın nə qədər tez-tez tətbiq olunduğunu yoxla",
+        "body": "Xülasəni elandakı “Əsas xüsusiyyətlər” bölməsi ilə müqayisə et. Agent təxminən illik £3,500 göstərir. Həm təxmini, həm də illik dövrü məbləğlə birlikdə saxla."
+      }
+    ],
+    "transcript": "Tələb olunan qiymətdən əlavə illik xidmət haqqı nə qədərdir?\nBu mənzilin Rightmove elanını yoxlamaq üçün WebBrain-dən istifadə et.\nXülasə haqqı təxminən 3,500 funt göstərir.\nElandakı ifadəni yoxla. Bu rəqəm bir il üçün təxmindir.",
+    "sourceUrl": "https://www.rightmove.co.uk/properties/96295503",
+    "sourceLabel": "Rightmove elanını aç",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Elanlar dəyişir. Nümunə silinibsə, Rightmove, Zoopla və ya Redfin-də başqa bir əmlak açın.",
+    "faq": [
+      {
+        "question": "Əvvəlki tələb olunan qiymətləri görə bilərəmmi?",
+        "answer": "WebBrain açdığınız səhifədə qiymət dəyişikliklərini axtarır. Qiymət tarixçəsi olmayan elan yalnız cari tələb olunan qiyməti göstərə bilər."
+      },
+      {
+        "question": "Xülasə agentlə əlaqə saxlayırmı?",
+        "answer": "Xeyr. Əməliyyat mesaj göndərmədən və baxış təyin etmədən elanı oxuyur."
+      }
+    ]
+  },
+  {
+    "pr": 741,
+    "slug": "trace-news-sources",
+    "title": "Xəbəri mənbəyinə qədər izlə",
+    "description": "“Onilliklər” neçə ildir? Neptunun halqaları haqqında iddianı The Guardian-dan ilkin Webb teleskopu açıqlamasına qədər izləyin və ifadələri müqayisə edin.",
+    "category": "Xəbər araşdırması",
+    "demoTitle": "Neptunun halqaları barədə iddianı Webb press-relizi ilə yoxla",
+    "steps": [
+      {
+        "title": "Bir iddia ilə başla",
+        "body": "2022-ci ilin sentyabrında The Guardian bildirdi ki, Webb teleskopu Neptunun halqalarını “onilliklərdir görülməyən təfərrüatla” çəkib. Astronomlar nə vaxtdan bəri belə aydın görüntü görməmişdilər?"
+      },
+      {
+        "title": "“Bu xəbəri mənbəyinə qədər izlə” seçimini et",
+        "body": "WebBrain yan panelini aç və “Bu xəbəri mənbəyinə qədər izlə” seçimini et. Əsas mənbə olan Webb press-relizi 2022-046-ya aparan keçidi izlə."
+      },
+      {
+        "title": "Press-relizi xəbərin yanında oxu",
+        "body": "Space Telescope Science Institute 21 sentyabr 2022-ci ildə NASA üçün 2022-046 nömrəli relizi dərc edib. Açıqlamada halqaların 30 ildən artıq müddətdəki ən aydın görüntüsü təsvir olunur. Bu, məqalənin halqalarla bağlı ifadəsini dəstəkləyir."
+      }
+    ],
+    "transcript": "Neptunun halqalarını sonuncu dəfə nə vaxt belə aydın görmüşük?\nWebBrain-dən xəbəri mənbəyinə qədər izləməsini istə.\nİlkin NASA açıqlamasını aç və tarixləri müqayisə et.\n30 ildən çox. Bu, qəzetin onilliklər barədə iddiasını təsdiqləyir.",
+    "sourceUrl": "https://www.theguardian.com/science/2022/sep/21/neptune-and-its-rings-shown-in-striking-new-light-by-webb-telescope",
+    "sourceLabel": "The Guardian-dakı xəbəri aç",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Qeyddə gözləmə vaxtları və icazə sorğuları ötürülüb. Başqa sayta giriş sorğularını nəzərdən keçirin.",
+    "faq": [
+      {
+        "question": "Doğru press-relizi açdığımı necə bilim?",
+        "answer": "Reliz nömrəsini, dərc tarixini və mövzunu uyğunlaşdırın. Bu nümunədə 21 sentyabr açıqlaması Webb-in Neptunun halqaları görüntüsünü təsvir edir. Nə qədər vaxt keçdiyini görmək üçün halqalar barədə cümləni yoxlayın."
+      },
+      {
+        "question": "Bu, bütün məqaləni doğrulayırmı?",
+        "answer": "Xeyr. Bu müqayisə halqaların aydınlığı ilə bağlı iddianı dəstəkləyir. Alimlərə aid sitatlar da daxil olmaqla digər təfərrüatlar öz mənbələrini tələb edir."
+      }
+    ]
+  },
+  {
+    "pr": 742,
+    "slug": "check-hotel-cancellation-rules",
+    "title": "Otel ləğv qaydalarını yoxla",
+    "description": "Londondakı bir otel tam geri qaytarılan tarif təklif edir. Vaxtında ləğv etsəniz, səhər yeməyi və Wi-Fi üçün ödədiyiniz pulu da geri alacaqsınızmı?",
+    "category": "Səyahət",
+    "demoTitle": "Hansı otel əlavələrinin geri qaytarıldığını yoxla",
+    "productionNote": "Bu redaktə olunmuş bələdçi Travelodge-un ictimai saytında istiqamətləndirilmiş WebBrain sessiyasından istifadə edir. Yerli model şərtlər keçidini seçib və əldə olunan bəndlərə əsasən cavab verib.",
+    "steps": [
+      {
+        "title": "Otaq və tariflə başla",
+        "body": "Travelodge London Covent Garden otelində 15–16 aprel 2027-ci il üçün Standard Room-un Flexible Rate tarifi “tam geri qaytarılan” kimi işarələnmişdi. Otaq səhifəsində hansı əlavələrin uyğun olduğu göstərilməmişdi."
+      },
+      {
+        "title": "Əlavələr haqqında soruş",
+        "body": "WebBrain-dən soruş: “Flexible Rate səhər yeməyi və ödənişli WiFi-ni geri qaytarırmı? Rezervasiya şərtlərində geri ödəmə bəndlərini tap.” Otelin şərtlərini oxumaq üçün oxu sorğusunu nəzərdən keçir."
+      },
+      {
+        "title": "İki bəndi yoxla",
+        "body": "C bölməsi gəliş günü günortadan əvvəl və qeydiyyatdan (check-in) əvvəl ləğv etsəniz otağı və əvvəlcədən ödənilmiş yemək-içməyi əhatə edir. F bölməsi isə ödənişli Wi-Fi-ni istisna edir."
+      }
+    ],
+    "transcript": "Travelodge “tam geri qaytarılan” deyir. Bura səhər yeməyi və Wi-Fi də daxildirmi?\nWebBrain-dən rezervasiya şərtlərində geri ödəmə bəndlərini tapmasını istə.\nGəliş günü günortadan əvvəl ləğv edin, otaq və əvvəlcədən ödənilmiş səhər yeməyi geri qaytarılır.\nÖdənişli Wi-Fi istisnadır. Bu istisna əlavələr bölməsində göstərilib.",
+    "sourceUrl": "https://www.travelodge.co.uk/about/booking-terms-conditions/",
+    "sourceLabel": "Travelodge rezervasiya şərtlərini oxu",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Bu nümunə 16 dekabr 2026-cı ildə göstərilən şərtlərdən istifadə edir. Qeyddə yükləmə vaxtları və icazə sorğuları ötürülüb. Öz tarifiniz və rezervasiya tarixiniz üçün şərtləri yoxlayın.",
+    "faq": [
+      {
+        "question": "Bu, Semi-Flex tarifinə də aiddirmi?",
+        "answer": "Xeyr. Videoda göstərilən Travelodge şərtləri Semi-Flex rezervasiyaları üçün geri ödənişi istisna edir. Ləğv müddətinə güvənməzdən əvvəl tarifinizin adını yoxlayın."
+      },
+      {
+        "question": "Bu əməliyyat otaq rezerv edir və ya ləğv edirmi?",
+        "answer": "Xeyr. WebBrain açıq səhifəni oxuyur və şərtləri izah edir. Rezervasiyalara və ödənişlərə toxunmur."
+      }
+    ]
+  }
+]

@@ -76,6 +76,12 @@ export const SELECTION_TRANSLATION_LANGUAGES = Object.freeze({
   fa: 'Persian',
   nl: 'Dutch',
   de: 'German',
+  az: 'Azerbaijani',
+  bg: 'Bulgarian',
+  el: 'Greek',
+  ka: 'Georgian',
+  ku: 'Kurdish (Kurmanji)',
+  ro: 'Romanian',
 });
 
 const SELECTION_UNTRUSTED_PREAMBLE =

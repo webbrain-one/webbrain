@@ -22,6 +22,12 @@ const labels = {
   fa: ['صدای میکروفون برای تبدیل به متن به {target} ارسال شود؟ ممکن است از سهمیه شما کم شود.', 'اجازه و یادآوری', 'لغو مجوز', 'با میکروفون پیام قابل ویرایش بنویسید.', 'از سرویس زیر و در صورت خالی بودن از WebBrain Cloud (OpenAI) استفاده کنید.'],
   nl: ['Microfoonaudio naar {target} sturen voor transcriptie? Dit kan quota kosten.', 'Toestaan en onthouden', 'Toestemming intrekken', 'Dicteer een bewerkbaar bericht.', 'Gebruik de dienst hieronder of WebBrain Cloud (OpenAI) als het veld leeg is.'],
   de: ['Mikrofonton zur Transkription an {target} senden? Dies kann Kontingent verbrauchen.', 'Erlauben und merken', 'Berechtigung entfernen', 'Mit dem Mikrofon eine bearbeitbare Nachricht diktieren.', 'Dienst unten verwenden. Bei leerem Feld gilt WebBrain Cloud (OpenAI).'],
+  az: ['Mikrofon səsini yazıya çevirmək üçün {target} servisinə göndərək? Kvotanınızdan istifadə oluna bilər.', 'İcazə ver və yadda saxla', 'İcazəni ləğv et', 'Mikrofonla redaktə edilə bilən mesaj diktə edin.', 'Aşağıdakı servisdən istifadə edin; boş qalsa WebBrain Cloud (OpenAI) istifadə olunur.'],
+  bg: ['Да изпратя ли аудио от микрофона към {target} за транскрипция? Може да изразходва квотата ви.', 'Разреши и запомни', 'Оттегли разрешението', 'Диктувайте редактируемо съобщение с микрофона.', 'Използвайте услугата по-долу или WebBrain Cloud (OpenAI), ако е празно.'],
+  el: ['Να σταλεί ήχος μικροφώνου στο {target} για μεταγραφή; Μπορεί να καταναλώσει το όριό σας.', 'Να επιτρέπεται και να θυμάται', 'Ανάκληση άδειας', 'Υπαγορεύστε ένα επεξεργάσιμο μήνυμα με το μικρόφωνο.', 'Χρησιμοποιήστε την παρακάτω υπηρεσία ή το WebBrain Cloud (OpenAI) αν είναι κενό.'],
+  ka: ['გავაგზავნოთ მიკროფონის აუდიო {target}-ში ტრანსკრიფციისთვის? შესაძლოა თქვენი კვოტა დაიხარჯოს.', 'ნებართვა და დამახსოვრება', 'ნებართვის გაუქმება', 'მიკროფონით უკარნახეთ რედაქტირებადი შეტყობინება.', 'გამოიყენეთ ქვემოთ მოცემული სერვისი ან WebBrain Cloud (OpenAI), თუ ცარიელია.'],
+  ku: ['Dengê mîkrofonê ji bo nivîsandinê ji {target} re bişînin? Dibe ku kotaya te bi kar bîne.', 'Destûr bide û bi bîr bîne', 'Destûrê rake', 'Bi mîkrofonê peyameke ku dikare bê guherandin bixwîne.', 'Karûbarê li jêr bi kar bîne an jî eger vala be WebBrain Cloud (OpenAI).'],
+  ro: ['Trimiți audio de la microfon către {target} pentru transcriere? Poate consuma din cota ta.', 'Permite și reține', 'Revocă permisiunea', 'Dictează un mesaj editabil cu microfonul.', 'Folosește serviciul de mai jos sau WebBrain Cloud (OpenAI) dacă e gol.'],
 };
 
 export function dictationCopy(code) {

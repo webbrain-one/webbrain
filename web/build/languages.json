@@ -152,5 +152,47 @@
     "label": "Deutsch",
     "dir": "ltr",
     "isDefault": false
+  },
+  {
+    "code": "az",
+    "bcp47": "az-AZ",
+    "label": "Azərbaycanca",
+    "dir": "ltr",
+    "isDefault": false
+  },
+  {
+    "code": "el",
+    "bcp47": "el-GR",
+    "label": "Ελληνικά",
+    "dir": "ltr",
+    "isDefault": false
+  },
+  {
+    "code": "ku",
+    "bcp47": "ku",
+    "label": "Kurdî",
+    "dir": "ltr",
+    "isDefault": false
+  },
+  {
+    "code": "bg",
+    "bcp47": "bg-BG",
+    "label": "Български",
+    "dir": "ltr",
+    "isDefault": false
+  },
+  {
+    "code": "ro",
+    "bcp47": "ro-RO",
+    "label": "Română",
+    "dir": "ltr",
+    "isDefault": false
+  },
+  {
+    "code": "ka",
+    "bcp47": "ka-GE",
+    "label": "ქართული",
+    "dir": "ltr",
+    "isDefault": false
   }
 ]

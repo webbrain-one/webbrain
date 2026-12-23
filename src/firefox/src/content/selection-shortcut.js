@@ -58,6 +58,7 @@
     'en', 'es', 'fr', 'tr', 'zh', 'ru', 'uk', 'ar',
     'ja', 'ko', 'id', 'th', 'ms', 'tl', 'pl', 'he',
     'hi', 'pt', 'vi', 'bn', 'fa', 'nl', 'de',
+    'az', 'bg', 'el', 'ka', 'ku', 'ro',
   ]);
   const LOCALIZATION_KEYS = Object.freeze([
     'askSelection', 'askHighlightedText', 'openChat', 'summarize', 'explain', 'quiz',

@@ -1,0 +1,2765 @@
+{
+  "chrome": {
+    "star_github": "GitHub-da ulduz verin",
+    "how_title": "Necə işləyir",
+    "what_it_does": "Nə edir",
+    "what_people_use": "İnsanlar onu nə üçün istifadə edir",
+    "go_deeper": "Daha dərinə gedin",
+    "tutorial_kicker": "Bələdçi və inteqrasiya",
+    "questions_answered": "Suallar və cavablar",
+    "spotlight_watch_duration": "{duration} saniyəlik icmalı izləyin",
+    "spotlight_offline": "Oflayn dəsti kəşf edin",
+    "spotlight_apocalypse_title": "Apokalipsis Rejimi",
+    "main_nav_aria": "Əsas naviqasiya",
+    "firefox_label": "Firefox-a əlavə et — pulsuz",
+    "edge_label": "Edge-ə əlavə et — pulsuz",
+    "edge_label_other": "Yükləmə seçimlərinə baxın",
+    "watch_film": "Filmi izləyin",
+    "film_aria": "Apokalipsis Rejimi filmi",
+    "close_video_aria": "Videonu bağla",
+    "film_video_aria": "Apokalipsis Rejimində WebBrain",
+    "film_note_before": "Cari versiyada bura keçin:",
+    "film_note_link": "Ayarlar → Oflayn → Apokalipsis Rejimini aç",
+    "kit_heading": "Oflayn dəstiniz",
+    "kit_aria": "Oflayn dəsti kəşf edin",
+    "kit_tab_prepare": "Çıxmadan əvvəl",
+    "kit_tab_offline": "Oflayn",
+    "kit_chat_title": "Yerli söhbət",
+    "kit_chat_prepared": "Apokalipsis Rejimində mətn modelini seçin və yüklənməsinin bitməsini gözləyin. Çıxmadan əvvəl bir sual sınayın.",
+    "kit_chat_disconnected": "Yerli modelinizdən bir parçanı izah etməsini və ya qaralama hazırlamasını istəyin. Hostlu modellər hələ də bağlantı tələb edir.",
+    "kit_vision_title": "Yerli görmə",
+    "kit_vision_prepared": "Şəkilləri oxuya bilən model seçin və ya dəstəklənən cihazda ayrıca yerli görmə modeli qurun.",
+    "kit_vision_disconnected": "Cihazınızda işləyən şəkil dəstəkli modellə diaqramı oxuyun və ya ekran görüntüsü haqqında soruşun.",
+    "kit_wiki_title": "Wikipedia",
+    "kit_wiki_prepared": "Dil seçin, fayl ölçüsünü yoxlayın və yükləməni təsdiqləyin. Öz ZIM arxivinizi də idxal edə bilərsiniz.",
+    "kit_wiki_disconnected": "Yüklədiyiniz nəşrdə axtarış edin və tam məqalələri oxuyun. Arxiv heç bir AI modeli işləməsə belə işləyir.",
+    "kit_emergency_title": "Təcili Yardım Qutusu",
+    "kit_emergency_prepared": "Əsas quraşdırma hazır olduqda Təcili Yardım Qutusunu açın və saxlamaq istədiyiniz əlavə mənbələri seçin.",
+    "kit_emergency_disconnected": "Əvvəlcədən saxladığınız dərslikləri, istinad PDF-lərini və əlavə Wikipedia nəşrlərini açın.",
+    "kit_setup_before": "Bağlı olduğunuz müddətdə WebBrain-də",
+    "kit_setup_strong": "Ayarlar → Oflayn → Apokalipsis Rejimini aç",
+    "kit_setup_after": "bölməsini açın.",
+    "kit_setup_guide": "Quraşdırma bələdçisi",
+    "uc_feature_preview": "Xüsusiyyət önizləməsi",
+    "uc_read_docs": "Sənədləri oxu",
+    "uc_follow_along": "Addımları izlə",
+    "uc_demo_details": "Demo təfərrüatları",
+    "uc_transcript_credits": "Transkript və təşəkkürlər",
+    "uc_video_transcript": "Video transkripti",
+    "uc_what_video_shows": "Video nəyi göstərir",
+    "uc_more_use_cases": "Daha çox istifadə ssenarisi",
+    "uc_open_video": "Videonu aç",
+    "uc_caption_narrated": "{duration} san · İngiliscə səsləndirmə və altyazı",
+    "uc_caption_plain": "{duration} san · İngiliscə altyazı",
+    "uc_music_prefix": "WebBrain tərəfindən “Switch” musiqisi, kəsilərək mikslənib:",
+    "uc_disclosure": "Bu redaktə olunmuş bələdçidə AI ilə yaradılmış səs istifadə olunur."
+  },
+  "relatedTitle": "WebBrain-dən istifadənin daha çox yolu",
+  "closing": {
+    "title": "Pulsuz, açıq mənbəli, bir dəqiqədən az müddətdə brauzerinizdə",
+    "body": "WebBrain GPL-3.0-or-later lisenziyalıdır, Chrome, Edge və Firefox-da işləyir və hesab tələb etmir. İstədiyiniz modeli — yerli model də daxil olmaqla — gətirin.",
+    "cta": "Chrome-a əlavə et — pulsuz",
+    "github": "GitHub-da ulduz verin"
+  },
+  "pages": [
+    {
+      "slug": "ai-browser-agent",
+      "comparisons": [
+        {
+          "heading": "Brauzerdə promptları təkrar istifadə etmək üçün WebBrain və Monica müqayisəsi",
+          "columns": [
+            "Tapşırıq",
+            "WebBrain",
+            "Monica"
+          ],
+          "rows": [
+            [
+              "Promptu saxla",
+              "Prompta ad verin və mətnini saxlayın. Bu cihazda 50-yə qədər prompt saxlayın.",
+              "Şəxsi promptlar yaradın və ya ictimai promptları sevimlilərinizə əlavə edin."
+            ],
+            [
+              "Yenidən tap",
+              "Prompt adlarında və mətnində “review” axtarmaq üçün `/prompts review` yazın.",
+              "`/` yazın və ya söhbət qutusundakı prompt kitabxanası düyməsindən istifadə edin."
+            ],
+            [
+              "Uyğunlaşdır",
+              "Promptu qaralama kimi daxil edin, cari səhifəyə uyğun redaktə edin və hazır olduqda göndərin.",
+              "Şablonun suallarına cavab verin, məsələn, hansı mövzunu və ya dili əhatə edəcəyini."
+            ]
+          ],
+          "note": "Məsələn, “Yenilənmə tarixini, ləğv müddətini və haqları sadala.” promptunu saxlayın. Hər təchizatçının səhifəsində daxil edin və yoxlamaq istədiyiniz şərtləri əlavə edin.",
+          "sources": "[Monica-nın söhbət və prompt kitabxanası bələdçisinə](https://monica.im/help/Features/Chat) və [Monica-nın prompt şablonlarına](https://monica.im/help/Features/Prompt/Prompt_template) baxın."
+        }
+      ],
+      "featuredGuide": "make-flashcards-from-wikipedia",
+      "featureTools": true,
+      "intent": "AI brauzer agenti",
+      "title": "Artıq işlədiyiniz yerdə işləyən AI brauzer agenti",
+      "metaTitle": "AI Brauzer Agenti — Chrome, Edge və Firefox üçün pulsuz, açıq mənbəli | WebBrain",
+      "metaDescription": "WebBrain Chrome, Edge və Firefox üçün pulsuz, açıq mənbəli AI brauzer agentidir. Səhifələri oxuyur, sualları cavablandırır, məlumat çıxarır və təsdiqinizlə tapşırıqları yerinə yetirir. Yerli modellərlə (Ollama, LM Studio, llama.cpp) və ya istənilən OpenAI-uyğun API ilə işləyir.",
+      "lede": "WebBrain brauzerinizin yan panelində yaşayır. Olduğunuz səhifəni oxuyur, onun haqqında sualları cavablandırır, strukturlaşdırılmış məlumat çıxarır və sizin adınıza klikləyərək, yazaraq və naviqasiya edərək çoxaddımlı tapşırıqları yerinə yetirir. Pulsuz, açıq mənbəli və yerli modellərdə işlədə biləcəyiniz alət.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-browser-agent.mp4",
+        "poster": "/assets/landing/ai-browser-agent-poster.jpg",
+        "caption": "WebBrain-in nəzərdən keçirmək üçün nümunə seminar formasını doldurmasını, sonra London əmlak elanında illik xidmət haqqını tapmasını izləyin."
+      },
+      "steps": [
+        {
+          "title": "Uzantını quraşdırın",
+          "body": "WebBrain-i bir kliklə Chrome, Edge və ya Firefox-a əlavə edin. Hesab yoxdur, quraşdırma sehribazı yoxdur. Yan paneli açın və baxdığınız istənilən səhifədə hazırdır."
+        },
+        {
+          "title": "Soruşun və ya icra edin",
+          "body": "Ask rejimi cari səhifəni oxuyur və heç nəyi dəyişmədən cavab verir. Act rejimi işi görür: klikləyir, yazır, sürüşdürür, naviqasiya edir, tablar açır. Rejim sorğunuzdan seçilir — heç bir səhifə agenti hərəkət etməyə məcbur edə bilməz."
+        },
+        {
+          "title": "Nəzarəti saxlayın",
+          "body": "Vacib addımlar — forma göndərmək, pul xərcləmək, dərc etmək, silmək — təsdiqinizi gözləyir. Hər icra öz addımlarını göstərir və istənilən vaxt dayandırıb nə baş verdiyini dəqiq görə bilərsiniz."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "İstənilən səhifəni anlayır",
+          "body": "Məqalələr, idarə panelləri, formalar, SPA-lar və PDF-lər — WebBrain təkcə HTML mənbəyini deyil, real əlçatanlıq ağacını oxuyur, ona görə sizin gördüyünüzü görür."
+        },
+        {
+          "title": "Çoxaddımlı tapşırıqlar",
+          "body": "Bir təlimat bütöv icraya çevrilir: naviqasiya et, doldur, çıxar, tablar arasında müqayisə et və mənbələrlə hesabat ver."
+        },
+        {
+          "title": "İstənilən modeli gətirin",
+          "body": "Ollama, LM Studio, llama.cpp, OpenAI, Claude, OpenRouter və ya istənilən OpenAI-uyğun endpoint — istənilən vaxt dəyişin."
+        },
+        {
+          "title": "Açıq mənbə",
+          "body": "GPL-3.0-or-later. Kodu yoxlayın, cihazınızdan nəyin çıxdığını audit edin, fork edin, öz serverinizdə saxlayın."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Araşdırın və müqayisə edin",
+          "body": "Bir neçə sayt açın, oxuyun və təxmin əvəzinə mənbəli cavab alın."
+        },
+        {
+          "title": "Formalar və ofis işləri",
+          "body": "Təkrarlanan qeydlər, CMS yeniləmələri, tiket sahələri — işi bir dəfə təsvir edin."
+        },
+        {
+          "title": "Tələb üzrə məlumat",
+          "body": "İstənilən səhifədən kopyalanmağa hazır cədvəllər, siyahılar və kataloqlar."
+        },
+        {
+          "title": "Oxu köməyi",
+          "body": "Qarşınızdakı səhifədən xülasələr, tərcümələr və suallara cavablar."
+        }
+      ],
+      "faq": [
+        {
+          "q": "AI brauzer agenti nədir?",
+          "a": "Veb brauzeri insan kimi idarə etmək üçün dil modelindən istifadə edən proqram təminatı: səhifələri oxumaq, klikləmək, yazmaq, naviqasiya etmək və nəticələri bildirmək. WebBrain real brauzerinizdə uzantı kimi işləyir, ona görə daxil olmuş sessiyalarınızdan, cookie-lərdən və əlfəcinlərinizdən istifadə edir."
+        },
+        {
+          "q": "WebBrain Chrome-da Claude və ya OpenAI agentindən nə ilə fərqlənir?",
+          "a": "WebBrain pulsuz və açıq mənbəlidir, Chrome, Edge və Firefox-da işləyir və seçdiyiniz modeldə — tam yerli modellər də daxil olmaqla — işləyir. Tək bir provayderin buluduna bağlı deyilsiniz və abunəlik tələb olunmur."
+        },
+        {
+          "q": "AI brauzer agenti üçün abunəlik lazımdırmı?",
+          "a": "Xeyr. WebBrain özü pulsuzdur (GPL-3.0). Yalnız gətirdiyiniz model üçün ödəyirsiniz — Ollama, LM Studio və ya llama.cpp ilə model də pulsuzdur."
+        },
+        {
+          "q": "Brauzerimi AI-yə idarə etdirmək təhlükəsizdirmi?",
+          "a": "WebBrain standart olaraq yalnız oxuma Ask rejimində başlayır. Act icraları addım-addım görünür və dayandırıla bilər; sərt qoruyucular riskli əməliyyatları rədd edir: yanlış söhbət alıcısı, məlumat silmək, pul xərcləmək, giriş məlumatlarına toxunmaq və istəmədiyiniz şeyi dərc etmək. [Təhlükəsizlik modeli](/docs/safety/) hər yoxlamanı sənədləşdirir."
+        },
+        {
+          "q": "Giriş tələb edən saytlarda işləyə bilərmi?",
+          "a": "Bəli — daxil olmuş brauzerinizin içində işləyir. Gmail, LinkedIn, daxili idarə panelləri və abunəlikli səhifələr artıq mövcud sessiyanızla işləyir."
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain-i dəqiqələr içində qurun",
+        "href": "/docs/settings/",
+        "body": "Quraşdırın, model seçin və ilk tapşırığınızı icra edin — ekran görüntüləri ilə."
+      }
+    },
+    {
+      "slug": "automate-chrome-with-ai",
+      "featureTools": true,
+      "intent": "Brauzer avtomatlaşdırılması",
+      "title": "Chrome-u AI ilə avtomatlaşdırın — kodsuz, Selenium-suz",
+      "metaTitle": "Chrome-u AI ilə avtomatlaşdırın — Pulsuz, Açıq Mənbəli Brauzer Avtomatlaşdırması | WebBrain",
+      "metaDescription": "Yan paneldən Chrome-u AI ilə avtomatlaşdırın: WebBrain real, daxil olmuş brauzerinizdə klikləyir, yazır, naviqasiya edir, cookie bannerlərini bağlayır və formaları doldurur. Skript yoxdur, drayver yoxdur. Pulsuz və açıq mənbəli.",
+      "lede": "Tapşırığı sadə dildə təsvir edin. WebBrain Chrome-u (həmçinin Edge, Brave, Vivaldi və Firefox-u) avtomatlaşdırma çərçivələrinin istifadə etdiyi eyni sazlama protokolu ilə idarə edir — amma yan paneldən, mövcud sessiyalarınızla və heç bir kod yazmadan.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/automate-chrome-with-ai.mp4",
+        "poster": "/assets/landing/automate-chrome-with-ai-poster.jpg",
+        "caption": "WebBrain iki səhifədə 60 Show HN paylaşımını müqayisə edir, xallarda bərabərliyi həll edir və ən çox şərhi olan müzakirəni açır."
+      },
+      "steps": [
+        {
+          "title": "Nə edilməli olduğunu deyin",
+          "body": "“Bu təchizatçı formasını profilimlə doldur və göndər.” Yan paneldə bir təlimat — selektor və ya test çərçivəsi yoxdur."
+        },
+        {
+          "title": "WebBrain səhifəni idarə edir",
+          "body": "Səhifənin real elementlərini — düymələri, sahələri, siyahıları, menyuları, dialoqları — oxuyur və Chrome-un sazlama protokolu ilə klikləyir, yazır və göndərir. Cookie bannerləri təhlildən əvvəl bağlanır."
+        },
+        {
+          "title": "Vacib olanı təsdiqləyin",
+          "body": "Standart olaraq yalnız oxuma; göndərmələr, ödənişlər və dərc etmə təsdiqinizi gözləyir. İstənilən icranı yarıda saxlayın və təkrarlanan işləri bir kliklə təkrarlamaq üçün iş axını kimi yadda saxlayın."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Real brauzeriniz",
+          "body": "Daxil olmuş sessiyalar, uzantılar, əlfəcinlər və tarixçə — boş headless profil deyil, qaldığınız yerdən başlayan avtomatlaşdırma."
+        },
+        {
+          "title": "Formalar, dialoqlar, yükləmələr",
+          "body": "Yerli tarix seçicilər, açılan siyahılar, təsdiq dialoqları və fayl yükləmələri hiylə deyil, əsas əməliyyatlar kimi idarə olunur."
+        },
+        {
+          "title": "Təkrarlana bilən iş axınları",
+          "body": "Uğurlu icranı parametrli iş axınına çevirin və daha sonra yan paneldən və ya [iş axını redaktorundan](/workflow-editor/) təkrarlayın."
+        },
+        {
+          "title": "İstənilən model",
+          "body": "Avtomatlaşdırmanı yerli Ollama modelində pulsuz və ya çətin saytlar üçün qabaqcıl modeldə işlədin."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Təkrarlanan forma doldurma",
+          "body": "Təchizatçı portalları, HR sistemləri, tiket növbələri — bir dəfə daxil edin, həmişə təkrarlayın."
+        },
+        {
+          "title": "CMS və ofis yeniləmələri",
+          "body": "WordPress, Ghost, Drupal, Shopify və digərləri üçün sayt adapterləri təhlükəsiz olduqda rəsmi API-yə üstünlük verir."
+        },
+        {
+          "title": "Saytlararası işlər",
+          "body": "Qiymətləri müqayisə edin, e-poçtdan məlumatı formaya kopyalayın, üç tabda eyni şeyi doldurun."
+        },
+        {
+          "title": "Brauzerinizi idarə edən kodlaşdırma agentləri",
+          "body": "[MCP server](/docs/mcp/) Claude Code, Codex və ya Cursor-a daxil olmuş tablarınızda iş icra etməyə imkan verir."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kod yazmadan Chrome-u AI ilə necə avtomatlaşdırım?",
+          "a": "WebBrain uzantısını quraşdırın və yan paneldə tapşırığı təsvir edin. Playwright, Selenium və ya browser-use skriptlərindən fərqli olaraq yazmağa, işlətməyə və ya saxlamağa heç nə yoxdur: agent canlı səhifəni oxuyur və dəyişdikdə uyğunlaşır."
+        },
+        {
+          "q": "Mən daxil olmuş vəziyyətdəykən AI Chrome-u avtomatlaşdıra bilərmi?",
+          "a": "Bəli. WebBrain öz Chrome profilinizdə işləyir, ona görə Gmail, LinkedIn, idarə panelləri və daxili şəbəkələr artıq mövcud sessiyanızla işləyir."
+        },
+        {
+          "q": "Cookie bannerlərini və açılan pəncərələri idarə edirmi?",
+          "a": "Razılıq bannerləri (OneTrust, Cookiebot, Didomi, Quantcast) agent səhifəni təhlil etməzdən əvvəl avtomatik bağlanır. Ödəniş divarları aşkar edilir və uydurulmaq əvəzinə dürüstcə bildirilir."
+        },
+        {
+          "q": "Avtomatlaşdırmanı daha sonra təkrarlaya bilərəmmi?",
+          "a": "Bəli. Uğurlu icralar bəyan edilmiş parametrlərlə iş axınlarına çevrilir, sonra Chrome və ya Firefox-da təkrarlanır."
+        },
+        {
+          "q": "Qiyməti nə qədərdir?",
+          "a": "WebBrain pulsuz və açıq mənbəlidir (GPL-3.0). İstənilən modeli gətirin: yerli Ollama, LM Studio və ya llama.cpp pulsuzdur."
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain MCP server",
+        "href": "/docs/mcp/",
+        "body": "Eyni avtomatlaşdırmanı Claude, ChatGPT və ya istənilən MCP müştərisindən idarə edin."
+      }
+    },
+    {
+      "slug": "apocalypse-mode",
+      "intent": "Oflayn AI və Wikipedia",
+      "title": "Apokalipsis Rejimi",
+      "metaTitle": "Apokalipsis Rejimi — Oflayn Wikipedia və Yerli AI | WebBrain",
+      "metaDescription": "WebBrain-i internet kəsintisinə hazırlayın. Wikipedia-nı yükləyin, yerli söhbət və görməni qurun və istinad kitablarını brauzerinizdə oflayn əlçatan saxlayın.",
+      "lede": "Bağlantınız varkən Wikipedia-nı və yerli AI modelini yükləyin. Siqnal itəndə oxumağa və sual verməyə davam edin.",
+      "faq": [
+        {
+          "q": "İnternet bağlantısını itirməzdən əvvəl nə etməliyəm?",
+          "a": "Onlayn olarkən Apokalipsis Rejimini aktiv edin. Lazım olan yükləmələri bitirin, sonra Wi-Fi-ni söndürün və bir məqalə açıb sual verməyə çalışın. Cihazınız üçün yenə də enerji lazım olacaq."
+        },
+        {
+          "q": "AI modeli olmadan istifadə edə bilərəmmi?",
+          "a": "Bəli. Yüklənmiş Wikipedia arxivini modelsiz axtarıb oxuya bilərsiniz. Oflayn cavab yaratmaq işləyən yerli model tələb edir. Canlı saytlar, bulud modelləri və yeni yükləmələr hələ də internet tələb edir."
+        },
+        {
+          "q": "Nə qədər yer lazım olacaq?",
+          "a": "Hər yükləməni təsdiqləməzdən əvvəl göstərilən ölçülərə baxın. Model bir neçə giqabayt tuta bilər. Wikipedia nəşrləri dilə və şəkillərin olub-olmamasına görə fərqlənir. Artıq sizdə olan uyğun .zim faylını da idxal edə bilərsiniz."
+        },
+        {
+          "q": "Apokalipsis Rejimi Firefox-da işləyirmi?",
+          "a": "Firefox oflayn kitabxananı dəstəkləyir. Daxili WebGPU modelləri dəstəklənən Chromium brauzeri və uyğun avadanlıq tələb edir. Firefox-da oflayn söhbət üçün [yerli model provayderi](/local-ai-browser/) qoşun."
+        },
+        {
+          "q": "Niyə oflayn brauzer aləti hazırlayırıq?",
+          "a": "İnternet kəsintisi həm axtarışı, həm də bulud AI-ni dayandırır. [Apokalipsis Rejiminin hekayəsini](/blog/why-we-built-apocalypse-mode/) və oflayn kitabxananın necə yarandığını oxuyun."
+        }
+      ],
+      "closing": {
+        "title": "Siqnal kəsilməzdən əvvəl sınayın.",
+        "body": "WebBrain-də Ayarlar → Oflayn bölməsini açın. [Fövqəladə hazırlıq bələdçimizdə](/blog/doomsday-preparedness-guide) quraşdırma ekran görüntüləri və çap edilə bilən ailə fövqəladə planı var."
+      }
+    },
+    {
+      "slug": "local-ai-browser",
+      "offlineGuide": true,
+      "intent": "Yerli AI brauzeri",
+      "title": "AI agentini yerli işlədin — səhifələr kompüterinizdən heç vaxt çıxmır",
+      "metaTitle": "AI Brauzer Agentini Yerli İşlədin — Məxfi, Oflayn, Pulsuz | WebBrain",
+      "metaDescription": "Ollama, LM Studio və ya llama.cpp ilə brauzer AI agentini tam oflayn işlədin. WebBrain səhifələri, promptları və tarixçəni cihazınızda saxlayır — bulud yoxdur, API açarı yoxdur, abunəlik yoxdur. Apokalipsis Rejimində internetsiz belə işləyir.",
+      "lede": "WebBrain-i yerli modelə yönəldin və bütün agent dövrü — oxumaq, planlaşdırmaq, icra etmək — öz avadanlığınızda işləsin. API açarı yoxdur, token başına xərc yoxdur, səhifə məzmunu cihazdan çıxmır. İnternet kəsildikdə yüklənmiş Wikipedia nəşri ilə işləməyə davam edir.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/local-ai-browser.mp4",
+        "poster": "/assets/landing/local-ai-browser-poster.jpg",
+        "caption": "WebBrain Ayarlarını açın, işləyən llama.cpp serverindən model yükləyin, bağlantını yoxlayın və söhbət üçün seçin."
+      },
+      "steps": [
+        {
+          "title": "Yerli icra mühiti quraşdırın",
+          "body": "Ollama, LM Studio və ya llama.cpp. Bir əmr — `ollama pull gemma3:27b` — və ya masaüstü tətbiq. [Provayderlər bələdçisi](/docs/providers/) sınanmış modelləri və VRAM tələblərini sadalayır."
+        },
+        {
+          "title": "WebBrain-i ora yönəldin",
+          "body": "Ayarlarda provayderi seçin və loopback endpointinizi (`http://localhost:11434`) yapışdırın. Başqa heç nə dəyişmir: eyni agent indi GPU-nuzda işləyir."
+        },
+        {
+          "title": "Öncə oflayn işləyin",
+          "body": "Hər şey cihazda qalmaqla soruşun, çıxarın və avtomatlaşdırın. Tokenə qənaətli promptlar, sıxışdırılmış ekran görüntüləri və qısaldılmış kontekst kiçik GPU-ları da praktik edir."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Təbiətən məxfi",
+          "body": "Yerli provayderlə səhifə məzmunu, promptlar və tarixçə kompüterdən heç vaxt çıxmır. Hər baytı izah edən [məxfilik və məlumat axını sənədi](https://github.com/webbrain-one/webbrain/blob/main/docs/privacy-and-data-flow.md) mövcuddur."
+        },
+        {
+          "title": "Yerli görmə də var",
+          "body": "Planlaşdırma üçün sürətli mətn modelini ekran görüntülərini oxumaq üçün yerli görmə modeli ilə cütləşdirin — xüsusi görmə ayarı llama.cpp və Ollama multimodal modelləri ilə işləyir."
+        },
+        {
+          "title": "Abunəlik yoxdur",
+          "body": "Elektrik hesabınız API hesabınızdır. Öz avadanlığınızda limitsiz icra."
+        },
+        {
+          "title": "Apokalipsis Rejimi",
+          "body": "Kəsinti zamanı Wikipedia-nı, yerli söhbəti və seçilmiş istinad kitablarını əlçatan saxlayın. [Quraşdırma bələdçisini oxuyun](/docs/apocalypse-mode/)."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Həssas iş",
+          "body": "Səhiyyə, hüquq, maliyyə: üçüncü tərəf API-sinə getməməli olan sənədlər və idarə panelləri."
+        },
+        {
+          "title": "Məhdud kompüterlər",
+          "body": "Yalnız loopback endpointlərinə icazə verilən korporativ və ya şəbəkədən təcrid olunmuş qurğular."
+        },
+        {
+          "title": "Sıfır əlavə xərc",
+          "body": "Token sayğacına baxmadan bütün gün avtomatlaşdırın."
+        },
+        {
+          "title": "Model sınaqları",
+          "body": "GGUF və kvantlaşdırmaları sərbəst dəyişin — agent müqaviləsi eyni qalır."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hansı yerli modellər brauzer agenti ilə işləyir?",
+          "a": "Avadanlığınıza uyğun alət çağıra bilən modellər: Gemma 3/4, Qwen 3, Mistral, DeepSeek və görmə dəstəkli LFM2.5-VL və ya Qwen-VL — Ollama, LM Studio və ya llama.cpp-nin təqdim etdiyi hər şey. [Provayderlər bələdçisi](/docs/providers/) VRAM-a görə sınanmış seçimləri sadalayır."
+        },
+        {
+          "q": "GPU lazımdırmı?",
+          "a": "Kömək edir, amma məcburi deyil. WebBrain tokenə qənaət edir: yığcam promptlar, kiçik alət səthləri, JPEG sıxışdırılmış ekran görüntüləri və kontekst qısaltması 8–12 GB GPU-ları və səbrli CPU qurğularını da istifadəyə yararlı edir."
+        },
+        {
+          "q": "Ollama WebBrain sorğularını rədd edir — niyə?",
+          "a": "Ollama standart olaraq brauzer mənbələrini məhdudlaşdırır. Uzantıya icazə vermək üçün `OLLAMA_ORIGINS` təyin edin; [Ollama bələdçisi](/docs/ollama/) və TSS dəqiq dəyəri verir."
+        },
+        {
+          "q": "Həqiqətən internetsiz işləyə bilərmi?",
+          "a": "Bəli. Apokalipsis Rejimi yerli modeli, yerli görmə modelini, bir oflayn Wikipedia nəşrini və Təcili Yardım Qutusunu birləşdirir."
+        },
+        {
+          "q": "Yerli və bulud modelləri arasında keçid edəndə nə dəyişir?",
+          "a": "Yalnız provayder. Səhifələriniz, promptlarınız, alətləriniz və izləriniz eyni qalır, ona görə asan tapşırıqları yerli işlədib çətin olanları söhbət ortasında bulud modelinə keçirə bilərsiniz."
+        }
+      ],
+      "tutorial": {
+        "title": "Provayderlər və modellər",
+        "href": "/docs/providers/",
+        "body": "Hansı yerli və bulud modelləri işləyir və hər birinin nəyə ehtiyacı var."
+      }
+    },
+    {
+      "slug": "ollama-browser-agent",
+      "offlineGuide": true,
+      "intent": "Ollama brauzer agenti",
+      "title": "WebBrain + Ollama: yerli modellərinizdə brauzer agenti",
+      "metaTitle": "WebBrain + Ollama — Yerli Modellərdə AI Brauzer Agenti | WebBrain",
+      "metaDescription": "Pulsuz açıq mənbəli AI brauzer agenti olan WebBrain-i istənilən Ollama modelində işlədin. Model çəkin, WebBrain-i localhost:11434-ə yönəldin və Chrome və ya Firefox-u məxfi yerli AI ilə avtomatlaşdırın — API açarı və bulud yoxdur.",
+      "lede": "Ollama modeli işlədir; WebBrain brauzeri. İstənilən alət çağıran modeli çəkin və WebBrain hər şey cihazınızda qalmaqla səhifələri oxusun, məlumat çıxarsın və tapşırıqları avtomatlaşdırsın — pulsuz, yerli və sizin.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ollama-browser-agent.mp4",
+        "poster": "/assets/landing/ollama-browser-agent-poster.jpg",
+        "caption": "Ayarlarda Ollama-ya keçin, yerli quraşdırılmış Qwen modelini seçin, bağlantını yoxlayın və söhbət üçün seçin."
+      },
+      "steps": [
+        {
+          "title": "Model çəkin",
+          "body": "`ollama pull gemma3:27b` — və ya GPU-nuza uyğun olanı. Alət çağırışı tələbdir; [Ollama bələdçisi](/docs/ollama/) seçimləri sadalayır."
+        },
+        {
+          "title": "WebBrain-ə təhvil verin",
+          "body": "Ayarlar → Provayderlər bölməsində Ollama-nı seçin və endpointi qurun. Ollama budağından başlatma keçidi bir terminal əmri ilə WebBrain-i seçilmiş model üçün qura bilər — [bloqda elan edilib](/blog/ollama-launch-handoff/)."
+        },
+        {
+          "title": "Yerli beyinlə gəzişin",
+          "body": "Soruşun, çıxarın, icra edin. Panelin düşünməsini izləyin, `ollama stats`-da token istifadəsinə baxın və səhifə məzmununu cihazda saxlayın."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Hər Ollama modeli",
+          "body": "İcralar arasında modelləri dəyişin — Gemma, Qwen, Mistral, DeepSeek — agent müqaviləsi eynidir."
+        },
+        {
+          "title": "Görmə modelləri də var",
+          "body": "Ollama-nın multimodal modelləri (LFM2.5-VL, Qwen3-VL) xüsusi görmə ayarında sürətli mətn planlayıcısı ilə cütləşir."
+        },
+        {
+          "title": "Sənədləşdirilmiş mənbələr",
+          "body": "`OLLAMA_ORIGINS` incəlikləri, Chrome və Firefox fərqləri və sınanmış konfiqurasiyalar — hamısı [Ollama bələdçisində](/docs/ollama/)."
+        },
+        {
+          "title": "LM Studio və llama.cpp də dəstəklənir",
+          "body": "Başqa icra mühitinə üstünlük versəniz OpenAI-uyğun endpointlərlə eyni yerli yanaşma."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Məxfi araşdırma",
+          "body": "Həssas səhifələri buluda heç nə göndərmədən oxuyun və müqayisə edin."
+        },
+        {
+          "title": "Pulsuz avtomatlaşdırma",
+          "body": "İstənilən həcmdə forma doldurma və məlumat işləri — sayılan token yoxdur."
+        },
+        {
+          "title": "Təcrübə",
+          "body": "Hər yeni Ollama buraxılışını bir ayar dəyişikliyi ilə brauzer agentinizin beyni kimi sınayın."
+        },
+        {
+          "title": "Tədris və demolar",
+          "body": "Noutbuk GPU-sunda işlədə, dayandıra və izah edə biləcəyiniz brauzer agenti."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hansı Ollama modelləri brauzer agenti kimi ən yaxşı işləyir?",
+          "a": "VRAM-a rahat sığan alət çağıran modellər: 12B–31B Gemma 3/4, 14B–32B Qwen 3 və ekran görüntüsü əsaslı icralar üçün görmə dəstəkli LFM2.5-VL."
+        },
+        {
+          "q": "Ollama WebBrain sorğularını rədd edir — necə düzəldim?",
+          "a": "Ollama standart olaraq brauzer mənbələrini məhdudlaşdırır. Uzantının mənbəyini daxil etmək üçün `OLLAMA_ORIGINS` təyin edin ([bələdçi](/docs/ollama/) və TSS dəqiq dəyəri göstərir)."
+        },
+        {
+          "q": "WebBrain Ollama vasitəsilə görmə modellərindən istifadə edə bilərmi?",
+          "a": "Bəli. Ollama multimodal modellər təqdim edir; birini xüsusi görmə modeli kimi təyin edin və planlaşdırma üçün sürətli mətn modelini saxlayın."
+        },
+        {
+          "q": "Ollama agenti Firefox-da işləyirmi?",
+          "a": "Bəli. WebBrain eyni provayder dəstəyi ilə Chrome və Firefox versiyalarını təqdim edir."
+        },
+        {
+          "q": "Hər hansı xərc varmı?",
+          "a": "WebBrain və Ollama ikisi də pulsuzdur. GPU-nuz və elektrik bütün hesabdır."
+        }
+      ],
+      "tutorial": {
+        "title": "Ollama bələdçisi",
+        "href": "/docs/ollama/",
+        "body": "WebBrain-i addım-addım localhost-dakı Ollama-ya yönəldin."
+      }
+    },
+    {
+      "slug": "ai-web-research",
+      "comparisons": [
+        {
+          "heading": "Mənbə toplamaq üçün WebBrain və Mendeley Web Importer müqayisəsi",
+          "columns": [
+            "Tapşırıq",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "Mənbələri topla",
+              "**Keçidə önizlə** seçimini açın, bir neçə ictimai keçidi seçin və birlikdə saxlayın.",
+              "Məqalə səhifəsindən və ya məqalə siyahısından istinadları idxal edin."
+            ],
+            [
+              "Sübutu saxla",
+              "Mümkün olduqda mənbəyi və PDF səhifəsi ilə bir hissəni saxlayın.",
+              "İstinad məlumatlarını və mövcud tam mətnli PDF-ləri Mendeley kitabxananıza əlavə edin."
+            ],
+            [
+              "Siyahını paylaş",
+              "**Saxlanmış keçidlər** siyahısını Markdown kimi kopyalayın.",
+              "İstinadları və PDF-ləri Mendeley qrupu ilə paylaşın."
+            ]
+          ],
+          "note": "WebBrain bu cihazda 100-ə qədər fərqli keçid saxlayır. Keçidi saxlamaq məqaləni yükləmədən onun başlığını və ünvanını qeyd edir.",
+          "sources": "[Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) və [Mendeley-in Chrome uzantısına](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB) baxın."
+        }
+      ],
+      "featuredGuide": "trace-news-sources",
+      "intent": "AI veb araşdırma",
+      "title": "Veb saytları AI ilə araşdırın — birbaşa mənbələrin özündən",
+      "metaTitle": "Veb Saytları AI ilə Araşdırın — Brauzerinizdə Mənbəli Cavablar | WebBrain",
+      "metaDescription": "Müxtəlif veb saytlardan seçilmiş hissələri müqayisə edin, sitatları URL-ləri ilə saxlayın və WebBrain yan panelində iddianı ilkin mənbəyinə qədər izləyin.",
+      "lede": "Daha ucuz velosiped icarəsinə dəbilqə daxildirmi? Hər mağazanın səhifəsindən müvafiq sətirləri saxlayın və WebBrain-dən ümumi qiyməti müqayisə etməsini istəyin. Rezervasiyadan əvvəl ilkin şərtləri yoxlayın.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-web-research.mp4",
+        "poster": "/assets/landing/ai-web-research-poster.jpg",
+        "caption": "Hansı velosiped mağazasının daha ucuz olduğunu görmək üçün dəbilqə haqqı daxil olmaqla iki icarə təklifini müqayisə edin."
+      },
+      "steps": [
+        {
+          "title": "Şərtləri saxlayın",
+          "body": "Hər saytda qiyməti və şərtləri seçin. WebBrain menyusunda **Daha çox… → Kopyala və saxla → Seçimi saxla** seçin."
+        },
+        {
+          "title": "Hissələri müqayisə edin",
+          "body": "**Səhifə əməliyyatları → Saxlanmış seçimlər** bölməsini açın. Hər iki hissəni seçin və **Müqayisə et** klikləyin."
+        },
+        {
+          "title": "Cəmi yoxlayın",
+          "body": "“Hər mağazada dəbilqə ilə tam gün neçəyə başa gəlir?” soruşun. Məbləğləri ilkin şərtlərlə yoxlayın."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Saxlanmış seçimlər",
+          "body": "Bir söhbətdə ikidən altıya qədər hissəni müqayisə edin. WebBrain modelinizdən hər mənbəni nömrəsi ilə göstərməsini istəyir."
+        },
+        {
+          "title": "Mənbə ilə kopyala",
+          "body": "Sitatı başlığı və keçidi ilə sadə mətndə və ya Markdown-da saxlayın. Kurs işləri üçün [WebBrain və Scribbr istinadlarını müqayisə edin](/ai-for-students/#webbrain-vs-scribbr)."
+        },
+        {
+          "title": "İlkin ifadəni tapın",
+          "body": "Dəstəklənən səhifələrdə cavabdan uyğun sitatı tapın və ətrafındakı sətirləri oxuyun."
+        },
+        {
+          "title": "Yerli və ya bulud",
+          "body": "Göndərdiyiniz hissələri oxuyan modeli seçin. Yerli quraşdırma üçün [Ollama bələdçisinə](/docs/ollama/) baxın."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Təklifləri müqayisə edin",
+          "body": "Hansı haqların, istisnaların və yenilənmə şərtlərinin ümumi qiyməti dəyişdirdiyini yoxlayın."
+        },
+        {
+          "title": "Ədəbiyyatı nəzərdən keçirin",
+          "body": "Eyni göstəricinin iki tərifini saxlayın və nədə fərqləndiklərini soruşun. [İstinadlar üçün WebBrain və Citeasy müqayisəsinə](/ai-research-assistant/#webbrain-vs-citeasy) baxın."
+        },
+        {
+          "title": "Xəbəri izləyin",
+          "body": "Xəbər məqaləsinin istinadını izləməzdən əvvəl araşdırmanın ünvanını və yaxın mətnini görmək üçün **Keçidə önizlə** seçin."
+        },
+        {
+          "title": "Siyasət dəyişikliyini yoxlayın",
+          "body": "Siyasətin iki dərc edilmiş versiyasını müqayisə edin və dəyişən bəndləri müəyyən edin."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Fərqli veb saytlardan məlumatları müqayisə edə bilərəmmi?",
+          "a": "Bəli. Hər saytdan müvafiq mətni saxlayın, sonra müqayisə ediləcək hissələri seçin. Vahidləri, tarixləri və istisnaları daxil edin."
+        },
+        {
+          "q": "WebBrain bütün tablarımı oxumalıdırmı?",
+          "a": "Xeyr. Nəyi saxlayacağınızı siz seçirsiniz. Cari səhifə haqqında sual verə və ya konkret URL təqdim edə bilərsiniz."
+        },
+        {
+          "q": "WebBrain hissələri harada saxlayır?",
+          "a": "WebBrain hissələri bu brauzerdə saxlayır. Müqayisə zamanı seçilmiş mətn və mənbə təfərrüatları konfiqurasiya etdiyiniz modelə göndərilir. Gizli pəncərələrdə saxlama mövcud deyil."
+        },
+        {
+          "q": "Yerli modeldən istifadə edə bilərəmmi?",
+          "a": "Bəli. WebBrain Ollama, LM Studio və llama.cpp ilə işləyir. Veb saytları açmaq və keçidli mənbələri gətirmək hələ də şəbəkədən istifadə edir."
+        },
+        {
+          "q": "Uyğun sitat cavabın doğru olduğunu sübut edirmi?",
+          "a": "Xeyr. Uyğunluq mətni tapmağa kömək edir. Nəticənin doğrudan çıxıb-çıxmadığını və hansı istisnaların tətbiq olunduğunu görmək üçün ətrafdakı abzası oxuyun."
+        },
+        {
+          "q": "Məqalənin nəticəsinə etiraz edən tədqiqatları tapa bilərəmmi?",
+          "a": "Dəstəklənən məqalədə **Daha çox məqalə əməliyyatı** bölməsini açın və əsas iddianı kimin sınadığını soruşun. [Araşdırma üçün WebBrain və alphaXiv müqayisəsi](/ai-research-assistant/#webbrain-vs-alphaxiv)"
+        }
+      ],
+      "tutorial": {
+        "title": "Veb saytlar üçün WebBrain",
+        "href": "/docs/websites/",
+        "body": "Eyni oxu mühərriki, öz saytınıza yerləşdirilmiş."
+      }
+    },
+    {
+      "slug": "web-data-extraction",
+      "intent": "Veb məlumat çıxarışı",
+      "title": "İstənilən veb saytdan məlumat çıxarın — cədvəllər, siyahılar, kataloqlar",
+      "metaTitle": "İstənilən Veb Saytdan Məlumat Çıxarın — Kodsuz AI Veb Scraping | WebBrain",
+      "metaDescription": "AI ilə istənilən veb səhifədən strukturlaşdırılmış məlumat çıxarın: cədvəllər, siyahılar, məhsul kataloqları, axtarış nəticələri. Selektor yoxdur, scraper saxlanması yoxdur — səhifələr dəyişəndə uyğunlaşır və yerli modellərdə işləyir.",
+      "lede": "Məlumatı istəyin, məlumatı alın. WebBrain səhifələri əlçatanlıq ağacına qədər oxuyur, cədvəlləri, siyahıları və təkrarlanan elementləri tapır və onları cədvələ kopyalamağa hazır strukturlaşdırılmış şəkildə qaytarır.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/web-data-extraction.mp4",
+        "poster": "/assets/landing/web-data-extraction-poster.jpg",
+        "caption": "Dörd məhsul elanını adlar, ölçülər və qiymətlərdən ibarət cədvələ çevirin."
+      },
+      "steps": [
+        {
+          "title": "İstədiyiniz məlumatı adlandırın",
+          "body": "“Bu səhifədən hər məhsulun adını, qiymətini və stok vəziyyətini çıxar.” CSS selektoru və ya XPath deyil, sadə dil."
+        },
+        {
+          "title": "Real strukturu oxuyur",
+          "body": "Cədvəllər, kartlar, tərif siyahıları, hətta JS-ağır SPA-lar — WebBrain səhifənin əlçatanlıq ağacından işləyir, ona görə dizayn dəyişiklikləri çıxarışınızı pozmur."
+        },
+        {
+          "title": "Özünüzlə aparın",
+          "body": "Nəticələr kopyalaya biləcəyiniz təmiz cədvəllər kimi gəlir. İcranı parametrli iş axını kimi saxlayaraq yenilənmiş səhifələrdə işi təkrarlayın."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Saxlanılacaq selektor yoxdur",
+          "body": "DOM yolunu deyil, məlumatı təsvir edin. Sayt dəyişəndə agent insan kimi uyğunlaşır."
+        },
+        {
+          "title": "Dinamik səhifələri idarə edir",
+          "body": "Tənbəl yükləməni işə salmaq üçün sürüşdürür, cədvəllərin dolmasını gözləyir və istədiyiniz zaman səhifələri çevirir."
+        },
+        {
+          "title": "Lazım olduqda strukturlaşdırılmış",
+          "body": "MCP və ya Cloud vasitəsilə skriptlərdən idarə edildikdə çıxarış icraları JSON sxeminə qarşı doğrulanır."
+        },
+        {
+          "title": "Daxil olmuş məlumatlar",
+          "body": "İdarə panelləri, sifariş tarixçələri və daxili alətlər: sessiyanızın görə bildiyini çıxarır."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Məhsul və qiymət kataloqları",
+          "body": "İstənilən mağaza səhifəsindən adlar, qiymətlər, mövcudluq."
+        },
+        {
+          "title": "Axtarış nəticələri və kataloqlar",
+          "body": "Nəticə siyahısını məlumat siyahısına çevirin."
+        },
+        {
+          "title": "Məqalə və hesabatlardakı cədvəllər",
+          "body": "Rəqəmləri yenidən yazmadan götürün."
+        },
+        {
+          "title": "PDF və sənədlər",
+          "body": "PDF və uzun sənədlərdəki cədvəllər təxmin edilmədən ardıcıllıqla oxunur."
+        }
+      ],
+      "faq": [
+        {
+          "q": "AI məlumat çıxarışı veb scraper-dən nə ilə fərqlənir?",
+          "a": "Scraper səhifə dəyişdikdə sınır. WebBrain faktiki göstəriləni — əlçatanlıq ağacını — oxuyur, ona görə dizayn dəyişikliklərinə uyğunlaşır."
+        },
+        {
+          "q": "JavaScript-ağır saytlardan çıxara bilərmi?",
+          "a": "Bəli. Real brauzerdə işləyir, ona görə SPA-lar oxumadan əvvəl tam göstərilir."
+        },
+        {
+          "q": "Saytın qaydalarına hörmət edirmi?",
+          "a": "Siz idarə edirsiniz: WebBrain proksi fermasını deyil, öz gəzişmənizi avtomatlaşdırır. Sayt ödəniş divarı və ya CAPTCHA göstərsə, oxuduğunu iddia etmək əvəzinə sizə bildirir."
+        },
+        {
+          "q": "Çıxarılan məlumatı ixrac edə bilərəmmi?",
+          "a": "Nəticələri birbaşa yan paneldən kopyalayın və ya doğrulanmış JSON üçün çıxış sxemi ilə skriptlərdən (MCP və ya Cloud) işlədin."
+        },
+        {
+          "q": "Yerli modellərlə işləyirmi?",
+          "a": "Çıxarış kiçik yerli modellər üçün ən uyğun işlərdən biridir: qısa promptlar, tokenə qənaətli oxumalar və kompüterdən çıxmayan səhifə məzmunu."
+        }
+      ],
+      "tutorial": {
+        "title": "İxrac və iş axını formatları",
+        "href": "/docs/formats/",
+        "body": "Kopyalaya, ixrac edə və ya saxlanmış iş axını kimi təkrarlaya biləcəyiniz strukturlaşdırılmış sətirlər."
+      }
+    },
+    {
+      "slug": "ai-page-summarizer",
+      "comparisons": [
+        {
+          "heading": "Seçilmiş mətni tərcümə və redaktə etmək üçün WebBrain və DeepL müqayisəsi",
+          "columns": [
+            "Tapşırıq",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "İfadəni tərcümə et",
+              "Bir hissənin başqa ifadələrini modelinizdən istəmək üçün **Tərcümə et → Üslub → Alternativlər** seçin.",
+              "Mətni seçin, hədəf dili seçin və tərcümə pəncərəsində alternativlərə baxın."
+            ],
+            [
+              "Termini yoxla",
+              "120 simvola qədər seçimlər üçün **Lüğət** modelinizdən termini izah etməsini istəyir.",
+              "Sözə lüğətdə baxın və ya alternativ tərcümələri nəzərdən keçirin."
+            ],
+            [
+              "Cavabı yenidən işlə",
+              "Daha qısa, aydın, rəsmi və ya səmimi versiya üçün **Redaktə et** seçin. Hazır olduqda nəticəni kopyalayın.",
+              "Qrammatika və tonu tənzimləmək üçün DeepL Write-dan istifadə edin, sonra sahədəki mətni əvəz edin."
+            ]
+          ],
+          "note": "WebBrain seçimi konfiqurasiya etdiyiniz modelə göndərir. Siz təklifi yoxlayarkən ilkin qaralama yerində qalır.",
+          "sources": "[DeepL tərcümə bələdçisinə](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), [DeepL Write bələdçisinə](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions) və [DeepL Chrome uzantısına](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en) baxın."
+        }
+      ],
+      "featuredGuide": "check-hotel-cancellation-rules",
+      "intent": "AI səhifə xülasəçisi",
+      "title": "İstənilən veb səhifəni xülasə edin — məqalələr, hesabatlar, PDF-lər",
+      "metaTitle": "İstənilən Veb Səhifəni AI ilə Xülasə Edin — Pulsuz, Açıq Mənbəli | WebBrain",
+      "metaDescription": "Veb səhifələri və PDF-ləri yan paneldə xülasə edin. Məqaləni başlıqlara görə gəzin, sitat gətirilmiş hissəni tapın və ya görmə modelindən diaqramı izah etməsini istəyin.",
+      "lede": "Məqalənin və ya hesabatın əsas məqamlarını istəyin. Bir təfərrüat vacib olduqda hissəyə qayıdın, ətrafdakı bölməni oxuyun və ya daha yaxından baxmaq üçün diaqramı seçin.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-page-summarizer.mp4",
+        "poster": "/assets/landing/ai-page-summarizer-poster.jpg",
+        "caption": "Qısa məqalənin üç maddəlik xülasəsi ilə qazların niyə V şəklində uçduğunu öyrənin."
+      },
+      "steps": [
+        {
+          "title": "Səhifəni açın",
+          "body": "Brauzerinizdə oxuya biləcəyiniz məqalə, hesabat və ya PDF ilə başlayın."
+        },
+        {
+          "title": "Qısa xülasə istəyin",
+          "body": "“Üç əsas nəticəni ver və hər birini dəstəkləyən cümləni sitat gətir.” sınayın."
+        },
+        {
+          "title": "İfadəni yoxlayın",
+          "body": "Dəstəklənən veb səhifədə uyğun hissəni tapmaq üçün cavabın altında **Səhifədə göstər** seçin. Əvvəlində və sonrasında gələni oxuyun."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Bələdçili oxu",
+          "body": "Başlıqlar arasında keçid etmək və bir bölmə haqqında soruşmaq üçün **Səhifə əməliyyatları**nda **Bu səhifəni addım-addım göstər** seçin."
+        },
+        {
+          "title": "PDF xülasələri",
+          "body": "Çıxarıla bilən mətni olan PDF-in konkret səhifəsi və ya bölməsi haqqında soruşun."
+        },
+        {
+          "title": "Bir sahəni izah et",
+          "body": "Diaqramı və onun izahını seçin, kəsimi yoxlayın və görmə modelinə göndərin. Nəyin dəyişdiyini və hansı vahidlərdən istifadə olunduğunu soruşun."
+        },
+        {
+          "title": "Çoxdilli xülasələr",
+          "body": "Öz dilinizdə xülasə istəyin və əsas terminləri ilkin ifadədə saxlayın."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Uzun məqalələr və bülletenlər",
+          "body": "Əsas arqumenti tapın və hansı bölmələrin daha yaxından oxunmağa dəydiyinə qərar verin."
+        },
+        {
+          "title": "Məqalələr və hesabatlar",
+          "body": "Dəstəklənən məqalələrdə təkrarlama yoxlama siyahısı istəyin. [Məqalə oxumaq üçün WebBrain və Moonlight müqayisəsinə](/ai-research-assistant/#webbrain-vs-moonlight) baxın."
+        },
+        {
+          "title": "Şərtlər və siyasətlər",
+          "body": "Ləğv müddətini tapın, sonra hansı istisnaların tətbiq olunduğunu yoxlayın."
+        },
+        {
+          "title": "Müzakirələr və şərhlər",
+          "body": "Müəllifin iddialarını görünən cavablardakı etirazlardan ayırın."
+        }
+      ],
+      "faq": [
+        {
+          "q": "PDF-ləri xülasə edə bilərmi?",
+          "a": "Bəli, PDF-də oxunaqlı mətn olduqda. Şəkil və ya skan üçün görmə modeli görünən sahəni izah etməyə kömək edə bilər."
+        },
+        {
+          "q": "Bəs çox uzun məqalələr?",
+          "a": "WebBrain uzun səhifələri hissə-hissə oxuyur. Hansı bölmələri əhatə etdiyini soruşun, sonra buraxdığı bölmənin daha ətraflı oxunmasını istəyin."
+        },
+        {
+          "q": "Ödəniş divarı olan səhifələrdə işləyirmi?",
+          "a": "WebBrain yalnız daxil ola bildiyi mətni xülasə edə bilər. Önizləmə görürsünüzsə, cavabın tam məqaləni əhatə edib-etmədiyini yoxlayın."
+        },
+        {
+          "q": "Xülasə səhifəni dəyişdirəcəkmi?",
+          "a": "Ask rejimi yalnız oxuma üçündür. Forma göndərmədən və ya səhifəni redaktə etmədən xülasəni yoxlaya və əlavə suallar verə bilərsiniz."
+        },
+        {
+          "q": "Hansı modeldən istifadə etməliyəm?",
+          "a": "Ollama və ya LM Studio ilə yerli modeldə mətni xülasə edə bilərsiniz. Kəsilmiş şəkil haqqında soruşmaq üçün şəkil qəbul edən model seçin."
+        }
+      ],
+      "tutorial": {
+        "title": "Səhifə oxuma necə işləyir",
+        "href": "/docs/faq/",
+        "body": "Ask rejimi, əlçatanlıq ağacı və səhifə kontekstinin izahı."
+      }
+    },
+    {
+      "slug": "open-source-browser-automation",
+      "featureTools": true,
+      "intent": "Açıq mənbəli brauzer avtomatlaşdırması",
+      "title": "Həqiqətən oxuya biləcəyiniz açıq mənbəli brauzer avtomatlaşdırması",
+      "metaTitle": "Chrome və Firefox üçün Açıq Mənbəli Brauzer Avtomatlaşdırması | WebBrain",
+      "metaDescription": "WebBrain GPL-3.0 açıq mənbəli brauzer avtomatlaşdırmasıdır: brauzer uzantısı daxilində tam AI agenti — planlayıcı, alətlər, qoruyucular və interfeys — başdan-ayağa audit edilə bilən və yerli modellərdə işləyə bilən.",
+      "lede": "Əksər “AI brauzer avtomatlaşdırması” heç vaxt görmədiyiniz headless brauzeri idarə edən qapalı bulud xidmətidir. WebBrain bunu tərsinə çevirir: bütün agent — planlayıcı, alətlər, qoruyucular, interfeys — brauzerinizdə işləyən bir GPL-3.0 uzantısı kimi təqdim olunur.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/open-source-browser-automation.mp4",
+        "poster": "/assets/landing/open-source-browser-automation-poster.jpg",
+        "caption": "WebBrain-in WebBrain forkunda pull request açmasını izləyin."
+      },
+      "steps": [
+        {
+          "title": "Hamısını oxuyun",
+          "body": "Bir repo, GPL-3.0-or-later: agent dövrü, hər alət, qoruyucu sistemi və interfeys. Server tərəfi sirr yoxdur — [arxitektura sənədi](/docs/settings/) başdan-ayağa izah edir."
+        },
+        {
+          "title": "Öz üsulunuzla işlədin",
+          "body": "Chrome Web Store-dan quraşdırın və ya mənbədən paketlənməmiş yükləyin. İstənilən modeli gətirin: OpenAI, Claude, OpenRouter və ya Ollama, LM Studio, llama.cpp ilə tam yerli."
+        },
+        {
+          "title": "Hər əməliyyatı audit edin",
+          "body": "Hər icra bir iz buraxır: hər prompt, alət çağırışı və səhifə oxuması brauzerdə görünür və ixrac edilə bilər. Fork edin, yamaq edin, modelləri öz serverinizdə saxlayın."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Headless ferma deyil, brauzeriniz",
+          "body": "Artıq istifadə etdiyiniz real Chrome, Edge və ya Firefox-u avtomatlaşdırır — girişləriniz, cookie-ləriniz və uzantılarınız daxil olmaqla."
+        },
+        {
+          "title": "Hər şey yoxlanıla bilər",
+          "body": "Promptlar, alət sxemləri və qoruyucular açıq mənbə kodundadır. Təhlükəsizlik yoxlamaları və uyğunluq sualları real cavab alır."
+        },
+        {
+          "title": "Yerli-öncə seçim",
+          "body": "Modeli öz avadanlığınızda işlədin və səhifə məzmununu kompüterdə saxlayın."
+        },
+        {
+          "title": "Genişləndirmək üçün qurulub",
+          "body": "Alət əlavə etmək sənədləşdirilmiş, test edilə bilən işdir — bir sxem, bir emalçı, bir dil sətri."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Uyğunluğa həssas komandalar",
+          "body": "Məlumatın şəbəkənizdən çıxmasına ehtiyac qalmayan yerdə vebi avtomatlaşdırın."
+        },
+        {
+          "title": "Təcrübəçilər və fork edənlər",
+          "body": "Yenidən brendləşdirin, modeli dəyişin, fərdi versiya yayımlayın — GPL, icazə lazım deyil."
+        },
+        {
+          "title": "Agentlərin necə işlədiyini öyrənmək",
+          "body": "Mövcud olan ən aydın oxunaqlı brauzer agenti nümunəsi."
+        },
+        {
+          "title": "Öz hostlu steklər",
+          "body": "Tam yerli avtomatlaşdırma steki üçün öz GPU-nuzda llama.cpp və ya Ollama ilə cütləşdirin."
+        }
+      ],
+      "faq": [
+        {
+          "q": "WebBrain həqiqətən açıq mənbəlidirmi?",
+          "a": "Bəli — GPL-3.0-or-later, [github.com/webbrain-one/webbrain](https://github.com/webbrain-one/webbrain) ünvanında açıq şəkildə hazırlanır. Eyni kod Chrome Web Store-a göndərilir."
+        },
+        {
+          "q": "Heç bir bulud API olmadan işlədə bilərəmmi?",
+          "a": "Bəli. Ollama, LM Studio, llama.cpp və hətta brauzerdaxili WebGPU modelləri birinci dərəcəli dəstəklənir."
+        },
+        {
+          "q": "Playwright və ya Selenium-dan nə ilə fərqlənir?",
+          "a": "Onlar skript yazıb saxladığınız kod kitabxanalarıdır. WebBrain isə təlimat verdiyiniz agentdir — və sessiyalarınızla real brauzerinizin içində işləyir."
+        },
+        {
+          "q": "Töhfə verə bilərəmmi?",
+          "a": "Repo pull request-ləri qəbul edir. Alət əlavələri və lokallaşdırma ən çox qarşılanan töhfələrdir."
+        },
+        {
+          "q": "Açıq mənbə dəstək olmadığı deməkdirmi?",
+          "a": "Uzantı pulsuz və icma dəstəklidir; eyni müəlliflər inkişafı maliyyələşdirən WebBrain Cloud və Desktop tətbiqini idarə edir."
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain niyə GPL-dir",
+        "href": "/blog/why-webbrain-33-is-gpl/",
+        "body": "Lisenziyalaşdırma qərarı sadə dildə — forklar və töhfələr üçün bunun mənası."
+      }
+    },
+    {
+      "slug": "video-downloader",
+      "comparisons": [
+        {
+          "heading": "Video yükləmə seçimləri üçün WebBrain və CocoCut müqayisəsi",
+          "columns": [
+            "Tapşırıq",
+            "WebBrain",
+            "CocoCut"
+          ],
+          "rows": [
+            [
+              "Video seç",
+              "Dəstəklənən ictimai video paylaşımını açın və yan paneldəki yükləmə təklifindən istifadə edin.",
+              "Alət çubuğu nişanını açın və aşkar edilmiş faylı seçin. Bəzi səhifələrdə əvvəlcə oynatma lazımdır."
+            ],
+            [
+              "Keyfiyyəti təyin et",
+              "**Yükləmə seçimləri** bölməsini açın və maksimum hündürlüyü 360p və ya 720p təyin edin.",
+              "Aşkar edilmiş axınlardan mövcud təsvir ölçüsünü seçin."
+            ],
+            [
+              "Səsi saxla",
+              "Səs izini istəmək üçün **Yalnız səs** seçin.",
+              "Mövcud seçimlərdən səs formatını seçin."
+            ]
+          ],
+          "note": "WebBrain ictimai URL-i və seçimlərinizi FreeSkillz.xyz-ə göndərir. Menyu bu daxili xidməti tələb edir. Mövcud format və keyfiyyəti mənbə müəyyən edir.",
+          "sources": "[CocoCut yükləmə bələdçisinə](https://cococut.net/tutorial.html) və [dəstəklənən formatlar və təsvir ölçülərinə](https://cococut.net/articles/supported-formats.html) baxın."
+        }
+      ],
+      "relatedGroup": "browser-tools",
+      "intent": "Video yükləyici",
+      "title": "İctimai videonu MP4 kimi saxlayın",
+      "metaTitle": "Chrome, Edge və Firefox üçün Video Yükləyici | WebBrain",
+      "metaDescription": "Dəstəklənən ictimai paylaşımdan videonu səsli tək MP4 kimi yükləyin. WebBrain-in FreeSkillz.xyz inteqrasiyasından necə istifadə edəcəyinizi öyrənin.",
+      "lede": "İctimai paylaşım açın və WebBrain-dən **bu videonu yüklə**məsini istəyin. Dəstəklənən saytlarda standart yükləmə təsvir və səsli MP4-dür. Yalnız səs də istəyə və ya təsvir ölçüsü limiti qoya bilərsiniz.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/video-downloader.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Yükləmələrdə london-sunset.mp4 kimi saxlanmış gün batımı videosu nümunəsi."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Paylaşımı açın",
+          "body": "Fərdi paylaşımı və ya videonu öz tabında açın. Sahib olduğunuz və ya yükləmək icazəniz olan videonu seçin."
+        },
+        {
+          "title": "WebBrain-dən saxlamasını istəyin",
+          "body": "Yeni söhbətdə **Act** seçin. Standart MP4 üçün “Bu videonu yüklə” istəyin və ya yalnız səs yaxud keyfiyyət limiti üçün təklifin yanındakı oxdan istifadə edin."
+        },
+        {
+          "title": "Faylı tapın",
+          "body": "FreeSkillz.xyz faylı hazırlamağı bitirdikdə oynatmaq və ya diskdə tapmaq üçün brauzerinizin Yükləmələr siyahısını açın."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hansı saytlar işləyir?",
+          "a": "WebBrain Instagram, TikTok, Reddit, X və Bluesky daxil olmaqla saytlardakı ictimai video paylaşımlarını sınaya bilər."
+        },
+        {
+          "q": "Daxil olmuşamsa gizli videonu yükləyə bilərəmmi?",
+          "a": "Xeyr. Yükləmə xidməti yalnız ictimai keçidlərə daxil ola bilər. Daxil olmuş sessiyanızdan istifadə edə və ya qorunan axınları yükləyə bilməz."
+        },
+        {
+          "q": "FreeSkillz.xyz nə alır?",
+          "a": "WebBrain video URL-ini və yükləmə seçimlərini idarə etdiyimiz FreeSkillz.xyz xidmətinə göndərir. Brauzer cookie-lərini və ya giriş məlumatlarınızı göndərmir. [Məxfilik siyasətini oxuyun](/privacy)."
+        },
+        {
+          "q": "Yükləmə aləti niyə görünmür?",
+          "a": "Ayarlar → Bacarıqlar bölməsində FreeSkillz.xyz-in aktiv olduğunu və Act rejimindən istifadə etdiyinizi yoxlayın."
+        }
+      ]
+    },
+    {
+      "slug": "full-page-screenshot",
+      "comparisons": [
+        {
+          "heading": "Ekran görüntülərini işarələmək üçün WebBrain və Scrnli müqayisəsi",
+          "columns": [
+            "Tapşırıq",
+            "WebBrain",
+            "Scrnli"
+          ],
+          "rows": [
+            [
+              "Səhifəni çək",
+              "Dəstəklənən sürüşdürülən panellər də daxil olmaqla görünən tabı və ya tam səhifəni çəkin.",
+              "Bütün səhifəni, görünən sahəni və ya seçilmiş bölgəni seçin."
+            ],
+            [
+              "Təfərrüatı işarələ",
+              "Ox çəkmək, mətni vurğulamaq və ya bir detalı qutu ilə örtmək üçün **İşarələ** açın.",
+              "Ekran görüntüsü redaktorunda oxlar, vurğulamalar, rəsmlər və ya mətn əlavə edin."
+            ],
+            [
+              "Nəticəni paylaş",
+              "Redaktələrinizlə ayrıca PNG saxlayın və həmin faylı paylaşın.",
+              "Redaktə edilmiş ekran görüntüsünü yükləyin və ya paylaşım keçidi yaradın."
+            ]
+          ],
+          "note": "Örtmə qutuları yalnız ixrac edilən surətə tətbiq olunur. Orijinal və söhbətə artıq əlavə edilmiş istənilən şəkil dəyişməz qalır.",
+          "sources": "[Scrnli ekran görüntüsü alətlərinə](https://scrnli.com/) və [Scrnli uzantı bələdçisinə](https://scrnli.com/how-to-use-scrnli-extension) baxın."
+        }
+      ],
+      "relatedGroup": "browser-tools",
+      "intent": "Tam səhifə ekran görüntüsü",
+      "title": "Bütün səhifəni tək PNG-də çəkin",
+      "metaTitle": "Chrome üçün Tam Səhifə Ekran Görüntüsü Uzantısı | WebBrain",
+      "metaDescription": "Ekranın altındakı məzmun və dəstəklənən sürüşdürülən panellər də daxil olmaqla bütün veb səhifəni tək PNG kimi saxlayın.",
+      "lede": "Bütün məqaləni, qəbzi və ya söhbəti tək şəkildə saxlayın. WebBrain dəstəklənən müstəqil sürüşdürülən panellər də daxil olmaqla səhifəni sizin yerinizə sürüşdürür.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/full-page-screenshot.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Başlıqdan son abzasa qədər tək PNG-də çəkilmiş uzun məqalə illüstrasiyası."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Səhifəni yükləyin",
+          "body": "Səhifəni açın və saxlamaq istədiyiniz bölmələri genişləndirin. Şəkillərin və digər məzmunun yüklənməsini gözləyin."
+        },
+        {
+          "title": "Tam uzunluğu çəkin",
+          "body": "WebBrain-də `/screenshot --full-page` yazın. WebBrain sürüşdürərkən və mövqeyinizi bərpa edərkən tabı sabit saxlayın."
+        },
+        {
+          "title": "Önizləməni yoxlayın",
+          "body": "Orijinal PNG üçün **Fərqli saxla…** və ya redaktə edilmiş surət saxlamaq üçün **İşarələ** seçin. Göndərməzdən əvvəl istənilən söhbət əlavəsini ayrıca yoxlayın."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Yalnız ekrandakını necə çəkim?",
+          "a": "Tabın görünən hissəsini çəkmək üçün tək `/screenshot`, pəncərədən aşağıya uzanan məzmun üçün `/screenshot --full-page` istifadə edin."
+        },
+        {
+          "q": "Çox uzun səhifələrdə nə baş verir?",
+          "a": "WebBrain tək PNG-yə sığdırmaq üçün çox hündür şəkli kiçildə bilər. Davamlı yeni məzmun yükləyən səhifə çəkiliş limitinə çata bilər."
+        },
+        {
+          "q": "Firefox-da istifadə edə bilərəmmi?",
+          "a": "Bəli. Tam səhifə çəkilişi üçün yerli Companion-u quraşdırın və [Ayarlar → Körpü](/docs/settings/#bridge) bölməsində Firefox etibarlı avtomatlaşdırmasını aktiv edin. Görünən sahə ekran görüntüləri Companion olmadan işləyir."
+        }
+      ]
+    },
+    {
+      "slug": "screen-recorder",
+      "relatedGroup": "browser-tools",
+      "intent": "Chrome ekran yazıcısı",
+      "title": "Tabı, pəncərəni və ya bütün ekranınızı yazın",
+      "metaTitle": "Səsli Chrome Ekran Yazıcısı | WebBrain",
+      "metaDescription": "WebBrain ilə Chrome tabını, pəncərəsini və ya ekranını WebM faylına yazın. Səs yazmağı, dayandırmağı və könüllü transkript istəməyi öyrənin.",
+      "lede": "Komanda yoldaşınıza xətanı necə təkrarlamağı göstərin və ya yeni xüsusiyyəti izah edin. Chrome-da başlayın və yazını WebM faylı kimi saxlayın.",
+      "chromeOnly": true,
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/screen-recorder.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Taymer və səs dalğası ilə davam edən Chrome tab yazısı nümunəsi."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Nəyi paylaşacağınızı seçin",
+          "body": "Cari Chrome tabını yazmaq üçün WebBrain-də `/record` yazın. Pəncərə və ya tam ekran seçmək üçün `/record --full-screen` istifadə edin."
+        },
+        {
+          "title": "Səsinizi yoxlayın",
+          "body": "Tab səsi və mikrofon girişi mənbədən və icazələrdən asılıdır. Əvvəlcə qısa test klipi çəkin."
+        },
+        {
+          "title": "Dayandırın və saxlayın",
+          "body": "**Dayandır** klikləyin və ya Escape düyməsini iki dəfə basın. WebM faylının Chrome-un Yükləmələr siyahısında görünməsini gözləyin."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Digər tabları göstərmədən tək tabı yaza bilərəmmi?",
+          "a": "Bəli. Göstərmək istədiyiniz tabda `/record` ilə başlayın."
+        },
+        {
+          "q": "Nə qədər müddət yaza bilərəm?",
+          "a": "Yazı iki saatdan sonra avtomatik dayanır."
+        },
+        {
+          "q": "Transkript ala bilərəmmi?",
+          "a": "`/record --transcribe` ilə başlayın. Dayandırdıqdan sonra WebBrain səsi konfiqurasiya etdiyiniz transkripsiya provayderinə göndərir və transkripti mətn faylı kimi saxlayır."
+        },
+        {
+          "q": "Yazı Firefox-da işləyirmi?",
+          "a": "Ekran yazısı hazırda yalnız Chrome-da mövcuddur. Sabit şəkil üçün Firefox-da [ekran görüntüsü çəkə](/full-page-screenshot/) bilərsiniz."
+        }
+      ],
+      "closing": {
+        "title": "Chrome-da ilk yazınızı edin",
+        "body": "WebBrain-i quraşdırın, paylaşmaq istədiyiniz tabı açın və yan paneldə `/record` yazın."
+      }
+    },
+    {
+      "slug": "ai-form-filler",
+      "relatedGroup": "browser-tools",
+      "intent": "AI forma doldurucu",
+      "title": "Formaları saxlanmış məlumatlarınızla doldurun",
+      "metaTitle": "Chrome üçün AI Forma Doldurucu — Pulsuz və Açıq Mənbəli | WebBrain",
+      "metaDescription": "Chrome, Edge və Firefox-da promptdan və ya könüllü saxlanmış profildən forma sahələrini doldurmaq üçün WebBrain-dən istifadə edin.",
+      "lede": "Bir forma üçün məlumatları WebBrain-ə verin və ya hər həftə istifadə etdiyiniz cavabları saxlayın. Sahələri doldurmasını və yoxlamaq üçün formanı açıq saxlamasını istəyin.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/ai-form-filler.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Yoxlanmağa hazır, uydurma əlaqə məlumatları ilə doldurulmuş qeydiyyat forması nümunəsi."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Məlumatlarınızı seçin",
+          "body": "Cavabları birbaşa sorğunuzda yazın və ya **Ayarlar → Yaddaş → Profil avto-doldurma** bölməsini açın."
+        },
+        {
+          "title": "Formanı doldurmasını istəyin",
+          "body": "Formanı açın, **Act** seçin və “Bu formanı saxlanmış profilimlə doldur. Əmin olmadığın sahələri boş burax. Göndərməzdən əvvəl soruş.” sınayın."
+        },
+        {
+          "title": "Hər cavabı yoxlayın",
+          "body": "Sahələri, açılan siyahıları və xanaları yoxlayın. Göndərməzdən əvvəl səhvləri düzəldin və şərtləri oxuyun."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Saxlanmış profil lazımdırmı?",
+          "a": "Xeyr. Profil avto-doldurma standart olaraq bağlıdır. Birdəfəlik cavabları birbaşa sorğuya yaza bilərsiniz."
+        },
+        {
+          "q": "Saxlanmış məlumatlarımı kim görə bilər?",
+          "a": "WebBrain profil mətnini brauzerinizdə şifrələnməmiş saxlayır. Aktiv olduqda profil seçilmiş model provayderinə göndərilən adi sorğulara əlavə olunur. Parolları və sirləri ora daxil etməyin."
+        },
+        {
+          "q": "Profil avto-doldurmanı necə söndürüm?",
+          "a": "Dəyişmək üçün `/profile` istifadə edin və ya [Ayarlar → Yaddaş](/docs/settings/#memory) bölməsini açın."
+        },
+        {
+          "q": "WebBrain giriş arxasındakı formanı doldura bilərmi?",
+          "a": "Bəli, artıq daxil olmuşsunuzsa və WebBrain səhifəyə daxil ola bilirsə."
+        }
+      ]
+    },
+    {
+      "slug": "ai-web-scraping-extension",
+      "intent": "AI veb scraping uzantısı",
+      "title": "Təkcə HTML-i deyil, səhifələri oxuyan AI veb scraping uzantısı",
+      "metaTitle": "Chrome üçün AI Veb Scraping Uzantısı — Selektorsuz | WebBrain",
+      "metaDescription": "WebBrain Chrome üçün AI veb scraping uzantısıdır: sahələri sadə dildə adlandırın və istənilən səhifədən cədvəllər, siyahılar və məhsul məlumatları çıxarsın.",
+      "lede": "Selektor əsaslı scraper-lər saytın dizaynı dəyişən həftə sınır. WebBrain insan kimi oxuyur: səhifənin faktiki göstərdiyinə baxır, adlandırdığınız sahələri çıxarır və təmiz sətirlər qaytarır.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-web-scraping-extension.mp4",
+        "poster": "/assets/landing/ai-web-scraping-extension-poster.jpg",
+        "caption": "Nümunə festival proqramından yalnız caz çıxışlarını məkan və vaxtlarla CSV formatında çıxarın."
+      },
+      "steps": [
+        {
+          "title": "Səhifəni açın",
+          "body": "Artıq görə bildiyiniz istənilən səhifə — daxil olmuş idarə panelləri daxil olmaqla."
+        },
+        {
+          "title": "İstədiyinizi adlandırın",
+          "body": "“Hər kitabın adı, qiyməti və reytinqi.” WebBrain təkrarlanan strukturu özü tapır və hər sətri oxuyur."
+        },
+        {
+          "title": "Məlumatı özünüzlə aparın",
+          "body": "Nəticəni kopyalayın, ixrac edin və ya oxşar səhifələrdə təkrarlamaq üçün iş axını kimi saxlayın."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "CSS selektoru yoxdur",
+          "body": "Məzmun dəyişəndə saxlanılacaq heç nə yoxdur — agent hər dəfə insan kimi yenidən oxuyur."
+        },
+        {
+          "title": "Dinamik səhifələri görür",
+          "body": "JavaScript ilə göstərilən məzmun, sonsuz sürüşdürmə və səhifələmə normal oxunur."
+        },
+        {
+          "title": "Strukturlaşdırılmış çıxış",
+          "body": "Sətirlər istəyin, sətirlər alın: cədvələ yapışdıra biləcəyiniz ardıcıl sahələr."
+        },
+        {
+          "title": "Tablararası scraping",
+          "body": "Bir neçə açıq tabdan toplayın və birləşdirin — bir icrada mağazalar arasında qiymətləri müqayisə edin."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Qiymət və stok izləmə",
+          "body": "Saxlanmış çıxarışı həftəlik təkrarlayın və fərqləri görün."
+        },
+        {
+          "title": "Kataloqlardan siyahılar",
+          "body": "API təqdim etməyən siyahı səhifələrindən adları, keçidləri və təfərrüatları çıxarın."
+        },
+        {
+          "title": "Tədqiqat cədvəlləri",
+          "body": "Məqalə statistikasını, cədvəlləri və şərh zəncirlərini təmiz məlumata çevirin."
+        },
+        {
+          "title": "Şəxsi arxivləmə",
+          "body": "Səhifənin saxlanmağa dəyən hissələrini götürün."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bu Web Scraper və ya ParseHub-dan nə ilə fərqlənir?",
+          "a": "Onlar selektor layihəsi qurmağı və saxlamağı tələb edir. WebBrain bir cümlə alır və hər icrada səhifəni yenidən oxuyur."
+        },
+        {
+          "q": "Giriş tələb edən saytları scrape edə bilərmi?",
+          "a": "Bəli — real brauzerinizdə işləyir, ona görə daxil olmuş səhifələr mövcud sessiyanızla işləyir."
+        },
+        {
+          "q": "Sonsuz sürüşdürmə və səhifələməni idarə edirmi?",
+          "a": "İstədiyiniz dəst tamamlanana qədər insan kimi sürüşdürür və səhifələri çevirir."
+        },
+        {
+          "q": "CSV və ya JSON-a ixrac edə bilərəmmi?",
+          "a": "Bəli — [ixrac və iş axını formatlarına](/docs/formats/) baxın."
+        },
+        {
+          "q": "Pulsuzdurmu?",
+          "a": "Uzantı pulsuz və açıq mənbəlidir (GPL-3.0). Yalnız gətirdiyiniz model üçün ödəyirsiniz — yerli modellə heç nə."
+        }
+      ],
+      "tutorial": {
+        "title": "İxrac və iş axını formatları",
+        "href": "/docs/formats/",
+        "body": "WebBrain-in nə qaytardığı — və çıxarışı saxlanmış iş axını kimi necə təkrarlamaq."
+      }
+    },
+    {
+      "slug": "browser-agent-existing-tabs",
+      "featuredGuide": "trace-news-sources",
+      "intent": "Mövcud tablarınız üçün brauzer agenti",
+      "title": "Artıq açıq olan tablarınızla işləyən brauzer agenti",
+      "metaTitle": "Mövcud Brauzer Tablarınız üçün AI Agenti | WebBrain",
+      "metaDescription": "WebBrain real brauzerinizin içində — açıq tablarınız, girişləriniz, cookie-ləriniz və əlfəcinlərinizlə işləyir. Chrome, Edge, Firefox.",
+      "lede": "Əksər AI brauzerləri öz brauzerlərinə köçməyinizi istəyir. WebBrain sizinkinə köçür: baxdığınız tabı oxuyur, açıq tablarınız arasında işləyir və artıq daxil olduğunuz sessiyalardan istifadə edir.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/browser-agent-existing-tabs.mp4",
+        "poster": "/assets/landing/browser-agent-existing-tabs-poster.jpg",
+        "caption": "Açıq nümunə idarə panelində qismi ödənişləri fakturalarla uyğunlaşdırın. Hansı müştərinin hələ borclu olduğunu və nə qədər gecikdiyini tapın."
+      },
+      "steps": [
+        {
+          "title": "Normal gəzişməyə davam edin",
+          "body": "Tablarınız, əlfəcinləriniz, girişləriniz. WebBrain artıq işlətdiyiniz brauzerin yan panelindədir."
+        },
+        {
+          "title": "Bu səhifə haqqında soruşun",
+          "body": "Ask rejimi cari tabı oxuyur və cavab verir — naviqasiya, dəyişiklik və risk yoxdur."
+        },
+        {
+          "title": "Tablar arasında işləyin",
+          "body": "Açıq tabları müqayisə edin, birindən digərindəki formaya kopyalayın və ya bir neçə mənbədən bir icrada toplayın."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Cari səhifə fərqindəliyi",
+          "body": "Panel nəyə baxdığınızı bilir — məqalələr, idarə panelləri, PDF-lər, cədvəllər."
+        },
+        {
+          "title": "Yeni deyil, sizin sessiyalarınız",
+          "body": "Daxil olmuş saytlar birbaşa işləyir. Agent üçün yenidən autentifikasiya və 2FA lazım deyil."
+        },
+        {
+          "title": "Tab üzrə söhbətlər",
+          "body": "Hər tab öz söhbət kontekstini saxlayır, ona görə bankınızla xəbərlər haqqında suallar qarışmır."
+        },
+        {
+          "title": "Tablar arasında məlumat daşıma",
+          "body": "Bir tabdan oxuyun, digərinə yazın."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Müqayisəli alış-veriş",
+          "body": "Beş məhsul tabı açıqdır, bir sual: çatdırılma daxil hansı əslində ən ucuzdur?"
+        },
+        {
+          "title": "Mənbələr arası araşdırma",
+          "body": "Mənbələri açıq saxlayın və agentin aralarında istinad etməsini istəyin."
+        },
+        {
+          "title": "Kopyala-yapışdır avtomatlaşdırması",
+          "body": "Faktura tabından mühasibat tabına təkrarlanan köçürmə."
+        },
+        {
+          "title": "Öz idarə panelləriniz",
+          "body": "Analitika tabından bu həftə nəyin dəyişdiyini soruşun."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Yeni brauzerə keçməliyəmmi?",
+          "a": "Xeyr. WebBrain Chrome, Edge və Firefox üçün uzantıdır — artıq istifadə etdiyiniz brauzerdə işləyir."
+        },
+        {
+          "q": "Daxil olmuş səhifələri oxuya bilərmi?",
+          "a": "Bəli — real brauzer sessiyanızdan istifadə edir."
+        },
+        {
+          "q": "Tablarımı bağlayacaqmı və ya qarışdıracaqmı?",
+          "a": "Yalnız göstərdiyiniz yerdə işləyir. Vacib əməliyyatlar təsdiqinizi gözləyir — [təhlükəsizlik modelinə](/docs/safety/) baxın."
+        },
+        {
+          "q": "Doğru tabı necə seçir?",
+          "a": "Standart olaraq cari tab; sorğunuzda başqa açıq tabı da adlandıra bilərsiniz."
+        },
+        {
+          "q": "Gizli/incognito pəncərələrdə işləyirmi?",
+          "a": "Bəli, uzantıya incognito rejimində icazə verdikdən sonra."
+        }
+      ],
+      "tutorial": {
+        "title": "Təhlükəsizlik modeli",
+        "href": "/docs/safety/",
+        "body": "Səhifə məzmununun etibarsız giriş kimi necə işləndiyi və təsdiqinizin əslində nəyi əhatə etdiyi."
+      }
+    },
+    {
+      "slug": "no-code-browser-automation",
+      "featureTools": true,
+      "intent": "Kodsuz brauzer avtomatlaşdırması",
+      "title": "Bir sətir kod yazmadan brauzer avtomatlaşdırması",
+      "metaTitle": "Kodsuz Brauzer Avtomatlaşdırması — Təsvir edin, Hazırdır | WebBrain",
+      "metaDescription": "Tapşırığı sadə dildə təsvir etməklə brauzerinizi avtomatlaşdırın. Skript, selektor və quraşdırma yoxdur. Pulsuz, açıq mənbəli.",
+      "lede": "Playwright və Selenium güclüdür — amma tərtibatçı və davamlı baxım tələb edir. WebBrain digər seçimdir: işi bir cümlə ilə təsvir edin, izləyin, riskli addımları təsdiqləyin.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/no-code-browser-automation.mp4",
+        "poster": "/assets/landing/no-code-browser-automation-poster.jpg",
+        "caption": "Seminar formasını nümunə məlumatlarla doldurun və rezervasiyanı yoxlamaq üçün saxlayın."
+      },
+      "steps": [
+        {
+          "title": "Tapşırığı təsvir edin",
+          "body": "“Bu formanı təsadüfi test məlumatları ilə doldur və göndər.” Sintaksis yoxdur."
+        },
+        {
+          "title": "İzləyin və yönləndirin",
+          "body": "Hər addım baş verdikcə görünür. İcra ortasında sadə dildə düzəldin."
+        },
+        {
+          "title": "Təkrarlana bilən edin",
+          "body": "Yaxşı gedən icra iş axını kimi saxlanır: təkrarlayın, parametrləşdirin və ya planlaşdırın — yenə sıfır kod."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Sadə dildə icralar",
+          "body": "Təlimat elə skriptdir. Səhifələr dəyişir; cümlənizə baxım lazım deyil."
+        },
+        {
+          "title": "Saxlanmış iş axınları",
+          "body": "Bir dəfə qeyd edin, həmişə təkrarlayın."
+        },
+        {
+          "title": "Strukturlaşdırılmış cavablar",
+          "body": "Məlumatı sabit formada istəyin və parser yazmadan təmiz sətirlər alın."
+        },
+        {
+          "title": "Standart olaraq qorunan",
+          "body": "İcra etməsini istəmədikcə yalnız oxuma; göndərmələr, ödənişlər və silmələr təsdiqinizi gözləyir."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Həftəlik hesabatlar",
+          "body": "İdarə paneli xülasəsini planlaşdırın və ya saxlanmış promptu təkrar istifadə edin. [WebBrain və Monica prompt kitabxanalarını müqayisə edin](/ai-browser-agent/#webbrain-vs-monica)."
+        },
+        {
+          "title": "Təkrarlanan qeydlər",
+          "body": "Həftədə on beş dəfə doldurduğunuz forma, bir cümlə ilə."
+        },
+        {
+          "title": "Dəyişiklik izləmə",
+          "body": "Qiymət, stok və ya elan dəyişiklikləri üçün səhifəni izləyin."
+        },
+        {
+          "title": "Şəxsi işlər",
+          "body": "Çeşidləyin, abunəlikdən çıxın, arxivləyin."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Həqiqətən kodsuzdurmu?",
+          "a": "Bəli — tapşırıq bir cümlədir, təkrar işlər isə paneldən təkrarlanan saxlanmış iş axınlarıdır."
+        },
+        {
+          "q": "Real hesablarımda etibar edə bilərəmmi?",
+          "a": "Standart olaraq yalnız oxuma Ask rejimindədir; [təhlükəsizlik modeli](/docs/safety/) hər yoxlamanı sadalayır."
+        },
+        {
+          "q": "Nəyi avtomatlaşdıra bilməz?",
+          "a": "Yalnız vebi. Yerli masaüstü tətbiqlər əhatədən kənardır."
+        },
+        {
+          "q": "Qiyməti nə qədərdir?",
+          "a": "Uzantı pulsuz və açıq mənbəlidir (GPL-3.0). Yalnız model istifadəsinə görə ödəyirsiniz."
+        },
+        {
+          "q": "Zapier-dən nə ilə fərqlənir?",
+          "a": "Zapier tətbiq API-ləri arasında avtomatlaşdırır. WebBrain brauzerinizin içində — API-si olmayan saytlar daxil olmaqla — avtomatlaşdırır."
+        }
+      ],
+      "tutorial": {
+        "title": "İxrac və iş axını formatları",
+        "href": "/docs/formats/",
+        "body": "Saxlanmış iş axınlarının necə saxlandığı və təkrarlandığı."
+      }
+    },
+    {
+      "slug": "ai-for-developers",
+      "intent": "Tərtibatçılar üçün AI",
+      "title": "Tərtibatçılar, sənədlər və asılılıqlar üçün AI brauzer agenti",
+      "metaTitle": "Tərtibatçılar üçün AI — Brauzerdə Sənədləri, Paketləri və Xətaları Oxuyun | WebBrain",
+      "metaDescription": "npm/PyPI/crates.io paketlərini xülasə edin, versiyaları və təhlükəsizlik bildirişlərini yoxlayın, Stack Overflow cavablarını, GitHub issue-lərini və CI uğursuzluqlarını izah edin.",
+      "lede": "WebBrain tərtibatçı vebini sizin üçün oxuyur: paket reyestrləri, sənəd saytları, Stack Overflow, GitHub issue və Actions icraları, stack trace-lər — yalnız oxuma rejimində.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-python-packages"
+      },
+      "steps": [
+        {
+          "title": "Olduğunuz səhifəni açın",
+          "body": "Paket, sənəd səhifəsi, Stack Overflow mövzusu, uğursuz CI icrası və ya konsol xətası."
+        },
+        {
+          "title": "Təklif olunan əməliyyatı seçin",
+          "body": "Bir kliklə kitabxananı xülasə edir, versiya və bildirişləri yoxlayır, Q&A-nı izah edir və ya stack trace-i açır."
+        },
+        {
+          "title": "Yalnız oxuma rejimində qalın",
+          "body": "Ask rejimi heç vaxt quraşdırmır, icra etmir, şərh yazmır və push etmir."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Paket kəşfiyyatı",
+          "body": "npm, PyPI, crates.io, Go, RubyGems və Packagist paketlərini xülasə edin."
+        },
+        {
+          "title": "Versiyalar və bildirişlər",
+          "body": "Ən son versiyanı müqayisə edin və GitHub Advisory Database-dən məlum təhlükəsizlik bildirişlərini götürün."
+        },
+        {
+          "title": "Xətaları və mövzuları izah et",
+          "body": "Stack trace-i açın, Stack Overflow cavabını, GitHub issue-nu və ya uğursuz Actions icrasını xülasə edin."
+        },
+        {
+          "title": "İstənilən modeli gətirin",
+          "body": "Ollama, LM Studio, llama.cpp və ya istənilən OpenAI-uyğun endpointlə işləyir."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Asılılığı qiymətləndir",
+          "body": "Əlavə etməzdən əvvəl kitabxananın baxımlı, lisenziyalı və təhlükəsiz olub-olmadığına qərar verin."
+        },
+        {
+          "title": "Daha sürətli sazlayın",
+          "body": "Qırmızı stack-trace mətnini səbəbə və həll addımlarına çevirin."
+        },
+        {
+          "title": "Issue və CI təsnifatı",
+          "body": "Xəta hesabatını nəzərdən keçirin. Problemi göstərmək üçün [WebBrain və Scrnli ekran görüntüsü işarələməsini müqayisə edin](/full-page-screenshot/#webbrain-vs-scrnli)."
+        },
+        {
+          "title": "Yeni API öyrənin",
+          "body": "Tabdan çıxmadan real istifadə nümunələri çıxarın."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bir şey quraşdırır və ya icra edirmi?",
+          "a": "Xeyr. Tərtibatçı əməliyyatları yalnız oxuma Ask icralarıdır."
+        },
+        {
+          "q": "Zəiflik yoxlamaları haradan gəlir?",
+          "a": "Yalnız oxuma rejimində işləyən GET sorğusu ilə pulsuz GitHub Advisory Database-dən."
+        },
+        {
+          "q": "Yerli modellə işləyirmi?",
+          "a": "Bəli. Promptlar dəqiq endpointləri adlandırır."
+        }
+      ],
+      "tutorial": {
+        "title": "PyPI buraxılışını GitHub-a qədər izləyin",
+        "href": "/use-cases/summarize-python-packages",
+        "body": "30 saniyəlik icmalı izləyin və Requests commit hash-ini buraxılış faylları ilə müqayisə edin."
+      }
+    },
+    {
+      "slug": "ai-for-lawyers",
+      "featuredGuide": "read-patent-claims",
+      "intent": "Hüquqşünaslar üçün AI",
+      "title": "Məhkəmə qərarları, iş siyahıları, qanunlar və layihələr üçün AI brauzer agenti",
+      "metaTitle": "Hüquqşünaslar üçün AI — Brauzerdə Məhkəmə Qərarlarını və Qanunları Oxuyun | WebBrain",
+      "metaDescription": "CourtListener, Google Scholar Case Law və Cornell LII-də məhkəmə qərarlarını xülasə edin, presedent tapın və istinadları çıxarın — yalnız oxuma, hüquqi məsləhət deyil.",
+      "lede": "WebBrain qanunu sizinlə oxuyur: məhkəmə qərarları, iş siyahıları, qanunlar və qanun layihələri. Yalnız oxuma rejimindədir və hər xülasə hüquqi məsləhət olmadığını açıq bildirir.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-court-opinions"
+      },
+      "steps": [
+        {
+          "title": "Sənədi açın",
+          "body": "CourtListener və ya Google Scholar-da qərar, eCFR və ya Cornell LII-də qanun, yaxud congress.gov-da layihə."
+        },
+        {
+          "title": "Əməliyyat seçin",
+          "body": "İşi xülasə edin, presedent tapın, əsas istinadları çıxarın və ya son tarixləri yoxlayın."
+        },
+        {
+          "title": "Saxta sitator yoxdur",
+          "body": "Sonrakı münasibətin yoxlanılmadığını açıq deyir — KeyCite və ya Shepard's olduğunu iddia etmir."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "İş xülasələri",
+          "body": "Tərəflər, hüquqi suallar, hökm və əsaslandırma, fərqli rəylər və səhifə istinadları."
+        },
+        {
+          "title": "Presedent və istinadlar",
+          "body": "İstinad edən və oxşar qərarları tapın."
+        },
+        {
+          "title": "İş siyahıları, qanunlar və layihələr",
+          "body": "Xronoloji xülasələr və cari mətn oxumaları."
+        },
+        {
+          "title": "Yalnız oxuma və məxfi",
+          "body": "Heç vaxt sənəd göndərmir, imzalamır və redaktə etmir."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "İlkin oxu",
+          "body": "Tam mətnə başlamazdan əvvəl uzun qərarın strukturunu görün."
+        },
+        {
+          "title": "Son tarix nəzarəti",
+          "body": "İş siyahısından qarşıdakı tarixləri çıxarın."
+        },
+        {
+          "title": "Araşdırma başlanğıcı",
+          "body": "Əlaqəli mənbələri keçidlərlə çıxarın."
+        },
+        {
+          "title": "Qanunvericilik izləmə",
+          "body": "Qanun layihəsini və hazırkı statusunu xülasə edin."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bu hüquqi məsləhətdirmi?",
+          "a": "Xeyr. Hər xülasə hüquqi məsləhət deyil kimi işarələnir."
+        },
+        {
+          "q": "İşin hələ də qüvvədə olub-olmadığını yoxlayırmı?",
+          "a": "İstinad edən qərarları tapır, lakin sonrakı münasibətin yoxlanılmadığını bildirir."
+        },
+        {
+          "q": "Hansı saytları oxuyur?",
+          "a": "CourtListener, Google Scholar Case Law, Cornell LII, Justia, eCFR, EUR-Lex, legislation.gov.uk, Legifrance və congress.gov."
+        }
+      ],
+      "tutorial": {
+        "title": "Məhkəmə qərarından sitatı doğrulayın",
+        "href": "/use-cases/summarize-court-opinions",
+        "body": "Brown v. Board of Education qərarındakı əsaslandırmanı izləyin və 495-ci səhifəni yoxlayın."
+      }
+    },
+    {
+      "slug": "ai-for-students",
+      "comparisons": [
+        {
+          "heading": "Kurs işi istinadları üçün WebBrain və Scribbr Citation Generator müqayisəsi",
+          "columns": [
+            "Tapşırıq",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "Mənbəni müəyyən et",
+              "Hissəni səhifə və ya PDF-in təqdim etdiyi başlıq, müəllif və tarixlə saxlayın.",
+              "Başlıq, URL, ISBN və ya DOI ilə mənbə tapın."
+            ],
+            [
+              "Hissəyə istinad et",
+              "Mümkün olduqda PDF səhifəsi ilə APA və ya MLA mətn daxili qaralama kopyalayın.",
+              "APA, MLA, Chicago və Harvard üslublarında mətn daxili istinadlar yaradın."
+            ],
+            [
+              "Mənbələri sadala",
+              "Təkrarları silinmiş siyahını kopyalamaq üçün **Saxlanmış seçimlər → İstinadları kopyala** seçin.",
+              "İstinad siyahınızı Word və ya Bib(La)TeX-ə ixrac edin."
+            ]
+          ],
+          "note": "WebBrain-də APA, MLA və BibTeX biblioqrafiya qeydləri başlıq, müəllif və il tələb edir.",
+          "sources": "[Scribbr Citation Generator](https://www.scribbr.com/citation/generator/) səhifəsinə baxın."
+        }
+      ],
+      "intent": "Tələbələr üçün AI",
+      "title": "Pulsuz AI dərs köməkçisi: izah, fləşkartlar və özünü-sınaq",
+      "metaTitle": "AI Dərs Köməkçisi — İzah, Fləşkartlar və Test | WebBrain",
+      "metaDescription": "Dərsi və ya Wikipedia məqaləsini sadə izah edin, fləşkartlar hazırlayın, özünüzü yoxlayın və mühazirə videosunu xülasə edin.",
+      "lede": "WebBrain istənilən dərsi, məqaləni, mühazirə videosunu və ya sillabusu dərs materialına çevirir. Oxuyur və məşq etdirir — heç vaxt testi sizin yerinizə cavablandırmır.",
+      "media": {
+        "type": "use-case",
+        "slug": "make-flashcards-from-wikipedia"
+      },
+      "steps": [
+        {
+          "title": "Öyrəndiyinizi açın",
+          "body": "Khan Academy dərsi, Wikipedia məqaləsi, Coursera və ya MIT OCW səhifəsi, PDF oxusu və ya mühazirə."
+        },
+        {
+          "title": "Dərs əməliyyatı seçin",
+          "body": "Sadə izah et, fləşkartlar hazırla, məni sına, mühazirəni xülasə et və ya dərs planı qur."
+        },
+        {
+          "title": "Öyrənən sizsiniz",
+          "body": "İzah edir, məşq etdirir və planlaşdırır — tapşırığı heç vaxt sizin yerinizə göndərmir."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Sadə izah et",
+          "body": "Sadə dil, konkret analogiya, ilkin terminlər və əsas nəticələr."
+        },
+        {
+          "title": "Fləşkartlar və testlər",
+          "body": "Bir cavabı birdən açın. Bütün sualları görmək üçün Cədvələ keçin."
+        },
+        {
+          "title": "Mühazirə xülasələri",
+          "body": "Transkriptdən mühazirəni xülasə edin və ya fləşkartlar hazırlayın. [WebBrain və CocoCut səs yükləmə müqayisəsi](/video-downloader/#webbrain-vs-cococut)."
+        },
+        {
+          "title": "Tarixə həssas planlaşdırma",
+          "body": "Canvas, Google Classroom, Schoology və ya D2L oxuyub gündəlik plan qurun."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "İmtahan təkrarı",
+          "body": "Fəsli və ya mühazirəni kartlara və məşq testinə çevirin."
+        },
+        {
+          "title": "Çətin mövzunu anlamaq",
+          "body": "İlkin anlayışlarla sadə izah alın."
+        },
+        {
+          "title": "Son tarixləri izləmək",
+          "body": "Kurslarınızda nəyin vaxtının çatdığını görün."
+        },
+        {
+          "title": "Oxunuzu planlaşdırmaq",
+          "body": "Bir məqalədən başlayıb oxu ardıcıllığında beş əlaqəli məqalə istəyin. [WebBrain və Google Scholar PDF Reader müqayisəsi](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ev tapşırığımı edəcəkmi?",
+          "a": "İzah edir və məşq etdirir, amma sizin yerinizə göndərmir və ya cavablandırmır."
+        },
+        {
+          "q": "Mühazirə videolarında işləyirmi?",
+          "a": "Bəli. Xülasə və fləşkartlar üçün transkriptdən istifadə edir."
+        },
+        {
+          "q": "Pulsuz və məxfidirmi?",
+          "a": "Pulsuz və açıq mənbəlidir; yerli modellə heç nə cihazdan çıxmır."
+        }
+      ],
+      "tutorial": {
+        "title": "Wikipedia-dan fləşkartlar hazırlayın",
+        "href": "/use-cases/make-flashcards-from-wikipedia",
+        "body": "Fotosintez məqaləsini qısa testə çevirin və cavablarınızı mənbə ilə yoxlayın."
+      }
+    },
+    {
+      "slug": "ai-research-assistant",
+      "comparisons": [
+        {
+          "heading": "Elmi məqalələri oxumaq üçün WebBrain və Moonlight müqayisəsi",
+          "columns": [
+            "Tapşırıq",
+            "WebBrain",
+            "Moonlight"
+          ],
+          "rows": [
+            [
+              "Məqaləyə göz gəzdir",
+              "Sualı, metodu, əsas rəqəmləri və məhdudiyyətləri istəyin.",
+              "Üç sətirlik xülasə və avtomatik PDF vurğulamaları ilə başlayın."
+            ],
+            [
+              "Şəkli oxu",
+              "Diaqramı kəsin və görmə modelindən oxların nə göstərdiyini soruşun.",
+              "Kontekstdə izah üçün şəkli, cədvəli və ya tənliyi seçin."
+            ],
+            [
+              "İstinadları izlə",
+              "Məqalənin istinadlarına və ona istinad edən sonrakı tədqiqatlara baxın.",
+              "Oxuyarkən istinad edilən məqalələrin xülasələrinə önizləyin."
+            ]
+          ],
+          "sources": "[Moonlight oxuyucu xüsusiyyətlərinə](https://www.themoonlight.io/en), [məqalə oxuma bələdçisinə](https://www.themoonlight.io/en/reading-guide) və [Chrome Web Store səhifəsinə](https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi) baxın."
+        },
+        {
+          "heading": "İstinadlar və mənbələr üçün WebBrain və Citeasy müqayisəsi",
+          "columns": [
+            "Tapşırıq",
+            "WebBrain",
+            "Citeasy"
+          ],
+          "rows": [
+            [
+              "Mənbəni saxla",
+              "Seçilmiş mətni brauzerinizdə saxlayın və ya mənbəyi ilə kopyalayın.",
+              "Məqalə, dissertasiya, kitab və hesabat istinadlarını Citeasy-yə saxlayın."
+            ],
+            [
+              "İstinad al",
+              "Səhifədə kifayət qədər metadata olduqda APA, MLA və ya BibTeX qaralamasını kopyalayın.",
+              "Citeasy-nin tanıdığı mənbə məlumatlarından APA və ya MLA istinadlarını kopyalayın."
+            ],
+            [
+              "İcmal yaz",
+              "İki mənbənin harada fərqləndiyini görmək üçün saxlanmış hissələri müqayisə edin.",
+              "Masaüstü tətbiqlə istinadları daxil edin və sıralayın."
+            ]
+          ],
+          "sources": "[Citeasy Chrome Web Store səhifəsinə](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) baxın (Koreya dilində)."
+        },
+        {
+          "heading": "Məqalədə naviqasiya üçün WebBrain və Google Scholar PDF Reader müqayisəsi",
+          "columns": [
+            "Tapşırıq",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "İstinadı izlə",
+              "[3] kimi nömrələnmiş istinaddan PDF-dəki uyğun mənbəyə keçin.",
+              "İstinad edilən məqaləyə önizləyin və PDF keçidinə baxın."
+            ],
+            [
+              "Şəkli tap",
+              "Uyğun şəkil və ya cədvəl nömrəsini izləyin. Oxumağa qayıtmaq üçün **Səhifəyə qayıt** seçin.",
+              "Şəkli görmək üçün qeydə klikləyin, sonra mətnə qayıdın."
+            ],
+            [
+              "Hissəyə qayıt",
+              "Hissələri yerli saxlayın və məqalələr arasında müqayisə etmək üçün ikidən altıya qədər seçin.",
+              "Hissələri vurğulayın və şərhlər əlavə edin."
+            ]
+          ],
+          "note": "WebBrain-in PDF baxıcısı daxili keçidləri izləyir.",
+          "sources": "[Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) və [Google Scholar oxu bələdçisinə](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html) baxın."
+        },
+        {
+          "heading": "Elmi məqalələri oxumaq üçün WebBrain və alphaXiv müqayisəsi",
+          "columns": [
+            "Tapşırıq",
+            "WebBrain",
+            "alphaXiv"
+          ],
+          "rows": [
+            [
+              "Nəticələri müqayisə et",
+              "Müqayisə edilə bilən bazalar və dəqiq dəyərlərlə mətn diaqramı istəyin.",
+              "Bençmarkları müqayisə etmək üçün söhbətdə digər məqalələri @ ilə qeyd edin."
+            ],
+            [
+              "Sübutu yoxla",
+              "Sonrakı hansı tədqiqatların əsas iddianı sınadığını və ya etiraz etdiyini soruşun.",
+              "İstinadın üzərinə gəlməklə istinad edilən məqaləyə önizləyin."
+            ],
+            [
+              "Növbəti oxunu seç",
+              "Hər biri üçün səbəblə oxu ardıcıllığında beş məqalə istəyin.",
+              "Yeni işlərini görmək üçün müəllifləri və laboratoriyaları izləyin."
+            ]
+          ],
+          "note": "Hər iki köməkçi bazaları müqayisə edə, təkrarlama siyahısı qura və beş məqaləlik oxu yolu təklif edə bilər.",
+          "sources": "[Chrome Web Store-da alphaXiv](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [alphaXiv haqqında](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
+        }
+      ],
+      "featuredGuide": "trace-news-sources",
+      "intent": "AI tədqiqat köməkçisi",
+      "title": "Məqalələr, preprintlər və PDF-lər üçün AI tədqiqat köməkçisi",
+      "metaTitle": "Məqalələr, PDF-lər və İstinadlar üçün AI Tədqiqat Köməkçisi | WebBrain",
+      "metaDescription": "Məqalələri oxuyun, geri çağırılma bildirişlərini yoxlayın və brauzerinizdə BibTeX alın.",
+      "lede": "arXiv və ya PubMed-də məqalə açın. Müəlliflərin nəticəni necə ölçdüyünü soruşun, düzəlişlərə baxın və qeydləriniz üçün istinad alın.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-pubchem-compounds"
+      },
+      "steps": [
+        {
+          "title": "Məqaləni açın",
+          "body": "Dəstəklənən jurnal və ya preprint səhifəsində başlayın."
+        },
+        {
+          "title": "Nəticəni yoxlayın",
+          "body": "Altı qısayolun altında **Daha çox məqalə əməliyyatı** bölməsini genişləndirin."
+        },
+        {
+          "title": "İstinad etməzdən əvvəl",
+          "body": "**Geri çağırılma və statusu yoxla**, sonra **İstinad və BibTeX al** istifadə edin."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Metodlar və nəticələr",
+          "body": "Əsas nəticəni eyni şərtlərdə sınanmış ən güclü baza ilə müqayisə edin."
+        },
+        {
+          "title": "Müəllif araşdırması",
+          "body": "Bağlılıqları, ORCID profillərini və istinad saylarını axtarın."
+        },
+        {
+          "title": "Düzəlişlər və geri çağırılmalar",
+          "body": "Bildirişlər üçün OpenAlex və Crossref-i yoxlayın."
+        },
+        {
+          "title": "Əlaqəli məqalələr və kod",
+          "body": "İstinad edilmiş məqalələri, məlumatları və kodu tapın. [WebBrain və Mendeley Web Importer müqayisəsi](/ai-web-research/#webbrain-vs-mendeley-web-importer)."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Ədəbiyyat icmalını planlaşdır",
+          "body": "Təməl işdən sonrakı testlərə qədər oxu ardıcıllığında beş əlaqəli məqalə istəyin."
+        },
+        {
+          "title": "Diaqramı oxu",
+          "body": "**Bir sahəni izah et** seçin, diaqramı və izahını seçin, sonra görmə modelinə göndərin."
+        },
+        {
+          "title": "İki tədqiqatı müqayisə et",
+          "body": "Hər məqalədən bir hissə saxlayın, sonra [seçimləri müqayisə edin](/ai-web-research/)."
+        },
+        {
+          "title": "Sitatı kontekstdə saxla",
+          "body": "İlkin ifadəni səhifə başlığı və keçidlə saxlamaq üçün **Mənbə ilə kopyala** istifadə edin."
+        }
+      ],
+      "faq": [
+        {
+          "q": "WebBrain PDF və ya ödənişli məqaləni xülasə edə bilərmi?",
+          "a": "WebBrain əlçatan PDF-dən mətn çıxara bilər. Skan edilmiş səhifə görmə modeli tələb edə bilər."
+        },
+        {
+          "q": "WebBrain geri çağırılmaları necə yoxlayır?",
+          "a": "Dəstəklənən məqalələrdə status əməliyyatı məqalənin identifikatoruna bağlı bildirişləri axtarır."
+        },
+        {
+          "q": "APA, MLA və ya BibTeX istinadı kopyalaya bilərəmmi?",
+          "a": "Bəli. Başlıq, müəllif və nəşr ili olan səhifədə mətn seçin və Daha çox… → Kopyala və saxla seçin."
+        },
+        {
+          "q": "Dörd əlavə məqalə əməliyyatı hansı saytlarda görünür?",
+          "a": "alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar və dəstəklənən naşir saytlarındakı fərdi məqalələrdə."
+        }
+      ],
+      "tutorial": {
+        "title": "Tədqiqat xüsusiyyəti yazısını oxuyun",
+        "href": "/blog/scientific-paper-suggested-actions",
+        "body": "WebBrain-in məqalə əməliyyatlarının mənbələri necə aşkar etdiyi və açıq PDF-ləri necə oxuduğu."
+      }
+    },
+    {
+      "slug": "ai-for-investors",
+      "intent": "İnvestorlar üçün AI",
+      "title": "SEC hesabatları və bazar səhifələri üçün AI brauzer agenti",
+      "metaTitle": "İnvestorlar üçün AI — Brauzerdə 10-K Hesabatlarını və Səhm Qiymətlərini Oxuyun | WebBrain",
+      "metaDescription": "SEC EDGAR hesabatlarını xülasə edin, əsas maliyyə göstəricilərini və risk amillərini çıxarın və data.sec.gov ilə əvvəlki hesabatlarla müqayisə edin — yalnız oxuma, investisiya məsləhəti deyil.",
+      "lede": "WebBrain hesabatlarınızı və qiymətlərinizi oxuyur: 10-K və ya 10-Q xülasə edin, əsas maliyyə göstəricilərini və risk amillərini çıxarın, əvvəlki dövrlə müqayisə edin — yalnız oxuma rejimində və heç vaxt əməliyyat etmədən.",
+      "media": {
+        "type": "use-case",
+        "slug": "read-sec-filings"
+      },
+      "steps": [
+        {
+          "title": "Sənədi və ya qiyməti açın",
+          "body": "SEC EDGAR-da 10-K, 10-Q və ya 8-K, yaxud Yahoo Finance, Nasdaq və s.-də qiymət səhifəsi."
+        },
+        {
+          "title": "Əməliyyat seçin",
+          "body": "Hesabatı xülasə edin, maliyyə və riskləri çıxarın, əvvəlki hesabatla müqayisə edin."
+        },
+        {
+          "title": "Heç vaxt ticarət etmir",
+          "body": "Yalnız oxuma Ask əməliyyatları; hər rəqəm bölməsinə bağlanır və investisiya məsləhəti deyil kimi işarələnir."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Hesabat xülasələri",
+          "body": "Şirkət, forma və dövr, əsas inkişaflar, rəqəmlər və risk amilləri."
+        },
+        {
+          "title": "Maliyyə və risklər",
+          "body": "Gəlir, mənfəət, nağd pul, borc və əsas risklər sadə dildə."
+        },
+        {
+          "title": "Əvvəlki dövrlə müqayisə",
+          "body": "data.sec.gov vasitəsilə uyğun hesabatı tapır və illik dəyişiklikləri bildirir."
+        },
+        {
+          "title": "Qiymət konteksti",
+          "body": "Şirkət əsasları və hərəkəti izah edən son xəbərlər."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "10-K-ya göz gəzdir",
+          "body": "Tam oxumazdan əvvəl uzun hesabatın mahiyyətini alın."
+        },
+        {
+          "title": "Risk dəyişikliklərini izlə",
+          "body": "Hesabatlar arasında yeni və ya silinmiş risk amillərini görün."
+        },
+        {
+          "title": "Hərəkəti anla",
+          "body": "Qiymət dəyişikliyinin arxasındakı hesabat və xəbərləri tapın."
+        },
+        {
+          "title": "Dövrləri müqayisə et",
+          "body": "Əsas göstəricilərdə bu ili keçən illə yan-yana qoyun."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bu investisiya məsləhətidirmi?",
+          "a": "Xeyr. Hər oxu investisiya məsləhəti deyil kimi işarələnir və heç vaxt əməliyyat etmir."
+        },
+        {
+          "q": "Məlumat haradan gəlir?",
+          "a": "Pulsuz SEC EDGAR məlumat API-si və tabınızdakı açıq səhifədən."
+        },
+        {
+          "q": "ABŞ-dan kənar hesabatları əhatə edirmi?",
+          "a": "SEC EDGAR və əsas bazar saytlarına fokuslanır; digər hesabatlar adi sənəd kimi oxunur."
+        }
+      ],
+      "tutorial": {
+        "title": "10-K-da xalis satışı tapın",
+        "href": "/use-cases/read-sec-filings",
+        "body": "Rəqəmləri Apple-ın illik hesabatına qədər izləyin və hesabat dövrü ilə vahidləri yoxlayın."
+      }
+    },
+    {
+      "slug": "ai-for-doctors",
+      "intent": "Həkimlər üçün AI",
+      "title": "Dərman təlimatları, birləşmələr və sağlamlıq səhifələri üçün AI brauzer agenti",
+      "metaTitle": "Həkimlər üçün AI — Brauzerdə Dərman Təlimatlarını və Birləşmələri Oxuyun | WebBrain",
+      "metaDescription": "DailyMed-də FDA dərman təlimatlarını xülasə edin, əks təsirləri və qarşılıqlı təsirləri çıxarın, PubChem birləşmələrini və CDC/WHO tövsiyələrini oxuyun — yalnız oxuma, tibbi məsləhət deyil.",
+      "lede": "WebBrain tibbi istinad vebini oxuyur: FDA dərman təlimatları, PubChem birləşmələri, MedlinePlus vəziyyətləri və CDC/WHO tövsiyələri — yalnız oxuma rejimində və tibbi məsləhət deyil.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-pubchem-compounds"
+      },
+      "steps": [
+        {
+          "title": "İstinadı açın",
+          "body": "DailyMed təlimatı, PubChem birləşməsi, MedlinePlus səhifəsi və ya CDC/WHO sənədi."
+        },
+        {
+          "title": "Əməliyyat seçin",
+          "body": "Təlimatı xülasə edin, əks təsir və qarşılıqlı təsirləri çıxarın və ya birləşməni xülasə edin."
+        },
+        {
+          "title": "Heç vaxt doza vermir",
+          "body": "Yalnız oxuma; resept yazmır və tibbi məsləhət olmadığını bildirir."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Dərman təlimatı xülasələri",
+          "body": "Bölmələr üzrə göstərişlər, dozalanma, əks göstərişlər, xəbərdarlıqlar və qarşılıqlı təsirlər."
+        },
+        {
+          "title": "Təhlükəsizlik profili",
+          "body": "Ümumi və ciddi əks reaksiyalar və əsas qarşılıqlı təsirlər."
+        },
+        {
+          "title": "Birləşmə faktları",
+          "body": "Birləşmə ID-sini PubChem qeydi ilə uyğunlaşdırın və **Mənbə ilə kopyala** istifadə edin."
+        },
+        {
+          "title": "Sadə dildə vəziyyətlər",
+          "body": "Səbəblər, simptomlar, müalicə və nə vaxt həkimə müraciət etmək."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Sürətli təlimat oxusu",
+          "body": "Tam PDF-i analiz etmədən dərman təlimatının əsaslarını alın."
+        },
+        {
+          "title": "Qarşılıqlı təsir yoxlaması",
+          "body": "Təlimatda sadalanan klinik vacib qarşılıqlı təsirləri görün."
+        },
+        {
+          "title": "Xəstə üçün izah",
+          "body": "Vəziyyət səhifəsini sadə dildə yenidən yazın."
+        },
+        {
+          "title": "Tövsiyə xülasəsi",
+          "body": "CDC/WHO tövsiyələrini tarixlərlə xülasə edin."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bu tibbi məsləhətdirmi?",
+          "a": "Xeyr. Hər əməliyyat tibbi məsləhət deyil kimi işarələnir."
+        },
+        {
+          "q": "Klinik sınaqları əhatə edirmi?",
+          "a": "ClinicalTrials.gov qeydlərində istinad və status alətləri var."
+        },
+        {
+          "q": "Məlumat haradan gəlir?",
+          "a": "WebBrain açıq səhifəni oxuyur və PubChem-dən hesablanmış xassələri sorğulayır."
+        }
+      ],
+      "tutorial": {
+        "title": "PubChem-də birləşməni yoxlayın",
+        "href": "/use-cases/summarize-pubchem-compounds",
+        "body": "Kofeinin formulunu və molekulyar kütləsini qeydinə qarşı yoxlamaq üçün 30 saniyəlik icmalı izləyin."
+      }
+    },
+    {
+      "slug": "ai-patent-search",
+      "intent": "Patentlər üçün AI",
+      "title": "Patentləri oxumaq və axtarmaq üçün AI brauzer agenti",
+      "metaTitle": "Patentlər üçün AI — Brauzerdə İddiaları Xülasə Edin və Əvvəlki Texnikanı Tapın | WebBrain",
+      "metaDescription": "Google Patents, Espacenet və ya USPTO-da patenti xülasə edin, əvvəlki texnikanı tapın və iddialarla hüquqi statusu çıxarın — yalnız oxuma.",
+      "lede": "WebBrain ən sıx sənədləri oxuyur: patentlər. İdentifikatorları, tərəfləri, tarixləri və müstəqil iddiaları xülasə edir — yalnız oxuma rejimində və hüquqi rəy deyil.",
+      "media": {
+        "type": "use-case",
+        "slug": "read-patent-claims"
+      },
+      "steps": [
+        {
+          "title": "Patenti açın",
+          "body": "Google Patents, Espacenet, FreePatentsOnline və ya USPTO səhifəsi."
+        },
+        {
+          "title": "Əməliyyat seçin",
+          "body": "Patenti xülasə edin, əvvəlki texnikanı tapın və ya iddialar və hüquqi statusu çıxarın."
+        },
+        {
+          "title": "Saxta hüquqi oxu yoxdur",
+          "body": "Səhifənin hansı statusu göstərdiyini və əhatə/etibarlılığın müstəqil yoxlanılmadığını bildirir."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Patent xülasələri",
+          "body": "İdentifikatorlar, sahib və ixtiraçılar, tarixlər, sahə və müstəqil iddialar."
+        },
+        {
+          "title": "Əvvəlki texnika",
+          "body": "Espacenet və Google Patents axtarışlarını göstərir və əlaqəli sənədləri qruplaşdırır."
+        },
+        {
+          "title": "İddialar və status",
+          "body": "Müstəqil iddialar sözbəsöz, asılı iddialar xülasə şəklində, üstəgəl status."
+        },
+        {
+          "title": "Yalnız oxuma",
+          "body": "Heç vaxt müraciət etmir, ödəniş etmir və qeydi redaktə etmir."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Patenti anla",
+          "body": "Bütün spesifikasiyanı oxumazdan əvvəl iddiaları sadə dildə alın."
+        },
+        {
+          "title": "İlkin əvvəlki texnika axtarışı",
+          "body": "Əvvəlki və əlaqəli sənədləri keçidlərlə çıxarın."
+        },
+        {
+          "title": "Statusu yoxla",
+          "body": "Səhifənin aktiv, müddəti bitmiş və ya imtina edilmiş göstərdiyinə baxın."
+        },
+        {
+          "title": "Ailəni xəritələndir",
+          "body": "Əlaqəli müraciətləri və texniki xidmət hadisələrini qeyd edin."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bu hüquqi rəydirmi?",
+          "a": "Xeyr. Sənədi xülasə edir və hüquqi rəy deyil kimi işarələyir."
+        },
+        {
+          "q": "Rəsmi əvvəlki texnika axtarışı edirmi?",
+          "a": "İctimai bazalarda başlanğıc axtarışıdır."
+        },
+        {
+          "q": "Hansı saytları oxuyur?",
+          "a": "Google Patents, Espacenet, FreePatentsOnline və USPTO."
+        }
+      ],
+      "tutorial": {
+        "title": "Oyuncaq kubik patentinin ilk iddiasını oxuyun",
+        "href": "/use-cases/read-patent-claims",
+        "body": "Çıxıntıların kubikləri necə bir arada saxladığını görmək üçün xülasəni ilkin iddia ilə müqayisə edin."
+      }
+    },
+    {
+      "slug": "ai-job-search",
+      "intent": "İş axtaranlar üçün AI",
+      "title": "İş elanları, siyahılar və şirkətlər üçün AI brauzer agenti",
+      "metaTitle": "İş Axtarışı üçün AI — Brauzerdə Elanları, Maaşı və Şirkəti Oxuyun | WebBrain",
+      "metaDescription": "Elanı xülasə edin və profilinizlə uyğunlaşdırın, maaş və tələbləri çıxarın, uyğun müraciət qaralaması hazırlayın — yalnız oxuma, heç vaxt sizin yerinizə müraciət etmir.",
+      "lede": "WebBrain iş elanlarını sizin üçün oxuyur: vəzifəni profilinizlə uyğunlaşdırır, maaş və tələbləri çıxarır, şirkəti araşdırır — yalnız oxuma rejimində.",
+      "media": {
+        "type": "use-case",
+        "slug": "extract-job-requirements"
+      },
+      "steps": [
+        {
+          "title": "Elanı açın",
+          "body": "Indeed, Greenhouse, Lever, Workday, LinkedIn Jobs və ya Glassdoor-da iş."
+        },
+        {
+          "title": "Əməliyyat seçin",
+          "body": "Xülasə edib profilinizlə uyğunlaşdırın, maaş və tələbləri çıxarın və ya qaralama hazırlayın."
+        },
+        {
+          "title": "Nəzarət sizdə qalır",
+          "body": "Oxuyur və qaralama hazırlayır; heç vaxt forma doldurmur, müraciət etmir və mesaj yazmır."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Profilinizlə uyğunlaşdırma",
+          "body": "Vəzifə, tələblər, səviyyə — harada uyğun gəldiyiniz və çatışmazlıqlar."
+        },
+        {
+          "title": "Şərtlərin çıxarılması",
+          "body": "Maaş aralığı və valyuta, tələb olunan bacarıqlar, imtiyazlar."
+        },
+        {
+          "title": "Uyğunlaşdırılmış qaralama",
+          "body": "Elanın öz açar sözləri ilə müşayiət məktubu və CV maddələri."
+        },
+        {
+          "title": "Sıralama və araşdırma",
+          "body": "Elan siyahısını qiymətləndirin və şirkətin rəylərini araşdırın."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Lenti filtrlə",
+          "body": "Çoxlu elanı uyğunluq, maaş və yerə görə sıralayın."
+        },
+        {
+          "title": "Hər müraciəti uyğunlaşdır",
+          "body": "Təcrübənizi elanın ifadələrinə uyğunlaşdırın."
+        },
+        {
+          "title": "Maaşı tap",
+          "body": "Gizlədilmiş olsa belə maaş aralığını çıxarın."
+        },
+        {
+          "title": "İşəgötürəni yoxla",
+          "body": "Ölçü, maliyyələşmə, mədəniyyət və rəyləri xülasə edin."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Mənim yerimə müraciət edəcəkmi?",
+          "a": "Xeyr. Mətn qaralaması hazırlayır və oxuyur."
+        },
+        {
+          "q": "LinkedIn-də işləyirmi?",
+          "a": "Bəli — iş səhifələrində iş əməliyyatları, şirkət səhifələrində araşdırma mövcuddur."
+        },
+        {
+          "q": "Hansı saytlar?",
+          "a": "Indeed, Greenhouse, Lever, Workday, LinkedIn Jobs, Glassdoor, Wellfound, RemoteOK, We Work Remotely, Dice və s."
+        }
+      ],
+      "tutorial": {
+        "title": "Şəhəriniz üçün maaş aralığını yoxlayın",
+        "href": "/use-cases/extract-job-requirements",
+        "body": "İş elanının maaş aralığının iki yerdən hansını əhatə etdiyini görün."
+      }
+    },
+    {
+      "slug": "ai-real-estate",
+      "intent": "Daşınmaz əmlak üçün AI",
+      "title": "Əmlak elanları və portalları üçün AI brauzer agenti",
+      "metaTitle": "Daşınmaz Əmlak üçün AI — Brauzerdə Elanları, Dəyəri və Müqayisələri Oxuyun | WebBrain",
+      "metaDescription": "Əmlak elanını xülasə edin, dəyəri təxmin edin, risk işarələrini görün və yaxınlıqdakı elanlarla müqayisə edin — yalnız oxuma.",
+      "lede": "WebBrain sizi elandan keçirir: qiyməti, sahəni, xüsusiyyətləri və haqları xülasə edir, yaxın elanlarla müqayisə edir — yalnız oxuma rejimində və agentlə əlaqə saxlamadan.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-property-listings"
+      },
+      "steps": [
+        {
+          "title": "Elanı açın",
+          "body": "Zillow, Redfin, Realtor, Rightmove, Zoopla, Idealista, Hepsiemlak, Sahibinden və s.-də əmlak."
+        },
+        {
+          "title": "Əməliyyat seçin",
+          "body": "Elanı xülasə edin, dəyəri təxmin edin və ya yaxın elanlarla müqayisə edin."
+        },
+        {
+          "title": "Əlaqə saxlamayacaq",
+          "body": "Yalnız oxuma; heç vaxt agentə yazmır və baxış təyin etmir."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Elan xülasələri",
+          "body": "Qiymət, otaq sayı, sahə, xüsusiyyətlər, qiymət tarixçəsi və haqlar."
+        },
+        {
+          "title": "Dəyər və risk işarələri",
+          "body": "Qiymət tarixçəsi və kvadrat metr qiyməti — qiymətləndirmə deyil, təxmini baxış."
+        },
+        {
+          "title": "Oxşar elanlar",
+          "body": "Portalda oxşar elanları axtarır və müqayisə edir."
+        },
+        {
+          "title": "Axtarışı sırala",
+          "body": "Çoxlu elanı saxlanmış meyarlarınıza görə qiymətləndirin."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Elanı yoxla",
+          "body": "Soruşmazdan əvvəl faktları və haqları alın."
+        },
+        {
+          "title": "Bahalı qiyməti aşkarla",
+          "body": "Tələb olunan qiyməti tarixçə və sahəyə görə müqayisə edin."
+        },
+        {
+          "title": "Qısa siyahı hazırla",
+          "body": "Çoxlu nəticəni uyğunluğa görə sıralayın."
+        },
+        {
+          "title": "Bazarlar arasında",
+          "body": "ABŞ, Böyük Britaniya, Aİ və Türkiyə portalları."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bu rəsmi qiymətləndirmədirmi?",
+          "a": "Xeyr. Səhifədən təxmini oxudur və maliyyə məsləhəti deyil."
+        },
+        {
+          "q": "Agentlə əlaqə saxlayacaqmı?",
+          "a": "Xeyr. Oxuyur və müqayisə edir."
+        },
+        {
+          "q": "Hansı portallar?",
+          "a": "Zillow, Redfin, Realtor, Trulia, Rightmove, Zoopla, Idealista, ImmoScout24, SeLoger, Hepsiemlak, Sahibinden, Emlakjet və s."
+        }
+      ],
+      "tutorial": {
+        "title": "İllik xidmət haqqını tapın",
+        "href": "/use-cases/summarize-property-listings",
+        "body": "Rightmove elanında təkrarlanan haqları yoxlayın və məbləğin təxmin olub-olmadığını görün."
+      }
+    },
+    {
+      "slug": "ai-news-digest",
+      "intent": "Xəbər oxumaq üçün AI",
+      "title": "Xəbərləri tənqidi oxumaq üçün AI brauzer agenti",
+      "metaTitle": "AI Xəbər İcmalı — Mənbələri İzləyin, Maliyyələşməni Yoxlayın | WebBrain",
+      "metaDescription": "Xəbəri əsas mənbəyinə qədər izləyin, nəşri kimin maliyyələşdirdiyini yoxlayın və mənbəli iddiaları dəstəksizlərdən ayırın — yalnız oxuma.",
+      "lede": "WebBrain başlığın arxasını oxuyur: xəbəri əsaslandığı tədqiqata və ya press-relizə qədər izləyir, maliyyələşməni yoxlayır və mənbəli iddiaları ayırır.",
+      "media": {
+        "type": "use-case",
+        "slug": "trace-news-sources"
+      },
+      "steps": [
+        {
+          "title": "Məqaləni açın",
+          "body": "NYT, Guardian, BBC, Reuters, AP və digər böyük nəşrlərdə xəbər."
+        },
+        {
+          "title": "Əməliyyat seçin",
+          "body": "Mənbəyinə qədər izləyin, maliyyələşmə və sahibliyi yoxlayın və ya təsdiqlənməmiş iddiaları işarələyin."
+        },
+        {
+          "title": "Hökm yoxdur",
+          "body": "Nəyin mənbəli olduğunu və əsas mənbənin harada olduğunu göstərir; qərarı siz verirsiniz."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Mənbə izləmə",
+          "body": "Tədqiqatı, sənədi, verilənlər dəstini və ya press-relizi tapır və məqaləni onunla yoxlayır."
+        },
+        {
+          "title": "Maliyyələşmə və sahiblik",
+          "body": "Sponsorluğu, açıqlamaları və nəşr sahibliyini göstərir."
+        },
+        {
+          "title": "İddia işarələmə",
+          "body": "Hər əsas iddianı mənbəli və ya dəstəksiz kimi qeyd edir."
+        },
+        {
+          "title": "Bölməyə həssas",
+          "body": "Yalnız məqalə səhifələrində işləyir; ana və mövzu səhifələrini rahat buraxır."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Tədqiqat əsaslı xəbər oxu",
+          "body": "İddianın əslində nəyə əsaslandığını görün."
+        },
+        {
+          "title": "Sponsorluğu yoxla",
+          "body": "Ödənişli və ya rəy məzmununu aşkar edin."
+        },
+        {
+          "title": "Neytral xülasə",
+          "body": "Məqalənin iddia-iddia nə dediyini alın."
+        },
+        {
+          "title": "Media savadlılığı",
+          "body": "Nəşrin arxasında kimin dayandığını anlayın."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bu fakt-yoxlamadırmı?",
+          "a": "Xeyr. Nəyin mənbəli olduğunu göstərir; hökm vermir."
+        },
+        {
+          "q": "Hansı nəşrlər?",
+          "a": "Böyük ingilisdilli nəşrlərin və bəzi türk nəşrlərinin seçilmiş siyahısı."
+        },
+        {
+          "q": "İstənilən bloqda işə düşürmü?",
+          "a": "Xeyr — yalnız tanınmış nəşrlərin məqalə səhifələrində."
+        }
+      ],
+      "tutorial": {
+        "title": "Başlığı NASA-ya qədər izləyin",
+        "href": "/use-cases/trace-news-sources",
+        "body": "Neptunun halqaları barədə xəbəri ilkin açıqlama ilə müqayisə edin."
+      }
+    },
+    {
+      "slug": "ai-travel-planning",
+      "intent": "Səyahət üçün AI",
+      "title": "Uçuşlar, otellər və marşrutlar üçün AI brauzer agenti",
+      "metaTitle": "Səyahət üçün AI — Brauzerdə Seçimləri, Tarif Qaydalarını və Marşrutları Oxuyun | WebBrain",
+      "metaDescription": "Uçuş və ya otel seçimini və haqlarını xülasə edin, ləğv qaydalarını izah edin və alternativlərlə müqayisə edin — yalnız oxuma, heç vaxt rezerv etmir.",
+      "lede": "WebBrain rezervasiya labirintini oxuyur: ödənişdə çıxan haqları, ləğv və dəyişiklik qaydalarını, təsdiq tarixlərini çıxarır — yalnız oxuma rejimində.",
+      "media": {
+        "type": "use-case",
+        "slug": "check-hotel-cancellation-rules"
+      },
+      "steps": [
+        {
+          "title": "Səyahət səhifəsini açın",
+          "body": "Booking.com, Expedia, Kayak, Skyscanner, Airbnb və ya Google Travel."
+        },
+        {
+          "title": "Əməliyyat seçin",
+          "body": "Seçimi xülasə edin, tarif və ləğv qaydalarını izah edin və ya alternativlərlə müqayisə edin."
+        },
+        {
+          "title": "Rezerv etməyəcək",
+          "body": "Yalnız oxuma; heç vaxt rezerv etmir, ödəmir və kart məlumatı daxil etmir."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Seçim xülasələri",
+          "body": "Qiymət, tarixlər, marşrut və ya yer və ödənişdə əlavə olunan haqlar."
+        },
+        {
+          "title": "Tarif və ləğv qaydaları",
+          "body": "Dəyişiklik və ləğv müddətləri, geri ödəniş, baqaj və depozitlər."
+        },
+        {
+          "title": "Oxşar seçimlər",
+          "body": "Tarixlərinizdə saytda oxşar variantları axtarır."
+        },
+        {
+          "title": "Marşrut və müddətlər",
+          "body": "Təsdiq nömrələri, qeydiyyat/minmə vaxtları və son tarixlər."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Kiçik şrifti oxu",
+          "body": "Ödəməzdən əvvəl ləğv qaydalarını bilin."
+        },
+        {
+          "title": "Real qiyməti gör",
+          "body": "Ödənişdə çıxan vergi və haqları üzə çıxarın."
+        },
+        {
+          "title": "Seçimləri müqayisə et",
+          "body": "Ümumi qiymət, vaxt və çevikliyi müqayisə edin."
+        },
+        {
+          "title": "Rezervasiyanı həzm et",
+          "body": "Təsdiqi tarixlərə və müddətlərə çevirin."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Rezerv edəcək və ya ödəyəcəkmi?",
+          "a": "Xeyr. Oxuyur və müqayisə edir."
+        },
+        {
+          "q": "Qiymətlər yekundurmu?",
+          "a": "Səhifədə göstərildiyi kimidir və dəyişə biləcəyi qeyd olunur."
+        },
+        {
+          "q": "Hansı saytlar?",
+          "a": "Booking.com, Expedia, Kayak, Skyscanner, Airbnb, Hotels.com, TripAdvisor, Priceline, Agoda və Google Travel."
+        }
+      ],
+      "tutorial": {
+        "title": "Otelin ləğv siyasətini yoxlayın",
+        "href": "/use-cases/check-hotel-cancellation-rules",
+        "body": "Tam geri qaytarılan tarifin səhər yeməyi və ödənişli Wi-Fi-ni əhatə edib-etmədiyini öyrənin."
+      }
+    },
+    {
+      "slug": "ai-customer-support",
+      "intent": "Dəstək komandaları üçün AI",
+      "title": "Dəstək tiket növbəsi üçün AI brauzer agenti",
+      "metaTitle": "Müştəri Dəstəyi üçün AI — Tiketləri Xülasə Edin və Kömək Mərkəzində Axtarın | WebBrain",
+      "metaDescription": "Zendesk, Intercom, Freshdesk və ya Help Scout tiketini xülasə edin, cavab qaralaması hazırlayın və kömək mərkəzində axtarın — yalnız oxuma.",
+      "lede": "WebBrain növbə ilə işləyir: dəstək tiketini və növbəti addımı xülasə edir, göndərmədən cavab qaralaması hazırlayır və kömək mərkəzində xətanı axtarır.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-customer-support.mp4",
+        "poster": "/assets/landing/ai-customer-support-poster.jpg",
+        "caption": "Nümunə dəstək tiketi və izləmə məlumatlarından yoxlanılmağa hazır çatdırılma yeniləməsi hazırlayın."
+      },
+      "steps": [
+        {
+          "title": "Tiketi açın",
+          "body": "Zendesk, Intercom, Freshdesk və ya Help Scout-da söhbət."
+        },
+        {
+          "title": "Əməliyyat seçin",
+          "body": "Tiketi və növbəti addımları xülasə edin, cavab qaralaması hazırlayın və ya kömək mərkəzində axtarın."
+        },
+        {
+          "title": "Heç nə avtomatik göndərilmir",
+          "body": "Oxuyur və qaralama hazırlayır; siz olmadan göndərmir, təyin etmir və bağlamır."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Tiket təsnifatı",
+          "body": "Problem, mühit, sınananlar, status və bir növbəti əməliyyat."
+        },
+        {
+          "title": "Cavab qaralamaları",
+          "body": "Ən son mesaja yığcam, nəzakətli cavab — yalnız mətn kimi."
+        },
+        {
+          "title": "Kömək mərkəzi axtarışı",
+          "body": "Bildirilən xəta üçün bilik bazası məqaləsini tapır."
+        },
+        {
+          "title": "Növbə üçün təhlükəsiz",
+          "body": "Yalnız oxuma; göndərməyə nəzarət agentdə qalır."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Müzakirəni tez tut",
+          "body": "Uzun tiketi oxuyun və vəziyyətlə növbəti addımı alın."
+        },
+        {
+          "title": "Bilik bazasından cavabla",
+          "body": "Mövcud kömək məqaləsini tapın."
+        },
+        {
+          "title": "Cavab qaralaması hazırla",
+          "body": "Redaktə edib göndərə biləcəyiniz cavab alın. [Çoxdilli cavablar üçün WebBrain və DeepL müqayisəsi](/ai-page-summarizer/#webbrain-vs-deepl)."
+        },
+        {
+          "title": "Daha sürətli adaptasiya",
+          "body": "Yeni agentlər bütün söhbəti klikləmədən konteksti alır."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Müştərilərə cavab verirmi?",
+          "a": "Qaralama hazırlayır; siz istəmədikcə göndərmir."
+        },
+        {
+          "q": "Hansı konsollar?",
+          "a": "Zendesk, Intercom, Freshdesk və Help Scout agent tiket səhifələri."
+        },
+        {
+          "q": "Gələnlər siyahısında işə düşürmü?",
+          "a": "Xeyr — yalnız identifikatoru olan açıq söhbətdə."
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain necə təhlükəsiz işləyir",
+        "href": "/docs/",
+        "body": "Standart olaraq yalnız oxuma, təsdiq tələb edən əməliyyatlar və hər icranın addımları."
+      }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "Dəstək e-poçtu köməkçisi",
+      "title": "Dəstək e-poçtunu icraya çevirin",
+      "metaTitle": "Dəstək e-poçtu təlimatlarını AI ilə icra edin | WebBrain",
+      "metaDescription": "Gmail və ya Outlook-dakı dəstək təlimatlarını WebBrain ilə izləyin. Hesab ayarını tapın və saxlamazdan əvvəl yoxlayın.",
+      "lede": "Dəstək ayarı necə dəyişəcəyinizi izah etdi. İndi WebBrain-dən onu saytda tapıb dəyişikliyi sizin üçün hazırlamasını istəyin.",
+      "example": {
+        "type": "support-reply",
+        "label": "Nümunə dəstək cavabı",
+        "reply": "Ödəniş həddini hesab ayarlarınızda dəyişə bilərsiniz. Ən aşağı dəyər 0.11 XMR-dir. Saxlamaq üçün parolunuz lazım olacaq.",
+        "requestLabel": "Promptunuz",
+        "prompt": "Dəstəyin təklif etdiyini edib ödəniş limitimi 0.11 XMR-ə endirə bilərsənmi? Saxlamazdan əvvəl dayan. Dəyişikliklər avtomatik saxlanırsa, sadəcə sahəni mənə göstər.",
+        "copy": "Promptu kopyala",
+        "copied": "Kopyalandı",
+        "fallback": "Kopyalamaq üçün mətni seçin",
+        "sites": "Gmail · Outlook"
+      },
+      "steps": [
+        {
+          "title": "Saytı özünüz açın",
+          "body": "Etibarlı əlfəcindən istifadə edin, daxil olun və doğru hesabda olduğunuzu yoxlayın."
+        },
+        {
+          "title": "Bir təlimat verin",
+          "body": "Gmail və ya Outlook-dan yalnız müvafiq cümləni kopyalayın və öz sorğunuzu əlavə edin."
+        },
+        {
+          "title": "Yeni limiti yoxlayın",
+          "body": "Məbləği, vahidi və icazə verilən aralığı yoxlayın. Parolunuzu birbaşa saytda daxil edib Saxla klikləyin."
+        }
+      ],
+      "faq": [
+        {
+          "q": "E-poçt dəyişikliyə icazə verə bilərmi?",
+          "a": "Xeyr. Əməliyyatı siz seçirsiniz."
+        },
+        {
+          "q": "Ayar yoxdursa nə olur?",
+          "a": "WebBrain-dən nə tapdığını göstərməsini istəyin."
+        },
+        {
+          "q": "Bütün e-poçtu paylaşmalıyam?",
+          "a": "Xeyr. Qısa xülasə kifayətdir. Parolları və doğrulama kodlarını söhbətdən uzaq tutun. [İcazələr və səhifə girişi](/docs/safety/) haqqında oxuyun."
+        }
+      ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "Onlayn alış-veriş üçün kupon axtarıcı",
+      "title": "Bir kliklə kupon kodları tapın",
+      "metaTitle": "Chrome və Firefox üçün bir kliklik kupon axtarıcı | WebBrain",
+      "metaDescription": "Amazon, Hepsiburada və Trendyol-da WebBrain ilə kupon kodları axtarın.",
+      "lede": "Onlayn alış-veriş edirsiniz? WebBrain yan panelindən kupon axtarışı başladın. Ödəməzdən əvvəl hansı kodların işlədiyini görün.",
+      "example": {
+        "type": "coupon",
+        "label": "Nümunə səbət",
+        "item": "Kətan bel çantası",
+        "shipping": "Çatdırılma",
+        "action": "Kupon kodları tap",
+        "expired": "Müddəti bitib",
+        "discount": "Məhsulda 10% endirim",
+        "total": "Cəmi",
+        "saving": "$6 qənaət edirsiniz",
+        "sites": "Amazon · Hepsiburada · Trendyol"
+      },
+      "steps": [
+        {
+          "title": "Alış-veriş səhifəsini açın",
+          "body": "Best Buy, Etsy və ya Trendyol kimi dəstəklənən mağazada məhsul, səbət və ya ödəniş səhifəsini sınayın."
+        },
+        {
+          "title": "Kupon kodları tap klikləyin",
+          "body": "Təklif olunan əməliyyatlar bölməsinə baxın. WebBrain əvvəlcə mağazanın təkliflərini yoxlayır, sonra beşə qədər əlavə kod axtarır."
+        },
+        {
+          "title": "Yekun qiyməti yoxlayın",
+          "body": "Görünən promo sahəsi olduqda WebBrain kodları bir-bir sınaya bilər. Mağazanın kodu qəbul etdiyini yoxlayın."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Amazon, Hepsiburada və ya Trendyol-da kuponu necə yoxlayım?",
+          "a": "Təklifin modelinizə və satıcınıza uyğun gəldiyini, yekun səbət məbləğinin dəyişdiyini yoxlayın."
+        },
+        {
+          "q": "Qısayolu niyə görmürəm?",
+          "a": "Mağazadan və səhifədən asılıdır. Dolu səbət açın və yeni söhbət başladın."
+        },
+        {
+          "q": "Kupon qutusu yoxdursa nə olur?",
+          "a": "WebBrain yoxlanılmamış kodları sadalaya bilər."
+        },
+        {
+          "q": "Endirimi əvəz edəcək və ya nəsə alacaqmı?",
+          "a": "Yalnız bərpa edə biləcəyi kodu əvəz etməlidir və sifariş verməzdən əvvəl dayanır."
+        }
+      ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "AI ərzaq alış-verişi köməkçisi",
+      "title": "Yemək ideyasını ərzaq səbətinə çevirin",
+      "metaTitle": "AI ilə resept inqrediyentləri alın | WebBrain",
+      "metaDescription": "Walmart və ya Getir kimi saytlarda reseptdən ərzaq səbəti qurun.",
+      "lede": "WebBrain-ə nə bişirdiyinizi və necə alış-veriş etməyi sevdiyinizi deyin.",
+      "example": {
+        "type": "groceries",
+        "label": "Nümunə ərzaq səbəti",
+        "options": [
+          {
+            "label": "Büdcəli",
+            "prompt": "İki qızardılmış pendirli sendviç üçün inqrediyentlər al. 12 dollardan aşağı mağaza brendlərini səbətimə əlavə et. Əvəzetmədən əvvəl soruş və ödənişdən əvvəl dayan.",
+            "items": [
+              "Sendviç çörəyi",
+              "Dilimlənmiş çedar",
+              "Mağaza brendi kərə yağı"
+            ]
+          },
+          {
+            "label": "Premium",
+            "prompt": "İki qızardılmış pendirli sendviç üçün inqrediyentlər al. Ekşi maya çörəyi, yetkinləşmiş çedar və həmişəki kərə yağımı əlavə et. Əvəzetmədən əvvəl soruş və ödənişdən əvvəl dayan.",
+            "items": [
+              "Ekşi maya çörəyi",
+              "Yetkinləşmiş çedar",
+              "Sevimli kərə yağı"
+            ]
+          }
+        ],
+        "subtotal": "Haqlardan əvvəl aralıq cəm",
+        "copy": "Promptu kopyala",
+        "copied": "Kopyalandı",
+        "fallback": "Kopyalamaq üçün mətni seçin",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "Yerli mağaza seçin",
+          "body": "Ərzaq çatdırılması saytını açın və çatdırılma ərazinizi təyin edin."
+        },
+        {
+          "title": "Yeməyinizi təsvir edin",
+          "body": "WebBrain-dən inqrediyentləri tapıb səbətə əlavə etməsini istəyin."
+        },
+        {
+          "title": "Səbəti yoxlayın",
+          "body": "Ölçüləri, mövcudluğu, əvəzetmələri və yekun məbləği özünüz yoxlayın."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Seçimlərimi saxlaya bilərəmmi?",
+          "a": "Bəli. [İstifadəçi yaddaşını](/docs/settings/#memory) aktiv edin və `/memory --add` istifadə edin."
+        },
+        {
+          "q": "Yerli çatdırılma xidmətləri ilə işləyirmi?",
+          "a": "Veb sifarişi mümkün olan Walmart, Getir, Yemeksepeti Mahalle və ya Hindistanda Swiggy Instamart sınayın."
+        },
+        {
+          "q": "Brend bitibsə nə olur?",
+          "a": "WebBrain-dən vahid qiymətlərlə iki alternativ göstərib seçiminizi gözləməsini istəyin."
+        }
+      ]
+    }
+  ]
+}
