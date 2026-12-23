@@ -500,6 +500,19 @@ for (const build of ['chrome', 'firefox']) {
     assert.match(tools.getVisionActPrompt({ tier: 'compact' }), /cannot schedule/);
   });
 
+  test(`${build}: vision spot-checks entered prose while keeping recipient and submission checks`, () => {
+    for (const tier of ['compact', 'mid', 'full']) {
+      const prompt = tools.getVisionActPrompt({ tier });
+      assert.match(prompt, /Spot-check prose you entered.*visible part matches in the intended field/);
+      assert.match(prompt, /specific sign of error or the user requested full verification/);
+      assert.match(prompt, /Do not scroll, zoom, take another screenshot or retype.*off-screen.*preview/);
+      assert.match(prompt, /Never claim you verified unseen text/);
+      assert.match(prompt, /Verify recipients and amounts exactly/);
+      assert.match(prompt, /After submitting, CONFIRM success on screen.*"Message sent"/);
+      assert.doesNotMatch(prompt, /checking truncated text\/replies/);
+    }
+  });
+
   test(`${build}: the vision Act prompt says how a file gets attached without the element tools`, () => {
     // upload_file is not a vision tool; clicking the upload control hands it over.
     for (const tier of ['compact', 'mid', 'full']) {
