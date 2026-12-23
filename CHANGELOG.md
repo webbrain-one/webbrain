@@ -6,6 +6,9 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Fixed
+- Parallel tool calls from Chat Completions streams that omit the tool-call index, or reuse it, are no longer merged into one call in Chrome and Firefox, and OpenRouter reasoning is replayed after them.
+
 ## [55.0.0] - 2026-12-20
 
 ### Added
