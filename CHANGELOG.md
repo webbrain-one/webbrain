@@ -6,6 +6,17 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+## [56.1.0] - 2026-12-23
+
+### Changed
+- In Vision mode, WebBrain can check a distinctive part of a subject line or message in the intended field. It still checks recipients and amounts exactly, investigates visible errors and honors requests to review the full text.
+- A fresh confirmation tied to the action, such as “Message sent”, can confirm a submission on screen.
+
+### Fixed
+- Chrome and Firefox now tell the model how much text went to the editor and how much appears in a clipped preview. A short preview alone no longer calls for retyping the message. Existing verification warnings remain visible.
+
+## [56.0.1] - 2026-12-23
+
 ### Fixed
 - Parallel tool calls from Chat Completions streams that omit the tool-call index, or reuse it, are no longer merged into one call in Chrome and Firefox, and OpenRouter reasoning is replayed after them.
 
