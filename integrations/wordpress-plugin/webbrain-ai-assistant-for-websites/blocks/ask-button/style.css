@@ -1,0 +1,44 @@
+.wp-block-webbrain-ai-assistant-ask-button,
+.webbrain-ai-assistant-ask-shortcode {
+	display: inline-block;
+	max-width: 100%;
+}
+
+.webbrain-ask-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45em;
+	padding: 0.6em 1.15em;
+	border: 1px solid #4f46e5;
+	border-radius: 999px;
+	background: #4f46e5;
+	color: #ffffff;
+	font-size: 0.95rem;
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.webbrain-ask-button:hover,
+.webbrain-ask-button:focus-visible {
+	background: #4338ca;
+	border-color: #4338ca;
+	color: #ffffff;
+}
+
+.webbrain-ask-button:focus-visible {
+	outline: 2px solid #818cf8;
+	outline-offset: 2px;
+}
+
+.webbrain-ask-button:disabled {
+	opacity: 0.9;
+	cursor: default;
+}
+
+.webbrain-ask-button-editor-note {
+	margin: 6px 0 0;
+	color: #646970;
+	font-size: 12px;
+}

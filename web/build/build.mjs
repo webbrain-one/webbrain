@@ -1293,14 +1293,22 @@ async function main() {
     console.log(`✓ wrote ${path.relative(process.cwd(), faqOutPath)} (${faqHtml.length.toLocaleString()} bytes)`);
   }
 
-  // The privacy policy is written by hand; keep its footer the same as every
-  // other page's.
+  // The privacy policy and terms of service are written by hand; keep their
+  // footers the same as every other page's.
   const privacyPath = path.join(ROOT, 'privacy.html');
   const privacy = await readFile(privacyPath, 'utf8');
   const privacyWithFooter = withSiteFooter(privacy, en, { desktopPath: DESKTOP_PATH });
   if (privacyWithFooter !== privacy) {
     await writeFile(privacyPath, privacyWithFooter, 'utf8');
     console.log('✓ updated privacy.html footer');
+  }
+
+  const termsPath = path.join(ROOT, 'terms.html');
+  const terms = await readFile(termsPath, 'utf8');
+  const termsWithFooter = withSiteFooter(terms, en, { desktopPath: DESKTOP_PATH });
+  if (termsWithFooter !== terms) {
+    await writeFile(termsPath, termsWithFooter, 'utf8');
+    console.log('✓ updated terms.html footer');
   }
 
   // sitemap.xml — localized homes, the websites page, plus
@@ -1325,6 +1333,7 @@ async function main() {
     ...researchPages.map(({ slug }) => ({ loc: `${SITE_ORIGIN}${researchPathFor(slug)}` })),
     ...LOCALES.map((l) => ({ loc: faqUrlFor(l), alternates: 'faq' })),
     { loc: `${SITE_ORIGIN}/privacy` },
+    { loc: `${SITE_ORIGIN}/terms` },
     { loc: `${SITE_ORIGIN}/subscribe/` },
     ...LOCALES.map((l) => ({ loc: blogUrlFor(l), alternates: 'blog' })),
     { loc: `${SITE_ORIGIN}/ambassadors/` },
