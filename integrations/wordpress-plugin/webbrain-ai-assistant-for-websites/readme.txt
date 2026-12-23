@@ -103,10 +103,10 @@ This plugin connects to the **WebBrain for Websites** hosted service (`https://s
   * WebBrain keeps usage counts and, by default, saves visitor messages and replies so authorized site managers can review them in **Chat history** in the WebBrain dashboard.
   * Site managers can turn off future saving under **Settings → Save visitor chats** in the dashboard. While saving is on, the widget displays a notice to visitors.
 * **Privacy Policy:** https://www.webbrain.one/privacy
+* **Terms of Service:** https://www.webbrain.one/terms
 * **Websites Privacy & Safety Documentation:** https://www.webbrain.one/docs/websites/#privacy
 * **Service Documentation:** https://www.webbrain.one/docs/websites/
 * **Embed Widget Source License (GPL-3.0-or-later):** https://github.com/webbrain-one/webbrain/blob/main/LICENSE
-* **Terms note:** WebBrain does not currently publish a separate Terms of Service URL for websites. Publishers should review the Privacy Policy and Documentation above before enabling the service.
 
 == Screenshots ==
 

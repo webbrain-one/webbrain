@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WebBrain - AI Assistant for Websites 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/webbrain-one/webbrain/issues\n"
-"POT-Creation-Date: 2026-12-23 16:26+0000\n"
+"POT-Creation-Date: 2026-12-23 17:40+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "X-Domain: webbrain-ai-assistant-for-websites\n"
 
-#: includes/class-settings.php:627
+#: includes/class-settings.php:628
 msgid "(no title — #%d)"
 msgstr ""
 
@@ -21,11 +21,11 @@ msgstr ""
 msgid "Add explicit visitor-triggered buttons inside any post or page using either the Gutenberg block or shortcode. Buttons use WebBrain’s read-only data-webbrain-ask API and never trigger AI requests on page load."
 msgstr ""
 
-#: includes/class-settings.php:569
+#: includes/class-settings.php:570
 msgid "All public pages"
 msgstr ""
 
-#: includes/class-settings.php:827
+#: includes/class-settings.php:828
 msgid "Appearance, launcher position and label, greeting, starter questions, site instructions, Highlight to ask, Ask/Act mode, and Chat History saving are configured in the WebBrain dashboard—not duplicated in WordPress. Enable Ask + Act later in the dashboard only if you want visitors to let the assistant fill forms or click buttons."
 msgstr ""
 
@@ -37,11 +37,11 @@ msgstr ""
 msgid "Ask about this page"
 msgstr ""
 
-#: includes/class-settings.php:756
+#: includes/class-settings.php:757
 msgid "Assistant is Active"
 msgstr ""
 
-#: includes/class-settings.php:770
+#: includes/class-settings.php:771
 msgid "Assistant is Disabled"
 msgstr ""
 
@@ -54,22 +54,22 @@ msgid "Buttons are automatically hidden on excluded pages or when the assistant 
 msgstr ""
 
 #: includes/class-settings.php:422
-msgid "By default, WebBrain keeps usage counts and saves visitor messages and replies so authorized site managers can review Chat History in the WebBrain dashboard (site managers can turn off future saving under Settings → Save visitor chats). Review the <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">WebBrain Privacy Policy</a> and <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">WebBrain for Websites privacy documentation</a> for full details."
+msgid "By default, WebBrain keeps usage counts and saves visitor messages and replies so authorized site managers can review Chat History in the WebBrain dashboard (site managers can turn off future saving under Settings → Save visitor chats). Review the <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">WebBrain Privacy Policy</a>, <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">Terms of Service</a>, and <a href=\"%3$s\" target=\"_blank\" rel=\"noopener noreferrer\">WebBrain for Websites privacy documentation</a> for full details."
 msgstr ""
 
-#: includes/class-settings.php:857
+#: includes/class-settings.php:858
 msgid "Chat history behavior:"
 msgstr ""
 
-#: includes/class-settings.php:822
+#: includes/class-settings.php:823
 msgid "Check the external service consent box, enable the assistant, choose target pages, and save changes."
 msgstr ""
 
-#: includes/class-settings.php:457
+#: includes/class-settings.php:458
 msgid "Choose which public pages should load the WebBrain assistant. Admin screens, login/registration pages, previews, private or password-protected content, and WooCommerce checkout/account pages are always excluded by default."
 msgstr ""
 
-#: includes/class-settings.php:761
+#: includes/class-settings.php:762
 msgid "Connected to Site ID %s. Appearance, starter questions, Ask/Act mode, and chat saving are managed in your WebBrain dashboard."
 msgstr ""
 
@@ -81,35 +81,35 @@ msgstr ""
 msgid "Consent Prompt Button Label"
 msgstr ""
 
-#: includes/class-settings.php:818
+#: includes/class-settings.php:819
 msgid "Copy the Site ID (such as site_abc123) from Settings or Install in your WebBrain dashboard."
 msgstr ""
 
-#: includes/class-settings.php:518
+#: includes/class-settings.php:519
 msgid "Copy your Site ID from Settings or Install in the <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">WebBrain dashboard</a>. Paste only the ID, not the full script tag."
 msgstr ""
 
-#: includes/class-settings.php:797
+#: includes/class-settings.php:798
 msgid "Create your site at sites.webbrain.one"
 msgstr ""
 
-#: includes/class-settings.php:861
+#: includes/class-settings.php:862
 msgid "Default exclusions:"
 msgstr ""
 
-#: includes/class-settings.php:489
+#: includes/class-settings.php:490
 msgid "Disabled by default after installation. Requires both a valid Site ID and external service consent."
 msgstr ""
 
-#: includes/class-settings.php:870
+#: includes/class-settings.php:873
 msgid "Documentation"
 msgstr ""
 
-#: includes/class-settings.php:872
+#: includes/class-settings.php:875
 msgid "Embed Widget License (GPL-3.0)"
 msgstr ""
 
-#: includes/class-embed.php:357 includes/class-settings.php:724
+#: includes/class-embed.php:357 includes/class-settings.php:725
 msgid "Enable AI Assistant"
 msgstr ""
 
@@ -121,11 +121,11 @@ msgstr ""
 msgid "External Service Consent"
 msgstr ""
 
-#: includes/class-settings.php:685
+#: includes/class-settings.php:686
 msgid "Functional"
 msgstr ""
 
-#: includes/class-settings.php:749
+#: includes/class-settings.php:750
 msgid "Give visitors an AI assistant powered by the official WebBrain for Websites embed service to explain and answer questions about the page they are reading."
 msgstr ""
 
@@ -133,11 +133,11 @@ msgstr ""
 msgid "Gutenberg Block:"
 msgstr ""
 
-#: includes/class-settings.php:843
+#: includes/class-settings.php:844
 msgid "Hosted Processing & Privacy Disclosure"
 msgstr ""
 
-#: includes/class-settings.php:551
+#: includes/class-settings.php:552
 msgid "I understand WebBrain for Websites is a hosted external service (sites.webbrain.one) and consent to loading embed.js and sending visitor questions and page context when visitors interact with it."
 msgstr ""
 
@@ -157,47 +157,47 @@ msgstr ""
 msgid "Load WebBrain AI Assistant?"
 msgstr ""
 
-#: includes/class-settings.php:486
+#: includes/class-settings.php:487
 msgid "Load the WebBrain assistant on matching public pages"
 msgstr ""
 
-#: includes/class-settings.php:850
+#: includes/class-settings.php:851
 msgid "Loads embed.js from https://sites.webbrain.one/embed.js and fetches your site’s public widget configuration from sites.webbrain.one (plus a one-time installation-check ping if pending). No AI question is sent automatically on page load."
 msgstr ""
 
-#: includes/class-settings.php:570
+#: includes/class-settings.php:571
 msgid "Loads on public posts, pages, archives, and front page (excluding default protected contexts)."
 msgstr ""
 
-#: includes/class-settings.php:574
+#: includes/class-settings.php:575
 msgid "Loads only on single published blog posts."
 msgstr ""
 
-#: includes/class-settings.php:578
+#: includes/class-settings.php:579
 msgid "Loads only on the specific published pages checked below."
 msgstr ""
 
-#: includes/class-settings.php:686
+#: includes/class-settings.php:687
 msgid "Marketing"
 msgstr ""
 
-#: includes/class-settings.php:862
+#: includes/class-settings.php:863
 msgid "Never loads inside wp-admin, login/registration pages, previews, drafts/private posts, password-protected content, REST/AJAX/cron requests, feeds, or WooCommerce checkout and account pages."
 msgstr ""
 
-#: includes/class-settings.php:771
+#: includes/class-settings.php:772
 msgid "No external scripts are loaded on public pages until you confirm consent and enable the assistant."
 msgstr ""
 
-#: includes/class-settings.php:768
+#: includes/class-settings.php:769
 msgid "No external scripts are loaded. Follow the 3 steps below to connect your WebBrain site and opt in."
 msgstr ""
 
-#: includes/class-settings.php:448
+#: includes/class-settings.php:449
 msgid "No external scripts or network requests are made until you provide a valid Site ID, confirm the disclosure below, and enable the assistant."
 msgstr ""
 
-#: includes/class-settings.php:619
+#: includes/class-settings.php:620
 msgid "No published pages found yet."
 msgstr ""
 
@@ -205,7 +205,7 @@ msgstr ""
 msgid "Not now"
 msgstr ""
 
-#: includes/class-settings.php:849
+#: includes/class-settings.php:850
 msgid "On page load (when enabled):"
 msgstr ""
 
@@ -213,15 +213,15 @@ msgstr ""
 msgid "On pages where the assistant loads, the browser fetches public widget configuration from sites.webbrain.one (and may send a one-time installation confirmation if pending). No AI question is sent automatically on page load."
 msgstr ""
 
-#: includes/class-settings.php:775
+#: includes/class-settings.php:776
 msgid "Open WebBrain Dashboard"
 msgstr ""
 
-#: includes/class-settings.php:802
+#: includes/class-settings.php:803
 msgid "Open the <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">WebBrain dashboard</a>, add your site domain, and keep Behavior set to <strong>Ask only</strong> for initial setup. Ask-only mode reads and answers questions about the page without clicking or typing."
 msgstr ""
 
-#: includes/class-settings.php:727
+#: includes/class-settings.php:728
 msgid "Optional label for the local floating consent button shown before embed.js loads. Leave blank to use the default text."
 msgstr ""
 
@@ -229,7 +229,7 @@ msgstr ""
 msgid "Optional “Ask About This Page” Button"
 msgstr ""
 
-#: includes/class-settings.php:466
+#: includes/class-settings.php:467
 msgid "Optionally hold back the external embed.js script in visitors’ browsers until they give explicit consent. When active, the plugin serves a lightweight local prompt or honors the WP Consent API if installed."
 msgstr ""
 
@@ -237,23 +237,23 @@ msgstr ""
 msgid "Page Targeting"
 msgstr ""
 
-#: includes/class-settings.php:583
+#: includes/class-settings.php:584
 msgid "Page targeting mode"
 msgstr ""
 
-#: includes/class-settings.php:817
+#: includes/class-settings.php:818
 msgid "Paste your Site ID below"
 msgstr ""
 
-#: includes/class-settings.php:573
+#: includes/class-settings.php:574
 msgid "Posts only"
 msgstr ""
 
-#: includes/class-settings.php:684
+#: includes/class-settings.php:685
 msgid "Preferences (recommended)"
 msgstr ""
 
-#: includes/class-embed.php:370 includes/class-settings.php:866
+#: includes/class-embed.php:370 includes/class-settings.php:867
 msgid "Privacy Policy"
 msgstr ""
 
@@ -261,19 +261,19 @@ msgstr ""
 msgid "Question to Ask"
 msgstr ""
 
-#: includes/class-settings.php:794
+#: includes/class-settings.php:795
 msgid "Quick Onboarding (Recommended: Ask-Only Mode)"
 msgstr ""
 
-#: includes/class-settings.php:670
+#: includes/class-settings.php:671
 msgid "Recommended for GDPR/ePrivacy regions. No request goes to sites.webbrain.one until the visitor clicks the local consent trigger or approves the matching WP Consent API category."
 msgstr ""
 
-#: includes/class-settings.php:821
+#: includes/class-settings.php:822
 msgid "Review disclosure, opt in, and save"
 msgstr ""
 
-#: includes/class-settings.php:836
+#: includes/class-settings.php:837
 msgid "Save Settings"
 msgstr ""
 
@@ -285,11 +285,11 @@ msgstr ""
 msgid "Selected Pages"
 msgstr ""
 
-#: includes/class-settings.php:577
+#: includes/class-settings.php:578
 msgid "Selected pages only"
 msgstr ""
 
-#: includes/class-settings.php:854
+#: includes/class-settings.php:855
 msgid "Sends the visitor’s message, active conversation history, current page URL and title, and parts of the page read as an accessibility tree to sites.webbrain.one and on to the AI model provider configured for your site. Password, hidden, and credential field values are redacted before sending."
 msgstr ""
 
@@ -297,7 +297,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/class-settings.php:767
+#: includes/class-settings.php:768
 msgid "Setup Required — Assistant Disabled"
 msgstr ""
 
@@ -305,7 +305,7 @@ msgstr ""
 msgid "Shortcode:"
 msgstr ""
 
-#: includes/class-settings.php:826
+#: includes/class-settings.php:827
 msgid "Single source of truth:"
 msgstr ""
 
@@ -317,8 +317,8 @@ msgstr ""
 msgid "Summarize this page and explain its key points."
 msgstr ""
 
-#: includes/class-settings.php:875
-msgid "Terms note: WebBrain does not currently publish a separate Terms of Service page URL for websites. Review the Documentation and Privacy Policy linked above before enabling."
+#: includes/class-settings.php:869
+msgid "Terms of Service"
 msgstr ""
 
 #: includes/class-settings.php:347
@@ -333,19 +333,19 @@ msgstr ""
 msgid "This assistant is provided by WebBrain (sites.webbrain.one). Loading it connects to WebBrain servers. When you ask a question, your message and relevant page content are sent to WebBrain and its configured AI provider. Chats may be saved by the site manager if enabled."
 msgstr ""
 
-#: includes/class-settings.php:845
+#: includes/class-settings.php:846
 msgid "This plugin connects to an external hosted service — it is not local-only."
 msgstr ""
 
-#: includes/class-settings.php:554
+#: includes/class-settings.php:555
 msgid "This widget is not local-only. See the full hosted processing and chat history disclosure below."
 msgstr ""
 
-#: includes/class-settings.php:644
+#: includes/class-settings.php:645
 msgid "Used when \"Selected pages only\" is chosen above. WooCommerce checkout and account pages remain excluded even if selected."
 msgstr ""
 
-#: includes/class-settings.php:701
+#: includes/class-settings.php:702
 msgid "Used when the WP Consent API plugin is active. Otherwise, the built-in local click-to-load consent prompt controls loading."
 msgstr ""
 
@@ -357,11 +357,11 @@ msgstr ""
 msgid "WP Consent API Category"
 msgstr ""
 
-#: includes/class-settings.php:699
+#: includes/class-settings.php:700
 msgid "WP Consent API detected. The plugin will check this consent category automatically."
 msgstr ""
 
-#: includes/class-settings.php:667
+#: includes/class-settings.php:668
 msgid "Wait for visitor consent before loading embed.js"
 msgstr ""
 
@@ -377,19 +377,19 @@ msgstr ""
 msgid "WebBrain for Websites AI Assistant"
 msgstr ""
 
-#: includes/class-settings.php:858
+#: includes/class-settings.php:859
 msgid "WebBrain keeps usage counts and, by default, saves visitor messages and replies for authorized site managers to review in Chat History. Site managers can turn off future saving in the WebBrain dashboard under Settings → Save visitor chats. While chat saving is on, the widget displays a notice to visitors."
 msgstr ""
 
-#: includes/class-settings.php:135 includes/class-settings.php:437 includes/class-settings.php:747
+#: includes/class-settings.php:135 includes/class-settings.php:438 includes/class-settings.php:748
 msgid "WebBrain – AI Assistant for Websites"
 msgstr ""
 
-#: includes/class-settings.php:868
+#: includes/class-settings.php:871
 msgid "Websites Privacy & Safety Docs"
 msgstr ""
 
-#: includes/class-settings.php:853
+#: includes/class-settings.php:854
 msgid "When a visitor asks a question:"
 msgstr ""
 
@@ -405,6 +405,6 @@ msgstr ""
 msgid "Where to Load"
 msgstr ""
 
-#: includes/class-settings.php:785
+#: includes/class-settings.php:786
 msgid "WordPress Multisite detected: these settings apply only to this site (Site ID %d). Other sites in your network maintain their own separate WebBrain Site ID and opt-in status."
 msgstr ""

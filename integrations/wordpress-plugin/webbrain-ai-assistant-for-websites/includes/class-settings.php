@@ -418,8 +418,8 @@ class WebBrain_AI_Assistant_Settings {
 			esc_html__( 'When a visitor submits a question, the visitor message, current conversation context, page URL and title, and relevant page content (read as an accessibility tree with password, hidden, and credential field values redacted) are transmitted to sites.webbrain.one and forwarded to the AI model provider configured for the site.', 'webbrain-ai-assistant-for-websites' ),
 			sprintf(
 				wp_kses(
-					/* translators: 1: Privacy policy link, 2: Documentation privacy link */
-					__( 'By default, WebBrain keeps usage counts and saves visitor messages and replies so authorized site managers can review Chat History in the WebBrain dashboard (site managers can turn off future saving under Settings → Save visitor chats). Review the <a href="%1$s" target="_blank" rel="noopener noreferrer">WebBrain Privacy Policy</a> and <a href="%2$s" target="_blank" rel="noopener noreferrer">WebBrain for Websites privacy documentation</a> for full details.', 'webbrain-ai-assistant-for-websites' ),
+					/* translators: 1: Privacy policy link, 2: Terms of Service link, 3: Documentation privacy link */
+					__( 'By default, WebBrain keeps usage counts and saves visitor messages and replies so authorized site managers can review Chat History in the WebBrain dashboard (site managers can turn off future saving under Settings → Save visitor chats). Review the <a href="%1$s" target="_blank" rel="noopener noreferrer">WebBrain Privacy Policy</a>, <a href="%2$s" target="_blank" rel="noopener noreferrer">Terms of Service</a>, and <a href="%3$s" target="_blank" rel="noopener noreferrer">WebBrain for Websites privacy documentation</a> for full details.', 'webbrain-ai-assistant-for-websites' ),
 					array(
 						'a' => array(
 							'href'   => array(),
@@ -429,6 +429,7 @@ class WebBrain_AI_Assistant_Settings {
 					)
 				),
 				esc_url( WEBBRAIN_AI_ASSISTANT_PRIVACY_URL ),
+				esc_url( WEBBRAIN_AI_ASSISTANT_TERMS_URL ),
 				esc_url( WEBBRAIN_AI_ASSISTANT_PRIVACY_DOCS_URL )
 			)
 		);
@@ -865,14 +866,13 @@ class WebBrain_AI_Assistant_Settings {
 					<p class="webbrain-legal-links">
 						<a href="<?php echo esc_url( WEBBRAIN_AI_ASSISTANT_PRIVACY_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Privacy Policy', 'webbrain-ai-assistant-for-websites' ); ?></a>
 						&middot;
+						<a href="<?php echo esc_url( WEBBRAIN_AI_ASSISTANT_TERMS_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Terms of Service', 'webbrain-ai-assistant-for-websites' ); ?></a>
+						&middot;
 						<a href="<?php echo esc_url( WEBBRAIN_AI_ASSISTANT_PRIVACY_DOCS_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Websites Privacy & Safety Docs', 'webbrain-ai-assistant-for-websites' ); ?></a>
 						&middot;
 						<a href="<?php echo esc_url( WEBBRAIN_AI_ASSISTANT_DOCS_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Documentation', 'webbrain-ai-assistant-for-websites' ); ?></a>
 						&middot;
 						<a href="<?php echo esc_url( WEBBRAIN_AI_ASSISTANT_LICENSE_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Embed Widget License (GPL-3.0)', 'webbrain-ai-assistant-for-websites' ); ?></a>
-					</p>
-					<p class="description">
-						<?php esc_html_e( 'Terms note: WebBrain does not currently publish a separate Terms of Service page URL for websites. Review the Documentation and Privacy Policy linked above before enabling.', 'webbrain-ai-assistant-for-websites' ); ?>
 					</p>
 				</div>
 

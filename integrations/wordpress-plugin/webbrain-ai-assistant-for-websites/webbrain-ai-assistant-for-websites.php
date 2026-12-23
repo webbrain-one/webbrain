@@ -29,6 +29,7 @@ define( 'WEBBRAIN_AI_ASSISTANT_EMBED_URL', 'https://sites.webbrain.one/embed.js'
 define( 'WEBBRAIN_AI_ASSISTANT_DASHBOARD_URL', 'https://sites.webbrain.one/dashboard' );
 define( 'WEBBRAIN_AI_ASSISTANT_DOCS_URL', 'https://www.webbrain.one/docs/websites/' );
 define( 'WEBBRAIN_AI_ASSISTANT_PRIVACY_URL', 'https://www.webbrain.one/privacy' );
+define( 'WEBBRAIN_AI_ASSISTANT_TERMS_URL', 'https://www.webbrain.one/terms' );
 define( 'WEBBRAIN_AI_ASSISTANT_PRIVACY_DOCS_URL', 'https://www.webbrain.one/docs/websites/#privacy' );
 define( 'WEBBRAIN_AI_ASSISTANT_LICENSE_URL', 'https://github.com/webbrain-one/webbrain/blob/main/LICENSE' );
 

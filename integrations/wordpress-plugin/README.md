@@ -26,5 +26,6 @@ find integrations/wordpress-plugin/webbrain-ai-assistant-for-websites -name '*.p
 - Product page: https://www.webbrain.one/websites/
 - Documentation: https://www.webbrain.one/docs/websites/
 - Privacy Policy: https://www.webbrain.one/privacy
+- Terms of Service: https://www.webbrain.one/terms
 - Dashboard: https://sites.webbrain.one/dashboard
 - Embed widget source (GPL-3.0-or-later): https://github.com/webbrain-one/webbrain/tree/main/integrations/embed

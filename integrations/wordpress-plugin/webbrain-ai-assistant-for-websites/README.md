@@ -58,5 +58,6 @@ add_filter( 'webbrain_ai_assistant_should_load', function ( $should_load, $setti
 - Documentation: https://www.webbrain.one/docs/websites/
 - Privacy & safety docs: https://www.webbrain.one/docs/websites/#privacy
 - Privacy Policy: https://www.webbrain.one/privacy
+- Terms of Service: https://www.webbrain.one/terms
 - Dashboard: https://sites.webbrain.one/dashboard
 - Embed widget license (GPL-3.0-or-later): https://github.com/webbrain-one/webbrain/blob/main/LICENSE

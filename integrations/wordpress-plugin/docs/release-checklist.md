@@ -1,8 +1,9 @@
 # Release Checklist — WebBrain – AI Assistant for Websites v1.0.0
 
-**Branch:** `feat/wordpress-plugin` (in `webbrain-one/webbrain`)  
+**Branch:** `feat/wordpress-plugin-and-terms` (in `webbrain-one/webbrain`)  
 **Plugin directory:** `integrations/wordpress-plugin/webbrain-ai-assistant-for-websites/`  
 **Distributable ZIP:** `integrations/wordpress-plugin/dist/webbrain-ai-assistant-for-websites-1.0.0.zip` (built via `scripts/build-zip.sh`, ignored by git)  
+**ZIP SHA-256:** `9e0a491c1daa47579c57dc60c3a569f874e098e85a57841be432fad0d16364b8`  
 **Screenshots:** `integrations/wordpress-plugin/assets/screenshot-1.png`, `screenshot-2.png`, `screenshot-3.png`
 
 ---
@@ -41,7 +42,7 @@
 ## Items That Could Not Be Verified Locally / Pre-Submission To-Dos
 
 - [ ] **Live public-domain end-to-end test:** Testing against `https://sites.webbrain.one/embed.js` with a real publisher Site ID, domain allowlist enforcement, live launcher rendering, dashboard config changes, and Chat History saving notice. (Local test environment used `WP_HTTP_BLOCK_EXTERNAL = true` and a placeholder `site_example_demo` ID.)
-- [ ] **Dedicated Terms of Service URL:** Live checks found `https://sites.webbrain.one/terms` returns `404` and `https://www.webbrain.one/terms` serves the homepage content. Publish a dedicated WebBrain for Websites Terms of Service page and add its URL to `includes/class-settings.php` and `readme.txt` before WordPress.org submission.
+- [x] **Dedicated Terms of Service URL:** Added `web/terms.html` (`https://www.webbrain.one/terms` and `https://www.webbrain.one/websites/terms`) and updated `includes/class-settings.php`, `readme.txt`, and `README.md` to link it.
 - [ ] **Full WooCommerce plugin activation:** Checkout/account exclusions were verified using stubbed WooCommerce functions rather than a live WooCommerce installation. Verify once on a staging site with real WooCommerce active.
 - [ ] **WP Consent API plugin live test:** Category lookup (`wp_has_consent()`) and event listener (`wp_listen_for_consent_change`) follow WP Consent API conventions, but were not tested against the live WP Consent API plugin.
 - [ ] **Gutenberg editor UI visual check:** Block registration and server-side render callback were tested; interactive block insertion in the Gutenberg editor UI was not screenshot-captured.
