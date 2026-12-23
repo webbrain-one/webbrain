@@ -7,9 +7,18 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 for (const browser of ['chrome', 'firefox']) {
   const prefix = path.join(ROOT, 'src', browser, 'src');
-  const { ADDITIONAL_PROVIDER_DEFAULTS, ADDITIONAL_PROVIDER_UI } = await import(
+  const { ADDITIONAL_PROVIDER_DEFAULTS, ADDITIONAL_PROVIDER_UI, usesInceptionDirectEndpoint } = await import(
     pathToFileURL(path.join(prefix, 'providers', 'provider-catalog.js')).href
   );
+
+  const inception = ADDITIONAL_PROVIDER_DEFAULTS.inception;
+  assert.equal(inception.enabled, false);
+  assert.equal(inception.baseUrl, 'https://api.inceptionlabs.ai/v1');
+  assert.equal(usesInceptionDirectEndpoint('inception', inception.baseUrl), true);
+  assert.equal(usesInceptionDirectEndpoint('inception', ` ${inception.baseUrl}/ `), true);
+  assert.equal(usesInceptionDirectEndpoint('inception', 'https://custom.example/v1'), false);
+  assert.equal(usesInceptionDirectEndpoint('inception', ''), false);
+  assert.equal(usesInceptionDirectEndpoint('inference', inception.baseUrl), false);
 
   const apiRoute = ADDITIONAL_PROVIDER_DEFAULTS['api-route'];
   assert.equal(apiRoute.type, 'openai');
@@ -369,7 +378,7 @@ for (const browser of ['chrome', 'firefox']) {
   assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.notholy.outputCostPerMillionUsd, 0.52, `${browser}: NotHoly output pricing mismatch`);
   assert.equal(ADDITIONAL_PROVIDER_UI.notholy.apiKeyPlaceholder, 'nh_live_...', `${browser}: NotHoly key placeholder mismatch`);
   assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.scrokroad.supportsStreamUsageOptions, true, `${browser}: Scrokroad stream usage options mismatch`);
-  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.scrokroad.maxOutputTokens, 131072, `${browser}: Scrokroad maxOutputTokens mismatch`);
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.scrokroad.maxOutputTokens, 32768, `${browser}: Scrokroad maxOutputTokens mismatch`);
   assert.equal(ADDITIONAL_PROVIDER_UI.scrokroad.apiKeyPlaceholder, 'sk_sr_...', `${browser}: Scrokroad key placeholder mismatch`);
 
   const manager = fs.readFileSync(path.join(prefix, 'providers', 'manager.js'), 'utf8');
@@ -459,6 +468,71 @@ for (const browser of ['chrome', 'firefox']) {
       );
     }
     await providers.updateProvider('bf16', { model: bf16Card.model });
+    const scrokroadCard = providers.providers.get('scrokroad');
+    assert.equal(scrokroadCard.supportsVision, false, `${browser}: Scrokroad's default model keeps vision off`);
+    for (const [model, vision] of [
+      ['qwen4-35b-uncensored', true],
+      ['glm-5.3-flash-uncensored', true],
+      ['kimi-k3.1-pro-uncensored', true],
+      ['deepseek-v4.1-flash', false],
+      ['deepseek-v4.1-flash-1214', false],
+      ['deepseek-v4.1-flash-uncensored-turbo', false],
+      ['glm-5.3-uncensored', false],
+      ['minimax-m3.1-flash', false],
+      ['waypoint-1.0', false],
+    ]) {
+      await providers.updateProvider('scrokroad', { apiKey: 'synthetic-scrokroad-key', model });
+      assert.equal(providers.providers.get('scrokroad').supportsVision, vision, `${browser}: Scrokroad vision mismatch for ${model}`);
+    }
+    await providers.updateProvider('scrokroad', { model: scrokroadCard.model });
+    // Cards saved before the vision flag flipped, through load(): what is stored, what is used, and no write on reload.
+    const { supportsVision: _flag, ...savedScrokroad } = structuredClone(ADDITIONAL_PROVIDER_DEFAULTS.scrokroad);
+    const savedCards = [
+      ['no vision key', {}, true],
+      ['vision false', { supportsVision: false }, true],
+      ['saved key', { supportsVision: false, apiKey: 'synthetic-scrokroad-key', configured: true }, false],
+      ['other model', { supportsVision: false, model: 'qwen4-35b-uncensored' }, false],
+      ['other base URL', { supportsVision: false, baseUrl: 'https://proxy.example.test/v1' }, false],
+    ];
+    const suiteChrome = globalThis.chrome;
+    const suiteBrowser = globalThis.browser;
+    try {
+      for (const [name, changes, flag] of savedCards) {
+        const local = { providers: { scrokroad: { ...savedScrokroad, configured: false, ...changes } } };
+        let providerWrites = 0;
+        const storage = { local: {
+          async get(keys) {
+            return Object.fromEntries([keys].flat().filter(key => key in local).map(key => [key, structuredClone(local[key])]));
+          },
+          async set(values) {
+            if ('providers' in values) providerWrites += 1;
+            Object.assign(local, structuredClone(values));
+          },
+          async remove(keys) { for (const key of [keys].flat()) delete local[key]; },
+        } };
+        globalThis.chrome = { storage };
+        globalThis.browser = globalThis.chrome;
+        const first = new ProviderManager();
+        await first.load();
+        const card = first.providers.get('scrokroad');
+        assert.equal(card.config.supportsVision, flag, `${browser}: Scrokroad saved card (${name}) flag`);
+        assert.equal(card.supportsVision, false, `${browser}: Scrokroad saved card (${name}) must not send images`);
+        for (const [key, value] of Object.entries(changes)) {
+          if (key !== 'supportsVision') assert.equal(card.config[key], value, `${browser}: Scrokroad saved card (${name}) keeps ${key}`);
+        }
+        await first.save();
+        providerWrites = 0;
+        const saved = structuredClone(local.providers);
+        const second = new ProviderManager();
+        await second.load();
+        assert.equal(providerWrites, 0, `${browser}: Scrokroad saved card (${name}) must not be rewritten on reload`);
+        assert.deepEqual(local.providers, saved);
+        assert.equal(second.providers.get('scrokroad').config.supportsVision, flag);
+      }
+    } finally {
+      globalThis.chrome = suiteChrome;
+      globalThis.browser = suiteBrowser;
+    }
     const morseProvider = providers.providers.get('morse');
     const morseTool = {
       type: 'function',

@@ -833,6 +833,8 @@ export default {
   "st.providers.ollama_warning.restart": "Tutup mana-mana aplikasi desktop Ollama yang sedang menggunakan port 11434, kemudian mulakan Ollama dengan arahan berikut:",
   "st.providers.ollama_warning.base_url": "Kekalkan URL asas Ollama WebBrain sebagai http://localhost:11434/v1. Ujian curl dalam terminal mungkin berjaya tanpa tetapan ini kerana ia tidak menghantar origin sambungan pelayar.",
   "st.providers.ollama_warning.link": "Baca pengumuman integrasi Ollama",
+  "st.providers.inception_wind_down.body": "API Mercury langsung Inception dan papan pemukaannya tersedia sehingga 28 Disember 2026. Selepas itu, titik akhir ini akan berhenti mengendalikan permintaan.",
+  "st.providers.inception_wind_down.link": "Baca notis penutupan Inception",
   "st.provider.field.model_custom": "Tersuai...",
   "st.vision.heading": "Penglihatan",
   "st.transcription.heading": "Pertuturan kepada teks",

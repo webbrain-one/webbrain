@@ -6,6 +6,9 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Fixed
+- Parallel tool calls from Chat Completions streams that omit the tool-call index, or reuse it, are no longer merged into one call in Chrome and Firefox, and OpenRouter reasoning is replayed after them.
+
 ## [56.0.0] - 2026-12-22
 
 ### Added
@@ -38,6 +41,10 @@ This changelog was generated from the repository Git history and release tags. V
 ### Fixed
 - Aligned the assistant-message **Copy** and **Share** buttons, with **Show on page**, on a single footer row in Chrome and Firefox. Share floated while Copy was a block, so the two could land on different lines.
 - Response sharing is now opt-in in Chrome and Firefox: the share dialog's page, prompt, trace, and screenshot options start unchecked, and the screenshot preview stays hidden until you include it.
+
+### Changed
+- Enabled image input on the Scrokroad card in Chrome and Firefox for the models that read WebBrain's vision connection test. The other listed models, including the default, keep vision off.
+- Lowered the Scrokroad card's default output limit from 131,072 to 32,768 tokens in Chrome and Firefox, so each request reserves less prepaid credit. Very long answers can be cut at that limit; it can be changed in Settings.
 
 ## [54.0.0] - 2026-12-20
 

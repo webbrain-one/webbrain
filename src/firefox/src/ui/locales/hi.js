@@ -1023,6 +1023,8 @@ export default {
   'st.providers.ollama_warning.restart': "पहले से ही पोर्ट 11434 रखने वाले किसी भी Ollama डेस्कटॉप ऐप को बंद करें, फिर इस कमांड के साथ Ollama शुरू करें:",
   'st.providers.ollama_warning.base_url': "WebBrain के Ollama बेस यूआरएल को http://localhost:11434/v1. पर सेट रखें, टर्मिनल कर्ल चेक अभी भी इस सेटिंग के बिना काम कर सकते हैं क्योंकि वे ब्राउज़र-एक्सटेंशन मूल नहीं भेजते हैं।",
   'st.providers.ollama_warning.link': "Ollama लॉन्च हैंडऑफ़ पढ़ें",
+  "st.providers.inception_wind_down.body": "Inception का सीधा Mercury API और डैशबोर्ड 28 दिसंबर 2026 तक उपलब्ध है। उसके बाद यह एंडपॉइंट अनुरोधों का जवाब देना बंद कर देगा।",
+  "st.providers.inception_wind_down.link": "Inception बंद होने की सूचना पढ़ें",
   'st.providers.compat.title': "उन्नत मॉडल अनुकूलता",
   'st.providers.compat.blurb': "इन्हें तब तक ऑटो पर रखें जब तक कि मॉडल या एंडपॉइंट एक अलग अनुरोध अनुबंध का दस्तावेजीकरण न कर दे।",
   'st.providers.compat.preset': "अनुकूलता पूर्व निर्धारित",

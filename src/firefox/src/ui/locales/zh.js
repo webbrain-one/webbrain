@@ -810,6 +810,8 @@ export default {
   "st.providers.ollama_warning.restart": "退出任何正在占用 11434 端口的 Ollama 桌面应用，然后使用以下命令启动 Ollama：",
   "st.providers.ollama_warning.base_url": "请将 WebBrain 的 Ollama 基础 URL 保持为 http://localhost:11434/v1。终端中的 curl 测试即使没有此设置也可能成功，因为它们不会发送浏览器扩展源。",
   "st.providers.ollama_warning.link": "阅读 Ollama 集成公告",
+  "st.providers.inception_wind_down.body": "Inception 的直接 Mercury API 和控制台可使用至 2026 年 12 月 28 日。之后，此端点将停止处理请求。",
+  "st.providers.inception_wind_down.link": "阅读 Inception 关闭通知",
   "st.provider.field.model_custom": "自定义...",
   "st.vision.heading": "视觉",
   "st.transcription.heading": "语音转文字",

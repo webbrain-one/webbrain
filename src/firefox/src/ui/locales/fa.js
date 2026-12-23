@@ -1023,6 +1023,8 @@ export default {
   'st.providers.ollama_warning.restart': "از هر برنامه دسکتاپ Ollama که قبلاً پورت 11434 را نگه داشته است، خارج شوید، سپس Ollama را با این دستور شروع کنید:",
   'st.providers.ollama_warning.base_url': "نشانی وب پایه WebBrain Ollama را روی http://localhost:11434/v1. تنظیم کنید بررسی‌های پیچ‌خوردگی ترمینال همچنان می‌توانند بدون این تنظیم کار کنند زیرا مبدا برنامه افزودنی مرورگر را ارسال نمی‌کنند.",
   'st.providers.ollama_warning.link': "دست‌انداز راه‌اندازی Ollama را بخوانید",
+  "st.providers.inception_wind_down.body": "API مستقیم Mercury از Inception و داشبورد آن تا ۲۸ دسامبر ۲۰۲۶ در دسترس هستند. پس از آن، این نقطه پایانی دیگر به درخواست‌ها پاسخ نخواهد داد.",
+  "st.providers.inception_wind_down.link": "اطلاعیه تعطیلی Inception را بخوانید",
   'st.providers.compat.title': "سازگاری مدل های پیشرفته",
   'st.providers.compat.blurb': "اینها را در حالت خودکار نگه دارید مگر اینکه مدل یا نقطه پایانی قرارداد درخواست دیگری را مستند کند.",
   'st.providers.compat.preset': "از پیش تعیین شده سازگاری",

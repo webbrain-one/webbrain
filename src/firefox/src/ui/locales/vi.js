@@ -1023,6 +1023,8 @@ export default {
   'st.providers.ollama_warning.restart': "Thoát khỏi mọi ứng dụng máy tính để bàn Ollama đang giữ cổng 11434, sau đó khởi động Ollama bằng lệnh này:",
   'st.providers.ollama_warning.base_url': "Giữ URL cơ sở Ollama của WebBrain được đặt thành http://localhost:11434/v1. Kiểm tra độ cong của thiết bị đầu cuối vẫn có thể hoạt động mà không cần cài đặt này vì chúng không gửi nguồn gốc tiện ích mở rộng trình duyệt.",
   'st.providers.ollama_warning.link': "Đọc bản giới thiệu Ollama",
+  "st.providers.inception_wind_down.body": "API Mercury trực tiếp của Inception và bảng điều khiển của hãng khả dụng đến ngày 28 tháng 12 năm 2026. Sau thời điểm đó, endpoint này sẽ ngừng xử lý các yêu cầu.",
+  "st.providers.inception_wind_down.link": "Đọc thông báo đóng cửa của Inception",
   'st.providers.compat.title': "Khả năng tương thích mô hình nâng cao",
   'st.providers.compat.blurb': "Giữ những thông tin này ở chế độ Tự động trừ khi mô hình hoặc điểm cuối ghi lại một hợp đồng yêu cầu khác.",
   'st.providers.compat.preset': "cài sẵn khả năng tương thích",

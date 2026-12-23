@@ -46877,9 +46877,23 @@ test('every webbrain.one page shares one footer', () => {
     // The homepage adds a no-JavaScript language list.
     return block[0].replace(/\n\s*<div class="wb-footer-languages">[\s\S]*?<\/div>/, '');
   };
-  const blogPosts = fs.readdirSync(path.join(ROOT, 'web/blog'), { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(ROOT, 'web/blog', entry.name, 'index.html')))
-    .map((entry) => `web/blog/${entry.name}/index.html`);
+  // Blog pages include the English archive plus every /blog/<lang>/ tree.
+  const blogLocales = new Set(
+    JSON.parse(fs.readFileSync(path.join(ROOT, 'web/build/languages.json'), 'utf8')).map((l) => l.code),
+  );
+  const blogPosts = [];
+  for (const entry of fs.readdirSync(path.join(ROOT, 'web/blog'), { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name === 'posts' || entry.name === 'tag') continue;
+    const base = path.join(ROOT, 'web/blog', entry.name);
+    if (fs.existsSync(path.join(base, 'index.html'))) blogPosts.push(`web/blog/${entry.name}/index.html`);
+    if (!blogLocales.has(entry.name)) continue;
+    for (const sub of fs.readdirSync(base, { withFileTypes: true })) {
+      if (sub.isDirectory() && sub.name !== 'tag'
+          && fs.existsSync(path.join(base, sub.name, 'index.html'))) {
+        blogPosts.push(`web/blog/${entry.name}/${sub.name}/index.html`);
+      }
+    }
+  }
   const docsPages = [];
   const walk = (dir) => {
     for (const entry of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
@@ -46903,7 +46917,7 @@ test('every webbrain.one page shares one footer', () => {
     ...blogPosts,
     ...docsPages,
   ]) {
-    const locale = rel.match(/^web\/docs\/([a-z]{2})\//)?.[1];
+    const locale = rel.match(/^web\/(?:docs|blog)\/([a-z]{2})\//)?.[1];
     const localizedHome = locale && `web/${locale}/index.html`;
     const expectedFooter = localizedHome && fs.existsSync(path.join(ROOT, localizedHome)) ? footerOf(localizedHome) : reference;
     assert.equal(footerOf(rel), expectedFooter, `${rel}: footer differs from its homepage footer`);
@@ -46943,6 +46957,46 @@ test('the Desktop page moves its language options into a top select box', () => 
     assert.match(html, /window\.location\.assign\(route\)/, `${rel}: the select should navigate on change`);
     // The header wraps on narrow viewports so the picker and link fit.
     assert.match(html, /@media \(max-width: 520px\)[\s\S]*?\.desktop-nav \{ flex-wrap: wrap/, `${rel}: header should wrap on narrow screens`);
+  }
+});
+
+test('the blog is localized into every site language with a top language picker', () => {
+  const locales = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/build/languages.json'), 'utf8'));
+  const codes = locales.map((l) => l.code);
+  const optionPattern = new RegExp(
+    codes.map((code) => `<option value="${code}"`).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'),
+    'g',
+  );
+  // The blog index and every locale's blog index exist and carry the picker.
+  const blogIndexPages = ['web/blog/index.html'].concat(
+    codes.filter((code) => code !== 'en').map((code) => `web/blog/${code}/index.html`),
+  );
+  for (const rel of blogIndexPages) {
+    const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    const optionCodes = [...html.matchAll(/<select class="lang-dropdown"[\s\S]*?<\/select>/g)]
+      .flatMap((m) => [...m[0].matchAll(/<option value="([a-z]{2})"/g)].map((o) => o[1]));
+    assert.ok(optionCodes.length, `${rel}: top language select missing`);
+    assert.deepEqual([...new Set(optionCodes)].sort(), [...codes].sort(), `${rel}: picker should list every site language`);
+  }
+  // Every English post exists in every locale with matching hreflang alternates.
+  const englishPosts = fs.readdirSync(path.join(ROOT, 'web/blog'), { withFileTypes: true })
+    .filter((e) => e.isDirectory() && !['posts', 'tag', ...codes].includes(e.name)
+      && fs.existsSync(path.join(ROOT, 'web/blog', e.name, 'index.html')))
+    .map((e) => e.name);
+  assert.ok(englishPosts.length > 10, 'blog: English posts should be found');
+  for (const slug of englishPosts) {
+    for (const code of codes) {
+      const rel = code === 'en' ? `web/blog/${slug}/index.html` : `web/blog/${code}/${slug}/index.html`;
+      assert.ok(fs.existsSync(path.join(ROOT, rel)), `blog: ${slug} missing in ${code}`);
+      const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+      const language = locales.find((l) => l.code === code);
+      assert.ok(html.startsWith('<!DOCTYPE html>\n<html lang="' + code + '"'), `${rel}: wrong html lang`);
+      if (language.dir === 'rtl') assert.ok(html.includes(`<html lang="${code}" dir="rtl">`), `${rel}: RTL locale should set dir="rtl"`);
+      const hreflangs = [...html.matchAll(/<link rel="alternate" hreflang="([a-z-]+)"/g)].map((m) => m[1]);
+      assert.ok(hreflangs.includes('en') && hreflangs.includes(code) && hreflangs.includes('x-default'),
+        `${rel}: hreflang alternates incomplete`);
+      assert.ok(html.includes(`"inLanguage": "${language.bcp47}"`), `${rel}: JSON-LD inLanguage missing`);
+    }
   }
 });
 
@@ -81009,6 +81063,23 @@ test('_defaultConfigs: migrates untouched shipped provider defaults without pinn
       nodecodeCustom,
     );
 
+    const scrokroadUntouched = { model: 'deepseek-v4.1-flash-uncensored', configured: false, apiKey: '' };
+    for (const stored of [scrokroadUntouched, { ...scrokroadUntouched, supportsVision: false }]) {
+      const scrokroad = mgr._migrateStoredProviderConfigs({ scrokroad: stored }).scrokroad;
+      assert.equal(scrokroad.model, defaults.scrokroad.model);
+      assert.equal(scrokroad.supportsVision, true);
+      assert.deepEqual(mgr._migrateStoredProviderConfigs({ scrokroad }).scrokroad, scrokroad);
+    }
+    for (const custom of [
+      { model: 'custom/model' },
+      { apiKey: 'kept' },
+      { configured: true },
+      { baseUrl: 'https://proxy.example.test/v1' },
+    ]) {
+      const stored = { ...scrokroadUntouched, supportsVision: false, ...custom };
+      assert.deepEqual(mgr._migrateStoredProviderConfigs({ scrokroad: stored }).scrokroad, stored);
+    }
+
     const heliconeVision = mgr._migrateStoredProviderConfigs({
       helicone: {
         model: 'chatgpt-4o-latest',
@@ -82833,6 +82904,153 @@ test('Ask stream aggregation exposes text live but withholds tool calls until re
     assert.equal(result.toolCalls?.[0]?.function?.name, 'read_page', `${label}: completed tool call missing`);
     assert.deepEqual(result.responseItems, responseItems, `${label}: completed replay items missing`);
     assert.equal(result.finishReason, 'tool_calls', `${label}: terminal stream reasons should reach aggregation`);
+  }
+});
+
+test('streamed tool-call deltas group by id, index and name in Ask and streamed runs', async () => {
+  const call = (id, name, args, extra = {}) => ({ ...extra, ...(id ? { id } : {}), function: { ...(name ? { name } : {}), arguments: args } });
+  const both = [['a', 'fetch_url', '{"url":"1"}'], ['b', 'fetch_url', '{"url":"2"}']];
+  // Each case lists the chunks of one response, then the calls they describe.
+  const cases = {
+    'parallel calls without index, one per chunk': [
+      [[call('a', 'fetch_url', '{"url":"1"}')], [call('b', 'fetch_url', '{"url":"2"}')]], both],
+    'parallel calls without index, in one chunk': [
+      [[call('a', 'fetch_url', '{"url":"1"}'), call('b', 'fetch_url', '{"url":"2"}')]], both],
+    'parallel calls without index or id': [
+      [[call('', 'fetch_url', '{"url":"1"}')], [call('', 'fetch_url', '{"url":"2"}')]],
+      [['', 'fetch_url', '{"url":"1"}'], ['', 'fetch_url', '{"url":"2"}']]],
+    'parallel calls that all use index 0': [
+      [[call('a', 'fetch_url', '{"url":"1"}', { index: 0 })], [call('b', 'fetch_url', '{"url":"2"}', { index: 0 })]], both],
+    'argument pieces without id or index follow the latest call': [
+      [[call('a', 'fetch_url', '{"url":')], [call('', '', '"1"}')], [call('b', 'fetch_url', '{"url":')], [call('', '', '"2"}')]], both],
+    'id repeated on every piece': [
+      [[call('a', 'fetch_url', '{"url":')], [call('a', '', '"1"}')], [call('b', 'fetch_url', '{"url":')], [call('b', '', '"2"}')]], both],
+    'id that arrives after the name': [
+      [[call('', 'fetch_url', '', { index: 0 })], [call('a', '', '{"url":"1"}', { index: 0 })]], [both[0]]],
+    'a new id on every piece of one indexed call': [
+      [[call('x', 'fetch_url', '{"url":', { index: 0 })], [call('a', '', '"1"}', { index: 0 })]], [both[0]]],
+    'normal indexes with interleaved argument pieces': [
+      [[call('a', 'fetch_url', '', { index: 0 })], [call('b', 'fetch_url', '', { index: 1 })],
+        [call('', '', '{"url":"1"}', { index: 0 })], [call('', '', '{"url":"2"}', { index: 1 })]], both],
+    'the same index for both calls, interleaved pieces repeating the id': [
+      [[call('a', 'fetch_url', '{"url":', { index: 0 })], [call('b', 'fetch_url', '{"url":', { index: 0 })],
+        [call('a', '', '"1"}', { index: 0 })], [call('b', '', '"2"}', { index: 0 })]], both],
+  };
+  for (const [index, [label, AgentClass]] of [['chrome', AgentCh], ['firefox', AgentFx]].entries()) {
+    for (const [caseIndex, [name, [chunks, expected]]] of Object.entries(cases).entries()) {
+      const flatten = calls => calls.map(item => [item.id || '', item.function.name, item.function.arguments]);
+      const stream = async function* () {
+        for (const content of chunks) yield { type: 'tool_call', content: structuredClone(content) };
+        yield { type: 'done' };
+      };
+
+      const askAgent = new AgentClass({});
+      askAgent._checkCostAllowance = async () => null;
+      askAgent._recordCostUsage = async () => null;
+      const ask = await askAgent._chatStreamWithCostAllowance({ chatStream: stream }, [{ role: 'user', content: 'go' }], {}, {});
+      assert.deepEqual(flatten(ask.toolCalls), expected, `${label}/Ask: ${name}`);
+
+      let calls = 0;
+      const provider = {
+        supportsTools: true,
+        supportsVision: false,
+        promptTier: 'full',
+        contextWindow: 128000,
+        model: 'test-model',
+        name: 'test-provider',
+        async *chatStream() {
+          if (calls++ === 0) yield* stream();
+          else {
+            yield { type: 'tool_call', content: executionToolResponses('grouped')[1].toolCalls };
+            yield { type: 'done' };
+          }
+        },
+      };
+      const agent = new AgentClass({ getActive: () => provider, getVisionProvider: async () => null });
+      const tabId = 9600 + index * 50 + caseIndex;
+      configurePlanOnlyGuardAgent(agent, tabId);
+      const executed = [];
+      const finish = agent.executeTool;
+      agent.executeTool = async (toolTabId, toolName, args) => {
+        if (toolName === 'done') return finish(toolTabId, toolName, args);
+        executed.push([toolName, args.url]);
+        return { success: true, text: 'Page.' };
+      };
+      await agent.processMessageStream(tabId, 'Fetch the pages.', () => { }, 'act');
+      assert.deepEqual(executed, expected.map(([, toolName, args]) => [toolName, JSON.parse(args).url]), `${label}/stream: ${name}`);
+    }
+  }
+});
+
+test('Ask runs every parallel tool call of a Chat Completions stream that omits the index', async () => {
+  const originalFetch = globalThis.fetch;
+  try {
+    for (const [index, [label, AgentClass, Provider]] of [
+      ['chrome', AgentCh, OpenAIProviderCh],
+      ['firefox', AgentFx, OpenAIProviderFx],
+    ].entries()) {
+      const toolCall = (id, url) => ({ tool_calls: [{ id, type: 'function', function: { name: 'fetch_url', arguments: JSON.stringify({ url }) } }] });
+      const turns = [
+        [toolCall('call_a', 'https://a.example.test/'), toolCall('call_b', 'https://b.example.test/')],
+        [{ content: 'Both pages read.' }],
+      ];
+      const requests = [];
+      globalThis.fetch = async (_url, init) => {
+        requests.push(JSON.parse(init.body));
+        const deltas = turns.shift() || [{ content: 'Unexpected turn.' }];
+        const events = [
+          ...deltas.map(delta => ({ choices: [{ delta }] })),
+          { choices: [{ delta: {}, finish_reason: 'stop' }] },
+        ];
+        return new Response(`${events.map(event => `data: ${JSON.stringify(event)}\n\n`).join('')}data: [DONE]\n\n`, {
+          status: 200,
+          headers: { 'Content-Type': 'text/event-stream' },
+        });
+      };
+      const provider = new Provider({
+        providerName: 'gateway',
+        baseUrl: 'https://gateway.example.test/v1',
+        model: 'test-model',
+        apiKey: 'test',
+        supportsAskStreaming: true,
+      });
+      const agent = new AgentClass({ getActive: () => provider, getVisionProvider: async () => null });
+      agent._maybeEmitAskModeHandoff = async () => { };
+      const tabId = 9590 + index;
+      configurePlanOnlyGuardAgent(agent, tabId);
+      agent.conversationModes.set(tabId, 'ask');
+      agent._maybeRunPlannerGate = async (_tabId, messages, enriched) => {
+        messages.push(enriched);
+        return { proceed: true, requestKind: 'execute', requiresStateChange: false };
+      };
+      agent._startTraceRun = async () => null;
+      agent._endTraceRun = () => { };
+      const executed = [];
+      agent.executeTool = async (_tabId, name, args) => {
+        executed.push([name, args.url]);
+        return { success: true, text: 'Page.' };
+      };
+
+      const final = await agent.processMessage(
+        tabId,
+        'Read both pages.',
+        () => { },
+        'ask',
+        [],
+        { interactiveChat: true, askStreamingEnabled: true },
+      );
+
+      assert.deepEqual(
+        executed,
+        [['fetch_url', 'https://a.example.test/'], ['fetch_url', 'https://b.example.test/']],
+        `${label}: both calls must run`,
+      );
+      assert.equal(final, 'Both pages read.', `${label}: final answer mismatch`);
+      const replayed = requests[1].messages.find(message => message.tool_calls)?.tool_calls;
+      assert.deepEqual(replayed?.map(item => item.id), ['call_a', 'call_b'], `${label}: the next request must replay both calls`);
+    }
+  } finally {
+    globalThis.fetch = originalFetch;
   }
 });
 

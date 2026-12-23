@@ -36,6 +36,37 @@ export function preserveToolCallSignature(target, delta) {
   }
 }
 
+// Returns a function that maps each streamed tool-call delta to the key of the
+// call it belongs to. Some OpenAI-compatible endpoints send parallel calls with
+// no index, or all with index 0, so the index alone would join them into one
+// call. Only a delta with a function name can open a call: argument pieces may
+// have no id, or a new one each time. A repeated id stays with its call when
+// pieces from calls sharing an index interleave.
+export function createToolCallKeys() {
+  const calls = [];
+  return (delta) => {
+    const { index, id } = delta;
+    const named = Boolean(delta.function?.name);
+    const indexed = Number.isInteger(index);
+    const sameId = id ? calls.findLast(call => call.id === id) : undefined;
+    let call = indexed
+      ? (sameId?.index === index
+        ? sameId
+        : calls.findLast(item => item.index === index))
+      : sameId || calls.at(-1);
+    const continues = indexed ? !id || !call?.id || call.id === id : Boolean(sameId);
+    if (!call || (named && call.named && !continues)) {
+      let key = indexed ? index : calls.length;
+      while (calls.some(item => item.key === key)) key++;
+      call = { key, index: indexed ? index : key, id: '', named: false };
+      calls.push(call);
+    }
+    if (id) call.id = id;
+    if (named) call.named = true;
+    return call.key;
+  };
+}
+
 function isGoogleVertexOpenAIEndpoint(baseUrl = '') {
   const raw = String(baseUrl || '').trim().replace(/\/+$/, '');
   if (/^https:\/\/\{vertex_endpoint\}\/v1(?:beta1)?\/projects\/[^/]+\/locations\/[^/]+\/endpoints\/openapi$/i.test(raw)) {
@@ -224,6 +255,17 @@ const TEXT_ONLY_ROUTER_MODELS = new Map([
     'kimi-k3.1-pro-abliterated',
     'deepseek-v4-pro-uncensored',
     'beam-1-free',
+  ])],
+  // glm-5.3-uncensored and waypoint-1.0 take no images. The others accept them
+  // but misread the short code in the vision connection test.
+  ['scrokroad', new Set([
+    'deepseek-v4.1-flash',
+    'deepseek-v4.1-flash-1214',
+    'deepseek-v4.1-flash-uncensored',
+    'deepseek-v4.1-flash-uncensored-turbo',
+    'glm-5.3-uncensored',
+    'minimax-m3.1-flash',
+    'waypoint-1.0',
   ])],
 ]);
 

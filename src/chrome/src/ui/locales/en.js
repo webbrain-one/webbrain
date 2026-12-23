@@ -1038,6 +1038,8 @@ export default {
   'st.providers.models_loaded': '{count} models loaded',
   'st.providers.select_loaded_model': 'Select loaded model',
   'st.providers.get_api_key': 'Get API key',
+  'st.providers.inception_wind_down.body': 'Inception’s direct Mercury API and dashboard are available through December 28, 2026. After that, this endpoint stops serving requests.',
+  'st.providers.inception_wind_down.link': 'Read the Inception shutdown notice',
   'st.providers.ollama_warning.label': 'Ollama FAQ',
   'st.providers.ollama_warning.title': 'Why does Ollama on localhost return 403?',
   'st.providers.ollama_warning.body': 'Recent Ollama versions can reject requests from browser-extension origins even when Ollama is running on the same machine. WebBrain sends a chrome-extension://… or moz-extension://… Origin, and Ollama may return 403 unless those origins are allowed.',

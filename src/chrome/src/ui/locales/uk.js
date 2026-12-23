@@ -833,6 +833,8 @@ export default {
   "st.providers.ollama_warning.restart": "Закрийте настільну програму Ollama, якщо вона вже використовує порт 11434, а потім запустіть Ollama такою командою:",
   "st.providers.ollama_warning.base_url": "Залиште базову URL-адресу Ollama у WebBrain як http://localhost:11434/v1. Перевірки curl у терміналі можуть працювати без цього налаштування, оскільки вони не надсилають джерело розширення браузера.",
   "st.providers.ollama_warning.link": "Прочитати оголошення про інтеграцію Ollama",
+  "st.providers.inception_wind_down.body": "Прямий API Mercury від Inception та його панель доступні до 28 грудня 2026 року. Після цього кінцева точка перестане обробляти запити.",
+  "st.providers.inception_wind_down.link": "Прочитати сповіщення про закриття Inception",
   "st.provider.field.model_custom": "Власна...",
   "st.vision.heading": "Зір",
   "st.transcription.heading": "Мовлення в текст",

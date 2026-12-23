@@ -810,6 +810,8 @@ export default {
   "st.providers.ollama_warning.restart": "ปิดแอปเดสก์ท็อป Ollama ที่กำลังใช้พอร์ต 11434 แล้วเริ่ม Ollama ด้วยคำสั่งต่อไปนี้:",
   "st.providers.ollama_warning.base_url": "ตั้งค่า URL ฐาน Ollama ของ WebBrain ไว้ที่ http://localhost:11434/v1 การทดสอบ curl ในเทอร์มินัลอาจทำงานได้โดยไม่มีการตั้งค่านี้ เพราะไม่ได้ส่ง origin ของส่วนขยายเบราว์เซอร์",
   "st.providers.ollama_warning.link": "อ่านประกาศการผสานรวม Ollama",
+  "st.providers.inception_wind_down.body": "Mercury API โดยตรงของ Inception และแดชบอร์ดจะใช้งานได้ถึงวันที่ 28 ธันวาคม 2026 หลังจากนั้น เอนด์พอยต์นี้จะหยุดให้บริการคำขอ",
+  "st.providers.inception_wind_down.link": "อ่านประกาศการปิดตัวของ Inception",
   "st.provider.field.model_custom": "กำหนดเอง...",
   "st.vision.heading": "การมองเห็น",
   "st.transcription.heading": "แปลงเสียงพูดเป็นข้อความ",

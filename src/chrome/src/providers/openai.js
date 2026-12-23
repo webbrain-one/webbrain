@@ -21,6 +21,7 @@ import {
   openRouterMuseToolOptions,
   mandatoryReasoningOptions,
   isTextOnlyRouterModel,
+  createToolCallKeys,
 } from './provider-compatibility.js';
 import { normalizeRuntimeTraceConfig } from '../trace/runtime-config.js';
 import { canonicalizeOllamaBaseUrl } from './context-windows.js';
@@ -1330,6 +1331,7 @@ export class OpenAICompatibleProvider extends BaseLLMProvider {
       const keepReasoningReplay = this._reasoningReplayIdentity() !== null;
       const reasoningDetails = [];
       const replayCalls = new Map();
+      const replayCallKey = createToolCallKeys();
       const replayItems = () => openRouterReplayItems(
         { ...this.config, baseUrl: this.baseUrl, model: this.model }, reasoningDetails,
         [...replayCalls.entries()].sort(([a], [b]) => a - b).map(([, call]) => call),
@@ -1408,7 +1410,10 @@ export class OpenAICompatibleProvider extends BaseLLMProvider {
           if (keepReasoningReplay) {
             accumulateReasoningDetails(reasoningDetails, delta?.reasoning_details);
             for (const call of delta?.tool_calls || []) {
-              if (call.id) replayCalls.set(call.index ?? 0, { id: call.id });
+              // Same keys as the agent's accumulator, so the replayed ids match its
+              // calls. Pieces without an id still count: they can open a call.
+              const key = replayCallKey(call);
+              if (call.id) replayCalls.set(key, { id: call.id });
             }
           }
           const reasoningDelta = delta?.reasoning_content || delta?.reasoning;

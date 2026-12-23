@@ -1006,6 +1006,8 @@ export default {
   "st.providers.ollama_warning.restart": "סגרו כל יישום שולחני של Ollama שכבר משתמש ביציאה 11434, ואז הפעילו את Ollama באמצעות הפקודה הבאה:",
   "st.providers.ollama_warning.base_url": "השאירו את כתובת הבסיס של Ollama ב-WebBrain על http://localhost:11434/v1. בדיקות curl במסוף עשויות לעבוד ללא הגדרה זו, משום שהן אינן שולחות מקור של הרחבת דפדפן.",
   "st.providers.ollama_warning.link": "קראו את הודעת השילוב עם Ollama",
+  "st.providers.inception_wind_down.body": "ה-API הישיר של Mercury של Inception ולוח הבקרה זמינים עד 28 בדצמבר 2026. לאחר מכן, נקודת קצה זו תפסיק לטפל בבקשות.",
+  "st.providers.inception_wind_down.link": "קראו את הודעת הסגירה של Inception",
   "st.providers.webbrain_note.body": "שימוש יומי חינמי ב-WebBrain Compass כלול. בקשות עוברות דרך api.webbrain.one; כברירת מחדל אנו רושמים מטא נתונים עבור מכסה וניפוי באגים, לא טקסט הנחיה, תוכן עמוד, צילומי מסך או תגובות מודל. {privacyLink}. לשימוש נוסף, הירשם בכתובת {subscribeLink}. נהל חיוב ב {accountLink}.",
   "st.providers.webbrain_note.privacy_link": "מדיניות פרטיות",
   "st.skills.desc_html": "מיומנויות יכולות להוסיף הוראות להנחיית המערכת הראשית של WebBrain ולחשוף כלים כאשר הן כוללות מניפסט <code>webbrain-tools</code>. ‏FreeSkillz.xyz מופעל כברירת מחדל וניתן להסירו מהרשימה שלהלן.",

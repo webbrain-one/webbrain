@@ -1,48 +1,48 @@
 {
   "schema": "murshid-updates/1",
-  "currentRelease": "0.1.11",
+  "currentRelease": "0.1.12",
   "platforms": {
     "darwin-universal": {
-      "version": "0.1.11",
+      "version": "0.1.12",
       "installer": {
-        "url": "https://murshid.one/download/Murshid-0.1.11-macos-universal.dmg",
-        "size": 297695297,
-        "sha256": "8e622d5482db5fdd43a738e1e7297826257a64f1f2a08f283a49f92d4d726760"
+        "url": "https://murshid.one/download/Murshid-0.1.12-macos-universal.dmg",
+        "size": 298305954,
+        "sha256": "05236ad0e527557d21620cb591cb9f6b76f62a50305e39794ba389bb5828d20d"
       },
       "update": {
-        "url": "https://murshid.one/download/Murshid-0.1.11-macos-universal.zip",
-        "size": 288053529,
-        "sha256": "bf6a0381c2ba6c2f28548739ba8464932718fdc94196e968cf1251ca921a6cc5"
+        "url": "https://murshid.one/download/Murshid-0.1.12-macos-universal.zip",
+        "size": 288610355,
+        "sha256": "086e8aa76c3ed1d585d763ef2647c8b3d7114d7b666940c83fb973c642aa2ec6"
       }
     },
     "win32-x64": {
-      "version": "0.1.11",
+      "version": "0.1.12",
       "installer": {
-        "url": "https://murshid.one/download/Murshid-0.1.11-windows-x64-setup.exe",
-        "size": 160295792,
-        "sha256": "99bc275cc9b214a791f02df01139cf8f3f10a8fe8408f6c7fe2277ccf8158a56"
+        "url": "https://murshid.one/download/Murshid-0.1.12-windows-x64-setup.exe",
+        "size": 160526635,
+        "sha256": "6c525ae6b7dc042eefda3435fd315d77b0a5dac8cf6294b383671f7edc0e54a9"
       }
     },
     "linux-x64": {
-      "version": "0.1.11",
+      "version": "0.1.12",
       "installer": {
-        "url": "https://murshid.one/download/Murshid-0.1.11-linux-x86_64.AppImage",
-        "size": 182976228,
-        "sha256": "f85eb6980271f78d335dd1e5eaa432dd7ab7d41f0eac1de69fc9b4fbbeb50d5d"
+        "url": "https://murshid.one/download/Murshid-0.1.12-linux-x86_64.AppImage",
+        "size": 183214117,
+        "sha256": "561a3e58be8d054ca410c660919beee0bd923fed4c7da1afa5c8434d1ca9abd1"
       }
     }
   },
   "releases": [
     {
-      "version": "0.1.11",
+      "version": "0.1.12",
       "updateTo": {
-        "version": "0.1.11",
-        "name": "0.1.11",
+        "version": "0.1.12",
+        "name": "0.1.12",
         "notes": "Murshid browser update.",
-        "pub_date": "2026-12-18T01:23:22.977Z",
-        "url": "https://murshid.one/download/Murshid-0.1.11-macos-universal.zip",
-        "size": 288053529,
-        "sha256": "bf6a0381c2ba6c2f28548739ba8464932718fdc94196e968cf1251ca921a6cc5"
+        "pub_date": "2026-12-22T11:46:21.660Z",
+        "url": "https://murshid.one/download/Murshid-0.1.12-macos-universal.zip",
+        "size": 288610355,
+        "sha256": "086e8aa76c3ed1d585d763ef2647c8b3d7114d7b666940c83fb973c642aa2ec6"
       }
     }
   ]

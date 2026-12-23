@@ -1033,6 +1033,8 @@ export default {
   'st.providers.ollama_warning.restart': 'Beenden Sie alle laufenden Ollama-Desktop-Anwendungen, die bereits Port 11434 verwenden...',
   'st.providers.ollama_warning.base_url': 'Halten Sie die WebBrain-Ollama-Basis-URL auf http://localhost:11434/v1...',
   'st.providers.ollama_warning.link': 'Ollama-Integration-Handbuch lesen',
+  "st.providers.inception_wind_down.body": "Die direkte Mercury-API von Inception und das Dashboard sind bis zum 28. Dezember 2026 verfügbar. Danach beantwortet dieser Endpunkt keine Anfragen mehr.",
+  "st.providers.inception_wind_down.link": "Den Hinweis zur Inception-Abschaltung lesen",
   'st.providers.compat.title': 'Erweiterte Modellkompatibilität',
   'st.providers.compat.blurb': 'Lassen Sie diese Einstellungen auf „Auto", es sei denn, das Modell oder der Endpoint dokumentiert einen anderen Anfragevertrag.',
   'st.providers.compat.preset': 'Kompatibilitäts-Voreinstellung',

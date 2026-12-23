@@ -62,7 +62,7 @@ import { isSessionQuotaError, serializeConversationForSession, SESSION_CONVERSAT
 import { SteeringJournal } from './steering-journal.js';
 import { formatErrorMessage } from '../error-format.js';
 import { isBillingQuotaError, isRateLimitClass, retryModelCall, retryModelStream } from '../providers/model-retry.js';
-import { isQwenConfig, preserveToolCallSignature } from '../providers/provider-compatibility.js';
+import { createToolCallKeys, isQwenConfig, preserveToolCallSignature } from '../providers/provider-compatibility.js';
 import { aggregateMessageCompletion } from '../message-info.js';
 import { handleDoneJson } from './cloud-output.js';
 import { applyReadPageWindow, fitReadPageWindowResult, isReadPageWindowResult } from './read-page-window.js';
@@ -11650,6 +11650,7 @@ export class Agent extends LoopDetector {
     let sawCompleted = false;
     let usageRecorded = false;
     const toolCalls = new Map();
+    const toolCallKey = createToolCallKeys();
 
     const recordUsage = async () => {
       if (usageRecorded) return null;
@@ -11668,9 +11669,9 @@ export class Agent extends LoopDetector {
         partialToolCalls,
       );
     };
-    const mergeToolCall = (toolCall, fallbackIndex = 0) => {
+    const mergeToolCall = (toolCall) => {
       if (!toolCall || typeof toolCall !== 'object') return;
-      const index = Number.isInteger(toolCall.index) ? toolCall.index : fallbackIndex;
+      const index = toolCallKey(toolCall);
       const existing = toolCalls.get(index) || {
         id: '',
         type: 'function',
@@ -11699,20 +11700,22 @@ export class Agent extends LoopDetector {
           usage = chunk.usage || usage;
         } else if (chunk?.type === 'tool_call') {
           const calls = Array.isArray(chunk.content) ? chunk.content : [];
-          calls.forEach((toolCall, index) => mergeToolCall(toolCall, index));
+          calls.forEach(toolCall => mergeToolCall(toolCall));
         } else if (chunk?.type === 'tool_call_start') {
           const index = toolCalls.size;
           mergeToolCall({
             index,
             id: chunk.content?.id || '',
             function: { name: chunk.content?.name || '', arguments: '' },
-          }, index);
+          });
         } else if (chunk?.type === 'tool_call_delta') {
+          // Synthesized index of the latest call. It assumes a stream never mixes
+          // tool_call_start/_delta with tool_call chunks; only Anthropic sends these.
           const index = Math.max(0, toolCalls.size - 1);
           mergeToolCall({
             index,
             function: { name: '', arguments: String(chunk.content || '') },
-          }, index);
+          });
         } else if (chunk?.type === 'done') {
           if (Array.isArray(chunk.responseItems)) responseItems = chunk.responseItems;
           if (chunk.usage) usage = chunk.usage;
@@ -55399,6 +55402,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         streamRateLimitRetried = false;
         let fullText = '';
         let toolCallsAccumulator = {};
+        const toolCallKey = createToolCallKeys();
         let hasToolCalls = false;
         let responseItems = null;
         let reasoningContent = '';
@@ -55526,7 +55530,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
             hasToolCalls = true;
             const calls = Array.isArray(chunk.content) ? chunk.content : [];
             for (const tc of calls) {
-              const idx = tc.index ?? 0;
+              const idx = toolCallKey(tc);
               if (!toolCallsAccumulator[idx]) {
                 toolCallsAccumulator[idx] = { id: '', function: { name: '', arguments: '' } };
               }

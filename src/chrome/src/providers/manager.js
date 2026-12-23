@@ -290,6 +290,9 @@ const UNTOUCHED_DEFAULT_MIGRATIONS = [
   { id: 'stepfun', fromModel: 'step-3.7-flash', fromSupportsVision: false },
   // Nodecode's model did not change; only its catalog vision flag flipped.
   { id: 'nodecode', fromModel: 'nodecode-cyber-v1', fromSupportsVision: false },
+  // Scrokroad's model did not change; only its catalog vision flag flipped. Saved
+  // cards may have no vision key at all, so fromSupportsVision is left out.
+  { id: 'scrokroad', fromModel: 'deepseek-v4.1-flash-uncensored' },
 ];
 const DUPLICATE_BLANK_CONFIG_KEYS = [
   ...PROVIDER_CREDENTIAL_KEYS,

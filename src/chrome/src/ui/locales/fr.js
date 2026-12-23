@@ -833,6 +833,8 @@ export default {
   "st.providers.ollama_warning.restart": "Quittez toute application de bureau Ollama qui utilise déjà le port 11434, puis démarrez Ollama avec la commande suivante :",
   "st.providers.ollama_warning.base_url": "Conservez l’URL de base Ollama de WebBrain sur http://localhost:11434/v1. Les tests curl dans le terminal peuvent fonctionner sans ce réglage, car ils n’envoient pas d’origine d’extension de navigateur.",
   "st.providers.ollama_warning.link": "Lire l’annonce d’intégration d’Ollama",
+  "st.providers.inception_wind_down.body": "L’API Mercury directe d’Inception et son tableau de bord sont disponibles jusqu’au 28 décembre 2026. Après cette date, ce point de terminaison ne traitera plus les demandes.",
+  "st.providers.inception_wind_down.link": "Lire l’avis de fermeture d’Inception",
   "st.provider.field.model_custom": "Personnalisé...",
   "st.vision.heading": "Vision",
   "st.transcription.heading": "Parole en texte",

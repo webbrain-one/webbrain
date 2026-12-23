@@ -69,7 +69,7 @@ import {
   PROVIDER_SHORT_LABELS,
   sniffProviderIdFromBaseUrl,
 } from './provider-icons.js';
-import { ADDITIONAL_PROVIDER_DEFAULTS, ADDITIONAL_PROVIDER_UI, aigrowDefaultContextWindow } from '../providers/provider-catalog.js';
+import { ADDITIONAL_PROVIDER_DEFAULTS, ADDITIONAL_PROVIDER_UI, aigrowDefaultContextWindow, usesInceptionDirectEndpoint } from '../providers/provider-catalog.js';
 import { providerCategories } from '../providers/provider-categories.js';
 import { AUTO_VISION_PROVIDER_IDS, visionDetectionMatches } from '../providers/vision-capabilities.js';
 import { canonicalizeOllamaBaseUrl } from '../providers/context-windows.js';
@@ -4596,6 +4596,13 @@ function renderProviders() {
          </div>`;
     }
     const extensionOrigin = chrome.runtime.getURL('').replace(/\/$/, '');
+    const inceptionWarning = usesInceptionDirectEndpoint(definitionId, config.baseUrl)
+      ? `<aside class="provider-warning" role="note">
+           <p>${escapeHtml(t('st.providers.inception_wind_down.body'))}</p>
+           <a href="https://docs.inceptionlabs.ai/support/wind-down"
+              target="_blank" rel="noopener noreferrer">${escapeHtml(t('st.providers.inception_wind_down.link'))} ↗</a>
+         </aside>`
+      : '';
     const ollamaWarningTitleId = `ollama-warning-title-${id}`;
     const ollamaWarning = definitionId === 'ollama'
       ? `<aside class="provider-warning provider-ollama-warning" role="note"
@@ -4629,6 +4636,7 @@ function renderProviders() {
       ${fieldsHTML}
       ${providerNote}
       ${id === 'webbrain_cloud' ? '<div class="compass-usage" role="status" hidden></div><div class="webbrain-payment-notice" role="status" hidden></div>' : ''}
+      ${inceptionWarning}
       ${ollamaWarning}
       ${isCompanion ? '' : compatibilitySettings}
       <div class="btn-row">

@@ -833,6 +833,8 @@ export default {
   "st.providers.ollama_warning.restart": "أغلق أي تطبيق Ollama لسطح المكتب يستخدم المنفذ 11434، ثم شغّل Ollama بالأمر التالي:",
   "st.providers.ollama_warning.base_url": "اترك عنوان URL الأساسي لـ Ollama في WebBrain مضبوطًا على http://localhost:11434/v1. قد تنجح اختبارات curl من الطرفية بدون هذا الإعداد لأنها لا ترسل أصل إضافة متصفح.",
   "st.providers.ollama_warning.link": "اقرأ إعلان تكامل Ollama",
+  "st.providers.inception_wind_down.body": "واجهة Mercury API المباشرة من Inception ولوحة التحكم متاحتان حتى 28 ديسمبر 2026. بعد ذلك، سيتوقف هذا العنوان عن معالجة الطلبات.",
+  "st.providers.inception_wind_down.link": "اقرأ إشعار إيقاف تشغيل Inception",
   "st.provider.field.model_custom": "مخصّص...",
   "st.vision.heading": "الرؤية",
   "st.transcription.heading": "تحويل الكلام إلى نص",

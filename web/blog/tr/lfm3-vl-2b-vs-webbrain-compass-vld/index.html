@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LFM3-VL-2B ile WebBrain Compass VLD Tiny v5 - WebBrain Blogu</title>
+  <meta name="description" content="Liquid&#39;in yeni LFM3-VL-2B modelini, MiniCPM-V-4.7-1B ince ayarımız olan WebBrain Compass VLD Tiny v5&#39;e karşı, LFM3&#39;ün yayınlandığı gece model başına 4,857 BenchKit görevinde çalıştırdık. LFM3 dokuz test setinin altısını kazanıyor.">
+  <meta name="keywords" content="Liquid LFM3, LFM3-VL-2B, d1-2B, WebBrain Compass VLD Tiny v5, MiniCPM-V-4.7-1B, BenchKit, vision language model, decision model, llama.cpp, RunPod">
+  <meta property="og:title" content="Liquid LFM3-VL-2B ile WebBrain Compass VLD: yayın gününde bir kıyaslama">
+  <meta property="og:description" content="Aynı görevler, aynı llama.cpp derlemesi, aynı kiralanan GPU. LFM3-VL-2B, MiniCPM-V tabanlı Compass&#39;ımıza karşı dokuz BenchKit test setinin altısında kazanıyor. Compass tek bir avantajını koruyor: o ayrıca bir karar modeli.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/tr/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LFM3-VL-2B ile WebBrain Compass VLD Tiny v5">
+  <meta name="twitter:description" content="Yayın gününde model başına 4,857 BenchKit görevi. LFM3 görü ve metinde kazanıyor; Compass kararları hâlâ aynı modelin içinde birleştiriyor. Sırada LFM3 tabanlı bir VLD inşa etmek var.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/tr/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/lfm3-vl-2b-vs-webbrain-compass-vld">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Liquid LFM3-VL-2B ile WebBrain Compass VLD: yayın gününde bir kıyaslama",
+  "description": "Liquid'in yeni LFM3-VL-2B modelini, MiniCPM-V-4.7-1B ince ayarımız olan WebBrain Compass VLD Tiny v5'e karşı, LFM3'ün yayınlandığı gece model başına 4,857 BenchKit görevinde çalıştırdık. LFM3 dokuz test setinin altısını kazanıyor.",
+  "inLanguage": "tr-TR",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-10-28",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/tr/lfm3-vl-2b-vs-webbrain-compass-vld"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/tr/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/tr/">Ana sayfa</a>
+        <a href="/docs/tr/">Belgeler</a>
+        <a href="/blog/tr" aria-current="page">Blog</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Dil seçin"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr" selected>Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Açık / koyu tema" title="Açık / koyu tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">28 Ekim 2026 &middot; 8 dk okuma &middot; <a href="/blog/tr">&larr; Tüm yazılar</a></div>
+    <h1>Liquid LFM3-VL-2B ile WebBrain Compass VLD: yayın gününde bir kıyaslama</h1>
+    <p class="lede"><strong>Liquid, LFM3'ü 27 Ekim'de yayınladı ve o gece LFM3-VL-2B'yi, WebBrain'in içindeki küçük uçta çalışan model olan WebBrain Compass VLD Tiny v5'e karşı çalıştırdık.</strong> Aynı görevler, aynı motor, aynı GPU: kiralanan bir RTX A4000 üzerinde model başına 4,857 BenchKit görevi. Açık konuşmak gerekirse Compass kaybediyor: LFM3-VL-2B dokuz test setinin altısını kazanıyor, Compass hiçbirisini. Compass yine de ikisinden de ayrıca bir karar modeli olan tek model ve bu, sıradaki adımda ne inşa edeceğimizi şekillendiriyor.</p>
+    <ul class="post-tags post-tags--page" aria-label="Etiketler">
+      <li><a class="tag-pill" data-shade="3" href="/blog/tr/tag/liquid-lfm3" aria-label="Liquid LFM3 etiketli yazılar">Liquid LFM3</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tr/tag/lfm3-vl-2b" aria-label="LFM3-VL-2B etiketli yazılar">LFM3-VL-2B</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tr/tag/d1-2b" aria-label="d1-2B etiketli yazılar">d1-2B</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tr/tag/webbrain-compass-vld-tiny-v5" aria-label="WebBrain Compass VLD Tiny v5 etiketli yazılar"><img class="tag-pill-icon" src="/assets/providers/webbrain_cloud.png" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">WebBrain Compass VLD Tiny v5</a></li>
+    </ul>
+<h2 id="compass-gercekte-ne">Compass gerçekte ne</h2>
+<p>WebBrain Compass VLD Tiny v5 sıfırdan eğittiğimiz bir model değil. O, <a href="https://huggingface.co/openbmb/MiniCPM-V-4.7-1B" target="_blank" rel="noopener">OpenBMB'nin MiniCPM-V-4.7-1B modelinin</a> bizim yaptığımız ince ayarı; tek bir RTX 5090 üzerinde iki turda, toplam yaklaşık 20 saat eğitildi:</p>
+<ul><li><strong>1. Tur:</strong> 344,139 örnek üzerinde tek geçiş: WebBrain'in kendi ekran görüntüsü verileri, MolmoPoint GUI konumlandırma, WebChain yörüngeleri ve Compass metin sürümü. Dil modelinin tüm doğrusal katmanlarında LoRA (rank 64), görü-dil birleştiricisi baştan sona eğitildi, görü kulesi donduruldu.</li><li><strong>2. Tur:</strong> 51,811 örnek daha; d1 sayfa durumu karar verileri, daha büyük bir metin payı ve görsel verilerin bir tekrarını ekleyerek.</li></ul>
+<p>Sonuç, üç iş için tek bir checkpoint: görü-dil (ekran görüntülerini okuma, öğeleri işaret etme), metin ve araç çağrıları ve kararlar (görev tamamlandı mı, hangi seçenek sayfaya uyuyor). İsimdeki VLD budur. Tam tarif <a href="https://huggingface.co/webbrain-one/webbrain-compass-vld-tiny-v5" target="_blank" rel="noopener">model kartında</a> yer alıyor.</p>
+<h2 id="once-boyutlar">Önce boyutlar</h2>
+<p>İki model aynı boyutta değil ve parametrelerini farklı yerlere harcıyor. Bu sayılar her bir checkpoint'in ağırlıklarından doğrudan alınmıştır:</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Compass VLD Tiny v5 (MiniCPM-V-4.7-1B)</th><th>LFM3-VL-2B</th></tr></thead><tbody><tr><td>Toplam parametre</td><td>1.55B</td><td>1.92B</td></tr><tr><td>Dil modeli, katmanlar</td><td>498M</td><td>1,467M</td></tr><tr><td>Dil modeli, gömme ve çıktı katmanı</td><td>508M</td><td>262M</td></tr><tr><td>Görü kodlayıcı</td><td>522M</td><td>164M</td></tr><tr><td>Görü-dil projeksiyon katmanı</td><td>26M</td><td>25M</td></tr><tr><td>Dil modeli tasarımı</td><td>Qwen3.5-0.8B tarzı: 18 Gated DeltaNet + 6 dikkat katmanı</td><td>LFM3: 13 kapılı kısa konvolüsyon, 5 kayan pencere ve 6 global dikkat katmanı</td></tr></tbody></table></div>
+<p>LFM3-VL-2B genel olarak yaklaşık dörtte bir daha büyük. Dil modeli katmanlarına neredeyse üç kat fazla parametre koyuyor, MiniCPM ise görü kodlayıcısına yaklaşık üç kat fazla parametre koyuyor. Aşağıda bunu aklınızda tutun: metin ağırlıklı test setleri daha büyük dil modelinden yana ve küçük olan daha hızlı çözümleme yapıyor.</p>
+<h2 id="nas-l-cal-st-rd-k">Nasıl çalıştırdık</h2>
+<ul><li><strong>Test ortamı:</strong> <a href="https://github.com/DogukanUrker/BenchKit" target="_blank" rel="noopener">BenchKit</a> v0.2.1, başsız, sıcaklık 0, görev başına 300 saniye. Dokuz test seti: dördü görü (MMVP, V* Bench, OCRBench, ChartQA) ve beşi metin (BenchKit'in Sanity seti, IFEval, GSM8K, MMLU-Pro, BANKING77). ChartQA, GSM8K, MMLU-Pro ve BANKING77 sabit dilimlerde çalıştırıldı ve BenchKit görü dilimlerini kategorilere göre yayıyor.</li><li><strong>Motor:</strong> Yayın gününde hiçbir vLLM veya SGLang sürümü LFM3-VL'i sunamıyordu ve llama.cpp desteği açık bir pull request'ti, <a href="https://github.com/ggml-org/llama.cpp/pull/31252" target="_blank" rel="noopener">#31252</a>. O dalı pod üzerinde derledik; aynı gün llama.cpp'ye birleştirildi. İki model de o tek derleme üzerinde, BF16 ağırlıklar ve F16 görü kodlayıcılarla, 16 eşzamanlı istekle çalıştı. Compass'ı llama.cpp'nin kendi dönüştürücüsüyle birleştirilmiş ağırlıklarından GGUF'a çevirdik.</li><li><strong>Ayarlar:</strong> İkisinde de düşünme kapalı. Compass'ın düşünme modu yok ve LFM3 bunu varsayılan olarak açıyor, bu yüzden eşit koşullarda karşılaştırmak için kapattık. LFM3, Liquid'in önerdiği 1.1 tekrar cezasını korudu; Compass hiç kullanmıyor.</li><li><strong>Donanım:</strong> RunPod topluluk bulutunda tek bir RTX A4000 16 GB. Tüm oturum, iki llama.cpp derlemesi, dönüştürme, aşağıda yer alan d1-2B çalıştırması ve sonda biraz boşta geçen süre dahil 121 dakika sürdü.</li><li><strong>Porta dair bir kontrol:</strong> LFM3'ün düşünme kapalı puanları, Liquid'in kendi model kartıyla yaklaşık bir puan içinde: V* 79.6 vs 80.6, OCRBench 81.5 vs 82.2, ChartQA 82.0 vs 81.4. Sürüm öncesi llama.cpp desteği düzgün davranıyor.</li></ul>
+<p>İki model de birebir aynı görevleri yanıtladığı için, onları görev görev karşılaştırıyoruz. Tablo, eşleştirilmiş farkı %95'lik aralığıyla veriyor ve bir test seti yalnızca bu aralık sıfırın tek bir tarafında kaldığında galibiyet sayılıyor.</p>
+<h2 id="sonuclar">Sonuçlar</h2>
+<div class="bench-style">
+<style>
+.bench, .bench-fig { --m-lfm3: #8b83ff; --m-compass: #2dd4bf; --m-d1: #fbbf24; }
+[data-theme="light"] .bench, [data-theme="light"] .bench-fig { --m-lfm3: #5b52e8; --m-compass: #0f766e; --m-d1: #a16207; }
+.bench table { font-variant-numeric: tabular-nums; }
+.bench td.num, .bench th.num { text-align: right; }
+.bench td.win { font-weight: 700; color: var(--text); }
+.bench td.w-lfm3 { background: color-mix(in srgb, var(--m-lfm3) 18%, transparent); box-shadow: inset 3px 0 0 var(--m-lfm3); }
+.bench td.w-compass { background: color-mix(in srgb, var(--m-compass) 18%, transparent); box-shadow: inset 3px 0 0 var(--m-compass); }
+.bench td.w-d1 { background: color-mix(in srgb, var(--m-d1) 20%, transparent); box-shadow: inset 3px 0 0 var(--m-d1); }
+.bench .pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.bench .pill.lfm3 { color: var(--text); background: color-mix(in srgb, var(--m-lfm3) 26%, transparent); }
+.bench .pill.compass { color: var(--text); background: color-mix(in srgb, var(--m-compass) 26%, transparent); }
+.bench .pill.tie { color: var(--text-dim); background: var(--tint-medium); }
+.bench-note { color: var(--text-dim); font-size: 13px; margin: -12px 0 24px; }
+.bench-fig { margin: 28px 0 36px; }
+.bench-fig h3 { margin-bottom: 6px; }
+.bench-fig figcaption { color: var(--text-dim); font-size: 14px; line-height: 1.6; margin: 0 0 10px; }
+.bench-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--text-dim); margin: 0 0 8px; }
+.bench-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.bench-legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.bench-legend i.lfm3 { background: var(--m-lfm3); }
+.bench-legend i.compass { background: var(--m-compass); }
+.bench-legend i.d1 { background: var(--m-d1); }
+.bench-legend i.tie { background: var(--text-dim); }
+.bench-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 8px 6px; background: var(--tint-soft-2); }
+.bench-scroll svg { display: block; width: 100%; min-width: 600px; height: auto; }
+.bench-fig svg text { font-family: inherit; }
+.bench-fig .lab { fill: var(--text); font-size: 13px; }
+.bench-fig .grp { fill: var(--text-dim); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.bench-fig .tick { fill: var(--text-dim); font-size: 12px; }
+.bench-fig .val { fill: var(--text-dim); font-size: 12px; }
+.bench-fig .val.strong { fill: var(--text); font-weight: 700; }
+.bench-fig .grid { stroke: var(--border); stroke-width: 1; }
+.bench-fig .zero { stroke: var(--text-dim); stroke-width: 1.5; }
+.bench-fig .conn { stroke: var(--text-dim); stroke-width: 1; opacity: .45; }
+.bench-fig .f-lfm3 { fill: var(--m-lfm3); } .bench-fig .s-lfm3 { stroke: var(--m-lfm3); }
+.bench-fig .f-compass { fill: var(--m-compass); } .bench-fig .s-compass { stroke: var(--m-compass); }
+.bench-fig .f-d1 { fill: var(--m-d1); } .bench-fig .s-d1 { stroke: var(--m-d1); }
+.bench-fig .f-tie { fill: var(--text-dim); } .bench-fig .s-tie { stroke: var(--text-dim); }
+.bench-fig .ci { stroke-width: 2.5; stroke-linecap: round; }
+.bench-fig .ci.soft { opacity: .5; }
+</style>
+</div>
+<div class="table-wrap bench">
+<table>
+<thead><tr>
+<th>Test seti</th><th class="num">Görev</th><th class="num">LFM3-VL-2B</th><th class="num">Compass v5</th><th>Fark (%95 aralık)</th><th>Sonuç</th>
+</tr></thead>
+<tbody>
+<tr><td>MMVP</td><td class="num">300</td><td class="num">75.3</td><td class="num">73.7</td><td>+1.7 (−3.8 ile +7.2 arası)</td><td><span class="pill tie">çok yakın</span></td></tr>
+<tr><td>V* Bench</td><td class="num">191</td><td class="num win w-lfm3">79.6</td><td class="num">65.4</td><td>+14.1 (+6.0 ile +22.3 arası)</td><td><span class="pill lfm3">LFM3</span></td></tr>
+<tr><td>OCRBench</td><td class="num">1,000</td><td class="num win w-lfm3">81.5</td><td class="num">72.6</td><td>+8.9 (+6.1 ile +11.7 arası)</td><td><span class="pill lfm3">LFM3</span></td></tr>
+<tr><td>ChartQA</td><td class="num">1,000</td><td class="num win w-lfm3">82.0</td><td class="num">65.6</td><td>+16.4 (+13.5 ile +19.3 arası)</td><td><span class="pill lfm3">LFM3</span></td></tr>
+<tr><td>Sanity</td><td class="num">25</td><td class="num">64.0</td><td class="num">48.0</td><td>+16.0 (−8.5 ile +40.5 arası)</td><td><span class="pill tie">çok yakın</span></td></tr>
+<tr><td>IFEval</td><td class="num">541</td><td class="num win w-lfm3">69.5</td><td class="num">54.9</td><td>+14.6 (+9.9 ile +19.3 arası)</td><td><span class="pill lfm3">LFM3</span></td></tr>
+<tr><td>GSM8K</td><td class="num">500</td><td class="num">68.2</td><td class="num">70.6</td><td>−2.4 (−7.4 ile +2.6 arası)</td><td><span class="pill tie">çok yakın</span></td></tr>
+<tr><td>MMLU-Pro</td><td class="num">300</td><td class="num win w-lfm3">46.7</td><td class="num">23.0</td><td>+23.7 (+17.1 ile +30.2 arası)</td><td><span class="pill lfm3">LFM3</span></td></tr>
+<tr><td>BANKING77</td><td class="num">1,000</td><td class="num win w-lfm3">38.0</td><td class="num">31.6</td><td>+6.4 (+3.3 ile +9.5 arası)</td><td><span class="pill lfm3">LFM3</span></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>LFM3-VL-2B dokuz test setinin altısını kazanıyor, üçü ayırt edilemeyecek kadar yakın ve Compass hiçbirisini kazanıyor.</strong> Bu sayıların grafikleri <a href="#appendix-charts">ekte</a>.</p>
+<p><strong>Görü farkı gerçek.</strong> LFM3, yüksek çözünürlüklü görsellerdeki küçük ayrıntıları soran V* Bench'te 14 puan önde; ChartQA'da 16; OCRBench'te 9. Tek bir ayrıntıda farklılaşan görüntü çiftlerini ölçen MMVP berabere. OCRBench içinde Compass en çok belge sorularında (65.5 vs 80.0), anahtar bilgi çıkarımında (64.5 vs 79.0) ve el yazısı matematikte (46.0 vs 70.0) geride kalıyor. Sanatsal metinde önde (92.0 vs 84.0). ChartQA'da fark makine tarafından üretilen sorularda en büyük (74.4 vs 94.2) ve insan tarafından yazılanlarda hâlâ 13 puan (56.8 vs 69.8).</p>
+<p><strong>Metin farkı dil modeli boyutlarını izliyor.</strong> LFM3, IFEval'da 14.6 puan, MMLU-Pro'da 23.7 puan ve BANKING77'de 6.4 puan önde. GSM8K istisna: istatistiksel beraberlik, Compass 70.6'ya karşı 68.2 ile biraz önde.</p>
+<p><strong>İki test ortamı etkisi her iki yönde de işliyor.</strong> BenchKit ikisini de yanlış cevap sayıyor. LFM3, düşünme kapalıyken bile uzun açıklamalar yazıyor, MMLU-Pro sorusu başına yaklaşık 1,080 token ve 300 cevabından 52'si 300 saniyelik sınırı aştı. Compass, tekrar cezası olmadan BenchKit'in durdurduğu tekrar döngülerine girdi: IFEval'da 60 kez ve GSM8K'da 24 kez. Compass ayrıca çok kısa yanıtlıyor, MMLU-Pro sorusu başına ortalama 63 token; bu, orada düşük puan almasının bir parçası ve hızlı olmasının da bir parçası.</p>
+<p><strong>Token başına Compass daha hızlı model.</strong> A4000'de, tek istek aynı anda, saniyede 157 token çözümlüyor; LFM3 saniyede 91 çözümlüyor. Bu, daha küçük dil modelinden kaynaklanıyor ve bir kullanıcının makinesinde bu önemli: Compass, RTX 5090 üzerinde tarayıcıda bir sayfa durumu karar isteğini yaklaşık 0.94 saniyede yanıtlıyor.</p>
+<p>LFM3'ün düşünme modunu kapalı bıraktık. Liquid, o açıkken daha yüksek puanlar bildiriyor (ChartQA 92.7, V* 86.4), ancak çok daha fazla üretilen token maliyetiyle.</p>
+<h2 id="bunlar-genel-k-yaslamalar-webbrain-in-gorevleri-degil">Bunlar genel kıyaslamalar, WebBrain'in görevleri değil</h2>
+<p>BenchKit'in test setleri genel görü ve metin becerisini ölçüyor. WebBrain'in kendi işleri daha dar: bir sayfanın tamamlanmış bir görevi gösterip göstermediğine karar vermek, doğru öğeyi işaretlemek, doğru tarayıcı aracını seçmek. Compass tam da bunlar için ayarlandı ve kendi değerlendirmelerimizde d1 sayfa durumu testinde, sıfır yanlış tamamlamayla, 126 üzerinden 120 puan alıyor ve görsel konumlandırma setimizde puanlarının %65.5'ini hedeften 0.05 uzaklık içinde yerleştiriyor. LFM3-VL-2B'yi bu testlerde henüz çalıştırmadığımız için, bu yazı WebBrain içinde hangi modelin daha iyi olduğunu kesinleştirmiyor.</p>
+<h2 id="compass-ayn-zamanda-bir-karar-modeli">Compass aynı zamanda bir karar modeli</h2>
+<p>Büyük fark, her bir checkpoint'in ne yaptığında. Compass bir VLD: ekran görüntülerini okuyan ve araçları çağıran aynı model, WebBrain'in karar sorularını da yanıtlıyor. Her seçeneği bir evet/hayır doğrulama geçişi ve üzerine küçük bir probla puanlıyor, tümüyle tarayıcının içinde.</p>
+<p>Liquid bu işleri ayırıyor. LFM3-VL-2B görü-dil sohbet modeli ve kararlar, aynı LFM3-VL-2B iskeleti üzerine kurulu ayrı bir checkpoint'ten geliyor, <a href="https://huggingface.co/LiquidAI/d1-2B" target="_blank" rel="noopener">d1-2B</a>. Tek bir geçişte, metin üretmeden her seçenek için kalibre edilmiş olasılıklar döndürüyor. Bugün ikisini birden yapan tek bir Liquid modeli yok.</p>
+<p>d1-2B'yi de çalıştırdık, llama.cpp'nin karar uç noktası üzerinden (<code>/v1/systemone</code>, desteği hâlâ <a href="https://github.com/ggml-org/llama.cpp/pull/31275" target="_blank" rel="noopener">#31275</a> pull request'inde), BenchKit'in karar modunda puanlayabildiği dört test setinde. Yukarıdakiyle aynı görevler:</p>
+<div class="table-wrap bench">
+<table>
+<thead><tr>
+<th>Test seti</th><th class="num">d1-2B (karar)</th><th class="num">LFM3-VL-2B (sohbet)</th><th class="num">Compass v5 (sohbet)</th><th class="num">Kalibrasyon hatası</th><th class="num">Medyan gecikme</th>
+</tr></thead>
+<tbody>
+<tr><td>MMVP</td><td class="num win w-d1">80.7</td><td class="num">75.3</td><td class="num">73.7</td><td class="num">0.045</td><td class="num">119 ms</td></tr>
+<tr><td>V* Bench</td><td class="num win w-d1">82.7</td><td class="num win w-lfm3">79.6</td><td class="num">65.4</td><td class="num">0.073</td><td class="num">1,930 ms</td></tr>
+<tr><td>MMLU-Pro</td><td class="num">32.0</td><td class="num win w-lfm3">46.7</td><td class="num">23.0</td><td class="num">0.048</td><td class="num">130 ms</td></tr>
+<tr><td>BANKING77</td><td class="num win w-d1">86.6</td><td class="num">38.0</td><td class="num">31.6</td><td class="num">0.058</td><td class="num">186 ms</td></tr>
+</tbody>
+</table>
+</div>
+<p>Her satırdaki en iyi puan vurgulandı. V* Bench'te d1-2B ile LFM3-VL-2B birbirlerinin %95'lik aralığı içinde, bu yüzden ikisi de işaretlendi.</p>
+<p>Listelenmiş seçenekler arasından seçim yapmak d1'in inşa edildiği iş ve bu belli oluyor. BANKING77'de sohbet modelleri 77 niyet adından birini birebir yazmak zorunda, d1 ise yalnızca birini seçmek zorunda. Olasılıkları iyi kalibre edilmiş ve bir karar A4000'de 120 ile 190 milisaniye sürüyor, V*'ın büyük görsellerinde yaklaşık 1.9 saniye. MMLU-Pro'da sohbet modundaki LFM3'e kaybediyor; orada gerekçeyi yazmak işe yarıyor.</p>
+<p>BenchKit, Compass'ı karar moduna sokamıyor, çünkü llama.cpp o uç noktadan yalnızca yerel karar mimarilerini sunuyor. Compass'ın karar sayıları yukarıdaki kendi d1 testimizden geliyor.</p>
+<h2 id="bundan-ne-c-kar-yoruz">Bundan ne çıkarıyoruz</h2>
+<p>LFM3-VL-2B, genel görü ve metinde MiniCPM-V-4.7-1B'den belirgin şekilde daha güçlü bir taban; karşılığında yaklaşık dörtte bir daha fazla parametre ve kabaca çözümleme hızının %60'ı. Compass'ın avantajı, kararları zaten aynı modelin içinde birleştirmesi; Liquid'in ürün hattında bu yok.</p>
+<p>Yani sıradaki adım iki fikri birleştirmek: <strong>LFM3 tabanlı bir VLD</strong>, Compass tarifiyle (bizim ekran görüntüsü verilerimiz, Compass metin sürümü ve d1 karar verileri) ince ayar yapılmış LFM3-VL-2B. Buna bakacağız ve kendi karar, konumlandırma ve yönlendirme testlerimizde tutarlı çıkarsa, tarayıcıda yeterince hızlı çalışırsa, ince ayarı tamamlandığında onu WebBrain'in varsayılan uçta çalışan modeli yapmayı bekliyoruz. Liquid zaten LFM3-VL-2B'nin bir ONNX derlemesini yayınlıyor, bu da WebGPU yoluna yardımcı oluyor.</p>
+<p>Bu arada, LFM3-VL-2B llama.cpp üzerinden yerel bir model olarak WebBrain'de zaten çalışıyor.</p>
+<h2 id="ek-grafikler">Ek: grafikler</h2>
+<figure class="bench-fig" id="chart-difference">
+<h3>A. Test seti başına fark</h3>
+<figcaption>LFM3-VL-2B eksi Compass v5, puan cinsinden, görev başına farkın %95'lik aralığıyla. Sıfırın sağı LFM3'ten yana. Bir test seti yalnızca aralığı sıfırın tek bir tarafında kaldığında galibiyettir.</figcaption>
+<div class="bench-legend"><span><i class="lfm3"></i>LFM3-VL-2B</span><span><i class="tie"></i>Ayırt edilemeyecek kadar yakın</span></div>
+<div class="bench-scroll">
+<svg viewBox="0 0 720 392" role="img" aria-label="LFM3-VL-2B minus Compass v5 per suite, with 95% intervals" xmlns="http://www.w3.org/2000/svg"><title>Test seti başına LFM3-VL-2B eksi Compass v5, %95'lik aralıklarla</title>
+<line class="grid" x1="118.0" x2="118.0" y1="18" y2="340"/>
+<text class="tick" x="118.0" y="358" text-anchor="middle">−10</text>
+<line class="zero" x1="215.8" x2="215.8" y1="18" y2="340"/>
+<text class="tick" x="215.8" y="358" text-anchor="middle">0</text>
+<line class="grid" x1="313.6" x2="313.6" y1="18" y2="340"/>
+<text class="tick" x="313.6" y="358" text-anchor="middle">+10</text>
+<line class="grid" x1="411.5" x2="411.5" y1="18" y2="340"/>
+<text class="tick" x="411.5" y="358" text-anchor="middle">+20</text>
+<line class="grid" x1="509.3" x2="509.3" y1="18" y2="340"/>
+<text class="tick" x="509.3" y="358" text-anchor="middle">+30</text>
+<line class="grid" x1="607.1" x2="607.1" y1="18" y2="340"/>
+<text class="tick" x="607.1" y="358" text-anchor="middle">+40</text>
+<text class="tick" x="207.8" y="380" text-anchor="end">← Compass daha iyi</text>
+<text class="tick" x="223.8" y="380">LFM3 daha iyi →</text>
+<text class="grp" x="0" y="36">Görü</text>
+<text class="lab" x="0" y="67.0">MMVP</text>
+<line class="ci s-tie" x1="178.6" x2="286.2" y1="63.0" y2="63.0"/>
+<circle class="f-tie" cx="232.4" cy="63.0" r="5.5"/>
+<text class="val" x="294.2" y="67.0">+1.7</text>
+<text class="lab" x="0" y="97.0">V* Bench</text>
+<line class="ci s-lfm3" x1="274.5" x2="434.0" y1="93.0" y2="93.0"/>
+<circle class="f-lfm3" cx="353.7" cy="93.0" r="5.5"/>
+<text class="val strong" x="442.0" y="97.0">+14.1</text>
+<text class="lab" x="0" y="127.0">OCRBench</text>
+<line class="ci s-lfm3" x1="275.5" x2="330.3" y1="123.0" y2="123.0"/>
+<circle class="f-lfm3" cx="302.9" cy="123.0" r="5.5"/>
+<text class="val strong" x="338.3" y="127.0">+8.9</text>
+<text class="lab" x="0" y="157.0">ChartQA</text>
+<line class="ci s-lfm3" x1="347.9" x2="404.6" y1="153.0" y2="153.0"/>
+<circle class="f-lfm3" cx="376.2" cy="153.0" r="5.5"/>
+<text class="val strong" x="412.6" y="157.0">+16.4</text>
+<text class="grp" x="0" y="178">Metin</text>
+<text class="lab" x="0" y="209.0">Sanity</text>
+<line class="ci s-tie" x1="132.7" x2="612.0" y1="205.0" y2="205.0"/>
+<circle class="f-tie" cx="372.3" cy="205.0" r="5.5"/>
+<text class="val" x="620.0" y="209.0">+16.0</text>
+<text class="lab" x="0" y="239.0">IFEval</text>
+<line class="ci s-lfm3" x1="312.7" x2="404.6" y1="235.0" y2="235.0"/>
+<circle class="f-lfm3" cx="358.6" cy="235.0" r="5.5"/>
+<text class="val strong" x="412.6" y="239.0">+14.6</text>
+<text class="lab" x="0" y="269.0">GSM8K</text>
+<line class="ci s-tie" x1="143.4" x2="241.3" y1="265.0" y2="265.0"/>
+<circle class="f-tie" cx="192.3" cy="265.0" r="5.5"/>
+<text class="val" x="249.3" y="269.0">−2.4</text>
+<text class="lab" x="0" y="299.0">MMLU-Pro</text>
+<line class="ci s-lfm3" x1="383.1" x2="511.2" y1="295.0" y2="295.0"/>
+<circle class="f-lfm3" cx="447.6" cy="295.0" r="5.5"/>
+<text class="val strong" x="519.2" y="299.0">+23.7</text>
+<text class="lab" x="0" y="329.0">BANKING77</text>
+<line class="ci s-lfm3" x1="248.1" x2="308.7" y1="325.0" y2="325.0"/>
+<circle class="f-lfm3" cx="278.4" cy="325.0" r="5.5"/>
+<text class="val strong" x="316.7" y="329.0">+6.4</text>
+</svg>
+</div>
+</figure>
+<figure class="bench-fig" id="chart-scores">
+<h3>B. Test seti başına puan</h3>
+<figcaption>İki model için 100 üzerinden doğruluk, %95'lik Wilson aralıklarıyla. Sağdaki sayılar iki puandır.</figcaption>
+<div class="bench-legend"><span><i class="lfm3"></i>LFM3-VL-2B</span><span><i class="compass"></i>Compass VLD Tiny v5</span></div>
+<div class="bench-scroll">
+<svg viewBox="0 0 720 328" role="img" aria-label="Score per suite for both models, with 95% Wilson intervals" xmlns="http://www.w3.org/2000/svg"><title>Test seti başına iki modelin puanı, %95'lik Wilson aralıklarıyla</title>
+<line class="grid" x1="118.0" x2="118.0" y1="10" y2="298"/>
+<text class="tick" x="118.0" y="316" text-anchor="middle">0</text>
+<line class="grid" x1="240.5" x2="240.5" y1="10" y2="298"/>
+<text class="tick" x="240.5" y="316" text-anchor="middle">25</text>
+<line class="grid" x1="363.0" x2="363.0" y1="10" y2="298"/>
+<text class="tick" x="363.0" y="316" text-anchor="middle">50</text>
+<line class="grid" x1="485.5" x2="485.5" y1="10" y2="298"/>
+<text class="tick" x="485.5" y="316" text-anchor="middle">75</text>
+<line class="grid" x1="608.0" x2="608.0" y1="10" y2="298"/>
+<text class="tick" x="608.0" y="316" text-anchor="middle">100</text>
+<text class="lab" x="0" y="30.0">MMVP</text>
+<line class="conn" x1="487.0" x2="479.1" y1="26.0" y2="26.0"/>
+<line class="ci soft s-lfm3" x1="462.0" x2="509.5" y1="21.0" y2="21.0"/>
+<circle class="f-lfm3" cx="487.0" cy="21.0" r="5"/>
+<line class="ci soft s-compass" x1="453.2" x2="501.7" y1="31.0" y2="31.0"/>
+<circle class="f-compass" cx="479.1" cy="31.0" r="5"/>
+<text class="val f-lfm3" x="622" y="30.0">75.3</text>
+<text class="val f-compass" x="668" y="30.0">73.7</text>
+<text class="lab" x="0" y="62.0">V* Bench</text>
+<line class="conn" x1="508.0" x2="438.5" y1="58.0" y2="58.0"/>
+<line class="ci soft s-lfm3" x1="477.2" x2="533.0" y1="53.0" y2="53.0"/>
+<circle class="f-lfm3" cx="508.0" cy="53.0" r="5"/>
+<line class="ci soft s-compass" x1="404.6" x2="469.8" y1="63.0" y2="63.0"/>
+<circle class="f-compass" cx="438.5" cy="63.0" r="5"/>
+<text class="val f-lfm3" x="622" y="62.0">79.6</text>
+<text class="val f-compass" x="668" y="62.0">65.4</text>
+<text class="lab" x="0" y="94.0">OCRBench</text>
+<line class="conn" x1="517.3" x2="473.7" y1="90.0" y2="90.0"/>
+<line class="ci soft s-lfm3" x1="505.1" x2="528.6" y1="85.0" y2="85.0"/>
+<circle class="f-lfm3" cx="517.3" cy="85.0" r="5"/>
+<line class="ci soft s-compass" x1="460.0" x2="487.0" y1="95.0" y2="95.0"/>
+<circle class="f-compass" cx="473.7" cy="95.0" r="5"/>
+<text class="val f-lfm3" x="622" y="94.0">81.5</text>
+<text class="val f-compass" x="668" y="94.0">72.6</text>
+<text class="lab" x="0" y="126.0">ChartQA</text>
+<line class="conn" x1="519.8" x2="439.4" y1="122.0" y2="122.0"/>
+<line class="ci soft s-lfm3" x1="507.6" x2="531.1" y1="117.0" y2="117.0"/>
+<circle class="f-lfm3" cx="519.8" cy="117.0" r="5"/>
+<line class="ci soft s-compass" x1="424.7" x2="453.7" y1="127.0" y2="127.0"/>
+<circle class="f-compass" cx="439.4" cy="127.0" r="5"/>
+<text class="val f-lfm3" x="622" y="126.0">82.0</text>
+<text class="val f-compass" x="668" y="126.0">65.6</text>
+<text class="lab" x="0" y="158.0">Sanity</text>
+<line class="conn" x1="431.6" x2="353.2" y1="154.0" y2="154.0"/>
+<line class="ci soft s-lfm3" x1="336.1" x2="509.0" y1="149.0" y2="149.0"/>
+<circle class="f-lfm3" cx="431.6" cy="149.0" r="5"/>
+<line class="ci soft s-compass" x1="265.0" x2="443.9" y1="159.0" y2="159.0"/>
+<circle class="f-compass" cx="353.2" cy="159.0" r="5"/>
+<text class="val f-lfm3" x="622" y="158.0">64.0</text>
+<text class="val f-compass" x="668" y="158.0">48.0</text>
+<text class="lab" x="0" y="190.0">IFEval</text>
+<line class="conn" x1="458.5" x2="387.0" y1="186.0" y2="186.0"/>
+<line class="ci soft s-lfm3" x1="438.9" x2="476.7" y1="181.0" y2="181.0"/>
+<circle class="f-lfm3" cx="458.5" cy="181.0" r="5"/>
+<line class="ci soft s-compass" x1="366.4" x2="407.1" y1="191.0" y2="191.0"/>
+<circle class="f-compass" cx="387.0" cy="191.0" r="5"/>
+<text class="val f-lfm3" x="622" y="190.0">69.5</text>
+<text class="val f-compass" x="668" y="190.0">54.9</text>
+<text class="lab" x="0" y="222.0">GSM8K</text>
+<line class="conn" x1="452.2" x2="463.9" y1="218.0" y2="218.0"/>
+<line class="ci soft s-lfm3" x1="431.6" x2="471.3" y1="213.0" y2="213.0"/>
+<circle class="f-lfm3" cx="452.2" cy="213.0" r="5"/>
+<line class="ci soft s-compass" x1="443.9" x2="482.6" y1="223.0" y2="223.0"/>
+<circle class="f-compass" cx="463.9" cy="223.0" r="5"/>
+<text class="val f-lfm3" x="622" y="222.0">68.2</text>
+<text class="val f-compass" x="668" y="222.0">70.6</text>
+<text class="lab" x="0" y="254.0">MMLU-Pro</text>
+<line class="conn" x1="346.8" x2="230.7" y1="250.0" y2="250.0"/>
+<line class="ci soft s-lfm3" x1="319.4" x2="374.3" y1="245.0" y2="245.0"/>
+<circle class="f-lfm3" cx="346.8" cy="245.0" r="5"/>
+<line class="ci soft s-compass" x1="209.1" x2="255.7" y1="255.0" y2="255.0"/>
+<circle class="f-compass" cx="230.7" cy="255.0" r="5"/>
+<text class="val f-lfm3" x="622" y="254.0">46.7</text>
+<text class="val f-compass" x="668" y="254.0">23.0</text>
+<text class="lab" x="0" y="286.0">BANKING77</text>
+<line class="conn" x1="304.2" x2="272.8" y1="282.0" y2="282.0"/>
+<line class="ci soft s-lfm3" x1="289.5" x2="318.9" y1="277.0" y2="277.0"/>
+<circle class="f-lfm3" cx="304.2" cy="277.0" r="5"/>
+<line class="ci soft s-compass" x1="259.1" x2="287.0" y1="287.0" y2="287.0"/>
+<circle class="f-compass" cx="272.8" cy="287.0" r="5"/>
+<text class="val f-lfm3" x="622" y="286.0">38.0</text>
+<text class="val f-compass" x="668" y="286.0">31.6</text>
+</svg>
+</div>
+</figure>
+<figure class="bench-fig" id="chart-categories">
+<h3>C. Görü test setlerinin içinde</h3>
+<figcaption>OCRBench, ChartQA ve V* Bench'in raporladığı kategoriler, 100 üzerinden. Her test seti içinde, Compass'ın en çok geride kaldığı satırlar önce gelir.</figcaption>
+<div class="bench-legend"><span><i class="lfm3"></i>LFM3-VL-2B</span><span><i class="compass"></i>Compass VLD Tiny v5</span></div>
+<div class="bench-scroll">
+<svg viewBox="0 0 720 566" role="img" aria-label="Per-category scores inside OCRBench, ChartQA and V* Bench for both models" xmlns="http://www.w3.org/2000/svg"><title>OCRBench, ChartQA ve V* Bench içinde kategori bazında puanlar, iki model</title>
+<line class="grid" x1="206.0" x2="206.0" y1="6" y2="540"/>
+<text class="tick" x="206.0" y="558" text-anchor="middle">0</text>
+<line class="grid" x1="323.0" x2="323.0" y1="6" y2="540"/>
+<text class="tick" x="323.0" y="558" text-anchor="middle">25</text>
+<line class="grid" x1="440.0" x2="440.0" y1="6" y2="540"/>
+<text class="tick" x="440.0" y="558" text-anchor="middle">50</text>
+<line class="grid" x1="557.0" x2="557.0" y1="6" y2="540"/>
+<text class="tick" x="557.0" y="558" text-anchor="middle">75</text>
+<line class="grid" x1="674.0" x2="674.0" y1="6" y2="540"/>
+<text class="tick" x="674.0" y="558" text-anchor="middle">100</text>
+<text class="grp" x="0" y="20">OCRBench</text>
+<text class="lab" x="0" y="44.5">El yazısı matematik</text>
+<rect class="f-lfm3" x="206.0" y="30.0" width="327.6" height="9" rx="3"/>
+<text class="val" x="538.6" y="38.0">70.0</text>
+<rect class="f-compass" x="206.0" y="42.0" width="215.3" height="9" rx="3"/>
+<text class="val" x="426.3" y="50.0">46.0</text>
+<text class="lab" x="0" y="77.5">Belge soruları</text>
+<rect class="f-lfm3" x="206.0" y="63.0" width="374.4" height="9" rx="3"/>
+<text class="val" x="585.4" y="71.0">80.0</text>
+<rect class="f-compass" x="206.0" y="75.0" width="306.5" height="9" rx="3"/>
+<text class="val" x="517.5" y="83.0">65.5</text>
+<text class="lab" x="0" y="110.5">Anahtar bilgi çıkarımı</text>
+<rect class="f-lfm3" x="206.0" y="96.0" width="369.7" height="9" rx="3"/>
+<text class="val" x="580.7" y="104.0">79.0</text>
+<rect class="f-compass" x="206.0" y="108.0" width="301.9" height="9" rx="3"/>
+<text class="val" x="512.9" y="116.0">64.5</text>
+<text class="lab" x="0" y="143.5">Anlamsal olmayan metin</text>
+<rect class="f-lfm3" x="206.0" y="129.0" width="411.8" height="9" rx="3"/>
+<text class="val" x="622.8" y="137.0">88.0</text>
+<rect class="f-compass" x="206.0" y="141.0" width="365.0" height="9" rx="3"/>
+<text class="val" x="576.0" y="149.0">78.0</text>
+<text class="lab" x="0" y="176.5">El yazısı</text>
+<rect class="f-lfm3" x="206.0" y="162.0" width="374.4" height="9" rx="3"/>
+<text class="val" x="585.4" y="170.0">80.0</text>
+<rect class="f-compass" x="206.0" y="174.0" width="337.0" height="9" rx="3"/>
+<text class="val" x="548.0" y="182.0">72.0</text>
+<text class="lab" x="0" y="209.5">Düzenli metin</text>
+<rect class="f-lfm3" x="206.0" y="195.0" width="449.3" height="9" rx="3"/>
+<text class="val" x="660.3" y="203.0">96.0</text>
+<rect class="f-compass" x="206.0" y="207.0" width="421.2" height="9" rx="3"/>
+<text class="val" x="632.2" y="215.0">90.0</text>
+<text class="lab" x="0" y="242.5">Düzensiz metin</text>
+<rect class="f-lfm3" x="206.0" y="228.0" width="421.2" height="9" rx="3"/>
+<text class="val" x="632.2" y="236.0">90.0</text>
+<rect class="f-compass" x="206.0" y="240.0" width="421.2" height="9" rx="3"/>
+<text class="val" x="632.2" y="248.0">90.0</text>
+<text class="lab" x="0" y="275.5">Sahne metni soruları</text>
+<rect class="f-lfm3" x="206.0" y="261.0" width="386.1" height="9" rx="3"/>
+<text class="val" x="597.1" y="269.0">82.5</text>
+<rect class="f-compass" x="206.0" y="273.0" width="386.1" height="9" rx="3"/>
+<text class="val" x="597.1" y="281.0">82.5</text>
+<text class="lab" x="0" y="308.5">Rakam dizileri</text>
+<rect class="f-lfm3" x="206.0" y="294.0" width="402.5" height="9" rx="3"/>
+<text class="val" x="613.5" y="302.0">86.0</text>
+<rect class="f-compass" x="206.0" y="306.0" width="411.8" height="9" rx="3"/>
+<text class="val" x="622.8" y="314.0">88.0</text>
+<text class="lab" x="0" y="341.5">Sanatsal metin</text>
+<rect class="f-lfm3" x="206.0" y="327.0" width="393.1" height="9" rx="3"/>
+<text class="val" x="604.1" y="335.0">84.0</text>
+<rect class="f-compass" x="206.0" y="339.0" width="430.6" height="9" rx="3"/>
+<text class="val" x="641.6" y="347.0">92.0</text>
+<text class="grp" x="0" y="374">ChartQA</text>
+<text class="lab" x="0" y="398.5">Makine tarafından üretilen sorular</text>
+<rect class="f-lfm3" x="206.0" y="384.0" width="440.9" height="9" rx="3"/>
+<text class="val" x="651.9" y="392.0">94.2</text>
+<rect class="f-compass" x="206.0" y="396.0" width="348.2" height="9" rx="3"/>
+<text class="val" x="559.2" y="404.0">74.4</text>
+<text class="lab" x="0" y="431.5">İnsan tarafından yazılan sorular</text>
+<rect class="f-lfm3" x="206.0" y="417.0" width="326.7" height="9" rx="3"/>
+<text class="val" x="537.7" y="425.0">69.8</text>
+<rect class="f-compass" x="206.0" y="429.0" width="265.8" height="9" rx="3"/>
+<text class="val" x="476.8" y="437.0">56.8</text>
+<text class="grp" x="0" y="464">V* Bench</text>
+<text class="lab" x="0" y="488.5">Nesne nitelikleri</text>
+<rect class="f-lfm3" x="206.0" y="474.0" width="386.6" height="9" rx="3"/>
+<text class="val" x="597.6" y="482.0">82.6</text>
+<rect class="f-compass" x="206.0" y="486.0" width="313.6" height="9" rx="3"/>
+<text class="val" x="524.6" y="494.0">67.0</text>
+<text class="lab" x="0" y="521.5">Göreceli konum</text>
+<rect class="f-lfm3" x="206.0" y="507.0" width="351.0" height="9" rx="3"/>
+<text class="val" x="562.0" y="515.0">75.0</text>
+<rect class="f-compass" x="206.0" y="519.0" width="295.8" height="9" rx="3"/>
+<text class="val" x="506.8" y="527.0">63.2</text>
+</svg>
+</div>
+</figure>
+<figure class="bench-fig" id="chart-decisions">
+<h3>D. d1-2B karar modunda</h3>
+<figcaption>Liquid'in karar modeli, aynı görevlerde iki sohbet modelinin yanında, 100 üzerinden.</figcaption>
+<div class="bench-legend"><span><i class="d1"></i>d1-2B (karar modu)</span><span><i class="lfm3"></i>LFM3-VL-2B</span><span><i class="compass"></i>Compass VLD Tiny v5</span></div>
+<div class="bench-scroll">
+<svg viewBox="0 0 720 240" role="img" aria-label="d1-2B in decision mode next to LFM3-VL-2B and Compass v5 in chat mode" xmlns="http://www.w3.org/2000/svg"><title>d1-2B karar modunda, sohbet modundaki LFM3-VL-2B ve Compass v5'in yanında</title>
+<line class="grid" x1="118.0" x2="118.0" y1="6" y2="214"/>
+<text class="tick" x="118.0" y="232" text-anchor="middle">0</text>
+<line class="grid" x1="257.0" x2="257.0" y1="6" y2="214"/>
+<text class="tick" x="257.0" y="232" text-anchor="middle">25</text>
+<line class="grid" x1="396.0" x2="396.0" y1="6" y2="214"/>
+<text class="tick" x="396.0" y="232" text-anchor="middle">50</text>
+<line class="grid" x1="535.0" x2="535.0" y1="6" y2="214"/>
+<text class="tick" x="535.0" y="232" text-anchor="middle">75</text>
+<line class="grid" x1="674.0" x2="674.0" y1="6" y2="214"/>
+<text class="tick" x="674.0" y="232" text-anchor="middle">100</text>
+<text class="lab" x="0" y="28.0">MMVP</text>
+<rect class="f-d1" x="118.0" y="6.0" width="448.7" height="10" rx="3"/>
+<text class="val" x="571.7" y="15.0">80.7</text>
+<rect class="f-lfm3" x="118.0" y="19.0" width="418.7" height="10" rx="3"/>
+<text class="val" x="541.7" y="28.0">75.3</text>
+<rect class="f-compass" x="118.0" y="32.0" width="409.8" height="10" rx="3"/>
+<text class="val" x="532.8" y="41.0">73.7</text>
+<text class="lab" x="0" y="80.0">V* Bench</text>
+<rect class="f-d1" x="118.0" y="58.0" width="459.8" height="10" rx="3"/>
+<text class="val" x="582.8" y="67.0">82.7</text>
+<rect class="f-lfm3" x="118.0" y="71.0" width="442.6" height="10" rx="3"/>
+<text class="val" x="565.6" y="80.0">79.6</text>
+<rect class="f-compass" x="118.0" y="84.0" width="363.6" height="10" rx="3"/>
+<text class="val" x="486.6" y="93.0">65.4</text>
+<text class="lab" x="0" y="132.0">MMLU-Pro</text>
+<rect class="f-d1" x="118.0" y="110.0" width="177.9" height="10" rx="3"/>
+<text class="val" x="300.9" y="119.0">32.0</text>
+<rect class="f-lfm3" x="118.0" y="123.0" width="259.7" height="10" rx="3"/>
+<text class="val" x="382.7" y="132.0">46.7</text>
+<rect class="f-compass" x="118.0" y="136.0" width="127.9" height="10" rx="3"/>
+<text class="val" x="250.9" y="145.0">23.0</text>
+<text class="lab" x="0" y="184.0">BANKING77</text>
+<rect class="f-d1" x="118.0" y="162.0" width="481.5" height="10" rx="3"/>
+<text class="val" x="604.5" y="171.0">86.6</text>
+<rect class="f-lfm3" x="118.0" y="175.0" width="211.3" height="10" rx="3"/>
+<text class="val" x="334.3" y="184.0">38.0</text>
+<rect class="f-compass" x="118.0" y="188.0" width="175.7" height="10" rx="3"/>
+<text class="val" x="298.7" y="197.0">31.6</text>
+</svg>
+</div>
+</figure>
+<p>Tags: #WebBrain #LFM3 #LiquidAI #CompassVLD #MiniCPM #BenchKit #VisionLanguage #DecisionModels #llamacpp #RunPod</p>
+
+    <div class="author-box">
+      Yazan: <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. WebBrain GPL-3.0-or-later lisanslıdır ve <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a> üzerinde açıktır.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">Misyonumuz: interneti daha akıllı hale getirmek.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> ve <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">katkıda bulunanlar</a> tarafından yapıldı.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/tr/">Tarayıcı uzantısı</a>
+      <details class="wb-footer-usecases">
+        <summary>Kullanım senaryoları<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/tr/" lang="tr" dir="auto">PyPI&#39;de bir Python paketini özetleyin</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/tr/" lang="tr" dir="auto">Bir Wikipedia makalesinden çalışma kartları oluşturun</a>
+          <a href="/use-cases/summarize-court-opinions/tr/" lang="tr" dir="auto">Justia&#39;da bir mahkeme kararını özetleyin</a>
+          <a href="/use-cases/read-sec-filings/tr/" lang="tr" dir="auto">SEC EDGAR&#39;da bir 10-K bildirimindeki net satışları kontrol edin</a>
+          <a href="/use-cases/summarize-pubchem-compounds/tr/" lang="tr" dir="auto">Bir PubChem bileşiğini özetleyin</a>
+          <a href="/use-cases/read-patent-claims/tr/" lang="tr" dir="auto">Patent istemlerini anlaşılır bir dille okuyun</a>
+          <a href="/use-cases/extract-job-requirements/tr/" lang="tr" dir="auto">Maaş ve iş gereksinimlerini çıkarın</a>
+          <a href="/use-cases/summarize-property-listings/tr/" lang="tr" dir="auto">Bir emlak ilanını özetleyin</a>
+          <a href="/use-cases/trace-news-sources/tr/" lang="tr" dir="auto">Bir haberi kaynağına kadar izleyin</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/tr/" lang="tr" dir="auto">Otel iptal kurallarını kontrol edin</a>
+        </div>
+      </details>
+        <a href="/websites/tr/">Web siteleri için</a>
+        <a href="/desktop/tr/">Masaüstü</a>
+        <a href="/research/">Araştırma</a>
+        <a href="/docs/tr/">Belgeler</a>
+        <a href="/docs/tr/faq/">SSS</a>
+        <a href="/blog/">Blog</a>
+        <a href="/ambassadors/">Elçiler</a>
+        <a href="/privacy">Gizlilik politikası</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">Hata bildir</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 Lisansı</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">Basın</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass Aboneliği</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="WebBrain Mastodon’da" title="WebBrain Mastodon’da" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="WebBrain Bluesky’da" title="WebBrain Bluesky’da" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="WebBrain Discord’da" title="WebBrain Discord’da" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain Hugging Face’de" title="WebBrain Hugging Face’de" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>Dil seç</span>
+      <a href="/blog/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/lfm3-vl-2b-vs-webbrain-compass-vld" hreflang="de" lang="de">Deutsch</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/lfm3-vl-2b-vs-webbrain-compass-vld","hi":"/blog/hi/lfm3-vl-2b-vs-webbrain-compass-vld","es":"/blog/es/lfm3-vl-2b-vs-webbrain-compass-vld","fr":"/blog/fr/lfm3-vl-2b-vs-webbrain-compass-vld","tr":"/blog/tr/lfm3-vl-2b-vs-webbrain-compass-vld","zh":"/blog/zh/lfm3-vl-2b-vs-webbrain-compass-vld","ru":"/blog/ru/lfm3-vl-2b-vs-webbrain-compass-vld","uk":"/blog/uk/lfm3-vl-2b-vs-webbrain-compass-vld","ar":"/blog/ar/lfm3-vl-2b-vs-webbrain-compass-vld","ja":"/blog/ja/lfm3-vl-2b-vs-webbrain-compass-vld","ko":"/blog/ko/lfm3-vl-2b-vs-webbrain-compass-vld","id":"/blog/id/lfm3-vl-2b-vs-webbrain-compass-vld","th":"/blog/th/lfm3-vl-2b-vs-webbrain-compass-vld","ms":"/blog/ms/lfm3-vl-2b-vs-webbrain-compass-vld","tl":"/blog/tl/lfm3-vl-2b-vs-webbrain-compass-vld","he":"/blog/he/lfm3-vl-2b-vs-webbrain-compass-vld","pt":"/blog/pt/lfm3-vl-2b-vs-webbrain-compass-vld","vi":"/blog/vi/lfm3-vl-2b-vs-webbrain-compass-vld","bn":"/blog/bn/lfm3-vl-2b-vs-webbrain-compass-vld","fa":"/blog/fa/lfm3-vl-2b-vs-webbrain-compass-vld","nl":"/blog/nl/lfm3-vl-2b-vs-webbrain-compass-vld","de":"/blog/de/lfm3-vl-2b-vs-webbrain-compass-vld"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

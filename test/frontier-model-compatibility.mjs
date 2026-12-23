@@ -218,4 +218,40 @@ for (const browser of ['chrome', 'firefox']) {
       assert.deepEqual(body.messages[0].reasoning_details, [{ type: 'reasoning.encrypted', data: 'first-second', index: 0 }]);
     } finally { globalThis.fetch = original; }
   });
+
+  test(`${browser}: reasoning is replayed after parallel streamed calls, with and without an index`, async () => {
+    const { Agent } = await import(`../src/${browser}/src/agent/agent.js`);
+    const details = [{ type: 'reasoning.encrypted', data: 'opaque', index: 0 }];
+    const start = (id, extra = {}) => ({ ...extra, id, function: { name: 'read_page', arguments: '{' } });
+    const rest = (extra = {}) => ({ ...extra, function: { arguments: '}' } });
+    const cases = {
+      'no index, one call per chunk': [[start('call-1')], [rest()], [start('call-2')], [rest()]],
+      'no index, both calls in one chunk': [[start('call-1'), rest(), start('call-2'), rest()]],
+      'the same index for both calls': [[start('call-1', { index: 0 }), rest({ index: 0 })], [start('call-2', { index: 0 }), rest({ index: 0 })]],
+      'normal indexes, interleaved': [[start('call-1', { index: 0 }), start('call-2', { index: 1 })], [rest({ index: 1 }), rest({ index: 0 })]],
+      'the same index for both calls, interleaved pieces repeating the id': [
+        [start('call-1', { index: 0 }), start('call-2', { index: 0 })],
+        [{ index: 0, id: 'call-1', function: { arguments: '}' } }],
+        [{ index: 0, id: 'call-2', function: { arguments: '}' } }],
+      ],
+    };
+    const original = globalThis.fetch;
+    try {
+      for (const [name, chunks] of Object.entries(cases)) {
+        const agent = new Agent({});
+        agent._checkCostAllowance = async () => null;
+        agent._recordCostUsage = async () => null;
+        const provider = new OpenAICompatibleProvider(router(models[0]));
+        const events = [{ reasoning_details: details }, ...chunks.map(tool_calls => ({ tool_calls }))]
+          .map(delta => `data: ${JSON.stringify({ choices: [{ delta }] })}\n\n`).join('')
+          + 'data: {"choices":[{"delta":{},"finish_reason":"tool_calls"}]}\n\ndata: [DONE]\n\n';
+        globalThis.fetch = async () => new Response(events, { headers: { 'Content-Type': 'text/event-stream' } });
+        const result = await agent._chatStreamWithCostAllowance(provider, [], { tools }, {});
+        assert.deepEqual(result.toolCalls.map(call => [call.id, call.function.arguments]), [['call-1', '{}'], ['call-2', '{}']], name);
+        const message = agent._withResponseItems({ role: 'assistant', content: '', tool_calls: result.toolCalls }, result.responseItems, '', provider);
+        const body = provider._buildChatCompletionsBody([message], { tools });
+        assert.deepEqual(body.messages[0].reasoning_details, details, name);
+      }
+    } finally { globalThis.fetch = original; }
+  });
 }
