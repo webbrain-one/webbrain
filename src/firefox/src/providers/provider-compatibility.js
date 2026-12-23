@@ -36,6 +36,34 @@ export function preserveToolCallSignature(target, delta) {
   }
 }
 
+// Returns a function that maps each streamed tool-call delta to the key of the
+// call it belongs to. Some OpenAI-compatible endpoints send parallel calls with
+// no index, or all with index 0, so the index alone would join them into one
+// call. Only a delta with a function name can open a call: argument pieces may
+// have no id, or a new one each time.
+export function createToolCallKeys() {
+  const calls = [];
+  return (delta) => {
+    const { index, id } = delta;
+    const named = Boolean(delta.function?.name);
+    const indexed = Number.isInteger(index);
+    const sameId = id ? calls.findLast(call => call.id === id) : undefined;
+    let call = indexed
+      ? calls.findLast(item => item.index === index)
+      : sameId || calls.at(-1);
+    const continues = indexed ? !id || !call?.id || call.id === id : Boolean(sameId);
+    if (!call || (named && call.named && !continues)) {
+      let key = indexed ? index : calls.length;
+      while (calls.some(item => item.key === key)) key++;
+      call = { key, index: indexed ? index : key, id: '', named: false };
+      calls.push(call);
+    }
+    if (id) call.id = id;
+    if (named) call.named = true;
+    return call.key;
+  };
+}
+
 function isGoogleVertexOpenAIEndpoint(baseUrl = '') {
   const raw = String(baseUrl || '').trim().replace(/\/+$/, '');
   if (/^https:\/\/\{vertex_endpoint\}\/v1(?:beta1)?\/projects\/[^/]+\/locations\/[^/]+\/endpoints\/openapi$/i.test(raw)) {

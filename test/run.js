@@ -82907,6 +82907,150 @@ test('Ask stream aggregation exposes text live but withholds tool calls until re
   }
 });
 
+test('streamed tool-call deltas group by id, index and name in Ask and streamed runs', async () => {
+  const call = (id, name, args, extra = {}) => ({ ...extra, ...(id ? { id } : {}), function: { ...(name ? { name } : {}), arguments: args } });
+  const both = [['a', 'fetch_url', '{"url":"1"}'], ['b', 'fetch_url', '{"url":"2"}']];
+  // Each case lists the chunks of one response, then the calls they describe.
+  const cases = {
+    'parallel calls without index, one per chunk': [
+      [[call('a', 'fetch_url', '{"url":"1"}')], [call('b', 'fetch_url', '{"url":"2"}')]], both],
+    'parallel calls without index, in one chunk': [
+      [[call('a', 'fetch_url', '{"url":"1"}'), call('b', 'fetch_url', '{"url":"2"}')]], both],
+    'parallel calls without index or id': [
+      [[call('', 'fetch_url', '{"url":"1"}')], [call('', 'fetch_url', '{"url":"2"}')]],
+      [['', 'fetch_url', '{"url":"1"}'], ['', 'fetch_url', '{"url":"2"}']]],
+    'parallel calls that all use index 0': [
+      [[call('a', 'fetch_url', '{"url":"1"}', { index: 0 })], [call('b', 'fetch_url', '{"url":"2"}', { index: 0 })]], both],
+    'argument pieces without id or index follow the latest call': [
+      [[call('a', 'fetch_url', '{"url":')], [call('', '', '"1"}')], [call('b', 'fetch_url', '{"url":')], [call('', '', '"2"}')]], both],
+    'id repeated on every piece': [
+      [[call('a', 'fetch_url', '{"url":')], [call('a', '', '"1"}')], [call('b', 'fetch_url', '{"url":')], [call('b', '', '"2"}')]], both],
+    'id that arrives after the name': [
+      [[call('', 'fetch_url', '', { index: 0 })], [call('a', '', '{"url":"1"}', { index: 0 })]], [both[0]]],
+    'a new id on every piece of one indexed call': [
+      [[call('x', 'fetch_url', '{"url":', { index: 0 })], [call('a', '', '"1"}', { index: 0 })]], [both[0]]],
+    'normal indexes with interleaved argument pieces': [
+      [[call('a', 'fetch_url', '', { index: 0 })], [call('b', 'fetch_url', '', { index: 1 })],
+        [call('', '', '{"url":"1"}', { index: 0 })], [call('', '', '{"url":"2"}', { index: 1 })]], both],
+  };
+  for (const [index, [label, AgentClass]] of [['chrome', AgentCh], ['firefox', AgentFx]].entries()) {
+    for (const [caseIndex, [name, [chunks, expected]]] of Object.entries(cases).entries()) {
+      const flatten = calls => calls.map(item => [item.id || '', item.function.name, item.function.arguments]);
+      const stream = async function* () {
+        for (const content of chunks) yield { type: 'tool_call', content: structuredClone(content) };
+        yield { type: 'done' };
+      };
+
+      const askAgent = new AgentClass({});
+      askAgent._checkCostAllowance = async () => null;
+      askAgent._recordCostUsage = async () => null;
+      const ask = await askAgent._chatStreamWithCostAllowance({ chatStream: stream }, [{ role: 'user', content: 'go' }], {}, {});
+      assert.deepEqual(flatten(ask.toolCalls), expected, `${label}/Ask: ${name}`);
+
+      let calls = 0;
+      const provider = {
+        supportsTools: true,
+        supportsVision: false,
+        promptTier: 'full',
+        contextWindow: 128000,
+        model: 'test-model',
+        name: 'test-provider',
+        async *chatStream() {
+          if (calls++ === 0) yield* stream();
+          else {
+            yield { type: 'tool_call', content: executionToolResponses('grouped')[1].toolCalls };
+            yield { type: 'done' };
+          }
+        },
+      };
+      const agent = new AgentClass({ getActive: () => provider, getVisionProvider: async () => null });
+      const tabId = 9600 + index * 50 + caseIndex;
+      configurePlanOnlyGuardAgent(agent, tabId);
+      const executed = [];
+      const finish = agent.executeTool;
+      agent.executeTool = async (toolTabId, toolName, args) => {
+        if (toolName === 'done') return finish(toolTabId, toolName, args);
+        executed.push([toolName, args.url]);
+        return { success: true, text: 'Page.' };
+      };
+      await agent.processMessageStream(tabId, 'Fetch the pages.', () => { }, 'act');
+      assert.deepEqual(executed, expected.map(([, toolName, args]) => [toolName, JSON.parse(args).url]), `${label}/stream: ${name}`);
+    }
+  }
+});
+
+test('Ask runs every parallel tool call of a Chat Completions stream that omits the index', async () => {
+  const originalFetch = globalThis.fetch;
+  try {
+    for (const [index, [label, AgentClass, Provider]] of [
+      ['chrome', AgentCh, OpenAIProviderCh],
+      ['firefox', AgentFx, OpenAIProviderFx],
+    ].entries()) {
+      const toolCall = (id, url) => ({ tool_calls: [{ id, type: 'function', function: { name: 'fetch_url', arguments: JSON.stringify({ url }) } }] });
+      const turns = [
+        [toolCall('call_a', 'https://a.example.test/'), toolCall('call_b', 'https://b.example.test/')],
+        [{ content: 'Both pages read.' }],
+      ];
+      const requests = [];
+      globalThis.fetch = async (_url, init) => {
+        requests.push(JSON.parse(init.body));
+        const deltas = turns.shift() || [{ content: 'Unexpected turn.' }];
+        const events = [
+          ...deltas.map(delta => ({ choices: [{ delta }] })),
+          { choices: [{ delta: {}, finish_reason: 'stop' }] },
+        ];
+        return new Response(`${events.map(event => `data: ${JSON.stringify(event)}\n\n`).join('')}data: [DONE]\n\n`, {
+          status: 200,
+          headers: { 'Content-Type': 'text/event-stream' },
+        });
+      };
+      const provider = new Provider({
+        providerName: 'gateway',
+        baseUrl: 'https://gateway.example.test/v1',
+        model: 'test-model',
+        apiKey: 'test',
+        supportsAskStreaming: true,
+      });
+      const agent = new AgentClass({ getActive: () => provider, getVisionProvider: async () => null });
+      agent._maybeEmitAskModeHandoff = async () => { };
+      const tabId = 9590 + index;
+      configurePlanOnlyGuardAgent(agent, tabId);
+      agent.conversationModes.set(tabId, 'ask');
+      agent._maybeRunPlannerGate = async (_tabId, messages, enriched) => {
+        messages.push(enriched);
+        return { proceed: true, requestKind: 'execute', requiresStateChange: false };
+      };
+      agent._startTraceRun = async () => null;
+      agent._endTraceRun = () => { };
+      const executed = [];
+      agent.executeTool = async (_tabId, name, args) => {
+        executed.push([name, args.url]);
+        return { success: true, text: 'Page.' };
+      };
+
+      const final = await agent.processMessage(
+        tabId,
+        'Read both pages.',
+        () => { },
+        'ask',
+        [],
+        { interactiveChat: true, askStreamingEnabled: true },
+      );
+
+      assert.deepEqual(
+        executed,
+        [['fetch_url', 'https://a.example.test/'], ['fetch_url', 'https://b.example.test/']],
+        `${label}: both calls must run`,
+      );
+      assert.equal(final, 'Both pages read.', `${label}: final answer mismatch`);
+      const replayed = requests[1].messages.find(message => message.tool_calls)?.tool_calls;
+      assert.deepEqual(replayed?.map(item => item.id), ['call_a', 'call_b'], `${label}: the next request must replay both calls`);
+    }
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test('Ask streaming estimates and records usage when a provider omits token metadata', async () => {
   for (const [label, AgentClass] of [['chrome', AgentCh], ['firefox', AgentFx]]) {
     const messages = [{ role: 'user', content: 'Summarize this page.' }];
