@@ -40,7 +40,8 @@ export function preserveToolCallSignature(target, delta) {
 // call it belongs to. Some OpenAI-compatible endpoints send parallel calls with
 // no index, or all with index 0, so the index alone would join them into one
 // call. Only a delta with a function name can open a call: argument pieces may
-// have no id, or a new one each time.
+// have no id, or a new one each time. A repeated id stays with its call when
+// pieces from calls sharing an index interleave.
 export function createToolCallKeys() {
   const calls = [];
   return (delta) => {
@@ -49,7 +50,9 @@ export function createToolCallKeys() {
     const indexed = Number.isInteger(index);
     const sameId = id ? calls.findLast(call => call.id === id) : undefined;
     let call = indexed
-      ? calls.findLast(item => item.index === index)
+      ? (sameId?.index === index
+        ? sameId
+        : calls.findLast(item => item.index === index))
       : sameId || calls.at(-1);
     const continues = indexed ? !id || !call?.id || call.id === id : Boolean(sameId);
     if (!call || (named && call.named && !continues)) {

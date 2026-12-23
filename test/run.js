@@ -82932,6 +82932,9 @@ test('streamed tool-call deltas group by id, index and name in Ask and streamed 
     'normal indexes with interleaved argument pieces': [
       [[call('a', 'fetch_url', '', { index: 0 })], [call('b', 'fetch_url', '', { index: 1 })],
         [call('', '', '{"url":"1"}', { index: 0 })], [call('', '', '{"url":"2"}', { index: 1 })]], both],
+    'the same index for both calls, interleaved pieces repeating the id': [
+      [[call('a', 'fetch_url', '{"url":', { index: 0 })], [call('b', 'fetch_url', '{"url":', { index: 0 })],
+        [call('a', '', '"1"}', { index: 0 })], [call('b', '', '"2"}', { index: 0 })]], both],
   };
   for (const [index, [label, AgentClass]] of [['chrome', AgentCh], ['firefox', AgentFx]].entries()) {
     for (const [caseIndex, [name, [chunks, expected]]] of Object.entries(cases).entries()) {

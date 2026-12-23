@@ -229,6 +229,11 @@ for (const browser of ['chrome', 'firefox']) {
       'no index, both calls in one chunk': [[start('call-1'), rest(), start('call-2'), rest()]],
       'the same index for both calls': [[start('call-1', { index: 0 }), rest({ index: 0 })], [start('call-2', { index: 0 }), rest({ index: 0 })]],
       'normal indexes, interleaved': [[start('call-1', { index: 0 }), start('call-2', { index: 1 })], [rest({ index: 1 }), rest({ index: 0 })]],
+      'the same index for both calls, interleaved pieces repeating the id': [
+        [start('call-1', { index: 0 }), start('call-2', { index: 0 })],
+        [{ index: 0, id: 'call-1', function: { arguments: '}' } }],
+        [{ index: 0, id: 'call-2', function: { arguments: '}' } }],
+      ],
     };
     const original = globalThis.fetch;
     try {
