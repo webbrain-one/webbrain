@@ -74,7 +74,7 @@ Yes. Each site stores its own `webbrain_ai_assistant_settings` option independen
 
 = How does visitor consent work? =
 
-Enable **Wait for visitor consent before loading embed.js** in **Settings → WebBrain**. When enabled, WordPress loads only a lightweight local script and button until the visitor approves the consent prompt (or grants the selected category via the WP Consent API plugin). No request is sent to `sites.webbrain.one` before consent.
+Enable **Wait for visitor consent before loading embed.js** in **Settings → WebBrain**. When enabled, WordPress always serves a lightweight local gate. The visitor can explicitly approve loading or grant the selected category through a WP Consent API manager in opt-in mode. Default allowances (no consent type or opt-out) do not load the service. A remembered local approval is scoped to the site and category and is not reused if the Consent API denies it. Withdrawal clears the remembered approval; reload the page to stop an already loaded assistant. Purge existing page and script caches after updating this setting or the plugin.
 
 = Why does the widget say “This assistant only answers on its own website”? =
 

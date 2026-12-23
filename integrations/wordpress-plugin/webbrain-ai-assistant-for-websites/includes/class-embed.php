@@ -270,22 +270,14 @@ class WebBrain_AI_Assistant_Embed {
 	}
 
 	/**
-	 * Decide whether visitor consent is currently satisfied.
+	 * Decide whether the server may enqueue the external embed directly.
+	 * Visitor-specific consent must be checked in the browser, not cached HTML.
 	 *
 	 * @param array<string, mixed> $settings Plugin settings.
 	 * @return bool
 	 */
 	public function has_visitor_consent( $settings ) {
-		if ( empty( $settings['require_visitor_consent'] ) ) {
-			return true;
-		}
-
-		$category = isset( $settings['visitor_consent_category'] ) ? $settings['visitor_consent_category'] : 'preferences';
-		if ( function_exists( 'wp_has_consent' ) && wp_has_consent( $category ) ) {
-			return true;
-		}
-
-		return false;
+		return empty( $settings['require_visitor_consent'] );
 	}
 
 	/**
@@ -345,11 +337,14 @@ class WebBrain_AI_Assistant_Embed {
 			WEBBRAIN_AI_ASSISTANT_VERSION
 		);
 
+		// Load the consent API first when available, so a stored grant cannot
+		// bypass a denial simply because its API script has not initialized yet.
+		$dependencies = wp_script_is( 'wp-consent-api', 'registered' ) ? array( 'wp-consent-api' ) : array();
 		wp_enqueue_script(
 			self::GATE_SCRIPT_HANDLE,
 			WEBBRAIN_AI_ASSISTANT_URL . 'assets/js/consent-gate.js',
-			array(),
-			WEBBRAIN_AI_ASSISTANT_VERSION,
+			$dependencies,
+			WEBBRAIN_AI_ASSISTANT_VERSION . '-consent2',
 			true
 		);
 
@@ -360,7 +355,7 @@ class WebBrain_AI_Assistant_Embed {
 			'embedUrl'   => WEBBRAIN_AI_ASSISTANT_EMBED_URL,
 			'siteId'     => (string) $settings['site_id'],
 			'category'   => (string) $settings['visitor_consent_category'],
-			'storageKey' => 'webbrain_ai_assistant_consent',
+			'storageKey' => 'webbrain_ai_assistant_consent_v2_' . (string) $settings['site_id'] . '_' . (string) $settings['visitor_consent_category'],
 			'strings'    => array(
 				'toggleLabel' => $button_label,
 				'title'       => __( 'Load WebBrain AI Assistant?', 'webbrain-ai-assistant-for-websites' ),

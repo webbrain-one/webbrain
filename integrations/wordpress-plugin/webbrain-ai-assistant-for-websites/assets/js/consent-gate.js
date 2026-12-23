@@ -6,7 +6,7 @@
 		return;
 	}
 
-	var storageKey = config.storageKey || 'webbrain_ai_assistant_consent';
+	var storageKey = config.storageKey || 'webbrain_ai_assistant_consent_v2_' + config.siteId + '_' + ( config.category || '' );
 	var pendingAskPrompt = null;
 	var embedLoaded = false;
 	var gateRoot = null;
@@ -39,15 +39,39 @@
 		}
 	}
 
-	function hasWpConsent() {
-		if ( typeof window.wp_has_consent === 'function' && config.category ) {
-			try {
-				return Boolean( window.wp_has_consent( config.category ) );
-			} catch ( e ) {
-				return false;
-			}
+	function clearStoredConsent() {
+		try {
+			window.localStorage.removeItem( storageKey );
+		} catch ( e ) {
+			// Ignore storage errors.
 		}
-		return false;
+	}
+
+	function getWpConsent() {
+		if ( typeof window.wp_has_consent !== 'function' || ! config.category ) {
+			return null;
+		}
+		try {
+			return window.wp_has_consent( config.category ) === true;
+		} catch ( e ) {
+			return false;
+		}
+	}
+
+	function hasWpConsent() {
+		// WP Consent API is permissive when no type is set or an opt-out
+		// visitor has not chosen. Only opt-in mode makes true an affirmative grant.
+		var type = typeof window.wp_consent_type !== 'undefined'
+			? window.wp_consent_type
+			: window.wp_fallback_consent_type;
+		return type === 'optin' && getWpConsent() === true;
+	}
+
+	function mayReuseStoredConsent() {
+		// A local explicit grant is distinct from a generic category allowance.
+		// A CMP denial (or a throwing consent decision) must not
+		// be bypassed by an old grant.
+		return hasStoredConsent() && getWpConsent() !== false;
 	}
 
 	function runPendingAskWhenReady() {
@@ -175,7 +199,10 @@
 			trigger.setAttribute( 'aria-expanded', 'false' );
 		} );
 
-		acceptBtn.addEventListener( 'click', function () {
+		acceptBtn.addEventListener( 'click', function ( event ) {
+			if ( ! event.isTrusted ) {
+				return;
+			}
 			storeConsent();
 			loadEmbed( true );
 		} );
@@ -192,7 +219,22 @@
 	}
 
 	function init() {
-		if ( hasStoredConsent() || hasWpConsent() ) {
+		// Install the consent listener even when a grant already exists, so
+		// withdrawal clears the local grant for the next page load.
+		document.addEventListener( 'wp_listen_for_consent_change', function ( event ) {
+			var detail = event && event.detail;
+			if ( ! detail || ! config.category ) {
+				return;
+			}
+			if ( detail[ config.category ] === 'deny' ) {
+				clearStoredConsent();
+				pendingAskPrompt = null;
+			} else if ( detail[ config.category ] === 'allow' && hasWpConsent() ) {
+				loadEmbed( false );
+			}
+		} );
+
+		if ( hasWpConsent() || mayReuseStoredConsent() ) {
 			loadEmbed( false );
 			return;
 		}
@@ -210,18 +252,6 @@
 			event.preventDefault();
 			pendingAskPrompt = askTarget.getAttribute( 'data-webbrain-ask' ) || '';
 			openPanel();
-		} );
-
-		document.addEventListener( 'wp_listen_for_consent_change', function ( event ) {
-			var detail = event && event.detail;
-			if ( detail && config.category && detail[ config.category ] === 'allow' ) {
-				loadEmbed( false );
-			}
-		} );
-
-		document.addEventListener( 'webbrain:consent-granted', function () {
-			storeConsent();
-			loadEmbed( false );
 		} );
 	}
 

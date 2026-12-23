@@ -21,6 +21,13 @@ Official WordPress integration for [WebBrain for Websites](https://www.webbrain.
 find integrations/wordpress-plugin/webbrain-ai-assistant-for-websites -name '*.php' -exec php -l {} +
 ```
 
+## Consent regression tests (no network)
+
+```bash
+php integrations/wordpress-plugin/tests/consent-gate.php
+node --test integrations/wordpress-plugin/tests/consent-gate.test.cjs
+```
+
 ## Links
 
 - Product page: https://www.webbrain.one/websites/

@@ -464,7 +464,7 @@ class WebBrain_AI_Assistant_Settings {
 	 * @return void
 	 */
 	public function render_visitor_consent_section_intro() {
-		echo '<p>' . esc_html__( 'Optionally hold back the external embed.js script in visitors’ browsers until they give explicit consent. When active, the plugin serves a lightweight local prompt or honors the WP Consent API if installed.', 'webbrain-ai-assistant-for-websites' ) . '</p>';
+		echo '<p>' . esc_html__( 'Optionally hold back the external embed.js script until the visitor explicitly approves loading. The local gate also honors affirmative WP Consent API grants in opt-in mode.', 'webbrain-ai-assistant-for-websites' ) . '</p>';
 	}
 
 	/**
@@ -668,7 +668,7 @@ class WebBrain_AI_Assistant_Settings {
 			<?php esc_html_e( 'Wait for visitor consent before loading embed.js', 'webbrain-ai-assistant-for-websites' ); ?>
 		</label>
 		<p class="description">
-			<?php esc_html_e( 'Recommended for GDPR/ePrivacy regions. No request goes to sites.webbrain.one until the visitor clicks the local consent trigger or approves the matching WP Consent API category.', 'webbrain-ai-assistant-for-websites' ); ?>
+			<?php esc_html_e( 'No request goes to sites.webbrain.one until the visitor approves the local prompt or the selected WP Consent API category has affirmative consent in opt-in mode.', 'webbrain-ai-assistant-for-websites' ); ?>
 		</p>
 		<?php
 	}
@@ -697,9 +697,9 @@ class WebBrain_AI_Assistant_Settings {
 		<p class="description">
 			<?php
 			if ( function_exists( 'wp_has_consent' ) ) {
-				esc_html_e( 'WP Consent API detected. The plugin will check this consent category automatically.', 'webbrain-ai-assistant-for-websites' );
+				esc_html_e( 'WP Consent API detected. Only affirmative consent in opt-in mode automatically unlocks the assistant; default allowances do not.', 'webbrain-ai-assistant-for-websites' );
 			} else {
-				esc_html_e( 'Used when the WP Consent API plugin is active. Otherwise, the built-in local click-to-load consent prompt controls loading.', 'webbrain-ai-assistant-for-websites' );
+				esc_html_e( 'Used with the WP Consent API in opt-in mode. Otherwise, visitors must approve the local click-to-load prompt.', 'webbrain-ai-assistant-for-websites' );
 			}
 			?>
 		</p>
