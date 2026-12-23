@@ -1,6 +1,6 @@
 # The site in other languages
 
-`web/index.html`, `web/arc/index.html`, and `web/docs/index.html` are the English templates for the other languages. `build.mjs` writes `web/<code>/index.html`, `web/<code>/arc/index.html`, and `web/<code>/docs/index.html` (for `tr`, `ar`, `fa`, `hi`, `az`, `he`, `el`, `ru`, and `uk`) from them and from the `<code>.json` beside this script. Don't edit the written pages; edit the English pages or a translation and run:
+`web/index.html`, `web/arc/index.html`, and `web/docs/index.html` are the English templates for the other languages. `build.mjs` writes `web/<code>/index.html`, `web/<code>/arc/index.html`, and `web/<code>/docs/index.html` (for `tr`, `ar`, `fa`, `hi`, `az`, `he`, `el`, `ru`, `uk`, `ku`, `bg`, `ro`, and `ka`) from them and from the `<code>.json` beside this script. Don't edit the written pages; edit the English pages or a translation and run:
 
 ```bash
 npm run web:i18n

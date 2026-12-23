@@ -322,7 +322,7 @@ app/
   identity.js         user agent, client hints, HTTPS-Only & MCP network hooks
   adblock/            Standard/Strict/custom filter lists, engine & multi-session IPC
   i18n.js             interface language, strings, right-to-left layout
-  locales/            en, tr, ar, fa, hi, az, he, el, ru, uk strings
+  locales/            en, tr, ar, fa, hi, az, he, el, ru, uk, ku, bg, ro, ka strings
 docs/
   agents.md           WebBrain prompt integration & local MCP setup guide
 assets/
@@ -345,15 +345,18 @@ test/
   workspace-features.test.cjs  unit tests for sleep, session, HTTPS-Only, Arc, MCP, etc.
   workspace-smoke.cjs  Electron integration smoke checks for layout, Peek, HTTPS & MCP/toast
 vendor/companion/     WebBrain Companion builds to bundle (not committed)
-web/                  static site: /, /arc/, /docs/, and 9 translated language trees
+web/                  static site: /, /arc/, /docs/, and 13 translated language trees
 ```
 
 ## Languages
 
 Murshid's own interface (menus, dialogs, tab strip, toolbar and the
 `murshid://` pages) is in English, Turkish, Arabic, Persian, Hindi, Azerbaijani,
-Hebrew, Greek, Russian and Ukrainian. WebBrain and its
-new tab page have their own translations and their own language setting.
+Hebrew, Greek, Russian, Ukrainian, Kurdish, Bulgarian, Romanian and Georgian.
+WebBrain and its new tab page have their own translations and their own language
+setting. WebBrain's extension UI does not yet ship Azerbaijani, Greek, Kurdish,
+Bulgarian, Romanian or Georgian, so those six fall back to English inside
+WebBrain even when Murshid's own interface is in that language.
 
 - **Which language:** Settings → Language. "Automatic" uses the language
   Chromium picked from the system, or English if Murshid doesn't have it. A
@@ -374,7 +377,7 @@ new tab page have their own translations and their own language setting.
 - **Adding a language:** copy `en.js`, translate it, add it to `DICTIONARIES`
   and `NATIVE_NAMES` in `app/i18n.js`, and to `RTL` if it reads right to left.
   `npm test` checks the keys, the placeholders and, for Persian, the Persian
-  ی/ک and half spaces. The website follows the same ten languages; see
+  ی/ک and half spaces. The website follows the same fourteen languages; see
   `scripts/i18n/README.md`.
 
 ## Application updates
