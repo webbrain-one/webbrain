@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "webbrain-ai-assistant/ask-button",
+	"version": "1.0.0",
+	"title": "WebBrain Ask Button",
+	"category": "widgets",
+	"icon": "format-chat",
+	"description": "Add an explicit visitor-triggered button that asks WebBrain about the current page (no automatic AI requests on page load).",
+	"keywords": [ "webbrain", "ai", "assistant", "ask", "explain" ],
+	"textdomain": "webbrain-ai-assistant",
+	"attributes": {
+		"label": {
+			"type": "string",
+			"default": "Ask about this page"
+		},
+		"question": {
+			"type": "string",
+			"default": "Summarize this page and explain its key points."
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "left", "center", "right" ],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css"
+}
