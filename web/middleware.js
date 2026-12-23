@@ -28,6 +28,7 @@ const languages = {
   TR: 'tr', IN: 'hi', FR: 'fr', DE: 'de', AT: 'de', NL: 'nl', CN: 'zh',
   RU: 'ru', UA: 'uk', JP: 'ja', KR: 'ko', ID: 'id', TH: 'th', MY: 'ms',
   PH: 'tl', IL: 'he', BR: 'pt', PT: 'pt', VN: 'vi', BD: 'bn', IR: 'fa',
+  AZ: 'az', BG: 'bg', GR: 'el', CY: 'el', GE: 'ka', RO: 'ro', MD: 'ro',
 };
 for (const country of 'ES MX AR BO CL CO CR CU DO EC GT HN NI PA PE PR PY SV UY VE'.split(' ')) {
   languages[country] = 'es';

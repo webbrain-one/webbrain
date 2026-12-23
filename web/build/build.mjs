@@ -119,7 +119,7 @@ const LOGO_IMAGE_URL = `${SITE_ORIGIN}/logo-github.png`;
 const LOCALES = JSON.parse(await readFile(new URL('./languages.json', import.meta.url), 'utf8'));
 const DESKTOP_PATH = '/desktop/';
 const STANDALONE_BROWSER_URL = 'https://murshid.one/';
-const STANDALONE_BROWSER_LOCALES = new Set(['ar', 'fa', 'he', 'hi', 'ru', 'tr', 'uk']);
+const STANDALONE_BROWSER_LOCALES = new Set(['ar', 'az', 'bg', 'el', 'fa', 'he', 'hi', 'ka', 'ku', 'ro', 'ru', 'tr', 'uk']);
 
 // Keep the website on the same bundled 4:3 flag artwork as the extension
 // language picker. The web build copies only the flags used by web locales.
@@ -146,6 +146,12 @@ const LANGUAGE_FLAG_CODES = {
   fa: 'ir',
   nl: 'nl',
   de: 'de',
+  az: 'az',
+  el: 'gr',
+  ku: 'ku',
+  bg: 'bg',
+  ro: 'ro',
+  ka: 'ge',
 };
 const FLAG_SOURCE_DIR = path.resolve(ROOT, '../src/chrome/icons/flags');
 const FLAG_OUTPUT_DIR = path.join(ROOT, 'assets', 'flags');
@@ -434,7 +440,7 @@ function docsPathFor(locale) {
 }
 
 // The footer's no-JavaScript language list, in the language picker's order.
-const FOOTER_LANGUAGE_ORDER = ['en', 'hi', 'zh', 'ar', 'bn', 'nl', 'tl', 'fr', 'de', 'he', 'id', 'ja', 'ko', 'ms', 'fa', 'pt', 'ru', 'es', 'th', 'tr', 'uk', 'vi'];
+const FOOTER_LANGUAGE_ORDER = ['en', 'hi', 'zh', 'ar', 'az', 'bn', 'bg', 'nl', 'tl', 'fr', 'ka', 'de', 'el', 'he', 'id', 'ja', 'ko', 'ku', 'ms', 'fa', 'pt', 'ro', 'ru', 'es', 'th', 'tr', 'uk', 'vi'];
 
 function validateFooterLanguageOrder() {
   const codes = LOCALES.map((l) => l.code);

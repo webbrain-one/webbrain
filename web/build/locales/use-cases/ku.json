@@ -1,0 +1,382 @@
+[
+  {
+    "pr": 733,
+    "slug": "summarize-python-packages",
+    "title": "Pakêtek Python li ser PyPI kurt bike",
+    "description": "Kîjan commit li ser GitHub Requests 2.34.2 çêkir? Bibîne ka meriv çawa pakêtek Python ji rûpela PyPI berî sazkirinê dişopîne heta çavkaniya wê.",
+    "category": "Bernamesazî",
+    "demoTitle": "Berî sazkirinê Requests li ser PyPI binirxîne",
+    "steps": [
+      {
+        "title": "Requests li ser PyPI veke",
+        "body": "Guhertoya li jor a rûpela projeyê kontrol bike. Ev mînak Requests 2.34.2 bikar tîne. Panela kêlekê ya WebBrain li kêleka wê veke."
+      },
+      {
+        "title": "«Vê pirtûkxaneyê kurt bike» hilbijêre",
+        "body": "Panela kêlekê ya WebBrain veke. Kurte depoyê, her du pelên weşanê û commit-a ku weşanger bikar aniye diyar dike."
+      },
+      {
+        "title": "Weşanê bi çavkaniyê re li hev bîne",
+        "body": "Di vê mînakê de, kurte îşaretî commit 6e83187 di psf/requests de dike. Pelên weşanê li ser PyPI veke û hash-a commit-ê ya tevahî di hûrguliyên jêderkê yên her pelê de bide ber hev."
+      }
+    ],
+    "transcript": "Kîjan commit bi Requests 2.34.2 re derket?\nLi ser rûpela PyPI «Vê pirtûkxaneyê kurt bike» hilbijêre.\nWebBrain depo û commit-a li pişt her du pelên weşanê dît.\nHer 40 tîpan bi commit-a weşanê ya li ser PyPI re bide ber hev. Ew li hev tên.",
+    "sourceUrl": "https://pypi.org/project/requests/2.34.2/",
+    "sourceLabel": "Requests 2.34.2 li ser PyPI veke",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Ma WebBrain pakêtê saz dike?",
+        "answer": "Na. Ev çalakî rûpela projeyê û daneyên tomarê yên giştî dixwîne. Ew dest nade jîngeha Python û pelên projeya te."
+      },
+      {
+        "question": "Ma ez dikarim pakêtên li derveyî PyPI kurt bikim?",
+        "answer": "Erê. Heman çalakî li ser rûpelên pakêtên piştgirîkirî yên li npm, crates.io, RubyGems û Packagist û yên din jî xuya dike."
+      }
+    ]
+  },
+  {
+    "pr": 734,
+    "slug": "make-flashcards-from-wikipedia",
+    "title": "Ji gotarek Wikipedia kartên bîrê çêbike",
+    "description": "Tu dikarî fotosentezê ji bîra xwe rave bikî? Gotarek Wikipedia veguherîne pirsên rahênanê, paşê bersivên xwe li kêleka çavkaniyê kontrol bike.",
+    "category": "Xwendin",
+    "demoTitle": "Gotara fotosentezê veguherîne kartên xwendinê",
+    "previewNote": "Kartên înteraktîf di pêşdîtinê de ne. Guhertoyên berê pirs û bersivan di tabloyekê de nîşan didin.",
+    "productionNote": "Pêşdîtin di navrûya kartên bîrê ya WebBrain de desteyek mînak nîşan dide.",
+    "steps": [
+      {
+        "title": "Gotarê veke",
+        "body": "Bi gotara Wikipedia ya li ser fotosentezê dest pê bike. Panela kêlekê ya WebBrain veke da ku çalakiyên xwendinê yên wê rûpelê bibînî."
+      },
+      {
+        "title": "«Kartên bîrê çêbike» hilbijêre",
+        "body": "«Kartên bîrê çêbike» hilbijêre û pirsa yekem bixwîne. Berî ku «Bersivê nîşan bide» hilbijêrî, hewl bide bi dengekî bilind bersiv bidî."
+      },
+      {
+        "title": "Kartên yekane an hemû desteyê binirxîne",
+        "body": "«Pêş» û «Paş» bikar bîne da ku di nav desteyê de bigerî. «Tablo» hilbijêre da ku hemû pirs û bersivan bi hev re bibînî, paşê «Kart» hilbijêre da ku vegerî rahênanê."
+      }
+    ],
+    "transcript": "Gotara Wikipedia ya li ser fotosentezê veguherîne kartên bîrê.\nÇima nebat kesk xuya dikin? Baş bifikire, paşê bersivê eşkere bike.\nKlorofîl ronahiya kesk vedigerîne. Derbasî karta din bibe da ku pirsek din biceribînî.\nDerbasî tabloyê bibe da ku her du aliyên her kartê bibînî.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Photosynthesis",
+    "sourceLabel": "Fotosentezê li ser Wikipedia bixwîne",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Ma ez dikarim bersivan veşartî bihêlim?",
+        "answer": "Erê. Di dîtina «Kart» de her pirs bi bersiva xwe ya veşartî dest pê dike. Dema ku tu amade bî kontrol bikî, «Bersivê nîşan bide» hilbijêre."
+      },
+      {
+        "question": "Ma ez dikarim ji dersek qursê kartên bîrê çêbikim?",
+        "answer": "Erê. Li ser rûpelên dersên piştgirîkirî yên Khan Academy, Coursera, edX û MIT OpenCourseWare li «Kartên bîrê çêbike» bigere."
+      }
+    ]
+  },
+  {
+    "pr": 735,
+    "slug": "summarize-court-opinions",
+    "title": "Biryarek dadgehê li ser Justia kurt bike",
+    "description": "Dadgehê çi biryar da û çima? Brown v. Board of Education bikar bîne da ku dema xwendina biryarê hikum ji sedeman cuda bikî.",
+    "category": "Lêkolîna hiqûqî",
+    "demoTitle": "Brown v. Board of Education bi WebBrain re bixwîne",
+    "steps": [
+      {
+        "title": "Biryara sala 1954 veke",
+        "body": "Brown v. Board of Education li ser Justia bibîne. Jêgira 347 U.S. 483 kontrol bike da ku piştrast bî biryara rast dixwînî."
+      },
+      {
+        "title": "«Vê dozê kurt bike» hilbijêre",
+        "body": "Di panela kêlekê ya WebBrain de, li pirsa hiqûqî, bersiva dadgehê û sedemên li pişt wê bigere. Kurte her wiha vedibêje ka doz çawa gihîştiye dadgehê."
+      },
+      {
+        "title": "Biryarê di nivîsa dadgehê de bişopîne",
+        "body": "Bi Command+F li ser Mac an Ctrl+F li ser Windows di biryarê de li «inherently unequal» bigere. Berî ku di kurteya dozê de jêgir bikî, paragrafa tevahî ya li rûpela 495 bixwîne."
+      }
+    ],
+    "transcript": "Çima dadgehê di Brown v. Board of Education de wisa biryar da?\nWebBrain bikar bîne da ku aliyên dozê û biryarê nas bikî.\nParçeya li ser dibistanên cuda li rûpela 495 bibîne.\nBerî ku gotina dadgehê jêgir bikî, paragrafa tevahî di biryara resen de bixwîne.",
+    "sourceUrl": "https://supreme.justia.com/cases/federal/us/347/483/",
+    "sourceLabel": "Brown v. Board of Education li ser Justia bixwîne",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Kurteyê wekî alîkariyek xwendinê bikar bîne. Berî ku pişta xwe bidî mijarek hiqûqî, biryarê û biryarên paşê kontrol bike.",
+    "faq": [
+      {
+        "question": "Ma ez dikarim bibînim dadgehê kîjan doz jêgir kirine?",
+        "answer": "«Jêgirên sereke derxe» hilbijêre da ku çavkaniyên ku di biryarê de hatine nîqaşkirin û xala ku her yek piştgirî dike bibînî. Jêgiran li hember nivîsa resen kontrol bike."
+      },
+      {
+        "question": "Ma kurte ji min re dibêje ka doz hîn jî qanûnek derbasdar e?",
+        "answer": "Na. WebBrain belgeya ku te vekiriye kurt dike. Ji bo kontrolkirina ka dadgehên paşê çawa nêzîkî biryarê bûne, amûrek şopandina jêgirên hiqûqî bikar bîne."
+      }
+    ]
+  },
+  {
+    "pr": 736,
+    "slug": "read-sec-filings",
+    "title": "Firotina safî di raporek 10-K ya li ser SEC EDGAR de kontrol bike",
+    "description": "Firotina safî ya Apple di sala darayî ya 2024 de çiqas bû? Forma wê ya 10-K bi WebBrain re kurt bike, paşê dema raporê, yekîneyan û tevahiyê li ser SEC EDGAR kontrol bike.",
+    "category": "Lêkolîna darayî",
+    "demoTitle": "Firotina safî ya sala darayî 2024 a Apple di Forma 10-K de piştrast bike",
+    "steps": [
+      {
+        "title": "Forma 10-K ya Apple veke",
+        "body": "Biçe rapora salane ya Apple li ser SEC EDGAR. Bergê kontrol bike ka ji bo sala darayî ya ku di 28ê îlona 2024an de bi dawî bûye ye."
+      },
+      {
+        "title": "«Vê raporê kurt bike» hilbijêre",
+        "body": "WebBrain li kêleka raporê veke. Di bin «Hejmarên darayî yên sereke» de, kurte firotina safî ya 391.035 milyar dolarî rêz dike û îşaretî Benda 8, rûpela 29 dike."
+      },
+      {
+        "title": "Tevahiyê li rûpela 29 piştrast bike",
+        "body": "Di Daxuyaniyên Yekbûyî yên Kar de «Tevahiya firotina safî» bibîne. Stûna 2024 hejmara 391,035 nîşan dide. Sernav dibêje «Bi milyonan», ji ber vê yekê li 1,000 dabeş bike da ku 391.035 milyar dolar bi dest bixî."
+      }
+    ],
+    "transcript": "Firotina safî ya Apple di sala darayî ya 2024an de çiqas bû?\nJi WebBrain bixwaze rapora salane kurt bike. Salê kontrol bike.\nRûpela 29 hejmaran bi milyonên dolaran nîşan dide.\nLi tevahiyê binêre. Ew hinekî ji 391 milyar dolarî zêdetir e.",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "sourceLabel": "Forma 10-K ya 2024 ya Apple li ser SEC EDGAR veke",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "WebBrain tenê beşek ji vê rapora dirêj xwend. Her hejmarê di daxuyaniyên darayî yên resen de kontrol bike. Ev rêberî şîreta veberhênanê nade.",
+    "faq": [
+      {
+        "question": "Ma ez dikarim balê bikişînim ser daxuyaniyên darayî û rîskan?",
+        "answer": "«Hejmarên darayî yên sereke û faktorên rîskê» hilbijêre da ku balê bikişînî ser hejmarên wekî dahat, qezenca safî, drav û deyn, ligel rîskên ku şirket vedibêje."
+      },
+      {
+        "question": "Ma ez dikarim vê raporê bi rapora berê re bidim ber hev?",
+        "answer": "Dema ku navnîşana rapora SEC kilîta nîşanderê ya navendî (CIK) ya şirketê dihewîne, li «Bi rapora berê re bide ber hev» bigere. WebBrain wê nasnameyê bikar tîne da ku rapora berê ya heman cureyî bibîne."
+      }
+    ]
+  },
+  {
+    "pr": 737,
+    "slug": "summarize-pubchem-compounds",
+    "title": "Madeyek li ser PubChem kurt bike",
+    "description": "Ew formûl ji kîjan tomarê hat? Bibîne ka WebBrain çawa nasnameya PubChem a kafeînê, formûla molekûlî û giraniya wê di panela kêlekê de tîne cem hev.",
+    "category": "Kîmya",
+    "demoTitle": "Li ser PubChem li kafeînê bigere",
+    "steps": [
+      {
+        "title": "Tomara madeyê veke",
+        "body": "Li ser PubChem li kafeînê bigere û encama bi nasnameya madeyê 2519 veke. Ew hejmar tomara rast a ku tu dixwînî diyar dike."
+      },
+      {
+        "title": "«Vê madeyê kurt bike» hilbijêre",
+        "body": "Çalakiya pêşniyarkirî hilbijêre an di dema sohbetê de di bin «Çalakiyên rûpelê» de dîsa veke. Nasnameya PubChem a di bersivê de bi hejmara li ser tomarê re li hev bîne."
+      },
+      {
+        "title": "Nirxan li hember çavkaniyê kontrol bike",
+        "body": "Li rûpela kafeînê li C₈H₁₀N₄O₂ û 194.19 g/mol bigere. Nirxek bi yekîneya wê re hilbijêre, paşê Zêdetir… → Kopî û tomarkirin → Bi çavkaniyê re kopî bike hilbijêre da ku girêdana tomarê biparêzî."
+      }
+    ],
+    "transcript": "Giraniya molekûlî ya kafeînê çiqas e? Tomara wê li ser PubChem veke.\n«Vê madeyê kurt bike» hilbijêre û kontrol bike ka hejmarên tomarê li hev tên.\nWebBrain formûlê û giraniyeke 194.19 gram li ser molê rêz dike.\nHer du nirxan bi tomara resen re bide ber hev. Yekîneyan bi hejmarê re bihêle.",
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/2519",
+    "sourceLabel": "Kafeînê li ser PubChem veke",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Çima ez çalakiyê li rûpela sereke ya PubChem nabînim?",
+        "answer": "WebBrain li tomarek madeya yekane digere. Encamek ku navnîşana wê /compound/ dihewîne veke, paşê panela kêlekê kontrol bike."
+      },
+      {
+        "question": "Ma WebBrain rasterast bi PubChem re têkilî datîne?",
+        "answer": "Erê. Çalakî bi bikaranîna navê madeyê taybetmendiyên hesabkirî ji karûbarê PUG REST ê PubChem dixwaze."
+      }
+    ]
+  },
+  {
+    "pr": 738,
+    "slug": "read-patent-claims",
+    "title": "Daxwazên patentê bi zimanekî zelal bixwîne",
+    "description": "Du kerpîçên lîstikê çawa bi hev ve dizeliqin? Ravekirina WebBrain ya patentek sala 1961 bişopîne heta daxwaza hejmarkirî û xêzê.",
+    "category": "Lêkolîna patentan",
+    "demoTitle": "Patenta kerpîçên avakirina lîstikê bixwîne",
+    "steps": [
+      {
+        "title": "Patentê li ser Google Patents veke",
+        "body": "Li US3005282A, «Toy building brick» bigere. Xêzan xuya bihêle da ku gotinên di daxwazan de bi beşên ku ew vedibêjin re bidî ber hev."
+      },
+      {
+        "title": "«Vê patentê kurt bike» hilbijêre",
+        "body": "WebBrain belgeyê dixwîne û pirsgirêka ku dahêner xwestiye çareser bike rave dike. Di kurteyê de li hejmarên daxwazên serbixwe bigere."
+      },
+      {
+        "title": "Girêdanê di daxwaza 1 de bibîne",
+        "body": "Gotinên daxwaza 1 bi şeklê 2 re bide ber hev. Li çar pêçên li dora her lûleyê komkirî binêre û bala xwe bide ku li ku derê dîwarên kêlekê digirin."
+      }
+    ],
+    "transcript": "Du kerpîçên lîstikê çawa di nav hev de tên kilîtkirin? Patenta resen veke.\nJi WebBrain kurteyek bixwaze. Ravekirina daxwaza yekem bibîne.\nDaxwaz pêçekê vedibêje ku di navbera lûleyek û dîwarekî kêlekê de hatiye girtin.\nLi şeklê duyem binêre: her komeke ji çar pêçan di navînê de lûleyekê digire.",
+    "sourceUrl": "https://patents.google.com/patent/US3005282A/en",
+    "sourceLabel": "US3005282A li ser Google Patents veke",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Ev perçe balê dikişîne ser daxwaza 1. Kurte tenê beşek ji rûpelê girt. Berî ku li ser çarçoveya hiqûqî encamekê derxî, patenta tevahî û daxuyaniya devjêberdanê bixwîne.",
+    "faq": [
+      {
+        "question": "Ma ez dikarim zimanê rastîn ê daxwazan bibînim?",
+        "answer": "«Daxwaz û rewşa hiqûqî derxe» hilbijêre da ku nivîsa resen a daxwazên serbixwe û kurteyek ji yên girêdayî bixwazî. Gotinan di belgeya weşandî de kontrol bike."
+      },
+      {
+        "question": "Heke ez bixwazim îcadên wekhev bidim ber hev?",
+        "answer": "«Hunerên berê û patentên wekhev bibîne» hilbijêre da ku li Google Patents û Espacenet bigerî. Hejmarên weşanê bikar bîne da ku encamên sozdar vekî."
+      }
+    ]
+  },
+  {
+    "pr": 739,
+    "slug": "extract-job-requirements",
+    "title": "Mûçe û pêdiviyên kar derxe",
+    "description": "Ev rola endezyariya hîbrîd li San Francisco çiqas dide? Di îlaneke li ser Greenhouse de rêza mûçeyê, bernameya ofîsê û feydeyan bibîne.",
+    "category": "Lêgerîna kar",
+    "demoTitle": "Rêza mûçeyê li ser îlaneke Greenhouse kontrol bike",
+    "steps": [
+      {
+        "title": "Îlanek kar a yekane veke",
+        "body": "Mînak rolek endezyariya Next.js li Vercel e. Îlan hem San Francisco û hem New York City bi nav dike, ji ber vê yekê cihê ku bi mûçeyê ve girêdayî ye girîng e."
+      },
+      {
+        "title": "«Mûçe, pêdivî û feydeyan derxe» hilbijêre",
+        "body": "WebBrain îlanê di tabloya heyî de dixwîne. Ew rêza mûçeyê, ezmûna pêwîst û feydeyan derdixe, bi gotinên kardêr ên ji bo mûçe û jêhatîbûnan."
+      },
+      {
+        "title": "Kontrol bike ka rêz kîjan bajarî digire",
+        "body": "Jêgira mûçeyê bi beşa tezmînatê re bide ber hev. Vercel ji bo San Francisco mûçeyek bingehîn a $196,000–$294,000 rêz dike û dibêje mûçe li cihên din dikare cûda be. Ji bo rêza New York City ji berpirsê wergirtina kar bipirse."
+      }
+    ],
+    "transcript": "Ev karê endezyariya nermalavê li San Francisco çiqas dide?\nJi WebBrain bixwaze rêza mûçeyê, pêdivî û feydeyan derxe.\nRol hîbrîd e, hefteyê sê rojan li ofîsê.\nÎlan li San Francisco mûçeyek bingehîn di navbera $196,000 û $294,000 de piştrast dike.",
+    "sourceUrl": "https://job-boards.greenhouse.io/vercel/jobs/6137958004",
+    "sourceLabel": "Îlana Vercel li ser Greenhouse veke",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Îlanên kar dikarin biguherin an werin girtin. Heke ev qediya be, rolek din a vekirî li ser Greenhouse an Lever biceribîne.",
+    "faq": [
+      {
+        "question": "Heke kardêr mûçeyê nenivîse çi dibe?",
+        "answer": "Çalakî ji WebBrain dixwaze ku mûçeyê wekî «nehatî diyarkirin» nîşan bike. Ew texmînek bazarê naxwaze."
+      },
+      {
+        "question": "Ma ev serlêdanekê dişîne?",
+        "answer": "Na. Ev çalakî tenê îlanê dixwîne. Tu dikarî pêdiviyan binirxînî û biryar bidî ka tu bixwe serî lê bidî."
+      }
+    ]
+  },
+  {
+    "pr": 740,
+    "slug": "summarize-property-listings",
+    "title": "Îlanek milkê kurt bike",
+    "description": "Buhayê daxwazkirî hêsan tê dîtin. Lê xercên dubarekirî? WebBrain bikar bîne da ku xercên li kêleka buhayê malê, rûber û taybetmendiyan bibînî.",
+    "category": "Milk",
+    "demoTitle": "Xercên dubarekirî di îlanek milkê de bibîne",
+    "steps": [
+      {
+        "title": "Milkekî veke",
+        "body": "Îlana tevahî veke da ku WebBrain ravekirin û hûrguliyên milkê bi hev re bixwîne. Ev mînaka Rightmove li Londonê daîreyek du-odeyî nîşan dide."
+      },
+      {
+        "title": "«Vê îlanê kurt bike» hilbijêre",
+        "body": "Di panela kêlekê ya WebBrain de, bi buhayê daxwazkirî yê £1,095,000 dest pê bike. Dakeve jêr heta «Mesrefên xuya» da ku xercê xizmetê û dema fatûrekirina wê bibînî."
+      },
+      {
+        "title": "Kontrol bike ka her xerc çend caran tê sepandin",
+        "body": "Kurteyê bi «Taybetmendiyên sereke» yên di îlanê de re bide ber hev. Nûnerê milkê salane bi qasî £3,500 destnîşan dike. Hem texmîn û hem dema salane bi mîqdarê re bihêle."
+      }
+    ],
+    "transcript": "Ji bilî buhayê daxwazkirî, xercê xizmetê yê salane çiqas e?\nWebBrain bikar bîne da ku îlana Rightmove ya vê daîreyê kontrol bikî.\nKurte xercê bi qasî 3,500 lîreyan diyar dike.\nGotinên di îlanê de kontrol bike. Ew hejmar texmînek ji bo salekê ye.",
+    "sourceUrl": "https://www.rightmove.co.uk/properties/96295503",
+    "sourceLabel": "Îlana Rightmove veke",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Îlan diguherin. Heke ev mînak hatibe rakirin, milkekî din li ser Rightmove, Zoopla an Redfin veke.",
+    "faq": [
+      {
+        "question": "Ma ez dikarim buhayên daxwazkirî yên berê bibînim?",
+        "answer": "WebBrain li ser rûpela ku te vekiriye li guhertinên buhayê digere. Îlanek bêyî dîroka buhayê dibe ku tenê buhayê heyî yê daxwazkirî nîşan bide."
+      },
+      {
+        "question": "Ma kurte bi nûnerê milkê re têkilî datîne?",
+        "answer": "Na. Çalakî bêyî şandina peyamekê an rezervkirina serdanekê îlanê dixwîne."
+      }
+    ]
+  },
+  {
+    "pr": 741,
+    "slug": "trace-news-sources",
+    "title": "Nûçeyekê bişopîne heta çavkaniya wê",
+    "description": "Çend sal «dehsal» pêk tînin? Îdîayek li ser xelekên Neptûn ji The Guardian bişopîne heta daxuyaniya resen a teleskopa Webb û gotinan bide ber hev.",
+    "category": "Lêkolîna nûçeyan",
+    "demoTitle": "Îdîayek li ser xelekên Neptûn li hember daxuyaniya Webb kontrol bike",
+    "steps": [
+      {
+        "title": "Bi îdîayekê dest pê bike",
+        "body": "Di îlona 2022an de, The Guardian ragihand ku teleskopa Webb xelekên Neptûn «bi hûrguliyên ku bi dehsalan nehatine dîtin» girtine. Çiqas dem derbas bûbû ji dema ku stêrnasan dîtinek wisa zelal dîtibû?"
+      },
+      {
+        "title": "«Vê nûçeyê bişopîne heta çavkaniya wê» hilbijêre",
+        "body": "Panela kêlekê ya WebBrain veke û «Vê nûçeyê bişopîne heta çavkaniya wê» hilbijêre. Girêdanê bişopîne heta çavkaniya sereke, daxuyaniya Webb 2022-046."
+      },
+      {
+        "title": "Daxuyaniyê li kêleka nûçeyê bixwîne",
+        "body": "Enstîtuya Zanistî ya Teleskopa Fezayê di 21ê îlona 2022an de li ser navê NASA daxuyaniya 2022-046 weşand. Daxuyanî dîtina herî zelal a xelekan di zêdetirî 30 salan de vedibêje. Ev yek gotinên gotarê yên li ser xelekan piştgirî dike."
+      }
+    ],
+    "transcript": "Cara dawî kengî me xelekên Neptûn bi vê zelaliyê dîtin?\nJi WebBrain bixwaze nûçeyê bişopîne heta çavkaniya wê.\nDaxuyaniya resen a NASA veke û dîrokan bide ber hev.\nZêdetirî 30 sal. Ev yek îdîaya rojnameyê ya li ser «dehsalan» piştrast dike.",
+    "sourceUrl": "https://www.theguardian.com/science/2022/sep/21/neptune-and-its-rings-shown-in-striking-new-light-by-webb-telescope",
+    "sourceLabel": "Nûçeyê li ser The Guardian veke",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Tomar demên bendewariyê û peyamên destûrê derbas dike. Her daxwaza gihîştina malperek din binirxîne.",
+    "faq": [
+      {
+        "question": "Ez çawa dizanim ku min daxuyaniya rast vekiriye?",
+        "answer": "Hejmara daxuyaniyê, dîroka weşanê û mijarê li hev bîne. Di vê mînakê de daxuyaniya 21ê îlonê wêneyê Webb ê xelekên Neptûn vedibêje. Hevoka li ser xelekan kontrol bike da ku bibînî çiqas dem derbas bûye."
+      },
+      {
+        "question": "Ma ev tevahiya gotarê piştrast dike?",
+        "answer": "Na. Ev berhevdanî îdîaya li ser zelaliya xelekan piştgirî dike. Hûrguliyên din, tevî jêgirên ku ji zanyaran re tên girêdan, hewcedarî çavkaniyên xwe ne."
+      }
+    ]
+  },
+  {
+    "pr": 742,
+    "slug": "check-hotel-cancellation-rules",
+    "title": "Rêzikên betalkirina otêlê kontrol bike",
+    "description": "Otêlek li Londonê bihayek bi tevahî vegerîner diyar dike. Heke tu di wextê xwe de betal bikî, gelo tu yê pereyê ku te ji bo taştê û Wi-Fi daye jî paşve bistînî?",
+    "category": "Rêwîtî",
+    "demoTitle": "Kontrol bike kîjan pêvekên otêlê tên vegerandin",
+    "productionNote": "Ev rêberiya birêkxistî rûniştinek rêberkirî ya WebBrain li ser malpera giştî ya Travelodge bikar tîne. Modelek herêmî girêdana şertan hilbijart û ji bendên derxistî bersiv da.",
+    "steps": [
+      {
+        "title": "Bi jûrek û bihayekê dest pê bike",
+        "body": "Li Travelodge London Covent Garden, Jûra Standard a ji bo 15–16ê nîsana 2027an xwedî Bihayek Nerm bû ku wekî «bi tevahî vegerîner» hatibû nîşankirin. Rûpela jûrê diyar nekiribû kîjan pêvek guncav in."
+      },
+      {
+        "title": "Li ser pêvekan bipirse",
+        "body": "Ji WebBrain bipirse: «Ma Bihayê Nerm taştê û Wi-Fi ya bi pere vedigerîne? Di Şert û Mercên Rezervasyonê de bendên vegerandinê bibîne.» Daxwaza xwendina şertên otêlê binirxîne."
+      },
+      {
+        "title": "Her du bendan kontrol bike",
+        "body": "Beşa C jûr û xwarin û vexwarina pêşîn dayî vedihewîne heke tu berî nîvroya roja gihîştinê û berî ketinê betal bikî. Beşa F Wi-Fi ya bi pere derveyî dike."
+      }
+    ],
+    "transcript": "Travelodge dibêje «bi tevahî vegerîner». Ma ev taştê û Wi-Fi jî dihewîne?\nJi WebBrain bixwaze di şertên rezervasyonê de bendên vegerandinê bibîne.\nBerî nîvroya roja gihîştinê betal bike û jûr û taştêya pêşîn dayî paşve bistîne.\nWi-Fi ya bi pere li derve ye. Ew îstîsna di beşa pêvekan de ye.",
+    "sourceUrl": "https://www.travelodge.co.uk/about/booking-terms-conditions/",
+    "sourceLabel": "Şertên rezervasyonê yên Travelodge bixwîne",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Ev mînak şertên ku di 16ê kanûna 2026an de xuya dibin bikar tîne. Tomar dema barkirinê û peyamên destûrê derbas dike. Şertên bihayê xwe û dîroka rezervasyona xwe kontrol bike.",
+    "faq": [
+      {
+        "question": "Ma ev ji bo bihayê Semi-Flex jî derbasdar e?",
+        "answer": "Na. Şertên Travelodge yên ku di vîdyoyê de tên nîşandan vegerandina pereyên rezervasyonên Semi-Flex derveyî dikin. Berî ku pişta xwe bidî dîroka dawî ya betalkirinê, navê bihayê xwe kontrol bike."
+      },
+      {
+        "question": "Ma ev çalakî jûrekê rezerv dike an betal dike?",
+        "answer": "Na. WebBrain rûpela vekirî dixwîne û şertan rave dike. Ew dest nade rezervasyon û dravdanan."
+      }
+    ]
+  }
+]

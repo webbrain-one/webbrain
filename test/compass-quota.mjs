@@ -226,7 +226,7 @@ for (const browser of ['chrome', 'firefox']) {
     await assert.rejects(switchProvider('local'), /sp.status.failed/);
   });
   test(`${browser}: all supported locales and exact decimal displays`, () => {
-    const codes = ['en', 'es', 'fr', 'tr', 'zh', 'ru', 'uk', 'ar', 'ja', 'ko', 'id', 'th', 'ms', 'tl', 'pl', 'he', 'hi', 'pt', 'vi', 'bn', 'fa', 'nl', 'de'];
+    const codes = ['en', 'es', 'fr', 'tr', 'zh', 'ru', 'uk', 'ar', 'ja', 'ko', 'id', 'th', 'ms', 'tl', 'pl', 'he', 'hi', 'pt', 'vi', 'bn', 'fa', 'nl', 'de', 'az', 'bg', 'el', 'ka', 'ku', 'ro'];
     for (const code of codes) {
       assert.deepEqual(Object.keys(quotaTranslations[code]), Object.keys(quotaTranslations.en));
       assert.equal(Object.values(quotaTranslations[code]).every(value => typeof value === 'string' && value.length > 0), true);

@@ -1,0 +1,382 @@
+[
+  {
+    "pr": 733,
+    "slug": "summarize-python-packages",
+    "title": "Rezumă un pachet Python pe PyPI",
+    "description": "Care commit de pe GitHub a produs Requests 2.34.2? Vezi cum poți urmări un pachet Python până la codul sursă direct din pagina PyPI înainte de a-l instala.",
+    "category": "Programare",
+    "demoTitle": "Verifică Requests pe PyPI înainte de instalare",
+    "steps": [
+      {
+        "title": "Deschide Requests pe PyPI",
+        "body": "Verifică versiunea din partea de sus a paginii proiectului. Acest exemplu folosește Requests 2.34.2. Deschide panoul lateral WebBrain lângă ea."
+      },
+      {
+        "title": "Alege „Rezumă această bibliotecă”",
+        "body": "Deschide panoul lateral WebBrain. Rezumatul identifică depozitul, ambele fișiere de lansare și commit-ul folosit de editor."
+      },
+      {
+        "title": "Potrivește lansarea cu sursa",
+        "body": "În acest exemplu, rezumatul indică commit-ul 6e83187 din psf/requests. Deschide fișierele de lansare pe PyPI și compară hash-ul complet al commit-ului din detaliile de proveniență ale fiecărui fișier."
+      }
+    ],
+    "transcript": "Ce commit a fost livrat cu Requests 2.34.2?\nAlege „Rezumă această bibliotecă” pe pagina PyPI.\nWebBrain a găsit depozitul și commit-ul din spatele ambelor fișiere de lansare.\nCompară toate cele 40 de caractere cu commit-ul de publicare de pe PyPI. Se potrivesc.",
+    "sourceUrl": "https://pypi.org/project/requests/2.34.2/",
+    "sourceLabel": "Deschide Requests 2.34.2 pe PyPI",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Instalează WebBrain pachetul?",
+        "answer": "Nu. Această acțiune citește pagina proiectului și datele publice din registru. Nu atinge mediul tău Python sau fișierele proiectului."
+      },
+      {
+        "question": "Pot rezuma pachete din afara PyPI?",
+        "answer": "Da. Aceeași acțiune apare pe paginile de pachete acceptate de pe npm, crates.io, RubyGems și Packagist, printre altele."
+      }
+    ]
+  },
+  {
+    "pr": 734,
+    "slug": "make-flashcards-from-wikipedia",
+    "title": "Creează fișe de studiu dintr-un articol Wikipedia",
+    "description": "Ai putea explica fotosinteza din memorie? Transformă un articol Wikipedia în întrebări de exersare, apoi verifică-ți răspunsurile alături de sursă.",
+    "category": "Studiu",
+    "demoTitle": "Transformă articolul despre fotosinteză în fișe de studiu",
+    "previewNote": "Fișele interactive sunt în previzualizare. Versiunile anterioare afișează întrebările și răspunsurile într-un tabel.",
+    "productionNote": "Previzualizarea afișează un set de exemplu în interfața de fișe de studiu a WebBrain.",
+    "steps": [
+      {
+        "title": "Deschide articolul",
+        "body": "Începe cu articolul Wikipedia despre fotosinteză. Deschide panoul lateral WebBrain pentru a vedea acțiunile de studiu pentru acea pagină."
+      },
+      {
+        "title": "Alege „Creează fișe de studiu”",
+        "body": "Selectează „Creează fișe de studiu” și citește prima întrebare. Încearcă să răspunzi cu voce tare înainte de a alege „Arată răspunsul”."
+      },
+      {
+        "title": "Recapitulează fișele individual sau tot setul",
+        "body": "Folosește Următoarea și Anterioara pentru a parcurge setul. Alege Tabel pentru a vedea toate întrebările și răspunsurile laolaltă, apoi Fișe pentru a reveni la exersare."
+      }
+    ],
+    "transcript": "Transformă articolul Wikipedia despre fotosinteză în fișe de studiu.\nDe ce par plantele verzi? Gândește-te, apoi dezvăluie răspunsul.\nClorofila reflectă lumina verde. Treci la fișa următoare pentru a încerca altă întrebare.\nComută la tabel pentru a vedea ambele fețe ale fiecărei fișe.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Photosynthesis",
+    "sourceLabel": "Citește despre fotosinteză pe Wikipedia",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Pot ține răspunsurile ascunse?",
+        "answer": "Da. În vizualizarea Fișe, fiecare întrebare începe cu răspunsul ascuns. Selectează „Arată răspunsul” când ești gata să îl verifici."
+      },
+      {
+        "question": "Pot crea fișe de studiu dintr-o lecție de curs?",
+        "answer": "Da. Caută „Creează fișe de studiu” pe paginile de lecții acceptate de la Khan Academy, Coursera, edX și MIT OpenCourseWare."
+      }
+    ]
+  },
+  {
+    "pr": 735,
+    "slug": "summarize-court-opinions",
+    "title": "Rezumă o hotărâre judecătorească pe Justia",
+    "description": "Ce a decis instanța și de ce? Folosește Brown v. Board of Education pentru a separa dispozitivul de motivare în timp ce citești hotărârea.",
+    "category": "Cercetare juridică",
+    "demoTitle": "Citește Brown v. Board of Education cu WebBrain",
+    "steps": [
+      {
+        "title": "Deschide hotărârea din 1954",
+        "body": "Găsește Brown v. Board of Education pe Justia. Verifică citarea, 347 U.S. 483, ca să fii sigur că ai decizia corectă."
+      },
+      {
+        "title": "Alege „Rezumă acest caz”",
+        "body": "În panoul lateral WebBrain, caută întrebarea juridică, răspunsul instanței și motivele din spatele lui. Rezumatul acoperă și modul în care cazul a ajuns în fața instanței."
+      },
+      {
+        "title": "Urmărește dispozitivul în textul hotărârii",
+        "body": "Caută în hotărâre expresia „inherently unequal” cu Command+F pe Mac sau Ctrl+F pe Windows. Citește paragraful complet de la pagina 495 înainte de a-l cita într-o fișă de speță."
+      }
+    ],
+    "transcript": "De ce a decis Curtea astfel în Brown versus Board of Education?\nFolosește WebBrain pentru a identifica părțile și decizia.\nGăsește pasajul despre școlile segregate de la pagina 495.\nÎnainte de a cita Curtea, citește întregul paragraf din hotărârea originală.",
+    "sourceUrl": "https://supreme.justia.com/cases/federal/us/347/483/",
+    "sourceLabel": "Citește Brown v. Board of Education pe Justia",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Folosește rezumatul ca ajutor de lectură. Verifică hotărârea și deciziile ulterioare înainte de a te baza pe o teză juridică.",
+    "faq": [
+      {
+        "question": "Pot vedea ce cauze a citat instanța?",
+        "answer": "Alege „Extrage citările principale” pentru autoritățile discutate în hotărâre și punctul susținut de fiecare. Verifică citările față de textul original."
+      },
+      {
+        "question": "Îmi spune rezumatul dacă decizia mai este în vigoare?",
+        "answer": "Nu. WebBrain rezumă documentul pe care l-ai deschis. Folosește un citator juridic pentru a verifica cum au tratat instanțele ulterioare decizia."
+      }
+    ]
+  },
+  {
+    "pr": 736,
+    "slug": "read-sec-filings",
+    "title": "Verifică vânzările nete într-un raport 10-K pe SEC EDGAR",
+    "description": "Care au fost vânzările nete ale Apple în anul fiscal 2024? Rezumă formularul 10-K cu WebBrain, apoi verifică perioada de raportare, unitățile și totalul pe SEC EDGAR.",
+    "category": "Cercetare financiară",
+    "demoTitle": "Verifică vânzările nete ale Apple din anul fiscal 2024 în formularul 10-K",
+    "steps": [
+      {
+        "title": "Deschide formularul 10-K al Apple",
+        "body": "Mergi la raportul anual al Apple pe SEC EDGAR. Verifică pe copertă că este pentru anul fiscal încheiat la 28 septembrie 2024."
+      },
+      {
+        "title": "Alege „Rezumă acest raport”",
+        "body": "Deschide WebBrain lângă raport. Sub „Cifre financiare cheie”, rezumatul listează vânzări nete de 391,035 miliarde de dolari și indică Punctul 8, pagina 29."
+      },
+      {
+        "title": "Verifică totalul la pagina 29",
+        "body": "Găsește „Total net sales” în situațiile consolidate ale veniturilor. Coloana pentru 2024 arată 391,035. Titlul spune „In millions”, așa că împarte la 1.000 pentru a obține 391,035 miliarde de dolari."
+      }
+    ],
+    "transcript": "Care au fost vânzările nete ale Apple în anul fiscal 2024?\nCere-i lui WebBrain să rezume raportul anual. Verifică anul.\nPagina 29 prezintă cifrele în milioane de dolari.\nPrivește totalul. Înseamnă puțin peste 391 de miliarde de dolari.",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "sourceLabel": "Deschide formularul 10-K din 2024 al Apple pe SEC EDGAR",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "WebBrain a citit doar o parte din acest raport lung. Verifică fiecare cifră în situațiile financiare originale. Acest ghid nu oferă sfaturi de investiții.",
+    "faq": [
+      {
+        "question": "Mă pot concentra pe situațiile financiare și riscuri?",
+        "answer": "Alege „Date financiare cheie și factori de risc” pentru a te concentra pe cifre precum veniturile, profitul net, numerarul și datoriile, alături de riscurile descrise de companie."
+      },
+      {
+        "question": "Pot compara acest raport cu cel anterior?",
+        "answer": "Caută „Compară cu raportul anterior” atunci când adresa URL a raportului SEC include cheia CIK (Central Index Key) a companiei. WebBrain folosește acest identificator pentru a căuta raportul anterior de același tip."
+      }
+    ]
+  },
+  {
+    "pr": 737,
+    "slug": "summarize-pubchem-compounds",
+    "title": "Rezumă un compus pe PubChem",
+    "description": "Din ce înregistrare provine acea formulă? Vezi cum reunește WebBrain ID-ul PubChem, formula moleculară și masa cofeinei în panoul lateral.",
+    "category": "Chimie",
+    "demoTitle": "Caută cofeina în PubChem",
+    "steps": [
+      {
+        "title": "Deschide înregistrarea compusului",
+        "body": "Caută în PubChem „caffeine” și deschide rezultatul cu ID-ul de compus 2519. Acest număr identifică exact înregistrarea pe care o citești."
+      },
+      {
+        "title": "Alege „Rezumă acest compus”",
+        "body": "Alege acțiunea sugerată sau redeschide-o din Acțiuni pentru pagină în timpul unei conversații. Potrivește ID-ul PubChem din răspuns cu numărul din înregistrare."
+      },
+      {
+        "title": "Verifică valorile față de sursă",
+        "body": "Caută C₈H₁₀N₄O₂ și 194.19 g/mol pe pagina cofeinei. Selectează o valoare împreună cu unitatea ei, apoi alege Mai multe… → Copiere și salvare → Copiază cu sursa pentru a păstra linkul către înregistrare."
+      }
+    ],
+    "transcript": "Care este masa moleculară a cofeinei? Deschide înregistrarea ei pe PubChem.\nAlege „Rezumă acest compus” și verifică dacă numerele înregistrării se potrivesc.\nWebBrain listează formula și o masă de 194,19 grame pe mol.\nCompară ambele valori cu înregistrarea originală. Păstrează unitățile lângă număr.",
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/2519",
+    "sourceLabel": "Deschide cofeina pe PubChem",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "De ce nu văd acțiunea pe pagina principală PubChem?",
+        "answer": "WebBrain caută o înregistrare individuală de compus. Deschide un rezultat care conține /compound/ în adresă, apoi verifică panoul lateral."
+      },
+      {
+        "question": "Contactează WebBrain direct PubChem?",
+        "answer": "Da. Acțiunea solicită proprietățile calculate de la serviciul PUG REST al PubChem folosind numele compusului."
+      }
+    ]
+  },
+  {
+    "pr": 738,
+    "slug": "read-patent-claims",
+    "title": "Citește revendicările unui brevet pe înțelesul tuturor",
+    "description": "Cum se îmbină două cărămizi de jucărie? Urmărește explicația WebBrain pentru un brevet din 1961 înapoi până la revendicarea numerotată și desen.",
+    "category": "Cercetare de brevete",
+    "demoTitle": "Citește brevetul cărămizii de construcție de jucărie",
+    "steps": [
+      {
+        "title": "Deschide brevetul pe Google Patents",
+        "body": "Caută US3005282A, „Toy building brick”. Păstrează desenele vizibile pentru a putea compara cuvintele din revendicări cu piesele pe care le descriu."
+      },
+      {
+        "title": "Alege „Rezumă acest brevet”",
+        "body": "WebBrain citește documentul și explică problema pe care inventatorul a dorit să o rezolve. Caută numerele revendicărilor independente în rezumat."
+      },
+      {
+        "title": "Găsește îmbinarea în revendicarea 1",
+        "body": "Compară formularea revendicării 1 cu figura 2. Privește cele patru proeminențe grupate în jurul fiecărui tub și observă unde ating pereții laterali."
+      }
+    ],
+    "transcript": "Cum se blochează două cărămizi de jucărie una în alta? Deschide brevetul original.\nCere-i lui WebBrain un rezumat. Găsește descrierea primei revendicări.\nRevendicarea descrie o proeminență fixată între un tub și un perete lateral.\nPrivește figura doi: fiecare grup de patru proeminențe cuprinde un tub la mijloc.",
+    "sourceUrl": "https://patents.google.com/patent/US3005282A/en",
+    "sourceLabel": "Deschide US3005282A pe Google Patents",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Acest fragment se concentrează pe revendicarea 1. Rezumatul a acoperit o parte din pagină. Citește brevetul complet și declarația de renunțare înainte de a trage concluzii despre domeniul juridic.",
+    "faq": [
+      {
+        "question": "Pot vedea formularea exactă a revendicărilor?",
+        "answer": "Alege „Extrage revendicările și statutul juridic” pentru a solicita textul original al revendicărilor independente și un rezumat al celor dependente. Verifică formularea în documentul publicat."
+      },
+      {
+        "question": "Ce fac dacă vreau să compar invenții similare?",
+        "answer": "Alege „Găsește stadiul tehnicii și brevete similare” pentru a căuta pe Google Patents și Espacenet. Folosește numerele de publicare pentru a deschide rezultatele promițătoare."
+      }
+    ]
+  },
+  {
+    "pr": 739,
+    "slug": "extract-job-requirements",
+    "title": "Extrage salariul și cerințele unui job",
+    "description": "Cât plătește acest rol hibrid de inginerie în San Francisco? Găsește intervalul salarial, programul de birou și beneficiile într-un anunț de pe Greenhouse.",
+    "category": "Căutare de joburi",
+    "demoTitle": "Verifică intervalul salarial într-un anunț de pe Greenhouse",
+    "steps": [
+      {
+        "title": "Deschide un singur anunț de angajare",
+        "body": "Exemplul este un rol de inginerie Next.js la Vercel. Anunțul menționează atât San Francisco, cât și New York City, așa că locația asociată salariului contează."
+      },
+      {
+        "title": "Alege „Extrage salariul, cerințele și beneficiile”",
+        "body": "WebBrain citește anunțul din fila curentă. Extrage intervalul salarial, experiența necesară și beneficiile, păstrând formularea angajatorului privind remunerația și calificările."
+      },
+      {
+        "title": "Verifică pentru ce oraș este valabil intervalul",
+        "body": "Compară citatul salarial cu secțiunea de compensații. Vercel listează un salariu de bază de 196.000–294.000 $ pentru San Francisco și precizează că remunerația în alte părți poate varia. Întreabă recrutorul care este intervalul pentru New York City."
+      }
+    ],
+    "transcript": "Cât plătește acest job de inginerie software în San Francisco?\nCere-i lui WebBrain să extragă intervalul salarial, cerințele și beneficiile.\nRolul este hibrid, cu trei zile pe săptămână la birou.\nAnunțul confirmă un salariu de bază între 196.000 și 294.000 de dolari în San Francisco.",
+    "sourceUrl": "https://job-boards.greenhouse.io/vercel/jobs/6137958004",
+    "sourceLabel": "Deschide anunțul Vercel pe Greenhouse",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Anunțurile de angajare se pot schimba sau închide. Dacă acesta a expirat, încearcă un alt rol deschis pe Greenhouse sau Lever.",
+    "faq": [
+      {
+        "question": "Ce se întâmplă dacă angajatorul nu menționează salariul?",
+        "answer": "Acțiunea îi cere lui WebBrain să marcheze remunerația ca nemenționată. Nu solicită o estimare de piață."
+      },
+      {
+        "question": "Trimite această acțiune o candidatură?",
+        "answer": "Nu. Această acțiune doar citește anunțul. Poți analiza cerințele și decide singur dacă aplici."
+      }
+    ]
+  },
+  {
+    "pr": 740,
+    "slug": "summarize-property-listings",
+    "title": "Rezumă un anunț imobiliar",
+    "description": "Prețul cerut este ușor de observat. Dar taxele recurente? Folosește WebBrain pentru a găsi taxele listate alături de prețul, suprafața și dotările unei locuințe.",
+    "category": "Imobiliare",
+    "demoTitle": "Găsește taxele recurente într-un anunț imobiliar",
+    "steps": [
+      {
+        "title": "Deschide o singură proprietate",
+        "body": "Deschide anunțul complet astfel încât WebBrain să poată citi descrierea și detaliile proprietății împreună. Acest exemplu de pe Rightmove arată un apartament cu două dormitoare în Londra."
+      },
+      {
+        "title": "Alege „Rezumă acest anunț”",
+        "body": "În panoul lateral WebBrain, începe cu prețul cerut de 1.095.000 £. Derulează până la „Costuri afișate” pentru a vedea taxa de administrare și periodicitatea de facturare."
+      },
+      {
+        "title": "Verifică frecvența fiecărei taxe",
+        "body": "Compară rezumatul cu „Caracteristici principale” din anunț. Agentul indică aproximativ 3.500 £ pe an. Păstrează atât estimarea, cât și perioada anuală împreună cu suma."
+      }
+    ],
+    "transcript": "Pe lângă prețul cerut, care este taxa anuală de administrare?\nFolosește WebBrain pentru a verifica anunțul Rightmove pentru acest apartament.\nRezumatul estimează taxa la aproximativ 3.500 de lire.\nVerifică formularea din anunț. Acea cifră este o estimare pentru un an.",
+    "sourceUrl": "https://www.rightmove.co.uk/properties/96295503",
+    "sourceLabel": "Deschide anunțul Rightmove",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Anunțurile se schimbă. Dacă exemplul a fost eliminat, deschide o altă proprietate pe Rightmove, Zoopla sau Redfin.",
+    "faq": [
+      {
+        "question": "Pot vedea prețurile cerute anterioare?",
+        "answer": "WebBrain caută modificări de preț pe pagina pe care o ai deschisă. Un anunț fără istoric de preț poate afișa doar prețul cerut actual."
+      },
+      {
+        "question": "Contactează rezumatul agentul imobiliar?",
+        "answer": "Nu. Acțiunea citește anunțul fără a trimite mesaje sau a programa o vizionare."
+      }
+    ]
+  },
+  {
+    "pr": 741,
+    "slug": "trace-news-sources",
+    "title": "Urmărește o știre până la sursa ei",
+    "description": "Câți ani înseamnă „decenii”? Urmărește o afirmație despre inelele lui Neptun din The Guardian până la anunțul original al telescopului Webb și compară formularea.",
+    "category": "Verificarea știrilor",
+    "demoTitle": "Verifică o afirmație despre inelele lui Neptun față de comunicatul Webb",
+    "steps": [
+      {
+        "title": "Începe cu o singură afirmație",
+        "body": "În septembrie 2022, The Guardian a relatat că telescopul Webb a surprins inelele lui Neptun „în detalii nevăzute de decenii”. Cât timp trecuse de când astronomii avuseseră o imagine atât de clară?"
+      },
+      {
+        "title": "Alege „Urmărește această știre până la sursă”",
+        "body": "Deschide panoul lateral WebBrain și alege „Urmărește această știre până la sursă”. Urmează linkul către sursa primară, comunicatul Webb 2022-046."
+      },
+      {
+        "title": "Citește comunicatul alături de știre",
+        "body": "Space Telescope Science Institute a publicat comunicatul 2022-046 pentru NASA pe 21 septembrie 2022. Anunțul descrie cea mai clară vedere a inelelor din ultimii peste 30 de ani. Acest lucru susține formularea articolului despre inele."
+      }
+    ],
+    "transcript": "Când am văzut ultima dată inelele lui Neptun atât de clar?\nCere-i lui WebBrain să urmărească știrea până la sursa ei.\nDeschide comunicatul original al NASA și compară datele.\nPeste 30 de ani. Asta confirmă afirmația ziarului despre decenii.",
+    "sourceUrl": "https://www.theguardian.com/science/2022/sep/21/neptune-and-its-rings-shown-in-striking-new-light-by-webb-telescope",
+    "sourceLabel": "Deschide știrea în The Guardian",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Înregistrarea sare peste timpii de așteptare și solicitările de permisiuni. Verifică orice cerere de accesare a altui site.",
+    "faq": [
+      {
+        "question": "Cum știu că am deschis comunicatul corect?",
+        "answer": "Potrivește numărul comunicatului, data publicării și subiectul. În acest exemplu, anunțul din 21 septembrie descrie imaginea lui Webb cu inelele lui Neptun. Verifică propoziția despre inele pentru a vedea cât timp trecuse."
+      },
+      {
+        "question": "Verifică asta întregul articol?",
+        "answer": "Nu. Această comparație susține afirmația privind claritatea inelelor. Celelalte detalii, inclusiv citatele atribuite oamenilor de știință, au nevoie de propriile surse."
+      }
+    ]
+  },
+  {
+    "pr": 742,
+    "slug": "check-hotel-cancellation-rules",
+    "title": "Verifică regulile de anulare ale unui hotel",
+    "description": "Un hotel din Londra afișează un tarif integral rambursabil. Dacă anulezi la timp, primești înapoi și banii plătiți pentru micul dejun și Wi-Fi?",
+    "category": "Călătorii",
+    "demoTitle": "Verifică ce servicii extra de hotel sunt rambursabile",
+    "productionNote": "Acest ghid editat folosește o sesiune ghidată WebBrain pe site-ul public al Travelodge. Un model local a selectat linkul către termeni și a răspuns pe baza clauzelor extrase.",
+    "steps": [
+      {
+        "title": "Începe cu o cameră și un tarif",
+        "body": "La Travelodge London Covent Garden, camera Standard pentru 15–16 aprilie 2027 avea un tarif Flexibil marcat „integral rambursabil”. Pagina camerei nu preciza care servicii extra sunt eligibile."
+      },
+      {
+        "title": "Întreabă despre serviciile extra",
+        "body": "Întreabă WebBrain: „Rambursează tariful Flexibil micul dejun și WiFi-ul plătit? Găsește clauzele de rambursare în termenii de rezervare.” Verifică cererea de citire a termenilor hotelului."
+      },
+      {
+        "title": "Verifică cele două clauze",
+        "body": "Secțiunea C acoperă camera și mâncarea și băuturile plătite în avans dacă anulezi înainte de prânz în ziua sosirii, înainte de check-in. Secțiunea F exclude Wi-Fi-ul plătit."
+      }
+    ],
+    "transcript": "Travelodge spune „integral rambursabil”. Include și micul dejun și Wi-Fi?\nCere-i lui WebBrain să găsească clauzele de rambursare în termenii de rezervare.\nAnulează înainte de prânz în ziua sosirii și primești înapoi camera și micul dejun plătit în avans.\nWi-Fi-ul plătit este exclus. Această excepție se află în secțiunea de servicii extra.",
+    "sourceUrl": "https://www.travelodge.co.uk/about/booking-terms-conditions/",
+    "sourceLabel": "Citește termenii de rezervare Travelodge",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Acest exemplu folosește termenii afișați la 16 decembrie 2026. Înregistrarea sare peste timpii de încărcare și solicitările de permisiuni. Verifică termenii pentru tariful și data rezervării tale.",
+    "faq": [
+      {
+        "question": "Se aplică acest lucru și tarifului Semi-Flex?",
+        "answer": "Nu. Termenii Travelodge prezentați în videoclip exclud rambursările pentru rezervările Semi-Flex. Verifică numele tarifului înainte de a te baza pe un termen de anulare."
+      },
+      {
+        "question": "Rezervă sau anulează această acțiune o cameră?",
+        "answer": "Nu. WebBrain citește pagina deschisă și explică termenii. Nu modifică rezervările sau plățile."
+      }
+    ]
+  }
+]

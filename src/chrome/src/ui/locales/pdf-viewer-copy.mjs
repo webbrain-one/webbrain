@@ -95,4 +95,28 @@ export const pdfViewerTranslations = Object.freeze({
     'st.display.pdf_viewer.label': 'WebBrain-PDF-Viewer verwenden',
     'st.display.pdf_viewer.desc': 'Öffnet Online-PDFs im auswählbaren PDF.js-Viewer von WebBrain statt im integrierten Chrome-Viewer. Deaktivieren, um immer den nativen PDF-Viewer von Chrome zu nutzen; der Kontextmenü-Eintrag bleibt verfügbar.',
   },
+  az: {
+    'st.display.pdf_viewer.label': 'WebBrain PDF görüntüləyicisindən istifadə et',
+    'st.display.pdf_viewer.desc': 'Onlayn PDF-ləri Chrome-un daxili görüntüləyicisi əvəzinə WebBrain-in seçilə bilən PDF.js görüntüləyicisində açın. Həmişə Chrome-un yerli PDF görüntüləyicisindən istifadə etmək üçün söndürün; kontekst menyusu seçimi əlçatan qalır.',
+  },
+  bg: {
+    'st.display.pdf_viewer.label': 'Използвай PDF визуализатора на WebBrain',
+    'st.display.pdf_viewer.desc': 'Отваря онлайн PDF файлове в PDF.js визуализатора на WebBrain с възможност за маркиране вместо вградения в Chrome. Изключете, за да използвате винаги вградения визуализатор на Chrome; опцията в контекстното меню остава налична.',
+  },
+  el: {
+    'st.display.pdf_viewer.label': 'Χρήση του προγράμματος προβολής PDF του WebBrain',
+    'st.display.pdf_viewer.desc': 'Ανοίγει τα διαδικτυακά PDF στο πρόγραμμα προβολής PDF.js του WebBrain με επιλογή κειμένου αντί για το ενσωματωμένο του Chrome. Απενεργοποιήστε το για να χρησιμοποιείτε πάντα το εγγενές πρόγραμμα του Chrome· η επιλογή στο μενού δεξιού κλικ παραμένει διαθέσιμη.',
+  },
+  ka: {
+    'st.display.pdf_viewer.label': 'WebBrain-ის PDF დამთვალიერებლის გამოყენება',
+    'st.display.pdf_viewer.desc': 'ონლაინ PDF ფაილების გახსნა WebBrain-ის ტექსტის მოსანიშნ PDF.js დამთვალიერებელში Chrome-ის ჩაშენებულის ნაცვლად. გამორთეთ Chrome-ის მშობლიური PDF დამთვალიერებლის მუდმივად გამოსაყენებლად; კონტექსტური მენიუს პარამეტრი ხელმისაწვდომი რჩება.',
+  },
+  ku: {
+    'st.display.pdf_viewer.label': 'Nîşanderê PDF yê WebBrain bi kar bîne',
+    'st.display.pdf_viewer.desc': 'PDF-ên serhêl li şûna nîşanderê navxweyî yê Chrome li nîşanderê PDF.js yê WebBrain ku nivîs lê tê hilbijartin veke. Ji bo ku her dem nîşanderê xwezayî yê Chrome bi kar bînî bigire; vebijarka pêşeka rast-klîkê berdest dimîne.',
+  },
+  ro: {
+    'st.display.pdf_viewer.label': 'Folosește vizualizatorul PDF WebBrain',
+    'st.display.pdf_viewer.desc': 'Deschide PDF-urile online în vizualizatorul PDF.js selectabil al WebBrain în locul celui integrat în Chrome. Dezactivează pentru a folosi mereu vizualizatorul nativ Chrome; opțiunea din meniul contextual rămâne disponibilă.',
+  },
 });

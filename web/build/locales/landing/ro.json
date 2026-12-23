@@ -1,0 +1,2785 @@
+{
+  "chrome": {
+    "star_github": "Oferă o stea pe GitHub",
+    "how_title": "Cum funcționează",
+    "what_it_does": "Ce face",
+    "what_people_use": "La ce îl folosesc oamenii",
+    "go_deeper": "Mergi mai în profunzime",
+    "tutorial_kicker": "Tutorial și integrare",
+    "questions_answered": "Întrebări și răspunsuri",
+    "spotlight_watch_duration": "Urmărește ghidul de {duration} de secunde",
+    "spotlight_offline": "Explorează kitul offline",
+    "spotlight_apocalypse_title": "Modul Apocalipsă",
+    "main_nav_aria": "Navigare principală",
+    "firefox_label": "Adaugă în Firefox — gratuit",
+    "edge_label": "Adaugă în Edge — gratuit",
+    "edge_label_other": "Vezi opțiunile de descărcare",
+    "watch_film": "Urmărește filmul",
+    "film_aria": "Filmul Modul Apocalipsă",
+    "close_video_aria": "Închide videoclipul",
+    "film_video_aria": "WebBrain în Modul Apocalipsă",
+    "film_note_before": "În versiunea curentă, mergi la",
+    "film_note_link": "Setări → Offline → Deschide Modul Apocalipsă",
+    "kit_heading": "Kitul tău offline",
+    "kit_aria": "Explorează kitul offline",
+    "kit_tab_prepare": "Înainte să pleci",
+    "kit_tab_offline": "Offline",
+    "kit_chat_title": "Chat local",
+    "kit_chat_prepared": "Alege un model text în Modul Apocalipsă și lasă-l să termine descărcarea. Încearcă o întrebare înainte să pleci.",
+    "kit_chat_disconnected": "Cere-i modelului local să explice un pasaj sau să schițeze un text. Modelele găzduite au în continuare nevoie de conexiune.",
+    "kit_vision_title": "Viziune locală",
+    "kit_vision_prepared": "Alege un model care poate citi imagini sau configurează un model vizual local separat pe un dispozitiv compatibil.",
+    "kit_vision_disconnected": "Citește o diagramă sau întreabă despre o captură de ecran cu un model capabil de imagini care rulează pe dispozitivul tău.",
+    "kit_wiki_title": "Wikipedia",
+    "kit_wiki_prepared": "Alege o limbă, verifică dimensiunea fișierului și confirmă descărcarea. Poți importa și propria arhivă ZIM.",
+    "kit_wiki_disconnected": "Caută în ediția descărcată și citește articole complete. Arhiva funcționează chiar și atunci când nu rulează niciun model AI.",
+    "kit_emergency_title": "Cutia de Urgență",
+    "kit_emergency_prepared": "După ce configurarea de bază este gata, deschide Cutia de Urgență și alege referințele suplimentare pe care vrei să le păstrezi.",
+    "kit_emergency_disconnected": "Deschide manualele, PDF-urile de referință și edițiile suplimentare Wikipedia pe care le-ai salvat în avans.",
+    "kit_setup_before": "Deschide",
+    "kit_setup_strong": "Setări → Offline → Deschide Modul Apocalipsă",
+    "kit_setup_after": "în WebBrain cât timp ești conectat.",
+    "kit_setup_guide": "Ghid de configurare",
+    "uc_feature_preview": "Previzualizare funcționalitate",
+    "uc_read_docs": "Citește documentația",
+    "uc_follow_along": "Urmărește pașii",
+    "uc_demo_details": "Detalii demo",
+    "uc_transcript_credits": "Transcriere și credite",
+    "uc_video_transcript": "Transcrierea videoclipului",
+    "uc_what_video_shows": "Ce arată videoclipul",
+    "uc_more_use_cases": "Mai multe cazuri de utilizare",
+    "uc_open_video": "Deschide videoclipul",
+    "uc_caption_narrated": "{duration} sec · Narațiune și subtitrări în engleză",
+    "uc_caption_plain": "{duration} sec · Subtitrări în engleză",
+    "uc_music_prefix": "Muzică „Switch” de WebBrain, decupată și mixată sub",
+    "uc_disclosure": "Acest ghid editat folosește o voce generată de AI."
+  },
+  "relatedTitle": "Mai multe moduri de a folosi WebBrain",
+  "closing": {
+    "title": "Gratuit, open-source și gata în browserul tău în mai puțin de un minut",
+    "body": "WebBrain este licențiat GPL-3.0-or-later, rulează în Chrome, Edge și Firefox și nu necesită cont. Adu orice model — inclusiv modele locale.",
+    "cta": "Adaugă în Chrome — gratuit",
+    "github": "Oferă o stea pe GitHub"
+  },
+  "pages": [
+    {
+      "slug": "ai-browser-agent",
+      "comparisons": [
+        {
+          "id": "monica",
+          "product": "Monica",
+          "heading": "WebBrain vs. Monica pentru reutilizarea prompt-urilor în browser",
+          "columns": [
+            "Sarcină",
+            "WebBrain",
+            "Monica"
+          ],
+          "rows": [
+            [
+              "Salvează un prompt",
+              "Dă un nume unui prompt și salvează-i textul. Păstrează până la 50 de prompt-uri pe acest dispozitiv.",
+              "Creează prompt-uri personale sau adaugă prompt-uri publice la favorite."
+            ],
+            [
+              "Găsește-l din nou",
+              "Tastează `/prompts review` pentru a căuta „review” în numele și textul prompt-urilor.",
+              "Tastează `/` sau folosește butonul bibliotecii de prompt-uri din caseta de chat."
+            ],
+            [
+              "Adaptează-l",
+              "Inserează prompt-ul ca ciornă, editează-l pentru pagina curentă și trimite-l când ești gata.",
+              "Răspunde la întrebările șablonului, precum subiectul de acoperit sau limba folosită."
+            ]
+          ],
+          "note": "De exemplu, salvează „Listează data de reînnoire, termenul de anulare și taxele.” Inserează-l pe pagina fiecărui furnizor și adaugă termenii pe care vrei să îi verifici.",
+          "sources": "Vezi [ghidul de chat și biblioteca de prompt-uri Monica](https://monica.im/help/Features/Chat) și [șabloanele de prompt-uri Monica](https://monica.im/help/Features/Prompt/Prompt_template)."
+        }
+      ],
+      "featuredGuide": "make-flashcards-from-wikipedia",
+      "featureTools": true,
+      "intent": "Agent AI pentru browser",
+      "title": "Un agent AI pentru browser care lucrează acolo unde lucrezi deja",
+      "metaTitle": "Agent AI pentru browser — Gratuit, open-source pentru Chrome, Edge și Firefox | WebBrain",
+      "metaDescription": "WebBrain este un agent AI gratuit și open-source pentru Chrome, Edge și Firefox. Citește pagini, răspunde la întrebări, extrage date și finalizează sarcini cu aprobarea ta. Funcționează cu modele locale (Ollama, LM Studio, llama.cpp) sau orice API compatibil OpenAI.",
+      "lede": "WebBrain trăiește în panoul lateral al browserului tău. Citește pagina pe care te afli, răspunde la întrebări despre ea, extrage date structurate și îndeplinește sarcini cu mai mulți pași — dând clic, tastând și navigând în numele tău. Gratuit, open-source și disponibil pe modele locale.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-browser-agent.mp4",
+        "poster": "/assets/landing/ai-browser-agent-poster.jpg",
+        "caption": "Urmărește WebBrain completând un formular de atelier pentru revizuire, apoi găsind taxa anuală de administrare într-un anunț imobiliar din Londra."
+      },
+      "steps": [
+        {
+          "title": "Instalează extensia",
+          "body": "Adaugă WebBrain în Chrome, Edge sau Firefox dintr-un clic. Fără cont, fără asistent de configurare. Deschide panoul lateral și este gata pe orice pagină."
+        },
+        {
+          "title": "Întreabă sau acționează",
+          "body": "Modul Întreabă citește pagina curentă și răspunde fără să schimbe nimic. Modul Acționează face treaba: clic, tastare, derulare, navigare, deschidere file. Modul este ales în funcție de ce ceri — o pagină nu poate convinge niciodată agentul să acționeze."
+        },
+        {
+          "title": "Rămâi în control",
+          "body": "Acțiunile cu consecințe — trimiterea formularelor, cheltuirea banilor, publicarea, ștergerea — așteaptă aprobarea ta. Fiecare execuție își arată pașii și o poți opri oricând."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Înțelege orice pagină",
+          "body": "Articole, tablouri de bord, formulare, SPA-uri și PDF-uri — WebBrain citește arborele real de accesibilitate, nu doar sursa HTML, așa că vede ceea ce vezi și tu."
+        },
+        {
+          "title": "Sarcini cu mai mulți pași",
+          "body": "O singură instrucțiune devine o execuție: navighează, completează, extrage, compară între file și raportează cu surse."
+        },
+        {
+          "title": "Adu orice model",
+          "body": "Ollama, LM Studio, llama.cpp, OpenAI, Claude, OpenRouter sau orice endpoint compatibil OpenAI — schimbă oricând."
+        },
+        {
+          "title": "Open source",
+          "body": "GPL-3.0-or-later. Inspectează codul, auditează ce părăsește dispozitivul, fă un fork sau găzduiește-l singur."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Cercetează și compară",
+          "body": "Deschide mai multe site-uri, citește-le și primește un răspuns cu surse în loc de presupuneri."
+        },
+        {
+          "title": "Formulare și sarcini de birou",
+          "body": "Introduceri repetitive, actualizări CMS, câmpuri de tichete — descrie sarcina o singură dată."
+        },
+        {
+          "title": "Date la cerere",
+          "body": "Tabele, liste și cataloage din orice pagină, gata de copiat."
+        },
+        {
+          "title": "Asistență la lectură",
+          "body": "Rezumate, traduceri și răspunsuri la întrebări direct din pagina din fața ta."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ce este un agent AI pentru browser?",
+          "a": "Software care folosește un model de limbaj pentru a opera un browser web ca un om: citește pagini, dă clic, tastează, navighează și raportează rezultate. WebBrain rulează ca extensie în browserul tău real, folosind autentificările, cookie-urile și marcajele tale."
+        },
+        {
+          "q": "Prin ce diferă WebBrain de Claude in Chrome sau agentul OpenAI?",
+          "a": "WebBrain este gratuit și open-source, funcționează în Chrome, Edge și Firefox și rulează pe modelul pe care îl alegi — inclusiv modele complet locale. Nu ești blocat în cloud-ul unui singur furnizor."
+        },
+        {
+          "q": "Are nevoie un agent AI pentru browser de abonament?",
+          "a": "Nu. WebBrain în sine nu costă nimic (GPL-3.0). Plătești doar pentru modelul pe care îl aduci — iar cu Ollama, LM Studio sau llama.cpp modelul este de asemenea gratuit."
+        },
+        {
+          "q": "Este sigur să las un AI să îmi controleze browserul?",
+          "a": "WebBrain începe implicit în modul Întreabă doar-citire. Execuțiile în modul Acționează sunt vizibile pas cu pas și pot fi întrerupte, iar protecțiile stricte opresc acțiunile riscante. [Modelul de securitate](/docs/safety/) documentează fiecare verificare."
+        },
+        {
+          "q": "Poate funcționa pe site-uri care necesită autentificare?",
+          "a": "Da — rulează în browserul tău autentificat. Gmail, LinkedIn, tablourile de bord interne și paginile cu abonament funcționează cu sesiunea pe care o ai deja."
+        }
+      ],
+      "tutorial": {
+        "title": "Configurează WebBrain în câteva minute",
+        "href": "/docs/settings/",
+        "body": "Instalează, alege un model și rulează prima sarcină — cu capturi de ecran."
+      }
+    },
+    {
+      "slug": "automate-chrome-with-ai",
+      "featureTools": true,
+      "intent": "Automatizare browser",
+      "title": "Automatizează Chrome cu AI — fără cod, fără Selenium",
+      "metaTitle": "Automatizează Chrome cu AI — Automatizare browser gratuită și open-source | WebBrain",
+      "metaDescription": "Automatizează Chrome cu AI din panoul lateral: WebBrain dă clic, tastează, navighează, închide bannere cookie și completează formulare în browserul tău real. Fără scripturi, fără drivere, fără mentenanță.",
+      "lede": "Descrie sarcina în limbaj natural. WebBrain conduce Chrome (și Edge, Brave, Vivaldi și Firefox) prin același protocol de depanare folosit de framework-urile de automatizare — dar dintr-un panou lateral, cu autentificările existente.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/automate-chrome-with-ai.mp4",
+        "poster": "/assets/landing/automate-chrome-with-ai-poster.jpg",
+        "caption": "WebBrain compară 60 de postări Show HN pe două pagini, departajează după puncte și deschide discuția cu cele mai multe comentarii."
+      },
+      "steps": [
+        {
+          "title": "Spune ce trebuie făcut",
+          "body": "„Completează acest formular de furnizor cu profilul meu și trimite-l.” O singură instrucțiune în panoul lateral — fără selectori."
+        },
+        {
+          "title": "WebBrain conduce pagina",
+          "body": "Citește controalele reale ale paginii — butoane, câmpuri, liste, meniuri, dialoguri — și dă clic, tastează și trimite prin protocolul de depanare Chrome."
+        },
+        {
+          "title": "Aprobă ce contează",
+          "body": "Doar-citire implicit; trimiterile, plățile și publicările așteaptă confirmarea ta. Salvează sarcinile repetitive ca fluxuri de lucru pentru reluare dintr-un clic."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Browserul tău real",
+          "body": "Sesiuni autentificate, extensii, marcaje și istoric — automatizare care pornește de unde ai rămas."
+        },
+        {
+          "title": "Formulare, dialoguri, încărcări",
+          "body": "Selectoarele native de dată, listele derulante, dialogurile de confirmare și încărcările de fișiere sunt tratate nativ."
+        },
+        {
+          "title": "Fluxuri repetabile",
+          "body": "Compilează o execuție reușită într-un flux parametrizat și reia-l mai târziu din panoul lateral sau din [editorul de fluxuri](/workflow-editor/)."
+        },
+        {
+          "title": "Orice model",
+          "body": "Rulează automatizarea gratuit pe un model local Ollama sau pe un model de vârf pentru site-uri dificile."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Completare repetitivă de formulare",
+          "body": "Portaluri de furnizori, sisteme HR, cozi de tichete — introdu o dată, reia la nesfârșit."
+        },
+        {
+          "title": "Actualizări CMS și back-office",
+          "body": "Adaptoarele pentru WordPress, Ghost, Drupal, Shopify și altele preferă API-ul oficial când este sigur."
+        },
+        {
+          "title": "Sarcini între site-uri",
+          "body": "Compară prețuri, copiază detalii dintr-un e-mail într-un formular, completează același lucru în trei file."
+        },
+        {
+          "title": "Agenți de programare în browserul tău",
+          "body": "[Serverul MCP](/docs/mcp/) permite Claude Code, Codex sau Cursor să ruleze sarcini în filele tale autentificate."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Cum automatizez Chrome cu AI fără să scriu cod?",
+          "a": "Instalează extensia WebBrain și descrie sarcina în panoul lateral. Spre deosebire de Playwright, Selenium sau browser-use, nu ai nimic de scris sau întreținut."
+        },
+        {
+          "q": "Poate AI să automatizeze Chrome cât sunt autentificat?",
+          "a": "Da. WebBrain rulează în profilul tău Chrome, deci Gmail, LinkedIn, tablourile de bord și intranetul funcționează cu sesiunea existentă."
+        },
+        {
+          "q": "Gestionează bannerele cookie și ferestrele pop-up?",
+          "a": "Bannerele de consimțământ (OneTrust, Cookiebot, Didomi, Quantcast) sunt închise automat. Paywall-urile sunt detectate și raportate onest."
+        },
+        {
+          "q": "Pot relua o automatizare mai târziu?",
+          "a": "Da. Execuțiile reușite sunt compilate în fluxuri de lucru cu parametri și reluate în Chrome sau Firefox."
+        },
+        {
+          "q": "Cât costă?",
+          "a": "WebBrain este gratuit și open-source (GPL-3.0). Modelele locale Ollama, LM Studio sau llama.cpp nu costă nimic."
+        }
+      ],
+      "tutorial": {
+        "title": "Serverul WebBrain MCP",
+        "href": "/docs/mcp/",
+        "body": "Rulează aceeași automatizare din Claude, ChatGPT sau orice client MCP."
+      }
+    },
+    {
+      "slug": "apocalypse-mode",
+      "intent": "AI offline și Wikipedia",
+      "title": "Modul Apocalipsă",
+      "metaTitle": "Modul Apocalipsă — Wikipedia offline și AI local | WebBrain",
+      "metaDescription": "Pregătește WebBrain pentru o pană de internet. Descarcă Wikipedia, configurează chatul și viziunea locale și păstrează cărțile de referință disponibile offline în browser.",
+      "lede": "Descarcă Wikipedia și un model AI local cât timp ești conectat. Continuă să citești și să pui întrebări când dispare semnalul.",
+      "faq": [
+        {
+          "q": "Ce ar trebui să fac înainte de a pierde accesul la internet?",
+          "a": "Activează Modul Apocalipsă cât ești online. Finalizează descărcările, apoi oprește Wi-Fi-ul și încearcă să deschizi un articol și să pui o întrebare."
+        },
+        {
+          "q": "Îl pot folosi fără un model AI?",
+          "a": "Da. Poți căuta și citi o arhivă Wikipedia descărcată fără model. Generarea unui răspuns offline necesită însă un model local funcțional."
+        },
+        {
+          "q": "Cât spațiu voi avea nevoie?",
+          "a": "Verifică dimensiunile afișate înainte de fiecare descărcare. Un model poate ocupa câțiva gigabytes. Edițiile Wikipedia variază în funcție de limbă și imagini. Poți importa și un fișier .zim compatibil."
+        },
+        {
+          "q": "Funcționează Modul Apocalipsă în Firefox?",
+          "a": "Firefox acceptă biblioteca offline. Modelele WebGPU integrate necesită un browser Chromium compatibil. Pentru chat offline în Firefox, conectează un [furnizor de modele locale](/local-ai-browser/)."
+        },
+        {
+          "q": "De ce să construiești un instrument de browser offline?",
+          "a": "O pană de internet taie atât căutarea, cât și AI-ul cloud. [Citește povestea Modului Apocalipsă](/blog/why-we-built-apocalypse-mode/)."
+        }
+      ],
+      "closing": {
+        "title": "Încearcă-l înainte să pice semnalul.",
+        "body": "Deschide Setări → Offline în WebBrain. [Ghidul nostru de pregătire](/blog/doomsday-preparedness-guide) include capturi de configurare și un plan de urgență pentru familie."
+      }
+    },
+    {
+      "slug": "local-ai-browser",
+      "offlineGuide": true,
+      "intent": "Browser AI local",
+      "title": "Rulează un agent AI local — paginile nu părăsesc niciodată dispozitivul",
+      "metaTitle": "Rulează un agent AI pentru browser local — Privat, offline, gratuit | WebBrain",
+      "metaDescription": "Rulează un agent AI pentru browser complet offline cu Ollama, LM Studio sau llama.cpp. WebBrain păstrează paginile, prompt-urile și istoricul pe dispozitiv.",
+      "lede": "Îndreaptă WebBrain către un model local și întreaga buclă a agentului — citire, planificare, acțiune — rulează pe hardware-ul tău. Fără chei API, fără cost per token, fără date trimise în cloud.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/local-ai-browser.mp4",
+        "poster": "/assets/landing/local-ai-browser-poster.jpg",
+        "caption": "Deschide Setările WebBrain, încarcă un model dintr-un server llama.cpp activ, testează conexiunea și selectează-l pentru chat."
+      },
+      "steps": [
+        {
+          "title": "Instalează un runtime local",
+          "body": "Ollama, LM Studio sau llama.cpp. O singură comandă — `ollama pull gemma3:27b` — sau o aplicație desktop. [Ghidul furnizorilor](/docs/providers/) listează modelele testate."
+        },
+        {
+          "title": "Îndreaptă WebBrain către el",
+          "body": "Alege furnizorul în Setări și lipește adresa loopback (`http://localhost:11434`). Același agent rulează acum pe GPU-ul tău."
+        },
+        {
+          "title": "Lucrează offline-first",
+          "body": "Întreabă, extrage și automatizează păstrând totul pe dispozitiv. Prompt-urile compacte și capturile comprimate fac GPU-urile mici practice."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Privat prin design",
+          "body": "Cu un furnizor local, paginile, prompt-urile și istoricul nu părăsesc dispozitivul. Vezi [documentul de confidențialitate și flux de date](https://github.com/webbrain-one/webbrain/blob/main/docs/privacy-and-data-flow.md)."
+        },
+        {
+          "title": "Și viziune locală",
+          "body": "Asociază un model text rapid cu un model vizual local pentru citirea capturilor de ecran cu llama.cpp și Ollama."
+        },
+        {
+          "title": "Fără abonamente",
+          "body": "Factura ta este electricitatea. Execuții nelimitate pe propriul hardware."
+        },
+        {
+          "title": "Modul Apocalipsă",
+          "body": "Păstrează Wikipedia, chatul local și cărți de referință disponibile în timpul unei pene. [Citește ghidul de configurare](/docs/apocalypse-mode/)."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Muncă sensibilă",
+          "body": "Sănătate, juridic, financiar: documente care nu trebuie să ajungă la un API terț."
+        },
+        {
+          "title": "Dispozitive izolate",
+          "body": "Medii corporative sau air-gapped unde sunt permise doar endpoint-uri loopback."
+        },
+        {
+          "title": "Cost marginal zero",
+          "body": "Automatizează toată ziua fără să urmărești contorul de token-uri."
+        },
+        {
+          "title": "Experimentare cu modele",
+          "body": "Schimbă GGUF-uri și cuantizări liber — contractul agentului rămâne același."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ce modele locale funcționează cu un agent de browser?",
+          "a": "Modele cu apelare de instrumente potrivite hardware-ului tău: Gemma 3/4, Qwen 3, Mistral, DeepSeek și LFM2.5-VL sau Qwen-VL pentru viziune. Vezi [ghidul furnizorilor](/docs/providers/)."
+        },
+        {
+          "q": "Am nevoie de un GPU?",
+          "a": "Ajută, dar nu este obligatoriu. WebBrain este eficient cu token-urile, astfel încât GPU-urile de 8–12 GB — și chiar CPU-urile răbdătoare — sunt utilizabile."
+        },
+        {
+          "q": "Ollama refuză cererile WebBrain — de ce?",
+          "a": "Ollama restricționează originile de browser implicit. Setează `OLLAMA_ORIGINS`; [ghidul Ollama](/docs/ollama/) oferă valoarea exactă."
+        },
+        {
+          "q": "Poate rula cu adevărat fără internet?",
+          "a": "Da. Modul Apocalipsă combină un model local, un model vizual local, o ediție Wikipedia offline și Cutia de Urgență."
+        },
+        {
+          "q": "Ce se schimbă când comut între modele locale și cloud?",
+          "a": "Doar furnizorul. Paginile, prompt-urile, instrumentele și urmele rămân identice."
+        }
+      ],
+      "tutorial": {
+        "title": "Furnizori și modele",
+        "href": "/docs/providers/",
+        "body": "Ce modele locale și cloud funcționează și de ce are nevoie fiecare."
+      }
+    },
+    {
+      "slug": "ollama-browser-agent",
+      "offlineGuide": true,
+      "intent": "Agent browser Ollama",
+      "title": "WebBrain + Ollama: un agent de browser pe modelele tale locale",
+      "metaTitle": "WebBrain + Ollama — Agent AI pentru browser pe modele locale | WebBrain",
+      "metaDescription": "Rulează WebBrain pe orice model Ollama. Descarcă un model, îndreaptă WebBrain către localhost:11434 și automatizează Chrome sau Firefox cu AI local privat.",
+      "lede": "Ollama rulează modelul; WebBrain rulează browserul. Descarcă orice model cu apelare de instrumente și WebBrain citește pagini, extrage date și automatizează sarcini pe dispozitivul tău.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ollama-browser-agent.mp4",
+        "poster": "/assets/landing/ollama-browser-agent-poster.jpg",
+        "caption": "Comută la Ollama în Setări, alege un model Qwen instalat local, testează conexiunea și selectează-l pentru chat."
+      },
+      "steps": [
+        {
+          "title": "Descarcă un model",
+          "body": "`ollama pull gemma3:27b` — sau orice se potrivește GPU-ului tău. [Ghidul Ollama](/docs/ollama/) listează opțiunile."
+        },
+        {
+          "title": "Predă-l către WebBrain",
+          "body": "Alege Ollama în Setări → Furnizori. O comandă de lansare poate configura WebBrain dintr-o singură linie — [anunțat pe blog](/blog/ollama-launch-handoff/)."
+        },
+        {
+          "title": "Navighează cu un creier local",
+          "body": "Întreabă, extrage, acționează. Verifică utilizarea token-urilor în `ollama stats` și păstrează datele pe dispozitiv."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Fiecare model Ollama",
+          "body": "Schimbă modelele între execuții — Gemma, Qwen, Mistral, DeepSeek — contractul agentului este identic."
+        },
+        {
+          "title": "Și modele vizuale",
+          "body": "Modelele multimodale Ollama (LFM2.5-VL, Qwen3-VL) se asociază cu un planificator text rapid."
+        },
+        {
+          "title": "Origini documentate",
+          "body": "Capcanele `OLLAMA_ORIGINS`, diferențele Chrome vs Firefox și configurațiile testate — toate în [ghidul Ollama](/docs/ollama/)."
+        },
+        {
+          "title": "Și LM Studio și llama.cpp",
+          "body": "Aceeași experiență locală prin endpoint-uri compatibile OpenAI."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Cercetare privată",
+          "body": "Citește și compară pagini sensibile fără expunere cloud."
+        },
+        {
+          "title": "Automatizare gratuită",
+          "body": "Completare de formulare și extragere de date la orice volum — fără token-uri facturate."
+        },
+        {
+          "title": "Experimentare",
+          "body": "Încearcă fiecare nouă lansare Ollama drept creierul agentului tău dintr-o singură setare."
+        },
+        {
+          "title": "Predare și demo-uri",
+          "body": "Un agent de browser pe care îl poți rula, opri și explica pe GPU-ul unui laptop."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Care modele Ollama funcționează cel mai bine?",
+          "a": "Modele cu apelare de instrumente care încap confortabil în VRAM: Gemma 3/4 12B–31B, Qwen 3 14B–32B și LFM2.5-VL pentru capturi de ecran."
+        },
+        {
+          "q": "Ollama respinge cererile WebBrain — cum rezolv?",
+          "a": "Setează `OLLAMA_ORIGINS` pentru a include originea extensiei; vezi [ghidul](/docs/ollama/) pentru valoarea exactă."
+        },
+        {
+          "q": "Poate WebBrain folosi modele vizuale prin Ollama?",
+          "a": "Da. Setează un model multimodal ca model vizual dedicat și păstrează un model text rapid pentru planificare."
+        },
+        {
+          "q": "Funcționează agentul Ollama în Firefox?",
+          "a": "Da. WebBrain oferă versiuni Chrome și Firefox cu același suport pentru furnizori."
+        },
+        {
+          "q": "Există vreun cost?",
+          "a": "WebBrain și Ollama sunt ambele gratuite. GPU-ul și electricitatea sunt singurul cost."
+        }
+      ],
+      "tutorial": {
+        "title": "Ghidul Ollama",
+        "href": "/docs/ollama/",
+        "body": "Îndreaptă WebBrain către Ollama pe localhost, pas cu pas."
+      }
+    },
+    {
+      "slug": "ai-web-research",
+      "comparisons": [
+        {
+          "id": "mendeley-web-importer",
+          "product": "Mendeley Web Importer",
+          "heading": "WebBrain vs. Mendeley Web Importer pentru colectarea surselor",
+          "columns": [
+            "Sarcină",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "Colectează surse",
+              "Deschide **Previzualizează un link**, selectează mai multe linkuri publice și salvează-le împreună.",
+              "Importă referințe dintr-o pagină de articol sau o listă de lucrări."
+            ],
+            [
+              "Păstrează dovezile",
+              "Salvează un pasaj cu sursa și pagina PDF când este disponibilă.",
+              "Adaugă detalii de referință și PDF-uri complete în biblioteca Mendeley."
+            ],
+            [
+              "Distribuie o listă",
+              "Copiază **Linkuri salvate** ca listă Markdown.",
+              "Partajează referințe și PDF-uri cu un grup Mendeley."
+            ]
+          ],
+          "note": "WebBrain păstrează până la 100 de linkuri distincte pe acest dispozitiv. Salvarea unui link înregistrează titlul și adresa fără a descărca lucrarea.",
+          "sources": "Vezi [Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) și [extensia Chrome Mendeley](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB)."
+        }
+      ],
+      "featuredGuide": "trace-news-sources",
+      "intent": "Cercetare web AI",
+      "title": "Cercetează site-uri web cu AI — direct din surse",
+      "metaTitle": "Cercetează site-uri web cu AI — Răspunsuri cu surse în browser | WebBrain",
+      "metaDescription": "Compară pasaje selectate de pe diferite site-uri, păstrează citate cu adresele lor URL și urmărește o afirmație până la sursa originală în panoul lateral WebBrain.",
+      "lede": "Include cea mai ieftină închiriere de biciclete casca? Salvează liniile relevante din pagina fiecărui magazin și roagă WebBrain să compare costul total.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-web-research.mp4",
+        "poster": "/assets/landing/ai-web-research-poster.jpg",
+        "caption": "Compară două oferte de închiriere, inclusiv taxele pentru cască, pentru a vedea ce magazin costă mai puțin."
+      },
+      "steps": [
+        {
+          "title": "Salvează termenii",
+          "body": "Selectează prețul și condițiile de pe fiecare site. În meniul WebBrain, alege **Mai multe… → Copiere și salvare → Salvează selecția**."
+        },
+        {
+          "title": "Compară pasajele",
+          "body": "Deschide **Acțiuni pentru pagină → Selecții salvate**. Alege ambele pasaje și apasă **Compară**."
+        },
+        {
+          "title": "Verifică totalul",
+          "body": "Întreabă „Cât costă o zi întreagă cu cască la fiecare magazin?” Verifică sumele față de termenii originali."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Selecții salvate",
+          "body": "Compară două până la șase pasaje într-un singur chat. WebBrain cere modelului să citeze fiecare sursă după număr."
+        },
+        {
+          "title": "Copiază cu sursa",
+          "body": "Păstrează un citat cu titlul și linkul în text simplu sau Markdown. Pentru studii, [compară citările WebBrain și Scribbr](/ai-for-students/#webbrain-vs-scribbr)."
+        },
+        {
+          "title": "Găsește formularea originală",
+          "body": "Pe paginile acceptate, localizează citatul potrivit dintr-un răspuns și citește rândurile din jur."
+        },
+        {
+          "title": "Local sau cloud",
+          "body": "Alege modelul care citește pasajele trimise. Pentru configurare locală, vezi [ghidul Ollama](/docs/ollama/)."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Compară oferte",
+          "body": "Verifică ce taxe, excluderi și termeni de reînnoire schimbă costul total."
+        },
+        {
+          "title": "Revizuiește literatura",
+          "body": "Salvează două definiții ale aceluiași indicator și întreabă cum diferă. Vezi [WebBrain vs. Citeasy](/ai-research-assistant/#webbrain-vs-citeasy)."
+        },
+        {
+          "title": "Urmărește o știre",
+          "body": "Alege **Previzualizează un link** pentru a inspecta adresa și textul din jurul unui studiu înainte de a urma referința."
+        },
+        {
+          "title": "Verifică o schimbare de politică",
+          "body": "Compară două versiuni publicate ale unei politici și identifică clauzele modificate."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Pot compara informații de pe site-uri diferite?",
+          "a": "Da. Salvează textul relevant de pe fiecare site, apoi alege pasajele de comparat."
+        },
+        {
+          "q": "Trebuie WebBrain să îmi citească toate filele?",
+          "a": "Nu. Tu alegi ce salvezi. Poți pune și o întrebare despre pagina curentă sau un URL anume."
+        },
+        {
+          "q": "Unde salvează WebBrain pasajele?",
+          "a": "În acest browser. Compararea trimite textul ales și detaliile sursei către modelul configurat. Salvarea nu este disponibilă în ferestrele private."
+        },
+        {
+          "q": "Pot folosi un model local?",
+          "a": "Da. WebBrain funcționează cu Ollama, LM Studio și llama.cpp."
+        },
+        {
+          "q": "Dovedește un citat potrivit că răspunsul este corect?",
+          "a": "Nu. Citește paragraful înconjurător pentru a vedea dacă concluzia decurge și ce excepții se aplică."
+        },
+        {
+          "q": "Pot găsi studii care au contestat concluzia unei lucrări?",
+          "a": "Pe o lucrare acceptată, deschide **Mai multe acțiuni pentru lucrare** și întreabă cine a testat afirmația principală. [Compară WebBrain și alphaXiv](/ai-research-assistant/#webbrain-vs-alphaxiv)"
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain pentru site-uri",
+        "href": "/docs/websites/",
+        "body": "Același motor de citire, integrat pe propriul tău site."
+      }
+    },
+    {
+      "slug": "web-data-extraction",
+      "intent": "Extragere date web",
+      "title": "Extrage date de pe orice site — tabele, liste, cataloage",
+      "metaTitle": "Extrage date de pe orice site — Web scraping AI fără cod | WebBrain",
+      "metaDescription": "Extrage date structurate din orice pagină web cu AI: tabele, liste, cataloage de produse, rezultate de căutare. Fără selectori, fără mentenanță.",
+      "lede": "Cere datele, primește datele. WebBrain citește paginile până la arborele de accesibilitate, găsește tabele, liste și elemente repetitive și le returnează structurate — gata de copiat într-un tabel.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/web-data-extraction.mp4",
+        "poster": "/assets/landing/web-data-extraction-poster.jpg",
+        "caption": "Transformă patru anunțuri de produse într-un tabel cu nume, dimensiuni și prețuri."
+      },
+      "steps": [
+        {
+          "title": "Numește datele dorite",
+          "body": "„Extrage fiecare nume de produs, preț și stare de stoc de pe această pagină.” Limbaj natural, nu selectori CSS sau XPath."
+        },
+        {
+          "title": "Citește structura reală",
+          "body": "Tabele, carduri, liste de definiții, chiar și SPA-uri cu mult JS — WebBrain lucrează din arborele de accesibilitate."
+        },
+        {
+          "title": "Ia-le cu tine",
+          "body": "Rezultatele sosesc ca tabele curate pe care le poți copia. Salvează execuția ca flux parametrizat pentru a o repeta."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Fără selectori de întreținut",
+          "body": "Descrie datele, nu calea DOM. Când site-ul se schimbă, agentul se adaptează ca un om."
+        },
+        {
+          "title": "Gestionează pagini dinamice",
+          "body": "Derulează pentru lazy loading, așteaptă popularea tabelelor și paginează când ceri."
+        },
+        {
+          "title": "Structurat când ai nevoie",
+          "body": "Prin MCP sau Cloud, extragerile se validează pe o schemă JSON."
+        },
+        {
+          "title": "Date din sesiuni autentificate",
+          "body": "Tablouri de bord, istoricul comenzilor și instrumente interne: extrage ce poate vedea sesiunea ta."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Cataloage de produse și prețuri",
+          "body": "Nume, prețuri, disponibilitate — din orice pagină de magazin."
+        },
+        {
+          "title": "Rezultate de căutare și directoare",
+          "body": "Transformă o listă de rezultate într-o listă de date."
+        },
+        {
+          "title": "Tabele din articole și rapoarte",
+          "body": "Preia cifrele fără să le retastezi."
+        },
+        {
+          "title": "PDF-uri și documente",
+          "body": "Tabelele din PDF-uri și documente lungi sunt citite progresiv."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Prin ce diferă extragerea AI de un scraper clasic?",
+          "a": "Un scraper se strică atunci când pagina se schimbă. WebBrain citește arborele de accesibilitate și se adaptează."
+        },
+        {
+          "q": "Poate extrage de pe site-uri cu mult JavaScript?",
+          "a": "Da. Rulează într-un browser real, astfel încât SPA-urile se randază complet."
+        },
+        {
+          "q": "Respectă regulile site-ului?",
+          "a": "Tu conduci: WebBrain automatizează propria navigare. Dacă apare un paywall sau CAPTCHA, îți spune."
+        },
+        {
+          "q": "Pot exporta datele extrase?",
+          "a": "Copiază rezultatele din panoul lateral sau rulează prin MCP/Cloud cu o schemă JSON."
+        },
+        {
+          "q": "Funcționează cu modele locale?",
+          "a": "Extragerea este una dintre cele mai bune utilizări pentru modele locale mici."
+        }
+      ],
+      "tutorial": {
+        "title": "Formate de export și fluxuri",
+        "href": "/docs/formats/",
+        "body": "Rânduri structurate pe care le poți copia, exporta sau relua ca flux salvat."
+      }
+    },
+    {
+      "slug": "ai-page-summarizer",
+      "comparisons": [
+        {
+          "id": "deepl",
+          "product": "DeepL",
+          "heading": "WebBrain vs. DeepL pentru traducerea și editarea textului selectat",
+          "columns": [
+            "Sarcină",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "Tradu o expresie",
+              "Alege **Translate → Style → Alternatives** pentru a cere modelului alte formulări ale unui pasaj.",
+              "Selectează textul, alege limba țintă și verifică alternativele."
+            ],
+            [
+              "Verifică un termen",
+              "Pentru selecții de până la 120 de caractere, **Dictionary** cere modelului să explice termenul.",
+              "Caută un cuvânt în dicționar sau verifică traduceri alternative."
+            ],
+            [
+              "Revizuiește un răspuns",
+              "Alege **Proofread** pentru o versiune mai scurtă, mai clară, formală sau prietenoasă.",
+              "Folosește DeepL Write pentru a ajusta gramatica și tonul."
+            ]
+          ],
+          "note": "WebBrain trimite selecția modelului configurat. Ciorna originală rămâne neschimbată cât timp verifici sugestia.",
+          "sources": "Vezi [ghidul de traducere DeepL](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), [ghidul DeepL Write](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions) și [extensia Chrome DeepL](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)."
+        }
+      ],
+      "featuredGuide": "check-hotel-cancellation-rules",
+      "intent": "Rezumat pagină AI",
+      "title": "Rezumă orice pagină web — articole, rapoarte, PDF-uri",
+      "metaTitle": "Rezumă orice pagină web cu AI — Gratuit, open-source | WebBrain",
+      "metaDescription": "Rezumă pagini web și PDF-uri în panoul lateral. Parcurge un articol după titluri, găsește un pasaj citat sau cere unui model vizual să explice un grafic.",
+      "lede": "Cere punctele principale ale unui articol sau raport. Când contează un detaliu, revino la pasaj, citește secțiunea înconjurătoare sau selectează un grafic.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-page-summarizer.mp4",
+        "poster": "/assets/landing/ai-page-summarizer-poster.jpg",
+        "caption": "Află de ce gâștele zboară în V printr-un rezumat în trei puncte al unui articol scurt."
+      },
+      "steps": [
+        {
+          "title": "Deschide pagina",
+          "body": "Începe cu un articol, un raport sau un PDF lizibil în browser."
+        },
+        {
+          "title": "Cere un rezumat scurt",
+          "body": "Încearcă „Oferă-mi cele trei concluzii principale și citează propoziția care susține fiecare.”"
+        },
+        {
+          "title": "Verifică formularea",
+          "body": "Alege **Arată pe pagină** sub un răspuns pentru a găsi pasajul potrivit și a citi contextul."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Lectură ghidată",
+          "body": "Alege **Ghidează-mă prin această pagină** din **Acțiuni pentru pagină** pentru a naviga între titluri."
+        },
+        {
+          "title": "Rezumate PDF",
+          "body": "Întreabă despre o anumită pagină sau secțiune dintr-un PDF cu text extractibil."
+        },
+        {
+          "title": "Explică o zonă",
+          "body": "Selectează un grafic și legenda sa și trimite decupajul unui model vizual."
+        },
+        {
+          "title": "Rezumate multilingve",
+          "body": "Cere un rezumat în limba ta păstrând termenii cheie în original."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Articole lungi și newslettere",
+          "body": "Găsește argumentul principal și decide ce secțiuni merită citite atent."
+        },
+        {
+          "title": "Lucrări și rapoarte",
+          "body": "Pe lucrările acceptate, cere o listă de reproducere. Vezi [WebBrain vs. Moonlight](/ai-research-assistant/#webbrain-vs-moonlight)."
+        },
+        {
+          "title": "Termeni și politici",
+          "body": "Găsește termenul de anulare, apoi verifică excepțiile."
+        },
+        {
+          "title": "Discuții și comentarii",
+          "body": "Separă afirmațiile autorului de obiecțiile din răspunsurile vizibile."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Poate rezuma PDF-uri?",
+          "a": "Da, când PDF-ul conține text lizibil. Pentru scanări, un model vizual poate explica zona vizibilă."
+        },
+        {
+          "q": "Ce se întâmplă cu articolele foarte lungi?",
+          "a": "WebBrain citește paginile lungi pe părți. Întreabă ce secțiuni a acoperit."
+        },
+        {
+          "q": "Funcționează pe pagini cu paywall?",
+          "a": "WebBrain poate rezuma doar textul pe care îl poate accesa."
+        },
+        {
+          "q": "Rezumatul modifică pagina?",
+          "a": "Modul Întreabă este doar-citire. Nu trimite formulare și nu editează pagina."
+        },
+        {
+          "q": "Ce model să folosesc?",
+          "a": "Pentru text poți folosi un model local Ollama sau LM Studio. Pentru grafice, alege un model vizual."
+        }
+      ],
+      "tutorial": {
+        "title": "Cum funcționează citirea paginilor",
+        "href": "/docs/faq/",
+        "body": "Modul Întreabă, arborele de accesibilitate și contextul paginii, explicate."
+      }
+    },
+    {
+      "slug": "open-source-browser-automation",
+      "featureTools": true,
+      "intent": "Automatizare browser open-source",
+      "title": "Automatizare browser open-source pe care chiar o poți citi",
+      "metaTitle": "Automatizare browser open-source pentru Chrome și Firefox | WebBrain",
+      "metaDescription": "WebBrain este automatizare browser GPL-3.0 open-source: un agent AI complet într-o extensie de browser — auditabil și rulabil pe modele locale.",
+      "lede": "Majoritatea „automatizărilor AI de browser” sunt servicii cloud închise. WebBrain inversează acest lucru: întregul agent — planificator, instrumente, protecții, interfață — este o singură extensie GPL-3.0 care rulează în browserul tău.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/open-source-browser-automation.mp4",
+        "poster": "/assets/landing/open-source-browser-automation-poster.jpg",
+        "caption": "Urmărește WebBrain deschizând un pull request pe un fork WebBrain."
+      },
+      "steps": [
+        {
+          "title": "Citește tot codul",
+          "body": "Un singur depozit, GPL-3.0-or-later: bucla agentului, fiecare instrument, protecțiile și interfața. Vezi [documentația](/docs/settings/)."
+        },
+        {
+          "title": "Rulează-l cum vrei",
+          "body": "Instalează din Chrome Web Store sau încarcă direct din sursă. Adu orice model local sau cloud."
+        },
+        {
+          "title": "Auditează fiecare acțiune",
+          "body": "Fiecare execuție lasă o urmă: prompt-uri, apeluri de instrumente și citiri de pagini, vizibile și exportabile."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Browserul tău, nu o fermă headless",
+          "body": "Automatizează browserul Chrome, Edge sau Firefox real pe care îl folosești deja."
+        },
+        {
+          "title": "Totul este inspectabil",
+          "body": "Prompt-urile, schemele și protecțiile sunt în codul sursă."
+        },
+        {
+          "title": "Opțiune local-first",
+          "body": "Rulează modelul pe propriul hardware și păstrează datele pe dispozitiv."
+        },
+        {
+          "title": "Construit să fie extins",
+          "body": "Adăugarea unui instrument este un exercițiu documentat și testabil."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Echipe cu cerințe de conformitate",
+          "body": "Automatizează webul fără ca datele să părăsească rețeaua ta."
+        },
+        {
+          "title": "Experimentatori și fork-uri",
+          "body": "Rebranduiește, schimbă modelul, distribuie propriul build — GPL."
+        },
+        {
+          "title": "Învățarea modului de funcționare a agenților",
+          "body": "Cea mai clară implementare de referință lizibilă a unui agent de browser."
+        },
+        {
+          "title": "Stive self-hosted",
+          "body": "Asociază-l cu llama.cpp sau Ollama pe propriul GPU."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Este WebBrain cu adevărat open source?",
+          "a": "Da — GPL-3.0-or-later, dezvoltat deschis la [github.com/webbrain-one/webbrain](https://github.com/webbrain-one/webbrain)."
+        },
+        {
+          "q": "Îl pot rula fără niciun API cloud?",
+          "a": "Da. Ollama, LM Studio, llama.cpp și modelele WebGPU sunt suportate nativ."
+        },
+        {
+          "q": "Prin ce diferă de Playwright sau Selenium?",
+          "a": "Acelea sunt biblioteci de cod. WebBrain este un agent pe care îl instruiești în browserul tău real."
+        },
+        {
+          "q": "Pot contribui?",
+          "a": "Depozitul primește pull request-uri; instrumentele noi și traducerile sunt binevenite."
+        },
+        {
+          "q": "Open source înseamnă fără suport?",
+          "a": "Extensia este gratuită și susținută de comunitate; aceiași autori întrețin WebBrain Cloud și aplicația Desktop."
+        }
+      ],
+      "tutorial": {
+        "title": "De ce este WebBrain GPL",
+        "href": "/blog/why-webbrain-33-is-gpl/",
+        "body": "Decizia de licențiere pe înțelesul tuturor — și ce înseamnă pentru fork-uri și contribuții."
+      }
+    },
+    {
+      "slug": "video-downloader",
+      "comparisons": [
+        {
+          "id": "cococut",
+          "product": "CocoCut",
+          "heading": "WebBrain vs. CocoCut pentru opțiuni de descărcare video",
+          "columns": [
+            "Sarcină",
+            "WebBrain",
+            "CocoCut"
+          ],
+          "rows": [
+            [
+              "Alege un videoclip",
+              "Deschide o postare video publică acceptată și folosește sugestia de descărcare.",
+              "Deschide pictograma din bara de instrumente și selectează un fișier detectat."
+            ],
+            [
+              "Setează calitatea",
+              "Deschide **Opțiuni de descărcare** și setează înălțimea maximă la 360p sau 720p.",
+              "Alege o rezoluție disponibilă din fluxurile detectate."
+            ],
+            [
+              "Salvează audio",
+              "Alege **Doar audio** pentru a solicita coloana sonoră.",
+              "Alege un format audio din opțiunile disponibile."
+            ]
+          ],
+          "note": "WebBrain trimite adresa publică și opțiunile către FreeSkillz.xyz. Sursa determină formatele și calitatea disponibile.",
+          "sources": "Vezi [tutorialul de descărcare CocoCut](https://cococut.net/tutorial.html) și [formatele acceptate](https://cococut.net/articles/supported-formats.html)."
+        }
+      ],
+      "relatedGroup": "browser-tools",
+      "intent": "Descărcător video",
+      "title": "Salvează un videoclip public ca MP4",
+      "metaTitle": "Descărcător video pentru Chrome, Edge și Firefox | WebBrain",
+      "metaDescription": "Descarcă un videoclip dintr-o postare publică acceptată ca MP4 cu audio. Află cum funcționează integrarea FreeSkillz.xyz.",
+      "lede": "Deschide o postare publică și cere lui WebBrain să **descarce acest videoclip**. Implicit descarcă un MP4 cu imagine și sunet. Poți cere și doar audio sau o limită de rezoluție.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/video-downloader.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Exemplu de videoclip salvat ca london-sunset.mp4 în Descărcări."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Deschide postarea",
+          "body": "Deschide postarea sau videoclipul în propria filă. Alege un videoclip pe care îl deții sau ai permisiunea să îl descarci."
+        },
+        {
+          "title": "Cere lui WebBrain să îl salveze",
+          "body": "Alege **Acționează** într-un chat nou și întreabă „Descarcă acest videoclip”. Permite descărcările când ești întrebat."
+        },
+        {
+          "title": "Găsește fișierul",
+          "body": "După ce FreeSkillz.xyz pregătește fișierul, deschide lista Descărcări a browserului."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ce site-uri funcționează?",
+          "a": "Postări video publice de pe Instagram, TikTok, Reddit, X și Bluesky, printre altele."
+        },
+        {
+          "q": "Pot descărca un videoclip privat dacă sunt autentificat?",
+          "a": "Nu. Serviciul accesează doar linkuri publice."
+        },
+        {
+          "q": "Ce primește FreeSkillz.xyz?",
+          "a": "Doar URL-ul videoclipului și opțiunile de descărcare — fără cookie-uri sau parole. Vezi [politica de confidențialitate](/privacy)."
+        },
+        {
+          "q": "De ce lipsește instrumentul de descărcare?",
+          "a": "Verifică dacă FreeSkillz.xyz este activat în Setări → Aptitudini și dacă folosești modul Acționează."
+        }
+      ]
+    },
+    {
+      "slug": "full-page-screenshot",
+      "comparisons": [
+        {
+          "id": "scrnli",
+          "product": "Scrnli",
+          "heading": "WebBrain vs. Scrnli pentru adnotarea capturilor de ecran",
+          "columns": [
+            "Sarcină",
+            "WebBrain",
+            "Scrnli"
+          ],
+          "rows": [
+            [
+              "Capturează o pagină",
+              "Capturează fila vizibilă sau pagina completă, inclusiv panourile derulante acceptate.",
+              "Alege pagina întreagă, zona vizibilă sau o regiune."
+            ],
+            [
+              "Marchează un detaliu",
+              "Deschide **Adnotează** pentru a desena o săgeată, a evidenția text sau a acoperi un detaliu.",
+              "Adaugă săgeți, evidențieri, desene sau text în editor."
+            ],
+            [
+              "Distribuie rezultatul",
+              "Salvează un PNG separat cu editările și distribuie acel fișier.",
+              "Descarcă captura editată sau creează un link de partajare."
+            ]
+          ],
+          "note": "Casetele de acoperire se aplică doar copiei exportate. Originalul rămâne neschimbat.",
+          "sources": "Vezi [instrumentele Scrnli](https://scrnli.com/) și [tutorialul extensiei Scrnli](https://scrnli.com/how-to-use-scrnli-extension)."
+        }
+      ],
+      "relatedGroup": "browser-tools",
+      "intent": "Captură pagină completă",
+      "title": "Capturează o pagină întreagă într-un singur PNG",
+      "metaTitle": "Extensie captură pagină completă pentru Chrome | WebBrain",
+      "metaDescription": "Salvează o pagină web întreagă ca un singur PNG, inclusiv conținutul de sub ecran și panourile derulante acceptate.",
+      "lede": "Păstrează întregul articol, chitanța sau conversația într-o singură imagine. WebBrain derulează pagina pentru tine.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/full-page-screenshot.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Ilustrație a unui articol lung capturat de la titlu până la ultimul paragraf într-un singur PNG."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Încarcă pagina",
+          "body": "Deschide pagina și extinde secțiunile dorite. Așteaptă încărcarea imaginilor."
+        },
+        {
+          "title": "Capturează toată lungimea",
+          "body": "Tastează `/screenshot --full-page` în WebBrain. Lasă fila nemișcată cât timp derulează."
+        },
+        {
+          "title": "Verifică previzualizarea",
+          "body": "Alege **Salvează ca…** pentru PNG-ul original sau **Adnotează** pentru o copie editată."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Cum capturez doar ce se vede pe ecran?",
+          "a": "Folosește /screenshot simplu. Folosește /screenshot --full-page pentru întreaga pagină."
+        },
+        {
+          "q": "Ce se întâmplă pe paginile foarte lungi?",
+          "a": "WebBrain poate micșora o imagine foarte înaltă pentru a încăpea într-un PNG."
+        },
+        {
+          "q": "Pot folosi pe Firefox?",
+          "a": "Da. Pentru captură completă, instalează companion-ul local și activează automatizarea Firefox în [Setări → Bridge](/docs/settings/#bridge)."
+        }
+      ]
+    },
+    {
+      "slug": "screen-recorder",
+      "relatedGroup": "browser-tools",
+      "intent": "Înregistrare ecran Chrome",
+      "title": "Înregistrează o filă, o fereastră sau întregul ecran",
+      "metaTitle": "Înregistrare ecran pentru Chrome cu audio | WebBrain",
+      "metaDescription": "Înregistrează o filă, o fereastră sau ecranul Chrome într-un fișier WebM cu WebBrain.",
+      "lede": "Arată unui coleg cum să reproducă o eroare sau ghidează-l printr-o funcție nouă. Salvează înregistrarea ca fișier WebM.",
+      "chromeOnly": true,
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/screen-recorder.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Exemplu de înregistrare a unei file Chrome cu cronometru și formă de undă audio."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Alege ce partajezi",
+          "body": "Tastează `/record` pentru fila curentă sau `/record --full-screen` pentru o fereastră sau tot ecranul."
+        },
+        {
+          "title": "Verifică sunetul",
+          "body": "Audio-ul filei și microfonul depind de permisiuni. Fă un clip de test scurt."
+        },
+        {
+          "title": "Oprește și salvează",
+          "body": "Apasă **Oprește** sau Escape de două ori. Așteaptă fișierul WebM în Descărcări."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Pot înregistra o singură filă?",
+          "a": "Da. Începe cu /record în fila pe care vrei să o arăți."
+        },
+        {
+          "q": "Cât timp pot înregistra?",
+          "a": "Înregistrarea se oprește automat după două ore."
+        },
+        {
+          "q": "Pot obține o transcriere?",
+          "a": "Începe cu /record --transcribe. Necesită un furnizor compatibil de transcriere."
+        },
+        {
+          "q": "Funcționează în Firefox?",
+          "a": "Înregistrarea ecranului este disponibilă momentan doar în Chrome. În Firefox poți face [capturi de ecran](/full-page-screenshot/)."
+        }
+      ],
+      "closing": {
+        "title": "Fă prima ta înregistrare în Chrome",
+        "body": "Instalează WebBrain, deschide fila dorită și tastează `/record` în panoul lateral."
+      }
+    },
+    {
+      "slug": "ai-form-filler",
+      "relatedGroup": "browser-tools",
+      "intent": "Completare formulare AI",
+      "title": "Completează formulare cu detaliile tale salvate",
+      "metaTitle": "Completare automată formulare AI pentru Chrome — Gratuit și open-source | WebBrain",
+      "metaDescription": "Folosește WebBrain pentru a completa câmpurile formularelor dintr-un prompt sau dintr-un profil salvat opțional în Chrome, Edge și Firefox.",
+      "lede": "Oferă-i lui WebBrain detaliile pentru un formular sau salvează răspunsurile pe care le folosești săptămânal. Cere-i să completeze câmpurile și să lase formularul deschis pentru verificare.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/ai-form-filler.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Exemplu de formular de înregistrare completat cu date fictive, gata de verificare."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Alege detaliile",
+          "body": "Scrie răspunsurile direct în cerere sau deschide **Setări → Memorie → Completare automată profil**."
+        },
+        {
+          "title": "Cere-i să completeze formularul",
+          "body": "Deschide formularul, alege **Acționează** și cere: „Completează acest formular cu profilul meu salvat. Lasă gol orice nu ești sigur. Întreabă înainte de trimitere.”"
+        },
+        {
+          "title": "Verifică fiecare răspuns",
+          "body": "Verifică câmpurile, listele și casetele de bifare înainte de a trimite."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Am nevoie de un profil salvat?",
+          "a": "Nu. Completarea automată a profilului este dezactivată implicit."
+        },
+        {
+          "q": "Cine poate vedea informațiile salvate?",
+          "a": "WebBrain stochează textul necriptat în browser și îl trimite furnizorului de modele selectat când este activat. Nu salva parole."
+        },
+        {
+          "q": "Cum dezactivez completarea automată a profilului?",
+          "a": "Folosește /profile sau deschide [Setări → Memorie](/docs/settings/#memory)."
+        },
+        {
+          "q": "Poate completa un formular după autentificare?",
+          "a": "Da, dacă ești deja conectat și WebBrain poate accesa pagina."
+        }
+      ]
+    },
+    {
+      "slug": "ai-web-scraping-extension",
+      "intent": "Extensie web scraping AI",
+      "title": "O extensie AI de web scraping care citește pagini, nu doar HTML",
+      "metaTitle": "Extensie AI web scraping pentru Chrome — Fără selectori | WebBrain",
+      "metaDescription": "WebBrain este o extensie AI de web scraping pentru Chrome: numește câmpurile în limbaj natural și extrage tabele, liste și date despre produse.",
+      "lede": "Scraperele bazate pe selectori se strică imediat ce un site își schimbă designul. WebBrain extrage așa cum citește un om: se uită la ceea ce afișează pagina și returnează rânduri curate.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-web-scraping-extension.mp4",
+        "poster": "/assets/landing/ai-web-scraping-extension-poster.jpg",
+        "caption": "Extrage doar artiștii de jazz dintr-un program de festival, cu locații și ore în format CSV."
+      },
+      "steps": [
+        {
+          "title": "Deschide pagina",
+          "body": "Orice pagină pe care o poți vedea deja — inclusiv tablouri de bord autentificate."
+        },
+        {
+          "title": "Numește ce vrei",
+          "body": "„Fiecare carte cu titlu, preț și evaluare.” WebBrain găsește singur structura repetitivă."
+        },
+        {
+          "title": "Ia datele cu tine",
+          "body": "Copiază rezultatul, exportă-l sau salvează execuția ca flux de lucru."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Fără selectori CSS",
+          "body": "Nimic de întreținut când codul HTML se schimbă."
+        },
+        {
+          "title": "Vede pagini dinamice",
+          "body": "Conținutul randat cu JavaScript, derularea infinită și paginarea sunt citite nativ."
+        },
+        {
+          "title": "Ieșire structurată",
+          "body": "Cere rânduri și primești rânduri gata de lipit într-un tabel."
+        },
+        {
+          "title": "Scraping între file",
+          "body": "Colectează din mai multe file deschise și compară prețurile într-o singură execuție."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Monitorizare prețuri și stocuri",
+          "body": "Reia săptămânal o extragere salvată și compară rezultatele."
+        },
+        {
+          "title": "Liste din directoare",
+          "body": "Extrage nume, linkuri și detalii din pagini fără API."
+        },
+        {
+          "title": "Tabele de cercetare",
+          "body": "Transformă statistici, tabele și comentarii în date curate."
+        },
+        {
+          "title": "Arhivare personală",
+          "body": "Păstrează părțile utile dintr-o pagină fără unelte complicate."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Prin ce diferă de Web Scraper sau ParseHub?",
+          "a": "Acelea necesită proiecte bazate pe selectori. WebBrain acceptă o propoziție în limbaj natural."
+        },
+        {
+          "q": "Poate extrage de pe site-uri cu autentificare?",
+          "a": "Da — rulează în browserul tău real."
+        },
+        {
+          "q": "Gestionează derularea infinită și paginarea?",
+          "a": "Da, derulează și paginează până când setul este complet."
+        },
+        {
+          "q": "Pot exporta în CSV sau JSON?",
+          "a": "Da — vezi [formatele de export și fluxuri](/docs/formats/)."
+        },
+        {
+          "q": "Este gratuit?",
+          "a": "Da, open-source (GPL-3.0). Plătești doar pentru modelul folosit — sau nimic cu un model local."
+        }
+      ],
+      "tutorial": {
+        "title": "Formate de export și fluxuri",
+        "href": "/docs/formats/",
+        "body": "Ce returnează WebBrain — și cum să reiei o extragere ca flux salvat."
+      }
+    },
+    {
+      "slug": "browser-agent-existing-tabs",
+      "featuredGuide": "trace-news-sources",
+      "intent": "Agent browser pentru filele deschise",
+      "title": "Un agent de browser care lucrează cu filele deja deschise",
+      "metaTitle": "Agent AI pentru filele tale existente din browser | WebBrain",
+      "metaDescription": "WebBrain acționează în browserul tău real — filele deschise, autentificările, cookie-urile și marcajele tale.",
+      "lede": "Majoritatea browserelor AI vor să te muți în browserul lor. WebBrain se mută în al tău: citește fila curentă, lucrează între filele deschise și folosește sesiunile tale autentificate.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/browser-agent-existing-tabs.mp4",
+        "poster": "/assets/landing/browser-agent-existing-tabs-poster.jpg",
+        "caption": "Potrivește plățile parțiale cu facturile într-un tablou de bord deschis. Găsește ce client mai datorează bani."
+      },
+      "steps": [
+        {
+          "title": "Continuă să navighezi normal",
+          "body": "Filele tale, marcajele tale, autentificările tale. WebBrain stă în panoul lateral."
+        },
+        {
+          "title": "Întreabă despre această pagină",
+          "body": "Modul Întreabă citește fila curentă și răspunde fără modificări."
+        },
+        {
+          "title": "Lucrează între file",
+          "body": "Compară filele deschise sau mută date dintr-o filă în alta."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Conștient de pagina curentă",
+          "body": "Panoul știe la ce te uiți — articole, tablouri de bord, PDF-uri."
+        },
+        {
+          "title": "Sesiunile tale, nu altele noi",
+          "body": "Site-urile autentificate funcționează direct, fără re-autentificare."
+        },
+        {
+          "title": "Conversații separate per filă",
+          "body": "Fiecare filă își păstrează propriul context de chat."
+        },
+        {
+          "title": "Mută date între file",
+          "body": "Citește dintr-o filă, scrie în alta."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Compararea prețurilor",
+          "body": "Cinci file de produse deschise, o întrebare: care este cel mai ieftin cu livrare?"
+        },
+        {
+          "title": "Cercetare din mai multe surse",
+          "body": "Păstrează sursele deschise și cere agentului să citeze între ele."
+        },
+        {
+          "title": "Automatizare copy-paste",
+          "body": "Din fila de factură în fila de contabilitate, repetat."
+        },
+        {
+          "title": "Propriile tablouri de bord",
+          "body": "Întreabă fila de analize ce s-a schimbat săptămâna aceasta."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Trebuie să trec la un browser nou?",
+          "a": "Nu. WebBrain este o extensie pentru Chrome, Edge și Firefox."
+        },
+        {
+          "q": "Poate citi pagini autentificate?",
+          "a": "Da — folosește sesiunea ta reală de browser."
+        },
+        {
+          "q": "Îmi va închide sau strica filele?",
+          "a": "Acționează doar unde îi spui. Vezi [modelul de securitate](/docs/safety/)."
+        },
+        {
+          "q": "Cum alege fila potrivită?",
+          "a": "Fila curentă implicit; poți numi și o altă filă deschisă."
+        },
+        {
+          "q": "Funcționează în ferestre private/incognito?",
+          "a": "Da, după ce permiți extensia în modul incognito."
+        }
+      ],
+      "tutorial": {
+        "title": "Modelul de securitate",
+        "href": "/docs/safety/",
+        "body": "Cum este tratat conținutul paginii ca intrare nesigură și ce acoperă aprobarea ta."
+      }
+    },
+    {
+      "slug": "no-code-browser-automation",
+      "featureTools": true,
+      "intent": "Automatizare browser fără cod",
+      "title": "Automatizare browser fără a scrie o linie de cod",
+      "metaTitle": "Automatizare browser fără programare — Descrie și gata | WebBrain",
+      "metaDescription": "Automatizează browserul descriind sarcina în limbaj natural. WebBrain dă clic, tastează, navighează și extrage fără scripturi.",
+      "lede": "Playwright și Selenium sunt puternice — dar necesită un dezvoltator și mentenanță constantă. WebBrain este cealaltă opțiune: descrie sarcina într-o propoziție și urmărește cum se întâmplă.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/no-code-browser-automation.mp4",
+        "poster": "/assets/landing/no-code-browser-automation-poster.jpg",
+        "caption": "Completează un formular de atelier cu date de test și lasă rezervarea pentru verificare."
+      },
+      "steps": [
+        {
+          "title": "Descrie sarcina",
+          "body": "„Completează acest formular cu date de test și trimite-l.” Fără sintaxă."
+        },
+        {
+          "title": "Urmărește și ghidează",
+          "body": "Fiecare pas este vizibil. Corectează din mers în limbaj natural."
+        },
+        {
+          "title": "Fă-l repetabil",
+          "body": "O execuție reușită se salvează ca flux de lucru pe care îl poți relua sau programa."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Execuții în limbaj natural",
+          "body": "Instrucțiunea este scriptul. Când paginile se schimbă, propoziția ta nu are nevoie de mentenanță."
+        },
+        {
+          "title": "Fluxuri salvate",
+          "body": "Înregistrează o dată, reia mereu — fără cod."
+        },
+        {
+          "title": "Răspunsuri structurate",
+          "body": "Cere datele într-un format fix și primește rânduri curate."
+        },
+        {
+          "title": "Protejat implicit",
+          "body": "Doar-citire până îi ceri să acționeze; trimiterile și plățile așteaptă aprobarea ta."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Rapoarte săptămânale",
+          "body": "Programează un rezumat sau reutilizează un prompt salvat. [Compară bibliotecile de prompt-uri WebBrain și Monica](/ai-browser-agent/#webbrain-vs-monica)."
+        },
+        {
+          "title": "Introducere repetitivă",
+          "body": "Formularul pe care îl completezi de 15 ori pe săptămână, rezolvat cu o propoziție."
+        },
+        {
+          "title": "Monitorizare modificări",
+          "body": "Urmărește o pagină pentru schimbări de preț, stoc sau anunțuri."
+        },
+        {
+          "title": "Sarcini personale",
+          "body": "Sortează, dezabonează, arhivează — mentenanță simplă."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Este cu adevărat fără cod?",
+          "a": "Da — sarcina este o propoziție, fără selectori sau editor de scripturi."
+        },
+        {
+          "q": "Pot avea încredere pe conturile mele reale?",
+          "a": "Este protejat implicit la pașii cu consecințe. Vezi [modelul de securitate](/docs/safety/)."
+        },
+        {
+          "q": "Ce nu poate automatiza?",
+          "a": "Doar aplicațiile desktop native; orice rulează în Chrome, Edge sau Firefox este acceptat."
+        },
+        {
+          "q": "Cât costă?",
+          "a": "Gratuit și open-source (GPL-3.0). Plătești doar modelul — sau nimic local."
+        },
+        {
+          "q": "Prin ce diferă de Zapier?",
+          "a": "Zapier automatizează între API-uri. WebBrain automatizează în interiorul browserului."
+        }
+      ],
+      "tutorial": {
+        "title": "Formate de export și fluxuri",
+        "href": "/docs/formats/",
+        "body": "Cum sunt stocate și reluate fluxurile de lucru salvate."
+      }
+    },
+    {
+      "slug": "ai-for-developers",
+      "intent": "AI pentru dezvoltatori",
+      "title": "Un agent AI pentru dezvoltatori, documentație și dependențe",
+      "metaTitle": "AI pentru dezvoltatori — Citește documentație, pachete și erori în browser | WebBrain",
+      "metaDescription": "Rezumă pachete npm/PyPI/crates.io, verifică versiuni și alerte de securitate, explică răspunsuri Stack Overflow, probleme GitHub și erori CI — doar-citire.",
+      "lede": "WebBrain citește webul pentru dezvoltatori: registre de pachete, documentație, Stack Overflow, issue-uri GitHub și erori CI. Rezumă și explică direct din pagina deschisă.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-python-packages"
+      },
+      "steps": [
+        {
+          "title": "Deschide pagina",
+          "body": "Un pachet, o documentație, un fir Stack Overflow, o eroare CI sau un stack trace."
+        },
+        {
+          "title": "Alege o acțiune sugerată",
+          "body": "Un clic rezumă biblioteca, verifică versiunile și alertele de securitate sau explică eroarea."
+        },
+        {
+          "title": "Rămâi doar-citire",
+          "body": "Modul Întreabă nu instalează, nu rulează și nu face push niciodată."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Informații pachete",
+          "body": "Rezumă pachete npm, PyPI, crates.io, Go, RubyGems și Packagist."
+        },
+        {
+          "title": "Versiuni și alerte",
+          "body": "Compară ultima versiune și verifică alertele din GitHub Advisory Database."
+        },
+        {
+          "title": "Explică erori și discuții",
+          "body": "Decodează un stack trace sau rezumă un răspuns Stack Overflow sau issue GitHub."
+        },
+        {
+          "title": "Adu orice model",
+          "body": "Funcționează cu Ollama, LM Studio, llama.cpp sau modele cloud."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Evaluează o dependență",
+          "body": "Verifică dacă o bibliotecă este întreținută și sigură înainte de a o adăuga."
+        },
+        {
+          "title": "Depanează mai rapid",
+          "body": "Transformă un stack trace lung în cauză și pași de rezolvare."
+        },
+        {
+          "title": "Triaj issue-uri și CI",
+          "body": "Verifică un raport de eroare. [Compară adnotarea capturilor WebBrain și Scrnli](/full-page-screenshot/#webbrain-vs-scrnli)."
+        },
+        {
+          "title": "Învață un API nou",
+          "body": "Extrage exemple de utilizare fără să părăsești fila."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Instalează sau rulează ceva?",
+          "a": "Nu. Acțiunile pentru dezvoltatori sunt doar-citire."
+        },
+        {
+          "q": "De unde provin verificările de vulnerabilități?",
+          "a": "Din baza de date gratuită GitHub Advisory Database."
+        },
+        {
+          "q": "Funcționează cu un model local?",
+          "a": "Da. Prompt-urile numesc endpoint-urile exacte."
+        }
+      ],
+      "tutorial": {
+        "title": "Urmărește o lansare PyPI până pe GitHub",
+        "href": "/use-cases/summarize-python-packages",
+        "body": "Urmează ghidul de 30 de secunde și compară hash-ul commit-ului pentru Requests."
+      }
+    },
+    {
+      "slug": "ai-for-lawyers",
+      "featuredGuide": "read-patent-claims",
+      "intent": "AI pentru avocați",
+      "title": "Un agent AI pentru jurisprudență, dosare, legi și proiecte legislative",
+      "metaTitle": "AI pentru avocați — Citește hotărâri judecătorești și legi în browser | WebBrain",
+      "metaDescription": "Rezumă hotărâri pe CourtListener, Google Scholar și Cornell LII, găsește precedente și extrage citări — doar-citire, nu reprezintă consultanță juridică.",
+      "lede": "WebBrain citește legea alături de tine: hotărâri judecătorești, dosare, legi și proiecte legislative. Rezumă dispozitivul și sursele — doar-citire, cu mențiunea clară că nu oferă consultanță juridică.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-court-opinions"
+      },
+      "steps": [
+        {
+          "title": "Deschide documentul",
+          "body": "O hotărâre pe CourtListener sau Google Scholar, o lege pe eCFR sau Cornell LII, sau un proiect pe congress.gov."
+        },
+        {
+          "title": "Alege o acțiune",
+          "body": "Rezumă cazul, găsește precedente, extrage citările cheie sau verifică termenele dintr-un dosar."
+        },
+        {
+          "title": "Fără citator fals",
+          "body": "Menționează clar când tratamentul ulterior nu a fost verificat."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Rezumate de cazuri",
+          "body": "Părțile, întrebările juridice, dispozitivul, motivarea și opiniile separate."
+        },
+        {
+          "title": "Precedente și citări",
+          "body": "Găsește decizii similare și listează autoritățile citate."
+        },
+        {
+          "title": "Dosare, legi și proiecte",
+          "body": "Rezumate cronologice ale dosarelor cu termene și stadiul actelor normative."
+        },
+        {
+          "title": "Doar-citire și privat",
+          "body": "Nu depune, nu semnează și nu editează niciodată; rulează și pe modele locale."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Prima lectură",
+          "body": "Înțelege structura unei hotărâri lungi înainte de lectura integrală."
+        },
+        {
+          "title": "Triajul termenelor",
+          "body": "Extrage rapid datele viitoare dintr-un dosar."
+        },
+        {
+          "title": "Punct de pornire în cercetare",
+          "body": "Descoperă autorități și legi citate cu linkuri."
+        },
+        {
+          "title": "Monitorizare legislativă",
+          "body": "Rezumă un proiect de lege și stadiul său."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Este aceasta consultanță juridică?",
+          "a": "Nu. Fiecare rezumat este etichetat ca nefiind consultanță juridică."
+        },
+        {
+          "q": "Verifică dacă decizia mai este în vigoare?",
+          "a": "Găsește decizii care o citează, dar verificarea finală necesită un citator juridic uman."
+        },
+        {
+          "q": "Ce site-uri citește?",
+          "a": "CourtListener, Google Scholar Case Law, Cornell LII, Justia, eCFR, EUR-Lex, legislation.gov.uk, Legifrance și congress.gov."
+        }
+      ],
+      "tutorial": {
+        "title": "Verifică un citat dintr-o hotărâre",
+        "href": "/use-cases/summarize-court-opinions",
+        "body": "Urmărește motivarea în Brown v. Board of Education și verifică pasajul de la pagina 495."
+      }
+    },
+    {
+      "slug": "ai-for-students",
+      "comparisons": [
+        {
+          "id": "scribbr",
+          "product": "Scribbr Citation Generator",
+          "heading": "WebBrain vs. Scribbr Citation Generator pentru citări academice",
+          "columns": [
+            "Sarcină",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "Identifică o sursă",
+              "Salvează un pasaj cu titlul, autorul și data oferite de pagină sau PDF.",
+              "Găsește o sursă după titlu, URL, ISBN sau DOI."
+            ],
+            [
+              "Citează un pasaj",
+              "Copiază o ciornă APA sau MLA în text cu pagina PDF când este disponibilă.",
+              "Generează citări în stiluri precum APA, MLA, Chicago și Harvard."
+            ],
+            [
+              "Listează sursele",
+              "Alege **Selecții salvate → Copiază referințele** fără duplicate.",
+              "Exportă bibliografia în Word sau Bib(La)TeX."
+            ]
+          ],
+          "note": "Intrările APA, MLA și BibTeX în WebBrain necesită titlu, autor și an. Verifică datele înainte de predare.",
+          "sources": "Vezi [Scribbr Citation Generator](https://www.scribbr.com/citation/generator/)."
+        }
+      ],
+      "intent": "AI pentru studenți",
+      "title": "Un asistent AI gratuit de studiu: explicații, fișe și teste",
+      "metaTitle": "Asistent AI de studiu — Explicații, fișe și teste din orice pagină | WebBrain",
+      "metaDescription": "Explică simplu o lecție sau un articol Wikipedia, creează fișe de studiu, testează-te și construiește un plan de studiu — doar-citire.",
+      "lede": "WebBrain transformă orice lecție, articol sau curs video în material de studiu: explicații simple, fișe, teste și planuri bazate pe termene. Nu răspunde niciodată la teste în locul tău.",
+      "media": {
+        "type": "use-case",
+        "slug": "make-flashcards-from-wikipedia"
+      },
+      "steps": [
+        {
+          "title": "Deschide ce studiezi",
+          "body": "O lecție Khan Academy, un articol Wikipedia, o pagină Coursera/MIT OCW sau un curs video."
+        },
+        {
+          "title": "Alege o acțiune de studiu",
+          "body": "Explică simplu, creează fișe, testează-mă sau rezumă cursul."
+        },
+        {
+          "title": "Tu înveți",
+          "body": "Explică și planifică — nu predă niciodată teme în locul tău."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Explică simplu",
+          "body": "Limbaj clar, analogii concrete și definiții ale termenilor de bază."
+        },
+        {
+          "title": "Fișe și teste",
+          "body": "Dezvăluie câte un răspuns pe rând sau comută la Tabel."
+        },
+        {
+          "title": "Rezumate de cursuri",
+          "body": "Rezumă un curs video din transcriere. Pentru cursuri publice, [compară descărcările audio WebBrain și CocoCut](/video-downloader/#webbrain-vs-cococut)."
+        },
+        {
+          "title": "Planificare cu termene",
+          "body": "Citește Canvas, Google Classroom, Schoology sau D2L și creează un plan zilnic."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Recapitulare examene",
+          "body": "Transformă un capitol în fișe și un test de antrenament."
+        },
+        {
+          "title": "Înțelege un subiect greu",
+          "body": "Primește o explicație simplă cu noțiunile preliminare."
+        },
+        {
+          "title": "Ține pasul cu termenele",
+          "body": "Vezi ce lucrări se apropie de termen."
+        },
+        {
+          "title": "Planifică lectura",
+          "body": "Pornește de la o lucrare și cere cinci lucrări conexe. [Compară WebBrain și Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Îmi face temele?",
+          "a": "Nu — explică și exersează împreună cu tine."
+        },
+        {
+          "q": "Funcționează pe cursuri video?",
+          "a": "Da, folosind transcrierea videoclipului."
+        },
+        {
+          "q": "Este gratuit și privat?",
+          "a": "Gratuit și open-source; cu un model local nimic nu părăsește dispozitivul."
+        }
+      ],
+      "tutorial": {
+        "title": "Creează fișe din Wikipedia",
+        "href": "/use-cases/make-flashcards-from-wikipedia",
+        "body": "Transformă articolul despre fotosinteză într-un test scurt."
+      }
+    },
+    {
+      "slug": "ai-research-assistant",
+      "comparisons": [
+        {
+          "id": "moonlight",
+          "product": "Moonlight",
+          "heading": "WebBrain vs. Moonlight pentru citirea lucrărilor de cercetare",
+          "columns": [
+            "Sarcină",
+            "WebBrain",
+            "Moonlight"
+          ],
+          "rows": [
+            [
+              "Parcurge o lucrare",
+              "Cere întrebarea, metoda, cifrele cheie și limitele.",
+              "Începe cu un rezumat în trei rânduri și evidențieri automate PDF."
+            ],
+            [
+              "Citește o figură",
+              "Decupează un grafic și întreabă un model vizual ce arată axele.",
+              "Selectează o figură, un tabel sau o ecuație pentru explicație."
+            ],
+            [
+              "Urmărește citările",
+              "Caută referințele lucrării și studiile ulterioare care o citează.",
+              "Previzualizează rezumatele lucrărilor citate."
+            ]
+          ],
+          "sources": "Vezi [funcționalitățile Moonlight](https://www.themoonlight.io/en), [ghidul său](https://www.themoonlight.io/en/reading-guide) și [Chrome Web Store](https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi)."
+        },
+        {
+          "id": "citeasy",
+          "product": "Citeasy",
+          "heading": "WebBrain vs. Citeasy pentru citări și referințe",
+          "columns": [
+            "Sarcină",
+            "WebBrain",
+            "Citeasy"
+          ],
+          "rows": [
+            [
+              "Salvează o sursă",
+              "Salvează textul selectat în browser sau copiază-l cu sursa.",
+              "Salvează referințe pentru lucrări, teze, cărți și rapoarte."
+            ],
+            [
+              "Obține o citare",
+              "Copiază o ciornă APA, MLA sau BibTeX când există metadate suficiente.",
+              "Copiază citări APA sau MLA din detaliile recunoscute."
+            ],
+            [
+              "Scrie o recenzie",
+              "Compară pasaje salvate pentru a vedea unde diferă două surse.",
+              "Inserează citări și sortează referințe în aplicația desktop."
+            ]
+          ],
+          "sources": "Vezi [listarea Citeasy din Chrome Web Store](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (în coreeană)."
+        },
+        {
+          "id": "google-scholar-pdf-reader",
+          "product": "Google Scholar PDF Reader",
+          "heading": "WebBrain vs. Google Scholar PDF Reader pentru navigarea unei lucrări",
+          "columns": [
+            "Sarcină",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "Urmărește o citare",
+              "Sari de la o citare numerotată precum [3] la referința potrivită din PDF.",
+              "Previzualizează lucrarea citată și caută linkul PDF."
+            ],
+            [
+              "Găsește o figură",
+              "Urmează numărul unei figuri sau al unui tabel și revino cu **Înapoi la pagină**.",
+              "Apasă pe mențiunea figurii pentru a o vedea, apoi revino la text."
+            ],
+            [
+              "Revizuiește un pasaj",
+              "Salvează extrase local și compară 2–6 pasaje între lucrări.",
+              "Evidențiază pasaje și adaugă comentarii în biblioteca Scholar."
+            ]
+          ],
+          "note": "Vizualizatorul PDF WebBrain urmează linkurile interne și etichetele numerotate în PDF-uri de până la 100 de pagini.",
+          "sources": "Vezi [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) și [ghidul Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
+        },
+        {
+          "id": "alphaxiv",
+          "product": "alphaXiv",
+          "heading": "WebBrain vs. alphaXiv pentru citirea lucrărilor de cercetare",
+          "columns": [
+            "Sarcină",
+            "WebBrain",
+            "alphaXiv"
+          ],
+          "rows": [
+            [
+              "Compară rezultate",
+              "Cere un tabel comparativ cu referințe și valori exacte.",
+              "Menționează alte lucrări cu @ în chat."
+            ],
+            [
+              "Verifică dovezile",
+              "Întreabă ce studii ulterioare au testat afirmația principală.",
+              "Previzualizează o lucrare citată la hover."
+            ],
+            [
+              "Alege ce citești mai departe",
+              "Cere cinci lucrări în ordine de lectură, cu motivul fiecăreia.",
+              "Urmărește autori și laboratoare."
+            ]
+          ],
+          "note": "Ambele asistenți pot compara referințe, crea liste de reproducere și sugera parcursuri de lectură.",
+          "sources": "[alphaXiv pe Chrome Web Store](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [Despre alphaXiv](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
+        }
+      ],
+      "featuredGuide": "trace-news-sources",
+      "intent": "Asistent AI de cercetare",
+      "title": "Un asistent AI de cercetare pentru lucrări, preprint-uri și PDF-uri",
+      "metaTitle": "Asistent AI de cercetare pentru lucrări, PDF-uri și citări | WebBrain",
+      "metaDescription": "Citește lucrări, verifică notificările de retractare și obține BibTeX în browser.",
+      "lede": "Deschide o lucrare pe arXiv sau PubMed. Întreabă cum au măsurat autorii rezultatul, caută corecturi și obține o citare pentru notițe.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-pubchem-compounds"
+      },
+      "steps": [
+        {
+          "title": "Deschide o lucrare",
+          "body": "Pornește de la o pagină de jurnal sau preprint acceptată și deschide **Acțiuni pentru pagină**."
+        },
+        {
+          "title": "Verifică rezultatul",
+          "body": "Extinde **Mai multe acțiuni pentru lucrare** pentru a compara cifrele sau a face o listă de reproducere."
+        },
+        {
+          "title": "Înainte să citezi",
+          "body": "Verifică retractările și obține citarea BibTeX, apoi verifică titlul, autorii și DOI-ul."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Metode și rezultate",
+          "body": "Compară rezultatul principal cu cea mai bună referință din aceleași condiții."
+        },
+        {
+          "title": "Cercetare autori",
+          "body": "Caută afilieri, profiluri ORCID și număr de citări."
+        },
+        {
+          "title": "Corecturi și retractări",
+          "body": "Verifică OpenAlex și Crossref pentru notificări."
+        },
+        {
+          "title": "Lucrări conexe și cod",
+          "body": "Găsește surse citate, date și cod. [Compară WebBrain și Mendeley Web Importer](/ai-web-research/#webbrain-vs-mendeley-web-importer)."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Planifică o recenzie a literaturii",
+          "body": "Cere cinci lucrări conexe în ordine de lectură."
+        },
+        {
+          "title": "Citește un grafic",
+          "body": "Alege **Explică o zonă** și trimite decupajul unui model vizual."
+        },
+        {
+          "title": "Compară două studii",
+          "body": "Salvează un pasaj din fiecare și [compară selecțiile](/ai-web-research/)."
+        },
+        {
+          "title": "Păstrează un citat în context",
+          "body": "Folosește **Copiază cu sursa** pentru a păstra formularea originală și linkul."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Poate rezuma un PDF sau o lucrare cu paywall?",
+          "a": "Extrage textul din PDF-uri accesibile; scanările pot necesita un model vizual."
+        },
+        {
+          "q": "Cum verifică retractările?",
+          "a": "Caută notificări legate de identificatorul lucrării; verifică și pagina jurnalului."
+        },
+        {
+          "q": "Pot copia o citare APA, MLA sau BibTeX?",
+          "a": "Da, prin Mai multe… → Copiere și salvare când pagina are metadate suficiente."
+        },
+        {
+          "q": "Ce site-uri afișează cele patru acțiuni extra?",
+          "a": "alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar și edituri acceptate."
+        }
+      ],
+      "tutorial": {
+        "title": "Citește articolul despre funcția de cercetare",
+        "href": "/blog/scientific-paper-suggested-actions",
+        "body": "Cum detectează WebBrain sursele și citește PDF-uri deschise."
+      }
+    },
+    {
+      "slug": "ai-for-investors",
+      "intent": "AI pentru investitori",
+      "title": "Un agent AI pentru rapoarte SEC și pagini de piață",
+      "metaTitle": "AI pentru investitori — Citește rapoarte 10-K și cotații în browser | WebBrain",
+      "metaDescription": "Rezumă rapoarte SEC EDGAR, extrage cifrele financiare și factorii de risc și compară cu rapoartele anterioare — doar-citire, nu reprezintă sfat de investiții.",
+      "lede": "WebBrain citește rapoartele și cotațiile pentru tine: rezumă un 10-K sau 10-Q și compară cu perioada anterioară prin API-ul gratuit SEC — fără a tranzacționa vreodată.",
+      "media": {
+        "type": "use-case",
+        "slug": "read-sec-filings"
+      },
+      "steps": [
+        {
+          "title": "Deschide documentul sau cotația",
+          "body": "Un 10-K, 10-Q sau 8-K pe SEC EDGAR ori o pagină Yahoo Finance / Nasdaq."
+        },
+        {
+          "title": "Alege o acțiune",
+          "body": "Rezumă raportul, extrage date financiare și riscuri sau compară cu raportul anterior."
+        },
+        {
+          "title": "Nu tranzacționează niciodată",
+          "body": "Doar-citire; fiecare cifră este legată de secțiunea ei și etichetată ca nefiind sfat de investiții."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Rezumate rapoarte",
+          "body": "Emitent, formular, perioadă, evoluții materiale și cifre cheie."
+        },
+        {
+          "title": "Date financiare și riscuri",
+          "body": "Venituri, profit, numerar, datorii și riscurile principale."
+        },
+        {
+          "title": "Comparare cu perioada anterioară",
+          "body": "Găsește raportul comparabil prin data.sec.gov."
+        },
+        {
+          "title": "Context cotații",
+          "body": "Date fundamentale și știri recente."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Parcurge rapid un 10-K",
+          "body": "Obține esența unui raport lung înainte de lectura completă."
+        },
+        {
+          "title": "Urmărește schimbările de risc",
+          "body": "Identifică factorii de risc noi sau eliminați."
+        },
+        {
+          "title": "Înțelege o mișcare de preț",
+          "body": "Vezi rapoartele și știrile din spatele variației."
+        },
+        {
+          "title": "Compară perioade",
+          "body": "Aliniază indicatorii cheie de la un an la altul."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Este acesta un sfat de investiții?",
+          "a": "Nu. Fiecare citire este etichetată ca nefiind sfat de investiții."
+        },
+        {
+          "q": "De unde provin datele?",
+          "a": "Din API-ul gratuit SEC EDGAR și din pagina deschisă."
+        },
+        {
+          "q": "Acoperă și rapoarte din afara SUA?",
+          "a": "Se concentrează pe SEC EDGAR; celelalte sunt citite ca documente obișnuite."
+        }
+      ],
+      "tutorial": {
+        "title": "Găsește vânzările nete într-un 10-K",
+        "href": "/use-cases/read-sec-filings",
+        "body": "Urmărește cifrele din raportul anual Apple și verifică perioada și unitățile."
+      }
+    },
+    {
+      "slug": "ai-for-doctors",
+      "intent": "AI pentru clinicieni",
+      "title": "Un agent AI pentru prospecte, compuși și pagini medicale",
+      "metaTitle": "AI pentru medici — Citește prospecte, compuși și ghiduri în browser | WebBrain",
+      "metaDescription": "Rezumă prospecte FDA pe DailyMed, compuși PubChem, afecțiuni MedlinePlus și ghiduri CDC/WHO — doar-citire, nu reprezintă sfat medical.",
+      "lede": "WebBrain citește sursele medicale de referință: indicații, dozaje, contraindicații, efecte adverse și interacțiuni — doar-citire și nu reprezintă sfat medical.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-pubchem-compounds"
+      },
+      "steps": [
+        {
+          "title": "Deschide referința",
+          "body": "Un prospect DailyMed, un compus PubChem, o pagină MedlinePlus sau un ghid CDC/WHO."
+        },
+        {
+          "title": "Alege o acțiune",
+          "body": "Rezumă prospectul, extrage efectele adverse sau explică afecțiunea simplu."
+        },
+        {
+          "title": "Nu prescrie niciodată",
+          "body": "Doar-citire; nu prescrie și nu stabilește diagnostice."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Rezumate prospecte",
+          "body": "Indicații, dozaje, contraindicații, avertismente și interacțiuni pe secțiuni."
+        },
+        {
+          "title": "Profil de siguranță",
+          "body": "Reacții adverse comune și grave, avertismente și interacțiuni cheie."
+        },
+        {
+          "title": "Date despre compuși",
+          "body": "Potrivește ID-ul compusului cu înregistrarea PubChem și copiază cu sursa."
+        },
+        {
+          "title": "Afecțiuni pe înțelesul tuturor",
+          "body": "Cauze, simptome, tratament și când să soliciți îngrijire."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Citire rapidă a prospectului",
+          "body": "Obține esențialul fără să parcurgi întregul PDF."
+        },
+        {
+          "title": "Verificarea interacțiunilor",
+          "body": "Identifică interacțiunile relevante clinic."
+        },
+        {
+          "title": "Explicații pentru pacienți",
+          "body": "Rescrie o pagină medicală în limbaj accesibil."
+        },
+        {
+          "title": "Rezumate de ghiduri",
+          "body": "Rezumă recomandările CDC/WHO cu datele aferente."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Este acesta un sfat medical?",
+          "a": "Nu. Nu prescrie și nu diagnostichează."
+        },
+        {
+          "q": "Acoperă studiile clinice?",
+          "a": "Înregistrările ClinicalTrials.gov au instrumente de citare și stare."
+        },
+        {
+          "q": "De unde provin datele?",
+          "a": "Din pagina deschisă și din serviciul PubChem."
+        }
+      ],
+      "tutorial": {
+        "title": "Verifică un compus pe PubChem",
+        "href": "/use-cases/summarize-pubchem-compounds",
+        "body": "Urmează ghidul de 30 de secunde pentru a verifica formula și masa cofeinei."
+      }
+    },
+    {
+      "slug": "ai-patent-search",
+      "intent": "AI pentru brevete",
+      "title": "Un agent AI pentru citirea și căutarea brevetelor",
+      "metaTitle": "AI pentru brevete — Rezumă revendicări și găsește stadiul tehnicii | WebBrain",
+      "metaDescription": "Rezumă un brevet pe Google Patents, Espacenet sau USPTO, găsește stadiul tehnicii și extrage revendicările — doar-citire, nu reprezintă opinie juridică.",
+      "lede": "WebBrain citește cele mai dense documente: brevete. Rezumă revendicările independente, găsește brevete similare și listează statutul juridic afișat pe pagină.",
+      "media": {
+        "type": "use-case",
+        "slug": "read-patent-claims"
+      },
+      "steps": [
+        {
+          "title": "Deschide brevetul",
+          "body": "O pagină pe Google Patents, Espacenet, FreePatentsOnline sau USPTO."
+        },
+        {
+          "title": "Alege o acțiune",
+          "body": "Rezumă brevetul, găsește brevete similare sau extrage revendicările."
+        },
+        {
+          "title": "Fără opinie juridică falsă",
+          "body": "Precizează clar că valabilitatea și domeniul nu au fost verificate independent."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Rezumate de brevete",
+          "body": "Identificatori, inventatori, date, problemă și revendicări independente."
+        },
+        {
+          "title": "Stadiul tehnicii",
+          "body": "Căutări pe Espacenet și Google Patents grupate după relevanță."
+        },
+        {
+          "title": "Revendicări și statut",
+          "body": "Revendicările independente exacte, cele dependente rezumate și statutul familiei."
+        },
+        {
+          "title": "Doar-citire",
+          "body": "Nu depune cereri și nu plătește taxe."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Înțelege un brevet",
+          "body": "Obține revendicările pe înțelesul tuturor."
+        },
+        {
+          "title": "Căutare preliminară",
+          "body": "Descoperă documente anterioare și conexe cu linkuri."
+        },
+        {
+          "title": "Verifică statutul",
+          "body": "Vezi dacă pagina arată brevetul activ, expirat sau abandonat."
+        },
+        {
+          "title": "Cartografiază familia",
+          "body": "Notează cererile conexe și evenimentele de întreținere."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Este aceasta o opinie juridică?",
+          "a": "Nu. Doar rezumă documentul."
+        },
+        {
+          "q": "Efectuează o cercetare formală de anterioritate?",
+          "a": "Este o căutare de pornire în baze publice."
+        },
+        {
+          "q": "Ce site-uri citește?",
+          "a": "Google Patents, Espacenet, FreePatentsOnline și USPTO."
+        }
+      ],
+      "tutorial": {
+        "title": "Citește prima revendicare a unui brevet de jucărie",
+        "href": "/use-cases/read-patent-claims",
+        "body": "Compară rezumatul cu revendicarea originală pentru a vedea cum se îmbină cărămizile."
+      }
+    },
+    {
+      "slug": "ai-job-search",
+      "intent": "AI pentru căutarea de joburi",
+      "title": "Un agent AI pentru anunțuri de angajare și companii",
+      "metaTitle": "AI pentru căutarea de joburi — Citește anunțuri, salarii și companii | WebBrain",
+      "metaDescription": "Rezumă un anunț și compară-l cu profilul tău, extrage salariul și cerințele și pregătește o candidatură — doar-citire, nu aplică niciodată în locul tău.",
+      "lede": "WebBrain citește anunțurile de angajare pentru tine: extrage salariul, cerințele și beneficiile și redactează o ciornă de candidatură — fără a trimite vreodată formularul.",
+      "media": {
+        "type": "use-case",
+        "slug": "extract-job-requirements"
+      },
+      "steps": [
+        {
+          "title": "Deschide anunțul",
+          "body": "Un job pe Indeed, Greenhouse, Lever, Workday, LinkedIn Jobs sau Glassdoor."
+        },
+        {
+          "title": "Alege o acțiune",
+          "body": "Rezumă și potrivește cu profilul, extrage salariul sau redactează o scrisoare."
+        },
+        {
+          "title": "Tu rămâi în control",
+          "body": "Citește și redactează — nu aplică și nu trimite mesaje."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Potrivire cu profilul",
+          "body": "Rol, cerințe, senioritate — unde te potrivești și ce lipsește."
+        },
+        {
+          "title": "Extragere termeni",
+          "body": "Interval salarial, monedă, abilități necesare și beneficii."
+        },
+        {
+          "title": "Ciornă personalizată",
+          "body": "Scrisoare de intenție și puncte pentru CV cu cuvintele cheie din anunț."
+        },
+        {
+          "title": "Clasare și cercetare",
+          "body": "Sortează o listă de anunțuri și cercetează compania."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Filtrează feed-ul",
+          "body": "Clasifică anunțurile după potrivire, salariu și locație."
+        },
+        {
+          "title": "Personalizează candidatura",
+          "body": "Potrivește experiența ta cu formularea anunțului."
+        },
+        {
+          "title": "Găsește salariul",
+          "body": "Extrage intervalul salarial chiar când este ascuns în text."
+        },
+        {
+          "title": "Verifică angajatorul",
+          "body": "Rezumă dimensiunea, finanțarea, cultura și recenziile."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Aplică în locul meu?",
+          "a": "Nu. Doar citește și redactează."
+        },
+        {
+          "q": "Funcționează pe LinkedIn?",
+          "a": "Da — joburi, pagini de companii și profiluri."
+        },
+        {
+          "q": "Ce platforme?",
+          "a": "Indeed, Greenhouse, Lever, Workday, LinkedIn Jobs, Glassdoor, Wellfound, RemoteOK și altele."
+        }
+      ],
+      "tutorial": {
+        "title": "Verifică intervalul salarial pentru orașul tău",
+        "href": "/use-cases/extract-job-requirements",
+        "body": "Vezi pentru care dintre cele două orașe este valabil salariul din anunț."
+      }
+    },
+    {
+      "slug": "ai-real-estate",
+      "intent": "AI pentru imobiliare",
+      "title": "Un agent AI pentru anunțuri și portaluri imobiliare",
+      "metaTitle": "AI pentru imobiliare — Citește anunțuri, valoare și comparabile | WebBrain",
+      "metaDescription": "Rezumă un anunț imobiliar, estimează valoarea, semnalează riscuri și compară cu anunțuri din apropiere — doar-citire.",
+      "lede": "WebBrain te ghidează printr-un anunț imobiliar: preț, suprafață, taxe recurente și anunțuri comparabile — fără a contacta vreodată agentul.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-property-listings"
+      },
+      "steps": [
+        {
+          "title": "Deschide anunțul",
+          "body": "O proprietate pe Zillow, Redfin, Realtor, Rightmove, Zoopla, Idealista, Hepsiemlak sau Sahibinden."
+        },
+        {
+          "title": "Alege o acțiune",
+          "body": "Rezumă anunțul, estimează valoarea sau compară cu anunțuri din zonă."
+        },
+        {
+          "title": "Nu contactează pe nimeni",
+          "body": "Doar-citire; nu trimite mesaje și nu programează vizionări."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Rezumate anunțuri",
+          "body": "Preț, camere, suprafață, dotări, istoric preț și taxe."
+        },
+        {
+          "title": "Valoare și semnale de alarmă",
+          "body": "Istoric preț, preț pe metru pătrat și avertismente privind costurile."
+        },
+        {
+          "title": "Comparabile",
+          "body": "Caută anunțuri similare pe portal."
+        },
+        {
+          "title": "Clasare căutare",
+          "body": "Sortează rezultatele după criteriile tale."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Verifică un anunț",
+          "body": "Află datele și taxele înainte de a întreba."
+        },
+        {
+          "title": "Detectează supraevaluarea",
+          "body": "Compară prețul cerut cu istoricul și zona."
+        },
+        {
+          "title": "Listă scurtă",
+          "body": "Ordonează rezultatele după potrivire."
+        },
+        {
+          "title": "Mai multe piețe",
+          "body": "Portaluri din SUA, UK, UE și Turcia."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Este o evaluare oficială?",
+          "a": "Nu. Este o lectură orientativă din pagină."
+        },
+        {
+          "q": "Va contacta agentul?",
+          "a": "Nu. Doar citește și compară."
+        },
+        {
+          "q": "Ce portaluri?",
+          "a": "Zillow, Redfin, Realtor, Trulia, Rightmove, Zoopla, Idealista, ImmoScout24, SeLoger și altele."
+        }
+      ],
+      "tutorial": {
+        "title": "Găsește taxa anuală de administrare",
+        "href": "/use-cases/summarize-property-listings",
+        "body": "Verifică un anunț Rightmove pentru taxe recurente."
+      }
+    },
+    {
+      "slug": "ai-news-digest",
+      "intent": "AI pentru citirea știrilor",
+      "title": "Un agent AI pentru citirea critică a știrilor",
+      "metaTitle": "Rezumat știri AI — Urmărește sursele și verifică afirmațiile | WebBrain",
+      "metaDescription": "Urmărește o știre până la sursa primară, verifică finanțarea sau proprietarul publicației și separă afirmațiile susținute de cele nesusținute.",
+      "lede": "WebBrain citește dincolo de titlu: urmărește știrea până la studiul sau comunicatul de presă original — doar-citire, tu decizi.",
+      "media": {
+        "type": "use-case",
+        "slug": "trace-news-sources"
+      },
+      "steps": [
+        {
+          "title": "Deschide articolul",
+          "body": "O știre pe NYT, Guardian, BBC, Reuters, AP și alte publicații importante."
+        },
+        {
+          "title": "Alege o acțiune",
+          "body": "Urmărește sursa, verifică finanțarea sau rezumă marcând afirmațiile neverificate."
+        },
+        {
+          "title": "Fără verdicte",
+          "body": "Îți arată ce are sursă și unde este sursa primară; tu judeci."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Urmărire surse",
+          "body": "Găsește studiul, raportul sau comunicatul și compară cu articolul."
+        },
+        {
+          "title": "Finanțare și proprietari",
+          "body": "Evidențiază sponsorizările și proprietatea publicației."
+        },
+        {
+          "title": "Marcare afirmații",
+          "body": "Etichetează afirmațiile cheie ca susținute sau nesusținute."
+        },
+        {
+          "title": "Conștient de secțiune",
+          "body": "Se activează doar pe pagini de articol, nu pe pagina principală."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Citește o știre bazată pe studiu",
+          "body": "Vezi pe ce se bazează afirmația de fapt."
+        },
+        {
+          "title": "Verifică sponsorizarea",
+          "body": "Detectează conținutul plătit sau de opinie."
+        },
+        {
+          "title": "Rezumat neutru",
+          "body": "Vezi ce afirmă articolul, punct cu punct."
+        },
+        {
+          "title": "Alfabetizare media",
+          "body": "Înțelege cine se află în spatele publicației."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Este un fact-check formal?",
+          "a": "Nu. Îți arată ce are sursă și ce nu."
+        },
+        {
+          "q": "Ce publicații?",
+          "a": "O listă curată de publicații internaționale majore și câteva din Turcia."
+        },
+        {
+          "q": "Se activează pe orice blog?",
+          "a": "Nu — doar pe paginile de articol ale publicațiilor recunoscute."
+        }
+      ],
+      "tutorial": {
+        "title": "Urmărește un titlu înapoi până la NASA",
+        "href": "/use-cases/trace-news-sources",
+        "body": "Compară o știre despre inelele lui Neptun cu anunțul original."
+      }
+    },
+    {
+      "slug": "ai-travel-planning",
+      "intent": "AI pentru călătorii",
+      "title": "Un agent AI pentru zboruri, hoteluri și itinerarii",
+      "metaTitle": "AI pentru călătorii — Citește opțiuni, reguli tarifare și itinerarii | WebBrain",
+      "metaDescription": "Rezumă opțiuni de zbor sau hotel și taxele lor, explică regulile de anulare și compară cu alternative — doar-citire, nu rezervă și nu plătește.",
+      "lede": "WebBrain citește detaliile mărunte ale rezervărilor: taxe la finalizare, reguli de anulare și rambursare — fără a rezerva sau plăti vreodată.",
+      "media": {
+        "type": "use-case",
+        "slug": "check-hotel-cancellation-rules"
+      },
+      "steps": [
+        {
+          "title": "Deschide pagina călătoriei",
+          "body": "Un zbor, hotel sau cazare pe Booking.com, Expedia, Kayak, Skyscanner, Airbnb sau Google Travel."
+        },
+        {
+          "title": "Alege o acțiune",
+          "body": "Rezumă opțiunea, explică regulile de anulare sau compară cu alternative."
+        },
+        {
+          "title": "Nu rezervă",
+          "body": "Doar-citire; nu face rezervări și nu introduce carduri."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Rezumate opțiuni",
+          "body": "Preț, acoperire, date, locație și taxe adăugate la plată."
+        },
+        {
+          "title": "Reguli tarifare și anulare",
+          "body": "Termene, taxe, rambursare, bagaje și garanții."
+        },
+        {
+          "title": "Comparabile",
+          "body": "Caută opțiuni similare pentru datele tale."
+        },
+        {
+          "title": "Itinerariu și termene",
+          "body": "Numere de confirmare, check-in, îmbarcare și termene limită."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Citește textul mărunt",
+          "body": "Află regulile de anulare înainte să te angajezi."
+        },
+        {
+          "title": "Vezi prețul real",
+          "body": "Scoate la lumină taxele de la finalizarea comenzii."
+        },
+        {
+          "title": "Compară opțiuni",
+          "body": "Cântărește prețul total, orarul și flexibilitatea."
+        },
+        {
+          "title": "Rezumă o rezervare",
+          "body": "Transformă confirmarea în date și termene."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Rezervă sau plătește?",
+          "a": "Nu. Doar citește și compară."
+        },
+        {
+          "q": "Sunt prețurile finale?",
+          "a": "Sunt afișate așa cum apar pe pagină și pot suferi modificări."
+        },
+        {
+          "q": "Ce site-uri?",
+          "a": "Booking.com, Expedia, Kayak, Skyscanner, Airbnb, Hotels.com, TripAdvisor, Priceline, Agoda și Google Travel."
+        }
+      ],
+      "tutorial": {
+        "title": "Verifică politica de anulare a unui hotel",
+        "href": "/use-cases/check-hotel-cancellation-rules",
+        "body": "Află dacă un tarif rambursabil acoperă micul dejun și Wi-Fi-ul plătit."
+      }
+    },
+    {
+      "slug": "ai-customer-support",
+      "intent": "AI pentru echipe de suport",
+      "title": "Un agent AI pentru coada de tichete de suport",
+      "metaTitle": "AI pentru suport clienți — Rezumă tichete și caută în centrul de ajutor | WebBrain",
+      "metaDescription": "Rezumă tichete Zendesk, Intercom, Freshdesk sau Help Scout, redactează răspunsuri și caută în centrul de ajutor — doar-citire, nu trimite niciodată automat.",
+      "lede": "WebBrain lucrează alături de tine în coada de suport: rezumă tichetul și pasul următor și redactează răspunsul fără a-l trimite.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-customer-support.mp4",
+        "poster": "/assets/landing/ai-customer-support-poster.jpg",
+        "caption": "Redactează o actualizare de livrare dintr-un tichet de suport și detaliile sale de urmărire."
+      },
+      "steps": [
+        {
+          "title": "Deschide tichetul",
+          "body": "O conversație în Zendesk, Intercom, Freshdesk sau Help Scout."
+        },
+        {
+          "title": "Alege o acțiune",
+          "body": "Rezumă tichetul, redactează un răspuns sau caută în centrul de ajutor."
+        },
+        {
+          "title": "Nimic nu se trimite automat",
+          "body": "Nu trimite, nu atribuie și nu închide fără tine."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Triaj tichete",
+          "body": "Problema, mediul, ce s-a încercat, starea și pasul următor."
+        },
+        {
+          "title": "Ciorne de răspuns",
+          "body": "Răspuns concis și politicos la ultimul mesaj, doar ca text."
+        },
+        {
+          "title": "Căutare în centrul de ajutor",
+          "body": "Găsește articolul din baza de cunoștințe pentru eroarea raportată."
+        },
+        {
+          "title": "Sigur pentru coadă",
+          "body": "Doar-citire; agentul păstrează controlul trimiterii."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Recuperează o discuție lungă",
+          "body": "Vezi starea actuală și pasul următor."
+        },
+        {
+          "title": "Răspunde din baza de cunoștințe",
+          "body": "Găsește articolul de ajutor potrivit."
+        },
+        {
+          "title": "Redactează răspunsul",
+          "body": "Obține o ciornă gata de editat. [Compară WebBrain și DeepL pentru răspunsuri multilingve](/ai-page-summarizer/#webbrain-vs-deepl)."
+        },
+        {
+          "title": "Integrare mai rapidă",
+          "body": "Agenții noi înțeleg contextul imediat."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Răspunde clienților?",
+          "a": "Doar redactează ciorna; nu trimite niciodată fără tine."
+        },
+        {
+          "q": "Ce console suportă?",
+          "a": "Zendesk, Intercom, Freshdesk și Help Scout."
+        },
+        {
+          "q": "Se activează pe lista inbox?",
+          "a": "Nu — doar pe o conversație deschisă cu identificator."
+        }
+      ],
+      "tutorial": {
+        "title": "Cum rulează WebBrain în siguranță",
+        "href": "/docs/",
+        "body": "Doar-citire implicit, acțiuni cu aprobare și pași vizibili."
+      }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "Asistent e-mail suport",
+      "title": "Pune în aplicare un e-mail de la suport",
+      "metaTitle": "Urmează instrucțiunile din e-mailul de suport cu AI | WebBrain",
+      "metaDescription": "Urmează instrucțiunile din Gmail sau Outlook cu WebBrain. Găsește setarea și pregătește modificarea pentru verificare înainte de salvare.",
+      "lede": "Echipa de suport ți-a explicat în Gmail sau Outlook cum să schimbi o setare. Cere-i lui WebBrain să o găsească și să pregătească modificarea pentru tine.",
+      "example": {
+        "type": "support-reply",
+        "label": "Exemplu răspuns suport",
+        "reply": "Poți schimba pragul de plată în setările contului. Cea mai mică valoare este 0.11 XMR. Vei avea nevoie de parolă pentru a salva.",
+        "requestLabel": "Prompt-ul tău",
+        "prompt": "Poți face ce a sugerat suportul și să reduci limita de plată la 0.11 XMR? Oprește-te înainte de salvare. Dacă se salvează automat, arată-mi doar câmpul.",
+        "copy": "Copiază prompt-ul",
+        "copied": "Copiat",
+        "fallback": "Selectează textul pentru a-l copia",
+        "sites": "Gmail · Outlook"
+      },
+      "steps": [
+        {
+          "title": "Deschide site-ul singur",
+          "body": "Folosește un marcaj de încredere, autentifică-te și deschide WebBrain lângă pagina de setări."
+        },
+        {
+          "title": "Dă o singură instrucțiune",
+          "body": "Copiază doar propoziția relevantă, fără nume, numere de tichet sau date de cont."
+        },
+        {
+          "title": "Verifică noua limită",
+          "body": "Verifică suma, unitatea și intervalul permis. Introdu parola direct pe site și apasă Salvează."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Poate un e-mail autoriza o modificare?",
+          "a": "Nu. Tu alegi acțiunea. Verifică mesajele suspecte pe pagina oficială de ajutor."
+        },
+        {
+          "q": "Ce fac dacă setarea lipsește?",
+          "a": "Cere lui WebBrain să arate ce a găsit și verifică cu suportul."
+        },
+        {
+          "q": "Trebuie să partajez întregul e-mail?",
+          "a": "Nu. O scurtă parafrazare este suficientă. Citește despre [permisiuni și accesul la pagini](/docs/safety/)."
+        }
+      ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "Căutător de cupoane online",
+      "title": "Găsește coduri de cupon dintr-un singur clic",
+      "metaTitle": "Căutător de cupoane dintr-un clic pentru Chrome și Firefox | WebBrain",
+      "metaDescription": "Caută coduri de cupon pe Amazon, Hepsiburada și Trendyol cu WebBrain. Verifică economiile reale înainte de plată.",
+      "lede": "Faci cumpărături online? Pornește o căutare de cupoane din panoul lateral WebBrain și vezi cât economisești înainte să plătești.",
+      "example": {
+        "type": "coupon",
+        "label": "Exemplu coș",
+        "item": "Rucsac din pânză",
+        "shipping": "Livrare",
+        "action": "Găsește coduri de cupon",
+        "expired": "Expirat",
+        "discount": "10% reducere la produs",
+        "total": "Total",
+        "saving": "Economisești 6 $",
+        "sites": "Amazon · Hepsiburada · Trendyol"
+      },
+      "steps": [
+        {
+          "title": "Deschide o pagină de magazin",
+          "body": "Încearcă un produs, coș sau finalizare pe un magazin acceptat și pornește un chat nou."
+        },
+        {
+          "title": "Apasă Găsește coduri de cupon",
+          "body": "Sub Acțiuni sugerate. WebBrain verifică ofertele magazinului și caută până la cinci coduri suplimentare."
+        },
+        {
+          "title": "Verifică prețul final",
+          "body": "Dacă există câmp promo, WebBrain încearcă câte un cod pe rând."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Cum verific un cupon pe Amazon, Hepsiburada sau Trendyol?",
+          "a": "Compară totalul final al coșului cu reducerea anterioară și verifică vânzătorul."
+        },
+        {
+          "q": "De ce nu văd scurtătura?",
+          "a": "Depinde de magazin și pagină. Deschide un coș cu produse și începe un chat nou."
+        },
+        {
+          "q": "Ce dacă nu există câmp de cupon?",
+          "a": "WebBrain poate lista coduri neverificate fără a începe plata."
+        },
+        {
+          "q": "Va înlocui o reducere sau va cumpăra ceva?",
+          "a": "Se oprește întotdeauna înainte de plasarea comenzii."
+        }
+      ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "Asistent AI cumpărături alimentare",
+      "title": "Transformă o idee de rețetă într-un coș de cumpărături",
+      "metaTitle": "Cumpără ingrediente pentru rețete cu AI | WebBrain",
+      "metaDescription": "Construiește un coș de cumpărături dintr-o rețetă pe site-uri precum Walmart sau Getir. Verifică ingredientele înainte de plată.",
+      "lede": "Spune-i lui WebBrain ce gătești și cum îți place să cumperi. Încearcă aceeași comandă în varianta economică sau cu brandurile tale preferate.",
+      "example": {
+        "type": "groceries",
+        "label": "Exemplu coș de cumpărături",
+        "options": [
+          {
+            "label": "Buget",
+            "prompt": "Cumpără-mi ingredientele pentru două sandvișuri cu brânză la grătar. Adaugă mărci proprii sub 12 $. Întreabă înainte de înlocuiri și oprește-te înainte de plată.",
+            "items": [
+              "Pâine toast",
+              "Cheddar feliat",
+              "Unt marcă proprie"
+            ]
+          },
+          {
+            "label": "Premium",
+            "prompt": "Cumpără-mi ingredientele pentru două sandvișuri cu brânză la grătar. Adaugă pâine cu maia, cheddar maturat și marca mea obișnuită de unt. Întreabă înainte de înlocuiri și oprește-te înainte de plată.",
+            "items": [
+              "Pâine cu maia",
+              "Cheddar maturat",
+              "Unt preferat"
+            ]
+          }
+        ],
+        "subtotal": "Subtotal înainte de taxe",
+        "copy": "Copiază prompt-ul",
+        "copied": "Copiat",
+        "fallback": "Selectează textul pentru a-l copia",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "Alege un magazin local",
+          "body": "Deschide site-ul de livrare și setează zona de livrare."
+        },
+        {
+          "title": "Descrie masa",
+          "body": "Include porțiile, brandurile și bugetul. Ai deja unt? Spune-i."
+        },
+        {
+          "title": "Verifică coșul",
+          "body": "Verifică cantitățile, disponibilitatea, taxele de livrare și totalul înainte să plasezi comanda."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Îmi pot salva preferințele?",
+          "a": "Da. Activează [memoria utilizatorului](/docs/settings/#memory) și folosește `/memory --add`."
+        },
+        {
+          "q": "Funcționează cu serviciile locale de livrare?",
+          "a": "Încearcă magazine locale, Walmart, Getir, Yemeksepeti Mahalle sau Swiggy Instamart acolo unde există comandă web."
+        },
+        {
+          "q": "Ce dacă un brand nu este în stoc?",
+          "a": "Cere-i lui WebBrain două alternative cu preț pe unitate și așteaptă alegerea ta."
+        }
+      ]
+    }
+  ]
+}
