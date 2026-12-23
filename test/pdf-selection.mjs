@@ -129,7 +129,7 @@ async function testPdfHandlerProvidesCompleteViewerControls() {
   assert.match(i18nSource, /pdfViewerTranslations/);
   assert.ok(pdfViewerEnglish['st.display.pdf_viewer.label']);
   assert.ok(pdfViewerEnglish['st.display.pdf_viewer.desc']);
-  for (const locale of ['es', 'fr', 'tr', 'zh', 'ru', 'uk', 'ar', 'ja', 'ko', 'id', 'th', 'ms', 'tl', 'pl', 'he', 'hi', 'pt', 'vi', 'bn', 'fa', 'nl', 'de']) {
+  for (const locale of ['es', 'fr', 'tr', 'zh', 'ru', 'uk', 'ar', 'ja', 'ko', 'id', 'th', 'ms', 'tl', 'pl', 'he', 'hi', 'pt', 'vi', 'bn', 'fa', 'nl', 'de', 'az', 'bg', 'el', 'ka', 'ku', 'ro']) {
     assert.ok(pdfViewerTranslations[locale]?.['st.display.pdf_viewer.label'], `missing PDF viewer label translation for ${locale}`);
     assert.ok(pdfViewerTranslations[locale]?.['st.display.pdf_viewer.desc'], `missing PDF viewer desc translation for ${locale}`);
   }
