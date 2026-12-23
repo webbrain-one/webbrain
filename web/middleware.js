@@ -37,6 +37,12 @@ for (const country of 'AE BH DZ EG IQ JO KW LB LY MA OM PS QA SA SD SY TN YE'.sp
   languages[country] = 'ar';
 }
 
+// Only redirect Companion for locales that have a published /companion/<locale>/ page.
+const companionLocales = new Set([
+  'ar', 'bn', 'de', 'es', 'fa', 'fr', 'he', 'hi', 'id', 'ja', 'ko',
+  'ms', 'nl', 'pt', 'ru', 'th', 'tl', 'tr', 'uk', 'vi', 'zh',
+]);
+
 // The FAQ has more translations than the rest of the documentation.
 const docsLocales = new Set(['ar', 'de', 'es', 'fr', 'hi', 'id', 'nl', 'tl', 'tr', 'zh']);
 const guides = new Set(['apocalypse-mode', 'easy-cli-proxy', 'formats', 'lm-studio',
@@ -44,7 +50,8 @@ const guides = new Set(['apocalypse-mode', 'easy-cli-proxy', 'formats', 'lm-stud
 
 function localizedPath(path, locale) {
   if (path === '') return '/' + locale + '/';
-  if (path === '/desktop' || path === '/companion') return path + '/' + locale + '/';
+  if (path === '/desktop') return path + '/' + locale + '/';
+  if (path === '/companion') return companionLocales.has(locale) ? path + '/' + locale + '/' : undefined;
   const useCase = path.match(/^\/use-cases\/([\w-]+)$/);
   if (useCase) return `/use-cases/${useCase[1]}/${locale}/`;
   if (LANDING_SLUGS.has(path.slice(1))) return `${path}/${locale}/`;

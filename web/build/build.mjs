@@ -406,9 +406,16 @@ function standaloneBrowserUrlFor(locale) {
     : STANDALONE_BROWSER_URL;
 }
 
-// The desktop Companion app's page exists in every site language.
+// The desktop Companion app's page is published in these non-English locales.
+const COMPANION_LOCALES = new Set([
+  'ar', 'bn', 'de', 'es', 'fa', 'fr', 'he', 'hi', 'id', 'ja', 'ko',
+  'ms', 'nl', 'pt', 'ru', 'th', 'tl', 'tr', 'uk', 'vi', 'zh',
+]);
+
 function companionPathFor(locale) {
-  return locale.isDefault ? '/companion/' : `/companion/${locale.code}/`;
+  return !locale.isDefault && COMPANION_LOCALES.has(locale.code)
+    ? `/companion/${locale.code}/`
+    : '/companion/';
 }
 
 function faqPathFor(locale) {
@@ -1347,7 +1354,7 @@ async function main() {
     { loc: `${SITE_ORIGIN}/docs/settings/` },
     { loc: `${SITE_ORIGIN}/docs/captcha/` },
     { loc: `${SITE_ORIGIN}/docs/providers/` },
-    ...LOCALES.map((locale) => ({ loc: `${SITE_ORIGIN}${companionPathFor(locale)}` })),
+    ...LOCALES.filter((locale) => locale.isDefault || COMPANION_LOCALES.has(locale.code)).map((locale) => ({ loc: `${SITE_ORIGIN}${companionPathFor(locale)}` })),
     { loc: `${SITE_ORIGIN}/docs/easy-cli-proxy/`, alternates: 'easy-cli-proxy' },
     { loc: `${SITE_ORIGIN}/docs/safety/` },
     { loc: `${SITE_ORIGIN}/docs/apocalypse-mode/` },
