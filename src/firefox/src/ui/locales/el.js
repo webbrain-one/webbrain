@@ -69,6 +69,7 @@ export default {
   "st.imagegen.hint.comfyrouter": "Εισάγετε ένα κλειδί API Comfy. Ένα κενό μοντέλο χρησιμοποιεί αυτό που εμφανίζεται. Χρησιμοποιήστε {{prompt}} όπου ανήκει το κείμενο.",
   "st.imagegen.hint.yir": "Εισάγετε ένα κλειδί API gateway Yir. Αφήστε τα IDs μοντέλων κενά για τις προεπιλογές.",
   "st.imagegen.hint.atlascloud": "Εισάγετε ένα κλειδί API Atlas Cloud. Ένα κενό μοντέλο χρησιμοποιεί αυτό που εμφανίζεται.",
+  "st.imagegen.hint.studiorouter": "Εισάγετε ένα κλειδί API Studio Router. Ένα κενό μοντέλο χρησιμοποιεί αυτό που εμφανίζεται. Η Δοκιμή σύνδεσης ελέγχει το κλειδί και τα δύο μοντέλα.",
   "st.imagegen.hint.comfyui": "Ξεκινήστε το ComfyUI τοπικά, εξάγετε κάθε ροή εργασίας σε μορφή API και αντικαταστήστε το θετικό prompt με {{prompt}}. Δεν απαιτείται κλειδί API.",
   "st.imagegen.output": "Παραγόμενα πολυμέσα",
   "st.imagegen.save_output": "Αποθήκευση παραγόμενων πολυμέσων",

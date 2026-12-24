@@ -1,5 +1,7 @@
 # WordPress.org Listing Migration Plan & Inquiry Draft
 
+> Historical pre-submission planning and inquiry draft. The separate listing was submitted on December 23 under the slug `webbrain-ai-assistant-for-websites`. For the current 1.0.1 candidate and existing-submission follow-through, use the [release checklist](release-checklist.md). Do not submit a duplicate or modify Picment. The historical draft and package reference below are retained for context.
+
 ## Summary Recommendation
 
 **Submit `WebBrain – AI Assistant for Websites` as a NEW WordPress.org plugin listing** (slug: `webbrain-ai-assistant`), and **keep `Picment AI Featured Image Generator` (`picment-ai-featured-image-generator`) completely unchanged** under its existing listing.

@@ -1,3 +1,35 @@
+# Release Checklist — WebBrain – AI Assistant for Websites v1.0.1
+
+**Scope:** Package the visitor-consent fix already merged in [#3557](https://github.com/webbrain-one/webbrain/pull/3557). No Picment change.
+**Distributable ZIP:** `integrations/wordpress-plugin/dist/webbrain-ai-assistant-for-websites-1.0.1.zip` (git-ignored; built with `scripts/build-zip.sh`).
+**SHA-256 of the exact tested ZIP:** `6428c5325752024b98f24104c690d48b1cc579fc08a67ccfb738fc22d58d5b42`
+**Release state:** Release candidate only. This PR does not create a tag, upload an asset, or replace the WordPress.org submission.
+
+## 1.0.1 verification
+
+- [x] Plugin header, runtime constant, block version, POT project version, stable tag, changelog and upgrade notice aligned to 1.0.1.
+- [x] Built ZIP using the normal build script, verified archive integrity and extracted tree equality with source. All five source and all five unpacked PHP files linted (PHP 8.4.10).
+- [x] Consent regressions: 5 PHP assertions and 8 Node tests passed.
+- [x] Installed the exact extracted ZIP into isolated WordPress 7.2 / WP Consent API 2.1.0 (SQLite); confirmed runtime version 1.0.1. Fourteen Chromium checks passed: permissive API-only default and opt-out fixture do not load the embed, synthetic click rejected, trusted local visitor approval requests once, remembered scoped approval, opt-in fixture default denial suppresses prior local grant, actual Consent API allow/deny events, withdrawal then reload, fresh opt-in, no external tag in cacheable HTML, fresh profile using the same warmed HTML, login exclusion.
+- [x] With actual Complianz 7.5.10 activated in the same isolated site and configured for EU opt-in, with the consent-type fixture removed, four additional Chromium checks passed: default denial, native Complianz JavaScript consent grant forwarded to WP Consent API loads one embed, native denial recorded, reload remains gated. This tests CMP integration programmatically, not a completed CMP wizard or its visible banner flow.
+- [x] Updated [launch post source](../../../web/blog/posts/webbrain-wordpress-plugin.md), generated [post](../../../web/blog/webbrain-wordpress-plugin/index.html), blog and tag indexes: require 1.0.1 or later, link to existing releases page rather than an unpublished release URL, describe exact optional consent behavior rather than promise regulatory compliance. `npm run build:web` completed; excluded unrelated pre-existing generated language-selector drift from the PR.
+
+All browser validation used a loopback WordPress installation and synthetic Site ID; embed requests were intercepted and fulfilled with a harmless mock; all other external browser requests were blocked. No live site, account, or visitor data was tested. The complete historical initial-release results below remain historical, not rerun in full for this candidate.
+
+## Release / directory follow-through (not performed by this PR)
+
+- [ ] Review and merge this PR, then verify the plugin subtree matches the tested source; rebuild if necessary. Use the exact tested archive and matching `SHA256SUMS` for distribution. The build script does not normalize timestamps; if the hash differs on rebuild, validate the rebuilt archive and record its own checksum before distribution.
+- [ ] Confirm the old 1.0.0 release stays identifiable with its original checksum. Publish a distinct `wordpress-v1.0.1` GitHub release with the tested versioned ZIP and a matching `SHA256SUMS`, only after release approval. On the old release add a recommendation to upgrade, without replacing its historical ZIP or checksum. Download the new public asset and compare its SHA-256 to the selected tested package. See [GitHub releases](https://github.com/webbrain-one/webbrain/releases).
+- [ ] Inspect the **existing** [WordPress.org submission](https://wordpress.org/plugins/developers/add/) for `webbrain-ai-assistant-for-websites` and verify the current review status; when separately authorized, replace the pending submission ZIP with the validated 1.0.1 package if the portal permits it. Do not open a duplicate listing, edit Picment, or claim approval. Confirm replacement receipt / status and package version; if review has started, use the review team's permitted update route.
+- [ ] After deployment, check the [launch article](https://www.webbrain.one/blog/webbrain-wordpress-plugin/) and its release link, version and precise consent text; the old package must not be recommended. Do not advertise 1.0.1 as downloadable until the verified public asset is actually available.
+- [ ] Purge existing page and script caches when updating real installations. Test a real third-party CMP banner/wizard and cache plugin, a live WooCommerce environment, PHP 7.4, and a real publisher Site ID/domain when authorized. No blanket GDPR/ePrivacy assurance.
+
+---
+
+## Historical 1.0.0 checklist
+
+The content below records the initial package, tests and original SHA-256. It is not the 1.0.1 artifact or a report of fresh verification.
+
 # Release Checklist — WebBrain – AI Assistant for Websites v1.0.0
 
 **Branch:** `feat/wordpress-plugin-and-terms` (in `webbrain-one/webbrain`)  

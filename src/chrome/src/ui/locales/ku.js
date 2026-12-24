@@ -69,6 +69,7 @@ export default {
   "st.imagegen.hint.comfyrouter": "Mifteyeke API ya Comfy binivîse. Modeleke ku vala were hiştin ya ku tê nîşandan bi kar tîne. Ji bo modelên ku qadên din ên fermanê hene, JSON ya têketina wan bi bikaranîna {{prompt}} li cihê ku nivîs lê tê pêve bike. Girêdanê biceribîne metadataya her du modelan dixwîne.",
   "st.imagegen.hint.yir": "Mifteyeke API ya dergehê Yir binivîse. Ji bo bikaranîna yên pêşrewî, nasnameyên modelan vala bihêle. WebBrain dem û çareseriyê tenê ji bo modela vîdyoyê ya pêşrewî kontrol dike. Girêdanê biceribîne modelan bêyî çêkirina medyayê lîste dike.",
   "st.imagegen.hint.atlascloud": "Mifteyeke API ya Atlas Cloud binivîse. Modeleke ku vala were hiştin ya ku tê nîşandan bi kar tîne. Girêdanê biceribîne mifteyê bêyî çêkirina medyayê kontrol dike.",
+  "st.imagegen.hint.studiorouter": "Mifteyeke API ya Studio Router binivîse. Modeleke ku vala were hiştin ya ku tê nîşandan bi kar tîne. Girêdanê biceribîne mifteyê û her du modelan bêyî çêkirina medyayê kontrol dike.",
   "st.imagegen.hint.comfyui": "ComfyUI li ser cîhazê bide destpêkirin, her herikîna kar di formata API de derxîne, û nivîsa fermana wê ya erênî bi {{prompt}} biguherîne. Girêka Save Image an derketina medyayê têxe navê. Bêyî herikîna kar a vîdyoyê, daxwazên vîdyoyê herikîna kar a wêneyê bi kar tînin. Mifteya API ne hewce ye. Girêdanê biceribîne pêşkêşkera herêmî kontrol dike; herikînên kar tenê dema ku tu çêkirinê bixwazî dixebitin.",
   "st.imagegen.output": "Medyaya çêkirî",
   "st.imagegen.save_output": "Medyaya çêkirî tomar bike",
