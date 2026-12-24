@@ -6414,6 +6414,9 @@ async function applyActiveRunState(numericTabId, state, { shouldContinue = () =>
     hideRecommendedActions();
     schedulePersist();
   }
+  if (state?.focusComposer === true) {
+    focusComposerFromHandoff();
+  }
   if (runUi?.requestId) {
     const lastAssistantEl = messagesEl.querySelector('.message.assistant:last-of-type');
     const runAssistantEl = messagesEl.querySelector(`.message.assistant[data-run-request-id="${CSS.escape(String(runUi.requestId))}"]`)
@@ -10963,6 +10966,26 @@ browser.runtime.onMessage.addListener((msg) => {
       || msg.action !== 'user_memory_created'
       || document.visibilityState === 'hidden') return;
   showComposerToast(t('sp.memory.remembered'), { duration: 3200, effect: 'memory' });
+});
+
+function focusComposerFromHandoff() {
+  if (!inputEl) return;
+  const focusNow = () => {
+    if (!inputEl || inputEl.disabled || document.visibilityState === 'hidden') return;
+    try { window.focus(); } catch { /* ignore */ }
+    inputEl.focus();
+    const end = inputEl.value.length;
+    try { inputEl.setSelectionRange(end, end); } catch { /* ignore */ }
+  };
+  focusNow();
+  requestAnimationFrame(focusNow);
+  setTimeout(focusNow, 120);
+}
+
+browser.runtime.onMessage.addListener((msg) => {
+  if (msg?.target !== 'sidepanel' || msg.action !== 'focus_composer') return;
+  if (msg.tabId != null && !sameTabId(currentTabId, msg.tabId)) return;
+  focusComposerFromHandoff();
 });
 
 browser.runtime.onMessage.addListener((msg) => {

@@ -6562,6 +6562,9 @@ async function applyActiveRunState(numericTabId, state, { shouldContinue = () =>
     hideRecommendedActions();
     schedulePersist();
   }
+  if (state?.focusComposer === true) {
+    focusComposerFromHandoff();
+  }
   if (runUi?.requestId) {
     const lastAssistantEl = messagesEl.querySelector('.message.assistant:last-of-type');
     const runAssistantEl = messagesEl.querySelector(`.message.assistant[data-run-request-id="${CSS.escape(String(runUi.requestId))}"]`)
@@ -11386,6 +11389,26 @@ chrome.runtime.onMessage.addListener((msg) => {
 // transcript) so Phase 3's "Summarize" CTA can read it.
 let lastRecordingResult = null;
 let lastTranscript = null;
+
+function focusComposerFromHandoff() {
+  if (!inputEl) return;
+  const focusNow = () => {
+    if (!inputEl || inputEl.disabled || document.visibilityState === 'hidden') return;
+    try { window.focus(); } catch { /* ignore */ }
+    inputEl.focus();
+    const end = inputEl.value.length;
+    try { inputEl.setSelectionRange(end, end); } catch { /* ignore */ }
+  };
+  focusNow();
+  requestAnimationFrame(focusNow);
+  setTimeout(focusNow, 120);
+}
+
+chrome.runtime.onMessage.addListener((msg) => {
+  if (msg?.target !== 'sidepanel' || msg.action !== 'focus_composer') return;
+  if (msg.tabId != null && !sameTabId(currentTabId, msg.tabId)) return;
+  focusComposerFromHandoff();
+});
 
 chrome.runtime.onMessage.addListener((msg) => {
   if (msg?.target !== 'sidepanel' || msg.action !== 'context_menu_prompt') return;

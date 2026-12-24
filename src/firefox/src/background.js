@@ -2289,12 +2289,16 @@ browser.runtime.onMessage.addListener((msg, sender) => {
     if (!openPromise) return Promise.resolve({ ok: false, manualRequired: true });
     return openPromise.then(() => {
       if (tabId) {
-        const st = overlayStateByTab.get(tabId);
-        if (st) {
-          st.handedOffToSidePanel = true;
-          st.openOverlay = false;
+        let st = overlayStateByTab.get(tabId);
+        if (!st) {
+          st = { turns: [] };
+          overlayStateByTab.set(tabId, st);
         }
+        st.handedOffToSidePanel = true;
+        st.openOverlay = false;
+        st.focusComposerOnSidePanel = true;
         activeOverlayTabs.delete(tabId);
+        browser.runtime.sendMessage({ target: 'sidepanel', action: 'focus_composer', tabId }).catch(() => {});
       }
       return { ok: true };
     }).catch(() => ({ ok: false, manualRequired: true }));
@@ -2557,13 +2561,17 @@ browser.tabs.onRemoved.addListener((tabId) => {
 browser.browserAction.onClicked.addListener((tab) => {
   if (!tab?.id) return;
   if (activeOverlayTabs.has(tab.id)) {
-    const st = overlayStateByTab.get(tab.id);
-    if (st) {
-      st.handedOffToSidePanel = true;
-      st.openOverlay = false;
+    let st = overlayStateByTab.get(tab.id);
+    if (!st) {
+      st = { turns: [] };
+      overlayStateByTab.set(tab.id, st);
     }
+    st.handedOffToSidePanel = true;
+    st.openOverlay = false;
+    st.focusComposerOnSidePanel = true;
     activeOverlayTabs.delete(tab.id);
     browser.sidebarAction?.open?.();
+    browser.runtime.sendMessage({ target: 'sidepanel', action: 'focus_composer', tabId: tab.id }).catch(() => {});
     browser.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_DISMISS' }).catch(() => {});
     return;
   }
@@ -4453,6 +4461,9 @@ async function handleMessage(msg, sender) {
       // Accepted corrections no live run owns (a restart interrupted their run).
       const unappliedSteeringCount = activeState.running || starting
         ? 0 : Number(await agent.unappliedSteeringCount?.(tabId)) || 0;
+      const overlayState = typeof overlayStateByTab !== 'undefined' ? overlayStateByTab.get(tabId) : null;
+      const focusComposer = overlayState?.focusComposerOnSidePanel === true;
+      if (focusComposer) overlayState.focusComposerOnSidePanel = false;
       return {
         ok: true,
         ...conversationState,
@@ -4466,8 +4477,9 @@ async function handleMessage(msg, sender) {
         persistenceDegradedReason: activeState.persistenceDegradedReason || (!runUiDurable ? 'run_ui' : null),
         detachedError,
         runUi: requestedRunUi,
-        overlayTurns: typeof overlayStateByTab !== 'undefined' && Array.isArray(overlayStateByTab.get(tabId)?.turns)
-          ? overlayStateByTab.get(tabId).turns.map(t => ({
+        focusComposer,
+        overlayTurns: Array.isArray(overlayState?.turns)
+          ? overlayState.turns.map(t => ({
             requestId: t.requestId,
             question: t.question,
             answer: t.answer,
