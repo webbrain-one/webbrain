@@ -57,7 +57,11 @@ test('Chrome records verified focused typing after a coordinate click and reject
       : route.abort());
     const page = await context.newPage();
     await page.goto('https://forms.example.test/find');
-    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    // captureVisibleTab reads the last presented frame. This fixture stubs
+    // _withIndicatorsHidden, so allow a paint after each visible field change.
+    const waitForPaint = () => page.evaluate(() => new Promise(resolve =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await waitForPaint();
     await worker.evaluate(async () => {
       await chrome.storage.local.set({ helpImproveWebBrain: true, webbrainDeviceGuid: '12345678-1234-4123-9123-123456789012' });
       const [{ id }] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
@@ -80,6 +84,7 @@ test('Chrome records verified focused typing after a coordinate click and reject
       await page.evaluate(() => { document.querySelector('#phrase').value = ''; });
       await page.mouse.click(box.x + 20, box.y + 20);
       assert.equal(await page.evaluate(() => document.activeElement.id), 'phrase');
+      await waitForPaint();
       await worker.evaluate(async ({ text, step, paired, point }) => {
         const { agent, id } = self;
         const args = { text };
@@ -121,6 +126,7 @@ test('Chrome records verified focused typing after a coordinate click and reject
     await page.keyboard.insertText(text);
     const value = await page.inputValue('#phrase');
     assert.equal(value, text);
+    await waitForPaint();
     await finish(value === text);
     const action = await worker.evaluate(async () => {
       for (let n = 0; n < 60 && !self.sent.length; n++) await new Promise(resolve => setTimeout(resolve, 25));
@@ -212,6 +218,7 @@ test('Chrome records verified focused typing after a coordinate click and reject
 
     await start(7, true, 'x');
     await page.keyboard.insertText('x');
+    await waitForPaint();
     await finish(true);
     const sent = await worker.evaluate(async () => {
       for (let n = 0; n < 60 && self.sent.length < 2; n++) await new Promise(resolve => setTimeout(resolve, 25));
