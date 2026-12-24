@@ -46,7 +46,10 @@
         voiceInputEnabledPref = stored.voiceInputEnabled !== false;
       }
     };
-    const maybePromise = api.storage?.local?.get?.(['inPageOverlayEnabled', 'voiceInputEnabled'], syncOverlayShortcutPrefs);
+    const prefs = ['inPageOverlayEnabled', 'voiceInputEnabled'];
+    const maybePromise = globalThis.browser
+      ? api.storage?.local?.get?.(prefs)
+      : api.storage?.local?.get?.(prefs, syncOverlayShortcutPrefs);
     if (maybePromise && typeof maybePromise.then === 'function') {
       maybePromise.then(syncOverlayShortcutPrefs).catch(() => {});
     }
@@ -153,10 +156,14 @@
   let lastAnswer = '';
   let lastMode = 'auto';
   let lastError = '';
+  let recoveryBusy = false;
+  let replacingStream = false;
   let needsPanelHandoffReason = '';
   let shareViewOpen = false;
   let shareCreated = null;
   let pendingAttachments = [];
+  let attachmentReads = null;
+  let submitAfterRead = null;
   let suggestedActions = [];
   let suggestedActionsUrl = '';
   let suggestionsReqSeq = 0;
@@ -668,7 +675,7 @@
       }
 
       // Heading
-      const heading = /^(#{1,4})\s+(.+)$/.exec(line);
+      const heading = /^\s*(#{1,4})\s+(.*)$/.exec(line);
       if (heading) {
         const h = document.createElement('h' + Math.min(4, heading[1].length + 1));
         h.className = 'wb-md-heading';
@@ -757,7 +764,8 @@
       }
 
       // Paragraph
-      const pLines = [];
+      // Consume at least one line even if the block lookahead and parser disagree.
+      const pLines = [lines[i++]];
       while (
         i < lines.length
         && lines[i].trim()
@@ -777,6 +785,13 @@
   function sendBg(payload) {
     return new Promise((resolve) => {
       try {
+        if (globalThis.browser) {
+          api.runtime.sendMessage(payload).then(
+            response => resolve(response || { ok: false, error: 'No response from WebBrain.' }),
+            error => resolve({ ok: false, error: error?.message || String(error) }),
+          );
+          return;
+        }
         const res = api.runtime.sendMessage(payload, (response) => {
           const err = api.runtime.lastError;
           if (err) resolve({ ok: false, error: err.message });
@@ -1424,6 +1439,9 @@
       .wb-dictation-bar.is-error {
         border-color: rgba(251, 113, 133, 0.45);
       }
+      .wb-dictation-bar.is-error .wb-dictation-text {
+        white-space: normal;
+      }
       .wb-dictation-dot {
         width: 8px;
         height: 8px;
@@ -1909,6 +1927,37 @@
         color: var(--wb-danger);
       }
 
+      .wb-recovery {
+        padding: 15px 16px;
+        border: 1px solid var(--wb-border-strong);
+        border-radius: 14px;
+        background: var(--wb-surface-subtle);
+        color: var(--wb-ink);
+        font-size: 13px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+      .wb-recovery strong { font-weight: 600; }
+      .wb-recovery details, .wb-recovery-note {
+        margin-top: 8px;
+        color: var(--wb-ink-dim);
+        font-size: 12px;
+      }
+      .wb-recovery summary { cursor: pointer; }
+      .wb-recovery pre {
+        white-space: pre-wrap;
+        font: 12px/1.5 var(--font-mono);
+        background: var(--wb-surface-solid);
+        margin: 6px 0 0;
+        padding: 10px;
+        border-radius: 8px;
+        max-height: 18vh;
+        overflow: auto;
+      }
+      .wb-recovery-actions { display: flex; gap: 8px; margin-top: 13px; align-items: center; }
+      .wb-recovery-actions button { height: 32px; padding-inline: 15px; border-radius: 10px; }
+      .wb-recovery-actions button:disabled { cursor: wait; opacity: 0.6; }
+
       .wb-md-p { margin: 0 0 11px; color: var(--wb-ink); }
       .wb-md-p:last-child { margin-bottom: 0; }
       .wb-md-heading {
@@ -2297,6 +2346,34 @@
     return null;
   }
 
+  let sidebarGesturePort = null;
+
+  function cancelSidebarGesture() {
+    sidebarGesturePort?.disconnect();
+    sidebarGesturePort = null;
+  }
+
+  function showSidebarGestureHint({ dictation = false } = {}) {
+    if (stage === 'thinking') {
+      ui.thinkingHandoff.textContent = 'Click WebBrain in the toolbar ↗';
+      return;
+    }
+    if (!activeDraftInput()) return;
+    showDictationBar({
+      mode: 'error',
+      text: 'Click WebBrain in the toolbar or press Alt+Shift+W to open the sidebar.'
+        + (dictation ? ' Then click its microphone.' : ''),
+      buttons: [{ label: 'Cancel', onClick: hideDictationBar }],
+    });
+    const port = api.runtime.connect({ name: 'wb-overlay-sidebar-gesture' });
+    sidebarGesturePort = port;
+    port.onMessage.addListener((message) => {
+      if (port !== sidebarGesturePort || !message?.ready || !activeDraftInput()) return;
+      hideDictationBar();
+      handOffToSidePanel();
+    });
+  }
+
   function handOffToSidePanel(options = {}) {
     closeSlashMenu();
     closeOpenChipMenu();
@@ -2317,9 +2394,11 @@
       ...(!commandText && draftText ? { draftText } : {}),
     };
     sendBg(payload).then((res) => {
-      if (res?.manualRequired) {
-        if (ui?.thinkingHandoff && stage === 'thinking') {
-          ui.thinkingHandoff.textContent = 'Click icon for sidebar ↗';
+      if (!res?.ok) {
+        if (commandText && draftInput && !draftInput.value) draftInput.value = commandText;
+        if (res?.manualRequired) showSidebarGestureHint();
+        else if (activeDraftInput()) {
+          showDictationBar({ mode: 'error', text: res?.error || 'Could not open the side panel.', autoHideMs: 5200 });
         }
         return;
       }
@@ -2403,6 +2482,7 @@
       rm.setAttribute('aria-label', `Remove ${att.name || 'attachment'}`);
       rm.textContent = '×';
       rm.addEventListener('click', () => {
+        submitAfterRead = null;
         pendingAttachments.splice(idx, 1);
         renderAttachmentChips();
       });
@@ -2434,11 +2514,33 @@
     }
   }
 
+  function clearAttachmentDraft() {
+    pendingAttachments = [];
+    attachmentReads = null;
+    submitAfterRead = null;
+  }
+
   async function addOverlayFiles(fileList) {
     const files = Array.from(fileList || []);
     if (!files.length) return;
+    // Serialize overlapping drops and bind FileReader results to this draft.
+    // A late completion must never attach a file to a later message.
+    submitAfterRead = null;
+    const draft = pendingAttachments;
+    const batch = Promise.resolve(attachmentReads).then(() => readOverlayFiles(files, draft));
+    attachmentReads = batch;
+    await batch;
+    if (attachmentReads !== batch) return;
+    attachmentReads = null;
+    renderAttachmentChips();
+    const submit = submitAfterRead;
+    submitAfterRead = null;
+    submit?.();
+  }
+
+  async function readOverlayFiles(files, draft) {
     for (const file of files) {
-      if (pendingAttachments.length >= 6) break;
+      if (draft !== pendingAttachments || draft.length >= 6) break;
       const mime = String(file.type || '');
       const isImage = mime.startsWith('image/');
       const isPdf = mime === 'application/pdf' || /\.pdf$/i.test(file.name || '');
@@ -2450,7 +2552,7 @@
       try {
         if (isText) {
           const [textContent, dataUrl] = await Promise.all([readFileAsText(file), readFileAsDataUrl(file)]);
-          pendingAttachments.push({
+          draft.push({
             kind: 'text',
             name: file.name || 'file.txt',
             textContent,
@@ -2461,7 +2563,7 @@
           });
         } else {
           const dataUrl = await readFileAsDataUrl(file);
-          pendingAttachments.push({
+          draft.push({
             kind: isImage ? 'image' : isVideo ? 'video' : 'document',
             name: file.name || (isImage ? 'image.png' : 'document'),
             dataUrl,
@@ -2472,10 +2574,10 @@
         }
       } catch { /* ignore unreadable file */ }
     }
-    renderAttachmentChips();
   }
 
   function hideDictationBar() {
+    cancelSidebarGesture();
     clearTimeout(dictationNoticeTimer);
     if (!ui?.dictationBar) return;
     ui.dictationBar.hidden = true;
@@ -2486,6 +2588,7 @@
 
   function showDictationBar({ mode: barMode = 'recording', text = '', buttons = [], autoHideMs = 0 } = {}) {
     if (!ui?.dictationBar) return;
+    cancelSidebarGesture();
     mountDictationBarForStage();
     clearTimeout(dictationNoticeTimer);
     ui.dictationBar.hidden = false;
@@ -2739,7 +2842,15 @@
       offscreenDictationState = 'idle';
       setMicActiveVisual(false);
       hideDictationBar();
-      setStage('idle');
+      if (activeDraftInput()?.value) handOffToSidePanel();
+      else setStage('idle');
+      return;
+    }
+
+    if (res?.manualRequired) {
+      offscreenDictationState = 'idle';
+      setMicActiveVisual(false);
+      showSidebarGestureHint({ dictation: true });
       return;
     }
 
@@ -3148,8 +3259,11 @@
     return false;
   }
 
-  async function resetOverlayConversation() {
-    if (inlineOverlayRun && activeRequestId) abortActiveRun();
+  function clearLocalConversation() {
+    activeRequestId = null;
+    inlineOverlayRun = false;
+    streamedBuffer = '';
+    syncFollowupButtonState();
     closeSlashMenu();
     closeOpenChipMenu();
     overlayTurns = [];
@@ -3161,16 +3275,42 @@
     shareCreated = null;
     if (ui?.barInput) ui.barInput.value = '';
     if (ui?.followupInput) ui.followupInput.value = '';
-    pendingAttachments = [];
-    renderAttachmentChips();
-    await sendBg({ type: 'WB_OVERLAY_CLEAR' });
+    clearAttachmentDraft();
+    if (ui) {
+      ui.bodyEl.textContent = '';
+      ui.promptTitle.textContent = '';
+      ui.resumeChip.hidden = true;
+      renderAttachmentChips();
+    }
+  }
+
+  async function resetOverlayConversation() {
+    if (recoveryBusy) return;
+    submitAfterRead = null;
+    const response = await sendBg({ type: 'WB_OVERLAY_CLEAR' });
+    if (!response?.ok) {
+      lastError = response?.error || 'Could not clear this conversation.';
+      setStage('overlay');
+      return;
+    }
+    clearLocalConversation();
     setStage('bar');
   }
 
   function submitOverlayPrompt(inputEl, { fromOverlay = false } = {}) {
+    if (activeRequestId || recoveryBusy) return;
     closeSlashMenu();
     const raw = String(inputEl?.value || '');
     const trimmed = raw.trim();
+    if (attachmentReads && trimmed.toLowerCase() !== '/reset') {
+      const requestedMode = mode;
+      submitAfterRead = () => {
+        if (activeDraftInput() === inputEl && inputEl.value === raw && mode === requestedMode) {
+          submitOverlayPrompt(inputEl, { fromOverlay });
+        }
+      };
+      return;
+    }
     const attachments = pendingAttachments.slice();
     if (!trimmed && attachments.length === 0) return;
 
@@ -3215,6 +3355,7 @@
   function syncFollowupButtonState() {
     if (!ui?.followupSend) return;
     const isInlineStreaming = Boolean(inlineOverlayRun && activeRequestId);
+    ui.followupSend.disabled = Boolean(activeRequestId && !isInlineStreaming);
     ui.followupSend.classList.toggle('is-stop', isInlineStreaming);
     if (isInlineStreaming) {
       ui.followupSend.textContent = 'Stop';
@@ -3968,6 +4109,99 @@
     ui.bodyEl.appendChild(sheet);
   }
 
+  function appendRecovery(parent, turn) {
+    const offer = turn.recovery;
+    if (!offer) return;
+    const card = document.createElement('section');
+    card.className = 'wb-recovery';
+    card.setAttribute('role', 'alert');
+    const message = document.createElement('strong');
+    message.textContent = offer.message || 'The task stopped before it could finish.';
+    card.appendChild(message);
+
+    if (offer.diagnostics) {
+      const details = document.createElement('details');
+      // Companion's bounded cooldown explanation includes the reset time.
+      details.open = offer.code === 'model_cooldown';
+      const summary = document.createElement('summary');
+      summary.textContent = 'Technical details';
+      const body = document.createElement('pre');
+      body.textContent = String(offer.diagnostics).slice(0, 6000);
+      details.append(summary, body);
+      card.appendChild(details);
+    }
+
+    if (offer.retryMode !== null && offer.recoveryId && !activeRequestId && turn === overlayTurns.at(-1)) {
+      if (['action_monitoring_relaxed', 'publication_without_audit'].includes(offer.retryMode)) {
+        const note = document.createElement('div');
+        note.className = 'wb-recovery-note';
+        note.textContent = offer.retryMode === 'action_monitoring_relaxed'
+          ? 'Retry relaxes page-change monitoring once for this task.'
+          : 'Retry skips the publication audit once for this unchanged draft.';
+        card.appendChild(note);
+      }
+      const actions = document.createElement('div');
+      actions.className = 'wb-recovery-actions';
+      for (const [choice, label] of [['give_up', 'Give up'], ['retry', 'Retry']]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = choice === 'retry' ? 'wb-followup-send' : 'wb-action-pill';
+        button.dataset.recoveryChoice = choice;
+        button.textContent = label;
+        button.addEventListener('click', event => {
+          if (!event.isTrusted || !button.isConnected || stage !== 'overlay' || activeRequestId) return;
+          void resolveRecovery(turn, choice);
+        });
+        actions.appendChild(button);
+      }
+      card.appendChild(actions);
+    }
+    parent.appendChild(card);
+  }
+
+  async function resolveRecovery(turn, choice) {
+    const offer = turn.recovery;
+    if (!offer || turn !== overlayTurns.at(-1) || recoveryBusy) return;
+    const requestId = newRequestId();
+    const payload = {
+      type: 'WB_OVERLAY_RECOVER', requestId, choice,
+      recoveryId: offer.recoveryId, failedRequestId: turn.requestId,
+    };
+    if (choice === 'retry') {
+      // Continue the agent's saved task. Never submit the prompt or its files again.
+      activeRequestId = requestId;
+      replacingStream = false;
+      streamedBuffer = '';
+      stepCount = 0;
+      lastError = '';
+      lastAnswer = '';
+      needsPanelHandoffReason = '';
+      shareCreated = null;
+      Object.assign(turn, { requestId, answer: '', error: '', streaming: true, recovery: null });
+      ui.thinkingLabel.textContent = 'Retrying…';
+      ui.thinkingStep.textContent = '';
+      setStage('thinking');
+      finishRun(requestId, await sendBg(payload));
+      return;
+    }
+
+    recoveryBusy = true;
+    for (const button of ui.bodyEl.querySelectorAll('[data-recovery-choice]')) button.disabled = true;
+    const res = await sendBg(payload);
+    recoveryBusy = false;
+    if (turn !== overlayTurns.at(-1) || turn.recovery !== offer) return;
+    turn.recovery = null;
+    if (!res?.ok) turn.error = lastError = res?.error || 'This recovery is no longer available.';
+    renderOverlayContent({ scrollToBottom: true });
+    focusNoScroll(ui.followupInput);
+  }
+
+  function renderTurnAnswer(parent, turn) {
+    const answer = turn.answer?.trim();
+    if (answer && answer !== turn.recovery?.message?.trim()) renderMarkdownSafe(parent, turn.answer);
+    appendRecovery(parent, turn);
+  }
+
   function appendOverlayBanners() {
     if (!ui) return;
     if (needsPanelHandoffReason) {
@@ -4009,7 +4243,7 @@
     liveTurnStatusEl = null;
 
     ui.promptTitle.textContent = lastQuestion || 'WebBrain';
-    ui.shareBtn.hidden = !lastAnswer || Boolean(inlineOverlayRun && activeRequestId);
+    ui.shareBtn.hidden = !lastAnswer || Boolean(activeRequestId || overlayTurns.at(-1)?.recovery);
     ui.shareBtn.classList.toggle('is-active', shareViewOpen);
     ui.bodyEl.textContent = '';
 
@@ -4036,10 +4270,11 @@
     if (singleStaticTurn) {
       appendOverlayBanners();
       const t = turnsToRender[0];
-      if (t.answer) {
+      if (t.answer || t.recovery) {
         const answerContainer = document.createElement('div');
-        renderMarkdownSafe(answerContainer, t.answer);
+        renderTurnAnswer(answerContainer, t);
         ui.bodyEl.appendChild(answerContainer);
+        if (scrollToBottom && t.recovery) ui.bodyEl.scrollTop = ui.bodyEl.scrollHeight;
       } else if (!lastError && !needsPanelHandoffReason) {
         const answerContainer = document.createElement('div');
         renderMarkdownSafe(answerContainer, 'No response returned.');
@@ -4079,9 +4314,7 @@
         liveTurnAnswerEl = ansEl;
       } else {
         const ansEl = document.createElement('div');
-        if (t.answer) {
-          renderMarkdownSafe(ansEl, t.answer);
-        }
+        renderTurnAnswer(ansEl, t);
         if (t.error) {
           const errBanner = document.createElement('div');
           errBanner.className = 'wb-error-banner';
@@ -4091,10 +4324,7 @@
           btn.type = 'button';
           btn.className = 'wb-action-pill';
           btn.textContent = 'Side panel ↗';
-          btn.addEventListener('click', () => {
-            setStage('idle');
-            void sendBg({ type: 'WB_OVERLAY_OPEN_SIDEPANEL' });
-          });
+          btn.addEventListener('click', () => handOffToSidePanel());
           errBanner.append(msg, btn);
           ansEl.appendChild(errBanner);
           if (i === turnsToRender.length - 1) lastTurnHasInlineError = true;
@@ -4117,6 +4347,7 @@
   }
 
   function setStage(next) {
+    submitAfterRead = null;
     ensureSurface();
     clearTimeout(hideHostTimer);
     stage = next;
@@ -4233,8 +4464,14 @@
       return;
     }
 
-    if (res?.error) {
-      lastError = String(res.error);
+    needsPanelHandoffReason = '';
+    // A terminal null explicitly revokes an earlier live offer. A transport
+    // failure can still fall back to the last offer delivered to this turn.
+    const recovery = Object.hasOwn(res || {}, 'recovery') ? res.recovery : turn?.recovery;
+    if (turn) turn.recovery = recovery;
+    hiddenForToolUse = false;
+    if (!recovery && (res?.error || (!res?.content && turn?.error))) {
+      lastError = String(res?.error || turn.error);
       if (streamedBuffer) lastAnswer = streamedBuffer;
       if (turn) {
         turn.answer = streamedBuffer || '';
@@ -4252,9 +4489,10 @@
     const content = typeof res?.content === 'string' && res.content.trim()
       ? res.content
       : streamedBuffer;
-    const finalContent = content || 'Completed.';
+    const finalContent = content || recovery?.message || 'Completed.';
     lastAnswer = finalContent;
     if (turn) {
+      turn.error = '';
       turn.answer = finalContent;
     } else {
       overlayTurns.push({
@@ -4274,13 +4512,20 @@
     }
   }
 
+  function newRequestId() {
+    return 'ov-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
+  }
+
   async function startRun(text, runMode, options = {}) {
+    if (activeRequestId || recoveryBusy) return;
+    if (overlayTurns.length) overlayTurns.at(-1).recovery = null;
+    replacingStream = false;
     ensureSurface();
     stopVoiceDictation();
     closeOpenChipMenu();
     hiddenForToolUse = false;
     const attachments = Array.isArray(options.attachments) ? options.attachments : [];
-    const requestId = `ov-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const requestId = newRequestId();
     const displayQuestion = typeof options.displayQuestion === 'string' && options.displayQuestion.trim()
       ? options.displayQuestion.trim()
       : (text || attachments.map((a) => a?.name).filter(Boolean).join(', ') || 'Attached file');
@@ -4325,7 +4570,7 @@
     });
     if (overlayTurns.length > 20) overlayTurns = overlayTurns.slice(-20);
 
-    pendingAttachments = [];
+    clearAttachmentDraft();
     renderAttachmentChips();
     ui.barInput.value = '';
     ui.thinkingLabel.textContent = initialStatus;
@@ -4425,8 +4670,21 @@
       } else if (ui) {
         ui.thinkingLabel.textContent = label;
       }
-    } else if (type === 'text' && typeof data.content === 'string') {
-      streamedBuffer = data.replace ? data.content : (streamedBuffer + data.content);
+    } else if (type === 'failure_recovery') {
+      if (activeTurn) activeTurn.recovery = data;
+    } else if (type === 'error') {
+      if (activeTurn && !activeTurn.recovery) activeTurn.error = data.message || '';
+    } else if (type === 'response_retry') {
+      replacingStream = true;
+      if (!data.retainPartial) {
+        streamedBuffer = '';
+        if (activeTurn) activeTurn.answer = '';
+        if (liveTurnAnswerEl) liveTurnAnswerEl.textContent = '';
+      }
+      if (liveTurnStatusEl) liveTurnStatusEl.textContent = 'Retrying…';
+    } else if ((type === 'text' || type === 'text_delta') && typeof data.content === 'string') {
+      streamedBuffer = data.replace || replacingStream ? data.content : (streamedBuffer + data.content);
+      replacingStream = false;
       if (activeTurn) activeTurn.answer = streamedBuffer;
       if (inlineOverlayRun && stage === 'overlay') {
         if (liveTurnAnswerEl) {
@@ -4566,6 +4824,13 @@
   api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     if (!msg || typeof msg !== 'object') return;
 
+    if (msg.type === 'WB_OVERLAY_CLEARED') {
+      clearLocalConversation();
+      if (stage !== 'idle') setStage('bar');
+      sendResponse?.({ ok: true });
+      return false;
+    }
+
     if (msg.type === 'WB_OVERLAY_DISMISS') {
       activeRequestId = null;
       inlineOverlayRun = false;
@@ -4635,7 +4900,9 @@
           && overlayTurns.some((t) => t.requestId === msg.requestId)) {
         activeRequestId = msg.requestId;
       }
+      const accepted = activeRequestId === msg.requestId || overlayTurns.at(-1)?.requestId === msg.requestId;
       finishRun(msg.requestId, msg);
+      sendResponse?.({ ok: accepted });
       return false;
     }
 
@@ -4660,7 +4927,7 @@
 
   // On page load (e.g. after navigation during an Act run), restore active overlay state if any.
   sendBg({ type: 'WB_OVERLAY_GET_STATE' }).then((state) => {
-    if (!state?.ok) return;
+    if (!state?.ok || activeRequestId || !inPageOverlayEnabledPref) return;
     if (Array.isArray(state.turns) && state.turns.length > 0) {
       overlayTurns = state.turns
         .filter((t) => t && (t.question || t.answer))
@@ -4669,12 +4936,16 @@
           requestId: t.requestId || '',
           question: t.question || '',
           answer: t.answer || '',
-          error: '',
+          error: t.error || '',
+          recovery: t.requestId === state.requestId ? state.recovery : null,
           streaming: Boolean(state.running && state.requestId && t.requestId === state.requestId),
           statusLabel: state.statusLabel || '',
         }));
     }
     const restoredUiMode = normalizeOverlayMode(state.uiMode || state.mode, 'auto');
+    lastQuestion = state.question || '';
+    lastAnswer = state.lastAnswer || '';
+    lastError = overlayTurns.at(-1)?.error || '';
     if (state.running && state.requestId) {
       activeRequestId = state.requestId;
       inlineOverlayRun = false;
@@ -4684,7 +4955,7 @@
       setMode(restoredUiMode);
       ui.thinkingLabel.textContent = state.statusLabel || 'Continuing on this page…';
       setStage('thinking');
-    } else if (state.lastAnswer && state.openOverlay) {
+    } else if ((state.lastAnswer || lastError || state.recovery) && state.openOverlay) {
       lastQuestion = state.question || '';
       lastAnswer = state.lastAnswer;
       lastMode = state.mode || 'auto';

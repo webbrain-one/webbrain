@@ -6045,12 +6045,12 @@ function requestVisibleSidePanelStateRefresh() {
   return refreshPromise;
 }
 
-async function refreshConversationScopeState(tabId = currentTabId, { apply = true } = {}) {
+async function refreshConversationScopeState(tabId = currentTabId, { apply = true, restoreOverlayHandoff = false } = {}) {
   const numericTabId = normalizePlanReviewTabId(tabId);
   if (numericTabId == null) return null;
   let state = null;
   try {
-    state = await sendToBackground('agent_run_state', { tabId: numericTabId });
+    state = await sendToBackground('agent_run_state', { tabId: numericTabId, restoreOverlayHandoff });
   } catch {
     return null;
   }
@@ -6191,7 +6191,7 @@ async function restoreActiveRunState(tabId = currentTabId) {
     await recoverActiveRunAfterFailedConversationClear(numericTabId);
     return;
   }
-  const state = await refreshConversationScopeState(numericTabId);
+  const state = await refreshConversationScopeState(numericTabId, { restoreOverlayHandoff: true });
   if (!state) return;
   const snapshotStillActive = await applyActiveRunState(numericTabId, state);
   if (!snapshotStillActive) return;
@@ -6418,7 +6418,7 @@ async function applyActiveRunState(numericTabId, state, { shouldContinue = () =>
     && sameTabId(currentTabId, numericTabId)
     && sameTabId(renderedTabId, numericTabId);
   if (!shouldApplyState()) return false;
-  hydrateOverlayTurnsIntoPanel(state?.overlayTurns, { skipAssistantForRequestId: requestId });
+  if (state?.overlayTurns?.length) hydrateOverlayTurnsIntoPanel(state.overlayTurns, { skipAssistantForRequestId: requestId });
   if (state?.overlayHandoff) {
     applyOverlaySidePanelHandoff(state.overlayHandoff, numericTabId);
   } else if (state?.focusComposer === true) {

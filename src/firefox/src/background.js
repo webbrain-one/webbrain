@@ -1,3 +1,4 @@
+import { createOverlayRuns } from './overlay-runs.js';
 import { installVoiceCommands } from './voice-commands.js';
 import { registerSelectionSaving } from './ui/saved-selections.js';
 import { getChatHistoryRecord } from './ui/chat-history-store.js';
@@ -1656,6 +1657,7 @@ function openSidebarForContextMenu(tab) {
 async function handleContextMenuAsk(info, tab) {
   const menuItemId = String(info?.menuItemId || '');
   if (menuItemId === CONTEXT_MENU_ACTION_OPEN_SIDEPANEL_ID) {
+    if (openSidebarFromOverlayGesture(tab)) return;
     if (tab?.id) {
       let st = overlayStateByTab.get(tab.id);
       if (!st) {
@@ -2245,11 +2247,21 @@ let firefoxVoiceInputEnabled = true;
 let firefoxDictationEngine = 'auto';
 const activeOverlayTabs = new Set();
 const overlayStateByTab = new Map();
+const overlayRuns = createOverlayRuns({
+  tabs: browser.tabs, states: overlayStateByTab, active: activeOverlayTabs, agent,
+  assertIdle: assertNoActiveTabRun,
+  panelVisible: windowId => !inPageOverlayEnabled || visibleSidebarWindows.has(windowId),
+  launch(action, msg, sender) {
+    launchDetachedRun(action, msg, sender);
+    return detachedRunStarts.get(msg.tabId).promise;
+  },
+});
 
 // After a handoff the sidebar owns the run. When the sidebar is closed while the run
 // is still going, give the page its Thinking Capsule back instead of leaving only the
 // page-level Stop pill.
 async function restoreOverlayAfterPanelClosed(windowId) {
+  if (!inPageOverlayEnabled) return;
   for (const [tabId, st] of [...overlayStateByTab.entries()]) {
     if (!st?.handedOffToSidePanel) continue;
     const tab = await browser.tabs.get(tabId).catch(() => null);
@@ -2276,8 +2288,30 @@ async function restoreOverlayAfterPanelClosed(windowId) {
 // The sidebar page keeps a port open while it is showing; its closing hands the run back.
 const SIDEBAR_PRESENCE_PORT = 'wb-sidebar-overlay-presence';
 const visibleSidebarWindows = new Set();
+// Firefox doesn't propagate a content-script click's user gesture to runtime.onMessage.
+// Only arm the toolbar while the requesting document is showing the handoff hint.
+// Closing the hint or navigating disconnects the port, with no stored draft or mic intent.
+const sidebarGesturePorts = new Map();
+function openSidebarFromOverlayGesture(tab) {
+  const port = sidebarGesturePorts.get(tab?.id);
+  if (!port) return false;
+  browser.sidebarAction.open().then(() => {
+    if (sidebarGesturePorts.get(tab.id) === port) port.postMessage({ ready: true });
+  }).catch(() => {});
+  return true;
+}
 browser.runtime.onConnect.addListener((port) => {
-  if (port?.name !== SIDEBAR_PRESENCE_PORT || port.sender?.id !== browser.runtime.id) return;
+  if (port.sender?.id !== browser.runtime.id) return;
+  if (port.name === 'wb-overlay-sidebar-gesture') {
+    const tabId = port.sender.tab?.id;
+    if (!tabId || port.sender.frameId !== 0) return;
+    sidebarGesturePorts.set(tabId, port);
+    port.onDisconnect.addListener(() => {
+      if (sidebarGesturePorts.get(tabId) === port) sidebarGesturePorts.delete(tabId);
+    });
+    return;
+  }
+  if (port.name !== SIDEBAR_PRESENCE_PORT) return;
   let windowId = null;
   port.onMessage.addListener((message) => {
     if (Number.isInteger(message?.windowId)) {
@@ -2402,8 +2436,10 @@ browser.runtime.onMessage.addListener((msg, sender) => {
       if (stored?.dictationEngine === 'browser') {
         return { ok: true, mode: 'browser_speech' };
       }
-      // Firefox MV2 has no offscreen document API: hand off directly to Sidebar's
-      // native Companion Whisper / WebBrain Cloud dictation controller.
+      // Never queue microphone activation for a later, unrelated sidebar open.
+      if (!visibleSidebarWindows.has(sender.tab.windowId)) {
+        return { ok: false, manualRequired: true };
+      }
       let st = overlayStateByTab.get(tabId);
       if (!st) {
         st = { turns: [] };
@@ -2412,63 +2448,57 @@ browser.runtime.onMessage.addListener((msg, sender) => {
       st.handedOffToSidePanel = true;
       st.openOverlay = false;
       st.focusComposerOnSidePanel = true;
-      st.startDictationOnSidePanel = true;
       activeOverlayTabs.delete(tabId);
       browser.runtime.sendMessage({ target: 'sidepanel', action: 'start_dictation', tabId }).catch(() => {});
-      return browser.sidebarAction?.open?.()
-        .then(() => ({ ok: true, handedOff: true }))
-        .catch(() => ({ ok: false, manualRequired: true, error: 'Open WebBrain sidebar to dictate with Whisper.' }));
+      return { ok: true, handedOff: true };
     }).catch((err) => ({ ok: false, error: err?.message || 'Could not start dictation.' }));
   }
   if (msg.type === 'WB_OVERLAY_OPEN_SIDEPANEL') {
     const tabId = sender?.tab?.id;
-    const openPromise = browser.sidebarAction?.open?.();
-    if (!openPromise) return Promise.resolve({ ok: false, manualRequired: true });
-    return openPromise.then(() => {
-      if (tabId) {
-        let st = overlayStateByTab.get(tabId);
-        if (!st) {
-          st = { turns: [] };
-          overlayStateByTab.set(tabId, st);
-        }
-        const commandText = typeof msg.commandText === 'string'
-          ? msg.commandText.trim().slice(0, 12000)
-          : '';
-        const draftText = !commandText && typeof msg.draftText === 'string'
-          ? msg.draftText.slice(0, 12000)
-          : '';
-        const handoff = (commandText || draftText)
-          ? {
-            id: `ovh-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-            commandText,
-            draftText,
-            autoSubmit: commandText ? msg.autoSubmit === true : false,
-          }
-          : null;
-        st.handedOffToSidePanel = true;
-        st.openOverlay = false;
-        st.focusComposerOnSidePanel = true;
-        if (msg.startDictation === true) st.startDictationOnSidePanel = true;
-        if (handoff) st.pendingSidepanelHandoff = handoff;
-        activeOverlayTabs.delete(tabId);
-        const overlayTurns = Array.isArray(st.turns)
-          ? st.turns.map(t => ({
-            requestId: t.requestId,
-            question: t.question,
-            answer: t.answer,
-            createdAt: t.createdAt,
-          }))
-          : [];
-        browser.runtime.sendMessage({
-          target: 'sidepanel',
-          action: msg.startDictation === true
-            ? 'start_dictation'
-            : (handoff ? 'overlay_handoff' : 'focus_composer'),
-          tabId,
-          ...(handoff ? { handoff } : {}),
-          overlayTurns,
-        }).catch(() => {});
+    if (!tabId || sender.frameId !== 0) return Promise.resolve({ ok: false });
+    const openPromise = browser.sidebarAction?.isOpen?.({ windowId: sender.tab.windowId });
+    if (!openPromise) return Promise.resolve({ ok: false, error: 'Open WebBrain from the toolbar.' });
+    return openPromise.then((open) => {
+      if (!open) return { ok: false, manualRequired: true };
+      let st = overlayStateByTab.get(tabId);
+      if (!st) {
+        st = { turns: [] };
+        overlayStateByTab.set(tabId, st);
       }
+      const commandText = typeof msg.commandText === 'string'
+        ? msg.commandText.trim().slice(0, 12000)
+        : '';
+      const draftText = !commandText && typeof msg.draftText === 'string'
+        ? msg.draftText.slice(0, 12000)
+        : '';
+      const handoff = (commandText || draftText)
+        ? {
+          id: `ovh-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          commandText,
+          draftText,
+          autoSubmit: commandText ? msg.autoSubmit === true : false,
+        }
+        : null;
+      st.handedOffToSidePanel = true;
+      st.openOverlay = false;
+      st.focusComposerOnSidePanel = true;
+      if (handoff) st.pendingSidepanelHandoff = handoff;
+      activeOverlayTabs.delete(tabId);
+      const overlayTurns = Array.isArray(st.turns)
+        ? st.turns.map(t => ({
+          requestId: t.requestId,
+          question: t.question,
+          answer: t.answer,
+          createdAt: t.createdAt,
+        }))
+        : [];
+      browser.runtime.sendMessage({
+        target: 'sidepanel',
+        action: handoff ? 'overlay_handoff' : 'focus_composer',
+        tabId,
+        ...(handoff ? { handoff } : {}),
+        overlayTurns,
+      }).catch(() => {});
       return { ok: true };
     }).catch(() => ({ ok: false, manualRequired: true }));
   }
@@ -2577,7 +2607,7 @@ browser.runtime.onMessage.addListener((msg, sender) => {
   }
   if (msg.type === 'WB_OVERLAY_GET_STATE') {
     const tabId = sender?.tab?.id;
-    const state = tabId ? overlayStateByTab.get(tabId) : null;
+    const state = tabId && sender.frameId === 0 ? overlayStateByTab.get(tabId) : null;
     const shouldOpenOverlay = state?.openOverlay === true && !state?.handedOffToSidePanel;
     if (state && shouldOpenOverlay) state.openOverlay = false;
     return Promise.resolve({
@@ -2589,11 +2619,13 @@ browser.runtime.onMessage.addListener((msg, sender) => {
       uiMode: state?.uiMode || state?.mode || 'auto',
       statusLabel: state?.statusLabel || '',
       lastAnswer: state?.lastAnswer || '',
+      recovery: state?.runSettled && !state.handedOffToSidePanel ? overlayRuns.currentRecovery(tabId, state) : null,
       turns: Array.isArray(state?.turns)
         ? state.turns.map((t) => ({
           requestId: t.requestId || '',
           question: t.question || '',
           answer: t.answer || '',
+          error: t.error || '',
         }))
         : [],
       openOverlay: shouldOpenOverlay,
@@ -2601,12 +2633,11 @@ browser.runtime.onMessage.addListener((msg, sender) => {
   }
   if (msg.type === 'WB_OVERLAY_ABORT') {
     const tabId = sender?.tab?.id;
-    if (tabId) {
-      const st = overlayStateByTab.get(tabId);
-      if (st) {
-        st.aborted = true;
-        st.openOverlay = false;
-      }
+    const st = overlayStateByTab.get(tabId);
+    if (tabId && sender.frameId === 0 && activeOverlayTabs.has(tabId) && st?.requestId === msg.requestId) {
+      st.aborted = true;
+      st.openOverlay = false;
+      st.turns.pop();
       activeOverlayTabs.delete(tabId);
       handleMessage({ target: 'background', action: 'abort', tabId }, sender).catch(() => {});
     }
@@ -2615,8 +2646,6 @@ browser.runtime.onMessage.addListener((msg, sender) => {
   if (msg.type === 'WB_OVERLAY_CLEAR') {
     const tabId = sender?.tab?.id;
     if (!tabId) return Promise.resolve({ ok: false });
-    activeOverlayTabs.delete(tabId);
-    overlayStateByTab.delete(tabId);
     return handleMessage({ target: 'background', action: 'clear_conversation', tabId }, sender)
       .then(() => ({ ok: true }))
       .catch(e => ({ ok: false, error: e?.message || String(e) }));
@@ -2669,99 +2698,8 @@ browser.runtime.onMessage.addListener((msg, sender) => {
       return { ok: true, actions };
     })().catch(() => ({ ok: true, actions: [] }));
   }
-  if (msg.type === 'WB_OVERLAY_RUN') {
-    const tabId = sender?.tab?.id;
-    const text = typeof msg.text === 'string' ? msg.text.trim() : '';
-    const attachments = Array.isArray(msg.attachments) ? msg.attachments.slice(0, 6) : [];
-    if (!tabId || (!text && attachments.length === 0)) {
-      return Promise.resolve({ ok: false, error: 'Enter a question or attach a file.' });
-    }
-    const effectiveText = text || 'Analyze the attached file(s).';
-    const displayQuestion = typeof msg.displayQuestion === 'string' && msg.displayQuestion.trim()
-      ? msg.displayQuestion.trim()
-      : (text || attachments.map(a => a?.name).filter(Boolean).join(', ') || effectiveText);
-    const rawMode = String(msg.mode || 'auto').toLowerCase();
-    const mode = ['auto', 'ask', 'act', 'dev'].includes(rawMode) ? rawMode : 'auto';
-    const rawUiMode = String(msg.uiMode || '').toLowerCase();
-    const uiMode = ['auto', 'ask', 'act'].includes(rawUiMode)
-      ? rawUiMode
-      : (mode === 'dev' ? 'act' : mode);
-    const requestId = typeof msg.requestId === 'string' && msg.requestId
-      ? msg.requestId
-      : `ov-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    const prevTurns = Array.isArray(overlayStateByTab.get(tabId)?.turns)
-      ? overlayStateByTab.get(tabId).turns
-      : [];
-    const turn = { requestId, question: displayQuestion, answer: '', createdAt: Date.now() };
-    const state = {
-      requestId,
-      question: displayQuestion,
-      mode,
-      uiMode,
-      statusLabel: mode === 'act' ? 'Inspecting page…' : (mode === 'auto' ? 'Thinking…' : 'Reading page…'),
-      lastAnswer: '',
-      openOverlay: false,
-      aborted: false,
-      handedOffToSidePanel: false,
-      runSettled: false,
-      turns: [...prevTurns.slice(-19), turn],
-    };
-    overlayStateByTab.set(tabId, state);
-    activeOverlayTabs.add(tabId);
-    return handleMessage({
-      target: 'background',
-      action: 'chat',
-      tabId,
-      text: effectiveText,
-      mode,
-      requestId,
-      ...(attachments.length ? { attachments } : {}),
-      ...(msg.recommendedAction && typeof msg.recommendedAction === 'object'
-        ? { recommendedAction: msg.recommendedAction }
-        : {}),
-    }, sender).then(async (res) => {
-      activeOverlayTabs.delete(tabId);
-      state.runSettled = true;
-      if (typeof res?.content === 'string') turn.answer = res.content;
-      if (state.handedOffToSidePanel && !state.aborted) {
-        // The sidebar that took the run may have been closed since; then the page shows the result.
-        const runTab = await browser.tabs.get(tabId).catch(() => null);
-        if (runTab && !visibleSidebarWindows.has(runTab.windowId)) {
-          state.handedOffToSidePanel = false;
-        }
-      }
-      if (state.handedOffToSidePanel) return { ok: true, handedOff: true };
-      const outcome = state.aborted
-        ? { ok: true, aborted: true }
-        : { ok: true, ...res };
-      if (!state.aborted) {
-        state.lastAnswer = typeof res?.content === 'string' ? res.content : '';
-        state.openOverlay = false;
-      }
-      browser.tabs.sendMessage(tabId, {
-        type: 'WB_OVERLAY_RUN_COMPLETE',
-        requestId,
-        ...outcome,
-      }).catch(() => {
-        if (!state.aborted && !state.handedOffToSidePanel && state.lastAnswer) {
-          state.openOverlay = true;
-        }
-      });
-      return outcome;
-    }).catch((err) => {
-      activeOverlayTabs.delete(tabId);
-      state.runSettled = true;
-      if (state.handedOffToSidePanel) return { ok: true, handedOff: true };
-      const outcome = state.aborted
-        ? { ok: true, aborted: true }
-        : { ok: false, error: err?.message || String(err) };
-      browser.tabs.sendMessage(tabId, {
-        type: 'WB_OVERLAY_RUN_COMPLETE',
-        requestId,
-        ...outcome,
-      }).catch(() => {});
-      return outcome;
-    });
+  if (msg.type === 'WB_OVERLAY_RUN' || msg.type === 'WB_OVERLAY_RECOVER') {
+    return overlayRuns.run(msg, sender);
   }
 });
 
@@ -2774,6 +2712,7 @@ browser.tabs.onRemoved.addListener((tabId) => {
 // overlay runs or fall back to Firefox sidebar on restricted/internal pages.
 browser.browserAction.onClicked.addListener((tab) => {
   if (!tab?.id) return;
+  if (openSidebarFromOverlayGesture(tab)) return;
   if (activeOverlayTabs.has(tab.id)) {
     let st = overlayStateByTab.get(tab.id);
     if (!st) {
@@ -3367,19 +3306,7 @@ function sendAgentUpdate(tabId, requestId, type, data) {
     runId: event?.runId || agent.currentRunId.get(tabId) || null,
     seq: event?.seq || null, type, data: event?.data ?? data,
   }).catch(() => {});
-  if (activeOverlayTabs.has(tabId)) {
-    const payload = event?.data ?? data;
-    const st = overlayStateByTab.get(tabId);
-    if (st && type === 'tool_call' && payload?.name) {
-      st.statusLabel = `Running ${String(payload.name).replace(/_/g, ' ')}…`;
-    }
-    browser.tabs.sendMessage(tabId, {
-      type: 'WB_OVERLAY_AGENT_UPDATE',
-      requestId,
-      eventType: type,
-      data: payload,
-    }).catch(() => {});
-  }
+  if (typeof overlayRuns !== 'undefined') overlayRuns.update(tabId, requestId, type, event?.data ?? data);
 }
 
 // Alert only for newly emitted plans. Journal replay never passes through
@@ -4540,8 +4467,6 @@ async function handleMessage(msg, sender) {
       if (recoveringHistoryTabs.has(tabId)) throw new Error('Conversation recovery is in progress.');
       let clearedContextMenuPromptId = null;
       if (tabId) {
-        if (typeof activeOverlayTabs !== 'undefined') activeOverlayTabs.delete(tabId);
-        if (typeof overlayStateByTab !== 'undefined') overlayStateByTab.delete(tabId);
         const conversationId = await agent.getConversationId(tabId);
         await stopActiveRunBeforeConversationClear(tabId);
         const commitSchedulerClear = async () => {
@@ -4561,6 +4486,11 @@ async function handleMessage(msg, sender) {
         }
         clearedContextMenuPromptId = tabChatClearResult.clearedContextMenuPromptId || null;
         await agent.clearConversation(tabId);
+        if (typeof overlayStateByTab !== 'undefined') {
+          activeOverlayTabs.delete(tabId);
+          overlayStateByTab.delete(tabId);
+          browser.tabs.sendMessage(tabId, { type: 'WB_OVERLAY_CLEARED' }, { frameId: 0 }).catch(() => {});
+        }
         clearRunUiSnapshot(tabId);
         browser.runtime.sendMessage({
           target: 'sidepanel',
@@ -4596,6 +4526,11 @@ async function handleMessage(msg, sender) {
         await scheduler.cancelForConversation(tabId, conversationId).catch(error => {
           console.warn('[WebBrain] Could not cancel recovered conversation schedules:', error);
         });
+        if (typeof overlayStateByTab !== 'undefined') {
+          activeOverlayTabs.delete(tabId);
+          overlayStateByTab.delete(tabId);
+          browser.tabs.sendMessage(tabId, { type: 'WB_OVERLAY_CLEARED' }, { frameId: 0 }).catch(() => {});
+        }
         clearRunUiSnapshot(tabId);
         return { ok: true, ...state, record };
       } finally {
@@ -4676,11 +4611,15 @@ async function handleMessage(msg, sender) {
       const unappliedSteeringCount = activeState.running || starting
         ? 0 : Number(await agent.unappliedSteeringCount?.(tabId)) || 0;
       const overlayState = typeof overlayStateByTab !== 'undefined' ? overlayStateByTab.get(tabId) : null;
-      const focusComposer = overlayState?.focusComposerOnSidePanel === true;
+      // Startup and tab-switch probes also read agent_run_state. Only the
+      // panel restoring this tab is about to apply a one-shot handoff.
+      const takeHandoff = msg.restoreOverlayHandoff === true
+        && sender?.url?.split(/[?#]/)[0] === browser.runtime.getURL('src/ui/sidepanel.html');
+      const focusComposer = takeHandoff && overlayState?.focusComposerOnSidePanel === true;
       if (focusComposer) overlayState.focusComposerOnSidePanel = false;
-      const startDictation = overlayState?.startDictationOnSidePanel === true;
+      const startDictation = takeHandoff && overlayState?.startDictationOnSidePanel === true;
       if (startDictation) overlayState.startDictationOnSidePanel = false;
-      const overlayHandoff = overlayState?.pendingSidepanelHandoff || null;
+      const overlayHandoff = takeHandoff && overlayState?.pendingSidepanelHandoff || null;
       if (overlayHandoff) overlayState.pendingSidepanelHandoff = null;
       return {
         ok: true,
@@ -5455,6 +5394,8 @@ browser.commands.onCommand.addListener(async (command, tab) => {
     }
     // Call sidebarAction.open() synchronously while Firefox's command user gesture is active.
     const openPromise = browser.sidebarAction?.open?.();
+    if (!openPromise) return;
+    try { await openPromise; } catch { return; }
     if (tab?.id) {
       let st = overlayStateByTab.get(tab.id);
       if (!st) {
@@ -5464,12 +5405,13 @@ browser.commands.onCommand.addListener(async (command, tab) => {
       st.handedOffToSidePanel = true;
       st.openOverlay = false;
       st.focusComposerOnSidePanel = true;
-      st.startDictationOnSidePanel = true;
+      st.startDictationOnSidePanel = !visibleSidebarWindows.has(tab.windowId);
       activeOverlayTabs.delete(tab.id);
       browser.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_DISMISS' }).catch(() => {});
-      browser.runtime.sendMessage({ target: 'sidepanel', action: 'start_dictation', tabId: tab.id }).catch(() => {});
+      if (!st.startDictationOnSidePanel) {
+        browser.runtime.sendMessage({ target: 'sidepanel', action: 'start_dictation', tabId: tab.id }).catch(() => {});
+      }
     }
-    if (openPromise) await openPromise.catch(() => {});
     return;
   }
   const scaleAction = uiScaleCommandAction(command);

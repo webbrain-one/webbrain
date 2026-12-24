@@ -1,3 +1,4 @@
+import { createOverlayRuns } from './overlay-runs.js';
 import { installVoiceCommands } from './voice-commands.js';
 import { registerSelectionSaving } from './ui/saved-selections.js';
 import { getChatHistoryRecord } from './ui/chat-history-store.js';
@@ -2617,19 +2618,7 @@ function sendAgentUpdate(tabId, requestId, type, data) {
     type,
     data: event?.data ?? data,
   }).catch(() => {});
-  if (activeOverlayTabs.has(tabId)) {
-    const payload = event?.data ?? data;
-    const st = overlayStateByTab.get(tabId);
-    if (st && type === 'tool_call' && payload?.name) {
-      st.statusLabel = `Running ${String(payload.name).replace(/_/g, ' ')}…`;
-    }
-    chrome.tabs.sendMessage(tabId, {
-      type: 'WB_OVERLAY_AGENT_UPDATE',
-      requestId,
-      eventType: type,
-      data: payload,
-    }).catch(() => {});
-  }
+  if (typeof overlayRuns !== 'undefined') overlayRuns.update(tabId, requestId, type, event?.data ?? data);
 }
 
 // Alert only for newly emitted plans. Journal replay never passes through
@@ -3036,11 +3025,21 @@ const IN_PAGE_OVERLAY_SETTING_KEY = 'inPageOverlayEnabled';
 let inPageOverlayEnabled = true;
 const activeOverlayTabs = new Set();
 const overlayStateByTab = new Map();
+const overlayRuns = createOverlayRuns({
+  tabs: chrome.tabs, states: overlayStateByTab, active: activeOverlayTabs, agent,
+  assertIdle: assertNoActiveTabRun,
+  panelVisible: windowId => !inPageOverlayEnabled || sidePanelPresence.isVisibleInWindow(windowId),
+  launch(action, msg, sender) {
+    launchDetachedRun(action, msg, sender);
+    return detachedRunStarts.get(msg.tabId).promise;
+  },
+});
 
 // After a handoff the Side Panel owns the run. When that panel is closed while the
 // run is still going, give the page its Thinking Capsule back (and keep the overlay
 // able to show the final answer) instead of leaving only the page-level Stop pill.
 async function restoreOverlayAfterPanelClosed(windowId) {
+  if (!inPageOverlayEnabled) return;
   for (const [tabId, st] of [...overlayStateByTab.entries()]) {
     if (!st?.handedOffToSidePanel) continue;
     const tab = await chrome.tabs.get(tabId).catch(() => null);
@@ -3513,7 +3512,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
   if (msg.type === 'WB_OVERLAY_GET_STATE') {
     const tabId = sender?.tab?.id;
-    const state = tabId ? overlayStateByTab.get(tabId) : null;
+    const state = tabId && sender.frameId === 0 ? overlayStateByTab.get(tabId) : null;
     const shouldOpenOverlay = state?.openOverlay === true && !state?.handedOffToSidePanel;
     if (state && shouldOpenOverlay) state.openOverlay = false;
     sendResponse({
@@ -3525,11 +3524,13 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       uiMode: state?.uiMode || state?.mode || 'auto',
       statusLabel: state?.statusLabel || '',
       lastAnswer: state?.lastAnswer || '',
+      recovery: state?.runSettled && !state.handedOffToSidePanel ? overlayRuns.currentRecovery(tabId, state) : null,
       turns: Array.isArray(state?.turns)
         ? state.turns.map((t) => ({
           requestId: t.requestId || '',
           question: t.question || '',
           answer: t.answer || '',
+          error: t.error || '',
         }))
         : [],
       openOverlay: shouldOpenOverlay,
@@ -3538,12 +3539,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
   if (msg.type === 'WB_OVERLAY_ABORT') {
     const tabId = sender?.tab?.id;
-    if (tabId) {
-      const st = overlayStateByTab.get(tabId);
-      if (st) {
-        st.aborted = true;
-        st.openOverlay = false;
-      }
+    const st = overlayStateByTab.get(tabId);
+    if (tabId && sender.frameId === 0 && activeOverlayTabs.has(tabId) && st?.requestId === msg.requestId) {
+      st.aborted = true;
+      st.openOverlay = false;
+      st.turns.pop();
       activeOverlayTabs.delete(tabId);
       handleMessage({ target: 'background', action: 'abort', tabId }, sender).catch(() => {});
     }
@@ -3556,8 +3556,6 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       sendResponse({ ok: false });
       return false;
     }
-    activeOverlayTabs.delete(tabId);
-    overlayStateByTab.delete(tabId);
     handleMessage({ target: 'background', action: 'clear_conversation', tabId }, sender)
       .then(() => sendResponse({ ok: true }))
       .catch(e => sendResponse({ ok: false, error: e?.message || String(e) }));
@@ -3615,106 +3613,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     })().catch(() => sendResponse({ ok: true, actions: [] }));
     return true;
   }
-  if (msg.type === 'WB_OVERLAY_RUN') {
-    const tabId = sender?.tab?.id;
-    const text = typeof msg.text === 'string' ? msg.text.trim() : '';
-    const attachments = Array.isArray(msg.attachments) ? msg.attachments.slice(0, 6) : [];
-    if (!tabId || (!text && attachments.length === 0)) {
-      sendResponse({ ok: false, error: 'Enter a question or attach a file.' });
-      return false;
-    }
-    const effectiveText = text || 'Analyze the attached file(s).';
-    const displayQuestion = typeof msg.displayQuestion === 'string' && msg.displayQuestion.trim()
-      ? msg.displayQuestion.trim()
-      : (text || attachments.map(a => a?.name).filter(Boolean).join(', ') || effectiveText);
-    const rawMode = String(msg.mode || 'auto').toLowerCase();
-    const mode = ['auto', 'ask', 'act', 'dev'].includes(rawMode) ? rawMode : 'auto';
-    const rawUiMode = String(msg.uiMode || '').toLowerCase();
-    const uiMode = ['auto', 'ask', 'act'].includes(rawUiMode)
-      ? rawUiMode
-      : (mode === 'dev' ? 'act' : mode);
-    const requestId = typeof msg.requestId === 'string' && msg.requestId
-      ? msg.requestId
-      : `ov-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    const prevTurns = Array.isArray(overlayStateByTab.get(tabId)?.turns)
-      ? overlayStateByTab.get(tabId).turns
-      : [];
-    const turn = { requestId, question: displayQuestion, answer: '', createdAt: Date.now() };
-    const state = {
-      requestId,
-      question: displayQuestion,
-      mode,
-      uiMode,
-      statusLabel: mode === 'act' ? 'Inspecting page…' : (mode === 'auto' ? 'Thinking…' : 'Reading page…'),
-      lastAnswer: '',
-      openOverlay: false,
-      aborted: false,
-      handedOffToSidePanel: false,
-      runSettled: false,
-      turns: [...prevTurns.slice(-19), turn],
-    };
-    overlayStateByTab.set(tabId, state);
-    activeOverlayTabs.add(tabId);
-    handleMessage({
-      target: 'background',
-      action: 'chat',
-      tabId,
-      text: effectiveText,
-      mode,
-      requestId,
-      ...(attachments.length ? { attachments } : {}),
-      ...(msg.recommendedAction && typeof msg.recommendedAction === 'object'
-        ? { recommendedAction: msg.recommendedAction }
-        : {}),
-    }, sender).then(async (res) => {
-      activeOverlayTabs.delete(tabId);
-      state.runSettled = true;
-      if (typeof res?.content === 'string') turn.answer = res.content;
-      if (state.handedOffToSidePanel && !state.aborted) {
-        // The panel that took the run may have been closed since; then the page shows the result.
-        const runTab = await chrome.tabs.get(tabId).catch(() => null);
-        if (runTab && !sidePanelPresence.isVisibleInWindow(runTab.windowId)) {
-          state.handedOffToSidePanel = false;
-        }
-      }
-      if (state.handedOffToSidePanel) {
-        sendResponse({ ok: true, handedOff: true });
-        return;
-      }
-      const outcome = state.aborted
-        ? { ok: true, aborted: true }
-        : { ok: true, ...res };
-      if (!state.aborted) {
-        state.lastAnswer = typeof res?.content === 'string' ? res.content : '';
-        state.openOverlay = false;
-      }
-      chrome.tabs.sendMessage(tabId, {
-        type: 'WB_OVERLAY_RUN_COMPLETE',
-        requestId,
-        ...outcome,
-      }).catch(() => {
-        if (!state.aborted && !state.handedOffToSidePanel && state.lastAnswer) {
-          state.openOverlay = true;
-        }
-      });
-      sendResponse(outcome);
-    }).catch((err) => {
-      activeOverlayTabs.delete(tabId);
-      state.runSettled = true;
-      if (state.handedOffToSidePanel) {
-        sendResponse({ ok: true, handedOff: true });
-        return;
-      }
-      const outcome = state.aborted
-        ? { ok: true, aborted: true }
-        : { ok: false, error: err?.message || String(err) };
-      chrome.tabs.sendMessage(tabId, {
-        type: 'WB_OVERLAY_RUN_COMPLETE',
-        requestId,
-        ...outcome,
-      }).catch(() => {});
-      sendResponse(outcome);
-    });
+  if (msg.type === 'WB_OVERLAY_RUN' || msg.type === 'WB_OVERLAY_RECOVER') {
+    overlayRuns.run(msg, sender).then(sendResponse, error => sendResponse({ ok: false, error: error.message }));
     return true;
   }
 });
@@ -5304,8 +5204,6 @@ async function handleMessage(msg, sender) {
       if (recoveringHistoryTabs.has(tabId)) throw new Error('Conversation recovery is in progress.');
       let clearedContextMenuPromptId = null;
       if (tabId) {
-        if (typeof activeOverlayTabs !== 'undefined') activeOverlayTabs.delete(tabId);
-        if (typeof overlayStateByTab !== 'undefined') overlayStateByTab.delete(tabId);
         const conversationId = await agent.getConversationId(tabId);
         await stopActiveRunBeforeConversationClear(tabId);
         const commitSchedulerClear = async () => {
@@ -5325,6 +5223,11 @@ async function handleMessage(msg, sender) {
         }
         clearedContextMenuPromptId = tabChatClearResult.clearedContextMenuPromptId || null;
         await agent.clearConversation(tabId);
+        if (typeof overlayStateByTab !== 'undefined') {
+          activeOverlayTabs.delete(tabId);
+          overlayStateByTab.delete(tabId);
+          chrome.tabs.sendMessage(tabId, { type: 'WB_OVERLAY_CLEARED' }, { frameId: 0 }).catch(() => {});
+        }
         clearRunUiSnapshot(tabId);
         chrome.runtime.sendMessage({
           target: 'sidepanel',
@@ -5360,6 +5263,11 @@ async function handleMessage(msg, sender) {
         await scheduler.cancelForConversation(tabId, conversationId).catch(error => {
           console.warn('[WebBrain] Could not cancel recovered conversation schedules:', error);
         });
+        if (typeof overlayStateByTab !== 'undefined') {
+          activeOverlayTabs.delete(tabId);
+          overlayStateByTab.delete(tabId);
+          chrome.tabs.sendMessage(tabId, { type: 'WB_OVERLAY_CLEARED' }, { frameId: 0 }).catch(() => {});
+        }
         clearRunUiSnapshot(tabId);
         return { ok: true, ...state, record };
       } finally {
@@ -5449,11 +5357,15 @@ async function handleMessage(msg, sender) {
       const unappliedSteeringCount = activeState.running || starting
         ? 0 : Number(await agent.unappliedSteeringCount?.(tabId)) || 0;
       const overlayState = typeof overlayStateByTab !== 'undefined' ? overlayStateByTab.get(tabId) : null;
-      const focusComposer = overlayState?.focusComposerOnSidePanel === true;
+      // Startup and tab-switch probes also read agent_run_state. Only the
+      // panel restoring this tab is about to apply a one-shot handoff.
+      const takeHandoff = msg.restoreOverlayHandoff === true
+        && sender?.url?.split(/[?#]/)[0] === chrome.runtime.getURL('src/ui/sidepanel.html');
+      const focusComposer = takeHandoff && overlayState?.focusComposerOnSidePanel === true;
       if (focusComposer) overlayState.focusComposerOnSidePanel = false;
-      const startDictation = overlayState?.startDictationOnSidePanel === true;
+      const startDictation = takeHandoff && overlayState?.startDictationOnSidePanel === true;
       if (startDictation) overlayState.startDictationOnSidePanel = false;
-      const overlayHandoff = overlayState?.pendingSidepanelHandoff || null;
+      const overlayHandoff = takeHandoff && overlayState?.pendingSidepanelHandoff || null;
       if (overlayHandoff) overlayState.pendingSidepanelHandoff = null;
       return {
         ok: true,

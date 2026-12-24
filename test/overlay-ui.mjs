@@ -19,6 +19,58 @@ test('chrome and firefox overlay-ui.js are byte-identical and avoid innerHTML', 
   assert.equal(/\.innerHTML\s*=/.test(chromeSrc), false, 'overlay-ui.js must not assign innerHTML');
 });
 
+test('only the latest failed overlay turn in the originating top frame can resume', async () => {
+  for (const browser of ['chrome', 'firefox']) {
+    const { createOverlayRuns } = await import(`../src/${browser}/src/overlay-runs.js`);
+    const states = new Map(), active = new Set();
+    const calls = [], choices = [];
+    const offer = { recoveryId: 'live', retryMode: 'resume', message: 'Stopped.' };
+    const sender = { tab: { id: 5 }, frameId: 0 };
+    let pending = offer;
+    const runs = createOverlayRuns({
+      tabs: { sendMessage: async () => ({ ok: true }) }, states, active,
+      assertIdle: () => assert.equal(active.size, 0),
+      agent: {
+        _pendingFailureRecoveryForUi: () => pending,
+        requestFailureRecovery(...args) {
+          choices.push(args);
+          pending = null;
+          return { ok: true, continue: true };
+        },
+      },
+      launch(action, msg) {
+        calls.push({ action, ...msg });
+        return new Promise(resolve => queueMicrotask(() => {
+          if (action === 'chat') runs.update(5, msg.requestId, 'failure_recovery', offer);
+          resolve({ content: action === 'chat' ? 'Stopped.' : 'Recovered.', updates: ['private tool data'] });
+        }));
+      },
+    });
+    const first = await runs.run({ type: 'WB_OVERLAY_RUN', requestId: 'first', text: 'Original task', mode: 'ask' }, sender);
+    assert.deepEqual(first.recovery, offer);
+    assert.equal(first.updates, undefined);
+    const retry = {
+      type: 'WB_OVERLAY_RECOVER', requestId: 'next', failedRequestId: 'first',
+      recoveryId: 'live', choice: 'retry', tabId: 99, text: 'Different task', mode: 'act',
+      attachments: [{ name: 'different.txt' }], recommendedAction: { id: 'other' },
+    };
+    assert.equal((await runs.run(retry, { ...sender, frameId: 1 })).ok, false);
+    assert.equal((await runs.run(retry, { ...sender, tab: { id: 99 } })).ok, false);
+    assert.equal((await runs.run({ ...retry, recoveryId: 'expired' }, sender)).ok, false);
+    assert.equal((await runs.run({ ...retry, failedRequestId: 'old' }, sender)).ok, false);
+    assert.equal(choices.length, 0);
+    const [resumed, duplicate] = await Promise.all([runs.run(retry, sender), runs.run(retry, sender)]);
+    assert.equal(duplicate.ok, false);
+    assert.equal(resumed.content, 'Recovered.');
+    assert.deepEqual(choices, [[5, 'live', 'retry', 'next']]);
+    assert.deepEqual(calls[1], { action: 'continue', tabId: 5, requestId: 'next', mode: 'ask' });
+    assert.equal(calls.length, 2);
+    assert.equal(states.get(5).turns.length, 1);
+    assert.equal(states.get(5).turns[0].question, 'Original task');
+    assert.equal(active.size, 0);
+  }
+});
+
 test('background canUseInPageOverlayUrl filters restricted browser and store URLs', () => {
   for (const bgPath of [chromeBgPath, firefoxBgPath]) {
     const src = readFileSync(bgPath, 'utf8');
@@ -149,6 +201,93 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
       await p.addScriptTag({ content: overlaySrc });
       return p;
     };
+
+    // Firefox cannot open a closed sidebar from a content-script click. Keep
+    // the draft editable while waiting for a trusted toolbar action.
+    const gesturePage = await createMockPage('<main>Sidebar handoff</main>');
+    await gesturePage.evaluate(() => {
+      const runtime = window.chrome.runtime;
+      const original = runtime.sendMessage;
+      runtime.sendMessage = (msg, callback) => {
+        if (msg.type !== 'WB_OVERLAY_DICTATION' && msg.type !== 'WB_OVERLAY_OPEN_SIDEPANEL') {
+          return original(msg, callback);
+        }
+        window.__wbSent.push(msg);
+        callback(window.sidebarOpen ? { ok: true } : { ok: false, manualRequired: true });
+      };
+      runtime.connect = ({ name }) => {
+        window.portName = name;
+        return {
+          disconnect: () => { window.portName = ''; },
+          onMessage: { addListener: fn => { window.sidebarReady = fn; } },
+        };
+      };
+      for (const fn of window.__wbListeners) fn({ type: 'WB_OVERLAY_TOGGLE' }, {}, () => {});
+    });
+    await gesturePage.keyboard.type('Draft');
+    await gesturePage.evaluate(() => window.__webbrainOverlayUi.clickMic());
+    assert.match(await gesturePage.evaluate(() => window.__webbrainOverlayUi.getDictationText()), /toolbar.*microphone/);
+    assert.equal(await gesturePage.evaluate(() => window.portName), 'wb-overlay-sidebar-gesture');
+    await gesturePage.keyboard.press('Escape');
+    assert.equal(await gesturePage.evaluate(() => window.portName), '');
+    await gesturePage.evaluate(() => {
+      window.sidebarReady({ ready: true });
+      for (const fn of window.__wbListeners) fn({ type: 'WB_OVERLAY_TOGGLE' }, {}, () => {});
+      window.__webbrainOverlayUi.clickSidePanelButton();
+    });
+    assert.match(await gesturePage.evaluate(() => window.__webbrainOverlayUi.getDictationText()), /Alt\+Shift\+W/);
+    assert.equal(await gesturePage.evaluate(() => window.__webbrainOverlayUi.getBarInputValue()), 'Draft');
+    await gesturePage.keyboard.type(' edited');
+    await gesturePage.evaluate(() => {
+      window.sidebarOpen = true;
+      window.sidebarReady({ ready: true });
+    });
+    const transferred = await gesturePage.evaluate(() => ({
+      stage: window.__webbrainOverlayUi.getStage(),
+      drafts: window.__wbSent.filter(msg => msg.type === 'WB_OVERLAY_OPEN_SIDEPANEL').map(msg => msg.draftText),
+      micRequests: window.__wbSent.filter(msg => msg.startDictation || msg.type === 'WB_OVERLAY_DICTATION').length,
+    }));
+    assert.deepEqual(transferred, { stage: 'idle', drafts: ['Draft', 'Draft edited'], micRequests: 1 });
+    await gesturePage.close();
+
+    const filesPage = await createMockPage('<main>File reader</main>');
+    await filesPage.evaluate(() => {
+      const attach = Element.prototype.attachShadow;
+      Element.prototype.attachShadow = function (options) {
+        const root = attach.call(this, options);
+        if (this.id === 'webbrain-overlay-host') window.fileRoot = root;
+        return root;
+      };
+      for (const fn of window.__wbListeners) fn({ type: 'WB_OVERLAY_TOGGLE' }, {}, () => {});
+      window.pickFile = name => {
+        const input = fileRoot.querySelector('input[type=file]');
+        const data = new DataTransfer();
+        data.items.add(new File([name], name, { type: 'text/plain' }));
+        input.files = data.files;
+        input.dispatchEvent(new Event('change'));
+      };
+      pickFile('first.txt');
+      pickFile('second.txt');
+      fileRoot.activeElement.value = 'Read both files';
+      fileRoot.activeElement.form.requestSubmit();
+      fileRoot.activeElement.form.requestSubmit();
+    });
+    await filesPage.waitForFunction(() => window.__webbrainOverlayUi.getStage() === 'overlay');
+    assert.deepEqual(await filesPage.evaluate(() => window.__wbSent
+      .filter(msg => msg.type === 'WB_OVERLAY_RUN').map(msg => msg.attachments?.map(file => file.textContent))),
+    [['first.txt', 'second.txt']], 'An immediate double submit waits for both files and sends once');
+    await filesPage.evaluate(() => {
+      pickFile('removed.txt');
+      fileRoot.activeElement.value = '/reset';
+      fileRoot.activeElement.form.requestSubmit();
+    });
+    await filesPage.waitForFunction(() => window.__webbrainOverlayUi.getStage() === 'bar');
+    await filesPage.keyboard.type('Fresh prompt');
+    await filesPage.keyboard.press('Enter');
+    await filesPage.waitForFunction(() => window.__webbrainOverlayUi.getStage() === 'overlay');
+    assert.equal(await filesPage.evaluate(() => window.__wbSent
+      .filter(msg => msg.type === 'WB_OVERLAY_RUN').at(-1).attachments), undefined, 'Reset discards late file reads');
+    await filesPage.close();
 
     // 1. Light host page -> resolves to Warm Cream light theme
     const lightPage = await createMockPage(`
@@ -675,12 +814,31 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     assert.equal(duringInline.sendLabel, 'Stop');
     assert.equal(duringInline.turns, 2);
 
-    // Stream text chunk inline, then complete inline without closing dialog
+    // Use the agent's actual streaming protocol. The terminal callback must
+    // not mask a lost delta or a duplicate partial answer on stream fallback.
+    const streamed = await inlinePage.evaluate(() => {
+      const [requestId] = window.__wbPendingRuns.keys();
+      const emit = (eventType, data) => {
+        for (const fn of window.__wbListeners) fn({ type: 'WB_OVERLAY_AGENT_UPDATE', requestId, eventType, data });
+      };
+      emit('text_delta', { content: 'Partial ' });
+      emit('text_delta', { content: 'reply' });
+      const partial = window.__webbrainOverlayUi.getOverlayBodyText();
+      emit('response_retry', { retainPartial: true });
+      const retained = window.__webbrainOverlayUi.getOverlayBodyText();
+      emit('text_delta', { content: 'Second answer: ' });
+      emit('text_delta', { content: 'all benchmarks' });
+      const replaced = window.__webbrainOverlayUi.getOverlayBodyText();
+      emit('text', { content: 'Current answer\n  ## Notes\nOne detail', replace: true });
+      return { partial, retained, replaced, full: window.__webbrainOverlayUi.getOverlayBodyText() };
+    });
+    assert.match(streamed.partial, /Partial reply/);
+    assert.match(streamed.retained, /Partial reply/);
+    assert.doesNotMatch(streamed.replaced, /Partial reply/);
+    assert.match(streamed.replaced, /Second answer: all benchmarks/);
+    assert.match(streamed.full, /Current answerNotesOne detail/);
     await inlinePage.evaluate(() => {
       const [reqId, entry] = [...window.__wbPendingRuns.entries()][0];
-      for (const fn of window.__wbListeners) {
-        fn({ type: 'WB_OVERLAY_AGENT_UPDATE', requestId: reqId, eventType: 'text', data: { content: 'Second answer: ' } });
-      }
       window.__wbPendingRuns.delete(reqId);
       entry.cb({ ok: true, content: 'Second answer: all benchmarks passed.' });
     });
