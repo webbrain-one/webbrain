@@ -892,6 +892,30 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "Nemotron-Labs Cascade-3 30B-A3B: مدل MoE متن‌باز کدنویسی عامل‌محور NVIDIA سرانجام کوانتیزاسیون GGUF گرفت",
+      "url": "https://webbrain.one/blog/fa/nemotron-cascade-3-30b-a3b",
+      "datePublished": "2026-12-23",
+      "description": "NVIDIA در ۱۸ دسامبر ۲۰۲۶ مدل Nemotron-Labs Cascade-3 30B-A3B را منتشر کرد: یک MoE ترکیبی Mamba با حجم 30B و 3B پارامتر فعال، پس‌آموزش‌دیده برای کدنویسی عامل‌محور با Cascade RL که اکنون به صورت کوانتیزاسیون‌های GGUF از ~16.7 GiB در دسترس است. SWE-bench Verified 75.7 و Terminal-Bench 2.1 85.3، فعلاً همگی گزارش‌شده از سوی ارائه‌دهنده.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Nemotron 3.5 Decision 8B: مدل تصمیم‌گیری متن‌باز NVIDIA برای دروازه‌بانی عامل‌ها",
+      "url": "https://webbrain.one/blog/fa/nemotron-3-5-decision-8b-architecture",
+      "datePublished": "2026-12-20",
+      "description": "NVIDIA در ۱۵ دسامبر ۲۰۲۶ مدل Nemotron 3.5 Decision 8B را منتشر کرد: یک مدل تصمیم‌گیری متراکم 8.49B با توجه دوسویه که به جای متن، گزینه‌های JSON، احتمال‌ها و امتیازها برمی‌گرداند. GGUFهای رسمی ggml-org از 5.77 GB آغاز می‌شوند و امتیازهای مستقل Decision Index آن را در فهرست گزینه‌های مسیریابی محلی عامل‌ها قرار می‌دهد.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "GLM-5.2 هنوز مرجع جدید برنامه‌ریز WebBrain نیست",
       "url": "https://webbrain.one/blog/fa/glm52-nvidia-webbrain-planner-benchmark",
       "datePublished": "2026-07-14",
@@ -939,7 +963,7 @@
         <a href="/fa/">خانه</a>
         <a href="/docs/">مستندات</a>
         <a href="/blog/fa" aria-current="page">وبلاگ</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="انتخاب زبان"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa" selected>فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="انتخاب زبان"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa" selected>فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="تغییر پوسته روشن / تیره" title="تغییر پوسته روشن / تیره">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -957,10 +981,33 @@
   <main>
     <p class="tag-back"><a href="/blog/fa">&larr; همه نوشته‌ها</a></p>
     <h1 class="tag-title">نوشته‌های برچسب‌خورده NVIDIA</h1>
-    <p class="tag-count">3 یادداشت</p>
+    <p class="tag-count">5 یادداشت</p>
 
     <div class="post-list">
-      <article class="post-card" data-search="GLM-5.2 هنوز مرجع جدید برنامه‌ریز WebBrain نیست GLM-5.2 هنوز مرجع جدید برنامه‌ریز WebBrain نیست GLM-5.2 پس از اجراهای ازسرگرفته، چهار مجموعهٔ برنامه‌ریز 100-موردی WebBrain را با صفر خطای انتقالی کامل کرد. سطر frozen روی 69% هم‌ترازی با Sonnet، 21 فراخوان اول دقیق و 36 تطابق نام ابزار ایده‌آل می‌نشیند. ما z-ai/glm-5.2 را در مجموعه‌آزمون‌های برنامه‌ریز ابزار-اولِ عامل مرورگر WebBrain به حالت‌های frozen، full، mid و compact روی NVIDIA اجرا کردیم. او باید نامزد مدل بازِ مرزی قوی‌تری از مرجع قدیمی Sonnet باشد، اما این نتیجهٔ باریک برنامه‌ریز محتاط‌تر است. ۲۳ تیر ۱۴۰۵ 2026-07-14 WebBrain GLM-5.2 z-ai NVIDIA browser agent planner benchmark tool calling frontier model GLM-5.2 NVIDIA z-ai" data-tags="glm-5-2 nvidia z-ai">
+      <article class="post-card" data-search="Nemotron-Labs Cascade-3 30B-A3B: مدل MoE متن‌باز کدنویسی عامل‌محور NVIDIA سرانجام کوانتیزاسیون GGUF گرفت Nemotron-Labs Cascade-3 30B-A3B: مدل MoE متن‌باز کدنویسی عامل‌محور NVIDIA سرانجام کوانتیزاسیون GGUF گرفت Cascade-3 نسل سوم مدل متن‌باز کدنویسی عامل‌محور NVIDIA است: یک هیبرید Nemotron-H با 31.6B پارامتر (23 لایه Mamba، 23 لایه MoE، 6 لایه توجه) و 3B پارامتر فعال که روی نزدیک به 1M محیط کدنویسی و ترمینال آموزش دیده است. با 3B فعال در Terminal-Bench 2.1 با Qwen4-35B-A3B برابر می‌شود، 75.7 در SWE-bench Verified ثبت می‌کند و 97 مخزن کوانتیزاسیون یعنی سرانجام به‌صورت محلی اجرا می‌شود — Q4_K_M با ~24.7 GB روی کارت 32 GB یا یک پشته 2x16 GB جا می‌گیرد. NVIDIA در ۱۸ دسامبر ۲۰۲۶ مدل Nemotron-Labs Cascade-3 30B-A3B را منتشر کرد: یک MoE ترکیبی Mamba با حجم 30B و 3B پارامتر فعال، پس‌آموزش‌دیده برای کدنویسی عامل‌محور با Cascade RL که اکنون به صورت کوانتیزاسیون‌های GGUF از ~16.7 GiB در دسترس است. SWE-bench Verified 75.7 و Terminal-Bench 2.1 85.3، فعلاً همگی گزارش‌شده از سوی ارائه‌دهنده. ۲ دی ۱۴۰۵ 2026-12-23 Nemotron-Labs Cascade-3 NVIDIA Nemotron 30B-A3B MoE Mamba Nemotron-H agentic coding SWE-bench Terminal-Bench GGUF local LLM NVIDIA Nemotron MoE" data-tags="nvidia nemotron moe">
+      <a href="/blog/fa/nemotron-cascade-3-30b-a3b" class="post-card-link">
+        <div class="post-meta">۲ دی ۱۴۰۵ &middot; 8 دقیقه مطالعه</div>
+        <div class="post-title">Nemotron-Labs Cascade-3 30B-A3B: مدل MoE متن‌باز کدنویسی عامل‌محور NVIDIA سرانجام کوانتیزاسیون GGUF گرفت</div>
+        <div class="post-excerpt">Cascade-3 نسل سوم مدل متن‌باز کدنویسی عامل‌محور NVIDIA است: یک هیبرید Nemotron-H با 31.6B پارامتر (23 لایه Mamba، 23 لایه MoE، 6 لایه توجه) و 3B پارامتر فعال که روی نزدیک به 1M محیط کدنویسی و ترمینال آموزش دیده است. با 3B فعال در Terminal-Bench 2.1 با Qwen4-35B-A3B برابر می‌شود، 75.7 در SWE-bench Verified ثبت می‌کند و 97 مخزن کوانتیزاسیون یعنی سرانجام به‌صورت محلی اجرا می‌شود — Q4_K_M با ~24.7 GB روی کارت 32 GB یا یک پشته 2x16 GB جا می‌گیرد.</div>
+      </a>
+    <ul class="post-tags" aria-label="برچسب‌ها">
+      <li><a class="tag-pill" data-shade="5" href="/blog/fa/tag/nvidia" aria-label="نوشته‌های برچسب‌خورده NVIDIA"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/fa/tag/nemotron" aria-label="نوشته‌های برچسب‌خورده Nemotron">Nemotron</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/fa/tag/moe" aria-label="نوشته‌های برچسب‌خورده MoE">MoE</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Nemotron 3.5 Decision 8B: مدل تصمیم‌گیری متن‌باز NVIDIA برای دروازه‌بانی عامل‌ها Nemotron 3.5 Decision 8B: مدل تصمیم‌گیری متن‌باز NVIDIA برای دروازه‌بانی عامل‌ها Nemotron 3.5 Decision 8B یک مدل گفتگو نیست. وضعیت به همراه پرسش‌ها را می‌خواند و در یک گذر روبه‌جلو تصمیم‌های ساخت‌یافته JSON برمی‌گرداند — خروجی‌های انتخابی، بولی و امتیازی با بردارهای احتمال. بر پایه Ministral 3 با توجه دوسویه ساخته شده، تحت OpenMDW-1.1 با کوانتیزاسیون‌های رسمی GGUF از 5.77 GB عرضه می‌شود و آن را به گزینه‌ای برای دروازه محلی در مسیریابی ابزار و بازبینی کنش‌ها به سبک WebBrain تبدیل می‌کند. NVIDIA در ۱۵ دسامبر ۲۰۲۶ مدل Nemotron 3.5 Decision 8B را منتشر کرد: یک مدل تصمیم‌گیری متراکم 8.49B با توجه دوسویه که به جای متن، گزینه‌های JSON، احتمال‌ها و امتیازها برمی‌گرداند. GGUFهای رسمی ggml-org از 5.77 GB آغاز می‌شوند و امتیازهای مستقل Decision Index آن را در فهرست گزینه‌های مسیریابی محلی عامل‌ها قرار می‌دهد. ۲۹ آذر ۱۴۰۵ 2026-12-20 Nemotron 3.5 Decision NVIDIA decision model agent gating model routing tool selection bidirectional attention Ministral 3 GGUF local LLM NVIDIA Nemotron" data-tags="nvidia nemotron">
+      <a href="/blog/fa/nemotron-3-5-decision-8b-architecture" class="post-card-link">
+        <div class="post-meta">۲۹ آذر ۱۴۰۵ &middot; 8 دقیقه مطالعه</div>
+        <div class="post-title">Nemotron 3.5 Decision 8B: مدل تصمیم‌گیری متن‌باز NVIDIA برای دروازه‌بانی عامل‌ها</div>
+        <div class="post-excerpt">Nemotron 3.5 Decision 8B یک مدل گفتگو نیست. وضعیت به همراه پرسش‌ها را می‌خواند و در یک گذر روبه‌جلو تصمیم‌های ساخت‌یافته JSON برمی‌گرداند — خروجی‌های انتخابی، بولی و امتیازی با بردارهای احتمال. بر پایه Ministral 3 با توجه دوسویه ساخته شده، تحت OpenMDW-1.1 با کوانتیزاسیون‌های رسمی GGUF از 5.77 GB عرضه می‌شود و آن را به گزینه‌ای برای دروازه محلی در مسیریابی ابزار و بازبینی کنش‌ها به سبک WebBrain تبدیل می‌کند.</div>
+      </a>
+    <ul class="post-tags" aria-label="برچسب‌ها">
+      <li><a class="tag-pill" data-shade="5" href="/blog/fa/tag/nvidia" aria-label="نوشته‌های برچسب‌خورده NVIDIA"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/fa/tag/nemotron" aria-label="نوشته‌های برچسب‌خورده Nemotron">Nemotron</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="GLM-5.2 هنوز مرجع جدید برنامه‌ریز WebBrain نیست GLM-5.2 هنوز مرجع جدید برنامه‌ریز WebBrain نیست GLM-5.2 پس از اجراهای ازسرگرفته، چهار مجموعهٔ برنامه‌ریز 100-موردی WebBrain را با صفر خطای انتقالی کامل کرد. سطر frozen روی 69% هم‌ترازی با Sonnet، 21 فراخوان اول دقیق و 36 تطابق نام ابزار ایده‌آل می‌نشیند. ما z-ai/glm-5.2 را در مجموعه‌آزمون‌های برنامه‌ریز ابزار-اولِ عامل مرورگر WebBrain به حالت‌های frozen، full، mid و compact روی NVIDIA اجرا کردیم. او باید نامزد مدل بازِ مرزی قوی‌تری از مرجع قدیمی Sonnet باشد، اما این نتیجهٔ باریک برنامه‌ریز محتاط‌تر است. ۲۳ تیر ۱۴۰۵ 2026-07-14 WebBrain GLM-5.2 z-ai NVIDIA browser agent planner benchmark tool calling frontier model GLM-5.2 NVIDIA z-ai" data-tags="glm-5-2 nvidia z-ai">
       <a href="/blog/fa/glm52-nvidia-webbrain-planner-benchmark" class="post-card-link">
         <div class="post-meta">۲۳ تیر ۱۴۰۵ &middot; 6 دقیقه مطالعه</div>
         <div class="post-title">GLM-5.2 هنوز مرجع جدید برنامه‌ریز WebBrain نیست</div>
@@ -1014,16 +1061,19 @@
       <details class="wb-footer-usecases">
         <summary>موارد استفاده<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/use-cases/summarize-python-packages/fa/" lang="fa" dir="auto">یک بسته پایتون را در PyPI خلاصه کنید</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/fa/" lang="fa" dir="auto">از یک مقاله ویکی‌پدیا فلش‌کارت بسازید</a>
-          <a href="/use-cases/summarize-court-opinions/fa/" lang="fa" dir="auto">یک رأی دادگاه را در Justia خلاصه کنید</a>
-          <a href="/use-cases/read-sec-filings/fa/" lang="fa" dir="auto">فروش خالص را در اظهارنامه 10-K در SEC EDGAR بررسی کنید</a>
-          <a href="/use-cases/summarize-pubchem-compounds/fa/" lang="fa" dir="auto">یک ترکیب PubChem را خلاصه کنید</a>
-          <a href="/use-cases/read-patent-claims/fa/" lang="fa" dir="auto">ادعاهای اختراع را به زبان ساده بخوانید</a>
-          <a href="/use-cases/extract-job-requirements/fa/" lang="fa" dir="auto">حقوق و شرایط شغل را استخراج کنید</a>
-          <a href="/use-cases/summarize-property-listings/fa/" lang="fa" dir="auto">یک آگهی ملک را خلاصه کنید</a>
-          <a href="/use-cases/trace-news-sources/fa/" lang="fa" dir="auto">یک خبر را تا منبعش ردیابی کنید</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/fa/" lang="fa" dir="auto">قواعد لغو هتل را بررسی کنید</a>
+          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
+          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
+          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
+          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
+          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
+          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
+          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
+          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
+          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
         </div>
       </details>
         <a href="/websites/">برای وب‌سایت‌ها</a>
@@ -1070,6 +1120,12 @@
       <a href="/blog/fa/tag/nvidia" hreflang="fa" lang="fa">فارسی</a>
       <a href="/blog/nl/tag/nvidia" hreflang="nl" lang="nl">Nederlands</a>
       <a href="/blog/de/tag/nvidia" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
     </div>
   </div>
 </footer>
@@ -1106,7 +1162,7 @@
   </script>
   <script>
     (function () {
-      const ROUTES = {"en":"/blog/tag/nvidia","hi":"/blog/hi/tag/nvidia","es":"/blog/es/tag/nvidia","fr":"/blog/fr/tag/nvidia","tr":"/blog/tr/tag/nvidia","zh":"/blog/zh/tag/nvidia","ru":"/blog/ru/tag/nvidia","uk":"/blog/uk/tag/nvidia","ar":"/blog/ar/tag/nvidia","ja":"/blog/ja/tag/nvidia","ko":"/blog/ko/tag/nvidia","id":"/blog/id/tag/nvidia","th":"/blog/th/tag/nvidia","ms":"/blog/ms/tag/nvidia","tl":"/blog/tl/tag/nvidia","he":"/blog/he/tag/nvidia","pt":"/blog/pt/tag/nvidia","vi":"/blog/vi/tag/nvidia","bn":"/blog/bn/tag/nvidia","fa":"/blog/fa/tag/nvidia","nl":"/blog/nl/tag/nvidia","de":"/blog/de/tag/nvidia"};
+      const ROUTES = {"en":"/blog/tag/nvidia","hi":"/blog/hi/tag/nvidia","es":"/blog/es/tag/nvidia","fr":"/blog/fr/tag/nvidia","tr":"/blog/tr/tag/nvidia","zh":"/blog/zh/tag/nvidia","ru":"/blog/ru/tag/nvidia","uk":"/blog/uk/tag/nvidia","ar":"/blog/ar/tag/nvidia","ja":"/blog/ja/tag/nvidia","ko":"/blog/ko/tag/nvidia","id":"/blog/id/tag/nvidia","th":"/blog/th/tag/nvidia","ms":"/blog/ms/tag/nvidia","tl":"/blog/tl/tag/nvidia","he":"/blog/he/tag/nvidia","pt":"/blog/pt/tag/nvidia","vi":"/blog/vi/tag/nvidia","bn":"/blog/bn/tag/nvidia","fa":"/blog/fa/tag/nvidia","nl":"/blog/nl/tag/nvidia","de":"/blog/de/tag/nvidia","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
       sel.addEventListener('change', function () {

@@ -892,6 +892,30 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "Nemotron-Labs Cascade-3 30B-A3B: NVIDIA के ओपन एजेंटिक-कोडिंग MoE के पास आखिरकार GGUF क्वांट्स हैं",
+      "url": "https://webbrain.one/blog/hi/nemotron-cascade-3-30b-a3b",
+      "datePublished": "2026-12-23",
+      "description": "NVIDIA ने 18 दिसंबर 2026 को Nemotron-Labs Cascade-3 30B-A3B जारी किया: 3B सक्रिय पैरामीटर वाला एक 30B Mamba-hybrid MoE, जिसे Cascade RL के साथ एजेंटिक कोडिंग के लिए पोस्ट-ट्रेन किया गया है, और अब यह ~16.7 GiB से शुरू होने वाले GGUF क्वांट्स के रूप में उपलब्ध है। SWE-bench Verified 75.7 और Terminal-Bench 2.1 85.3, अभी के लिए सभी वेंडर-रिपोर्टेड हैं।",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Nemotron 3.5 Decision 8B: एजेंट गेटिंग के लिए NVIDIA का ओपन डिसीजन मॉडल",
+      "url": "https://webbrain.one/blog/hi/nemotron-3-5-decision-8b-architecture",
+      "datePublished": "2026-12-20",
+      "description": "NVIDIA ने 15 दिसंबर 2026 को Nemotron 3.5 Decision 8B जारी किया: द्विदिश अटेंशन वाला एक 8.49B डेंस डिसीजन मॉडल जो टेक्स्ट के बजाय JSON विकल्प, प्रायिकताएं और स्कोर लौटाता है। आधिकारिक ggml-org GGUF 5.77 GB से शुरू होते हैं, और स्वतंत्र Decision Index स्कोर इसे लोकल एजेंट रूटिंग की दौड़ में रखते हैं।",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "GLM-5.2 अभी WebBrain का नया प्लनर संदर्भ नहीं है",
       "url": "https://webbrain.one/blog/hi/glm52-nvidia-webbrain-planner-benchmark",
       "datePublished": "2026-07-14",
@@ -939,7 +963,7 @@
         <a href="/hi/">होम</a>
         <a href="/docs/hi/">डॉक्यूमेंटेशन</a>
         <a href="/blog/hi" aria-current="page">ब्लॉग</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="भाषा चुनें"><option value="en">English</option><option value="hi" selected>हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="भाषा चुनें"><option value="en">English</option><option value="hi" selected>हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="लाइट / डार्क थीम बदलें" title="लाइट / डार्क थीम बदलें">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -957,10 +981,33 @@
   <main>
     <p class="tag-back"><a href="/blog/hi">&larr; सभी पोस्ट</a></p>
     <h1 class="tag-title">NVIDIA टैग वाली पोस्ट</h1>
-    <p class="tag-count">3 नोट</p>
+    <p class="tag-count">5 नोट</p>
 
     <div class="post-list">
-      <article class="post-card" data-search="GLM-5.2 अभी WebBrain का नया प्लनर संदर्भ नहीं है GLM-5.2 अभी WebBrain का नया प्लनर संदर्भ नहीं है GLM-5.2 ने resumed runs के बाद शून्य transport errors के साथ चार 100-केस WebBrain planner सूट पूरे किए। frozen पंक्ति 69% Sonnet संरेखण, 21 सटीक पहले कॉल और 36 आदर्श टूल-नाम मैच पर पहुंचती है। हमने NVIDIA पर z-ai/glm-5.2 को WebBrain के frozen, full, mid और compact browser-agent first-tool planner सूट्स से गुज़ारा। यह पुराने Sonnet संदर्भ की तुलना में एक मज़बूत frontier open-model उम्मीदवार होना चाहिए, लेकिन यह संकीर्ण planner परिणाम अधिक सतर्क है। 14 जुलाई 2026 2026-07-14 WebBrain GLM-5.2 z-ai NVIDIA browser agent planner benchmark tool calling frontier model GLM-5.2 NVIDIA z-ai" data-tags="glm-5-2 nvidia z-ai">
+      <article class="post-card" data-search="Nemotron-Labs Cascade-3 30B-A3B: NVIDIA के ओपन एजेंटिक-कोडिंग MoE के पास आखिरकार GGUF क्वांट्स हैं Nemotron-Labs Cascade-3 30B-A3B: NVIDIA के ओपन एजेंटिक-कोडिंग MoE के पास आखिरकार GGUF क्वांट्स हैं Cascade-3, NVIDIA की तीसरी पीढ़ी का ओपन एजेंटिक-कोडिंग मॉडल है: 3B सक्रिय पैरामीटर वाला एक 31.6B Nemotron-H हाइब्रिड (23 Mamba, 23 MoE, 6 अटेंशन लेयर्स), जिसे लगभग 1M कोडिंग और टर्मिनल वातावरण पर प्रशिक्षित किया गया है। यह 3B सक्रिय पर Terminal-Bench 2.1 में Qwen4-35B-A3B की बराबरी करता है, SWE-bench Verified पर 75.7 स्कोर करता है, और 97 क्वांटाइजेशन रेपो का मतलब है कि यह आखिरकार लोकली चलता है — ~24.7 GB पर Q4_K_M एक 32 GB कार्ड या 2x16 GB स्टैक में फिट बैठता है। NVIDIA ने 18 दिसंबर 2026 को Nemotron-Labs Cascade-3 30B-A3B जारी किया: 3B सक्रिय पैरामीटर वाला एक 30B Mamba-hybrid MoE, जिसे Cascade RL के साथ एजेंटिक कोडिंग के लिए पोस्ट-ट्रेन किया गया है, और अब यह ~16.7 GiB से शुरू होने वाले GGUF क्वांट्स के रूप में उपलब्ध है। SWE-bench Verified 75.7 और Terminal-Bench 2.1 85.3, अभी के लिए सभी वेंडर-रिपोर्टेड हैं। 23 दिसंबर 2026 2026-12-23 Nemotron-Labs Cascade-3 NVIDIA Nemotron 30B-A3B MoE Mamba Nemotron-H agentic coding SWE-bench Terminal-Bench GGUF local LLM NVIDIA Nemotron MoE" data-tags="nvidia nemotron moe">
+      <a href="/blog/hi/nemotron-cascade-3-30b-a3b" class="post-card-link">
+        <div class="post-meta">23 दिसंबर 2026 &middot; 8 मिनट पढ़ें</div>
+        <div class="post-title">Nemotron-Labs Cascade-3 30B-A3B: NVIDIA के ओपन एजेंटिक-कोडिंग MoE के पास आखिरकार GGUF क्वांट्स हैं</div>
+        <div class="post-excerpt">Cascade-3, NVIDIA की तीसरी पीढ़ी का ओपन एजेंटिक-कोडिंग मॉडल है: 3B सक्रिय पैरामीटर वाला एक 31.6B Nemotron-H हाइब्रिड (23 Mamba, 23 MoE, 6 अटेंशन लेयर्स), जिसे लगभग 1M कोडिंग और टर्मिनल वातावरण पर प्रशिक्षित किया गया है। यह 3B सक्रिय पर Terminal-Bench 2.1 में Qwen4-35B-A3B की बराबरी करता है, SWE-bench Verified पर 75.7 स्कोर करता है, और 97 क्वांटाइजेशन रेपो का मतलब है कि यह आखिरकार लोकली चलता है — ~24.7 GB पर Q4_K_M एक 32 GB कार्ड या 2x16 GB स्टैक में फिट बैठता है।</div>
+      </a>
+    <ul class="post-tags" aria-label="टैग">
+      <li><a class="tag-pill" data-shade="5" href="/blog/hi/tag/nvidia" aria-label="NVIDIA टैग वाली पोस्ट"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/hi/tag/nemotron" aria-label="Nemotron टैग वाली पोस्ट">Nemotron</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/hi/tag/moe" aria-label="MoE टैग वाली पोस्ट">MoE</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Nemotron 3.5 Decision 8B: एजेंट गेटिंग के लिए NVIDIA का ओपन डिसीजन मॉडल Nemotron 3.5 Decision 8B: एजेंट गेटिंग के लिए NVIDIA का ओपन डिसीजन मॉडल Nemotron 3.5 Decision 8B कोई चैट मॉडल नहीं है। यह स्टेट और प्रश्नों को पढ़ता है और एक ही फॉरवर्ड पास में संरचित JSON निर्णय लौटाता है — प्रायिकता वेक्टर के साथ विकल्प, बूलियन और स्कोर आउटपुट। द्विदिश अटेंशन के साथ Ministral 3 पर निर्मित, यह 5.77 GB से शुरू होने वाले आधिकारिक GGUF क्वांटाइजेशन के साथ OpenMDW-1.1 के तहत आता है, जो इसे WebBrain-शैली की टूल रूटिंग और एक्शन समीक्षा के लिए एक संभावित लोकल गेट बनाता है। NVIDIA ने 15 दिसंबर 2026 को Nemotron 3.5 Decision 8B जारी किया: द्विदिश अटेंशन वाला एक 8.49B डेंस डिसीजन मॉडल जो टेक्स्ट के बजाय JSON विकल्प, प्रायिकताएं और स्कोर लौटाता है। आधिकारिक ggml-org GGUF 5.77 GB से शुरू होते हैं, और स्वतंत्र Decision Index स्कोर इसे लोकल एजेंट रूटिंग की दौड़ में रखते हैं। 20 दिसंबर 2026 2026-12-20 Nemotron 3.5 Decision NVIDIA decision model agent gating model routing tool selection bidirectional attention Ministral 3 GGUF local LLM NVIDIA Nemotron" data-tags="nvidia nemotron">
+      <a href="/blog/hi/nemotron-3-5-decision-8b-architecture" class="post-card-link">
+        <div class="post-meta">20 दिसंबर 2026 &middot; 8 मिनट पढ़ें</div>
+        <div class="post-title">Nemotron 3.5 Decision 8B: एजेंट गेटिंग के लिए NVIDIA का ओपन डिसीजन मॉडल</div>
+        <div class="post-excerpt">Nemotron 3.5 Decision 8B कोई चैट मॉडल नहीं है। यह स्टेट और प्रश्नों को पढ़ता है और एक ही फॉरवर्ड पास में संरचित JSON निर्णय लौटाता है — प्रायिकता वेक्टर के साथ विकल्प, बूलियन और स्कोर आउटपुट। द्विदिश अटेंशन के साथ Ministral 3 पर निर्मित, यह 5.77 GB से शुरू होने वाले आधिकारिक GGUF क्वांटाइजेशन के साथ OpenMDW-1.1 के तहत आता है, जो इसे WebBrain-शैली की टूल रूटिंग और एक्शन समीक्षा के लिए एक संभावित लोकल गेट बनाता है।</div>
+      </a>
+    <ul class="post-tags" aria-label="टैग">
+      <li><a class="tag-pill" data-shade="5" href="/blog/hi/tag/nvidia" aria-label="NVIDIA टैग वाली पोस्ट"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/hi/tag/nemotron" aria-label="Nemotron टैग वाली पोस्ट">Nemotron</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="GLM-5.2 अभी WebBrain का नया प्लनर संदर्भ नहीं है GLM-5.2 अभी WebBrain का नया प्लनर संदर्भ नहीं है GLM-5.2 ने resumed runs के बाद शून्य transport errors के साथ चार 100-केस WebBrain planner सूट पूरे किए। frozen पंक्ति 69% Sonnet संरेखण, 21 सटीक पहले कॉल और 36 आदर्श टूल-नाम मैच पर पहुंचती है। हमने NVIDIA पर z-ai/glm-5.2 को WebBrain के frozen, full, mid और compact browser-agent first-tool planner सूट्स से गुज़ारा। यह पुराने Sonnet संदर्भ की तुलना में एक मज़बूत frontier open-model उम्मीदवार होना चाहिए, लेकिन यह संकीर्ण planner परिणाम अधिक सतर्क है। 14 जुलाई 2026 2026-07-14 WebBrain GLM-5.2 z-ai NVIDIA browser agent planner benchmark tool calling frontier model GLM-5.2 NVIDIA z-ai" data-tags="glm-5-2 nvidia z-ai">
       <a href="/blog/hi/glm52-nvidia-webbrain-planner-benchmark" class="post-card-link">
         <div class="post-meta">14 जुलाई 2026 &middot; 6 मिनट पढ़ें</div>
         <div class="post-title">GLM-5.2 अभी WebBrain का नया प्लनर संदर्भ नहीं है</div>
@@ -1014,16 +1061,19 @@
       <details class="wb-footer-usecases">
         <summary>इस्तेमाल के उदाहरण<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/use-cases/summarize-python-packages/hi/" lang="hi" dir="auto">PyPI पर Python पैकेज का सारांश लें</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/hi/" lang="hi" dir="auto">Wikipedia आर्टिकल से फ़्लैशकार्ड बनाएं</a>
-          <a href="/use-cases/summarize-court-opinions/hi/" lang="hi" dir="auto">Justia पर कोर्ट ओपिनियन का सारांश लें</a>
-          <a href="/use-cases/read-sec-filings/hi/" lang="hi" dir="auto">SEC EDGAR पर 10-K फ़िलिंग में नेट सेल्स जांचें</a>
-          <a href="/use-cases/summarize-pubchem-compounds/hi/" lang="hi" dir="auto">PubChem कंपाउंड का सारांश लें</a>
-          <a href="/use-cases/read-patent-claims/hi/" lang="hi" dir="auto">पेटेंट क्लेम्स सादे अंग्रेज़ी में पढ़ें</a>
-          <a href="/use-cases/extract-job-requirements/hi/" lang="hi" dir="auto">सैलरी और जॉब रिक्वायरमेंट्स निकालें</a>
-          <a href="/use-cases/summarize-property-listings/hi/" lang="hi" dir="auto">प्रॉपर्टी लिस्टिंग का सारांश लें</a>
-          <a href="/use-cases/trace-news-sources/hi/" lang="hi" dir="auto">खबर को उसके स्रोत तक ले जाएं</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/hi/" lang="hi" dir="auto">होटल के कैंसलेशन रूल्स जांचें</a>
+          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
+          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
+          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
+          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
+          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
+          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
+          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
+          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
+          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
         </div>
       </details>
         <a href="/websites/">वेबसाइटों के लिए</a>
@@ -1070,6 +1120,12 @@
       <a href="/blog/fa/tag/nvidia" hreflang="fa" lang="fa">فارسی</a>
       <a href="/blog/nl/tag/nvidia" hreflang="nl" lang="nl">Nederlands</a>
       <a href="/blog/de/tag/nvidia" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
     </div>
   </div>
 </footer>
@@ -1106,7 +1162,7 @@
   </script>
   <script>
     (function () {
-      const ROUTES = {"en":"/blog/tag/nvidia","hi":"/blog/hi/tag/nvidia","es":"/blog/es/tag/nvidia","fr":"/blog/fr/tag/nvidia","tr":"/blog/tr/tag/nvidia","zh":"/blog/zh/tag/nvidia","ru":"/blog/ru/tag/nvidia","uk":"/blog/uk/tag/nvidia","ar":"/blog/ar/tag/nvidia","ja":"/blog/ja/tag/nvidia","ko":"/blog/ko/tag/nvidia","id":"/blog/id/tag/nvidia","th":"/blog/th/tag/nvidia","ms":"/blog/ms/tag/nvidia","tl":"/blog/tl/tag/nvidia","he":"/blog/he/tag/nvidia","pt":"/blog/pt/tag/nvidia","vi":"/blog/vi/tag/nvidia","bn":"/blog/bn/tag/nvidia","fa":"/blog/fa/tag/nvidia","nl":"/blog/nl/tag/nvidia","de":"/blog/de/tag/nvidia"};
+      const ROUTES = {"en":"/blog/tag/nvidia","hi":"/blog/hi/tag/nvidia","es":"/blog/es/tag/nvidia","fr":"/blog/fr/tag/nvidia","tr":"/blog/tr/tag/nvidia","zh":"/blog/zh/tag/nvidia","ru":"/blog/ru/tag/nvidia","uk":"/blog/uk/tag/nvidia","ar":"/blog/ar/tag/nvidia","ja":"/blog/ja/tag/nvidia","ko":"/blog/ko/tag/nvidia","id":"/blog/id/tag/nvidia","th":"/blog/th/tag/nvidia","ms":"/blog/ms/tag/nvidia","tl":"/blog/tl/tag/nvidia","he":"/blog/he/tag/nvidia","pt":"/blog/pt/tag/nvidia","vi":"/blog/vi/tag/nvidia","bn":"/blog/bn/tag/nvidia","fa":"/blog/fa/tag/nvidia","nl":"/blog/nl/tag/nvidia","de":"/blog/de/tag/nvidia","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
       sel.addEventListener('change', function () {

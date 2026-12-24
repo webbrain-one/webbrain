@@ -915,7 +915,7 @@
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>
         <a href="/blog" aria-current="page">Blog</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light / dark theme" title="Toggle light / dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -1023,6 +1023,12 @@
       <a href="/blog/fa/tag/support" hreflang="fa" lang="fa">فارسی</a>
       <a href="/blog/nl/tag/support" hreflang="nl" lang="nl">Nederlands</a>
       <a href="/blog/de/tag/support" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
     </div>
   </div>
 </footer>
@@ -1059,7 +1065,7 @@
   </script>
   <script>
     (function () {
-      const ROUTES = {"en":"/blog/tag/support","hi":"/blog/hi/tag/support","es":"/blog/es/tag/support","fr":"/blog/fr/tag/support","tr":"/blog/tr/tag/support","zh":"/blog/zh/tag/support","ru":"/blog/ru/tag/support","uk":"/blog/uk/tag/support","ar":"/blog/ar/tag/support","ja":"/blog/ja/tag/support","ko":"/blog/ko/tag/support","id":"/blog/id/tag/support","th":"/blog/th/tag/support","ms":"/blog/ms/tag/support","tl":"/blog/tl/tag/support","he":"/blog/he/tag/support","pt":"/blog/pt/tag/support","vi":"/blog/vi/tag/support","bn":"/blog/bn/tag/support","fa":"/blog/fa/tag/support","nl":"/blog/nl/tag/support","de":"/blog/de/tag/support"};
+      const ROUTES = {"en":"/blog/tag/support","hi":"/blog/hi/tag/support","es":"/blog/es/tag/support","fr":"/blog/fr/tag/support","tr":"/blog/tr/tag/support","zh":"/blog/zh/tag/support","ru":"/blog/ru/tag/support","uk":"/blog/uk/tag/support","ar":"/blog/ar/tag/support","ja":"/blog/ja/tag/support","ko":"/blog/ko/tag/support","id":"/blog/id/tag/support","th":"/blog/th/tag/support","ms":"/blog/ms/tag/support","tl":"/blog/tl/tag/support","he":"/blog/he/tag/support","pt":"/blog/pt/tag/support","vi":"/blog/vi/tag/support","bn":"/blog/bn/tag/support","fa":"/blog/fa/tag/support","nl":"/blog/nl/tag/support","de":"/blog/de/tag/support","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
       sel.addEventListener('change', function () {

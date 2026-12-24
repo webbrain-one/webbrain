@@ -638,7 +638,7 @@
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>
         <a href="/blog" aria-current="page">Blog</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light / dark theme" title="Toggle light / dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -751,6 +751,12 @@
       <a href="/blog/fa/jobs-suggested-actions" hreflang="fa" lang="fa">فارسی</a>
       <a href="/blog/nl/jobs-suggested-actions" hreflang="nl" lang="nl">Nederlands</a>
       <a href="/blog/de/jobs-suggested-actions" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
     </div>
   </div>
 </footer>
@@ -787,7 +793,7 @@
   </script>
   <script>
     (function () {
-      const ROUTES = {"en":"/blog/jobs-suggested-actions","hi":"/blog/hi/jobs-suggested-actions","es":"/blog/es/jobs-suggested-actions","fr":"/blog/fr/jobs-suggested-actions","tr":"/blog/tr/jobs-suggested-actions","zh":"/blog/zh/jobs-suggested-actions","ru":"/blog/ru/jobs-suggested-actions","uk":"/blog/uk/jobs-suggested-actions","ar":"/blog/ar/jobs-suggested-actions","ja":"/blog/ja/jobs-suggested-actions","ko":"/blog/ko/jobs-suggested-actions","id":"/blog/id/jobs-suggested-actions","th":"/blog/th/jobs-suggested-actions","ms":"/blog/ms/jobs-suggested-actions","tl":"/blog/tl/jobs-suggested-actions","he":"/blog/he/jobs-suggested-actions","pt":"/blog/pt/jobs-suggested-actions","vi":"/blog/vi/jobs-suggested-actions","bn":"/blog/bn/jobs-suggested-actions","fa":"/blog/fa/jobs-suggested-actions","nl":"/blog/nl/jobs-suggested-actions","de":"/blog/de/jobs-suggested-actions"};
+      const ROUTES = {"en":"/blog/jobs-suggested-actions","hi":"/blog/hi/jobs-suggested-actions","es":"/blog/es/jobs-suggested-actions","fr":"/blog/fr/jobs-suggested-actions","tr":"/blog/tr/jobs-suggested-actions","zh":"/blog/zh/jobs-suggested-actions","ru":"/blog/ru/jobs-suggested-actions","uk":"/blog/uk/jobs-suggested-actions","ar":"/blog/ar/jobs-suggested-actions","ja":"/blog/ja/jobs-suggested-actions","ko":"/blog/ko/jobs-suggested-actions","id":"/blog/id/jobs-suggested-actions","th":"/blog/th/jobs-suggested-actions","ms":"/blog/ms/jobs-suggested-actions","tl":"/blog/tl/jobs-suggested-actions","he":"/blog/he/jobs-suggested-actions","pt":"/blog/pt/jobs-suggested-actions","vi":"/blog/vi/jobs-suggested-actions","bn":"/blog/bn/jobs-suggested-actions","fa":"/blog/fa/jobs-suggested-actions","nl":"/blog/nl/jobs-suggested-actions","de":"/blog/de/jobs-suggested-actions","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
       sel.addEventListener('change', function () {

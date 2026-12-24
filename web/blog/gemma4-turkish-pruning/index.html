@@ -638,7 +638,7 @@
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>
         <a href="/blog" aria-current="page">Blog</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light / dark theme" title="Toggle light / dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -761,6 +761,12 @@
       <a href="/blog/fa/gemma4-turkish-pruning" hreflang="fa" lang="fa">فارسی</a>
       <a href="/blog/nl/gemma4-turkish-pruning" hreflang="nl" lang="nl">Nederlands</a>
       <a href="/blog/de/gemma4-turkish-pruning" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
     </div>
   </div>
 </footer>
@@ -797,7 +803,7 @@
   </script>
   <script>
     (function () {
-      const ROUTES = {"en":"/blog/gemma4-turkish-pruning","hi":"/blog/hi/gemma4-turkish-pruning","es":"/blog/es/gemma4-turkish-pruning","fr":"/blog/fr/gemma4-turkish-pruning","tr":"/blog/tr/gemma4-turkish-pruning","zh":"/blog/zh/gemma4-turkish-pruning","ru":"/blog/ru/gemma4-turkish-pruning","uk":"/blog/uk/gemma4-turkish-pruning","ar":"/blog/ar/gemma4-turkish-pruning","ja":"/blog/ja/gemma4-turkish-pruning","ko":"/blog/ko/gemma4-turkish-pruning","id":"/blog/id/gemma4-turkish-pruning","th":"/blog/th/gemma4-turkish-pruning","ms":"/blog/ms/gemma4-turkish-pruning","tl":"/blog/tl/gemma4-turkish-pruning","he":"/blog/he/gemma4-turkish-pruning","pt":"/blog/pt/gemma4-turkish-pruning","vi":"/blog/vi/gemma4-turkish-pruning","bn":"/blog/bn/gemma4-turkish-pruning","fa":"/blog/fa/gemma4-turkish-pruning","nl":"/blog/nl/gemma4-turkish-pruning","de":"/blog/de/gemma4-turkish-pruning"};
+      const ROUTES = {"en":"/blog/gemma4-turkish-pruning","hi":"/blog/hi/gemma4-turkish-pruning","es":"/blog/es/gemma4-turkish-pruning","fr":"/blog/fr/gemma4-turkish-pruning","tr":"/blog/tr/gemma4-turkish-pruning","zh":"/blog/zh/gemma4-turkish-pruning","ru":"/blog/ru/gemma4-turkish-pruning","uk":"/blog/uk/gemma4-turkish-pruning","ar":"/blog/ar/gemma4-turkish-pruning","ja":"/blog/ja/gemma4-turkish-pruning","ko":"/blog/ko/gemma4-turkish-pruning","id":"/blog/id/gemma4-turkish-pruning","th":"/blog/th/gemma4-turkish-pruning","ms":"/blog/ms/gemma4-turkish-pruning","tl":"/blog/tl/gemma4-turkish-pruning","he":"/blog/he/gemma4-turkish-pruning","pt":"/blog/pt/gemma4-turkish-pruning","vi":"/blog/vi/gemma4-turkish-pruning","bn":"/blog/bn/gemma4-turkish-pruning","fa":"/blog/fa/gemma4-turkish-pruning","nl":"/blog/nl/gemma4-turkish-pruning","de":"/blog/de/gemma4-turkish-pruning","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
       sel.addEventListener('change', function () {

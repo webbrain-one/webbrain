@@ -901,6 +901,18 @@
         "name": "Emre Sokullu",
         "url": "https://emresokullu.com"
       }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Nemotron-Labs Cascade-3 30B-A3B: NVIDIA'nın açık ajanlı kodlama MoE modeli sonunda GGUF nicemlemelerine kavuştu",
+      "url": "https://webbrain.one/blog/tr/nemotron-cascade-3-30b-a3b",
+      "datePublished": "2026-12-23",
+      "description": "NVIDIA, 18 Aralık 2026'da Nemotron-Labs Cascade-3 30B-A3B'yi yayınladı: Cascade RL ile ajanlı kodlama için sonradan eğitilmiş 3B etkin parametreli 30B Mamba-hibrit MoE ve artık ~16,7 GiB'tan başlayan GGUF nicemlemeleriyle sunuluyor. SWE-bench Verified 75,7 ve Terminal-Bench 2.1 85,3; şimdilik tümü üretici tarafından bildirildi.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
     }
   ]
 }
@@ -933,7 +945,7 @@
   <main>
     <p class="tag-back"><a href="/blog/tr">&larr; Tüm yazılar</a></p>
     <h1 class="tag-title">MoE etiketli yazılar</h1>
-    <p class="tag-count">1 not</p>
+    <p class="tag-count">2 not</p>
 
     <div class="post-list">
       <article class="post-card" data-search="Granite 4.0 H-Tiny&#39;yi Döngüye Sokmamıza Gerek Kalmadı: 1B Etkin Parametreyle Gerçek Tarayıcı Ajanlarında Qwen3.5-4B&#39;yi Geçmek Granite 4.0 H-Tiny&#39;yi Döngüye Sokmamıza Gerek Kalmadı: 1B Etkin Parametreyle Gerçek Tarayıcı Ajanlarında Qwen3.5-4B&#39;yi Geçmek IBM Granite 4.0 H-Tiny&#39;nin (7B toplam, 1B etkin) %50&#39;lik temel Long-DOM topraklama (grounding) puanını aşmak için derinlik tekrarlı (depth-recurrent) bir sürüm olan GraniteLoop&#39;u geliştirmek üzere yola çıktık. Kontrollü ablasyonlar, 4 dikkat katmanlı hibrit mimarinin hiç de darboğaz olmadığını kanıtladı: standart tek geçişli LoRA SFT, 2K–32K DOM&#39;da %94,4, 64K&#39;da %83,3 ve 177 gerçek WebBrain turunda %47,46 puana ulaştı (Qwen3.5-4B ve LingLoop-2&#39;den 2×–4× daha hızlı). Hem 64 uzmanlı (4.23 GB) hem de alan bazlı budanmış 32 uzmanlı REAP-50 (2.39 GB) modellerini BF16, LoRA ve GGUF olarak HuggingFace&#39;te yayınlıyoruz. IBM Granite 4.0 H-Tiny&#39;nin (7B-A1B, 36 Mamba-2 + 4 Dikkat katmanı) uzun DOM tarayıcı otomasyonu için ağırlık paylaşımlı derinlik döngüsüne (depth looping) ihtiyaç duyup duymadığını test ettik. Gerek duymadı: döngüsüz LoRA SFT ve alan kalibrasyonlu REAP-50 uzman budaması ile %94,4 Long-DOM (64K&#39;da %83,3), %72,0 BFCL v4 ve 969 ms TTFA değerinde %47,46 gerçek WebBrain araç doğruluğuna ulaştık. 24 Aralık 2026 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
@@ -946,6 +958,18 @@
       <li><a class="tag-pill" data-shade="5" href="/blog/tr/tag/benchmark" aria-label="Benchmark etiketli yazılar">Benchmark</a></li>
       <li><a class="tag-pill" data-shade="3" href="/blog/tr/tag/moe" aria-label="MoE etiketli yazılar">MoE</a></li>
       <li><a class="tag-pill" data-shade="5" href="/blog/tr/tag/release" aria-label="Release etiketli yazılar">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Nemotron-Labs Cascade-3 30B-A3B: NVIDIA&#39;nın açık ajanlı kodlama MoE modeli sonunda GGUF nicemlemelerine kavuştu Nemotron-Labs Cascade-3 30B-A3B: NVIDIA&#39;nın açık ajanlı kodlama MoE modeli sonunda GGUF nicemlemelerine kavuştu Cascade-3, NVIDIA&#39;nın üçüncü nesil açık ajanlı kodlama modelidir: yaklaşık 1M kodlama ve terminal ortamı üzerinde eğitilmiş, 3B etkin parametreli 31,6B Nemotron-H hibrit (23 Mamba, 23 MoE, 6 dikkat katmanı). 3B etkin parametreyle Terminal-Bench 2.1&#39;de Qwen4-35B-A3B ile eşleşiyor, SWE-bench Verified&#39;da 75,7 alıyor ve 97 nicemleme deposu sayesinde sonunda yerel olarak çalışıyor — ~24,7 GB boyutundaki Q4_K_M, 32 GB&#39;lık bir karta veya 2x16 GB&#39;lık bir yığına sığıyor. NVIDIA, 18 Aralık 2026&#39;da Nemotron-Labs Cascade-3 30B-A3B&#39;yi yayınladı: Cascade RL ile ajanlı kodlama için sonradan eğitilmiş 3B etkin parametreli 30B Mamba-hibrit MoE ve artık ~16,7 GiB&#39;tan başlayan GGUF nicemlemeleriyle sunuluyor. SWE-bench Verified 75,7 ve Terminal-Bench 2.1 85,3; şimdilik tümü üretici tarafından bildirildi. 23 Aralık 2026 2026-12-23 Nemotron-Labs Cascade-3 NVIDIA Nemotron 30B-A3B MoE Mamba Nemotron-H agentic coding SWE-bench Terminal-Bench GGUF local LLM NVIDIA Nemotron MoE" data-tags="nvidia nemotron moe">
+      <a href="/blog/tr/nemotron-cascade-3-30b-a3b" class="post-card-link">
+        <div class="post-meta">23 Aralık 2026 &middot; 8 dk okuma</div>
+        <div class="post-title">Nemotron-Labs Cascade-3 30B-A3B: NVIDIA&#39;nın açık ajanlı kodlama MoE modeli sonunda GGUF nicemlemelerine kavuştu</div>
+        <div class="post-excerpt">Cascade-3, NVIDIA&#39;nın üçüncü nesil açık ajanlı kodlama modelidir: yaklaşık 1M kodlama ve terminal ortamı üzerinde eğitilmiş, 3B etkin parametreli 31,6B Nemotron-H hibrit (23 Mamba, 23 MoE, 6 dikkat katmanı). 3B etkin parametreyle Terminal-Bench 2.1&#39;de Qwen4-35B-A3B ile eşleşiyor, SWE-bench Verified&#39;da 75,7 alıyor ve 97 nicemleme deposu sayesinde sonunda yerel olarak çalışıyor — ~24,7 GB boyutundaki Q4_K_M, 32 GB&#39;lık bir karta veya 2x16 GB&#39;lık bir yığına sığıyor.</div>
+      </a>
+    <ul class="post-tags" aria-label="Etiketler">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tr/tag/nvidia" aria-label="NVIDIA etiketli yazılar"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tr/tag/nemotron" aria-label="Nemotron etiketli yazılar">Nemotron</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tr/tag/moe" aria-label="MoE etiketli yazılar">MoE</a></li>
     </ul>
     </article>
     </div>

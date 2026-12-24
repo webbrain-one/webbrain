@@ -901,6 +901,18 @@
         "name": "Emre Sokullu",
         "url": "https://emresokullu.com"
       }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Nemotron-Labs Cascade-3 30B-A3B: مدل MoE متن‌باز کدنویسی عامل‌محور NVIDIA سرانجام کوانتیزاسیون GGUF گرفت",
+      "url": "https://webbrain.one/blog/fa/nemotron-cascade-3-30b-a3b",
+      "datePublished": "2026-12-23",
+      "description": "NVIDIA در ۱۸ دسامبر ۲۰۲۶ مدل Nemotron-Labs Cascade-3 30B-A3B را منتشر کرد: یک MoE ترکیبی Mamba با حجم 30B و 3B پارامتر فعال، پس‌آموزش‌دیده برای کدنویسی عامل‌محور با Cascade RL که اکنون به صورت کوانتیزاسیون‌های GGUF از ~16.7 GiB در دسترس است. SWE-bench Verified 75.7 و Terminal-Bench 2.1 85.3، فعلاً همگی گزارش‌شده از سوی ارائه‌دهنده.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
     }
   ]
 }
@@ -933,7 +945,7 @@
   <main>
     <p class="tag-back"><a href="/blog/fa">&larr; همه نوشته‌ها</a></p>
     <h1 class="tag-title">نوشته‌های برچسب‌خورده MoE</h1>
-    <p class="tag-count">1 یادداشت</p>
+    <p class="tag-count">2 یادداشت</p>
 
     <div class="post-list">
       <article class="post-card" data-search="نیازی به حلقه‌سازی Granite 4.0 H-Tiny نداشتیم: شکست دادن Qwen3.5-4B در عامل‌های واقعی مرورگر با ۱ میلیارد پارامتر فعال نیازی به حلقه‌سازی Granite 4.0 H-Tiny نداشتیم: شکست دادن Qwen3.5-4B در عامل‌های واقعی مرورگر با ۱ میلیارد پارامتر فعال ما کار را با هدف ساخت GraniteLoop — نسخه‌ای با بازگشت عمق از IBM Granite 4.0 H-Tiny (۷ میلیارد کل، ۱ میلیارد فعال) — آغاز کردیم تا امتیاز پایه ۵۰٪ آن را در زمینه‌سازی Long-DOM ارتقا دهیم. آزمایش‌های حذف کنترل‌شده ثابت کرد که معماری ترکیبی ۴ لایه توجه اصلاً گلوگاه نبوده است: LoRA SFT استاندارد تک‌گذر به دقت ۹۴.۴٪ در DOM با طول 2K–32K، ۸۳.۳٪ در 64K و ۴۷.۴۶٪ در ۱۷۷ گام واقعی WebBrain دست یافت (۲ تا ۴ برابر سریع‌تر از Qwen3.5-4B و LingLoop-2). ما هر دو مدل ۶۴ متخصصه (4.23 GB) و مدل هرس‌شده دامنه‌ای ۳۲ متخصصه REAP-50 (2.39 GB) را در قالب‌های BF16، LoRA و GGUF در HuggingFace منتشر می‌کنیم. آزمایش کردیم که آیا IBM Granite 4.0 H-Tiny (7B-A1B، با ۳۶ لایه Mamba-2 و ۴ لایه Attention) برای اتوماسیون مرورگر با DOM طولانی به حلقه‌سازی عمق با اشتراک وزن نیاز دارد یا خیر. نیاز نداشت: تنظیم دقیق LoRA SFT بدون حلقه به همراه هرس متخصصان REAP-50 کالیبره‌شده برای دامنه، به دقت ۹۴.۴٪ در Long-DOM (و ۸۳.۳٪ در 64K)، ۷۲.۰٪ در BFCL v4 و ۴۷.۴۶٪ در دقت ابزار واقعی WebBrain با زمان TTFA معادل 969 ms دست یافت. ۳ دی ۱۴۰۵ 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
@@ -946,6 +958,18 @@
       <li><a class="tag-pill" data-shade="5" href="/blog/fa/tag/benchmark" aria-label="نوشته‌های برچسب‌خورده Benchmark">Benchmark</a></li>
       <li><a class="tag-pill" data-shade="3" href="/blog/fa/tag/moe" aria-label="نوشته‌های برچسب‌خورده MoE">MoE</a></li>
       <li><a class="tag-pill" data-shade="5" href="/blog/fa/tag/release" aria-label="نوشته‌های برچسب‌خورده Release">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Nemotron-Labs Cascade-3 30B-A3B: مدل MoE متن‌باز کدنویسی عامل‌محور NVIDIA سرانجام کوانتیزاسیون GGUF گرفت Nemotron-Labs Cascade-3 30B-A3B: مدل MoE متن‌باز کدنویسی عامل‌محور NVIDIA سرانجام کوانتیزاسیون GGUF گرفت Cascade-3 نسل سوم مدل متن‌باز کدنویسی عامل‌محور NVIDIA است: یک هیبرید Nemotron-H با 31.6B پارامتر (23 لایه Mamba، 23 لایه MoE، 6 لایه توجه) و 3B پارامتر فعال که روی نزدیک به 1M محیط کدنویسی و ترمینال آموزش دیده است. با 3B فعال در Terminal-Bench 2.1 با Qwen4-35B-A3B برابر می‌شود، 75.7 در SWE-bench Verified ثبت می‌کند و 97 مخزن کوانتیزاسیون یعنی سرانجام به‌صورت محلی اجرا می‌شود — Q4_K_M با ~24.7 GB روی کارت 32 GB یا یک پشته 2x16 GB جا می‌گیرد. NVIDIA در ۱۸ دسامبر ۲۰۲۶ مدل Nemotron-Labs Cascade-3 30B-A3B را منتشر کرد: یک MoE ترکیبی Mamba با حجم 30B و 3B پارامتر فعال، پس‌آموزش‌دیده برای کدنویسی عامل‌محور با Cascade RL که اکنون به صورت کوانتیزاسیون‌های GGUF از ~16.7 GiB در دسترس است. SWE-bench Verified 75.7 و Terminal-Bench 2.1 85.3، فعلاً همگی گزارش‌شده از سوی ارائه‌دهنده. ۲ دی ۱۴۰۵ 2026-12-23 Nemotron-Labs Cascade-3 NVIDIA Nemotron 30B-A3B MoE Mamba Nemotron-H agentic coding SWE-bench Terminal-Bench GGUF local LLM NVIDIA Nemotron MoE" data-tags="nvidia nemotron moe">
+      <a href="/blog/fa/nemotron-cascade-3-30b-a3b" class="post-card-link">
+        <div class="post-meta">۲ دی ۱۴۰۵ &middot; 8 دقیقه مطالعه</div>
+        <div class="post-title">Nemotron-Labs Cascade-3 30B-A3B: مدل MoE متن‌باز کدنویسی عامل‌محور NVIDIA سرانجام کوانتیزاسیون GGUF گرفت</div>
+        <div class="post-excerpt">Cascade-3 نسل سوم مدل متن‌باز کدنویسی عامل‌محور NVIDIA است: یک هیبرید Nemotron-H با 31.6B پارامتر (23 لایه Mamba، 23 لایه MoE، 6 لایه توجه) و 3B پارامتر فعال که روی نزدیک به 1M محیط کدنویسی و ترمینال آموزش دیده است. با 3B فعال در Terminal-Bench 2.1 با Qwen4-35B-A3B برابر می‌شود، 75.7 در SWE-bench Verified ثبت می‌کند و 97 مخزن کوانتیزاسیون یعنی سرانجام به‌صورت محلی اجرا می‌شود — Q4_K_M با ~24.7 GB روی کارت 32 GB یا یک پشته 2x16 GB جا می‌گیرد.</div>
+      </a>
+    <ul class="post-tags" aria-label="برچسب‌ها">
+      <li><a class="tag-pill" data-shade="5" href="/blog/fa/tag/nvidia" aria-label="نوشته‌های برچسب‌خورده NVIDIA"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/fa/tag/nemotron" aria-label="نوشته‌های برچسب‌خورده Nemotron">Nemotron</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/fa/tag/moe" aria-label="نوشته‌های برچسب‌خورده MoE">MoE</a></li>
     </ul>
     </article>
     </div>

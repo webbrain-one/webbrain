@@ -915,7 +915,7 @@
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>
         <a href="/blog" aria-current="page">Blog</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light / dark theme" title="Toggle light / dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -1023,6 +1023,12 @@
       <a href="/blog/fa/tag/lingloop" hreflang="fa" lang="fa">فارسی</a>
       <a href="/blog/nl/tag/lingloop" hreflang="nl" lang="nl">Nederlands</a>
       <a href="/blog/de/tag/lingloop" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
     </div>
   </div>
 </footer>
@@ -1059,7 +1065,7 @@
   </script>
   <script>
     (function () {
-      const ROUTES = {"en":"/blog/tag/lingloop","hi":"/blog/hi/tag/lingloop","es":"/blog/es/tag/lingloop","fr":"/blog/fr/tag/lingloop","tr":"/blog/tr/tag/lingloop","zh":"/blog/zh/tag/lingloop","ru":"/blog/ru/tag/lingloop","uk":"/blog/uk/tag/lingloop","ar":"/blog/ar/tag/lingloop","ja":"/blog/ja/tag/lingloop","ko":"/blog/ko/tag/lingloop","id":"/blog/id/tag/lingloop","th":"/blog/th/tag/lingloop","ms":"/blog/ms/tag/lingloop","tl":"/blog/tl/tag/lingloop","he":"/blog/he/tag/lingloop","pt":"/blog/pt/tag/lingloop","vi":"/blog/vi/tag/lingloop","bn":"/blog/bn/tag/lingloop","fa":"/blog/fa/tag/lingloop","nl":"/blog/nl/tag/lingloop","de":"/blog/de/tag/lingloop"};
+      const ROUTES = {"en":"/blog/tag/lingloop","hi":"/blog/hi/tag/lingloop","es":"/blog/es/tag/lingloop","fr":"/blog/fr/tag/lingloop","tr":"/blog/tr/tag/lingloop","zh":"/blog/zh/tag/lingloop","ru":"/blog/ru/tag/lingloop","uk":"/blog/uk/tag/lingloop","ar":"/blog/ar/tag/lingloop","ja":"/blog/ja/tag/lingloop","ko":"/blog/ko/tag/lingloop","id":"/blog/id/tag/lingloop","th":"/blog/th/tag/lingloop","ms":"/blog/ms/tag/lingloop","tl":"/blog/tl/tag/lingloop","he":"/blog/he/tag/lingloop","pt":"/blog/pt/tag/lingloop","vi":"/blog/vi/tag/lingloop","bn":"/blog/bn/tag/lingloop","fa":"/blog/fa/tag/lingloop","nl":"/blog/nl/tag/lingloop","de":"/blog/de/tag/lingloop","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
       sel.addEventListener('change', function () {

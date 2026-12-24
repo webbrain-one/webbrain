@@ -901,6 +901,18 @@
         "name": "Emre Sokullu",
         "url": "https://emresokullu.com"
       }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Nemotron-Labs Cascade-3 30B-A3B：NVIDIA 开源智能体编程 MoE 终于迎来 GGUF 量化版",
+      "url": "https://webbrain.one/blog/zh/nemotron-cascade-3-30b-a3b",
+      "datePublished": "2026-12-23",
+      "description": "NVIDIA 于 2026 年 12 月 18 日发布了 Nemotron-Labs Cascade-3 30B-A3B：一款拥有 3B 激活参数的 30B Mamba 混合架构 MoE，经 Cascade RL 针对智能体编程进行后训练，现已推出约 16.7 GiB 起的 GGUF 量化版本。SWE-bench Verified 达 75.7，Terminal-Bench 2.1 达 85.3，目前均为厂商自报数据。",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
     }
   ]
 }
@@ -933,7 +945,7 @@
   <main>
     <p class="tag-back"><a href="/blog/zh">&larr; 全部文章</a></p>
     <h1 class="tag-title">标签为 MoE 的文章</h1>
-    <p class="tag-count">1 篇笔记</p>
+    <p class="tag-count">2 篇笔记</p>
 
     <div class="post-list">
       <article class="post-card" data-search="我们其实不需要循环运行 Granite 4.0 H-Tiny：以 1B 激活参数在真实浏览器 Agent 任务中超越 Qwen3.5-4B 我们其实不需要循环运行 Granite 4.0 H-Tiny：以 1B 激活参数在真实浏览器 Agent 任务中超越 Qwen3.5-4B 我们原本计划构建 GraniteLoop——IBM Granite 4.0 H-Tiny（总参数 7B，激活参数 1B）的深度递归版本——以突破其 50% 的基础 Long-DOM 定位得分。对照消融实验证明，4 层注意力混合架构根本不是瓶颈：标准的单次前向 LoRA SFT 在 2K–32K DOM 上达到 94.4%，64K 上达到 83.3%，在 177 个真实 WebBrain 回合上达到 47.46%（速度比 Qwen3.5-4B 和 LingLoop-2 快 2×–4×）。我们现已在 HuggingFace 上公开发布 64 专家（4.23 GB）和经领域剪枝的 32 专家 REAP-50（2.39 GB）模型的 BF16、LoRA 和 GGUF 版本。 我们测试了 IBM Granite 4.0 H-Tiny（7B-A1B，36 层 Mamba-2 + 4 层 Attention）在长 DOM 浏览器自动化任务中是否需要权重共享的深度循环。结果是不需要：无循环的 LoRA SFT 结合领域校准的 REAP-50 专家剪枝在 969 ms TTFA 下达到了 94.4% Long-DOM（64K 下 83.3%）、72.0% BFCL v4 以及 47.46% 真实 WebBrain 工具准确率。 2026年12月24日 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
@@ -946,6 +958,18 @@
       <li><a class="tag-pill" data-shade="5" href="/blog/zh/tag/benchmark" aria-label="标签为 Benchmark 的文章">Benchmark</a></li>
       <li><a class="tag-pill" data-shade="3" href="/blog/zh/tag/moe" aria-label="标签为 MoE 的文章">MoE</a></li>
       <li><a class="tag-pill" data-shade="5" href="/blog/zh/tag/release" aria-label="标签为 Release 的文章">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Nemotron-Labs Cascade-3 30B-A3B：NVIDIA 开源智能体编程 MoE 终于迎来 GGUF 量化版 Nemotron-Labs Cascade-3 30B-A3B：NVIDIA 开源智能体编程 MoE 终于迎来 GGUF 量化版 Cascade-3 是 NVIDIA 第三代开源智能体编程模型：采用 31.6B Nemotron-H 混合架构（23 层 Mamba、23 层 MoE、6 层注意力），激活参数 3B，并在近 100 万个编程与终端环境中训练而成。它在 Terminal-Bench 2.1 上以 3B 激活参数追平 Qwen4-35B-A3B，在 SWE-bench Verified 上取得 75.7 分；97 个量化仓库意味着它终于可以在本地运行——约 24.7 GB 的 Q4_K_M 可装入 32 GB 单卡或 2x16 GB 双卡栈。 NVIDIA 于 2026 年 12 月 18 日发布了 Nemotron-Labs Cascade-3 30B-A3B：一款拥有 3B 激活参数的 30B Mamba 混合架构 MoE，经 Cascade RL 针对智能体编程进行后训练，现已推出约 16.7 GiB 起的 GGUF 量化版本。SWE-bench Verified 达 75.7，Terminal-Bench 2.1 达 85.3，目前均为厂商自报数据。 2026年12月23日 2026-12-23 Nemotron-Labs Cascade-3 NVIDIA Nemotron 30B-A3B MoE Mamba Nemotron-H agentic coding SWE-bench Terminal-Bench GGUF local LLM NVIDIA Nemotron MoE" data-tags="nvidia nemotron moe">
+      <a href="/blog/zh/nemotron-cascade-3-30b-a3b" class="post-card-link">
+        <div class="post-meta">2026年12月23日 &middot; 8 分钟阅读</div>
+        <div class="post-title">Nemotron-Labs Cascade-3 30B-A3B：NVIDIA 开源智能体编程 MoE 终于迎来 GGUF 量化版</div>
+        <div class="post-excerpt">Cascade-3 是 NVIDIA 第三代开源智能体编程模型：采用 31.6B Nemotron-H 混合架构（23 层 Mamba、23 层 MoE、6 层注意力），激活参数 3B，并在近 100 万个编程与终端环境中训练而成。它在 Terminal-Bench 2.1 上以 3B 激活参数追平 Qwen4-35B-A3B，在 SWE-bench Verified 上取得 75.7 分；97 个量化仓库意味着它终于可以在本地运行——约 24.7 GB 的 Q4_K_M 可装入 32 GB 单卡或 2x16 GB 双卡栈。</div>
+      </a>
+    <ul class="post-tags" aria-label="标签">
+      <li><a class="tag-pill" data-shade="5" href="/blog/zh/tag/nvidia" aria-label="标签为 NVIDIA 的文章"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/zh/tag/nemotron" aria-label="标签为 Nemotron 的文章">Nemotron</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/zh/tag/moe" aria-label="标签为 MoE 的文章">MoE</a></li>
     </ul>
     </article>
     </div>

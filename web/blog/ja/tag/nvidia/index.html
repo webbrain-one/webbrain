@@ -892,6 +892,30 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "Nemotron-Labs Cascade-3 30B-A3B：NVIDIAのオープンなエージェントコーディングMoEについにGGUF量子化が登場",
+      "url": "https://webbrain.one/blog/ja/nemotron-cascade-3-30b-a3b",
+      "datePublished": "2026-12-23",
+      "description": "NVIDIAは2026年12月18日にNemotron-Labs Cascade-3 30B-A3Bをリリースしました。アクティブパラメータ3Bの30B MambaハイブリッドMoEで、Cascade RLによりエージェントコーディング向けに事後学習され、現在は約16.7 GiBからのGGUF量子化モデルも利用可能です。SWE-bench Verified 75.7、Terminal-Bench 2.1 85.3を記録していますが、現時点ではすべてベンダー公表値です。",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Nemotron 3.5 Decision 8B：エージェントゲーティングのためのNVIDIAのオープン決定モデル",
+      "url": "https://webbrain.one/blog/ja/nemotron-3-5-decision-8b-architecture",
+      "datePublished": "2026-12-20",
+      "description": "NVIDIAは2026年12月15日にNemotron 3.5 Decision 8Bをリリースしました。双方向アテンションを備え、テキストではなくJSONの選択・確率・スコアを返す8.49Bの密な決定モデルです。公式ggml-org版GGUFは5.77 GBから用意されており、独立したDecision Indexスコアでもローカルエージェントルーティングの有力候補となっています。",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "GLM-5.2 はまだ WebBrain の新しいプランナー基準ではない",
       "url": "https://webbrain.one/blog/ja/glm52-nvidia-webbrain-planner-benchmark",
       "datePublished": "2026-07-14",
@@ -939,7 +963,7 @@
         <a href="/ja/">ホーム</a>
         <a href="/docs/">ドキュメント</a>
         <a href="/blog/ja" aria-current="page">ブログ</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="言語を選択"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja" selected>日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="言語を選択"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja" selected>日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="ライト / ダークテーマを切り替え" title="ライト / ダークテーマを切り替え">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -957,10 +981,33 @@
   <main>
     <p class="tag-back"><a href="/blog/ja">&larr; すべての記事</a></p>
     <h1 class="tag-title">NVIDIA のタグを付けた記事</h1>
-    <p class="tag-count">3 件のノート</p>
+    <p class="tag-count">5 件のノート</p>
 
     <div class="post-list">
-      <article class="post-card" data-search="GLM-5.2 はまだ WebBrain の新しいプランナー基準ではない GLM-5.2 はまだ WebBrain の新しいプランナー基準ではない GLM-5.2 は再開実行の後に転送エラーゼロで 100 ケースの WebBrain プランナースイート 4 本を完了しました。凍結行は Sonnet 整合 69%、完全一致の最初呼び出し 21 件、理想的ツール名一致 36 件です。 NVIDIA 上で z-ai/glm-5.2 を WebBrain の凍結・フル・ミッド・コンパクトのブラウザエージェント最初ツールプランナースイートに通しました。古い Sonnet 基準より強いフロンティアのオープンモデル候補であるはずですが、この狭いプランナー結果はより慎重です。 2026年7月14日 2026-07-14 WebBrain GLM-5.2 z-ai NVIDIA browser agent planner benchmark tool calling frontier model GLM-5.2 NVIDIA z-ai" data-tags="glm-5-2 nvidia z-ai">
+      <article class="post-card" data-search="Nemotron-Labs Cascade-3 30B-A3B：NVIDIAのオープンなエージェントコーディングMoEについにGGUF量子化が登場 Nemotron-Labs Cascade-3 30B-A3B：NVIDIAのオープンなエージェントコーディングMoEについにGGUF量子化が登場 Cascade-3はNVIDIAの第3世代オープンエージェントコーディングモデルです。31.6BのNemotron-Hハイブリッド（Mamba 23層、MoE 23層、アテンション6層）にアクティブパラメータ3Bを備え、約100万件のコーディングおよびターミナル環境で学習されています。3BアクティブでTerminal-Bench 2.1においてQwen4-35B-A3Bに並び、SWE-bench Verifiedで75.7を達成。97個の量子化リポジトリによりついにローカル実行が可能となり、約24.7 GBのQ4_K_Mが32 GBカードまたは16 GB×2構成に収まります。 NVIDIAは2026年12月18日にNemotron-Labs Cascade-3 30B-A3Bをリリースしました。アクティブパラメータ3Bの30B MambaハイブリッドMoEで、Cascade RLによりエージェントコーディング向けに事後学習され、現在は約16.7 GiBからのGGUF量子化モデルも利用可能です。SWE-bench Verified 75.7、Terminal-Bench 2.1 85.3を記録していますが、現時点ではすべてベンダー公表値です。 2026年12月23日 2026-12-23 Nemotron-Labs Cascade-3 NVIDIA Nemotron 30B-A3B MoE Mamba Nemotron-H agentic coding SWE-bench Terminal-Bench GGUF local LLM NVIDIA Nemotron MoE" data-tags="nvidia nemotron moe">
+      <a href="/blog/ja/nemotron-cascade-3-30b-a3b" class="post-card-link">
+        <div class="post-meta">2026年12月23日 &middot; 8 分で読了</div>
+        <div class="post-title">Nemotron-Labs Cascade-3 30B-A3B：NVIDIAのオープンなエージェントコーディングMoEについにGGUF量子化が登場</div>
+        <div class="post-excerpt">Cascade-3はNVIDIAの第3世代オープンエージェントコーディングモデルです。31.6BのNemotron-Hハイブリッド（Mamba 23層、MoE 23層、アテンション6層）にアクティブパラメータ3Bを備え、約100万件のコーディングおよびターミナル環境で学習されています。3BアクティブでTerminal-Bench 2.1においてQwen4-35B-A3Bに並び、SWE-bench Verifiedで75.7を達成。97個の量子化リポジトリによりついにローカル実行が可能となり、約24.7 GBのQ4_K_Mが32 GBカードまたは16 GB×2構成に収まります。</div>
+      </a>
+    <ul class="post-tags" aria-label="タグ">
+      <li><a class="tag-pill" data-shade="5" href="/blog/ja/tag/nvidia" aria-label="NVIDIA のタグを付けた記事"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/ja/tag/nemotron" aria-label="Nemotron のタグを付けた記事">Nemotron</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/ja/tag/moe" aria-label="MoE のタグを付けた記事">MoE</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Nemotron 3.5 Decision 8B：エージェントゲーティングのためのNVIDIAのオープン決定モデル Nemotron 3.5 Decision 8B：エージェントゲーティングのためのNVIDIAのオープン決定モデル Nemotron 3.5 Decision 8Bはチャットモデルではありません。状態と質問を読み取り、1回のフォワードパスで選択・真偽値・スコアと確率ベクトルを含む構造化JSONの決定を返します。双方向アテンションを備えたMinistral 3ベースで構築され、OpenMDW-1.1ライセンスと5.77 GBからの公式GGUF量子化モデルが提供されており、WebBrain型のツールルーティングやアクション審査向けのローカルゲート候補となります。 NVIDIAは2026年12月15日にNemotron 3.5 Decision 8Bをリリースしました。双方向アテンションを備え、テキストではなくJSONの選択・確率・スコアを返す8.49Bの密な決定モデルです。公式ggml-org版GGUFは5.77 GBから用意されており、独立したDecision Indexスコアでもローカルエージェントルーティングの有力候補となっています。 2026年12月20日 2026-12-20 Nemotron 3.5 Decision NVIDIA decision model agent gating model routing tool selection bidirectional attention Ministral 3 GGUF local LLM NVIDIA Nemotron" data-tags="nvidia nemotron">
+      <a href="/blog/ja/nemotron-3-5-decision-8b-architecture" class="post-card-link">
+        <div class="post-meta">2026年12月20日 &middot; 8 分で読了</div>
+        <div class="post-title">Nemotron 3.5 Decision 8B：エージェントゲーティングのためのNVIDIAのオープン決定モデル</div>
+        <div class="post-excerpt">Nemotron 3.5 Decision 8Bはチャットモデルではありません。状態と質問を読み取り、1回のフォワードパスで選択・真偽値・スコアと確率ベクトルを含む構造化JSONの決定を返します。双方向アテンションを備えたMinistral 3ベースで構築され、OpenMDW-1.1ライセンスと5.77 GBからの公式GGUF量子化モデルが提供されており、WebBrain型のツールルーティングやアクション審査向けのローカルゲート候補となります。</div>
+      </a>
+    <ul class="post-tags" aria-label="タグ">
+      <li><a class="tag-pill" data-shade="5" href="/blog/ja/tag/nvidia" aria-label="NVIDIA のタグを付けた記事"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/ja/tag/nemotron" aria-label="Nemotron のタグを付けた記事">Nemotron</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="GLM-5.2 はまだ WebBrain の新しいプランナー基準ではない GLM-5.2 はまだ WebBrain の新しいプランナー基準ではない GLM-5.2 は再開実行の後に転送エラーゼロで 100 ケースの WebBrain プランナースイート 4 本を完了しました。凍結行は Sonnet 整合 69%、完全一致の最初呼び出し 21 件、理想的ツール名一致 36 件です。 NVIDIA 上で z-ai/glm-5.2 を WebBrain の凍結・フル・ミッド・コンパクトのブラウザエージェント最初ツールプランナースイートに通しました。古い Sonnet 基準より強いフロンティアのオープンモデル候補であるはずですが、この狭いプランナー結果はより慎重です。 2026年7月14日 2026-07-14 WebBrain GLM-5.2 z-ai NVIDIA browser agent planner benchmark tool calling frontier model GLM-5.2 NVIDIA z-ai" data-tags="glm-5-2 nvidia z-ai">
       <a href="/blog/ja/glm52-nvidia-webbrain-planner-benchmark" class="post-card-link">
         <div class="post-meta">2026年7月14日 &middot; 6 分で読了</div>
         <div class="post-title">GLM-5.2 はまだ WebBrain の新しいプランナー基準ではない</div>
@@ -1014,16 +1061,19 @@
       <details class="wb-footer-usecases">
         <summary>活用例<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/use-cases/summarize-python-packages/ja/" lang="ja" dir="auto">PyPI の Python パッケージを要約</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/ja/" lang="ja" dir="auto">Wikipedia 記事からフラッシュカードを作成</a>
-          <a href="/use-cases/summarize-court-opinions/ja/" lang="ja" dir="auto">Justia の裁判意見書を要約</a>
-          <a href="/use-cases/read-sec-filings/ja/" lang="ja" dir="auto">SEC EDGAR の 10-K で売上高を確認</a>
-          <a href="/use-cases/summarize-pubchem-compounds/ja/" lang="ja" dir="auto">PubChem の化合物を要約</a>
-          <a href="/use-cases/read-patent-claims/ja/" lang="ja" dir="auto">特許クレームを平易な言葉で読む</a>
-          <a href="/use-cases/extract-job-requirements/ja/" lang="ja" dir="auto">給与と職務要件を抽出</a>
-          <a href="/use-cases/summarize-property-listings/ja/" lang="ja" dir="auto">物件情報を要約</a>
-          <a href="/use-cases/trace-news-sources/ja/" lang="ja" dir="auto">ニュースを情報源まで追跡</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/ja/" lang="ja" dir="auto">ホテルのキャンセル規則を確認</a>
+          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
+          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
+          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
+          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
+          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
+          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
+          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
+          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
+          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
         </div>
       </details>
         <a href="/websites/">ウェブサイト向け</a>
@@ -1070,6 +1120,12 @@
       <a href="/blog/fa/tag/nvidia" hreflang="fa" lang="fa">فارسی</a>
       <a href="/blog/nl/tag/nvidia" hreflang="nl" lang="nl">Nederlands</a>
       <a href="/blog/de/tag/nvidia" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
     </div>
   </div>
 </footer>
@@ -1106,7 +1162,7 @@
   </script>
   <script>
     (function () {
-      const ROUTES = {"en":"/blog/tag/nvidia","hi":"/blog/hi/tag/nvidia","es":"/blog/es/tag/nvidia","fr":"/blog/fr/tag/nvidia","tr":"/blog/tr/tag/nvidia","zh":"/blog/zh/tag/nvidia","ru":"/blog/ru/tag/nvidia","uk":"/blog/uk/tag/nvidia","ar":"/blog/ar/tag/nvidia","ja":"/blog/ja/tag/nvidia","ko":"/blog/ko/tag/nvidia","id":"/blog/id/tag/nvidia","th":"/blog/th/tag/nvidia","ms":"/blog/ms/tag/nvidia","tl":"/blog/tl/tag/nvidia","he":"/blog/he/tag/nvidia","pt":"/blog/pt/tag/nvidia","vi":"/blog/vi/tag/nvidia","bn":"/blog/bn/tag/nvidia","fa":"/blog/fa/tag/nvidia","nl":"/blog/nl/tag/nvidia","de":"/blog/de/tag/nvidia"};
+      const ROUTES = {"en":"/blog/tag/nvidia","hi":"/blog/hi/tag/nvidia","es":"/blog/es/tag/nvidia","fr":"/blog/fr/tag/nvidia","tr":"/blog/tr/tag/nvidia","zh":"/blog/zh/tag/nvidia","ru":"/blog/ru/tag/nvidia","uk":"/blog/uk/tag/nvidia","ar":"/blog/ar/tag/nvidia","ja":"/blog/ja/tag/nvidia","ko":"/blog/ko/tag/nvidia","id":"/blog/id/tag/nvidia","th":"/blog/th/tag/nvidia","ms":"/blog/ms/tag/nvidia","tl":"/blog/tl/tag/nvidia","he":"/blog/he/tag/nvidia","pt":"/blog/pt/tag/nvidia","vi":"/blog/vi/tag/nvidia","bn":"/blog/bn/tag/nvidia","fa":"/blog/fa/tag/nvidia","nl":"/blog/nl/tag/nvidia","de":"/blog/de/tag/nvidia","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
       sel.addEventListener('change', function () {

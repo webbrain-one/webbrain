@@ -901,6 +901,18 @@
         "name": "Emre Sokullu",
         "url": "https://emresokullu.com"
       }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Nemotron-Labs Cascade-3 30B-A3B: MoE open agentic-coding dari NVIDIA akhirnya memiliki quant GGUF",
+      "url": "https://webbrain.one/blog/id/nemotron-cascade-3-30b-a3b",
+      "datePublished": "2026-12-23",
+      "description": "NVIDIA merilis Nemotron-Labs Cascade-3 30B-A3B pada 18 Desember 2026: MoE Mamba-hybrid 30B dengan 3B parameter aktif, dilatih pasca-pelatihan untuk agentic coding dengan Cascade RL, dan kini tersedia sebagai quant GGUF mulai dari ~16,7 GiB. SWE-bench Verified 75,7 dan Terminal-Bench 2.1 85,3, seluruhnya masih dilaporkan oleh vendor untuk saat ini.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
     }
   ]
 }
@@ -933,7 +945,7 @@
   <main>
     <p class="tag-back"><a href="/blog/id">&larr; Semua tulisan</a></p>
     <h1 class="tag-title">Tulisan dengan tag MoE</h1>
-    <p class="tag-count">1 catatan</p>
+    <p class="tag-count">2 catatan</p>
 
     <div class="post-list">
       <article class="post-card" data-search="Kami Tidak Perlu Melakukan Loop pada Granite 4.0 H-Tiny: Mengalahkan Qwen3.5-4B pada Agen Browser Nyata dengan 1B Parameter Aktif Kami Tidak Perlu Melakukan Loop pada Granite 4.0 H-Tiny: Mengalahkan Qwen3.5-4B pada Agen Browser Nyata dengan 1B Parameter Aktif Kami awalnya berencana membangun GraniteLoop — versi depth-recurrent dari IBM Granite 4.0 H-Tiny (7B total, 1B aktif) — untuk melampaui skor dasar Long-DOM grounding-nya yang hanya 50%. Ablasi terkontrol membuktikan bahwa arsitektur hibrida 4-attention sama sekali bukan penghambatnya: LoRA SFT single-pass standar mencapai 94,4% pada DOM 2K–32K, 83,3% pada 64K, dan 47,46% pada 177 giliran WebBrain nyata (2×–4× lebih cepat daripada Qwen3.5-4B dan LingLoop-2). Kami merilis model 64-pakar (4,23 GB) dan model REAP-50 32-pakar yang dipangkas sesuai domain (2,39 GB) dalam format BF16, LoRA, dan GGUF di HuggingFace. Kami menguji apakah IBM Granite 4.0 H-Tiny (7B-A1B, 36 lapisan Mamba-2 + 4 lapisan Attention) memerlukan depth looping berbagi bobot untuk otomatisasi browser Long-DOM. Ternyata tidak: LoRA SFT tanpa loop ditambah pemangkasan pakar REAP-50 yang dikalibrasi domain mencapai 94,4% Long-DOM (83,3% pada 64K), 72,0% BFCL v4, dan 47,46% akurasi alat WebBrain nyata pada 969 ms TTFA. 24 Desember 2026 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
@@ -946,6 +958,18 @@
       <li><a class="tag-pill" data-shade="5" href="/blog/id/tag/benchmark" aria-label="Tulisan dengan tag Benchmark">Benchmark</a></li>
       <li><a class="tag-pill" data-shade="3" href="/blog/id/tag/moe" aria-label="Tulisan dengan tag MoE">MoE</a></li>
       <li><a class="tag-pill" data-shade="5" href="/blog/id/tag/release" aria-label="Tulisan dengan tag Release">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Nemotron-Labs Cascade-3 30B-A3B: MoE open agentic-coding dari NVIDIA akhirnya memiliki quant GGUF Nemotron-Labs Cascade-3 30B-A3B: MoE open agentic-coding dari NVIDIA akhirnya memiliki quant GGUF Cascade-3 adalah model open agentic-coding generasi ketiga NVIDIA: hibrida Nemotron-H 31,6B (23 Mamba, 23 MoE, 6 layer atensi) dengan 3B parameter aktif, dilatih pada hampir 1 juta lingkungan pengkodean dan terminal. Ia menyamai Qwen4-35B-A3B pada Terminal-Bench 2.1 dengan 3B aktif, mencatat 75,7 pada SWE-bench Verified, dan 97 repo kuantisasi berarti ia akhirnya berjalan secara lokal — Q4_K_M pada ~24,7 GB muat pada kartu 32 GB atau susunan 2x16 GB. NVIDIA merilis Nemotron-Labs Cascade-3 30B-A3B pada 18 Desember 2026: MoE Mamba-hybrid 30B dengan 3B parameter aktif, dilatih pasca-pelatihan untuk agentic coding dengan Cascade RL, dan kini tersedia sebagai quant GGUF mulai dari ~16,7 GiB. SWE-bench Verified 75,7 dan Terminal-Bench 2.1 85,3, seluruhnya masih dilaporkan oleh vendor untuk saat ini. 23 Desember 2026 2026-12-23 Nemotron-Labs Cascade-3 NVIDIA Nemotron 30B-A3B MoE Mamba Nemotron-H agentic coding SWE-bench Terminal-Bench GGUF local LLM NVIDIA Nemotron MoE" data-tags="nvidia nemotron moe">
+      <a href="/blog/id/nemotron-cascade-3-30b-a3b" class="post-card-link">
+        <div class="post-meta">23 Desember 2026 &middot; 8 menit baca</div>
+        <div class="post-title">Nemotron-Labs Cascade-3 30B-A3B: MoE open agentic-coding dari NVIDIA akhirnya memiliki quant GGUF</div>
+        <div class="post-excerpt">Cascade-3 adalah model open agentic-coding generasi ketiga NVIDIA: hibrida Nemotron-H 31,6B (23 Mamba, 23 MoE, 6 layer atensi) dengan 3B parameter aktif, dilatih pada hampir 1 juta lingkungan pengkodean dan terminal. Ia menyamai Qwen4-35B-A3B pada Terminal-Bench 2.1 dengan 3B aktif, mencatat 75,7 pada SWE-bench Verified, dan 97 repo kuantisasi berarti ia akhirnya berjalan secara lokal — Q4_K_M pada ~24,7 GB muat pada kartu 32 GB atau susunan 2x16 GB.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tag">
+      <li><a class="tag-pill" data-shade="5" href="/blog/id/tag/nvidia" aria-label="Tulisan dengan tag NVIDIA"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/id/tag/nemotron" aria-label="Tulisan dengan tag Nemotron">Nemotron</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/id/tag/moe" aria-label="Tulisan dengan tag MoE">MoE</a></li>
     </ul>
     </article>
     </div>

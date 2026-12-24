@@ -901,6 +901,18 @@
         "name": "Emre Sokullu",
         "url": "https://emresokullu.com"
       }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Nemotron-Labs Cascade-3 30B-A3B: למודל הקידוד הסוכני הפתוח של NVIDIA יש סוף סוף קוונטיזציות GGUF",
+      "url": "https://webbrain.one/blog/he/nemotron-cascade-3-30b-a3b",
+      "datePublished": "2026-12-23",
+      "description": "NVIDIA שחררה את Nemotron-Labs Cascade-3 30B-A3B ב־18 בדצמבר 2026: מודל Mamba-hybrid MoE של 30B עם 3B פרמטרים פעילים, מאומן לקידוד סוכני עם Cascade RL, וכעת זמין כקוונטיזציות GGUF החל מכ־16.7 GiB. ציון 75.7 ב־SWE-bench Verified ו־85.3 ב־Terminal-Bench 2.1, כולם מדווחי ספק בינתיים.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
     }
   ]
 }
@@ -933,7 +945,7 @@
   <main>
     <p class="tag-back"><a href="/blog/he">&larr; כל הפוסטים</a></p>
     <h1 class="tag-title">פוסטים מתויגים MoE</h1>
-    <p class="tag-count">רשימה אחת</p>
+    <p class="tag-count">2 רשימות</p>
 
     <div class="post-list">
       <article class="post-card" data-search="לא היינו צריכים להריץ את Granite 4.0 H-Tiny בלולאה: עוקפים את Qwen3.5-4B בסוכני דפדפן אמיתיים עם 1B פרמטרים פעילים לא היינו צריכים להריץ את Granite 4.0 H-Tiny בלולאה: עוקפים את Qwen3.5-4B בסוכני דפדפן אמיתיים עם 1B פרמטרים פעילים יצאנו לדרך כדי לבנות את GraniteLoop — גרסה רקורסיבית-לעומק של IBM Granite 4.0 H-Tiny (7B סך הכול, 1B פעילים) — כדי להתגבר על ציון הבסיס של 50% ב-Long-DOM grounding. ניסויי אבלציה מבוקרים הוכיחו שארכיטקטורת ה-4-attention ההיברידית כלל לא הייתה צוואר הבקבוק: LoRA SFT סטנדרטי במעבר יחיד הגיע ל-94.4% ב-DOM של 2K–32K, ל-83.3% ב-64K, ול-47.46% ב-177 סבבי WebBrain אמיתיים (מהיר פי 2–4 מ-Qwen3.5-4B ומ-LingLoop-2). אנו משחררים הן את מודל ה-64 מומחים (4.23 GB) והן את מודל ה-32 מומחים הגזום REAP-50 (2.39 GB) בפורמטי BF16, LoRA ו-GGUF ב-HuggingFace. בדקנו האם IBM Granite 4.0 H-Tiny (7B-A1B, 36 שכבות Mamba-2 + 4 שכבות Attention) זקוק ללולאת עומק עם שיתוף משקולות עבור אוטומציית דפדפן ב-DOM ארוך. התשובה היא לא: LoRA SFT ללא לולאה יחד עם גיזום מומחים REAP-50 מכויל-דומיין הגיעו ל-94.4% ב-Long-DOM (83.3% ב-64K), ל-72.0% ב-BFCL v4, ול-47.46% דיוק כלים אמיתי ב-WebBrain עם TTFA של 969 ms. 24 בדצמבר 2026 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
@@ -946,6 +958,18 @@
       <li><a class="tag-pill" data-shade="5" href="/blog/he/tag/benchmark" aria-label="פוסטים מתויגים Benchmark">Benchmark</a></li>
       <li><a class="tag-pill" data-shade="3" href="/blog/he/tag/moe" aria-label="פוסטים מתויגים MoE">MoE</a></li>
       <li><a class="tag-pill" data-shade="5" href="/blog/he/tag/release" aria-label="פוסטים מתויגים Release">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Nemotron-Labs Cascade-3 30B-A3B: למודל הקידוד הסוכני הפתוח של NVIDIA יש סוף סוף קוונטיזציות GGUF Nemotron-Labs Cascade-3 30B-A3B: למודל הקידוד הסוכני הפתוח של NVIDIA יש סוף סוף קוונטיזציות GGUF Cascade-3 הוא הדור השלישי של NVIDIA למודל קידוד סוכני פתוח: מודל היברידי Nemotron-H של 31.6B ‏(23 שכבות Mamba, ‏23 MoE, ‏6 קשב) עם 3B פרמטרים פעילים, שאומן על קרוב למיליון סביבות קידוד וטרמינל. הוא משתווה ל־Qwen4-35B-A3B ב־Terminal-Bench 2.1 עם 3B פעילים, רושם 75.7 ב־SWE-bench Verified, ו־97 מאגרי קוונטיזציה אומרים שהוא סוף סוף רץ מקומית — Q4_K_M בכ־24.7 GB נכנס בכרטיס של 32 GB או במערך של 2x16 GB. NVIDIA שחררה את Nemotron-Labs Cascade-3 30B-A3B ב־18 בדצמבר 2026: מודל Mamba-hybrid MoE של 30B עם 3B פרמטרים פעילים, מאומן לקידוד סוכני עם Cascade RL, וכעת זמין כקוונטיזציות GGUF החל מכ־16.7 GiB. ציון 75.7 ב־SWE-bench Verified ו־85.3 ב־Terminal-Bench 2.1, כולם מדווחי ספק בינתיים. 23 בדצמבר 2026 2026-12-23 Nemotron-Labs Cascade-3 NVIDIA Nemotron 30B-A3B MoE Mamba Nemotron-H agentic coding SWE-bench Terminal-Bench GGUF local LLM NVIDIA Nemotron MoE" data-tags="nvidia nemotron moe">
+      <a href="/blog/he/nemotron-cascade-3-30b-a3b" class="post-card-link">
+        <div class="post-meta">23 בדצמבר 2026 &middot; 8 דקות קריאה</div>
+        <div class="post-title">Nemotron-Labs Cascade-3 30B-A3B: למודל הקידוד הסוכני הפתוח של NVIDIA יש סוף סוף קוונטיזציות GGUF</div>
+        <div class="post-excerpt">Cascade-3 הוא הדור השלישי של NVIDIA למודל קידוד סוכני פתוח: מודל היברידי Nemotron-H של 31.6B ‏(23 שכבות Mamba, ‏23 MoE, ‏6 קשב) עם 3B פרמטרים פעילים, שאומן על קרוב למיליון סביבות קידוד וטרמינל. הוא משתווה ל־Qwen4-35B-A3B ב־Terminal-Bench 2.1 עם 3B פעילים, רושם 75.7 ב־SWE-bench Verified, ו־97 מאגרי קוונטיזציה אומרים שהוא סוף סוף רץ מקומית — Q4_K_M בכ־24.7 GB נכנס בכרטיס של 32 GB או במערך של 2x16 GB.</div>
+      </a>
+    <ul class="post-tags" aria-label="תגיות">
+      <li><a class="tag-pill" data-shade="5" href="/blog/he/tag/nvidia" aria-label="פוסטים מתויגים NVIDIA"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/he/tag/nemotron" aria-label="פוסטים מתויגים Nemotron">Nemotron</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/he/tag/moe" aria-label="פוסטים מתויגים MoE">MoE</a></li>
     </ul>
     </article>
     </div>

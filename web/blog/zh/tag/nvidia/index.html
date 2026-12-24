@@ -892,6 +892,30 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "Nemotron-Labs Cascade-3 30B-A3B：NVIDIA 开源智能体编程 MoE 终于迎来 GGUF 量化版",
+      "url": "https://webbrain.one/blog/zh/nemotron-cascade-3-30b-a3b",
+      "datePublished": "2026-12-23",
+      "description": "NVIDIA 于 2026 年 12 月 18 日发布了 Nemotron-Labs Cascade-3 30B-A3B：一款拥有 3B 激活参数的 30B Mamba 混合架构 MoE，经 Cascade RL 针对智能体编程进行后训练，现已推出约 16.7 GiB 起的 GGUF 量化版本。SWE-bench Verified 达 75.7，Terminal-Bench 2.1 达 85.3，目前均为厂商自报数据。",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Nemotron 3.5 Decision 8B：NVIDIA 用于智能体门控的开源决策模型",
+      "url": "https://webbrain.one/blog/zh/nemotron-3-5-decision-8b-architecture",
+      "datePublished": "2026-12-20",
+      "description": "NVIDIA 于 2026 年 12 月 15 日发布了 Nemotron 3.5 Decision 8B：一款拥有双向注意力的 8.49B 稠密决策模型，直接返回 JSON 选择、概率和评分而非文本。ggml-org 官方 GGUF 体积低至 5.77 GB，独立 Decision Index 评分也使其成为本地智能体路由的有力候选。",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "GLM-5.2 还不是 WebBrain 新的规划器参考基准",
       "url": "https://webbrain.one/blog/zh/glm52-nvidia-webbrain-planner-benchmark",
       "datePublished": "2026-07-14",
@@ -939,7 +963,7 @@
         <a href="/zh/">首页</a>
         <a href="/docs/zh/">文档</a>
         <a href="/blog/zh" aria-current="page">博客</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="选择语言"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh" selected>中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="选择语言"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh" selected>中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="切换浅色 / 深色主题" title="切换浅色 / 深色主题">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -957,10 +981,33 @@
   <main>
     <p class="tag-back"><a href="/blog/zh">&larr; 全部文章</a></p>
     <h1 class="tag-title">标签为 NVIDIA 的文章</h1>
-    <p class="tag-count">3 篇笔记</p>
+    <p class="tag-count">5 篇笔记</p>
 
     <div class="post-list">
-      <article class="post-card" data-search="GLM-5.2 还不是 WebBrain 新的规划器参考基准 GLM-5.2 还不是 WebBrain 新的规划器参考基准 在断点续跑之后，GLM-5.2 以零传输错误完成了四个 100 用例的 WebBrain 规划器套件。冻结行的结果为 69% 的 Sonnet 一致率、21 次精确首调用和 36 次理想工具名匹配。 我们在 NVIDIA 上让 z-ai/glm-5.2 通过了 WebBrain 的冻结、完整、中等与紧凑浏览器 agent 首工具规划器套件。它本应是比旧的 Sonnet 参考更强的前沿开放模型候选，但这次狭窄的规划器结果更为谨慎。 2026年7月14日 2026-07-14 WebBrain GLM-5.2 z-ai NVIDIA browser agent planner benchmark tool calling frontier model GLM-5.2 NVIDIA z-ai" data-tags="glm-5-2 nvidia z-ai">
+      <article class="post-card" data-search="Nemotron-Labs Cascade-3 30B-A3B：NVIDIA 开源智能体编程 MoE 终于迎来 GGUF 量化版 Nemotron-Labs Cascade-3 30B-A3B：NVIDIA 开源智能体编程 MoE 终于迎来 GGUF 量化版 Cascade-3 是 NVIDIA 第三代开源智能体编程模型：采用 31.6B Nemotron-H 混合架构（23 层 Mamba、23 层 MoE、6 层注意力），激活参数 3B，并在近 100 万个编程与终端环境中训练而成。它在 Terminal-Bench 2.1 上以 3B 激活参数追平 Qwen4-35B-A3B，在 SWE-bench Verified 上取得 75.7 分；97 个量化仓库意味着它终于可以在本地运行——约 24.7 GB 的 Q4_K_M 可装入 32 GB 单卡或 2x16 GB 双卡栈。 NVIDIA 于 2026 年 12 月 18 日发布了 Nemotron-Labs Cascade-3 30B-A3B：一款拥有 3B 激活参数的 30B Mamba 混合架构 MoE，经 Cascade RL 针对智能体编程进行后训练，现已推出约 16.7 GiB 起的 GGUF 量化版本。SWE-bench Verified 达 75.7，Terminal-Bench 2.1 达 85.3，目前均为厂商自报数据。 2026年12月23日 2026-12-23 Nemotron-Labs Cascade-3 NVIDIA Nemotron 30B-A3B MoE Mamba Nemotron-H agentic coding SWE-bench Terminal-Bench GGUF local LLM NVIDIA Nemotron MoE" data-tags="nvidia nemotron moe">
+      <a href="/blog/zh/nemotron-cascade-3-30b-a3b" class="post-card-link">
+        <div class="post-meta">2026年12月23日 &middot; 8 分钟阅读</div>
+        <div class="post-title">Nemotron-Labs Cascade-3 30B-A3B：NVIDIA 开源智能体编程 MoE 终于迎来 GGUF 量化版</div>
+        <div class="post-excerpt">Cascade-3 是 NVIDIA 第三代开源智能体编程模型：采用 31.6B Nemotron-H 混合架构（23 层 Mamba、23 层 MoE、6 层注意力），激活参数 3B，并在近 100 万个编程与终端环境中训练而成。它在 Terminal-Bench 2.1 上以 3B 激活参数追平 Qwen4-35B-A3B，在 SWE-bench Verified 上取得 75.7 分；97 个量化仓库意味着它终于可以在本地运行——约 24.7 GB 的 Q4_K_M 可装入 32 GB 单卡或 2x16 GB 双卡栈。</div>
+      </a>
+    <ul class="post-tags" aria-label="标签">
+      <li><a class="tag-pill" data-shade="5" href="/blog/zh/tag/nvidia" aria-label="标签为 NVIDIA 的文章"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/zh/tag/nemotron" aria-label="标签为 Nemotron 的文章">Nemotron</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/zh/tag/moe" aria-label="标签为 MoE 的文章">MoE</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Nemotron 3.5 Decision 8B：NVIDIA 用于智能体门控的开源决策模型 Nemotron 3.5 Decision 8B：NVIDIA 用于智能体门控的开源决策模型 Nemotron 3.5 Decision 8B 不是聊天模型。它读取状态与问题，并在单次前向传播中返回结构化 JSON 决策——包含选项、布尔值和带概率向量的评分输出。基于 Ministral 3 与双向注意力构建，以 OpenMDW-1.1 许可发布并提供 5.77 GB 起的官方 GGUF 量化版，是 WebBrain 风格工具路由和动作审核的理想本地门控候选。 NVIDIA 于 2026 年 12 月 15 日发布了 Nemotron 3.5 Decision 8B：一款拥有双向注意力的 8.49B 稠密决策模型，直接返回 JSON 选择、概率和评分而非文本。ggml-org 官方 GGUF 体积低至 5.77 GB，独立 Decision Index 评分也使其成为本地智能体路由的有力候选。 2026年12月20日 2026-12-20 Nemotron 3.5 Decision NVIDIA decision model agent gating model routing tool selection bidirectional attention Ministral 3 GGUF local LLM NVIDIA Nemotron" data-tags="nvidia nemotron">
+      <a href="/blog/zh/nemotron-3-5-decision-8b-architecture" class="post-card-link">
+        <div class="post-meta">2026年12月20日 &middot; 8 分钟阅读</div>
+        <div class="post-title">Nemotron 3.5 Decision 8B：NVIDIA 用于智能体门控的开源决策模型</div>
+        <div class="post-excerpt">Nemotron 3.5 Decision 8B 不是聊天模型。它读取状态与问题，并在单次前向传播中返回结构化 JSON 决策——包含选项、布尔值和带概率向量的评分输出。基于 Ministral 3 与双向注意力构建，以 OpenMDW-1.1 许可发布并提供 5.77 GB 起的官方 GGUF 量化版，是 WebBrain 风格工具路由和动作审核的理想本地门控候选。</div>
+      </a>
+    <ul class="post-tags" aria-label="标签">
+      <li><a class="tag-pill" data-shade="5" href="/blog/zh/tag/nvidia" aria-label="标签为 NVIDIA 的文章"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/zh/tag/nemotron" aria-label="标签为 Nemotron 的文章">Nemotron</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="GLM-5.2 还不是 WebBrain 新的规划器参考基准 GLM-5.2 还不是 WebBrain 新的规划器参考基准 在断点续跑之后，GLM-5.2 以零传输错误完成了四个 100 用例的 WebBrain 规划器套件。冻结行的结果为 69% 的 Sonnet 一致率、21 次精确首调用和 36 次理想工具名匹配。 我们在 NVIDIA 上让 z-ai/glm-5.2 通过了 WebBrain 的冻结、完整、中等与紧凑浏览器 agent 首工具规划器套件。它本应是比旧的 Sonnet 参考更强的前沿开放模型候选，但这次狭窄的规划器结果更为谨慎。 2026年7月14日 2026-07-14 WebBrain GLM-5.2 z-ai NVIDIA browser agent planner benchmark tool calling frontier model GLM-5.2 NVIDIA z-ai" data-tags="glm-5-2 nvidia z-ai">
       <a href="/blog/zh/glm52-nvidia-webbrain-planner-benchmark" class="post-card-link">
         <div class="post-meta">2026年7月14日 &middot; 6 分钟阅读</div>
         <div class="post-title">GLM-5.2 还不是 WebBrain 新的规划器参考基准</div>
@@ -1014,16 +1061,19 @@
       <details class="wb-footer-usecases">
         <summary>使用场景<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/use-cases/summarize-python-packages/zh/" lang="zh" dir="auto">在 PyPI 上汇总一个 Python 软件包</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/zh/" lang="zh" dir="auto">从 Wikipedia 文章制作闪卡</a>
-          <a href="/use-cases/summarize-court-opinions/zh/" lang="zh" dir="auto">在 Justia 上汇总一份法院意见</a>
-          <a href="/use-cases/read-sec-filings/zh/" lang="zh" dir="auto">核对 SEC EDGAR 上 10-K 文件的净销售额</a>
-          <a href="/use-cases/summarize-pubchem-compounds/zh/" lang="zh" dir="auto">汇总一个 PubChem 化合物</a>
-          <a href="/use-cases/read-patent-claims/zh/" lang="zh" dir="auto">用通俗语言读懂专利权利要求</a>
-          <a href="/use-cases/extract-job-requirements/zh/" lang="zh" dir="auto">提取薪资和职位要求</a>
-          <a href="/use-cases/summarize-property-listings/zh/" lang="zh" dir="auto">汇总一份房源信息</a>
-          <a href="/use-cases/trace-news-sources/zh/" lang="zh" dir="auto">追溯一条新闻到它的来源</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/zh/" lang="zh" dir="auto">核对酒店取消规则</a>
+          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
+          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
+          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
+          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
+          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
+          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
+          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
+          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
+          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
         </div>
       </details>
         <a href="/websites/zh/">面向网站</a>
@@ -1070,6 +1120,12 @@
       <a href="/blog/fa/tag/nvidia" hreflang="fa" lang="fa">فارسی</a>
       <a href="/blog/nl/tag/nvidia" hreflang="nl" lang="nl">Nederlands</a>
       <a href="/blog/de/tag/nvidia" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
     </div>
   </div>
 </footer>
@@ -1106,7 +1162,7 @@
   </script>
   <script>
     (function () {
-      const ROUTES = {"en":"/blog/tag/nvidia","hi":"/blog/hi/tag/nvidia","es":"/blog/es/tag/nvidia","fr":"/blog/fr/tag/nvidia","tr":"/blog/tr/tag/nvidia","zh":"/blog/zh/tag/nvidia","ru":"/blog/ru/tag/nvidia","uk":"/blog/uk/tag/nvidia","ar":"/blog/ar/tag/nvidia","ja":"/blog/ja/tag/nvidia","ko":"/blog/ko/tag/nvidia","id":"/blog/id/tag/nvidia","th":"/blog/th/tag/nvidia","ms":"/blog/ms/tag/nvidia","tl":"/blog/tl/tag/nvidia","he":"/blog/he/tag/nvidia","pt":"/blog/pt/tag/nvidia","vi":"/blog/vi/tag/nvidia","bn":"/blog/bn/tag/nvidia","fa":"/blog/fa/tag/nvidia","nl":"/blog/nl/tag/nvidia","de":"/blog/de/tag/nvidia"};
+      const ROUTES = {"en":"/blog/tag/nvidia","hi":"/blog/hi/tag/nvidia","es":"/blog/es/tag/nvidia","fr":"/blog/fr/tag/nvidia","tr":"/blog/tr/tag/nvidia","zh":"/blog/zh/tag/nvidia","ru":"/blog/ru/tag/nvidia","uk":"/blog/uk/tag/nvidia","ar":"/blog/ar/tag/nvidia","ja":"/blog/ja/tag/nvidia","ko":"/blog/ko/tag/nvidia","id":"/blog/id/tag/nvidia","th":"/blog/th/tag/nvidia","ms":"/blog/ms/tag/nvidia","tl":"/blog/tl/tag/nvidia","he":"/blog/he/tag/nvidia","pt":"/blog/pt/tag/nvidia","vi":"/blog/vi/tag/nvidia","bn":"/blog/bn/tag/nvidia","fa":"/blog/fa/tag/nvidia","nl":"/blog/nl/tag/nvidia","de":"/blog/de/tag/nvidia","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
       sel.addEventListener('change', function () {

@@ -901,6 +901,18 @@
         "name": "Emre Sokullu",
         "url": "https://emresokullu.com"
       }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Nemotron-Labs Cascade-3 30B-A3B: NVIDIA의 오픈 에이전트 코딩 MoE에 드디어 GGUF 양자화 출시",
+      "url": "https://webbrain.one/blog/ko/nemotron-cascade-3-30b-a3b",
+      "datePublished": "2026-12-23",
+      "description": "NVIDIA는 2026년 12월 18일에 Nemotron-Labs Cascade-3 30B-A3B를 출시했습니다. 3B 활성 파라미터를 가진 30B Mamba 하이브리드 MoE로 Cascade RL을 통해 에이전트 코딩용으로 사후 학습되었으며, 이제 약 16.7 GiB부터 시작하는 GGUF 양자화 모델로도 사용할 수 있습니다. SWE-bench Verified 75.7, Terminal-Bench 2.1 85.3을 기록했으나 현재까지는 모두 벤더 보고 수치입니다.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
     }
   ]
 }
@@ -933,7 +945,7 @@
   <main>
     <p class="tag-back"><a href="/blog/ko">&larr; 모든 게시물</a></p>
     <h1 class="tag-title">MoE 태그가 있는 게시물</h1>
-    <p class="tag-count">노트 1개</p>
+    <p class="tag-count">노트 2개</p>
 
     <div class="post-list">
       <article class="post-card" data-search="Granite 4.0 H-Tiny에 루프는 필요 없었다: 1B 활성 파라미터로 실제 브라우저 에이전트에서 Qwen3.5-4B 능가하기 Granite 4.0 H-Tiny에 루프는 필요 없었다: 1B 활성 파라미터로 실제 브라우저 에이전트에서 Qwen3.5-4B 능가하기 우리는 IBM Granite 4.0 H-Tiny(전체 7B, 활성 1B)의 기본 Long-DOM 그라운딩 점수 50%를 극복하기 위해 깊이 순환(depth-recurrent) 버전인 GraniteLoop를 구축하고자 했습니다. 통제된 절제 실험(ablation) 결과, 4개 어텐션 하이브리드 아키텍처는 병목이 전혀 아니었습니다. 표준 단일 패스 LoRA SFT만으로 2K–32K DOM에서 94.4%, 64K에서 83.3%, 177개 실제 WebBrain 턴에서 47.46%(Qwen3.5-4B 및 LingLoop-2보다 2×–4× 빠름)를 기록했습니다. 64-전문가(4.23 GB)와 도메인 가지치기가 적용된 32-전문가 REAP-50(2.39 GB) 모델 모두를 HuggingFace에 BF16, LoRA, GGUF 형태로 공개합니다. IBM Granite 4.0 H-Tiny(7B-A1B, Mamba-2 36개 층 + Attention 4개 층)가 긴 DOM 브라우저 자동화를 위해 가중치 공유 깊이 루핑(depth looping)이 필요한지 테스트했습니다. 결과는 불필요였습니다. 루프 없는 LoRA SFT와 도메인 보정 REAP-50 전문가 가지치기만으로 969 ms TTFA에서 Long-DOM 94.4%(64K에서 83.3%), BFCL v4 72.0%, 실제 WebBrain 도구 정확도 47.46%를 달성했습니다. 2026년 12월 24일 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
@@ -946,6 +958,18 @@
       <li><a class="tag-pill" data-shade="5" href="/blog/ko/tag/benchmark" aria-label="Benchmark 태그가 있는 게시물">Benchmark</a></li>
       <li><a class="tag-pill" data-shade="3" href="/blog/ko/tag/moe" aria-label="MoE 태그가 있는 게시물">MoE</a></li>
       <li><a class="tag-pill" data-shade="5" href="/blog/ko/tag/release" aria-label="Release 태그가 있는 게시물">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Nemotron-Labs Cascade-3 30B-A3B: NVIDIA의 오픈 에이전트 코딩 MoE에 드디어 GGUF 양자화 출시 Nemotron-Labs Cascade-3 30B-A3B: NVIDIA의 오픈 에이전트 코딩 MoE에 드디어 GGUF 양자화 출시 Cascade-3는 NVIDIA의 3세대 오픈 에이전트 코딩 모델입니다. 3B 활성 파라미터를 가진 31.6B Nemotron-H 하이브리드(Mamba 23층, MoE 23층, 어텐션 6층)로, 약 100만 개의 코딩 및 터미널 환경에서 학습되었습니다. 3B 활성만으로 Terminal-Bench 2.1에서 Qwen4-35B-A3B와 맞먹고 SWE-bench Verified에서 75.7을 기록했으며, 97개의 양자화 저장소 덕분에 드디어 로컬 실행이 가능해졌습니다 — 약 24.7 GB의 Q4_K_M은 32 GB 카드 한 장이나 16 GB×2 스택에 들어갑니다. NVIDIA는 2026년 12월 18일에 Nemotron-Labs Cascade-3 30B-A3B를 출시했습니다. 3B 활성 파라미터를 가진 30B Mamba 하이브리드 MoE로 Cascade RL을 통해 에이전트 코딩용으로 사후 학습되었으며, 이제 약 16.7 GiB부터 시작하는 GGUF 양자화 모델로도 사용할 수 있습니다. SWE-bench Verified 75.7, Terminal-Bench 2.1 85.3을 기록했으나 현재까지는 모두 벤더 보고 수치입니다. 2026년 12월 23일 2026-12-23 Nemotron-Labs Cascade-3 NVIDIA Nemotron 30B-A3B MoE Mamba Nemotron-H agentic coding SWE-bench Terminal-Bench GGUF local LLM NVIDIA Nemotron MoE" data-tags="nvidia nemotron moe">
+      <a href="/blog/ko/nemotron-cascade-3-30b-a3b" class="post-card-link">
+        <div class="post-meta">2026년 12월 23일 &middot; 8 분 소요</div>
+        <div class="post-title">Nemotron-Labs Cascade-3 30B-A3B: NVIDIA의 오픈 에이전트 코딩 MoE에 드디어 GGUF 양자화 출시</div>
+        <div class="post-excerpt">Cascade-3는 NVIDIA의 3세대 오픈 에이전트 코딩 모델입니다. 3B 활성 파라미터를 가진 31.6B Nemotron-H 하이브리드(Mamba 23층, MoE 23층, 어텐션 6층)로, 약 100만 개의 코딩 및 터미널 환경에서 학습되었습니다. 3B 활성만으로 Terminal-Bench 2.1에서 Qwen4-35B-A3B와 맞먹고 SWE-bench Verified에서 75.7을 기록했으며, 97개의 양자화 저장소 덕분에 드디어 로컬 실행이 가능해졌습니다 — 약 24.7 GB의 Q4_K_M은 32 GB 카드 한 장이나 16 GB×2 스택에 들어갑니다.</div>
+      </a>
+    <ul class="post-tags" aria-label="태그">
+      <li><a class="tag-pill" data-shade="5" href="/blog/ko/tag/nvidia" aria-label="NVIDIA 태그가 있는 게시물"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/ko/tag/nemotron" aria-label="Nemotron 태그가 있는 게시물">Nemotron</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/ko/tag/moe" aria-label="MoE 태그가 있는 게시물">MoE</a></li>
     </ul>
     </article>
     </div>
