@@ -2147,7 +2147,7 @@ for (const [label, sourcePath, manualOpen] of [
     if (state.cardSourceLabel !== 'French'
         || state.cardTarget !== 'en'
         || state.cardTargetLabel !== 'English'
-        || state.cardTargetOptionCount !== 24
+        || state.cardTargetOptionCount !== 30
         || !/Selected words near the viewport edge/.test(state.cardQuote)
         || state.cardText !== 'Mock translate answer for en') {
       throw new Error(`Translate should show source, target, original and translation: ${JSON.stringify(state)}`);

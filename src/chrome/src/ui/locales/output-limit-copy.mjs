@@ -23,6 +23,12 @@ export const outputLimitNotices = Object.freeze({
   tr: 'Bu yanıt modelin çıktı sınırına ulaştığı için kesildi. Kalanını almak için WebBrain’den devam etmesini isteyin.',
   uk: 'Відповідь досягла ліміту виводу моделі й була обрізана. Попросіть WebBrain продовжити, щоб отримати решту.',
   vi: 'Câu trả lời đã đạt giới hạn đầu ra của mô hình và bị cắt. Hãy yêu cầu WebBrain tiếp tục để nhận phần còn lại.',
+  az: 'Bu cavab modelin çıxış limitinə çatdığı üçün yarımçıq kəsildi. Qalanını almaq üçün WebBrain-dən davam etməsini istəyin.',
+  bg: 'Този отговор достигна лимита за изход на модела и беше прекъснат. Помолете WebBrain да продължи, за да получите останалата част.',
+  el: 'Αυτή η απάντηση έφτασε το όριο εξόδου του μοντέλου και κόπηκε. Ζητήστε από το WebBrain να συνεχίσει για να λάβετε το υπόλοιπο.',
+  ka: 'ამ პასუხმა მიაღწია მოდელის გამოსვლის ლიმიტს და შეწყდა. დარჩენილი ნაწილის მისაღებად სთხოვეთ WebBrain-ს გაგრძელება.',
+  ku: 'Ev bersiv gihîşt sînorê derketinê yê modelê û hate birîn. Ji WebBrainê bixwaze ku berdewam bike da ku bermahiyê bistînî.',
+  ro: 'Acest răspuns a atins limita de ieșire a modelului și a fost trunchiat. Cere-i lui WebBrain să continue pentru a primi restul.',
   zh: '此回复已达到模型的输出上限并被截断。请让 WebBrain 继续，以获取剩余内容。',
 });
 

@@ -1976,7 +1976,7 @@ test('every locale of both builds translates the card', async () => {
   for (const build of ['chrome', 'firefox']) {
     const directory = new URL(`../src/${build}/src/ui/locales/`, import.meta.url);
     const files = (await fs.readdir(directory)).filter(name => /^[a-z]{2}\.js$/.test(name));
-    assert.equal(files.length, 23, `${build}: locale count`);
+    assert.equal(files.length, 29, `${build}: locale count`);
     const english = (await import(new URL('en.js', directory))).default;
     for (const file of files) {
       const strings = (await import(new URL(file, directory))).default;
