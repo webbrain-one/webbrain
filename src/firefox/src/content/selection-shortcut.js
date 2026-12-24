@@ -680,7 +680,7 @@
           transform:translateY(-50%); color:var(--muted); pointer-events:none;
         }
         .card-quote {
-          flex:none; max-height:6em; margin:0 0 12px; padding:2px 0; padding-inline-start:12px;
+          flex:0 1 auto; min-height:0; max-height:6em; margin:0 0 12px; padding:2px 0; padding-inline-start:12px;
           overflow-y:auto; border-inline-start:3px solid var(--border); color:var(--muted);
           font-size:14px; line-height:1.45; overflow-wrap:anywhere; white-space:pre-wrap;
         }
@@ -693,7 +693,7 @@
           font-size:13px; padding:5px 7px; border-radius:8px; max-width:48%; overflow-wrap:anywhere; }
         .card-copy svg { flex:none; }
         .card-copy:hover,.card-variant:hover { background:var(--hover); color:var(--text); }
-        .card-result { flex:1 1 auto; min-height:3em; overflow-y:auto; overscroll-behavior:contain; overflow-wrap:anywhere; }
+        .card-result { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; overflow-wrap:anywhere; }
         .card-result.fade {
           -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent);
           mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent);
@@ -1351,7 +1351,7 @@
   function renderLanguageOptions(parts, kind, status) {
     const canChoose = kind === 'translate' || kind === 'proofread';
     const canCopy = status === 'ready' && !cardState.truncated;
-    parts.options.hidden = !canCopy && !(canChoose && (cardState.variant || status === 'ready'));
+    parts.options.hidden = !canCopy && !(canChoose && (cardState.variant || (status === 'ready' && !cardState.truncated)));
     parts.copy.hidden = !canCopy;
     parts.copy.querySelector('span').textContent = str('copyAnswer');
     parts.style.hidden = !canChoose;

@@ -593,7 +593,7 @@ for (const build of ['chrome', 'firefox']) {
     const dir = path.join(ROOT, `src/${build}/src/ui/locales`);
     const english = (await import(`../src/${build}/src/ui/locales/en.js`)).default;
     const locales = fs.readdirSync(dir).filter(name => /^[a-z]{2}\.js$/.test(name));
-    assert.equal(locales.length, 23);
+    assert.equal(locales.length, 29);
     const keys = ['vision_mode.label', 'vision_mode.desc', 'vision_mode.auto', 'vision_mode.off', 'vision_quality.label', 'vision_quality.desc',
       'vision_quality.economy', 'vision_quality.balanced', 'vision_quality.sharp'];
     for (const file of locales) {

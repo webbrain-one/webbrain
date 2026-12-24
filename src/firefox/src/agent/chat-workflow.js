@@ -962,6 +962,12 @@ const CHAT_RUN_ENDED_NOTICES = Object.freeze({
   tr: 'Bu çalışma sona erdi. Otomatik devam için zamanlanmış bir iş yok.',
   uk: 'Цей запуск завершено. Автоматичне продовження не заплановано.',
   vi: 'Lần chạy này đã kết thúc. Không có lần tiếp tục tự động nào được lên lịch.',
+  az: 'Bu icra başa çatdı. Avtomatik davam etdirmə planlaşdırılmayıb.',
+  bg: 'Това изпълнение приключи. Не е планирано автоматично продължаване.',
+  el: 'Αυτή η εκτέλεση ολοκληρώθηκε. Δεν έχει προγραμματιστεί αυτόματη συνέχεια.',
+  ka: 'ეს გაშვება დასრულდა. ავტომატური გაგრძელება დაგეგმილი არ არის.',
+  ku: 'Ev xebat bi dawî bû. Tu berdewamiya xweber nehatiye plankirin.',
+  ro: 'Această rulare s-a încheiat. Nu este programată nicio continuare automată.',
   zh: '本次运行已结束。没有安排自动继续执行的任务。',
 });
 
