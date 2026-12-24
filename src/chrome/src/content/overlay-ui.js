@@ -145,11 +145,13 @@
   let stage = 'idle'; // 'idle' | 'bar' | 'thinking' | 'overlay'
   let themePreference = 'auto'; // 'auto' | 'dark' | 'light'
   let resolvedTheme = 'dark';
-  let mode = 'ask'; // 'ask' | 'act'
+  let mode = 'auto'; // 'auto' | 'ask' | 'act'
   let activeRequestId = null;
+  let inlineOverlayRun = false;
+  let overlayTurns = []; // [{ requestId, question, answer, error?, streaming?, statusLabel? }]
   let lastQuestion = '';
   let lastAnswer = '';
-  let lastMode = 'ask';
+  let lastMode = 'auto';
   let lastError = '';
   let needsPanelHandoffReason = '';
   let shareViewOpen = false;
@@ -160,6 +162,9 @@
   let suggestionsReqSeq = 0;
   let openChipMenu = null;
   let openChipTrigger = null;
+  let slashMenuMatches = [];
+  let slashMenuIndex = 0;
+  let slashMenuInput = null;
   let speechRecognition = null;
   let isListening = false;
   let offscreenDictationState = 'idle'; // 'idle' | 'starting' | 'recording' | 'processing'
@@ -173,6 +178,107 @@
   let hostThemeDebounce = 0;
   let hideHostTimer = 0;
   let brainAnim = null;
+  let liveTurnAnswerEl = null;
+  let liveTurnStatusEl = null;
+
+  // Interactive page-acting tools that need an unobstructed viewport when Auto escalates to Act.
+  const ACT_RETRACT_TOOLS = new Set([
+    'navigate', 'click', 'click_ax', 'iframe_click', 'hover', 'drag_drop',
+    'type_text', 'type_ax', 'iframe_type', 'set_field', 'set_checked',
+    'press_keys', 'scroll', 'screenshot', 'take_screenshot',
+    'full_page_screenshot', 'auto_screenshot', 'open_tab', 'switch_tab',
+    'close_tab', 'upload_file', 'execute_js', 'run_script',
+  ]);
+
+  function normalizeOverlayMode(value, fallback = 'auto') {
+    const v = String(value || '').toLowerCase();
+    return ['auto', 'ask', 'act'].includes(v) ? v : fallback;
+  }
+
+  function resolveEffectiveRunMode(text, selectedMode) {
+    const trimmed = String(text || '').trimStart();
+    if (/^\/(?:ask|plan)(?:\s|$)/i.test(trimmed)) return 'ask';
+    if (/^\/act(?:\s|$)/i.test(trimmed)) return 'act';
+    if (/^\/dev(?:\s|$)/i.test(trimmed)) return 'dev';
+    if (String(selectedMode || '').toLowerCase() === 'dev') return 'dev';
+    return normalizeOverlayMode(selectedMode, 'auto');
+  }
+
+  const OVERLAY_SLASH_COMMANDS = Object.freeze([
+    { value: '/ask', desc: 'Ask read-only question', local: true, acceptsPayload: true },
+    { value: '/act', desc: 'Interact with this page', local: true, acceptsPayload: true },
+    { value: '/dev', desc: 'DevTools & debugging', local: true, acceptsPayload: true },
+    { value: '/plan', desc: 'Step-by-step plan', local: true, acceptsPayload: true },
+    { value: '/reset', desc: 'Clear conversation', local: true, acceptsPayload: false, runOnClick: true },
+    { value: '/help', desc: 'Show all commands', local: false, acceptsPayload: false, runOnClick: true },
+    { value: '/prompts', desc: 'Open prompt library', local: false, acceptsPayload: true, runOnClick: true },
+    { value: '/schedule', desc: 'Schedule a recurring task', local: false, acceptsPayload: true },
+    { value: '/watch', desc: 'Monitor page for changes', local: false, acceptsPayload: true },
+    { value: '/workflow', desc: 'Save or run workflows', local: false, acceptsPayload: true, runOnClick: true },
+    { value: '/teach', desc: 'Record a browser skill', local: false, acceptsPayload: true, runOnClick: true },
+    { value: '/screenshot', desc: 'Capture page screenshot', local: false, acceptsPayload: true, runOnClick: true },
+    { value: '/record', desc: 'Record tab or screen', local: false, acceptsPayload: true, runOnClick: true },
+    { value: '/export', desc: 'Export chat or config', local: false, acceptsPayload: true, runOnClick: true },
+    { value: '/import', desc: 'Import configuration', local: false, acceptsPayload: true },
+    { value: '/memory', desc: 'View or add memory', local: false, acceptsPayload: true, runOnClick: true },
+    { value: '/scratchpad', desc: 'Inspect agent scratchpad', local: false, acceptsPayload: true, runOnClick: true },
+    { value: '/btw', desc: 'Open side-question window', local: false, acceptsPayload: true },
+    { value: '/print', desc: 'Print or save page as PDF', local: false, acceptsPayload: false, runOnClick: true },
+    { value: '/verbose', desc: 'Toggle verbose details', local: false, acceptsPayload: false, runOnClick: true },
+    { value: '/vision', desc: 'Toggle vision screenshots', local: false, acceptsPayload: false, runOnClick: true },
+    { value: '/profile', desc: 'Toggle saved profile info', local: false, acceptsPayload: false, runOnClick: true },
+    { value: '/progress', desc: 'Show task progress', local: false, acceptsPayload: false, runOnClick: true },
+    { value: '/compact', desc: 'Compact conversation context', local: false, acceptsPayload: true, runOnClick: true },
+  ]);
+
+  function requiresSidePanelGesture(commandText) {
+    const t = String(commandText || '').trim();
+    if (!t || /(?:^|\s)--help(?:\s|$)/i.test(t)) return false;
+    if (/^\/record(?:\s|$)/i.test(t) && !/(?:^|\s)--stop(?:\s|$)/i.test(t)) return true;
+    if (/^\/import(?:\s|$)/i.test(t) && /(?:^|\s)--file(?:\s|$)/i.test(t)) return true;
+    if (/^\/workflow(?:\s|$)/i.test(t)
+      && /(?:^|\s)--import(?:\s|$)/i.test(t)
+      && /(?:^|\s)--file(?:\s|$)/i.test(t)) return true;
+    return false;
+  }
+
+  function parseOverlaySlashCommand(rawText, hasAttachments = false) {
+    const trimmed = String(rawText || '').trim();
+    if (!trimmed.startsWith('/')) return null;
+    const m = /^(\/[a-z][a-z0-9-]*)(?:\s+([\s\S]*))?$/i.exec(trimmed);
+    if (!m) {
+      return {
+        kind: 'sidepanel',
+        commandText: trimmed,
+        autoSubmit: !requiresSidePanelGesture(trimmed),
+      };
+    }
+    const cmd = m[1].toLowerCase();
+    const payload = (m[2] || '').trim();
+    const hasHelpFlag = /(?:^|\s)--help(?:\s|$)/i.test(payload);
+
+    if (!hasHelpFlag && cmd === '/reset' && !payload) {
+      return { kind: 'reset' };
+    }
+    if (!hasHelpFlag && (cmd === '/ask' || cmd === '/act' || cmd === '/plan' || cmd === '/dev')) {
+      if (cmd === '/dev' && !payload && !hasAttachments) {
+        return { kind: 'sidepanel', commandText: trimmed, autoSubmit: true };
+      }
+      return {
+        kind: 'local_mode',
+        cmd,
+        mode: cmd === '/plan' ? 'ask' : cmd.slice(1),
+        payload,
+        runText: cmd === '/plan' && payload ? `Plan the following step by step: ${payload}` : payload,
+        displayQuestion: payload ? trimmed : '',
+      };
+    }
+    return {
+      kind: 'sidepanel',
+      commandText: trimmed,
+      autoSubmit: !requiresSidePanelGesture(trimmed),
+    };
+  }
 
   // Cached shadow elements
   let ui = null;
@@ -709,6 +815,20 @@
       * { box-sizing: border-box; }
       [hidden] { display: none !important; }
 
+      @property --wb-prism-angle {
+        syntax: '<angle>';
+        inherits: false;
+        initial-value: 28deg;
+      }
+      @keyframes wb-prism-sweep {
+        0% { --wb-prism-angle: -55deg; }
+        100% { --wb-prism-angle: 28deg; }
+      }
+      @keyframes wb-prism-spin {
+        0% { --wb-prism-angle: 0deg; }
+        100% { --wb-prism-angle: 360deg; }
+      }
+
       .wb-root {
         --wb-ease: cubic-bezier(0.22, 1, 0.36, 1);
         --wb-ease-exit: cubic-bezier(0.4, 0, 1, 1);
@@ -744,6 +864,39 @@
         --wb-warn-soft: rgba(251, 191, 36, 0.16);
         --wb-danger: #fb7185;
         --wb-danger-soft: rgba(251, 113, 133, 0.15);
+        --wb-prism-gradient: conic-gradient(
+          from var(--wb-prism-angle, 28deg) at 50% 50%,
+          rgba(244, 114, 182, 0.88) 0deg,
+          rgba(124, 116, 255, 0.92) 55deg,
+          rgba(56, 189, 248, 0.78) 110deg,
+          rgba(255, 255, 255, 0.56) 170deg,
+          rgba(148, 163, 184, 0.18) 230deg,
+          rgba(167, 139, 250, 0.72) 305deg,
+          rgba(244, 114, 182, 0.88) 360deg
+        );
+        --wb-prism-glow:
+          0 24px 60px -10px rgba(2, 6, 23, 0.68),
+          0 0 34px -6px rgba(108, 99, 255, 0.36),
+          0 0 20px -6px rgba(244, 114, 182, 0.26);
+        --wb-prism-glow-focus:
+          0 26px 66px -10px rgba(2, 6, 23, 0.74),
+          0 0 42px -4px rgba(108, 99, 255, 0.46),
+          0 0 26px -4px rgba(244, 114, 182, 0.32);
+        --wb-card-prism-glow:
+          0 34px 90px -14px rgba(2, 5, 18, 0.78),
+          0 0 46px -8px rgba(108, 99, 255, 0.34),
+          0 0 28px -8px rgba(244, 114, 182, 0.24);
+        --wb-header-wash: linear-gradient(
+          120deg,
+          rgba(244, 114, 182, 0.10) 0%,
+          rgba(108, 99, 255, 0.08) 38%,
+          rgba(56, 189, 248, 0.04) 72%,
+          transparent 100%
+        );
+        --wb-bar-inset:
+          inset 0 1px 0 rgba(255, 255, 255, 0.22),
+          inset 0 -1px 0 rgba(108, 99, 255, 0.16);
+        --wb-chip-shadow: 0 8px 22px -6px rgba(2, 6, 23, 0.48);
         --wb-shadow-bar:
           0 22px 60px -12px rgba(4, 6, 18, 0.68),
           0 8px 24px -6px rgba(4, 6, 18, 0.45),
@@ -752,21 +905,21 @@
           0 34px 90px -16px rgba(3, 4, 14, 0.78),
           0 12px 32px -8px rgba(3, 4, 14, 0.52),
           inset 0 1px 0 rgba(255, 255, 255, 0.16);
-        --wb-scrim: rgba(8, 10, 22, 0.52);
+        --wb-scrim: rgba(4, 6, 18, 0.56);
         color-scheme: dark;
       }
 
       .wb-root[data-wb-theme="light"] {
-        --wb-surface: rgba(255, 253, 248, 0.94);
-        --wb-overlay-surface: rgba(255, 253, 248, 0.97);
-        --wb-surface-solid: #fffdf8;
-        --wb-surface-elevated: rgba(247, 241, 230, 0.98);
-        --wb-surface-subtle: rgba(89, 55, 25, 0.055);
-        --wb-surface-hover: rgba(89, 55, 25, 0.10);
+        --wb-surface: rgba(255, 253, 249, 0.94);
+        --wb-overlay-surface: rgba(255, 253, 249, 0.96);
+        --wb-surface-solid: #fffdf9;
+        --wb-surface-elevated: rgba(247, 242, 234, 0.98);
+        --wb-surface-subtle: rgba(31, 25, 22, 0.045);
+        --wb-surface-hover: rgba(31, 25, 22, 0.085);
         --wb-ink: #2c1810;
         --wb-ink-dim: #665441;
         --wb-ink-muted: #92806b;
-        --wb-border: rgba(89, 55, 25, 0.16);
+        --wb-border: rgba(31, 25, 22, 0.13);
         --wb-border-strong: rgba(91, 82, 232, 0.48);
         --wb-accent: #5b52e8;
         --wb-accent-bright: #4338ca;
@@ -777,40 +930,77 @@
         --wb-warn-soft: rgba(180, 83, 9, 0.12);
         --wb-danger: #c5363c;
         --wb-danger-soft: rgba(197, 54, 60, 0.11);
+        --wb-prism-gradient: conic-gradient(
+          from var(--wb-prism-angle, 28deg) at 50% 50%,
+          rgba(244, 114, 182, 0.85) 0deg,
+          rgba(108, 99, 255, 0.88) 55deg,
+          rgba(56, 189, 248, 0.74) 110deg,
+          rgba(255, 255, 255, 0.96) 170deg,
+          rgba(148, 163, 184, 0.26) 230deg,
+          rgba(167, 139, 250, 0.65) 305deg,
+          rgba(244, 114, 182, 0.85) 360deg
+        );
+        --wb-prism-glow:
+          0 20px 52px -12px rgba(15, 23, 42, 0.22),
+          0 0 28px -6px rgba(108, 99, 255, 0.26),
+          0 0 18px -6px rgba(244, 114, 182, 0.22);
+        --wb-prism-glow-focus:
+          0 22px 58px -12px rgba(15, 23, 42, 0.24),
+          0 0 36px -4px rgba(108, 99, 255, 0.34),
+          0 0 22px -4px rgba(244, 114, 182, 0.28);
+        --wb-card-prism-glow:
+          0 32px 84px -16px rgba(15, 23, 42, 0.28),
+          0 0 40px -8px rgba(108, 99, 255, 0.24),
+          0 0 24px -8px rgba(244, 114, 182, 0.20);
+        --wb-header-wash: linear-gradient(
+          120deg,
+          rgba(244, 114, 182, 0.08) 0%,
+          rgba(108, 99, 255, 0.06) 38%,
+          rgba(56, 189, 248, 0.035) 72%,
+          transparent 100%
+        );
+        --wb-bar-inset:
+          inset 0 1px 0 rgba(255, 255, 255, 0.96),
+          inset 0 -1px 0 rgba(108, 99, 255, 0.10);
+        --wb-chip-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.18);
         --wb-shadow-bar:
-          0 20px 54px -12px rgba(44, 24, 16, 0.24),
-          0 6px 20px -4px rgba(44, 24, 16, 0.12),
+          0 20px 54px -12px rgba(15, 23, 42, 0.18),
+          0 6px 20px -4px rgba(15, 23, 42, 0.08),
           inset 0 1px 0 rgba(255, 255, 255, 0.95);
         --wb-shadow-overlay:
-          0 32px 84px -16px rgba(44, 24, 16, 0.30),
-          0 12px 30px -8px rgba(44, 24, 16, 0.16),
+          0 32px 84px -16px rgba(15, 23, 42, 0.28),
+          0 12px 30px -8px rgba(15, 23, 42, 0.14),
           inset 0 1px 0 rgba(255, 255, 255, 0.96);
-        --wb-scrim: rgba(20, 14, 10, 0.30);
+        --wb-scrim: rgba(15, 23, 42, 0.24);
         color-scheme: light;
       }
 
-      /* ── State 1: Bottom Floating Command Bar ── */
+      /* ── State 1: Floating Prismatic Liquid Glass Command Bar ── */
       .wb-command-dock {
         position: absolute;
         left: 50%;
         bottom: 24px;
-        transform: translate3d(-50%, 16px, 0);
+        transform: translate3d(-50%, 16px, 0) scale(0.985);
         width: min(860px, calc(100% - 28px));
         opacity: 0;
         pointer-events: none;
         backface-visibility: hidden;
-        transition: opacity 0.22s var(--wb-ease), transform 0.28s var(--wb-ease);
+        transition:
+          transform 0.3s var(--wb-ease),
+          opacity 0.22s ease;
       }
       .wb-root[data-stage="bar"] .wb-command-dock {
         opacity: 1;
         pointer-events: auto;
-        transform: translate3d(-50%, 0, 0);
+        transform: translate3d(-50%, 0, 0) scale(1);
       }
       .wb-root[data-stage="thinking"] .wb-command-dock {
         opacity: 0;
         pointer-events: none;
-        transform: translate3d(-50%, 14px, 0);
-        transition: opacity 0.18s var(--wb-ease-exit), transform 0.22s var(--wb-ease-exit);
+        transform: translate3d(-50%, 14px, 0) scale(0.985);
+        transition:
+          transform 0.2s var(--wb-ease-exit),
+          opacity 0.16s var(--wb-ease-exit);
       }
 
       .wb-starter-row {
@@ -820,6 +1010,20 @@
         margin-bottom: 9px;
         padding: 0 2px;
         flex-wrap: wrap;
+        transform: translate3d(0, 8px, 0);
+        opacity: 0;
+        transition:
+          transform 0.3s var(--wb-ease) 0.04s,
+          opacity 0.22s ease 0.04s;
+      }
+      .wb-root[data-stage="bar"] .wb-starter-row {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+      }
+      .wb-root[data-stage="thinking"] .wb-starter-row {
+        transform: translate3d(0, 6px, 0);
+        opacity: 0;
+        transition: transform 0.16s var(--wb-ease-exit), opacity 0.14s var(--wb-ease-exit);
       }
       .wb-chip {
         display: inline-flex;
@@ -829,12 +1033,12 @@
         border-radius: 999px;
         border: 1px solid var(--wb-border);
         background: var(--wb-surface);
-        backdrop-filter: blur(20px) saturate(1.4);
-        -webkit-backdrop-filter: blur(20px) saturate(1.4);
+        backdrop-filter: blur(22px) saturate(1.5);
+        -webkit-backdrop-filter: blur(22px) saturate(1.5);
         color: var(--wb-ink-dim);
         font: 550 12px/1.2 inherit;
         cursor: pointer;
-        box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.24);
+        box-shadow: var(--wb-chip-shadow);
         transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, background 0.15s ease;
       }
       .wb-chip:hover {
@@ -952,6 +1156,99 @@
         background: var(--wb-surface-hover);
       }
 
+      .wb-slash-menu {
+        position: absolute;
+        left: 10px;
+        bottom: calc(100% + 8px);
+        width: min(360px, calc(100% - 20px));
+        max-height: 232px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scroll-padding-block: 4px;
+        padding: 5px;
+        border-radius: 14px;
+        border: 1px solid var(--wb-border-strong);
+        background: var(--wb-overlay-surface);
+        backdrop-filter: blur(24px) saturate(1.55);
+        -webkit-backdrop-filter: blur(24px) saturate(1.55);
+        box-shadow: var(--wb-shadow-bar);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        z-index: 9;
+      }
+      .wb-followup-row .wb-slash-menu {
+        left: 0;
+        width: min(360px, 100%);
+        max-height: 204px;
+      }
+      .wb-slash-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        padding: 7px 10px;
+        border: none;
+        border-radius: 9px;
+        background: transparent;
+        color: var(--wb-ink);
+        font: 500 12.5px/1.25 inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: background 0.12s ease;
+      }
+      .wb-slash-item:hover,
+      .wb-slash-item.is-selected {
+        background: var(--wb-accent-soft);
+      }
+      .wb-slash-item-cmd {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 650;
+        color: var(--wb-ink);
+        flex-shrink: 0;
+      }
+      .wb-slash-item.is-selected .wb-slash-item-cmd {
+        color: var(--wb-accent-bright);
+      }
+      .wb-slash-item-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        justify-content: flex-end;
+      }
+      .wb-slash-item-desc {
+        font-size: 11.5px;
+        color: var(--wb-ink-muted);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .wb-slash-item-badge {
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--wb-ink-muted);
+        opacity: 0.78;
+        flex-shrink: 0;
+      }
+
+      .wb-bar-prism {
+        position: relative;
+        padding: 1.5px;
+        border-radius: 19.5px;
+        background: var(--wb-prism-gradient);
+        box-shadow: var(--wb-prism-glow);
+        transition: box-shadow 0.22s ease;
+      }
+      .wb-root[data-stage="bar"] .wb-bar-prism {
+        animation: wb-prism-sweep 0.95s var(--wb-ease) 1;
+      }
+      .wb-bar-prism:focus-within {
+        box-shadow: var(--wb-prism-glow-focus);
+      }
+
       .wb-bar-shell {
         position: relative;
         display: flex;
@@ -961,15 +1258,10 @@
         padding: 7px 8px 7px 13px;
         border-radius: 18px;
         background: var(--wb-surface);
-        backdrop-filter: blur(24px) saturate(1.5);
-        -webkit-backdrop-filter: blur(24px) saturate(1.5);
-        border: 1px solid var(--wb-border);
-        box-shadow: var(--wb-shadow-bar);
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
-      }
-      .wb-bar-shell:focus-within {
-        border-color: var(--wb-border-strong);
-        box-shadow: var(--wb-shadow-bar), 0 0 0 4px var(--wb-accent-soft);
+        backdrop-filter: blur(28px) saturate(1.75);
+        -webkit-backdrop-filter: blur(28px) saturate(1.75);
+        border: none;
+        box-shadow: var(--wb-bar-inset);
       }
 
       .wb-mark-badge {
@@ -1219,6 +1511,17 @@
         transition-delay: 0.05s;
       }
 
+      .wb-thinking-prism {
+        padding: 1.5px;
+        border-radius: 999px;
+        background: var(--wb-prism-gradient);
+        box-shadow: var(--wb-prism-glow);
+        pointer-events: none;
+      }
+      .wb-root[data-stage="thinking"] .wb-thinking-prism {
+        pointer-events: auto;
+        animation: wb-prism-spin 6s linear infinite;
+      }
       .wb-thinking-pill {
         display: inline-flex;
         align-items: center;
@@ -1227,12 +1530,11 @@
         padding: 4px 6px 4px 5px;
         border-radius: 999px;
         background: var(--wb-surface);
-        backdrop-filter: blur(22px) saturate(1.5);
-        -webkit-backdrop-filter: blur(22px) saturate(1.5);
-        border: 1px solid var(--wb-border-strong);
-        box-shadow: 0 14px 36px -8px rgba(4, 6, 18, 0.45), 0 0 24px -4px var(--wb-accent-glow);
+        backdrop-filter: blur(26px) saturate(1.7);
+        -webkit-backdrop-filter: blur(26px) saturate(1.7);
+        border: none;
+        box-shadow: var(--wb-bar-inset);
         pointer-events: none;
-        transition: border-color 0.16s ease, box-shadow 0.16s ease;
       }
       .wb-root[data-stage="thinking"] .wb-thinking-pill {
         pointer-events: auto;
@@ -1309,13 +1611,13 @@
       }
       .wb-stop-btn:hover { filter: brightness(1.1); }
 
-      /* ── State 3: Page-Top Editorial Overlay ── */
+      /* ── State 3: Page-Top Editorial Overlay (Prismatic Liquid Glass) ── */
       .wb-overlay-scrim {
         position: absolute;
         inset: 0;
         background: var(--wb-scrim);
-        backdrop-filter: blur(6px);
-        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1330,27 +1632,40 @@
         pointer-events: auto;
       }
 
-      .wb-overlay-card {
-        width: min(740px, calc(100% - 28px));
+      .wb-card-prism {
+        width: min(760px, calc(100% - 28px));
         max-height: min(700px, calc(100% - 72px));
+        display: flex;
+        flex-direction: column;
+        padding: 1.5px;
+        border-radius: 23.5px;
+        background: var(--wb-prism-gradient);
+        box-shadow: var(--wb-card-prism-glow);
+        transform: translate3d(0, 16px, 0) scale(0.985);
+        opacity: 0;
+        backface-visibility: hidden;
+        transition: transform 0.32s var(--wb-ease), opacity 0.24s var(--wb-ease);
+      }
+      .wb-root[data-stage="overlay"] .wb-card-prism {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 1;
+        animation: wb-prism-sweep 0.95s var(--wb-ease) 1;
+      }
+
+      .wb-overlay-card {
+        width: 100%;
+        max-height: 100%;
+        min-height: 0;
         display: flex;
         flex-direction: column;
         border-radius: 22px;
         background: var(--wb-overlay-surface);
-        backdrop-filter: blur(32px) saturate(1.5);
-        -webkit-backdrop-filter: blur(32px) saturate(1.5);
-        border: 1px solid var(--wb-border);
-        box-shadow: var(--wb-shadow-overlay);
+        backdrop-filter: blur(32px) saturate(1.75);
+        -webkit-backdrop-filter: blur(32px) saturate(1.75);
+        border: none;
+        box-shadow: var(--wb-bar-inset);
         color: var(--wb-ink);
-        overflow: hidden;
-        transform: translate3d(0, 16px, 0);
-        opacity: 0;
-        backface-visibility: hidden;
-        transition: transform 0.3s var(--wb-ease), opacity 0.24s var(--wb-ease);
-      }
-      .wb-root[data-stage="overlay"] .wb-overlay-card {
-        transform: translate3d(0, 0, 0);
-        opacity: 1;
+        overflow: visible;
       }
 
       .wb-overlay-header {
@@ -1358,8 +1673,9 @@
         align-items: center;
         gap: 10px;
         padding: 13px 15px 12px 17px;
+        border-radius: 22px 22px 0 0;
         border-bottom: 1px solid var(--wb-border);
-        background: linear-gradient(180deg, var(--wb-surface-subtle), transparent);
+        background: var(--wb-header-wash);
       }
       .wb-prompt-title {
         flex: 1;
@@ -1388,8 +1704,8 @@
       }
       .wb-action-pill {
         height: 28px;
-        padding: 0 9px;
-        border-radius: 8px;
+        padding: 0 10px;
+        border-radius: 999px;
         border: 1px solid var(--wb-border);
         background: var(--wb-surface-subtle);
         color: var(--wb-ink-dim);
@@ -1398,9 +1714,13 @@
         align-items: center;
         gap: 4px;
         cursor: pointer;
-        transition: background 0.15s ease, color 0.15s ease;
+        transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
       }
-      .wb-action-pill:hover { background: var(--wb-surface-hover); color: var(--wb-ink); }
+      .wb-action-pill:hover {
+        background: var(--wb-surface-hover);
+        border-color: var(--wb-border-strong);
+        color: var(--wb-ink);
+      }
       .wb-action-pill.is-active {
         background: var(--wb-accent-soft);
         border-color: var(--wb-border-strong);
@@ -1664,22 +1984,42 @@
       .wb-mini-table tr:last-child td { border-bottom: none; }
 
       .wb-overlay-footer {
-        padding: 11px 15px 13px;
+        position: relative;
+        z-index: 3;
+        padding: 10px 15px 13px;
+        border-radius: 0 0 22px 22px;
         border-top: 1px solid var(--wb-border);
         background: var(--wb-surface-subtle);
       }
+      .wb-overlay-footer .wb-attach-row {
+        margin-bottom: 7px;
+        padding: 0;
+      }
+      .wb-overlay-footer .wb-dictation-bar {
+        margin-bottom: 7px;
+      }
       .wb-followup-row {
+        position: relative;
         display: flex;
         align-items: center;
-        gap: 8px;
-        padding: 5px 6px 5px 13px;
-        border-radius: 13px;
+        gap: 5px;
+        padding: 4px 6px 4px 12px;
+        border-radius: 14px;
         background: var(--wb-surface-solid);
         border: 1px solid var(--wb-border);
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
       }
-      .wb-followup-row:focus-within { border-color: var(--wb-border-strong); }
+      .wb-followup-row:focus-within {
+        border-color: var(--wb-border-strong);
+        box-shadow: 0 0 0 3px var(--wb-accent-soft), 0 4px 16px -4px rgba(108, 99, 255, 0.22);
+      }
+      .wb-followup-row.is-dragover {
+        border-color: var(--wb-accent-bright);
+        box-shadow: 0 0 0 3px var(--wb-accent-soft);
+      }
       .wb-followup-row input {
         flex: 1;
+        min-width: 0;
         border: none;
         outline: none;
         background: transparent;
@@ -1687,15 +2027,139 @@
         font: 450 13.5px/1.35 inherit;
       }
       .wb-followup-row input::placeholder { color: var(--wb-ink-muted); }
+      .wb-followup-row .wb-icon-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+      }
+      .wb-mode-dropdown-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+      .wb-mode-dropdown-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        height: 28px;
+        padding: 0 9px;
+        border-radius: 9px;
+        border: 1px solid var(--wb-border);
+        background: var(--wb-surface-subtle);
+        color: var(--wb-ink-dim);
+        font: 600 11.5px/1 inherit;
+        cursor: pointer;
+        transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+      }
+      .wb-mode-dropdown-btn:hover,
+      .wb-mode-dropdown-btn.is-open {
+        background: var(--wb-surface-hover);
+        border-color: var(--wb-border-strong);
+        color: var(--wb-ink);
+      }
+      .wb-mode-menu {
+        position: absolute;
+        right: 0;
+        bottom: calc(100% + 7px);
+        min-width: 146px;
+        padding: 4px;
+        border-radius: 12px;
+        border: 1px solid var(--wb-border-strong);
+        background: var(--wb-overlay-surface);
+        backdrop-filter: blur(24px) saturate(1.5);
+        -webkit-backdrop-filter: blur(24px) saturate(1.5);
+        box-shadow: var(--wb-shadow-bar);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        z-index: 6;
+      }
+      .wb-mode-menu-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        padding: 7px 9px;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--wb-ink);
+        font: 550 12px/1.2 inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: background 0.12s ease;
+      }
+      .wb-mode-menu-item:hover { background: var(--wb-surface-hover); }
+      .wb-mode-menu-item.is-selected {
+        background: var(--wb-accent-soft);
+        color: var(--wb-accent-bright);
+      }
+      .wb-mode-menu-sub {
+        font-size: 10.5px;
+        font-weight: 500;
+        color: var(--wb-ink-muted);
+      }
       .wb-followup-send {
         height: 30px;
-        padding: 0 12px;
-        border-radius: 9px;
+        padding: 0 13px;
+        border-radius: 10px;
         border: none;
-        background: var(--wb-accent);
+        background: linear-gradient(135deg, var(--wb-accent), #544be8);
         color: #ffffff;
         font: 600 12px/1 inherit;
         cursor: pointer;
+        flex-shrink: 0;
+        box-shadow: 0 6px 14px -4px rgba(99, 91, 255, 0.50);
+        transition: transform 0.14s ease, filter 0.14s ease, background 0.14s ease;
+      }
+      .wb-followup-send:hover { filter: brightness(1.06); transform: translateY(-0.5px); }
+      .wb-followup-send.is-stop {
+        background: var(--wb-danger-soft);
+        color: var(--wb-danger);
+        border: 1px solid rgba(251, 113, 133, 0.42);
+        box-shadow: none;
+      }
+      .wb-turn-block + .wb-turn-block {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--wb-border);
+      }
+      .wb-turn-question {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        max-width: 100%;
+        margin: 0 0 10px;
+        padding: 6px 11px;
+        border-radius: 12px;
+        background: var(--wb-surface-subtle);
+        border: 1px solid var(--wb-border);
+        color: var(--wb-ink);
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      .wb-turn-inline-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 2px 0 8px;
+        color: var(--wb-ink-dim);
+        font-size: 13px;
+        font-weight: 550;
+      }
+      .wb-turn-pulse-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--wb-accent-bright);
+        animation: wb-inline-pulse 1.1s ease-in-out infinite;
+      }
+      @keyframes wb-inline-pulse {
+        0%, 100% { opacity: 0.4; transform: scale(0.85); }
+        50% { opacity: 1; transform: scale(1.1); }
       }
       .wb-followup-hints {
         display: flex;
@@ -1707,7 +2171,10 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after { transition-duration: 0.01ms !important; }
+        *, *::before, *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
       }
     `;
   }
@@ -1823,16 +2290,45 @@
     }
   }
 
-  function handOffToSidePanel() {
+  function activeDraftInput() {
+    if (!ui) return null;
+    if (stage === 'overlay') return ui.followupInput;
+    if (stage === 'bar') return ui.barInput;
+    return null;
+  }
+
+  function handOffToSidePanel(options = {}) {
+    closeSlashMenu();
+    closeOpenChipMenu();
     const req = activeRequestId;
-    sendBg({ type: 'WB_OVERLAY_OPEN_SIDEPANEL', handoff: !!req }).then((res) => {
+    const commandText = typeof options.commandText === 'string'
+      ? options.commandText.trim()
+      : '';
+    const autoSubmit = commandText ? options.autoSubmit === true : false;
+    const draftInput = activeDraftInput();
+    const draftText = !commandText && typeof options.draftText === 'string'
+      ? options.draftText
+      : (!commandText && draftInput ? draftInput.value : '');
+
+    const payload = {
+      type: 'WB_OVERLAY_OPEN_SIDEPANEL',
+      handoff: !!req,
+      ...(commandText ? { commandText, autoSubmit } : {}),
+      ...(!commandText && draftText ? { draftText } : {}),
+    };
+    sendBg(payload).then((res) => {
       if (res?.manualRequired) {
         if (ui?.thinkingHandoff && stage === 'thinking') {
           ui.thinkingHandoff.textContent = 'Click icon for sidebar ↗';
         }
         return;
       }
+      if (!commandText && draftInput && draftText) {
+        draftInput.value = '';
+      }
       activeRequestId = null;
+      inlineOverlayRun = false;
+      syncFollowupButtonState();
       setStage('idle');
     });
   }
@@ -1882,10 +2378,10 @@
     });
   }
 
-  function renderAttachmentChips() {
-    if (!ui?.attachRow) return;
-    ui.attachRow.textContent = '';
-    ui.attachRow.hidden = pendingAttachments.length === 0;
+  function renderAttachmentChipsInto(container) {
+    if (!container) return;
+    container.textContent = '';
+    container.hidden = pendingAttachments.length === 0;
     pendingAttachments.forEach((att, idx) => {
       const chip = document.createElement('span');
       chip.className = 'wb-attach-chip';
@@ -1910,8 +2406,31 @@
         renderAttachmentChips();
       });
       chip.append(name, rm);
-      ui.attachRow.appendChild(chip);
+      container.appendChild(chip);
     });
+  }
+
+  function renderAttachmentChips() {
+    renderAttachmentChipsInto(ui?.attachRow);
+    renderAttachmentChipsInto(ui?.followupAttachRow);
+  }
+
+  function activeDictationInput() {
+    if (!ui) return null;
+    return stage === 'overlay' ? ui.followupInput : ui.barInput;
+  }
+
+  function mountDictationBarForStage() {
+    if (!ui?.dictationBar) return;
+    if (stage === 'overlay' && ui.footer && ui.followupAttachRow) {
+      if (ui.dictationBar.parentNode !== ui.footer) {
+        ui.footer.insertBefore(ui.dictationBar, ui.followupAttachRow);
+      }
+    } else if (ui.dock && ui.attachRow) {
+      if (ui.dictationBar.parentNode !== ui.dock) {
+        ui.dock.insertBefore(ui.dictationBar, ui.attachRow);
+      }
+    }
   }
 
   async function addOverlayFiles(fileList) {
@@ -1966,6 +2485,7 @@
 
   function showDictationBar({ mode: barMode = 'recording', text = '', buttons = [], autoHideMs = 0 } = {}) {
     if (!ui?.dictationBar) return;
+    mountDictationBarForStage();
     clearTimeout(dictationNoticeTimer);
     ui.dictationBar.hidden = false;
     ui.dictationBar.classList.toggle('is-recording', barMode === 'recording');
@@ -1989,12 +2509,15 @@
   }
 
   function setMicActiveVisual(active, titleText = '') {
-    if (!ui?.micBtn) return;
-    ui.micBtn.classList.toggle('is-listening', active);
-    ui.micBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    ui.micBtn.title = titleText || (active
+    const label = titleText || (active
       ? `Stop voice input (${VOICE_SHORTCUT_HINT})`
       : `Voice input (${VOICE_SHORTCUT_HINT})`);
+    for (const btn of [ui?.micBtn, ui?.followupMicBtn]) {
+      if (!btn) continue;
+      btn.classList.toggle('is-listening', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.title = label;
+    }
   }
 
   function stopBrowserSpeech() {
@@ -2026,7 +2549,8 @@
 
   function startBrowserSpeechFallback() {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec || !ui?.barInput) {
+    const targetInput = activeDictationInput();
+    if (!SpeechRec || !targetInput) {
       showDictationBar({
         mode: 'error',
         text: 'Browser speech recognition is unavailable here.',
@@ -2048,12 +2572,13 @@
         text: 'Browser speech · listening…',
         buttons: [{ label: 'Stop', primary: true, onClick: () => stopBrowserSpeech() }],
       });
-      focusNoScroll(ui.barInput);
+      focusNoScroll(targetInput);
 
       rec.onresult = (e) => {
-        if (!isListening || speechRecognition !== rec || !ui?.barInput) return;
-        if (micInterimText && ui.barInput.value.endsWith(micInterimText)) {
-          ui.barInput.value = ui.barInput.value.slice(0, ui.barInput.value.length - micInterimText.length);
+        const inputEl = activeDictationInput();
+        if (!isListening || speechRecognition !== rec || !inputEl) return;
+        if (micInterimText && inputEl.value.endsWith(micInterimText)) {
+          inputEl.value = inputEl.value.slice(0, inputEl.value.length - micInterimText.length);
         }
         let interim = '';
         let finalText = '';
@@ -2063,13 +2588,13 @@
           else interim += piece;
         }
         if (finalText) {
-          const sep = ui.barInput.value && !/\s$/.test(ui.barInput.value) ? ' ' : '';
-          ui.barInput.value += sep + finalText;
+          const sep = inputEl.value && !/\s$/.test(inputEl.value) ? ' ' : '';
+          inputEl.value += sep + finalText;
         }
         if (interim) {
-          const sep = ui.barInput.value && !/\s$/.test(ui.barInput.value) ? ' ' : '';
+          const sep = inputEl.value && !/\s$/.test(inputEl.value) ? ' ' : '';
           micInterimText = sep + interim;
-          ui.barInput.value += micInterimText;
+          inputEl.value += micInterimText;
         } else {
           micInterimText = '';
         }
@@ -2143,10 +2668,11 @@
       setMicActiveVisual(false);
       hideDictationBar();
       const text = String(msg.text || '').trim();
-      if (text && ui.barInput) {
-        const sep = ui.barInput.value && !/\s$/.test(ui.barInput.value) ? ' ' : '';
-        ui.barInput.value += sep + text;
-        focusNoScroll(ui.barInput);
+      const inputEl = activeDictationInput();
+      if (text && inputEl) {
+        const sep = inputEl.value && !/\s$/.test(inputEl.value) ? ' ' : '';
+        inputEl.value += sep + text;
+        focusNoScroll(inputEl);
       }
       return;
     }
@@ -2274,12 +2800,17 @@
 
   function runSuggestedAction(action) {
     closeOpenChipMenu();
+    closeSlashMenu();
     if (!action) return;
-    if (String(action.prompt || '').trim().startsWith('/record')) {
-      handOffToSidePanel();
+    const trimmedPrompt = String(action.prompt || '').trim();
+    if (trimmedPrompt.startsWith('/record')) {
+      handOffToSidePanel({
+        commandText: trimmedPrompt,
+        autoSubmit: !requiresSidePanelGesture(trimmedPrompt),
+      });
       return;
     }
-    if (!String(action.prompt || '').trim()) return;
+    if (!trimmedPrompt) return;
     void startRun(action.prompt, action.mode || 'ask', {
       displayQuestion: action.label || action.optionLabel || action.prompt,
       recommendedAction: action.runOptions || null,
@@ -2444,6 +2975,289 @@
     }
   }
 
+  function mountSlashMenuForStage() {
+    if (!ui?.slashMenu) return;
+    if (stage === 'overlay' && ui.followupForm) {
+      if (ui.slashMenu.parentNode !== ui.followupForm) {
+        ui.followupForm.appendChild(ui.slashMenu);
+      }
+    } else if (ui.barPrism) {
+      if (ui.slashMenu.parentNode !== ui.barPrism) {
+        ui.barPrism.appendChild(ui.slashMenu);
+      }
+    }
+  }
+
+  function closeSlashMenu() {
+    slashMenuMatches = [];
+    slashMenuIndex = 0;
+    slashMenuInput = null;
+    if (ui?.slashMenu) {
+      ui.slashMenu.hidden = true;
+      ui.slashMenu.textContent = '';
+    }
+  }
+
+  function renderSlashMenu() {
+    if (!ui?.slashMenu) return;
+    if (!slashMenuMatches.length || !slashMenuInput) {
+      closeSlashMenu();
+      return;
+    }
+    mountSlashMenuForStage();
+    ui.slashMenu.textContent = '';
+    slashMenuMatches.forEach((cmd, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `wb-slash-item${idx === slashMenuIndex ? ' is-selected' : ''}`;
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', idx === slashMenuIndex ? 'true' : 'false');
+
+      const cmdSpan = document.createElement('span');
+      cmdSpan.className = 'wb-slash-item-cmd';
+      cmdSpan.textContent = cmd.value;
+
+      const meta = document.createElement('span');
+      meta.className = 'wb-slash-item-meta';
+      const desc = document.createElement('span');
+      desc.className = 'wb-slash-item-desc';
+      desc.textContent = cmd.desc;
+      meta.appendChild(desc);
+      if (!cmd.local) {
+        const badge = document.createElement('span');
+        badge.className = 'wb-slash-item-badge';
+        badge.textContent = '↗';
+        badge.setAttribute('aria-hidden', 'true');
+        meta.appendChild(badge);
+      }
+
+      btn.append(cmdSpan, meta);
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      });
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        applySlashMenuSelection(idx, { executeIfStandalone: true });
+      });
+      ui.slashMenu.appendChild(btn);
+    });
+    ui.slashMenu.hidden = false;
+    const selectedEl = ui.slashMenu.children[slashMenuIndex];
+    if (selectedEl && typeof selectedEl.scrollIntoView === 'function') {
+      selectedEl.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  function moveSlashMenuSelection(delta) {
+    if (!slashMenuMatches.length) return;
+    slashMenuIndex = (slashMenuIndex + delta + slashMenuMatches.length) % slashMenuMatches.length;
+    if (!ui?.slashMenu) return;
+    Array.from(ui.slashMenu.children).forEach((el, idx) => {
+      const selected = idx === slashMenuIndex;
+      el.classList.toggle('is-selected', selected);
+      el.setAttribute('aria-selected', selected ? 'true' : 'false');
+      if (selected && typeof el.scrollIntoView === 'function') {
+        el.scrollIntoView({ block: 'nearest' });
+      }
+    });
+  }
+
+  function updateSlashMenu(inputEl) {
+    if (!ui?.slashMenu || !inputEl) return;
+    const raw = String(inputEl.value || '');
+    const m = /^\s*(\/[a-z0-9-]*)$/i.exec(raw);
+    if (!m) {
+      closeSlashMenu();
+      return;
+    }
+    const query = m[1].toLowerCase();
+    const needle = query.slice(1);
+    const prefix = [];
+    const contains = [];
+    for (const cmd of OVERLAY_SLASH_COMMANDS) {
+      if (cmd.value.startsWith(query)) prefix.push(cmd);
+      else if (needle && (cmd.value.includes(needle) || cmd.desc.toLowerCase().includes(needle))) contains.push(cmd);
+    }
+    const matches = [...prefix, ...contains];
+    if (!matches.length) {
+      closeSlashMenu();
+      return;
+    }
+    const prevSelected = slashMenuMatches[slashMenuIndex]?.value || '';
+    slashMenuMatches = matches;
+    const prevIdx = prevSelected ? matches.findIndex((c) => c.value === prevSelected) : -1;
+    slashMenuIndex = prevIdx >= 0 ? prevIdx : 0;
+    slashMenuInput = inputEl;
+    closeOpenChipMenu();
+    renderSlashMenu();
+  }
+
+  function applySlashMenuSelection(index, { executeIfStandalone = false } = {}) {
+    const cmd = slashMenuMatches[index];
+    const targetInput = slashMenuInput;
+    if (!cmd || !targetInput) return false;
+    const fromOverlay = targetInput === ui?.followupInput;
+    closeSlashMenu();
+    if (executeIfStandalone && cmd.runOnClick) {
+      targetInput.value = cmd.value;
+      submitOverlayPrompt(targetInput, { fromOverlay });
+      return true;
+    }
+    targetInput.value = cmd.acceptsPayload ? `${cmd.value} ` : cmd.value;
+    focusNoScroll(targetInput);
+    const end = targetInput.value.length;
+    try { targetInput.setSelectionRange(end, end); } catch { /* ignore */ }
+    return true;
+  }
+
+  function handleSlashMenuKeydown(e) {
+    if (!ui?.slashMenu || ui.slashMenu.hidden || !slashMenuMatches.length || !slashMenuInput) {
+      return false;
+    }
+    if (shadow?.activeElement !== slashMenuInput) return false;
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      moveSlashMenuSelection(1);
+      return true;
+    }
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      moveSlashMenuSelection(-1);
+      return true;
+    }
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      applySlashMenuSelection(slashMenuIndex, { executeIfStandalone: false });
+      return true;
+    }
+    if (e.key === 'Enter' && !e.shiftKey) {
+      const selected = slashMenuMatches[slashMenuIndex];
+      const typed = String(slashMenuInput.value || '').trim().toLowerCase();
+      if (selected && typed === selected.value) {
+        closeSlashMenu();
+        return false;
+      }
+      e.preventDefault();
+      applySlashMenuSelection(slashMenuIndex, { executeIfStandalone: false });
+      return true;
+    }
+    return false;
+  }
+
+  async function resetOverlayConversation() {
+    if (inlineOverlayRun && activeRequestId) abortActiveRun();
+    closeSlashMenu();
+    closeOpenChipMenu();
+    overlayTurns = [];
+    lastQuestion = '';
+    lastAnswer = '';
+    lastError = '';
+    needsPanelHandoffReason = '';
+    shareViewOpen = false;
+    shareCreated = null;
+    if (ui?.barInput) ui.barInput.value = '';
+    if (ui?.followupInput) ui.followupInput.value = '';
+    pendingAttachments = [];
+    renderAttachmentChips();
+    await sendBg({ type: 'WB_OVERLAY_CLEAR' });
+    setStage('bar');
+  }
+
+  function submitOverlayPrompt(inputEl, { fromOverlay = false } = {}) {
+    closeSlashMenu();
+    const raw = String(inputEl?.value || '');
+    const trimmed = raw.trim();
+    const attachments = pendingAttachments.slice();
+    if (!trimmed && attachments.length === 0) return;
+
+    const parsed = parseOverlaySlashCommand(trimmed, attachments.length > 0);
+    if (parsed) {
+      if (parsed.kind === 'reset') {
+        if (inputEl) inputEl.value = '';
+        void resetOverlayConversation();
+        return;
+      }
+      if (parsed.kind === 'local_mode') {
+        if (inputEl) inputEl.value = '';
+        if (!parsed.payload && attachments.length === 0) {
+          setMode(parsed.mode);
+          focusNoScroll(inputEl);
+          return;
+        }
+        void startRun(parsed.runText, parsed.mode, {
+          displayQuestion: parsed.displayQuestion || trimmed,
+          attachments,
+          fromOverlay,
+        });
+        return;
+      }
+      if (parsed.kind === 'sidepanel') {
+        if (inputEl) inputEl.value = '';
+        handOffToSidePanel({
+          commandText: parsed.commandText,
+          autoSubmit: parsed.autoSubmit,
+        });
+        return;
+      }
+    }
+
+    if (inputEl) inputEl.value = '';
+    void startRun(trimmed, mode, {
+      attachments,
+      fromOverlay,
+    });
+  }
+
+  function syncFollowupButtonState() {
+    if (!ui?.followupSend) return;
+    const isInlineStreaming = Boolean(inlineOverlayRun && activeRequestId);
+    ui.followupSend.classList.toggle('is-stop', isInlineStreaming);
+    if (isInlineStreaming) {
+      ui.followupSend.textContent = 'Stop';
+      ui.followupSend.title = 'Stop generating (Esc)';
+      ui.followupSend.setAttribute('aria-label', 'Stop generating');
+      return;
+    }
+    const label = mode === 'act' ? 'Act ↵' : (mode === 'ask' ? 'Ask ↵' : 'Send ↵');
+    ui.followupSend.textContent = label;
+    ui.followupSend.title = 'Send follow-up (Enter)';
+    ui.followupSend.setAttribute('aria-label', 'Send follow-up');
+  }
+
+  function setMode(next) {
+    mode = normalizeOverlayMode(next, 'auto');
+    if (!ui) return;
+    const isAuto = mode === 'auto';
+    const isAsk = mode === 'ask';
+    const isAct = mode === 'act';
+    ui.autoBtn.classList.toggle('is-on', isAuto);
+    ui.autoBtn.setAttribute('aria-pressed', String(isAuto));
+    ui.askBtn.classList.toggle('is-on', isAsk);
+    ui.askBtn.setAttribute('aria-pressed', String(isAsk));
+    ui.actBtn.classList.toggle('is-on', isAct);
+    ui.actBtn.setAttribute('aria-pressed', String(isAct));
+
+    if (ui.followupModeLabel) {
+      ui.followupModeLabel.textContent = isAct ? 'Act' : (isAsk ? 'Ask' : 'Auto');
+    }
+    if (ui.followupModeBtn) {
+      ui.followupModeBtn.title = isAuto
+        ? 'Auto mode — answers inline or acts on the page automatically'
+        : (isAsk ? 'Ask mode — read-only questions inline' : 'Act mode — interact with the page');
+    }
+    if (ui.followupModeItems) {
+      for (const [mKey, item] of Object.entries(ui.followupModeItems)) {
+        const selected = mKey === mode;
+        item.classList.toggle('is-selected', selected);
+        item.setAttribute('aria-checked', String(selected));
+      }
+    }
+    syncFollowupButtonState();
+  }
+
   function ensureSurface() {
     if (host) {
       if (!host.isConnected) (document.documentElement || document.body)?.appendChild(host);
@@ -2550,15 +3364,17 @@
 
     const modePill = document.createElement('div');
     modePill.className = 'wb-mode-pill';
+    const autoBtn = document.createElement('button');
+    autoBtn.type = 'button';
+    autoBtn.textContent = 'Auto';
+    autoBtn.className = 'is-on';
     const askBtn = document.createElement('button');
     askBtn.type = 'button';
     askBtn.textContent = 'Ask';
-    askBtn.className = 'is-on';
     const actBtn = document.createElement('button');
     actBtn.type = 'button';
     actBtn.textContent = 'Act';
-    modePill.appendChild(askBtn);
-    modePill.appendChild(actBtn);
+    modePill.append(autoBtn, askBtn, actBtn);
 
     const themeBtn = document.createElement('button');
     themeBtn.type = 'button';
@@ -2595,7 +3411,29 @@
     ]));
 
     barForm.append(barMark, barInput, attachBtn, micBtn, modePill, themeBtn, sidepanelBtn, sendBtn, barCloseBtn, fileInput);
-    dock.append(dictationBar, attachRow, starterRow, barForm);
+
+    const bindPrismPointer = (el) => {
+      el.addEventListener('pointermove', (e) => {
+        const rect = el.getBoundingClientRect();
+        if (!rect.width) return;
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const deg = Math.round(-25 + ratio * 120);
+        el.style.setProperty('--wb-prism-angle', `${deg}deg`);
+      });
+    };
+
+    const slashMenu = document.createElement('div');
+    slashMenu.className = 'wb-slash-menu';
+    slashMenu.setAttribute('role', 'listbox');
+    slashMenu.setAttribute('aria-label', 'Slash commands');
+    slashMenu.hidden = true;
+
+    const barPrism = document.createElement('div');
+    barPrism.className = 'wb-bar-prism';
+    barPrism.append(slashMenu, barForm);
+    bindPrismPointer(barPrism);
+
+    dock.append(dictationBar, attachRow, starterRow, barPrism);
 
     // ── State 2: Thinking Capsule (clickable status + Steer / Follow up → Side Panel handoff) ──
     const thinkingStack = document.createElement('div');
@@ -2632,7 +3470,10 @@
     stopBtn.textContent = 'Stop · Esc';
 
     thinkingPill.append(thinkingMainBtn, stopBtn);
-    thinkingStack.append(thinkingPill);
+    const thinkingPrism = document.createElement('div');
+    thinkingPrism.className = 'wb-thinking-prism';
+    thinkingPrism.appendChild(thinkingPill);
+    thinkingStack.append(thinkingPrism);
 
     // ── State 3: Page-Top Overlay Card ──
     const scrim = document.createElement('div');
@@ -2689,17 +3530,85 @@
 
     const footer = document.createElement('footer');
     footer.className = 'wb-overlay-footer';
+
+    const followupAttachRow = document.createElement('div');
+    followupAttachRow.className = 'wb-attach-row';
+    followupAttachRow.hidden = true;
+
     const followupForm = document.createElement('form');
     followupForm.className = 'wb-followup-row';
     const followupInput = document.createElement('input');
     followupInput.type = 'text';
-    followupInput.placeholder = 'Ask a follow-up about this page…';
+    followupInput.placeholder = 'Ask a follow-up or instruct WebBrain…';
     followupInput.autocomplete = 'off';
+
+    const followupAttachBtn = document.createElement('button');
+    followupAttachBtn.type = 'button';
+    followupAttachBtn.className = 'wb-icon-btn';
+    followupAttachBtn.title = 'Attach file or image';
+    followupAttachBtn.setAttribute('aria-label', 'Attach file or image');
+    followupAttachBtn.appendChild(makeIconSvg(14, [
+      ['path', { d: 'M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48' }],
+    ]));
+
+    const followupMicBtn = document.createElement('button');
+    followupMicBtn.type = 'button';
+    followupMicBtn.className = 'wb-icon-btn';
+    followupMicBtn.title = `Voice input (${VOICE_SHORTCUT_HINT})`;
+    followupMicBtn.setAttribute('aria-label', `Voice input (${VOICE_SHORTCUT_HINT})`);
+    followupMicBtn.setAttribute('aria-pressed', 'false');
+    followupMicBtn.appendChild(makeIconSvg(14, [
+      ['rect', { x: '9', y: '2', width: '6', height: '12', rx: '3' }],
+      ['path', { d: 'M5 10a7 7 0 0 0 14 0' }],
+      ['line', { x1: '12', y1: '17', x2: '12', y2: '22' }],
+      ['line', { x1: '9', y1: '22', x2: '15', y2: '22' }],
+    ]));
+
+    const followupModeWrap = document.createElement('div');
+    followupModeWrap.className = 'wb-mode-dropdown-wrap';
+    const followupModeBtn = document.createElement('button');
+    followupModeBtn.type = 'button';
+    followupModeBtn.className = 'wb-mode-dropdown-btn';
+    followupModeBtn.setAttribute('aria-haspopup', 'menu');
+    followupModeBtn.setAttribute('aria-expanded', 'false');
+    const followupModeLabel = document.createElement('span');
+    followupModeLabel.textContent = 'Auto';
+    const followupModeChev = document.createElement('span');
+    followupModeChev.className = 'wb-chip-chevron';
+    followupModeChev.textContent = '▾';
+    followupModeBtn.append(followupModeLabel, followupModeChev);
+
+    const followupModeMenu = document.createElement('div');
+    followupModeMenu.className = 'wb-mode-menu';
+    followupModeMenu.setAttribute('role', 'menu');
+    followupModeMenu.hidden = true;
+    const followupModeItems = {};
+    for (const [mKey, mLabel, mSub] of [
+      ['auto', 'Auto', 'Smart'],
+      ['ask', 'Ask', 'Read-only'],
+      ['act', 'Act', 'Browser'],
+    ]) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = `wb-mode-menu-item${mKey === 'auto' ? ' is-selected' : ''}`;
+      item.setAttribute('role', 'menuitemradio');
+      item.setAttribute('aria-checked', mKey === 'auto' ? 'true' : 'false');
+      const left = document.createElement('span');
+      left.textContent = mLabel;
+      const right = document.createElement('span');
+      right.className = 'wb-mode-menu-sub';
+      right.textContent = mSub;
+      item.append(left, right);
+      followupModeItems[mKey] = item;
+      followupModeMenu.appendChild(item);
+    }
+    followupModeWrap.append(followupModeMenu, followupModeBtn);
+
     const followupSend = document.createElement('button');
     followupSend.type = 'submit';
     followupSend.className = 'wb-followup-send';
-    followupSend.textContent = 'Ask ↵';
-    followupForm.append(followupInput, followupSend);
+    followupSend.textContent = 'Send ↵';
+    followupForm.append(followupInput, followupAttachBtn, followupMicBtn, followupModeWrap, followupSend);
 
     const hints = document.createElement('div');
     hints.className = 'wb-followup-hints';
@@ -2708,64 +3617,92 @@
     const hintRight = document.createElement('span');
     hintRight.textContent = 'Click backdrop or press Esc to return';
     hints.append(hintLeft, hintRight);
-    footer.append(followupForm, hints);
+    footer.append(followupAttachRow, followupForm, hints);
 
     card.append(header, bodyEl, footer);
-    scrim.appendChild(card);
+    const cardPrism = document.createElement('div');
+    cardPrism.className = 'wb-card-prism';
+    cardPrism.appendChild(card);
+    bindPrismPointer(cardPrism);
+    scrim.appendChild(cardPrism);
 
     rootEl.append(dock, thinkingStack, scrim);
     shadow.appendChild(rootEl);
 
     ui = {
       dock, dictationBar, dictationText, dictationActions,
-      attachRow, starterRow, resumeChip, barForm, barInput, fileInput, attachBtn, micBtn,
-      askBtn, actBtn, themeBtn, sidepanelBtn, barCloseBtn,
+      attachRow, starterRow, resumeChip, barPrism, slashMenu, barForm, barInput, fileInput, attachBtn, micBtn,
+      autoBtn, askBtn, actBtn, themeBtn, sidepanelBtn, barCloseBtn,
       thinkingStack, thinkingPill, thinkingMainBtn, thinkingLabel, thinkingStep, thinkingHandoff, stopBtn,
       scrim, card, promptTitle, copyBtn, shareBtn, newChatBtn, pinBtn, closeBtn,
-      bodyEl, followupForm, followupInput, followupSend, hintLeft,
+      bodyEl, footer, followupAttachRow, followupForm, followupInput, followupAttachBtn, followupMicBtn,
+      followupModeBtn, followupModeLabel, followupModeMenu, followupModeItems, followupSend, hintLeft,
     };
     renderThemeButtonIcon();
     renderSuggestedActionChips(DEFAULT_SUGGESTIONS);
 
     // ── Interactions ──
-    const setMode = (next) => {
-      mode = next === 'act' ? 'act' : 'ask';
-      askBtn.classList.toggle('is-on', mode === 'ask');
-      actBtn.classList.toggle('is-on', mode === 'act');
-      followupSend.textContent = mode === 'act' ? 'Act ↵' : 'Ask ↵';
-    };
+    autoBtn.addEventListener('click', () => setMode('auto'));
     askBtn.addEventListener('click', () => setMode('ask'));
     actBtn.addEventListener('click', () => setMode('act'));
 
+    followupModeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = followupModeMenu.hidden;
+      closeOpenChipMenu();
+      if (willOpen) {
+        followupModeMenu.hidden = false;
+        followupModeBtn.classList.add('is-open');
+        followupModeBtn.setAttribute('aria-expanded', 'true');
+        openChipMenu = followupModeMenu;
+        openChipTrigger = followupModeBtn;
+      }
+    });
+    for (const [mKey, item] of Object.entries(followupModeItems)) {
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMode(mKey);
+        closeOpenChipMenu();
+        focusNoScroll(followupInput);
+      });
+    }
+    setMode(mode);
+
     attachBtn.addEventListener('click', () => fileInput.click());
+    followupAttachBtn.addEventListener('click', () => fileInput.click());
     fileInput.addEventListener('change', () => {
       void addOverlayFiles(fileInput.files);
       fileInput.value = '';
     });
-    barInput.addEventListener('paste', (e) => {
-      const files = Array.from(e.clipboardData?.files || []);
-      if (files.length) {
-        e.preventDefault();
-        void addOverlayFiles(files);
-      }
-    });
-    barForm.addEventListener('dragover', (e) => {
-      if (e.dataTransfer?.types?.includes('Files')) {
-        e.preventDefault();
-        barForm.classList.add('is-dragover');
-      }
-    });
-    barForm.addEventListener('dragleave', () => barForm.classList.remove('is-dragover'));
-    barForm.addEventListener('drop', (e) => {
-      barForm.classList.remove('is-dragover');
-      const files = Array.from(e.dataTransfer?.files || []);
-      if (files.length) {
-        e.preventDefault();
-        void addOverlayFiles(files);
-      }
-    });
+    const wireFileDropAndPaste = (inputEl, formEl) => {
+      inputEl.addEventListener('paste', (e) => {
+        const files = Array.from(e.clipboardData?.files || []);
+        if (files.length) {
+          e.preventDefault();
+          void addOverlayFiles(files);
+        }
+      });
+      formEl.addEventListener('dragover', (e) => {
+        if (e.dataTransfer?.types?.includes('Files')) {
+          e.preventDefault();
+          formEl.classList.add('is-dragover');
+        }
+      });
+      formEl.addEventListener('dragleave', () => formEl.classList.remove('is-dragover'));
+      formEl.addEventListener('drop', (e) => {
+        formEl.classList.remove('is-dragover');
+        const files = Array.from(e.dataTransfer?.files || []);
+        if (files.length) {
+          e.preventDefault();
+          void addOverlayFiles(files);
+        }
+      });
+    };
+    wireFileDropAndPaste(barInput, barForm);
+    wireFileDropAndPaste(followupInput, followupForm);
 
     micBtn.addEventListener('click', toggleVoiceDictation);
+    followupMicBtn.addEventListener('click', toggleVoiceDictation);
 
     themeBtn.addEventListener('click', () => {
       themePreference = themePreference === 'auto' ? 'dark' : (themePreference === 'dark' ? 'light' : 'auto');
@@ -2779,26 +3716,44 @@
     barCloseBtn.addEventListener('click', () => setStage('idle'));
 
     barForm.addEventListener('pointerdown', () => closeOpenChipMenu());
+    shadow.addEventListener('pointerdown', (e) => {
+      const path = e.composedPath ? e.composedPath() : [];
+      if (openChipMenu && !path.includes(openChipMenu) && !(openChipTrigger && path.includes(openChipTrigger))) {
+        closeOpenChipMenu();
+      }
+      if (ui?.slashMenu && !ui.slashMenu.hidden && !path.includes(ui.slashMenu) && !(slashMenuInput && path.includes(slashMenuInput))) {
+        closeSlashMenu();
+      }
+    }, true);
+    barInput.addEventListener('input', () => updateSlashMenu(barInput));
+    followupInput.addEventListener('input', () => updateSlashMenu(followupInput));
 
     barForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const text = barInput.value.trim();
-      if (!text && pendingAttachments.length === 0) return;
-      void startRun(text, mode, { attachments: pendingAttachments.slice() });
+      submitOverlayPrompt(barInput, { fromOverlay: false });
     });
 
     followupForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const text = followupInput.value.trim();
-      if (!text) return;
-      followupInput.value = '';
-      startRun(text, mode);
+      if (inlineOverlayRun && activeRequestId) {
+        if (e.submitter === followupSend || !followupInput.value.trim()) {
+          abortActiveRun();
+        }
+        return;
+      }
+      submitOverlayPrompt(followupInput, { fromOverlay: true });
     });
 
     stopBtn.addEventListener('click', abortActiveRun);
-    closeBtn.addEventListener('click', () => setStage('idle'));
+    closeBtn.addEventListener('click', () => {
+      if (inlineOverlayRun && activeRequestId) abortActiveRun();
+      setStage('idle');
+    });
     scrim.addEventListener('click', (e) => {
-      if (e.target === scrim) setStage('idle');
+      if (e.target === scrim) {
+        if (inlineOverlayRun && activeRequestId) abortActiveRun();
+        setStage('idle');
+      }
     });
 
     copyBtn.addEventListener('click', () => {
@@ -2816,16 +3771,8 @@
       renderOverlayContent();
     });
 
-    newChatBtn.addEventListener('click', async () => {
-      lastQuestion = '';
-      lastAnswer = '';
-      lastError = '';
-      needsPanelHandoffReason = '';
-      shareViewOpen = false;
-      shareCreated = null;
-      barInput.value = '';
-      await sendBg({ type: 'WB_OVERLAY_CLEAR' });
-      setStage('bar');
+    newChatBtn.addEventListener('click', () => {
+      void resetOverlayConversation();
     });
 
     (document.documentElement || document.body)?.appendChild(host);
@@ -3020,18 +3967,8 @@
     ui.bodyEl.appendChild(sheet);
   }
 
-  function renderOverlayContent() {
+  function appendOverlayBanners() {
     if (!ui) return;
-    ui.promptTitle.textContent = lastQuestion || 'WebBrain';
-    ui.shareBtn.hidden = !lastAnswer;
-    ui.shareBtn.classList.toggle('is-active', shareViewOpen);
-    ui.bodyEl.textContent = '';
-
-    if (shareViewOpen && lastAnswer) {
-      renderShareSheet();
-      return;
-    }
-
     if (needsPanelHandoffReason) {
       const banner = document.createElement('div');
       banner.className = 'wb-handoff-banner';
@@ -3042,8 +3979,7 @@
       btn.className = 'wb-action-pill';
       btn.textContent = 'Open Side Panel ↗';
       btn.addEventListener('click', () => {
-        setStage('idle');
-        void sendBg({ type: 'WB_OVERLAY_OPEN_SIDEPANEL' });
+        handOffToSidePanel();
       });
       banner.append(msg, btn);
       ui.bodyEl.appendChild(banner);
@@ -3059,20 +3995,123 @@
       btn.className = 'wb-action-pill';
       btn.textContent = 'Side panel ↗';
       btn.addEventListener('click', () => {
-        setStage('idle');
-        void sendBg({ type: 'WB_OVERLAY_OPEN_SIDEPANEL' });
+        handOffToSidePanel();
       });
       errBanner.append(msg, btn);
       ui.bodyEl.appendChild(errBanner);
     }
+  }
 
-    const answerContainer = document.createElement('div');
-    if (lastAnswer) {
-      renderMarkdownSafe(answerContainer, lastAnswer);
-      ui.bodyEl.appendChild(answerContainer);
-    } else if (!lastError && !needsPanelHandoffReason) {
-      renderMarkdownSafe(answerContainer, 'No response returned.');
-      ui.bodyEl.appendChild(answerContainer);
+  function renderOverlayContent({ scrollToBottom = false } = {}) {
+    if (!ui) return;
+    liveTurnAnswerEl = null;
+    liveTurnStatusEl = null;
+
+    ui.promptTitle.textContent = lastQuestion || 'WebBrain';
+    ui.shareBtn.hidden = !lastAnswer || Boolean(inlineOverlayRun && activeRequestId);
+    ui.shareBtn.classList.toggle('is-active', shareViewOpen);
+    ui.bodyEl.textContent = '';
+
+    if (shareViewOpen && lastAnswer) {
+      renderShareSheet();
+      return;
+    }
+
+    const turnsToRender = overlayTurns.length > 0
+      ? overlayTurns
+      : (lastAnswer ? [{ requestId: 'single', question: lastQuestion, answer: lastAnswer, error: '', streaming: false, statusLabel: '' }] : []);
+
+    if (turnsToRender.length === 0) {
+      appendOverlayBanners();
+      if (!lastError && !needsPanelHandoffReason) {
+        const emptyEl = document.createElement('div');
+        renderMarkdownSafe(emptyEl, 'No response returned.');
+        ui.bodyEl.appendChild(emptyEl);
+      }
+      return;
+    }
+
+    const singleStaticTurn = turnsToRender.length === 1 && !turnsToRender[0].streaming;
+    if (singleStaticTurn) {
+      appendOverlayBanners();
+      const t = turnsToRender[0];
+      if (t.answer) {
+        const answerContainer = document.createElement('div');
+        renderMarkdownSafe(answerContainer, t.answer);
+        ui.bodyEl.appendChild(answerContainer);
+      } else if (!lastError && !needsPanelHandoffReason) {
+        const answerContainer = document.createElement('div');
+        renderMarkdownSafe(answerContainer, 'No response returned.');
+        ui.bodyEl.appendChild(answerContainer);
+      }
+      return;
+    }
+
+    const showQuestionPills = turnsToRender.length > 1;
+    let lastTurnHasInlineError = false;
+    for (let i = 0; i < turnsToRender.length; i++) {
+      const t = turnsToRender[i];
+      const block = document.createElement('div');
+      block.className = 'wb-turn-block';
+
+      if (showQuestionPills && t.question) {
+        const qPill = document.createElement('div');
+        qPill.className = 'wb-turn-question';
+        qPill.textContent = t.question;
+        block.appendChild(qPill);
+      }
+
+      if (t.streaming) {
+        const statusRow = document.createElement('div');
+        statusRow.className = 'wb-turn-inline-status';
+        const dot = document.createElement('span');
+        dot.className = 'wb-turn-pulse-dot';
+        const statusTxt = document.createElement('span');
+        statusTxt.textContent = t.statusLabel || 'Thinking…';
+        statusRow.append(dot, statusTxt);
+        block.appendChild(statusRow);
+        liveTurnStatusEl = statusTxt;
+
+        const ansEl = document.createElement('div');
+        if (t.answer) renderMarkdownSafe(ansEl, t.answer);
+        block.appendChild(ansEl);
+        liveTurnAnswerEl = ansEl;
+      } else {
+        const ansEl = document.createElement('div');
+        if (t.answer) {
+          renderMarkdownSafe(ansEl, t.answer);
+        }
+        if (t.error) {
+          const errBanner = document.createElement('div');
+          errBanner.className = 'wb-error-banner';
+          const msg = document.createElement('span');
+          msg.textContent = t.error;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'wb-action-pill';
+          btn.textContent = 'Side panel ↗';
+          btn.addEventListener('click', () => {
+            setStage('idle');
+            void sendBg({ type: 'WB_OVERLAY_OPEN_SIDEPANEL' });
+          });
+          errBanner.append(msg, btn);
+          ansEl.appendChild(errBanner);
+          if (i === turnsToRender.length - 1) lastTurnHasInlineError = true;
+        }
+        block.appendChild(ansEl);
+      }
+      ui.bodyEl.appendChild(block);
+    }
+
+    if (needsPanelHandoffReason || (lastError && !lastTurnHasInlineError)) {
+      const savedErr = lastError;
+      if (lastTurnHasInlineError) lastError = '';
+      appendOverlayBanners();
+      lastError = savedErr;
+    }
+
+    if (scrollToBottom) {
+      ui.bodyEl.scrollTop = ui.bodyEl.scrollHeight;
     }
   }
 
@@ -3085,9 +4124,10 @@
       rootEl.setAttribute('data-thinking-edge', 'bottom');
     }
 
-    if (next !== 'bar') {
+    closeOpenChipMenu();
+    closeSlashMenu();
+    if (next !== 'bar' && next !== 'overlay') {
       stopVoiceDictation();
-      closeOpenChipMenu();
     }
     if (next === 'idle') {
       rootEl.setAttribute('data-stage', 'idle');
@@ -3118,6 +4158,7 @@
 
     if (next === 'bar') {
       brainAnim?.stop();
+      mountDictationBarForStage();
       renderAttachmentChips();
       void refreshSuggestedActions();
       focusNoScroll(ui.barInput);
@@ -3129,7 +4170,10 @@
       brainAnim?.start();
     } else if (next === 'overlay') {
       brainAnim?.stop();
-      renderOverlayContent();
+      mountDictationBarForStage();
+      renderAttachmentChips();
+      syncFollowupButtonState();
+      renderOverlayContent({ scrollToBottom: true });
       focusNoScroll(ui.followupInput);
       requestAnimationFrame(() => {
         if (stage === 'overlay') focusNoScroll(ui.followupInput);
@@ -3137,9 +4181,27 @@
     }
   }
 
+  function retractInlineToThinking(labelText) {
+    if (!inlineOverlayRun) return;
+    inlineOverlayRun = false;
+    syncFollowupButtonState();
+    if (ui) {
+      ui.thinkingLabel.textContent = labelText || 'Acting on page…';
+      ui.thinkingStep.textContent = stepCount > 0 ? `#${stepCount}` : '';
+    }
+    rootEl?.setAttribute('data-thinking-edge', 'bottom');
+    setStage('thinking');
+  }
+
   function finishRun(requestId, res) {
     if (activeRequestId !== requestId) return;
+    const wasInline = inlineOverlayRun && stage === 'overlay';
     activeRequestId = null;
+    inlineOverlayRun = false;
+    const turnIdx = overlayTurns.findIndex((t) => t.requestId === requestId);
+    const turn = turnIdx >= 0 ? overlayTurns[turnIdx] : null;
+    if (turn) turn.streaming = false;
+    syncFollowupButtonState();
 
     if (res?.handedOff) {
       setStage('idle');
@@ -3147,36 +4209,99 @@
     }
 
     if (res?.aborted) {
+      if (wasInline) {
+        if (turn) {
+          if (streamedBuffer.trim()) {
+            turn.answer = streamedBuffer;
+            lastAnswer = streamedBuffer;
+          } else {
+            overlayTurns.splice(turnIdx, 1);
+          }
+        }
+        renderOverlayContent({ scrollToBottom: true });
+        focusNoScroll(ui?.followupInput);
+        return;
+      }
+      if (turn && !streamedBuffer.trim()) overlayTurns.splice(turnIdx, 1);
       setStage('bar');
       return;
     }
 
     if (res?.error) {
       lastError = String(res.error);
-      lastAnswer = streamedBuffer || '';
-      setStage('overlay');
+      if (streamedBuffer) lastAnswer = streamedBuffer;
+      if (turn) {
+        turn.answer = streamedBuffer || '';
+        turn.error = lastError;
+      }
+      if (wasInline) {
+        renderOverlayContent({ scrollToBottom: true });
+        focusNoScroll(ui?.followupInput);
+      } else {
+        setStage('overlay');
+      }
       return;
     }
 
     const content = typeof res?.content === 'string' && res.content.trim()
       ? res.content
       : streamedBuffer;
-    lastAnswer = content || 'Completed.';
-    setStage('overlay');
+    const finalContent = content || 'Completed.';
+    lastAnswer = finalContent;
+    if (turn) {
+      turn.answer = finalContent;
+    } else {
+      overlayTurns.push({
+        requestId,
+        question: lastQuestion,
+        answer: finalContent,
+        error: '',
+        streaming: false,
+        statusLabel: '',
+      });
+    }
+    if (wasInline) {
+      renderOverlayContent({ scrollToBottom: true });
+      focusNoScroll(ui?.followupInput);
+    } else {
+      setStage('overlay');
+    }
   }
 
   async function startRun(text, runMode, options = {}) {
     ensureSurface();
     stopVoiceDictation();
+    closeOpenChipMenu();
     hiddenForToolUse = false;
     const attachments = Array.isArray(options.attachments) ? options.attachments : [];
     const requestId = `ov-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     const displayQuestion = typeof options.displayQuestion === 'string' && options.displayQuestion.trim()
       ? options.displayQuestion.trim()
       : (text || attachments.map((a) => a?.name).filter(Boolean).join(', ') || 'Attached file');
+    const effectiveMode = resolveEffectiveRunMode(text, runMode);
+    const stayInline = options.fromOverlay === true
+      && stage === 'overlay'
+      && (effectiveMode === 'auto' || effectiveMode === 'ask');
+
+    const prevQuestion = lastQuestion;
+    if (overlayTurns.length === 0 && lastAnswer) {
+      overlayTurns.push({
+        requestId: 'prev',
+        question: prevQuestion || 'WebBrain',
+        answer: lastAnswer,
+        error: '',
+        streaming: false,
+        statusLabel: '',
+      });
+    }
+
+    const initialStatus = effectiveMode === 'act' || effectiveMode === 'dev'
+      ? 'Inspecting page…'
+      : (effectiveMode === 'auto' ? 'Thinking…' : 'Reading page…');
+
     activeRequestId = requestId;
     lastQuestion = displayQuestion;
-    lastMode = runMode === 'act' ? 'act' : 'ask';
+    lastMode = effectiveMode;
     lastError = '';
     needsPanelHandoffReason = '';
     shareViewOpen = false;
@@ -3184,20 +4309,40 @@
     streamedBuffer = '';
     stepCount = 0;
 
+    overlayTurns.push({
+      requestId,
+      question: displayQuestion,
+      answer: '',
+      error: '',
+      streaming: true,
+      statusLabel: initialStatus,
+    });
+    if (overlayTurns.length > 20) overlayTurns = overlayTurns.slice(-20);
+
     pendingAttachments = [];
     renderAttachmentChips();
     ui.barInput.value = '';
-    ui.thinkingLabel.textContent = lastMode === 'act' ? 'Inspecting page…' : 'Reading page…';
+    ui.thinkingLabel.textContent = initialStatus;
     ui.thinkingStep.textContent = '';
-    rootEl.setAttribute('data-thinking-edge', 'bottom');
-    setStage('thinking');
+
+    if (stayInline) {
+      inlineOverlayRun = true;
+      syncFollowupButtonState();
+      renderOverlayContent({ scrollToBottom: true });
+    } else {
+      inlineOverlayRun = false;
+      syncFollowupButtonState();
+      rootEl.setAttribute('data-thinking-edge', 'bottom');
+      setStage('thinking');
+    }
 
     const res = await sendBg({
       type: 'WB_OVERLAY_RUN',
       requestId,
       text,
       displayQuestion,
-      mode: lastMode,
+      mode: effectiveMode,
+      uiMode: mode,
       ...(attachments.length ? { attachments } : {}),
       ...(options.recommendedAction ? { recommendedAction: options.recommendedAction } : {}),
     });
@@ -3207,35 +4352,102 @@
 
   function abortActiveRun() {
     const req = activeRequestId;
+    const wasInline = inlineOverlayRun && stage === 'overlay';
     activeRequestId = null;
+    inlineOverlayRun = false;
+    const turnIdx = req ? overlayTurns.findIndex((t) => t.requestId === req) : -1;
+    if (turnIdx >= 0) {
+      overlayTurns[turnIdx].streaming = false;
+      if (streamedBuffer.trim()) {
+        overlayTurns[turnIdx].answer = streamedBuffer;
+        lastAnswer = streamedBuffer;
+      } else {
+        overlayTurns.splice(turnIdx, 1);
+      }
+    }
+    syncFollowupButtonState();
     void sendBg({ type: 'WB_OVERLAY_ABORT', requestId: req });
-    setStage('bar');
+    if (wasInline) {
+      renderOverlayContent({ scrollToBottom: true });
+      focusNoScroll(ui?.followupInput);
+    } else {
+      setStage('bar');
+    }
   }
 
   function handleAgentUpdate(msg) {
     if (!msg || (activeRequestId && msg.requestId && msg.requestId !== activeRequestId)) return;
     const type = msg.eventType;
     const data = msg.data || {};
+    const activeTurn = activeRequestId
+      ? overlayTurns.find((t) => t.requestId === activeRequestId) || null
+      : null;
+
+    if (type === 'run_mode') {
+      const escalated = String(data.mode || '').toLowerCase();
+      if (escalated === 'act' || escalated === 'dev') {
+        lastMode = escalated;
+        if (inlineOverlayRun && stage === 'overlay') {
+          retractInlineToThinking(escalated === 'dev' ? 'Opening DevTools…' : 'Acting on page…');
+        }
+      }
+      return;
+    }
 
     if (type === 'tool_call' && data.name) {
       stepCount += 1;
-      if (ui) {
-        ui.thinkingLabel.textContent = formatToolLabel(data.name);
+      const label = formatToolLabel(data.name);
+      if (inlineOverlayRun && stage === 'overlay' && ACT_RETRACT_TOOLS.has(data.name)) {
+        retractInlineToThinking(label);
+        return;
+      }
+      if (activeTurn) activeTurn.statusLabel = label;
+      if (inlineOverlayRun && stage === 'overlay') {
+        if (liveTurnStatusEl) liveTurnStatusEl.textContent = label;
+      } else if (ui) {
+        ui.thinkingLabel.textContent = label;
         ui.thinkingStep.textContent = `#${stepCount}`;
       }
     } else if (type === 'tool_progress' && (data.message || data.label)) {
-      if (ui) ui.thinkingLabel.textContent = String(data.message || data.label);
+      const label = String(data.message || data.label);
+      if (activeTurn) activeTurn.statusLabel = label;
+      if (inlineOverlayRun && stage === 'overlay') {
+        if (liveTurnStatusEl) liveTurnStatusEl.textContent = label;
+      } else if (ui) {
+        ui.thinkingLabel.textContent = label;
+      }
     } else if (type === 'text' && typeof data.content === 'string') {
       streamedBuffer = data.replace ? data.content : (streamedBuffer + data.content);
-      if (ui && stage === 'thinking' && streamedBuffer.trim().length > 20) {
+      if (activeTurn) activeTurn.answer = streamedBuffer;
+      if (inlineOverlayRun && stage === 'overlay') {
+        if (liveTurnAnswerEl) {
+          liveTurnAnswerEl.textContent = '';
+          renderMarkdownSafe(liveTurnAnswerEl, streamedBuffer);
+        }
+        if (liveTurnStatusEl && streamedBuffer.trim().length > 0) {
+          liveTurnStatusEl.textContent = 'Answering…';
+        }
+        if (ui?.bodyEl) ui.bodyEl.scrollTop = ui.bodyEl.scrollHeight;
+      } else if (ui && stage === 'thinking' && streamedBuffer.trim().length > 20) {
         ui.thinkingLabel.textContent = 'Drafting answer…';
       }
     } else if (['plan_review', 'clarify', 'guard_choice', 'captcha_gate'].includes(type)) {
       needsPanelHandoffReason = 'WebBrain needs your review or confirmation to continue this step.';
       lastAnswer = streamedBuffer || lastAnswer;
+      if (activeTurn) {
+        activeTurn.streaming = false;
+        activeTurn.answer = streamedBuffer || activeTurn.answer;
+      }
+      inlineOverlayRun = false;
+      syncFollowupButtonState();
       setStage('overlay');
-    } else if (type === 'warning' && data.message && stage === 'thinking') {
-      if (ui) ui.thinkingLabel.textContent = String(data.message).slice(0, 64);
+    } else if (type === 'warning' && data.message) {
+      const label = String(data.message).slice(0, 64);
+      if (inlineOverlayRun && stage === 'overlay') {
+        if (liveTurnStatusEl) liveTurnStatusEl.textContent = label;
+      } else if (stage === 'thinking' && ui) {
+        ui.thinkingLabel.textContent = label;
+      }
     }
   }
 
@@ -3247,7 +4459,7 @@
     if (!inPageOverlayEnabledPref || !voiceInputEnabledPref) return false;
     if (stage === 'thinking') return false;
     hiddenForToolUse = false;
-    if (stage !== 'bar') setStage('bar');
+    if (stage !== 'bar' && stage !== 'overlay') setStage('bar');
     void toggleVoiceDictation();
     return true;
   }
@@ -3299,15 +4511,26 @@
         e.preventDefault();
         e.stopImmediatePropagation();
         voiceShortcutHeld = false;
-        if (stage === 'bar' && (offscreenDictationState !== 'idle' || isListening)) {
+        if ((stage === 'bar' || stage === 'overlay') && (offscreenDictationState !== 'idle' || isListening)) {
           stopVoiceDictation({ cancelRemote: true });
-        } else if (stage === 'bar' && openChipMenu) {
+        } else if ((stage === 'bar' || stage === 'overlay') && ui?.slashMenu && !ui.slashMenu.hidden) {
+          closeSlashMenu();
+        } else if ((stage === 'bar' || stage === 'overlay') && openChipMenu) {
           closeOpenChipMenu();
+        } else if (stage === 'overlay' && inlineOverlayRun && activeRequestId) {
+          abortActiveRun();
+        } else if (stage === 'overlay' && shareViewOpen) {
+          shareViewOpen = false;
+          renderOverlayContent();
         } else if (stage === 'thinking') {
           abortActiveRun();
         } else {
           setStage('idle');
         }
+        return;
+      }
+      if (evtType === 'keydown' && inSurface && handleSlashMenuKeydown(e)) {
+        e.stopImmediatePropagation();
         return;
       }
       if (inSurface) {
@@ -3322,12 +4545,12 @@
     stopVoiceDictation({ cancelRemote: true });
   });
 
-  // Clicking outside an open suggestion dropdown closes ONLY the dropdown (never the bar).
+  // Clicking outside the shadow host closes open suggestion dropdowns and slash menus (never the bar).
   document.addEventListener('pointerdown', (e) => {
-    if (!openChipMenu) return;
     const path = e.composedPath ? e.composedPath() : [];
-    if (path.includes(openChipMenu) || (openChipTrigger && path.includes(openChipTrigger))) return;
-    closeOpenChipMenu();
+    if (host && path.includes(host)) return;
+    if (openChipMenu) closeOpenChipMenu();
+    if (ui?.slashMenu && !ui.slashMenu.hidden) closeSlashMenu();
   }, true);
 
   // Listen to background messages (toolbar toggle, live agent updates, screenshot hiding).
@@ -3336,6 +4559,8 @@
 
     if (msg.type === 'WB_OVERLAY_DISMISS') {
       activeRequestId = null;
+      inlineOverlayRun = false;
+      syncFollowupButtonState();
       setStage('idle');
       sendResponse?.({ ok: true });
       return false;
@@ -3395,18 +4620,38 @@
   // On page load (e.g. after navigation during an Act run), restore active overlay state if any.
   sendBg({ type: 'WB_OVERLAY_GET_STATE' }).then((state) => {
     if (!state?.ok) return;
+    if (Array.isArray(state.turns) && state.turns.length > 0) {
+      overlayTurns = state.turns
+        .filter((t) => t && (t.question || t.answer))
+        .slice(-20)
+        .map((t) => ({
+          requestId: t.requestId || '',
+          question: t.question || '',
+          answer: t.answer || '',
+          error: '',
+          streaming: Boolean(state.running && state.requestId && t.requestId === state.requestId),
+          statusLabel: state.statusLabel || '',
+        }));
+    }
+    const restoredUiMode = normalizeOverlayMode(state.uiMode || state.mode, 'auto');
     if (state.running && state.requestId) {
       activeRequestId = state.requestId;
+      inlineOverlayRun = false;
       lastQuestion = state.question || '';
-      lastMode = state.mode === 'act' ? 'act' : 'ask';
+      lastMode = state.mode || 'auto';
       ensureSurface();
+      setMode(restoredUiMode);
       ui.thinkingLabel.textContent = state.statusLabel || 'Continuing on this page…';
       setStage('thinking');
     } else if (state.lastAnswer && state.openOverlay) {
       lastQuestion = state.question || '';
       lastAnswer = state.lastAnswer;
-      lastMode = state.mode === 'act' ? 'act' : 'ask';
+      lastMode = state.mode || 'auto';
+      ensureSurface();
+      setMode(restoredUiMode);
       setStage('overlay');
+    } else if (state.uiMode || state.mode) {
+      mode = restoredUiMode;
     }
   }).catch(() => {});
 
@@ -3415,6 +4660,11 @@
     detectHostPageTheme,
     formatToolLabel,
     getStage: () => stage,
+    getMode: () => mode,
+    setMode: (next) => {
+      ensureSurface();
+      setMode(next);
+    },
     getResolvedTheme: () => resolvedTheme,
     getThinkingLabel: () => ui?.thinkingLabel?.textContent || '',
     getSuggestedLabels: () => Array.from(ui?.starterRow?.querySelectorAll('.wb-chip:not(.is-resume), .wb-chip-split-main') || [])
@@ -3430,9 +4680,31 @@
       openChipMenu?.querySelectorAll('.wb-chip-menu-item')?.[index]?.click();
     },
     hasAttachAndMic: () => Boolean(ui?.attachBtn && ui?.micBtn && ui?.fileInput),
+    hasFollowupAttachAndMic: () => Boolean(ui?.followupAttachBtn && ui?.followupMicBtn && ui?.followupModeBtn),
     clickMic: () => ui?.micBtn?.click(),
+    clickFollowupMic: () => ui?.followupMicBtn?.click(),
+    openFollowupModeMenu: () => ui?.followupModeBtn?.click(),
+    getFollowupModeLabel: () => ui?.followupModeLabel?.textContent || '',
+    getFollowupSendLabel: () => ui?.followupSend?.textContent || '',
     getDictationText: () => ui?.dictationText?.textContent || '',
     getBarInputValue: () => ui?.barInput?.value || '',
+    getFollowupInputValue: () => ui?.followupInput?.value || '',
+    getOverlayTurnCount: () => ui?.bodyEl?.querySelectorAll('.wb-turn-block').length || 0,
+    getOverlayBodyText: () => ui?.bodyEl?.textContent || '',
+    isInlineFollowupRunning: () => Boolean(inlineOverlayRun && activeRequestId),
+    getActiveBarModeButton: () => (
+      ui?.autoBtn?.classList.contains('is-on') ? 'auto'
+        : ui?.askBtn?.classList.contains('is-on') ? 'ask'
+          : ui?.actBtn?.classList.contains('is-on') ? 'act' : ''
+    ),
+    isSlashMenuOpen: () => Boolean(ui?.slashMenu && !ui.slashMenu.hidden),
+    getSlashMenuItems: () => (ui?.slashMenu && !ui.slashMenu.hidden
+      ? Array.from(ui.slashMenu.querySelectorAll('.wb-slash-item-cmd')).map((el) => el.textContent)
+      : []),
+    getSelectedSlashMenuItem: () => (ui?.slashMenu && !ui.slashMenu.hidden
+      ? (ui.slashMenu.querySelector('.wb-slash-item.is-selected .wb-slash-item-cmd')?.textContent || '')
+      : ''),
+    clickSidePanelButton: () => (stage === 'overlay' ? ui?.pinBtn : ui?.sidepanelBtn)?.click(),
     getThemeButtonHasText: () => Boolean(ui?.themeBtn?.textContent?.trim()),
     clickThinkingStatus: () => ui?.thinkingMainBtn?.click(),
     clickShare: () => ui?.shareBtn?.click(),

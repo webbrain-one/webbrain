@@ -316,7 +316,10 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     await darkPage.evaluate(() => window.__webbrainOverlayUi.clickShare());
     assert.equal(await darkPage.evaluate(() => window.__webbrainOverlayUi.isShareViewOpen()), true);
 
-    // Pressing Escape dismisses overlay back to idle
+    // First Escape closes the inline Share sheet; second Escape dismisses overlay back to idle
+    await darkPage.keyboard.press('Escape');
+    assert.equal(await darkPage.evaluate(() => window.__webbrainOverlayUi.isShareViewOpen()), false);
+    assert.equal(await darkPage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'overlay');
     await darkPage.keyboard.press('Escape');
     const afterEsc = await darkPage.evaluate(() => window.__webbrainOverlayUi.getStage());
     assert.equal(afterEsc, 'idle');
@@ -538,6 +541,327 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     });
     assert.equal(await runPage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'idle');
 
+    // 5. Smart Auto mode, inline multi-turn follow-up, auto-retract on Act escalation,
+    //    and in-overlay mic + attach controls
+    const inlinePage = await createLongRunPage();
+    await inlinePage.evaluate(() => {
+      for (const fn of window.__wbListeners) fn({ type: 'WB_OVERLAY_TOGGLE' }, {}, () => {});
+    });
+    const initialModeState = await inlinePage.evaluate(() => ({
+      mode: window.__webbrainOverlayUi.getMode(),
+      followupMode: window.__webbrainOverlayUi.getFollowupModeLabel(),
+      followupSend: window.__webbrainOverlayUi.getFollowupSendLabel(),
+      hasFollowupControls: window.__webbrainOverlayUi.hasFollowupAttachAndMic(),
+    }));
+    assert.equal(initialModeState.mode, 'auto', 'Overlay should default to smart Auto mode');
+    assert.equal(initialModeState.followupMode, 'Auto');
+    assert.equal(initialModeState.followupSend, 'Send ↵');
+    assert.equal(initialModeState.hasFollowupControls, true, 'Answer overlay footer must include attach, mic, and mode selector');
+
+    // Initial prompt runs Bar -> Thinking -> Overlay with mode: 'auto'
+    await inlinePage.keyboard.type('Summarize the announcement');
+    await inlinePage.keyboard.press('Enter');
+    await inlinePage.waitForTimeout(30);
+    assert.equal(await inlinePage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'thinking');
+    const firstRunPayload = await inlinePage.evaluate(() => {
+      const [reqId, entry] = [...window.__wbPendingRuns.entries()][0];
+      window.__wbPendingRuns.delete(reqId);
+      entry.cb({ ok: true, content: 'First answer: WordPress plugin launched.' });
+      return entry.payload;
+    });
+    assert.equal(firstRunPayload.mode, 'auto');
+    assert.equal(firstRunPayload.uiMode, 'auto');
+    await inlinePage.waitForTimeout(40);
+    assert.equal(await inlinePage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'overlay');
+
+    // Voice input (Ctrl+Shift+Space) while in Answer Overlay stays in overlay and transcribes into followupInput
+    await inlinePage.evaluate(() => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space', key: ' ', ctrlKey: true, shiftKey: true, bubbles: true, cancelable: true }));
+      window.dispatchEvent(new KeyboardEvent('keyup', { code: 'Space', key: ' ', ctrlKey: true, shiftKey: true, bubbles: true, cancelable: true }));
+    });
+    await inlinePage.waitForTimeout(55);
+    assert.equal(await inlinePage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'overlay');
+    assert.equal(await inlinePage.evaluate(() => window.__webbrainOverlayUi.getDictationText()), 'Summarize the benchmark');
+    await inlinePage.evaluate(() => window.__webbrainOverlayUi.clickFollowupMic());
+    await inlinePage.waitForTimeout(60);
+    assert.equal(await inlinePage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'overlay');
+    assert.equal(await inlinePage.evaluate(() => window.__webbrainOverlayUi.getFollowupInputValue()), 'Summarize the benchmark table');
+
+    // Submit follow-up in Auto mode -> STAYS INLINE inside overlay, streams live, shows Stop button
+    await inlinePage.keyboard.press('Enter');
+    await inlinePage.waitForTimeout(30);
+    const duringInline = await inlinePage.evaluate(() => ({
+      stage: window.__webbrainOverlayUi.getStage(),
+      inlineRunning: window.__webbrainOverlayUi.isInlineFollowupRunning(),
+      sendLabel: window.__webbrainOverlayUi.getFollowupSendLabel(),
+      turns: window.__webbrainOverlayUi.getOverlayTurnCount(),
+    }));
+    assert.equal(duringInline.stage, 'overlay', 'Auto/Ask follow-up must stay inside the open Answer Overlay');
+    assert.equal(duringInline.inlineRunning, true);
+    assert.equal(duringInline.sendLabel, 'Stop');
+    assert.equal(duringInline.turns, 2);
+
+    // Stream text chunk inline, then complete inline without closing dialog
+    await inlinePage.evaluate(() => {
+      const [reqId, entry] = [...window.__wbPendingRuns.entries()][0];
+      for (const fn of window.__wbListeners) {
+        fn({ type: 'WB_OVERLAY_AGENT_UPDATE', requestId: reqId, eventType: 'text', data: { content: 'Second answer: ' } });
+      }
+      window.__wbPendingRuns.delete(reqId);
+      entry.cb({ ok: true, content: 'Second answer: all benchmarks passed.' });
+    });
+    await inlinePage.waitForTimeout(40);
+    const afterInline = await inlinePage.evaluate(() => ({
+      stage: window.__webbrainOverlayUi.getStage(),
+      inlineRunning: window.__webbrainOverlayUi.isInlineFollowupRunning(),
+      sendLabel: window.__webbrainOverlayUi.getFollowupSendLabel(),
+      turns: window.__webbrainOverlayUi.getOverlayTurnCount(),
+      body: window.__webbrainOverlayUi.getOverlayBodyText(),
+    }));
+    assert.equal(afterInline.stage, 'overlay');
+    assert.equal(afterInline.inlineRunning, false);
+    assert.equal(afterInline.sendLabel, 'Send ↵');
+    assert.equal(afterInline.turns, 2);
+    assert.match(afterInline.body, /First answer: WordPress plugin launched\./);
+    assert.match(afterInline.body, /Second answer: all benchmarks passed\./);
+
+    // Auto follow-up that escalates to Act (run_mode: 'act') auto-retracts to Thinking capsule, then re-opens Overlay
+    await inlinePage.keyboard.type('Now post a similar update on LinkedIn');
+    await inlinePage.keyboard.press('Enter');
+    await inlinePage.waitForTimeout(30);
+    assert.equal(await inlinePage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'overlay');
+    await inlinePage.evaluate(() => {
+      const [reqId] = [...window.__wbPendingRuns.keys()];
+      for (const fn of window.__wbListeners) {
+        fn({ type: 'WB_OVERLAY_AGENT_UPDATE', requestId: reqId, eventType: 'run_mode', data: { mode: 'act' } });
+      }
+    });
+    await inlinePage.waitForTimeout(30);
+    assert.equal(
+      await inlinePage.evaluate(() => window.__webbrainOverlayUi.getStage()),
+      'thinking',
+      'Escalating an Auto follow-up to Act must automatically retract the overlay to the Thinking capsule',
+    );
+    await inlinePage.evaluate(() => {
+      const [reqId, entry] = [...window.__wbPendingRuns.entries()][0];
+      window.__wbPendingRuns.delete(reqId);
+      entry.cb({ ok: true, content: 'Posted on LinkedIn successfully.' });
+    });
+    await inlinePage.waitForTimeout(40);
+    assert.equal(await inlinePage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'overlay');
+    assert.equal(await inlinePage.evaluate(() => window.__webbrainOverlayUi.getOverlayTurnCount()), 3);
+
+    // Explicit Act mode selected in follow-up menu immediately retracts on submit
+    await inlinePage.evaluate(() => window.__webbrainOverlayUi.setMode('act'));
+    assert.equal(await inlinePage.evaluate(() => window.__webbrainOverlayUi.getFollowupModeLabel()), 'Act');
+    assert.equal(await inlinePage.evaluate(() => window.__webbrainOverlayUi.getFollowupSendLabel()), 'Act ↵');
+    await inlinePage.keyboard.type('Click the share button');
+    await inlinePage.keyboard.press('Enter');
+    await inlinePage.waitForTimeout(30);
+    assert.equal(await inlinePage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'thinking');
+    await inlinePage.close();
+
+    // 6. Cross-navigation restore via WB_OVERLAY_GET_STATE preserves Auto UI mode & turns
+    const navPage = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    await navPage.setContent('<!doctype html><html><body style="background:#ffffff;color:#111;">Bluesky Profile</body></html>');
+    await navPage.evaluate(() => {
+      window.__wbListeners = [];
+      window.__wbSent = [];
+      window.chrome = {
+        runtime: {
+          lastError: null,
+          onMessage: { addListener(fn) { window.__wbListeners.push(fn); } },
+          sendMessage(payload, cb) {
+            window.__wbSent.push(payload);
+            if (payload.type === 'WB_OVERLAY_GET_STATE') {
+              cb?.({
+                ok: true,
+                running: false,
+                openOverlay: true,
+                question: 'Post this on Bluesky',
+                mode: 'act',
+                uiMode: 'auto',
+                lastAnswer: 'Published on Bluesky.',
+                turns: [{ requestId: 'ov-1', question: 'Post this on Bluesky', answer: 'Published on Bluesky.' }],
+              });
+              return;
+            }
+            cb?.({ ok: true });
+          },
+        },
+      };
+    });
+    await navPage.addScriptTag({ content: overlaySrc });
+    await navPage.waitForTimeout(60);
+    const restored = await navPage.evaluate(() => ({
+      stage: window.__webbrainOverlayUi.getStage(),
+      mode: window.__webbrainOverlayUi.getMode(),
+      followupMode: window.__webbrainOverlayUi.getFollowupModeLabel(),
+      followupSend: window.__webbrainOverlayUi.getFollowupSendLabel(),
+    }));
+    assert.equal(restored.stage, 'overlay');
+    assert.equal(restored.mode, 'auto', 'Restoring after cross-page Act run must preserve Auto selector instead of silently resetting to Ask');
+    assert.equal(restored.followupMode, 'Auto');
+    assert.equal(restored.followupSend, 'Send ↵');
+    await navPage.close();
+
+    // 7. Hybrid slash commands, upward slash autocomplete, and unsent draft handoff to Side Panel
+    const slashPage = await createLongRunPage();
+    await slashPage.evaluate(() => {
+      for (const fn of window.__wbListeners) fn({ type: 'WB_OVERLAY_TOGGLE' }, {}, () => {});
+    });
+    assert.equal(await slashPage.evaluate(() => window.__webbrainOverlayUi.getActiveBarModeButton()), 'auto');
+
+    // Typing '/' opens upward slash autocomplete; typing 'sc' filters; ArrowDown/ArrowUp/Tab/Esc work cleanly
+    await slashPage.keyboard.type('/');
+    assert.equal(await slashPage.evaluate(() => window.__webbrainOverlayUi.isSlashMenuOpen()), true);
+    await slashPage.keyboard.type('sc');
+    const scItems = await slashPage.evaluate(() => window.__webbrainOverlayUi.getSlashMenuItems());
+    assert.deepEqual(scItems.slice(0, 3), ['/schedule', '/screenshot', '/scratchpad']);
+    await slashPage.keyboard.press('ArrowDown');
+    assert.equal(await slashPage.evaluate(() => window.__webbrainOverlayUi.getSelectedSlashMenuItem()), '/screenshot');
+    await slashPage.keyboard.press('ArrowUp');
+    assert.equal(await slashPage.evaluate(() => window.__webbrainOverlayUi.getSelectedSlashMenuItem()), '/schedule');
+    await slashPage.keyboard.press('Escape');
+    assert.equal(await slashPage.evaluate(() => window.__webbrainOverlayUi.isSlashMenuOpen()), false);
+    assert.equal(await slashPage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'bar', 'Escape must close slash menu before closing bar');
+
+    // Clicking Side panel ↗ while a partial slash draft is in the Command Bar hands off draftText
+    await slashPage.evaluate(() => window.__webbrainOverlayUi.clickSidePanelButton());
+    await slashPage.waitForTimeout(30);
+    const barDraftHandoff = await slashPage.evaluate(() => ({
+      stage: window.__webbrainOverlayUi.getStage(),
+      barVal: window.__webbrainOverlayUi.getBarInputValue(),
+      msg: window.__wbSent.filter((m) => m.type === 'WB_OVERLAY_OPEN_SIDEPANEL').at(-1),
+    }));
+    assert.equal(barDraftHandoff.stage, 'idle');
+    assert.equal(barDraftHandoff.barVal, '');
+    assert.equal(barDraftHandoff.msg.draftText, '/sc');
+    assert.equal(barDraftHandoff.msg.commandText, undefined);
+
+    // Re-open bar: Tab completion inserts command + space; bare /act switches bar mode pill (.is-on)
+    await slashPage.evaluate(() => {
+      for (const fn of window.__wbListeners) fn({ type: 'WB_OVERLAY_TOGGLE' }, {}, () => {});
+    });
+    await slashPage.keyboard.type('/ac');
+    await slashPage.keyboard.press('Tab');
+    assert.equal(await slashPage.evaluate(() => window.__webbrainOverlayUi.getBarInputValue()), '/act ');
+    assert.equal(await slashPage.evaluate(() => window.__webbrainOverlayUi.isSlashMenuOpen()), false);
+    await slashPage.keyboard.press('Enter');
+    await slashPage.waitForTimeout(20);
+    assert.equal(await slashPage.evaluate(() => window.__webbrainOverlayUi.getMode()), 'act');
+    assert.equal(await slashPage.evaluate(() => window.__webbrainOverlayUi.getActiveBarModeButton()), 'act');
+    assert.equal(await slashPage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'bar');
+
+    // Local /dev <prompt> runs in overlay with mode: 'dev' and stripped prompt
+    await slashPage.keyboard.type('/dev check console errors');
+    await slashPage.keyboard.press('Enter');
+    await slashPage.waitForTimeout(30);
+    assert.equal(await slashPage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'thinking');
+    const devPayload = await slashPage.evaluate(() => {
+      const [reqId, entry] = [...window.__wbPendingRuns.entries()][0];
+      window.__wbPendingRuns.delete(reqId);
+      entry.cb({ ok: true, content: 'No console errors detected.' });
+      return entry.payload;
+    });
+    assert.equal(devPayload.mode, 'dev');
+    assert.equal(devPayload.text, 'check console errors');
+    await slashPage.waitForTimeout(40);
+    assert.equal(await slashPage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'overlay');
+
+    // Inside Answer Overlay: '/' autocomplete works in followupInput AND /plan <prompt> stays inline with ask mode
+    await slashPage.keyboard.type('/pl');
+    assert.equal(await slashPage.evaluate(() => window.__webbrainOverlayUi.isSlashMenuOpen()), true);
+    await slashPage.keyboard.press('Enter'); // partial prefix completes to '/plan '
+    assert.equal(await slashPage.evaluate(() => window.__webbrainOverlayUi.getFollowupInputValue()), '/plan ');
+    await slashPage.keyboard.type('migrate to MV3');
+    await slashPage.keyboard.press('Enter');
+    await slashPage.waitForTimeout(30);
+    assert.equal(await slashPage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'overlay', '/plan follow-up should run inline inside Answer Overlay');
+    const planPayload = await slashPage.evaluate(() => {
+      const [reqId, entry] = [...window.__wbPendingRuns.entries()][0];
+      window.__wbPendingRuns.delete(reqId);
+      entry.cb({ ok: true, content: '1. Audit manifest\n2. Migrate service worker' });
+      return entry.payload;
+    });
+    assert.equal(planPayload.mode, 'ask');
+    assert.equal(planPayload.text, 'Plan the following step by step: migrate to MV3');
+    await slashPage.waitForTimeout(40);
+    assert.equal(await slashPage.evaluate(() => window.__webbrainOverlayUi.getOverlayTurnCount()), 2);
+
+    // Local /ask <prompt> in Answer Overlay stays inline with mode: 'ask'
+    await slashPage.keyboard.type('/ask list only step 1');
+    await slashPage.keyboard.press('Enter');
+    await slashPage.waitForTimeout(30);
+    assert.equal(await slashPage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'overlay');
+    const askPayload = await slashPage.evaluate(() => {
+      const [reqId, entry] = [...window.__wbPendingRuns.entries()][0];
+      window.__wbPendingRuns.delete(reqId);
+      entry.cb({ ok: true, content: 'Step 1: Audit manifest.' });
+      return entry.payload;
+    });
+    assert.equal(askPayload.mode, 'ask');
+    assert.equal(askPayload.text, 'list only step 1');
+    await slashPage.waitForTimeout(40);
+
+    // Unsent draft inside Answer Overlay follow-up input transfers on Side panel ↗ click
+    await slashPage.keyboard.type('draft follow-up note');
+    await slashPage.evaluate(() => window.__webbrainOverlayUi.clickSidePanelButton());
+    await slashPage.waitForTimeout(30);
+    const followupDraftHandoff = await slashPage.evaluate(() => ({
+      stage: window.__webbrainOverlayUi.getStage(),
+      followupVal: window.__webbrainOverlayUi.getFollowupInputValue(),
+      msg: window.__wbSent.filter((m) => m.type === 'WB_OVERLAY_OPEN_SIDEPANEL').at(-1),
+    }));
+    assert.equal(followupDraftHandoff.stage, 'idle');
+    assert.equal(followupDraftHandoff.followupVal, '');
+    assert.equal(followupDraftHandoff.msg.draftText, 'draft follow-up note');
+
+    // Re-open bar -> run quick answer -> open overlay, then send rich slash command (/help)
+    await slashPage.evaluate(() => {
+      for (const fn of window.__wbListeners) fn({ type: 'WB_OVERLAY_TOGGLE' }, {}, () => {});
+    });
+    await slashPage.keyboard.type('/help');
+    await slashPage.keyboard.press('Enter');
+    await slashPage.waitForTimeout(30);
+    const helpHandoff = await slashPage.evaluate(() => ({
+      stage: window.__webbrainOverlayUi.getStage(),
+      msg: window.__wbSent.filter((m) => m.type === 'WB_OVERLAY_OPEN_SIDEPANEL').at(-1),
+    }));
+    assert.equal(helpHandoff.stage, 'idle');
+    assert.equal(helpHandoff.msg.commandText, '/help');
+    assert.equal(helpHandoff.msg.autoSubmit, true);
+
+    // Gesture-gated commands (/record and /import --file) hand off with autoSubmit: false
+    for (const gestureCmd of ['/record', '/import --file']) {
+      await slashPage.evaluate(() => {
+        for (const fn of window.__wbListeners) fn({ type: 'WB_OVERLAY_TOGGLE' }, {}, () => {});
+      });
+      await slashPage.keyboard.type(gestureCmd);
+      await slashPage.keyboard.press('Enter');
+      await slashPage.waitForTimeout(30);
+      const gestureHandoff = await slashPage.evaluate(() => window.__wbSent.filter((m) => m.type === 'WB_OVERLAY_OPEN_SIDEPANEL').at(-1));
+      assert.equal(gestureHandoff.commandText, gestureCmd);
+      assert.equal(gestureHandoff.autoSubmit, false, `${gestureCmd} requires fresh user gesture in Side Panel`);
+    }
+
+    // Local /reset clears conversation via WB_OVERLAY_CLEAR and returns to Command Bar
+    await slashPage.evaluate(() => {
+      for (const fn of window.__wbListeners) fn({ type: 'WB_OVERLAY_TOGGLE' }, {}, () => {});
+    });
+    await slashPage.keyboard.type('/reset');
+    await slashPage.keyboard.press('Enter');
+    await slashPage.waitForTimeout(40);
+    const afterReset = await slashPage.evaluate(() => ({
+      stage: window.__webbrainOverlayUi.getStage(),
+      clears: window.__wbSent.filter((m) => m.type === 'WB_OVERLAY_CLEAR').length,
+      barVal: window.__webbrainOverlayUi.getBarInputValue(),
+    }));
+    assert.equal(afterReset.stage, 'bar');
+    assert.ok(afterReset.clears >= 1, '/reset must send WB_OVERLAY_CLEAR');
+    assert.equal(afterReset.barVal, '');
+    await slashPage.close();
+
     await runPage.close();
   } finally {
     await browser.close();
@@ -561,11 +885,19 @@ test('in-page overlay setting defaults to enabled and sidepanel hydrates overlay
     assert.match(bg, /IN_PAGE_OVERLAY_SETTING_KEY\s*=\s*'inPageOverlayEnabled'/, `${browserName}: background must read inPageOverlayEnabled`);
     assert.match(bg, /!inPageOverlayEnabled\s*\|\|\s*!canUseInPageOverlayUrl/, `${browserName}: disabling setting must fall back synchronously to Side Panel`);
     assert.match(bg, /overlayTurns:/, `${browserName}: agent_run_state must expose overlayTurns for Side Panel handoff`);
+    assert.match(bg, /pendingSidepanelHandoff/, `${browserName}: WB_OVERLAY_OPEN_SIDEPANEL must store pendingSidepanelHandoff for cold Side Panel launch`);
+    assert.match(bg, /overlayHandoff,/, `${browserName}: agent_run_state must return overlayHandoff`);
+    assert.match(bg, /action:[\s\S]{0,120}'overlay_handoff'/, `${browserName}: background must dispatch live overlay_handoff to open Side Panel`);
     assert.match(bg, /WB_OVERLAY_GET_SUGGESTIONS/, `${browserName}: background must serve real Side Panel suggested actions`);
     assert.match(bg, /WB_OVERLAY_CREATE_SHARE/, `${browserName}: background must support Share link creation from overlay`);
     assert.match(bg, /WB_OVERLAY_DICTATION/, `${browserName}: background must bridge Whisper/Cloud dictation for overlay`);
     assert.match(bg, /command === 'overlay-voice'/, `${browserName}: background commands must handle overlay-voice`);
+    assert.match(bg, /CONTEXT_MENU_ACTION_OPEN_SIDEPANEL_ID/, `${browserName}: toolbar icon right-click menu must offer direct Side Panel open`);
     assert.match(sp, /data-overlay-turn-id/, `${browserName}: sidepanel applyActiveRunState must hydrate original overlay user prompts`);
+    assert.match(sp, /function hydrateOverlayTurnsIntoPanel\(/, `${browserName}: sidepanel must hydrate overlay turns on both cold and live handoff`);
+    assert.match(sp, /function applyOverlaySidePanelHandoff\(/, `${browserName}: sidepanel must apply overlay command/draft handoffs`);
+    assert.match(sp, /consumedOverlayHandoffIds/, `${browserName}: sidepanel must deduplicate overlay handoffs by id`);
+    assert.match(sp, /draftText\.trimStart\(\)\.startsWith\('\/'\)/, `${browserName}: sidepanel must open slash autocomplete for handed-off slash drafts`);
     assert.match(sp, /start_dictation/, `${browserName}: sidepanel must support dictation handoff from overlay`);
     assert.ok(manifest.commands['overlay-voice'], `${browserName}: manifest must declare overlay-voice command`);
     if (browserName === 'chrome') {

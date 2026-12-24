@@ -428,6 +428,7 @@ const MAX_AGENT_STEPS_UNLIMITED_SENTINEL = 200;
 const CONTEXT_MENU_ASK_SELECTION_ID = 'webbrain-ask-selection';
 const CONTEXT_MENU_OPEN_CHAT_ID = 'webbrain-selection-open-chat';
 const CONTEXT_MENU_OPEN_PDF_VIEWER_ID = 'webbrain-open-pdf-viewer';
+const CONTEXT_MENU_ACTION_OPEN_SIDEPANEL_ID = 'webbrain-action-open-sidepanel';
 const CONTEXT_MENU_ACTION_PREFIX = 'webbrain-selection-action-';
 const CONTEXT_MENU_TRANSLATE_ID = 'webbrain-selection-translate';
 const CONTEXT_MENU_TRANSLATE_PREFIX = 'webbrain-selection-translate-';
@@ -623,6 +624,11 @@ async function createContextMenus() {
       title: 'Open PDF with WebBrain',
       contexts: ['page'],
       visible: false,
+    });
+    create({
+      id: CONTEXT_MENU_ACTION_OPEN_SIDEPANEL_ID,
+      title: localization.locale === 'tr' ? 'Yan Paneli Aç' : 'Open Side Panel',
+      contexts: ['action'],
     });
   });
 }
@@ -1943,6 +1949,21 @@ async function handleContextMenuAsk(info, tab) {
       `src/ui/pdf-handler.html?url=${encodeURIComponent(pdfUrl)}&tabId=${encodeURIComponent(tab.id)}`,
     );
     await chrome.tabs.update(tab.id, { url: viewerUrl });
+    return;
+  }
+  if (menuItemId === CONTEXT_MENU_ACTION_OPEN_SIDEPANEL_ID) {
+    let st = overlayStateByTab.get(tab.id);
+    if (!st) {
+      st = { turns: [] };
+      overlayStateByTab.set(tab.id, st);
+    }
+    st.handedOffToSidePanel = true;
+    st.openOverlay = false;
+    st.focusComposerOnSidePanel = true;
+    activeOverlayTabs.delete(tab.id);
+    openSidePanelForContextMenu(tab);
+    chrome.runtime.sendMessage({ target: 'sidepanel', action: 'focus_composer', tabId: tab.id }).catch(() => {});
+    chrome.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_DISMISS' }).catch(() => {});
     return;
   }
   if (menuItemId === CONTEXT_MENU_OPEN_CHAT_ID) {
@@ -3309,15 +3330,42 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         st = { turns: [] };
         overlayStateByTab.set(tabId, st);
       }
+      const commandText = typeof msg.commandText === 'string'
+        ? msg.commandText.trim().slice(0, 12000)
+        : '';
+      const draftText = !commandText && typeof msg.draftText === 'string'
+        ? msg.draftText.slice(0, 12000)
+        : '';
+      const handoff = (commandText || draftText)
+        ? {
+          id: `ovh-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          commandText,
+          draftText,
+          autoSubmit: commandText ? msg.autoSubmit === true : false,
+        }
+        : null;
       st.handedOffToSidePanel = true;
       st.openOverlay = false;
       st.focusComposerOnSidePanel = true;
       if (msg.startDictation === true) st.startDictationOnSidePanel = true;
+      if (handoff) st.pendingSidepanelHandoff = handoff;
       activeOverlayTabs.delete(tabId);
+      const overlayTurns = Array.isArray(st.turns)
+        ? st.turns.map(t => ({
+          requestId: t.requestId,
+          question: t.question,
+          answer: t.answer,
+          createdAt: t.createdAt,
+        }))
+        : [];
       chrome.runtime.sendMessage({
         target: 'sidepanel',
-        action: msg.startDictation === true ? 'start_dictation' : 'focus_composer',
+        action: msg.startDictation === true
+          ? 'start_dictation'
+          : (handoff ? 'overlay_handoff' : 'focus_composer'),
         tabId,
+        ...(handoff ? { handoff } : {}),
+        overlayTurns,
       }).catch(() => {});
     }
     sendResponse({ ok: true });
@@ -3443,9 +3491,17 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       running: !!(tabId && activeOverlayTabs.has(tabId)),
       requestId: state?.requestId || null,
       question: state?.question || '',
-      mode: state?.mode || 'ask',
+      mode: state?.mode || 'auto',
+      uiMode: state?.uiMode || state?.mode || 'auto',
       statusLabel: state?.statusLabel || '',
       lastAnswer: state?.lastAnswer || '',
+      turns: Array.isArray(state?.turns)
+        ? state.turns.map((t) => ({
+          requestId: t.requestId || '',
+          question: t.question || '',
+          answer: t.answer || '',
+        }))
+        : [],
       openOverlay: shouldOpenOverlay,
     });
     return false;
@@ -3541,7 +3597,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     const displayQuestion = typeof msg.displayQuestion === 'string' && msg.displayQuestion.trim()
       ? msg.displayQuestion.trim()
       : (text || attachments.map(a => a?.name).filter(Boolean).join(', ') || effectiveText);
-    const mode = msg.mode === 'act' ? 'act' : 'ask';
+    const rawMode = String(msg.mode || 'auto').toLowerCase();
+    const mode = ['auto', 'ask', 'act', 'dev'].includes(rawMode) ? rawMode : 'auto';
+    const rawUiMode = String(msg.uiMode || '').toLowerCase();
+    const uiMode = ['auto', 'ask', 'act'].includes(rawUiMode)
+      ? rawUiMode
+      : (mode === 'dev' ? 'act' : mode);
     const requestId = typeof msg.requestId === 'string' && msg.requestId
       ? msg.requestId
       : `ov-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -3553,7 +3614,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       requestId,
       question: displayQuestion,
       mode,
-      statusLabel: mode === 'act' ? 'Inspecting page…' : 'Reading page…',
+      uiMode,
+      statusLabel: mode === 'act' ? 'Inspecting page…' : (mode === 'auto' ? 'Thinking…' : 'Reading page…'),
       lastAnswer: '',
       openOverlay: false,
       aborted: false,
@@ -5351,6 +5413,8 @@ async function handleMessage(msg, sender) {
       if (focusComposer) overlayState.focusComposerOnSidePanel = false;
       const startDictation = overlayState?.startDictationOnSidePanel === true;
       if (startDictation) overlayState.startDictationOnSidePanel = false;
+      const overlayHandoff = overlayState?.pendingSidepanelHandoff || null;
+      if (overlayHandoff) overlayState.pendingSidepanelHandoff = null;
       return {
         ok: true,
         ...conversationState,
@@ -5366,6 +5430,7 @@ async function handleMessage(msg, sender) {
         runUi: requestedRunUi,
         focusComposer,
         startDictation,
+        overlayHandoff,
         overlayTurns: Array.isArray(overlayState?.turns)
           ? overlayState.turns.map(t => ({
             requestId: t.requestId,

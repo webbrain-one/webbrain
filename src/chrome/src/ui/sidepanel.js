@@ -6525,19 +6525,9 @@ async function restorePendingCurrentClarification(tabId, state, assistantEl, sho
   return !!assistantEl.querySelector(`.clarify-card[data-clarify-id="${CSS.escape(pending.clarifyId)}"]`);
 }
 
-async function applyActiveRunState(numericTabId, state, { shouldContinue = () => true } = {}) {
-  const runUi = state?.runUi && typeof state.runUi === 'object' ? state.runUi : null;
-  const requestId = String(runUi?.requestId || '');
-  const shouldApplyState = () => shouldContinue()
-    && !isConversationClearInProgress(numericTabId)
-    && (!requestId || !clearedConversationRunRequestIds.has(requestId))
-    && (!localRunRequestIds.has(Number(numericTabId)) || !requestId
-      || localRunRequestIds.get(Number(numericTabId)) === requestId)
-    && sameTabId(currentTabId, numericTabId)
-    && sameTabId(renderedTabId, numericTabId);
-  if (!shouldApplyState()) return false;
-  const overlayTurns = Array.isArray(state?.overlayTurns) ? state.overlayTurns : [];
-  let hydratedOverlayTurn = false;
+function hydrateOverlayTurnsIntoPanel(overlayTurns, { skipAssistantForRequestId = '' } = {}) {
+  if (!Array.isArray(overlayTurns) || !overlayTurns.length || !messagesEl) return false;
+  let hydrated = false;
   for (const turn of overlayTurns) {
     const turnId = String(turn?.requestId || '');
     const question = String(turn?.question || '').trim();
@@ -6550,19 +6540,36 @@ async function applyActiveRunState(numericTabId, state, { shouldContinue = () =>
       if (existingAssistant?.parentNode === messagesEl) {
         messagesEl.insertBefore(userEl, existingAssistant);
       }
-      hydratedOverlayTurn = true;
+      hydrated = true;
     }
-    if (turnId !== requestId && !existingAssistant && typeof turn.answer === 'string' && turn.answer.trim()) {
+    if (turnId !== skipAssistantForRequestId && !existingAssistant && typeof turn.answer === 'string' && turn.answer.trim()) {
       const ansEl = addMessage('assistant', turn.answer, { createdAt: turn.createdAt });
       ansEl.dataset.runRequestId = turnId;
-      hydratedOverlayTurn = true;
+      hydrated = true;
     }
   }
-  if (hydratedOverlayTurn) {
+  if (hydrated) {
     hideRecommendedActions();
     schedulePersist();
   }
-  if (state?.focusComposer === true) {
+  return hydrated;
+}
+
+async function applyActiveRunState(numericTabId, state, { shouldContinue = () => true } = {}) {
+  const runUi = state?.runUi && typeof state.runUi === 'object' ? state.runUi : null;
+  const requestId = String(runUi?.requestId || '');
+  const shouldApplyState = () => shouldContinue()
+    && !isConversationClearInProgress(numericTabId)
+    && (!requestId || !clearedConversationRunRequestIds.has(requestId))
+    && (!localRunRequestIds.has(Number(numericTabId)) || !requestId
+      || localRunRequestIds.get(Number(numericTabId)) === requestId)
+    && sameTabId(currentTabId, numericTabId)
+    && sameTabId(renderedTabId, numericTabId);
+  if (!shouldApplyState()) return false;
+  hydrateOverlayTurnsIntoPanel(state?.overlayTurns, { skipAssistantForRequestId: requestId });
+  if (state?.overlayHandoff) {
+    applyOverlaySidePanelHandoff(state.overlayHandoff, numericTabId);
+  } else if (state?.focusComposer === true) {
     focusComposerFromHandoff();
   }
   if (state?.startDictation === true) {
@@ -11409,9 +11416,88 @@ function focusComposerFromHandoff() {
   setTimeout(focusNow, 120);
 }
 
+const consumedOverlayHandoffIds = new Set();
+
+function applyOverlaySidePanelHandoff(handoff, tabId = currentTabId) {
+  if (!handoff || typeof handoff !== 'object' || !inputEl) return false;
+  const handoffId = String(handoff.id || '');
+  if (handoffId && consumedOverlayHandoffIds.has(handoffId)) return false;
+  if (handoffId) {
+    consumedOverlayHandoffIds.add(handoffId);
+    if (consumedOverlayHandoffIds.size > 60) {
+      const first = consumedOverlayHandoffIds.values().next().value;
+      if (first !== undefined) consumedOverlayHandoffIds.delete(first);
+    }
+  }
+  if (tabId != null && !sameTabId(currentTabId, tabId)) return false;
+
+  const commandText = typeof handoff.commandText === 'string' ? handoff.commandText.trim() : '';
+  const draftText = typeof handoff.draftText === 'string' ? handoff.draftText : '';
+
+  if (commandText && handoff.autoSubmit === true) {
+    resetComposerHistoryNavigation(currentTabId);
+    inputEl.value = commandText;
+    autoResizeInput();
+    syncSendButtonState();
+    hideSlashCommandAutocomplete();
+    const runCommand = async () => {
+      if ((tabId != null && !sameTabId(currentTabId, tabId)) || !inputEl || inputEl.disabled) return;
+      try {
+        await sendMessage();
+      } finally {
+        const ae = document.activeElement;
+        const insideOtherField = ae
+          && ae !== inputEl
+          && ae !== document.body
+          && ['INPUT', 'TEXTAREA', 'SELECT'].includes(ae.tagName);
+        if (!insideOtherField) focusComposerFromHandoff();
+      }
+    };
+    setTimeout(() => { void runCommand(); }, 40);
+    return true;
+  }
+
+  if (commandText) {
+    resetComposerHistoryNavigation(currentTabId);
+    inputEl.value = commandText;
+    autoResizeInput();
+    syncSendButtonState();
+    hideSlashCommandAutocomplete();
+    focusComposerFromHandoff();
+    return true;
+  }
+
+  if (draftText) {
+    resetComposerHistoryNavigation(currentTabId);
+    inputEl.value = draftText;
+    autoResizeInput();
+    syncSendButtonState();
+    focusComposerFromHandoff();
+    if (draftText.trimStart().startsWith('/')) {
+      updateSlashCommandAutocomplete();
+      setTimeout(() => {
+        if (inputEl && inputEl.value.trimStart().startsWith('/')) {
+          updateSlashCommandAutocomplete();
+        }
+      }, 130);
+    }
+    return true;
+  }
+
+  focusComposerFromHandoff();
+  return true;
+}
+
 chrome.runtime.onMessage.addListener((msg) => {
-  if (msg?.target !== 'sidepanel' || !['focus_composer', 'start_dictation'].includes(msg.action)) return;
+  if (msg?.target !== 'sidepanel' || !['focus_composer', 'start_dictation', 'overlay_handoff'].includes(msg.action)) return;
   if (msg.tabId != null && !sameTabId(currentTabId, msg.tabId)) return;
+  if (Array.isArray(msg.overlayTurns) && msg.overlayTurns.length) {
+    hydrateOverlayTurnsIntoPanel(msg.overlayTurns);
+  }
+  if (msg.action === 'overlay_handoff' && msg.handoff) {
+    applyOverlaySidePanelHandoff(msg.handoff, msg.tabId);
+    return;
+  }
   focusComposerFromHandoff();
   if (msg.action === 'start_dictation' && document.visibilityState !== 'hidden') {
     setTimeout(() => { dictation?.toggle?.(); }, 120);
