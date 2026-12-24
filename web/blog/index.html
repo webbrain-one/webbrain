@@ -892,6 +892,18 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "Nemotron-Labs Dory2.0-4B: NVIDIA's looped 4B model buys accuracy with inference-time compute",
+      "url": "https://webbrain.one/blog/nemotron-dory2-0-4b",
+      "datePublished": "2026-12-24",
+      "description": "NVIDIA released Dory2.0-4B on December 22, 2026: a 4B looped hybrid language model that runs a shared 24-layer block one to four times per request, trading inference compute for accuracy. AIME25 rises 74.8 to 94.6 and SWE-bench Verified 47.1 to 65.5 from one to four loops (vendor-reported). Official BF16 GGUF is ~7.7 GiB and fits a single 16 GB card.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "We Didn't Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters",
       "url": "https://webbrain.one/blog/webbrain-granite4-htiny-reap50-no-loop",
       "datePublished": "2026-12-24",
@@ -2109,14 +2121,25 @@
         <kbd class="search-key" aria-hidden="true">/</kbd>
       </div>
       <div class="archive-status" role="status" aria-live="polite" aria-atomic="true">
-        <span id="results-count">98 notes</span>
+        <span id="results-count">99 notes</span>
         <span class="archive-status-rule" aria-hidden="true"></span>
         <span id="page-status"></span>
       </div>
     </section>
 
     <div class="post-list" id="post-list">
-      <article class="post-card" data-search="We Didn&#39;t Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters We Didn&#39;t Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters We set out to build GraniteLoop — a depth-recurrent version of IBM Granite 4.0 H-Tiny (7B total, 1B active) — to overcome its 50% base Long-DOM grounding score. Controlled ablations proved the 4-attention hybrid architecture was not the bottleneck at all: standard single-pass LoRA SFT hit 94.4% on 2K–32K DOM, 83.3% at 64K, and 47.46% on 177 real WebBrain turns (2×–4× faster than Qwen3.5-4B and LingLoop-2). We are releasing both the 64-expert (4.23 GB) and domain-pruned 32-expert REAP-50 (2.39 GB) models as BF16, LoRA, and GGUF on HuggingFace. We tested whether IBM Granite 4.0 H-Tiny (7B-A1B, 36 Mamba-2 + 4 Attention layers) needed weight-shared depth looping for long-DOM browser automation. It didn&#39;t: loop-free LoRA SFT plus domain-calibrated REAP-50 expert pruning hit 94.4% Long-DOM (83.3% at 64K), 72.0% BFCL v4, and 47.46% real WebBrain tool accuracy at 969 ms TTFA. December 24, 2026 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
+      <article class="post-card" data-search="Nemotron-Labs Dory2.0-4B: NVIDIA&#39;s looped 4B model buys accuracy with inference-time compute Nemotron-Labs Dory2.0-4B: NVIDIA&#39;s looped 4B model buys accuracy with inference-time compute Dory2.0-4B is NVIDIA&#39;s elastic-recurrence play: one checkpoint whose shared block repeats 1-4 times per request, so you pick the compute budget at inference. At four loops NVIDIA reports AIME25 94.6, SWE-bench Verified 65.5 and tau3-Banking 20.0 - all vendor-reported, no independent results yet. The official GGUF is a single 8.2 GB BF16 file, llama.cpp and vLLM support is still in open PRs, and it is English-only. NVIDIA released Dory2.0-4B on December 22, 2026: a 4B looped hybrid language model that runs a shared 24-layer block one to four times per request, trading inference compute for accuracy. AIME25 rises 74.8 to 94.6 and SWE-bench Verified 47.1 to 65.5 from one to four loops (vendor-reported). Official BF16 GGUF is ~7.7 GiB and fits a single 16 GB card. December 24, 2026 2026-12-24 Nemotron-Labs Dory2.0 NVIDIA Nemotron looped language model elastic latent recurrence Gated DeltaProduct inference compute GGUF local LLM NVIDIA Nemotron" data-tags="nvidia nemotron">
+      <a href="/blog/nemotron-dory2-0-4b" class="post-card-link">
+        <div class="post-meta">December 24, 2026 &middot; 8 min read</div>
+        <div class="post-title">Nemotron-Labs Dory2.0-4B: NVIDIA&#39;s looped 4B model buys accuracy with inference-time compute</div>
+        <div class="post-excerpt">Dory2.0-4B is NVIDIA&#39;s elastic-recurrence play: one checkpoint whose shared block repeats 1-4 times per request, so you pick the compute budget at inference. At four loops NVIDIA reports AIME25 94.6, SWE-bench Verified 65.5 and tau3-Banking 20.0 - all vendor-reported, no independent results yet. The official GGUF is a single 8.2 GB BF16 file, llama.cpp and vLLM support is still in open PRs, and it is English-only.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/nvidia" aria-label="Posts tagged NVIDIA"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/nemotron" aria-label="Posts tagged Nemotron">Nemotron</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="We Didn&#39;t Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters We Didn&#39;t Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters We set out to build GraniteLoop — a depth-recurrent version of IBM Granite 4.0 H-Tiny (7B total, 1B active) — to overcome its 50% base Long-DOM grounding score. Controlled ablations proved the 4-attention hybrid architecture was not the bottleneck at all: standard single-pass LoRA SFT hit 94.4% on 2K–32K DOM, 83.3% at 64K, and 47.46% on 177 real WebBrain turns (2×–4× faster than Qwen3.5-4B and LingLoop-2). We are releasing both the 64-expert (4.23 GB) and domain-pruned 32-expert REAP-50 (2.39 GB) models as BF16, LoRA, and GGUF on HuggingFace. We tested whether IBM Granite 4.0 H-Tiny (7B-A1B, 36 Mamba-2 + 4 Attention layers) needed weight-shared depth looping for long-DOM browser automation. It didn&#39;t: loop-free LoRA SFT plus domain-calibrated REAP-50 expert pruning hit 94.4% Long-DOM (83.3% at 64K), 72.0% BFCL v4, and 47.46% real WebBrain tool accuracy at 969 ms TTFA. December 24, 2026 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
       <a href="/blog/webbrain-granite4-htiny-reap50-no-loop" class="post-card-link">
         <div class="post-meta">December 24, 2026 &middot; 9 min read</div>
         <div class="post-title">We Didn&#39;t Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters</div>
