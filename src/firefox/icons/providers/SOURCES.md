@@ -61,6 +61,7 @@ Most brand marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons)
 | notholy | [NotHoly official icon](https://notholy.com/favicon.svg) |
 | scrokroad | [Scrokroad official mark](https://scrokroad.com/icon.svg) |
 | bf16 | [bf16.ai official icon](https://bf16.ai/favicon.svg) |
+| gmicloud | GMI Cloud official logo mark (the pixel mark from `gmi-cloud-logo.svg` on the GMI Cloud docs site, docs.gmicloud.ai; same mark as the gmicloud.ai favicon; black, white in dark mode) |
 | bitcoin-com-ai, dagon, lutheos, refuseless, routerhub | WebBrain-authored geometric brand marks |
 | morse | [Morse official icon](https://trymorse.ai/brand/favicon.svg) |
 

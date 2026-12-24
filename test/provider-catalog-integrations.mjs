@@ -159,6 +159,34 @@ for (const browser of ['chrome', 'firefox']) {
   );
   assert.ok(providerIconUrl('bf16').endsWith('/bf16.svg'));
 
+  const gmicloud = ADDITIONAL_PROVIDER_DEFAULTS.gmicloud;
+  assert.equal(gmicloud.type, 'openai', `${browser}: GMI Cloud must use the OpenAI-compatible adapter`);
+  assert.equal(gmicloud.category, 'router');
+  assert.equal(gmicloud.baseUrl, 'https://api.gmi-serving.com/v1', `${browser}: GMI Cloud endpoint changed`);
+  assert.equal(gmicloud.model, 'zai-org/GLM-5.3-Flash');
+  assert.equal(gmicloud.contextWindow, 1048576);
+  assert.equal(gmicloud.enabled, false);
+  assert.equal(gmicloud.apiKey, '');
+  assert.equal(gmicloud.supportsVision, true);
+  assert.equal(gmicloud.supportsTools, true);
+  assert.equal(gmicloud.supportsAskStreaming, true);
+  assert.equal(gmicloud.supportsStreamUsageOptions, false);
+  assert.equal(gmicloud.apiKeyUrl, 'https://console.gmicloud.ai/user-setting/api-keys');
+  assert.equal(gmicloud.inputCostPerMillionUsd, 0.075);
+  assert.equal(gmicloud.cacheReadCostPerMillionUsd, 0.015);
+  assert.equal(gmicloud.outputCostPerMillionUsd, 0.25);
+  assert.deepEqual(
+    ADDITIONAL_PROVIDER_UI.gmicloud.suggestions,
+    [
+      'zai-org/GLM-5.3-Flash',
+      'MiniMaxAI/MiniMax-M3.1-Flash',
+      'moonshotai/kimi-k3.1-pro',
+      'deepseek-ai/DeepSeek-V4-Flash',
+      'zai-org/GLM-5.3',
+    ],
+  );
+  assert.ok(providerIconUrl('gmicloud').endsWith('/gmicloud.svg'));
+
   const atlara = ADDITIONAL_PROVIDER_DEFAULTS.atlara;
   assert.equal(atlara.type, 'openai', `${browser}: Atlara must use the OpenAI-compatible adapter`);
   assert.equal(atlara.baseUrl, 'https://api.atlara.ai/v1', `${browser}: Atlara endpoint changed`);
@@ -468,6 +496,19 @@ for (const browser of ['chrome', 'firefox']) {
       );
     }
     await providers.updateProvider('bf16', { model: bf16Card.model });
+    const gmicloudCard = providers.providers.get('gmicloud');
+    assert.equal(gmicloudCard.supportsVision, true, `${browser}: GMI Cloud's default supports images`);
+    for (const [model, vision] of [
+      [gmicloudCard.model, true],
+      ['MiniMaxAI/MiniMax-M3.1-Flash', true],
+      ['moonshotai/kimi-k3.1-pro', true],
+      ['deepseek-ai/DeepSeek-V4-Flash', false],
+      ['zai-org/GLM-5.3', false],
+    ]) {
+      await providers.updateProvider('gmicloud', { apiKey: 'synthetic-gmicloud-key', model });
+      assert.equal(providers.providers.get('gmicloud').supportsVision, vision, `${browser}: resolve GMI Cloud vision for ${model}`);
+    }
+    await providers.updateProvider('gmicloud', { model: gmicloudCard.model });
     const scrokroadCard = providers.providers.get('scrokroad');
     assert.equal(scrokroadCard.supportsVision, false, `${browser}: Scrokroad's default model keeps vision off`);
     for (const [model, vision] of [
@@ -691,6 +732,41 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(bf16Requests.at(-1).stream, true);
     assert.equal(Object.hasOwn(bf16Requests.at(-1), 'stream_options'), false);
     assert.equal(bf16Chunks.join(''), 'Ready');
+
+    await providers.updateProvider('gmicloud', { apiKey: 'synthetic-gmicloud-key' });
+    const gmicloudProvider = providers.providers.get('gmicloud');
+    const gmicloudRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://api.gmi-serving.com/v1/chat/completions');
+      assert.equal(new Headers(options.headers).get('Authorization'), 'Bearer synthetic-gmicloud-key');
+      const body = JSON.parse(options.body);
+      gmicloudRequests.push(body);
+      if (body.stream) {
+        return new Response('data: {"choices":[{"delta":{"content":"Ready"}}]}\n\ndata: [DONE]\n\n', {
+          headers: { 'Content-Type': 'text/event-stream' },
+        });
+      }
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    const gmicloudProbe = await providers.testProvider('gmicloud');
+    assert.equal(gmicloudProbe.ok, true, `${browser}: GMI Cloud connection probe must succeed`);
+    assert.equal(gmicloudRequests.at(-1).model, 'zai-org/GLM-5.3-Flash');
+    assert.equal(gmicloudRequests.at(-1).max_tokens, 5);
+    const gmicloudResult = await gmicloudProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(gmicloudRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(gmicloudRequests.at(-1).tools, [morseTool]);
+    assert.deepEqual(gmicloudResult.toolCalls, [morseToolCall]);
+    await providers.updateProvider('gmicloud', { model: 'deepseek-ai/DeepSeek-V4-Flash' });
+    const gmicloudChunks = [];
+    for await (const chunk of providers.providers.get('gmicloud').chatStream(morseMessages)) {
+      if (chunk.type === 'text') gmicloudChunks.push(chunk.content);
+    }
+    assert.equal(gmicloudRequests.at(-1).model, 'deepseek-ai/DeepSeek-V4-Flash');
+    assert.equal(gmicloudRequests.at(-1).stream, true);
+    assert.equal(Object.hasOwn(gmicloudRequests.at(-1), 'stream_options'), false);
+    assert.equal(gmicloudChunks.join(''), 'Ready');
+    await providers.updateProvider('gmicloud', { model: gmicloudCard.model });
 
     await providers.updateProvider('atlara', { apiKey: 'synthetic-atlara-key' });
     const atlaraProvider = providers.providers.get('atlara');

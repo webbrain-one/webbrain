@@ -545,11 +545,11 @@ times the standard rate.
 
 ### Extended provider catalog
 
-WebBrain also ships 129 disabled-by-default provider cards. Most are sourced
+WebBrain also ships 130 disabled-by-default provider cards. Most are sourced
 from the OpenCode provider catalog snapshot at commit
 `62e4641235d7847dadc60da37cca8a023dd54fc1`; provider-specific additions use
 their official API documentation. Together with the original cards,
-Settings → Models → LLM lists **164 built-in providers on Chromium** and **163
+Settings → Models → LLM lists **165 built-in providers on Chromium** and **164
 on Firefox**. The difference is the Chromium-only in-browser WebGPU runtime.
 
 **Inception (`inception`):** The [direct Mercury API and dashboard](https://docs.inceptionlabs.ai/support/wind-down) remain available through December 28, 2026. After that, `https://api.inceptionlabs.ai/v1` will stop serving requests. Save any needed records from the dashboard before the shutdown. WebBrain does not change saved provider settings or custom endpoints automatically.
@@ -563,7 +563,7 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 | IDs                                                                                                                                                                                                                                                                                                                        |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `api-route`, `302ai`, `abacus`, `abliteration`, `aihubmix`, `alibaba-coding-plan`, `alibaba-coding-plan-cn`, `atlara`, `atlascloud`, `azure-cognitive-services`, `bailing`, `baseten`, `berget`, `cerebras`, `cheaperinference`, `chutes`, `clarifai`, `cloudferro-sherlock`, `cohere`, `cortecs`, `deepinfra`, `digitalocean`, `dinference`, `drun`, `evroc`, `fastrouter`, `friendli` |
-| `freebuff2api`, `google-vertex`, `google-vertex-anthropic`, `helicone`, `hopscotch`, `iflowcn`, `impact-relay`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `kunavo`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`       |
+| `freebuff2api`, `gmicloud`, `google-vertex`, `google-vertex-anthropic`, `helicone`, `hopscotch`, `iflowcn`, `impact-relay`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `kunavo`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`       |
 | `nano-gpt`, `nearai`, `nebius`, `niceai`, `nova`, `novita-ai`, `ollama-cloud`, `opencode`, `opencode-go`, `opper`, `orcarouter`, `ovhcloud`, `perplexity`, `perplexity-agent`, `poe`, `pollinations`, `privatemode-ai`, `qihang-ai`, `qiniu-ai`, `requesty`, `runcrate`, `scaleway`, `siliconflow`, `siliconflow-cn`, `stackit`        |
 | `stepfun`, `straitly`, `submodel`, `synthetic`, `tencent-coding-plan`, `upstage`, `v0`, `venice`, `vercel`, `vivgrid`, `vultr`, `wandb`, `worldrouter`, `xiaomi`, `xindu`, `zai-coding-plan`, `zenmux`, `zhipuai`, `zhipuai-coding-plan`                                                                                                        |
 | `cloudgpu`                                                                                                                                                                                                                                                                                                                     |
@@ -1119,6 +1119,36 @@ This is an **opt-in cloud provider**, not local inference. Prompts, page
 context and, when enabled, screenshots leave the browser and are sent to
 bf16.ai and its upstream zero-training inference providers. See the
 [privacy policy](https://bf16.ai/privacy).
+
+#### GMI Cloud
+
+[GMI Cloud](https://www.gmicloud.ai) is a GPU cloud that also serves models
+through an OpenAI-compatible API at `https://api.gmi-serving.com/v1`, with a
+Bearer API key from **Settings → API Key Management** in the
+[GMI Cloud console](https://console.gmicloud.ai/user-setting/api-keys). Model
+IDs use vendor prefixes (`zai-org/GLM-5.3-Flash`,
+`MiniMaxAI/MiniMax-M3.1-Flash`, `moonshotai/kimi-k3.1-pro`,
+`deepseek-ai/DeepSeek-V4-Flash`, `zai-org/GLM-5.3` and others);
+`GET https://api.gmi-serving.com/v1/models` with a key returns the list your
+key can use, and the [pricing page](https://www.gmicloud.ai/pricing) shows
+per-token prices. Usage is billed per token.
+
+In WebBrain, open **Settings → Models → LLM → GMI Cloud**, paste your API key,
+keep the default `zai-org/GLM-5.3-Flash` model (1,048,576 tokens of context),
+then click **Test Connection**. Interactive Ask streaming and tool calls work
+through the existing OpenAI-compatible path. The default model accepts images,
+so the card starts with vision on; GMI's model catalog lists
+`deepseek-ai/DeepSeek-V4-Flash` and `zai-org/GLM-5.3` without image input,
+so they automatically skip screenshots even when the card's vision switch is
+on. The initial cost estimates per million tokens are $0.075 input, $0.015
+cached input and $0.25 output for the default model; update them if you switch
+to a model with different prices.
+
+This is an **opt-in cloud provider**, not local inference. Prompts, page
+context and, when enabled, screenshots leave the browser and are sent to GMI
+Cloud (and, for third-party proprietary models such as GPT or Gemini, their
+upstream provider). See the
+[privacy policy](https://www.gmicloud.ai/privacy-policy).
 
 #### Private and Uncensored providers
 
