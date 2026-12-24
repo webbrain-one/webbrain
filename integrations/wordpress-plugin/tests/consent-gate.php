@@ -3,7 +3,7 @@
 define( 'ABSPATH', '/synthetic/' );
 define( 'WEBBRAIN_AI_ASSISTANT_EMBED_URL', 'https://sites.webbrain.one/embed.js' );
 define( 'WEBBRAIN_AI_ASSISTANT_URL', 'https://example.test/wp-content/plugins/webbrain/' );
-define( 'WEBBRAIN_AI_ASSISTANT_VERSION', '1.0.0' );
+define( 'WEBBRAIN_AI_ASSISTANT_VERSION', '1.0.1' );
 define( 'WEBBRAIN_AI_ASSISTANT_PRIVACY_URL', 'https://www.webbrain.one/privacy' );
 
 class WebBrain_AI_Assistant_Settings {
