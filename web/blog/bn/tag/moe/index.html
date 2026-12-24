@@ -892,6 +892,18 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "আমাদের Granite 4.0 H-Tiny লুপ করার প্রয়োজন হয়নি: 1B অ্যাক্টিভ প্যারামিটারে রিয়েল ব্রাউজার এজেন্টে Qwen3.5-4B-কে পরাজিত করা",
+      "url": "https://webbrain.one/blog/bn/webbrain-granite4-htiny-reap50-no-loop",
+      "datePublished": "2026-12-24",
+      "description": "লং-DOM ব্রাউজার অটোমেশনের জন্য IBM Granite 4.0 H-Tiny (7B-A1B, 36টি Mamba-2 + 4টি Attention লেয়ার)-এর ওয়েট-শেয়ার্ড ডেপথ লুপিং প্রয়োজন ছিল কিনা তা আমরা পরীক্ষা করেছি। প্রয়োজন হয়নি: লুপ-মুক্ত LoRA SFT এবং ডোমেইন-ক্যালিব্রেটেড REAP-50 এক্সপার্ট প্রুনিং 969 ms TTFA-তে 94.4% Long-DOM (64K-তে 83.3%), 72.0% BFCL v4 এবং 47.46% রিয়েল WebBrain টুল নির্ভুলতা অর্জন করেছে।",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "Nemotron-Labs Cascade-3 30B-A3B: এজেন্টিক-কোডিংয়ের জন্য NVIDIA-এর ওপেন MoE মডেল অবশেষে GGUF কোয়ান্ট পেল",
       "url": "https://webbrain.one/blog/bn/nemotron-cascade-3-30b-a3b",
       "datePublished": "2026-12-23",
@@ -933,10 +945,22 @@
   <main>
     <p class="tag-back"><a href="/blog/bn">&larr; সব পোস্ট</a></p>
     <h1 class="tag-title">MoE ট্যাগযুক্ত পোস্ট</h1>
-    <p class="tag-count">1টি নোট</p>
+    <p class="tag-count">2টি নোট</p>
 
     <div class="post-list">
-      <article class="post-card" data-search="Nemotron-Labs Cascade-3 30B-A3B: এজেন্টিক-কোডিংয়ের জন্য NVIDIA-এর ওপেন MoE মডেল অবশেষে GGUF কোয়ান্ট পেল Nemotron-Labs Cascade-3 30B-A3B: এজেন্টিক-কোডিংয়ের জন্য NVIDIA-এর ওপেন MoE মডেল অবশেষে GGUF কোয়ান্ট পেল Cascade-3 হলো NVIDIA-এর তৃতীয় প্রজন্মের ওপেন এজেন্টিক-কোডিং মডেল: 3B সক্রিয় প্যারামিটারসহ একটি 31.6B Nemotron-H হাইব্রিড (23 Mamba, 23 MoE, 6 অ্যাটেনশন লেয়ার), যা প্রায় 1M কোডিং ও টার্মিনাল এনভায়রনমেন্টে ট্রেন করা। এটি 3B সক্রিয় প্যারামিটারে Terminal-Bench 2.1-এ Qwen4-35B-A3B-এর সমকক্ষ, SWE-bench Verified-এ 75.7 স্কোর করে, এবং 97টি কোয়ান্টাইজেশন রিপোর মানে এটি অবশেষে লোকালি চলে — ~24.7 GB-তে Q4_K_M একটি 32 GB কার্ড বা 2x16 GB স্ট্যাকে ধরে। NVIDIA ১৮ ডিসেম্বর, ২০২৬-এ Nemotron-Labs Cascade-3 30B-A3B প্রকাশ করেছে: 3B সক্রিয় প্যারামিটারসহ একটি 30B Mamba-হাইব্রিড MoE, যা এজেন্টিক কোডিংয়ের জন্য Cascade RL দিয়ে পোস্ট-ট্রেইন করা এবং এখন ~16.7 GiB থেকে GGUF কোয়ান্ট হিসেবে উপলব্ধ। SWE-bench Verified 75.7 এবং Terminal-Bench 2.1 85.3, আপাতত সবই ভেন্ডর-প্রকাশিত। ২৩ ডিসেম্বর, ২০২৬ 2026-12-23 Nemotron-Labs Cascade-3 NVIDIA Nemotron 30B-A3B MoE Mamba Nemotron-H agentic coding SWE-bench Terminal-Bench GGUF local LLM NVIDIA Nemotron MoE" data-tags="nvidia nemotron moe">
+      <article class="post-card" data-search="আমাদের Granite 4.0 H-Tiny লুপ করার প্রয়োজন হয়নি: 1B অ্যাক্টিভ প্যারামিটারে রিয়েল ব্রাউজার এজেন্টে Qwen3.5-4B-কে পরাজিত করা আমাদের Granite 4.0 H-Tiny লুপ করার প্রয়োজন হয়নি: 1B অ্যাক্টিভ প্যারামিটারে রিয়েল ব্রাউজার এজেন্টে Qwen3.5-4B-কে পরাজিত করা এর 50% বেস Long-DOM গ্রাউন্ডিং স্কোর অতিক্রম করার জন্য আমরা GraniteLoop — IBM Granite 4.0 H-Tiny (7B মোট, 1B অ্যাক্টিভ)-এর একটি ডেপথ-রিকারেন্ট সংস্করণ — তৈরি করতে চেয়েছিলাম। নিয়ন্ত্রিত অ্যাবলেশন প্রমাণ করেছে যে 4-অ্যাটেনশন হাইব্রিড আর্কিটেকচার মোটেও বাধা ছিল না: স্ট্যান্ডার্ড সিঙ্গেল-পাস LoRA SFT 2K–32K DOM-এ 94.4%, 64K-তে 83.3% এবং 177টি রিয়েল WebBrain টার্নে 47.46% অর্জন করেছে (Qwen3.5-4B এবং LingLoop-2-এর চেয়ে 2×–4× দ্রুত)। আমরা HuggingFace-এ 64-এক্সপার্ট (4.23 GB) এবং ডোমেইন-প্রুনড 32-এক্সপার্ট REAP-50 (2.39 GB) উভয় মডেলই BF16, LoRA এবং GGUF হিসেবে প্রকাশ করছি। লং-DOM ব্রাউজার অটোমেশনের জন্য IBM Granite 4.0 H-Tiny (7B-A1B, 36টি Mamba-2 + 4টি Attention লেয়ার)-এর ওয়েট-শেয়ার্ড ডেপথ লুপিং প্রয়োজন ছিল কিনা তা আমরা পরীক্ষা করেছি। প্রয়োজন হয়নি: লুপ-মুক্ত LoRA SFT এবং ডোমেইন-ক্যালিব্রেটেড REAP-50 এক্সপার্ট প্রুনিং 969 ms TTFA-তে 94.4% Long-DOM (64K-তে 83.3%), 72.0% BFCL v4 এবং 47.46% রিয়েল WebBrain টুল নির্ভুলতা অর্জন করেছে। ২৪ ডিসেম্বর, ২০২৬ 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
+      <a href="/blog/bn/webbrain-granite4-htiny-reap50-no-loop" class="post-card-link">
+        <div class="post-meta">২৪ ডিসেম্বর, ২০২৬ &middot; 9 মিনিট পড়া</div>
+        <div class="post-title">আমাদের Granite 4.0 H-Tiny লুপ করার প্রয়োজন হয়নি: 1B অ্যাক্টিভ প্যারামিটারে রিয়েল ব্রাউজার এজেন্টে Qwen3.5-4B-কে পরাজিত করা</div>
+        <div class="post-excerpt">এর 50% বেস Long-DOM গ্রাউন্ডিং স্কোর অতিক্রম করার জন্য আমরা GraniteLoop — IBM Granite 4.0 H-Tiny (7B মোট, 1B অ্যাক্টিভ)-এর একটি ডেপথ-রিকারেন্ট সংস্করণ — তৈরি করতে চেয়েছিলাম। নিয়ন্ত্রিত অ্যাবলেশন প্রমাণ করেছে যে 4-অ্যাটেনশন হাইব্রিড আর্কিটেকচার মোটেও বাধা ছিল না: স্ট্যান্ডার্ড সিঙ্গেল-পাস LoRA SFT 2K–32K DOM-এ 94.4%, 64K-তে 83.3% এবং 177টি রিয়েল WebBrain টার্নে 47.46% অর্জন করেছে (Qwen3.5-4B এবং LingLoop-2-এর চেয়ে 2×–4× দ্রুত)। আমরা HuggingFace-এ 64-এক্সপার্ট (4.23 GB) এবং ডোমেইন-প্রুনড 32-এক্সপার্ট REAP-50 (2.39 GB) উভয় মডেলই BF16, LoRA এবং GGUF হিসেবে প্রকাশ করছি।</div>
+      </a>
+    <ul class="post-tags" aria-label="ট্যাগ">
+      <li><a class="tag-pill" data-shade="5" href="/blog/bn/tag/benchmark" aria-label="Benchmark ট্যাগযুক্ত পোস্ট">Benchmark</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/bn/tag/moe" aria-label="MoE ট্যাগযুক্ত পোস্ট">MoE</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/bn/tag/release" aria-label="Release ট্যাগযুক্ত পোস্ট">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Nemotron-Labs Cascade-3 30B-A3B: এজেন্টিক-কোডিংয়ের জন্য NVIDIA-এর ওপেন MoE মডেল অবশেষে GGUF কোয়ান্ট পেল Nemotron-Labs Cascade-3 30B-A3B: এজেন্টিক-কোডিংয়ের জন্য NVIDIA-এর ওপেন MoE মডেল অবশেষে GGUF কোয়ান্ট পেল Cascade-3 হলো NVIDIA-এর তৃতীয় প্রজন্মের ওপেন এজেন্টিক-কোডিং মডেল: 3B সক্রিয় প্যারামিটারসহ একটি 31.6B Nemotron-H হাইব্রিড (23 Mamba, 23 MoE, 6 অ্যাটেনশন লেয়ার), যা প্রায় 1M কোডিং ও টার্মিনাল এনভায়রনমেন্টে ট্রেন করা। এটি 3B সক্রিয় প্যারামিটারে Terminal-Bench 2.1-এ Qwen4-35B-A3B-এর সমকক্ষ, SWE-bench Verified-এ 75.7 স্কোর করে, এবং 97টি কোয়ান্টাইজেশন রিপোর মানে এটি অবশেষে লোকালি চলে — ~24.7 GB-তে Q4_K_M একটি 32 GB কার্ড বা 2x16 GB স্ট্যাকে ধরে। NVIDIA ১৮ ডিসেম্বর, ২০২৬-এ Nemotron-Labs Cascade-3 30B-A3B প্রকাশ করেছে: 3B সক্রিয় প্যারামিটারসহ একটি 30B Mamba-হাইব্রিড MoE, যা এজেন্টিক কোডিংয়ের জন্য Cascade RL দিয়ে পোস্ট-ট্রেইন করা এবং এখন ~16.7 GiB থেকে GGUF কোয়ান্ট হিসেবে উপলব্ধ। SWE-bench Verified 75.7 এবং Terminal-Bench 2.1 85.3, আপাতত সবই ভেন্ডর-প্রকাশিত। ২৩ ডিসেম্বর, ২০২৬ 2026-12-23 Nemotron-Labs Cascade-3 NVIDIA Nemotron 30B-A3B MoE Mamba Nemotron-H agentic coding SWE-bench Terminal-Bench GGUF local LLM NVIDIA Nemotron MoE" data-tags="nvidia nemotron moe">
       <a href="/blog/bn/nemotron-cascade-3-30b-a3b" class="post-card-link">
         <div class="post-meta">২৩ ডিসেম্বর, ২০২৬ &middot; 8 মিনিট পড়া</div>
         <div class="post-title">Nemotron-Labs Cascade-3 30B-A3B: এজেন্টিক-কোডিংয়ের জন্য NVIDIA-এর ওপেন MoE মডেল অবশেষে GGUF কোয়ান্ট পেল</div>
@@ -964,19 +988,19 @@
       <details class="wb-footer-usecases">
         <summary>ব্যবহারের উদাহরণ<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
-          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
-          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
-          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
-          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
-          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
-          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
-          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
-          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
-          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
-          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
+          <a href="/support-email-actions/bn/" lang="bn" dir="auto">সহায়তা দলের ইমেলে দেওয়া নির্দেশনা মেনে কাজ করুন</a>
+          <a href="/ai-coupon-finder/bn/" lang="bn" dir="auto">এক ক্লিকে কুপন কোড খুঁজুন</a>
+          <a href="/ai-grocery-shopping/bn/" lang="bn" dir="auto">রান্নার ভাবনা থেকে বাজারের ঝুড়ি</a>
+          <a href="/use-cases/summarize-python-packages/bn/" lang="bn" dir="auto">PyPI-তে একটি Python প্যাকেজের সারাংশ নিন</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/bn/" lang="bn" dir="auto">Wikipedia নিবন্ধ থেকে ফ্ল্যাশকার্ড বানান</a>
+          <a href="/use-cases/summarize-court-opinions/bn/" lang="bn" dir="auto">Justia-তে আদালতের রায়ের সারাংশ নিন</a>
+          <a href="/use-cases/read-sec-filings/bn/" lang="bn" dir="auto">SEC EDGAR-তে 10-K ফাইলিং-এ নিট বিক্রয় যাচাই করুন</a>
+          <a href="/use-cases/summarize-pubchem-compounds/bn/" lang="bn" dir="auto">PubChem যৌগের সারাংশ নিন</a>
+          <a href="/use-cases/read-patent-claims/bn/" lang="bn" dir="auto">সহজ ভাষায় পেটেন্ট ক্লেইম পড়ুন</a>
+          <a href="/use-cases/extract-job-requirements/bn/" lang="bn" dir="auto">বেতন ও চাকরির প্রয়োজনীয়তা বের করুন</a>
+          <a href="/use-cases/summarize-property-listings/bn/" lang="bn" dir="auto">প্রপার্টি লিস্টিং-এর সারাংশ নিন</a>
+          <a href="/use-cases/trace-news-sources/bn/" lang="bn" dir="auto">একটি সংবাদকে তার সূত্র পর্যন্ত ধরে যান</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/bn/" lang="bn" dir="auto">হোটেলের বাতিলের নিয়ম দেখে নিন</a>
         </div>
       </details>
         <a href="/websites/">ওয়েবসাইটের জন্য</a>

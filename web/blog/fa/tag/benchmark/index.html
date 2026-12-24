@@ -892,6 +892,18 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "نیازی به حلقه‌سازی Granite 4.0 H-Tiny نداشتیم: شکست دادن Qwen3.5-4B در عامل‌های واقعی مرورگر با ۱ میلیارد پارامتر فعال",
+      "url": "https://webbrain.one/blog/fa/webbrain-granite4-htiny-reap50-no-loop",
+      "datePublished": "2026-12-24",
+      "description": "آزمایش کردیم که آیا IBM Granite 4.0 H-Tiny (7B-A1B، با ۳۶ لایه Mamba-2 و ۴ لایه Attention) برای اتوماسیون مرورگر با DOM طولانی به حلقه‌سازی عمق با اشتراک وزن نیاز دارد یا خیر. نیاز نداشت: تنظیم دقیق LoRA SFT بدون حلقه به همراه هرس متخصصان REAP-50 کالیبره‌شده برای دامنه، به دقت ۹۴.۴٪ در Long-DOM (و ۸۳.۳٪ در 64K)، ۷۲.۰٪ در BFCL v4 و ۴۷.۴۶٪ در دقت ابزار واقعی WebBrain با زمان TTFA معادل 969 ms دست یافت.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "بنچمارک Vision-Mode نسخه V51: مقایسه Qwen4-35B-A3B Ultra با Qwen3.8، Inkling-2-Mini، Nanbeige4.3-3B، LingLoop-2، Compass VLD v6 2B و LFM3-VL-2B",
       "url": "https://webbrain.one/blog/fa/v51-vision-mode-browser-agent-benchmark",
       "datePublished": "2026-12-16",
@@ -933,10 +945,22 @@
   <main>
     <p class="tag-back"><a href="/blog/fa">&larr; همه نوشته‌ها</a></p>
     <h1 class="tag-title">نوشته‌های برچسب‌خورده Benchmark</h1>
-    <p class="tag-count">1 یادداشت</p>
+    <p class="tag-count">2 یادداشت</p>
 
     <div class="post-list">
-      <article class="post-card" data-search="بنچمارک Vision-Mode نسخه V51: مقایسه Qwen4-35B-A3B Ultra با Qwen3.8، Inkling-2-Mini، Nanbeige4.3-3B، LingLoop-2، Compass VLD v6 2B و LFM3-VL-2B بنچمارک Vision-Mode نسخه V51: مقایسه Qwen4-35B-A3B Ultra با Qwen3.8، Inkling-2-Mini، Nanbeige4.3-3B، LingLoop-2، Compass VLD v6 2B و LFM3-VL-2B ما بنچمارک‌های قدیمی مبتنی بر AX-tree و caption-only را بازنشسته کردیم و مجموعه V51 Vision-Mode را ساختیم: 68 بررسی قطعی در سراسر grounding مرحله اول، بازیابی patch/zoom چندمرحله‌ای و حلقه‌های زنده Playwright. روی RTX 5090، مدل Qwen4-35B-A3B Ultra هر سه ردیف Vision را جاروب می‌کند (84.4% / 91.7% / 66.7%)، و تله‌متری سخت‌افزار ما نشان می‌دهد چرا مدل‌های کوچک 2B–3B محاسبه، تورم RAM کش KV و گاردریل‌های ایمنی را به شکل‌های متفاوتی با یکدیگر مبادله می‌کنند. معرفی مجموعه بنچمارک Vision-Mode نسخه V51 از WebBrain در 32 حالت مسیریابی Turn-1، 24 سناریوی بازیابی بصری چندمرحله‌ای و 12 اپیزود زنده Playwright روی RTX 5090 — مقایسه مدل‌های بزرگ متن‌باز (Qwen4-35B-A3B Ultra, Qwen3.8-Flash-Next, Inkling-2-Mini) در کنار مدل‌های جمع‌وجور 2B–8B (Nanbeige4.3-3B, LingLoop-2, WebBrain Compass VLD v6 2B, LiquidAI LFM3-VL-2B). ۲۵ آذر ۱۴۰۵ 2026-12-16 WebBrain V51 Vision Mode benchmark Qwen4-35B-A3B Ultra Qwen3.8-Flash-Next Inkling-2-Mini Nanbeige4.3-3B WebBrain LingLoop-2 WebBrain Compass VLD v6 LFM3-VL-2B browser agent benchmark Playwright E2E RTX 5090 Vision Mode Benchmark Qwen4 Qwen3.8 Inkling-2-Mini Nanbeige4.3-3B LingLoop-2 Compass VLD v6 LFM3-VL-2B" data-tags="vision-mode benchmark qwen4 qwen3-8 inkling-2-mini nanbeige4-3-3b lingloop-2 compass-vld-v6 lfm3-vl-2b">
+      <article class="post-card" data-search="نیازی به حلقه‌سازی Granite 4.0 H-Tiny نداشتیم: شکست دادن Qwen3.5-4B در عامل‌های واقعی مرورگر با ۱ میلیارد پارامتر فعال نیازی به حلقه‌سازی Granite 4.0 H-Tiny نداشتیم: شکست دادن Qwen3.5-4B در عامل‌های واقعی مرورگر با ۱ میلیارد پارامتر فعال ما کار را با هدف ساخت GraniteLoop — نسخه‌ای با بازگشت عمق از IBM Granite 4.0 H-Tiny (۷ میلیارد کل، ۱ میلیارد فعال) — آغاز کردیم تا امتیاز پایه ۵۰٪ آن را در زمینه‌سازی Long-DOM ارتقا دهیم. آزمایش‌های حذف کنترل‌شده ثابت کرد که معماری ترکیبی ۴ لایه توجه اصلاً گلوگاه نبوده است: LoRA SFT استاندارد تک‌گذر به دقت ۹۴.۴٪ در DOM با طول 2K–32K، ۸۳.۳٪ در 64K و ۴۷.۴۶٪ در ۱۷۷ گام واقعی WebBrain دست یافت (۲ تا ۴ برابر سریع‌تر از Qwen3.5-4B و LingLoop-2). ما هر دو مدل ۶۴ متخصصه (4.23 GB) و مدل هرس‌شده دامنه‌ای ۳۲ متخصصه REAP-50 (2.39 GB) را در قالب‌های BF16، LoRA و GGUF در HuggingFace منتشر می‌کنیم. آزمایش کردیم که آیا IBM Granite 4.0 H-Tiny (7B-A1B، با ۳۶ لایه Mamba-2 و ۴ لایه Attention) برای اتوماسیون مرورگر با DOM طولانی به حلقه‌سازی عمق با اشتراک وزن نیاز دارد یا خیر. نیاز نداشت: تنظیم دقیق LoRA SFT بدون حلقه به همراه هرس متخصصان REAP-50 کالیبره‌شده برای دامنه، به دقت ۹۴.۴٪ در Long-DOM (و ۸۳.۳٪ در 64K)، ۷۲.۰٪ در BFCL v4 و ۴۷.۴۶٪ در دقت ابزار واقعی WebBrain با زمان TTFA معادل 969 ms دست یافت. ۳ دی ۱۴۰۵ 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
+      <a href="/blog/fa/webbrain-granite4-htiny-reap50-no-loop" class="post-card-link">
+        <div class="post-meta">۳ دی ۱۴۰۵ &middot; 9 دقیقه مطالعه</div>
+        <div class="post-title">نیازی به حلقه‌سازی Granite 4.0 H-Tiny نداشتیم: شکست دادن Qwen3.5-4B در عامل‌های واقعی مرورگر با ۱ میلیارد پارامتر فعال</div>
+        <div class="post-excerpt">ما کار را با هدف ساخت GraniteLoop — نسخه‌ای با بازگشت عمق از IBM Granite 4.0 H-Tiny (۷ میلیارد کل، ۱ میلیارد فعال) — آغاز کردیم تا امتیاز پایه ۵۰٪ آن را در زمینه‌سازی Long-DOM ارتقا دهیم. آزمایش‌های حذف کنترل‌شده ثابت کرد که معماری ترکیبی ۴ لایه توجه اصلاً گلوگاه نبوده است: LoRA SFT استاندارد تک‌گذر به دقت ۹۴.۴٪ در DOM با طول 2K–32K، ۸۳.۳٪ در 64K و ۴۷.۴۶٪ در ۱۷۷ گام واقعی WebBrain دست یافت (۲ تا ۴ برابر سریع‌تر از Qwen3.5-4B و LingLoop-2). ما هر دو مدل ۶۴ متخصصه (4.23 GB) و مدل هرس‌شده دامنه‌ای ۳۲ متخصصه REAP-50 (2.39 GB) را در قالب‌های BF16، LoRA و GGUF در HuggingFace منتشر می‌کنیم.</div>
+      </a>
+    <ul class="post-tags" aria-label="برچسب‌ها">
+      <li><a class="tag-pill" data-shade="5" href="/blog/fa/tag/benchmark" aria-label="نوشته‌های برچسب‌خورده Benchmark">Benchmark</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/fa/tag/moe" aria-label="نوشته‌های برچسب‌خورده MoE">MoE</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/fa/tag/release" aria-label="نوشته‌های برچسب‌خورده Release">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="بنچمارک Vision-Mode نسخه V51: مقایسه Qwen4-35B-A3B Ultra با Qwen3.8، Inkling-2-Mini، Nanbeige4.3-3B، LingLoop-2، Compass VLD v6 2B و LFM3-VL-2B بنچمارک Vision-Mode نسخه V51: مقایسه Qwen4-35B-A3B Ultra با Qwen3.8، Inkling-2-Mini، Nanbeige4.3-3B، LingLoop-2، Compass VLD v6 2B و LFM3-VL-2B ما بنچمارک‌های قدیمی مبتنی بر AX-tree و caption-only را بازنشسته کردیم و مجموعه V51 Vision-Mode را ساختیم: 68 بررسی قطعی در سراسر grounding مرحله اول، بازیابی patch/zoom چندمرحله‌ای و حلقه‌های زنده Playwright. روی RTX 5090، مدل Qwen4-35B-A3B Ultra هر سه ردیف Vision را جاروب می‌کند (84.4% / 91.7% / 66.7%)، و تله‌متری سخت‌افزار ما نشان می‌دهد چرا مدل‌های کوچک 2B–3B محاسبه، تورم RAM کش KV و گاردریل‌های ایمنی را به شکل‌های متفاوتی با یکدیگر مبادله می‌کنند. معرفی مجموعه بنچمارک Vision-Mode نسخه V51 از WebBrain در 32 حالت مسیریابی Turn-1، 24 سناریوی بازیابی بصری چندمرحله‌ای و 12 اپیزود زنده Playwright روی RTX 5090 — مقایسه مدل‌های بزرگ متن‌باز (Qwen4-35B-A3B Ultra, Qwen3.8-Flash-Next, Inkling-2-Mini) در کنار مدل‌های جمع‌وجور 2B–8B (Nanbeige4.3-3B, LingLoop-2, WebBrain Compass VLD v6 2B, LiquidAI LFM3-VL-2B). ۲۵ آذر ۱۴۰۵ 2026-12-16 WebBrain V51 Vision Mode benchmark Qwen4-35B-A3B Ultra Qwen3.8-Flash-Next Inkling-2-Mini Nanbeige4.3-3B WebBrain LingLoop-2 WebBrain Compass VLD v6 LFM3-VL-2B browser agent benchmark Playwright E2E RTX 5090 Vision Mode Benchmark Qwen4 Qwen3.8 Inkling-2-Mini Nanbeige4.3-3B LingLoop-2 Compass VLD v6 LFM3-VL-2B" data-tags="vision-mode benchmark qwen4 qwen3-8 inkling-2-mini nanbeige4-3-3b lingloop-2 compass-vld-v6 lfm3-vl-2b">
       <a href="/blog/fa/v51-vision-mode-browser-agent-benchmark" class="post-card-link">
         <div class="post-meta">۲۵ آذر ۱۴۰۵ &middot; 12 دقیقه مطالعه</div>
         <div class="post-title">بنچمارک Vision-Mode نسخه V51: مقایسه Qwen4-35B-A3B Ultra با Qwen3.8، Inkling-2-Mini، Nanbeige4.3-3B، LingLoop-2، Compass VLD v6 2B و LFM3-VL-2B</div>
@@ -970,19 +994,19 @@
       <details class="wb-footer-usecases">
         <summary>موارد استفاده<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
-          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
-          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
-          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
-          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
-          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
-          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
-          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
-          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
-          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
-          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
+          <a href="/support-email-actions/fa/" lang="fa" dir="auto">راهنمایی‌های ایمیل پشتیبانی را اجرا کنید</a>
+          <a href="/ai-coupon-finder/fa/" lang="fa" dir="auto">با یک کلیک کد تخفیف پیدا کنید</a>
+          <a href="/ai-grocery-shopping/fa/" lang="fa" dir="auto">از ایدهٔ غذا تا سبد خرید</a>
+          <a href="/use-cases/summarize-python-packages/fa/" lang="fa" dir="auto">یک بسته پایتون را در PyPI خلاصه کنید</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/fa/" lang="fa" dir="auto">از یک مقاله ویکی‌پدیا فلش‌کارت بسازید</a>
+          <a href="/use-cases/summarize-court-opinions/fa/" lang="fa" dir="auto">یک رأی دادگاه را در Justia خلاصه کنید</a>
+          <a href="/use-cases/read-sec-filings/fa/" lang="fa" dir="auto">فروش خالص را در اظهارنامه 10-K در SEC EDGAR بررسی کنید</a>
+          <a href="/use-cases/summarize-pubchem-compounds/fa/" lang="fa" dir="auto">یک ترکیب PubChem را خلاصه کنید</a>
+          <a href="/use-cases/read-patent-claims/fa/" lang="fa" dir="auto">ادعاهای اختراع را به زبان ساده بخوانید</a>
+          <a href="/use-cases/extract-job-requirements/fa/" lang="fa" dir="auto">حقوق و شرایط شغل را استخراج کنید</a>
+          <a href="/use-cases/summarize-property-listings/fa/" lang="fa" dir="auto">یک آگهی ملک را خلاصه کنید</a>
+          <a href="/use-cases/trace-news-sources/fa/" lang="fa" dir="auto">یک خبر را تا منبعش ردیابی کنید</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/fa/" lang="fa" dir="auto">قواعد لغو هتل را بررسی کنید</a>
         </div>
       </details>
         <a href="/websites/">برای وب‌سایت‌ها</a>

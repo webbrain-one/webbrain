@@ -51,7 +51,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PLAUSIBLE_ANALYTICS } from '../web/build/plausible.mjs';
-import { SITE_FOOTER_STYLES, USE_CASES, WEBSITES_LAUNCHED, siteFooter } from '../web/build/site-footer.mjs';
+import { SITE_FOOTER_STYLES, WEBSITES_LAUNCHED, siteFooter } from '../web/build/site-footer.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -124,25 +124,6 @@ function localeData(code) {
   const data = LOCALE_DATA.get(code);
   if (!data) throw new Error(`Unknown blog locale: ${code}`);
   return data;
-}
-
-// Localized use-case links for the shared footer, matching the localized
-// homepage footers built by web/build/build.mjs. English returns null so the
-// siteFooter default (identical to the English homepage) is used.
-const USE_CASE_LINKS = new Map();
-function useCaseLinks(code) {
-  if (code === 'en') return null;
-  if (!USE_CASE_LINKS.has(code)) {
-    const file = path.join(LOCALES_DIR, 'use-cases', `${code}.json`);
-    const titles = existsSync(file) ? new Map(readJson(file).map((u) => [u.slug, u.title])) : new Map();
-    USE_CASE_LINKS.set(code, USE_CASES.map((u) => ({
-      slug: u.slug,
-      title: titles.get(u.slug) || u.title,
-      href: `/use-cases/${u.slug}/${code}/`,
-      lang: code,
-    })));
-  }
-  return USE_CASE_LINKS.get(code);
 }
 
 // Blog URL path for a locale. The default locale keeps the English layout;
@@ -2313,7 +2294,10 @@ function footerHtml(data, routes) {
         desktopPath: `/desktop/${code}/`,
         docsPath: docsPath(code),
         faqPath: `/docs/${code}/faq/`,
-        useCases: useCaseLinks(code),
+        // siteFooter builds the localized use-case drop-up from `locale`
+        // (see useCaseLinks in web/build/site-footer.mjs); there is no
+        // `useCases` override anymore.
+        locale: code,
       };
   paths.languages = SITE_LANGUAGES.map((l) => ({ code: l.code, label: l.label, href: routes[l.code] }));
   return siteFooter(data.dict, paths);

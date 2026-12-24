@@ -892,6 +892,18 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "Chúng tôi không cần lặp Granite 4.0 H-Tiny: Vượt qua Qwen3.5-4B trên các tác nhân trình duyệt thực tế với 1B tham số hoạt động",
+      "url": "https://webbrain.one/blog/vi/webbrain-granite4-htiny-reap50-no-loop",
+      "datePublished": "2026-12-24",
+      "description": "Chúng tôi đã kiểm tra xem IBM Granite 4.0 H-Tiny (7B-A1B, 36 lớp Mamba-2 + 4 lớp Attention) có cần lặp theo chiều sâu với trọng số chia sẻ cho tự động hóa trình duyệt DOM dài hay không. Câu trả lời là không: LoRA SFT không lặp kết hợp tỉa chuyên gia REAP-50 hiệu chỉnh theo miền đã đạt 94.4% Long-DOM (83.3% ở 64K), 72.0% BFCL v4 và 47.46% độ chính xác công cụ WebBrain thực tế ở mức 969 ms TTFA.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "Nemotron-Labs Cascade-3 30B-A3B: MoE lập trình agent mở của NVIDIA cuối cùng đã có các bản quant GGUF",
       "url": "https://webbrain.one/blog/vi/nemotron-cascade-3-30b-a3b",
       "datePublished": "2026-12-23",
@@ -933,10 +945,22 @@
   <main>
     <p class="tag-back"><a href="/blog/vi">&larr; Tất cả bài viết</a></p>
     <h1 class="tag-title">Bài viết gắn thẻ MoE</h1>
-    <p class="tag-count">1 ghi chú</p>
+    <p class="tag-count">2 ghi chú</p>
 
     <div class="post-list">
-      <article class="post-card" data-search="Nemotron-Labs Cascade-3 30B-A3B: MoE lập trình agent mở của NVIDIA cuối cùng đã có các bản quant GGUF Nemotron-Labs Cascade-3 30B-A3B: MoE lập trình agent mở của NVIDIA cuối cùng đã có các bản quant GGUF Cascade-3 là mô hình lập trình agent mở thế hệ thứ ba của NVIDIA: một kiến trúc lai Nemotron-H 31,6B (23 lớp Mamba, 23 lớp MoE, 6 lớp chú ý) với 3B tham số kích hoạt, được huấn luyện trên gần 1 triệu môi trường lập trình và terminal. Nó bắt kịp Qwen4-35B-A3B trên Terminal-Bench 2.1 chỉ với 3B tham số kích hoạt, đạt 75,7 trên SWE-bench Verified, và 97 kho lượng tử hóa đồng nghĩa nó cuối cùng đã chạy được cục bộ — Q4_K_M ở mức ~24,7 GB vừa với card 32 GB hoặc cấu hình 2x16 GB. NVIDIA đã phát hành Nemotron-Labs Cascade-3 30B-A3B vào ngày 18 tháng 12 năm 2026: một mô hình MoE lai Mamba 30B với 3B tham số kích hoạt, được hậu huấn luyện cho lập trình agent bằng Cascade RL và nay đã có các bản quant GGUF từ ~16,7 GiB. SWE-bench Verified đạt 75,7 và Terminal-Bench 2.1 đạt 85,3, hiện tất cả đều do hãng công bố. 23 tháng 12, 2026 2026-12-23 Nemotron-Labs Cascade-3 NVIDIA Nemotron 30B-A3B MoE Mamba Nemotron-H agentic coding SWE-bench Terminal-Bench GGUF local LLM NVIDIA Nemotron MoE" data-tags="nvidia nemotron moe">
+      <article class="post-card" data-search="Chúng tôi không cần lặp Granite 4.0 H-Tiny: Vượt qua Qwen3.5-4B trên các tác nhân trình duyệt thực tế với 1B tham số hoạt động Chúng tôi không cần lặp Granite 4.0 H-Tiny: Vượt qua Qwen3.5-4B trên các tác nhân trình duyệt thực tế với 1B tham số hoạt động Chúng tôi bắt đầu với mục tiêu xây dựng GraniteLoop — một phiên bản hồi quy theo chiều sâu của IBM Granite 4.0 H-Tiny (tổng 7B, 1B hoạt động) — nhằm vượt qua điểm định vị Long-DOM cơ sở 50% của nó. Các thí nghiệm loại trừ có kiểm soát đã chứng minh kiến trúc lai 4 lớp attention hoàn toàn không phải nút thắt cổ chai: LoRA SFT một lượt chuẩn đã đạt 94.4% trên 2K–32K DOM, 83.3% ở 64K và 47.46% trên 177 lượt WebBrain thực tế (nhanh hơn 2×–4× so với Qwen3.5-4B và LingLoop-2). Chúng tôi phát hành cả mô hình 64 chuyên gia (4.23 GB) lẫn mô hình 32 chuyên gia REAP-50 đã tỉa theo miền (2.39 GB) dưới dạng BF16, LoRA và GGUF trên HuggingFace. Chúng tôi đã kiểm tra xem IBM Granite 4.0 H-Tiny (7B-A1B, 36 lớp Mamba-2 + 4 lớp Attention) có cần lặp theo chiều sâu với trọng số chia sẻ cho tự động hóa trình duyệt DOM dài hay không. Câu trả lời là không: LoRA SFT không lặp kết hợp tỉa chuyên gia REAP-50 hiệu chỉnh theo miền đã đạt 94.4% Long-DOM (83.3% ở 64K), 72.0% BFCL v4 và 47.46% độ chính xác công cụ WebBrain thực tế ở mức 969 ms TTFA. 24 tháng 12, 2026 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
+      <a href="/blog/vi/webbrain-granite4-htiny-reap50-no-loop" class="post-card-link">
+        <div class="post-meta">24 tháng 12, 2026 &middot; 9 phút đọc</div>
+        <div class="post-title">Chúng tôi không cần lặp Granite 4.0 H-Tiny: Vượt qua Qwen3.5-4B trên các tác nhân trình duyệt thực tế với 1B tham số hoạt động</div>
+        <div class="post-excerpt">Chúng tôi bắt đầu với mục tiêu xây dựng GraniteLoop — một phiên bản hồi quy theo chiều sâu của IBM Granite 4.0 H-Tiny (tổng 7B, 1B hoạt động) — nhằm vượt qua điểm định vị Long-DOM cơ sở 50% của nó. Các thí nghiệm loại trừ có kiểm soát đã chứng minh kiến trúc lai 4 lớp attention hoàn toàn không phải nút thắt cổ chai: LoRA SFT một lượt chuẩn đã đạt 94.4% trên 2K–32K DOM, 83.3% ở 64K và 47.46% trên 177 lượt WebBrain thực tế (nhanh hơn 2×–4× so với Qwen3.5-4B và LingLoop-2). Chúng tôi phát hành cả mô hình 64 chuyên gia (4.23 GB) lẫn mô hình 32 chuyên gia REAP-50 đã tỉa theo miền (2.39 GB) dưới dạng BF16, LoRA và GGUF trên HuggingFace.</div>
+      </a>
+    <ul class="post-tags" aria-label="Thẻ">
+      <li><a class="tag-pill" data-shade="5" href="/blog/vi/tag/benchmark" aria-label="Bài viết gắn thẻ Benchmark">Benchmark</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/vi/tag/moe" aria-label="Bài viết gắn thẻ MoE">MoE</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/vi/tag/release" aria-label="Bài viết gắn thẻ Release">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Nemotron-Labs Cascade-3 30B-A3B: MoE lập trình agent mở của NVIDIA cuối cùng đã có các bản quant GGUF Nemotron-Labs Cascade-3 30B-A3B: MoE lập trình agent mở của NVIDIA cuối cùng đã có các bản quant GGUF Cascade-3 là mô hình lập trình agent mở thế hệ thứ ba của NVIDIA: một kiến trúc lai Nemotron-H 31,6B (23 lớp Mamba, 23 lớp MoE, 6 lớp chú ý) với 3B tham số kích hoạt, được huấn luyện trên gần 1 triệu môi trường lập trình và terminal. Nó bắt kịp Qwen4-35B-A3B trên Terminal-Bench 2.1 chỉ với 3B tham số kích hoạt, đạt 75,7 trên SWE-bench Verified, và 97 kho lượng tử hóa đồng nghĩa nó cuối cùng đã chạy được cục bộ — Q4_K_M ở mức ~24,7 GB vừa với card 32 GB hoặc cấu hình 2x16 GB. NVIDIA đã phát hành Nemotron-Labs Cascade-3 30B-A3B vào ngày 18 tháng 12 năm 2026: một mô hình MoE lai Mamba 30B với 3B tham số kích hoạt, được hậu huấn luyện cho lập trình agent bằng Cascade RL và nay đã có các bản quant GGUF từ ~16,7 GiB. SWE-bench Verified đạt 75,7 và Terminal-Bench 2.1 đạt 85,3, hiện tất cả đều do hãng công bố. 23 tháng 12, 2026 2026-12-23 Nemotron-Labs Cascade-3 NVIDIA Nemotron 30B-A3B MoE Mamba Nemotron-H agentic coding SWE-bench Terminal-Bench GGUF local LLM NVIDIA Nemotron MoE" data-tags="nvidia nemotron moe">
       <a href="/blog/vi/nemotron-cascade-3-30b-a3b" class="post-card-link">
         <div class="post-meta">23 tháng 12, 2026 &middot; 8 phút đọc</div>
         <div class="post-title">Nemotron-Labs Cascade-3 30B-A3B: MoE lập trình agent mở của NVIDIA cuối cùng đã có các bản quant GGUF</div>
@@ -964,19 +988,19 @@
       <details class="wb-footer-usecases">
         <summary>Tình huống sử dụng<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
-          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
-          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
-          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
-          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
-          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
-          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
-          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
-          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
-          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
-          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
+          <a href="/support-email-actions/vi/" lang="vi" dir="auto">Làm theo hướng dẫn trong email hỗ trợ</a>
+          <a href="/ai-coupon-finder/vi/" lang="vi" dir="auto">Tìm mã giảm giá chỉ bằng một cú nhấp</a>
+          <a href="/ai-grocery-shopping/vi/" lang="vi" dir="auto">Từ ý tưởng món ăn đến giỏ hàng</a>
+          <a href="/use-cases/summarize-python-packages/vi/" lang="vi" dir="auto">Tóm tắt một gói Python trên PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/vi/" lang="vi" dir="auto">Tạo thẻ ghi nhớ từ một bài Wikipedia</a>
+          <a href="/use-cases/summarize-court-opinions/vi/" lang="vi" dir="auto">Tóm tắt một phán quyết tòa án trên Justia</a>
+          <a href="/use-cases/read-sec-filings/vi/" lang="vi" dir="auto">Kiểm tra doanh thu thuần trong hồ sơ 10-K trên SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/vi/" lang="vi" dir="auto">Tóm tắt một hợp chất trên PubChem</a>
+          <a href="/use-cases/read-patent-claims/vi/" lang="vi" dir="auto">Đọc yêu sách bằng sáng chế bằng lời giản dị</a>
+          <a href="/use-cases/extract-job-requirements/vi/" lang="vi" dir="auto">Trích xuất lương và yêu cầu công việc</a>
+          <a href="/use-cases/summarize-property-listings/vi/" lang="vi" dir="auto">Tóm tắt một tin đăng bất động sản</a>
+          <a href="/use-cases/trace-news-sources/vi/" lang="vi" dir="auto">Truy một bài báo về tận nguồn</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/vi/" lang="vi" dir="auto">Kiểm tra quy định hủy phòng khách sạn</a>
         </div>
       </details>
         <a href="/websites/">Cho website</a>

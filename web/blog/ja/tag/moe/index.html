@@ -892,6 +892,18 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "Granite 4.0 H-Tiny にループは不要だった：アクティブパラメータ 1B で実際のブラウザエージェントにおいて Qwen3.5-4B を上回る",
+      "url": "https://webbrain.one/blog/ja/webbrain-granite4-htiny-reap50-no-loop",
+      "datePublished": "2026-12-24",
+      "description": "IBM Granite 4.0 H-Tiny（7B-A1B、Mamba-2 36層 + Attention 4層）が長文 DOM ブラウザ自動化において重み共有の深度ループを必要とするか検証しました。結論は不要でした。ループなしの LoRA SFT とドメイン校正済み REAP-50 エキスパート枝刈りにより、969 ms TTFA で Long-DOM 94.4%（64K で 83.3%）、BFCL v4 72.0%、実 WebBrain ツール精度 47.46% を達成しました。",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "Nemotron-Labs Cascade-3 30B-A3B：NVIDIAのオープンなエージェントコーディングMoEについにGGUF量子化が登場",
       "url": "https://webbrain.one/blog/ja/nemotron-cascade-3-30b-a3b",
       "datePublished": "2026-12-23",
@@ -933,10 +945,22 @@
   <main>
     <p class="tag-back"><a href="/blog/ja">&larr; すべての記事</a></p>
     <h1 class="tag-title">MoE のタグを付けた記事</h1>
-    <p class="tag-count">1 件のノート</p>
+    <p class="tag-count">2 件のノート</p>
 
     <div class="post-list">
-      <article class="post-card" data-search="Nemotron-Labs Cascade-3 30B-A3B：NVIDIAのオープンなエージェントコーディングMoEについにGGUF量子化が登場 Nemotron-Labs Cascade-3 30B-A3B：NVIDIAのオープンなエージェントコーディングMoEについにGGUF量子化が登場 Cascade-3はNVIDIAの第3世代オープンエージェントコーディングモデルです。31.6BのNemotron-Hハイブリッド（Mamba 23層、MoE 23層、アテンション6層）にアクティブパラメータ3Bを備え、約100万件のコーディングおよびターミナル環境で学習されています。3BアクティブでTerminal-Bench 2.1においてQwen4-35B-A3Bに並び、SWE-bench Verifiedで75.7を達成。97個の量子化リポジトリによりついにローカル実行が可能となり、約24.7 GBのQ4_K_Mが32 GBカードまたは16 GB×2構成に収まります。 NVIDIAは2026年12月18日にNemotron-Labs Cascade-3 30B-A3Bをリリースしました。アクティブパラメータ3Bの30B MambaハイブリッドMoEで、Cascade RLによりエージェントコーディング向けに事後学習され、現在は約16.7 GiBからのGGUF量子化モデルも利用可能です。SWE-bench Verified 75.7、Terminal-Bench 2.1 85.3を記録していますが、現時点ではすべてベンダー公表値です。 2026年12月23日 2026-12-23 Nemotron-Labs Cascade-3 NVIDIA Nemotron 30B-A3B MoE Mamba Nemotron-H agentic coding SWE-bench Terminal-Bench GGUF local LLM NVIDIA Nemotron MoE" data-tags="nvidia nemotron moe">
+      <article class="post-card" data-search="Granite 4.0 H-Tiny にループは不要だった：アクティブパラメータ 1B で実際のブラウザエージェントにおいて Qwen3.5-4B を上回る Granite 4.0 H-Tiny にループは不要だった：アクティブパラメータ 1B で実際のブラウザエージェントにおいて Qwen3.5-4B を上回る 私たちは当初、IBM Granite 4.0 H-Tiny（総パラメータ 7B、アクティブ 1B）のベース Long-DOM グラウンディングスコア 50% を克服するため、深度再帰版となる GraniteLoop の構築を目指しました。対照アブレーション実験により、4層の Attention ハイブリッド構造はボトルネックではなかったことが証明されました。標準的なシングルパス LoRA SFT だけで 2K–32K DOM にて 94.4%、64K にて 83.3%、177 の実 WebBrain ターンで 47.46%（Qwen3.5-4B および LingLoop-2 より 2×–4× 高速）を達成しました。64 エキスパート版（4.23 GB）とドメイン枝刈り済み 32 エキスパート REAP-50 版（2.39 GB）の両モデルを、BF16・LoRA・GGUF 形式で HuggingFace に公開します。 IBM Granite 4.0 H-Tiny（7B-A1B、Mamba-2 36層 + Attention 4層）が長文 DOM ブラウザ自動化において重み共有の深度ループを必要とするか検証しました。結論は不要でした。ループなしの LoRA SFT とドメイン校正済み REAP-50 エキスパート枝刈りにより、969 ms TTFA で Long-DOM 94.4%（64K で 83.3%）、BFCL v4 72.0%、実 WebBrain ツール精度 47.46% を達成しました。 2026年12月24日 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
+      <a href="/blog/ja/webbrain-granite4-htiny-reap50-no-loop" class="post-card-link">
+        <div class="post-meta">2026年12月24日 &middot; 9 分で読了</div>
+        <div class="post-title">Granite 4.0 H-Tiny にループは不要だった：アクティブパラメータ 1B で実際のブラウザエージェントにおいて Qwen3.5-4B を上回る</div>
+        <div class="post-excerpt">私たちは当初、IBM Granite 4.0 H-Tiny（総パラメータ 7B、アクティブ 1B）のベース Long-DOM グラウンディングスコア 50% を克服するため、深度再帰版となる GraniteLoop の構築を目指しました。対照アブレーション実験により、4層の Attention ハイブリッド構造はボトルネックではなかったことが証明されました。標準的なシングルパス LoRA SFT だけで 2K–32K DOM にて 94.4%、64K にて 83.3%、177 の実 WebBrain ターンで 47.46%（Qwen3.5-4B および LingLoop-2 より 2×–4× 高速）を達成しました。64 エキスパート版（4.23 GB）とドメイン枝刈り済み 32 エキスパート REAP-50 版（2.39 GB）の両モデルを、BF16・LoRA・GGUF 形式で HuggingFace に公開します。</div>
+      </a>
+    <ul class="post-tags" aria-label="タグ">
+      <li><a class="tag-pill" data-shade="5" href="/blog/ja/tag/benchmark" aria-label="Benchmark のタグを付けた記事">Benchmark</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/ja/tag/moe" aria-label="MoE のタグを付けた記事">MoE</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/ja/tag/release" aria-label="Release のタグを付けた記事">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Nemotron-Labs Cascade-3 30B-A3B：NVIDIAのオープンなエージェントコーディングMoEについにGGUF量子化が登場 Nemotron-Labs Cascade-3 30B-A3B：NVIDIAのオープンなエージェントコーディングMoEについにGGUF量子化が登場 Cascade-3はNVIDIAの第3世代オープンエージェントコーディングモデルです。31.6BのNemotron-Hハイブリッド（Mamba 23層、MoE 23層、アテンション6層）にアクティブパラメータ3Bを備え、約100万件のコーディングおよびターミナル環境で学習されています。3BアクティブでTerminal-Bench 2.1においてQwen4-35B-A3Bに並び、SWE-bench Verifiedで75.7を達成。97個の量子化リポジトリによりついにローカル実行が可能となり、約24.7 GBのQ4_K_Mが32 GBカードまたは16 GB×2構成に収まります。 NVIDIAは2026年12月18日にNemotron-Labs Cascade-3 30B-A3Bをリリースしました。アクティブパラメータ3Bの30B MambaハイブリッドMoEで、Cascade RLによりエージェントコーディング向けに事後学習され、現在は約16.7 GiBからのGGUF量子化モデルも利用可能です。SWE-bench Verified 75.7、Terminal-Bench 2.1 85.3を記録していますが、現時点ではすべてベンダー公表値です。 2026年12月23日 2026-12-23 Nemotron-Labs Cascade-3 NVIDIA Nemotron 30B-A3B MoE Mamba Nemotron-H agentic coding SWE-bench Terminal-Bench GGUF local LLM NVIDIA Nemotron MoE" data-tags="nvidia nemotron moe">
       <a href="/blog/ja/nemotron-cascade-3-30b-a3b" class="post-card-link">
         <div class="post-meta">2026年12月23日 &middot; 8 分で読了</div>
         <div class="post-title">Nemotron-Labs Cascade-3 30B-A3B：NVIDIAのオープンなエージェントコーディングMoEについにGGUF量子化が登場</div>
@@ -964,19 +988,19 @@
       <details class="wb-footer-usecases">
         <summary>活用例<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
-          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
-          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
-          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
-          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
-          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
-          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
-          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
-          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
-          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
-          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
+          <a href="/support-email-actions/ja/" lang="ja" dir="auto">サポートから届いたメールの手順を実行する</a>
+          <a href="/ai-coupon-finder/ja/" lang="ja" dir="auto">ワンクリックでクーポンコードを検索</a>
+          <a href="/ai-grocery-shopping/ja/" lang="ja" dir="auto">作りたい料理を伝えて、食材をカートへ</a>
+          <a href="/use-cases/summarize-python-packages/ja/" lang="ja" dir="auto">PyPI の Python パッケージを要約</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/ja/" lang="ja" dir="auto">Wikipedia 記事からフラッシュカードを作成</a>
+          <a href="/use-cases/summarize-court-opinions/ja/" lang="ja" dir="auto">Justia の裁判意見書を要約</a>
+          <a href="/use-cases/read-sec-filings/ja/" lang="ja" dir="auto">SEC EDGAR の 10-K で売上高を確認</a>
+          <a href="/use-cases/summarize-pubchem-compounds/ja/" lang="ja" dir="auto">PubChem の化合物を要約</a>
+          <a href="/use-cases/read-patent-claims/ja/" lang="ja" dir="auto">特許クレームを平易な言葉で読む</a>
+          <a href="/use-cases/extract-job-requirements/ja/" lang="ja" dir="auto">給与と職務要件を抽出</a>
+          <a href="/use-cases/summarize-property-listings/ja/" lang="ja" dir="auto">物件情報を要約</a>
+          <a href="/use-cases/trace-news-sources/ja/" lang="ja" dir="auto">ニュースを情報源まで追跡</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/ja/" lang="ja" dir="auto">ホテルのキャンセル規則を確認</a>
         </div>
       </details>
         <a href="/websites/">ウェブサイト向け</a>

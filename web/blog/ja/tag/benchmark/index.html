@@ -892,6 +892,18 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "Granite 4.0 H-Tiny にループは不要だった：アクティブパラメータ 1B で実際のブラウザエージェントにおいて Qwen3.5-4B を上回る",
+      "url": "https://webbrain.one/blog/ja/webbrain-granite4-htiny-reap50-no-loop",
+      "datePublished": "2026-12-24",
+      "description": "IBM Granite 4.0 H-Tiny（7B-A1B、Mamba-2 36層 + Attention 4層）が長文 DOM ブラウザ自動化において重み共有の深度ループを必要とするか検証しました。結論は不要でした。ループなしの LoRA SFT とドメイン校正済み REAP-50 エキスパート枝刈りにより、969 ms TTFA で Long-DOM 94.4%（64K で 83.3%）、BFCL v4 72.0%、実 WebBrain ツール精度 47.46% を達成しました。",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "V51 ビジョンモードベンチマーク: Qwen4-35B-A3B Ultra vs Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B \u0026 LFM3-VL-2B",
       "url": "https://webbrain.one/blog/ja/v51-vision-mode-browser-agent-benchmark",
       "datePublished": "2026-12-16",
@@ -933,10 +945,22 @@
   <main>
     <p class="tag-back"><a href="/blog/ja">&larr; すべての記事</a></p>
     <h1 class="tag-title">Benchmark のタグを付けた記事</h1>
-    <p class="tag-count">1 件のノート</p>
+    <p class="tag-count">2 件のノート</p>
 
     <div class="post-list">
-      <article class="post-card" data-search="V51 ビジョンモードベンチマーク: Qwen4-35B-A3B Ultra vs Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B &amp; LFM3-VL-2B V51 ビジョンモードベンチマーク: Qwen4-35B-A3B Ultra vs Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B &amp; LFM3-VL-2B 従来の AX ツリーベースおよびキャプションのみのベンチマークを退役させ、V51 ビジョンモードスイートを構築しました。Turn-1 グラウンディング、マルチターンのパッチ/ズームリカバリー、ライブ Playwright ループにまたがる 68 の決定論的チェックです。RTX 5090 上では Qwen4-35B-A3B Ultra が 3 つのビジョントラックすべてを制覇し（84.4% / 91.7% / 66.7%）、一方ハードウェアテレメトリは、小さな 2B–3B モデルが計算量、KV キャッシュの RAM 膨張、セーフティガードレールをそれぞれどうトレードオフしているかを示しています。 RTX 5090 上で、Turn-1 ルーティング 32 ケース、マルチターン視覚リカバリー 24 シナリオ、ライブ Playwright エピソード 12 件にまたがる WebBrain の V51 ビジョンモードベンチマークスイートを紹介します。Qwen4-35B-A3B Ultra、Qwen3.8-Flash-Next、Inkling-2-Mini などの主要オープンソースモデルと、Nanbeige4.3-3B、LingLoop-2、WebBrain Compass VLD v6 2B、LiquidAI LFM3-VL-2B などのコンパクト 2B–8B モデルを比較します。 2026年12月16日 2026-12-16 WebBrain V51 Vision Mode benchmark Qwen4-35B-A3B Ultra Qwen3.8-Flash-Next Inkling-2-Mini Nanbeige4.3-3B WebBrain LingLoop-2 WebBrain Compass VLD v6 LFM3-VL-2B browser agent benchmark Playwright E2E RTX 5090 Vision Mode Benchmark Qwen4 Qwen3.8 Inkling-2-Mini Nanbeige4.3-3B LingLoop-2 Compass VLD v6 LFM3-VL-2B" data-tags="vision-mode benchmark qwen4 qwen3-8 inkling-2-mini nanbeige4-3-3b lingloop-2 compass-vld-v6 lfm3-vl-2b">
+      <article class="post-card" data-search="Granite 4.0 H-Tiny にループは不要だった：アクティブパラメータ 1B で実際のブラウザエージェントにおいて Qwen3.5-4B を上回る Granite 4.0 H-Tiny にループは不要だった：アクティブパラメータ 1B で実際のブラウザエージェントにおいて Qwen3.5-4B を上回る 私たちは当初、IBM Granite 4.0 H-Tiny（総パラメータ 7B、アクティブ 1B）のベース Long-DOM グラウンディングスコア 50% を克服するため、深度再帰版となる GraniteLoop の構築を目指しました。対照アブレーション実験により、4層の Attention ハイブリッド構造はボトルネックではなかったことが証明されました。標準的なシングルパス LoRA SFT だけで 2K–32K DOM にて 94.4%、64K にて 83.3%、177 の実 WebBrain ターンで 47.46%（Qwen3.5-4B および LingLoop-2 より 2×–4× 高速）を達成しました。64 エキスパート版（4.23 GB）とドメイン枝刈り済み 32 エキスパート REAP-50 版（2.39 GB）の両モデルを、BF16・LoRA・GGUF 形式で HuggingFace に公開します。 IBM Granite 4.0 H-Tiny（7B-A1B、Mamba-2 36層 + Attention 4層）が長文 DOM ブラウザ自動化において重み共有の深度ループを必要とするか検証しました。結論は不要でした。ループなしの LoRA SFT とドメイン校正済み REAP-50 エキスパート枝刈りにより、969 ms TTFA で Long-DOM 94.4%（64K で 83.3%）、BFCL v4 72.0%、実 WebBrain ツール精度 47.46% を達成しました。 2026年12月24日 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
+      <a href="/blog/ja/webbrain-granite4-htiny-reap50-no-loop" class="post-card-link">
+        <div class="post-meta">2026年12月24日 &middot; 9 分で読了</div>
+        <div class="post-title">Granite 4.0 H-Tiny にループは不要だった：アクティブパラメータ 1B で実際のブラウザエージェントにおいて Qwen3.5-4B を上回る</div>
+        <div class="post-excerpt">私たちは当初、IBM Granite 4.0 H-Tiny（総パラメータ 7B、アクティブ 1B）のベース Long-DOM グラウンディングスコア 50% を克服するため、深度再帰版となる GraniteLoop の構築を目指しました。対照アブレーション実験により、4層の Attention ハイブリッド構造はボトルネックではなかったことが証明されました。標準的なシングルパス LoRA SFT だけで 2K–32K DOM にて 94.4%、64K にて 83.3%、177 の実 WebBrain ターンで 47.46%（Qwen3.5-4B および LingLoop-2 より 2×–4× 高速）を達成しました。64 エキスパート版（4.23 GB）とドメイン枝刈り済み 32 エキスパート REAP-50 版（2.39 GB）の両モデルを、BF16・LoRA・GGUF 形式で HuggingFace に公開します。</div>
+      </a>
+    <ul class="post-tags" aria-label="タグ">
+      <li><a class="tag-pill" data-shade="5" href="/blog/ja/tag/benchmark" aria-label="Benchmark のタグを付けた記事">Benchmark</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/ja/tag/moe" aria-label="MoE のタグを付けた記事">MoE</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/ja/tag/release" aria-label="Release のタグを付けた記事">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="V51 ビジョンモードベンチマーク: Qwen4-35B-A3B Ultra vs Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B &amp; LFM3-VL-2B V51 ビジョンモードベンチマーク: Qwen4-35B-A3B Ultra vs Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B &amp; LFM3-VL-2B 従来の AX ツリーベースおよびキャプションのみのベンチマークを退役させ、V51 ビジョンモードスイートを構築しました。Turn-1 グラウンディング、マルチターンのパッチ/ズームリカバリー、ライブ Playwright ループにまたがる 68 の決定論的チェックです。RTX 5090 上では Qwen4-35B-A3B Ultra が 3 つのビジョントラックすべてを制覇し（84.4% / 91.7% / 66.7%）、一方ハードウェアテレメトリは、小さな 2B–3B モデルが計算量、KV キャッシュの RAM 膨張、セーフティガードレールをそれぞれどうトレードオフしているかを示しています。 RTX 5090 上で、Turn-1 ルーティング 32 ケース、マルチターン視覚リカバリー 24 シナリオ、ライブ Playwright エピソード 12 件にまたがる WebBrain の V51 ビジョンモードベンチマークスイートを紹介します。Qwen4-35B-A3B Ultra、Qwen3.8-Flash-Next、Inkling-2-Mini などの主要オープンソースモデルと、Nanbeige4.3-3B、LingLoop-2、WebBrain Compass VLD v6 2B、LiquidAI LFM3-VL-2B などのコンパクト 2B–8B モデルを比較します。 2026年12月16日 2026-12-16 WebBrain V51 Vision Mode benchmark Qwen4-35B-A3B Ultra Qwen3.8-Flash-Next Inkling-2-Mini Nanbeige4.3-3B WebBrain LingLoop-2 WebBrain Compass VLD v6 LFM3-VL-2B browser agent benchmark Playwright E2E RTX 5090 Vision Mode Benchmark Qwen4 Qwen3.8 Inkling-2-Mini Nanbeige4.3-3B LingLoop-2 Compass VLD v6 LFM3-VL-2B" data-tags="vision-mode benchmark qwen4 qwen3-8 inkling-2-mini nanbeige4-3-3b lingloop-2 compass-vld-v6 lfm3-vl-2b">
       <a href="/blog/ja/v51-vision-mode-browser-agent-benchmark" class="post-card-link">
         <div class="post-meta">2026年12月16日 &middot; 12 分で読了</div>
         <div class="post-title">V51 ビジョンモードベンチマーク: Qwen4-35B-A3B Ultra vs Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B &amp; LFM3-VL-2B</div>
@@ -970,19 +994,19 @@
       <details class="wb-footer-usecases">
         <summary>活用例<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
-          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
-          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
-          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
-          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
-          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
-          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
-          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
-          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
-          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
-          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
+          <a href="/support-email-actions/ja/" lang="ja" dir="auto">サポートから届いたメールの手順を実行する</a>
+          <a href="/ai-coupon-finder/ja/" lang="ja" dir="auto">ワンクリックでクーポンコードを検索</a>
+          <a href="/ai-grocery-shopping/ja/" lang="ja" dir="auto">作りたい料理を伝えて、食材をカートへ</a>
+          <a href="/use-cases/summarize-python-packages/ja/" lang="ja" dir="auto">PyPI の Python パッケージを要約</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/ja/" lang="ja" dir="auto">Wikipedia 記事からフラッシュカードを作成</a>
+          <a href="/use-cases/summarize-court-opinions/ja/" lang="ja" dir="auto">Justia の裁判意見書を要約</a>
+          <a href="/use-cases/read-sec-filings/ja/" lang="ja" dir="auto">SEC EDGAR の 10-K で売上高を確認</a>
+          <a href="/use-cases/summarize-pubchem-compounds/ja/" lang="ja" dir="auto">PubChem の化合物を要約</a>
+          <a href="/use-cases/read-patent-claims/ja/" lang="ja" dir="auto">特許クレームを平易な言葉で読む</a>
+          <a href="/use-cases/extract-job-requirements/ja/" lang="ja" dir="auto">給与と職務要件を抽出</a>
+          <a href="/use-cases/summarize-property-listings/ja/" lang="ja" dir="auto">物件情報を要約</a>
+          <a href="/use-cases/trace-news-sources/ja/" lang="ja" dir="auto">ニュースを情報源まで追跡</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/ja/" lang="ja" dir="auto">ホテルのキャンセル規則を確認</a>
         </div>
       </details>
         <a href="/websites/">ウェブサイト向け</a>
