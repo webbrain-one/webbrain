@@ -69,6 +69,7 @@ export default {
   "st.imagegen.hint.comfyrouter": "Comfy API açarı daxil edin. Boş qalan model göstəriləni istifadə edir. Digər prompt sahələri olan modellər üçün mətnin yerinə {{prompt}} yazaraq giriş JSON-u yapışdırın.",
   "st.imagegen.hint.yir": "Yir gateway API açarı daxil edin. Standartları istifadə etmək üçün model ID-lərini boş saxlayın. Bağlantını sına media yaratmadan modelləri sadalayır.",
   "st.imagegen.hint.atlascloud": "Atlas Cloud API açarı daxil edin. Boş qalan model göstəriləni istifadə edir. Bağlantını sına media yaratmadan açarı yoxlayır.",
+  "st.imagegen.hint.studiorouter": "Studio Router API açarı daxil edin. Boş qalan model göstəriləni istifadə edir. Bağlantını sına media yaratmadan açarı və hər iki modeli yoxlayır.",
   "st.imagegen.hint.comfyui": "ComfyUI-ni yerli başladın, hər iş axınını API formatında ixrac edin və müsbət prompt mətnini {{prompt}} ilə əvəz edin. Save Image və ya media çıxış qovşağı əlavə edin. API açarı lazım deyil.",
   "st.imagegen.output": "Yaradılmış media",
   "st.imagegen.save_output": "Yaradılmış medianı saxla",
