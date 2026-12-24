@@ -892,6 +892,18 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "Kami Tidak Perlu Melakukan Loop pada Granite 4.0 H-Tiny: Mengalahkan Qwen3.5-4B pada Agen Browser Nyata dengan 1B Parameter Aktif",
+      "url": "https://webbrain.one/blog/id/webbrain-granite4-htiny-reap50-no-loop",
+      "datePublished": "2026-12-24",
+      "description": "Kami menguji apakah IBM Granite 4.0 H-Tiny (7B-A1B, 36 lapisan Mamba-2 + 4 lapisan Attention) memerlukan depth looping berbagi bobot untuk otomatisasi browser Long-DOM. Ternyata tidak: LoRA SFT tanpa loop ditambah pemangkasan pakar REAP-50 yang dikalibrasi domain mencapai 94,4% Long-DOM (83,3% pada 64K), 72,0% BFCL v4, dan 47,46% akurasi alat WebBrain nyata pada 969 ms TTFA.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "Ada yang baru di 53.0.0",
       "url": "https://webbrain.one/blog/id/whats-new-in-53",
       "datePublished": "2026-12-19",
@@ -1995,7 +2007,7 @@
         <a href="/id/">Beranda</a>
         <a href="/docs/id/">Dokumentasi</a>
         <a href="/blog/id" aria-current="page">Blog</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="Pilih bahasa"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id" selected>Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Pilih bahasa"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id" selected>Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Ganti tema terang / gelap" title="Ganti tema terang / gelap">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -2025,14 +2037,26 @@
         <kbd class="search-key" aria-hidden="true">/</kbd>
       </div>
       <div class="archive-status" role="status" aria-live="polite" aria-atomic="true">
-        <span id="results-count">91 catatan</span>
+        <span id="results-count">92 catatan</span>
         <span class="archive-status-rule" aria-hidden="true"></span>
         <span id="page-status"></span>
       </div>
     </section>
 
     <div class="post-list" id="post-list">
-      <article class="post-card" data-search="Ada yang baru di 53.0.0 Ada yang baru di 53.0.0 Bandingkan layar lama dan baru untuk tindakan halaman, terjemahan, navigasi PDF, penandaan tangkapan layar, prompt tersimpan, dan unduhan video. Telusuri enam perubahan di WebBrain 53.0.0 untuk Chrome dan Firefox, mulai dari memeriksa kutipan di halaman hingga menandai tangkapan layar dan menggunakan ulang prompt. 19 Desember 2026 2026-12-19 WebBrain 53.0.0 page actions saved prompts screenshot markup PDF navigation translation release" data-tags="release">
+      <article class="post-card" data-search="Kami Tidak Perlu Melakukan Loop pada Granite 4.0 H-Tiny: Mengalahkan Qwen3.5-4B pada Agen Browser Nyata dengan 1B Parameter Aktif Kami Tidak Perlu Melakukan Loop pada Granite 4.0 H-Tiny: Mengalahkan Qwen3.5-4B pada Agen Browser Nyata dengan 1B Parameter Aktif Kami awalnya berencana membangun GraniteLoop — versi depth-recurrent dari IBM Granite 4.0 H-Tiny (7B total, 1B aktif) — untuk melampaui skor dasar Long-DOM grounding-nya yang hanya 50%. Ablasi terkontrol membuktikan bahwa arsitektur hibrida 4-attention sama sekali bukan penghambatnya: LoRA SFT single-pass standar mencapai 94,4% pada DOM 2K–32K, 83,3% pada 64K, dan 47,46% pada 177 giliran WebBrain nyata (2×–4× lebih cepat daripada Qwen3.5-4B dan LingLoop-2). Kami merilis model 64-pakar (4,23 GB) dan model REAP-50 32-pakar yang dipangkas sesuai domain (2,39 GB) dalam format BF16, LoRA, dan GGUF di HuggingFace. Kami menguji apakah IBM Granite 4.0 H-Tiny (7B-A1B, 36 lapisan Mamba-2 + 4 lapisan Attention) memerlukan depth looping berbagi bobot untuk otomatisasi browser Long-DOM. Ternyata tidak: LoRA SFT tanpa loop ditambah pemangkasan pakar REAP-50 yang dikalibrasi domain mencapai 94,4% Long-DOM (83,3% pada 64K), 72,0% BFCL v4, dan 47,46% akurasi alat WebBrain nyata pada 969 ms TTFA. 24 Desember 2026 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
+      <a href="/blog/id/webbrain-granite4-htiny-reap50-no-loop" class="post-card-link">
+        <div class="post-meta">24 Desember 2026 &middot; 9 menit baca</div>
+        <div class="post-title">Kami Tidak Perlu Melakukan Loop pada Granite 4.0 H-Tiny: Mengalahkan Qwen3.5-4B pada Agen Browser Nyata dengan 1B Parameter Aktif</div>
+        <div class="post-excerpt">Kami awalnya berencana membangun GraniteLoop — versi depth-recurrent dari IBM Granite 4.0 H-Tiny (7B total, 1B aktif) — untuk melampaui skor dasar Long-DOM grounding-nya yang hanya 50%. Ablasi terkontrol membuktikan bahwa arsitektur hibrida 4-attention sama sekali bukan penghambatnya: LoRA SFT single-pass standar mencapai 94,4% pada DOM 2K–32K, 83,3% pada 64K, dan 47,46% pada 177 giliran WebBrain nyata (2×–4× lebih cepat daripada Qwen3.5-4B dan LingLoop-2). Kami merilis model 64-pakar (4,23 GB) dan model REAP-50 32-pakar yang dipangkas sesuai domain (2,39 GB) dalam format BF16, LoRA, dan GGUF di HuggingFace.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tag">
+      <li><a class="tag-pill" data-shade="5" href="/blog/id/tag/benchmark" aria-label="Tulisan dengan tag Benchmark">Benchmark</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/id/tag/moe" aria-label="Tulisan dengan tag MoE">MoE</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/id/tag/release" aria-label="Tulisan dengan tag Release">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Ada yang baru di 53.0.0 Ada yang baru di 53.0.0 Bandingkan layar lama dan baru untuk tindakan halaman, terjemahan, navigasi PDF, penandaan tangkapan layar, prompt tersimpan, dan unduhan video. Telusuri enam perubahan di WebBrain 53.0.0 untuk Chrome dan Firefox, mulai dari memeriksa kutipan di halaman hingga menandai tangkapan layar dan menggunakan ulang prompt. 19 Desember 2026 2026-12-19 WebBrain 53.0.0 page actions saved prompts screenshot markup PDF navigation translation release" data-tags="release">
       <a href="/blog/id/whats-new-in-53" class="post-card-link">
         <div class="post-meta">19 Desember 2026 &middot; 4 menit baca</div>
         <div class="post-title">Ada yang baru di 53.0.0</div>
@@ -3186,16 +3210,19 @@
       <details class="wb-footer-usecases">
         <summary>Contoh penggunaan<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/use-cases/summarize-python-packages/id/" lang="id" dir="auto">Ringkas paket Python di PyPI</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/id/" lang="id" dir="auto">Buat kartu flash dari artikel Wikipedia</a>
-          <a href="/use-cases/summarize-court-opinions/id/" lang="id" dir="auto">Ringkas putusan pengadilan di Justia</a>
-          <a href="/use-cases/read-sec-filings/id/" lang="id" dir="auto">Periksa penjualan bersih dalam laporan 10-K di SEC EDGAR</a>
-          <a href="/use-cases/summarize-pubchem-compounds/id/" lang="id" dir="auto">Ringkas senyawa PubChem</a>
-          <a href="/use-cases/read-patent-claims/id/" lang="id" dir="auto">Baca klaim paten dengan bahasa sederhana</a>
-          <a href="/use-cases/extract-job-requirements/id/" lang="id" dir="auto">Ekstrak gaji dan persyaratan kerja</a>
-          <a href="/use-cases/summarize-property-listings/id/" lang="id" dir="auto">Ringkas iklan properti</a>
-          <a href="/use-cases/trace-news-sources/id/" lang="id" dir="auto">Telusuri berita hingga ke sumbernya</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/id/" lang="id" dir="auto">Periksa aturan pembatalan hotel</a>
+          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
+          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
+          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
+          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
+          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
+          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
+          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
+          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
+          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
         </div>
       </details>
         <a href="/websites/">Untuk situs web</a>
@@ -3242,6 +3269,12 @@
       <a href="/blog/fa" hreflang="fa" lang="fa">فارسی</a>
       <a href="/blog/nl" hreflang="nl" lang="nl">Nederlands</a>
       <a href="/blog/de" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
     </div>
   </div>
 </footer>
@@ -3278,7 +3311,7 @@
   </script>
   <script>
     (function () {
-      const ROUTES = {"en":"/blog","hi":"/blog/hi","es":"/blog/es","fr":"/blog/fr","tr":"/blog/tr","zh":"/blog/zh","ru":"/blog/ru","uk":"/blog/uk","ar":"/blog/ar","ja":"/blog/ja","ko":"/blog/ko","id":"/blog/id","th":"/blog/th","ms":"/blog/ms","tl":"/blog/tl","he":"/blog/he","pt":"/blog/pt","vi":"/blog/vi","bn":"/blog/bn","fa":"/blog/fa","nl":"/blog/nl","de":"/blog/de"};
+      const ROUTES = {"en":"/blog","hi":"/blog/hi","es":"/blog/es","fr":"/blog/fr","tr":"/blog/tr","zh":"/blog/zh","ru":"/blog/ru","uk":"/blog/uk","ar":"/blog/ar","ja":"/blog/ja","ko":"/blog/ko","id":"/blog/id","th":"/blog/th","ms":"/blog/ms","tl":"/blog/tl","he":"/blog/he","pt":"/blog/pt","vi":"/blog/vi","bn":"/blog/bn","fa":"/blog/fa","nl":"/blog/nl","de":"/blog/de","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
       sel.addEventListener('change', function () {

@@ -892,6 +892,18 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "Chúng tôi không cần lặp Granite 4.0 H-Tiny: Vượt qua Qwen3.5-4B trên các tác nhân trình duyệt thực tế với 1B tham số hoạt động",
+      "url": "https://webbrain.one/blog/vi/webbrain-granite4-htiny-reap50-no-loop",
+      "datePublished": "2026-12-24",
+      "description": "Chúng tôi đã kiểm tra xem IBM Granite 4.0 H-Tiny (7B-A1B, 36 lớp Mamba-2 + 4 lớp Attention) có cần lặp theo chiều sâu với trọng số chia sẻ cho tự động hóa trình duyệt DOM dài hay không. Câu trả lời là không: LoRA SFT không lặp kết hợp tỉa chuyên gia REAP-50 hiệu chỉnh theo miền đã đạt 94.4% Long-DOM (83.3% ở 64K), 72.0% BFCL v4 và 47.46% độ chính xác công cụ WebBrain thực tế ở mức 969 ms TTFA.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "Có gì mới trong 53.0.0",
       "url": "https://webbrain.one/blog/vi/whats-new-in-53",
       "datePublished": "2026-12-19",
@@ -927,7 +939,7 @@
         <a href="/vi/">Trang chủ</a>
         <a href="/docs/">Tài liệu</a>
         <a href="/blog/vi" aria-current="page">Blog</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="Chọn ngôn ngữ"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi" selected>Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Chọn ngôn ngữ"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi" selected>Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Đổi chủ đề sáng / tối" title="Đổi chủ đề sáng / tối">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -945,10 +957,22 @@
   <main>
     <p class="tag-back"><a href="/blog/vi">&larr; Tất cả bài viết</a></p>
     <h1 class="tag-title">Bài viết gắn thẻ release</h1>
-    <p class="tag-count">2 ghi chú</p>
+    <p class="tag-count">3 ghi chú</p>
 
     <div class="post-list">
-      <article class="post-card" data-search="Có gì mới trong 53.0.0 Có gì mới trong 53.0.0 So sánh màn hình cũ và mới cho thao tác trên trang, dịch, điều hướng PDF, đánh dấu ảnh chụp màn hình, prompt đã lưu và tải video. Khám phá sáu thay đổi trong WebBrain 53.0.0 cho Chrome và Firefox, từ kiểm tra một trích dẫn trên trang đến đánh dấu ảnh chụp màn hình và tái sử dụng prompt. 19 tháng 12, 2026 2026-12-19 WebBrain 53.0.0 page actions saved prompts screenshot markup PDF navigation translation release" data-tags="release">
+      <article class="post-card" data-search="Chúng tôi không cần lặp Granite 4.0 H-Tiny: Vượt qua Qwen3.5-4B trên các tác nhân trình duyệt thực tế với 1B tham số hoạt động Chúng tôi không cần lặp Granite 4.0 H-Tiny: Vượt qua Qwen3.5-4B trên các tác nhân trình duyệt thực tế với 1B tham số hoạt động Chúng tôi bắt đầu với mục tiêu xây dựng GraniteLoop — một phiên bản hồi quy theo chiều sâu của IBM Granite 4.0 H-Tiny (tổng 7B, 1B hoạt động) — nhằm vượt qua điểm định vị Long-DOM cơ sở 50% của nó. Các thí nghiệm loại trừ có kiểm soát đã chứng minh kiến trúc lai 4 lớp attention hoàn toàn không phải nút thắt cổ chai: LoRA SFT một lượt chuẩn đã đạt 94.4% trên 2K–32K DOM, 83.3% ở 64K và 47.46% trên 177 lượt WebBrain thực tế (nhanh hơn 2×–4× so với Qwen3.5-4B và LingLoop-2). Chúng tôi phát hành cả mô hình 64 chuyên gia (4.23 GB) lẫn mô hình 32 chuyên gia REAP-50 đã tỉa theo miền (2.39 GB) dưới dạng BF16, LoRA và GGUF trên HuggingFace. Chúng tôi đã kiểm tra xem IBM Granite 4.0 H-Tiny (7B-A1B, 36 lớp Mamba-2 + 4 lớp Attention) có cần lặp theo chiều sâu với trọng số chia sẻ cho tự động hóa trình duyệt DOM dài hay không. Câu trả lời là không: LoRA SFT không lặp kết hợp tỉa chuyên gia REAP-50 hiệu chỉnh theo miền đã đạt 94.4% Long-DOM (83.3% ở 64K), 72.0% BFCL v4 và 47.46% độ chính xác công cụ WebBrain thực tế ở mức 969 ms TTFA. 24 tháng 12, 2026 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
+      <a href="/blog/vi/webbrain-granite4-htiny-reap50-no-loop" class="post-card-link">
+        <div class="post-meta">24 tháng 12, 2026 &middot; 9 phút đọc</div>
+        <div class="post-title">Chúng tôi không cần lặp Granite 4.0 H-Tiny: Vượt qua Qwen3.5-4B trên các tác nhân trình duyệt thực tế với 1B tham số hoạt động</div>
+        <div class="post-excerpt">Chúng tôi bắt đầu với mục tiêu xây dựng GraniteLoop — một phiên bản hồi quy theo chiều sâu của IBM Granite 4.0 H-Tiny (tổng 7B, 1B hoạt động) — nhằm vượt qua điểm định vị Long-DOM cơ sở 50% của nó. Các thí nghiệm loại trừ có kiểm soát đã chứng minh kiến trúc lai 4 lớp attention hoàn toàn không phải nút thắt cổ chai: LoRA SFT một lượt chuẩn đã đạt 94.4% trên 2K–32K DOM, 83.3% ở 64K và 47.46% trên 177 lượt WebBrain thực tế (nhanh hơn 2×–4× so với Qwen3.5-4B và LingLoop-2). Chúng tôi phát hành cả mô hình 64 chuyên gia (4.23 GB) lẫn mô hình 32 chuyên gia REAP-50 đã tỉa theo miền (2.39 GB) dưới dạng BF16, LoRA và GGUF trên HuggingFace.</div>
+      </a>
+    <ul class="post-tags" aria-label="Thẻ">
+      <li><a class="tag-pill" data-shade="5" href="/blog/vi/tag/benchmark" aria-label="Bài viết gắn thẻ Benchmark">Benchmark</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/vi/tag/moe" aria-label="Bài viết gắn thẻ MoE">MoE</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/vi/tag/release" aria-label="Bài viết gắn thẻ Release">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Có gì mới trong 53.0.0 Có gì mới trong 53.0.0 So sánh màn hình cũ và mới cho thao tác trên trang, dịch, điều hướng PDF, đánh dấu ảnh chụp màn hình, prompt đã lưu và tải video. Khám phá sáu thay đổi trong WebBrain 53.0.0 cho Chrome và Firefox, từ kiểm tra một trích dẫn trên trang đến đánh dấu ảnh chụp màn hình và tái sử dụng prompt. 19 tháng 12, 2026 2026-12-19 WebBrain 53.0.0 page actions saved prompts screenshot markup PDF navigation translation release" data-tags="release">
       <a href="/blog/vi/whats-new-in-53" class="post-card-link">
         <div class="post-meta">19 tháng 12, 2026 &middot; 4 phút đọc</div>
         <div class="post-title">Có gì mới trong 53.0.0</div>
@@ -986,16 +1010,19 @@
       <details class="wb-footer-usecases">
         <summary>Tình huống sử dụng<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/use-cases/summarize-python-packages/vi/" lang="vi" dir="auto">Tóm tắt một gói Python trên PyPI</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/vi/" lang="vi" dir="auto">Tạo thẻ ghi nhớ từ một bài Wikipedia</a>
-          <a href="/use-cases/summarize-court-opinions/vi/" lang="vi" dir="auto">Tóm tắt một phán quyết tòa án trên Justia</a>
-          <a href="/use-cases/read-sec-filings/vi/" lang="vi" dir="auto">Kiểm tra doanh thu thuần trong hồ sơ 10-K trên SEC EDGAR</a>
-          <a href="/use-cases/summarize-pubchem-compounds/vi/" lang="vi" dir="auto">Tóm tắt một hợp chất trên PubChem</a>
-          <a href="/use-cases/read-patent-claims/vi/" lang="vi" dir="auto">Đọc yêu sách bằng sáng chế bằng lời giản dị</a>
-          <a href="/use-cases/extract-job-requirements/vi/" lang="vi" dir="auto">Trích xuất lương và yêu cầu công việc</a>
-          <a href="/use-cases/summarize-property-listings/vi/" lang="vi" dir="auto">Tóm tắt một tin đăng bất động sản</a>
-          <a href="/use-cases/trace-news-sources/vi/" lang="vi" dir="auto">Truy một bài báo về tận nguồn</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/vi/" lang="vi" dir="auto">Kiểm tra quy định hủy phòng khách sạn</a>
+          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
+          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
+          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
+          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
+          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
+          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
+          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
+          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
+          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
         </div>
       </details>
         <a href="/websites/">Cho website</a>
@@ -1042,6 +1069,12 @@
       <a href="/blog/fa/tag/release" hreflang="fa" lang="fa">فارسی</a>
       <a href="/blog/nl/tag/release" hreflang="nl" lang="nl">Nederlands</a>
       <a href="/blog/de/tag/release" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
     </div>
   </div>
 </footer>
@@ -1078,7 +1111,7 @@
   </script>
   <script>
     (function () {
-      const ROUTES = {"en":"/blog/tag/release","hi":"/blog/hi/tag/release","es":"/blog/es/tag/release","fr":"/blog/fr/tag/release","tr":"/blog/tr/tag/release","zh":"/blog/zh/tag/release","ru":"/blog/ru/tag/release","uk":"/blog/uk/tag/release","ar":"/blog/ar/tag/release","ja":"/blog/ja/tag/release","ko":"/blog/ko/tag/release","id":"/blog/id/tag/release","th":"/blog/th/tag/release","ms":"/blog/ms/tag/release","tl":"/blog/tl/tag/release","he":"/blog/he/tag/release","pt":"/blog/pt/tag/release","vi":"/blog/vi/tag/release","bn":"/blog/bn/tag/release","fa":"/blog/fa/tag/release","nl":"/blog/nl/tag/release","de":"/blog/de/tag/release"};
+      const ROUTES = {"en":"/blog/tag/release","hi":"/blog/hi/tag/release","es":"/blog/es/tag/release","fr":"/blog/fr/tag/release","tr":"/blog/tr/tag/release","zh":"/blog/zh/tag/release","ru":"/blog/ru/tag/release","uk":"/blog/uk/tag/release","ar":"/blog/ar/tag/release","ja":"/blog/ja/tag/release","ko":"/blog/ko/tag/release","id":"/blog/id/tag/release","th":"/blog/th/tag/release","ms":"/blog/ms/tag/release","tl":"/blog/tl/tag/release","he":"/blog/he/tag/release","pt":"/blog/pt/tag/release","vi":"/blog/vi/tag/release","bn":"/blog/bn/tag/release","fa":"/blog/fa/tag/release","nl":"/blog/nl/tag/release","de":"/blog/de/tag/release","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
       sel.addEventListener('change', function () {

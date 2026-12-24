@@ -892,6 +892,18 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "Нам не знадобилося зациклювати Granite 4.0 H-Tiny: випереджаємо Qwen3.5-4B на реальних браузерних агентах при 1B активних параметрів",
+      "url": "https://webbrain.one/blog/uk/webbrain-granite4-htiny-reap50-no-loop",
+      "datePublished": "2026-12-24",
+      "description": "Ми перевірили, чи потрібне моделі IBM Granite 4.0 H-Tiny (7B-A1B, 36 шарів Mamba-2 + 4 шари Attention) зациклення за глибиною зі спільними вагами для автоматизації браузера на довгому DOM. Виявилося, що ні: однопрохідне LoRA SFT у поєднанні з каліброваним під домен прунінгом експертів REAP-50 дало 94.4% на Long-DOM (83.3% на 64K), 72.0% на BFCL v4 та 47.46% точності інструментів на реальному WebBrain за 969 ms TTFA.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "Бенчмарк V51 Vision-Mode: Qwen4-35B-A3B Ultra проти Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B та LFM3-VL-2B",
       "url": "https://webbrain.one/blog/uk/v51-vision-mode-browser-agent-benchmark",
       "datePublished": "2026-12-16",
@@ -915,7 +927,7 @@
         <a href="/uk/">Головна</a>
         <a href="/docs/">Документація</a>
         <a href="/blog/uk" aria-current="page">Блог</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="Вибрати мову"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk" selected>Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Вибрати мову"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk" selected>Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Світла / темна тема" title="Світла / темна тема">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -933,10 +945,22 @@
   <main>
     <p class="tag-back"><a href="/blog/uk">&larr; Усі записи</a></p>
     <h1 class="tag-title">Записи з тегом Benchmark</h1>
-    <p class="tag-count">1 нотатка</p>
+    <p class="tag-count">2 нотаток</p>
 
     <div class="post-list">
-      <article class="post-card" data-search="Бенчмарк V51 Vision-Mode: Qwen4-35B-A3B Ultra проти Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B та LFM3-VL-2B Бенчмарк V51 Vision-Mode: Qwen4-35B-A3B Ultra проти Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B та LFM3-VL-2B Ми зняли з експлуатації старі бенчмарки на AX-деревьях і лише підписах до скриншотів та побудували набір V51 Vision-Mode: 68 детермінованих перевірок за Turn-1 граундингом, багатохідовим відновленням через патчі/зум і живими циклами Playwright. На RTX 5090 Qwen4-35B-A3B Ultra забирає всі три візуальні треки (84.4% / 91.7% / 66.7%), а апаратна телеметрія показує, чим крихітні моделі 2B–3B платять за компроміси між обчисленнями, роздуванням KV-кешу в RAM та захисними обмежувачами. Представляємо набір бенчмарків WebBrain V51 Vision-Mode: 32 кейси маршрутизації Turn-1, 24 багатохідові сценарії візуального відновлення та 12 живих епізодів Playwright на RTX 5090 — порівняння великих open-source моделей (Qwen4-35B-A3B Ultra, Qwen3.8-Flash-Next, Inkling-2-Mini) разом із компактними моделями 2B–8B (Nanbeige4.3-3B, LingLoop-2, WebBrain Compass VLD v6 2B, LiquidAI LFM3-VL-2B). 16 грудня 2026 р. 2026-12-16 WebBrain V51 Vision Mode benchmark Qwen4-35B-A3B Ultra Qwen3.8-Flash-Next Inkling-2-Mini Nanbeige4.3-3B WebBrain LingLoop-2 WebBrain Compass VLD v6 LFM3-VL-2B browser agent benchmark Playwright E2E RTX 5090 Vision Mode Benchmark Qwen4 Qwen3.8 Inkling-2-Mini Nanbeige4.3-3B LingLoop-2 Compass VLD v6 LFM3-VL-2B" data-tags="vision-mode benchmark qwen4 qwen3-8 inkling-2-mini nanbeige4-3-3b lingloop-2 compass-vld-v6 lfm3-vl-2b">
+      <article class="post-card" data-search="Нам не знадобилося зациклювати Granite 4.0 H-Tiny: випереджаємо Qwen3.5-4B на реальних браузерних агентах при 1B активних параметрів Нам не знадобилося зациклювати Granite 4.0 H-Tiny: випереджаємо Qwen3.5-4B на реальних браузерних агентах при 1B активних параметрів Ми починали цей проєкт із наміром створити GraniteLoop — рекурентну за глибиною версію IBM Granite 4.0 H-Tiny (7B всього, 1B активних), щоб подолати базові 50% точності прив&#39;язки в Long-DOM. Контрольні абляції довели, що гібридна архітектура з 4 шарами уваги взагалі не була вузьким місцем: стандартне однопрохідне LoRA SFT показало 94.4% на 2K–32K DOM, 83.3% на 64K та 47.46% на 177 реальних кроках WebBrain (у 2×–4× швидше за Qwen3.5-4B та LingLoop-2). Ми публікуємо на HuggingFace обидві моделі — із 64 експертами (4.23 GB) та обрізану під домен із 32 експертами REAP-50 (2.39 GB) — у форматах BF16, LoRA та GGUF. Ми перевірили, чи потрібне моделі IBM Granite 4.0 H-Tiny (7B-A1B, 36 шарів Mamba-2 + 4 шари Attention) зациклення за глибиною зі спільними вагами для автоматизації браузера на довгому DOM. Виявилося, що ні: однопрохідне LoRA SFT у поєднанні з каліброваним під домен прунінгом експертів REAP-50 дало 94.4% на Long-DOM (83.3% на 64K), 72.0% на BFCL v4 та 47.46% точності інструментів на реальному WebBrain за 969 ms TTFA. 24 грудня 2026 р. 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
+      <a href="/blog/uk/webbrain-granite4-htiny-reap50-no-loop" class="post-card-link">
+        <div class="post-meta">24 грудня 2026 р. &middot; 9 хв читання</div>
+        <div class="post-title">Нам не знадобилося зациклювати Granite 4.0 H-Tiny: випереджаємо Qwen3.5-4B на реальних браузерних агентах при 1B активних параметрів</div>
+        <div class="post-excerpt">Ми починали цей проєкт із наміром створити GraniteLoop — рекурентну за глибиною версію IBM Granite 4.0 H-Tiny (7B всього, 1B активних), щоб подолати базові 50% точності прив&#39;язки в Long-DOM. Контрольні абляції довели, що гібридна архітектура з 4 шарами уваги взагалі не була вузьким місцем: стандартне однопрохідне LoRA SFT показало 94.4% на 2K–32K DOM, 83.3% на 64K та 47.46% на 177 реальних кроках WebBrain (у 2×–4× швидше за Qwen3.5-4B та LingLoop-2). Ми публікуємо на HuggingFace обидві моделі — із 64 експертами (4.23 GB) та обрізану під домен із 32 експертами REAP-50 (2.39 GB) — у форматах BF16, LoRA та GGUF.</div>
+      </a>
+    <ul class="post-tags" aria-label="Теги">
+      <li><a class="tag-pill" data-shade="5" href="/blog/uk/tag/benchmark" aria-label="Записи з тегом Benchmark">Benchmark</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/uk/tag/moe" aria-label="Записи з тегом MoE">MoE</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/uk/tag/release" aria-label="Записи з тегом Release">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Бенчмарк V51 Vision-Mode: Qwen4-35B-A3B Ultra проти Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B та LFM3-VL-2B Бенчмарк V51 Vision-Mode: Qwen4-35B-A3B Ultra проти Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B та LFM3-VL-2B Ми зняли з експлуатації старі бенчмарки на AX-деревьях і лише підписах до скриншотів та побудували набір V51 Vision-Mode: 68 детермінованих перевірок за Turn-1 граундингом, багатохідовим відновленням через патчі/зум і живими циклами Playwright. На RTX 5090 Qwen4-35B-A3B Ultra забирає всі три візуальні треки (84.4% / 91.7% / 66.7%), а апаратна телеметрія показує, чим крихітні моделі 2B–3B платять за компроміси між обчисленнями, роздуванням KV-кешу в RAM та захисними обмежувачами. Представляємо набір бенчмарків WebBrain V51 Vision-Mode: 32 кейси маршрутизації Turn-1, 24 багатохідові сценарії візуального відновлення та 12 живих епізодів Playwright на RTX 5090 — порівняння великих open-source моделей (Qwen4-35B-A3B Ultra, Qwen3.8-Flash-Next, Inkling-2-Mini) разом із компактними моделями 2B–8B (Nanbeige4.3-3B, LingLoop-2, WebBrain Compass VLD v6 2B, LiquidAI LFM3-VL-2B). 16 грудня 2026 р. 2026-12-16 WebBrain V51 Vision Mode benchmark Qwen4-35B-A3B Ultra Qwen3.8-Flash-Next Inkling-2-Mini Nanbeige4.3-3B WebBrain LingLoop-2 WebBrain Compass VLD v6 LFM3-VL-2B browser agent benchmark Playwright E2E RTX 5090 Vision Mode Benchmark Qwen4 Qwen3.8 Inkling-2-Mini Nanbeige4.3-3B LingLoop-2 Compass VLD v6 LFM3-VL-2B" data-tags="vision-mode benchmark qwen4 qwen3-8 inkling-2-mini nanbeige4-3-3b lingloop-2 compass-vld-v6 lfm3-vl-2b">
       <a href="/blog/uk/v51-vision-mode-browser-agent-benchmark" class="post-card-link">
         <div class="post-meta">16 грудня 2026 р. &middot; 12 хв читання</div>
         <div class="post-title">Бенчмарк V51 Vision-Mode: Qwen4-35B-A3B Ultra проти Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B та LFM3-VL-2B</div>
@@ -970,16 +994,19 @@
       <details class="wb-footer-usecases">
         <summary>Приклади використання<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/use-cases/summarize-python-packages/uk/" lang="uk" dir="auto">Резюме Python-пакунка на PyPI</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/uk/" lang="uk" dir="auto">Картки зі статті Wikipedia</a>
-          <a href="/use-cases/summarize-court-opinions/uk/" lang="uk" dir="auto">Резюме рішення суду на Justia</a>
-          <a href="/use-cases/read-sec-filings/uk/" lang="uk" dir="auto">Перевірте чистий продаж у звіті 10-K на SEC EDGAR</a>
-          <a href="/use-cases/summarize-pubchem-compounds/uk/" lang="uk" dir="auto">Резюме сполуки PubChem</a>
-          <a href="/use-cases/read-patent-claims/uk/" lang="uk" dir="auto">Читаємо патентні формули простою мовою</a>
-          <a href="/use-cases/extract-job-requirements/uk/" lang="uk" dir="auto">Витягніть зарплату й вимоги вакансії</a>
-          <a href="/use-cases/summarize-property-listings/uk/" lang="uk" dir="auto">Резюме оголошення про нерухомість</a>
-          <a href="/use-cases/trace-news-sources/uk/" lang="uk" dir="auto">Простежте новину до її джерела</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/uk/" lang="uk" dir="auto">Перевірте правила скасування готельного бронювання</a>
+          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
+          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
+          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
+          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
+          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
+          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
+          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
+          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
+          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
         </div>
       </details>
         <a href="/websites/">Для сайтів</a>
@@ -1026,6 +1053,12 @@
       <a href="/blog/fa/tag/benchmark" hreflang="fa" lang="fa">فارسی</a>
       <a href="/blog/nl/tag/benchmark" hreflang="nl" lang="nl">Nederlands</a>
       <a href="/blog/de/tag/benchmark" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
     </div>
   </div>
 </footer>
@@ -1062,7 +1095,7 @@
   </script>
   <script>
     (function () {
-      const ROUTES = {"en":"/blog/tag/benchmark","hi":"/blog/hi/tag/benchmark","es":"/blog/es/tag/benchmark","fr":"/blog/fr/tag/benchmark","tr":"/blog/tr/tag/benchmark","zh":"/blog/zh/tag/benchmark","ru":"/blog/ru/tag/benchmark","uk":"/blog/uk/tag/benchmark","ar":"/blog/ar/tag/benchmark","ja":"/blog/ja/tag/benchmark","ko":"/blog/ko/tag/benchmark","id":"/blog/id/tag/benchmark","th":"/blog/th/tag/benchmark","ms":"/blog/ms/tag/benchmark","tl":"/blog/tl/tag/benchmark","he":"/blog/he/tag/benchmark","pt":"/blog/pt/tag/benchmark","vi":"/blog/vi/tag/benchmark","bn":"/blog/bn/tag/benchmark","fa":"/blog/fa/tag/benchmark","nl":"/blog/nl/tag/benchmark","de":"/blog/de/tag/benchmark"};
+      const ROUTES = {"en":"/blog/tag/benchmark","hi":"/blog/hi/tag/benchmark","es":"/blog/es/tag/benchmark","fr":"/blog/fr/tag/benchmark","tr":"/blog/tr/tag/benchmark","zh":"/blog/zh/tag/benchmark","ru":"/blog/ru/tag/benchmark","uk":"/blog/uk/tag/benchmark","ar":"/blog/ar/tag/benchmark","ja":"/blog/ja/tag/benchmark","ko":"/blog/ko/tag/benchmark","id":"/blog/id/tag/benchmark","th":"/blog/th/tag/benchmark","ms":"/blog/ms/tag/benchmark","tl":"/blog/tl/tag/benchmark","he":"/blog/he/tag/benchmark","pt":"/blog/pt/tag/benchmark","vi":"/blog/vi/tag/benchmark","bn":"/blog/bn/tag/benchmark","fa":"/blog/fa/tag/benchmark","nl":"/blog/nl/tag/benchmark","de":"/blog/de/tag/benchmark","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
       sel.addEventListener('change', function () {

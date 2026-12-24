@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebBrain-Granite-4.0-H-Tiny و REAP-50: نیازی به حلقه نیست - وبلاگ WebBrain</title>
+  <meta name="description" content="آزمایش کردیم که آیا IBM Granite 4.0 H-Tiny (7B-A1B، با ۳۶ لایه Mamba-2 و ۴ لایه Attention) برای اتوماسیون مرورگر با DOM طولانی به حلقه‌سازی عمق با اشتراک وزن نیاز دارد یا خیر. نیاز نداشت: تنظیم دقیق LoRA SFT بدون حلقه به همراه هرس متخصصان REAP-50 کالیبره‌شده برای دامنه، به دقت ۹۴.۴٪ در Long-DOM (و ۸۳.۳٪ در 64K)، ۷۲.۰٪ در BFCL v4 و ۴۷.۴۶٪ در دقت ابزار واقعی WebBrain با زمان TTFA معادل 969 ms دست یافت.">
+  <meta name="keywords" content="IBM Granite 4.0 H-Tiny, GraniteMoeHybrid, Mamba-2, MoE, REAP-50, expert pruning, browser agent, WebBrain, GGUF, llama.cpp, local LLM">
+  <meta property="og:title" content="نیازی به حلقه‌سازی Granite 4.0 H-Tiny برای عامل‌های واقعی مرورگر نداشتیم">
+  <meta property="og:description" content="چگونه LoRA SFT بدون حلقه و هرس REAP-50 کالیبره‌شده برای دامنه، یک مدل ترکیبی Mamba-2 MoE با ۱ میلیارد پارامتر فعال را به یک عامل مرورگر 64K قابل اجرا در کارت‌های گرافیک 8 GB تبدیل کرد.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/fa/webbrain-granite4-htiny-reap50-no-loop">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="نیازی به حلقه نیست: WebBrain-Granite-4.0-H-Tiny و REAP-50">
+  <meta name="twitter:description" content="۹۴.۴٪ در Long-DOM، ۸۳.۳٪ در 64K، ۷۲.۰٪ در BFCL v4 و ۴۷.۴۶٪ دقت ابزار واقعی WebBrain با TTFA برابر 969 ms — در llama.cpp استاندارد. BF16، LoRA و GGUF منتشر شدند.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/fa/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/webbrain-granite4-htiny-reap50-no-loop">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/webbrain-granite4-htiny-reap50-no-loop">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "نیازی به حلقه‌سازی Granite 4.0 H-Tiny نداشتیم: شکست دادن Qwen3.5-4B در عامل‌های واقعی مرورگر با ۱ میلیارد پارامتر فعال",
+  "description": "آزمایش کردیم که آیا IBM Granite 4.0 H-Tiny (7B-A1B، با ۳۶ لایه Mamba-2 و ۴ لایه Attention) برای اتوماسیون مرورگر با DOM طولانی به حلقه‌سازی عمق با اشتراک وزن نیاز دارد یا خیر. نیاز نداشت: تنظیم دقیق LoRA SFT بدون حلقه به همراه هرس متخصصان REAP-50 کالیبره‌شده برای دامنه، به دقت ۹۴.۴٪ در Long-DOM (و ۸۳.۳٪ در 64K)، ۷۲.۰٪ در BFCL v4 و ۴۷.۴۶٪ در دقت ابزار واقعی WebBrain با زمان TTFA معادل 969 ms دست یافت.",
+  "inLanguage": "fa-IR",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-12-24",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/fa/webbrain-granite4-htiny-reap50-no-loop"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/fa/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/fa/">خانه</a>
+        <a href="/docs/">مستندات</a>
+        <a href="/blog/fa" aria-current="page">وبلاگ</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="انتخاب زبان"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa" selected>فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="تغییر پوسته روشن / تیره" title="تغییر پوسته روشن / تیره">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">۳ دی ۱۴۰۵ &middot; 9 دقیقه مطالعه &middot; <a href="/blog/fa">&larr; همه نوشته‌ها</a></div>
+    <h1>نیازی به حلقه‌سازی Granite 4.0 H-Tiny نداشتیم: شکست دادن Qwen3.5-4B در عامل‌های واقعی مرورگر با ۱ میلیارد پارامتر فعال</h1>
+    <p class="lede">این پروژه را با انتظار ساخت <strong>GraniteLoop</strong> آغاز کردیم: نسخه‌ای با بازگشت عمق و اشتراک وزن به سبک LingLoop از مدل <a href="https://huggingface.co/ibm-granite/granite-4.0-h-tiny" target="_blank" rel="noopener">IBM Granite 4.0 H-Tiny</a> (۷ میلیارد پارامتر کل، ۱ میلیارد پارامتر فعال؛ ۳۶ لایه Mamba-2، ۴ لایه Attention و ۶۴ متخصص MoE مسیریابی‌شده). در خط مبنای فاز ۰، مدل دست‌نخورده Granite در زمینه‌سازی <code>ref_id</code> ۱۳ رقمی در Query-First Long-DOM تنها <strong>50.0%</strong> امتیاز گرفت (<strong>20.8%</strong> در DOM-First) و در 64K به <strong>22.2%</strong> رسید — نشانه‌ای کلاسیک از فشرده‌سازی حالت بازگشتی با تعداد لایه‌های توجه بسیار کم.</p>
+    <ul class="post-tags post-tags--page" aria-label="برچسب‌ها">
+      <li><a class="tag-pill" data-shade="5" href="/blog/fa/tag/benchmark" aria-label="نوشته‌های برچسب‌خورده Benchmark">Benchmark</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/fa/tag/moe" aria-label="نوشته‌های برچسب‌خورده MoE">MoE</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/fa/tag/release" aria-label="نوشته‌های برچسب‌خورده Release">Release</a></li>
+    </ul>
+<p>پیش از پرداخت هزینه ~۵۰٪ کاهش سرعت ناشی از بازگشت عمق و نگهداری یک شاخه سفارشی از <code>llama.cpp</code>، یک آزمایش کنترل‌شده سخت‌گیرانه بدون حلقه اجرا کردیم: <strong>اگر کالیبراسیون هرس را اصلاح کنیم و به Granite تک‌گذر یک آموزش SFT مناسب WebBrain بدهیم چه می‌شود؟</strong> پاسخ، فرضیه اولیه ما را کاملاً دگرگون کرد. معماری ترکیبی Mamba-2 با ۴ لایه توجه هیچ‌وقت سد راه نبود — نبود پس‌آموزش (post-training) مشکل اصلی بود.</p>
+<h2 id="apache2-0">مدل‌های منتشرشده (Apache-2.0)</h2>
+<p>هر دو مدل کامل ۶۴ متخصصه (<strong>4.23 GB Q4<em>K</em>M</strong>) و مدل هرس‌شده ۳۲ متخصصه REAP-50 کالیبره‌شده برای WebBrain (<strong>2.39 GB Q4<em>K</em>M</strong>، که در بافت 32K به راحتی درون یک GPU با 8 GB حافظه جا می‌گیرد) به صورت عمومی در قالب <strong>چک‌پوینت‌های ادغام‌شده BF16</strong>، <strong>آداپتورهای LoRA (<code>r=32</code>)</strong> و <strong>کوانتایزهای GGUF (<code>Q4_K_M</code>, <code>Q5_K_M</code>, <code>Q6_K</code>, <code>Q8_0</code>)</strong> برای نسخه استاندارد <code>llama.cpp</code> منتشر شده‌اند:</p>
+<div class="table-wrap"><table><thead><tr><th>نسخه</th><th>BF16 ادغام‌شده</th><th>آداپتور LoRA (r=32)</th><th>کوانتایزهای GGUF</th></tr></thead><tbody><tr><td><strong>64-Expert Full (7B-A1B)</strong></td><td><a href="https://huggingface.co/webbrain-one/webbrain-granite4-htiny-7b-a1b" target="_blank" rel="noopener">webbrain-granite4-htiny-7b-a1b</a></td><td><a href="https://huggingface.co/webbrain-one/webbrain-granite4-htiny-7b-a1b-lora" target="_blank" rel="noopener">webbrain-granite4-htiny-7b-a1b-lora</a></td><td><a href="https://huggingface.co/webbrain-one/webbrain-granite4-htiny-7b-a1b-gguf" target="_blank" rel="noopener">webbrain-granite4-htiny-7b-a1b-gguf</a></td></tr><tr><td><strong>32-Expert REAP-50 (3.9B-A1B)</strong></td><td><a href="https://huggingface.co/webbrain-one/webbrain-granite4-htiny-reap50-4b-a1b" target="_blank" rel="noopener">webbrain-granite4-htiny-reap50-4b-a1b</a></td><td><a href="https://huggingface.co/webbrain-one/webbrain-granite4-htiny-reap50-4b-a1b-lora" target="_blank" rel="noopener">webbrain-granite4-htiny-reap50-4b-a1b-lora</a></td><td><a href="https://huggingface.co/webbrain-one/webbrain-granite4-htiny-reap50-4b-a1b-gguf" target="_blank" rel="noopener">webbrain-granite4-htiny-reap50-4b-a1b-gguf</a></td></tr></tbody></table></div>
+<h2 id="post">نتایج بنچمارک (بدون نشت داده)</h2>
+<p>همه مدل‌ها روی همان بستر CUDA کارت RTX 5090 (<code>llama.cpp</code> b13361؛ و <code>llama.cpp-ringloop</code> برای LingLoop-2) و با هم‌پوشانی صفر بین مجموعه‌های آموزش/کالیبراسیون و <code>bfcl_v4_single_400</code>، <code>long_dom_eval</code> (۷۲ مورد در بازه 2K–32K)، <code>long_dom_64k_eval</code> (۱۸ مورد) یا <code>sft-test.jsonl</code> (۱۷۷ اپیزود واقعی کنارگذاشته‌شده WebBrain) ارزیابی شدند:</p>
+<div class="table-wrap"><table><thead><tr><th>مدل</th><th>حجم Q4<em>K</em>M</th><th>BFCL v4 (400)</th><th>Long-DOM QF (2K–32K)</th><th>Long-DOM DF (2K–32K)</th><th>64K QF (18)</th><th>Real WB ToolAcc (177)</th><th>Real WB Ref (34)</th><th>Real WB TTFA</th></tr></thead><tbody><tr><td><strong>WebBrain-Granite-4.0-H-Tiny (64e, v4)</strong></td><td>4.23 GB</td><td><strong>72.00%</strong></td><td><strong>94.4%</strong></td><td>66.7%</td><td><strong>83.3%</strong></td><td><strong>47.46%</strong></td><td>20.6%</td><td><strong>969 ms</strong></td></tr><tr><td><strong>WebBrain-Granite-4.0-H-Tiny-REAP50 (32e, v4)</strong></td><td>2.39 GB</td><td><strong>66.50%</strong></td><td><strong>95.8%</strong></td><td>79.2%</td><td><strong>77.8%</strong></td><td><strong>40.11%</strong></td><td>14.7%</td><td><strong>1,016 ms</strong></td></tr><tr><td>IBM Granite 4.0 H-Tiny Base (64e)</td><td>4.23 GB</td><td>72.75%</td><td>50.0%</td><td>20.8%</td><td>22.2%</td><td>31.07%</td><td>8.8%</td><td>1,058 ms</td></tr><tr><td>AMD Math-REAP-50 (32e, no SFT)</td><td>2.39 GB</td><td>58.50%</td><td>29.2%</td><td>12.5%</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>WebBrain-REAP-50 <code>sum</code> (32e, zero-shot)</td><td>2.39 GB</td><td>66.50%</td><td>50.0%</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Qwen3.5-4B (no-thinking, ref)</td><td>2.62 GB</td><td>75.50%</td><td>98.6%</td><td>77.8%</td><td>61.1%*</td><td>39.55%</td><td>44.1%</td><td>1,985 ms</td></tr><tr><td>WebBrain-LingLoop-2 (8B-A1.3B, ref)</td><td>4.85 GB</td><td>70.00%</td><td>65.3%</td><td>66.7%</td><td>—</td><td>28.81%</td><td>26.5%</td><td>3,936 ms</td></tr></tbody></table></div>
+<p>\*روی پرامپت دقیقاً یکسان ۱۷۲ هزار کاراکتری 64K DOM، توکنایزر Granite تعداد <strong>63,476 توکن</strong> تولید می‌کند در حالی که Qwen3.5-4B به دلیل نحوه گروه‌بندی رشته‌های ۱۳ رقمی <code>ref_id</code>، <strong>87,104 توکن (+37.3%)</strong> تولید می‌کند. در سقف بافت 88K، ۱۱ مورد از ۱۸ پرامپت Qwen3.5-4B جا گرفتند (۱۱/۱۱ صحیح، TTFA برابر 6.93 s)؛ Granite هر ۱۸/۱۸ مورد را در <strong>3.86–4.06 s</strong> TTFA پردازش کرد.</p>
+<h2 id="post-2">چه چیزهایی واقعاً کار کرد (و چه چیزهایی شکست خورد)</h2>
+<h3 id="graniteloop">۱. چرا GraniteLoop لغو شد</h3>
+<p>در اجرای کنترل‌شده <code>v1</code> ما (فقط ۱,۱۸۱ مثال با سقف 4K توکن و ۱۵.۸ دقیقه آموزش روی RTX 5090)، Granite <strong>بدون حلقه</strong> از <strong>50.0% ← 95.8%</strong> در Query-First Long-DOM (<code>8K=100%</code>، <code>16K=100%</code>، <code>32K=88.9%</code>) و از <strong>20.8% ← 84.7%</strong> در DOM-First جهش کرد — و هم Qwen3.5-4B (77.8%) و هم LingLoop-2 (66.7%) را با صفر شناسه توهم‌زده شکست داد. این نتیجه فوراً تکلیف مرحله تصمیم‌گیری را روشن کرد: بازگشت عمق فقط استنتاج را ۲ برابر کند می‌کرد و نیازمند نگهداری یک موتور سفارشی بود.</p>
+<h3 id="saliency-reap50">۲. چرا داده‌های کالیبراسیون و فرمول برجستگی (Saliency) سرنوشت REAP-50 را تعیین می‌کنند</h3>
+<p>چک‌پوینت عمومی <code>granite-4.0-h-tiny-reap-50-llmcompressor</code> از AMD با استفاده از ۱۲۸ نمونه ریاضی، ۶۴ متخصص را به ۳۲ متخصص هرس می‌کند. در وظایف مرورگر، این کار <strong>-14.25 واحد درصد</strong> در BFCL (<code>72.75% ← 58.50%</code>) و <strong>-20.8 واحد درصد</strong> در Query-First Long-DOM (<code>50.0% ← 29.2%</code>) هزینه دارد.</p>
+<p>ما REAP-50 را در یک گذر رو به جلو روی ۱۶۰ ردپای WebBrain، Long-DOM جداگانه و فراخوانی عمومی توابع (۱۹۵.۸ هزار توکن) بازکالیبره کردیم و پیش از هرگونه آموزش، سه فرمول برجستگی را مقایسه نمودیم:</p>
+<ul><li><strong><code>mean</code> (میانگین رسمی REAP):</strong> BFCL 60.50%، Long-DOM QF 34.7%.</li><li><strong><code>asst</code> (وزن‌دهی‌شده بر اساس فراخوانی دستیار/ابزار):</strong> BFCL <strong>69.50%</strong> (+11.0 pp نسبت به AMD)، اما 32K Long-DOM به 5.6% سقوط کرد زیرا متخصصان خواندن پرامپت‌های طولانی هرس شده بودند.</li><li><strong><code>sum</code> (نرم فعال‌سازی وزن‌دهی‌شده با فراوانی):</strong> BFCL <strong>66.50%</strong> (+8.0 pp نسبت به AMD) و <strong>50.0% Long-DOM QF</strong> — <strong>افت صفر در زمینه‌سازی</strong> در هرس ۵۰٪ (<code>16K=50.0%</code>, <code>32K=44.4%</code>). میانگین هم‌پوشانی ژاکارد در هر لایه نسبت به ماسک AMD تنها <strong>0.472</strong> است (حدود ۱۱.۵ متخصص متفاوت در هر لایه).</li></ul>
+<p>حتی بهتر از آن، تأیید کردیم که بلوک‌های Q4<em>K/Q6</em>K GGUF هرگز از مرز متخصصان عبور نمی‌کنند؛ بنابراین برش دادن هر Granite GGUF ۶۴ متخصصه به یک مدل دقیق ۳۲ متخصصه با حجم 2.39 GB روی CPU تنها <strong>~20 ثانیه</strong> زمان می‌برد.</p>
+<h3 id="v1-v2-v3-v4">۳. رفع دو باگ ظریف در آموزش (<code>v1 → v2 → v3 → v4</code>)</h3>
+<ul><li><strong>افت BFCL در <code>v1</code> (-6.25 pp):</strong> ممیزی در سطح ردیف نشان داد ۸۰٪ افت خالص ناشی از نبود نمونه‌های <strong>عدم ارتباط با ۰ فراخوانی</strong> و <strong>۲ تا ۴ فراخوانی موازی ابزار</strong> بوده است. افزودن مثال‌های متوازن غیر-BFCL برای فراخوانی‌های تکی، موازی و امتناع، بلافاصله BFCL را احیا کرد (<code>v2: 71.75%</code>, <code>v3: 75.00%</code>).</li><li><strong>بریدگی <code>ref_id</code> واقعی WebBrain در <code>v1–v3</code>:</strong> در ۱۷۷ اپیزود واقعی کنارگذاشته‌شده، <code>v3</code> در دقت ابزار از Qwen3.5-4B پیشی گرفت (<code>41.24%</code> در برابر <code>39.55%</code>) اما در زمینه‌سازی دقیق <code>ref_id</code> عقب ماند (<code>11.8%</code>). بررسی دو دلیل را آشکار کرد: کوتاه‌کننده بافت قبلی ما گاهی نوبت <code>&lt;tool_response&gt;</code> حاوی <code>ref_id</code> طلایی را حذف می‌کرد و منوهای فشرده ۶ ابزاری توزیع را نسبت به منوی ۴۶ تا ۵۰ ابزاری محیط تولید تغییر داده بودند. در <code>v4</code> (<code>2,834</code> مثال، <code>max_seq=10,240</code>)، اکیداً تضمین کردیم مشاهده <code>ref_id</code> طلایی در هر پرامپت باقی بماند و در ۳۵٪ اپیزودهای واقعی منوی کامل ۴۶–۵۰ ابزاری را ارائه دادیم — که <strong>64e <code>v4</code> را به دقت ابزار 47.46% (+16.4 pp بالاتر از پایه)، 20.6% تطابق دقیق ref و 83.3% در 64K</strong> رساند.</li></ul>
+<h2 id="mamba2-triton">آموزش ۳۹۳ برابر سریع‌تر Mamba-2 با Triton</h2>
+<p>به صورت پیش‌فرض، پیاده‌سازی ساده <code>GraniteMoeHybridMambaLayer.torch_forward</code> در <code>transformers 4.57</code> از HuggingFace یک تانسور ۶ بعدی fp32 می‌سازد که برای یک گذر رو به جلو با ۱,۰۲۴ توکن روی RTX 5090 زمان <strong>67.5 ثانیه و 28.4 GB VRAM</strong> مصرف می‌کرد. از آنجا که Mamba-2 SSD بدون حالت اولیه از نظر ریاضی با توجه خطی دروازه‌دار اسکالر (<code>chunk_simple_gla(q=C, k=B, v=x*dt, g=A*dt, scale=1.0)</code>) یکسان است، پچ کردن <code>torch_forward</code> با کرنل ادغام‌شده Triton در <code>fla-core</code> زمان گذر رو به جلو را برای <code>L=1024</code> به <strong>172 ms</strong> کاهش داد (منطبق با گرادیان‌های رو به جلو و عقب ساده در محدوده خطای نسبی L2 معادل 0.4–0.7% در bf16). ترکیب این روش با <code>torch._grouped_mm</code> برای متخصصان MoE و پروجکشن <code>lm_head</code> فقط برای بخش دستیار از طریق <code>logits_to_keep</code>، کل آموزش LoRA در <code>max_seq=10,240</code> را به راحتی زیر <strong>18 GB VRAM</strong> نگه داشت.</p>
+<h2 id="8-gb-polaris-vulkan">اجرا روی کارت‌های گرافیک قدیمی 8 GB (نکته Polaris Vulkan)</h2>
+<p>روی کارت <strong>AMD Radeon Pro WX 5100 (8 GB, Windows Vulkan)</strong> محصول سال ۲۰۱۶ با بافت 34K:</p>
+<ul><li>هر دو مدل <strong>Qwen3.5-4B (2.62 GB)</strong> و <strong>LingLoop-v1 (5.13 GB)</strong> در پیش‌پرکردن (prefill) 16K با خطای اتمام زمان (<code>&gt;600 s</code>) مواجه شدند.</li><li><strong>Granite REAP-50 (2.39 GB)</strong> به صورت ۱۰۰٪ روی GPU و درون <strong>5.35 GB VRAM</strong> اجرا شد و سرعت <strong>146.7–175.3 tok/s</strong> در پیش‌پرکردن و <strong>10.0–10.3 tok/s</strong> در رمزگشایی را تا انتهای <strong>32K</strong> حفظ کرد.</li></ul>
+<p>یک نکته واقعی سخت‌افزاری: روی معماری قدیمی <strong>AMD Polaris (GCN 4.0)</strong>، شیدر Vulkan <code>ssm_scan</code> دارای یک وضعیت رقابتی (race condition) است که باعث تکرار گهگاهی <code>&#39;GGGG...&#39;</code> در مدل‌های ترکیبی Granite می‌شود (روی چک‌پوینت پایه دست‌نخورده IBM نیز بازتولید شد). انتقال فقط تانسورهای اسکالر/کانولوشن SSM با حجم کمتر از <code>&lt;2 MB</code> به CPU این مشکل را ۱۰۰٪ برطرف می‌کند (۴/۴ تطابق دقیق، ۰ خرابی) و هم‌زمان سرعت پیش‌پرکردن <strong>90–100 tok/s</strong> را حفظ می‌نماید:</p>
+<pre><code class="language-bash">llama-server -m webbrain-granite4-htiny-reap50-4b-a1b-Q4_K_M.gguf \
+  -ngl 99 -c 32768 --jinja -fa on \
+  -ot ssm_a=CPU -ot ssm_conv1d=CPU -ot ssm_dt=CPU -ot ssm_d=CPU</code></pre>
+<p>روی NVIDIA CUDA، Apple Metal و درایورهای جدیدتر AMD RDNA Vulkan، بارگذاری کامل استاندارد روی GPU را بدون هیچ پرچم <code>-ot</code> اجرا کنید:</p>
+<pre><code class="language-bash">llama-server -m webbrain-granite4-htiny-7b-a1b-Q4_K_M.gguf \
+  --host 127.0.0.1 --port 8080 -ngl 99 -c 65536 --jinja -fa on</code></pre>
+<h2 id="post-3">شکاف باقی‌مانده و گام بعدی</h2>
+<p>در نوبت‌های واقعی چندنوبته <code>pageContent</code> با کاراکترهای فرار JSON و ۴۹ ابزار، Qwen3.5-4B همچنان در کپی دقیق <code>ref_id</code> پیشتاز است (<code>44.1%</code> در برابر <code>20.6%</code>)، عمدتاً به این دلیل که توجه متراکم (dense attention) در کپی کردن ارقام خام از میان کاراکترهای فرار شلوغ JSON زمانی که یک مجموعه <code>sft-train.jsonl</code> تنها شامل حدود ~۴۳۴ ردیف <code>ref_id</code> قابل راستی‌آزمایی زیر 10K توکن است، عملکرد برتری دارد. گسترش ردپاهای <code>ref_id</code> چندنوبته تأییدشده (به همراه هم‌ترازی ترجیحی DPO از <code>dpo-train.jsonl</code>) اهرم واضح بعدی است — و همچنان کاملاً بدون حلقه خواهد بود.</p>
+
+    <div class="author-box">
+      قلم <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. WebBrain با پروانه GPL-3.0-or-later روی <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a> باز است.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">مأموریت ما: هوشمندتر کردن وب.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. ساخته شده توسط <a href="https://emresokullu.com" target="_blank">امره سوکولو</a> و <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">مشارکت‌کنندگان</a>.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/fa/">افزونه مرورگر</a>
+      <details class="wb-footer-usecases">
+        <summary>موارد استفاده<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
+          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
+          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
+          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
+          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
+          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
+          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
+          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
+          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
+        </div>
+      </details>
+        <a href="/websites/">برای وب‌سایت‌ها</a>
+        <a href="/desktop/fa/">دسکتاپ</a>
+        <a href="/research/">پژوهش</a>
+        <a href="/docs/">اسناد</a>
+        <a href="/docs/fa/faq/">سوالات متداول</a>
+        <a href="/blog/">وبلاگ</a>
+        <a href="/ambassadors/">سفیران</a>
+        <a href="/privacy">سیاست حفظ حریم خصوصی</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">گزارش اشکال</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">مجوز GPL-3.0</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">مطبوعات</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">اشتراک Compass</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="WebBrain در Mastodon" title="WebBrain در Mastodon" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="WebBrain در Bluesky" title="WebBrain در Bluesky" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="WebBrain در Discord" title="WebBrain در Discord" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain در Hugging Face" title="WebBrain در Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>زبان را انتخاب کنید</span>
+      <a href="/blog/webbrain-granite4-htiny-reap50-no-loop" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/webbrain-granite4-htiny-reap50-no-loop" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/webbrain-granite4-htiny-reap50-no-loop" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/webbrain-granite4-htiny-reap50-no-loop" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/webbrain-granite4-htiny-reap50-no-loop" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/webbrain-granite4-htiny-reap50-no-loop" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/webbrain-granite4-htiny-reap50-no-loop" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/webbrain-granite4-htiny-reap50-no-loop" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/webbrain-granite4-htiny-reap50-no-loop" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/webbrain-granite4-htiny-reap50-no-loop" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/webbrain-granite4-htiny-reap50-no-loop" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/webbrain-granite4-htiny-reap50-no-loop" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/webbrain-granite4-htiny-reap50-no-loop" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/webbrain-granite4-htiny-reap50-no-loop" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/webbrain-granite4-htiny-reap50-no-loop" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/webbrain-granite4-htiny-reap50-no-loop" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/webbrain-granite4-htiny-reap50-no-loop" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/webbrain-granite4-htiny-reap50-no-loop" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/webbrain-granite4-htiny-reap50-no-loop" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/webbrain-granite4-htiny-reap50-no-loop" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/webbrain-granite4-htiny-reap50-no-loop" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/webbrain-granite4-htiny-reap50-no-loop" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/webbrain-granite4-htiny-reap50-no-loop","hi":"/blog/hi/webbrain-granite4-htiny-reap50-no-loop","es":"/blog/es/webbrain-granite4-htiny-reap50-no-loop","fr":"/blog/fr/webbrain-granite4-htiny-reap50-no-loop","tr":"/blog/tr/webbrain-granite4-htiny-reap50-no-loop","zh":"/blog/zh/webbrain-granite4-htiny-reap50-no-loop","ru":"/blog/ru/webbrain-granite4-htiny-reap50-no-loop","uk":"/blog/uk/webbrain-granite4-htiny-reap50-no-loop","ar":"/blog/ar/webbrain-granite4-htiny-reap50-no-loop","ja":"/blog/ja/webbrain-granite4-htiny-reap50-no-loop","ko":"/blog/ko/webbrain-granite4-htiny-reap50-no-loop","id":"/blog/id/webbrain-granite4-htiny-reap50-no-loop","th":"/blog/th/webbrain-granite4-htiny-reap50-no-loop","ms":"/blog/ms/webbrain-granite4-htiny-reap50-no-loop","tl":"/blog/tl/webbrain-granite4-htiny-reap50-no-loop","he":"/blog/he/webbrain-granite4-htiny-reap50-no-loop","pt":"/blog/pt/webbrain-granite4-htiny-reap50-no-loop","vi":"/blog/vi/webbrain-granite4-htiny-reap50-no-loop","bn":"/blog/bn/webbrain-granite4-htiny-reap50-no-loop","fa":"/blog/fa/webbrain-granite4-htiny-reap50-no-loop","nl":"/blog/nl/webbrain-granite4-htiny-reap50-no-loop","de":"/blog/de/webbrain-granite4-htiny-reap50-no-loop","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

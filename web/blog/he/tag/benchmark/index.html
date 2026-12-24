@@ -892,6 +892,18 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "לא היינו צריכים להריץ את Granite 4.0 H-Tiny בלולאה: עוקפים את Qwen3.5-4B בסוכני דפדפן אמיתיים עם 1B פרמטרים פעילים",
+      "url": "https://webbrain.one/blog/he/webbrain-granite4-htiny-reap50-no-loop",
+      "datePublished": "2026-12-24",
+      "description": "בדקנו האם IBM Granite 4.0 H-Tiny (7B-A1B, 36 שכבות Mamba-2 + 4 שכבות Attention) זקוק ללולאת עומק עם שיתוף משקולות עבור אוטומציית דפדפן ב-DOM ארוך. התשובה היא לא: LoRA SFT ללא לולאה יחד עם גיזום מומחים REAP-50 מכויל-דומיין הגיעו ל-94.4% ב-Long-DOM (83.3% ב-64K), ל-72.0% ב-BFCL v4, ול-47.46% דיוק כלים אמיתי ב-WebBrain עם TTFA של 969 ms.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "בנצ'מרק מצב החזון V51: Qwen4-35B-A3B Ultra מול Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B ו־LFM3-VL-2B",
       "url": "https://webbrain.one/blog/he/v51-vision-mode-browser-agent-benchmark",
       "datePublished": "2026-12-16",
@@ -915,7 +927,7 @@
         <a href="/he/">דף הבית</a>
         <a href="/docs/">תיעוד</a>
         <a href="/blog/he" aria-current="page">בלוג</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="בחר שפה"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he" selected>עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="בחר שפה"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he" selected>עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="החלפת ערכת נושא בהירה / כהה" title="החלפת ערכת נושא בהירה / כהה">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -933,10 +945,22 @@
   <main>
     <p class="tag-back"><a href="/blog/he">&larr; כל הפוסטים</a></p>
     <h1 class="tag-title">פוסטים מתויגים Benchmark</h1>
-    <p class="tag-count">רשימה אחת</p>
+    <p class="tag-count">2 רשימות</p>
 
     <div class="post-list">
-      <article class="post-card" data-search="בנצ&#39;מרק מצב החזון V51: Qwen4-35B-A3B Ultra מול Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B ו־LFM3-VL-2B בנצ&#39;מרק מצב החזון V51: Qwen4-35B-A3B Ultra מול Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B ו־LFM3-VL-2B החלפנו את בנצ&#39;מרקי עץ הנגישות הוותיקים וכתוביות צילומי המסך בלבד שלנו ובנינו את ערכת V51 במצב החזון: 68 בדיקות דטרמיניסטיות המקפות grounding ב־Turn-1, שחזור patch/zoom רב־סיבובי ולולאות Playwright חיות. על RTX 5090, ‏Qwen4-35B-A3B Ultra שולט בשלושת מסלולי החזון (84.4% / 91.7% / 66.7%), בעוד שהטלמטריה של החומרה שלנו מראה מדוע מודלים זעירים בגודל 2B–3B מתפשרים באופן שונה על עיבוד, נפיחות בזיכרון KV-cache ומנגנוני הגנה ובטיחות. הצגת ערכת הבנצ&#39;מרק של מצב החזון V51 ב־WebBrain על פני 32 מקרי ניתוב Turn-1, 24 תרחישי שחזור חזותי רבי־סיבוב ו־12 פרקי Playwright חיים על RTX 5090 — השוואה בין מודלים מרכזיים בקוד פתוח (Qwen4-35B-A3B Ultra, Qwen3.8-Flash-Next, Inkling-2-Mini) לצד מודלים קומפקטיים בגודל 2B–8B (Nanbeige4.3-3B, LingLoop-2, WebBrain Compass VLD v6 2B, LiquidAI LFM3-VL-2B). 16 בדצמבר 2026 2026-12-16 WebBrain V51 Vision Mode benchmark Qwen4-35B-A3B Ultra Qwen3.8-Flash-Next Inkling-2-Mini Nanbeige4.3-3B WebBrain LingLoop-2 WebBrain Compass VLD v6 LFM3-VL-2B browser agent benchmark Playwright E2E RTX 5090 Vision Mode Benchmark Qwen4 Qwen3.8 Inkling-2-Mini Nanbeige4.3-3B LingLoop-2 Compass VLD v6 LFM3-VL-2B" data-tags="vision-mode benchmark qwen4 qwen3-8 inkling-2-mini nanbeige4-3-3b lingloop-2 compass-vld-v6 lfm3-vl-2b">
+      <article class="post-card" data-search="לא היינו צריכים להריץ את Granite 4.0 H-Tiny בלולאה: עוקפים את Qwen3.5-4B בסוכני דפדפן אמיתיים עם 1B פרמטרים פעילים לא היינו צריכים להריץ את Granite 4.0 H-Tiny בלולאה: עוקפים את Qwen3.5-4B בסוכני דפדפן אמיתיים עם 1B פרמטרים פעילים יצאנו לדרך כדי לבנות את GraniteLoop — גרסה רקורסיבית-לעומק של IBM Granite 4.0 H-Tiny (7B סך הכול, 1B פעילים) — כדי להתגבר על ציון הבסיס של 50% ב-Long-DOM grounding. ניסויי אבלציה מבוקרים הוכיחו שארכיטקטורת ה-4-attention ההיברידית כלל לא הייתה צוואר הבקבוק: LoRA SFT סטנדרטי במעבר יחיד הגיע ל-94.4% ב-DOM של 2K–32K, ל-83.3% ב-64K, ול-47.46% ב-177 סבבי WebBrain אמיתיים (מהיר פי 2–4 מ-Qwen3.5-4B ומ-LingLoop-2). אנו משחררים הן את מודל ה-64 מומחים (4.23 GB) והן את מודל ה-32 מומחים הגזום REAP-50 (2.39 GB) בפורמטי BF16, LoRA ו-GGUF ב-HuggingFace. בדקנו האם IBM Granite 4.0 H-Tiny (7B-A1B, 36 שכבות Mamba-2 + 4 שכבות Attention) זקוק ללולאת עומק עם שיתוף משקולות עבור אוטומציית דפדפן ב-DOM ארוך. התשובה היא לא: LoRA SFT ללא לולאה יחד עם גיזום מומחים REAP-50 מכויל-דומיין הגיעו ל-94.4% ב-Long-DOM (83.3% ב-64K), ל-72.0% ב-BFCL v4, ול-47.46% דיוק כלים אמיתי ב-WebBrain עם TTFA של 969 ms. 24 בדצמבר 2026 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
+      <a href="/blog/he/webbrain-granite4-htiny-reap50-no-loop" class="post-card-link">
+        <div class="post-meta">24 בדצמבר 2026 &middot; 9 דקות קריאה</div>
+        <div class="post-title">לא היינו צריכים להריץ את Granite 4.0 H-Tiny בלולאה: עוקפים את Qwen3.5-4B בסוכני דפדפן אמיתיים עם 1B פרמטרים פעילים</div>
+        <div class="post-excerpt">יצאנו לדרך כדי לבנות את GraniteLoop — גרסה רקורסיבית-לעומק של IBM Granite 4.0 H-Tiny (7B סך הכול, 1B פעילים) — כדי להתגבר על ציון הבסיס של 50% ב-Long-DOM grounding. ניסויי אבלציה מבוקרים הוכיחו שארכיטקטורת ה-4-attention ההיברידית כלל לא הייתה צוואר הבקבוק: LoRA SFT סטנדרטי במעבר יחיד הגיע ל-94.4% ב-DOM של 2K–32K, ל-83.3% ב-64K, ול-47.46% ב-177 סבבי WebBrain אמיתיים (מהיר פי 2–4 מ-Qwen3.5-4B ומ-LingLoop-2). אנו משחררים הן את מודל ה-64 מומחים (4.23 GB) והן את מודל ה-32 מומחים הגזום REAP-50 (2.39 GB) בפורמטי BF16, LoRA ו-GGUF ב-HuggingFace.</div>
+      </a>
+    <ul class="post-tags" aria-label="תגיות">
+      <li><a class="tag-pill" data-shade="5" href="/blog/he/tag/benchmark" aria-label="פוסטים מתויגים Benchmark">Benchmark</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/he/tag/moe" aria-label="פוסטים מתויגים MoE">MoE</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/he/tag/release" aria-label="פוסטים מתויגים Release">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="בנצ&#39;מרק מצב החזון V51: Qwen4-35B-A3B Ultra מול Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B ו־LFM3-VL-2B בנצ&#39;מרק מצב החזון V51: Qwen4-35B-A3B Ultra מול Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B ו־LFM3-VL-2B החלפנו את בנצ&#39;מרקי עץ הנגישות הוותיקים וכתוביות צילומי המסך בלבד שלנו ובנינו את ערכת V51 במצב החזון: 68 בדיקות דטרמיניסטיות המקפות grounding ב־Turn-1, שחזור patch/zoom רב־סיבובי ולולאות Playwright חיות. על RTX 5090, ‏Qwen4-35B-A3B Ultra שולט בשלושת מסלולי החזון (84.4% / 91.7% / 66.7%), בעוד שהטלמטריה של החומרה שלנו מראה מדוע מודלים זעירים בגודל 2B–3B מתפשרים באופן שונה על עיבוד, נפיחות בזיכרון KV-cache ומנגנוני הגנה ובטיחות. הצגת ערכת הבנצ&#39;מרק של מצב החזון V51 ב־WebBrain על פני 32 מקרי ניתוב Turn-1, 24 תרחישי שחזור חזותי רבי־סיבוב ו־12 פרקי Playwright חיים על RTX 5090 — השוואה בין מודלים מרכזיים בקוד פתוח (Qwen4-35B-A3B Ultra, Qwen3.8-Flash-Next, Inkling-2-Mini) לצד מודלים קומפקטיים בגודל 2B–8B (Nanbeige4.3-3B, LingLoop-2, WebBrain Compass VLD v6 2B, LiquidAI LFM3-VL-2B). 16 בדצמבר 2026 2026-12-16 WebBrain V51 Vision Mode benchmark Qwen4-35B-A3B Ultra Qwen3.8-Flash-Next Inkling-2-Mini Nanbeige4.3-3B WebBrain LingLoop-2 WebBrain Compass VLD v6 LFM3-VL-2B browser agent benchmark Playwright E2E RTX 5090 Vision Mode Benchmark Qwen4 Qwen3.8 Inkling-2-Mini Nanbeige4.3-3B LingLoop-2 Compass VLD v6 LFM3-VL-2B" data-tags="vision-mode benchmark qwen4 qwen3-8 inkling-2-mini nanbeige4-3-3b lingloop-2 compass-vld-v6 lfm3-vl-2b">
       <a href="/blog/he/v51-vision-mode-browser-agent-benchmark" class="post-card-link">
         <div class="post-meta">16 בדצמבר 2026 &middot; 12 דקות קריאה</div>
         <div class="post-title">בנצ&#39;מרק מצב החזון V51: Qwen4-35B-A3B Ultra מול Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B ו־LFM3-VL-2B</div>
@@ -970,16 +994,19 @@
       <details class="wb-footer-usecases">
         <summary>דוגמאות לשימוש<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/use-cases/summarize-python-packages/he/" lang="he" dir="auto">לסכם חבילת Python ב-PyPI</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/he/" lang="he" dir="auto">ליצור כרטיסי זיכרון ממאמר ויקיפדיה</a>
-          <a href="/use-cases/summarize-court-opinions/he/" lang="he" dir="auto">לסכם פסיקה ב-Justia</a>
-          <a href="/use-cases/read-sec-filings/he/" lang="he" dir="auto">לבדוק הכנסות נטו בדוח 10-K ב-SEC EDGAR</a>
-          <a href="/use-cases/summarize-pubchem-compounds/he/" lang="he" dir="auto">לסכם תרכובת ב-PubChem</a>
-          <a href="/use-cases/read-patent-claims/he/" lang="he" dir="auto">לקרוא טענות פטנט באנגלית פשוטה</a>
-          <a href="/use-cases/extract-job-requirements/he/" lang="he" dir="auto">לחלץ שכר ודרישות תפקיד</a>
-          <a href="/use-cases/summarize-property-listings/he/" lang="he" dir="auto">לסכם רישום נכס</a>
-          <a href="/use-cases/trace-news-sources/he/" lang="he" dir="auto">לעקוב אחרי ידיעה עד למקורה</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/he/" lang="he" dir="auto">לבדוק כללי ביטול במלון</a>
+          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
+          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
+          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
+          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
+          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
+          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
+          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
+          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
+          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
         </div>
       </details>
         <a href="/websites/">לאתרים</a>
@@ -1026,6 +1053,12 @@
       <a href="/blog/fa/tag/benchmark" hreflang="fa" lang="fa">فارسی</a>
       <a href="/blog/nl/tag/benchmark" hreflang="nl" lang="nl">Nederlands</a>
       <a href="/blog/de/tag/benchmark" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
     </div>
   </div>
 </footer>
@@ -1062,7 +1095,7 @@
   </script>
   <script>
     (function () {
-      const ROUTES = {"en":"/blog/tag/benchmark","hi":"/blog/hi/tag/benchmark","es":"/blog/es/tag/benchmark","fr":"/blog/fr/tag/benchmark","tr":"/blog/tr/tag/benchmark","zh":"/blog/zh/tag/benchmark","ru":"/blog/ru/tag/benchmark","uk":"/blog/uk/tag/benchmark","ar":"/blog/ar/tag/benchmark","ja":"/blog/ja/tag/benchmark","ko":"/blog/ko/tag/benchmark","id":"/blog/id/tag/benchmark","th":"/blog/th/tag/benchmark","ms":"/blog/ms/tag/benchmark","tl":"/blog/tl/tag/benchmark","he":"/blog/he/tag/benchmark","pt":"/blog/pt/tag/benchmark","vi":"/blog/vi/tag/benchmark","bn":"/blog/bn/tag/benchmark","fa":"/blog/fa/tag/benchmark","nl":"/blog/nl/tag/benchmark","de":"/blog/de/tag/benchmark"};
+      const ROUTES = {"en":"/blog/tag/benchmark","hi":"/blog/hi/tag/benchmark","es":"/blog/es/tag/benchmark","fr":"/blog/fr/tag/benchmark","tr":"/blog/tr/tag/benchmark","zh":"/blog/zh/tag/benchmark","ru":"/blog/ru/tag/benchmark","uk":"/blog/uk/tag/benchmark","ar":"/blog/ar/tag/benchmark","ja":"/blog/ja/tag/benchmark","ko":"/blog/ko/tag/benchmark","id":"/blog/id/tag/benchmark","th":"/blog/th/tag/benchmark","ms":"/blog/ms/tag/benchmark","tl":"/blog/tl/tag/benchmark","he":"/blog/he/tag/benchmark","pt":"/blog/pt/tag/benchmark","vi":"/blog/vi/tag/benchmark","bn":"/blog/bn/tag/benchmark","fa":"/blog/fa/tag/benchmark","nl":"/blog/nl/tag/benchmark","de":"/blog/de/tag/benchmark","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
       sel.addEventListener('change', function () {

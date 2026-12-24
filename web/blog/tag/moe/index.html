@@ -23,6 +23,27 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="canonical" href="https://webbrain.one/blog/tag/moe">
   <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/tag/moe">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/tag/moe">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/tag/moe">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/tag/moe">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/tag/moe">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/tag/moe">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/tag/moe">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/tag/moe">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/tag/moe">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/tag/moe">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/tag/moe">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/tag/moe">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/tag/moe">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/tag/moe">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/tag/moe">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/tag/moe">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/tag/moe">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/tag/moe">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/tag/moe">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/tag/moe">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/tag/moe">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/tag/moe">
   <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/tag/moe">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -871,6 +892,18 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "We Didn't Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters",
+      "url": "https://webbrain.one/blog/webbrain-granite4-htiny-reap50-no-loop",
+      "datePublished": "2026-12-24",
+      "description": "We tested whether IBM Granite 4.0 H-Tiny (7B-A1B, 36 Mamba-2 + 4 Attention layers) needed weight-shared depth looping for long-DOM browser automation. It didn't: loop-free LoRA SFT plus domain-calibrated REAP-50 expert pruning hit 94.4% Long-DOM (83.3% at 64K), 72.0% BFCL v4, and 47.46% real WebBrain tool accuracy at 969 ms TTFA.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "Nemotron-Labs Cascade-3 30B-A3B: NVIDIA's open agentic-coding MoE finally has GGUF quants",
       "url": "https://webbrain.one/blog/nemotron-cascade-3-30b-a3b",
       "datePublished": "2026-12-23",
@@ -894,7 +927,7 @@
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>
         <a href="/blog" aria-current="page">Blog</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light / dark theme" title="Toggle light / dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -912,10 +945,22 @@
   <main>
     <p class="tag-back"><a href="/blog">&larr; All posts</a></p>
     <h1 class="tag-title">Posts tagged MoE</h1>
-    <p class="tag-count">1 note</p>
+    <p class="tag-count">2 notes</p>
 
     <div class="post-list">
-      <article class="post-card" data-search="Nemotron-Labs Cascade-3 30B-A3B: NVIDIA&#39;s open agentic-coding MoE finally has GGUF quants Nemotron-Labs Cascade-3 30B-A3B: NVIDIA&#39;s open agentic-coding MoE finally has GGUF quants Cascade-3 is NVIDIA&#39;s third-generation open agentic-coding model: a 31.6B Nemotron-H hybrid (23 Mamba, 23 MoE, 6 attention layers) with 3B active parameters, trained on nearly 1M coding and terminal environments. It matches Qwen4-35B-A3B on Terminal-Bench 2.1 at 3B active, posts 75.7 on SWE-bench Verified, and 97 quantization repos mean it finally runs locally — Q4_K_M at ~24.7 GB fits a 32 GB card or a 2x16 GB stack. NVIDIA released Nemotron-Labs Cascade-3 30B-A3B on December 18, 2026: a 30B Mamba-hybrid MoE with 3B active parameters, post-trained for agentic coding with Cascade RL, and now available as GGUF quants from ~16.7 GiB. SWE-bench Verified 75.7 and Terminal-Bench 2.1 85.3, all vendor-reported for now. December 23, 2026 2026-12-23 Nemotron-Labs Cascade-3 NVIDIA Nemotron 30B-A3B MoE Mamba Nemotron-H agentic coding SWE-bench Terminal-Bench GGUF local LLM NVIDIA Nemotron MoE" data-tags="nvidia nemotron moe">
+      <article class="post-card" data-search="We Didn&#39;t Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters We Didn&#39;t Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters We set out to build GraniteLoop — a depth-recurrent version of IBM Granite 4.0 H-Tiny (7B total, 1B active) — to overcome its 50% base Long-DOM grounding score. Controlled ablations proved the 4-attention hybrid architecture was not the bottleneck at all: standard single-pass LoRA SFT hit 94.4% on 2K–32K DOM, 83.3% at 64K, and 47.46% on 177 real WebBrain turns (2×–4× faster than Qwen3.5-4B and LingLoop-2). We are releasing both the 64-expert (4.23 GB) and domain-pruned 32-expert REAP-50 (2.39 GB) models as BF16, LoRA, and GGUF on HuggingFace. We tested whether IBM Granite 4.0 H-Tiny (7B-A1B, 36 Mamba-2 + 4 Attention layers) needed weight-shared depth looping for long-DOM browser automation. It didn&#39;t: loop-free LoRA SFT plus domain-calibrated REAP-50 expert pruning hit 94.4% Long-DOM (83.3% at 64K), 72.0% BFCL v4, and 47.46% real WebBrain tool accuracy at 969 ms TTFA. December 24, 2026 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
+      <a href="/blog/webbrain-granite4-htiny-reap50-no-loop" class="post-card-link">
+        <div class="post-meta">December 24, 2026 &middot; 9 min read</div>
+        <div class="post-title">We Didn&#39;t Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters</div>
+        <div class="post-excerpt">We set out to build GraniteLoop — a depth-recurrent version of IBM Granite 4.0 H-Tiny (7B total, 1B active) — to overcome its 50% base Long-DOM grounding score. Controlled ablations proved the 4-attention hybrid architecture was not the bottleneck at all: standard single-pass LoRA SFT hit 94.4% on 2K–32K DOM, 83.3% at 64K, and 47.46% on 177 real WebBrain turns (2×–4× faster than Qwen3.5-4B and LingLoop-2). We are releasing both the 64-expert (4.23 GB) and domain-pruned 32-expert REAP-50 (2.39 GB) models as BF16, LoRA, and GGUF on HuggingFace.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/benchmark" aria-label="Posts tagged Benchmark">Benchmark</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/moe" aria-label="Posts tagged MoE">MoE</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/release" aria-label="Posts tagged Release">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Nemotron-Labs Cascade-3 30B-A3B: NVIDIA&#39;s open agentic-coding MoE finally has GGUF quants Nemotron-Labs Cascade-3 30B-A3B: NVIDIA&#39;s open agentic-coding MoE finally has GGUF quants Cascade-3 is NVIDIA&#39;s third-generation open agentic-coding model: a 31.6B Nemotron-H hybrid (23 Mamba, 23 MoE, 6 attention layers) with 3B active parameters, trained on nearly 1M coding and terminal environments. It matches Qwen4-35B-A3B on Terminal-Bench 2.1 at 3B active, posts 75.7 on SWE-bench Verified, and 97 quantization repos mean it finally runs locally — Q4_K_M at ~24.7 GB fits a 32 GB card or a 2x16 GB stack. NVIDIA released Nemotron-Labs Cascade-3 30B-A3B on December 18, 2026: a 30B Mamba-hybrid MoE with 3B active parameters, post-trained for agentic coding with Cascade RL, and now available as GGUF quants from ~16.7 GiB. SWE-bench Verified 75.7 and Terminal-Bench 2.1 85.3, all vendor-reported for now. December 23, 2026 2026-12-23 Nemotron-Labs Cascade-3 NVIDIA Nemotron 30B-A3B MoE Mamba Nemotron-H agentic coding SWE-bench Terminal-Bench GGUF local LLM NVIDIA Nemotron MoE" data-tags="nvidia nemotron moe">
       <a href="/blog/nemotron-cascade-3-30b-a3b" class="post-card-link">
         <div class="post-meta">December 23, 2026 &middot; 8 min read</div>
         <div class="post-title">Nemotron-Labs Cascade-3 30B-A3B: NVIDIA&#39;s open agentic-coding MoE finally has GGUF quants</div>
@@ -981,27 +1026,33 @@
     <div class="wb-footer-languages">
       <span>Select language</span>
       <a href="/blog/tag/moe" hreflang="en" lang="en">English</a>
-      <a href="/blog/hi" hreflang="hi" lang="hi">हिन्दी</a>
-      <a href="/blog/es" hreflang="es" lang="es">Español</a>
-      <a href="/blog/fr" hreflang="fr" lang="fr">Français</a>
-      <a href="/blog/tr" hreflang="tr" lang="tr">Türkçe</a>
-      <a href="/blog/zh" hreflang="zh" lang="zh">中文</a>
-      <a href="/blog/ru" hreflang="ru" lang="ru">Русский</a>
-      <a href="/blog/uk" hreflang="uk" lang="uk">Українська</a>
-      <a href="/blog/ar" hreflang="ar" lang="ar">العربية</a>
-      <a href="/blog/ja" hreflang="ja" lang="ja">日本語</a>
-      <a href="/blog/ko" hreflang="ko" lang="ko">한국어</a>
-      <a href="/blog/id" hreflang="id" lang="id">Bahasa Indonesia</a>
-      <a href="/blog/th" hreflang="th" lang="th">ไทย</a>
-      <a href="/blog/ms" hreflang="ms" lang="ms">Bahasa Melayu</a>
-      <a href="/blog/tl" hreflang="tl" lang="tl">Filipino</a>
-      <a href="/blog/he" hreflang="he" lang="he">עברית</a>
-      <a href="/blog/pt" hreflang="pt" lang="pt">Português</a>
-      <a href="/blog/vi" hreflang="vi" lang="vi">Tiếng Việt</a>
-      <a href="/blog/bn" hreflang="bn" lang="bn">বাংলা</a>
-      <a href="/blog/fa" hreflang="fa" lang="fa">فارسی</a>
-      <a href="/blog/nl" hreflang="nl" lang="nl">Nederlands</a>
-      <a href="/blog/de" hreflang="de" lang="de">Deutsch</a>
+      <a href="/blog/hi/tag/moe" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/tag/moe" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/tag/moe" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/tag/moe" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/tag/moe" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/tag/moe" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/tag/moe" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/tag/moe" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/tag/moe" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/tag/moe" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/tag/moe" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/tag/moe" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/tag/moe" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/tag/moe" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/tag/moe" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/tag/moe" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/tag/moe" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/tag/moe" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/tag/moe" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/tag/moe" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/tag/moe" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
     </div>
   </div>
 </footer>
@@ -1038,7 +1089,7 @@
   </script>
   <script>
     (function () {
-      const ROUTES = {"en":"/blog/tag/moe","hi":"/blog/hi","es":"/blog/es","fr":"/blog/fr","tr":"/blog/tr","zh":"/blog/zh","ru":"/blog/ru","uk":"/blog/uk","ar":"/blog/ar","ja":"/blog/ja","ko":"/blog/ko","id":"/blog/id","th":"/blog/th","ms":"/blog/ms","tl":"/blog/tl","he":"/blog/he","pt":"/blog/pt","vi":"/blog/vi","bn":"/blog/bn","fa":"/blog/fa","nl":"/blog/nl","de":"/blog/de"};
+      const ROUTES = {"en":"/blog/tag/moe","hi":"/blog/hi/tag/moe","es":"/blog/es/tag/moe","fr":"/blog/fr/tag/moe","tr":"/blog/tr/tag/moe","zh":"/blog/zh/tag/moe","ru":"/blog/ru/tag/moe","uk":"/blog/uk/tag/moe","ar":"/blog/ar/tag/moe","ja":"/blog/ja/tag/moe","ko":"/blog/ko/tag/moe","id":"/blog/id/tag/moe","th":"/blog/th/tag/moe","ms":"/blog/ms/tag/moe","tl":"/blog/tl/tag/moe","he":"/blog/he/tag/moe","pt":"/blog/pt/tag/moe","vi":"/blog/vi/tag/moe","bn":"/blog/bn/tag/moe","fa":"/blog/fa/tag/moe","nl":"/blog/nl/tag/moe","de":"/blog/de/tag/moe","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
       sel.addEventListener('change', function () {

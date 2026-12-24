@@ -892,6 +892,18 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "We Didn't Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters",
+      "url": "https://webbrain.one/blog/webbrain-granite4-htiny-reap50-no-loop",
+      "datePublished": "2026-12-24",
+      "description": "We tested whether IBM Granite 4.0 H-Tiny (7B-A1B, 36 Mamba-2 + 4 Attention layers) needed weight-shared depth looping for long-DOM browser automation. It didn't: loop-free LoRA SFT plus domain-calibrated REAP-50 expert pruning hit 94.4% Long-DOM (83.3% at 64K), 72.0% BFCL v4, and 47.46% real WebBrain tool accuracy at 969 ms TTFA.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "WebBrain for Websites: the WordPress plugin is out",
       "url": "https://webbrain.one/blog/webbrain-wordpress-plugin",
       "datePublished": "2026-12-23",
@@ -939,7 +951,7 @@
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>
         <a href="/blog" aria-current="page">Blog</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light / dark theme" title="Toggle light / dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -957,10 +969,22 @@
   <main>
     <p class="tag-back"><a href="/blog">&larr; All posts</a></p>
     <h1 class="tag-title">Posts tagged release</h1>
-    <p class="tag-count">3 notes</p>
+    <p class="tag-count">4 notes</p>
 
     <div class="post-list">
-      <article class="post-card" data-search="WebBrain for Websites: the WordPress plugin is out WebBrain for Websites: the WordPress plugin is out The AI assistant for your WordPress site is out. See how to install the updated plugin ZIP and configure the optional visitor consent gate. WebBrain for Websites brings the AI assistant to your WordPress site. See the release and installation instructions, including visitor consent controls. December 23, 2026 2026-12-23 WebBrain for Websites WordPress plugin AI assistant embed.js visitor consent WordPress release wordpress" data-tags="release wordpress">
+      <article class="post-card" data-search="We Didn&#39;t Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters We Didn&#39;t Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters We set out to build GraniteLoop — a depth-recurrent version of IBM Granite 4.0 H-Tiny (7B total, 1B active) — to overcome its 50% base Long-DOM grounding score. Controlled ablations proved the 4-attention hybrid architecture was not the bottleneck at all: standard single-pass LoRA SFT hit 94.4% on 2K–32K DOM, 83.3% at 64K, and 47.46% on 177 real WebBrain turns (2×–4× faster than Qwen3.5-4B and LingLoop-2). We are releasing both the 64-expert (4.23 GB) and domain-pruned 32-expert REAP-50 (2.39 GB) models as BF16, LoRA, and GGUF on HuggingFace. We tested whether IBM Granite 4.0 H-Tiny (7B-A1B, 36 Mamba-2 + 4 Attention layers) needed weight-shared depth looping for long-DOM browser automation. It didn&#39;t: loop-free LoRA SFT plus domain-calibrated REAP-50 expert pruning hit 94.4% Long-DOM (83.3% at 64K), 72.0% BFCL v4, and 47.46% real WebBrain tool accuracy at 969 ms TTFA. December 24, 2026 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
+      <a href="/blog/webbrain-granite4-htiny-reap50-no-loop" class="post-card-link">
+        <div class="post-meta">December 24, 2026 &middot; 9 min read</div>
+        <div class="post-title">We Didn&#39;t Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters</div>
+        <div class="post-excerpt">We set out to build GraniteLoop — a depth-recurrent version of IBM Granite 4.0 H-Tiny (7B total, 1B active) — to overcome its 50% base Long-DOM grounding score. Controlled ablations proved the 4-attention hybrid architecture was not the bottleneck at all: standard single-pass LoRA SFT hit 94.4% on 2K–32K DOM, 83.3% at 64K, and 47.46% on 177 real WebBrain turns (2×–4× faster than Qwen3.5-4B and LingLoop-2). We are releasing both the 64-expert (4.23 GB) and domain-pruned 32-expert REAP-50 (2.39 GB) models as BF16, LoRA, and GGUF on HuggingFace.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/benchmark" aria-label="Posts tagged Benchmark">Benchmark</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/moe" aria-label="Posts tagged MoE">MoE</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/release" aria-label="Posts tagged Release">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="WebBrain for Websites: the WordPress plugin is out WebBrain for Websites: the WordPress plugin is out The AI assistant for your WordPress site is out. See how to install the updated plugin ZIP and configure the optional visitor consent gate. WebBrain for Websites brings the AI assistant to your WordPress site. See the release and installation instructions, including visitor consent controls. December 23, 2026 2026-12-23 WebBrain for Websites WordPress plugin AI assistant embed.js visitor consent WordPress release wordpress" data-tags="release wordpress">
       <a href="/blog/webbrain-wordpress-plugin" class="post-card-link">
         <div class="post-meta">December 23, 2026 &middot; 3 min read</div>
         <div class="post-title">WebBrain for Websites: the WordPress plugin is out</div>
@@ -1068,6 +1092,12 @@
       <a href="/blog/fa/tag/release" hreflang="fa" lang="fa">فارسی</a>
       <a href="/blog/nl/tag/release" hreflang="nl" lang="nl">Nederlands</a>
       <a href="/blog/de/tag/release" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
     </div>
   </div>
 </footer>
@@ -1104,7 +1134,7 @@
   </script>
   <script>
     (function () {
-      const ROUTES = {"en":"/blog/tag/release","hi":"/blog/hi/tag/release","es":"/blog/es/tag/release","fr":"/blog/fr/tag/release","tr":"/blog/tr/tag/release","zh":"/blog/zh/tag/release","ru":"/blog/ru/tag/release","uk":"/blog/uk/tag/release","ar":"/blog/ar/tag/release","ja":"/blog/ja/tag/release","ko":"/blog/ko/tag/release","id":"/blog/id/tag/release","th":"/blog/th/tag/release","ms":"/blog/ms/tag/release","tl":"/blog/tl/tag/release","he":"/blog/he/tag/release","pt":"/blog/pt/tag/release","vi":"/blog/vi/tag/release","bn":"/blog/bn/tag/release","fa":"/blog/fa/tag/release","nl":"/blog/nl/tag/release","de":"/blog/de/tag/release"};
+      const ROUTES = {"en":"/blog/tag/release","hi":"/blog/hi/tag/release","es":"/blog/es/tag/release","fr":"/blog/fr/tag/release","tr":"/blog/tr/tag/release","zh":"/blog/zh/tag/release","ru":"/blog/ru/tag/release","uk":"/blog/uk/tag/release","ar":"/blog/ar/tag/release","ja":"/blog/ja/tag/release","ko":"/blog/ko/tag/release","id":"/blog/id/tag/release","th":"/blog/th/tag/release","ms":"/blog/ms/tag/release","tl":"/blog/tl/tag/release","he":"/blog/he/tag/release","pt":"/blog/pt/tag/release","vi":"/blog/vi/tag/release","bn":"/blog/bn/tag/release","fa":"/blog/fa/tag/release","nl":"/blog/nl/tag/release","de":"/blog/de/tag/release","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
       sel.addEventListener('change', function () {

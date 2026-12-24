@@ -892,6 +892,18 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "Granite 4.0 H-Tiny にループは不要だった：アクティブパラメータ 1B で実際のブラウザエージェントにおいて Qwen3.5-4B を上回る",
+      "url": "https://webbrain.one/blog/ja/webbrain-granite4-htiny-reap50-no-loop",
+      "datePublished": "2026-12-24",
+      "description": "IBM Granite 4.0 H-Tiny（7B-A1B、Mamba-2 36層 + Attention 4層）が長文 DOM ブラウザ自動化において重み共有の深度ループを必要とするか検証しました。結論は不要でした。ループなしの LoRA SFT とドメイン校正済み REAP-50 エキスパート枝刈りにより、969 ms TTFA で Long-DOM 94.4%（64K で 83.3%）、BFCL v4 72.0%、実 WebBrain ツール精度 47.46% を達成しました。",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "53.0.0 の新機能",
       "url": "https://webbrain.one/blog/ja/whats-new-in-53",
       "datePublished": "2026-12-19",
@@ -1995,7 +2007,7 @@
         <a href="/ja/">ホーム</a>
         <a href="/docs/">ドキュメント</a>
         <a href="/blog/ja" aria-current="page">ブログ</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="言語を選択"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja" selected>日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="言語を選択"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja" selected>日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="ライト / ダークテーマを切り替え" title="ライト / ダークテーマを切り替え">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -2025,14 +2037,26 @@
         <kbd class="search-key" aria-hidden="true">/</kbd>
       </div>
       <div class="archive-status" role="status" aria-live="polite" aria-atomic="true">
-        <span id="results-count">91 件のノート</span>
+        <span id="results-count">92 件のノート</span>
         <span class="archive-status-rule" aria-hidden="true"></span>
         <span id="page-status"></span>
       </div>
     </section>
 
     <div class="post-list" id="post-list">
-      <article class="post-card" data-search="53.0.0 の新機能 53.0.0 の新機能 ページ操作、翻訳、PDF ナビゲーション、スクリーンショットのマーキング、保存済みプロンプト、動画ダウンロードの新旧画面を並べて比較できます。 ページ上の引用を確認する機能から、スクリーンショットのマーキングやプロンプトの再利用まで、Chrome・Firefox 版 WebBrain 53.0.0 の6つの変更点をご紹介します。 2026年12月19日 2026-12-19 WebBrain 53.0.0 page actions saved prompts screenshot markup PDF navigation translation release" data-tags="release">
+      <article class="post-card" data-search="Granite 4.0 H-Tiny にループは不要だった：アクティブパラメータ 1B で実際のブラウザエージェントにおいて Qwen3.5-4B を上回る Granite 4.0 H-Tiny にループは不要だった：アクティブパラメータ 1B で実際のブラウザエージェントにおいて Qwen3.5-4B を上回る 私たちは当初、IBM Granite 4.0 H-Tiny（総パラメータ 7B、アクティブ 1B）のベース Long-DOM グラウンディングスコア 50% を克服するため、深度再帰版となる GraniteLoop の構築を目指しました。対照アブレーション実験により、4層の Attention ハイブリッド構造はボトルネックではなかったことが証明されました。標準的なシングルパス LoRA SFT だけで 2K–32K DOM にて 94.4%、64K にて 83.3%、177 の実 WebBrain ターンで 47.46%（Qwen3.5-4B および LingLoop-2 より 2×–4× 高速）を達成しました。64 エキスパート版（4.23 GB）とドメイン枝刈り済み 32 エキスパート REAP-50 版（2.39 GB）の両モデルを、BF16・LoRA・GGUF 形式で HuggingFace に公開します。 IBM Granite 4.0 H-Tiny（7B-A1B、Mamba-2 36層 + Attention 4層）が長文 DOM ブラウザ自動化において重み共有の深度ループを必要とするか検証しました。結論は不要でした。ループなしの LoRA SFT とドメイン校正済み REAP-50 エキスパート枝刈りにより、969 ms TTFA で Long-DOM 94.4%（64K で 83.3%）、BFCL v4 72.0%、実 WebBrain ツール精度 47.46% を達成しました。 2026年12月24日 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
+      <a href="/blog/ja/webbrain-granite4-htiny-reap50-no-loop" class="post-card-link">
+        <div class="post-meta">2026年12月24日 &middot; 9 分で読了</div>
+        <div class="post-title">Granite 4.0 H-Tiny にループは不要だった：アクティブパラメータ 1B で実際のブラウザエージェントにおいて Qwen3.5-4B を上回る</div>
+        <div class="post-excerpt">私たちは当初、IBM Granite 4.0 H-Tiny（総パラメータ 7B、アクティブ 1B）のベース Long-DOM グラウンディングスコア 50% を克服するため、深度再帰版となる GraniteLoop の構築を目指しました。対照アブレーション実験により、4層の Attention ハイブリッド構造はボトルネックではなかったことが証明されました。標準的なシングルパス LoRA SFT だけで 2K–32K DOM にて 94.4%、64K にて 83.3%、177 の実 WebBrain ターンで 47.46%（Qwen3.5-4B および LingLoop-2 より 2×–4× 高速）を達成しました。64 エキスパート版（4.23 GB）とドメイン枝刈り済み 32 エキスパート REAP-50 版（2.39 GB）の両モデルを、BF16・LoRA・GGUF 形式で HuggingFace に公開します。</div>
+      </a>
+    <ul class="post-tags" aria-label="タグ">
+      <li><a class="tag-pill" data-shade="5" href="/blog/ja/tag/benchmark" aria-label="Benchmark のタグを付けた記事">Benchmark</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/ja/tag/moe" aria-label="MoE のタグを付けた記事">MoE</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/ja/tag/release" aria-label="Release のタグを付けた記事">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="53.0.0 の新機能 53.0.0 の新機能 ページ操作、翻訳、PDF ナビゲーション、スクリーンショットのマーキング、保存済みプロンプト、動画ダウンロードの新旧画面を並べて比較できます。 ページ上の引用を確認する機能から、スクリーンショットのマーキングやプロンプトの再利用まで、Chrome・Firefox 版 WebBrain 53.0.0 の6つの変更点をご紹介します。 2026年12月19日 2026-12-19 WebBrain 53.0.0 page actions saved prompts screenshot markup PDF navigation translation release" data-tags="release">
       <a href="/blog/ja/whats-new-in-53" class="post-card-link">
         <div class="post-meta">2026年12月19日 &middot; 4 分で読了</div>
         <div class="post-title">53.0.0 の新機能</div>
@@ -3186,16 +3210,19 @@
       <details class="wb-footer-usecases">
         <summary>活用例<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/use-cases/summarize-python-packages/ja/" lang="ja" dir="auto">PyPI の Python パッケージを要約</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/ja/" lang="ja" dir="auto">Wikipedia 記事からフラッシュカードを作成</a>
-          <a href="/use-cases/summarize-court-opinions/ja/" lang="ja" dir="auto">Justia の裁判意見書を要約</a>
-          <a href="/use-cases/read-sec-filings/ja/" lang="ja" dir="auto">SEC EDGAR の 10-K で売上高を確認</a>
-          <a href="/use-cases/summarize-pubchem-compounds/ja/" lang="ja" dir="auto">PubChem の化合物を要約</a>
-          <a href="/use-cases/read-patent-claims/ja/" lang="ja" dir="auto">特許クレームを平易な言葉で読む</a>
-          <a href="/use-cases/extract-job-requirements/ja/" lang="ja" dir="auto">給与と職務要件を抽出</a>
-          <a href="/use-cases/summarize-property-listings/ja/" lang="ja" dir="auto">物件情報を要約</a>
-          <a href="/use-cases/trace-news-sources/ja/" lang="ja" dir="auto">ニュースを情報源まで追跡</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/ja/" lang="ja" dir="auto">ホテルのキャンセル規則を確認</a>
+          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
+          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
+          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
+          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
+          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
+          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
+          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
+          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
+          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
         </div>
       </details>
         <a href="/websites/">ウェブサイト向け</a>
@@ -3242,6 +3269,12 @@
       <a href="/blog/fa" hreflang="fa" lang="fa">فارسی</a>
       <a href="/blog/nl" hreflang="nl" lang="nl">Nederlands</a>
       <a href="/blog/de" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
     </div>
   </div>
 </footer>
@@ -3278,7 +3311,7 @@
   </script>
   <script>
     (function () {
-      const ROUTES = {"en":"/blog","hi":"/blog/hi","es":"/blog/es","fr":"/blog/fr","tr":"/blog/tr","zh":"/blog/zh","ru":"/blog/ru","uk":"/blog/uk","ar":"/blog/ar","ja":"/blog/ja","ko":"/blog/ko","id":"/blog/id","th":"/blog/th","ms":"/blog/ms","tl":"/blog/tl","he":"/blog/he","pt":"/blog/pt","vi":"/blog/vi","bn":"/blog/bn","fa":"/blog/fa","nl":"/blog/nl","de":"/blog/de"};
+      const ROUTES = {"en":"/blog","hi":"/blog/hi","es":"/blog/es","fr":"/blog/fr","tr":"/blog/tr","zh":"/blog/zh","ru":"/blog/ru","uk":"/blog/uk","ar":"/blog/ar","ja":"/blog/ja","ko":"/blog/ko","id":"/blog/id","th":"/blog/th","ms":"/blog/ms","tl":"/blog/tl","he":"/blog/he","pt":"/blog/pt","vi":"/blog/vi","bn":"/blog/bn","fa":"/blog/fa","nl":"/blog/nl","de":"/blog/de","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
       sel.addEventListener('change', function () {

@@ -892,6 +892,18 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "No tuvimos que hacer looping en Granite 4.0 H-Tiny: superando a Qwen3.5-4B en agentes de navegador reales con 1B de parámetros activos",
+      "url": "https://webbrain.one/blog/es/webbrain-granite4-htiny-reap50-no-loop",
+      "datePublished": "2026-12-24",
+      "description": "Probamos si IBM Granite 4.0 H-Tiny (7B-A1B, 36 capas Mamba-2 + 4 capas de atención) necesitaba bucles de profundidad con pesos compartidos para la automatización de navegadores con DOM largo. No fue así: un LoRA SFT sin bucles más poda de expertos REAP-50 calibrada por dominio alcanzó un 94,4 % en Long-DOM (83,3 % en 64K), 72,0 % en BFCL v4 y 47,46 % de precisión real en herramientas de WebBrain con 969 ms de TTFA.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "Novedades de 53.0.0",
       "url": "https://webbrain.one/blog/es/whats-new-in-53",
       "datePublished": "2026-12-19",
@@ -1995,7 +2007,7 @@
         <a href="/es/">Inicio</a>
         <a href="/docs/es/">Documentación</a>
         <a href="/blog/es" aria-current="page">Blog</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="Seleccionar idioma"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Seleccionar idioma"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Cambiar tema claro / oscuro" title="Cambiar tema claro / oscuro">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -2025,14 +2037,26 @@
         <kbd class="search-key" aria-hidden="true">/</kbd>
       </div>
       <div class="archive-status" role="status" aria-live="polite" aria-atomic="true">
-        <span id="results-count">91 notas</span>
+        <span id="results-count">92 notas</span>
         <span class="archive-status-rule" aria-hidden="true"></span>
         <span id="page-status"></span>
       </div>
     </section>
 
     <div class="post-list" id="post-list">
-      <article class="post-card" data-search="Novedades de 53.0.0 Novedades de 53.0.0 Compara las pantallas antiguas y nuevas de acciones de página, traducción, navegación por PDF, anotación de capturas, prompts guardados y descargas de vídeo. Descubre seis cambios en WebBrain 53.0.0 para Chrome y Firefox, desde comprobar una cita en una página hasta anotar capturas de pantalla y reutilizar prompts. 19 de diciembre de 2026 2026-12-19 WebBrain 53.0.0 page actions saved prompts screenshot markup PDF navigation translation release" data-tags="release">
+      <article class="post-card" data-search="No tuvimos que hacer looping en Granite 4.0 H-Tiny: superando a Qwen3.5-4B en agentes de navegador reales con 1B de parámetros activos No tuvimos que hacer looping en Granite 4.0 H-Tiny: superando a Qwen3.5-4B en agentes de navegador reales con 1B de parámetros activos Nos propusimos construir GraniteLoop — una versión recurrente en profundidad de IBM Granite 4.0 H-Tiny (7B totales, 1B activos) — para superar su puntuación base del 50 % en anclaje Long-DOM. Ablaciones controladas demostraron que la arquitectura híbrida de 4 capas de atención no era en absoluto el cuello de botella: el LoRA SFT estándar de una sola pasada alcanzó 94,4 % en DOM 2K–32K, 83,3 % en 64K y 47,46 % en 177 turnos reales de WebBrain (2×–4× más rápido que Qwen3.5-4B y LingLoop-2). Publicamos tanto el modelo de 64 expertos (4,23 GB) como el modelo podado REAP-50 de 32 expertos (2,39 GB) en formatos BF16, LoRA y GGUF en HuggingFace. Probamos si IBM Granite 4.0 H-Tiny (7B-A1B, 36 capas Mamba-2 + 4 capas de atención) necesitaba bucles de profundidad con pesos compartidos para la automatización de navegadores con DOM largo. No fue así: un LoRA SFT sin bucles más poda de expertos REAP-50 calibrada por dominio alcanzó un 94,4 % en Long-DOM (83,3 % en 64K), 72,0 % en BFCL v4 y 47,46 % de precisión real en herramientas de WebBrain con 969 ms de TTFA. 24 de diciembre de 2026 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
+      <a href="/blog/es/webbrain-granite4-htiny-reap50-no-loop" class="post-card-link">
+        <div class="post-meta">24 de diciembre de 2026 &middot; 9 min de lectura</div>
+        <div class="post-title">No tuvimos que hacer looping en Granite 4.0 H-Tiny: superando a Qwen3.5-4B en agentes de navegador reales con 1B de parámetros activos</div>
+        <div class="post-excerpt">Nos propusimos construir GraniteLoop — una versión recurrente en profundidad de IBM Granite 4.0 H-Tiny (7B totales, 1B activos) — para superar su puntuación base del 50 % en anclaje Long-DOM. Ablaciones controladas demostraron que la arquitectura híbrida de 4 capas de atención no era en absoluto el cuello de botella: el LoRA SFT estándar de una sola pasada alcanzó 94,4 % en DOM 2K–32K, 83,3 % en 64K y 47,46 % en 177 turnos reales de WebBrain (2×–4× más rápido que Qwen3.5-4B y LingLoop-2). Publicamos tanto el modelo de 64 expertos (4,23 GB) como el modelo podado REAP-50 de 32 expertos (2,39 GB) en formatos BF16, LoRA y GGUF en HuggingFace.</div>
+      </a>
+    <ul class="post-tags" aria-label="Etiquetas">
+      <li><a class="tag-pill" data-shade="5" href="/blog/es/tag/benchmark" aria-label="Entradas etiquetadas Benchmark">Benchmark</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/es/tag/moe" aria-label="Entradas etiquetadas MoE">MoE</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/es/tag/release" aria-label="Entradas etiquetadas Release">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Novedades de 53.0.0 Novedades de 53.0.0 Compara las pantallas antiguas y nuevas de acciones de página, traducción, navegación por PDF, anotación de capturas, prompts guardados y descargas de vídeo. Descubre seis cambios en WebBrain 53.0.0 para Chrome y Firefox, desde comprobar una cita en una página hasta anotar capturas de pantalla y reutilizar prompts. 19 de diciembre de 2026 2026-12-19 WebBrain 53.0.0 page actions saved prompts screenshot markup PDF navigation translation release" data-tags="release">
       <a href="/blog/es/whats-new-in-53" class="post-card-link">
         <div class="post-meta">19 de diciembre de 2026 &middot; 4 min de lectura</div>
         <div class="post-title">Novedades de 53.0.0</div>
@@ -3186,16 +3210,19 @@
       <details class="wb-footer-usecases">
         <summary>Casos de uso<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/use-cases/summarize-python-packages/es/" lang="es" dir="auto">Resumir un paquete de Python en PyPI</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/es/" lang="es" dir="auto">Crear tarjetas desde un artículo de Wikipedia</a>
-          <a href="/use-cases/summarize-court-opinions/es/" lang="es" dir="auto">Resumir una opinión judicial en Justia</a>
-          <a href="/use-cases/read-sec-filings/es/" lang="es" dir="auto">Comprobar las ventas netas en una presentación 10-K en SEC EDGAR</a>
-          <a href="/use-cases/summarize-pubchem-compounds/es/" lang="es" dir="auto">Resumir un compuesto de PubChem</a>
-          <a href="/use-cases/read-patent-claims/es/" lang="es" dir="auto">Leer reivindicaciones de patente en lenguaje sencillo</a>
-          <a href="/use-cases/extract-job-requirements/es/" lang="es" dir="auto">Extraer salario y requisitos de un empleo</a>
-          <a href="/use-cases/summarize-property-listings/es/" lang="es" dir="auto">Resumir un anuncio de inmueble</a>
-          <a href="/use-cases/trace-news-sources/es/" lang="es" dir="auto">Rastrear una noticia hasta su fuente</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/es/" lang="es" dir="auto">Comprobar las reglas de cancelación de un hotel</a>
+          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
+          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
+          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
+          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
+          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
+          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
+          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
+          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
+          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
         </div>
       </details>
         <a href="/websites/">Para sitios web</a>
@@ -3242,6 +3269,12 @@
       <a href="/blog/fa" hreflang="fa" lang="fa">فارسی</a>
       <a href="/blog/nl" hreflang="nl" lang="nl">Nederlands</a>
       <a href="/blog/de" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
     </div>
   </div>
 </footer>
@@ -3278,7 +3311,7 @@
   </script>
   <script>
     (function () {
-      const ROUTES = {"en":"/blog","hi":"/blog/hi","es":"/blog/es","fr":"/blog/fr","tr":"/blog/tr","zh":"/blog/zh","ru":"/blog/ru","uk":"/blog/uk","ar":"/blog/ar","ja":"/blog/ja","ko":"/blog/ko","id":"/blog/id","th":"/blog/th","ms":"/blog/ms","tl":"/blog/tl","he":"/blog/he","pt":"/blog/pt","vi":"/blog/vi","bn":"/blog/bn","fa":"/blog/fa","nl":"/blog/nl","de":"/blog/de"};
+      const ROUTES = {"en":"/blog","hi":"/blog/hi","es":"/blog/es","fr":"/blog/fr","tr":"/blog/tr","zh":"/blog/zh","ru":"/blog/ru","uk":"/blog/uk","ar":"/blog/ar","ja":"/blog/ja","ko":"/blog/ko","id":"/blog/id","th":"/blog/th","ms":"/blog/ms","tl":"/blog/tl","he":"/blog/he","pt":"/blog/pt","vi":"/blog/vi","bn":"/blog/bn","fa":"/blog/fa","nl":"/blog/nl","de":"/blog/de","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
       sel.addEventListener('change', function () {
