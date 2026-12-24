@@ -42,7 +42,9 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
   const overlaySrc = readFileSync(chromeOverlayPath, 'utf8');
   const browser = await chromium.launch({
     headless: true,
-    executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
+      ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH }
+      : {}),
   });
 
   try {
@@ -530,4 +532,147 @@ test('in-page overlay setting defaults to enabled and sidepanel hydrates overlay
   }
   const offscreenHtml = readFileSync(path.join(root, 'src/chrome/src/offscreen/offscreen.html'), 'utf8');
   assert.match(offscreenHtml, /dictation-host\.js/, 'Chrome offscreen.html must load dictation-host.js');
+
+  const chromeBg = readFileSync(chromeBgPath, 'utf8');
+  assert.match(
+    chromeBg,
+    /const ownsActive = activeOverlayDictationTab === tabId;[\s\S]*?if\s*\(!ownsActive && !ownsPending\)/,
+    'Non-owning tabs must not cancel another tab’s active offscreen dictation',
+  );
+  assert.match(
+    chromeBg,
+    /if\s*\(op === 'stop' \|\| \(op === 'toggle' && activeOverlayDictationTab === tabId\)\)\s*\{\s*if\s*\(activeOverlayDictationTab !== tabId\)/,
+    'Non-owning tabs must not stop another tab’s active offscreen dictation',
+  );
+
+  const dictationHost = readFileSync(path.join(root, 'src/chrome/src/offscreen/dictation-host.js'), 'utf8');
+  assert.match(
+    dictationHost,
+    /cancelSession\(previousTabId != null && Number\(previousTabId\) !== Number\(msg\.tabId\)\)/,
+    'Replacing an active dictation session on another tab must notify the previous owner',
+  );
+  assert.match(
+    dictationHost,
+    /if\s*\(msg\.tabId != null && active && Number\(active\.tabId\) !== Number\(msg\.tabId\)\)/,
+    'Offscreen dictation host must ignore stop/cancel from non-owning tabs',
+  );
+});
+
+test('background offscreen dictation scopes stop/cancel to owning tab and notifies displaced tab', async () => {
+  const bgSrc = readFileSync(chromeBgPath, 'utf8');
+  const startIdx = bgSrc.indexOf("if (msg.target === 'background' && msg.action === 'overlay_dictation_event')");
+  const endIdx = bgSrc.indexOf("if (msg.type === 'WB_OVERLAY_OPEN_SIDEPANEL')", startIdx);
+  assert.ok(startIdx > 0 && endIdx > startIdx, 'Could not locate WB_OVERLAY_DICTATION handler in background.js');
+  const handlerBody = bgSrc.slice(startIdx, endIdx);
+
+  const offscreenUrl = 'chrome-extension://test-id/src/offscreen/offscreen.html';
+  const offscreenCalls = [];
+  const tabMessages = [];
+  let offscreenActiveTab = null;
+  let listener;
+
+  const chromeMock = {
+    runtime: {
+      getURL: (p) => `chrome-extension://test-id/${p}`,
+      sendMessage: async (msg) => {
+        if (msg?.target === 'offscreen-dictation') {
+          offscreenCalls.push(msg);
+          if (msg.action === 'start') {
+            if (offscreenActiveTab != null && offscreenActiveTab !== msg.tabId) {
+              const prev = offscreenActiveTab;
+              offscreenActiveTab = null;
+              listener(
+                { target: 'background', action: 'overlay_dictation_event', tabId: prev, event: 'cancelled' },
+                { url: offscreenUrl },
+                () => {},
+              );
+            }
+            offscreenActiveTab = msg.tabId;
+            return { ok: true, state: 'recording', label: 'Companion · Whisper' };
+          }
+          if (msg.action === 'stop') {
+            if (msg.tabId != null && offscreenActiveTab !== msg.tabId) return { ok: false, ignored: true };
+            return { ok: true, state: 'processing' };
+          }
+          if (msg.action === 'cancel') {
+            if (msg.tabId != null && offscreenActiveTab !== msg.tabId) return { ok: false, ignored: true };
+            offscreenActiveTab = null;
+            return { ok: true };
+          }
+        }
+        return { ok: true };
+      },
+    },
+    tabs: {
+      sendMessage: async (tabId, payload) => {
+        tabMessages.push({ tabId, payload });
+      },
+    },
+    offscreen: {
+      hasDocument: async () => true,
+    },
+    storage: {
+      local: {
+        get: async () => ({ voiceInputEnabled: true, dictationEngine: 'companion', providers: {} }),
+      },
+    },
+  };
+
+  const buildListener = new Function(
+    'chrome', 'ensureOffscreen', 'openMicPermissionPopupFromBackground', 'providerManager', 'overlayStateByTab', 'activeOverlayTabs',
+    `
+      let activeOverlayDictationTab = null;
+      let pendingOverlayDictationTab = null;
+      let overlayDictationSeq = 0;
+      return function handleMessage(msg, sender, sendResponse) {
+        ${handlerBody}
+        return false;
+      };
+    `,
+  );
+  listener = buildListener(
+    chromeMock,
+    async () => {},
+    async () => false,
+    { init: async () => {}, getAll: () => ({}) },
+    new Map(),
+    new Set(),
+  );
+
+  const sendFromTab = (tabId, msg) => new Promise((resolve) => {
+    listener(msg, { tab: { id: tabId }, frameId: 0 }, (res) => resolve(res));
+  });
+
+  // 1. Tab 101 starts dictation
+  const startA = await sendFromTab(101, { type: 'WB_OVERLAY_DICTATION', op: 'toggle' });
+  assert.equal(startA.ok, true);
+  assert.equal(startA.state, 'recording');
+
+  // 2. Non-owning Tab 202 cannot cancel or stop Tab 101's dictation
+  const cancelFromB = await sendFromTab(202, { type: 'WB_OVERLAY_DICTATION', op: 'cancel' });
+  const stopFromB = await sendFromTab(202, { type: 'WB_OVERLAY_DICTATION', op: 'stop' });
+  assert.equal(cancelFromB.ignored, true);
+  assert.equal(stopFromB.ignored, true);
+  assert.equal(offscreenCalls.filter((c) => c.action === 'cancel' || c.action === 'stop').length, 0);
+
+  // 3. Tab 202 starts its own dictation -> Tab 101 receives cancelled event
+  const startB = await sendFromTab(202, { type: 'WB_OVERLAY_DICTATION', op: 'toggle' });
+  assert.equal(startB.ok, true);
+  assert.ok(
+    tabMessages.some((m) => m.tabId === 101 && m.payload.type === 'WB_OVERLAY_DICTATION_EVENT' && m.payload.event === 'cancelled'),
+    'Previous owning tab must be notified when replaced by another tab',
+  );
+
+  // 4. Stale Tab 101 cannot cancel or stop Tab 202's dictation
+  const staleCancelA = await sendFromTab(101, { type: 'WB_OVERLAY_DICTATION', op: 'cancel' });
+  const staleStopA = await sendFromTab(101, { type: 'WB_OVERLAY_DICTATION', op: 'stop' });
+  assert.equal(staleCancelA.ignored, true);
+  assert.equal(staleStopA.ignored, true);
+  assert.equal(offscreenActiveTab, 202);
+
+  // 5. Owning Tab 202 can stop its own dictation with tabId scoped
+  const stopOwnerB = await sendFromTab(202, { type: 'WB_OVERLAY_DICTATION', op: 'stop' });
+  assert.equal(stopOwnerB.ok, true);
+  assert.equal(stopOwnerB.state, 'processing');
+  assert.ok(offscreenCalls.some((c) => c.action === 'stop' && c.tabId === 202));
 });

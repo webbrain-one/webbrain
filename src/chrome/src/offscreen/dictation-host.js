@@ -88,7 +88,8 @@ async function finishSession(session) {
 }
 
 async function startSession(msg) {
-  cancelSession(false);
+  const previousTabId = active?.tabId;
+  cancelSession(previousTabId != null && Number(previousTabId) !== Number(msg.tabId));
   const controller = new AbortController();
   const session = {
     controller,
@@ -202,12 +203,20 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg?.target !== 'offscreen-dictation') return false;
 
   if (msg.action === 'cancel') {
+    if (msg.tabId != null && active && Number(active.tabId) !== Number(msg.tabId)) {
+      sendResponse({ ok: false, ignored: true });
+      return false;
+    }
     cancelSession(msg.notify !== false);
     sendResponse({ ok: true });
     return false;
   }
 
   if (msg.action === 'stop') {
+    if (msg.tabId != null && active && Number(active.tabId) !== Number(msg.tabId)) {
+      sendResponse({ ok: false, ignored: true });
+      return false;
+    }
     if (active && active.state === 'recording') {
       void finishSession(active);
       sendResponse({ ok: true, state: 'processing' });

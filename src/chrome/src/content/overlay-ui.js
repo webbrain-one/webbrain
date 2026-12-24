@@ -762,7 +762,7 @@
         left: 50%;
         bottom: 24px;
         transform: translate3d(-50%, 16px, 0);
-        width: min(696px, calc(100% - 28px));
+        width: min(860px, calc(100% - 28px));
         opacity: 0;
         pointer-events: none;
         backface-visibility: hidden;
@@ -2199,6 +2199,13 @@
           { label: 'Dismiss', onClick: () => hideDictationBar() },
         ],
       });
+      return;
+    }
+
+    if (res?.cancelled) {
+      offscreenDictationState = 'idle';
+      setMicActiveVisual(false);
+      hideDictationBar();
       return;
     }
 
