@@ -6565,6 +6565,11 @@ async function applyActiveRunState(numericTabId, state, { shouldContinue = () =>
   if (state?.focusComposer === true) {
     focusComposerFromHandoff();
   }
+  if (state?.startDictation === true) {
+    setTimeout(() => {
+      if (document.visibilityState !== 'hidden') dictation?.toggle?.();
+    }, 160);
+  }
   if (runUi?.requestId) {
     const lastAssistantEl = messagesEl.querySelector('.message.assistant:last-of-type');
     const runAssistantEl = messagesEl.querySelector(`.message.assistant[data-run-request-id="${CSS.escape(String(runUi.requestId))}"]`)
@@ -11405,9 +11410,12 @@ function focusComposerFromHandoff() {
 }
 
 chrome.runtime.onMessage.addListener((msg) => {
-  if (msg?.target !== 'sidepanel' || msg.action !== 'focus_composer') return;
+  if (msg?.target !== 'sidepanel' || !['focus_composer', 'start_dictation'].includes(msg.action)) return;
   if (msg.tabId != null && !sameTabId(currentTabId, msg.tabId)) return;
   focusComposerFromHandoff();
+  if (msg.action === 'start_dictation' && document.visibilityState !== 'hidden') {
+    setTimeout(() => { dictation?.toggle?.(); }, 120);
+  }
 });
 
 chrome.runtime.onMessage.addListener((msg) => {

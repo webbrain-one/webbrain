@@ -3012,6 +3012,34 @@ const IN_PAGE_OVERLAY_SETTING_KEY = 'inPageOverlayEnabled';
 let inPageOverlayEnabled = true;
 const activeOverlayTabs = new Set();
 const overlayStateByTab = new Map();
+let activeOverlayDictationTab = null;
+
+function openMicPermissionPopupFromBackground() {
+  return new Promise((resolve) => {
+    let popupId = null;
+    let settled = false;
+    const settle = (granted) => {
+      if (settled) return;
+      settled = true;
+      chrome.runtime.onMessage.removeListener(onMsg);
+      chrome.windows.onRemoved.removeListener(onRemoved);
+      resolve(granted);
+    };
+    const onMsg = (m) => {
+      if (m?.type === 'mic-permission-granted') settle(true);
+      else if (m?.type === 'mic-permission-denied') settle(false);
+    };
+    const onRemoved = (id) => { if (id === popupId) settle(false); };
+    chrome.runtime.onMessage.addListener(onMsg);
+    chrome.windows.onRemoved.addListener(onRemoved);
+    chrome.windows.create({
+      url: chrome.runtime.getURL('src/ui/mic-permission.html'),
+      type: 'popup',
+      width: 380,
+      height: 240,
+    }, (win) => { popupId = win?.id ?? null; });
+  });
+}
 
 chrome.storage.local.get(IN_PAGE_OVERLAY_SETTING_KEY).then((stored) => {
   inPageOverlayEnabled = stored?.[IN_PAGE_OVERLAY_SETTING_KEY] !== false;
@@ -3089,6 +3117,117 @@ async function toggleInPageOverlay(tab) {
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!msg || typeof msg !== 'object') return;
+  if (msg.target === 'background' && msg.action === 'overlay_dictation_event') {
+    if (sender?.url !== chrome.runtime.getURL('src/offscreen/offscreen.html')) return false;
+    const tabId = Number(msg.tabId);
+    if (['final', 'error', 'cancelled'].includes(msg.event) && activeOverlayDictationTab === tabId) {
+      activeOverlayDictationTab = null;
+    }
+    if (Number.isInteger(tabId)) {
+      chrome.tabs.sendMessage(tabId, {
+        type: 'WB_OVERLAY_DICTATION_EVENT',
+        event: msg.event,
+        label: msg.label || '',
+        text: msg.text || '',
+        error: msg.error || '',
+      }).catch(() => {});
+    }
+    sendResponse({ ok: true });
+    return false;
+  }
+  if (msg.type === 'WB_OVERLAY_DICTATION') {
+    const tabId = sender?.tab?.id;
+    if (!tabId || sender?.frameId !== 0) {
+      sendResponse({ ok: false, error: 'Dictation unavailable here.' });
+      return false;
+    }
+    const op = String(msg.op || 'toggle');
+    if (op === 'cancel') {
+      if (activeOverlayDictationTab === tabId) activeOverlayDictationTab = null;
+      chrome.offscreen.hasDocument().then((has) => {
+        if (has) chrome.runtime.sendMessage({ target: 'offscreen-dictation', action: 'cancel', notify: false }).catch(() => {});
+      }).catch(() => {});
+      sendResponse({ ok: true, state: 'idle' });
+      return false;
+    }
+    if (op === 'stop' || (op === 'toggle' && activeOverlayDictationTab === tabId)) {
+      chrome.runtime.sendMessage({ target: 'offscreen-dictation', action: 'stop' })
+        .then((res) => sendResponse(res || { ok: true, state: 'processing' }))
+        .catch(() => {
+          if (activeOverlayDictationTab === tabId) activeOverlayDictationTab = null;
+          sendResponse({ ok: true, state: 'idle' });
+        });
+      return true;
+    }
+    (async () => {
+      const stored = await chrome.storage.local.get([
+        'voiceInputEnabled', 'dictationEngine', 'transcriptionModel',
+        'dictationPermission', 'providers', 'companionDictationLanguage',
+      ]);
+      if (stored.voiceInputEnabled === false) {
+        sendResponse({ ok: false, error: 'Voice input is disabled in Settings.' });
+        return;
+      }
+      const engine = stored.dictationEngine || 'auto';
+      if (engine === 'browser') {
+        sendResponse({ ok: true, mode: 'browser_speech' });
+        return;
+      }
+      const isCompanion = engine === 'companion';
+      const cloudUrl = 'https://api.webbrain.one/v1/audio/transcriptions';
+      const customBase = typeof stored.transcriptionModel?.baseUrl === 'string'
+        ? stored.transcriptionModel.baseUrl.replace(/\/+$/, '') : '';
+      const expectedTargetUrl = customBase ? `${customBase}/audio/transcriptions` : cloudUrl;
+      // Cloud/remote transcription requires prior one-time audio consent in Side Panel.
+      if (!isCompanion && stored.dictationPermission !== expectedTargetUrl) {
+        let st = overlayStateByTab.get(tabId);
+        if (!st) {
+          st = { turns: [] };
+          overlayStateByTab.set(tabId, st);
+        }
+        st.handedOffToSidePanel = true;
+        st.openOverlay = false;
+        st.focusComposerOnSidePanel = true;
+        st.startDictationOnSidePanel = true;
+        activeOverlayTabs.delete(tabId);
+        chrome.runtime.sendMessage({ target: 'sidepanel', action: 'start_dictation', tabId }).catch(() => {});
+        sendResponse({ ok: true, needsSidePanelConsent: true });
+        return;
+      }
+      let deviceId = '';
+      if (!isCompanion && !stored.transcriptionModel) {
+        try {
+          await providerManager.init?.();
+          deviceId = String(providerManager.getAll?.()?.webbrain_cloud?.deviceGuid || '');
+        } catch { /* ignore */ }
+      }
+      await ensureOffscreen();
+      const startPayload = {
+        target: 'offscreen-dictation',
+        action: 'start',
+        tabId,
+        engine: isCompanion ? 'companion' : 'cloud',
+        companionBaseUrl: stored.providers?.webbrain_companion?.baseUrl,
+        companionLanguage: stored.companionDictationLanguage || 'auto',
+        transcriptionModel: stored.transcriptionModel || null,
+        deviceId,
+      };
+      let res = await chrome.runtime.sendMessage(startPayload);
+      if (res?.code === 'mic_permission_required') {
+        const granted = await openMicPermissionPopupFromBackground();
+        if (!granted) {
+          sendResponse({ ok: false, error: 'Microphone permission was denied.' });
+          return;
+        }
+        res = await chrome.runtime.sendMessage(startPayload);
+      }
+      if (res?.ok) activeOverlayDictationTab = tabId;
+      sendResponse(res || { ok: false, error: 'Could not start dictation.' });
+    })().catch((err) => {
+      sendResponse({ ok: false, error: err?.message || 'Could not start dictation.' });
+    });
+    return true;
+  }
   if (msg.type === 'WB_OVERLAY_OPEN_SIDEPANEL') {
     const tabId = sender?.tab?.id;
     if (tabId) {
@@ -3101,8 +3240,13 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       st.handedOffToSidePanel = true;
       st.openOverlay = false;
       st.focusComposerOnSidePanel = true;
+      if (msg.startDictation === true) st.startDictationOnSidePanel = true;
       activeOverlayTabs.delete(tabId);
-      chrome.runtime.sendMessage({ target: 'sidepanel', action: 'focus_composer', tabId }).catch(() => {});
+      chrome.runtime.sendMessage({
+        target: 'sidepanel',
+        action: msg.startDictation === true ? 'start_dictation' : 'focus_composer',
+        tabId,
+      }).catch(() => {});
     }
     sendResponse({ ok: true });
     return false;
@@ -3460,6 +3604,12 @@ chrome.tabs.onRemoved.addListener((tabId) => {
   panelTabs.delete(tabId);
   activeOverlayTabs.delete(tabId);
   overlayStateByTab.delete(tabId);
+  if (activeOverlayDictationTab === tabId) {
+    activeOverlayDictationTab = null;
+    chrome.offscreen.hasDocument().then((has) => {
+      if (has) chrome.runtime.sendMessage({ target: 'offscreen-dictation', action: 'cancel', notify: false }).catch(() => {});
+    }).catch(() => {});
+  }
   clearRunUiSnapshot(tabId);
   clearDetachedRunFailure(tabId);
   clearTimeout(pendingContextMenuNotifications.get(tabId));
@@ -5116,6 +5266,8 @@ async function handleMessage(msg, sender) {
       const overlayState = typeof overlayStateByTab !== 'undefined' ? overlayStateByTab.get(tabId) : null;
       const focusComposer = overlayState?.focusComposerOnSidePanel === true;
       if (focusComposer) overlayState.focusComposerOnSidePanel = false;
+      const startDictation = overlayState?.startDictationOnSidePanel === true;
+      if (startDictation) overlayState.startDictationOnSidePanel = false;
       return {
         ok: true,
         ...conversationState,
@@ -5130,6 +5282,7 @@ async function handleMessage(msg, sender) {
         detachedError,
         runUi: requestedRunUi,
         focusComposer,
+        startDictation,
         overlayTurns: Array.isArray(overlayState?.turns)
           ? overlayState.turns.map(t => ({
             requestId: t.requestId,

@@ -98,6 +98,28 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
                 cb?.({ ok: true, id: 'shr-1', url: 'https://www.webbrain.one/s/shr-1', delete_token: 'tok-1' });
                 return;
               }
+              if (payload.type === 'WB_OVERLAY_DICTATION') {
+                if (payload.op === 'toggle') {
+                  cb?.({ ok: true, state: 'recording', label: 'Companion · Whisper' });
+                  setTimeout(() => {
+                    for (const fn of window.__wbListeners) {
+                      fn({ type: 'WB_OVERLAY_DICTATION_EVENT', event: 'preview', label: 'Companion · Whisper', text: 'Summarize the benchmark' });
+                    }
+                  }, 25);
+                  return;
+                }
+                if (payload.op === 'stop') {
+                  cb?.({ ok: true, state: 'processing' });
+                  setTimeout(() => {
+                    for (const fn of window.__wbListeners) {
+                      fn({ type: 'WB_OVERLAY_DICTATION_EVENT', event: 'final', text: 'Summarize the benchmark table' });
+                    }
+                  }, 30);
+                  return;
+                }
+                cb?.({ ok: true, state: 'idle' });
+                return;
+              }
               if (payload.type === 'WB_OVERLAY_RUN') {
                 setTimeout(() => {
                   for (const fn of window.__wbListeners) {
@@ -181,6 +203,14 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     const shareItems = await lightPage.evaluate(() => window.__webbrainOverlayUi.getOpenDropdownItems());
     assert.deepEqual(shareItems, ['X', 'Bluesky']);
     await lightPage.keyboard.press('Escape');
+
+    // Clicking mic runs offscreen Whisper/Cloud dictation -> live preview -> second click inserts final transcript
+    await lightPage.evaluate(() => window.__webbrainOverlayUi.clickMic());
+    await lightPage.waitForTimeout(55);
+    assert.equal(await lightPage.evaluate(() => window.__webbrainOverlayUi.getDictationText()), 'Summarize the benchmark');
+    await lightPage.evaluate(() => window.__webbrainOverlayUi.clickMic());
+    await lightPage.waitForTimeout(60);
+    assert.equal(await lightPage.evaluate(() => window.__webbrainOverlayUi.getBarInputValue()), 'Summarize the benchmark table');
 
     // Live host page switch to dark mode updates overlay theme automatically via MutationObserver
     await lightPage.evaluate(() => {
@@ -374,6 +404,28 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
                 cb?.({ ok: true, id: 'shr-1', url: 'https://www.webbrain.one/s/shr-1', delete_token: 'tok-1' });
                 return;
               }
+              if (payload.type === 'WB_OVERLAY_DICTATION') {
+                if (payload.op === 'toggle') {
+                  cb?.({ ok: true, state: 'recording', label: 'Companion · Whisper' });
+                  setTimeout(() => {
+                    for (const fn of window.__wbListeners) {
+                      fn({ type: 'WB_OVERLAY_DICTATION_EVENT', event: 'preview', label: 'Companion · Whisper', text: 'Summarize the benchmark' });
+                    }
+                  }, 25);
+                  return;
+                }
+                if (payload.op === 'stop') {
+                  cb?.({ ok: true, state: 'processing' });
+                  setTimeout(() => {
+                    for (const fn of window.__wbListeners) {
+                      fn({ type: 'WB_OVERLAY_DICTATION_EVENT', event: 'final', text: 'Summarize the benchmark table' });
+                    }
+                  }, 30);
+                  return;
+                }
+                cb?.({ ok: true, state: 'idle' });
+                return;
+              }
               if (payload.type === 'WB_OVERLAY_RUN') {
                 window.__wbPendingRuns.set(payload.requestId, { payload, cb });
                 return;
@@ -471,7 +523,11 @@ test('in-page overlay setting defaults to enabled and sidepanel hydrates overlay
     assert.match(bg, /overlayTurns:/, `${browserName}: agent_run_state must expose overlayTurns for Side Panel handoff`);
     assert.match(bg, /WB_OVERLAY_GET_SUGGESTIONS/, `${browserName}: background must serve real Side Panel suggested actions`);
     assert.match(bg, /WB_OVERLAY_CREATE_SHARE/, `${browserName}: background must support Share link creation from overlay`);
+    assert.match(bg, /WB_OVERLAY_DICTATION/, `${browserName}: background must bridge Whisper/Cloud dictation for overlay`);
     assert.match(sp, /data-overlay-turn-id/, `${browserName}: sidepanel applyActiveRunState must hydrate original overlay user prompts`);
+    assert.match(sp, /start_dictation/, `${browserName}: sidepanel must support dictation handoff from overlay`);
     assert.match(manifest, /icons\/icon128\.png/, `${browserName}: manifest must expose real WebBrain logo for overlay`);
   }
+  const offscreenHtml = readFileSync(path.join(root, 'src/chrome/src/offscreen/offscreen.html'), 'utf8');
+  assert.match(offscreenHtml, /dictation-host\.js/, 'Chrome offscreen.html must load dictation-host.js');
 });

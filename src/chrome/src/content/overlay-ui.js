@@ -129,6 +129,8 @@
   let openChipTrigger = null;
   let speechRecognition = null;
   let isListening = false;
+  let offscreenDictationState = 'idle'; // 'idle' | 'starting' | 'recording' | 'processing'
+  let dictationNoticeTimer = 0;
   let micInterimText = '';
   let streamedBuffer = '';
   let stepCount = 0;
@@ -1079,6 +1081,65 @@
         border-color: var(--wb-border-strong);
         box-shadow: var(--wb-shadow-bar), 0 0 0 4px var(--wb-accent-soft);
       }
+      .wb-dictation-bar {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 8px;
+        padding: 7px 10px 7px 12px;
+        border-radius: 13px;
+        border: 1px solid var(--wb-border-strong);
+        background: var(--wb-surface);
+        backdrop-filter: blur(22px) saturate(1.45);
+        -webkit-backdrop-filter: blur(22px) saturate(1.45);
+        box-shadow: 0 10px 28px -10px rgba(4, 6, 18, 0.36);
+        color: var(--wb-ink);
+        font-size: 12.5px;
+      }
+      .wb-dictation-bar.is-error {
+        border-color: rgba(251, 113, 133, 0.45);
+      }
+      .wb-dictation-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--wb-danger);
+        flex-shrink: 0;
+      }
+      .wb-dictation-bar.is-recording .wb-dictation-dot {
+        animation: wb-mic-pulse 1.2s ease-in-out infinite;
+      }
+      .wb-dictation-bar.is-processing .wb-dictation-dot {
+        background: var(--wb-accent-bright);
+      }
+      .wb-dictation-text {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-weight: 500;
+      }
+      .wb-dictation-action {
+        height: 24px;
+        padding: 0 9px;
+        border-radius: 8px;
+        border: 1px solid var(--wb-border);
+        background: var(--wb-surface-subtle);
+        color: var(--wb-ink);
+        font: 600 11.5px/1 inherit;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .wb-dictation-action:hover {
+        background: var(--wb-surface-hover);
+        border-color: var(--wb-border-strong);
+      }
+      .wb-dictation-action.is-primary {
+        background: var(--wb-accent-soft);
+        border-color: var(--wb-border-strong);
+        color: var(--wb-accent-bright);
+      }
 
       .wb-send-btn {
         width: 38px;
@@ -1861,15 +1922,51 @@
     renderAttachmentChips();
   }
 
-  function stopVoiceDictation() {
+  function hideDictationBar() {
+    clearTimeout(dictationNoticeTimer);
+    if (!ui?.dictationBar) return;
+    ui.dictationBar.hidden = true;
+    ui.dictationBar.classList.remove('is-recording', 'is-processing', 'is-error');
+    ui.dictationText.textContent = '';
+    ui.dictationActions.textContent = '';
+  }
+
+  function showDictationBar({ mode: barMode = 'recording', text = '', buttons = [], autoHideMs = 0 } = {}) {
+    if (!ui?.dictationBar) return;
+    clearTimeout(dictationNoticeTimer);
+    ui.dictationBar.hidden = false;
+    ui.dictationBar.classList.toggle('is-recording', barMode === 'recording');
+    ui.dictationBar.classList.toggle('is-processing', barMode === 'processing');
+    ui.dictationBar.classList.toggle('is-error', barMode === 'error');
+    ui.dictationText.textContent = text;
+    ui.dictationActions.textContent = '';
+    for (const def of buttons) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `wb-dictation-action${def.primary ? ' is-primary' : ''}`;
+      b.textContent = def.label;
+      b.addEventListener('click', def.onClick);
+      ui.dictationActions.appendChild(b);
+    }
+    if (autoHideMs > 0) {
+      dictationNoticeTimer = setTimeout(() => {
+        if (offscreenDictationState === 'idle' && !isListening) hideDictationBar();
+      }, autoHideMs);
+    }
+  }
+
+  function setMicActiveVisual(active, titleText = '') {
+    if (!ui?.micBtn) return;
+    ui.micBtn.classList.toggle('is-listening', active);
+    ui.micBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    ui.micBtn.title = titleText || (active ? 'Stop voice input' : 'Voice input');
+  }
+
+  function stopBrowserSpeech() {
     if (!isListening && !speechRecognition) return;
     isListening = false;
     micInterimText = '';
-    if (ui?.micBtn) {
-      ui.micBtn.classList.remove('is-listening');
-      ui.micBtn.title = 'Voice input';
-      ui.micBtn.setAttribute('aria-pressed', 'false');
-    }
+    setMicActiveVisual(false);
     const rec = speechRecognition;
     speechRecognition = null;
     if (rec) {
@@ -1880,17 +1977,26 @@
     }
   }
 
-  function toggleVoiceDictation() {
-    if (isListening) {
-      stopVoiceDictation();
-      return;
+  function stopVoiceDictation({ cancelRemote = true } = {}) {
+    stopBrowserSpeech();
+    if (offscreenDictationState !== 'idle') {
+      offscreenDictationState = 'idle';
+      setMicActiveVisual(false);
+      hideDictationBar();
+      if (cancelRemote) void sendBg({ type: 'WB_OVERLAY_DICTATION', op: 'cancel' });
+    } else {
+      hideDictationBar();
     }
+  }
+
+  function startBrowserSpeechFallback() {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec || !ui?.barInput) {
-      if (ui?.micBtn) {
-        ui.micBtn.title = 'Voice input unavailable here — opening Side Panel';
-      }
-      handOffToSidePanel();
+      showDictationBar({
+        mode: 'error',
+        text: 'Browser speech recognition is unavailable here.',
+        autoHideMs: 3600,
+      });
       return;
     }
     try {
@@ -1901,9 +2007,12 @@
       rec.continuous = true;
       rec.interimResults = true;
       rec.lang = document.documentElement?.lang || navigator.language || 'en-US';
-      ui.micBtn.classList.add('is-listening');
-      ui.micBtn.title = 'Stop voice input';
-      ui.micBtn.setAttribute('aria-pressed', 'true');
+      setMicActiveVisual(true, 'Stop voice input');
+      showDictationBar({
+        mode: 'recording',
+        text: 'Browser speech · listening…',
+        buttons: [{ label: 'Stop', primary: true, onClick: () => stopBrowserSpeech() }],
+      });
       focusNoScroll(ui.barInput);
 
       rec.onresult = (e) => {
@@ -1931,18 +2040,181 @@
         }
       };
       rec.onerror = (e) => {
-        stopVoiceDictation();
+        stopBrowserSpeech();
+        hideDictationBar();
         if (e?.error === 'not-allowed' || e?.error === 'service-not-allowed') {
-          if (ui?.micBtn) ui.micBtn.title = 'Microphone permission denied on this site — click Side Panel for voice';
+          showDictationBar({
+            mode: 'error',
+            text: 'Microphone permission denied on this site.',
+            autoHideMs: 4200,
+          });
         }
       };
       rec.onend = () => {
         if (speechRecognition !== rec) return;
-        stopVoiceDictation();
+        stopBrowserSpeech();
+        hideDictationBar();
       };
       rec.start();
     } catch {
-      stopVoiceDictation();
+      stopBrowserSpeech();
+      hideDictationBar();
+    }
+  }
+
+  function handleDictationEvent(msg) {
+    if (!ui) return;
+    const ev = msg.event;
+    if (ev === 'recording') {
+      offscreenDictationState = 'recording';
+      setMicActiveVisual(true, `Stop (${msg.label || 'Whisper'})`);
+      showDictationBar({
+        mode: 'recording',
+        text: `${msg.label || 'Whisper'} · listening…`,
+        buttons: [
+          {
+            label: 'Stop',
+            primary: true,
+            onClick: () => { void sendBg({ type: 'WB_OVERLAY_DICTATION', op: 'stop' }); },
+          },
+          {
+            label: 'Cancel',
+            onClick: () => stopVoiceDictation({ cancelRemote: true }),
+          },
+        ],
+      });
+      return;
+    }
+    if (ev === 'preview') {
+      if (offscreenDictationState !== 'recording') return;
+      const previewText = String(msg.text || '').trim();
+      if (previewText) {
+        ui.dictationText.textContent = previewText;
+      }
+      return;
+    }
+    if (ev === 'processing') {
+      offscreenDictationState = 'processing';
+      setMicActiveVisual(false, 'Transcribing…');
+      showDictationBar({
+        mode: 'processing',
+        text: msg.label || 'Transcribing…',
+        buttons: [{ label: 'Cancel', onClick: () => stopVoiceDictation({ cancelRemote: true }) }],
+      });
+      return;
+    }
+    if (ev === 'final') {
+      offscreenDictationState = 'idle';
+      setMicActiveVisual(false);
+      hideDictationBar();
+      const text = String(msg.text || '').trim();
+      if (text && ui.barInput) {
+        const sep = ui.barInput.value && !/\s$/.test(ui.barInput.value) ? ' ' : '';
+        ui.barInput.value += sep + text;
+        focusNoScroll(ui.barInput);
+      }
+      return;
+    }
+    if (ev === 'cancelled') {
+      offscreenDictationState = 'idle';
+      setMicActiveVisual(false);
+      hideDictationBar();
+      return;
+    }
+    if (ev === 'error') {
+      offscreenDictationState = 'idle';
+      setMicActiveVisual(false);
+      showDictationBar({
+        mode: 'error',
+        text: msg.error || 'Transcription failed.',
+        autoHideMs: 4800,
+      });
+    }
+  }
+
+  async function toggleVoiceDictation() {
+    if (isListening) {
+      stopBrowserSpeech();
+      hideDictationBar();
+      return;
+    }
+    if (offscreenDictationState === 'recording') {
+      offscreenDictationState = 'processing';
+      setMicActiveVisual(false, 'Transcribing…');
+      showDictationBar({
+        mode: 'processing',
+        text: 'Transcribing…',
+        buttons: [{ label: 'Cancel', onClick: () => stopVoiceDictation({ cancelRemote: true }) }],
+      });
+      await sendBg({ type: 'WB_OVERLAY_DICTATION', op: 'stop' });
+      return;
+    }
+    if (offscreenDictationState === 'starting' || offscreenDictationState === 'processing') {
+      stopVoiceDictation({ cancelRemote: true });
+      return;
+    }
+
+    offscreenDictationState = 'starting';
+    setMicActiveVisual(true, 'Starting voice input…');
+    showDictationBar({
+      mode: 'processing',
+      text: 'Starting microphone…',
+      buttons: [{ label: 'Cancel', onClick: () => stopVoiceDictation({ cancelRemote: true }) }],
+    });
+
+    const res = await sendBg({ type: 'WB_OVERLAY_DICTATION', op: 'toggle' });
+    if (offscreenDictationState !== 'starting') return;
+
+    if (res?.mode === 'browser_speech') {
+      offscreenDictationState = 'idle';
+      setMicActiveVisual(false);
+      hideDictationBar();
+      startBrowserSpeechFallback();
+      return;
+    }
+
+    if (res?.handedOff) {
+      offscreenDictationState = 'idle';
+      setMicActiveVisual(false);
+      hideDictationBar();
+      setStage('idle');
+      return;
+    }
+
+    if (res?.needsSidePanelConsent) {
+      offscreenDictationState = 'idle';
+      setMicActiveVisual(false);
+      showDictationBar({
+        mode: 'processing',
+        text: 'One-time audio consent is needed in Side Panel.',
+        buttons: [
+          {
+            label: 'Allow in Side Panel ↗',
+            primary: true,
+            onClick: () => {
+              hideDictationBar();
+              sendBg({ type: 'WB_OVERLAY_OPEN_SIDEPANEL', startDictation: true }).then(() => setStage('idle'));
+            },
+          },
+          { label: 'Dismiss', onClick: () => hideDictationBar() },
+        ],
+      });
+      return;
+    }
+
+    if (!res?.ok) {
+      offscreenDictationState = 'idle';
+      setMicActiveVisual(false);
+      showDictationBar({
+        mode: 'error',
+        text: res?.error || 'Could not start voice input.',
+        autoHideMs: 5200,
+      });
+      return;
+    }
+
+    if (res.state === 'recording') {
+      handleDictationEvent({ event: 'recording', label: res.label || 'Whisper' });
     }
   }
 
@@ -2165,6 +2437,20 @@
     dock.setAttribute('role', 'dialog');
     dock.setAttribute('aria-label', 'WebBrain Command Bar');
 
+    const dictationBar = document.createElement('div');
+    dictationBar.className = 'wb-dictation-bar';
+    dictationBar.setAttribute('role', 'status');
+    dictationBar.setAttribute('aria-live', 'polite');
+    dictationBar.hidden = true;
+    const dictationDot = document.createElement('span');
+    dictationDot.className = 'wb-dictation-dot';
+    const dictationText = document.createElement('span');
+    dictationText.className = 'wb-dictation-text';
+    const dictationActions = document.createElement('span');
+    dictationActions.style.display = 'inline-flex';
+    dictationActions.style.gap = '6px';
+    dictationBar.append(dictationDot, dictationText, dictationActions);
+
     const attachRow = document.createElement('div');
     attachRow.className = 'wb-attach-row';
     attachRow.hidden = true;
@@ -2267,7 +2553,7 @@
     ]));
 
     barForm.append(barMark, barInput, attachBtn, micBtn, modePill, themeBtn, sidepanelBtn, sendBtn, barCloseBtn, fileInput);
-    dock.append(attachRow, starterRow, barForm);
+    dock.append(dictationBar, attachRow, starterRow, barForm);
 
     // ── State 2: Thinking Capsule (clickable status + Steer / Follow up → Side Panel handoff) ──
     const thinkingStack = document.createElement('div');
@@ -2389,7 +2675,8 @@
     shadow.appendChild(rootEl);
 
     ui = {
-      dock, attachRow, starterRow, resumeChip, barForm, barInput, fileInput, attachBtn, micBtn,
+      dock, dictationBar, dictationText, dictationActions,
+      attachRow, starterRow, resumeChip, barForm, barInput, fileInput, attachBtn, micBtn,
       askBtn, actBtn, themeBtn, sidepanelBtn, barCloseBtn,
       thinkingStack, thinkingPill, thinkingMainBtn, thinkingLabel, thinkingStep, thinkingHandoff, stopBtn,
       scrim, card, promptTitle, copyBtn, shareBtn, newChatBtn, pinBtn, closeBtn,
@@ -2919,9 +3206,15 @@
       if (evtType === 'keydown' && e.key === 'Escape') {
         e.preventDefault();
         e.stopImmediatePropagation();
-        if (stage === 'bar' && openChipMenu) closeOpenChipMenu();
-        else if (stage === 'thinking') abortActiveRun();
-        else setStage('idle');
+        if (stage === 'bar' && (offscreenDictationState !== 'idle' || isListening)) {
+          stopVoiceDictation({ cancelRemote: true });
+        } else if (stage === 'bar' && openChipMenu) {
+          closeOpenChipMenu();
+        } else if (stage === 'thinking') {
+          abortActiveRun();
+        } else {
+          setStage('idle');
+        }
         return;
       }
       if (inSurface) {
@@ -2929,6 +3222,8 @@
       }
     }, true);
   }
+
+  window.addEventListener('pagehide', () => stopVoiceDictation({ cancelRemote: true }));
 
   // Clicking outside an open suggestion dropdown closes ONLY the dropdown (never the bar).
   document.addEventListener('pointerdown', (e) => {
@@ -2957,6 +3252,11 @@
         handOffToSidePanel();
       }
       sendResponse?.({ ok: true, stage });
+      return false;
+    }
+
+    if (msg.type === 'WB_OVERLAY_DICTATION_EVENT') {
+      handleDictationEvent(msg);
       return false;
     }
 
@@ -3027,6 +3327,9 @@
       openChipMenu?.querySelectorAll('.wb-chip-menu-item')?.[index]?.click();
     },
     hasAttachAndMic: () => Boolean(ui?.attachBtn && ui?.micBtn && ui?.fileInput),
+    clickMic: () => ui?.micBtn?.click(),
+    getDictationText: () => ui?.dictationText?.textContent || '',
+    getBarInputValue: () => ui?.barInput?.value || '',
     getThemeButtonHasText: () => Boolean(ui?.themeBtn?.textContent?.trim()),
     clickThinkingStatus: () => ui?.thinkingMainBtn?.click(),
     clickShare: () => ui?.shareBtn?.click(),

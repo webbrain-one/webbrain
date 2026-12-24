@@ -2283,6 +2283,40 @@ async function toggleInPageOverlay(tab) {
 
 browser.runtime.onMessage.addListener((msg, sender) => {
   if (!msg || typeof msg !== 'object') return;
+  if (msg.type === 'WB_OVERLAY_DICTATION') {
+    const tabId = sender?.tab?.id;
+    if (!tabId || sender?.frameId !== 0) {
+      return Promise.resolve({ ok: false, error: 'Dictation unavailable here.' });
+    }
+    const op = String(msg.op || 'toggle');
+    if (op === 'cancel' || op === 'stop') {
+      return Promise.resolve({ ok: true, state: 'idle' });
+    }
+    return browser.storage.local.get(['voiceInputEnabled', 'dictationEngine']).then((stored) => {
+      if (stored?.voiceInputEnabled === false) {
+        return { ok: false, error: 'Voice input is disabled in Settings.' };
+      }
+      if (stored?.dictationEngine === 'browser') {
+        return { ok: true, mode: 'browser_speech' };
+      }
+      // Firefox MV2 has no offscreen document API: hand off directly to Sidebar's
+      // native Companion Whisper / WebBrain Cloud dictation controller.
+      let st = overlayStateByTab.get(tabId);
+      if (!st) {
+        st = { turns: [] };
+        overlayStateByTab.set(tabId, st);
+      }
+      st.handedOffToSidePanel = true;
+      st.openOverlay = false;
+      st.focusComposerOnSidePanel = true;
+      st.startDictationOnSidePanel = true;
+      activeOverlayTabs.delete(tabId);
+      browser.runtime.sendMessage({ target: 'sidepanel', action: 'start_dictation', tabId }).catch(() => {});
+      return browser.sidebarAction?.open?.()
+        .then(() => ({ ok: true, handedOff: true }))
+        .catch(() => ({ ok: false, manualRequired: true, error: 'Open WebBrain sidebar to dictate with Whisper.' }));
+    }).catch((err) => ({ ok: false, error: err?.message || 'Could not start dictation.' }));
+  }
   if (msg.type === 'WB_OVERLAY_OPEN_SIDEPANEL') {
     const tabId = sender?.tab?.id;
     const openPromise = browser.sidebarAction?.open?.();
@@ -2297,8 +2331,13 @@ browser.runtime.onMessage.addListener((msg, sender) => {
         st.handedOffToSidePanel = true;
         st.openOverlay = false;
         st.focusComposerOnSidePanel = true;
+        if (msg.startDictation === true) st.startDictationOnSidePanel = true;
         activeOverlayTabs.delete(tabId);
-        browser.runtime.sendMessage({ target: 'sidepanel', action: 'focus_composer', tabId }).catch(() => {});
+        browser.runtime.sendMessage({
+          target: 'sidepanel',
+          action: msg.startDictation === true ? 'start_dictation' : 'focus_composer',
+          tabId,
+        }).catch(() => {});
       }
       return { ok: true };
     }).catch(() => ({ ok: false, manualRequired: true }));
@@ -4485,6 +4524,8 @@ async function handleMessage(msg, sender) {
       const overlayState = typeof overlayStateByTab !== 'undefined' ? overlayStateByTab.get(tabId) : null;
       const focusComposer = overlayState?.focusComposerOnSidePanel === true;
       if (focusComposer) overlayState.focusComposerOnSidePanel = false;
+      const startDictation = overlayState?.startDictationOnSidePanel === true;
+      if (startDictation) overlayState.startDictationOnSidePanel = false;
       return {
         ok: true,
         ...conversationState,
@@ -4499,6 +4540,7 @@ async function handleMessage(msg, sender) {
         detachedError,
         runUi: requestedRunUi,
         focusComposer,
+        startDictation,
         overlayTurns: Array.isArray(overlayState?.turns)
           ? overlayState.turns.map(t => ({
             requestId: t.requestId,
