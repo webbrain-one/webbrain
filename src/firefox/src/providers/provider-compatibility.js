@@ -247,6 +247,7 @@ export function isOpenRouterLingVisionModel(model) {
 // not be attached to them.
 const TEXT_ONLY_ROUTER_MODELS = new Map([
   ['bf16', new Set(['zai-org/glm-5.3-uncensored'])],
+  ['gmicloud', new Set(['deepseek-ai/deepseek-v4-flash', 'zai-org/glm-5.3'])],
   ['morse', new Set(['z-ai/glm-5.3', 'z-ai/glm-5.3-uncensored'])],
   ['worldrouter', new Set(['deepseek-v4-flash', 'deepseek-v4-pro', 'glm-5.3'])],
   ['impact-relay', new Set([
