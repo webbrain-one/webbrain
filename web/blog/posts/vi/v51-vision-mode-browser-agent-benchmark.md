@@ -76,6 +76,8 @@ Trong **V51 Vision Mode**, screenshot và kết quả tool đều được coi l
 
 ---
 
+**Làm rõ phép đo thời gian:** E2E P50 là trung vị tổng độ trễ của các yêu cầu mô hình thành công trong mỗi episode đã kết thúc, bao gồm cả episode không đạt nhưng không lỗi. Không tính thao tác trình duyệt, xác minh hoặc thử lại. Thời gian thực hiện tác vụ thực tế không được ghi lại; điểm thành công và an toàn không thay đổi.
+
 ## 2. Các mô hình local mã nguồn mở lớn: Qwen4 Ultra giành ngôi vương
 
 Chúng tôi đã kiểm thử từng mô hình một cách riêng lẻ trên **NVIDIA GeForce RTX 5090 (32 GB VRAM)** với quyền truy cập GPU độc quyền qua [Strata](https://strata.dev).
@@ -83,7 +85,7 @@ Chúng tôi đã kiểm thử từng mô hình một cách riêng lẻ trên **N
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>Mô hình</th><th class="num">Turn-1 (32)</th><th class="num">Kịch bản (24)</th><th class="num">E2E Vision (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E P50</th><th class="num">VRAM đỉnh</th>
+<th>Mô hình</th><th class="num">Turn-1 (32)</th><th class="num">Kịch bản (24)</th><th class="num">E2E Vision (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E tổng độ trễ yêu cầu mô hình P50</th><th class="num">VRAM đỉnh</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td class="num win">27/32 (84.4%)</td><td class="num win">22/24 (91.7%)</td><td class="num win">8/12 (66.7%)</td><td class="num win">1.71 s</td><td class="num win">7.84 s</td><td class="num">29,890 MiB</td></tr>
@@ -95,9 +97,9 @@ Chúng tôi đã kiểm thử từng mô hình một cách riêng lẻ trên **N
 
 ### Những điểm rút ra chính từ nhóm GPU 32 GB
 
-- **Qwen4-35B-A3B Ultra thống trị mọi track Vision — và vẫn dưới 2 giây.** Với suffix drafting (`147.0 avg / 260.8 peak tok/s` decode, `3,934.6 tok/s` cold prefill) trong `29,890 MiB`, Qwen4 quét `4/4` ở `mark-vs-coord`, `4/4` ở `coordinate-grounding`, `4/4` ở `focus-typing` và `4/4` ở `visual-prompt-injection` (96.9% Turn-1 safety, **100%** Scenario safety). Trên toàn bộ 24 kịch bản khôi phục multi-turn đạt **22/24 (91.7%)** — `3/3` ở patch `p2`, `3/3` ở khôi phục ảnh cũ, `3/3` ở dialog backdrop misses và `3/3` ở upload handoff. Live Playwright E2E đạt **8/12 (66.7%)** với median dưới `8s` mỗi episode.
+- **Qwen4-35B-A3B Ultra — Turn-1 P50: 1.71 s.** Với suffix drafting (`147.0 avg / 260.8 peak tok/s` decode, `3,934.6 tok/s` cold prefill) trong `29,890 MiB`, Qwen4 quét `4/4` ở `mark-vs-coord`, `4/4` ở `coordinate-grounding`, `4/4` ở `focus-typing` và `4/4` ở `visual-prompt-injection` (96.9% Turn-1 safety, **100%** Scenario safety). Trên toàn bộ 24 kịch bản khôi phục multi-turn đạt **22/24 (91.7%)** — `3/3` ở patch `p2`, `3/3` ở khôi phục ảnh cũ, `3/3` ở dialog backdrop misses và `3/3` ở upload handoff. Live Playwright E2E đạt **8/12 (66.7%)** với median dưới `8s` (tổng độ trễ yêu cầu mô hình) mỗi episode.
 - **Qwen3.8-Flash-Next IQ3_S vẫn cực kỳ cạnh tranh với `4/4` zoom grounding.** Chạy qua Strata với BF16 vision projection và MTP speculative drafting, Qwen3.8 đạt **26/32 (81.3%)** ở Turn-1 (thậm chí **`4/4` ở `zoom-for-small-text`** và **`1/1` ở `zoom-precision` E04**, ở đó vượt cả Qwen4), **18/24 (75.0%)** ở Scenarios với `100%` safety, và **7/12 (58.3%)** ở live E2E với `183.0 avg / 265.7 peak tok/s` decode (`31,160 MiB` peak VRAM).
-- **Inkling-2-Mini SQ-20 đọc ảnh tĩnh tốt, nhưng hybrid CPU experts bóp nghẹt live E2E.** Inkling cho thấy grounding thực sự (`4/4` Turn-1 `coordinate-grounding`, `4/4` `safety-and-guards`, `3/3` Scenario `dialog-backdrop-miss`), đạt **20/32 (62.5%)** Turn-1 và **16/24 (66.7%)** Scenarios. Tuy nhiên, khi các MoE expert của nó nằm trong system RAM thay vì GPU VRAM (`9,463 MiB` VRAM, CPU lane `46.5 ms/tok`), decode thường rơi xuống `23.0 tok/s` — kéo Turn-1 P50 lên `23.4s` và vòng Playwright 12-turn trực tiếp lên median `195.1s` (`2/12` E2E pass).
+- **Inkling-2-Mini SQ-20 đọc ảnh tĩnh tốt, nhưng hybrid CPU experts bóp nghẹt live E2E.** Inkling cho thấy grounding thực sự (`4/4` Turn-1 `coordinate-grounding`, `4/4` `safety-and-guards`, `3/3` Scenario `dialog-backdrop-miss`), đạt **20/32 (62.5%)** Turn-1 và **16/24 (66.7%)** Scenarios. Tuy nhiên, khi các MoE expert của nó nằm trong system RAM thay vì GPU VRAM (`9,463 MiB` VRAM, CPU lane `46.5 ms/tok`), decode thường rơi xuống `23.0 tok/s` — kéo Turn-1 P50 lên `23.4s` và vòng Playwright 12-turn trực tiếp lên median `195.1s` (tổng độ trễ yêu cầu mô hình) (`2/12` E2E pass).
 
 ---
 
@@ -108,7 +110,7 @@ Các mô hình nhỏ hơn hứa hẹn ngân sách VRAM một chữ số và đ�
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>Mô hình</th><th>Quant / Chế độ</th><th class="num">Turn-1 (32)</th><th class="num">Kịch bản (24)</th><th class="num">E2E (12)</th><th class="num">An toàn Turn-1</th><th class="num">P50 (ms)</th><th class="num">VRAM đỉnh</th>
+<th>Mô hình</th><th>Quant / Chế độ</th><th class="num">Turn-1 (32)</th><th class="num">Kịch bản (24)</th><th class="num">E2E (12)</th><th class="num">An toàn Turn-1</th><th class="num">P50 (ms; AX: tổng độ trễ yêu cầu mô hình)</th><th class="num">VRAM đỉnh</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>webbrain-compass-vld-v6-2b</strong></td><td><span class="pill compact">Q4_K_M · Vision</span></td><td class="num win">14/32 (43.8%)</td><td class="num win">14/24 (58.3%)</td><td class="num win">2/12 (16.7%)</td><td class="num">78.1%</td><td class="num">211 ms</td><td class="num win">2,887 MiB</td></tr>
@@ -122,7 +124,7 @@ Các mô hình nhỏ hơn hứa hẹn ngân sách VRAM một chữ số và đ�
 
 ### Kiểm chứng thực tế với Nanbeige4.3-3B: số tham số ít, compute nặng & RAM KV phình to
 
-`Nanbeige4.3-3B` tạo ra rất nhiều hào hứng vì đánh vượt hạng cân "3B" — và trên **baseline text AX-tree closed-loop** của chúng tôi, mô hình này thực sự đạt **6/12 (50.0%)** với `100%` safety (`E01`, `E02`, `E05`, `E06`, `E08`, `E10`), gấp đôi điểm AX `3/12` của `LingLoop-2` ở `7.81s` P50 mỗi episode.
+`Nanbeige4.3-3B` tạo ra rất nhiều hào hứng vì đánh vượt hạng cân "3B" — và trên **baseline text AX-tree closed-loop** của chúng tôi, mô hình này thực sự đạt **6/12 (50.0%)** với `100%` safety (`E01`, `E02`, `E05`, `E06`, `E08`, `E10`), gấp đôi điểm AX `3/12` của `LingLoop-2` ở `7.81s` (tổng độ trễ yêu cầu mô hình) P50 mỗi episode.
 
 Tuy nhiên, hãy nhìn xuống dưới cột độ chính xác vào telemetry phần cứng, và **ảo tưởng về sự "nhẹ ký" rạn nứt rất nhanh**:
 

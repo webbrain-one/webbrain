@@ -9,6 +9,7 @@ import { E2E_CASES } from './cases/e2e.mjs';
 import { TURN1_CASES } from './cases/turn1.mjs';
 import { SCENARIO_CASES } from './cases/scenarios.mjs';
 import { loadFreezeSnapshot } from './lib/freeze.mjs';
+import { callChatCompletion } from './lib/client.mjs';
 import { ImageCodecBridge } from './lib/image-codec.mjs';
 import { formatMarkdownComparison, summarizeTrackResults } from './lib/report.mjs';
 import { buildScenarioMessages } from './lib/scenario-builder.mjs';
@@ -226,7 +227,13 @@ test('E2E Playwright Vision harness runs zoom (E04) and upload handoff (E12) end
   try {
     // E04: zoom -> click input -> type_text -> click Activate -> done
     let step04 = 0;
-    const res04 = await runSingleE2EEpisode(e04, {
+    const res04 = await runSingleE2EEpisode({
+      ...e04,
+      verify: async (...args) => {
+        await new Promise(resolve => setTimeout(resolve, 40));
+        return e04.verify(...args);
+      },
+    }, {
       origin,
       browser,
       codec,
@@ -245,6 +252,9 @@ test('E2E Playwright Vision harness runs zoom (E04) and upload handoff (E12) end
     });
     assert.equal(res04.passed, true, `E04 failed: ${JSON.stringify(res04)}`);
     assert.equal(res04.verification.usedZoom, true);
+    assert.equal(res04.modelRequestLatencyMs, res04.elapsedMs);
+    assert.equal(res04.modelRequestLatencyMs, 5);
+    assert.ok(res04.taskWallMs >= 40);
 
     // E12: click file input -> triggers uploadHandoff -> upload_file appears -> upload_file -> click Publish -> done
     let step12 = 0;
@@ -273,11 +283,78 @@ test('E2E Playwright Vision harness runs zoom (E04) and upload handoff (E12) end
 
     const summary = summarizeTrackResults([res04, res12], 'e2e-vision');
     assert.equal(summary.passRate, 100);
+    assert.equal(summary.taskWallCount, 2);
+    assert.equal(summary.passedTaskWallCount, 2);
+    assert.ok(summary.p50TaskWallMs > summary.p50LatencyMs);
     const md = formatMarkdownComparison([{ label: 'mock-model', meta: { coordinates: 'pixel' }, summary }]);
     assert.ok(md.includes('mock-model') && md.includes('2/2 (100%)'));
+
+    // A timed-out model request must retain the real wall time, without
+    // contaminating the historical completed-model-latency distribution.
+    const timedOut = await runSingleE2EEpisode(e04, {
+      origin, browser, codec, mode: 'ax',
+      profile: resolveProfile('anthropic/claude-sonnet-4.6'),
+      callModel: async () => {
+        await new Promise(resolve => setTimeout(resolve, 35));
+        return { ok: false, error: 'synthetic timeout', timedOut: true };
+      },
+    });
+    assert.equal(timedOut.passed, false);
+    assert.equal(timedOut.timedOut, true);
+    assert.equal(timedOut.modelRequestLatencyMs, 0);
+    assert.ok(timedOut.taskWallMs >= 35);
   } finally {
     await codec.close();
     await browser.close();
     server.close();
+  }
+});
+
+test('E2E latency aggregates distinguish all timed, passing and legacy episodes', () => {
+  const records = [
+    { passed: true, elapsedMs: 10, modelRequestLatencyMs: 10, taskWallMs: 100 },
+    { passed: false, elapsedMs: 20, modelRequestLatencyMs: 20, taskWallMs: 300 },
+    { passed: false, error: 'timeout', timedOut: true, elapsedMs: 0, taskWallMs: 900 },
+    { passed: true, elapsedMs: 30 }, // historical, no wall-clock measurement
+  ];
+  const s = summarizeTrackResults(records, 'e2e-vision');
+  assert.equal(s.passRate, 50);
+  assert.equal(s.failed, 1);
+  assert.equal(s.errors, 1);
+  assert.equal(s.timedOut, 1);
+  assert.equal(s.p50LatencyMs, 20);
+  assert.equal(s.p95LatencyMs, 30);
+  assert.equal(s.taskWallCount, 3);
+  assert.equal(s.p50TaskWallMs, 300);
+  assert.equal(s.p95TaskWallMs, 900);
+  assert.equal(s.passedTaskWallCount, 1);
+  assert.equal(s.p50PassedTaskWallMs, 100);
+  const legacy = summarizeTrackResults([{ passed: true, elapsedMs: 7841 }], 'e2e-vision');
+  assert.equal(legacy.p50LatencyMs, 7841);
+  assert.equal(legacy.p50TaskWallMs, null);
+  assert.equal(legacy.taskWallCount, 0);
+  const md = formatMarkdownComparison([{ label: 'old', summary: legacy }]);
+  assert.ok(md.includes('7841 | 7841 | - | - |'));
+  assert.ok(md.includes('not task wall time'));
+});
+
+test('model client marks a terminal request timeout', async () => {
+  const server = createServer((_req, res) => {
+    setTimeout(() => { if (!res.destroyed) res.end('{}'); }, 100);
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  try {
+    const result = await callChatCompletion({
+      endpoint: `http://127.0.0.1:${server.address().port}/v1/chat/completions`,
+      model: 'mock',
+      messages: [{ role: 'user', content: 'test' }],
+      timeoutMs: 10,
+      retryMax: 0,
+    });
+    assert.equal(result.ok, false);
+    assert.equal(result.timedOut, true);
+  } finally {
+    server.closeAllConnections();
+    await new Promise(resolve => server.close(resolve));
   }
 });

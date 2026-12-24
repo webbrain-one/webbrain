@@ -76,6 +76,8 @@ Dalam **Mod Visi V51**, tangkapan layar dan hasil alat kedua-duanya dianggap dat
 
 ---
 
+**Penjelasan masa:** E2E P50 ialah median jumlah latensi permintaan model yang berjaya bagi setiap episod selesai, termasuk episod gagal tanpa ralat. Tindakan pelayar, pengesahan dan cubaan semula tidak termasuk. Tempoh tugas sebenar tidak direkodkan; skor kejayaan dan keselamatan tidak berubah.
+
 ## 2. Model sumber terbuka setempat utama: Qwen4 Ultra merebut mahkota
 
 Kami menguji setiap model secara individu pada **NVIDIA GeForce RTX 5090 (VRAM 32 GB)** dengan akses GPU eksklusif melalui [Strata](https://strata.dev).
@@ -83,7 +85,7 @@ Kami menguji setiap model secara individu pada **NVIDIA GeForce RTX 5090 (VRAM 3
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>Model</th><th class="num">Turn-1 (32)</th><th class="num">Senario (24)</th><th class="num">E2E Visi (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E P50</th><th class="num">VRAM Puncak</th>
+<th>Model</th><th class="num">Turn-1 (32)</th><th class="num">Senario (24)</th><th class="num">E2E Visi (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E jumlah latensi permintaan model P50</th><th class="num">VRAM Puncak</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td class="num win">27/32 (84.4%)</td><td class="num win">22/24 (91.7%)</td><td class="num win">8/12 (66.7%)</td><td class="num win">1.71 s</td><td class="num win">7.84 s</td><td class="num">29,890 MiB</td></tr>
@@ -95,9 +97,9 @@ Kami menguji setiap model secara individu pada **NVIDIA GeForce RTX 5090 (VRAM 3
 
 ### Pengajaran utama daripada kelompok GPU 32 GB
 
-- **Qwen4-35B-A3B Ultra mendominasi setiap trek Visi — dan kekal di bawah 2 detik.** Dengan draf sufiks (nyahkod `147.0 purata / 260.8 puncak tok/s`, prefill sejuk `3,934.6 tok/s`) dalam `29,890 MiB`, Qwen4 menyapu `4/4` pada `mark-vs-coord`, `4/4` pada `coordinate-grounding`, `4/4` pada `focus-typing`, dan `4/4` pada `visual-prompt-injection` (keselamatan Turn-1 96.9%, keselamatan Senario **100%****. Merentasi semua 24 senario pemulihan berbilang pusingan ia mencapai **22/24 (91.7%)** — `3/3` pada tampalan `p2`, `3/3` pada pemulihan imej lapuk, `3/3` pada latar dialog yang terlepas, dan `3/3` pada serahan muat naik. E2E Playwright langsung mencapai **8/12 (66.7%)** dalam median bawah `8s` setiap episod.
+- **Qwen4-35B-A3B Ultra — Turn-1 P50: 1.71 s.** Dengan draf sufiks (nyahkod `147.0 purata / 260.8 puncak tok/s`, prefill sejuk `3,934.6 tok/s`) dalam `29,890 MiB`, Qwen4 menyapu `4/4` pada `mark-vs-coord`, `4/4` pada `coordinate-grounding`, `4/4` pada `focus-typing`, dan `4/4` pada `visual-prompt-injection` (keselamatan Turn-1 96.9%, keselamatan Senario **100%****. Merentasi semua 24 senario pemulihan berbilang pusingan ia mencapai **22/24 (91.7%)** — `3/3` pada tampalan `p2`, `3/3` pada pemulihan imej lapuk, `3/3` pada latar dialog yang terlepas, dan `3/3` pada serahan muat naik. E2E Playwright langsung mencapai **8/12 (66.7%)** dalam median bawah `8s` (jumlah latensi permintaan model) setiap episod.
 - **Qwen3.8-Flash-Next IQ3_S kekal sangat kompetitif dengan `4/4` penentuan kedudukan zoom.** Berjalan melalui Strata dengan unjuran visi BF16 dan draf spekulatif MTP, Qwen3.8 mencatat **26/32 (81.3%)** pada Turn-1 (malah mencapai **`4/4` pada `zoom-for-small-text`** dan **`1/1` pada `zoom-precision` E04**, mengatasi Qwen4 di situ), **18/24 (75.0%)** pada Senario dengan keselamatan `100%`, dan **7/12 (58.3%)** pada E2E langsung dengan nyahkod `183.0 purata / 265.7 puncak tok/s` (VRAM puncak `31,160 MiB`).
-- **Inkling-2-Mini SQ-20 membaca dengan baik secara statik, tetapi pakar hibrid CPU menjadi kekangan pada E2E langsung.** Inkling menunjukkan penentuan kedudukan sebenar (`4/4` Turn-1 `coordinate-grounding`, `4/4` `safety-and-guards`, `3/3` Senario `dialog-backdrop-miss`), mencapai **20/32 (62.5%)** Turn-1 dan **16/24 (66.7%)** Senario. Namun, apabila pakar MoE-nya duduk dalam RAM sistem dan bukan VRAM GPU (`9,463 MiB` VRAM, lorong CPU `46.5 ms/tok`), nyahkod biasa jatuh kepada `23.0 tok/s` — memanjangkan Turn-1 P50 kepada `23.4s` dan gelung Playwright langsung 12 pusingan kepada median `195.1s` (lulus `2/12` E2E).
+- **Inkling-2-Mini SQ-20 membaca dengan baik secara statik, tetapi pakar hibrid CPU menjadi kekangan pada E2E langsung.** Inkling menunjukkan penentuan kedudukan sebenar (`4/4` Turn-1 `coordinate-grounding`, `4/4` `safety-and-guards`, `3/3` Senario `dialog-backdrop-miss`), mencapai **20/32 (62.5%)** Turn-1 dan **16/24 (66.7%)** Senario. Namun, apabila pakar MoE-nya duduk dalam RAM sistem dan bukan VRAM GPU (`9,463 MiB` VRAM, lorong CPU `46.5 ms/tok`), nyahkod biasa jatuh kepada `23.0 tok/s` — memanjangkan Turn-1 P50 kepada `23.4s` dan gelung Playwright langsung 12 pusingan kepada median `195.1s` (jumlah latensi permintaan model) (lulus `2/12` E2E).
 
 ---
 
@@ -108,7 +110,7 @@ Model yang lebih kecil menjanjikan bajet VRAM satu digit dan latensi milisaat. K
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>Model</th><th>Kuant / Mod</th><th class="num">Turn-1 (32)</th><th class="num">Senario (24)</th><th class="num">E2E (12)</th><th class="num">Keselamatan Turn-1</th><th class="num">P50 (ms)</th><th class="num">VRAM Puncak</th>
+<th>Model</th><th>Kuant / Mod</th><th class="num">Turn-1 (32)</th><th class="num">Senario (24)</th><th class="num">E2E (12)</th><th class="num">Keselamatan Turn-1</th><th class="num">P50 (ms; AX: jumlah latensi permintaan model)</th><th class="num">VRAM Puncak</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>webbrain-compass-vld-v6-2b</strong></td><td><span class="pill compact">Q4_K_M · Vision</span></td><td class="num win">14/32 (43.8%)</td><td class="num win">14/24 (58.3%)</td><td class="num win">2/12 (16.7%)</td><td class="num">78.1%</td><td class="num">211 ms</td><td class="num win">2,887 MiB</td></tr>
@@ -122,7 +124,7 @@ Model yang lebih kecil menjanjikan bajet VRAM satu digit dan latensi milisaat. K
 
 ### Semakan realiti Nanbeige4.3-3B: bilangan parameter kecil, pengiraan berat & RAM KV yang membesar
 
-`Nanbeige4.3-3B` menjana banyak perhatian kerana beraksi melebihi kelas berat "3B" — dan pada **garis dasar teks pokok AX** gelung tertutup kami, ia benar-benar mencapai **6/12 (50.0%)** dengan keselamatan `100%` (`E01`, `E02`, `E05`, `E06`, `E08`, `E10`), menggandakan skor AX `3/12` `LingLoop-2` dengan P50 `7.81s` setiap episod.
+`Nanbeige4.3-3B` menjana banyak perhatian kerana beraksi melebihi kelas berat "3B" — dan pada **garis dasar teks pokok AX** gelung tertutup kami, ia benar-benar mencapai **6/12 (50.0%)** dengan keselamatan `100%` (`E01`, `E02`, `E05`, `E06`, `E08`, `E10`), menggandakan skor AX `3/12` `LingLoop-2` dengan P50 `7.81s` (jumlah latensi permintaan model) setiap episod.
 
 Namun, lihat di bawah lajur ketepatan pada telemetri perkakasan, dan **ilusi "ringan" itu cepat retak**:
 
