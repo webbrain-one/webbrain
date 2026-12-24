@@ -187,6 +187,25 @@ for (const browser of ['chrome', 'firefox']) {
   );
   assert.ok(providerIconUrl('gmicloud').endsWith('/gmicloud.svg'));
 
+  const flatkey = ADDITIONAL_PROVIDER_DEFAULTS.flatkey;
+  assert.equal(flatkey.type, 'openai', `${browser}: Flatkey must use the OpenAI-compatible adapter`);
+  assert.equal(flatkey.category, 'router');
+  assert.equal(flatkey.baseUrl, 'https://router.flatkey.ai/v1', `${browser}: Flatkey endpoint changed`);
+  assert.equal(flatkey.model, 'deepseek-v4-1-flash-1214');
+  assert.equal(flatkey.contextWindow, 1000000);
+  assert.equal(flatkey.enabled, false);
+  assert.equal(flatkey.apiKey, '');
+  assert.equal(flatkey.supportsVision, true);
+  assert.equal(flatkey.supportsTools, true);
+  assert.equal(flatkey.supportsAskStreaming, true);
+  assert.equal(flatkey.supportsStreamUsageOptions, false);
+  assert.equal(flatkey.apiKeyUrl, 'https://console.flatkey.ai/keys');
+  assert.deepEqual(
+    ADDITIONAL_PROVIDER_UI.flatkey.suggestions,
+    ['deepseek-v4-1-flash-1214', 'qwen3.8-max', 'qwen3.8-flash', 'glm-5.3'],
+  );
+  assert.ok(providerIconUrl('flatkey').endsWith('/flatkey.svg'));
+
   const atlara = ADDITIONAL_PROVIDER_DEFAULTS.atlara;
   assert.equal(atlara.type, 'openai', `${browser}: Atlara must use the OpenAI-compatible adapter`);
   assert.equal(atlara.baseUrl, 'https://api.atlara.ai/v1', `${browser}: Atlara endpoint changed`);
@@ -509,6 +528,20 @@ for (const browser of ['chrome', 'firefox']) {
       assert.equal(providers.providers.get('gmicloud').supportsVision, vision, `${browser}: resolve GMI Cloud vision for ${model}`);
     }
     await providers.updateProvider('gmicloud', { model: gmicloudCard.model });
+    const flatkeyCard = providers.providers.get('flatkey');
+    assert.equal(flatkeyCard.supportsVision, true, `${browser}: Flatkey's default supports images`);
+    for (const [model, vision] of [
+      [flatkeyCard.model, true],
+      ['qwen3.8-max', true],
+      ['qwen3.8-flash', true],
+      ['deepseek-v4-flash', false],
+      ['deepseek-v4-pro', false],
+      ['glm-5.3', false],
+    ]) {
+      await providers.updateProvider('flatkey', { apiKey: 'synthetic-flatkey-key', model });
+      assert.equal(providers.providers.get('flatkey').supportsVision, vision, `${browser}: resolve Flatkey vision for ${model}`);
+    }
+    await providers.updateProvider('flatkey', { model: flatkeyCard.model });
     const scrokroadCard = providers.providers.get('scrokroad');
     assert.equal(scrokroadCard.supportsVision, false, `${browser}: Scrokroad's default model keeps vision off`);
     for (const [model, vision] of [
@@ -767,6 +800,26 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(Object.hasOwn(gmicloudRequests.at(-1), 'stream_options'), false);
     assert.equal(gmicloudChunks.join(''), 'Ready');
     await providers.updateProvider('gmicloud', { model: gmicloudCard.model });
+
+    await providers.updateProvider('flatkey', { apiKey: 'synthetic-flatkey-key' });
+    const flatkeyProvider = providers.providers.get('flatkey');
+    const flatkeyRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://router.flatkey.ai/v1/chat/completions');
+      assert.equal(new Headers(options.headers).get('Authorization'), 'Bearer synthetic-flatkey-key');
+      const body = JSON.parse(options.body);
+      flatkeyRequests.push(body);
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    const flatkeyProbe = await providers.testProvider('flatkey');
+    assert.equal(flatkeyProbe.ok, true, `${browser}: Flatkey connection probe must succeed`);
+    assert.equal(flatkeyRequests.at(-1).model, 'deepseek-v4-1-flash-1214');
+    assert.equal(flatkeyRequests.at(-1).max_tokens, 48);
+    const flatkeyResult = await flatkeyProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(flatkeyRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(flatkeyRequests.at(-1).tools, [morseTool]);
+    assert.deepEqual(flatkeyResult.toolCalls, [morseToolCall]);
 
     await providers.updateProvider('atlara', { apiKey: 'synthetic-atlara-key' });
     const atlaraProvider = providers.providers.get('atlara');

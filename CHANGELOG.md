@@ -7,6 +7,7 @@ This changelog was generated from the repository Git history and release tags. V
 ## [Unreleased]
 
 ### Added
+- New provider card in Settings → Models → LLM: **Flatkey** (`https://router.flatkey.ai/v1`), an OpenAI-compatible gateway for DeepSeek, Qwen, GLM, Kimi, MiniMax and Gemini. It defaults to `deepseek-v4-1-flash-1214` with 1,000,000 tokens of context and vision on (automatically skipping images for `deepseek-v4-flash`, `deepseek-v4-pro` and `glm-5.3`, which take text only). Settings → Models → LLM now lists 166 built-in providers on Chromium and 165 on Firefox. Chrome and Firefox.
 - New provider card in Settings → Models → LLM: **GMI Cloud** (`https://api.gmi-serving.com/v1`), a GPU cloud with OpenAI-compatible model serving. It defaults to `zai-org/GLM-5.3-Flash` with 1,048,576 tokens of context, vision on (automatically skipping images for `deepseek-ai/DeepSeek-V4-Flash` and `zai-org/GLM-5.3`, which GMI's catalog lists as text-only), and the default model's token rates for cost tracking. Settings → Models → LLM now lists 165 built-in providers on Chromium and 164 on Firefox. Chrome and Firefox.
 - Generate images and videos with **Studio Router** under Settings → Models → Generative in Chrome and Firefox (`muse-image-2` for images and `muse-video-2` for video by default). WebBrain checks clip length, aspect ratio and resolution against the model's public catalog entry before generating, and submits each clip with one idempotency key so a lost response does not create a second job.
 
