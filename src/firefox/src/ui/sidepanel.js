@@ -3553,9 +3553,16 @@ function enqueueQueuedComposerMessage(tabId, text, mode = null) {
 }
 
 function editQueuedComposerMessage(tabId, queueId) {
-  if (!sameTabId(currentTabId, tabId)) return;
-  const item = removeQueuedComposerMessage(tabId, queueId);
+  if (!sameTabId(currentTabId, tabId) || !sameTabId(renderedTabId, tabId)) return;
+  const item = getQueuedComposerMessages(tabId).find(queued => queued.id === queueId);
   if (!item) return;
+  // A queued turn can already be in the composer while its send is pending.
+  if (inputEl.value && inputEl.value !== item.text) {
+    showComposerToast(t('sp.perm.skip_hint_draft'), { duration: 5000 });
+    inputEl.focus();
+    return;
+  }
+  removeQueuedComposerMessage(tabId, queueId);
   resetComposerHistoryNavigation(tabId);
   inputEl.value = item.text;
   saveInputDraftForTab(tabId, item.text);
