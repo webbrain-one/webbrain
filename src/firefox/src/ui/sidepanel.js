@@ -8453,7 +8453,9 @@ function reconcileFailureRecoveryCards(tabId, pending, assistantEl = currentAssi
     if (!sameTabId(card.dataset.tabId, tabId) || card.dataset.recoveryChosen === 'true') continue;
     card.dataset.recoveryCurrent = card.dataset.recoveryId === currentId ? 'true' : 'false';
     if (card.dataset.recoveryCurrent === 'false') {
-      card.querySelector('.failure-recovery-status').textContent = 'This recovery option is no longer available.';
+      // Billing notices contain diagnostics only and have no retry status.
+      const status = card.querySelector('.failure-recovery-status');
+      if (status) status.textContent = 'This recovery option is no longer available.';
     }
   }
   if (currentId) renderFailureRecoveryCard(assistantEl, pending, { tabId, requestId });
