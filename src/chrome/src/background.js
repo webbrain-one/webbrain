@@ -38,7 +38,10 @@ import { createFeedbackHandoff } from './feedback-handoff.js';
 const feedbackHandoff = createFeedbackHandoff(chrome);
 import { createSidePanelPresence } from './sidepanel-presence.js';
 // Which side panels are on screen; see openSidePanelForContextMenu().
-const sidePanelPresence = createSidePanelPresence(chrome);
+const sidePanelPresence = createSidePanelPresence(chrome, {
+  // The side panel closed: hand a still-running overlay run back to the page.
+  onHidden: (windowId) => { void restoreOverlayAfterPanelClosed(windowId); },
+});
 chrome.runtime.onConnect.addListener((port) => { sidePanelPresence.attach(port); });
 import { ProviderManager } from './providers/manager.js';
 import {
@@ -3033,6 +3036,33 @@ const IN_PAGE_OVERLAY_SETTING_KEY = 'inPageOverlayEnabled';
 let inPageOverlayEnabled = true;
 const activeOverlayTabs = new Set();
 const overlayStateByTab = new Map();
+
+// After a handoff the Side Panel owns the run. When that panel is closed while the
+// run is still going, give the page its Thinking Capsule back (and keep the overlay
+// able to show the final answer) instead of leaving only the page-level Stop pill.
+async function restoreOverlayAfterPanelClosed(windowId) {
+  for (const [tabId, st] of [...overlayStateByTab.entries()]) {
+    if (!st?.handedOffToSidePanel) continue;
+    const tab = await chrome.tabs.get(tabId).catch(() => null);
+    if (!tab || tab.windowId !== windowId) continue;
+    if (overlayStateByTab.get(tabId) !== st || !st.handedOffToSidePanel) continue;
+    st.handedOffToSidePanel = false;
+    st.focusComposerOnSidePanel = false;
+    st.startDictationOnSidePanel = false;
+    st.pendingSidepanelHandoff = null;
+    if (st.runSettled === false && st.requestId && !st.aborted && agent.isRunning(tabId)) {
+      activeOverlayTabs.add(tabId);
+      chrome.tabs.sendMessage(tabId, {
+        type: 'WB_OVERLAY_RESUME',
+        requestId: st.requestId,
+        question: st.question || '',
+        mode: st.mode || 'auto',
+        uiMode: st.uiMode || st.mode || 'auto',
+        statusLabel: st.statusLabel || '',
+      }).catch(() => {});
+    }
+  }
+}
 let activeOverlayDictationTab = null;
 let pendingOverlayDictationTab = null;
 let overlayDictationSeq = 0;
@@ -3620,6 +3650,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       openOverlay: false,
       aborted: false,
       handedOffToSidePanel: false,
+      runSettled: false,
       turns: [...prevTurns.slice(-19), turn],
     };
     overlayStateByTab.set(tabId, state);
@@ -3635,9 +3666,17 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       ...(msg.recommendedAction && typeof msg.recommendedAction === 'object'
         ? { recommendedAction: msg.recommendedAction }
         : {}),
-    }, sender).then((res) => {
+    }, sender).then(async (res) => {
       activeOverlayTabs.delete(tabId);
+      state.runSettled = true;
       if (typeof res?.content === 'string') turn.answer = res.content;
+      if (state.handedOffToSidePanel && !state.aborted) {
+        // The panel that took the run may have been closed since; then the page shows the result.
+        const runTab = await chrome.tabs.get(tabId).catch(() => null);
+        if (runTab && !sidePanelPresence.isVisibleInWindow(runTab.windowId)) {
+          state.handedOffToSidePanel = false;
+        }
+      }
       if (state.handedOffToSidePanel) {
         sendResponse({ ok: true, handedOff: true });
         return;
@@ -3661,6 +3700,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       sendResponse(outcome);
     }).catch((err) => {
       activeOverlayTabs.delete(tabId);
+      state.runSettled = true;
       if (state.handedOffToSidePanel) {
         sendResponse({ ok: true, handedOff: true });
         return;

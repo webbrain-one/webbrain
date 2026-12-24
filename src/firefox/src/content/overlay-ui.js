@@ -2328,6 +2328,7 @@
       }
       activeRequestId = null;
       inlineOverlayRun = false;
+      for (const t of overlayTurns) t.streaming = false;
       syncFollowupButtonState();
       setStage('idle');
     });
@@ -4120,6 +4121,11 @@
     clearTimeout(hideHostTimer);
     stage = next;
     window.__wbOverlayOwnsStopButton = (next === 'thinking');
+    if (next === 'thinking') {
+      // The capsule owns Stop now; retire the page-level pill an earlier show() created.
+      const pageStop = document.getElementById('webbrain-agent-stop-container');
+      if (pageStop) pageStop.style.display = 'none';
+    }
     if (next !== 'thinking') {
       rootEl.setAttribute('data-thinking-edge', 'bottom');
     }
@@ -4377,6 +4383,9 @@
 
   function handleAgentUpdate(msg) {
     if (!msg || (activeRequestId && msg.requestId && msg.requestId !== activeRequestId)) return;
+    // A run handed to the Side Panel is owned there until the panel closes; its events
+    // must not pop plan/clarify cards over the page.
+    if (!activeRequestId) return;
     const type = msg.eventType;
     const data = msg.data || {};
     const activeTurn = activeRequestId
@@ -4566,6 +4575,33 @@
       return false;
     }
 
+    if (msg.type === 'WB_OVERLAY_RESUME') {
+      // The Side Panel that owned this run was closed while it kept working.
+      if (!msg.requestId || stage === 'bar' || stage === 'overlay') {
+        sendResponse?.({ ok: false });
+        return false;
+      }
+      hiddenForToolUse = false;
+      activeRequestId = msg.requestId;
+      inlineOverlayRun = false;
+      lastQuestion = msg.question || lastQuestion;
+      lastMode = msg.mode || 'auto';
+      streamedBuffer = '';
+      ensureSurface();
+      setMode(normalizeOverlayMode(msg.uiMode || msg.mode, mode));
+      let turn = overlayTurns.find((t) => t.requestId === msg.requestId);
+      if (!turn) {
+        turn = { requestId: msg.requestId, question: lastQuestion, answer: '', error: '', streaming: true, statusLabel: '' };
+        overlayTurns.push(turn);
+      }
+      turn.streaming = true;
+      ui.thinkingLabel.textContent = msg.statusLabel || 'Still working…';
+      ui.thinkingStep.textContent = '';
+      setStage('thinking');
+      sendResponse?.({ ok: true });
+      return false;
+    }
+
     if (msg.type === 'WB_OVERLAY_TOGGLE') {
       hiddenForToolUse = false;
       if (stage === 'idle') setStage('bar');
@@ -4594,6 +4630,11 @@
     }
 
     if (msg.type === 'WB_OVERLAY_RUN_COMPLETE') {
+      // A run handed to the Side Panel whose panel was closed before it finished: show the result here.
+      if (msg.requestId !== activeRequestId && stage === 'idle' && !msg.aborted && !msg.handedOff
+          && overlayTurns.some((t) => t.requestId === msg.requestId)) {
+        activeRequestId = msg.requestId;
+      }
       finishRun(msg.requestId, msg);
       return false;
     }

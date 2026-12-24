@@ -11095,6 +11095,16 @@ browser.runtime.onMessage.addListener((msg) => {
 const shortcutWindowIdPromise = browser.windows.getCurrent()
   .then(windowInfo => Number.isInteger(windowInfo?.id) ? windowInfo.id : null)
   .catch(() => null);
+// Tell the background while this sidebar is showing, so closing it can hand a still-running
+// in-page overlay run back to the page's Thinking Capsule.
+if (!isBtwWindow && !isTabChat) {
+  shortcutWindowIdPromise.then((windowId) => {
+    if (windowId == null) return;
+    try {
+      browser.runtime.connect({ name: 'wb-sidebar-overlay-presence' }).postMessage({ windowId });
+    } catch { /* background unavailable; the page keeps its own Stop pill */ }
+  });
+}
 browser.storage.onChanged.addListener(async (changes, areaName) => {
   if (areaName !== 'local' || !changes[SHORTCUT_COMMAND_STORAGE_KEY]?.newValue) return;
   const windowId = await shortcutWindowIdPromise;

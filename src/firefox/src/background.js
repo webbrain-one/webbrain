@@ -2246,6 +2246,53 @@ let firefoxDictationEngine = 'auto';
 const activeOverlayTabs = new Set();
 const overlayStateByTab = new Map();
 
+// After a handoff the sidebar owns the run. When the sidebar is closed while the run
+// is still going, give the page its Thinking Capsule back instead of leaving only the
+// page-level Stop pill.
+async function restoreOverlayAfterPanelClosed(windowId) {
+  for (const [tabId, st] of [...overlayStateByTab.entries()]) {
+    if (!st?.handedOffToSidePanel) continue;
+    const tab = await browser.tabs.get(tabId).catch(() => null);
+    if (!tab || tab.windowId !== windowId) continue;
+    if (overlayStateByTab.get(tabId) !== st || !st.handedOffToSidePanel) continue;
+    st.handedOffToSidePanel = false;
+    st.focusComposerOnSidePanel = false;
+    st.startDictationOnSidePanel = false;
+    st.pendingSidepanelHandoff = null;
+    if (st.runSettled === false && st.requestId && !st.aborted && agent.isRunning(tabId)) {
+      activeOverlayTabs.add(tabId);
+      browser.tabs.sendMessage(tabId, {
+        type: 'WB_OVERLAY_RESUME',
+        requestId: st.requestId,
+        question: st.question || '',
+        mode: st.mode || 'auto',
+        uiMode: st.uiMode || st.mode || 'auto',
+        statusLabel: st.statusLabel || '',
+      }).catch(() => {});
+    }
+  }
+}
+
+// The sidebar page keeps a port open while it is showing; its closing hands the run back.
+const SIDEBAR_PRESENCE_PORT = 'wb-sidebar-overlay-presence';
+const visibleSidebarWindows = new Set();
+browser.runtime.onConnect.addListener((port) => {
+  if (port?.name !== SIDEBAR_PRESENCE_PORT || port.sender?.id !== browser.runtime.id) return;
+  let windowId = null;
+  port.onMessage.addListener((message) => {
+    if (Number.isInteger(message?.windowId)) {
+      windowId = message.windowId;
+      visibleSidebarWindows.add(windowId);
+    }
+  });
+  port.onDisconnect.addListener(() => {
+    void browser.runtime.lastError;
+    if (windowId == null) return;
+    visibleSidebarWindows.delete(windowId);
+    void restoreOverlayAfterPanelClosed(windowId);
+  });
+});
+
 browser.storage.local.get([IN_PAGE_OVERLAY_SETTING_KEY, 'voiceInputEnabled', 'dictationEngine']).then((stored) => {
   inPageOverlayEnabled = stored?.[IN_PAGE_OVERLAY_SETTING_KEY] !== false;
   firefoxVoiceInputEnabled = stored?.voiceInputEnabled !== false;
@@ -2656,6 +2703,7 @@ browser.runtime.onMessage.addListener((msg, sender) => {
       openOverlay: false,
       aborted: false,
       handedOffToSidePanel: false,
+      runSettled: false,
       turns: [...prevTurns.slice(-19), turn],
     };
     overlayStateByTab.set(tabId, state);
@@ -2671,9 +2719,17 @@ browser.runtime.onMessage.addListener((msg, sender) => {
       ...(msg.recommendedAction && typeof msg.recommendedAction === 'object'
         ? { recommendedAction: msg.recommendedAction }
         : {}),
-    }, sender).then((res) => {
+    }, sender).then(async (res) => {
       activeOverlayTabs.delete(tabId);
+      state.runSettled = true;
       if (typeof res?.content === 'string') turn.answer = res.content;
+      if (state.handedOffToSidePanel && !state.aborted) {
+        // The sidebar that took the run may have been closed since; then the page shows the result.
+        const runTab = await browser.tabs.get(tabId).catch(() => null);
+        if (runTab && !visibleSidebarWindows.has(runTab.windowId)) {
+          state.handedOffToSidePanel = false;
+        }
+      }
       if (state.handedOffToSidePanel) return { ok: true, handedOff: true };
       const outcome = state.aborted
         ? { ok: true, aborted: true }
@@ -2694,6 +2750,7 @@ browser.runtime.onMessage.addListener((msg, sender) => {
       return outcome;
     }).catch((err) => {
       activeOverlayTabs.delete(tabId);
+      state.runSettled = true;
       if (state.handedOffToSidePanel) return { ok: true, handedOff: true };
       const outcome = state.aborted
         ? { ok: true, aborted: true }

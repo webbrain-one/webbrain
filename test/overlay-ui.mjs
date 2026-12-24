@@ -541,6 +541,80 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     });
     assert.equal(await runPage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'idle');
 
+    // 4b. Side Panel closed mid-run: WB_OVERLAY_RESUME brings the Thinking Capsule back (no orphan
+    //     page-level Stop pill) and the finished answer still opens the overlay.
+    const resumePage = await createLongRunPage();
+    await resumePage.evaluate(() => {
+      for (const fn of window.__wbListeners) fn({ type: 'WB_OVERLAY_TOGGLE' }, {}, () => {});
+      const pageStop = document.createElement('div');
+      pageStop.id = 'webbrain-agent-stop-container';
+      pageStop.style.display = 'flex';
+      document.body.appendChild(pageStop);
+    });
+    await resumePage.keyboard.type('Long task');
+    await resumePage.keyboard.press('Enter');
+    await resumePage.waitForTimeout(30);
+    const resumeReqId = await resumePage.evaluate(() => [...window.__wbPendingRuns.keys()][0]);
+    await resumePage.evaluate(() => window.__webbrainOverlayUi.clickThinkingStatus());
+    await resumePage.waitForTimeout(40);
+    assert.equal(await resumePage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'idle');
+    // Events of a run owned by the Side Panel must not resurrect the overlay
+    await resumePage.evaluate((reqId) => {
+      for (const fn of window.__wbListeners) {
+        fn({ type: 'WB_OVERLAY_AGENT_UPDATE', requestId: reqId, eventType: 'clarify', data: {} });
+      }
+    }, resumeReqId);
+    assert.equal(await resumePage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'idle');
+    await resumePage.evaluate((reqId) => {
+      for (const fn of window.__wbListeners) {
+        fn({ type: 'WB_OVERLAY_RESUME', requestId: reqId, question: 'Long task', mode: 'auto', uiMode: 'auto', statusLabel: 'Clicking element…' }, {}, () => {});
+      }
+    }, resumeReqId);
+    const resumed = await resumePage.evaluate(() => ({
+      stage: window.__webbrainOverlayUi.getStage(),
+      label: window.__webbrainOverlayUi.getThinkingLabel(),
+      pageStopDisplay: document.getElementById('webbrain-agent-stop-container').style.display,
+      inlineRunning: window.__webbrainOverlayUi.isInlineFollowupRunning(),
+    }));
+    assert.equal(resumed.stage, 'thinking');
+    assert.equal(resumed.label, 'Clicking element…');
+    assert.equal(resumed.pageStopDisplay, 'none', 'Capsule must replace the page-level Stop pill');
+    await resumePage.evaluate((reqId) => {
+      for (const fn of window.__wbListeners) {
+        fn({ type: 'WB_OVERLAY_RUN_COMPLETE', requestId: reqId, ok: true, content: 'Finished after panel closed.' });
+      }
+    }, resumeReqId);
+    await resumePage.waitForTimeout(30);
+    const afterResume = await resumePage.evaluate(() => ({
+      stage: window.__webbrainOverlayUi.getStage(),
+      body: window.__webbrainOverlayUi.getOverlayBodyText(),
+    }));
+    assert.equal(afterResume.stage, 'overlay');
+    assert.match(afterResume.body, /Finished after panel closed\./);
+    await resumePage.close();
+
+    // 4c. Run finished after its Side Panel was closed (no RESUME seen): the result still opens the overlay
+    const lateRunPage = await createLongRunPage();
+    await lateRunPage.evaluate(() => {
+      for (const fn of window.__wbListeners) fn({ type: 'WB_OVERLAY_TOGGLE' }, {}, () => {});
+    });
+    await lateRunPage.keyboard.type('Act task');
+    await lateRunPage.keyboard.press('Enter');
+    await lateRunPage.waitForTimeout(30);
+    const lateReqId = await lateRunPage.evaluate(() => [...window.__wbPendingRuns.keys()][0]);
+    await lateRunPage.evaluate(() => window.__webbrainOverlayUi.clickThinkingStatus());
+    await lateRunPage.waitForTimeout(40);
+    assert.equal(await lateRunPage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'idle');
+    await lateRunPage.evaluate((reqId) => {
+      for (const fn of window.__wbListeners) {
+        fn({ type: 'WB_OVERLAY_RUN_COMPLETE', requestId: reqId, ok: true, content: 'Late act result.' });
+      }
+    }, lateReqId);
+    await lateRunPage.waitForTimeout(30);
+    assert.equal(await lateRunPage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'overlay');
+    assert.match(await lateRunPage.evaluate(() => window.__webbrainOverlayUi.getOverlayBodyText()), /Late act result\./);
+    await lateRunPage.close();
+
     // 5. Smart Auto mode, inline multi-turn follow-up, auto-retract on Act escalation,
     //    and in-overlay mic + attach controls
     const inlinePage = await createLongRunPage();
