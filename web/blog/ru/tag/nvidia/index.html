@@ -892,6 +892,30 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "Nemotron-Labs Cascade-3 30B-A3B: открытая MoE-модель NVIDIA для агентного программирования наконец получила GGUF-кванты",
+      "url": "https://webbrain.one/blog/ru/nemotron-cascade-3-30b-a3b",
+      "datePublished": "2026-12-23",
+      "description": "18 декабря 2026 года NVIDIA выпустила Nemotron-Labs Cascade-3 30B-A3B: гибридную Mamba-MoE на 30B параметров с 3B активных, дообученную под агентное программирование с помощью Cascade RL и теперь доступную в GGUF от ~16,7 GiB. SWE-bench Verified 75,7 и Terminal-Bench 2.1 85,3 — пока все оценки заявлены только разработчиком.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Nemotron 3.5 Decision 8B: открытая модель принятия решений от NVIDIA для гейтинга агентов",
+      "url": "https://webbrain.one/blog/ru/nemotron-3-5-decision-8b-architecture",
+      "datePublished": "2026-12-20",
+      "description": "15 декабря 2026 года NVIDIA выпустила Nemotron 3.5 Decision 8B: плотную модель принятия решений на 8,49B параметров с двунаправленным вниманием, которая возвращает JSON-выборы, вероятности и оценки вместо текста. Официальные GGUF от ggml-org начинаются с 5,77 ГБ, а независимые оценки Decision Index делают её кандидатом для локальной маршрутизации агентов.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "GLM-5.2 пока не новая референсная модель планировщика WebBrain",
       "url": "https://webbrain.one/blog/ru/glm52-nvidia-webbrain-planner-benchmark",
       "datePublished": "2026-07-14",
@@ -939,7 +963,7 @@
         <a href="/ru/">Главная</a>
         <a href="/docs/">Документация</a>
         <a href="/blog/ru" aria-current="page">Блог</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="Выбрать язык"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru" selected>Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Выбрать язык"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru" selected>Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Светлая / тёмная тема" title="Светлая / тёмная тема">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -957,10 +981,33 @@
   <main>
     <p class="tag-back"><a href="/blog/ru">&larr; Все записи</a></p>
     <h1 class="tag-title">Записи с тегом NVIDIA</h1>
-    <p class="tag-count">3 заметок</p>
+    <p class="tag-count">5 заметок</p>
 
     <div class="post-list">
-      <article class="post-card" data-search="GLM-5.2 пока не новая референсная модель планировщика WebBrain GLM-5.2 пока не новая референсная модель планировщика WebBrain GLM-5.2 завершил четыре 100-случайных набора планировщика WebBrain с нулем ошибок транспорта после возобновленных прогонов. Замороженная строка дает 69% совпадения с Sonnet, 21 точный первый вызов и 36 совпадений по идеальным именам инструментов. Мы прогнали z-ai/glm-5.2 через замороженный, полный, средний и компактный наборы планировщика первого инструмента браузерного агента WebBrain на NVIDIA. Это должен быть более сильный фронтирный кандидат среди открытых моделей, чем старая референсная Sonnet, но этот узкий результат планировщика более осторожный. 14 июля 2026 г. 2026-07-14 WebBrain GLM-5.2 z-ai NVIDIA browser agent planner benchmark tool calling frontier model GLM-5.2 NVIDIA z-ai" data-tags="glm-5-2 nvidia z-ai">
+      <article class="post-card" data-search="Nemotron-Labs Cascade-3 30B-A3B: открытая MoE-модель NVIDIA для агентного программирования наконец получила GGUF-кванты Nemotron-Labs Cascade-3 30B-A3B: открытая MoE-модель NVIDIA для агентного программирования наконец получила GGUF-кванты Cascade-3 — третье поколение открытой модели NVIDIA для агентного программирования: гибрид Nemotron-H на 31,6B (23 слоя Mamba, 23 MoE, 6 внимания) с 3B активных параметров, обученный почти на 1M сред кодинга и терминала. Она идёт вровень с Qwen4-35B-A3B на Terminal-Bench 2.1 при 3B активных, набирает 75,7 на SWE-bench Verified, а 97 репозиториев квантизаций означают, что её наконец можно запускать локально — Q4_K_M на ~24,7 ГБ помещается на карту 32 ГБ или связку 2x16 ГБ. 18 декабря 2026 года NVIDIA выпустила Nemotron-Labs Cascade-3 30B-A3B: гибридную Mamba-MoE на 30B параметров с 3B активных, дообученную под агентное программирование с помощью Cascade RL и теперь доступную в GGUF от ~16,7 GiB. SWE-bench Verified 75,7 и Terminal-Bench 2.1 85,3 — пока все оценки заявлены только разработчиком. 23 декабря 2026 г. 2026-12-23 Nemotron-Labs Cascade-3 NVIDIA Nemotron 30B-A3B MoE Mamba Nemotron-H agentic coding SWE-bench Terminal-Bench GGUF local LLM NVIDIA Nemotron MoE" data-tags="nvidia nemotron moe">
+      <a href="/blog/ru/nemotron-cascade-3-30b-a3b" class="post-card-link">
+        <div class="post-meta">23 декабря 2026 г. &middot; 8 мин чтения</div>
+        <div class="post-title">Nemotron-Labs Cascade-3 30B-A3B: открытая MoE-модель NVIDIA для агентного программирования наконец получила GGUF-кванты</div>
+        <div class="post-excerpt">Cascade-3 — третье поколение открытой модели NVIDIA для агентного программирования: гибрид Nemotron-H на 31,6B (23 слоя Mamba, 23 MoE, 6 внимания) с 3B активных параметров, обученный почти на 1M сред кодинга и терминала. Она идёт вровень с Qwen4-35B-A3B на Terminal-Bench 2.1 при 3B активных, набирает 75,7 на SWE-bench Verified, а 97 репозиториев квантизаций означают, что её наконец можно запускать локально — Q4_K_M на ~24,7 ГБ помещается на карту 32 ГБ или связку 2x16 ГБ.</div>
+      </a>
+    <ul class="post-tags" aria-label="Теги">
+      <li><a class="tag-pill" data-shade="5" href="/blog/ru/tag/nvidia" aria-label="Записи с тегом NVIDIA"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/ru/tag/nemotron" aria-label="Записи с тегом Nemotron">Nemotron</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/ru/tag/moe" aria-label="Записи с тегом MoE">MoE</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Nemotron 3.5 Decision 8B: открытая модель принятия решений от NVIDIA для гейтинга агентов Nemotron 3.5 Decision 8B: открытая модель принятия решений от NVIDIA для гейтинга агентов Nemotron 3.5 Decision 8B — не чат-модель. Она считывает состояние и вопросы и возвращает структурированные JSON-решения за один прямой проход — варианты выбора, булевы значения и оценки с векторами вероятностей. Построенная на Ministral 3 с двунаправленным вниманием, она выходит под лицензией OpenMDW-1.1 с официальными GGUF-квантизациями от 5,77 ГБ, что делает её кандидатом на роль локального шлюза для маршрутизации инструментов и проверки действий в духе WebBrain. 15 декабря 2026 года NVIDIA выпустила Nemotron 3.5 Decision 8B: плотную модель принятия решений на 8,49B параметров с двунаправленным вниманием, которая возвращает JSON-выборы, вероятности и оценки вместо текста. Официальные GGUF от ggml-org начинаются с 5,77 ГБ, а независимые оценки Decision Index делают её кандидатом для локальной маршрутизации агентов. 20 декабря 2026 г. 2026-12-20 Nemotron 3.5 Decision NVIDIA decision model agent gating model routing tool selection bidirectional attention Ministral 3 GGUF local LLM NVIDIA Nemotron" data-tags="nvidia nemotron">
+      <a href="/blog/ru/nemotron-3-5-decision-8b-architecture" class="post-card-link">
+        <div class="post-meta">20 декабря 2026 г. &middot; 8 мин чтения</div>
+        <div class="post-title">Nemotron 3.5 Decision 8B: открытая модель принятия решений от NVIDIA для гейтинга агентов</div>
+        <div class="post-excerpt">Nemotron 3.5 Decision 8B — не чат-модель. Она считывает состояние и вопросы и возвращает структурированные JSON-решения за один прямой проход — варианты выбора, булевы значения и оценки с векторами вероятностей. Построенная на Ministral 3 с двунаправленным вниманием, она выходит под лицензией OpenMDW-1.1 с официальными GGUF-квантизациями от 5,77 ГБ, что делает её кандидатом на роль локального шлюза для маршрутизации инструментов и проверки действий в духе WebBrain.</div>
+      </a>
+    <ul class="post-tags" aria-label="Теги">
+      <li><a class="tag-pill" data-shade="5" href="/blog/ru/tag/nvidia" aria-label="Записи с тегом NVIDIA"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/ru/tag/nemotron" aria-label="Записи с тегом Nemotron">Nemotron</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="GLM-5.2 пока не новая референсная модель планировщика WebBrain GLM-5.2 пока не новая референсная модель планировщика WebBrain GLM-5.2 завершил четыре 100-случайных набора планировщика WebBrain с нулем ошибок транспорта после возобновленных прогонов. Замороженная строка дает 69% совпадения с Sonnet, 21 точный первый вызов и 36 совпадений по идеальным именам инструментов. Мы прогнали z-ai/glm-5.2 через замороженный, полный, средний и компактный наборы планировщика первого инструмента браузерного агента WebBrain на NVIDIA. Это должен быть более сильный фронтирный кандидат среди открытых моделей, чем старая референсная Sonnet, но этот узкий результат планировщика более осторожный. 14 июля 2026 г. 2026-07-14 WebBrain GLM-5.2 z-ai NVIDIA browser agent planner benchmark tool calling frontier model GLM-5.2 NVIDIA z-ai" data-tags="glm-5-2 nvidia z-ai">
       <a href="/blog/ru/glm52-nvidia-webbrain-planner-benchmark" class="post-card-link">
         <div class="post-meta">14 июля 2026 г. &middot; 6 мин чтения</div>
         <div class="post-title">GLM-5.2 пока не новая референсная модель планировщика WebBrain</div>
@@ -1014,16 +1061,19 @@
       <details class="wb-footer-usecases">
         <summary>Примеры использования<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/use-cases/summarize-python-packages/ru/" lang="ru" dir="auto">Краткое содержание Python-пакета на PyPI</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/ru/" lang="ru" dir="auto">Карточки для заучивания из статьи Wikipedia</a>
-          <a href="/use-cases/summarize-court-opinions/ru/" lang="ru" dir="auto">Краткое содержание судебного решения на Justia</a>
-          <a href="/use-cases/read-sec-filings/ru/" lang="ru" dir="auto">Проверьте чистую выручку в отчёте 10-K на SEC EDGAR</a>
-          <a href="/use-cases/summarize-pubchem-compounds/ru/" lang="ru" dir="auto">Краткое содержание соединения PubChem</a>
-          <a href="/use-cases/read-patent-claims/ru/" lang="ru" dir="auto">Пункты формулы изобретения простым языком</a>
-          <a href="/use-cases/extract-job-requirements/ru/" lang="ru" dir="auto">Извлечение зарплаты и требований вакансии</a>
-          <a href="/use-cases/summarize-property-listings/ru/" lang="ru" dir="auto">Краткое содержание объявления о недвижимости</a>
-          <a href="/use-cases/trace-news-sources/ru/" lang="ru" dir="auto">Проследить новость до её источника</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/ru/" lang="ru" dir="auto">Проверка правил отмены бронирования отеля</a>
+          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
+          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
+          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
+          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
+          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
+          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
+          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
+          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
+          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
         </div>
       </details>
         <a href="/websites/">Для сайтов</a>
@@ -1070,6 +1120,12 @@
       <a href="/blog/fa/tag/nvidia" hreflang="fa" lang="fa">فارسی</a>
       <a href="/blog/nl/tag/nvidia" hreflang="nl" lang="nl">Nederlands</a>
       <a href="/blog/de/tag/nvidia" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
     </div>
   </div>
 </footer>
@@ -1106,7 +1162,7 @@
   </script>
   <script>
     (function () {
-      const ROUTES = {"en":"/blog/tag/nvidia","hi":"/blog/hi/tag/nvidia","es":"/blog/es/tag/nvidia","fr":"/blog/fr/tag/nvidia","tr":"/blog/tr/tag/nvidia","zh":"/blog/zh/tag/nvidia","ru":"/blog/ru/tag/nvidia","uk":"/blog/uk/tag/nvidia","ar":"/blog/ar/tag/nvidia","ja":"/blog/ja/tag/nvidia","ko":"/blog/ko/tag/nvidia","id":"/blog/id/tag/nvidia","th":"/blog/th/tag/nvidia","ms":"/blog/ms/tag/nvidia","tl":"/blog/tl/tag/nvidia","he":"/blog/he/tag/nvidia","pt":"/blog/pt/tag/nvidia","vi":"/blog/vi/tag/nvidia","bn":"/blog/bn/tag/nvidia","fa":"/blog/fa/tag/nvidia","nl":"/blog/nl/tag/nvidia","de":"/blog/de/tag/nvidia"};
+      const ROUTES = {"en":"/blog/tag/nvidia","hi":"/blog/hi/tag/nvidia","es":"/blog/es/tag/nvidia","fr":"/blog/fr/tag/nvidia","tr":"/blog/tr/tag/nvidia","zh":"/blog/zh/tag/nvidia","ru":"/blog/ru/tag/nvidia","uk":"/blog/uk/tag/nvidia","ar":"/blog/ar/tag/nvidia","ja":"/blog/ja/tag/nvidia","ko":"/blog/ko/tag/nvidia","id":"/blog/id/tag/nvidia","th":"/blog/th/tag/nvidia","ms":"/blog/ms/tag/nvidia","tl":"/blog/tl/tag/nvidia","he":"/blog/he/tag/nvidia","pt":"/blog/pt/tag/nvidia","vi":"/blog/vi/tag/nvidia","bn":"/blog/bn/tag/nvidia","fa":"/blog/fa/tag/nvidia","nl":"/blog/nl/tag/nvidia","de":"/blog/de/tag/nvidia","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
       sel.addEventListener('change', function () {

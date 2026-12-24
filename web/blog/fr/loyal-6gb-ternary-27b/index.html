@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loyal 6GB : un modèle ternaire de 27B en 6,16 Go - Blog WebBrain</title>
+  <meta name="description" content="Loyal AI a publié Loyal 6GB le 16 décembre 2026 : un modèle ternaire de 26,90B basé sur Qwen3.8-27B qui tient dans un seul fichier GGUF de 6,16 Go. Contexte complet de 262K, réflexion et appels d&#39;outils — avec des benchmarks du fournisseur qui battent à la fois le modèle de base 16 bits et Ternary Bonsai 2.5.">
+  <meta name="keywords" content="Loyal 6GB, ternary quantization, Qwen3.8-27B, local LLM, GGUF, tool calling, planner benchmark">
+  <meta property="og:title" content="Loyal 6GB : un modèle ternaire de 27B en 6,16 Go pour les planificateurs locaux">
+  <meta property="og:description" content="Le premier checkpoint de Loyal AI ternarise Qwen3.8-27B dans un GGUF de 6,16 Go tout en gardant intacts le contexte complet de 262K, la réflexion et les appels d&#39;outils. Les benchmarks du fournisseur battent Bonsai 2.5 ; la vérification indépendante reste à venir.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/fr/loyal-6gb-ternary-27b">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Loyal 6GB : modèle ternaire 27B en 6,16 Go">
+  <meta name="twitter:description" content="Loyal AI a ternarisé Qwen3.8-27B dans un GGUF de 6,16 Go — contexte 262K, réflexion, appels d&#39;outils. Les scores devancent Bonsai 2.5 ; pas encore de benchmarks indépendants.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/fr/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/loyal-6gb-ternary-27b">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/loyal-6gb-ternary-27b">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Loyal 6GB : un modèle ternaire de 27B en 6,16 Go pour les planificateurs locaux",
+  "description": "Loyal AI a publié Loyal 6GB le 16 décembre 2026 : un modèle ternaire de 26,90B basé sur Qwen3.8-27B qui tient dans un seul fichier GGUF de 6,16 Go. Contexte complet de 262K, réflexion et appels d'outils — avec des benchmarks du fournisseur qui battent à la fois le modèle de base 16 bits et Ternary Bonsai 2.5.",
+  "inLanguage": "fr-FR",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-12-21",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/fr/loyal-6gb-ternary-27b"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/fr/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/fr/">Accueil</a>
+        <a href="/docs/fr/">Documentation</a>
+        <a href="/blog/fr" aria-current="page">Blog</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Choisir la langue"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Basculer thème clair / sombre" title="Basculer thème clair / sombre">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">21 décembre 2026 &middot; 6 min de lecture &middot; <a href="/blog/fr">&larr; Tous les articles</a></div>
+    <h1>Loyal 6GB : un modèle ternaire de 27B en 6,16 Go pour les planificateurs locaux</h1>
+    <p class="lede">Loyal AI a publié <a href="https://huggingface.co/LoyalAI/loyal-6gb" target="_blank" rel="noopener">Loyal 6GB</a> sur Hugging Face le 16 décembre 2026, et le modèle grimpe depuis dans les classements de tendances — environ 265 000 téléchargements et 650 mentions « J&#39;aime » en cinq jours. En bref : un modèle de 26,90B de paramètres basé sur Qwen3.8-27B, dont presque chaque poids est stocké sous forme de <code>-1</code>, <code>0</code> ou <code>+1</code>, empaqueté dans un unique fichier GGUF de 6,16 Go — 8,7 fois plus petit que le même modèle en 16 bits (53,8 Go). Il conserve toute la fenêtre de contexte de 262K, réfléchit avant de répondre et appelle des outils, et ses benchmarks rapportés par le fournisseur battent à la fois le modèle de base 16 bits et Ternary Bonsai 2.5 27B de Prism ML sur le suivi d&#39;instructions et l&#39;appel d&#39;outils. Pour quiconque exécute un planificateur local sur un GPU de 16 Go, c&#39;est le tout dernier challenger dans le créneau du ternaire 27B que nous suivons.</p>
+    <ul class="post-tags post-tags--page" aria-label="Étiquettes">
+      <li><a class="tag-pill" data-shade="2" href="/blog/fr/tag/loyal-ai" aria-label="Articles taggés Loyal AI">Loyal AI</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/fr/tag/ternary-quantization" aria-label="Articles taggés ternary quantization">ternary quantization</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/fr/tag/local-llm" aria-label="Articles taggés local LLM">local LLM</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/fr/tag/qwen-3-8" aria-label="Articles taggés Qwen 3.8"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.8</a></li>
+    </ul>
+<h2 id="ce-qu-est-loyal-6gb">Ce qu&#39;est Loyal 6GB</h2>
+<p>Loyal 6GB est le premier checkpoint de <a href="https://loyal.ai/" target="_blank" rel="noopener">Loyal AI</a> (présentation du modèle sur loyal.ai/6gb), et la fiche précise explicitement qu&#39;il s&#39;agit d&#39;un travail en cours : « Ceci est le premier checkpoint de Loyal 6GB. Nous continuons à l&#39;entraîner. » Le positionnement vise l&#39;IA locale d&#39;assistant personnel — suivre les instructions, appeler les bons outils, mener une tâche à terme — avec un argument de confidentialité posé sans détour : ce que vous demandez reste sur votre machine.</p>
+<p>Trois capacités comptent pour le travail d&#39;agent, toutes présentes dans cet unique checkpoint :</p>
+<ul><li><strong>Contexte complet de 262 144 tokens</strong> — la compression ternaire ne réduit pas la fenêtre de contexte.</li><li><strong>Réflexion activée par défaut</strong> — la sortie de raisonnement peut être désactivée par requête avec <code>chat_template_kwargs: {&quot;enable_thinking&quot;: false}</code>.</li><li><strong>Appels d&#39;outils</strong> — appels de fonctions compatibles OpenAI via llama-server, avec une pénalité de présence recommandée de 1,5 pour les conversations riches en outils.</li></ul>
+<h2 id="architecture-qwen3-827b-ternaire">Architecture : Qwen3.8-27B ternaire</h2>
+<p>La <a href="https://huggingface.co/LoyalAI/loyal-6gb" target="_blank" rel="noopener">fiche du modèle</a> décrit un Transformer dense de classe 27B bâti sur <a href="https://huggingface.co/Qwen/Qwen3.8-27B" target="_blank" rel="noopener">Qwen3.8-27B</a> (Apache 2.0), utilisant une « attention hybride linéaire et complète ». Le schéma ternaire contraint les poids du décodeur à <code>{-1, 0, +1}</code> ; le tableau des fichiers de la fiche donne la répartition exacte :</p>
+<div class="table-wrap"><table><thead><tr><th>Composant</th><th>Format</th><th>Taille</th></tr></thead><tbody><tr><td>Poids du décodeur</td><td>ternaire (TQ1_0)</td><td>5,13 Go</td></tr><tr><td>Tête de sortie</td><td>Q3_K</td><td>0,55 Go</td></tr><tr><td>Embeddings de tokens</td><td>Q2_K</td><td>0,42 Go</td></tr><tr><td><strong>Fichier total</strong></td><td><code>loyal-6gb.gguf</code></td><td><strong>6,16 Go</strong> (6 163 839 520 octets)</td></tr></tbody></table></div>
+<p>Tout le modèle — poids, tokenizer et modèle de conversation — tient dans un seul fichier GGUF avec le SHA-256 <code>fd6c4ab8bad7bd626b70c14fe139818b2501c54ced96130672afc01aed8ec079</code> (publié dans <code>SHA256SUMS</code>). Comme les poids n&#39;occupent que 6,16 Go à eux seuls, une carte de 16 Go conserve environ 9 Go de marge pour le cache KV — assez pour exécuter de longs contextes sans découper le modèle. La fiche indique que vous pouvez aussi l&#39;exécuter uniquement sur CPU avec <code>--gpu-layers 0</code>.</p>
+<h2 id="environnement-d-execution-un-llama-cpp-patche-est-requis">Environnement d&#39;exécution : un llama.cpp patché est requis</h2>
+<p>C&#39;est la principale réserve à l&#39;adoption. Les poids ternaires sont stockés dans une <strong>base tournée</strong>, le fichier ne fonctionne donc pas sur llama.cpp standard. Vous devez compiler llama.cpp au commit épinglé <code>1f1e6cb26a478c772d8d1c1d456f62ecd1a3be6c</code> et appliquer le patch <code>runtime/llama-cpp-explicit-post.patch</code> du dépôt du modèle, puis lancer le serveur avec :</p>
+<pre><code class="language-bash">./build/bin/llama-server \
+  --model loyal-6gb.gguf \
+  --ctx-size 262144 \
+  --gpu-layers 99 \
+  --flash-attn on \
+  --jinja \
+  --reasoning-format deepseek \
+  --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 \
+  --presence-penalty 1.5</code></pre>
+<p>Cela expose une API compatible OpenAI sur <code>http://127.0.0.1:8080/v1</code>. La recette d&#39;échantillonnage provient directement de la fiche ; la pénalité de présence dissuade le modèle d&#39;altérer des noms ou du code qu&#39;il doit répéter à l&#39;identique, et peut être abaissée vers 0 lorsque cela se produit.</p>
+<h2 id="benchmarks-rapportes-par-le-fournisseur-et-solides">Benchmarks : rapportés par le fournisseur, et solides</h2>
+<p>Tous les chiffres ci-dessous proviennent de Loyal AI, tirés de la fiche du modèle, face aux deux points de référence : Qwen3.8-27B en 16 bits complets et Ternary Bonsai 2.5 27B de Prism ML (l&#39;autre modèle ternaire de 27B construit sur la même base) :</p>
+<div class="table-wrap"><table><thead><tr><th>Capacité</th><th>Benchmark</th><th>Qwen3.8-27B (16 bits)</th><th>Bonsai 2.5 27B</th><th>Loyal 6GB</th></tr></thead><tbody><tr><td>Suivi d&#39;instructions</td><td>IFEval</td><td>91,3</td><td>90,8</td><td><strong>91,8</strong></td></tr><tr><td>Suivi d&#39;instructions (nouvelles règles)</td><td>IFBench</td><td>71,0</td><td>71,0</td><td><strong>75,9</strong></td></tr><tr><td>Résolution de problèmes utilisateur</td><td>τ²-bench</td><td>80,6</td><td>82,0</td><td><strong>82,4</strong></td></tr><tr><td>Appels d&#39;outils</td><td>BFCL v3</td><td>71,2</td><td>72,6</td><td><strong>76,2</strong></td></tr><tr><td>Outils et mémoire</td><td>BFCL v4</td><td>70,8</td><td>67,2</td><td><strong>75,0</strong></td></tr><tr><td>Achèvement de tâches</td><td>τ³-bench</td><td>72,8</td><td>73,9</td><td><strong>84,2</strong></td></tr></tbody></table></div>
+<p>Loyal 6GB domine les six lignes dans ces chiffres autodéclarés, dont un bond de 10,3 points sur Bonsai 2.5 en achèvement de tâches τ³-bench. Le détail BFCL v4 : AST hors ligne 84,4, en direct 78,2, détection de non-pertinence 77,9, mémoire 69,3 et multi-tours 53,0 — le score multi-tours est la cellule la plus faible et un bon point à tester avant de lui confier de longues sessions d&#39;agent.</p>
+<h2 id="benchmarks-independants-aucun-pour-l-instant">Benchmarks indépendants : aucun pour l&#39;instant</h2>
+<p>Le modèle a cinq jours, il n&#39;existe donc <strong>aucun benchmark tiers pour le moment</strong> — chaque score ci-dessus est rapporté par le fournisseur. Nous le passerons dans notre banc d&#39;essai figé pour planificateur de navigateur une fois le runtime patché vérifié de bout en bout, et nous mettrons à jour cet article avec des résultats comparables face à Bonsai 2.5 27B (que nous avons déjà mesuré dans notre comparatif GPU 16 Go) et à nos builds LingLoop.</p>
+<h2 id="openrouter-non-liste">OpenRouter : non listé</h2>
+<p>Vérifié sur l&#39;API des modèles OpenRouter le 21 décembre 2026 : Loyal 6GB <strong>n&#39;est pas listé sur OpenRouter</strong>. Il s&#39;agit d&#39;une sortie orientée local avant tout — le téléchargement est le produit, et le fichier de 6,16 Go est conçu pour résider sur votre propre machine à côté de vos autres applications.</p>
+<h2 id="contexte-webbrain-le-creneau-ternaire-27b-accueille-un-troisieme-nom">Contexte WebBrain : le créneau ternaire 27B accueille un troisième nom</h2>
+<p>Notre couverture suit ce créneau de près : Ternary Bonsai 2/2.5 27B de Prism ML (~6 Go, même base Qwen3.8-27B) est devenu notre première recommandation de planificateur pour GPU 16 Go dans le <a href="https://www.webbrain.one/blog/lfm25-24b-vs-gemma4-qwen35-16gb-gpu" target="_blank" rel="noopener">comparatif LFM 2.5 / Gemma 4 / Qwen 3.5</a>, et <a href="https://www.webbrain.one/blog/openbonsai-open-source-ternary-quantization" target="_blank" rel="noopener">OpenBonsai</a> a ouvert la recette de ternarisation en open source. Loyal 6GB est le troisième concurrent sérieux sur le même modèle de base, avec deux différences qui comptent pour WebBrain :</p>
+<ol><li><strong>Il revendique de meilleurs scores d&#39;appel d&#39;outils que Bonsai 2.5</strong> (BFCL v3/v4, τ-bench) — si des exécutions indépendantes confirment ne serait-ce que la moitié de cet écart, il devance sur le papier le candidat actuel au poste de premier planificateur.</li><li><strong>Le runtime est le point de friction.</strong> Bonsai tourne sur le runtime de Prism ML ; Loyal exige un commit épinglé de llama.cpp plus un patch. La place de marché de modèles hors ligne de WebBrain devrait livrer ce build personnalisé avant que ce modèle devienne un candidat prêt à l&#39;emploi — d&#39;ici là, c&#39;est un modèle à « surveiller et évaluer », pas une recommandation.</li></ol>
+<p>Du côté positif : 6,16 Go de poids laissent une marge confortable de cache KV sur RTX 5060 Ti 16 Go comme sur RTX 4060 Ti 16 Go, la réflexion et les appels d&#39;outils sont intégrés nativement plutôt qu&#39;affinés après coup, et Apache 2.0 garde la chaîne de licences propre (le modèle de base Qwen3.8-27B est aussi sous Apache 2.0).</p>
+<p>Le laboratoire ne ralentit pas : <a href="https://huggingface.co/LoyalAI/Pack-of-Pups" target="_blank" rel="noopener">Pack-of-Pups</a>, un fine-tuning de Qwen4-35B-A3B sous Apache 2.0, est arrivé un jour après Loyal 6GB et figure déjà dans les tendances. À suivre — mais c&#39;est Loyal 6GB qui change la discussion sur les planificateurs pour GPU 16 Go.</p>
+<h2 id="reserves">Réserves</h2>
+<ul><li><strong>Premier checkpoint, toujours en entraînement</strong> — la fiche le dit explicitement ; attendez-vous à ce que les chiffres évoluent.</li><li><strong>Benchmarks fournisseur uniquement</strong> — rien d&#39;indépendant encore ; traitez le tableau comme une affirmation du fournisseur tant que nous ne l&#39;avons pas mesuré.</li><li><strong>llama.cpp patché requis</strong> — pas encore de prise en charge dans le runtime standard ; cela bloque l&#39;usage immédiat dans la plupart des piles locales.</li><li><strong>L&#39;appel d&#39;outils multi-tours (53,0 sur BFCL v4)</strong> est le point le plus fragile dans les propres chiffres de la fiche.</li></ul>
+
+    <div class="author-box">
+      Écrit par <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. WebBrain est sous licence GPL-3.0-or-later et ouvert sur <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">Notre mission : rendre le web plus intelligent.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. Créé par <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> et les <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">contributeurs</a>.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/fr/">Extension de navigateur</a>
+      <details class="wb-footer-usecases">
+        <summary>Cas d’usage<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
+          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
+          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
+          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
+          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
+          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
+          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
+          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
+          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
+        </div>
+      </details>
+        <a href="/websites/fr/">Pour les sites web</a>
+        <a href="/desktop/fr/">Ordinateur</a>
+        <a href="/research/">Recherche</a>
+        <a href="/docs/fr/">Docs</a>
+        <a href="/docs/fr/faq/">FAQ</a>
+        <a href="/blog/">Blog</a>
+        <a href="/ambassadors/">Ambassadeurs</a>
+        <a href="/privacy">Politique de confidentialité</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">Signaler un bug</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">Licence GPL-3.0</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">Presse</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Abonnement Compass</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="WebBrain sur Mastodon" title="WebBrain sur Mastodon" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="WebBrain sur Bluesky" title="WebBrain sur Bluesky" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="WebBrain sur Discord" title="WebBrain sur Discord" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain sur Hugging Face" title="WebBrain sur Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>Choisir la langue</span>
+      <a href="/blog/loyal-6gb-ternary-27b" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/loyal-6gb-ternary-27b" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/loyal-6gb-ternary-27b" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/loyal-6gb-ternary-27b" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/loyal-6gb-ternary-27b" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/loyal-6gb-ternary-27b" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/loyal-6gb-ternary-27b" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/loyal-6gb-ternary-27b" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/loyal-6gb-ternary-27b" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/loyal-6gb-ternary-27b" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/loyal-6gb-ternary-27b" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/loyal-6gb-ternary-27b" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/loyal-6gb-ternary-27b" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/loyal-6gb-ternary-27b" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/loyal-6gb-ternary-27b" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/loyal-6gb-ternary-27b" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/loyal-6gb-ternary-27b" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/loyal-6gb-ternary-27b" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/loyal-6gb-ternary-27b" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/loyal-6gb-ternary-27b" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/loyal-6gb-ternary-27b" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/loyal-6gb-ternary-27b" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/loyal-6gb-ternary-27b","hi":"/blog/hi/loyal-6gb-ternary-27b","es":"/blog/es/loyal-6gb-ternary-27b","fr":"/blog/fr/loyal-6gb-ternary-27b","tr":"/blog/tr/loyal-6gb-ternary-27b","zh":"/blog/zh/loyal-6gb-ternary-27b","ru":"/blog/ru/loyal-6gb-ternary-27b","uk":"/blog/uk/loyal-6gb-ternary-27b","ar":"/blog/ar/loyal-6gb-ternary-27b","ja":"/blog/ja/loyal-6gb-ternary-27b","ko":"/blog/ko/loyal-6gb-ternary-27b","id":"/blog/id/loyal-6gb-ternary-27b","th":"/blog/th/loyal-6gb-ternary-27b","ms":"/blog/ms/loyal-6gb-ternary-27b","tl":"/blog/tl/loyal-6gb-ternary-27b","he":"/blog/he/loyal-6gb-ternary-27b","pt":"/blog/pt/loyal-6gb-ternary-27b","vi":"/blog/vi/loyal-6gb-ternary-27b","bn":"/blog/bn/loyal-6gb-ternary-27b","fa":"/blog/fa/loyal-6gb-ternary-27b","nl":"/blog/nl/loyal-6gb-ternary-27b","de":"/blog/de/loyal-6gb-ternary-27b","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

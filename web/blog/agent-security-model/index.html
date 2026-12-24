@@ -638,7 +638,7 @@
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>
         <a href="/blog" aria-current="page">Blog</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light / dark theme" title="Toggle light / dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -775,6 +775,12 @@
       <a href="/blog/fa/agent-security-model" hreflang="fa" lang="fa">فارسی</a>
       <a href="/blog/nl/agent-security-model" hreflang="nl" lang="nl">Nederlands</a>
       <a href="/blog/de/agent-security-model" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
     </div>
   </div>
 </footer>
@@ -811,7 +817,7 @@
   </script>
   <script>
     (function () {
-      const ROUTES = {"en":"/blog/agent-security-model","hi":"/blog/hi/agent-security-model","es":"/blog/es/agent-security-model","fr":"/blog/fr/agent-security-model","tr":"/blog/tr/agent-security-model","zh":"/blog/zh/agent-security-model","ru":"/blog/ru/agent-security-model","uk":"/blog/uk/agent-security-model","ar":"/blog/ar/agent-security-model","ja":"/blog/ja/agent-security-model","ko":"/blog/ko/agent-security-model","id":"/blog/id/agent-security-model","th":"/blog/th/agent-security-model","ms":"/blog/ms/agent-security-model","tl":"/blog/tl/agent-security-model","he":"/blog/he/agent-security-model","pt":"/blog/pt/agent-security-model","vi":"/blog/vi/agent-security-model","bn":"/blog/bn/agent-security-model","fa":"/blog/fa/agent-security-model","nl":"/blog/nl/agent-security-model","de":"/blog/de/agent-security-model"};
+      const ROUTES = {"en":"/blog/agent-security-model","hi":"/blog/hi/agent-security-model","es":"/blog/es/agent-security-model","fr":"/blog/fr/agent-security-model","tr":"/blog/tr/agent-security-model","zh":"/blog/zh/agent-security-model","ru":"/blog/ru/agent-security-model","uk":"/blog/uk/agent-security-model","ar":"/blog/ar/agent-security-model","ja":"/blog/ja/agent-security-model","ko":"/blog/ko/agent-security-model","id":"/blog/id/agent-security-model","th":"/blog/th/agent-security-model","ms":"/blog/ms/agent-security-model","tl":"/blog/tl/agent-security-model","he":"/blog/he/agent-security-model","pt":"/blog/pt/agent-security-model","vi":"/blog/vi/agent-security-model","bn":"/blog/bn/agent-security-model","fa":"/blog/fa/agent-security-model","nl":"/blog/nl/agent-security-model","de":"/blog/de/agent-security-model","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
       sel.addEventListener('change', function () {

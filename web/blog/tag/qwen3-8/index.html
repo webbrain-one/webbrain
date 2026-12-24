@@ -915,7 +915,7 @@
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>
         <a href="/blog" aria-current="page">Blog</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light / dark theme" title="Toggle light / dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -1029,6 +1029,12 @@
       <a href="/blog/fa/tag/qwen3-8" hreflang="fa" lang="fa">فارسی</a>
       <a href="/blog/nl/tag/qwen3-8" hreflang="nl" lang="nl">Nederlands</a>
       <a href="/blog/de/tag/qwen3-8" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
     </div>
   </div>
 </footer>
@@ -1065,7 +1071,7 @@
   </script>
   <script>
     (function () {
-      const ROUTES = {"en":"/blog/tag/qwen3-8","hi":"/blog/hi/tag/qwen3-8","es":"/blog/es/tag/qwen3-8","fr":"/blog/fr/tag/qwen3-8","tr":"/blog/tr/tag/qwen3-8","zh":"/blog/zh/tag/qwen3-8","ru":"/blog/ru/tag/qwen3-8","uk":"/blog/uk/tag/qwen3-8","ar":"/blog/ar/tag/qwen3-8","ja":"/blog/ja/tag/qwen3-8","ko":"/blog/ko/tag/qwen3-8","id":"/blog/id/tag/qwen3-8","th":"/blog/th/tag/qwen3-8","ms":"/blog/ms/tag/qwen3-8","tl":"/blog/tl/tag/qwen3-8","he":"/blog/he/tag/qwen3-8","pt":"/blog/pt/tag/qwen3-8","vi":"/blog/vi/tag/qwen3-8","bn":"/blog/bn/tag/qwen3-8","fa":"/blog/fa/tag/qwen3-8","nl":"/blog/nl/tag/qwen3-8","de":"/blog/de/tag/qwen3-8"};
+      const ROUTES = {"en":"/blog/tag/qwen3-8","hi":"/blog/hi/tag/qwen3-8","es":"/blog/es/tag/qwen3-8","fr":"/blog/fr/tag/qwen3-8","tr":"/blog/tr/tag/qwen3-8","zh":"/blog/zh/tag/qwen3-8","ru":"/blog/ru/tag/qwen3-8","uk":"/blog/uk/tag/qwen3-8","ar":"/blog/ar/tag/qwen3-8","ja":"/blog/ja/tag/qwen3-8","ko":"/blog/ko/tag/qwen3-8","id":"/blog/id/tag/qwen3-8","th":"/blog/th/tag/qwen3-8","ms":"/blog/ms/tag/qwen3-8","tl":"/blog/tl/tag/qwen3-8","he":"/blog/he/tag/qwen3-8","pt":"/blog/pt/tag/qwen3-8","vi":"/blog/vi/tag/qwen3-8","bn":"/blog/bn/tag/qwen3-8","fa":"/blog/fa/tag/qwen3-8","nl":"/blog/nl/tag/qwen3-8","de":"/blog/de/tag/qwen3-8","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
       sel.addEventListener('change', function () {
