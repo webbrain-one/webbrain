@@ -10,6 +10,20 @@ This changelog was generated from the repository Git history and release tags. V
 - New provider card in Settings → Models → LLM: **GMI Cloud** (`https://api.gmi-serving.com/v1`), a GPU cloud with OpenAI-compatible model serving. It defaults to `zai-org/GLM-5.3-Flash` with 1,048,576 tokens of context, vision on (automatically skipping images for `deepseek-ai/DeepSeek-V4-Flash` and `zai-org/GLM-5.3`, which GMI's catalog lists as text-only), and the default model's token rates for cost tracking. Settings → Models → LLM now lists 165 built-in providers on Chromium and 164 on Firefox. Chrome and Firefox.
 - Generate images and videos with **Studio Router** under Settings → Models → Generative in Chrome and Firefox (`muse-image-2` for images and `muse-video-2` for video by default). WebBrain checks clip length, aspect ratio and resolution against the model's public catalog entry before generating, and submits each clip with one idempotency key so a lost response does not create a second job.
 
+## [57.0.3] - 2026-12-24
+
+### Added
+- **In-page floating Overlay UI (Chrome and Firefox)**: clicking the WebBrain toolbar icon on normal webpages now opens a compact floating Command Bar at the bottom of the page (instead of opening the Side Panel first), retracts into a minimal Thinking Capsule while WebBrain works, and presents the answer in a centered page-top Editorial Overlay card with safe Markdown rendering, Copy, New, inline follow-up, and Side Panel handoff. Restricted browser, store, extension, and PDF tabs continue to open the native Side Panel synchronously.
+- **Active host-page theme adaptation**: the in-page overlay samples the active webpage's canvas luminance (Warm Cream Light Glass on light pages, Dark Indigo Glass on dark pages), observes live page theme changes, and provides an icon toggle (`Auto` / `Dark` / `Cream`) on the Command Bar.
+- **Full Side Panel parity in the Command Bar**: renders all contextual Side Panel suggested actions (`buildRecommendedActions` with `recommendedActionLimit`), including upward-opening menus for `Download this video` format options, `Share this…` outlets, and `More paper actions`, plus file/image attachments (picker, drag-and-drop, clipboard paste).
+- **Shared Whisper and Cloud dictation in the Overlay Bar**: Chrome runs WebBrain's shared `dictation-audio.js` engine (Companion Whisper with live previews, WebBrain Cloud live streaming, or custom transcription endpoints) inside the extension's offscreen host so host sites never receive microphone access; Firefox hands off dictation cleanly to the Sidebar's native Whisper/Cloud dictation controller, and Web Speech API is used only when `dictationEngine` is explicitly set to `browser`.
+- **Inline Share sheet in the Editorial Overlay**: a **Share** button next to **Copy** opens an opt-in share sheet (`Include original question`, `Include source page URL`, `Include page screenshot`) backed by `https://api.webbrain.one/v1/shares` with link-only destination buttons and link deletion.
+- **Dynamic Island Thinking Capsule → Side Panel handoff**: clicking anywhere on the running status pill or **Steer / Follow up ↗** (or clicking the toolbar icon mid-run) opens the native Side Panel, hydrates the original overlay prompt(s) into the tab's conversation, focuses the composer textbox immediately, and hands off the live run cleanly without duplicate overlays.
+- **Settings opt-out**: added **Settings → General → In-page floating overlay** (`inPageOverlayEnabled`, enabled by default and included in config export/import) so users can revert the toolbar icon to always open the Side Panel directly.
+
+### Changed
+- **Scroll and viewport stability**: promoted the closed Shadow DOM overlay host into the browser Top Layer (`popover="manual"` with `!important` viewport lock), kept the Command Bar open across page scrolls and clicks, contained keyboard typing so host-page shortcuts cannot hijack keys, and hid the overlay cleanly during vision screenshot captures.
+
 ## [56.1.0] - 2026-12-23
 
 ### Changed
