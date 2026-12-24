@@ -69,6 +69,7 @@ export default {
   "st.imagegen.hint.comfyrouter": "შეიყვანეთ Comfy API გასაღები. ცარიელი მოდელი იყენებს ნაჩვენებს. სხვა ველებისთვის გამოიყენეთ {{prompt}}.",
   "st.imagegen.hint.yir": "შეიყვანეთ Yir gateway API გასაღები. დატოვეთ მოდელის ID-ები ცარიელი ნაგულისხმევის გამოსაყენებლად.",
   "st.imagegen.hint.atlascloud": "შეიყვანეთ Atlas Cloud API გასაღები. Test Connection ამოწმებს გასაღებს მედიის გენერირების გარეშე.",
+  "st.imagegen.hint.studiorouter": "შეიყვანეთ Studio Router API გასაღები. ცარიელი მოდელი იყენებს ნაჩვენებს. Test Connection ამოწმებს გასაღებს და ორივე მოდელს მედიის გენერირების გარეშე.",
   "st.imagegen.hint.comfyui": "გაუშვით ComfyUI ლოკალურად, დააექსპორტეთ workflow API ფორმატში და შეცვალეთ პოზიტიური პრომპტი {{prompt}}-ით. API გასაღები არ სჭირდება.",
   "st.imagegen.output": "გენერირებული მედია",
   "st.imagegen.save_output": "გენერირებული მედიის შენახვა",

@@ -19,6 +19,7 @@ const MAX_RETRY_WAIT_MS = 60000;
 // Downloads of a finished clip that may fail in a row for a passing reason.
 const CLIP_DOWNLOAD_ATTEMPTS = 3;
 const FALLBACK_VIDEO_CLIP_SECONDS = 8;
+const STUDIO_ROUTER_API = 'https://api.studiorouter.com/v1';
 const VIDEO_ARGUMENTS = ['duration', 'aspect_ratio', 'resolution', 'scenes', 'estimated_duration'];
 const INLINE_MEDIA = /^data:(image\/(?:png|jpeg|webp|gif)|audio\/(?:mpeg|wav|ogg)|video\/mp4);base64,[A-Za-z0-9+/=\s]+$/;
 
@@ -959,6 +960,81 @@ async function atlasCloudJob({ kind, model, apiKey, input, fetchImpl, signal, ti
   } finally { operation.dispose(); }
 }
 
+// Reads what a Studio Router model accepts from its public catalog entry, in the
+// form of OpenRouter's entries. Refuses a model that cannot make this kind of
+// media from a prompt; {} when the entry cannot be read.
+function studioRouterCapabilities(info, kind, model) {
+  if (!Array.isArray(info?.modes)) return {};
+  const mode = info.modes.find(item => ['text', 'text_to_image'].includes(item?.mode));
+  if (info.type !== kind || !mode) {
+    throw new Error(`${model} does not make ${kind}s from a text prompt. Choose another ${kind} model in Providers → Generative.`);
+  }
+  const options = Object.fromEntries((mode.options || []).map(option => [option.name, option]));
+  const { min, max } = options.duration || {};
+  return {
+    inputs: Object.keys(options),
+    supported_durations: Number.isInteger(min) && Number.isInteger(max)
+      ? Array.from({ length: Math.min(max, MAX_VIDEO_SECONDS) - min + 1 }, (_, index) => min + index) : options.duration?.values,
+    supported_aspect_ratios: options.aspect_ratio?.values,
+    supported_resolutions: options.resolution?.values,
+  };
+}
+
+// Submits one Studio Router job, polls it and returns its hosted media URL.
+// Every request may be repeated: a submission carries one Idempotency-Key, and
+// repeating it returns the first job. Once a job may exist, the error says so
+// and the clip is not submitted again. Studio Router has no cancel endpoint.
+async function studioRouterJob({ kind, model, apiKey, prompt, options, fetchImpl, signal, timeoutMs, pollMs }) {
+  const operation = operationSignal(signal, timeoutMs);
+  const request = async (path, label, init = {}) => {
+    for (let failures = 0; ;) {
+      try {
+        operation.signal.throwIfAborted();
+        const response = await fetchImpl(`${STUDIO_ROUTER_API}/${path}`, {
+          ...init, headers: { Authorization: `Bearer ${apiKey}`, ...init.headers },
+          signal: operation.signal, redirect: 'error', credentials: 'omit',
+        });
+        // A failed job has an `error` of its own, which is not a failed read.
+        return response.ok ? await response.json() : await jsonResponse(response, label);
+      } catch (error) {
+        operation.signal.throwIfAborted();
+        if (refusedStatus(error.status) || ++failures > 3) throw error;
+        await delay(error.retryAfterMs ?? pollMs, operation.signal);
+      }
+    }
+  };
+  let id = '';
+  let finished = false;
+  try {
+    let job = await request('generations', 'Studio Router submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() },
+      body: JSON.stringify({ model, prompt, inputs: {}, options }),
+    });
+    if (!/^[A-Za-z0-9_-]+$/.test(job.id || '')) throw new Error('Studio Router returned an invalid job ID.');
+    id = job.id;
+    while (['queued', 'running'].includes(job.status)) {
+      await delay(pollMs, operation.signal);
+      // Answers when the job ends, or after 20 seconds.
+      job = await request(`jobs/${id}?wait=20`, 'Studio Router status');
+    }
+    finished = true;
+    if (job.status !== 'succeeded') {
+      // Only a provider outage is worth the clip's one retry.
+      throw Object.assign(new Error(`Studio Router generation ${job.status}: ${job.error?.message || 'no reason given.'} (job ${id})`),
+        { retry: job.error?.code === 'provider_unavailable' });
+    }
+    const file = job.output?.[0];
+    const url = safeMediaUrl(file?.url);
+    if (!url.startsWith('https:') || !file.content_type?.startsWith(`${kind}/`)) throw lasting(`Studio Router job ${id} returned no ${kind} URL.`);
+    return url;
+  } catch (error) {
+    if (signal?.aborted) throw signal.reason;
+    // The API answered: the job ended, or none was created.
+    if (finished || (!id && (refusedStatus(error.status) || error.status === 429))) throw error;
+    throw lasting(`${String(error.message).replace(/[.\s]*$/, '.')} ${id ? `Studio Router job ${id}` : 'The Studio Router job'} may still finish and be charged. Check the Studio Router dashboard before generating it again.`);
+  } finally { operation.dispose(); }
+}
+
 /**
  * Generates one image or video. `media` is 'image' or 'video', choosing the
  * provider's image or video model; video options imply 'video'. Without
@@ -1049,6 +1125,27 @@ export async function runMediaGeneration({ prompt, config, media = null, video =
       single: async (clip, shape) => ({ url: await job({ prompt: clip.prompt, ...clipLength(entry, clip), ...shape }, signal) }),
       clip: async (clip, shape, groupSignal) => downloadClip(await job({ prompt: clip.prompt, ...clipLength(entry, clip), ...shape }, groupSignal),
         { fetchImpl, signal: groupSignal, timeoutMs, label: 'Atlas Cloud', retryMs: pollMs }),
+    });
+  }
+  if (provider === 'studiorouter') {
+    const target = kind || 'image';
+    const info = await optionalModelSchema(`${STUDIO_ROUTER_API}/models/${model}`, {}, 'Studio Router model', fetchImpl, signal, timeoutMs);
+    const entry = studioRouterCapabilities(info, target, model);
+    const job = (prompt, options, jobSignal) => studioRouterJob({ kind: target, model, apiKey: config.apiKey, prompt, options, fetchImpl, signal: jobSignal, timeoutMs, pollMs });
+    if (target === 'image') return { url: await job(text, {}, signal), model };
+    const generate = (clip, shape, jobSignal) => job(clip.prompt, { ...clipLength(entry, clip), ...shape }, jobSignal);
+    return runVideo({
+      ...videoRun, entry,
+      single: async (clip, shape) => ({ url: await generate(clip, shape, signal) }),
+      clip: async (clip, shape, groupSignal) => {
+        const url = await generate(clip, shape, groupSignal);
+        try {
+          return await downloadClip(url, { fetchImpl, signal: groupSignal, timeoutMs, label: 'Studio Router', retryMs: pollMs });
+        } catch (error) {
+          // The clip is paid for: a failed download must not generate it again.
+          throw groupSignal.aborted ? groupSignal.reason : lasting(`${error.message} The finished clip is at ${url}`);
+        }
+      },
     });
   }
   const operation = operationSignal(signal, timeoutMs);
@@ -1272,6 +1369,12 @@ export async function testImageGenProvider(fetchImpl = fetchProviderMetadata) {
       // Test Connection uses the authenticated /v1/models list; the public
       // model catalog is served at /api/v1/models.
       await probe('https://api.atlascloud.ai/v1/models', { Authorization: `Bearer ${config.apiKey}` });
+    } else if (provider === 'studiorouter') {
+      // The model catalog is public, so only the balance checks the key.
+      await probe(`${STUDIO_ROUTER_API}/balance`, { Authorization: `Bearer ${config.apiKey}` });
+      for (const [kind, model] of [['image', imageModel], ['video', videoModel]]) {
+        studioRouterCapabilities(await jsonResponse(await probe(`${STUDIO_ROUTER_API}/models/${model}`), 'Studio Router model'), kind, model);
+      }
     } else {
       for (const model of [imageModel, videoModel]) {
         const detail = await jsonResponse(await probe(`https://api.comfy.org/v2/models/${model}`, { 'X-API-Key': config.apiKey }), 'Comfy Router model');
