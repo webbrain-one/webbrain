@@ -1,6 +1,7 @@
 import { installVoiceCommands } from './voice-commands.js';
 import { registerSelectionSaving } from './ui/saved-selections.js';
 import { getChatHistoryRecord } from './ui/chat-history-store.js';
+import { buildRecommendedActions } from './ui/recommended-actions.js';
 import { resolveDecisionConfig, listDecisionModels, DECISION_SETTINGS_KEYS, BROWSER_DECISION_PREFERENCE_KEYS, browserDecisionRunOptions } from './agent/decision-config.js';
 import { resolveCurrentDecisionConfig } from './agent/decision-availability.js';
 import { d1Request } from './providers/d1.js';
@@ -2213,8 +2214,33 @@ browser.tabs.onRemoved.addListener((tabId) => {
   }
 });
 
+const IN_PAGE_OVERLAY_SETTING_KEY = 'inPageOverlayEnabled';
+let inPageOverlayEnabled = true;
 const activeOverlayTabs = new Set();
 const overlayStateByTab = new Map();
+
+browser.storage.local.get(IN_PAGE_OVERLAY_SETTING_KEY).then((stored) => {
+  inPageOverlayEnabled = stored?.[IN_PAGE_OVERLAY_SETTING_KEY] !== false;
+}).catch(() => {});
+
+browser.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName !== 'local' || !Object.prototype.hasOwnProperty.call(changes, IN_PAGE_OVERLAY_SETTING_KEY)) return;
+  inPageOverlayEnabled = changes[IN_PAGE_OVERLAY_SETTING_KEY]?.newValue !== false;
+  if (!inPageOverlayEnabled) {
+    browser.tabs.query({}).then((tabs) => {
+      for (const tab of tabs) {
+        if (!tab?.id) continue;
+        const st = overlayStateByTab.get(tab.id);
+        if (st) {
+          st.handedOffToSidePanel = true;
+          st.openOverlay = false;
+        }
+        activeOverlayTabs.delete(tab.id);
+        browser.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_DISMISS' }).catch(() => {});
+      }
+    }).catch(() => {});
+  }
+});
 
 function canUseInPageOverlayUrl(url) {
   if (typeof url !== 'string' || !/^https?:\/\//i.test(url)) return false;
@@ -2258,13 +2284,128 @@ async function toggleInPageOverlay(tab) {
 browser.runtime.onMessage.addListener((msg, sender) => {
   if (!msg || typeof msg !== 'object') return;
   if (msg.type === 'WB_OVERLAY_OPEN_SIDEPANEL') {
-    browser.sidebarAction?.open?.().catch(() => {});
-    return Promise.resolve({ ok: true });
+    const tabId = sender?.tab?.id;
+    const openPromise = browser.sidebarAction?.open?.();
+    if (!openPromise) return Promise.resolve({ ok: false, manualRequired: true });
+    return openPromise.then(() => {
+      if (tabId) {
+        const st = overlayStateByTab.get(tabId);
+        if (st) {
+          st.handedOffToSidePanel = true;
+          st.openOverlay = false;
+        }
+        activeOverlayTabs.delete(tabId);
+      }
+      return { ok: true };
+    }).catch(() => ({ ok: false, manualRequired: true }));
+  }
+  if (msg.type === 'WB_OVERLAY_CREATE_SHARE') {
+    const tabId = sender?.tab?.id;
+    if (!tabId || sender?.frameId !== 0) {
+      return Promise.resolve({ ok: false, error: 'Share unavailable from this frame.' });
+    }
+    const responseText = typeof msg.responseText === 'string'
+      ? msg.responseText.replace(/\r\n?/g, '\n').trim().slice(0, 100000)
+      : '';
+    if (!responseText) {
+      return Promise.resolve({ ok: false, error: 'Nothing to share.' });
+    }
+    return (async () => {
+      const sanitizeShareUrl = (raw) => {
+        if (typeof raw !== 'string' || !raw.trim()) return null;
+        try {
+          const parsed = new URL(raw.trim());
+          if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+          parsed.username = '';
+          parsed.password = '';
+          return parsed.toString();
+        } catch {
+          return null;
+        }
+      };
+      const payload = {
+        scope: 'full',
+        response_text: responseText,
+      };
+      if (msg.includePrompt === true && typeof msg.prompt === 'string' && msg.prompt.trim()) {
+        payload.prompt = msg.prompt.replace(/\r\n?/g, '\n').trim().slice(0, 8000);
+      }
+      if (msg.includePage === true) {
+        const cleanUrl = sanitizeShareUrl(sender.tab?.url || msg.sourceUrl || '');
+        const cleanTitle = String(sender.tab?.title || msg.sourceTitle || '').trim().slice(0, 300);
+        if (cleanUrl) payload.source_url = cleanUrl;
+        if (cleanTitle) {
+          payload.source_title = cleanTitle;
+          payload.title = cleanTitle.slice(0, 200);
+        }
+      }
+      if (['ask', 'act', 'dev'].includes(String(msg.mode || '').toLowerCase())) {
+        payload.mode = String(msg.mode).toLowerCase();
+      }
+      if (msg.includeScreenshot === true) {
+        try {
+          await browser.tabs.sendMessage(tabId, { type: 'WB_HIDE_FOR_TOOL_USE' }).catch(() => {});
+          await new Promise((r) => setTimeout(r, 90));
+          const shot = await handleMessage({ target: 'background', action: 'capture_viewport_screenshot', tabId }, sender);
+          const dataUrl = shot?.ok ? (shot.modelDataUrl || shot.dataUrl || null) : null;
+          if (typeof dataUrl === 'string' && /^data:image\/(?:png|jpeg|webp);base64,/i.test(dataUrl)) {
+            payload.screenshot = dataUrl;
+          }
+        } catch {
+          // Continue sharing without screenshot if capture fails.
+        } finally {
+          await browser.tabs.sendMessage(tabId, { type: 'WB_SHOW_AFTER_TOOL_USE' }).catch(() => {});
+        }
+      }
+      let deviceId = '';
+      try {
+        await providerManager.init?.();
+        deviceId = String(providerManager.getAll?.()?.webbrain_cloud?.deviceGuid || '');
+      } catch { /* ignore */ }
+      const headers = {
+        'Content-Type': 'application/json',
+        'X-WebBrain-Client': 'extension',
+        ...(deviceId ? { 'X-WebBrain-Device-Id': deviceId } : {}),
+      };
+      const resp = await fetch('https://api.webbrain.one/v1/shares', {
+        method: 'POST',
+        credentials: 'omit',
+        cache: 'no-store',
+        headers,
+        body: JSON.stringify(payload),
+        signal: typeof AbortSignal?.timeout === 'function' ? AbortSignal.timeout(20000) : undefined,
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !data?.url) {
+        throw new Error(data?.error?.message || 'Could not create share link.');
+      }
+      return {
+        ok: true,
+        id: String(data.id || ''),
+        url: String(data.url),
+        delete_token: String(data.delete_token || ''),
+      };
+    })().catch((err) => ({ ok: false, error: err?.message || 'Could not create share link.' }));
+  }
+  if (msg.type === 'WB_OVERLAY_DELETE_SHARE') {
+    const id = String(msg.id || '').trim();
+    const deleteToken = String(msg.deleteToken || '').trim();
+    if (!id || !deleteToken || sender?.frameId !== 0) {
+      return Promise.resolve({ ok: false });
+    }
+    return fetch(`https://api.webbrain.one/v1/shares/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      credentials: 'omit',
+      cache: 'no-store',
+      headers: { 'X-WebBrain-Share-Delete-Token': deleteToken },
+      signal: typeof AbortSignal?.timeout === 'function' ? AbortSignal.timeout(15000) : undefined,
+    }).then((resp) => ({ ok: resp.ok }))
+      .catch(() => ({ ok: false }));
   }
   if (msg.type === 'WB_OVERLAY_GET_STATE') {
     const tabId = sender?.tab?.id;
     const state = tabId ? overlayStateByTab.get(tabId) : null;
-    const shouldOpenOverlay = state?.openOverlay === true;
+    const shouldOpenOverlay = state?.openOverlay === true && !state?.handedOffToSidePanel;
     if (state && shouldOpenOverlay) state.openOverlay = false;
     return Promise.resolve({
       ok: true,
@@ -2275,58 +2416,7 @@ browser.runtime.onMessage.addListener((msg, sender) => {
       statusLabel: state?.statusLabel || '',
       lastAnswer: state?.lastAnswer || '',
       openOverlay: shouldOpenOverlay,
-      queuedFollowUps: Array.isArray(state?.queuedFollowUps) ? state.queuedFollowUps : [],
     });
-  }
-  if (msg.type === 'WB_OVERLAY_SYNC_QUEUE') {
-    const tabId = sender?.tab?.id;
-    if (tabId && sender?.frameId === 0) {
-      const st = overlayStateByTab.get(tabId);
-      if (st && Array.isArray(msg.queuedFollowUps)) {
-        st.queuedFollowUps = msg.queuedFollowUps
-          .filter(item => item && typeof item.text === 'string' && item.text.trim())
-          .slice(0, 8)
-          .map(item => ({
-            id: String(item.id || ''),
-            text: item.text.trim().slice(0, 4000),
-            mode: item.mode === 'act' ? 'act' : 'ask',
-          }));
-      }
-    }
-    return Promise.resolve({ ok: true });
-  }
-  if (msg.type === 'WB_OVERLAY_STEER') {
-    const tabId = sender?.tab?.id;
-    const text = typeof msg.text === 'string' ? msg.text.trim() : '';
-    const state = tabId ? overlayStateByTab.get(tabId) : null;
-    if (
-      !tabId
-      || sender?.frameId !== 0
-      || !activeOverlayTabs.has(tabId)
-      || !state
-      || state.aborted
-      || !msg.requestId
-      || String(msg.requestId) !== String(state.requestId)
-    ) {
-      return Promise.resolve({ ok: true, accepted: false, reason: 'run-inactive' });
-    }
-    if (!text || text.startsWith('/')) {
-      return Promise.resolve({ ok: true, accepted: false, reason: 'invalid-message' });
-    }
-    const messageId = typeof msg.messageId === 'string' && msg.messageId
-      ? msg.messageId
-      : `ov-steer-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    const result = agent.steerMessage(tabId, text, {
-      requestId: state.requestId,
-      messageId,
-    });
-    if (result?.accepted) {
-      state.statusLabel = 'Adjusting course…';
-      return Promise.resolve(agent.flushSteeringJournal?.(tabId))
-        .then(() => ({ ok: true, accepted: true, messageId }))
-        .catch(() => ({ ok: true, accepted: true, messageId }));
-    }
-    return Promise.resolve({ ok: true, accepted: false, reason: result?.reason || 'run-inactive', messageId });
   }
   if (msg.type === 'WB_OVERLAY_ABORT') {
     const tabId = sender?.tab?.id;
@@ -2335,7 +2425,6 @@ browser.runtime.onMessage.addListener((msg, sender) => {
       if (st) {
         st.aborted = true;
         st.openOverlay = false;
-        st.queuedFollowUps = [];
       }
       activeOverlayTabs.delete(tabId);
       handleMessage({ target: 'background', action: 'abort', tabId }, sender).catch(() => {});
@@ -2351,32 +2440,62 @@ browser.runtime.onMessage.addListener((msg, sender) => {
       .then(() => ({ ok: true }))
       .catch(e => ({ ok: false, error: e?.message || String(e) }));
   }
+  if (msg.type === 'WB_OVERLAY_GET_SUGGESTIONS') {
+    const tabId = sender?.tab?.id;
+    if (!tabId) return Promise.resolve({ ok: true, actions: [] });
+    return (async () => {
+      let pageInfo = null;
+      try {
+        pageInfo = await handleMessage({ target: 'background', action: 'get_page_info', tabId }, sender);
+      } catch {
+        pageInfo = null;
+      }
+      const info = (pageInfo && typeof pageInfo === 'object' && pageInfo.url)
+        ? pageInfo
+        : { url: sender.tab?.url || '', title: sender.tab?.title || '' };
+      const raw = buildRecommendedActions(info, { max: 5 });
+      const actions = raw
+        .filter((a) => a && a.label && typeof a.prompt === 'string' && a.prompt.trim() && !a.shareOptions?.length)
+        .slice(0, 3)
+        .map((a) => ({
+          id: String(a.id || ''),
+          label: String(a.label),
+          prompt: String(a.prompt),
+          mode: a.mode === 'act' ? 'act' : 'ask',
+          runOptions: a.runOptions || null,
+        }));
+      return { ok: true, actions };
+    })().catch(() => ({ ok: true, actions: [] }));
+  }
   if (msg.type === 'WB_OVERLAY_RUN') {
     const tabId = sender?.tab?.id;
     const text = typeof msg.text === 'string' ? msg.text.trim() : '';
-    if (!tabId || !text) return Promise.resolve({ ok: false, error: 'Enter a question or instruction.' });
+    const attachments = Array.isArray(msg.attachments) ? msg.attachments.slice(0, 6) : [];
+    if (!tabId || (!text && attachments.length === 0)) {
+      return Promise.resolve({ ok: false, error: 'Enter a question or attach a file.' });
+    }
+    const effectiveText = text || 'Analyze the attached file(s).';
+    const displayQuestion = typeof msg.displayQuestion === 'string' && msg.displayQuestion.trim()
+      ? msg.displayQuestion.trim()
+      : (text || attachments.map(a => a?.name).filter(Boolean).join(', ') || effectiveText);
     const mode = msg.mode === 'act' ? 'act' : 'ask';
     const requestId = typeof msg.requestId === 'string' && msg.requestId
       ? msg.requestId
       : `ov-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const prevTurns = Array.isArray(overlayStateByTab.get(tabId)?.turns)
+      ? overlayStateByTab.get(tabId).turns
+      : [];
+    const turn = { requestId, question: displayQuestion, answer: '', createdAt: Date.now() };
     const state = {
       requestId,
-      question: text,
+      question: displayQuestion,
       mode,
       statusLabel: mode === 'act' ? 'Inspecting page…' : 'Reading page…',
       lastAnswer: '',
       openOverlay: false,
       aborted: false,
-      queuedFollowUps: Array.isArray(msg.queuedFollowUps)
-        ? msg.queuedFollowUps
-            .filter(item => item && typeof item.text === 'string' && item.text.trim())
-            .slice(0, 8)
-            .map(item => ({
-              id: String(item.id || ''),
-              text: item.text.trim().slice(0, 4000),
-              mode: item.mode === 'act' ? 'act' : 'ask',
-            }))
-        : [],
+      handedOffToSidePanel: false,
+      turns: [...prevTurns.slice(-19), turn],
     };
     overlayStateByTab.set(tabId, state);
     activeOverlayTabs.add(tabId);
@@ -2384,11 +2503,17 @@ browser.runtime.onMessage.addListener((msg, sender) => {
       target: 'background',
       action: 'chat',
       tabId,
-      text,
+      text: effectiveText,
       mode,
       requestId,
+      ...(attachments.length ? { attachments } : {}),
+      ...(msg.recommendedAction && typeof msg.recommendedAction === 'object'
+        ? { recommendedAction: msg.recommendedAction }
+        : {}),
     }, sender).then((res) => {
       activeOverlayTabs.delete(tabId);
+      if (typeof res?.content === 'string') turn.answer = res.content;
+      if (state.handedOffToSidePanel) return { ok: true, handedOff: true };
       const outcome = state.aborted
         ? { ok: true, aborted: true }
         : { ok: true, ...res };
@@ -2401,11 +2526,14 @@ browser.runtime.onMessage.addListener((msg, sender) => {
         requestId,
         ...outcome,
       }).catch(() => {
-        if (!state.aborted && state.lastAnswer) state.openOverlay = true;
+        if (!state.aborted && !state.handedOffToSidePanel && state.lastAnswer) {
+          state.openOverlay = true;
+        }
       });
       return outcome;
     }).catch((err) => {
       activeOverlayTabs.delete(tabId);
+      if (state.handedOffToSidePanel) return { ok: true, handedOff: true };
       const outcome = state.aborted
         ? { ok: true, aborted: true }
         : { ok: false, error: err?.message || String(err) };
@@ -2424,11 +2552,22 @@ browser.tabs.onRemoved.addListener((tabId) => {
   overlayStateByTab.delete(tabId);
 });
 
-// Action click: toggle in-page overlay on normal webpages; fall back to
-// Firefox sidebar on restricted/internal pages.
+// Action click: toggle in-page overlay on normal webpages; hand off running
+// overlay runs or fall back to Firefox sidebar on restricted/internal pages.
 browser.browserAction.onClicked.addListener((tab) => {
   if (!tab?.id) return;
-  if (!canUseInPageOverlayUrl(tab.url) || pdfResponseTabs.has(tab.id)) {
+  if (activeOverlayTabs.has(tab.id)) {
+    const st = overlayStateByTab.get(tab.id);
+    if (st) {
+      st.handedOffToSidePanel = true;
+      st.openOverlay = false;
+    }
+    activeOverlayTabs.delete(tab.id);
+    browser.sidebarAction?.open?.();
+    browser.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_DISMISS' }).catch(() => {});
+    return;
+  }
+  if (!inPageOverlayEnabled || !canUseInPageOverlayUrl(tab.url) || pdfResponseTabs.has(tab.id)) {
     browser.sidebarAction?.toggle?.();
     ensureWebBrainGroup(tab).catch(() => {});
     return;
@@ -3010,9 +3149,7 @@ function sendAgentUpdate(tabId, requestId, type, data) {
     const payload = event?.data ?? data;
     const st = overlayStateByTab.get(tabId);
     if (st && type === 'tool_call' && payload?.name) {
-      st.statusLabel = `Running ${payload.name}…`;
-    } else if (st && type === 'steering_applied') {
-      st.statusLabel = 'Adjusting course…';
+      st.statusLabel = `Running ${String(payload.name).replace(/_/g, ' ')}…`;
     }
     browser.tabs.sendMessage(tabId, {
       type: 'WB_OVERLAY_AGENT_UPDATE',
@@ -4181,6 +4318,8 @@ async function handleMessage(msg, sender) {
       if (recoveringHistoryTabs.has(tabId)) throw new Error('Conversation recovery is in progress.');
       let clearedContextMenuPromptId = null;
       if (tabId) {
+        if (typeof activeOverlayTabs !== 'undefined') activeOverlayTabs.delete(tabId);
+        if (typeof overlayStateByTab !== 'undefined') overlayStateByTab.delete(tabId);
         const conversationId = await agent.getConversationId(tabId);
         await stopActiveRunBeforeConversationClear(tabId);
         const commitSchedulerClear = async () => {
@@ -4327,6 +4466,14 @@ async function handleMessage(msg, sender) {
         persistenceDegradedReason: activeState.persistenceDegradedReason || (!runUiDurable ? 'run_ui' : null),
         detachedError,
         runUi: requestedRunUi,
+        overlayTurns: typeof overlayStateByTab !== 'undefined' && Array.isArray(overlayStateByTab.get(tabId)?.turns)
+          ? overlayStateByTab.get(tabId).turns.map(t => ({
+            requestId: t.requestId,
+            question: t.question,
+            answer: t.answer,
+            createdAt: t.createdAt,
+          }))
+          : [],
         unappliedSteeringCount,
       };
     }

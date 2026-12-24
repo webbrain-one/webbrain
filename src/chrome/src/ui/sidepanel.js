@@ -6536,6 +6536,32 @@ async function applyActiveRunState(numericTabId, state, { shouldContinue = () =>
     && sameTabId(currentTabId, numericTabId)
     && sameTabId(renderedTabId, numericTabId);
   if (!shouldApplyState()) return false;
+  const overlayTurns = Array.isArray(state?.overlayTurns) ? state.overlayTurns : [];
+  let hydratedOverlayTurn = false;
+  for (const turn of overlayTurns) {
+    const turnId = String(turn?.requestId || '');
+    const question = String(turn?.question || '').trim();
+    if (!turnId || !question || clearedConversationRunRequestIds.has(turnId)) continue;
+    const existingUser = messagesEl.querySelector(`.message.user[data-overlay-turn-id="${CSS.escape(turnId)}"]`);
+    const existingAssistant = messagesEl.querySelector(`.message.assistant[data-run-request-id="${CSS.escape(turnId)}"]`);
+    if (!existingUser) {
+      const userEl = addMessage('user', question, { createdAt: turn.createdAt });
+      userEl.dataset.overlayTurnId = turnId;
+      if (existingAssistant?.parentNode === messagesEl) {
+        messagesEl.insertBefore(userEl, existingAssistant);
+      }
+      hydratedOverlayTurn = true;
+    }
+    if (turnId !== requestId && !existingAssistant && typeof turn.answer === 'string' && turn.answer.trim()) {
+      const ansEl = addMessage('assistant', turn.answer, { createdAt: turn.createdAt });
+      ansEl.dataset.runRequestId = turnId;
+      hydratedOverlayTurn = true;
+    }
+  }
+  if (hydratedOverlayTurn) {
+    hideRecommendedActions();
+    schedulePersist();
+  }
   if (runUi?.requestId) {
     const lastAssistantEl = messagesEl.querySelector('.message.assistant:last-of-type');
     const runAssistantEl = messagesEl.querySelector(`.message.assistant[data-run-request-id="${CSS.escape(String(runUi.requestId))}"]`)

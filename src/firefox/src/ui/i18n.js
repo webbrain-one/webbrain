@@ -46,6 +46,8 @@ import ka from './locales/ka.js';
 import ku from './locales/ku.js';
 import ro from './locales/ro.js';
 import { providerGuideEnglish, providerGuideTranslations } from './locales/provider-guide-copy.mjs';
+import { inPageOverlayEnglish, inPageOverlayTranslations } from './locales/in-page-overlay-copy.mjs';
+import { setRecommendedActionsTranslator } from './recommended-actions-i18n.js';
 
 const DICTS = Object.fromEntries(Object.entries({ en, es, fr, tr, zh, ru, uk, ar, ja, ko, id, th, ms, tl, pl, he, hi, pt, vi, bn, fa, nl, de, az, bg, el, ka, ku, ro })
   .map(([code, dict]) => [code, {
@@ -60,6 +62,7 @@ const DICTS = Object.fromEntries(Object.entries({ en, es, fr, tr, zh, ru, uk, ar
     'sp.subscribe.allowance_used': quotaTranslations[code]['quota.used'],
     ...memcodeEnglish,
     ...providerGuideEnglish,
+    ...inPageOverlayEnglish,
     ...safeSocialEnglish,
     ...responseShareEnglish,
     ...captchaEnglish,
@@ -73,6 +76,7 @@ const DICTS = Object.fromEntries(Object.entries({ en, es, fr, tr, zh, ru, uk, ar
     ...(safeSocialTranslations[code] || {}),
     ...(responseShareTranslations[code] || {}),
     ...(providerGuideTranslations[code] || {}),
+    ...(inPageOverlayTranslations[code] || {}),
   }]));
 const LS_KEY = 'wbLocale';
 const RTL_LOCALES = new Set(['ar', 'he', 'fa']);
@@ -217,6 +221,7 @@ export function t(key, params) {
   }
   return s;
 }
+setRecommendedActionsTranslator(t);
 
 export function translationsForKey(key) {
   const fallback = DICTS.en[key];

@@ -51,8 +51,10 @@
   const TOOL_LABELS = {
     get_accessibility_tree: 'Reading page structure…',
     read_page: 'Reading page content…',
+    read_page_source: 'Inspecting page source…',
     get_interactive_elements: 'Scanning controls…',
     get_window_info: 'Checking viewport…',
+    inspect_viewport: 'Inspecting viewport…',
     extract_data: 'Extracting page data…',
     get_selection: 'Reading selection…',
     scroll: 'Scrolling page…',
@@ -60,18 +62,49 @@
     calculate: 'Calculating…',
     click: 'Clicking element…',
     click_ax: 'Clicking element…',
+    iframe_click: 'Clicking inside frame…',
+    hover: 'Hovering element…',
+    drag_drop: 'Dragging element…',
     type_text: 'Typing into field…',
     type_ax: 'Typing into field…',
+    iframe_type: 'Typing into frame…',
     set_field: 'Updating form field…',
     set_checked: 'Updating checkbox…',
     press_keys: 'Sending keystrokes…',
     navigate: 'Opening page…',
     find_text: 'Searching page text…',
     wait_for_element: 'Waiting for element…',
+    screenshot: 'Inspecting page visuals…',
     take_screenshot: 'Inspecting page visuals…',
+    full_page_screenshot: 'Capturing full page…',
+    auto_screenshot: 'Inspecting page visuals…',
+    staged_screenshot: 'Inspecting page visuals…',
+    fetch_url: 'Fetching page…',
+    research_url: 'Researching link…',
+    delegate_research: 'Researching in background…',
+    read_pdf: 'Reading PDF…',
+    read_youtube_transcript: 'Reading transcript…',
+    get_frames: 'Checking page frames…',
+    iframe_read: 'Reading frame content…',
+    upload_file: 'Uploading file…',
+    download_resource_from_page: 'Downloading file…',
+    download_files: 'Downloading files…',
+    download_social_media: 'Downloading media…',
+    download_public_media: 'Downloading media…',
+    list_downloads: 'Checking downloads…',
+    read_downloaded_file: 'Reading downloaded file…',
+    verify_form: 'Verifying form…',
+    load_skill: 'Loading skill…',
     web_search: 'Searching the web…',
     done: 'Finishing up…',
+    done_json: 'Finishing up…',
   };
+
+  function formatToolLabel(name) {
+    if (!name) return 'Working…';
+    if (TOOL_LABELS[name]) return TOOL_LABELS[name];
+    return `Running ${String(name).replace(/_/g, ' ')}…`;
+  }
 
   let host = null;
   let shadow = null;
@@ -80,15 +113,21 @@
   let themePreference = 'auto'; // 'auto' | 'dark' | 'light'
   let resolvedTheme = 'dark';
   let mode = 'ask'; // 'ask' | 'act'
-  let midRunMode = 'steer'; // 'steer' | 'queue'
-  let midRunOpen = false;
-  let queuedFollowUps = [];
   let activeRequestId = null;
   let lastQuestion = '';
   let lastAnswer = '';
   let lastMode = 'ask';
   let lastError = '';
   let needsPanelHandoffReason = '';
+  let shareViewOpen = false;
+  let shareCreated = null;
+  let pendingAttachments = [];
+  let suggestedActions = [];
+  let suggestedActionsUrl = '';
+  let suggestionsReqSeq = 0;
+  let speechRecognition = null;
+  let isListening = false;
+  let micInterimText = '';
   let streamedBuffer = '';
   let stepCount = 0;
   let hiddenForToolUse = false;
@@ -189,6 +228,58 @@
     return 'light';
   }
 
+  function makeIconSvg(size, nodes, strokeWidth = '2') {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('width', String(size));
+    svg.setAttribute('height', String(size));
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', String(strokeWidth));
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    for (const [tag, attrs] of nodes) {
+      const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      svg.appendChild(node);
+    }
+    return svg;
+  }
+
+  function renderThemeButtonIcon() {
+    if (!ui?.themeBtn) return;
+    const label = themePreference === 'auto'
+      ? `Auto (${resolvedTheme === 'dark' ? 'Dark' : 'Cream'})`
+      : themePreference === 'dark' ? 'Dark' : 'Cream';
+    ui.themeBtn.title = `Theme: ${label} — click to cycle`;
+    ui.themeBtn.setAttribute('aria-label', `Theme: ${label}`);
+    ui.themeBtn.textContent = '';
+    if (themePreference === 'dark') {
+      ui.themeBtn.appendChild(makeIconSvg(15, [
+        ['path', { d: 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z' }],
+      ]));
+    } else if (themePreference === 'light') {
+      ui.themeBtn.appendChild(makeIconSvg(15, [
+        ['circle', { cx: '12', cy: '12', r: '4' }],
+        ['line', { x1: '12', y1: '2', x2: '12', y2: '4.5' }],
+        ['line', { x1: '12', y1: '19.5', x2: '12', y2: '22' }],
+        ['line', { x1: '4.93', y1: '4.93', x2: '6.7', y2: '6.7' }],
+        ['line', { x1: '17.3', y1: '17.3', x2: '19.07', y2: '19.07' }],
+        ['line', { x1: '2', y1: '12', x2: '4.5', y2: '12' }],
+        ['line', { x1: '19.5', y1: '12', x2: '22', y2: '12' }],
+        ['line', { x1: '4.93', y1: '19.07', x2: '6.7', y2: '17.3' }],
+        ['line', { x1: '17.3', y1: '6.7', x2: '19.07', y2: '4.93' }],
+      ]));
+    } else {
+      // Auto: half-filled contrast circle
+      ui.themeBtn.appendChild(makeIconSvg(15, [
+        ['circle', { cx: '12', cy: '12', r: '8.5' }],
+        ['path', { d: 'M12 3.5a8.5 8.5 0 0 1 0 17z', fill: 'currentColor', stroke: 'none' }],
+      ]));
+    }
+  }
+
   function applyTheme(forceDetect = false) {
     if (themePreference === 'dark' || themePreference === 'light') {
       resolvedTheme = themePreference;
@@ -198,13 +289,7 @@
     if (rootEl) {
       rootEl.setAttribute('data-wb-theme', resolvedTheme);
     }
-    if (ui?.themeBtn) {
-      const label = themePreference === 'auto'
-        ? `Auto (${resolvedTheme === 'dark' ? 'Dark' : 'Cream'})`
-        : themePreference === 'dark' ? 'Dark' : 'Cream';
-      ui.themeBtn.title = `Theme: ${label} — click to cycle`;
-      ui.themeBtn.textContent = themePreference === 'auto' ? 'Auto' : (themePreference === 'dark' ? 'Dark' : 'Cream');
-    }
+    renderThemeButtonIcon();
   }
 
   function startHostThemeObserver() {
@@ -756,40 +841,20 @@
       .wb-mark-badge {
         width: 28px;
         height: 28px;
-        border-radius: 9px;
+        border-radius: 8px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background: var(--wb-accent-soft);
-        color: var(--wb-accent-bright);
         flex-shrink: 0;
       }
-      .wb-mark-badge svg { width: 17px; height: 17px; display: block; }
-
-      .wb-context-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        padding: 4px 9px;
-        border-radius: 999px;
-        background: var(--wb-surface-subtle);
-        border: 1px solid var(--wb-border);
-        color: var(--wb-ink-dim);
-        font-size: 11.5px;
-        font-weight: 550;
-        white-space: nowrap;
-        max-width: 140px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        flex-shrink: 0;
+      .wb-brand-logo {
+        width: 26px;
+        height: 26px;
+        display: block;
+        object-fit: contain;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.16));
       }
-      .wb-context-pill .live-dot {
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: var(--wb-success);
-        flex-shrink: 0;
-      }
+      .wb-mark-badge svg { width: 20px; height: 20px; display: block; color: var(--wb-accent-bright); }
 
       .wb-bar-input {
         flex: 1;
@@ -828,8 +893,8 @@
 
       .wb-icon-btn {
         height: 32px;
-        min-width: 32px;
-        padding: 0 7px;
+        width: 32px;
+        padding: 0;
         border-radius: 9px;
         border: 1px solid transparent;
         background: transparent;
@@ -840,11 +905,80 @@
         justify-content: center;
         cursor: pointer;
         flex-shrink: 0;
-        transition: background 0.15s ease, color 0.15s ease;
+        transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
       }
       .wb-icon-btn:hover {
         background: var(--wb-surface-hover);
         color: var(--wb-ink);
+      }
+      .wb-icon-btn.is-listening {
+        background: var(--wb-danger-soft);
+        border-color: rgba(251, 113, 133, 0.45);
+        color: var(--wb-danger);
+        animation: wb-mic-pulse 1.3s ease-in-out infinite;
+      }
+      @keyframes wb-mic-pulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.28); }
+        50% { box-shadow: 0 0 0 5px rgba(251, 113, 133, 0); }
+      }
+      .wb-attach-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 8px;
+        padding: 0 2px;
+      }
+      .wb-attach-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        max-width: 220px;
+        padding: 4px 7px 4px 8px;
+        border-radius: 10px;
+        border: 1px solid var(--wb-border-strong);
+        background: var(--wb-surface);
+        backdrop-filter: blur(18px) saturate(1.4);
+        -webkit-backdrop-filter: blur(18px) saturate(1.4);
+        color: var(--wb-ink);
+        font-size: 11.5px;
+        font-weight: 550;
+        box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.22);
+      }
+      .wb-attach-thumb {
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+      .wb-attach-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .wb-attach-rm {
+        border: none;
+        background: transparent;
+        color: var(--wb-ink-muted);
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 13px;
+        line-height: 1;
+        flex-shrink: 0;
+      }
+      .wb-attach-rm:hover {
+        background: var(--wb-surface-hover);
+        color: var(--wb-ink);
+      }
+      .wb-bar-shell.is-dragover {
+        border-color: var(--wb-border-strong);
+        box-shadow: var(--wb-shadow-bar), 0 0 0 4px var(--wb-accent-soft);
       }
 
       .wb-send-btn {
@@ -865,7 +999,7 @@
       .wb-send-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
       .wb-send-btn:active { transform: scale(0.96); }
 
-      /* ── State 2: Compact Ambient Thinking Stack (Capsule + Steer/Queue Drawer) ── */
+      /* ── State 2: Compact Ambient Thinking Capsule (Dynamic Island → Side Panel handoff) ── */
       .wb-thinking-stack {
         position: absolute;
         left: 50%;
@@ -875,7 +1009,6 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 8px;
         max-width: calc(100% - 24px);
         opacity: 0;
         pointer-events: none;
@@ -885,7 +1018,6 @@
       .wb-root[data-thinking-edge="top"] .wb-thinking-stack {
         bottom: auto;
         top: 18px;
-        flex-direction: column-reverse;
         transform: translate3d(-50%, -14px, 0);
       }
       .wb-root[data-stage="thinking"] .wb-thinking-stack {
@@ -894,188 +1026,12 @@
         transition-delay: 0.05s;
       }
 
-      .wb-queue-strip {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 6px;
-        max-width: min(580px, calc(100vw - 32px));
-        pointer-events: auto;
-      }
-      .wb-queue-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        max-width: min(440px, calc(100vw - 44px));
-        padding: 5px 8px 5px 10px;
-        border-radius: 999px;
-        background: var(--wb-surface);
-        backdrop-filter: blur(20px) saturate(1.4);
-        -webkit-backdrop-filter: blur(20px) saturate(1.4);
-        border: 1px solid var(--wb-border);
-        box-shadow: 0 10px 26px -10px rgba(4, 6, 18, 0.36);
-        color: var(--wb-ink-dim);
-        font-size: 12px;
-      }
-      .wb-queue-badge {
-        font-size: 10.5px;
-        font-weight: 650;
-        padding: 2px 7px;
-        border-radius: 999px;
-        background: var(--wb-warn-soft);
-        color: var(--wb-warn);
-        flex-shrink: 0;
-      }
-      .wb-queue-text {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        color: var(--wb-ink);
-        font-weight: 500;
-      }
-      .wb-queue-remove {
-        border: none;
-        background: transparent;
-        color: var(--wb-ink-muted);
-        width: 20px;
-        height: 20px;
-        border-radius: 999px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        flex-shrink: 0;
-        font-size: 13px;
-        line-height: 1;
-      }
-      .wb-queue-remove:hover {
-        background: var(--wb-surface-hover);
-        color: var(--wb-ink);
-      }
-
-      .wb-midrun-drawer {
-        width: min(560px, calc(100vw - 28px));
-        padding: 10px 11px 11px;
-        border-radius: 17px;
-        background: var(--wb-surface);
-        backdrop-filter: blur(24px) saturate(1.5);
-        -webkit-backdrop-filter: blur(24px) saturate(1.5);
-        border: 1px solid var(--wb-border-strong);
-        box-shadow: var(--wb-shadow-bar);
-        pointer-events: auto;
-      }
-      .wb-midrun-head {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 8px;
-      }
-      .wb-midrun-mode {
-        display: inline-flex;
-        padding: 2px;
-        border-radius: 9px;
-        background: var(--wb-surface-subtle);
-        border: 1px solid var(--wb-border);
-      }
-      .wb-midrun-mode button {
-        border: none;
-        background: transparent;
-        color: var(--wb-ink-muted);
-        font: 600 11.5px/1 inherit;
-        padding: 5px 10px;
-        border-radius: 7px;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        transition: background 0.15s ease, color 0.15s ease;
-      }
-      .wb-midrun-mode button.is-on {
-        background: var(--wb-surface-elevated);
-        color: var(--wb-ink);
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
-      }
-      .wb-midrun-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-      }
-      .wb-midrun-dot.is-steer { background: var(--wb-accent-bright); }
-      .wb-midrun-dot.is-queue { background: var(--wb-warn); }
-      .wb-midrun-hint {
-        flex: 1;
-        min-width: 0;
-        font-size: 11.5px;
-        color: var(--wb-ink-muted);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .wb-midrun-close {
-        width: 24px;
-        height: 24px;
-        border-radius: 7px;
-        border: none;
-        background: transparent;
-        color: var(--wb-ink-muted);
-        cursor: pointer;
-        font-size: 13px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .wb-midrun-close:hover {
-        background: var(--wb-surface-hover);
-        color: var(--wb-ink);
-      }
-      .wb-midrun-form {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 5px 6px 5px 12px;
-        border-radius: 12px;
-        background: var(--wb-surface-solid);
-        border: 1px solid var(--wb-border);
-      }
-      .wb-midrun-form:focus-within {
-        border-color: var(--wb-border-strong);
-        box-shadow: 0 0 0 3px var(--wb-accent-soft);
-      }
-      .wb-midrun-input {
-        flex: 1;
-        min-width: 80px;
-        border: none;
-        outline: none;
-        background: transparent;
-        color: var(--wb-ink);
-        font: 450 13.5px/1.35 inherit;
-      }
-      .wb-midrun-input::placeholder { color: var(--wb-ink-muted); }
-      .wb-midrun-submit {
-        height: 30px;
-        padding: 0 12px;
-        border-radius: 9px;
-        border: none;
-        background: linear-gradient(135deg, var(--wb-accent), #8b5cf6);
-        color: #ffffff;
-        font: 600 12px/1 inherit;
-        cursor: pointer;
-        flex-shrink: 0;
-        white-space: nowrap;
-      }
-      .wb-midrun-submit.is-queue {
-        background: var(--wb-surface-elevated);
-        color: var(--wb-ink);
-        border: 1px solid var(--wb-border-strong);
-      }
-      .wb-midrun-submit:hover { filter: brightness(1.07); }
-
       .wb-thinking-pill {
         display: inline-flex;
         align-items: center;
-        gap: 9px;
+        gap: 6px;
         height: 40px;
-        padding: 4px 7px 4px 12px;
+        padding: 4px 6px 4px 5px;
         border-radius: 999px;
         background: var(--wb-surface);
         backdrop-filter: blur(22px) saturate(1.5);
@@ -1083,17 +1039,39 @@
         border: 1px solid var(--wb-border-strong);
         box-shadow: 0 14px 36px -8px rgba(4, 6, 18, 0.45), 0 0 24px -4px var(--wb-accent-glow);
         pointer-events: none;
+        transition: border-color 0.16s ease, box-shadow 0.16s ease;
       }
       .wb-root[data-stage="thinking"] .wb-thinking-pill {
         pointer-events: auto;
       }
-      .wb-thinking-pill canvas { width: 22px; height: 22px; display: block; flex-shrink: 0; }
+      .wb-thinking-main {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        height: 32px;
+        padding: 0 8px 0 7px;
+        border-radius: 999px;
+        border: none;
+        background: transparent;
+        color: var(--wb-ink);
+        font: inherit;
+        cursor: pointer;
+        transition: background 0.15s ease;
+      }
+      .wb-thinking-main:hover {
+        background: var(--wb-surface-hover);
+      }
+      .wb-thinking-main:focus-visible {
+        outline: 2px solid var(--wb-accent-bright);
+        outline-offset: 1px;
+      }
+      .wb-thinking-main canvas { width: 22px; height: 22px; display: block; flex-shrink: 0; }
       .wb-thinking-label {
         font-size: 12.5px;
         font-weight: 600;
         color: var(--wb-ink);
         white-space: nowrap;
-        max-width: min(260px, 40vw);
+        max-width: min(260px, 42vw);
         overflow: hidden;
         text-overflow: ellipsis;
       }
@@ -1102,39 +1080,25 @@
         color: var(--wb-ink-muted);
         font-family: var(--font-mono);
       }
-      .wb-steer-toggle {
+      .wb-thinking-handoff {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
-        height: 26px;
-        padding: 0 10px;
+        gap: 4px;
+        height: 22px;
+        padding: 0 9px;
         border-radius: 999px;
         border: 1px solid var(--wb-border);
         background: var(--wb-surface-subtle);
         color: var(--wb-ink-dim);
-        font: 600 11.5px/1 inherit;
-        cursor: pointer;
+        font-size: 11px;
+        font-weight: 600;
         white-space: nowrap;
         transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
       }
-      .wb-steer-toggle:hover,
-      .wb-steer-toggle.is-open {
+      .wb-thinking-main:hover .wb-thinking-handoff {
         background: var(--wb-accent-soft);
         border-color: var(--wb-border-strong);
         color: var(--wb-ink);
-      }
-      .wb-steer-count {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 16px;
-        height: 16px;
-        padding: 0 4px;
-        border-radius: 999px;
-        background: var(--wb-warn-soft);
-        color: var(--wb-warn);
-        font-size: 10.5px;
-        font-weight: 700;
       }
       .wb-stop-btn {
         display: inline-flex;
@@ -1244,6 +1208,160 @@
         transition: background 0.15s ease, color 0.15s ease;
       }
       .wb-action-pill:hover { background: var(--wb-surface-hover); color: var(--wb-ink); }
+      .wb-action-pill.is-active {
+        background: var(--wb-accent-soft);
+        border-color: var(--wb-border-strong);
+        color: var(--wb-accent-bright);
+      }
+
+      /* ── Inline Share Sheet inside Overlay Card ── */
+      .wb-share-sheet {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .wb-share-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .wb-share-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--wb-ink);
+        margin: 0;
+      }
+      .wb-share-options {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .wb-share-opt {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid var(--wb-border);
+        background: var(--wb-surface-subtle);
+        cursor: pointer;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .wb-share-opt:hover {
+        border-color: var(--wb-border-strong);
+        background: var(--wb-surface-hover);
+      }
+      .wb-share-opt input[type="checkbox"] {
+        margin: 2px 0 0;
+        width: 15px;
+        height: 15px;
+        accent-color: var(--wb-accent);
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+      .wb-share-opt-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+      .wb-share-opt-text strong {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--wb-ink);
+      }
+      .wb-share-opt-text small {
+        font-size: 12px;
+        color: var(--wb-ink-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .wb-share-note {
+        margin: 0;
+        font-size: 12px;
+        color: var(--wb-ink-muted);
+        line-height: 1.45;
+      }
+      .wb-share-error {
+        margin: 0;
+        padding: 9px 12px;
+        border-radius: 10px;
+        background: var(--wb-danger-soft);
+        border: 1px solid rgba(251, 113, 133, 0.35);
+        color: var(--wb-danger);
+        font-size: 12.5px;
+      }
+      .wb-share-primary {
+        height: 36px;
+        padding: 0 16px;
+        border-radius: 10px;
+        border: none;
+        background: linear-gradient(135deg, var(--wb-accent), #8b5cf6);
+        color: #ffffff;
+        font: 600 13px/1 inherit;
+        cursor: pointer;
+        align-self: flex-start;
+        box-shadow: 0 6px 16px -4px var(--wb-accent-glow);
+      }
+      .wb-share-primary:disabled { opacity: 0.6; cursor: default; }
+      .wb-share-link-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .wb-share-url-input {
+        flex: 1;
+        min-width: 0;
+        height: 36px;
+        padding: 0 11px;
+        border-radius: 10px;
+        border: 1px solid var(--wb-border);
+        background: var(--wb-surface-solid);
+        color: var(--wb-ink);
+        font: 500 12.5px/1 var(--font-mono);
+        outline: none;
+      }
+      .wb-share-url-input:focus { border-color: var(--wb-border-strong); }
+      .wb-share-dests {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      .wb-share-dest-btn {
+        height: 30px;
+        padding: 0 12px;
+        border-radius: 9px;
+        border: 1px solid var(--wb-border);
+        background: var(--wb-surface-subtle);
+        color: var(--wb-ink);
+        font: 550 12px/1 inherit;
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+      .wb-share-dest-btn:hover {
+        background: var(--wb-surface-hover);
+        border-color: var(--wb-border-strong);
+      }
+      .wb-share-footer-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-top: 6px;
+        border-top: 1px solid var(--wb-border);
+      }
+      .wb-share-danger {
+        height: 28px;
+        padding: 0 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(251, 113, 133, 0.35);
+        background: var(--wb-danger-soft);
+        color: var(--wb-danger);
+        font: 600 11.5px/1 inherit;
+        cursor: pointer;
+      }
 
       .wb-overlay-body {
         flex: 1;
@@ -1395,16 +1513,25 @@
         color: var(--wb-ink-muted);
       }
 
-      @media (max-width: 640px) {
-        .wb-context-pill, .wb-meta-pill { display: none; }
-      }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { transition-duration: 0.01ms !important; }
       }
     `;
   }
 
-  function makeMarkSvg() {
+  function makeBrandLogoEl() {
+    const iconUrl = typeof api?.runtime?.getURL === 'function'
+      ? api.runtime.getURL('icons/icon128.png')
+      : '';
+    if (iconUrl) {
+      const img = document.createElement('img');
+      img.className = 'wb-brand-logo';
+      img.src = iconUrl;
+      img.alt = '';
+      img.setAttribute('aria-hidden', 'true');
+      img.decoding = 'async';
+      return img;
+    }
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 100 100');
     svg.setAttribute('fill', 'currentColor');
@@ -1415,6 +1542,16 @@
     svg.appendChild(path);
     return svg;
   }
+
+  const SHARE_DESTINATIONS = Object.freeze([
+    { id: 'x', label: 'X', buildUrl: (u) => `https://x.com/intent/tweet?url=${encodeURIComponent(u)}` },
+    { id: 'linkedin', label: 'LinkedIn', buildUrl: (u) => `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(u)}` },
+    { id: 'reddit', label: 'Reddit', buildUrl: (u) => `https://www.reddit.com/submit?url=${encodeURIComponent(u)}` },
+    { id: 'bluesky', label: 'Bluesky', buildUrl: (u) => `https://bsky.app/intent/compose?text=${encodeURIComponent(u)}` },
+    { id: 'gmail', label: 'Gmail', buildUrl: (u) => `https://mail.google.com/mail/?view=cm&fs=1&body=${encodeURIComponent(u)}` },
+    { id: 'whatsapp', label: 'WhatsApp', buildUrl: (u) => `https://wa.me/?text=${encodeURIComponent(u)}` },
+    { id: 'email', label: 'Email', buildUrl: (u) => `mailto:?body=${encodeURIComponent(u)}` },
+  ]);
 
   const HOST_BASE_STYLE = [
     'position: fixed !important',
@@ -1493,148 +1630,18 @@
     }
   }
 
-  function syncQueueToBg() {
-    void sendBg({
-      type: 'WB_OVERLAY_SYNC_QUEUE',
-      queuedFollowUps: queuedFollowUps.map((q) => ({ id: q.id, text: q.text, mode: q.mode })),
-    });
-  }
-
-  function renderQueuedFollowUps() {
-    if (!ui) return;
-    ui.queueStrip.textContent = '';
-    ui.queueStrip.hidden = queuedFollowUps.length === 0;
-    ui.steerCount.hidden = queuedFollowUps.length === 0;
-    ui.steerCount.textContent = queuedFollowUps.length > 0 ? String(queuedFollowUps.length) : '';
-
-    for (const item of queuedFollowUps) {
-      const chip = document.createElement('div');
-      chip.className = 'wb-queue-chip';
-
-      const badge = document.createElement('span');
-      badge.className = 'wb-queue-badge';
-      badge.textContent = 'Next ↗';
-
-      const txt = document.createElement('span');
-      txt.className = 'wb-queue-text';
-      txt.textContent = item.text;
-      txt.title = item.text;
-
-      const rm = document.createElement('button');
-      rm.type = 'button';
-      rm.className = 'wb-queue-remove';
-      rm.title = 'Remove queued follow-up';
-      rm.setAttribute('aria-label', 'Remove queued follow-up');
-      rm.textContent = '×';
-      rm.addEventListener('click', () => {
-        queuedFollowUps = queuedFollowUps.filter((q) => q.id !== item.id);
-        renderQueuedFollowUps();
-        syncQueueToBg();
-      });
-
-      chip.append(badge, txt, rm);
-      ui.queueStrip.appendChild(chip);
-    }
-  }
-
-  function enqueueFollowUp(text, followMode = mode, id = null) {
-    const clean = String(text || '').trim();
-    if (!clean) return false;
-    const itemId = id ? String(id) : `ov-q-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-    if (queuedFollowUps.some((q) => q.id === itemId)) return false;
-    if (queuedFollowUps.length >= 8) return false;
-    queuedFollowUps.push({
-      id: itemId,
-      text: clean,
-      mode: followMode === 'act' ? 'act' : 'ask',
-    });
-    renderQueuedFollowUps();
-    syncQueueToBg();
-    return true;
-  }
-
-  function setMidRunMode(next) {
-    midRunMode = next === 'queue' ? 'queue' : 'steer';
-    if (!ui) return;
-    ui.steerModeBtn.classList.toggle('is-on', midRunMode === 'steer');
-    ui.queueModeBtn.classList.toggle('is-on', midRunMode === 'queue');
-    ui.midRunSubmit.classList.toggle('is-queue', midRunMode === 'queue');
-    if (midRunMode === 'steer') {
-      ui.midRunHint.textContent = 'Redirects current run immediately';
-      ui.midRunInput.placeholder = 'Steer this run (e.g., focus only on enterprise plan)…';
-      ui.midRunSubmit.textContent = 'Steer ↵';
-    } else {
-      ui.midRunHint.textContent = 'Runs automatically after this finishes';
-      ui.midRunInput.placeholder = 'Queue a follow-up to run right after this finishes…';
-      ui.midRunSubmit.textContent = 'Queue ↵';
-    }
-  }
-
-  function setMidRunOpen(open) {
-    midRunOpen = Boolean(open) && stage === 'thinking';
-    if (!ui) return;
-    ui.midRunDrawer.hidden = !midRunOpen;
-    ui.steerToggleBtn.classList.toggle('is-open', midRunOpen);
-    ui.steerToggleBtn.setAttribute('aria-expanded', midRunOpen ? 'true' : 'false');
-    if (midRunOpen) {
-      focusNoScroll(ui.midRunInput);
-      requestAnimationFrame(() => {
-        if (midRunOpen && stage === 'thinking') focusNoScroll(ui.midRunInput);
-      });
-    }
-  }
-
-  async function submitMidRunInput(event) {
-    event.preventDefault();
-    if (!ui || stage !== 'thinking') return;
-    const text = ui.midRunInput.value.trim();
-    if (!text) return;
-
-    if (midRunMode === 'queue') {
-      enqueueFollowUp(text, mode);
-      ui.midRunInput.value = '';
-      setMidRunOpen(false);
-      return;
-    }
-
-    // Mid-run live steering requires a trusted human gesture.
-    if (!event.isTrusted) return;
-    if (text.startsWith('/')) {
-      ui.thinkingLabel.textContent = 'Slash commands run after current turn';
-      enqueueFollowUp(text, mode);
-      ui.midRunInput.value = '';
-      setMidRunOpen(false);
-      return;
-    }
-
-    const reqId = activeRequestId;
-    const messageId = `ov-steer-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    ui.midRunInput.value = '';
-    setMidRunOpen(false);
-    ui.thinkingLabel.textContent = 'Sending steer…';
-
-    const res = await sendBg({
-      type: 'WB_OVERLAY_STEER',
-      requestId: reqId,
-      messageId,
-      text,
-    });
-
-    if (activeRequestId !== reqId) {
-      // Run ended while steer was in flight — preserve as follow-up if not aborted.
-      if (stage === 'overlay' && ui.followupInput && !ui.followupInput.value) {
-        ui.followupInput.value = text;
+  function handOffToSidePanel() {
+    const req = activeRequestId;
+    sendBg({ type: 'WB_OVERLAY_OPEN_SIDEPANEL', handoff: !!req }).then((res) => {
+      if (res?.manualRequired) {
+        if (ui?.thinkingHandoff && stage === 'thinking') {
+          ui.thinkingHandoff.textContent = 'Click icon for sidebar ↗';
+        }
+        return;
       }
-      return;
-    }
-
-    if (res?.accepted) {
-      ui.thinkingLabel.textContent = 'Steering sent ✓';
-    } else {
-      // Run is already wrapping up — seamlessly queue it as the next turn.
-      enqueueFollowUp(text, lastMode, messageId);
-      ui.thinkingLabel.textContent = 'Run finishing — queued next';
-    }
+      activeRequestId = null;
+      setStage('idle');
+    });
   }
 
   function keepThinkingStackClear(points) {
@@ -1653,6 +1660,237 @@
     const currentEdge = rootEl.getAttribute('data-thinking-edge') === 'top' ? 'top' : 'bottom';
     rootEl.setAttribute('data-thinking-edge', currentEdge === 'top' ? 'bottom' : 'top');
     return true;
+  }
+
+  const DEFAULT_SUGGESTIONS = Object.freeze([
+    { id: 'fallback-summarize', label: 'Summarize this page', prompt: 'Summarize this page concisely with key takeaways.', mode: 'ask' },
+    { id: 'fallback-facts', label: 'Key facts & numbers', prompt: 'Extract the key facts, limits, and numbers from this page.', mode: 'ask' },
+    { id: 'fallback-explain', label: 'Explain simply', prompt: 'Explain what this page is about in plain language.', mode: 'ask' },
+  ]);
+
+  const TEXT_EXT_RE = /\.(txt|md|markdown|csv|tsv|json|jsonl|xml|yaml|yml|toml|ini|log|html?|css|scss|less|js|mjs|cjs|ts|tsx|jsx|py|rb|go|rs|java|kt|swift|c|cpp|h|hpp|cs|php|sh|bash|zsh|sql|env)$/i;
+  const VIDEO_EXT_RE = /\.(mp4|webm|mov|m4v|ogv)$/i;
+
+  function readFileAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result || ''));
+      r.onerror = () => reject(r.error);
+      r.readAsDataURL(file);
+    });
+  }
+
+  function readFileAsText(file) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result || ''));
+      r.onerror = () => reject(r.error);
+      r.readAsText(file);
+    });
+  }
+
+  function renderAttachmentChips() {
+    if (!ui?.attachRow) return;
+    ui.attachRow.textContent = '';
+    ui.attachRow.hidden = pendingAttachments.length === 0;
+    pendingAttachments.forEach((att, idx) => {
+      const chip = document.createElement('span');
+      chip.className = 'wb-attach-chip';
+      if (att.kind === 'image' && att.dataUrl) {
+        const img = document.createElement('img');
+        img.className = 'wb-attach-thumb';
+        img.src = att.dataUrl;
+        img.alt = '';
+        chip.appendChild(img);
+      }
+      const name = document.createElement('span');
+      name.className = 'wb-attach-name';
+      name.textContent = att.name || 'Attachment';
+      name.title = att.name || 'Attachment';
+      const rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'wb-attach-rm';
+      rm.setAttribute('aria-label', `Remove ${att.name || 'attachment'}`);
+      rm.textContent = '×';
+      rm.addEventListener('click', () => {
+        pendingAttachments.splice(idx, 1);
+        renderAttachmentChips();
+      });
+      chip.append(name, rm);
+      ui.attachRow.appendChild(chip);
+    });
+  }
+
+  async function addOverlayFiles(fileList) {
+    const files = Array.from(fileList || []);
+    if (!files.length) return;
+    for (const file of files) {
+      if (pendingAttachments.length >= 6) break;
+      const mime = String(file.type || '');
+      const isImage = mime.startsWith('image/');
+      const isPdf = mime === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+      const isText = mime.startsWith('text/') || mime === 'application/json' || TEXT_EXT_RE.test(file.name || '');
+      const isVideo = !isImage && !isPdf && !isText && (mime.startsWith('video/') || VIDEO_EXT_RE.test(file.name || ''));
+      if (!isImage && !isPdf && !isText && !isVideo) continue;
+      const maxBytes = isText ? 5 * 1024 * 1024 : isVideo ? 25 * 1024 * 1024 : 16 * 1024 * 1024;
+      if (file.size > maxBytes) continue;
+      try {
+        if (isText) {
+          const [textContent, dataUrl] = await Promise.all([readFileAsText(file), readFileAsDataUrl(file)]);
+          pendingAttachments.push({
+            kind: 'text',
+            name: file.name || 'file.txt',
+            textContent,
+            dataUrl,
+            mimeType: mime,
+            size: file.size,
+            source: 'user_upload',
+          });
+        } else {
+          const dataUrl = await readFileAsDataUrl(file);
+          pendingAttachments.push({
+            kind: isImage ? 'image' : isVideo ? 'video' : 'document',
+            name: file.name || (isImage ? 'image.png' : 'document'),
+            dataUrl,
+            mimeType: mime || (isPdf ? 'application/pdf' : ''),
+            size: file.size,
+            source: 'user_upload',
+          });
+        }
+      } catch { /* ignore unreadable file */ }
+    }
+    renderAttachmentChips();
+  }
+
+  function stopVoiceDictation() {
+    if (!isListening && !speechRecognition) return;
+    isListening = false;
+    micInterimText = '';
+    if (ui?.micBtn) {
+      ui.micBtn.classList.remove('is-listening');
+      ui.micBtn.title = 'Voice input';
+      ui.micBtn.setAttribute('aria-pressed', 'false');
+    }
+    const rec = speechRecognition;
+    speechRecognition = null;
+    if (rec) {
+      rec.onresult = null;
+      rec.onerror = null;
+      rec.onend = null;
+      try { rec.stop(); } catch { /* ignore */ }
+    }
+  }
+
+  function toggleVoiceDictation() {
+    if (isListening) {
+      stopVoiceDictation();
+      return;
+    }
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec || !ui?.barInput) {
+      if (ui?.micBtn) {
+        ui.micBtn.title = 'Voice input unavailable here — opening Side Panel';
+      }
+      handOffToSidePanel();
+      return;
+    }
+    try {
+      const rec = new SpeechRec();
+      speechRecognition = rec;
+      isListening = true;
+      micInterimText = '';
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.lang = document.documentElement?.lang || navigator.language || 'en-US';
+      ui.micBtn.classList.add('is-listening');
+      ui.micBtn.title = 'Stop voice input';
+      ui.micBtn.setAttribute('aria-pressed', 'true');
+      focusNoScroll(ui.barInput);
+
+      rec.onresult = (e) => {
+        if (!isListening || speechRecognition !== rec || !ui?.barInput) return;
+        if (micInterimText && ui.barInput.value.endsWith(micInterimText)) {
+          ui.barInput.value = ui.barInput.value.slice(0, ui.barInput.value.length - micInterimText.length);
+        }
+        let interim = '';
+        let finalText = '';
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const piece = e.results[i][0]?.transcript || '';
+          if (e.results[i].isFinal) finalText += piece;
+          else interim += piece;
+        }
+        if (finalText) {
+          const sep = ui.barInput.value && !/\s$/.test(ui.barInput.value) ? ' ' : '';
+          ui.barInput.value += sep + finalText;
+        }
+        if (interim) {
+          const sep = ui.barInput.value && !/\s$/.test(ui.barInput.value) ? ' ' : '';
+          micInterimText = sep + interim;
+          ui.barInput.value += micInterimText;
+        } else {
+          micInterimText = '';
+        }
+      };
+      rec.onerror = (e) => {
+        stopVoiceDictation();
+        if (e?.error === 'not-allowed' || e?.error === 'service-not-allowed') {
+          if (ui?.micBtn) ui.micBtn.title = 'Microphone permission denied on this site — click Side Panel for voice';
+        }
+      };
+      rec.onend = () => {
+        if (speechRecognition !== rec) return;
+        stopVoiceDictation();
+      };
+      rec.start();
+    } catch {
+      stopVoiceDictation();
+    }
+  }
+
+  function renderSuggestedActionChips(actions) {
+    if (!ui?.starterRow) return;
+    ui.starterRow.textContent = '';
+    const list = (Array.isArray(actions) && actions.length ? actions : DEFAULT_SUGGESTIONS).slice(0, 3);
+    for (const action of list) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'wb-chip';
+      const dot = document.createElement('span');
+      dot.className = 'wb-chip-dot';
+      chip.appendChild(dot);
+      chip.appendChild(document.createTextNode(action.label));
+      chip.addEventListener('click', () => {
+        if (String(action.prompt || '').trim().startsWith('/record')) {
+          handOffToSidePanel();
+          return;
+        }
+        void startRun(action.prompt, action.mode || 'ask', {
+          displayQuestion: action.label,
+          recommendedAction: action.runOptions || null,
+        });
+      });
+      ui.starterRow.appendChild(chip);
+    }
+    ui.resumeChip.hidden = !lastAnswer || stage !== 'bar';
+    ui.starterRow.appendChild(ui.resumeChip);
+  }
+
+  async function refreshSuggestedActions() {
+    const url = location.href;
+    const seq = ++suggestionsReqSeq;
+    if (suggestedActions.length && suggestedActionsUrl === url) {
+      renderSuggestedActionChips(suggestedActions);
+      return;
+    }
+    const res = await sendBg({ type: 'WB_OVERLAY_GET_SUGGESTIONS' });
+    if (seq !== suggestionsReqSeq) return;
+    if (res?.ok && Array.isArray(res.actions) && res.actions.length) {
+      suggestedActions = res.actions;
+      suggestedActionsUrl = url;
+      renderSuggestedActionChips(suggestedActions);
+    } else if (!suggestedActions.length) {
+      renderSuggestedActionChips(DEFAULT_SUGGESTIONS);
+    }
   }
 
   function ensureSurface() {
@@ -1690,24 +1928,12 @@
     dock.setAttribute('role', 'dialog');
     dock.setAttribute('aria-label', 'WebBrain Command Bar');
 
+    const attachRow = document.createElement('div');
+    attachRow.className = 'wb-attach-row';
+    attachRow.hidden = true;
+
     const starterRow = document.createElement('div');
     starterRow.className = 'wb-starter-row';
-    const starters = [
-      { label: 'Summarize page', prompt: 'Summarize this page concisely with key takeaways.' },
-      { label: 'Key facts & numbers', prompt: 'Extract the key facts, limits, and numbers from this page.' },
-      { label: 'Explain simply', prompt: 'Explain what this page is about in plain language.' },
-    ];
-    for (const s of starters) {
-      const chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'wb-chip';
-      const dot = document.createElement('span');
-      dot.className = 'wb-chip-dot';
-      chip.appendChild(dot);
-      chip.appendChild(document.createTextNode(s.label));
-      chip.addEventListener('click', () => startRun(s.prompt, 'ask'));
-      starterRow.appendChild(chip);
-    }
 
     const resumeChip = document.createElement('button');
     resumeChip.type = 'button';
@@ -1715,29 +1941,47 @@
     resumeChip.hidden = true;
     resumeChip.textContent = 'Last answer ↗';
     resumeChip.addEventListener('click', () => setStage('overlay'));
-    starterRow.appendChild(resumeChip);
 
     const barForm = document.createElement('form');
     barForm.className = 'wb-bar-shell';
 
     const barMark = document.createElement('span');
     barMark.className = 'wb-mark-badge';
-    barMark.appendChild(makeMarkSvg());
-
-    const ctxPill = document.createElement('span');
-    ctxPill.className = 'wb-context-pill';
-    const liveDot = document.createElement('span');
-    liveDot.className = 'live-dot';
-    const ctxText = document.createElement('span');
-    ctxText.textContent = currentHostLabel();
-    ctxPill.appendChild(liveDot);
-    ctxPill.appendChild(ctxText);
+    barMark.appendChild(makeBrandLogoEl());
 
     const barInput = document.createElement('input');
     barInput.type = 'text';
     barInput.className = 'wb-bar-input';
     barInput.placeholder = 'Ask or instruct WebBrain on this page…';
     barInput.autocomplete = 'off';
+
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.multiple = true;
+    fileInput.hidden = true;
+    fileInput.accept = 'image/*,application/pdf,video/*,text/*,.md,.csv,.json,.xml,.yaml,.yml,.js,.ts,.py,.html,.css,.sql,.sh';
+
+    const attachBtn = document.createElement('button');
+    attachBtn.type = 'button';
+    attachBtn.className = 'wb-icon-btn';
+    attachBtn.title = 'Attach file or image';
+    attachBtn.setAttribute('aria-label', 'Attach file or image');
+    attachBtn.appendChild(makeIconSvg(15, [
+      ['path', { d: 'M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48' }],
+    ]));
+
+    const micBtn = document.createElement('button');
+    micBtn.type = 'button';
+    micBtn.className = 'wb-icon-btn';
+    micBtn.title = 'Voice input';
+    micBtn.setAttribute('aria-label', 'Voice input');
+    micBtn.setAttribute('aria-pressed', 'false');
+    micBtn.appendChild(makeIconSvg(15, [
+      ['rect', { x: '9', y: '2', width: '6', height: '12', rx: '3' }],
+      ['path', { d: 'M5 10a7 7 0 0 0 14 0' }],
+      ['line', { x1: '12', y1: '17', x2: '12', y2: '22' }],
+      ['line', { x1: '9', y1: '22', x2: '15', y2: '22' }],
+    ]));
 
     const modePill = document.createElement('div');
     modePill.className = 'wb-mode-pill';
@@ -1754,32 +1998,13 @@
     const themeBtn = document.createElement('button');
     themeBtn.type = 'button';
     themeBtn.className = 'wb-icon-btn';
-    themeBtn.textContent = 'Auto';
-
-    const makeStrokeSvg = (size, strokes) => {
-      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('width', String(size));
-      svg.setAttribute('height', String(size));
-      svg.setAttribute('viewBox', '0 0 24 24');
-      svg.setAttribute('fill', 'none');
-      svg.setAttribute('stroke', 'currentColor');
-      svg.setAttribute('stroke-width', size === 16 ? '2.4' : '2');
-      svg.setAttribute('stroke-linecap', 'round');
-      svg.setAttribute('stroke-linejoin', 'round');
-      svg.setAttribute('aria-hidden', 'true');
-      for (const [tag, attrs] of strokes) {
-        const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
-        for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-        svg.appendChild(node);
-      }
-      return svg;
-    };
 
     const sidepanelBtn = document.createElement('button');
     sidepanelBtn.type = 'button';
     sidepanelBtn.className = 'wb-icon-btn';
     sidepanelBtn.title = 'Open full Side Panel';
-    sidepanelBtn.appendChild(makeStrokeSvg(15, [
+    sidepanelBtn.setAttribute('aria-label', 'Open full Side Panel');
+    sidepanelBtn.appendChild(makeIconSvg(15, [
       ['rect', { x: '3', y: '3', width: '18', height: '18', rx: '3' }],
       ['line', { x1: '15', y1: '3', x2: '15', y2: '21' }],
     ]));
@@ -1788,88 +2013,39 @@
     sendBtn.type = 'submit';
     sendBtn.className = 'wb-send-btn';
     sendBtn.title = 'Send (Enter)';
-    sendBtn.appendChild(makeStrokeSvg(16, [
+    sendBtn.setAttribute('aria-label', 'Send');
+    sendBtn.appendChild(makeIconSvg(16, [
       ['line', { x1: '5', y1: '12', x2: '19', y2: '12' }],
       ['polyline', { points: '12 5 19 12 12 19' }],
-    ]));
+    ], '2.4'));
 
     const barCloseBtn = document.createElement('button');
     barCloseBtn.type = 'button';
     barCloseBtn.className = 'wb-icon-btn';
     barCloseBtn.title = 'Close WebBrain bar (Esc)';
     barCloseBtn.setAttribute('aria-label', 'Close WebBrain bar');
-    barCloseBtn.appendChild(makeStrokeSvg(14, [
+    barCloseBtn.appendChild(makeIconSvg(14, [
       ['line', { x1: '18', y1: '6', x2: '6', y2: '18' }],
       ['line', { x1: '6', y1: '6', x2: '18', y2: '18' }],
     ]));
 
-    barForm.append(barMark, ctxPill, barInput, modePill, themeBtn, sidepanelBtn, sendBtn, barCloseBtn);
-    dock.append(starterRow, barForm);
+    barForm.append(barMark, barInput, attachBtn, micBtn, modePill, themeBtn, sidepanelBtn, sendBtn, barCloseBtn, fileInput);
+    dock.append(attachRow, starterRow, barForm);
 
-    // ── State 2: Thinking Stack (Queued Chips + Mid-Run Steer/Queue Drawer + Capsule) ──
+    // ── State 2: Thinking Capsule (clickable status + Steer / Follow up → Side Panel handoff) ──
     const thinkingStack = document.createElement('div');
     thinkingStack.className = 'wb-thinking-stack';
-
-    const queueStrip = document.createElement('div');
-    queueStrip.className = 'wb-queue-strip';
-    queueStrip.hidden = true;
-
-    const midRunDrawer = document.createElement('div');
-    midRunDrawer.className = 'wb-midrun-drawer';
-    midRunDrawer.hidden = true;
-
-    const midRunHead = document.createElement('div');
-    midRunHead.className = 'wb-midrun-head';
-
-    const midRunModeWrap = document.createElement('div');
-    midRunModeWrap.className = 'wb-midrun-mode';
-    const steerModeBtn = document.createElement('button');
-    steerModeBtn.type = 'button';
-    steerModeBtn.className = 'is-on';
-    const steerDot = document.createElement('span');
-    steerDot.className = 'wb-midrun-dot is-steer';
-    steerModeBtn.append(steerDot, document.createTextNode('Steer now'));
-
-    const queueModeBtn = document.createElement('button');
-    queueModeBtn.type = 'button';
-    const queueDot = document.createElement('span');
-    queueDot.className = 'wb-midrun-dot is-queue';
-    queueModeBtn.append(queueDot, document.createTextNode('Queue next'));
-
-    midRunModeWrap.append(steerModeBtn, queueModeBtn);
-
-    const midRunHint = document.createElement('span');
-    midRunHint.className = 'wb-midrun-hint';
-    midRunHint.textContent = 'Redirects current run immediately';
-
-    const midRunCloseBtn = document.createElement('button');
-    midRunCloseBtn.type = 'button';
-    midRunCloseBtn.className = 'wb-midrun-close';
-    midRunCloseBtn.title = 'Collapse (Esc)';
-    midRunCloseBtn.setAttribute('aria-label', 'Collapse steer box');
-    midRunCloseBtn.textContent = '×';
-
-    midRunHead.append(midRunModeWrap, midRunHint, midRunCloseBtn);
-
-    const midRunForm = document.createElement('form');
-    midRunForm.className = 'wb-midrun-form';
-    const midRunInput = document.createElement('input');
-    midRunInput.type = 'text';
-    midRunInput.className = 'wb-midrun-input';
-    midRunInput.placeholder = 'Steer this run (e.g., focus only on enterprise plan)…';
-    midRunInput.autocomplete = 'off';
-    const midRunSubmit = document.createElement('button');
-    midRunSubmit.type = 'submit';
-    midRunSubmit.className = 'wb-midrun-submit';
-    midRunSubmit.textContent = 'Steer ↵';
-    midRunForm.append(midRunInput, midRunSubmit);
-
-    midRunDrawer.append(midRunHead, midRunForm);
 
     const thinkingPill = document.createElement('div');
     thinkingPill.className = 'wb-thinking-pill';
     thinkingPill.setAttribute('role', 'status');
     thinkingPill.setAttribute('aria-live', 'polite');
+
+    const thinkingMainBtn = document.createElement('button');
+    thinkingMainBtn.type = 'button';
+    thinkingMainBtn.className = 'wb-thinking-main';
+    thinkingMainBtn.title = 'Open Side Panel to view live steps, steer, or follow up';
+    thinkingMainBtn.setAttribute('aria-label', 'Open Side Panel to view live steps, steer, or follow up');
 
     const brainCanvas = document.createElement('canvas');
     brainAnim = createBrainCanvasController(brainCanvas);
@@ -1879,26 +2055,19 @@
     const thinkingStep = document.createElement('span');
     thinkingStep.className = 'wb-thinking-step';
     thinkingStep.textContent = '';
+    const thinkingHandoff = document.createElement('span');
+    thinkingHandoff.className = 'wb-thinking-handoff';
+    thinkingHandoff.textContent = 'Steer / Follow up ↗';
 
-    const steerToggleBtn = document.createElement('button');
-    steerToggleBtn.type = 'button';
-    steerToggleBtn.className = 'wb-steer-toggle';
-    steerToggleBtn.setAttribute('aria-expanded', 'false');
-    steerToggleBtn.title = 'Steer this run or queue a follow-up';
-    const steerToggleText = document.createElement('span');
-    steerToggleText.textContent = '+ Steer / Follow up';
-    const steerCount = document.createElement('span');
-    steerCount.className = 'wb-steer-count';
-    steerCount.hidden = true;
-    steerToggleBtn.append(steerToggleText, steerCount);
+    thinkingMainBtn.append(brainCanvas, thinkingLabel, thinkingStep, thinkingHandoff);
 
     const stopBtn = document.createElement('button');
     stopBtn.type = 'button';
     stopBtn.className = 'wb-stop-btn';
     stopBtn.textContent = 'Stop · Esc';
 
-    thinkingPill.append(brainCanvas, thinkingLabel, thinkingStep, steerToggleBtn, stopBtn);
-    thinkingStack.append(queueStrip, midRunDrawer, thinkingPill);
+    thinkingPill.append(thinkingMainBtn, stopBtn);
+    thinkingStack.append(thinkingPill);
 
     // ── State 3: Page-Top Overlay Card ──
     const scrim = document.createElement('div');
@@ -1914,11 +2083,9 @@
     header.className = 'wb-overlay-header';
     const overlayMark = document.createElement('span');
     overlayMark.className = 'wb-mark-badge';
-    overlayMark.appendChild(makeMarkSvg());
+    overlayMark.appendChild(makeBrandLogoEl());
     const promptTitle = document.createElement('div');
     promptTitle.className = 'wb-prompt-title';
-    const metaPill = document.createElement('span');
-    metaPill.className = 'wb-meta-pill';
     const headerActions = document.createElement('div');
     headerActions.className = 'wb-header-actions';
 
@@ -1926,6 +2093,12 @@
     copyBtn.type = 'button';
     copyBtn.className = 'wb-action-pill';
     copyBtn.textContent = 'Copy';
+
+    const shareBtn = document.createElement('button');
+    shareBtn.type = 'button';
+    shareBtn.className = 'wb-action-pill';
+    shareBtn.textContent = 'Share';
+    shareBtn.title = 'Create an unlisted share link for this response';
 
     const newChatBtn = document.createElement('button');
     newChatBtn.type = 'button';
@@ -1943,8 +2116,8 @@
     closeBtn.className = 'wb-action-pill';
     closeBtn.textContent = 'Esc ✕';
 
-    headerActions.append(copyBtn, newChatBtn, pinBtn, closeBtn);
-    header.append(overlayMark, promptTitle, metaPill, headerActions);
+    headerActions.append(copyBtn, shareBtn, newChatBtn, pinBtn, closeBtn);
+    header.append(overlayMark, promptTitle, headerActions);
 
     const bodyEl = document.createElement('div');
     bodyEl.className = 'wb-overlay-body';
@@ -1979,14 +2152,14 @@
     shadow.appendChild(rootEl);
 
     ui = {
-      dock, starterRow, resumeChip, barForm, ctxText, barInput, askBtn, actBtn,
-      themeBtn, sidepanelBtn, barCloseBtn,
-      thinkingStack, queueStrip, midRunDrawer, steerModeBtn, queueModeBtn,
-      midRunHint, midRunCloseBtn, midRunForm, midRunInput, midRunSubmit,
-      thinkingPill, thinkingLabel, thinkingStep, steerToggleBtn, steerCount, stopBtn,
-      scrim, card, promptTitle, metaPill, copyBtn, newChatBtn, pinBtn, closeBtn,
+      dock, attachRow, starterRow, resumeChip, barForm, barInput, fileInput, attachBtn, micBtn,
+      askBtn, actBtn, themeBtn, sidepanelBtn, barCloseBtn,
+      thinkingStack, thinkingPill, thinkingMainBtn, thinkingLabel, thinkingStep, thinkingHandoff, stopBtn,
+      scrim, card, promptTitle, copyBtn, shareBtn, newChatBtn, pinBtn, closeBtn,
       bodyEl, followupForm, followupInput, followupSend, hintLeft,
     };
+    renderThemeButtonIcon();
+    renderSuggestedActionChips(DEFAULT_SUGGESTIONS);
 
     // ── Interactions ──
     const setMode = (next) => {
@@ -1998,24 +2171,52 @@
     askBtn.addEventListener('click', () => setMode('ask'));
     actBtn.addEventListener('click', () => setMode('act'));
 
+    attachBtn.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => {
+      void addOverlayFiles(fileInput.files);
+      fileInput.value = '';
+    });
+    barInput.addEventListener('paste', (e) => {
+      const files = Array.from(e.clipboardData?.files || []);
+      if (files.length) {
+        e.preventDefault();
+        void addOverlayFiles(files);
+      }
+    });
+    barForm.addEventListener('dragover', (e) => {
+      if (e.dataTransfer?.types?.includes('Files')) {
+        e.preventDefault();
+        barForm.classList.add('is-dragover');
+      }
+    });
+    barForm.addEventListener('dragleave', () => barForm.classList.remove('is-dragover'));
+    barForm.addEventListener('drop', (e) => {
+      barForm.classList.remove('is-dragover');
+      const files = Array.from(e.dataTransfer?.files || []);
+      if (files.length) {
+        e.preventDefault();
+        void addOverlayFiles(files);
+      }
+    });
+
+    micBtn.addEventListener('click', toggleVoiceDictation);
+
     themeBtn.addEventListener('click', () => {
       themePreference = themePreference === 'auto' ? 'dark' : (themePreference === 'dark' ? 'light' : 'auto');
       applyTheme(true);
     });
 
-    const openSidePanel = () => {
-      setStage('idle');
-      void sendBg({ type: 'WB_OVERLAY_OPEN_SIDEPANEL' });
-    };
+    const openSidePanel = () => handOffToSidePanel();
     sidepanelBtn.addEventListener('click', openSidePanel);
     pinBtn.addEventListener('click', openSidePanel);
+    thinkingMainBtn.addEventListener('click', openSidePanel);
     barCloseBtn.addEventListener('click', () => setStage('idle'));
 
     barForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const text = barInput.value.trim();
-      if (!text) return;
-      startRun(text, mode);
+      if (!text && pendingAttachments.length === 0) return;
+      void startRun(text, mode, { attachments: pendingAttachments.slice() });
     });
 
     followupForm.addEventListener('submit', (e) => {
@@ -2024,22 +2225,6 @@
       if (!text) return;
       followupInput.value = '';
       startRun(text, mode);
-    });
-
-    steerToggleBtn.addEventListener('click', () => {
-      setMidRunOpen(!midRunOpen);
-    });
-    midRunCloseBtn.addEventListener('click', () => setMidRunOpen(false));
-    steerModeBtn.addEventListener('click', () => {
-      setMidRunMode('steer');
-      focusNoScroll(midRunInput);
-    });
-    queueModeBtn.addEventListener('click', () => {
-      setMidRunMode('queue');
-      focusNoScroll(midRunInput);
-    });
-    midRunForm.addEventListener('submit', (e) => {
-      void submitMidRunInput(e);
     });
 
     stopBtn.addEventListener('click', abortActiveRun);
@@ -2057,13 +2242,19 @@
       }).catch(() => {});
     });
 
+    shareBtn.addEventListener('click', () => {
+      if (!lastAnswer) return;
+      shareViewOpen = !shareViewOpen;
+      renderOverlayContent();
+    });
+
     newChatBtn.addEventListener('click', async () => {
       lastQuestion = '';
       lastAnswer = '';
       lastError = '';
       needsPanelHandoffReason = '';
-      queuedFollowUps = [];
-      renderQueuedFollowUps();
+      shareViewOpen = false;
+      shareCreated = null;
       barInput.value = '';
       await sendBg({ type: 'WB_OVERLAY_CLEAR' });
       setStage('bar');
@@ -2072,11 +2263,206 @@
     (document.documentElement || document.body)?.appendChild(host);
   }
 
+  function renderShareSheet() {
+    if (!ui) return;
+    const sheet = document.createElement('div');
+    sheet.className = 'wb-share-sheet';
+
+    const top = document.createElement('div');
+    top.className = 'wb-share-top';
+    const title = document.createElement('h3');
+    title.className = 'wb-share-title';
+    title.textContent = shareCreated ? 'Share link ready' : 'Share this response';
+    const backBtn = document.createElement('button');
+    backBtn.type = 'button';
+    backBtn.className = 'wb-action-pill';
+    backBtn.textContent = '← Back to answer';
+    backBtn.addEventListener('click', () => {
+      shareViewOpen = false;
+      renderOverlayContent();
+    });
+    top.append(title, backBtn);
+    sheet.appendChild(top);
+
+    if (shareCreated?.url) {
+      const shareUrl = String(shareCreated.url);
+      const readyNote = document.createElement('p');
+      readyNote.className = 'wb-share-note';
+      readyNote.textContent = 'Anyone with this unlisted link can view the shared content.';
+
+      const linkRow = document.createElement('div');
+      linkRow.className = 'wb-share-link-row';
+      const urlInput = document.createElement('input');
+      urlInput.type = 'text';
+      urlInput.readOnly = true;
+      urlInput.className = 'wb-share-url-input';
+      urlInput.value = shareUrl;
+      urlInput.setAttribute('aria-label', 'Share link');
+      urlInput.addEventListener('focus', () => urlInput.select());
+
+      const copyLinkBtn = document.createElement('button');
+      copyLinkBtn.type = 'button';
+      copyLinkBtn.className = 'wb-share-primary';
+      copyLinkBtn.textContent = 'Copy link';
+      copyLinkBtn.addEventListener('click', () => {
+        navigator.clipboard?.writeText(shareUrl).then(() => {
+          copyLinkBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyLinkBtn.textContent = 'Copy link'; }, 1500);
+        }).catch(() => {});
+      });
+      linkRow.append(urlInput, copyLinkBtn);
+
+      const destWrap = document.createElement('div');
+      destWrap.className = 'wb-share-dests';
+      for (const dest of SHARE_DESTINATIONS) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'wb-share-dest-btn';
+        b.textContent = dest.label;
+        b.addEventListener('click', () => {
+          const targetUrl = dest.buildUrl(shareUrl);
+          window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        });
+        destWrap.appendChild(b);
+      }
+
+      const footerRow = document.createElement('div');
+      footerRow.className = 'wb-share-footer-row';
+      const statusSpan = document.createElement('span');
+      statusSpan.className = 'wb-share-note';
+      statusSpan.textContent = 'Destinations only paste the share link.';
+      footerRow.appendChild(statusSpan);
+
+      if (shareCreated.id && shareCreated.delete_token) {
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'wb-share-danger';
+        delBtn.textContent = 'Delete link';
+        delBtn.addEventListener('click', async () => {
+          delBtn.disabled = true;
+          delBtn.textContent = 'Deleting…';
+          const delRes = await sendBg({
+            type: 'WB_OVERLAY_DELETE_SHARE',
+            id: shareCreated.id,
+            deleteToken: shareCreated.delete_token,
+          });
+          if (delRes?.ok) {
+            shareCreated = null;
+            renderOverlayContent();
+          } else {
+            delBtn.disabled = false;
+            delBtn.textContent = 'Delete link';
+          }
+        });
+        footerRow.appendChild(delBtn);
+      }
+
+      sheet.append(readyNote, linkRow, destWrap, footerRow);
+      ui.bodyEl.appendChild(sheet);
+      return;
+    }
+
+    const opts = document.createElement('div');
+    opts.className = 'wb-share-options';
+    let includePrompt = false;
+    let includePage = false;
+    let includeScreenshot = false;
+
+    const makeOpt = (label, subText, onChange, disabled = false) => {
+      const row = document.createElement('label');
+      row.className = 'wb-share-opt';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = false;
+      cb.disabled = disabled;
+      cb.addEventListener('change', () => onChange(cb.checked));
+      const textWrap = document.createElement('span');
+      textWrap.className = 'wb-share-opt-text';
+      const strong = document.createElement('strong');
+      strong.textContent = label;
+      const small = document.createElement('small');
+      small.textContent = subText;
+      textWrap.append(strong, small);
+      row.append(cb, textWrap);
+      return row;
+    };
+
+    opts.append(
+      makeOpt(
+        'Include original question',
+        lastQuestion ? lastQuestion.slice(0, 96) : 'Unavailable',
+        (v) => { includePrompt = v; },
+        !lastQuestion,
+      ),
+      makeOpt(
+        'Include source page URL',
+        `${document.title ? `${document.title.slice(0, 48)} · ` : ''}${currentHostLabel()}`,
+        (v) => { includePage = v; },
+      ),
+      makeOpt(
+        'Include page screenshot',
+        'Captures the webpage underneath without this overlay',
+        (v) => { includeScreenshot = v; },
+      ),
+    );
+
+    const note = document.createElement('p');
+    note.className = 'wb-share-note';
+    note.textContent = 'Creates an unlisted share link on webbrain.one. Only the checked items above are included.';
+
+    const errEl = document.createElement('p');
+    errEl.className = 'wb-share-error';
+    errEl.hidden = true;
+
+    const createBtn = document.createElement('button');
+    createBtn.type = 'button';
+    createBtn.className = 'wb-share-primary';
+    createBtn.textContent = 'Create share link';
+    createBtn.addEventListener('click', async () => {
+      createBtn.disabled = true;
+      createBtn.textContent = 'Creating link…';
+      errEl.hidden = true;
+      const res = await sendBg({
+        type: 'WB_OVERLAY_CREATE_SHARE',
+        responseText: lastAnswer,
+        prompt: lastQuestion,
+        mode: lastMode,
+        sourceUrl: location.href,
+        sourceTitle: document.title || '',
+        includePrompt,
+        includePage,
+        includeScreenshot,
+      });
+      if (res?.ok && res.url) {
+        shareCreated = {
+          id: res.id || '',
+          url: res.url,
+          delete_token: res.delete_token || '',
+        };
+        renderOverlayContent();
+        return;
+      }
+      createBtn.disabled = false;
+      createBtn.textContent = 'Create share link';
+      errEl.textContent = res?.error || 'Could not create share link.';
+      errEl.hidden = false;
+    });
+
+    sheet.append(opts, note, errEl, createBtn);
+    ui.bodyEl.appendChild(sheet);
+  }
+
   function renderOverlayContent() {
     if (!ui) return;
     ui.promptTitle.textContent = lastQuestion || 'WebBrain';
-    ui.metaPill.textContent = `${lastMode === 'act' ? 'Act' : 'Ask'} · ${currentHostLabel()}`;
+    ui.shareBtn.hidden = !lastAnswer;
+    ui.shareBtn.classList.toggle('is-active', shareViewOpen);
     ui.bodyEl.textContent = '';
+
+    if (shareViewOpen && lastAnswer) {
+      renderShareSheet();
+      return;
+    }
 
     if (needsPanelHandoffReason) {
       const banner = document.createElement('div');
@@ -2128,10 +2514,12 @@
     stage = next;
     window.__wbOverlayOwnsStopButton = (next === 'thinking');
     if (next !== 'thinking') {
-      setMidRunOpen(false);
       rootEl.setAttribute('data-thinking-edge', 'bottom');
     }
 
+    if (next !== 'bar') {
+      stopVoiceDictation();
+    }
     if (next === 'idle') {
       rootEl.setAttribute('data-stage', 'idle');
       host.setAttribute('aria-hidden', 'true');
@@ -2150,8 +2538,10 @@
     showHostLayer();
     if (!hiddenForToolUse) host.style.setProperty('visibility', 'visible', 'important');
     host.setAttribute('aria-hidden', 'false');
-    ui.ctxText.textContent = currentHostLabel();
     ui.resumeChip.hidden = !lastAnswer || next !== 'bar';
+    if (next !== 'overlay') {
+      shareViewOpen = false;
+    }
 
     // Force layout before setting stage so enter transitions animate smoothly.
     void rootEl.offsetHeight;
@@ -2159,12 +2549,14 @@
 
     if (next === 'bar') {
       brainAnim?.stop();
+      renderAttachmentChips();
+      void refreshSuggestedActions();
       focusNoScroll(ui.barInput);
       requestAnimationFrame(() => {
         if (stage === 'bar') focusNoScroll(ui.barInput);
       });
     } else if (next === 'thinking') {
-      renderQueuedFollowUps();
+      ui.thinkingHandoff.textContent = 'Steer / Follow up ↗';
       brainAnim?.start();
     } else if (next === 'overlay') {
       brainAnim?.stop();
@@ -2180,27 +2572,20 @@
     if (activeRequestId !== requestId) return;
     activeRequestId = null;
 
+    if (res?.handedOff) {
+      setStage('idle');
+      return;
+    }
+
     if (res?.aborted) {
-      const held = queuedFollowUps.map((q) => q.text);
-      queuedFollowUps = [];
-      renderQueuedFollowUps();
       setStage('bar');
-      if (held.length && ui?.barInput && !ui.barInput.value.trim()) {
-        ui.barInput.value = held.join(' ');
-      }
       return;
     }
 
     if (res?.error) {
       lastError = String(res.error);
       lastAnswer = streamedBuffer || '';
-      const held = queuedFollowUps.map((q) => q.text);
-      queuedFollowUps = [];
-      renderQueuedFollowUps();
       setStage('overlay');
-      if (held.length && ui?.followupInput && !ui.followupInput.value.trim()) {
-        ui.followupInput.value = held.join(' ');
-      }
       return;
     }
 
@@ -2208,30 +2593,30 @@
       ? res.content
       : streamedBuffer;
     lastAnswer = content || 'Completed.';
-
-    if (!needsPanelHandoffReason && queuedFollowUps.length > 0) {
-      const next = queuedFollowUps.shift();
-      renderQueuedFollowUps();
-      syncQueueToBg();
-      void startRun(next.text, next.mode);
-      return;
-    }
-
     setStage('overlay');
   }
 
-  async function startRun(text, runMode) {
+  async function startRun(text, runMode, options = {}) {
     ensureSurface();
+    stopVoiceDictation();
     hiddenForToolUse = false;
+    const attachments = Array.isArray(options.attachments) ? options.attachments : [];
     const requestId = `ov-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const displayQuestion = typeof options.displayQuestion === 'string' && options.displayQuestion.trim()
+      ? options.displayQuestion.trim()
+      : (text || attachments.map((a) => a?.name).filter(Boolean).join(', ') || 'Attached file');
     activeRequestId = requestId;
-    lastQuestion = text;
+    lastQuestion = displayQuestion;
     lastMode = runMode === 'act' ? 'act' : 'ask';
     lastError = '';
     needsPanelHandoffReason = '';
+    shareViewOpen = false;
+    shareCreated = null;
     streamedBuffer = '';
     stepCount = 0;
 
+    pendingAttachments = [];
+    renderAttachmentChips();
     ui.barInput.value = '';
     ui.thinkingLabel.textContent = lastMode === 'act' ? 'Inspecting page…' : 'Reading page…';
     ui.thinkingStep.textContent = '';
@@ -2242,8 +2627,10 @@
       type: 'WB_OVERLAY_RUN',
       requestId,
       text,
+      displayQuestion,
       mode: lastMode,
-      queuedFollowUps: queuedFollowUps.map((q) => ({ id: q.id, text: q.text, mode: q.mode })),
+      ...(attachments.length ? { attachments } : {}),
+      ...(options.recommendedAction ? { recommendedAction: options.recommendedAction } : {}),
     });
 
     finishRun(requestId, res);
@@ -2252,19 +2639,8 @@
   function abortActiveRun() {
     const req = activeRequestId;
     activeRequestId = null;
-    const unsentMidRun = ui?.midRunInput?.value?.trim() || '';
-    const held = [
-      ...queuedFollowUps.map((q) => q.text),
-      ...(unsentMidRun ? [unsentMidRun] : []),
-    ];
-    queuedFollowUps = [];
-    if (ui?.midRunInput) ui.midRunInput.value = '';
-    renderQueuedFollowUps();
     void sendBg({ type: 'WB_OVERLAY_ABORT', requestId: req });
     setStage('bar');
-    if (held.length && ui?.barInput && !ui.barInput.value.trim()) {
-      ui.barInput.value = held.join(' ');
-    }
   }
 
   function handleAgentUpdate(msg) {
@@ -2275,27 +2651,11 @@
     if (type === 'tool_call' && data.name) {
       stepCount += 1;
       if (ui) {
-        ui.thinkingLabel.textContent = TOOL_LABELS[data.name] || `Running ${data.name}…`;
+        ui.thinkingLabel.textContent = formatToolLabel(data.name);
         ui.thinkingStep.textContent = `#${stepCount}`;
       }
     } else if (type === 'tool_progress' && (data.message || data.label)) {
       if (ui) ui.thinkingLabel.textContent = String(data.message || data.label);
-    } else if (type === 'steering_applied') {
-      streamedBuffer = '';
-      if (ui && stage === 'thinking') {
-        ui.thinkingLabel.textContent = 'Adjusting course…';
-      }
-    } else if (type === 'steering_queued' && Array.isArray(data.messages)) {
-      if (data.stopped === true) {
-        const texts = data.messages.map((m) => String(m?.text || '').trim()).filter(Boolean);
-        if (texts.length && ui?.barInput && !ui.barInput.value.trim()) {
-          ui.barInput.value = texts.join(' ');
-        }
-      } else {
-        for (const m of data.messages) {
-          if (m?.text) enqueueFollowUp(m.text, lastMode, m.id || null);
-        }
-      }
     } else if (type === 'text' && typeof data.content === 'string') {
       streamedBuffer = data.replace ? data.content : (streamedBuffer + data.content);
       if (ui && stage === 'thinking' && streamedBuffer.trim().length > 20) {
@@ -2319,12 +2679,8 @@
       if (evtType === 'keydown' && e.key === 'Escape') {
         e.preventDefault();
         e.stopImmediatePropagation();
-        if (stage === 'thinking') {
-          if (midRunOpen) setMidRunOpen(false);
-          else abortActiveRun();
-        } else {
-          setStage('idle');
-        }
+        if (stage === 'thinking') abortActiveRun();
+        else setStage('idle');
         return;
       }
       if (inSurface) {
@@ -2337,13 +2693,19 @@
   api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     if (!msg || typeof msg !== 'object') return;
 
+    if (msg.type === 'WB_OVERLAY_DISMISS') {
+      activeRequestId = null;
+      setStage('idle');
+      sendResponse?.({ ok: true });
+      return false;
+    }
+
     if (msg.type === 'WB_OVERLAY_TOGGLE') {
       hiddenForToolUse = false;
       if (stage === 'idle') setStage('bar');
       else if (stage === 'bar' || stage === 'overlay') setStage('idle');
       else if (stage === 'thinking') {
-        applyTheme(true);
-        setMidRunOpen(!midRunOpen);
+        handOffToSidePanel();
       }
       sendResponse?.({ ok: true, stage });
       return false;
@@ -2381,13 +2743,6 @@
   // On page load (e.g. after navigation during an Act run), restore active overlay state if any.
   sendBg({ type: 'WB_OVERLAY_GET_STATE' }).then((state) => {
     if (!state?.ok) return;
-    if (Array.isArray(state.queuedFollowUps) && state.queuedFollowUps.length) {
-      queuedFollowUps = state.queuedFollowUps.map((q) => ({
-        id: String(q.id || `ov-q-${Math.random().toString(36).slice(2, 8)}`),
-        text: String(q.text || '').trim(),
-        mode: q.mode === 'act' ? 'act' : 'ask',
-      })).filter((q) => q.text);
-    }
     if (state.running && state.requestId) {
       activeRequestId = state.requestId;
       lastQuestion = state.question || '';
@@ -2406,16 +2761,15 @@
   // Expose read-only inspection hooks for automated tests.
   window.__webbrainOverlayUi = {
     detectHostPageTheme,
+    formatToolLabel,
     getStage: () => stage,
     getResolvedTheme: () => resolvedTheme,
-    isMidRunOpen: () => midRunOpen,
-    getMidRunMode: () => midRunMode,
-    getQueuedFollowUps: () => queuedFollowUps.map((q) => ({ ...q })),
     getThinkingLabel: () => ui?.thinkingLabel?.textContent || '',
-    getBarInputValue: () => ui?.barInput?.value || '',
-    openMidRunDrawer: (targetMode) => {
-      if (targetMode) setMidRunMode(targetMode);
-      setMidRunOpen(true);
-    },
+    getSuggestedLabels: () => Array.from(ui?.starterRow?.querySelectorAll('.wb-chip:not(.is-resume)') || []).map((el) => el.textContent),
+    hasAttachAndMic: () => Boolean(ui?.attachBtn && ui?.micBtn && ui?.fileInput),
+    getThemeButtonHasText: () => Boolean(ui?.themeBtn?.textContent?.trim()),
+    clickThinkingStatus: () => ui?.thinkingMainBtn?.click(),
+    clickShare: () => ui?.shareBtn?.click(),
+    isShareViewOpen: () => shareViewOpen,
   };
 })();

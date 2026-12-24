@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "WebBrain",
-  "version": "57.0.0",
+  "version": "57.0.1",
   "default_locale": "en",
   "description": "__MSG_extDescription__",
   "permissions": [
@@ -173,7 +173,7 @@
   },
   "web_accessible_resources": [
     {
-      "resources": ["src/content/autoconsent-runtime.js", "vendor/autoconsent/autoconsent.esm.js", "vendor/pdfjs/index.mjs", "vendor/pdfjs/worker.mjs", "vendor/pdfjs/compat.mjs", "vendor/pdfjs/pdf.mjs", "vendor/pdfjs/pdf.worker.mjs", "skills/*"],
+      "resources": ["icons/icon128.png", "src/content/autoconsent-runtime.js", "vendor/autoconsent/autoconsent.esm.js", "vendor/pdfjs/index.mjs", "vendor/pdfjs/worker.mjs", "vendor/pdfjs/compat.mjs", "vendor/pdfjs/pdf.mjs", "vendor/pdfjs/pdf.worker.mjs", "skills/*"],
       "matches": ["<all_urls>"]
     }
   ]

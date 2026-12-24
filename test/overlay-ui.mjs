@@ -64,6 +64,21 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
                 cb?.({ ok: true, running: false });
                 return;
               }
+              if (payload.type === 'WB_OVERLAY_GET_SUGGESTIONS') {
+                cb?.({
+                  ok: true,
+                  actions: [
+                    { id: 'x-summarize', label: 'Summarize this thread', prompt: 'Summarize this X thread.', mode: 'ask' },
+                    { id: 'x-reply', label: 'Draft a thoughtful reply', prompt: 'Draft a concise reply.', mode: 'ask' },
+                    { id: 'x-factcheck', label: 'Fact-check claims', prompt: 'Verify claims on this page.', mode: 'ask' },
+                  ],
+                });
+                return;
+              }
+              if (payload.type === 'WB_OVERLAY_CREATE_SHARE') {
+                cb?.({ ok: true, id: 'shr-1', url: 'https://www.webbrain.one/s/shr-1', delete_token: 'tok-1' });
+                return;
+              }
               if (payload.type === 'WB_OVERLAY_RUN') {
                 setTimeout(() => {
                   for (const fn of window.__wbListeners) {
@@ -111,12 +126,24 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
         theme: window.__webbrainOverlayUi.getResolvedTheme(),
         closedShadow: host.shadowRoot === null,
         decorated: window.__wbPageMonitorDecorations.has(host),
+        hasAttachAndMic: window.__webbrainOverlayUi.hasAttachAndMic(),
+        themeHasText: window.__webbrainOverlayUi.getThemeButtonHasText(),
       };
     });
     assert.equal(lightState.stage, 'bar');
     assert.equal(lightState.theme, 'light', 'Light webpage should select light (Warm Cream) overlay theme');
     assert.equal(lightState.closedShadow, true, 'Shadow root must stay closed');
     assert.equal(lightState.decorated, true, 'Host must be registered in __wbPageMonitorDecorations');
+    assert.equal(lightState.hasAttachAndMic, true, 'Command bar should include attachment and microphone icons');
+    assert.equal(lightState.themeHasText, false, 'Theme button should use an SVG icon instead of Auto/Dark text');
+
+    await lightPage.waitForTimeout(30);
+    const suggestionLabels = await lightPage.evaluate(() => window.__webbrainOverlayUi.getSuggestedLabels());
+    assert.deepEqual(
+      suggestionLabels,
+      ['Summarize this thread', 'Draft a thoughtful reply', 'Fact-check claims'],
+      'Starter pills should render real Side Panel suggested actions',
+    );
 
     // Live host page switch to dark mode updates overlay theme automatically via MutationObserver
     await lightPage.evaluate(() => {
@@ -180,6 +207,10 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     assert.equal(finished.ownsStop, false);
     assert.equal(finished.xss, 0, 'Markdown renderer must never execute injected HTML');
     assert.equal(finished.runPayloads, 1);
+
+    // Share button toggles inline Share sheet inside the Overlay card
+    await darkPage.evaluate(() => window.__webbrainOverlayUi.clickShare());
+    assert.equal(await darkPage.evaluate(() => window.__webbrainOverlayUi.isShareViewOpen()), true);
 
     // Pressing Escape dismisses overlay back to idle
     await darkPage.keyboard.press('Escape');
@@ -247,7 +278,7 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     assert.equal(keyLeak, 0, 'Typing in overlay input must not trigger host-page keydown listeners');
     await scrollPage.close();
 
-    // 4. Mid-run Steer now + Esc collapses drawer before abort + Queue next follow-up + Stop holds queue
+    // 4. Clicking Thinking Capsule status (e.g. auto_screenshot) / Steer hands off cleanly to Side Panel
     const createLongRunPage = async () => {
       const p = await browser.newPage({ viewport: { width: 1280, height: 800 } });
       await p.setContent(`
@@ -272,22 +303,23 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
                 cb?.({ ok: true, running: false });
                 return;
               }
-              if (payload.type === 'WB_OVERLAY_RUN') {
-                window.__wbPendingRuns.set(payload.requestId, { payload, cb });
+              if (payload.type === 'WB_OVERLAY_GET_SUGGESTIONS') {
+                cb?.({
+                  ok: true,
+                  actions: [
+                    { id: 'x-summarize', label: 'Summarize this thread', prompt: 'Summarize this X thread.', mode: 'ask' },
+                    { id: 'x-reply', label: 'Draft a thoughtful reply', prompt: 'Draft a concise reply.', mode: 'ask' },
+                    { id: 'x-factcheck', label: 'Fact-check claims', prompt: 'Verify claims on this page.', mode: 'ask' },
+                  ],
+                });
                 return;
               }
-              if (payload.type === 'WB_OVERLAY_STEER') {
-                cb?.({ ok: true, accepted: true, messageId: payload.messageId });
-                setTimeout(() => {
-                  for (const fn of window.__wbListeners) {
-                    fn({
-                      type: 'WB_OVERLAY_AGENT_UPDATE',
-                      requestId: payload.requestId,
-                      eventType: 'steering_applied',
-                      data: { id: payload.messageId, text: payload.text },
-                    });
-                  }
-                }, 20);
+              if (payload.type === 'WB_OVERLAY_CREATE_SHARE') {
+                cb?.({ ok: true, id: 'shr-1', url: 'https://www.webbrain.one/s/shr-1', delete_token: 'tok-1' });
+                return;
+              }
+              if (payload.type === 'WB_OVERLAY_RUN') {
+                window.__wbPendingRuns.set(payload.requestId, { payload, cb });
                 return;
               }
               cb?.({ ok: true });
@@ -308,82 +340,82 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     await runPage.waitForTimeout(30);
     assert.equal(await runPage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'thinking');
 
-    // Open mid-run drawer and press Escape -> should collapse drawer WITHOUT aborting the active run
-    await runPage.evaluate(() => window.__webbrainOverlayUi.openMidRunDrawer('steer'));
-    assert.equal(await runPage.evaluate(() => window.__webbrainOverlayUi.isMidRunOpen()), true);
-    await runPage.keyboard.press('Escape');
-    const afterFirstEsc = await runPage.evaluate(() => ({
+    // Tool call auto_screenshot shows clean human label instead of raw underscores
+    await runPage.evaluate(() => {
+      const [reqId] = [...window.__wbPendingRuns.keys()];
+      for (const fn of window.__wbListeners) {
+        fn({
+          type: 'WB_OVERLAY_AGENT_UPDATE',
+          requestId: reqId,
+          eventType: 'tool_call',
+          data: { name: 'auto_screenshot' },
+        });
+      }
+    });
+    const labels = await runPage.evaluate(() => ({
+      current: window.__webbrainOverlayUi.getThinkingLabel(),
+      fallback: window.__webbrainOverlayUi.formatToolLabel('custom_browser_check'),
+    }));
+    assert.equal(labels.current, 'Inspecting page visuals…');
+    assert.equal(labels.fallback, 'Running custom browser check…');
+
+    // Clicking the status label / Steer area opens Side Panel and hands off cleanly
+    await runPage.evaluate(() => window.__webbrainOverlayUi.clickThinkingStatus());
+    await runPage.waitForTimeout(40);
+    const afterHandoff = await runPage.evaluate(() => ({
       stage: window.__webbrainOverlayUi.getStage(),
-      drawerOpen: window.__webbrainOverlayUi.isMidRunOpen(),
+      ownsStop: window.__wbOverlayOwnsStopButton,
+      openPanelCalls: window.__wbSent.filter((m) => m.type === 'WB_OVERLAY_OPEN_SIDEPANEL'),
+      abortCalls: window.__wbSent.filter((m) => m.type === 'WB_OVERLAY_ABORT').length,
     }));
-    assert.equal(afterFirstEsc.stage, 'thinking', 'First Escape must close the steer drawer without aborting');
-    assert.equal(afterFirstEsc.drawerOpen, false);
+    assert.equal(afterHandoff.stage, 'idle');
+    assert.equal(afterHandoff.ownsStop, false);
+    assert.equal(afterHandoff.openPanelCalls.length, 1);
+    assert.equal(afterHandoff.openPanelCalls[0].handoff, true);
+    assert.equal(afterHandoff.abortCalls, 0, 'Opening Side Panel must hand off the live run, not abort it');
 
-    // Re-open in Steer mode, type live correction, press Enter -> sends WB_OVERLAY_STEER
-    await runPage.evaluate(() => window.__webbrainOverlayUi.openMidRunDrawer('steer'));
-    await runPage.keyboard.type('Focus only on Enterprise limits');
-    await runPage.keyboard.press('Enter');
-    await runPage.waitForTimeout(60);
-
-    const steerState = await runPage.evaluate(() => ({
-      steerCalls: window.__wbSent.filter((m) => m.type === 'WB_OVERLAY_STEER'),
-      label: window.__webbrainOverlayUi.getThinkingLabel(),
-      drawerOpen: window.__webbrainOverlayUi.isMidRunOpen(),
-    }));
-    assert.equal(steerState.steerCalls.length, 1);
-    assert.equal(steerState.steerCalls[0].text, 'Focus only on Enterprise limits');
-    assert.equal(steerState.label, 'Adjusting course…');
-    assert.equal(steerState.drawerOpen, false);
-
-    // Queue a follow-up while still running
-    await runPage.evaluate(() => window.__webbrainOverlayUi.openMidRunDrawer('queue'));
-    await runPage.keyboard.type('Compare monthly vs annual billing');
-    await runPage.keyboard.press('Enter');
-    await runPage.waitForTimeout(30);
-    const queued = await runPage.evaluate(() => window.__webbrainOverlayUi.getQueuedFollowUps());
-    assert.equal(queued.length, 1);
-    assert.equal(queued[0].text, 'Compare monthly vs annual billing');
-
-    // Finish run #1 -> queued follow-up must automatically launch as run #2
+    // When that handed-off run finishes later, it must NOT pop the in-page overlay over the Side Panel
     await runPage.evaluate(() => {
       const [firstId, entry] = [...window.__wbPendingRuns.entries()][0];
       window.__wbPendingRuns.delete(firstId);
-      entry.cb({ ok: true, content: 'Enterprise plan has unlimited seats.' });
+      entry.cb({ ok: true, content: 'Done inside Side Panel.' });
     });
-    await runPage.waitForTimeout(50);
+    await runPage.waitForTimeout(30);
+    assert.equal(await runPage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'idle');
 
-    const afterRun1 = await runPage.evaluate(() => ({
-      stage: window.__webbrainOverlayUi.getStage(),
-      runs: window.__wbSent.filter((m) => m.type === 'WB_OVERLAY_RUN').map((m) => m.text),
-      remainingQueue: window.__webbrainOverlayUi.getQueuedFollowUps().length,
-    }));
-    assert.equal(afterRun1.stage, 'thinking', 'Queued follow-up should immediately start run #2');
-    assert.deepEqual(afterRun1.runs, ['Analyze all pricing tiers', 'Compare monthly vs annual billing']);
-    assert.equal(afterRun1.remainingQueue, 0);
-
-    // Queue another follow-up during run #2, then press Escape (abort) -> must hold queue & NOT auto-start run #3
-    await runPage.evaluate(() => window.__webbrainOverlayUi.openMidRunDrawer('queue'));
-    await runPage.keyboard.type('Draft an email summary');
-    await runPage.keyboard.press('Enter');
-    await runPage.waitForTimeout(20);
-    await runPage.keyboard.press('Escape');
-    await runPage.waitForTimeout(40);
-
-    const afterAbort = await runPage.evaluate(() => ({
-      stage: window.__webbrainOverlayUi.getStage(),
-      aborts: window.__wbSent.filter((m) => m.type === 'WB_OVERLAY_ABORT').length,
-      runs: window.__wbSent.filter((m) => m.type === 'WB_OVERLAY_RUN').length,
-      barDraft: window.__webbrainOverlayUi.getBarInputValue(),
-      remainingQueue: window.__webbrainOverlayUi.getQueuedFollowUps().length,
-    }));
-    assert.equal(afterAbort.stage, 'bar');
-    assert.equal(afterAbort.aborts, 1);
-    assert.equal(afterAbort.runs, 2, 'Nothing may start on its own after Stop/Esc');
-    assert.equal(afterAbort.barDraft, 'Draft an email summary', 'Held queued follow-up should stay editable in bar');
-    assert.equal(afterAbort.remainingQueue, 0);
+    // WB_OVERLAY_DISMISS (e.g. disabling setting or toolbar handoff) closes cleanly without aborting
+    await runPage.evaluate(() => {
+      for (const fn of window.__wbListeners) fn({ type: 'WB_OVERLAY_TOGGLE' }, {}, () => {});
+    });
+    assert.equal(await runPage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'bar');
+    await runPage.evaluate(() => {
+      for (const fn of window.__wbListeners) fn({ type: 'WB_OVERLAY_DISMISS' }, {}, () => {});
+    });
+    assert.equal(await runPage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'idle');
 
     await runPage.close();
   } finally {
     await browser.close();
+  }
+});
+
+test('in-page overlay setting defaults to enabled and sidepanel hydrates overlay turns on handoff', () => {
+  for (const browserName of ['chrome', 'firefox']) {
+    const html = readFileSync(path.join(root, `src/${browserName}/src/ui/settings.html`), 'utf8');
+    const js = readFileSync(path.join(root, `src/${browserName}/src/ui/settings.js`), 'utf8');
+    const cfg = readFileSync(path.join(root, `src/${browserName}/src/config-transfer.js`), 'utf8');
+    const bg = readFileSync(path.join(root, `src/${browserName}/src/background.js`), 'utf8');
+    const sp = readFileSync(path.join(root, `src/${browserName}/src/ui/sidepanel.js`), 'utf8');
+    const manifest = readFileSync(path.join(root, `src/${browserName}/manifest.json`), 'utf8');
+    assert.match(html, /id="toggle-in-page-overlay"\s+checked/, `${browserName}: Settings toggle must be checked by default`);
+    assert.match(js, /inPageOverlayEnabled\s*!==\s*false/, `${browserName}: Settings JS must default inPageOverlayEnabled to true`);
+    assert.match(cfg, /inPageOverlayEnabled:\s*true/, `${browserName}: config-transfer must default inPageOverlayEnabled to true`);
+    assert.match(bg, /IN_PAGE_OVERLAY_SETTING_KEY\s*=\s*'inPageOverlayEnabled'/, `${browserName}: background must read inPageOverlayEnabled`);
+    assert.match(bg, /!inPageOverlayEnabled\s*\|\|\s*!canUseInPageOverlayUrl/, `${browserName}: disabling setting must fall back synchronously to Side Panel`);
+    assert.match(bg, /overlayTurns:/, `${browserName}: agent_run_state must expose overlayTurns for Side Panel handoff`);
+    assert.match(bg, /WB_OVERLAY_GET_SUGGESTIONS/, `${browserName}: background must serve real Side Panel suggested actions`);
+    assert.match(bg, /WB_OVERLAY_CREATE_SHARE/, `${browserName}: background must support Share link creation from overlay`);
+    assert.match(sp, /data-overlay-turn-id/, `${browserName}: sidepanel applyActiveRunState must hydrate original overlay user prompts`);
+    assert.match(manifest, /icons\/icon128\.png/, `${browserName}: manifest must expose real WebBrain logo for overlay`);
   }
 });

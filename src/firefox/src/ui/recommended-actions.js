@@ -2,7 +2,7 @@ import { isDirectPublicMediaUrl, isMastodonMediaPage, publicVideoDownloadArgs } 
 import { isCommunicationThreadContext } from '../agent/read-completeness.js';
 import { COUPON_MERCHANT_DOMAINS } from './coupon-domains.js';
 import { matchesPaperRoute, paperLinkFromQuery } from './paper-links.js';
-import { t } from './i18n.js';
+import { t } from './recommended-actions-i18n.js';
 
 const SOCIAL_HOST_RE = /(^|\.)(instagram\.com|tiktok\.com|x\.com|twitter\.com|facebook\.com|fb\.com|threads\.net|youtube\.com|youtu\.be|reddit\.com|pinterest\.com|snapchat\.com)$/i;
 const PUBLIC_MEDIA_HOST_RE = /(^|\.)(youtube\.com|youtu\.be|tiktok\.com|instagram\.com|x\.com|twitter\.com|reddit\.com|redd\.it|facebook\.com|fb\.com|fb\.watch|pinterest\.com|pin\.it|linkedin\.com|threads\.net|bsky\.app)$/i;
