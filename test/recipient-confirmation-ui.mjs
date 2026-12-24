@@ -218,7 +218,7 @@ test('every locale of both builds translates the cards', async () => {
   for (const build of ['chrome', 'firefox']) {
     const directory = new URL(`../src/${build}/src/ui/locales/`, import.meta.url);
     const locales = fs.readdirSync(directory).filter(name => /^[a-z]{2}\.js$/.test(name));
-    assert.equal(locales.length, 23, `${build}: locale count`);
+    assert.equal(locales.length, 29, `${build}: locale count`);
     for (const file of locales) {
       const strings = (await import(new URL(file, directory))).default;
       for (const key of keys) {

@@ -96,7 +96,7 @@ export default {
   "st.cb.preset_mcp": "MCP",
   "st.cb.preset_lmstudio": "LM Studio",
   "st.cb.preset_custom": "Taybet",
-  "st.cb.preset_cloud_hint": "Pêşkêşkera paşplanê ya WebBrain Cloud (port 17373). Di carekê de tenê yek armanc dikare çalak be.",
+  "st.cb.preset_cloud_hint": "Pêşkêşkera paşplanê ya dûr (port 17373). Di carekê de tenê yek armanc dikare çalak be.",
   "st.cb.preset_mcp_hint": "Pêşkêşkera herêmî ya MCP (port 17374) ji bo Claude Code, Cursor û muşteriyên din ên MCP. Bêyî token gavê erêkirinê tune.",
   "st.cb.preset_lmstudio_hint": "Pêveka LM Studio (port 17375). Di carekê de tenê yek armanc dikare çalak be.",
   "st.cb.preset_custom_hint": "URLya pirê ya herêmî ya taybet (ws:// tenê li ser localhost). Guhertinên destî li vir dimînin.",
@@ -1449,7 +1449,7 @@ export default {
   "st.providers.compass_plan": "Modela ewr a ku ji hêla WebBrain ve tê mêvandarkirin. Bikaranîna heftane ya belaş tê de ye; bikaranîna zêdetir bi US$5/meh berdest e.",
   "st.providers.compass_plan_details": "Hûrguliyên planê",
   "st.providers.compass_free_credit": "Sînorê heftane yê belaş: {amount} krediya bikaranînê.",
-  "st.providers.webbrain_data_use.body": "Alîkariya Pêşxistina WebBrain bike bi xwerû girtî ye. Tu dikarî di Sazkarî → Pêşkeftî de wê vekî. Ger tu bikî, WebBrain dikare sohbetên bijartî yên WebBrain Compass ji bo nirxandin, pêşxistin, mîhengkirina hûr û perwerdehiyê biparêze. <u>Daxwazên modelên herêmî û API-ya xwe tenê dema tu vebijarka “Pirsan ji bo lêkolînê parve bike” ya her dabînkerî vedikî ji hêla WebBrain ve tên berhevkirin.</u> {privacyLink}. Ji bo bikaranîna zêdetir, li {subscribeLink} bibe abone. Fatûreyan li {accountLink} birêve bibe.",
+  "st.providers.webbrain_data_use.body": "Alîkariya Pêşxistina WebBrain bike bi xwerû girtî ye. Tu dikarî di Sazkarî → Pêşketî de wê vekî. Ger tu bikî, WebBrain dikare sohbetên bijartî yên WebBrain Compass biparêze. <u>Daxwazên modelên xwecihî û API-ya xwe tenê dema ku tu vebijarka “Ji bo lêkolînê pirsan parve bike” vedikî tên komkirin.</u> {privacyLink}. Ji bo bêtir bikaranînê: {subscribeLink}. Hesab: {accountLink}.",
   "st.providers.share_research.label": "Pirsan ji bo lêkolînê parve bike",
   "st.providers.share_research.hint": "Prompt, bersiv, têkiliyên amûran û metadataya şopê ya teşhîsê (gav, navên amûran, rewş, xeletî û dem) yên sînordar ji vî dabînkerî ji bo nirxandin û pêşxistinê ji WebBrain re bişîne. Wêne û pêvekên binary tên rakirin; nivîs berî parvekirinê tê kurtkirin.",
   "st.providers.share_research.info": "Dema vekirî be, prompt, bersiv, têkiliyên amûran û metadataya şopê ya teşhîsê ya sînordar—tevî xebitandinên têkçûyî, navên amûran, rewş, xeletî û dem—dê ligel navê dabînker û modelê ji WebBrain re werin şandin. Dîmenên ekranê û pêvekên binary nayên barkirin. Nivîsa din piştî kurtkirinê wekî xwe tê şandin, ji ber vê yekê ji parvekirina daneyên kesane yên hesas dûr bikeve. Tu dikarî her dem vê bigirî da ku parvekirina pêşerojê rawestînî.",
@@ -1847,5 +1847,6 @@ export default {
   "st.display.agent_indicator.scan": "Şopandin",
   "st.display.agent_indicator.gears": "Çerx",
   "st.display.agent_indicator.classic": "Tîrêja klasîk",
-  "st.display.agent_indicator.off": "Girtî"
+  "st.display.agent_indicator.off": "Girtî",
+  "sp.mode.webgpu.ask_only": "Modelên WebGPU yên di nav gerokê de tenê di moda Ask de bersivê didin. Ji bo moda Act an Dev, di menuya dabînkeran de dabînkerek din hilbijêre.",
 };

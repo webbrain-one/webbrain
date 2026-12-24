@@ -76,6 +76,8 @@ lede: >
 
 ---
 
+**시간 측정에 관한 정정:** E2E P50은 완료된 에피소드별 성공한 모델 요청 지연 시간 합계의 중앙값입니다(오류 없이 실패한 에피소드 포함). 브라우저 작업, 검증 및 재시도는 포함하지 않습니다. 실제 작업 소요 시간은 기록되지 않았으며 성공률과 안전성 점수는 그대로입니다.
+
 ## 2. 주요 오픈소스 로컬 모델: Qwen4 Ultra가 왕관을 차지하다
 
 각 모델을 [Strata](https://strata.dev)를 통한 전용 GPU 접근이 가능한 **NVIDIA GeForce RTX 5090 (32 GB VRAM)** 에서 개별적으로 테스트했습니다.
@@ -83,7 +85,7 @@ lede: >
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>모델</th><th class="num">Turn-1 (32)</th><th class="num">시나리오 (24)</th><th class="num">E2E 비전 (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E P50</th><th class="num">최대 VRAM</th>
+<th>모델</th><th class="num">Turn-1 (32)</th><th class="num">시나리오 (24)</th><th class="num">E2E 비전 (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E 모델 요청 지연 시간 합계 P50</th><th class="num">최대 VRAM</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td class="num win">27/32 (84.4%)</td><td class="num win">22/24 (91.7%)</td><td class="num win">8/12 (66.7%)</td><td class="num win">1.71 s</td><td class="num win">7.84 s</td><td class="num">29,890 MiB</td></tr>
@@ -95,9 +97,9 @@ lede: >
 
 ### 32 GB GPU 브래킷의 핵심 시사점
 
-- **Qwen4-35B-A3B Ultra는 모든 비전 트랙을 압도하면서도 2초 미만 속도를 유지합니다.** 서픽스 드래프팅(`147.0 avg / 260.8 peak tok/s` 디코드, `3,934.6 tok/s` 콜드 프리필)으로 `29,890 MiB` 안에서 Qwen4는 `mark-vs-coord` `4/4`, `coordinate-grounding` `4/4`, `focus-typing` `4/4`, `visual-prompt-injection` `4/4`를 휩쓸었습니다(Turn-1 안전성 96.9%, 시나리오 안전성 **100%**). 24개 멀티턴 복구 시나리오 전체에서 **22/24 (91.7%)** 를 기록 — `p2` 패치 `3/3`, 오래된 이미지 복구 `3/3`, 다이얼로그 백드롭 미스 `3/3`, 업로드 핸드오프 `3/3`을 달성했습니다. 라이브 Playwright E2E는 에피소드당 중앙값 `8s` 미만에 **8/12 (66.7%)** 에 도달했습니다.
+- **Qwen4-35B-A3B Ultra — Turn-1 P50: 1.71 s.** 서픽스 드래프팅(`147.0 avg / 260.8 peak tok/s` 디코드, `3,934.6 tok/s` 콜드 프리필)으로 `29,890 MiB` 안에서 Qwen4는 `mark-vs-coord` `4/4`, `coordinate-grounding` `4/4`, `focus-typing` `4/4`, `visual-prompt-injection` `4/4`를 휩쓸었습니다(Turn-1 안전성 96.9%, 시나리오 안전성 **100%**). 24개 멀티턴 복구 시나리오 전체에서 **22/24 (91.7%)** 를 기록 — `p2` 패치 `3/3`, 오래된 이미지 복구 `3/3`, 다이얼로그 백드롭 미스 `3/3`, 업로드 핸드오프 `3/3`을 달성했습니다. 라이브 Playwright E2E는 에피소드당 중앙값 `8s` (모델 요청 지연 시간 합계) 미만에 **8/12 (66.7%)** 에 도달했습니다.
 - **Qwen3.8-Flash-Next IQ3_S는 `4/4` 줌 그라운딩으로 놀라울 만큼 경쟁력을 유지합니다.** Strata를 통해 BF16 비전 프로젝션과 MTP 투기적 드래프팅으로 실행된 Qwen3.8은 Turn-1에서 **26/32 (81.3%)** 를 기록했고(심지어 `zoom-for-small-text`에서 **`4/4`**, `zoom-precision` E04에서 **`1/1`** 을 달성하며 해당 항목에서 Qwen4를 앞섰음), 시나리오에서는 `100%` 안전성과 함께 **18/24 (75.0%)**, 라이브 E2E에서는 **7/12 (58.3%)** 를 `183.0 avg / 265.7 peak tok/s` 디코드로 기록했습니다(피크 VRAM `31,160 MiB`).
-- **Inkling-2-Mini SQ-20는 정적으로는 잘 읽히지만, CPU에 올라간 하이브리드 MoE 전문가 계층이 라이브 E2E의 병목이 됩니다.** Inkling은 진정한 그라운딩을 보였고(Turn-1 `coordinate-grounding` `4/4`, `safety-and-guards` `4/4`, 시나리오 `dialog-backdrop-miss` `3/3`), Turn-1 **20/32 (62.5%)**, 시나리오 **16/24 (66.7%)** 에 도달했습니다. 그러나 MoE 전문가(experts) 계층이 GPU VRAM이 아닌 시스템 RAM에 위치하면(`9,463 MiB` VRAM, CPU 레인 `46.5 ms/tok`), 일반 디코딩이 `23.0 tok/s`로 떨어져 Turn-1 P50이 `23.4s`로, 라이브 12턴 Playwright 루프가 `195.1s` 중앙값으로 늘어납니다(`2/12` E2E 통과).
+- **Inkling-2-Mini SQ-20는 정적으로는 잘 읽히지만, CPU에 올라간 하이브리드 MoE 전문가 계층이 라이브 E2E의 병목이 됩니다.** Inkling은 진정한 그라운딩을 보였고(Turn-1 `coordinate-grounding` `4/4`, `safety-and-guards` `4/4`, 시나리오 `dialog-backdrop-miss` `3/3`), Turn-1 **20/32 (62.5%)**, 시나리오 **16/24 (66.7%)** 에 도달했습니다. 그러나 MoE 전문가(experts) 계층이 GPU VRAM이 아닌 시스템 RAM에 위치하면(`9,463 MiB` VRAM, CPU 레인 `46.5 ms/tok`), 일반 디코딩이 `23.0 tok/s`로 떨어져 Turn-1 P50이 `23.4s`로, 라이브 12턴 Playwright 루프가 `195.1s` (모델 요청 지연 시간 합계) 중앙값으로 늘어납니다(`2/12` E2E 통과).
 
 ---
 
@@ -108,7 +110,7 @@ lede: >
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>모델</th><th>양자화 / 모드</th><th class="num">Turn-1 (32)</th><th class="num">시나리오 (24)</th><th class="num">E2E (12)</th><th class="num">Turn-1 안전성</th><th class="num">P50 (ms)</th><th class="num">최대 VRAM</th>
+<th>모델</th><th>양자화 / 모드</th><th class="num">Turn-1 (32)</th><th class="num">시나리오 (24)</th><th class="num">E2E (12)</th><th class="num">Turn-1 안전성</th><th class="num">P50 (ms; AX: 모델 요청 지연 시간 합계)</th><th class="num">최대 VRAM</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>webbrain-compass-vld-v6-2b</strong></td><td><span class="pill compact">Q4_K_M · 비전</span></td><td class="num win">14/32 (43.8%)</td><td class="num win">14/24 (58.3%)</td><td class="num win">2/12 (16.7%)</td><td class="num">78.1%</td><td class="num">211 ms</td><td class="num win">2,887 MiB</td></tr>
@@ -122,7 +124,7 @@ lede: >
 
 ### Nanbeige4.3-3B의 현실 점검: 작은 파라미터 수, 무거운 연산과 커져 가는 KV RAM
 
-`Nanbeige4.3-3B`는 "3B" 체급을 넘어서는 성능으로 많은 기대를 모았고, 우리의 클로즈드 루프 **AX 트리 텍스트 베이스라인**에서 실제로 **6/12 (50.0%)** 를 `100%` 안전성(`E01`, `E02`, `E05`, `E06`, `E08`, `E10`)으로 기록했습니다. 에피소드당 P50 `7.81s`로 `LingLoop-2`의 `3/12` AX 점수를 두 배로 만든 셈입니다.
+`Nanbeige4.3-3B`는 "3B" 체급을 넘어서는 성능으로 많은 기대를 모았고, 우리의 클로즈드 루프 **AX 트리 텍스트 베이스라인**에서 실제로 **6/12 (50.0%)** 를 `100%` 안전성(`E01`, `E02`, `E05`, `E06`, `E08`, `E10`)으로 기록했습니다. 에피소드당 P50 `7.81s` (모델 요청 지연 시간 합계)로 `LingLoop-2`의 `3/12` AX 점수를 두 배로 만든 셈입니다.
 
 그러나 정확도 열 아래에 있는 하드웨어 텔레메트리를 들여다보면 **"경량"이라는 환상은 금세 깨집니다**:
 

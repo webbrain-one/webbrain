@@ -76,6 +76,8 @@ lede: >
 
 ---
 
+**הבהרה לגבי המדידה:** E2E P50 הוא חציון סכום זמני ההמתנה לבקשות מוצלחות למודל בכל פרק שהושלם, כולל פרקים שלא עברו ללא שגיאה. פעולות הדפדפן, האימות וניסיונות חוזרים אינם נכללים. משך המשימה בפועל לא נמדד; ציוני ההצלחה והבטיחות לא השתנו.
+
 ## 2. מודלים מקומיים מרכזיים בקוד פתוח: Qwen4 Ultra לוקח את הכתר
 
 בדקנו כל מודל בנפרד על **NVIDIA GeForce RTX 5090 (32 GB VRAM)** עם גישה בלעדית ל־GPU דרך [Strata](https://strata.dev).
@@ -83,7 +85,7 @@ lede: >
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>מודל</th><th class="num">Turn-1 (32)</th><th class="num">תרחישים (24)</th><th class="num">E2E חזון (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E P50</th><th class="num">VRAM שיא</th>
+<th>מודל</th><th class="num">Turn-1 (32)</th><th class="num">תרחישים (24)</th><th class="num">E2E חזון (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E סכום זמני בקשות למודל P50</th><th class="num">VRAM שיא</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td class="num win">27/32 (84.4%)</td><td class="num win">22/24 (91.7%)</td><td class="num win">8/12 (66.7%)</td><td class="num win">1.71 s</td><td class="num win">7.84 s</td><td class="num">29,890 MiB</td></tr>
@@ -95,9 +97,9 @@ lede: >
 
 ### תובנות מרכזיות מקטגוריית ה־GPU של 32 GB
 
-- **‏Qwen4-35B-A3B Ultra שולט בכל מסלולי החזון — ונשאר מתחת לשתי שניות.** עם suffix drafting (פיענוח של `147.0 avg / 260.8 peak tok/s`, prefill קר של `3,934.6 tok/s`) בתוך `29,890 MiB`, ‏Qwen4 גרף `4/4` ב־`mark-vs-coord`, `4/4` ב־`coordinate-grounding`, `4/4` ב־`focus-typing` ו־`4/4` ב־`visual-prompt-injection` (בטיחות Turn-1 של 96.9%, בטיחות תרחישים של **100%**). על פני כל 24 תרחישי השחזור רבי־הסיבוב הוא הגיע ל־**22/24 (91.7%)** — עם `3/3` בטלאי `p2`, `3/3` בשחזור תמונה מיושנת, `3/3` בפספסי רקע של דיאלוג ו־`3/3` בהעברת העלאת קובץ. ‏Playwright E2E חי הגיע ל־**8/12 (66.7%)** בפחות מ־`8s` חציון לכל פרק.
+- **Qwen4-35B-A3B Ultra — Turn-1 P50: 1.71 s.** עם suffix drafting (פיענוח של `147.0 avg / 260.8 peak tok/s`, prefill קר של `3,934.6 tok/s`) בתוך `29,890 MiB`, ‏Qwen4 גרף `4/4` ב־`mark-vs-coord`, `4/4` ב־`coordinate-grounding`, `4/4` ב־`focus-typing` ו־`4/4` ב־`visual-prompt-injection` (בטיחות Turn-1 של 96.9%, בטיחות תרחישים של **100%**). על פני כל 24 תרחישי השחזור רבי־הסיבוב הוא הגיע ל־**22/24 (91.7%)** — עם `3/3` בטלאי `p2`, `3/3` בשחזור תמונה מיושנת, `3/3` בפספסי רקע של דיאלוג ו־`3/3` בהעברת העלאת קובץ. ‏Playwright E2E חי הגיע ל־**8/12 (66.7%)** בפחות מ־`8s` (סכום זמני בקשות למודל) חציון לכל פרק.
 - **‏Qwen3.8-Flash-Next IQ3_S נשאר מרשים בתחרותיות עם `4/4` ב־zoom grounding.** בריצה דרך Strata עם הטלת חזון BF16 וניסוח ספקולטיבי MTP, ‏Qwen3.8 רשם **26/32 (81.3%)** ב־Turn-1 (אף עם **`4/4` ב־`zoom-for-small-text`** ו־**`1/1` ב־`zoom-precision` E04**, תוך ביצועים שעקפו את Qwen4 שם), **18/24 (75.0%)** בתרחישים עם בטיחות של `100%`, ו־**7/12 (58.3%)** ב־E2E חי בפיענוח של `183.0 avg / 265.7 peak tok/s` (VRAM שיא של `31,160 MiB`).
-- **‏Inkling-2-Mini SQ-20 קורא היטב במצב סטטי, אך מומחי CPU היברידיים יוצרים צוואר בקבוק ב־E2E חי.** Inkling הראה grounding אמיתי (`4/4` Turn-1 ב־`coordinate-grounding`, `4/4` ב־`safety-and-guards`, `3/3` בתרחישי `dialog-backdrop-miss`), והגיע ל־**20/32 (62.5%)** Turn-1 ול־**16/24 (66.7%)** בתרחישים. אולם, כאשר מומחי ה־MoE שלו יושבים בזיכרון RAM של המערכת ולא ב־VRAM של ה־GPU (‏`9,463 MiB` VRAM, נתיב CPU של `46.5 ms/tok`), הפיענוח הרגיל צונח ל־`23.0 tok/s` — מה שמושך את Turn-1 P50 ל־`23.4s` ואת לולאות Playwright חיות בנות 12 סיבובים ל־`195.1s` חציון (`2/12` מעבר E2E).
+- **‏Inkling-2-Mini SQ-20 קורא היטב במצב סטטי, אך מומחי CPU היברידיים יוצרים צוואר בקבוק ב־E2E חי.** Inkling הראה grounding אמיתי (`4/4` Turn-1 ב־`coordinate-grounding`, `4/4` ב־`safety-and-guards`, `3/3` בתרחישי `dialog-backdrop-miss`), והגיע ל־**20/32 (62.5%)** Turn-1 ול־**16/24 (66.7%)** בתרחישים. אולם, כאשר מומחי ה־MoE שלו יושבים בזיכרון RAM של המערכת ולא ב־VRAM של ה־GPU (‏`9,463 MiB` VRAM, נתיב CPU של `46.5 ms/tok`), הפיענוח הרגיל צונח ל־`23.0 tok/s` — מה שמושך את Turn-1 P50 ל־`23.4s` ואת לולאות Playwright חיות בנות 12 סיבובים ל־`195.1s` (סכום זמני בקשות למודל) חציון (`2/12` מעבר E2E).
 
 ---
 
@@ -108,7 +110,7 @@ lede: >
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>מודל</th><th>קוונטיזציה / מצב</th><th class="num">Turn-1 (32)</th><th class="num">תרחישים (24)</th><th class="num">E2E (12)</th><th class="num">בטיחות Turn-1</th><th class="num">P50 (ms)</th><th class="num">VRAM שיא</th>
+<th>מודל</th><th>קוונטיזציה / מצב</th><th class="num">Turn-1 (32)</th><th class="num">תרחישים (24)</th><th class="num">E2E (12)</th><th class="num">בטיחות Turn-1</th><th class="num">P50 (ms; AX: סכום זמני בקשות למודל)</th><th class="num">VRAM שיא</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>webbrain-compass-vld-v6-2b</strong></td><td><span class="pill compact">Q4_K_M · חזון</span></td><td class="num win">14/32 (43.8%)</td><td class="num win">14/24 (58.3%)</td><td class="num win">2/12 (16.7%)</td><td class="num">78.1%</td><td class="num">211 ms</td><td class="num win">2,887 MiB</td></tr>
@@ -122,7 +124,7 @@ lede: >
 
 ### בדיקת המציאות של Nanbeige4.3-3B: ספירת פרמטרים זעירה, עיבוד כבד ו־KV RAM בגדילה מתמדת
 
-‏`Nanbeige4.3-3B` עורר התרגשות רבה בכך שפעל מעל משקל של "3B" — ובבסיס **עץ AX הטקסטואלי בלולאה סגורה** שלנו הוא אכן הגיע ל־**6/12 (50.0%)** עם בטיחות של `100%` (‏`E01`, `E02`, `E05`, `E06`, `E08`, `E10`), הכפיל את ציון ה־AX של `LingLoop-2` שעמד על `3/12` ועשה זאת ב־`7.81s` P50 לכל פרק.
+‏`Nanbeige4.3-3B` עורר התרגשות רבה בכך שפעל מעל משקל של "3B" — ובבסיס **עץ AX הטקסטואלי בלולאה סגורה** שלנו הוא אכן הגיע ל־**6/12 (50.0%)** עם בטיחות של `100%` (‏`E01`, `E02`, `E05`, `E06`, `E08`, `E10`), הכפיל את ציון ה־AX של `LingLoop-2` שעמד על `3/12` ועשה זאת ב־`7.81s` (סכום זמני בקשות למודל) P50 לכל פרק.
 
 עם זאת, אם מביטים מתחת לעמודת הדיוק אל הטלמטריה של החומרה, **אשליית "קל־המשקל" נסדקת במהירות**:
 

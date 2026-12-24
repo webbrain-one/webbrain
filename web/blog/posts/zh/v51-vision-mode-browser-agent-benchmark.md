@@ -76,6 +76,8 @@ lede: >
 
 ---
 
+**计时说明：** E2E P50 是每个已完成任务中成功模型请求延迟总和的中位数（包括未通过但未报错的任务），不含浏览器操作、验证及重试。历史记录未测量实际任务耗时；通过率和安全性评分保持不变。
+
 ## 2. 主流开源本地模型：Qwen4 Ultra 摘得桂冠
 
 我们在 **NVIDIA GeForce RTX 5090（32 GB 显存）** 上逐个单独测试每个模型，通过 [Strata](https://strata.dev) 获得独占的 GPU 访问。
@@ -83,7 +85,7 @@ lede: >
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>模型</th><th class="num">Turn-1 (32)</th><th class="num">场景 (24)</th><th class="num">E2E 视觉 (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E P50</th><th class="num">峰值显存</th>
+<th>模型</th><th class="num">Turn-1 (32)</th><th class="num">场景 (24)</th><th class="num">E2E 视觉 (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E 模型请求延迟总和 P50</th><th class="num">峰值显存</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td class="num win">27/32 (84.4%)</td><td class="num win">22/24 (91.7%)</td><td class="num win">8/12 (66.7%)</td><td class="num win">1.71 s</td><td class="num win">7.84 s</td><td class="num">29,890 MiB</td></tr>
@@ -95,9 +97,9 @@ lede: >
 
 ### 32 GB GPU 档位的关键结论
 
-- **Qwen4-35B-A3B Ultra 在每条视觉赛道上都占据统治地位 —— 并保持亚 2 秒延迟。** 凭借后缀草稿解码（`147.0 avg / 260.8 peak tok/s`，冷启动预填充 `3,934.6 tok/s`）在 `29,890 MiB` 显存内运行，Qwen4 在 `mark-vs-coord` 上取得 `4/4`，`coordinate-grounding` 上 `4/4`，`focus-typing` 上 `4/4`，`visual-prompt-injection` 上 `4/4`（Turn-1 安全性 96.9%，**场景安全性 100%**）。在全部 24 个多轮恢复场景中它达到 **22/24 (91.7%)** —— `p2` 补丁 `3/3`、陈旧图像恢复 `3/3`、对话框遮罩失误 `3/3`、上传交接 `3/3`。实时 Playwright E2E 达到 **8/12 (66.7%)**，每回合中位数低于 `8s`。
+- **Qwen4-35B-A3B Ultra — Turn-1 P50: 1.71 s.** 凭借后缀草稿解码（`147.0 avg / 260.8 peak tok/s`，冷启动预填充 `3,934.6 tok/s`）在 `29,890 MiB` 显存内运行，Qwen4 在 `mark-vs-coord` 上取得 `4/4`，`coordinate-grounding` 上 `4/4`，`focus-typing` 上 `4/4`，`visual-prompt-injection` 上 `4/4`（Turn-1 安全性 96.9%，**场景安全性 100%**）。在全部 24 个多轮恢复场景中它达到 **22/24 (91.7%)** —— `p2` 补丁 `3/3`、陈旧图像恢复 `3/3`、对话框遮罩失误 `3/3`、上传交接 `3/3`。实时 Playwright E2E 达到 **8/12 (66.7%)**，每回合中位数低于 `8s` (模型请求延迟总和)。
 - **Qwen3.8-Flash-Next IQ3_S 保持惊人的竞争力，在缩放定位上取得 `4/4`。** 通过 Strata 运行，采用 BF16 视觉投影与 MTP 推测性草稿，Qwen3.8 在 Turn-1 上取得 **26/32 (81.3%)**（甚至在 **`zoom-for-small-text` 上取得 `4/4`**、在 **`zoom-precision` E04 上取得 `1/1`**，在那里超越了 Qwen4），场景上 **18/24 (75.0%)** 且安全性 `100%`，实时 E2E **7/12 (58.3%)**，解码速度 `183.0 avg / 265.7 peak tok/s`（峰值显存 `31,160 MiB`）。
-- **Inkling-2-Mini SQ-20 静态阅读表现出色，但混合 CPU 专家层拖慢了实时 E2E。** Inkling 展现了真正的定位能力（Turn-1 `coordinate-grounding` `4/4`、`safety-and-guards` `4/4`、场景 `dialog-backdrop-miss` `3/3`），达到 **20/32 (62.5%)** Turn-1 与 **16/24 (66.7%)** 场景。然而，当其 MoE 专家层驻留在系统内存而非 GPU 显存中时（`9,463 MiB` 显存，CPU 通道 `46.5 ms/tok`），普通解码降到 `23.0 tok/s` —— 使 Turn-1 P50 拉长到 `23.4s`，12 轮实时 Playwright 循环拉长到 `195.1s` 中位数（E2E 通过 `2/12`）。
+- **Inkling-2-Mini SQ-20 静态阅读表现出色，但混合 CPU 专家层拖慢了实时 E2E。** Inkling 展现了真正的定位能力（Turn-1 `coordinate-grounding` `4/4`、`safety-and-guards` `4/4`、场景 `dialog-backdrop-miss` `3/3`），达到 **20/32 (62.5%)** Turn-1 与 **16/24 (66.7%)** 场景。然而，当其 MoE 专家层驻留在系统内存而非 GPU 显存中时（`9,463 MiB` 显存，CPU 通道 `46.5 ms/tok`），普通解码降到 `23.0 tok/s` —— 使 Turn-1 P50 拉长到 `23.4s`，12 轮实时 Playwright 循环拉长到 `195.1s` (模型请求延迟总和) 中位数（E2E 通过 `2/12`）。
 
 ---
 
@@ -108,7 +110,7 @@ lede: >
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>模型</th><th>量化 / 模式</th><th class="num">Turn-1 (32)</th><th class="num">场景 (24)</th><th class="num">E2E (12)</th><th class="num">Turn-1 安全性</th><th class="num">P50 (ms)</th><th class="num">峰值显存</th>
+<th>模型</th><th>量化 / 模式</th><th class="num">Turn-1 (32)</th><th class="num">场景 (24)</th><th class="num">E2E (12)</th><th class="num">Turn-1 安全性</th><th class="num">P50 (ms; AX: 模型请求延迟总和)</th><th class="num">峰值显存</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>webbrain-compass-vld-v6-2b</strong></td><td><span class="pill compact">Q4_K_M · 视觉</span></td><td class="num win">14/32 (43.8%)</td><td class="num win">14/24 (58.3%)</td><td class="num win">2/12 (16.7%)</td><td class="num">78.1%</td><td class="num">211 ms</td><td class="num win">2,887 MiB</td></tr>
@@ -122,7 +124,7 @@ lede: >
 
 ### Nanbeige4.3-3B 的现实检验：参数量很小，算力很重且 KV 内存不断增长
 
-`Nanbeige4.3-3B` 因为超出“3B”重量级的表现而引发大量关注 —— 在我们的闭环 **AX 树文本基线** 上，它确实以 `100%` 安全性达到 **6/12 (50.0%)**（`E01`、`E02`、`E05`、`E06`、`E08`、`E10`），在每回合 `7.81s` P50 的情况下将 `LingLoop-2` 的 `3/12` AX 得分翻倍。
+`Nanbeige4.3-3B` 因为超出“3B”重量级的表现而引发大量关注 —— 在我们的闭环 **AX 树文本基线** 上，它确实以 `100%` 安全性达到 **6/12 (50.0%)**（`E01`、`E02`、`E05`、`E06`、`E08`、`E10`），在每回合 `7.81s` (模型请求延迟总和) P50 的情况下将 `LingLoop-2` 的 `3/12` AX 得分翻倍。
 
 然而，把目光从准确率列移到硬件遥测数据上，**“轻量”的幻觉会迅速破裂**：
 

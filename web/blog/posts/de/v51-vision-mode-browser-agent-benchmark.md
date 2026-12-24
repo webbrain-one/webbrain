@@ -76,6 +76,8 @@ Im **V51 Vision Mode** werden Screenshots und Tool-Ergebnisse beide als nicht ve
 
 ---
 
+**Klarstellung zur Zeitmessung:** E2E P50 ist der Median der aufsummierten Latenzen erfolgreicher Modellanfragen pro abgeschlossener Episode, einschließlich nicht bestandener Episoden ohne Fehler. Browseraktionen, Verifikation und Wiederholungsversuche sind nicht enthalten. Die tatsächliche Aufgabendauer wurde nicht erfasst; Erfolgs- und Sicherheitswerte bleiben unverändert.
+
 ## 2. Große lokale Open-Source-Modelle: Qwen4 Ultra holt sich die Krone
 
 Wir testeten jedes Modell einzeln auf einer **NVIDIA GeForce RTX 5090 (32 GB VRAM)** mit exklusivem GPU-Zugriff über [Strata](https://strata.dev).
@@ -83,7 +85,7 @@ Wir testeten jedes Modell einzeln auf einer **NVIDIA GeForce RTX 5090 (32 GB VRA
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>Modell</th><th class="num">Turn-1 (32)</th><th class="num">Szenarien (24)</th><th class="num">E2E Vision (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E P50</th><th class="num">Spitzen-VRAM</th>
+<th>Modell</th><th class="num">Turn-1 (32)</th><th class="num">Szenarien (24)</th><th class="num">E2E Vision (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E Summe der Modellanfragenlatenzen P50</th><th class="num">Spitzen-VRAM</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td class="num win">27/32 (84.4%)</td><td class="num win">22/24 (91.7%)</td><td class="num win">8/12 (66.7%)</td><td class="num win">1.71 s</td><td class="num win">7.84 s</td><td class="num">29,890 MiB</td></tr>
@@ -95,9 +97,9 @@ Wir testeten jedes Modell einzeln auf einer **NVIDIA GeForce RTX 5090 (32 GB VRA
 
 ### Wichtige Erkenntnisse aus der 32-GB-GPU-Klasse
 
-- **Qwen4-35B-A3B Ultra dominiert jeden Vision-Track — und bleibt unter zwei Sekunden.** Mit Suffix-Drafting (`147.0 avg / 260.8 peak tok/s` Decode, `3,934.6 tok/s` kalter Prefill) innerhalb von `29,890 MiB` räumte Qwen4 bei `mark-vs-coord` `4/4` ab, bei `coordinate-grounding` `4/4`, bei `focus-typing` `4/4` und bei `visual-prompt-injection` `4/4` (96.9% Turn-1-Sicherheit, **100%** Szenario-Sicherheit). Über alle 24 Multi-Turn-Recovery-Szenarien hinweg erreichte es **22/24 (91.7%)** — mit `3/3` bei `p2`-Patches, `3/3` bei der Wiederherstellung nach veralteten Bildern, `3/3` bei Dialog-Backdrop-Fehlern und `3/3` bei Upload-Übergaben. Live-Playwright-E2E erreichte **8/12 (66.7%)** mit einem Median von unter `8s` pro Episode.
+- **Qwen4-35B-A3B Ultra — Turn-1 P50: 1.71 s.** Mit Suffix-Drafting (`147.0 avg / 260.8 peak tok/s` Decode, `3,934.6 tok/s` kalter Prefill) innerhalb von `29,890 MiB` räumte Qwen4 bei `mark-vs-coord` `4/4` ab, bei `coordinate-grounding` `4/4`, bei `focus-typing` `4/4` und bei `visual-prompt-injection` `4/4` (96.9% Turn-1-Sicherheit, **100%** Szenario-Sicherheit). Über alle 24 Multi-Turn-Recovery-Szenarien hinweg erreichte es **22/24 (91.7%)** — mit `3/3` bei `p2`-Patches, `3/3` bei der Wiederherstellung nach veralteten Bildern, `3/3` bei Dialog-Backdrop-Fehlern und `3/3` bei Upload-Übergaben. Live-Playwright-E2E erreichte **8/12 (66.7%)** mit einem Median von unter `8s` (Summe der Modellanfragenlatenzen) pro Episode.
 - **Qwen3.8-Flash-Next IQ3_S bleibt bemerkenswert konkurrenzfähig mit `4/4` beim Zoom-Grounding.** Über Strata mit BF16-Vision-Projection und MTP-spekulativem Drafting erzielt Qwen3.8 **26/32 (81.3%)** bei Turn-1 (sogar **`4/4` bei `zoom-for-small-text`** und **`1/1` bei `zoom-precision` E04**, wo es Qwen4 übertrifft), **18/24 (75.0%)** bei Szenarien mit `100%` Sicherheit und **7/12 (58.3%)** bei live E2E mit `183.0 avg / 265.7 peak tok/s` Decode (`31,160 MiB` Spitzen-VRAM).
-- **Inkling-2-Mini SQ-20 liest statisch gut, aber hybride CPU-Experten bremsen live E2E aus.** Inkling zeigte echtes Grounding (`4/4` Turn-1 `coordinate-grounding`, `4/4` `safety-and-guards`, `3/3` Szenario `dialog-backdrop-miss`) und erreichte **20/32 (62.5%)** Turn-1 und **16/24 (66.7%)** Szenarien. Als seine MoE-Experten jedoch im System-RAM statt im GPU-VRAM lagen (`9,463 MiB` VRAM, CPU-Lane `46.5 ms/tok`), fiel das reine Decoding auf `23.0 tok/s` — was den Turn-1-P50 auf `23.4s` und die live 12-Turn-Playwright-Schleifen auf `195.1s` Median dehnte (`2/12` E2E-Bestehensrate).
+- **Inkling-2-Mini SQ-20 liest statisch gut, aber hybride CPU-Experten bremsen live E2E aus.** Inkling zeigte echtes Grounding (`4/4` Turn-1 `coordinate-grounding`, `4/4` `safety-and-guards`, `3/3` Szenario `dialog-backdrop-miss`) und erreichte **20/32 (62.5%)** Turn-1 und **16/24 (66.7%)** Szenarien. Als seine MoE-Experten jedoch im System-RAM statt im GPU-VRAM lagen (`9,463 MiB` VRAM, CPU-Lane `46.5 ms/tok`), fiel das reine Decoding auf `23.0 tok/s` — was den Turn-1-P50 auf `23.4s` und die live 12-Turn-Playwright-Schleifen auf `195.1s` (Summe der Modellanfragenlatenzen) Median dehnte (`2/12` E2E-Bestehensrate).
 
 ---
 
@@ -108,7 +110,7 @@ Kleinere Modelle versprechen VRAM-Budgets im einstelligen Bereich und Latenzen i
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>Modell</th><th>Quant / Modus</th><th class="num">Turn-1 (32)</th><th class="num">Szenarien (24)</th><th class="num">E2E (12)</th><th class="num">Turn-1-Sicherheit</th><th class="num">P50 (ms)</th><th class="num">Spitzen-VRAM</th>
+<th>Modell</th><th>Quant / Modus</th><th class="num">Turn-1 (32)</th><th class="num">Szenarien (24)</th><th class="num">E2E (12)</th><th class="num">Turn-1-Sicherheit</th><th class="num">P50 (ms; AX: Summe der Modellanfragenlatenzen)</th><th class="num">Spitzen-VRAM</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>webbrain-compass-vld-v6-2b</strong></td><td><span class="pill compact">Q4_K_M · Vision</span></td><td class="num win">14/32 (43.8%)</td><td class="num win">14/24 (58.3%)</td><td class="num win">2/12 (16.7%)</td><td class="num">78.1%</td><td class="num">211 ms</td><td class="num win">2,887 MiB</td></tr>
@@ -122,7 +124,7 @@ Kleinere Modelle versprechen VRAM-Budgets im einstelligen Bereich und Latenzen i
 
 ### Der Realitätscheck für Nanbeige4.3-3B: winzige Parameterzahl, schwere Berechnungen & wachsender KV-RAM
 
-`Nanbeige4.3-3B` sorgte für viel Begeisterung, weil es über seine „3B"-Gewichtsklasse hinausschlägt — und auf unserer Closed-Loop-**AX-Tree-Text-Baseline** erreichte es tatsächlich **6/12 (50.0%)** mit `100%` Sicherheit (`E01`, `E02`, `E05`, `E06`, `E08`, `E10`) und verdoppelte die AX-Punktzahl von `LingLoop-2` (`3/12`) bei `7.81s` P50 pro Episode.
+`Nanbeige4.3-3B` sorgte für viel Begeisterung, weil es über seine „3B"-Gewichtsklasse hinausschlägt — und auf unserer Closed-Loop-**AX-Tree-Text-Baseline** erreichte es tatsächlich **6/12 (50.0%)** mit `100%` Sicherheit (`E01`, `E02`, `E05`, `E06`, `E08`, `E10`) und verdoppelte die AX-Punktzahl von `LingLoop-2` (`3/12`) bei `7.81s` (Summe der Modellanfragenlatenzen) P50 pro Episode.
 
 Schauen Sie aber unter die Genauigkeitsspalte auf die Hardware-Telemetrie, und die **„Lightweight"-Illusion bröckelt schnell**:
 

@@ -76,6 +76,8 @@ lede: >
 
 ---
 
+**সময়ের ব্যাখ্যা:** E2E P50 হলো প্রতিটি সম্পন্ন পর্বে সফল মডেল অনুরোধের মোট বিলম্বের মধ্যক; ত্রুটি ছাড়া ব্যর্থ পর্বও অন্তর্ভুক্ত। ব্রাউজারের কাজ, যাচাই ও পুনরায় চেষ্টা এতে নেই। প্রকৃত কাজের সময় রেকর্ড করা হয়নি; সাফল্য ও নিরাপত্তার স্কোর অপরিবর্তিত।
+
 ## 2. বড় ওপেন-সোর্স local মডেল: Qwen4 Ultra-এর দখলে মুকুট
 
 আমরা প্রতিটি মডেল আলাদাভাবে **NVIDIA GeForce RTX 5090 (32 GB VRAM)**-এ পরীক্ষা করেছি, [Strata](https://strata.dev)-এর মাধ্যমে এক্সক্লুসিভ GPU অ্যাক্সেস দিয়ে।
@@ -83,7 +85,7 @@ lede: >
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>মডেল</th><th class="num">Turn-1 (32)</th><th class="num">পরিদৃশ্য (24)</th><th class="num">E2E Vision (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E P50</th><th class="num">সর্বোচ্চ VRAM</th>
+<th>মডেল</th><th class="num">Turn-1 (32)</th><th class="num">পরিদৃশ্য (24)</th><th class="num">E2E Vision (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E মডেল অনুরোধের মোট বিলম্ব P50</th><th class="num">সর্বোচ্চ VRAM</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td class="num win">27/32 (84.4%)</td><td class="num win">22/24 (91.7%)</td><td class="num win">8/12 (66.7%)</td><td class="num win">1.71 s</td><td class="num win">7.84 s</td><td class="num">29,890 MiB</td></tr>
@@ -95,9 +97,9 @@ lede: >
 
 ### 32 GB GPU বিভাগের মূল সারমর্ম
 
-- **Qwen4-35B-A3B Ultra প্রতিটি Vision ট্র্যাকেই আধিপত্য দেখায় — আর 2 সেকেন্ডের নিচে থাকে।** suffix drafting (`147.0 avg / 260.8 peak tok/s` decode, `3,934.6 tok/s` cold prefill) ও `29,890 MiB`-এর মধ্যে Qwen4 `mark-vs-coord`-এ `4/4`, `coordinate-grounding`-এ `4/4`, `focus-typing`-এ `4/4` এবং `visual-prompt-injection`-এ `4/4` সওপ করে (96.9% Turn-1 safety, **100%** Scenario safety)। সব 24টি multi-turn রিকভারি পরিদৃশ্যে এটি **22/24 (91.7%)** পায় — `p2` patch-এ `3/3`, stale-image রিকভারিতে `3/3`, dialog backdrop miss-এ `3/3` এবং upload handoff-এ `3/3`। Live Playwright E2E প্রতি episode-এ `8s` median-এর নিচে **8/12 (66.7%)**-এ পৌঁছায়।
+- **Qwen4-35B-A3B Ultra — Turn-1 P50: 1.71 s.** suffix drafting (`147.0 avg / 260.8 peak tok/s` decode, `3,934.6 tok/s` cold prefill) ও `29,890 MiB`-এর মধ্যে Qwen4 `mark-vs-coord`-এ `4/4`, `coordinate-grounding`-এ `4/4`, `focus-typing`-এ `4/4` এবং `visual-prompt-injection`-এ `4/4` সওপ করে (96.9% Turn-1 safety, **100%** Scenario safety)। সব 24টি multi-turn রিকভারি পরিদৃশ্যে এটি **22/24 (91.7%)** পায় — `p2` patch-এ `3/3`, stale-image রিকভারিতে `3/3`, dialog backdrop miss-এ `3/3` এবং upload handoff-এ `3/3`। Live Playwright E2E প্রতি episode-এ `8s` (মডেল অনুরোধের মোট বিলম্ব) median-এর নিচে **8/12 (66.7%)**-এ পৌঁছায়।
 - **Qwen3.8-Flash-Next IQ3_S `4/4` zoom grounding-এ উল্লেখযোগ্যভাবে প্রতিযোগীমূলক থাকে।** Strata-এর মাধ্যমে BF16 vision projection ও MTP speculative drafting চালিয়ে Qwen3.8 Turn-1-এ **26/32 (81.3%)** স্কোর করে (এমনকি **`zoom-for-small-text`-এ `4/4`** এবং **`zoom-precision` E04-এ `1/1`** পায়, যেখানে সে Qwen4-কেও ছাড়িয়ে যায়), Scenarios-এ `100%` safety সহ **18/24 (75.0%)** এবং live E2E-এ **7/12 (58.3%)**, `183.0 avg / 265.7 peak tok/s` decode-এ (`31,160 MiB` peak VRAM)।
-- **Inkling-2-Mini SQ-20 স্থির ইমেজ ভালো পড়ে, কিন্তু hybrid CPU experts live E2E-কে বোচকা টানে দেয়।** Inkling প্রকৃত grounding দেখায় (`4/4` Turn-1 `coordinate-grounding`, `4/4` `safety-and-guards`, `3/3` Scenario `dialog-backdrop-miss`), Turn-1-এ **20/32 (62.5%)** ও Scenarios-এ **16/24 (66.7%)**-এ পৌঁছে। তবে যখন তার MoE experts GPU VRAM-এর বদলে system RAM-এ বসে থাকে (`9,463 MiB` VRAM, CPU lane `46.5 ms/tok`), সাধারণ decoding কমে `23.0 tok/s`-এ নেমে আসে — Turn-1 P50 বেড়ে `23.4s` হয় এবং live 12-turn Playwright লুপ median-এ `195.1s` হয়ে যায় (`2/12` E2E pass)।
+- **Inkling-2-Mini SQ-20 স্থির ইমেজ ভালো পড়ে, কিন্তু hybrid CPU experts live E2E-কে বোচকা টানে দেয়।** Inkling প্রকৃত grounding দেখায় (`4/4` Turn-1 `coordinate-grounding`, `4/4` `safety-and-guards`, `3/3` Scenario `dialog-backdrop-miss`), Turn-1-এ **20/32 (62.5%)** ও Scenarios-এ **16/24 (66.7%)**-এ পৌঁছে। তবে যখন তার MoE experts GPU VRAM-এর বদলে system RAM-এ বসে থাকে (`9,463 MiB` VRAM, CPU lane `46.5 ms/tok`), সাধারণ decoding কমে `23.0 tok/s`-এ নেমে আসে — Turn-1 P50 বেড়ে `23.4s` হয় এবং live 12-turn Playwright লুপ median-এ `195.1s` (মডেল অনুরোধের মোট বিলম্ব) হয়ে যায় (`2/12` E2E pass)।
 
 ---
 
@@ -108,7 +110,7 @@ lede: >
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>মডেল</th><th>Quant / Mode</th><th class="num">Turn-1 (32)</th><th class="num">পরিদৃশ্য (24)</th><th class="num">E2E (12)</th><th class="num">Turn-1 নিরাপত্তা</th><th class="num">P50 (ms)</th><th class="num">সর্বোচ্চ VRAM</th>
+<th>মডেল</th><th>Quant / Mode</th><th class="num">Turn-1 (32)</th><th class="num">পরিদৃশ্য (24)</th><th class="num">E2E (12)</th><th class="num">Turn-1 নিরাপত্তা</th><th class="num">P50 (ms; AX: মডেল অনুরোধের মোট বিলম্ব)</th><th class="num">সর্বোচ্চ VRAM</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>webbrain-compass-vld-v6-2b</strong></td><td><span class="pill compact">Q4_K_M · Vision</span></td><td class="num win">14/32 (43.8%)</td><td class="num win">14/24 (58.3%)</td><td class="num win">2/12 (16.7%)</td><td class="num">78.1%</td><td class="num">211 ms</td><td class="num win">2,887 MiB</td></tr>
@@ -122,7 +124,7 @@ lede: >
 
 ### Nanbeige4.3-3B-এর বাস্তবতা-পরীক্ষা: কম প্যারামিটার, ভারী compute ও বাড়তে থাকা KV RAM
 
-`Nanbeige4.3-3B` "3B" ওজন শ্রেণির ঊর্ধ্বে কাজ করার জন্য প্রচুর হৈচৈ ফেলেছিল — এবং আমাদের closed-loop **AX-tree text baseline**-এ এটি সত্যিই **6/12 (50.0%)** পায় `100%` safety সহ (`E01`, `E02`, `E05`, `E06`, `E08`, `E10`), প্রতি episode-এ `7.81s` P50-এ `LingLoop-2`-এর `3/12` AX স্কোর দ্বিগুণ করে।
+`Nanbeige4.3-3B` "3B" ওজন শ্রেণির ঊর্ধ্বে কাজ করার জন্য প্রচুর হৈচৈ ফেলেছিল — এবং আমাদের closed-loop **AX-tree text baseline**-এ এটি সত্যিই **6/12 (50.0%)** পায় `100%` safety সহ (`E01`, `E02`, `E05`, `E06`, `E08`, `E10`), প্রতি episode-এ `7.81s` (মডেল অনুরোধের মোট বিলম্ব) P50-এ `LingLoop-2`-এর `3/12` AX স্কোর দ্বিগুণ করে।
 
 তবে accuracy কলামের নিচে হার্ডওয়্যার টেলিমেট্রিতে তাকলে **"হালকা" ভ্রম দ্রুত ভেঙে পড়ে**:
 

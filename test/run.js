@@ -16380,6 +16380,8 @@ test('every setting the Settings page writes is exported or deliberately device-
     losslessTrace: ['chrome', 'firefox'],
     // Accumulated spend; Settings only resets it.
     meteredProviderCostSpentUsd: ['chrome', 'firefox'],
+    // Help Improve consent stays on this device (config-transfer.js sanitizeProviders).
+    helpImproveWebBrain: ['chrome', 'firefox'],
     // The WebBrain Cloud bridge pairing of this browser.
     webbrainCloudBridgeBrowserId: ['chrome', 'firefox'],
     webbrainCloudBridgeClient: ['chrome', 'firefox'],
@@ -45914,8 +45916,8 @@ test('web footer includes the Discord invite beside its other social icons', () 
 test('extension language dropdowns pin English and Chinese before alphabetical languages', async () => {
   const expectedCodes = [
     'en', 'zh',
-    'ar', 'bn', 'nl', 'tl', 'fr', 'de', 'he', 'hi', 'id', 'ja', 'ko',
-    'ms', 'fa', 'pl', 'pt', 'ru', 'es', 'th', 'tr', 'uk', 'vi',
+    'ar', 'az', 'bn', 'bg', 'nl', 'tl', 'fr', 'ka', 'de', 'el', 'he', 'hi', 'id', 'ja', 'ko',
+    'ku', 'ms', 'fa', 'pl', 'pt', 'ro', 'ru', 'es', 'th', 'tr', 'uk', 'vi',
   ];
 
   for (const [label, rel] of [
@@ -45957,9 +45959,9 @@ test('web language dropdowns pin English, Hindi and Chinese before alphabetical 
 
 test('sidepanel language picker uses the provider-style accessible listbox in two columns without flags', async () => {
   const expectedFlagCodes = {
-    en: 'us', zh: 'cn', ar: 'sa', bn: 'bd', nl: 'nl', tl: 'ph', fr: 'fr', de: 'de',
-    he: 'il', hi: 'in', id: 'id', ja: 'jp', ko: 'kr', ms: 'my', fa: 'ir', pl: 'pl',
-    pt: 'br', ru: 'ru', es: 'es', th: 'th', tr: 'tr', uk: 'ua', vi: 'vn',
+    en: 'us', zh: 'cn', ar: 'sa', az: 'az', bn: 'bd', bg: 'bg', nl: 'nl', tl: 'ph', fr: 'fr', ka: 'ge', de: 'de',
+    el: 'gr', he: 'il', hi: 'in', id: 'id', ja: 'jp', ko: 'kr', ku: 'ku', ms: 'my', fa: 'ir', pl: 'pl',
+    pt: 'br', ro: 'ro', ru: 'ru', es: 'es', th: 'th', tr: 'tr', uk: 'ua', vi: 'vn',
   };
 
   for (const [label, prefix] of [
@@ -56264,8 +56266,8 @@ test('selection shortcut builds allowlisted prompts with an untrusted selection 
 
 test('selection shortcut localizations cover every interface locale with browser parity', () => {
   const expectedLocales = [
-    'ar', 'bn', 'de', 'en', 'es', 'fa', 'fr', 'he', 'hi', 'id', 'ja', 'ko',
-    'ms', 'nl', 'pl', 'pt', 'ru', 'th', 'tl', 'tr', 'uk', 'vi', 'zh',
+    'ar', 'az', 'bg', 'bn', 'de', 'el', 'en', 'es', 'fa', 'fr', 'he', 'hi', 'id', 'ja', 'ka', 'ko',
+    'ku', 'ms', 'nl', 'pl', 'pt', 'ro', 'ru', 'th', 'tl', 'tr', 'uk', 'vi', 'zh',
   ];
   const expectedKeys = [
     'addSelectionToChat', 'askAbout', 'askFollowUp', 'askHighlightedText', 'askQuestion', 'askSelection', 'autoDetect',
@@ -78767,7 +78769,7 @@ test('duplicate provider controls are wired through background and settings in b
     assert.match(sidepanel, /appendProviderPickerOption\(id, name, t\('sp\.providers\.active'\), config\.sourceProviderId \|\| id\)/, `${label}: duplicate picker entries should reuse their source icon`);
   }
 
-  const localeKeyPattern = /'st\.providers\.duplicate_inactive':\s*'([^']+)'/;
+  const localeKeyPattern = /['"]st\.providers\.duplicate_inactive['"]:\s*['"]([^'"]+)['"]/
   const chromeLocaleDir = path.join(ROOT, 'src/chrome/src/ui/locales');
   const firefoxLocaleDir = path.join(ROOT, 'src/firefox/src/ui/locales');
   for (const localeFile of fs.readdirSync(chromeLocaleDir).filter(file => file.endsWith('.js'))) {
@@ -78936,7 +78938,7 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
     const localeDir = path.join(ROOT, prefix, 'src/ui/locales');
     for (const localeFile of fs.readdirSync(localeDir).filter(file => file.endsWith('.js'))) {
       const localeSource = fs.readFileSync(path.join(localeDir, localeFile), 'utf8');
-      assert.match(localeSource, /'sp\.streaming\.fallback':/, `${label}: ${localeFile} missing localized Ask stream fallback`);
+      assert.match(localeSource, /['"]sp\.streaming\.fallback['"]:/, `${label}: ${localeFile} missing localized Ask stream fallback`);
     }
     const sidepanel = fs.readFileSync(path.join(ROOT, prefix, 'src/ui/sidepanel.js'), 'utf8');
     assert.match(

@@ -959,7 +959,7 @@ for (const build of ['chrome', 'firefox']) {
     // Lean mode keeps the tools and prompt, so no language says it cuts them.
     assert.doesNotMatch(english['st.display.lean_mode.desc'], /fewer tools|shorter prompt/);
     const locales = fs.readdirSync(dir).filter(name => /^[a-z]{2}\.js$/.test(name));
-    assert.equal(locales.length, 23);
+    assert.equal(locales.length, 29);
     for (const file of locales) {
       const dict = (await import(`../src/${build}/src/ui/locales/${file}`)).default;
       for (const key of ['label', 'desc', 'auto', 'on', 'off']) {

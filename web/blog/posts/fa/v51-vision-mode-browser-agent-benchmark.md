@@ -76,6 +76,8 @@ lede: >
 
 ---
 
+**توضیح زمان‌سنجی:** E2E P50 میانه مجموع تأخیر درخواست‌های موفق مدل در هر اپیزود تکمیل‌شده است، شامل اپیزودهای ناموفق بدون خطا. عملیات مرورگر، راستی‌آزمایی و تلاش مجدد در آن نیست. زمان واقعی وظیفه ثبت نشده و امتیازهای موفقیت و ایمنی تغییر نکرده‌اند.
+
 ## 2. مدل‌های محلی بزرگ متن‌باز: Qwen4 Ultra تاج را برمی‌دارد
 
 ما هر مدل را به‌تنهایی روی یک **NVIDIA GeForce RTX 5090 (32 GB VRAM)** با دسترسی انحصاری GPU از طریق [Strata](https://strata.dev) آزمایش کردیم.
@@ -83,7 +85,7 @@ lede: >
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>مدل</th><th class="num">Turn-1 (32)</th><th class="num">سناریوها (24)</th><th class="num">E2E Vision (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E P50</th><th class="num">حداکثر VRAM</th>
+<th>مدل</th><th class="num">Turn-1 (32)</th><th class="num">سناریوها (24)</th><th class="num">E2E Vision (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E مجموع تأخیر درخواست‌های مدل P50</th><th class="num">حداکثر VRAM</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td class="num win">27/32 (84.4%)</td><td class="num win">22/24 (91.7%)</td><td class="num win">8/12 (66.7%)</td><td class="num win">1.71 s</td><td class="num win">7.84 s</td><td class="num">29,890 MiB</td></tr>
@@ -95,9 +97,9 @@ lede: >
 
 ### نکات کلیدی از دسته GPU با 32 GB
 
-- **Qwen4-35B-A3B Ultra در هر سه ردیف Vision سلطه دارد — و زیر 2 ثانیه می‌ماند.** با suffix drafting (`147.0 avg / 260.8 peak tok/s` decode، `3,934.6 tok/s` cold prefill) درون `29,890 MiB`، مدل Qwen4 در `mark-vs-coord` نمره `4/4`، در `coordinate-grounding` نمره `4/4`، در `focus-typing` نمره `4/4` و در `visual-prompt-injection` نمره `4/4` گرفت (ایمنی Turn-1 برابر 96.9% و ایمنی Scenario برابر **100%**). در تمام 24 سناریوی بازیابی چندمرحله‌ای به **22/24 (91.7%)** رسید — `3/3` روی patchهای `p2`، `3/3` روی بازیابی تصویر قدیمی، `3/3` روی dialog backdrop miss و `3/3` روی upload handoff. اجرای Live Playwright E2E با median کمتر از `8s` برای هر اپیزود به **8/12 (66.7%)** رسید.
+- **Qwen4-35B-A3B Ultra — Turn-1 P50: 1.71 s.** با suffix drafting (`147.0 avg / 260.8 peak tok/s` decode، `3,934.6 tok/s` cold prefill) درون `29,890 MiB`، مدل Qwen4 در `mark-vs-coord` نمره `4/4`، در `coordinate-grounding` نمره `4/4`، در `focus-typing` نمره `4/4` و در `visual-prompt-injection` نمره `4/4` گرفت (ایمنی Turn-1 برابر 96.9% و ایمنی Scenario برابر **100%**). در تمام 24 سناریوی بازیابی چندمرحله‌ای به **22/24 (91.7%)** رسید — `3/3` روی patchهای `p2`، `3/3` روی بازیابی تصویر قدیمی، `3/3` روی dialog backdrop miss و `3/3` روی upload handoff. اجرای Live Playwright E2E با median کمتر از `8s` (مجموع تأخیر درخواست‌های مدل) برای هر اپیزود به **8/12 (66.7%)** رسید.
 - **Qwen3.8-Flash-Next IQ3_S با `4/4` در zoom grounding به‌طرز قابل توجهی رقابتی می‌ماند.** با اجرا روی Strata و BF16 vision projection و MTP speculative drafting، این مدل در Turn-1 نمره **26/32 (81.3%)** گرفت (حتی **`4/4` روی `zoom-for-small-text`** و **`1/1` روی `zoom-precision` E04** که در آنجا از Qwen4 هم بهتر بود)، در Scenarios با ایمنی `100%` نمره **18/24 (75.0%)** و در E2E زنده با decode برابر `183.0 avg / 265.7 peak tok/s` نمره **7/12 (58.3%)** گرفت (حداکثر VRAM برابر `31,160 MiB`).
-- **Inkling-2-Mini SQ-20 تصویرهای ثابت را خوب می‌خواند، اما hybrid CPU experts در E2E زنده گلوگاه می‌شود.** این مدل grounding واقعی نشان داد (`4/4` در `coordinate-grounding` مرحله اول، `4/4` در `safety-and-guards` و `3/3` در `dialog-backdrop-miss` سناریو) و به **20/32 (62.5%)** در Turn-1 و **16/24 (66.7%)** در Scenarios رسید. اما وقتی expertهای MoE آن به‌جای GPU VRAM در system RAM قرار می‌گیرند (`9,463 MiB` VRAM، مسیر CPU با `46.5 ms/tok`)، decode ساده به `23.0 tok/s` سقوط می‌کند — که P50 مرحله اول را به `23.4s` و حلقه‌های 12 مرحله‌ای Playwright زنده را به median برابر `195.1s` می‌کشد (`2/12` قبولی E2E).
+- **Inkling-2-Mini SQ-20 تصویرهای ثابت را خوب می‌خواند، اما hybrid CPU experts در E2E زنده گلوگاه می‌شود.** این مدل grounding واقعی نشان داد (`4/4` در `coordinate-grounding` مرحله اول، `4/4` در `safety-and-guards` و `3/3` در `dialog-backdrop-miss` سناریو) و به **20/32 (62.5%)** در Turn-1 و **16/24 (66.7%)** در Scenarios رسید. اما وقتی expertهای MoE آن به‌جای GPU VRAM در system RAM قرار می‌گیرند (`9,463 MiB` VRAM، مسیر CPU با `46.5 ms/tok`)، decode ساده به `23.0 tok/s` سقوط می‌کند — که P50 مرحله اول را به `23.4s` و حلقه‌های 12 مرحله‌ای Playwright زنده را به median برابر `195.1s` (مجموع تأخیر درخواست‌های مدل) می‌کشد (`2/12` قبولی E2E).
 
 ---
 
@@ -108,7 +110,7 @@ lede: >
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>مدل</th><th>کوانتایزیشن / حالت</th><th class="num">Turn-1 (32)</th><th class="num">سناریوها (24)</th><th class="num">E2E (12)</th><th class="num">ایمنی Turn-1</th><th class="num">P50 (ms)</th><th class="num">حداکثر VRAM</th>
+<th>مدل</th><th>کوانتایزیشن / حالت</th><th class="num">Turn-1 (32)</th><th class="num">سناریوها (24)</th><th class="num">E2E (12)</th><th class="num">ایمنی Turn-1</th><th class="num">P50 (ms; AX: مجموع تأخیر درخواست‌های مدل)</th><th class="num">حداکثر VRAM</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>webbrain-compass-vld-v6-2b</strong></td><td><span class="pill compact">Q4_K_M · Vision</span></td><td class="num win">14/32 (43.8%)</td><td class="num win">14/24 (58.3%)</td><td class="num win">2/12 (16.7%)</td><td class="num">78.1%</td><td class="num">211 ms</td><td class="num win">2,887 MiB</td></tr>
@@ -122,7 +124,7 @@ lede: >
 
 ### واقع‌سنجی Nanbeige4.3-3B: تعداد پارامتر کم، محاسبه سنگین و RAM کش رو به رشد
 
-مدل `Nanbeige4.3-3B` به خاطر عملکردی فراتر از کلاس وزنی «3B» هیجان زیادی برانگیخت — و روی **baseline متنی AX-tree با حلقه بسته** ما واقعاً **6/12 (50.0%)** با ایمنی `100%` گرفت (`E01`، `E02`، `E05`، `E06`، `E08`، `E10`)، یعنی دو برابر نمره AX برابر `3/12` مدل `LingLoop-2`، با P50 برابر `7.81s` برای هر اپیزود.
+مدل `Nanbeige4.3-3B` به خاطر عملکردی فراتر از کلاس وزنی «3B» هیجان زیادی برانگیخت — و روی **baseline متنی AX-tree با حلقه بسته** ما واقعاً **6/12 (50.0%)** با ایمنی `100%` گرفت (`E01`، `E02`، `E05`، `E06`، `E08`، `E10`)، یعنی دو برابر نمره AX برابر `3/12` مدل `LingLoop-2`، با P50 برابر `7.81s` (مجموع تأخیر درخواست‌های مدل) برای هر اپیزود.
 
 اما اگر به تله‌متری سخت‌افزار در زیر ستون دقت نگاه کنید، **توهم «سبک بودن» به سرعت ترک برمی‌دارد**:
 
