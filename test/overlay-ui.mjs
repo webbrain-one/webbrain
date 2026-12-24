@@ -214,6 +214,41 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     await lightPage.waitForTimeout(60);
     assert.equal(await lightPage.evaluate(() => window.__webbrainOverlayUi.getBarInputValue()), 'Summarize the benchmark table');
 
+    // Unified Ctrl+Shift+Space from idle: short tap opens bar + starts mic, second tap stops & transcribes
+    await lightPage.keyboard.press('Escape');
+    assert.equal(await lightPage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'idle');
+    await lightPage.evaluate(() => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space', key: ' ', ctrlKey: true, shiftKey: true, bubbles: true, cancelable: true }));
+      window.dispatchEvent(new KeyboardEvent('keyup', { code: 'Space', key: ' ', ctrlKey: true, shiftKey: true, bubbles: true, cancelable: true }));
+    });
+    await lightPage.waitForTimeout(55);
+    assert.equal(await lightPage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'bar');
+    assert.equal(await lightPage.evaluate(() => window.__webbrainOverlayUi.getDictationText()), 'Summarize the benchmark');
+    await lightPage.evaluate(() => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space', key: ' ', ctrlKey: true, shiftKey: true, bubbles: true, cancelable: true }));
+      window.dispatchEvent(new KeyboardEvent('keyup', { code: 'Space', key: ' ', ctrlKey: true, shiftKey: true, bubbles: true, cancelable: true }));
+    });
+    await lightPage.waitForTimeout(60);
+    assert.match(await lightPage.evaluate(() => window.__webbrainOverlayUi.getBarInputValue()), /Summarize the benchmark table/);
+
+    // Unified Ctrl+Shift+Space push-to-talk: holding >= 350ms and releasing Space stops & transcribes automatically
+    await lightPage.keyboard.press('Escape');
+    assert.equal(await lightPage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'idle');
+    await lightPage.evaluate(() => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space', key: ' ', ctrlKey: true, shiftKey: true, bubbles: true, cancelable: true }));
+    });
+    await lightPage.waitForTimeout(390);
+    assert.equal(await lightPage.evaluate(() => window.__webbrainOverlayUi.getDictationText()), 'Summarize the benchmark');
+    await lightPage.evaluate(() => {
+      window.dispatchEvent(new KeyboardEvent('keyup', { code: 'Space', key: ' ', ctrlKey: true, shiftKey: true, bubbles: true, cancelable: true }));
+    });
+    await lightPage.waitForTimeout(60);
+    assert.equal(await lightPage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'bar');
+    assert.ok(
+      await lightPage.evaluate(() => window.__wbSent.filter((m) => m.type === 'WB_OVERLAY_DICTATION' && m.op === 'stop').length >= 3),
+      'Releasing Ctrl+Shift+Space after >=350ms hold must stop and transcribe dictation',
+    );
+
     // Live host page switch to dark mode updates overlay theme automatically via MutationObserver
     await lightPage.evaluate(() => {
       document.body.style.background = '#0f172a';
@@ -516,8 +551,11 @@ test('in-page overlay setting defaults to enabled and sidepanel hydrates overlay
     const cfg = readFileSync(path.join(root, `src/${browserName}/src/config-transfer.js`), 'utf8');
     const bg = readFileSync(path.join(root, `src/${browserName}/src/background.js`), 'utf8');
     const sp = readFileSync(path.join(root, `src/${browserName}/src/ui/sidepanel.js`), 'utf8');
-    const manifest = readFileSync(path.join(root, `src/${browserName}/manifest.json`), 'utf8');
+    const manifest = JSON.parse(readFileSync(path.join(root, `src/${browserName}/manifest.json`), 'utf8'));
+    const installHtml = readFileSync(path.join(root, `src/${browserName}/src/ui/install.html`), 'utf8');
     assert.match(html, /id="toggle-in-page-overlay"\s+checked/, `${browserName}: Settings toggle must be checked by default`);
+    assert.match(html, /data-i18n="st\.speech\.shortcut\.desc"/, `${browserName}: Speech settings must document Ctrl+Shift+Space shortcut`);
+    assert.match(installHtml, /id="voice-shortcut-hint"/, `${browserName}: onboarding install page must document unified Ctrl+Shift+Space shortcut`);
     assert.match(js, /inPageOverlayEnabled\s*!==\s*false/, `${browserName}: Settings JS must default inPageOverlayEnabled to true`);
     assert.match(cfg, /inPageOverlayEnabled:\s*true/, `${browserName}: config-transfer must default inPageOverlayEnabled to true`);
     assert.match(bg, /IN_PAGE_OVERLAY_SETTING_KEY\s*=\s*'inPageOverlayEnabled'/, `${browserName}: background must read inPageOverlayEnabled`);
@@ -526,9 +564,19 @@ test('in-page overlay setting defaults to enabled and sidepanel hydrates overlay
     assert.match(bg, /WB_OVERLAY_GET_SUGGESTIONS/, `${browserName}: background must serve real Side Panel suggested actions`);
     assert.match(bg, /WB_OVERLAY_CREATE_SHARE/, `${browserName}: background must support Share link creation from overlay`);
     assert.match(bg, /WB_OVERLAY_DICTATION/, `${browserName}: background must bridge Whisper/Cloud dictation for overlay`);
+    assert.match(bg, /command === 'overlay-voice'/, `${browserName}: background commands must handle overlay-voice`);
     assert.match(sp, /data-overlay-turn-id/, `${browserName}: sidepanel applyActiveRunState must hydrate original overlay user prompts`);
     assert.match(sp, /start_dictation/, `${browserName}: sidepanel must support dictation handoff from overlay`);
-    assert.match(manifest, /icons\/icon128\.png/, `${browserName}: manifest must expose real WebBrain logo for overlay`);
+    assert.ok(manifest.commands['overlay-voice'], `${browserName}: manifest must declare overlay-voice command`);
+    if (browserName === 'chrome') {
+      assert.equal(manifest.commands['overlay-voice'].suggested_key, undefined, 'Chrome must keep suggested_key count <= 4');
+      assert.ok(Object.values(manifest.commands).filter((c) => c.suggested_key).length <= 4);
+    } else {
+      assert.equal(manifest.commands._execute_browser_action?.suggested_key?.default, 'Alt+Shift+W');
+      assert.equal(manifest.commands['overlay-voice']?.suggested_key?.default, 'Ctrl+Shift+Space');
+      assert.equal(manifest.commands['overlay-voice']?.suggested_key?.mac, 'MacCtrl+Shift+Space');
+    }
+    assert.match(JSON.stringify(manifest), /icons\/icon128\.png/, `${browserName}: manifest must expose real WebBrain logo for overlay`);
   }
   const offscreenHtml = readFileSync(path.join(root, 'src/chrome/src/offscreen/offscreen.html'), 'utf8');
   assert.match(offscreenHtml, /dictation-host\.js/, 'Chrome offscreen.html must load dictation-host.js');

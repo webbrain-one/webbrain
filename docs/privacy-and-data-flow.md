@@ -84,8 +84,14 @@ or revoke it in Companion to invalidate all copies. The extension uses this
 key to authenticate loopback polls and replies. Neither the key nor the
 shortcut recording is sent over this connection.
 
-Hold **Control + Shift + Space** and release after speaking. Whisper runs
-locally. Exact tab and scroll shortcuts run immediately in a focused,
+Hold **Control + Shift + Space** outside the browser and release after
+speaking. Whisper runs locally. When a supported WebBrain browser (Chrome,
+Firefox, Murshid, Brave, Arc, Edge, etc.) is frontmost, Companion yields
+**Control + Shift + Space** without recording so the browser extension opens
+its own in-page overlay microphone directly (using the speech engine chosen in
+the extension). Switching away from the browser immediately restores
+Companion's shortcut without using keyboard monitoring or event taps.
+Exact tab and scroll shortcuts (when invoked via Companion) run in a focused,
 non-private browser window. Explicit Ask, Act and Desktop requests go
 straight to their respective review flows.
 

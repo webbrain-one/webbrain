@@ -3117,6 +3117,25 @@ async function toggleInPageOverlay(tab) {
   }
 }
 
+async function triggerInPageOverlayVoice(tab) {
+  if (!tab?.id) return;
+  try {
+    const res = await chrome.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_VOICE_TRIGGER' });
+    if (res?.ok) return;
+  } catch {
+    // Content script not yet injected on an already-open tab.
+  }
+  try {
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      files: ['src/content/overlay-ui.js'],
+    });
+    await chrome.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_VOICE_TRIGGER' });
+  } catch (err) {
+    console.warn('[WebBrain] Could not start overlay voice input on tab:', err?.message || err);
+  }
+}
+
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!msg || typeof msg !== 'object') return;
   if (msg.target === 'background' && msg.action === 'overlay_dictation_event') {
@@ -6127,7 +6146,34 @@ async function loadProvidersForRecordingFinalize() {
 }
 
 let uiScaleCommandQueue = Promise.resolve();
-chrome.commands.onCommand.addListener(async (command) => {
+chrome.commands.onCommand.addListener(async (command, tab) => {
+  if (command === 'overlay-voice') {
+    let targetTab = tab;
+    if (targetTab?.id && (!inPageOverlayEnabled || !canUseInPageOverlayUrl(targetTab.url) || pdfResponseTabs.has(targetTab.id))) {
+      let st = overlayStateByTab.get(targetTab.id);
+      if (!st) {
+        st = { turns: [] };
+        overlayStateByTab.set(targetTab.id, st);
+      }
+      st.handedOffToSidePanel = true;
+      st.openOverlay = false;
+      st.focusComposerOnSidePanel = true;
+      st.startDictationOnSidePanel = true;
+      activeOverlayTabs.delete(targetTab.id);
+      openSidePanelSynchronously(targetTab);
+      chrome.runtime.sendMessage({ target: 'sidepanel', action: 'start_dictation', tabId: targetTab.id }).catch(() => {});
+      return;
+    }
+    if (!targetTab?.id) {
+      const [active] = await chrome.tabs.query({ active: true, lastFocusedWindow: true }).catch(() => []);
+      targetTab = active;
+    }
+    if (!targetTab?.id) return;
+    if (inPageOverlayEnabled && canUseInPageOverlayUrl(targetTab.url) && !pdfResponseTabs.has(targetTab.id)) {
+      await triggerInPageOverlayVoice(targetTab);
+    }
+    return;
+  }
   const action = uiScaleCommandAction(command);
   if (!action) return;
   uiScaleCommandQueue = uiScaleCommandQueue.then(async () => {

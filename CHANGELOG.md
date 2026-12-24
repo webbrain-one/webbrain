@@ -10,6 +10,21 @@ This changelog was generated from the repository Git history and release tags. V
 - New provider card in Settings → Models → LLM: **GMI Cloud** (`https://api.gmi-serving.com/v1`), a GPU cloud with OpenAI-compatible model serving. It defaults to `zai-org/GLM-5.3-Flash` with 1,048,576 tokens of context, vision on (automatically skipping images for `deepseek-ai/DeepSeek-V4-Flash` and `zai-org/GLM-5.3`, which GMI's catalog lists as text-only), and the default model's token rates for cost tracking. Settings → Models → LLM now lists 165 built-in providers on Chromium and 164 on Firefox. Chrome and Firefox.
 - Generate images and videos with **Studio Router** under Settings → Models → Generative in Chrome and Firefox (`muse-image-2` for images and `muse-video-2` for video by default). WebBrain checks clip length, aspect ratio and resolution against the model's public catalog entry before generating, and submits each clip with one idempotency key so a lost response does not create a second job.
 
+## [57.0.4] - 2026-12-24
+
+### Added
+- **Unified `Ctrl+Shift+Space` voice shortcut across webpages and Companion**: pressing `Ctrl+Shift+Space` on any webpage opens the in-page floating overlay and starts WebBrain's microphone (tap to toggle, or hold for ≥350 ms and release to transcribe like push-to-talk). On macOS, WebBrain Companion automatically yields `Control+Shift+Space` when a supported WebBrain extension browser (Chrome, Chromium, Firefox, Murshid, Brave, Arc, Edge, Vivaldi, Opera, Zen, Helium, or Dia) is frontmost and reclaims it immediately outside the browser without interrupting active recordings; Safari retains Companion's shortcut.
+- **Browser-level `overlay-voice` command & Firefox `Alt+Shift+W` overlay parity**: Firefox maps `Alt+Shift+W` to `_execute_browser_action` (opening the in-page floating overlay on webpages and falling back to the sidebar on restricted pages or when disabled) and binds `overlay-voice` to `Ctrl+Shift+Space` (`MacCtrl+Shift+Space` on macOS); Chrome exposes `overlay-voice` in `chrome://extensions/shortcuts` without exceeding the 4-default-shortcut limit.
+- **Onboarding & shortcut documentation**: documented `Alt+Shift+W` and the unified `Ctrl+Shift+Space` voice workflow across Chrome/Firefox install onboarding pages, Settings → Speech, Companion panel hints, `README.md`, `apps/webbrain-systray/README.md`, `docs/privacy-and-data-flow.md`, and all 11 localized `/docs/*/shortcuts/` pages.
+
+### Changed
+- **Wider floating Command Bar**: expanded `.wb-command-dock` from `696px` to `min(860px, calc(100% - 28px))` so 4 contextual suggested action pills fit cleanly on one row on desktop viewports.
+
+### Fixed
+- **Tab-scoped offscreen dictation ownership**: Chrome's background and offscreen dictation host now scope `stop` / `cancel` strictly to the owning tab, notify a previously recording tab with `cancelled` when another tab starts dictation, clean up pending dictation on tab removal, and handle cancellation silently without error toasts.
+- **Firefox root-absolute overlay injection**: updated Firefox `tabs.executeScript` / `scripting.executeScript` calls to use `/src/content/overlay-ui.js` so already-open tabs inject cleanly from `src/background.html`.
+- **Portable Playwright overlay tests**: removed the hardcoded macOS Chrome executable path from `test/overlay-ui.mjs`.
+
 ## [57.0.3] - 2026-12-24
 
 ### Added

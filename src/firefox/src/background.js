@@ -2216,15 +2216,26 @@ browser.tabs.onRemoved.addListener((tabId) => {
 
 const IN_PAGE_OVERLAY_SETTING_KEY = 'inPageOverlayEnabled';
 let inPageOverlayEnabled = true;
+let firefoxVoiceInputEnabled = true;
+let firefoxDictationEngine = 'auto';
 const activeOverlayTabs = new Set();
 const overlayStateByTab = new Map();
 
-browser.storage.local.get(IN_PAGE_OVERLAY_SETTING_KEY).then((stored) => {
+browser.storage.local.get([IN_PAGE_OVERLAY_SETTING_KEY, 'voiceInputEnabled', 'dictationEngine']).then((stored) => {
   inPageOverlayEnabled = stored?.[IN_PAGE_OVERLAY_SETTING_KEY] !== false;
+  firefoxVoiceInputEnabled = stored?.voiceInputEnabled !== false;
+  firefoxDictationEngine = String(stored?.dictationEngine || 'auto');
 }).catch(() => {});
 
 browser.storage.onChanged.addListener((changes, areaName) => {
-  if (areaName !== 'local' || !Object.prototype.hasOwnProperty.call(changes, IN_PAGE_OVERLAY_SETTING_KEY)) return;
+  if (areaName !== 'local') return;
+  if (Object.prototype.hasOwnProperty.call(changes, 'voiceInputEnabled')) {
+    firefoxVoiceInputEnabled = changes.voiceInputEnabled?.newValue !== false;
+  }
+  if (Object.prototype.hasOwnProperty.call(changes, 'dictationEngine')) {
+    firefoxDictationEngine = String(changes.dictationEngine?.newValue || 'auto');
+  }
+  if (!Object.prototype.hasOwnProperty.call(changes, IN_PAGE_OVERLAY_SETTING_KEY)) return;
   inPageOverlayEnabled = changes[IN_PAGE_OVERLAY_SETTING_KEY]?.newValue !== false;
   if (!inPageOverlayEnabled) {
     browser.tabs.query({}).then((tabs) => {
@@ -2271,13 +2282,33 @@ async function toggleInPageOverlay(tab) {
   }
   try {
     if (browser.tabs?.executeScript) {
-      await browser.tabs.executeScript(tab.id, { file: 'src/content/overlay-ui.js' });
+      await browser.tabs.executeScript(tab.id, { file: '/src/content/overlay-ui.js' });
     } else if (browser.scripting?.executeScript) {
-      await browser.scripting.executeScript({ target: { tabId: tab.id }, files: ['src/content/overlay-ui.js'] });
+      await browser.scripting.executeScript({ target: { tabId: tab.id }, files: ['/src/content/overlay-ui.js'] });
     }
     await browser.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_TOGGLE' });
   } catch (err) {
     console.warn('[WebBrain] Could not toggle in-page overlay on tab:', err?.message || err);
+  }
+}
+
+async function triggerInPageOverlayVoice(tab) {
+  if (!tab?.id) return;
+  try {
+    const res = await browser.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_VOICE_TRIGGER' });
+    if (res?.ok) return;
+  } catch {
+    // Content script not yet injected on an already-open tab.
+  }
+  try {
+    if (browser.tabs?.executeScript) {
+      await browser.tabs.executeScript(tab.id, { file: '/src/content/overlay-ui.js' });
+    } else if (browser.scripting?.executeScript) {
+      await browser.scripting.executeScript({ target: { tabId: tab.id }, files: ['/src/content/overlay-ui.js'] });
+    }
+    await browser.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_VOICE_TRIGGER' });
+  } catch (err) {
+    console.warn('[WebBrain] Could not start overlay voice input on tab:', err?.message || err);
   }
 }
 
@@ -5288,8 +5319,33 @@ async function handleMessage(msg, sender) {
 // reliably — runtime.sendMessage can miss a sidepanel that isn't fully loaded.
 let uiScaleCommandQueue = Promise.resolve();
 browser.commands.onCommand.addListener(async (command, tab) => {
-  // _execute_sidebar_action is handled natively by Firefox — no need to forward
-  if (command === '_execute_sidebar_action') return;
+  // _execute_sidebar_action / _execute_browser_action are handled natively by Firefox
+  if (command === '_execute_sidebar_action' || command === '_execute_browser_action') return;
+  if (command === 'overlay-voice') {
+    if (!firefoxVoiceInputEnabled) return;
+    if (firefoxDictationEngine === 'browser' && inPageOverlayEnabled && tab?.id && canUseInPageOverlayUrl(tab.url) && !pdfResponseTabs.has(tab.id)) {
+      await triggerInPageOverlayVoice(tab);
+      return;
+    }
+    // Call sidebarAction.open() synchronously while Firefox's command user gesture is active.
+    const openPromise = browser.sidebarAction?.open?.();
+    if (tab?.id) {
+      let st = overlayStateByTab.get(tab.id);
+      if (!st) {
+        st = { turns: [] };
+        overlayStateByTab.set(tab.id, st);
+      }
+      st.handedOffToSidePanel = true;
+      st.openOverlay = false;
+      st.focusComposerOnSidePanel = true;
+      st.startDictationOnSidePanel = true;
+      activeOverlayTabs.delete(tab.id);
+      browser.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_DISMISS' }).catch(() => {});
+      browser.runtime.sendMessage({ target: 'sidepanel', action: 'start_dictation', tabId: tab.id }).catch(() => {});
+    }
+    if (openPromise) await openPromise.catch(() => {});
+    return;
+  }
   const scaleAction = uiScaleCommandAction(command);
   if (scaleAction) {
     uiScaleCommandQueue = uiScaleCommandQueue.then(async () => {
