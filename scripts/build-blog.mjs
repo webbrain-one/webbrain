@@ -7,8 +7,8 @@
  *   web/blog/<slug>/index.html
  *   web/blog/tag/<tag-slug>/index.html
  *
- * Translations live in web/blog/posts/<lang>/<slug>.md for every locale in
- * web/build/languages.json and build to web/blog/<lang>/... with the same
+ * Translations live in web/blog/posts/<lang>/<slug>.md for locales with a
+ * blog archive and build to web/blog/<lang>/... with the same
  * layout (the /docs/<lang>/ convention). A translated post keeps the English
  * slug, date, tags, and keywords; its title, description, excerpt, lede,
  * intro, and body are translated. Blog chrome strings come from
@@ -67,9 +67,8 @@ const SOCIAL_IMAGE_HEIGHT = 630;
 const LOCALES_DIR = path.join(REPO_ROOT, 'web', 'build', 'locales');
 const BLOG_UI_DIR = path.join(LOCALES_DIR, 'blog');
 
-// The blog is localized into every language the site supports; the language
-// picker labels use each language's own script, matching the dropdown in
-// web/build/template.html. languages.json is the single source of truth.
+// The picker lists all site languages. buildRoutes chooses an available
+// destination for each one, including languages without a blog archive.
 const SITE_LANGUAGES = JSON.parse(readFileSync(path.join(REPO_ROOT, 'web', 'build', 'languages.json'), 'utf8'));
 const DEFAULT_LOCALE = SITE_LANGUAGES.find((l) => l.isDefault) || SITE_LANGUAGES[0];
 const LOCALE_CODES = SITE_LANGUAGES.map((l) => l.code);
