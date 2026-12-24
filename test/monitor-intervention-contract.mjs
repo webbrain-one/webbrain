@@ -116,7 +116,10 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       await t.test('an unrelated typeahead render does not veto the next key and stays observable', async () => {
         const { context, page } = await fixture(browser, build);
         try {
-          const result = await typeKeys(page, page => page.evaluate(() => {
+          const result = await typeKeys(page, page => page.evaluate(async () => {
+            // Playwright can return from keyup before the input attribution
+            // timer runs. Render the unrelated suggestions in the next timer task.
+            await new Promise(resolve => setTimeout(resolve, 0));
             document.getElementById('suggest').innerHTML = '<li>Istanbul</li><li>Izmir</li>';
           }));
           assert.deepEqual(result, { typed: 'Ist', veto: '' });
