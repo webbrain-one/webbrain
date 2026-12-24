@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "WebBrain",
-  "version": "56.1.0",
+  "version": "57.0.0",
   "default_locale": "en",
   "description": "__MSG_extDescription__",
   "permissions": [
@@ -85,6 +85,7 @@
         "src/content/chat-observation.js",
         "src/content/content.js",
         "src/content/agent-visual-indicator.js",
+        "src/content/overlay-ui.js",
         "src/content/ollama-launch-handoff.js"
       ],
       "run_at": "document_idle"

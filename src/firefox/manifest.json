@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "WebBrain",
-  "version": "56.1.0",
+  "version": "57.0.0",
   "description": "Open-source AI browser agent — chat with pages, automate tasks, multi-provider LLM support.",
   "permissions": [
     "activeTab",
@@ -92,6 +92,7 @@
         "src/content/chat-observation.js",
         "src/content/content.js",
         "src/content/agent-visual-indicator.js",
+        "src/content/overlay-ui.js",
         "src/content/ollama-launch-handoff.js"
       ],
       "run_at": "document_idle"

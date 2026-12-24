@@ -2592,6 +2592,19 @@ function sendAgentUpdate(tabId, requestId, type, data) {
     type,
     data: event?.data ?? data,
   }).catch(() => {});
+  if (activeOverlayTabs.has(tabId)) {
+    const payload = event?.data ?? data;
+    const st = overlayStateByTab.get(tabId);
+    if (st && type === 'tool_call' && payload?.name) {
+      st.statusLabel = `Running ${payload.name}…`;
+    }
+    chrome.tabs.sendMessage(tabId, {
+      type: 'WB_OVERLAY_AGENT_UPDATE',
+      requestId,
+      eventType: type,
+      data: payload,
+    }).catch(() => {});
+  }
 }
 
 // Alert only for newly emitted plans. Journal replay never passes through
@@ -2994,30 +3007,169 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   // Synchronous response — return undefined.
 });
 
-// IMPORTANT: must be a sync handler with no awaits before sidePanel.open(),
-// otherwise the user-gesture token expires across the await and Chrome
-// silently refuses to open the panel.
-chrome.action.onClicked.addListener((tab) => {
+const activeOverlayTabs = new Set();
+const overlayStateByTab = new Map();
+
+function canUseInPageOverlayUrl(url) {
+  if (typeof url !== 'string' || !/^https?:\/\//i.test(url)) return false;
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.toLowerCase();
+    if (
+      host === 'chromewebstore.google.com'
+      || host === 'addons.mozilla.org'
+      || host === 'microsoftedge.microsoft.com'
+      || (host === 'chrome.google.com' && parsed.pathname.startsWith('/webstore'))
+    ) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function openSidePanelSynchronously(tab) {
   if (!tab?.id) return;
-  // Legacy fallback: keep panelTabs in sync for browsers without tabGroups.
   panelTabs.add(tab.id);
   savePanelTabs();
-  // Fire-and-forget; do NOT await — preserves user gesture for open() below.
-  // This pair (setOptions + open with no await between) is the same pattern
-  // Claude's browser extension uses; it works because we never proactively
-  // flip this tab to enabled:false elsewhere, so the open() call doesn't
-  // observe a stale "disabled" state and silently no-op.
   chrome.sidePanel.setOptions({
     tabId: tab.id,
     path: 'src/ui/sidepanel.html',
     enabled: true,
   });
   chrome.sidePanel.open({ tabId: tab.id });
-  // Now group the source tab so the visibility scope is established
-  // before the user can switch tabs. Async — we already lost the user-
-  // gesture window for sidePanel.open, but ensureWebBrainGroup doesn't
-  // need it.
   ensureWebBrainGroup(tab).catch(() => {});
+}
+
+async function toggleInPageOverlay(tab) {
+  if (!tab?.id) return;
+  try {
+    const res = await chrome.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_TOGGLE' });
+    if (res?.ok) return;
+  } catch {
+    // Content script not yet injected (e.g. tab was already open before extension reload).
+  }
+  try {
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      files: ['src/content/overlay-ui.js'],
+    });
+    await chrome.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_TOGGLE' });
+  } catch (err) {
+    console.warn('[WebBrain] Could not toggle in-page overlay on tab:', err?.message || err);
+  }
+}
+
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (!msg || typeof msg !== 'object') return;
+  if (msg.type === 'WB_OVERLAY_OPEN_SIDEPANEL') {
+    if (sender?.tab?.id) openSidePanelSynchronously(sender.tab);
+    sendResponse({ ok: true });
+    return false;
+  }
+  if (msg.type === 'WB_OVERLAY_GET_STATE') {
+    const tabId = sender?.tab?.id;
+    const state = tabId ? overlayStateByTab.get(tabId) : null;
+    sendResponse({
+      ok: true,
+      running: !!(tabId && activeOverlayTabs.has(tabId)),
+      requestId: state?.requestId || null,
+      question: state?.question || '',
+      mode: state?.mode || 'ask',
+      statusLabel: state?.statusLabel || '',
+      lastAnswer: state?.lastAnswer || '',
+      openOverlay: state?.openOverlay === true,
+    });
+    return false;
+  }
+  if (msg.type === 'WB_OVERLAY_ABORT') {
+    const tabId = sender?.tab?.id;
+    if (tabId) {
+      const st = overlayStateByTab.get(tabId);
+      if (st) {
+        st.aborted = true;
+        st.openOverlay = false;
+      }
+      activeOverlayTabs.delete(tabId);
+      handleMessage({ target: 'background', action: 'abort', tabId }, sender).catch(() => {});
+    }
+    sendResponse({ ok: true });
+    return false;
+  }
+  if (msg.type === 'WB_OVERLAY_CLEAR') {
+    const tabId = sender?.tab?.id;
+    if (!tabId) {
+      sendResponse({ ok: false });
+      return false;
+    }
+    activeOverlayTabs.delete(tabId);
+    overlayStateByTab.delete(tabId);
+    handleMessage({ target: 'background', action: 'clear_conversation', tabId }, sender)
+      .then(() => sendResponse({ ok: true }))
+      .catch(e => sendResponse({ ok: false, error: e?.message || String(e) }));
+    return true;
+  }
+  if (msg.type === 'WB_OVERLAY_RUN') {
+    const tabId = sender?.tab?.id;
+    const text = typeof msg.text === 'string' ? msg.text.trim() : '';
+    if (!tabId || !text) {
+      sendResponse({ ok: false, error: 'Enter a question or instruction.' });
+      return false;
+    }
+    const mode = msg.mode === 'act' ? 'act' : 'ask';
+    const requestId = typeof msg.requestId === 'string' && msg.requestId
+      ? msg.requestId
+      : `ov-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const state = {
+      requestId,
+      question: text,
+      mode,
+      statusLabel: mode === 'act' ? 'Inspecting page…' : 'Reading page…',
+      lastAnswer: '',
+      openOverlay: false,
+      aborted: false,
+    };
+    overlayStateByTab.set(tabId, state);
+    activeOverlayTabs.add(tabId);
+    handleMessage({
+      target: 'background',
+      action: 'chat',
+      tabId,
+      text,
+      mode,
+      requestId,
+    }, sender).then((res) => {
+      activeOverlayTabs.delete(tabId);
+      if (state.aborted) {
+        sendResponse({ ok: true, aborted: true });
+        return;
+      }
+      state.lastAnswer = typeof res?.content === 'string' ? res.content : '';
+      state.openOverlay = false;
+      sendResponse({ ok: true, ...res });
+    }).catch((err) => {
+      activeOverlayTabs.delete(tabId);
+      if (state.aborted) {
+        sendResponse({ ok: true, aborted: true });
+        return;
+      }
+      sendResponse({ ok: false, error: err?.message || String(err) });
+    });
+    return true;
+  }
+});
+
+// IMPORTANT: must be a sync handler with no awaits before sidePanel.open(),
+// otherwise the user-gesture token expires across the await and Chrome
+// silently refuses to open the panel on restricted tabs.
+chrome.action.onClicked.addListener((tab) => {
+  if (!tab?.id) return;
+  if (!canUseInPageOverlayUrl(tab.url) || pdfResponseTabs.has(tab.id)) {
+    openSidePanelSynchronously(tab);
+    return;
+  }
+  void toggleInPageOverlay(tab);
 });
 
 // (Was: chrome.tabs.onActivated + chrome.tabs.onUpdated listeners that
@@ -3050,6 +3202,8 @@ chrome.windows?.onRemoved?.addListener?.((windowId) => {
 
 chrome.tabs.onRemoved.addListener((tabId) => {
   panelTabs.delete(tabId);
+  activeOverlayTabs.delete(tabId);
+  overlayStateByTab.delete(tabId);
   clearRunUiSnapshot(tabId);
   clearDetachedRunFailure(tabId);
   clearTimeout(pendingContextMenuNotifications.get(tabId));
