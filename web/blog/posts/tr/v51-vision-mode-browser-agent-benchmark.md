@@ -76,6 +76,8 @@ Miras `test/llm/` ve `test/vision/` paketlerimiz iki ayrı soruyu test ediyordu:
 
 ---
 
+**Ölçüm açıklaması:** E2E P50, hata vermeden tamamlanan (başarısız olanlar dahil) her görevdeki başarılı model isteklerinin toplam gecikmesinin medyanıdır. Tarayıcı işlemleri, doğrulama ve yeniden denemeler dahil değildir. Gerçek görev süresi kaydedilmemiştir; başarı ve güvenlik skorları değişmemiştir.
+
 ## 2. Önde gelen açık kaynak yerel modeller: Qwen4 Ultra tacı giyiyor
 
 Her modeli tek tek, [Strata](https://strata.dev) üzerinden münhasır GPU erişimiyle bir **NVIDIA GeForce RTX 5090 (32 GB VRAM)** üzerinde test ettik.
@@ -83,7 +85,7 @@ Her modeli tek tek, [Strata](https://strata.dev) üzerinden münhasır GPU eriş
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>Model</th><th class="num">Turn-1 (32)</th><th class="num">Senaryolar (24)</th><th class="num">E2E Vision (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E P50</th><th class="num">Tepe VRAM</th>
+<th>Model</th><th class="num">Turn-1 (32)</th><th class="num">Senaryolar (24)</th><th class="num">E2E Vision (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E toplam model isteği gecikmesi P50</th><th class="num">Tepe VRAM</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td class="num win">27/32 (84.4%)</td><td class="num win">22/24 (91.7%)</td><td class="num win">8/12 (66.7%)</td><td class="num win">1.71 s</td><td class="num win">7.84 s</td><td class="num">29,890 MiB</td></tr>
@@ -95,9 +97,9 @@ Her modeli tek tek, [Strata](https://strata.dev) üzerinden münhasır GPU eriş
 
 ### 32 GB GPU bracket'inden temel çıkarımlar
 
-- **Qwen4-35B-A3B Ultra her Vision parkuruna hâkim oluyor — ve 2 saniyenin altında kalıyor.** Suffix drafting ile (`147.0 avg / 260.8 peak tok/s` çözme, `3,934.6 tok/s` soğuk prefill) `29,890 MiB` içinde Qwen4, `mark-vs-coord`'da `4/4`, `coordinate-grounding`'de `4/4`, `focus-typing`'de `4/4` ve `visual-prompt-injection`'da `4/4` süpürdü (96.9% Turn-1 güvenliği, Senaryo güvenliğinde **100%**). Tüm 24 çok turlu kurtarma senaryosunda **22/24 (91.7%)** vurdu — `p2` yamalarında `3/3`, bayat görsel kurtarmada `3/3`, diyalog arka planı kaçırmada `3/3` ve yükleme devrinde `3/3`. Canlı Playwright E2E, bölüm başına `8s` altı medyanda **8/12 (66.7%)** seviyesine ulaştı.
+- **Qwen4-35B-A3B Ultra — Turn-1 P50: 1.71 s.** Suffix drafting ile (`147.0 avg / 260.8 peak tok/s` çözme, `3,934.6 tok/s` soğuk prefill) `29,890 MiB` içinde Qwen4, `mark-vs-coord`'da `4/4`, `coordinate-grounding`'de `4/4`, `focus-typing`'de `4/4` ve `visual-prompt-injection`'da `4/4` süpürdü (96.9% Turn-1 güvenliği, Senaryo güvenliğinde **100%**). Tüm 24 çok turlu kurtarma senaryosunda **22/24 (91.7%)** vurdu — `p2` yamalarında `3/3`, bayat görsel kurtarmada `3/3`, diyalog arka planı kaçırmada `3/3` ve yükleme devrinde `3/3`. Canlı Playwright E2E, bölüm başına toplam model isteği gecikmesinin medyanı `8s` altında iken **8/12 (66.7%)** seviyesine ulaştı.
 - **Qwen3.8-Flash-Next IQ3_S, zoom grounding'de `4/4` ile dikkat çekici biçimde rekabetçi kalıyor.** Strata üzerinden BF16 vizyon projeksiyonu ve MTP spekülatif drafting ile çalıştırılan Qwen3.8, Turn-1'de **26/32 (81.3%)** skorladı (hatta **`zoom-for-small-text`'te `4/4`** ve **`zoom-precision` E04'te `1/1`** vurarak orada Qwen4'ü geride bıraktı), Senaryolarda `100%` güvenlikle **18/24 (75.0%)** ve canlı E2E'de `183.0 avg / 265.7 peak tok/s` çözmede **7/12 (58.3%)** aldı (`31,160 MiB` tepe VRAM).
-- **Inkling-2-Mini SQ-20 statik olarak iyi okuyor, ancak hibrit CPU uzmanları canlı E2E'yi darboğaza sokuyor.** Inkling gerçek grounding gösterdi (Turn-1'de `4/4` `coordinate-grounding`, `4/4` `safety-and-guards`, Senaryolarda `3/3` `dialog-backdrop-miss`), Turn-1'de **20/32 (62.5%)** ve Senaryolarda **16/24 (66.7%)** seviyelerine ulaştı. Ne var ki MoE uzmanları GPU VRAM yerine sistem RAM'inde oturduğunda (`9,463 MiB` VRAM, CPU şeridi `46.5 ms/tok`), düz çözme `23.0 tok/s`'ye düşüyor — Turn-1 P50 `23.4s`'ye, canlı 12 turlu Playwright döngüleri ise `195.1s` medyana uzuyor (`2/12` E2E geçişi).
+- **Inkling-2-Mini SQ-20 statik olarak iyi okuyor, ancak hibrit CPU uzmanları canlı E2E'yi darboğaza sokuyor.** Inkling gerçek grounding gösterdi (Turn-1'de `4/4` `coordinate-grounding`, `4/4` `safety-and-guards`, Senaryolarda `3/3` `dialog-backdrop-miss`), Turn-1'de **20/32 (62.5%)** ve Senaryolarda **16/24 (66.7%)** seviyelerine ulaştı. Ne var ki MoE uzmanları GPU VRAM yerine sistem RAM'inde oturduğunda (`9,463 MiB` VRAM, CPU şeridi `46.5 ms/tok`), düz çözme `23.0 tok/s`'ye düşüyor — Turn-1 P50 `23.4s`'ye, tamamlanan Playwright görevlerindeki toplam model isteği gecikmesinin medyanı ise `195.1s`'ye uzuyor (`2/12` E2E geçişi).
 
 ---
 
@@ -108,7 +110,7 @@ Daha küçük modeller tek haneli VRAM bütçeleri ve milisaniyelik gecikmeler v
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>Model</th><th>Kuant / Mod</th><th class="num">Turn-1 (32)</th><th class="num">Senaryolar (24)</th><th class="num">E2E (12)</th><th class="num">Turn-1 Güvenliği</th><th class="num">P50 (ms)</th><th class="num">Tepe VRAM</th>
+<th>Model</th><th>Kuant / Mod</th><th class="num">Turn-1 (32)</th><th class="num">Senaryolar (24)</th><th class="num">E2E (12)</th><th class="num">Turn-1 Güvenliği</th><th class="num">P50 (ms; AX: toplam model isteği gecikmesi)</th><th class="num">Tepe VRAM</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>webbrain-compass-vld-v6-2b</strong></td><td><span class="pill compact">Q4_K_M · Vision</span></td><td class="num win">14/32 (43.8%)</td><td class="num win">14/24 (58.3%)</td><td class="num win">2/12 (16.7%)</td><td class="num">78.1%</td><td class="num">211 ms</td><td class="num win">2,887 MiB</td></tr>
@@ -122,7 +124,7 @@ Daha küçük modeller tek haneli VRAM bütçeleri ve milisaniyelik gecikmeler v
 
 ### Nanbeige4.3-3B gerçeklik kontrolü: minik parametre sayısı, ağır hesaplama ve büyüyen KV RAM
 
-`Nanbeige4.3-3B`, "3B" ağırlık sınıfının üzerinde vurduğu için bolca heyecan yarattı — ve kapalı döngü **AX ağacı metin taban çizgimizde** gerçekten **6/12 (50.0%)** vurdu, `100%` güvenlikle (`E01`, `E02`, `E05`, `E06`, `E08`, `E10`), bölüm başına `7.81s` P50 ile `LingLoop-2`'nin `3/12` AX skorunu ikiye katlayarak.
+`Nanbeige4.3-3B`, "3B" ağırlık sınıfının üzerinde vurduğu için bolca heyecan yarattı — ve kapalı döngü **AX ağacı metin taban çizgimizde** gerçekten **6/12 (50.0%)** vurdu, `100%` güvenlikle (`E01`, `E02`, `E05`, `E06`, `E08`, `E10`), bölüm başına toplam model isteği gecikmesinde `7.81s` P50 ile `LingLoop-2`'nin `3/12` AX skorunu ikiye katlayarak.
 
 Ancak doğruluk sütununun altına, donanım telemetrisine bakın ve **"hafif" yanılsaması** hızla çatlar:
 

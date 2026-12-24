@@ -15,6 +15,25 @@ Modern replacement for the legacy AX-tree-only suites in `test/llm/` and the cap
 | **B: Vision Multi-Turn Recovery** | `run-scenarios.mjs` | 24 | `"no visible change"`, `p<n>` patch coords, `z<n>` zoom grounding, `stale_image`/`stale_area`, `dialogBackground` miss, `uploadHandoff`, disabled controls, CAPTCHA & visual injection | `--freeze`, live, or `--unprotected` |
 | **C: Local Playwright E2E** | `run-e2e.mjs` | 12 | Full multi-turn browser apps (e-commerce, inbox, paginated ledger, 6px zoom, hover menu, slider drag, modal/date/select, upload handoff, parallel `fetch_url`, visual injection, clarify guard) | `vision` (default) or `ax` baseline |
 
+## Timing metrics
+
+Track C measures two distinct quantities. `taskWallMs` uses a monotonic clock
+from the ready fixture until DOM verification finishes (or the episode errors),
+including initial observation, model retries, browser actions and verification,
+but excluding initial navigation and context teardown. `modelRequestLatencyMs`
+retains the historical `elapsedMs` meaning: sum of successful model-response
+request latencies (excludes retry/backoff and browser work). The archived Dec 16
+V51 results contain only the latter, not task wall time.
+
+Reports show P50/P95 model request latency over completed (non-error) episodes,
+including failed verifications, and task wall P50/P95 over all timed episodes
+(including errors/timeouts), plus the passing-only subset and sample counts.
+Always compare these with pass rate, error and timeout counts. Historical
+summaries without wall-time samples display a dash, never an inferred duration.
+For paired timing comparisons use the same fixtures, model, prompts, hardware,
+and settings except for the intervention; measure A/A noise first and separate
+cold starts from warmed runs.
+
 ## Quick Commands
 
 ### 1. Validate locally (no API key / no paid calls)

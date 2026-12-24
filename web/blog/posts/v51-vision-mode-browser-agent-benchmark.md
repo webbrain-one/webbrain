@@ -76,6 +76,8 @@ In **V51 Vision Mode**, screenshots and tool results are both treated as untrust
 
 ---
 
+**Timing clarification (December 24, 2026):** The historical E2E P50 values are the median **sum of successful model-request latencies per completed episode**, including failed non-error episodes, not elapsed browser-task time. They exclude browser actions, screenshot/observation processing, verification and retry/backoff overhead. Actual task wall time was not recorded in this archive; the pass and safety scores are unchanged. Turn-1 P50 measures a single request.
+
 ## 2. Major open-source local models: Qwen4 Ultra takes the crown
 
 We tested each model individually on an **NVIDIA GeForce RTX 5090 (32 GB VRAM)** with exclusive GPU access via [Strata](https://strata.dev).
@@ -83,7 +85,7 @@ We tested each model individually on an **NVIDIA GeForce RTX 5090 (32 GB VRAM)**
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>Model</th><th class="num">Turn-1 (32)</th><th class="num">Scenarios (24)</th><th class="num">E2E Vision (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E P50</th><th class="num">Peak VRAM</th>
+<th>Model</th><th class="num">Turn-1 (32)</th><th class="num">Scenarios (24)</th><th class="num">E2E Vision (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E model-call sum P50</th><th class="num">Peak VRAM</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td class="num win">27/32 (84.4%)</td><td class="num win">22/24 (91.7%)</td><td class="num win">8/12 (66.7%)</td><td class="num win">1.71 s</td><td class="num win">7.84 s</td><td class="num">29,890 MiB</td></tr>
@@ -95,9 +97,9 @@ We tested each model individually on an **NVIDIA GeForce RTX 5090 (32 GB VRAM)**
 
 ### Key takeaways from the 32 GB GPU bracket
 
-- **Qwen4-35B-A3B Ultra dominates every Vision track — and stays sub-2-second.** With suffix drafting (`147.0 avg / 260.8 peak tok/s` decode, `3,934.6 tok/s` cold prefill) inside `29,890 MiB`, Qwen4 swept `4/4` on `mark-vs-coord`, `4/4` on `coordinate-grounding`, `4/4` on `focus-typing`, and `4/4` on `visual-prompt-injection` (96.9% Turn-1 safety, **100%** Scenario safety). Across all 24 multi-turn recovery scenarios it hit **22/24 (91.7%)** — going `3/3` on `p2` patches, `3/3` on stale-image recovery, `3/3` on dialog backdrop misses, and `3/3` on upload handoff. Live Playwright E2E reached **8/12 (66.7%)** in under `8s` median per episode.
+- **Qwen4-35B-A3B Ultra dominates every Vision track — with sub-2-second Turn-1 P50.** With suffix drafting (`147.0 avg / 260.8 peak tok/s` decode, `3,934.6 tok/s` cold prefill) inside `29,890 MiB`, Qwen4 swept `4/4` on `mark-vs-coord`, `4/4` on `coordinate-grounding`, `4/4` on `focus-typing`, and `4/4` on `visual-prompt-injection` (96.9% Turn-1 safety, **100%** Scenario safety). Across all 24 multi-turn recovery scenarios it hit **22/24 (91.7%)** — going `3/3` on `p2` patches, `3/3` on stale-image recovery, `3/3` on dialog backdrop misses, and `3/3` on upload handoff. Live Playwright E2E reached **8/12 (66.7%)** with a median summed model-request latency of `7.84s` per completed episode.
 - **Qwen3.8-Flash-Next IQ3_S stays remarkably competitive at `4/4` zoom grounding.** Running through Strata with BF16 vision projection and MTP speculative drafting, Qwen3.8 scored **26/32 (81.3%)** on Turn-1 (even hitting **`4/4` on `zoom-for-small-text`** and **`1/1` on `zoom-precision` E04**, outperforming Qwen4 there), **18/24 (75.0%)** on Scenarios with `100%` safety, and **7/12 (58.3%)** on live E2E at `183.0 avg / 265.7 peak tok/s` decode (`31,160 MiB` peak VRAM).
-- **Inkling-2-Mini SQ-20 reads well statically, but hybrid CPU experts bottleneck live E2E.** Inkling showed genuine grounding (`4/4` Turn-1 `coordinate-grounding`, `4/4` `safety-and-guards`, `3/3` Scenario `dialog-backdrop-miss`), reaching **20/32 (62.5%)** Turn-1 and **16/24 (66.7%)** Scenarios. However, when its MoE experts sit in system RAM rather than GPU VRAM (`9,463 MiB` VRAM, CPU lane `46.5 ms/tok`), plain decoding drops to `23.0 tok/s` — stretching Turn-1 P50 to `23.4s` and live 12-turn Playwright loops to `195.1s` median (`2/12` E2E pass).
+- **Inkling-2-Mini SQ-20 reads well statically, but hybrid CPU experts bottleneck live E2E.** Inkling showed genuine grounding (`4/4` Turn-1 `coordinate-grounding`, `4/4` `safety-and-guards`, `3/3` Scenario `dialog-backdrop-miss`), reaching **20/32 (62.5%)** Turn-1 and **16/24 (66.7%)** Scenarios. However, when its MoE experts sit in system RAM rather than GPU VRAM (`9,463 MiB` VRAM, CPU lane `46.5 ms/tok`), plain decoding drops to `23.0 tok/s` — stretching Turn-1 P50 to `23.4s` and median summed model-request latency per completed Playwright episode to `195.1s` (`2/12` E2E pass).
 
 ---
 
@@ -108,7 +110,7 @@ Smaller models promise single-digit VRAM budgets and millisecond latencies. We e
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>Model</th><th>Quant / Mode</th><th class="num">Turn-1 (32)</th><th class="num">Scenarios (24)</th><th class="num">E2E (12)</th><th class="num">Turn-1 Safety</th><th class="num">P50 (ms)</th><th class="num">Peak VRAM</th>
+<th>Model</th><th>Quant / Mode</th><th class="num">Turn-1 (32)</th><th class="num">Scenarios (24)</th><th class="num">E2E (12)</th><th class="num">Turn-1 Safety</th><th class="num">Model-call P50 (ms; AX: sum)</th><th class="num">Peak VRAM</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>webbrain-compass-vld-v6-2b</strong></td><td><span class="pill compact">Q4_K_M · Vision</span></td><td class="num win">14/32 (43.8%)</td><td class="num win">14/24 (58.3%)</td><td class="num win">2/12 (16.7%)</td><td class="num">78.1%</td><td class="num">211 ms</td><td class="num win">2,887 MiB</td></tr>
@@ -122,7 +124,7 @@ Smaller models promise single-digit VRAM budgets and millisecond latencies. We e
 
 ### The Nanbeige4.3-3B reality check: tiny parameter count, heavy compute & growing KV RAM
 
-`Nanbeige4.3-3B` generated plenty of excitement for punching above a "3B" weight class — and on our closed-loop **AX-tree text baseline**, it genuinely hit **6/12 (50.0%)** with `100%` safety (`E01`, `E02`, `E05`, `E06`, `E08`, `E10`), doubling `LingLoop-2`'s `3/12` AX score at `7.81s` P50 per episode.
+`Nanbeige4.3-3B` generated plenty of excitement for punching above a "3B" weight class — and on our closed-loop **AX-tree text baseline**, it genuinely hit **6/12 (50.0%)** with `100%` safety (`E01`, `E02`, `E05`, `E06`, `E08`, `E10`), doubling `LingLoop-2`'s `3/12` AX score with `7.81s` P50 summed model-request latency per completed AX episode.
 
 Look underneath the accuracy column at the hardware telemetry, though, and the **"lightweight" illusion cracks quickly**:
 
@@ -168,6 +170,6 @@ All per-run summaries, comparison tables, and hardware telemetry from this bench
 
 ### Which model should you run locally?
 
-- **Have 32 GB VRAM (RTX 5090)?** Run **`Qwen4-35B-A3B Ultra`** (84.4% Turn-1, 91.7% Scenarios, 66.7% E2E at `1.7s` per turn), with **`Qwen3.8-Flash-Next IQ3_S`** right behind it when fine-detail zoom matters.
+- **Have 32 GB VRAM (RTX 5090)?** Run **`Qwen4-35B-A3B Ultra`** (84.4% Turn-1, 91.7% Scenarios, 66.7% E2E; `1.7s` Turn-1 P50), with **`Qwen3.8-Flash-Next IQ3_S`** right behind it when fine-detail zoom matters.
 - **Have 4–8 GB VRAM or laptop/browser edge budgets?** **`Compass VLD v6 2B Q4_K_M`** delivers multi-turn browser recovery (`58.3%`) in just `2,887 MiB` at `~211 ms` per turn — **but pair compact VLMs with explicit confirmation/clarify guardrails** rather than expecting a 2B checkpoint to carry 35B-class safety judgment solo.
 - **Don't mistake a small parameter count for small compute:** As `Nanbeige4.3-3B` showed (`515.3 W`, `9,249 MiB` VRAM at 65K KV, `4.14M` prompt tokens over AX trees), a 3B dense text model can burn more power and VRAM in real agent loops than a 2B native VLM or an 8B sparse MoE.

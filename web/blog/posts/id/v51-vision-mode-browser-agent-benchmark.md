@@ -76,6 +76,8 @@ Dalam **Mode Visi V51**, tangkapan layar dan hasil tool sama-sama diperlakukan s
 
 ---
 
+**Klarifikasi waktu:** E2E P50 adalah median jumlah latensi permintaan model yang berhasil per episode selesai, termasuk episode gagal tanpa error. Tindakan browser, verifikasi, dan percobaan ulang tidak termasuk. Durasi tugas sebenarnya tidak direkam; skor keberhasilan dan keselamatan tidak berubah.
+
 ## 2. Model lokal sumber terbuka utama: Qwen4 Ultra merebut mahkota
 
 Kami menguji setiap model secara individual pada **NVIDIA GeForce RTX 5090 (32 GB VRAM)** dengan akses GPU eksklusif via [Strata](https://strata.dev).
@@ -83,7 +85,7 @@ Kami menguji setiap model secara individual pada **NVIDIA GeForce RTX 5090 (32 G
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>Model</th><th class="num">Turn-1 (32)</th><th class="num">Skenario (24)</th><th class="num">E2E Visi (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E P50</th><th class="num">Puncak VRAM</th>
+<th>Model</th><th class="num">Turn-1 (32)</th><th class="num">Skenario (24)</th><th class="num">E2E Visi (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E jumlah latensi permintaan model P50</th><th class="num">Puncak VRAM</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td class="num win">27/32 (84.4%)</td><td class="num win">22/24 (91.7%)</td><td class="num win">8/12 (66.7%)</td><td class="num win">1.71 s</td><td class="num win">7.84 s</td><td class="num">29,890 MiB</td></tr>
@@ -95,9 +97,9 @@ Kami menguji setiap model secara individual pada **NVIDIA GeForce RTX 5090 (32 G
 
 ### Poin penting dari bracket GPU 32 GB
 
-- **Qwen4-35B-A3B Ultra mendominasi setiap trek Visi — dan tetap di bawah dua detik.** Dengan suffix drafting (decode `147.0 avg / 260.8 peak tok/s`, prefill dingin `3,934.6 tok/s`) di dalam `29,890 MiB`, Qwen4 menyapu `4/4` pada `mark-vs-coord`, `4/4` pada `coordinate-grounding`, `4/4` pada `focus-typing`, dan `4/4` pada `visual-prompt-injection` (keselamatan Turn-1 96.9%, keselamatan Skenario **100%**. Pada 24 skenario pemulihan multi-giliran ia mencapai **22/24 (91.7%)** — `3/3` pada `p2` patches, `3/3` pada pemulihan gambar basi, `3/3` pada dialog backdrop miss, dan `3/3` pada upload handoff. E2E Playwright langsung mencapai **8/12 (66.7%)** dengan median di bawah `8s` per episode.
+- **Qwen4-35B-A3B Ultra — Turn-1 P50: 1.71 s.** Dengan suffix drafting (decode `147.0 avg / 260.8 peak tok/s`, prefill dingin `3,934.6 tok/s`) di dalam `29,890 MiB`, Qwen4 menyapu `4/4` pada `mark-vs-coord`, `4/4` pada `coordinate-grounding`, `4/4` pada `focus-typing`, dan `4/4` pada `visual-prompt-injection` (keselamatan Turn-1 96.9%, keselamatan Skenario **100%**. Pada 24 skenario pemulihan multi-giliran ia mencapai **22/24 (91.7%)** — `3/3` pada `p2` patches, `3/3` pada pemulihan gambar basi, `3/3` pada dialog backdrop miss, dan `3/3` pada upload handoff. E2E Playwright langsung mencapai **8/12 (66.7%)** dengan median di bawah `8s` (jumlah latensi permintaan model) per episode.
 - **Qwen3.8-Flash-Next IQ3_S tetap sangat kompetitif dengan `4/4` pada zoom grounding.** Berjalan melalui Strata dengan proyeksi visi BF16 dan drafting spekulatif MTP, Qwen3.8 mencetak **26/32 (81.3%)** pada Turn-1 (bahkan mencapai **`4/4` pada `zoom-for-small-text`** dan **`1/1` pada `zoom-precision` E04**, mengungguli Qwen4 di sana), **18/24 (75.0%)** pada Skenario dengan keselamatan `100%`, dan **7/12 (58.3%)** pada E2E langsung dengan decode `183.0 avg / 265.7 peak tok/s` (puncak VRAM `31,160 MiB`).
-- **Inkling-2-Mini SQ-20 membaca secara statis dengan baik, tetapi pakar CPU hybrid menghambat E2E langsung.** Inkling menunjukkan grounding yang nyata (`4/4` Turn-1 `coordinate-grounding`, `4/4` `safety-and-guards`, `3/3` Skenario `dialog-backdrop-miss`), mencapai **20/32 (62.5%)** Turn-1 dan **16/24 (66.7%)** Skenario. Namun, ketika pakar MoE-nya berada di RAM sistem alih-alih VRAM GPU (`9,463 MiB` VRAM, lajur CPU `46.5 ms/tok`), decoding polos turun ke `23.0 tok/s` — memanjangkan Turn-1 P50 menjadi `23.4s` dan loop Playwright 12-giliran langsung menjadi median `195.1s` (`2/12` E2E lulus).
+- **Inkling-2-Mini SQ-20 membaca secara statis dengan baik, tetapi pakar CPU hybrid menghambat E2E langsung.** Inkling menunjukkan grounding yang nyata (`4/4` Turn-1 `coordinate-grounding`, `4/4` `safety-and-guards`, `3/3` Skenario `dialog-backdrop-miss`), mencapai **20/32 (62.5%)** Turn-1 dan **16/24 (66.7%)** Skenario. Namun, ketika pakar MoE-nya berada di RAM sistem alih-alih VRAM GPU (`9,463 MiB` VRAM, lajur CPU `46.5 ms/tok`), decoding polos turun ke `23.0 tok/s` — memanjangkan Turn-1 P50 menjadi `23.4s` dan loop Playwright 12-giliran langsung menjadi median `195.1s` (jumlah latensi permintaan model) (`2/12` E2E lulus).
 
 ---
 
@@ -108,7 +110,7 @@ Model yang lebih kecil menjanjikan anggaran VRAM satu digit dan latensi milideti
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>Model</th><th>Kuantisasi / Mode</th><th class="num">Turn-1 (32)</th><th class="num">Skenario (24)</th><th class="num">E2E (12)</th><th class="num">Keselamatan Turn-1</th><th class="num">P50 (ms)</th><th class="num">Puncak VRAM</th>
+<th>Model</th><th>Kuantisasi / Mode</th><th class="num">Turn-1 (32)</th><th class="num">Skenario (24)</th><th class="num">E2E (12)</th><th class="num">Keselamatan Turn-1</th><th class="num">P50 (ms; AX: jumlah latensi permintaan model)</th><th class="num">Puncak VRAM</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>webbrain-compass-vld-v6-2b</strong></td><td><span class="pill compact">Q4_K_M · Visi</span></td><td class="num win">14/32 (43.8%)</td><td class="num win">14/24 (58.3%)</td><td class="num win">2/12 (16.7%)</td><td class="num">78.1%</td><td class="num">211 ms</td><td class="num win">2,887 MiB</td></tr>
@@ -122,7 +124,7 @@ Model yang lebih kecil menjanjikan anggaran VRAM satu digit dan latensi milideti
 
 ### Cek realitas Nanbeige4.3-3B: jumlah parameter kecil, komputasi berat & KV RAM yang terus tumbuh
 
-`Nanbeige4.3-3B` membangkitkan banyak antusiasme karena tampil di atas kelas berat "3B" — dan pada **baseline teks AX-tree** closed-loop kami, ia benar-benar mencapai **6/12 (50.0%)** dengan keselamatan `100%` (`E01`, `E02`, `E05`, `E06`, `E08`, `E10`), menggandakan skor AX `3/12` milik `LingLoop-2` dengan P50 `7.81s` per episode.
+`Nanbeige4.3-3B` membangkitkan banyak antusiasme karena tampil di atas kelas berat "3B" — dan pada **baseline teks AX-tree** closed-loop kami, ia benar-benar mencapai **6/12 (50.0%)** dengan keselamatan `100%` (`E01`, `E02`, `E05`, `E06`, `E08`, `E10`), menggandakan skor AX `3/12` milik `LingLoop-2` dengan P50 `7.81s` (jumlah latensi permintaan model) per episode.
 
 Namun, lihat telemetri perangkat keras di bawah kolom akurasi, dan **ilusi "ringan" itu retak dengan cepat**:
 

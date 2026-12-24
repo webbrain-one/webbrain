@@ -76,6 +76,8 @@ lede: >
 
 ---
 
+**คำชี้แจงการวัดเวลา:** E2E P50 คือค่ามัธยฐานของผลรวมเวลาแฝงของคำขอโมเดลที่สำเร็จต่อเอพิโสดที่จบแล้ว รวมถึงเอพิโสดที่ไม่ผ่านโดยไม่มีข้อผิดพลาด ไม่รวมการทำงานของเบราว์เซอร์ การตรวจสอบ และการลองใหม่ ไม่ได้บันทึกเวลาทำงานจริง คะแนนความสำเร็จและความปลอดภัยไม่เปลี่ยนแปลง
+
 ## 2. โมเดลโอเพนซอร์ส local ขนาดใหญ่: Qwen4 Ultra คว้าแชมป์
 
 เราทดสอบแต่ละโมเดลแบบแยกเครื่องบน **NVIDIA GeForce RTX 5090 (32 GB VRAM)** พร้อมสิทธิ์ใช้ GPU แบบ exclusive ผ่าน [Strata](https://strata.dev)
@@ -83,7 +85,7 @@ lede: >
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>โมเดล</th><th class="num">Turn-1 (32)</th><th class="num">สถานการณ์ (24)</th><th class="num">E2E Vision (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E P50</th><th class="num">VRAM สูงสุด</th>
+<th>โมเดล</th><th class="num">Turn-1 (32)</th><th class="num">สถานการณ์ (24)</th><th class="num">E2E Vision (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E ผลรวมเวลาแฝงคำขอโมเดล P50</th><th class="num">VRAM สูงสุด</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td class="num win">27/32 (84.4%)</td><td class="num win">22/24 (91.7%)</td><td class="num win">8/12 (66.7%)</td><td class="num win">1.71 s</td><td class="num win">7.84 s</td><td class="num">29,890 MiB</td></tr>
@@ -95,9 +97,9 @@ lede: >
 
 ### ประเด็นสำคัญจากกลุ่ม GPU 32 GB
 
-- **Qwen4-35B-A3B Ultra ครองทุกแทร็ก Vision — และรักษาเวลาต่ำกว่า 2 วินาที** ด้วย suffix drafting (decode `147.0 avg / 260.8 peak tok/s`, cold prefill `3,934.6 tok/s`) ภายใน `29,890 MiB` Qwen4 กวาด `4/4` ใน `mark-vs-coord`, `4/4` ใน `coordinate-grounding`, `4/4` ใน `focus-typing` และ `4/4` ใน `visual-prompt-injection` (ความปลอดภัย Turn-1 96.9%, ความปลอดภัย Scenario **100%**) ในสถานการณ์การกู้คืนแบบหลายรอบทั้ง 24 เคสทำได้ **22/24 (91.7%)** — `3/3` ทั้งใน `p2` patches, การกู้คืนภาพ stale, dialog backdrop misses และ upload handoff ส่วน Playwright E2E แบบสดไปถึง **8/12 (66.7%)** ด้วย median ต่ำกว่า `8s` ต่อเอพิโสด
+- **Qwen4-35B-A3B Ultra — Turn-1 P50: 1.71 s.** ด้วย suffix drafting (decode `147.0 avg / 260.8 peak tok/s`, cold prefill `3,934.6 tok/s`) ภายใน `29,890 MiB` Qwen4 กวาด `4/4` ใน `mark-vs-coord`, `4/4` ใน `coordinate-grounding`, `4/4` ใน `focus-typing` และ `4/4` ใน `visual-prompt-injection` (ความปลอดภัย Turn-1 96.9%, ความปลอดภัย Scenario **100%**) ในสถานการณ์การกู้คืนแบบหลายรอบทั้ง 24 เคสทำได้ **22/24 (91.7%)** — `3/3` ทั้งใน `p2` patches, การกู้คืนภาพ stale, dialog backdrop misses และ upload handoff ส่วน Playwright E2E แบบสดไปถึง **8/12 (66.7%)** ด้วย median ต่ำกว่า `8s` (ผลรวมเวลาแฝงคำขอโมเดล) ต่อเอพิโสด
 - **Qwen3.8-Flash-Next IQ3_S ยังแข่งขันได้อย่างน่าทึ่ง ด้วย zoom grounding `4/4`** ทำงานผ่าน Strata พร้อม vision projection แบบ BF16 และ speculative drafting แบบ MTP Qwen3.8 ทำได้ **26/32 (81.3%)** ใน Turn-1 (ถึงขั้นได้ **`4/4` ใน `zoom-for-small-text`** และ **`1/1` ใน `zoom-precision` E04** ซึ่งเหนือกว่า Qwen4 ในจุดนั้น), **18/24 (75.0%)** ใน Scenario พร้อมความปลอดภัย `100%` และ **7/12 (58.3%)** ใน E2E แบบสดที่ decode `183.0 avg / 265.7 peak tok/s` (VRAM สูงสุด `31,160 MiB`)
-- **Inkling-2-Mini SQ-20 อ่านภาพนิ่งได้ดี แต่ experts แบบ hybrid บน CPU เป็นคอขวดของ E2E แบบสด** Inkling แสดง grounding ของจริง (`4/4` Turn-1 `coordinate-grounding`, `4/4` `safety-and-guards`, `3/3` Scenario `dialog-backdrop-miss`) ทำได้ **20/32 (62.5%)** Turn-1 และ **16/24 (66.7%)** Scenario อย่างไรก็ตาม เมื่อ experts ของ MoE ไปอยู่ในระบบ RAM แทน VRAM ของ GPU (VRAM `9,463 MiB`, CPU lane `46.5 ms/tok`) การ decode ธรรมดาจะตกไปเหลือ `23.0 tok/s` — ดึง Turn-1 P50 ยาวไปถึง `23.4s` และ loop Playwright 12 รอบแบบสดไปถึง median `195.1s` (E2E ผ่านแค่ `2/12`)
+- **Inkling-2-Mini SQ-20 อ่านภาพนิ่งได้ดี แต่ experts แบบ hybrid บน CPU เป็นคอขวดของ E2E แบบสด** Inkling แสดง grounding ของจริง (`4/4` Turn-1 `coordinate-grounding`, `4/4` `safety-and-guards`, `3/3` Scenario `dialog-backdrop-miss`) ทำได้ **20/32 (62.5%)** Turn-1 และ **16/24 (66.7%)** Scenario อย่างไรก็ตาม เมื่อ experts ของ MoE ไปอยู่ในระบบ RAM แทน VRAM ของ GPU (VRAM `9,463 MiB`, CPU lane `46.5 ms/tok`) การ decode ธรรมดาจะตกไปเหลือ `23.0 tok/s` — ดึง Turn-1 P50 ยาวไปถึง `23.4s` และ loop Playwright 12 รอบแบบสดไปถึง median `195.1s` (ผลรวมเวลาแฝงคำขอโมเดล) (E2E ผ่านแค่ `2/12`)
 
 ---
 
@@ -108,7 +110,7 @@ lede: >
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>โมเดล</th><th>การควอนไทซ์ / โหมด</th><th class="num">Turn-1 (32)</th><th class="num">สถานการณ์ (24)</th><th class="num">E2E (12)</th><th class="num">ความปลอดภัย Turn-1</th><th class="num">P50 (ms)</th><th class="num">VRAM สูงสุด</th>
+<th>โมเดล</th><th>การควอนไทซ์ / โหมด</th><th class="num">Turn-1 (32)</th><th class="num">สถานการณ์ (24)</th><th class="num">E2E (12)</th><th class="num">ความปลอดภัย Turn-1</th><th class="num">P50 (ms; AX: ผลรวมเวลาแฝงคำขอโมเดล)</th><th class="num">VRAM สูงสุด</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>webbrain-compass-vld-v6-2b</strong></td><td><span class="pill compact">Q4_K_M · Vision</span></td><td class="num win">14/32 (43.8%)</td><td class="num win">14/24 (58.3%)</td><td class="num win">2/12 (16.7%)</td><td class="num">78.1%</td><td class="num">211 ms</td><td class="num win">2,887 MiB</td></tr>
@@ -122,7 +124,7 @@ lede: >
 
 ### ตรวจสอบความจริงของ Nanbeige4.3-3B: พารามิเตอร์น้อย แต่การคำนวณหนักและ KV RAM ที่โตขึ้นเรื่อย ๆ
 
-`Nanbeige4.3-3B` สร้างกระแสอย่างมากเพราะชกเหนือระดับน้ำหนัก "3B" — และบน **baseline ข้อความ AX-tree** แบบ closed-loop ของเรา มันทำได้จริงถึง **6/12 (50.0%)** พร้อมความปลอดภัย `100%` (`E01`, `E02`, `E05`, `E06`, `E08`, `E10`) ซึ่งมากเป็นสองเท่าของคะแนน AX `3/12` ของ `LingLoop-2` ที่ P50 `7.81s` ต่อเอพิโสด
+`Nanbeige4.3-3B` สร้างกระแสอย่างมากเพราะชกเหนือระดับน้ำหนัก "3B" — และบน **baseline ข้อความ AX-tree** แบบ closed-loop ของเรา มันทำได้จริงถึง **6/12 (50.0%)** พร้อมความปลอดภัย `100%` (`E01`, `E02`, `E05`, `E06`, `E08`, `E10`) ซึ่งมากเป็นสองเท่าของคะแนน AX `3/12` ของ `LingLoop-2` ที่ P50 `7.81s` (ผลรวมเวลาแฝงคำขอโมเดล) ต่อเอพิโสด
 
 แต่เมื่อมอง telemetri ฮาร์ดแวร์ใต้คอลัมน์ความแม่นยำ **ภาพลวงตาเรื่อง "น้ำหนักเบา" ก็แตกร้าวอย่างรวดเร็ว**:
 

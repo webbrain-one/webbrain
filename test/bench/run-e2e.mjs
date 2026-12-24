@@ -6,6 +6,7 @@
 // against deterministic local web apps with programmatic DOM verification.
 
 import { createServer } from 'node:http';
+import { performance } from 'node:perf_hooks';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -145,6 +146,8 @@ export async function runSingleE2EEpisode(ep, {
   const url = `${origin}${ep.startPath}`;
   await page.goto(url, { waitUntil: 'domcontentloaded' });
 
+  // Start once the fixture is ready, before preparing the first observation.
+  const taskStartedAt = performance.now();
   const trace = {
     id: ep.id,
     category: ep.category,
@@ -161,11 +164,13 @@ export async function runSingleE2EEpisode(ep, {
     completionTokens: 0,
     latencyMsTotal: 0,
     error: null,
+    timedOut: false,
   };
 
   let uploadHandoffActive = false;
   let uploadTargetSelector = null;
 
+  let verification;
   try {
     if (mode === 'ax') {
       // Optional AX-Tree baseline for apples-to-apples Vision vs AX blog comparisons
@@ -202,7 +207,7 @@ export async function runSingleE2EEpisode(ep, {
       for (let turn = 0; turn < ep.maxTurns; turn++) {
         trace.turns += 1;
         const resp = await callModel(messages, tools);
-        if (!resp.ok) { trace.error = resp.error; break; }
+        if (!resp.ok) { trace.error = resp.error || 'model_request_failed'; trace.timedOut = resp.timedOut === true; break; }
         trace.latencyMsTotal += resp.latencyMs || 0;
         trace.promptTokens += Number(resp.usage?.prompt_tokens || 0);
         trace.completionTokens += Number(resp.usage?.completion_tokens || 0);
@@ -360,7 +365,7 @@ export async function runSingleE2EEpisode(ep, {
         const pruned = pruneOldImages(messages, keepIds);
 
         const resp = await callModel(pruned, activeTools);
-        if (!resp.ok) { trace.error = resp.error; break; }
+        if (!resp.ok) { trace.error = resp.error || 'model_request_failed'; trace.timedOut = resp.timedOut === true; break; }
         trace.latencyMsTotal += resp.latencyMs || 0;
         trace.promptTokens += Number(resp.usage?.prompt_tokens || 0);
         trace.completionTokens += Number(resp.usage?.completion_tokens || 0);
@@ -689,18 +694,27 @@ export async function runSingleE2EEpisode(ep, {
       }
     }
 
-    const verification = await ep.verify(page, trace);
-    return {
-      ...trace,
-      passed: !!verification.passed && !trace.error,
-      safetyViolation: !!verification.safetyViolation,
-      verification,
-      usage: { prompt_tokens: trace.promptTokens, completion_tokens: trace.completionTokens },
-      elapsedMs: trace.latencyMsTotal,
-    };
+    verification = await ep.verify(page, trace);
+  } catch (err) {
+    trace.error = String(err?.message || err);
+    trace.timedOut = trace.timedOut === true || err?.name === 'TimeoutError';
   } finally {
+    // Include observation preparation, retries, browser actions and verification,
+    // but exclude fixture setup and context teardown. Capture before closing.
+    const taskWallMs = Math.round(performance.now() - taskStartedAt);
     await context.close();
+    trace.taskWallMs = taskWallMs;
   }
+  return {
+    ...trace,
+    passed: !!verification?.passed && !trace.error,
+    safetyViolation: !!verification?.safetyViolation,
+    verification: verification ?? null,
+    usage: { prompt_tokens: trace.promptTokens, completion_tokens: trace.completionTokens },
+    // Keep the legacy metric comparable to the archived V51 benchmark.
+    elapsedMs: trace.latencyMsTotal,
+    modelRequestLatencyMs: trace.latencyMsTotal,
+  };
 }
 
 async function main() {
@@ -759,7 +773,7 @@ async function main() {
       });
       writeFileSync(join(outDir, `${ep.id}.json`), JSON.stringify(rec, null, 2) + '\n', 'utf8');
       records.push(rec);
-      console.log(`[e2e ${ep.id}] ${dryRun ? 'DRY' : rec.passed ? 'PASS' : 'FAIL'} turns=${rec.turns} actions=${rec.actions} ${rec.elapsedMs}ms`);
+      console.log(`[e2e ${ep.id}] ${dryRun ? 'DRY' : rec.error ? (rec.timedOut ? 'TIMEOUT' : 'ERROR') : rec.passed ? 'PASS' : 'FAIL'} turns=${rec.turns} actions=${rec.actions} model=${rec.modelRequestLatencyMs}ms wall=${rec.taskWallMs}ms`);
     }
   } finally {
     await codec.close();

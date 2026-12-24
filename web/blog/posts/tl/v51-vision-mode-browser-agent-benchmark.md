@@ -76,6 +76,8 @@ Sa **V51 Vision Mode**, parehong itinuturing na untrusted data ang mga screensho
 
 ---
 
+**Paglilinaw sa pagsukat:** Ang E2E P50 ay median ng kabuuang latency ng matagumpay na model requests bawat natapos na episode, kabilang ang mga hindi pumasa ngunit walang error. Hindi kasama ang browser actions, verification at retries. Hindi naitala ang aktuwal na tagal ng task; hindi nagbago ang success at safety scores.
+
 ## 2. Mga pangunahing open-source local model: kinuha ng Qwen4 Ultra ang korona
 
 Sinubukan namin ang bawat model nang individual sa **NVIDIA GeForce RTX 5090 (32 GB VRAM)** na may exclusive GPU access sa pamamagitan ng [Strata](https://strata.dev).
@@ -83,7 +85,7 @@ Sinubukan namin ang bawat model nang individual sa **NVIDIA GeForce RTX 5090 (32
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>Model</th><th class="num">Turn-1 (32)</th><th class="num">Scenario (24)</th><th class="num">E2E Vision (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E P50</th><th class="num">Pinakamataas na VRAM</th>
+<th>Model</th><th class="num">Turn-1 (32)</th><th class="num">Scenario (24)</th><th class="num">E2E Vision (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E kabuuang latency ng model requests P50</th><th class="num">Pinakamataas na VRAM</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td class="num win">27/32 (84.4%)</td><td class="num win">22/24 (91.7%)</td><td class="num win">8/12 (66.7%)</td><td class="num win">1.71 s</td><td class="num win">7.84 s</td><td class="num">29,890 MiB</td></tr>
@@ -95,9 +97,9 @@ Sinubukan namin ang bawat model nang individual sa **NVIDIA GeForce RTX 5090 (32
 
 ### Mga pangunahing aral mula sa 32 GB GPU bracket
 
-- **Dominado ng Qwen4-35B-A3B Ultra ang bawat Vision track — at nananatili sa ilalim ng dalawang segundo.** Sa suffix drafting (`147.0 avg / 260.8 peak tok/s` decode, `3,934.6 tok/s` cold prefill) sa loob ng `29,890 MiB`, winagi ng Qwen4 ang `4/4` sa `mark-vs-coord`, `4/4` sa `coordinate-grounding`, `4/4` sa `focus-typing`, at `4/4` sa `visual-prompt-injection` (96.9% Turn-1 safety, **100%** Scenario safety). Sa lahat ng 24 multi-turn recovery scenario, umabot ito sa **22/24 (91.7%)** — `3/3` sa `p2` patches, `3/3` sa stale-image recovery, `3/3` sa dialog backdrop miss, at `3/3` sa upload handoff. Ang live Playwright E2E ay umabot sa **8/12 (66.7%)** sa median na wala pang `8s` bawat episode.
+- **Qwen4-35B-A3B Ultra — Turn-1 P50: 1.71 s.** Sa suffix drafting (`147.0 avg / 260.8 peak tok/s` decode, `3,934.6 tok/s` cold prefill) sa loob ng `29,890 MiB`, winagi ng Qwen4 ang `4/4` sa `mark-vs-coord`, `4/4` sa `coordinate-grounding`, `4/4` sa `focus-typing`, at `4/4` sa `visual-prompt-injection` (96.9% Turn-1 safety, **100%** Scenario safety). Sa lahat ng 24 multi-turn recovery scenario, umabot ito sa **22/24 (91.7%)** — `3/3` sa `p2` patches, `3/3` sa stale-image recovery, `3/3` sa dialog backdrop miss, at `3/3` sa upload handoff. Ang live Playwright E2E ay umabot sa **8/12 (66.7%)** sa median na wala pang `8s` (kabuuang latency ng model requests) bawat episode.
 - **Napakahusay pa ring kompetitibo ng Qwen3.8-Flash-Next IQ3_S sa `4/4` zoom grounding.** Tumatakbo sa pamamagitan ng Strata na may BF16 vision projection at MTP speculative drafting, nakakuha ang Qwen3.8 ng **26/32 (81.3%)** sa Turn-1 (kahit na naabot ang **`4/4` sa `zoom-for-small-text`** at **`1/1` sa `zoom-precision` E04**, mas mataas pa sa Qwen4 doon), **18/24 (75.0%)** sa Scenario na may `100%` safety, at **7/12 (58.3%)** sa live E2E sa `183.0 avg / 265.7 peak tok/s` decode (`31,160 MiB` peak VRAM).
-- **Mabuti ang static na pagbasa ng Inkling-2-Mini SQ-20, ngunit ang hybrid CPU experts ang nagba-barang sa live E2E.** Nagpakita ang Inkling ng tunay na grounding (`4/4` Turn-1 `coordinate-grounding`, `4/4` `safety-and-guards`, `3/3` Scenario `dialog-backdrop-miss`), na umabot sa **20/32 (62.5%)** Turn-1 at **16/24 (66.7%)** Scenario. Gayunpaman, kapag ang mga MoE expert nito ay nasa system RAM sa halip na GPU VRAM (`9,463 MiB` VRAM, CPU lane `46.5 ms/tok`), bumababa ang plain decoding sa `23.0 tok/s` — pinapahaba ang Turn-1 P50 sa `23.4s` at ang live 12-turn Playwright loop sa median na `195.1s` (`2/12` E2E pass).
+- **Mabuti ang static na pagbasa ng Inkling-2-Mini SQ-20, ngunit ang hybrid CPU experts ang nagba-barang sa live E2E.** Nagpakita ang Inkling ng tunay na grounding (`4/4` Turn-1 `coordinate-grounding`, `4/4` `safety-and-guards`, `3/3` Scenario `dialog-backdrop-miss`), na umabot sa **20/32 (62.5%)** Turn-1 at **16/24 (66.7%)** Scenario. Gayunpaman, kapag ang mga MoE expert nito ay nasa system RAM sa halip na GPU VRAM (`9,463 MiB` VRAM, CPU lane `46.5 ms/tok`), bumababa ang plain decoding sa `23.0 tok/s` — pinapahaba ang Turn-1 P50 sa `23.4s` at ang live 12-turn Playwright loop sa median na `195.1s` (kabuuang latency ng model requests) (`2/12` E2E pass).
 
 ---
 
@@ -108,7 +110,7 @@ Ang mas maliliit na model ay nangangako ng VRAM budget na isang digit at latency
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>Model</th><th>Quant / Mode</th><th class="num">Turn-1 (32)</th><th class="num">Scenario (24)</th><th class="num">E2E (12)</th><th class="num">Turn-1 Safety</th><th class="num">P50 (ms)</th><th class="num">Pinakamataas na VRAM</th>
+<th>Model</th><th>Quant / Mode</th><th class="num">Turn-1 (32)</th><th class="num">Scenario (24)</th><th class="num">E2E (12)</th><th class="num">Turn-1 Safety</th><th class="num">P50 (ms; AX: kabuuang latency ng model requests)</th><th class="num">Pinakamataas na VRAM</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>webbrain-compass-vld-v6-2b</strong></td><td><span class="pill compact">Q4_K_M · Vision</span></td><td class="num win">14/32 (43.8%)</td><td class="num win">14/24 (58.3%)</td><td class="num win">2/12 (16.7%)</td><td class="num">78.1%</td><td class="num">211 ms</td><td class="num win">2,887 MiB</td></tr>
@@ -122,7 +124,7 @@ Ang mas maliliit na model ay nangangako ng VRAM budget na isang digit at latency
 
 ### Ang reality check ng Nanbeige4.3-3B: maliit na parameter count, mabigat na compute at lumalagong KV RAM
 
-Nagdulot ng maraming excitement ang `Nanbeige4.3-3B` dahil sa paglabas sa timbang ng "3B" — at sa aming closed-loop na **AX-tree text baseline**, totoong naabot nito ang **6/12 (50.0%)** na may `100%` safety (`E01`, `E02`, `E05`, `E06`, `E08`, `E10`), dobleng naging `3/12` AX score ng `LingLoop-2` sa P50 na `7.81s` bawat episode.
+Nagdulot ng maraming excitement ang `Nanbeige4.3-3B` dahil sa paglabas sa timbang ng "3B" — at sa aming closed-loop na **AX-tree text baseline**, totoong naabot nito ang **6/12 (50.0%)** na may `100%` safety (`E01`, `E02`, `E05`, `E06`, `E08`, `E10`), dobleng naging `3/12` AX score ng `LingLoop-2` sa P50 na `7.81s` (kabuuang latency ng model requests) bawat episode.
 
 Ngunit tingnan ang hardware telemetry sa ilalim ng accuracy column, at **mabilis na nagkakabasag ang ilusyon ng "magaan"**:
 
