@@ -892,6 +892,18 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "No tuvimos que hacer looping en Granite 4.0 H-Tiny: superando a Qwen3.5-4B en agentes de navegador reales con 1B de parámetros activos",
+      "url": "https://webbrain.one/blog/es/webbrain-granite4-htiny-reap50-no-loop",
+      "datePublished": "2026-12-24",
+      "description": "Probamos si IBM Granite 4.0 H-Tiny (7B-A1B, 36 capas Mamba-2 + 4 capas de atención) necesitaba bucles de profundidad con pesos compartidos para la automatización de navegadores con DOM largo. No fue así: un LoRA SFT sin bucles más poda de expertos REAP-50 calibrada por dominio alcanzó un 94,4 % en Long-DOM (83,3 % en 64K), 72,0 % en BFCL v4 y 47,46 % de precisión real en herramientas de WebBrain con 969 ms de TTFA.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "WebBrain for Websites: ya está disponible el plugin de WordPress",
       "url": "https://webbrain.one/blog/es/webbrain-wordpress-plugin",
       "datePublished": "2026-12-23",
@@ -2085,14 +2097,26 @@
         <kbd class="search-key" aria-hidden="true">/</kbd>
       </div>
       <div class="archive-status" role="status" aria-live="polite" aria-atomic="true">
-        <span id="results-count">96 notas</span>
+        <span id="results-count">97 notas</span>
         <span class="archive-status-rule" aria-hidden="true"></span>
         <span id="page-status"></span>
       </div>
     </section>
 
     <div class="post-list" id="post-list">
-      <article class="post-card" data-search="WebBrain for Websites: ya está disponible el plugin de WordPress WebBrain for Websites: ya está disponible el plugin de WordPress El asistente de IA para tu sitio de WordPress ya está aquí. Consulta cómo instalar el ZIP actualizado del plugin y configurar la puerta opcional de consentimiento del visitante. WebBrain for Websites lleva el asistente de IA a tu sitio de WordPress. Consulta las notas del lanzamiento y las instrucciones de instalación, incluidos los controles de consentimiento del visitante. 23 de diciembre de 2026 2026-12-23 WebBrain for Websites WordPress plugin AI assistant embed.js visitor consent WordPress release wordpress" data-tags="release wordpress">
+      <article class="post-card" data-search="No tuvimos que hacer looping en Granite 4.0 H-Tiny: superando a Qwen3.5-4B en agentes de navegador reales con 1B de parámetros activos No tuvimos que hacer looping en Granite 4.0 H-Tiny: superando a Qwen3.5-4B en agentes de navegador reales con 1B de parámetros activos Nos propusimos construir GraniteLoop — una versión recurrente en profundidad de IBM Granite 4.0 H-Tiny (7B totales, 1B activos) — para superar su puntuación base del 50 % en anclaje Long-DOM. Ablaciones controladas demostraron que la arquitectura híbrida de 4 capas de atención no era en absoluto el cuello de botella: el LoRA SFT estándar de una sola pasada alcanzó 94,4 % en DOM 2K–32K, 83,3 % en 64K y 47,46 % en 177 turnos reales de WebBrain (2×–4× más rápido que Qwen3.5-4B y LingLoop-2). Publicamos tanto el modelo de 64 expertos (4,23 GB) como el modelo podado REAP-50 de 32 expertos (2,39 GB) en formatos BF16, LoRA y GGUF en HuggingFace. Probamos si IBM Granite 4.0 H-Tiny (7B-A1B, 36 capas Mamba-2 + 4 capas de atención) necesitaba bucles de profundidad con pesos compartidos para la automatización de navegadores con DOM largo. No fue así: un LoRA SFT sin bucles más poda de expertos REAP-50 calibrada por dominio alcanzó un 94,4 % en Long-DOM (83,3 % en 64K), 72,0 % en BFCL v4 y 47,46 % de precisión real en herramientas de WebBrain con 969 ms de TTFA. 24 de diciembre de 2026 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
+      <a href="/blog/es/webbrain-granite4-htiny-reap50-no-loop" class="post-card-link">
+        <div class="post-meta">24 de diciembre de 2026 &middot; 9 min de lectura</div>
+        <div class="post-title">No tuvimos que hacer looping en Granite 4.0 H-Tiny: superando a Qwen3.5-4B en agentes de navegador reales con 1B de parámetros activos</div>
+        <div class="post-excerpt">Nos propusimos construir GraniteLoop — una versión recurrente en profundidad de IBM Granite 4.0 H-Tiny (7B totales, 1B activos) — para superar su puntuación base del 50 % en anclaje Long-DOM. Ablaciones controladas demostraron que la arquitectura híbrida de 4 capas de atención no era en absoluto el cuello de botella: el LoRA SFT estándar de una sola pasada alcanzó 94,4 % en DOM 2K–32K, 83,3 % en 64K y 47,46 % en 177 turnos reales de WebBrain (2×–4× más rápido que Qwen3.5-4B y LingLoop-2). Publicamos tanto el modelo de 64 expertos (4,23 GB) como el modelo podado REAP-50 de 32 expertos (2,39 GB) en formatos BF16, LoRA y GGUF en HuggingFace.</div>
+      </a>
+    <ul class="post-tags" aria-label="Etiquetas">
+      <li><a class="tag-pill" data-shade="5" href="/blog/es/tag/benchmark" aria-label="Entradas etiquetadas Benchmark">Benchmark</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/es/tag/moe" aria-label="Entradas etiquetadas MoE">MoE</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/es/tag/release" aria-label="Entradas etiquetadas Release">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="WebBrain for Websites: ya está disponible el plugin de WordPress WebBrain for Websites: ya está disponible el plugin de WordPress El asistente de IA para tu sitio de WordPress ya está aquí. Consulta cómo instalar el ZIP actualizado del plugin y configurar la puerta opcional de consentimiento del visitante. WebBrain for Websites lleva el asistente de IA a tu sitio de WordPress. Consulta las notas del lanzamiento y las instrucciones de instalación, incluidos los controles de consentimiento del visitante. 23 de diciembre de 2026 2026-12-23 WebBrain for Websites WordPress plugin AI assistant embed.js visitor consent WordPress release wordpress" data-tags="release wordpress">
       <a href="/blog/es/webbrain-wordpress-plugin" class="post-card-link">
         <div class="post-meta">23 de diciembre de 2026 &middot; 3 min de lectura</div>
         <div class="post-title">WebBrain for Websites: ya está disponible el plugin de WordPress</div>
@@ -3304,19 +3328,19 @@
       <details class="wb-footer-usecases">
         <summary>Casos de uso<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
-          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
-          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
-          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
-          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
-          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
-          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
-          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
-          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
-          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
-          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
+          <a href="/support-email-actions/es/" lang="es" dir="auto">Pon en práctica lo que te indicó el equipo de soporte</a>
+          <a href="/ai-coupon-finder/es/" lang="es" dir="auto">Encuentra códigos de descuento con un clic</a>
+          <a href="/ai-grocery-shopping/es/" lang="es" dir="auto">De la idea para la cena al carrito de la compra</a>
+          <a href="/use-cases/summarize-python-packages/es/" lang="es" dir="auto">Resumir un paquete de Python en PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/es/" lang="es" dir="auto">Crear tarjetas desde un artículo de Wikipedia</a>
+          <a href="/use-cases/summarize-court-opinions/es/" lang="es" dir="auto">Resumir una opinión judicial en Justia</a>
+          <a href="/use-cases/read-sec-filings/es/" lang="es" dir="auto">Comprobar las ventas netas en una presentación 10-K en SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/es/" lang="es" dir="auto">Resumir un compuesto de PubChem</a>
+          <a href="/use-cases/read-patent-claims/es/" lang="es" dir="auto">Leer reivindicaciones de patente en lenguaje sencillo</a>
+          <a href="/use-cases/extract-job-requirements/es/" lang="es" dir="auto">Extraer salario y requisitos de un empleo</a>
+          <a href="/use-cases/summarize-property-listings/es/" lang="es" dir="auto">Resumir un anuncio de inmueble</a>
+          <a href="/use-cases/trace-news-sources/es/" lang="es" dir="auto">Rastrear una noticia hasta su fuente</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/es/" lang="es" dir="auto">Comprobar las reglas de cancelación de un hotel</a>
         </div>
       </details>
         <a href="/websites/">Para sitios web</a>

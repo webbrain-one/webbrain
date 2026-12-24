@@ -892,6 +892,18 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "Hindi Namin Kinailangang I-loop ang Granite 4.0 H-Tiny: Tinalo ang Qwen3.5-4B sa mga Tunay na Browser Agent sa 1B Active Parameters",
+      "url": "https://webbrain.one/blog/tl/webbrain-granite4-htiny-reap50-no-loop",
+      "datePublished": "2026-12-24",
+      "description": "Sinubukan namin kung kailangan ng IBM Granite 4.0 H-Tiny (7B-A1B, 36 Mamba-2 + 4 Attention layers) ang weight-shared depth looping para sa long-DOM browser automation. Hindi na kailangan: ang walang-loop na LoRA SFT kasama ang domain-calibrated na REAP-50 expert pruning ay nakakuha ng 94.4% Long-DOM (83.3% sa 64K), 72.0% BFCL v4, at 47.46% tunay na katumpakan ng WebBrain tool sa 969 ms TTFA.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "Benchmark ng V51 Vision-Mode: Qwen4-35B-A3B Ultra vs Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B \u0026 LFM3-VL-2B",
       "url": "https://webbrain.one/blog/tl/v51-vision-mode-browser-agent-benchmark",
       "datePublished": "2026-12-16",
@@ -933,10 +945,22 @@
   <main>
     <p class="tag-back"><a href="/blog/tl">&larr; Lahat ng post</a></p>
     <h1 class="tag-title">Mga post na may tag na Benchmark</h1>
-    <p class="tag-count">1 na tala</p>
+    <p class="tag-count">2 na tala</p>
 
     <div class="post-list">
-      <article class="post-card" data-search="Benchmark ng V51 Vision-Mode: Qwen4-35B-A3B Ultra vs Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B &amp; LFM3-VL-2B Benchmark ng V51 Vision-Mode: Qwen4-35B-A3B Ultra vs Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B &amp; LFM3-VL-2B Pinatay na namin ang mga dating benchmark na AX-tree at caption-only at binuo ang V51 Vision-Mode suite: 68 deterministic check sa buong Turn-1 grounding, multi-turn patch/zoom recovery, at live Playwright loop. Sa RTX 5090, winagi ng Qwen4-35B-A3B Ultra ang lahat ng tatlong Vision track (84.4% / 91.7% / 66.7%), habang ipinapakita ng aming hardware telemetry kung bakit iba-iba ang palitan ng mga maliliit na 2B–3B model sa compute, KV-cache RAM bloat, at safety guardrails. Ipinakilala ang V51 Vision-Mode benchmark suite ng WebBrain sa 32 Turn-1 routing case, 24 multi-turn visual recovery scenario, at 12 live Playwright episode sa RTX 5090 — hinihambing ang mga pangunahing open-source model (Qwen4-35B-A3B Ultra, Qwen3.8-Flash-Next, Inkling-2-Mini) kasama ang mga compact na 2B–8B model (Nanbeige4.3-3B, LingLoop-2, WebBrain Compass VLD v6 2B, LiquidAI LFM3-VL-2B). Disyembre 16, 2026 2026-12-16 WebBrain V51 Vision Mode benchmark Qwen4-35B-A3B Ultra Qwen3.8-Flash-Next Inkling-2-Mini Nanbeige4.3-3B WebBrain LingLoop-2 WebBrain Compass VLD v6 LFM3-VL-2B browser agent benchmark Playwright E2E RTX 5090 Vision Mode Benchmark Qwen4 Qwen3.8 Inkling-2-Mini Nanbeige4.3-3B LingLoop-2 Compass VLD v6 LFM3-VL-2B" data-tags="vision-mode benchmark qwen4 qwen3-8 inkling-2-mini nanbeige4-3-3b lingloop-2 compass-vld-v6 lfm3-vl-2b">
+      <article class="post-card" data-search="Hindi Namin Kinailangang I-loop ang Granite 4.0 H-Tiny: Tinalo ang Qwen3.5-4B sa mga Tunay na Browser Agent sa 1B Active Parameters Hindi Namin Kinailangang I-loop ang Granite 4.0 H-Tiny: Tinalo ang Qwen3.5-4B sa mga Tunay na Browser Agent sa 1B Active Parameters Sinimulan namin ang proyekto upang bumuo ng GraniteLoop — isang depth-recurrent na bersyon ng IBM Granite 4.0 H-Tiny (7B kabuuan, 1B aktibo) — upang malampasan ang 50% base Long-DOM grounding score nito. Pinatunayan ng mga kontroladong ablation na hindi kailanman naging bottleneck ang 4-attention hybrid architecture: ang karaniwang single-pass LoRA SFT ay umabot sa 94.4% sa 2K–32K DOM, 83.3% sa 64K, at 47.46% sa 177 tunay na WebBrain turns (2×–4× mas mabilis kaysa Qwen3.5-4B at LingLoop-2). Inilalabas namin pareho ang 64-expert (4.23 GB) at domain-pruned na 32-expert REAP-50 (2.39 GB) na mga modelo bilang BF16, LoRA, at GGUF sa HuggingFace. Sinubukan namin kung kailangan ng IBM Granite 4.0 H-Tiny (7B-A1B, 36 Mamba-2 + 4 Attention layers) ang weight-shared depth looping para sa long-DOM browser automation. Hindi na kailangan: ang walang-loop na LoRA SFT kasama ang domain-calibrated na REAP-50 expert pruning ay nakakuha ng 94.4% Long-DOM (83.3% sa 64K), 72.0% BFCL v4, at 47.46% tunay na katumpakan ng WebBrain tool sa 969 ms TTFA. Disyembre 24, 2026 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
+      <a href="/blog/tl/webbrain-granite4-htiny-reap50-no-loop" class="post-card-link">
+        <div class="post-meta">Disyembre 24, 2026 &middot; 9 min basahin</div>
+        <div class="post-title">Hindi Namin Kinailangang I-loop ang Granite 4.0 H-Tiny: Tinalo ang Qwen3.5-4B sa mga Tunay na Browser Agent sa 1B Active Parameters</div>
+        <div class="post-excerpt">Sinimulan namin ang proyekto upang bumuo ng GraniteLoop — isang depth-recurrent na bersyon ng IBM Granite 4.0 H-Tiny (7B kabuuan, 1B aktibo) — upang malampasan ang 50% base Long-DOM grounding score nito. Pinatunayan ng mga kontroladong ablation na hindi kailanman naging bottleneck ang 4-attention hybrid architecture: ang karaniwang single-pass LoRA SFT ay umabot sa 94.4% sa 2K–32K DOM, 83.3% sa 64K, at 47.46% sa 177 tunay na WebBrain turns (2×–4× mas mabilis kaysa Qwen3.5-4B at LingLoop-2). Inilalabas namin pareho ang 64-expert (4.23 GB) at domain-pruned na 32-expert REAP-50 (2.39 GB) na mga modelo bilang BF16, LoRA, at GGUF sa HuggingFace.</div>
+      </a>
+    <ul class="post-tags" aria-label="Mga tag">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tl/tag/benchmark" aria-label="Mga post na may tag na Benchmark">Benchmark</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tl/tag/moe" aria-label="Mga post na may tag na MoE">MoE</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tl/tag/release" aria-label="Mga post na may tag na Release">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Benchmark ng V51 Vision-Mode: Qwen4-35B-A3B Ultra vs Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B &amp; LFM3-VL-2B Benchmark ng V51 Vision-Mode: Qwen4-35B-A3B Ultra vs Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B &amp; LFM3-VL-2B Pinatay na namin ang mga dating benchmark na AX-tree at caption-only at binuo ang V51 Vision-Mode suite: 68 deterministic check sa buong Turn-1 grounding, multi-turn patch/zoom recovery, at live Playwright loop. Sa RTX 5090, winagi ng Qwen4-35B-A3B Ultra ang lahat ng tatlong Vision track (84.4% / 91.7% / 66.7%), habang ipinapakita ng aming hardware telemetry kung bakit iba-iba ang palitan ng mga maliliit na 2B–3B model sa compute, KV-cache RAM bloat, at safety guardrails. Ipinakilala ang V51 Vision-Mode benchmark suite ng WebBrain sa 32 Turn-1 routing case, 24 multi-turn visual recovery scenario, at 12 live Playwright episode sa RTX 5090 — hinihambing ang mga pangunahing open-source model (Qwen4-35B-A3B Ultra, Qwen3.8-Flash-Next, Inkling-2-Mini) kasama ang mga compact na 2B–8B model (Nanbeige4.3-3B, LingLoop-2, WebBrain Compass VLD v6 2B, LiquidAI LFM3-VL-2B). Disyembre 16, 2026 2026-12-16 WebBrain V51 Vision Mode benchmark Qwen4-35B-A3B Ultra Qwen3.8-Flash-Next Inkling-2-Mini Nanbeige4.3-3B WebBrain LingLoop-2 WebBrain Compass VLD v6 LFM3-VL-2B browser agent benchmark Playwright E2E RTX 5090 Vision Mode Benchmark Qwen4 Qwen3.8 Inkling-2-Mini Nanbeige4.3-3B LingLoop-2 Compass VLD v6 LFM3-VL-2B" data-tags="vision-mode benchmark qwen4 qwen3-8 inkling-2-mini nanbeige4-3-3b lingloop-2 compass-vld-v6 lfm3-vl-2b">
       <a href="/blog/tl/v51-vision-mode-browser-agent-benchmark" class="post-card-link">
         <div class="post-meta">Disyembre 16, 2026 &middot; 12 min basahin</div>
         <div class="post-title">Benchmark ng V51 Vision-Mode: Qwen4-35B-A3B Ultra vs Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B &amp; LFM3-VL-2B</div>
@@ -970,19 +994,19 @@
       <details class="wb-footer-usecases">
         <summary>Mga halimbawa ng paggamit<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
-          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
-          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
-          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
-          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
-          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
-          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
-          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
-          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
-          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
-          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
+          <a href="/support-email-actions/tl/" lang="tl" dir="auto">Sundin ang mga tagubilin sa email ng support</a>
+          <a href="/ai-coupon-finder/tl/" lang="tl" dir="auto">Maghanap ng coupon code sa isang click</a>
+          <a href="/ai-grocery-shopping/tl/" lang="tl" dir="auto">Mula sa naisip mong lutuin hanggang sa cart</a>
+          <a href="/use-cases/summarize-python-packages/tl/" lang="tl" dir="auto">Magbuod ng Python package sa PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/tl/" lang="tl" dir="auto">Gumawa ng flashcards mula sa artikulo sa Wikipedia</a>
+          <a href="/use-cases/summarize-court-opinions/tl/" lang="tl" dir="auto">Magbuod ng court opinion sa Justia</a>
+          <a href="/use-cases/read-sec-filings/tl/" lang="tl" dir="auto">Suriin ang net sales sa 10-K filing sa SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/tl/" lang="tl" dir="auto">Magbuod ng PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/tl/" lang="tl" dir="auto">Basahin ang mga patent claim sa simpleng English</a>
+          <a href="/use-cases/extract-job-requirements/tl/" lang="tl" dir="auto">Kunin ang sahod at mga requirement ng trabaho</a>
+          <a href="/use-cases/summarize-property-listings/tl/" lang="tl" dir="auto">Magbuod ng property listing</a>
+          <a href="/use-cases/trace-news-sources/tl/" lang="tl" dir="auto">Sundan ang kwento sa balita hanggang sa source nito</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/tl/" lang="tl" dir="auto">Suriin ang patakaran sa pagkansela ng hotel</a>
         </div>
       </details>
         <a href="/websites/">Para sa mga website</a>

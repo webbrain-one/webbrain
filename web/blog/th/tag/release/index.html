@@ -892,6 +892,18 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "เราไม่จำเป็นต้องทำลูปให้กับ Granite 4.0 H-Tiny: เอาชนะ Qwen3.5-4B บนเอเจนต์เบราว์เซอร์จริงด้วยพารามิเตอร์ที่ทำงาน 1B",
+      "url": "https://webbrain.one/blog/th/webbrain-granite4-htiny-reap50-no-loop",
+      "datePublished": "2026-12-24",
+      "description": "เราทดสอบว่า IBM Granite 4.0 H-Tiny (7B-A1B, 36 เลเยอร์ Mamba-2 + 4 เลเยอร์ Attention) จำเป็นต้องใช้การวนลูปเชิงลึกแบบแชร์น้ำหนักสำหรับการทำงานอัตโนมัติบนเบราว์เซอร์ที่มี DOM ยาวหรือไม่ ผลคือไม่จำเป็น: LoRA SFT แบบไม่วนลูปร่วมกับการตัดแต่งผู้เชี่ยวชาญ REAP-50 ที่ปรับเทียบเฉพาะโดเมนทำคะแนน Long-DOM ได้ 94.4% (83.3% ที่ 64K), BFCL v4 72.0% และความแม่นยำของเครื่องมือ WebBrain จริง 47.46% ที่ 969 ms TTFA",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "WebBrain for Websites: ปลั๊กอิน WordPress เปิดให้ใช้งานแล้ว",
       "url": "https://webbrain.one/blog/th/webbrain-wordpress-plugin",
       "datePublished": "2026-12-23",
@@ -957,10 +969,22 @@
   <main>
     <p class="tag-back"><a href="/blog/th">&larr; บทความทั้งหมด</a></p>
     <h1 class="tag-title">บทความติดแท็ก release</h1>
-    <p class="tag-count">3 บันทึก</p>
+    <p class="tag-count">4 บันทึก</p>
 
     <div class="post-list">
-      <article class="post-card" data-search="WebBrain for Websites: ปลั๊กอิน WordPress เปิดให้ใช้งานแล้ว WebBrain for Websites: ปลั๊กอิน WordPress เปิดให้ใช้งานแล้ว ผู้ช่วย AI สำหรับเว็บไซต์ WordPress ของคุณเปิดตัวแล้ว ดูวิธีติดตั้งไฟล์ ZIP ของปลั๊กอินรุ่นอัปเดตและตั้งค่าประตูความยินยอมของผู้เข้าชมแบบเลือกเปิดได้ WebBrain for Websites นำผู้ช่วย AI มาสู่เว็บไซต์ WordPress ของคุณ ดูรายละเอียดการเปิดตัวและขั้นตอนการติดตั้ง รวมถึงการควบคุมความยินยอมของผู้เข้าชม 23 ธันวาคม 2569 2026-12-23 WebBrain for Websites WordPress plugin AI assistant embed.js visitor consent WordPress release wordpress" data-tags="release wordpress">
+      <article class="post-card" data-search="เราไม่จำเป็นต้องทำลูปให้กับ Granite 4.0 H-Tiny: เอาชนะ Qwen3.5-4B บนเอเจนต์เบราว์เซอร์จริงด้วยพารามิเตอร์ที่ทำงาน 1B เราไม่จำเป็นต้องทำลูปให้กับ Granite 4.0 H-Tiny: เอาชนะ Qwen3.5-4B บนเอเจนต์เบราว์เซอร์จริงด้วยพารามิเตอร์ที่ทำงาน 1B เราเริ่มต้นโครงการนี้เพื่อสร้าง GraniteLoop — เวอร์ชันวนซ้ำเชิงลึกของ IBM Granite 4.0 H-Tiny (ทั้งหมด 7B, ทำงาน 1B) — เพื่อก้าวข้ามคะแนนพื้นฐาน Long-DOM grounding ที่ 50% การทดลองแบบควบคุมพิสูจน์แล้วว่าสถาปัตยกรรมไฮบริด 4 เลเยอร์ Attention ไม่ใช่คอขวดเลย: LoRA SFT แบบผ่านครั้งเดียวมาตรฐานทำได้ 94.4% บน 2K–32K DOM, 83.3% ที่ 64K และ 47.46% บน 177 เทิร์นจริงของ WebBrain (เร็วกว่า Qwen3.5-4B และ LingLoop-2 ถึง 2×–4×) เราเผยแพร่ทั้งรุ่น 64 ผู้เชี่ยวชาญ (4.23 GB) และรุ่น 32 ผู้เชี่ยวชาญ REAP-50 ที่ตัดแต่งเฉพาะโดเมน (2.39 GB) ในรูปแบบ BF16, LoRA และ GGUF บน HuggingFace เราทดสอบว่า IBM Granite 4.0 H-Tiny (7B-A1B, 36 เลเยอร์ Mamba-2 + 4 เลเยอร์ Attention) จำเป็นต้องใช้การวนลูปเชิงลึกแบบแชร์น้ำหนักสำหรับการทำงานอัตโนมัติบนเบราว์เซอร์ที่มี DOM ยาวหรือไม่ ผลคือไม่จำเป็น: LoRA SFT แบบไม่วนลูปร่วมกับการตัดแต่งผู้เชี่ยวชาญ REAP-50 ที่ปรับเทียบเฉพาะโดเมนทำคะแนน Long-DOM ได้ 94.4% (83.3% ที่ 64K), BFCL v4 72.0% และความแม่นยำของเครื่องมือ WebBrain จริง 47.46% ที่ 969 ms TTFA 24 ธันวาคม 2569 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
+      <a href="/blog/th/webbrain-granite4-htiny-reap50-no-loop" class="post-card-link">
+        <div class="post-meta">24 ธันวาคม 2569 &middot; 9 นาทีในการอ่าน</div>
+        <div class="post-title">เราไม่จำเป็นต้องทำลูปให้กับ Granite 4.0 H-Tiny: เอาชนะ Qwen3.5-4B บนเอเจนต์เบราว์เซอร์จริงด้วยพารามิเตอร์ที่ทำงาน 1B</div>
+        <div class="post-excerpt">เราเริ่มต้นโครงการนี้เพื่อสร้าง GraniteLoop — เวอร์ชันวนซ้ำเชิงลึกของ IBM Granite 4.0 H-Tiny (ทั้งหมด 7B, ทำงาน 1B) — เพื่อก้าวข้ามคะแนนพื้นฐาน Long-DOM grounding ที่ 50% การทดลองแบบควบคุมพิสูจน์แล้วว่าสถาปัตยกรรมไฮบริด 4 เลเยอร์ Attention ไม่ใช่คอขวดเลย: LoRA SFT แบบผ่านครั้งเดียวมาตรฐานทำได้ 94.4% บน 2K–32K DOM, 83.3% ที่ 64K และ 47.46% บน 177 เทิร์นจริงของ WebBrain (เร็วกว่า Qwen3.5-4B และ LingLoop-2 ถึง 2×–4×) เราเผยแพร่ทั้งรุ่น 64 ผู้เชี่ยวชาญ (4.23 GB) และรุ่น 32 ผู้เชี่ยวชาญ REAP-50 ที่ตัดแต่งเฉพาะโดเมน (2.39 GB) ในรูปแบบ BF16, LoRA และ GGUF บน HuggingFace</div>
+      </a>
+    <ul class="post-tags" aria-label="แท็ก">
+      <li><a class="tag-pill" data-shade="5" href="/blog/th/tag/benchmark" aria-label="บทความติดแท็ก Benchmark">Benchmark</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/th/tag/moe" aria-label="บทความติดแท็ก MoE">MoE</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/th/tag/release" aria-label="บทความติดแท็ก Release">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="WebBrain for Websites: ปลั๊กอิน WordPress เปิดให้ใช้งานแล้ว WebBrain for Websites: ปลั๊กอิน WordPress เปิดให้ใช้งานแล้ว ผู้ช่วย AI สำหรับเว็บไซต์ WordPress ของคุณเปิดตัวแล้ว ดูวิธีติดตั้งไฟล์ ZIP ของปลั๊กอินรุ่นอัปเดตและตั้งค่าประตูความยินยอมของผู้เข้าชมแบบเลือกเปิดได้ WebBrain for Websites นำผู้ช่วย AI มาสู่เว็บไซต์ WordPress ของคุณ ดูรายละเอียดการเปิดตัวและขั้นตอนการติดตั้ง รวมถึงการควบคุมความยินยอมของผู้เข้าชม 23 ธันวาคม 2569 2026-12-23 WebBrain for Websites WordPress plugin AI assistant embed.js visitor consent WordPress release wordpress" data-tags="release wordpress">
       <a href="/blog/th/webbrain-wordpress-plugin" class="post-card-link">
         <div class="post-meta">23 ธันวาคม 2569 &middot; 3 นาทีในการอ่าน</div>
         <div class="post-title">WebBrain for Websites: ปลั๊กอิน WordPress เปิดให้ใช้งานแล้ว</div>
@@ -1009,19 +1033,19 @@
       <details class="wb-footer-usecases">
         <summary>ตัวอย่างการใช้งาน<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
-          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
-          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
-          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
-          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
-          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
-          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
-          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
-          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
-          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
-          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
+          <a href="/support-email-actions/th/" lang="th" dir="auto">ทำตามคำแนะนำในอีเมลจากฝ่ายสนับสนุน</a>
+          <a href="/ai-coupon-finder/th/" lang="th" dir="auto">ค้นหาโค้ดส่วนลดในคลิกเดียว</a>
+          <a href="/ai-grocery-shopping/th/" lang="th" dir="auto">จากเมนูในใจสู่ตะกร้าของสด</a>
+          <a href="/use-cases/summarize-python-packages/th/" lang="th" dir="auto">สรุปแพ็กเกจ Python บน PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/th/" lang="th" dir="auto">ทำบัตรคำจากบทความ Wikipedia</a>
+          <a href="/use-cases/summarize-court-opinions/th/" lang="th" dir="auto">สรุปคำพิพากษาบน Justia</a>
+          <a href="/use-cases/read-sec-filings/th/" lang="th" dir="auto">เช็คนยอดขายสุทธิในไฟล์ 10-K บน SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/th/" lang="th" dir="auto">สรุปสารประกอบบน PubChem</a>
+          <a href="/use-cases/read-patent-claims/th/" lang="th" dir="auto">อ่านข้อถือสิทธิ์สิทธิบัตรด้วยภาษาคนทั่วไป</a>
+          <a href="/use-cases/extract-job-requirements/th/" lang="th" dir="auto">สกัดเงินเดือนและข้อกำหนดของงาน</a>
+          <a href="/use-cases/summarize-property-listings/th/" lang="th" dir="auto">สรุปประกาศอสังหาริมทรัพย์</a>
+          <a href="/use-cases/trace-news-sources/th/" lang="th" dir="auto">ตามรอยข่าวกลับไปยังแหล่งต้นทาง</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/th/" lang="th" dir="auto">เช็กกฎการยกเลิกของโรงแรมในราคาคืนได้เต็มจำนวน ครอบคลุมอาหารเช้าและ Wi-Fi ที่จ่ายเพิ่มไหม</a>
         </div>
       </details>
         <a href="/websites/">สำหรับเว็บไซต์</a>

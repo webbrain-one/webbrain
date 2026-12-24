@@ -892,6 +892,18 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "لم نحتج إلى تدوير Granite 4.0 H-Tiny: التفوق على Qwen3.5-4B في وكلاء المتصفح الحقيقيين عند 1B معامل نشط",
+      "url": "https://webbrain.one/blog/ar/webbrain-granite4-htiny-reap50-no-loop",
+      "datePublished": "2026-12-24",
+      "description": "اختبرنا ما إذا كان نموذج IBM Granite 4.0 H-Tiny (7B-A1B، مع 36 طبقة Mamba-2 و4 طبقات Attention) يحتاج إلى تدوير العمق بمشاركة الأوزان لأتمتة المتصفح ذات DOM الطويل. لم يحتج إلى ذلك: حقق الضبط الدقيق LoRA SFT الخالي من الحلقات مع تقليم الخبراء REAP-50 المُعاير للنطاق دقة 94.4% في Long-DOM (و83.3% عند 64K)، و72.0% في BFCL v4، و47.46% في دقة أدوات WebBrain الحقيقية بزمن TTFA قدره 969 ms.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "WebBrain for Websites: إضافة WordPress أصبحت متاحة",
       "url": "https://webbrain.one/blog/ar/webbrain-wordpress-plugin",
       "datePublished": "2026-12-23",
@@ -2085,14 +2097,26 @@
         <kbd class="search-key" aria-hidden="true">/</kbd>
       </div>
       <div class="archive-status" role="status" aria-live="polite" aria-atomic="true">
-        <span id="results-count">96 ملاحظة</span>
+        <span id="results-count">97 ملاحظة</span>
         <span class="archive-status-rule" aria-hidden="true"></span>
         <span id="page-status"></span>
       </div>
     </section>
 
     <div class="post-list" id="post-list">
-      <article class="post-card" data-search="WebBrain for Websites: إضافة WordPress أصبحت متاحة WebBrain for Websites: إضافة WordPress أصبحت متاحة المساعد الذكي لموقعك على WordPress أصبح متاحًا. اطّلع على كيفية تثبيت ملف ZIP المحدّث للإضافة وإعداد بوابة موافقة الزوار الاختيارية. يجلب WebBrain for Websites المساعد الذكي إلى موقعك على WordPress. اطّلع على الإصدار وتعليمات التثبيت، بما في ذلك ضوابط موافقة الزوار. 23 ديسمبر 2026 2026-12-23 WebBrain for Websites WordPress plugin AI assistant embed.js visitor consent WordPress release wordpress" data-tags="release wordpress">
+      <article class="post-card" data-search="لم نحتج إلى تدوير Granite 4.0 H-Tiny: التفوق على Qwen3.5-4B في وكلاء المتصفح الحقيقيين عند 1B معامل نشط لم نحتج إلى تدوير Granite 4.0 H-Tiny: التفوق على Qwen3.5-4B في وكلاء المتصفح الحقيقيين عند 1B معامل نشط بدأنا بهدف بناء GraniteLoop — نسخة متكررة العمق من IBM Granite 4.0 H-Tiny (7B إجمالي، 1B نشط) — لتجاوز نتيجته الأساسية البالغة 50% في ربط Long-DOM. أثبتت تجارب الإزالة المضبوطة أن البنية الهجينة ذات 4 طبقات انتباه لم تكن عنق الزجاجة إطلاقاً: حقق LoRA SFT القياسي أحادي التمرير دقة 94.4% على DOM بحجم 2K–32K، و83.3% عند 64K، و47.46% على 177 جولة WebBrain حقيقية (أسرع بمرتين إلى أربع مرات من Qwen3.5-4B وLingLoop-2). نُطلق كلاً من النموذج ذي 64 خبيراً (4.23 GB) والنموذج المُقلَّم للنطاق REAP-50 ذي 32 خبيراً (2.39 GB) بصيغ BF16 وLoRA وGGUF على HuggingFace. اختبرنا ما إذا كان نموذج IBM Granite 4.0 H-Tiny (7B-A1B، مع 36 طبقة Mamba-2 و4 طبقات Attention) يحتاج إلى تدوير العمق بمشاركة الأوزان لأتمتة المتصفح ذات DOM الطويل. لم يحتج إلى ذلك: حقق الضبط الدقيق LoRA SFT الخالي من الحلقات مع تقليم الخبراء REAP-50 المُعاير للنطاق دقة 94.4% في Long-DOM (و83.3% عند 64K)، و72.0% في BFCL v4، و47.46% في دقة أدوات WebBrain الحقيقية بزمن TTFA قدره 969 ms. 24 ديسمبر 2026 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
+      <a href="/blog/ar/webbrain-granite4-htiny-reap50-no-loop" class="post-card-link">
+        <div class="post-meta">24 ديسمبر 2026 &middot; 9 دقيقة قراءة</div>
+        <div class="post-title">لم نحتج إلى تدوير Granite 4.0 H-Tiny: التفوق على Qwen3.5-4B في وكلاء المتصفح الحقيقيين عند 1B معامل نشط</div>
+        <div class="post-excerpt">بدأنا بهدف بناء GraniteLoop — نسخة متكررة العمق من IBM Granite 4.0 H-Tiny (7B إجمالي، 1B نشط) — لتجاوز نتيجته الأساسية البالغة 50% في ربط Long-DOM. أثبتت تجارب الإزالة المضبوطة أن البنية الهجينة ذات 4 طبقات انتباه لم تكن عنق الزجاجة إطلاقاً: حقق LoRA SFT القياسي أحادي التمرير دقة 94.4% على DOM بحجم 2K–32K، و83.3% عند 64K، و47.46% على 177 جولة WebBrain حقيقية (أسرع بمرتين إلى أربع مرات من Qwen3.5-4B وLingLoop-2). نُطلق كلاً من النموذج ذي 64 خبيراً (4.23 GB) والنموذج المُقلَّم للنطاق REAP-50 ذي 32 خبيراً (2.39 GB) بصيغ BF16 وLoRA وGGUF على HuggingFace.</div>
+      </a>
+    <ul class="post-tags" aria-label="الوسوم">
+      <li><a class="tag-pill" data-shade="5" href="/blog/ar/tag/benchmark" aria-label="مقالات موسومة بـ Benchmark">Benchmark</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/ar/tag/moe" aria-label="مقالات موسومة بـ MoE">MoE</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/ar/tag/release" aria-label="مقالات موسومة بـ Release">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="WebBrain for Websites: إضافة WordPress أصبحت متاحة WebBrain for Websites: إضافة WordPress أصبحت متاحة المساعد الذكي لموقعك على WordPress أصبح متاحًا. اطّلع على كيفية تثبيت ملف ZIP المحدّث للإضافة وإعداد بوابة موافقة الزوار الاختيارية. يجلب WebBrain for Websites المساعد الذكي إلى موقعك على WordPress. اطّلع على الإصدار وتعليمات التثبيت، بما في ذلك ضوابط موافقة الزوار. 23 ديسمبر 2026 2026-12-23 WebBrain for Websites WordPress plugin AI assistant embed.js visitor consent WordPress release wordpress" data-tags="release wordpress">
       <a href="/blog/ar/webbrain-wordpress-plugin" class="post-card-link">
         <div class="post-meta">23 ديسمبر 2026 &middot; 3 دقيقة قراءة</div>
         <div class="post-title">WebBrain for Websites: إضافة WordPress أصبحت متاحة</div>
@@ -3304,19 +3328,19 @@
       <details class="wb-footer-usecases">
         <summary>حالات الاستخدام<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
-          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
-          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
-          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
-          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
-          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
-          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
-          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
-          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
-          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
-          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
+          <a href="/support-email-actions/ar/" lang="ar" dir="auto">نفّذ تعليمات الدعم التي وصلتك بالبريد الإلكتروني</a>
+          <a href="/ai-coupon-finder/ar/" lang="ar" dir="auto">اعثر على أكواد الخصم بنقرة واحدة</a>
+          <a href="/ai-grocery-shopping/ar/" lang="ar" dir="auto">من فكرة الوجبة إلى سلة المشتريات</a>
+          <a href="/use-cases/summarize-python-packages/ar/" lang="ar" dir="auto">لخّص حزمة Python على PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/ar/" lang="ar" dir="auto">اصنع بطاقات حفظ من مقال على ويكيبيديا</a>
+          <a href="/use-cases/summarize-court-opinions/ar/" lang="ar" dir="auto">لخّص رأيًا قضائيًا على Justia</a>
+          <a href="/use-cases/read-sec-filings/ar/" lang="ar" dir="auto">تحقق من صافي المبيعات في إقرار 10-K على SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/ar/" lang="ar" dir="auto">لخّص مركبًا على PubChem</a>
+          <a href="/use-cases/read-patent-claims/ar/" lang="ar" dir="auto">اقرأ مطالبات براءة اختراع بلغة واضحة</a>
+          <a href="/use-cases/extract-job-requirements/ar/" lang="ar" dir="auto">استخرج الراتب ومتطلبات الوظيفة</a>
+          <a href="/use-cases/summarize-property-listings/ar/" lang="ar" dir="auto">لخّص إعلان عقار</a>
+          <a href="/use-cases/trace-news-sources/ar/" lang="ar" dir="auto">تتبّع خبرًا إلى مصدره</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/ar/" lang="ar" dir="auto">تحقق من قواعد إلغاء حجز الفندق</a>
         </div>
       </details>
         <a href="/websites/">للمواقع الإلكترونية</a>
