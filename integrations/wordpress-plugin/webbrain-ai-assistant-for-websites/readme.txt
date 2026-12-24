@@ -4,7 +4,7 @@ Tags:              ai, assistant, chatbot, page assistant, webbrain
 Requires at least: 6.0
 Tested up to:      7.2
 Requires PHP:      7.4
-Stable tag:        1.0.0
+Stable tag:        1.0.1
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,11 @@ This plugin connects to the **WebBrain for Websites** hosted service (`https://s
 
 == Changelog ==
 
+= 1.0.1 =
+* Fix the optional visitor consent gate: load only after an explicit visitor click or affirmative WP Consent API consent in opt-in mode, not a default allowance.
+* Keep visitor-specific consent out of cacheable HTML, and scope remembered approval to the site and consent category. A denial clears the remembered local approval.
+* Keep the existing administrator opt-in, page targeting, and standard embed behavior when the optional visitor gate is disabled.
+
 = 1.0.0 =
 * Initial release.
 * Native WordPress settings page with 3-step onboarding, Ask-only recommendation, Site ID validation, and explicit opt-in consent.
@@ -127,6 +132,9 @@ This plugin connects to the **WebBrain for Websites** hosted service (`https://s
 * Per-site WordPress Multisite isolation, WordPress Privacy Policy Guide integration, POT translation template, and clean single-site/Multisite uninstall.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Recommended for sites using the optional visitor consent gate. Purge page and script caches after updating. A withdrawal prevents the next page load; reload an already loaded assistant to stop it.
 
 = 1.0.0 =
 Initial release of WebBrain – AI Assistant for Websites.
