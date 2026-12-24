@@ -1,7 +1,7 @@
 import { installVoiceCommands } from './voice-commands.js';
 import { registerSelectionSaving } from './ui/saved-selections.js';
 import { getChatHistoryRecord } from './ui/chat-history-store.js';
-import { buildRecommendedActions } from './ui/recommended-actions.js';
+import { buildRecommendedActions, recommendedActionLimit } from './ui/recommended-actions.js';
 import { resolveDecisionConfig, listDecisionModels, DECISION_SETTINGS_KEYS, BROWSER_DECISION_PREFERENCE_KEYS, browserDecisionRunOptions } from './agent/decision-config.js';
 import { resolveCurrentDecisionConfig } from './agent/decision-availability.js';
 import { d1Request } from './providers/d1.js';
@@ -3277,16 +3277,37 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       const info = (pageInfo && typeof pageInfo === 'object' && pageInfo.url)
         ? pageInfo
         : { url: sender.tab?.url || '', title: sender.tab?.title || '' };
-      const raw = buildRecommendedActions(info, { max: 5 });
+      const maxActions = recommendedActionLimit(info.url || '');
+      const raw = buildRecommendedActions(info, { max: maxActions });
+      const videoOptionsAvailable = raw.some((a) => Array.isArray(a?.videoOptions) && a.videoOptions.length > 0)
+        && await handleMessage({ target: 'background', action: 'video_download_options_available', tabId }, sender)
+          .catch(() => false);
+      const mapOption = (opt) => ({
+        id: String(opt?.id || ''),
+        label: String(opt?.label || ''),
+        optionLabel: String(opt?.optionLabel || opt?.label || ''),
+        prompt: String(opt?.prompt || ''),
+        mode: opt?.mode === 'act' ? 'act' : 'ask',
+        runOptions: opt?.runOptions || null,
+      });
       const actions = raw
-        .filter((a) => a && a.label && typeof a.prompt === 'string' && a.prompt.trim() && !a.shareOptions?.length)
-        .slice(0, 3)
+        .filter((a) => a && a.label && (
+          (typeof a.prompt === 'string' && a.prompt.trim())
+          || (Array.isArray(a.shareOptions) && a.shareOptions.length > 0)
+        ))
         .map((a) => ({
           id: String(a.id || ''),
           label: String(a.label),
-          prompt: String(a.prompt),
+          prompt: typeof a.prompt === 'string' ? a.prompt : '',
           mode: a.mode === 'act' ? 'act' : 'ask',
+          group: typeof a.group === 'string' ? a.group : '',
           runOptions: a.runOptions || null,
+          ...(Array.isArray(a.shareOptions) && a.shareOptions.length
+            ? { shareOptions: a.shareOptions.map(mapOption) }
+            : {}),
+          ...(videoOptionsAvailable === true && Array.isArray(a.videoOptions) && a.videoOptions.length
+            ? { videoOptions: a.videoOptions.map(mapOption) }
+            : {}),
         }));
       sendResponse({ ok: true, actions });
     })().catch(() => sendResponse({ ok: true, actions: [] }));

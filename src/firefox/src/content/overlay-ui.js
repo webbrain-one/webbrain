@@ -125,6 +125,8 @@
   let suggestedActions = [];
   let suggestedActionsUrl = '';
   let suggestionsReqSeq = 0;
+  let openChipMenu = null;
+  let openChipTrigger = null;
   let speechRecognition = null;
   let isListening = false;
   let micInterimText = '';
@@ -816,6 +818,103 @@
         margin-left: auto;
         color: var(--wb-accent-bright);
         border-color: var(--wb-border-strong);
+      }
+      .wb-chip-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+      }
+      .wb-chip-split {
+        display: inline-flex;
+        align-items: stretch;
+        border-radius: 999px;
+        border: 1px solid var(--wb-border);
+        background: var(--wb-surface);
+        backdrop-filter: blur(20px) saturate(1.4);
+        -webkit-backdrop-filter: blur(20px) saturate(1.4);
+        box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.24);
+        transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+      }
+      .wb-chip-split:hover {
+        border-color: var(--wb-border-strong);
+        background: var(--wb-surface-elevated);
+        transform: translateY(-1px);
+      }
+      .wb-chip-split-main,
+      .wb-chip-split-caret {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: none;
+        background: transparent;
+        color: var(--wb-ink-dim);
+        font: 550 12px/1.2 inherit;
+        cursor: pointer;
+        transition: color 0.15s ease, background 0.15s ease;
+      }
+      .wb-chip-split-main {
+        padding: 6px 9px 6px 11px;
+        border-radius: 999px 0 0 999px;
+      }
+      .wb-chip-split-caret {
+        padding: 6px 9px 6px 7px;
+        border-left: 1px solid var(--wb-border);
+        border-radius: 0 999px 999px 0;
+      }
+      .wb-chip-split-main:hover,
+      .wb-chip-split-caret:hover,
+      .wb-chip-split-caret.is-open,
+      .wb-chip.is-open {
+        color: var(--wb-ink);
+      }
+      .wb-chip.is-open {
+        border-color: var(--wb-border-strong);
+        background: var(--wb-surface-elevated);
+      }
+      .wb-chip-chevron {
+        font-size: 10px;
+        line-height: 1;
+        opacity: 0.72;
+        transition: transform 0.16s ease;
+      }
+      .is-open .wb-chip-chevron {
+        transform: rotate(180deg);
+      }
+      .wb-chip-menu {
+        position: absolute;
+        left: 0;
+        bottom: calc(100% + 7px);
+        min-width: 190px;
+        max-width: min(300px, calc(100vw - 36px));
+        padding: 5px;
+        border-radius: 13px;
+        border: 1px solid var(--wb-border-strong);
+        background: var(--wb-overlay-surface);
+        backdrop-filter: blur(24px) saturate(1.5);
+        -webkit-backdrop-filter: blur(24px) saturate(1.5);
+        box-shadow: var(--wb-shadow-bar);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        z-index: 4;
+      }
+      .wb-chip-menu-item {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        width: 100%;
+        padding: 7px 10px;
+        border: none;
+        border-radius: 9px;
+        background: transparent;
+        color: var(--wb-ink);
+        font: 500 12.5px/1.3 inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: background 0.12s ease;
+      }
+      .wb-chip-menu-item:hover {
+        background: var(--wb-surface-hover);
       }
 
       .wb-bar-shell {
@@ -1847,11 +1946,136 @@
     }
   }
 
+  function closeOpenChipMenu() {
+    if (openChipMenu) {
+      openChipMenu.hidden = true;
+      openChipMenu = null;
+    }
+    if (openChipTrigger) {
+      openChipTrigger.classList.remove('is-open');
+      openChipTrigger.setAttribute('aria-expanded', 'false');
+      openChipTrigger = null;
+    }
+  }
+
+  function runSuggestedAction(action) {
+    closeOpenChipMenu();
+    if (!action) return;
+    if (String(action.prompt || '').trim().startsWith('/record')) {
+      handOffToSidePanel();
+      return;
+    }
+    if (!String(action.prompt || '').trim()) return;
+    void startRun(action.prompt, action.mode || 'ask', {
+      displayQuestion: action.label || action.optionLabel || action.prompt,
+      recommendedAction: action.runOptions || null,
+    });
+  }
+
+  function buildDropdownMenu(options, triggerBtn) {
+    const menu = document.createElement('div');
+    menu.className = 'wb-chip-menu';
+    menu.setAttribute('role', 'menu');
+    menu.hidden = true;
+    for (const opt of options) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'wb-chip-menu-item';
+      item.setAttribute('role', 'menuitem');
+      item.textContent = opt.optionLabel || opt.label || '';
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        runSuggestedAction(opt);
+      });
+      menu.appendChild(item);
+    }
+    const toggle = (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      closeOpenChipMenu();
+      if (willOpen) {
+        menu.hidden = false;
+        triggerBtn.classList.add('is-open');
+        triggerBtn.setAttribute('aria-expanded', 'true');
+        openChipMenu = menu;
+        openChipTrigger = triggerBtn;
+      }
+    };
+    return { menu, toggle };
+  }
+
   function renderSuggestedActionChips(actions) {
     if (!ui?.starterRow) return;
+    closeOpenChipMenu();
     ui.starterRow.textContent = '';
-    const list = (Array.isArray(actions) && actions.length ? actions : DEFAULT_SUGGESTIONS).slice(0, 3);
+    const list = (Array.isArray(actions) && actions.length ? actions : DEFAULT_SUGGESTIONS);
+    const paperAnalysisActions = [];
+
     for (const action of list) {
+      if (action.group === 'paper-analysis') {
+        paperAnalysisActions.push(action);
+        continue;
+      }
+
+      // 1. Dropdown-only chip (e.g. "Share this… ▾")
+      if (Array.isArray(action.shareOptions) && action.shareOptions.length > 0) {
+        const wrap = document.createElement('div');
+        wrap.className = 'wb-chip-wrap';
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'wb-chip';
+        chip.setAttribute('aria-haspopup', 'menu');
+        chip.setAttribute('aria-expanded', 'false');
+        const dot = document.createElement('span');
+        dot.className = 'wb-chip-dot';
+        const chev = document.createElement('span');
+        chev.className = 'wb-chip-chevron';
+        chev.textContent = '▾';
+        chip.append(dot, document.createTextNode(action.label), chev);
+        const { menu, toggle } = buildDropdownMenu(action.shareOptions, chip);
+        chip.addEventListener('click', toggle);
+        wrap.append(menu, chip);
+        ui.starterRow.appendChild(wrap);
+        continue;
+      }
+
+      // 2. Split chip with main click + options dropdown (e.g. "Download this video | ▾")
+      if (Array.isArray(action.videoOptions) && action.videoOptions.length > 0) {
+        const wrap = document.createElement('div');
+        wrap.className = 'wb-chip-wrap';
+        const split = document.createElement('div');
+        split.className = 'wb-chip-split';
+
+        const mainBtn = document.createElement('button');
+        mainBtn.type = 'button';
+        mainBtn.className = 'wb-chip-split-main';
+        const dot = document.createElement('span');
+        dot.className = 'wb-chip-dot';
+        mainBtn.append(dot, document.createTextNode(action.label));
+        mainBtn.addEventListener('click', () => runSuggestedAction(action));
+
+        const caretBtn = document.createElement('button');
+        caretBtn.type = 'button';
+        caretBtn.className = 'wb-chip-split-caret';
+        caretBtn.title = 'Download options';
+        caretBtn.setAttribute('aria-label', 'Download options');
+        caretBtn.setAttribute('aria-haspopup', 'menu');
+        caretBtn.setAttribute('aria-expanded', 'false');
+        const chev = document.createElement('span');
+        chev.className = 'wb-chip-chevron';
+        chev.textContent = '▾';
+        caretBtn.appendChild(chev);
+
+        const { menu, toggle } = buildDropdownMenu(action.videoOptions, caretBtn);
+        caretBtn.addEventListener('click', toggle);
+
+        split.append(mainBtn, caretBtn);
+        wrap.append(menu, split);
+        ui.starterRow.appendChild(wrap);
+        continue;
+      }
+
+      // 3. Standard direct-action chip
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'wb-chip';
@@ -1859,18 +2083,31 @@
       dot.className = 'wb-chip-dot';
       chip.appendChild(dot);
       chip.appendChild(document.createTextNode(action.label));
-      chip.addEventListener('click', () => {
-        if (String(action.prompt || '').trim().startsWith('/record')) {
-          handOffToSidePanel();
-          return;
-        }
-        void startRun(action.prompt, action.mode || 'ask', {
-          displayQuestion: action.label,
-          recommendedAction: action.runOptions || null,
-        });
-      });
+      chip.addEventListener('click', () => runSuggestedAction(action));
       ui.starterRow.appendChild(chip);
     }
+
+    // 4. Grouped "More paper actions ▾" dropdown for research papers
+    if (paperAnalysisActions.length > 0) {
+      const wrap = document.createElement('div');
+      wrap.className = 'wb-chip-wrap';
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'wb-chip';
+      chip.setAttribute('aria-haspopup', 'menu');
+      chip.setAttribute('aria-expanded', 'false');
+      const dot = document.createElement('span');
+      dot.className = 'wb-chip-dot';
+      const chev = document.createElement('span');
+      chev.className = 'wb-chip-chevron';
+      chev.textContent = '▾';
+      chip.append(dot, document.createTextNode('More paper actions'), chev);
+      const { menu, toggle } = buildDropdownMenu(paperAnalysisActions, chip);
+      chip.addEventListener('click', toggle);
+      wrap.append(menu, chip);
+      ui.starterRow.appendChild(wrap);
+    }
+
     ui.resumeChip.hidden = !lastAnswer || stage !== 'bar';
     ui.starterRow.appendChild(ui.resumeChip);
   }
@@ -2212,6 +2449,8 @@
     thinkingMainBtn.addEventListener('click', openSidePanel);
     barCloseBtn.addEventListener('click', () => setStage('idle'));
 
+    barForm.addEventListener('pointerdown', () => closeOpenChipMenu());
+
     barForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const text = barInput.value.trim();
@@ -2519,6 +2758,7 @@
 
     if (next !== 'bar') {
       stopVoiceDictation();
+      closeOpenChipMenu();
     }
     if (next === 'idle') {
       rootEl.setAttribute('data-stage', 'idle');
@@ -2679,7 +2919,8 @@
       if (evtType === 'keydown' && e.key === 'Escape') {
         e.preventDefault();
         e.stopImmediatePropagation();
-        if (stage === 'thinking') abortActiveRun();
+        if (stage === 'bar' && openChipMenu) closeOpenChipMenu();
+        else if (stage === 'thinking') abortActiveRun();
         else setStage('idle');
         return;
       }
@@ -2688,6 +2929,14 @@
       }
     }, true);
   }
+
+  // Clicking outside an open suggestion dropdown closes ONLY the dropdown (never the bar).
+  document.addEventListener('pointerdown', (e) => {
+    if (!openChipMenu) return;
+    const path = e.composedPath ? e.composedPath() : [];
+    if (path.includes(openChipMenu) || (openChipTrigger && path.includes(openChipTrigger))) return;
+    closeOpenChipMenu();
+  }, true);
 
   // Listen to background messages (toolbar toggle, live agent updates, screenshot hiding).
   api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
@@ -2765,7 +3014,18 @@
     getStage: () => stage,
     getResolvedTheme: () => resolvedTheme,
     getThinkingLabel: () => ui?.thinkingLabel?.textContent || '',
-    getSuggestedLabels: () => Array.from(ui?.starterRow?.querySelectorAll('.wb-chip:not(.is-resume)') || []).map((el) => el.textContent),
+    getSuggestedLabels: () => Array.from(ui?.starterRow?.querySelectorAll('.wb-chip:not(.is-resume), .wb-chip-split-main') || [])
+      .map((el) => el.textContent.replace(/▾$/, '').trim()),
+    openChipDropdown: (index) => {
+      const triggers = ui?.starterRow?.querySelectorAll('[aria-haspopup="menu"]') || [];
+      triggers[index]?.click();
+    },
+    getOpenDropdownItems: () => openChipMenu
+      ? Array.from(openChipMenu.querySelectorAll('.wb-chip-menu-item')).map((el) => el.textContent)
+      : [],
+    clickOpenDropdownItem: (index) => {
+      openChipMenu?.querySelectorAll('.wb-chip-menu-item')?.[index]?.click();
+    },
     hasAttachAndMic: () => Boolean(ui?.attachBtn && ui?.micBtn && ui?.fileInput),
     getThemeButtonHasText: () => Boolean(ui?.themeBtn?.textContent?.trim()),
     clickThinkingStatus: () => ui?.thinkingMainBtn?.click(),

@@ -68,9 +68,28 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
                 cb?.({
                   ok: true,
                   actions: [
+                    { id: 'x-reply', label: 'Draft a reply', prompt: 'Draft a concise reply.', mode: 'ask' },
                     { id: 'x-summarize', label: 'Summarize this thread', prompt: 'Summarize this X thread.', mode: 'ask' },
-                    { id: 'x-reply', label: 'Draft a thoughtful reply', prompt: 'Draft a concise reply.', mode: 'ask' },
-                    { id: 'x-factcheck', label: 'Fact-check claims', prompt: 'Verify claims on this page.', mode: 'ask' },
+                    {
+                      id: 'x-download',
+                      label: 'Download this video',
+                      prompt: 'Download the video from this post.',
+                      mode: 'act',
+                      videoOptions: [
+                        { id: 'dl-1080', label: 'Video up to 1080p', optionLabel: 'Video up to 1080p', prompt: 'Download 1080p video.', mode: 'act' },
+                        { id: 'dl-audio', label: 'Audio only', optionLabel: 'Audio only', prompt: 'Download audio only.', mode: 'act' },
+                      ],
+                    },
+                    {
+                      id: 'share-page',
+                      label: 'Share this…',
+                      prompt: '',
+                      mode: 'act',
+                      shareOptions: [
+                        { id: 'share-x', label: 'Share this on X', optionLabel: 'X', prompt: 'Draft a post for X.', mode: 'act' },
+                        { id: 'share-bsky', label: 'Share this on Bluesky', optionLabel: 'Bluesky', prompt: 'Draft a post for Bluesky.', mode: 'act' },
+                      ],
+                    },
                   ],
                 });
                 return;
@@ -141,9 +160,27 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     const suggestionLabels = await lightPage.evaluate(() => window.__webbrainOverlayUi.getSuggestedLabels());
     assert.deepEqual(
       suggestionLabels,
-      ['Summarize this thread', 'Draft a thoughtful reply', 'Fact-check claims'],
-      'Starter pills should render real Side Panel suggested actions',
+      ['Draft a reply', 'Summarize this thread', 'Download this video', 'Share this…'],
+      'Starter pills should render ALL 4 real Side Panel suggested actions including dropdown ones',
     );
+
+    // Dropdown suggestions (videoOptions split chip & shareOptions chip) open upward menus and Esc closes dropdown first
+    await lightPage.evaluate(() => window.__webbrainOverlayUi.openChipDropdown(0));
+    const videoItems = await lightPage.evaluate(() => window.__webbrainOverlayUi.getOpenDropdownItems());
+    assert.deepEqual(videoItems, ['Video up to 1080p', 'Audio only']);
+
+    await lightPage.keyboard.press('Escape');
+    const afterDropdownEsc = await lightPage.evaluate(() => ({
+      stage: window.__webbrainOverlayUi.getStage(),
+      openItems: window.__webbrainOverlayUi.getOpenDropdownItems(),
+    }));
+    assert.equal(afterDropdownEsc.stage, 'bar', 'Escape must close an open chip dropdown before closing the bar');
+    assert.deepEqual(afterDropdownEsc.openItems, []);
+
+    await lightPage.evaluate(() => window.__webbrainOverlayUi.openChipDropdown(1));
+    const shareItems = await lightPage.evaluate(() => window.__webbrainOverlayUi.getOpenDropdownItems());
+    assert.deepEqual(shareItems, ['X', 'Bluesky']);
+    await lightPage.keyboard.press('Escape');
 
     // Live host page switch to dark mode updates overlay theme automatically via MutationObserver
     await lightPage.evaluate(() => {
@@ -307,9 +344,28 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
                 cb?.({
                   ok: true,
                   actions: [
+                    { id: 'x-reply', label: 'Draft a reply', prompt: 'Draft a concise reply.', mode: 'ask' },
                     { id: 'x-summarize', label: 'Summarize this thread', prompt: 'Summarize this X thread.', mode: 'ask' },
-                    { id: 'x-reply', label: 'Draft a thoughtful reply', prompt: 'Draft a concise reply.', mode: 'ask' },
-                    { id: 'x-factcheck', label: 'Fact-check claims', prompt: 'Verify claims on this page.', mode: 'ask' },
+                    {
+                      id: 'x-download',
+                      label: 'Download this video',
+                      prompt: 'Download the video from this post.',
+                      mode: 'act',
+                      videoOptions: [
+                        { id: 'dl-1080', label: 'Video up to 1080p', optionLabel: 'Video up to 1080p', prompt: 'Download 1080p video.', mode: 'act' },
+                        { id: 'dl-audio', label: 'Audio only', optionLabel: 'Audio only', prompt: 'Download audio only.', mode: 'act' },
+                      ],
+                    },
+                    {
+                      id: 'share-page',
+                      label: 'Share this…',
+                      prompt: '',
+                      mode: 'act',
+                      shareOptions: [
+                        { id: 'share-x', label: 'Share this on X', optionLabel: 'X', prompt: 'Draft a post for X.', mode: 'act' },
+                        { id: 'share-bsky', label: 'Share this on Bluesky', optionLabel: 'Bluesky', prompt: 'Draft a post for Bluesky.', mode: 'act' },
+                      ],
+                    },
                   ],
                 });
                 return;
