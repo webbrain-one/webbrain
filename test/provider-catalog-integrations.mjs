@@ -171,7 +171,7 @@ for (const browser of ['chrome', 'firefox']) {
   assert.equal(gmicloud.supportsTools, true);
   assert.equal(gmicloud.supportsAskStreaming, true);
   assert.equal(gmicloud.supportsStreamUsageOptions, false);
-  assert.equal(gmicloud.apiKeyUrl, 'https://console.gmicloud.ai/user-setting/api-keys');
+  assert.equal(gmicloud.apiKeyUrl, 'https://console.gmicloud.ai/user-setting/ie/api-keys');
   assert.equal(gmicloud.inputCostPerMillionUsd, 0.075);
   assert.equal(gmicloud.cacheReadCostPerMillionUsd, 0.015);
   assert.equal(gmicloud.outputCostPerMillionUsd, 0.25);

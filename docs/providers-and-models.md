@@ -1125,7 +1125,7 @@ bf16.ai and its upstream zero-training inference providers. See the
 [GMI Cloud](https://www.gmicloud.ai) is a GPU cloud that also serves models
 through an OpenAI-compatible API at `https://api.gmi-serving.com/v1`, with a
 Bearer API key from **Settings → API Key Management** in the
-[GMI Cloud console](https://console.gmicloud.ai/user-setting/api-keys). Model
+[GMI Cloud console](https://console.gmicloud.ai/user-setting/ie/api-keys). Model
 IDs use vendor prefixes (`zai-org/GLM-5.3-Flash`,
 `MiniMaxAI/MiniMax-M3.1-Flash`, `moonshotai/kimi-k3.1-pro`,
 `deepseek-ai/DeepSeek-V4-Flash`, `zai-org/GLM-5.3` and others);
