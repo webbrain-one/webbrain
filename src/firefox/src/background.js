@@ -2264,6 +2264,8 @@ browser.runtime.onMessage.addListener((msg, sender) => {
   if (msg.type === 'WB_OVERLAY_GET_STATE') {
     const tabId = sender?.tab?.id;
     const state = tabId ? overlayStateByTab.get(tabId) : null;
+    const shouldOpenOverlay = state?.openOverlay === true;
+    if (state && shouldOpenOverlay) state.openOverlay = false;
     return Promise.resolve({
       ok: true,
       running: !!(tabId && activeOverlayTabs.has(tabId)),
@@ -2272,8 +2274,59 @@ browser.runtime.onMessage.addListener((msg, sender) => {
       mode: state?.mode || 'ask',
       statusLabel: state?.statusLabel || '',
       lastAnswer: state?.lastAnswer || '',
-      openOverlay: state?.openOverlay === true,
+      openOverlay: shouldOpenOverlay,
+      queuedFollowUps: Array.isArray(state?.queuedFollowUps) ? state.queuedFollowUps : [],
     });
+  }
+  if (msg.type === 'WB_OVERLAY_SYNC_QUEUE') {
+    const tabId = sender?.tab?.id;
+    if (tabId && sender?.frameId === 0) {
+      const st = overlayStateByTab.get(tabId);
+      if (st && Array.isArray(msg.queuedFollowUps)) {
+        st.queuedFollowUps = msg.queuedFollowUps
+          .filter(item => item && typeof item.text === 'string' && item.text.trim())
+          .slice(0, 8)
+          .map(item => ({
+            id: String(item.id || ''),
+            text: item.text.trim().slice(0, 4000),
+            mode: item.mode === 'act' ? 'act' : 'ask',
+          }));
+      }
+    }
+    return Promise.resolve({ ok: true });
+  }
+  if (msg.type === 'WB_OVERLAY_STEER') {
+    const tabId = sender?.tab?.id;
+    const text = typeof msg.text === 'string' ? msg.text.trim() : '';
+    const state = tabId ? overlayStateByTab.get(tabId) : null;
+    if (
+      !tabId
+      || sender?.frameId !== 0
+      || !activeOverlayTabs.has(tabId)
+      || !state
+      || state.aborted
+      || !msg.requestId
+      || String(msg.requestId) !== String(state.requestId)
+    ) {
+      return Promise.resolve({ ok: true, accepted: false, reason: 'run-inactive' });
+    }
+    if (!text || text.startsWith('/')) {
+      return Promise.resolve({ ok: true, accepted: false, reason: 'invalid-message' });
+    }
+    const messageId = typeof msg.messageId === 'string' && msg.messageId
+      ? msg.messageId
+      : `ov-steer-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const result = agent.steerMessage(tabId, text, {
+      requestId: state.requestId,
+      messageId,
+    });
+    if (result?.accepted) {
+      state.statusLabel = 'Adjusting course…';
+      return Promise.resolve(agent.flushSteeringJournal?.(tabId))
+        .then(() => ({ ok: true, accepted: true, messageId }))
+        .catch(() => ({ ok: true, accepted: true, messageId }));
+    }
+    return Promise.resolve({ ok: true, accepted: false, reason: result?.reason || 'run-inactive', messageId });
   }
   if (msg.type === 'WB_OVERLAY_ABORT') {
     const tabId = sender?.tab?.id;
@@ -2282,6 +2335,7 @@ browser.runtime.onMessage.addListener((msg, sender) => {
       if (st) {
         st.aborted = true;
         st.openOverlay = false;
+        st.queuedFollowUps = [];
       }
       activeOverlayTabs.delete(tabId);
       handleMessage({ target: 'background', action: 'abort', tabId }, sender).catch(() => {});
@@ -2313,6 +2367,16 @@ browser.runtime.onMessage.addListener((msg, sender) => {
       lastAnswer: '',
       openOverlay: false,
       aborted: false,
+      queuedFollowUps: Array.isArray(msg.queuedFollowUps)
+        ? msg.queuedFollowUps
+            .filter(item => item && typeof item.text === 'string' && item.text.trim())
+            .slice(0, 8)
+            .map(item => ({
+              id: String(item.id || ''),
+              text: item.text.trim().slice(0, 4000),
+              mode: item.mode === 'act' ? 'act' : 'ask',
+            }))
+        : [],
     };
     overlayStateByTab.set(tabId, state);
     activeOverlayTabs.add(tabId);
@@ -2325,14 +2389,32 @@ browser.runtime.onMessage.addListener((msg, sender) => {
       requestId,
     }, sender).then((res) => {
       activeOverlayTabs.delete(tabId);
-      if (state.aborted) return { ok: true, aborted: true };
-      state.lastAnswer = typeof res?.content === 'string' ? res.content : '';
-      state.openOverlay = false;
-      return { ok: true, ...res };
+      const outcome = state.aborted
+        ? { ok: true, aborted: true }
+        : { ok: true, ...res };
+      if (!state.aborted) {
+        state.lastAnswer = typeof res?.content === 'string' ? res.content : '';
+        state.openOverlay = false;
+      }
+      browser.tabs.sendMessage(tabId, {
+        type: 'WB_OVERLAY_RUN_COMPLETE',
+        requestId,
+        ...outcome,
+      }).catch(() => {
+        if (!state.aborted && state.lastAnswer) state.openOverlay = true;
+      });
+      return outcome;
     }).catch((err) => {
       activeOverlayTabs.delete(tabId);
-      if (state.aborted) return { ok: true, aborted: true };
-      return { ok: false, error: err?.message || String(err) };
+      const outcome = state.aborted
+        ? { ok: true, aborted: true }
+        : { ok: false, error: err?.message || String(err) };
+      browser.tabs.sendMessage(tabId, {
+        type: 'WB_OVERLAY_RUN_COMPLETE',
+        requestId,
+        ...outcome,
+      }).catch(() => {});
+      return outcome;
     });
   }
 });
@@ -2929,6 +3011,8 @@ function sendAgentUpdate(tabId, requestId, type, data) {
     const st = overlayStateByTab.get(tabId);
     if (st && type === 'tool_call' && payload?.name) {
       st.statusLabel = `Running ${payload.name}…`;
+    } else if (st && type === 'steering_applied') {
+      st.statusLabel = 'Adjusting course…';
     }
     browser.tabs.sendMessage(tabId, {
       type: 'WB_OVERLAY_AGENT_UPDATE',
