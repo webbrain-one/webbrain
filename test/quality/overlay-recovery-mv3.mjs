@@ -6,11 +6,17 @@ import { chromium } from 'playwright';
 // Exercise the installed extension, closed shadow root and real keyboard and
 // pointer events. Only the page and Companion-compatible provider are local.
 const requests = [];
+let changing = false;
+let replacements = 0;
 let response = 'First reply';
 const server = http.createServer(async (req, res) => {
   if (req.url === '/fixture') {
     res.writeHead(200, { 'Content-Type': 'text/html' });
     return res.end('<title>Overlay test</title><main><h1>Project notes</h1><p>Local test page</p></main>');
+  }
+  if (req.url.startsWith('/status/')) {
+    res.writeHead(200, { 'Content-Type': 'text/html' });
+    return res.end('<h1>Current frame status ' + Number(req.url.split('/').at(-1)) + '</h1>');
   }
   if (req.url !== '/v1/chat/completions') return res.writeHead(404).end();
   let body = '';
@@ -27,7 +33,22 @@ const server = http.createServer(async (req, res) => {
   if (main && response === 'billing') {
     return res.writeHead(402).end(JSON.stringify({ error: { message: 'Payment required' } }));
   }
-  const content = main ? response : '{"memories":[]}';
+  const system = String(messages[0]?.content || '');
+  const scope = system.startsWith('You classify whether one proposed terminal WebBrain Ask answer');
+  const handoff = system.startsWith('You classify whether a WebBrain Ask-mode answer');
+  if (changing && main) {
+    // Replace a real child document during each inference. The agent must
+    // reject these stale answers, then recover from the newest document.
+    await page.evaluate(epoch => new Promise(resolve => {
+      const next = document.createElement('iframe');
+      next.onload = () => resolve();
+      next.src = '/status/' + epoch;
+      document.querySelector('iframe').replaceWith(next);
+    }), ++replacements);
+    await until(() => harness.evaluate(() => window.frameUpdates), n => n >= replacements, 'Frame feedback');
+  }
+  const content = main ? response : scope ? '{"pageIndependent":false}'
+    : handoff ? '{"mode_handoff":"none"}' : '{"memories":[]}';
   res.end(JSON.stringify({ choices: [{ message: { role: 'assistant', content }, finish_reason: 'stop' }] }));
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -60,7 +81,10 @@ try {
     chrome.runtime.sendMessage({ target: 'background', action, ...params }), { action, params });
   await harness.evaluate(() => {
     window.runs = [];
+    window.frameUpdates = 0;
     chrome.runtime.onMessage.addListener(msg => {
+      if (msg.action === 'page_feedback' && msg.feedback?.kind === 'dom'
+          && msg.feedback.source === 'page') window.frameUpdates++;
       if (['WB_OVERLAY_RUN', 'WB_OVERLAY_RECOVER'].includes(msg.type)) runs.push(msg);
     });
     return chrome.storage.local.set({ onboardingComplete: true, pinCoachmarkPending: false,
@@ -161,13 +185,38 @@ try {
   assert.doesNotMatch(fresh.text, /First reply|Another reply/);
   await page.keyboard.press('Escape');
   assert.equal((await toggle()).stage, 'bar');
+  await page.evaluate(() => new Promise(resolve => {
+    const child = document.createElement('iframe');
+    child.onload = () => resolve();
+    child.src = '/status/0';
+    document.body.appendChild(child);
+  }));
+  await harness.evaluate(() => { window.frameUpdates = 0; });
+  changing = true;
+  response = 'Stale frame status must never appear.';
+  await ask('Report the current live status in the embedded child document. Use the current iframe only.');
+  const unstable = await answer('WebBrain could not validate the next action after repeated browser updates.');
+  assert.match(unstable.text, /Choose Retry to inspect the current page and continue/);
+  assert.doesNotMatch(unstable.text, /Stale frame status/);
+  assert.equal(unstable.choices, 2);
+  assert.equal((await send('agent_run_state', { tabId })).pendingFailureRecovery?.code, 'page_unstable');
+  assert.equal(replacements, 5);
+  changing = false;
+  response = 'Current frame status ' + replacements;
+  await click('[data-recovery-choice="retry"]');
+  const resumed = await answer(response);
+  assert.equal(resumed.choices, 0);
+  assert.equal(resumed.turns, unstable.turns);
+  assert.equal((await send('agent_run_state', { tabId })).runUi.kind, 'continue');
+  await page.keyboard.press('Escape');
+  assert.equal((await toggle()).stage, 'bar');
   await page.keyboard.insertText('Draft from the overlay');
   await click('[aria-label="Open full Side Panel"]');
   await until(() => harness.evaluate(() => chrome.extension.getViews()
     .find(view => view.location.pathname.endsWith('/sidepanel.html'))
     ?.document.querySelector('#user-input')?.value), value => value === 'Draft from the overlay', 'Cold panel handoff');
   assert.deepEqual(errors, []);
-  console.log('Installed Chromium overlay passed Companion quota, Retry, follow-ups, Give up, billing and clear.');
+  console.log('Installed Chromium overlay passed Companion quota, Retry, follow-ups, Give up, billing, clear and iframe churn.');
 } finally {
   await context?.close();
   server.closeAllConnections();
