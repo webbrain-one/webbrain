@@ -284,6 +284,7 @@ Configure **Settings → Models → Generative** for the
 | [Yir](https://yir.ai/?utm_source=github&utm_medium=integration&utm_campaign=webbrain) | Gateway API key and optional model IDs | `alibaba/z-image-turbo` / `google/veo-3.1-lite-generate-001` | Quotes each job, sets the quoted amount as its spending cap, then polls for a temporary media URL. Save results before the link expires. |
 | Atlas Cloud | API key; image and video model IDs (optional) | `black-forest-labs/flux-3/text-to-image` / `xai/grok-imagine-video-v1.5-lite/text-to-video` | Async `generateImage` / `generateVideo` tasks polled at `/api/v1/model/prediction/{id}`; hosted media; video inputs read from the model's public schema |
 | [Studio Router](https://studiorouter.com) | API key; image and video model IDs (optional) | `muse-image-2` / `muse-video-2` | Async jobs polled at `/v1/jobs/{id}`; hosted media whose links do not expire; what a model accepts is read from the public `/v1/models/{id}`. Each clip is submitted with one idempotency key. Stop ends the wait, but a job already accepted can still finish and be charged. |
+| [loopling](https://loopling.ai/developers) | API key; image and video model IDs (optional) | `nano-banana-3` / `happywan` | Async generations polled at `/v1/images/generations/{id}` and `/v1/video/generations/{id}`; hosted media, kept until you delete it, with links that open for 7 days; what a model accepts is read from the public `/v1/models`. Each clip is submitted with one idempotency key and `{"client": "webbrain"}` as its `metadata`, nothing about you. Stop cancels a video no provider has taken yet, at no charge; any other runs to its end and is charged only if it succeeds. |
 | ComfyUI (localhost) | Local server URL (default `http://127.0.0.1:8188`); image workflow JSON in API format, optional video workflow | — | Local `/prompt`, `/history/{prompt_id}`, and `/view` endpoints; no API key |
 
 Each provider has an image model and a video model. `generate_image` uses the
@@ -304,7 +305,7 @@ default. WebBrain reads the model's schema to find out, which adds one free
 metadata read to a fal.ai video request that sets no video option (one that
 sets any already reads it). A failed read never stops a plain clip. OpenRouter
 Comfy Router and Atlas Cloud videos use the model's own default unless the call sets a
-resolution.
+resolution; loopling videos are then 720p, or the smallest size of a model without it.
 
 For Comfy Router models with native inputs other than `prompt`, paste their input
 JSON in **Image model input JSON** or **Video model input JSON** and place
@@ -329,15 +330,16 @@ only the saved selection is used by the agent.
 The tool is a full-tier Act-mode tool and is unavailable in Ask mode or on the
 compact/mid tool surface. Permission checks use the selected provider's host.
 Cloud keys are sent only to fixed API origins, and authenticated requests reject
-redirects. Generations have a ten-minute client deadline. Stop cancels queued
-fal.ai/Comfy Router jobs when possible; local Stop deletes only this prompt from
+redirects. Generations have a ten-minute client deadline; a loopling video is waited
+for until the deadline loopling gives it, usually within the hour. Stop cancels queued
+fal.ai/Comfy Router/loopling jobs when possible; local Stop deletes only this prompt from
 the queue. A local workflow that has already started can continue, and Comfy Router
 can charge for a partner generation already in flight. Inline media is limited to
 20 MB; choose hosted output for larger files. Inline outputs are stored locally
 as media assets, so their previews and save links survive panel reopening without
 putting base64 bytes in the run journal or model context.
 
-With a fal.ai, OpenRouter, Comfy Router, Yir, Atlas Cloud or Studio Router video model, a video can be longer
+With a fal.ai, OpenRouter, Comfy Router, Yir, Atlas Cloud, Studio Router or loopling video model, a video can be longer
 than one clip. The model estimates how long the requested video should run
 (`estimated_duration`). A single clip can set `duration`, `aspect_ratio` and
 `resolution`, which are checked against what the video model accepts before

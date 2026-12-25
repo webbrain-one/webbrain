@@ -22,6 +22,7 @@ const STATUS_READ_ATTEMPTS = 5;
 const CLIP_DOWNLOAD_ATTEMPTS = 3;
 const FALLBACK_VIDEO_CLIP_SECONDS = 8;
 const STUDIO_ROUTER_API = 'https://api.studiorouter.com/v1';
+const LOOPLING_API = 'https://loopling.ai/v1';
 const VIDEO_ARGUMENTS = ['duration', 'aspect_ratio', 'resolution', 'scenes', 'estimated_duration'];
 const INLINE_MEDIA = /^data:(image\/(?:png|jpeg|webp|gif)|audio\/(?:mpeg|wav|ogg)|video\/mp4);base64,[A-Za-z0-9+/=\s]+$/;
 
@@ -1052,6 +1053,98 @@ async function studioRouterJob({ kind, model, apiKey, prompt, options, fetchImpl
   } finally { operation.dispose(); }
 }
 
+// Reads what a loopling model accepts from the public model list, in the form of
+// OpenRouter's entries. Refuses a model the list does not offer for this kind of
+// media; {} when the list cannot be read.
+function looplingCapabilities(list, kind, model) {
+  if (!Array.isArray(list?.data)) return {};
+  const info = list.data.find(item => item?.id === model && item.type === kind && item.available !== false);
+  if (!info) throw new Error(`loopling does not offer ${model} for ${kind}s. Choose another ${kind} model in Providers → Generative.`);
+  const { duration_seconds: length, aspect_ratios: ratios, resolutions } = info.constraints || {};
+  const durations = [];
+  for (let seconds = length?.min; seconds <= Math.min(length?.max, MAX_VIDEO_SECONDS); seconds++) durations.push(seconds);
+  return {
+    supported_durations: durations,
+    // "adaptive" takes the shape of a first frame, and WebBrain sends none.
+    supported_aspect_ratios: ratios?.filter(ratio => ratio !== 'adaptive'),
+    supported_resolutions: resolutions?.filter(size => info.availability?.resolutions?.[size] !== false),
+  };
+}
+
+// The generation in one of loopling's answers. A failure is `refused` when
+// loopling itself turned the request down, which makes and charges nothing. A
+// gateway's page, a 409 and a 500 leave open whether a generation exists.
+async function looplingAnswer(response, label) {
+  const body = await response.json().catch(() => null);
+  if (response.ok && body?.id) return body;
+  const { type, message, retryable } = body?.error || {};
+  throw Object.assign(new Error(`${label} failed (HTTP ${response.status})${message ? `: ${String(message).slice(0, 300)}` : '.'}`), {
+    status: response.status, retryAfterMs: retryAfterMs(response), retry: retryable,
+    refused: Boolean(type && message) && ![409, 500].includes(response.status),
+  });
+}
+
+// Submits one loopling image or video, polls it and returns its ID and hosted
+// media URL. A submission carries one Idempotency-Key, so repeating it after an
+// unclear answer returns the first generation. Once one may exist, the error
+// says so and the clip is not submitted again. A video is waited for until the
+// deadline loopling gives it, which can be later than `timeoutMs`.
+async function looplingJob({ kind, model, apiKey, prompt, options, fetchImpl, signal, timeoutMs, pollMs }) {
+  const base = `${LOOPLING_API}/${kind === 'video' ? 'video' : 'images'}/generations`;
+  const headers = { Authorization: `Bearer ${apiKey}` };
+  const stop = signal || new AbortController().signal;
+  // Repeats one request until it succeeds or its failure is `final`.
+  const request = async (path, label, init, final) => {
+    while (true) {
+      const operation = operationSignal(stop, Math.min(timeoutMs, 60000));
+      try {
+        return await looplingAnswer(await fetchImpl(`${base}${path}`, { ...init, signal: operation.signal, redirect: 'error', credentials: 'omit' }), label);
+      } catch (error) {
+        stop.throwIfAborted();
+        if (final(error)) throw error;
+        await delay(Math.min(error.retryAfterMs ?? pollMs, MAX_RETRY_WAIT_MS), stop);
+      } finally { operation.dispose(); }
+    }
+  };
+  let until = Date.now() + timeoutMs;
+  let failures = 0;
+  let id = '';
+  let ended = false;
+  try {
+    let job = await request('', 'loopling submit', {
+      method: 'POST', headers: { ...headers, 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() },
+      body: JSON.stringify({ model, prompt, ...options, metadata: { client: 'webbrain' } }),
+    }, error => error.refused || ++failures > 3);
+    if (!/^[A-Za-z0-9_-]+$/.test(job.id)) throw new Error('loopling returned an invalid generation ID.');
+    id = job.id;
+    while (!['succeeded', 'failed', 'cancelled'].includes(job.status)) {
+      // Read each time, since the deadline can move later.
+      until = Math.max(until, Date.parse(job.deadline_at) + 60000 || 0);
+      if (Date.now() > until) throw new DOMException('Generative media timed out.', 'TimeoutError');
+      // loopling asks for a read every 5 seconds, or every tenth of its estimate.
+      await delay(Math.max(pollMs, (job.estimated_seconds || 0) * 100), stop);
+      job = await request(`/${id}`, 'loopling status', { headers }, error => (error.refused && refusedStatus(error.status)) || Date.now() > until);
+    }
+    ended = true;
+    if (job.status !== 'succeeded') {
+      // Not charged. loopling says whether the clip's one retry can succeed, and when.
+      const { message = 'no reason given.', retryable, retry_after_seconds: wait } = job.error || {};
+      throw Object.assign(new Error(`loopling ${kind} ${job.status}: ${String(message).slice(0, 300)} (${id})`), { retry: retryable === true, retryAfterMs: wait * 1000 || undefined });
+    }
+    const url = safeMediaUrl(job[kind]?.url);
+    if (!url.startsWith('https:')) throw lasting(`loopling ${kind} ${id} has no media URL.`);
+    return { id, url };
+  } catch (error) {
+    if (signal?.aborted) {
+      // Refunds a video that has not started; one already being made goes on.
+      if (id && !ended && kind === 'video') await cancelRequest(`${base}/${id}/cancel`, { method: 'POST', headers }, fetchImpl);
+      throw signal.reason;
+    }
+    if (ended || (!id && error.refused)) throw error;
+    throw lasting(`${String(error.message).replace(/[.\s]*$/, '.')} ${id ? `loopling ${kind} ${id}` : `The loopling ${kind}`} may still finish and be charged. Check https://loopling.ai/developers/usage before generating it again.`);
+  }
+}
+
 /**
  * Generates one image or video. `media` is 'image' or 'video', choosing the
  * provider's image or video model; video options imply 'video'. Without
@@ -1070,7 +1163,7 @@ export async function runMediaGeneration({ prompt, config, media = null, video =
     throw new Error('Video length, aspect ratio, resolution and scenes do not work with a local ComfyUI workflow, which sets them itself. Omit them.');
   }
   const kind = media || (video ? 'video' : null);
-  const pollMs = pollIntervalMs ?? (provider === 'openrouter' ? 30000 : 2000);
+  const pollMs = pollIntervalMs ?? ({ openrouter: 30000, loopling: 5000 }[provider] || 2000);
   if (provider === 'openrouter') {
     return runOpenRouter({ text, media: kind, config, video, fetchImpl, signal, timeoutMs, pollMs, onProgress, confirmVideoLength, retryDelayMs });
   }
@@ -1161,6 +1254,31 @@ export async function runMediaGeneration({ prompt, config, media = null, video =
         } catch (error) {
           // The clip is paid for: a failed download must not generate it again.
           throw groupSignal.aborted ? groupSignal.reason : lasting(`${error.message} The finished clip is at ${url}`);
+        }
+      },
+    });
+  }
+  if (provider === 'loopling') {
+    const target = kind || 'image';
+    const list = await optionalModelSchema(`${LOOPLING_API}/models`, {}, 'loopling models', fetchImpl, signal, timeoutMs);
+    const entry = looplingCapabilities(list, target, model);
+    const job = (prompt, options, jobSignal) => looplingJob({ kind: target, model, apiKey: config.apiKey, prompt, options, fetchImpl, signal: jobSignal, timeoutMs, pollMs });
+    if (target === 'image') return { url: (await job(text, {}, signal)).url, model };
+    // A request that names no resolution means 720p, which a model without it refuses.
+    const sizes = supportedValues(entry, 'supported_resolutions');
+    const shapeDefaults = sizes && !sizes.includes('720p') ? { resolution: sizes[0] } : {};
+    // Some models have no default length.
+    const generate = (clip, shape, jobSignal) => job(clip.prompt, { duration: 5, ...clipLength(entry, clip), ...shape }, jobSignal);
+    return runVideo({
+      ...videoRun, entry, shapeDefaults,
+      single: async (clip, shape) => ({ url: (await generate(clip, shape, signal)).url }),
+      clip: async (clip, shape, groupSignal) => {
+        const { id, url } = await generate(clip, shape, groupSignal);
+        try {
+          return await downloadClip(url, { fetchImpl, signal: groupSignal, timeoutMs, label: 'loopling', retryMs: pollMs });
+        } catch (error) {
+          // The clip is paid for: a failed download must not generate it again.
+          throw groupSignal.aborted ? groupSignal.reason : lasting(`${error.message} The finished clip is loopling video ${id}, at ${url}`);
         }
       },
     });
@@ -1392,6 +1510,12 @@ export async function testImageGenProvider(fetchImpl = fetchProviderMetadata) {
       for (const [kind, model] of [['image', imageModel], ['video', videoModel]]) {
         studioRouterCapabilities(await jsonResponse(await probe(`${STUDIO_ROUTER_API}/models/${model}`), 'Studio Router model'), kind, model);
       }
+    } else if (provider === 'loopling') {
+      // The model list is public, so only the account checks the key.
+      await probe(`${LOOPLING_API}/me`, { Authorization: `Bearer ${config.apiKey}` });
+      const list = await jsonResponse(await probe(`${LOOPLING_API}/models`), 'loopling models');
+      looplingCapabilities(list, 'image', imageModel);
+      looplingCapabilities(list, 'video', videoModel);
     } else {
       for (const model of [imageModel, videoModel]) {
         const detail = await jsonResponse(await probe(`https://api.comfy.org/v2/models/${model}`, { 'X-API-Key': config.apiKey }), 'Comfy Router model');
