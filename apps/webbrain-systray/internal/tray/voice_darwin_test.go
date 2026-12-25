@@ -213,3 +213,88 @@ func TestEscapeReleasedOnFailureAndTeardown(t *testing.T) {
 		t.Fatal("shortcut teardown left Escape armed")
 	}
 }
+
+func TestShouldYieldVoiceShortcutToBrowser(t *testing.T) {
+	for _, id := range []string{
+		"com.google.Chrome",
+		"com.google.Chrome.canary",
+		"org.mozilla.firefox",
+		"one.webbrain.murshid",
+		"com.brave.Browser",
+		"company.thebrowser.Browser",
+		"com.microsoft.edgemac",
+	} {
+		if !shouldYieldVoiceShortcutToBrowser(id) {
+			t.Fatalf("expected %q to yield Ctrl+Shift+Space to browser overlay", id)
+		}
+	}
+	for _, id := range []string{
+		"",
+		"com.apple.finder",
+		"com.apple.Notes",
+		"com.apple.Safari",
+		"com.microsoft.VSCode",
+		"one.webbrain.companion",
+	} {
+		if shouldYieldVoiceShortcutToBrowser(id) {
+			t.Fatalf("expected %q to keep Companion Ctrl+Shift+Space active", id)
+		}
+	}
+}
+
+func TestBrowserFocusYieldsAndReclaimsHotKeyWithoutInterruptingActiveCommand(t *testing.T) {
+	s := newSimulatedShortcut(t)
+	var nextRef uintptr = 100
+	s.nativeVoice.register = func(code, mods uint32, id uint64, _ uintptr, _ uint32, ref *uintptr) int32 {
+		nextRef++
+		*ref = nextRef
+		s.keys[*ref] = code<<16 | mods
+		return 0
+	}
+	s.nativeVoice.remove = func(uintptr) int32 { return 0 }
+	s.handler = 1
+	s.reclaimHotKey()
+	if s.key == 0 || s.yielded {
+		t.Fatal("expected initial hotkey registration")
+	}
+
+	// Switching to Chrome yields Ctrl+Shift+Space to the browser extension.
+	s.syncBrowserYield("com.google.Chrome")
+	if s.key != 0 || !s.yielded {
+		t.Fatal("switching to Chrome must unregister Companion hotkey")
+	}
+
+	// Switching to Finder reclaims Ctrl+Shift+Space for Companion.
+	s.syncBrowserYield("com.apple.finder")
+	if s.key == 0 || s.yielded {
+		t.Fatal("switching back to Finder must re-register Companion hotkey")
+	}
+
+	// Safari does not ship the in-page overlay, so Companion keeps the hotkey.
+	s.syncBrowserYield("com.apple.Safari")
+	if s.key == 0 || s.yielded {
+		t.Fatal("Safari must keep Companion hotkey active")
+	}
+
+	// Switching into Firefox mid-command defers yield until EndVoiceCommand.
+	s.send(hotKeyID, hotKeyDown)
+	s.syncBrowserYield("org.mozilla.firefox")
+	if s.key == 0 || s.clip == nil || !s.pendingYield {
+		t.Fatal("browser switch during recording must defer yield without aborting")
+	}
+	s.send(hotKeyID, hotKeyUp)
+	if s.key == 0 || !s.pendingYield {
+		t.Fatal("browser switch during processing must keep deferring yield until completion")
+	}
+	EndVoiceCommand(s.ctx)
+	runQueued(0, 0, 0)
+	if s.key != 0 || !s.yielded || s.pendingYield {
+		t.Fatal("deferred browser yield did not release hotkey after command finished")
+	}
+
+	// Switching back to Notes reclaims the hotkey cleanly.
+	s.syncBrowserYield("com.apple.Notes")
+	if s.key == 0 || s.yielded {
+		t.Fatal("switching to Notes after deferred yield did not reclaim hotkey")
+	}
+}

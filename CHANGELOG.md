@@ -10,6 +10,55 @@ This changelog was generated from the repository Git history and release tags. V
 - New provider card in Settings → Models → LLM: **GMI Cloud** (`https://api.gmi-serving.com/v1`), a GPU cloud with OpenAI-compatible model serving. It defaults to `zai-org/GLM-5.3-Flash` with 1,048,576 tokens of context, vision on (automatically skipping images for `deepseek-ai/DeepSeek-V4-Flash` and `zai-org/GLM-5.3`, which GMI's catalog lists as text-only), and the default model's token rates for cost tracking. Settings → Models → LLM now lists 165 built-in providers on Chromium and 164 on Firefox. Chrome and Firefox.
 - Generate images and videos with **Studio Router** under Settings → Models → Generative in Chrome and Firefox (`muse-image-2` for images and `muse-video-2` for video by default). WebBrain checks clip length, aspect ratio and resolution against the model's public catalog entry before generating, and submits each clip with one idempotency key so a lost response does not create a second job.
 
+## [57.0.9] - 2026-12-24
+
+### Fixed
+- The in-page overlay now shows why a task stopped. You can inspect technical details, retry from the current state or give up without opening the side panel. Retry explains any one-time change to page monitoring or the publication audit.
+- Follow-up answers stream in the same conversation. Clearing the conversation also removes its on-page copy. Stopping a run during startup cancels the pending request.
+- Opening the side panel preserves the overlay draft. When Firefox needs a toolbar click to open its sidebar, WebBrain shows the shortcut and keeps the draft editable.
+
+## [57.0.8] - 2026-12-24
+
+### Added
+- **Prismatic Liquid Glass overlay aesthetic**: harmonized luminous prismatic rim and frosted glass styling across all three in-page stages (Floating Command Bar, Thinking Capsule, and Editorial Answer Overlay) in both Warm Cream Light and Dark Indigo Dark themes, with pointer-reactive shimmer and `prefers-reduced-motion` support.
+- **Toolbar icon right-click Side Panel shortcut**: added an **Open Side Panel** / **Open Sidebar** context-menu action directly on the WebBrain toolbar button in Chrome and Firefox (excluded on Safari).
+- **Smart `Auto` mode & inline multi-turn Answer Overlay**: defaulted the in-page overlay to WebBrain's `Auto` router with synchronized `[Auto | Ask | Act]` (Command Bar) and upward `Auto ▾` (Answer Overlay) mode selectors; `Auto`/`Ask` follow-ups stay inline inside the open dialog with live Markdown streaming, hairline-separated multi-turn history, and an inline **Stop** button, while explicit `Act`/`Dev` runs or `Auto` escalations automatically retract to the Thinking Capsule so the live page stays unobstructed and re-open the overlay on completion.
+- **Voice dictation & attachments in the Answer Overlay**: added attachment picker, drag-and-drop, clipboard paste, and microphone controls to the Answer Overlay follow-up bar so `Ctrl+Shift+Space` and mic clicks dictate directly into the follow-up composer without closing the answer card.
+- **Hybrid slash commands, upward autocomplete, and Side Panel draft handoff**: added an upward-opening `/` autocomplete menu (`↑`/`↓`/`Tab`/`Enter`/`Esc`) in both the Command Bar and Answer Overlay; `/ask`, `/act`, `/dev`, `/plan`, and `/reset` run directly inside the overlay, while rich commands (`/help`, `/prompts`, `/schedule`, `/watch`, `/workflow`, `/teach`, `/screenshot`, `/export`, `/memory`, `/scratchpad`, `/btw`, `/print`, `/verbose`, `/vision`, `/profile`, `/progress`, `/compact`, etc.) hydrate `overlayTurns` and auto-execute in the Side Panel with single-consumption deduplication (`consumedOverlayHandoffIds`). Gesture-gated commands (`/record`, `/import --file`, `/workflow --import --file`) pre-fill the Side Panel composer ready for one Enter, and unsent drafts carry over when clicking **Side panel ↗** (opening Side Panel slash autocomplete when starting with `/`).
+
+### Fixed
+- **Cross-navigation mode & turn preservation**: `WB_OVERLAY_GET_STATE` now restores the user's selected `uiMode` (`auto` / `ask` / `act`) and `turns` after multi-page `Act` navigations instead of silently resetting follow-ups to `Ask`.
+- **Overlay UI polish**: stacked `.wb-turn-inline-status` cleanly on its own line below the user turn pill, fixed active `.is-on` highlighting on the Command Bar `[Auto | Ask | Act]` segmented control, prevented upward slash/mode menus from clipping on short Answer Overlay cards, and scoped closed Shadow DOM slash-menu keyboard navigation and outside-click dismissal.
+
+## [57.0.4] - 2026-12-24
+
+### Added
+- **Unified `Ctrl+Shift+Space` voice shortcut across webpages and Companion**: pressing `Ctrl+Shift+Space` on any webpage opens the in-page floating overlay and starts WebBrain's microphone (tap to toggle, or hold for ≥350 ms and release to transcribe like push-to-talk). On macOS, WebBrain Companion automatically yields `Control+Shift+Space` when a supported WebBrain extension browser (Chrome, Chromium, Firefox, Murshid, Brave, Arc, Edge, Vivaldi, Opera, Zen, Helium, or Dia) is frontmost and reclaims it immediately outside the browser without interrupting active recordings; Safari retains Companion's shortcut.
+- **Browser-level `overlay-voice` command & Firefox `Alt+Shift+W` overlay parity**: Firefox maps `Alt+Shift+W` to `_execute_browser_action` (opening the in-page floating overlay on webpages and falling back to the sidebar on restricted pages or when disabled) and binds `overlay-voice` to `Ctrl+Shift+Space` (`MacCtrl+Shift+Space` on macOS); Chrome exposes `overlay-voice` in `chrome://extensions/shortcuts` without exceeding the 4-default-shortcut limit.
+- **Onboarding & shortcut documentation**: documented `Alt+Shift+W` and the unified `Ctrl+Shift+Space` voice workflow across Chrome/Firefox install onboarding pages, Settings → Speech, Companion panel hints, `README.md`, `apps/webbrain-systray/README.md`, `docs/privacy-and-data-flow.md`, and all 11 localized `/docs/*/shortcuts/` pages.
+
+### Changed
+- **Wider floating Command Bar**: expanded `.wb-command-dock` from `696px` to `min(860px, calc(100% - 28px))` so 4 contextual suggested action pills fit cleanly on one row on desktop viewports.
+
+### Fixed
+- **Tab-scoped offscreen dictation ownership**: Chrome's background and offscreen dictation host now scope `stop` / `cancel` strictly to the owning tab, notify a previously recording tab with `cancelled` when another tab starts dictation, clean up pending dictation on tab removal, and handle cancellation silently without error toasts.
+- **Firefox root-absolute overlay injection**: updated Firefox `tabs.executeScript` / `scripting.executeScript` calls to use `/src/content/overlay-ui.js` so already-open tabs inject cleanly from `src/background.html`.
+- **Portable Playwright overlay tests**: removed the hardcoded macOS Chrome executable path from `test/overlay-ui.mjs`.
+
+## [57.0.3] - 2026-12-24
+
+### Added
+- **In-page floating Overlay UI (Chrome and Firefox)**: clicking the WebBrain toolbar icon on normal webpages now opens a compact floating Command Bar at the bottom of the page (instead of opening the Side Panel first), retracts into a minimal Thinking Capsule while WebBrain works, and presents the answer in a centered page-top Editorial Overlay card with safe Markdown rendering, Copy, New, inline follow-up, and Side Panel handoff. Restricted browser, store, extension, and PDF tabs continue to open the native Side Panel synchronously.
+- **Active host-page theme adaptation**: the in-page overlay samples the active webpage's canvas luminance (Warm Cream Light Glass on light pages, Dark Indigo Glass on dark pages), observes live page theme changes, and provides an icon toggle (`Auto` / `Dark` / `Cream`) on the Command Bar.
+- **Full Side Panel parity in the Command Bar**: renders all contextual Side Panel suggested actions (`buildRecommendedActions` with `recommendedActionLimit`), including upward-opening menus for `Download this video` format options, `Share this…` outlets, and `More paper actions`, plus file/image attachments (picker, drag-and-drop, clipboard paste).
+- **Shared Whisper and Cloud dictation in the Overlay Bar**: Chrome runs WebBrain's shared `dictation-audio.js` engine (Companion Whisper with live previews, WebBrain Cloud live streaming, or custom transcription endpoints) inside the extension's offscreen host so host sites never receive microphone access; Firefox hands off dictation cleanly to the Sidebar's native Whisper/Cloud dictation controller, and Web Speech API is used only when `dictationEngine` is explicitly set to `browser`.
+- **Inline Share sheet in the Editorial Overlay**: a **Share** button next to **Copy** opens an opt-in share sheet (`Include original question`, `Include source page URL`, `Include page screenshot`) backed by `https://api.webbrain.one/v1/shares` with link-only destination buttons and link deletion.
+- **Dynamic Island Thinking Capsule → Side Panel handoff**: clicking anywhere on the running status pill or **Steer / Follow up ↗** (or clicking the toolbar icon mid-run) opens the native Side Panel, hydrates the original overlay prompt(s) into the tab's conversation, focuses the composer textbox immediately, and hands off the live run cleanly without duplicate overlays.
+- **Settings opt-out**: added **Settings → General → In-page floating overlay** (`inPageOverlayEnabled`, enabled by default and included in config export/import) so users can revert the toolbar icon to always open the Side Panel directly.
+
+### Changed
+- **Scroll and viewport stability**: promoted the closed Shadow DOM overlay host into the browser Top Layer (`popover="manual"` with `!important` viewport lock), kept the Command Bar open across page scrolls and clicks, contained keyboard typing so host-page shortcuts cannot hijack keys, and hid the overlay cleanly during vision screenshot captures.
+
 ## [56.1.0] - 2026-12-23
 
 ### Changed

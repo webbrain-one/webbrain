@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/binary"
 	"errors"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -14,7 +15,38 @@ import (
 )
 
 // The only persistent Carbon shortcut is push-to-talk. Escape is scoped to
-// one command. Neither requires event taps or keyboard monitoring.
+// one command. Neither requires event taps or keyboard monitoring. When a
+// supported WebBrain extension browser is frontmost, Companion yields
+// Control+Shift+Space so the same shortcut triggers the browser overlay mic.
+var browserVoiceShortcutBundles = map[string]bool{
+	"com.google.chrome":                   true,
+	"com.google.chrome.beta":              true,
+	"com.google.chrome.dev":               true,
+	"com.google.chrome.canary":            true,
+	"org.chromium.chromium":               true,
+	"com.brave.browser":                   true,
+	"com.brave.browser.beta":              true,
+	"com.brave.browser.nightly":           true,
+	"company.thebrowser.browser":          true,
+	"company.thebrowser.dia":              true,
+	"com.microsoft.edgemac":               true,
+	"com.microsoft.edgemac.beta":          true,
+	"com.microsoft.edgemac.dev":           true,
+	"com.microsoft.edgemac.canary":        true,
+	"com.vivaldi.vivaldi":                 true,
+	"com.operasoftware.opera":             true,
+	"com.operasoftware.operagx":           true,
+	"org.mozilla.firefox":                 true,
+	"org.mozilla.firefoxdeveloperedition": true,
+	"org.mozilla.nightly":                 true,
+	"app.zen-browser.zen":                 true,
+	"one.webbrain.murshid":                true,
+	"net.imput.helium":                    true,
+}
+
+func shouldYieldVoiceShortcutToBrowser(bundleID string) bool {
+	return browserVoiceShortcutBundles[strings.ToLower(strings.TrimSpace(bundleID))]
+}
 const (
 	hotKeyID     = uint64(1<<32 | 0x57424356) // EventHotKeyID { 'WBCV', 1 } on little endian
 	controlKey   = 1 << 12
@@ -103,12 +135,19 @@ type shortcut struct {
 	interrupt    func()
 	handler, key uintptr
 	held         bool
+	yielded      bool
+	pendingYield bool
+	workspaceObs objc.ID
 	escapeID     uint64
 	escapeKeys   []uintptr
 	clip         *recording
 }
 
-var current *shortcut // main thread only
+var (
+	current            *shortcut // main thread only
+	voiceObserverOnce  sync.Once
+	voiceObserverClass objc.Class
+)
 var commandSerial atomic.Uint32
 var audioInput atomic.Pointer[recording]
 
@@ -180,6 +219,104 @@ func PushToTalk(ctx context.Context, ready func(error), begin func() bool, finis
 	})
 }
 
+func frontmostBundleID() string {
+	ws := cls("NSWorkspace")
+	if ws == 0 {
+		return ""
+	}
+	front := ws.Send(sel("sharedWorkspace")).Send(sel("frontmostApplication"))
+	if front == 0 {
+		return ""
+	}
+	bid := front.Send(sel("bundleIdentifier"))
+	if bid == 0 {
+		return ""
+	}
+	return goString(objc.Send[*byte](bid, sel("UTF8String")))
+}
+
+func voiceAppActivated(_ objc.ID, _ objc.SEL, _ objc.ID) {
+	if s := current; s != nil && s.ctx.Err() == nil {
+		s.syncBrowserYield(frontmostBundleID())
+	}
+}
+
+func (s *shortcut) startWorkspaceObserver() {
+	ws := cls("NSWorkspace")
+	if ws == 0 {
+		return
+	}
+	voiceObserverOnce.Do(func() {
+		c, err := objc.RegisterClass("WBCompanionVoiceWorkspaceObserver", objc.GetClass("NSObject"), nil, nil, []objc.MethodDef{
+			{Cmd: sel("activeAppChanged:"), Fn: voiceAppActivated},
+		})
+		if err == nil {
+			voiceObserverClass = c
+		}
+	})
+	if voiceObserverClass == 0 {
+		return
+	}
+	obs := objc.ID(voiceObserverClass).Send(sel("alloc")).Send(sel("init"))
+	if obs == 0 {
+		return
+	}
+	center := ws.Send(sel("sharedWorkspace")).Send(sel("notificationCenter"))
+	center.Send(
+		sel("addObserver:selector:name:object:"),
+		obs,
+		sel("activeAppChanged:"),
+		nsString("NSWorkspaceDidActivateApplicationNotification"),
+		objc.ID(0),
+	)
+	s.workspaceObs = obs
+}
+
+func (s *shortcut) stopWorkspaceObserver() {
+	if s.workspaceObs == 0 {
+		return
+	}
+	if ws := cls("NSWorkspace"); ws != 0 {
+		center := ws.Send(sel("sharedWorkspace")).Send(sel("notificationCenter"))
+		center.Send(sel("removeObserver:"), s.workspaceObs)
+	}
+	s.workspaceObs.Send(sel("release"))
+	s.workspaceObs = 0
+}
+
+func (s *shortcut) yieldHotKey() {
+	if s.key != 0 {
+		_ = s.unregister(s.key)
+		s.key = 0
+	}
+	s.yielded = true
+}
+
+func (s *shortcut) reclaimHotKey() {
+	s.pendingYield = false
+	if !s.yielded && s.key != 0 {
+		return
+	}
+	if s.handler == 0 {
+		return
+	}
+	if s.register(49, controlKey|shiftKey, hotKeyID, s.target(), 0, &s.key) == 0 {
+		s.yielded = false
+	}
+}
+
+func (s *shortcut) syncBrowserYield(bundleID string) {
+	if shouldYieldVoiceShortcutToBrowser(bundleID) {
+		if s.clip != nil || s.escapeID != 0 {
+			s.pendingYield = true
+			return
+		}
+		s.yieldHotKey()
+		return
+	}
+	s.reclaimHotKey()
+}
+
 func (s *shortcut) registerShortcut() {
 	events := [2]eventType{{keyClass, hotKeyDown}, {keyClass, hotKeyUp}}
 	target := s.target()
@@ -189,6 +326,8 @@ func (s *shortcut) registerShortcut() {
 		s.ready(errKey)
 		return
 	}
+	s.startWorkspaceObserver()
+	s.syncBrowserYield(frontmostBundleID())
 	s.ready(nil)
 }
 
@@ -211,6 +350,10 @@ func (s *shortcut) disarmEscape() {
 		_ = s.unregister(key)
 	}
 	s.escapeKeys = nil
+	if s.pendingYield {
+		s.pendingYield = false
+		s.yieldHotKey()
+	}
 }
 
 // Ignore delayed HUD actions and worker completions from an older gesture.
@@ -248,6 +391,9 @@ func (s *shortcut) cancelCommand() {
 
 func (s *shortcut) close() {
 	current = nil
+	s.stopWorkspaceObserver()
+	s.pendingYield = false
+	s.yielded = false
 	if s.clip != nil {
 		s.stop(context.Canceled)
 	} else {
@@ -255,9 +401,11 @@ func (s *shortcut) close() {
 	}
 	if s.key != 0 {
 		_ = s.unregister(s.key)
+		s.key = 0
 	}
 	if s.handler != 0 {
 		_ = s.remove(s.handler)
+		s.handler = 0
 	}
 }
 

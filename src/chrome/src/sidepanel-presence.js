@@ -18,7 +18,7 @@ const RECONNECT_MAX_MS = 30_000;
 const QUICK_CLOSE_MS = 1_000;
 
 /** Background side: accepts presence ports from the side panel page only. */
-export function createSidePanelPresence(api) {
+export function createSidePanelPresence(api, { onHidden } = {}) {
   const panelUrl = api.runtime.getURL('src/ui/sidepanel.html');
   const visibleWindowByPort = new Map();
 
@@ -28,17 +28,29 @@ export function createSidePanelPresence(api) {
       && String(port.sender?.url || '').split(/[?#]/)[0] === panelUrl;
   }
 
+  // Tells the owner a window just lost its last visible panel (closed or hidden).
+  function noteHidden(windowId) {
+    if (!Number.isInteger(windowId) || typeof onHidden !== 'function') return;
+    if (isVisibleInWindow(windowId)) return;
+    try { onHidden(windowId); } catch { /* observer errors must not break presence */ }
+  }
+
   function attach(port) {
     if (!fromSidePanel(port)) return false;
     port.onMessage.addListener((message) => {
+      const previous = visibleWindowByPort.get(port);
       if (message?.visible === true && Number.isInteger(message.windowId)) {
         visibleWindowByPort.set(port, message.windowId);
+        if (previous != null && previous !== message.windowId) noteHidden(previous);
       } else {
         visibleWindowByPort.delete(port);
+        noteHidden(previous);
       }
     });
     port.onDisconnect.addListener(() => {
+      const previous = visibleWindowByPort.get(port);
       visibleWindowByPort.delete(port);
+      noteHidden(previous);
     });
     return true;
   }

@@ -1,0 +1,1551 @@
+<!doctype html>
+<html lang="en" data-wb-theme="dark" data-host-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebBrain — Side-Panel-Free Overlay UI Prototype</title>
+<style>
+  :root {
+    --wb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --wb-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  /* ── WebBrain UI Theme Tokens (matching sidepanel.css, elevated for floating glass) ── */
+  html[data-wb-theme="dark"] {
+    --wb-surface: rgba(20, 22, 40, 0.88);
+    --wb-overlay-surface: rgba(21, 23, 44, 0.95);
+    --wb-surface-solid: #171930;
+    --wb-surface-elevated: rgba(30, 34, 62, 0.94);
+    --wb-surface-subtle: rgba(255, 255, 255, 0.055);
+    --wb-surface-hover: rgba(255, 255, 255, 0.095);
+    --wb-ink: #f1f2f8;
+    --wb-ink-dim: #b4b7d0;
+    --wb-ink-muted: #7e82a3;
+    --wb-border: rgba(255, 255, 255, 0.13);
+    --wb-border-strong: rgba(139, 132, 255, 0.48);
+    --wb-specular: rgba(255, 255, 255, 0.14);
+    --wb-accent: #6c63ff;
+    --wb-accent-bright: #9b95ff;
+    --wb-accent-glow: rgba(108, 99, 255, 0.30);
+    --wb-accent-soft: rgba(108, 99, 255, 0.17);
+    --wb-success: #4ade80;
+    --wb-warn: #fbbf24;
+    --wb-danger: #fb7185;
+    --wb-danger-soft: rgba(251, 113, 133, 0.14);
+    --wb-shadow-bar:
+      0 22px 60px -12px rgba(4, 6, 18, 0.65),
+      0 8px 24px -6px rgba(4, 6, 18, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --wb-shadow-overlay:
+      0 34px 90px -16px rgba(3, 4, 14, 0.78),
+      0 12px 32px -8px rgba(3, 4, 14, 0.52),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    --wb-scrim: rgba(8, 10, 22, 0.54);
+  }
+
+  html[data-wb-theme="light"] {
+    --wb-surface: rgba(255, 253, 248, 0.92);
+    --wb-overlay-surface: rgba(255, 253, 248, 0.96);
+    --wb-surface-solid: #fffdf8;
+    --wb-surface-elevated: rgba(247, 241, 230, 0.96);
+    --wb-surface-subtle: rgba(89, 55, 25, 0.055);
+    --wb-surface-hover: rgba(89, 55, 25, 0.095);
+    --wb-ink: #2c1810;
+    --wb-ink-dim: #665441;
+    --wb-ink-muted: #988670;
+    --wb-border: rgba(89, 55, 25, 0.15);
+    --wb-border-strong: rgba(91, 82, 232, 0.45);
+    --wb-specular: rgba(255, 255, 255, 0.85);
+    --wb-accent: #5b52e8;
+    --wb-accent-bright: #4338ca;
+    --wb-accent-glow: rgba(91, 82, 232, 0.22);
+    --wb-accent-soft: rgba(91, 82, 232, 0.11);
+    --wb-success: #15803d;
+    --wb-warn: #b45309;
+    --wb-danger: #c5363c;
+    --wb-danger-soft: rgba(197, 54, 60, 0.11);
+    --wb-shadow-bar:
+      0 20px 54px -12px rgba(44, 24, 16, 0.22),
+      0 6px 20px -4px rgba(44, 24, 16, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    --wb-shadow-overlay:
+      0 32px 84px -16px rgba(44, 24, 16, 0.34),
+      0 12px 30px -8px rgba(44, 24, 16, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    --wb-scrim: rgba(12, 16, 30, 0.42);
+  }
+
+  html.is-instant *,
+  html.is-instant *::before,
+  html.is-instant *::after {
+    transition: none !important;
+  }
+
+  /* ── Host Webpage Canvas Tokens (independent of WebBrain UI theme) ── */
+  html[data-host-theme="light"] {
+    --host-bg: #f8fafc;
+    --host-card: #ffffff;
+    --host-ink: #0f172a;
+    --host-dim: #475569;
+    --host-muted: #64748b;
+    --host-line: #e2e8f0;
+    --host-chrome: #eef2f6;
+    --host-chrome-bar: #ffffff;
+    --host-hero: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  }
+
+  html[data-host-theme="dark"] {
+    --host-bg: #0b0f19;
+    --host-card: #121827;
+    --host-ink: #f1f5f9;
+    --host-dim: #94a3b8;
+    --host-muted: #64748b;
+    --host-line: rgba(148, 163, 184, 0.16);
+    --host-chrome: #111623;
+    --host-chrome-bar: #1a2133;
+    --host-hero: linear-gradient(180deg, #111727 0%, #0b0f19 100%);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: var(--font-sans);
+    background: var(--host-bg);
+    color: var(--host-ink);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  /* ── Simulated Browser Top Chrome + Prototype Controls ── */
+  .browser-chrome {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 52px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    background: var(--host-chrome);
+    border-bottom: 1px solid var(--host-line);
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+
+  .traffic-lights {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-right: 4px;
+  }
+  .traffic-lights span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--host-line);
+  }
+  .traffic-lights span:nth-child(1) { background: #ff5f57; }
+  .traffic-lights span:nth-child(2) { background: #febc2e; }
+  .traffic-lights span:nth-child(3) { background: #28c840; }
+
+  .address-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    min-width: 220px;
+    max-width: 340px;
+    flex: 1;
+    padding: 0 12px;
+    border-radius: 9px;
+    background: var(--host-chrome-bar);
+    border: 1px solid var(--host-line);
+    color: var(--host-dim);
+    font-size: 12.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .address-bar svg { flex-shrink: 0; opacity: 0.65; }
+  .address-bar strong { color: var(--host-ink); font-weight: 600; }
+
+  .toolbar-action {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 9px;
+    border: 1px solid var(--host-line);
+    background: var(--host-chrome-bar);
+    color: var(--host-ink);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+  }
+  .toolbar-action:hover {
+    border-color: var(--wb-accent);
+    box-shadow: 0 0 0 3px var(--wb-accent-soft);
+  }
+  .toolbar-action.is-active {
+    border-color: var(--wb-accent);
+    background: var(--wb-accent-soft);
+    color: var(--wb-accent-bright);
+  }
+  .toolbar-action svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+  .kbd {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 5px;
+    border-radius: 5px;
+    background: var(--host-chrome);
+    border: 1px solid var(--host-line);
+    color: var(--host-muted);
+  }
+
+  /* Prototype switcher dock inside browser bar */
+  .proto-controls {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .seg {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: 9px;
+    background: var(--host-chrome-bar);
+    border: 1px solid var(--host-line);
+    gap: 2px;
+  }
+  .seg button {
+    border: none;
+    background: transparent;
+    color: var(--host-dim);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .seg button:hover { color: var(--host-ink); }
+  .seg button.is-on {
+    background: var(--wb-accent);
+    color: #ffffff;
+  }
+  .seg button.play-btn.is-on {
+    background: #10b981;
+  }
+
+  @media (max-width: 980px) {
+    .address-bar { display: none; }
+  }
+
+  /* Clean capture mode hides prototype switcher while keeping toolbar icon */
+  body.is-clean-capture .proto-controls { display: none; }
+
+  /* ── Underlying Realistic Webpage Stage ── */
+  .page-viewport {
+    position: fixed;
+    top: 52px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow-y: auto;
+    background: var(--host-bg);
+    transition: background 0.25s ease;
+  }
+
+  .site-hero {
+    background: var(--host-hero);
+    border-bottom: 1px solid var(--host-line);
+    padding: 42px 24px 36px;
+  }
+  .site-container {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 34px;
+    font-size: 13.5px;
+  }
+  .site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 750;
+    font-size: 15px;
+    color: var(--host-ink);
+  }
+  .site-brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+  }
+  .site-links {
+    display: flex;
+    gap: 22px;
+    color: var(--host-dim);
+  }
+  .site-eyebrow {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #3b82f6;
+    margin-bottom: 10px;
+  }
+  .site-hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 3.6vw, 38px);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+  .site-hero p {
+    margin: 0;
+    max-width: 60ch;
+    color: var(--host-dim);
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+
+  .site-body {
+    padding: 32px 24px 120px;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 820px) {
+    .pricing-grid { grid-template-columns: 1fr; }
+  }
+  .plan-card {
+    background: var(--host-card);
+    border: 1px solid var(--host-line);
+    border-radius: 14px;
+    padding: 22px;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .plan-card.is-popular {
+    border-color: rgba(59, 130, 246, 0.45);
+    box-shadow: 0 12px 30px -12px rgba(37, 99, 235, 0.16);
+  }
+  .plan-card h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .plan-price {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 8px 0 10px;
+  }
+  .plan-price span {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--host-muted);
+  }
+  .plan-card ul {
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--host-dim);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .plan-card li::before {
+    content: "✓ ";
+    color: #2563eb;
+    font-weight: 700;
+  }
+
+  .footnote-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  @media (max-width: 760px) {
+    .footnote-grid { grid-template-columns: 1fr; }
+  }
+  .doc-section {
+    background: var(--host-card);
+    border: 1px solid var(--host-line);
+    border-radius: 14px;
+    padding: 20px 22px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .doc-section.is-cited {
+    border-color: var(--wb-accent);
+    box-shadow: 0 0 0 4px var(--wb-accent-soft);
+  }
+  .doc-section h4 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .doc-section p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--host-dim);
+  }
+
+  /* ── Ambient Viewport Edge Glow (active in State 2: Thinking) ── */
+  .wb-edge-aura {
+    position: fixed;
+    top: 52px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 90;
+    opacity: 0;
+    transition: opacity 0.4s var(--wb-ease);
+    box-shadow:
+      inset 0 0 0 1.5px rgba(108, 99, 255, 0.45),
+      inset 0 0 38px rgba(108, 99, 255, 0.22),
+      inset 0 0 90px rgba(149, 143, 255, 0.10);
+  }
+  .wb-edge-aura::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 24% at 50% 100%, rgba(108, 99, 255, 0.20), transparent 70%),
+      radial-gradient(50% 18% at 50% 0%, rgba(149, 143, 255, 0.14), transparent 70%);
+    animation: wb-aura-breathe 2.6s ease-in-out infinite;
+  }
+  body[data-stage="thinking"] .wb-edge-aura {
+    opacity: 1;
+  }
+  @keyframes wb-aura-breathe {
+    0%, 100% { opacity: 0.65; }
+    50% { opacity: 1; }
+  }
+
+  /* ── State 1: Bottom Floating Command Bar ── */
+  .wb-command-dock {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translate(-50%, 18px) scale(0.97);
+    width: min(676px, calc(100vw - 32px));
+    z-index: 120;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.26s var(--wb-ease),
+      transform 0.32s var(--wb-ease);
+  }
+  body[data-stage="bar"] .wb-command-dock {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0) scale(1);
+  }
+  body[data-stage="thinking"] .wb-command-dock {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 16px) scale(0.94);
+    transition:
+      opacity 0.2s var(--wb-ease-exit),
+      transform 0.24s var(--wb-ease-exit);
+  }
+
+  .wb-starter-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 10px;
+    padding: 0 4px;
+    flex-wrap: wrap;
+  }
+  .wb-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--wb-border);
+    background: var(--wb-surface);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    color: var(--wb-ink-dim);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 550;
+    cursor: pointer;
+    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.28);
+    transition: border-color 0.16s ease, color 0.16s ease, transform 0.16s ease, background 0.16s ease;
+  }
+  .wb-chip:hover {
+    color: var(--wb-ink);
+    border-color: var(--wb-border-strong);
+    background: var(--wb-surface-elevated);
+    transform: translateY(-1px);
+  }
+  .wb-chip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--wb-accent-bright);
+  }
+  .wb-chip.is-act .wb-chip-dot {
+    background: var(--wb-warn);
+  }
+
+  .wb-bar-shell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 7px 8px 7px 14px;
+    border-radius: 18px;
+    background: var(--wb-surface);
+    backdrop-filter: blur(24px) saturate(1.55);
+    -webkit-backdrop-filter: blur(24px) saturate(1.55);
+    border: 1px solid var(--wb-border);
+    box-shadow: var(--wb-shadow-bar);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .wb-bar-shell::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 19px;
+    padding: 1px;
+    background: linear-gradient(
+      90deg,
+      rgba(108, 99, 255, 0) 8%,
+      rgba(149, 143, 255, 0.55) 50%,
+      rgba(108, 99, 255, 0) 92%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.72;
+  }
+  .wb-bar-shell:focus-within {
+    border-color: var(--wb-border-strong);
+    box-shadow:
+      var(--wb-shadow-bar),
+      0 0 0 4px var(--wb-accent-soft);
+  }
+
+  .wb-mark-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--wb-accent-soft);
+    color: var(--wb-accent-bright);
+    flex-shrink: 0;
+  }
+  .wb-mark-badge svg {
+    width: 17px;
+    height: 17px;
+    display: block;
+  }
+
+  .wb-context-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--wb-surface-subtle);
+    border: 1px solid var(--wb-border);
+    color: var(--wb-ink-dim);
+    font-size: 11.5px;
+    font-weight: 550;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .wb-context-pill .live-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--wb-success);
+  }
+
+  .wb-bar-input {
+    flex: 1;
+    min-width: 120px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--wb-ink);
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 450;
+    line-height: 1.4;
+  }
+  .wb-bar-input::placeholder {
+    color: var(--wb-ink-muted);
+  }
+
+  .wb-mode-pill {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 10px;
+    background: var(--wb-surface-subtle);
+    border: 1px solid var(--wb-border);
+    flex-shrink: 0;
+  }
+  .wb-mode-pill button {
+    border: none;
+    background: transparent;
+    color: var(--wb-ink-muted);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .wb-mode-pill button.is-on {
+    background: var(--wb-surface-elevated);
+    color: var(--wb-ink);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  }
+
+  .wb-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--wb-ink-dim);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .wb-icon-btn:hover {
+    background: var(--wb-surface-hover);
+    color: var(--wb-ink);
+  }
+
+  .wb-send-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, var(--wb-accent), #8b5cf6);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px -4px var(--wb-accent-glow);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .wb-send-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+  .wb-send-btn:active {
+    transform: scale(0.96);
+  }
+
+  /* ── State 2: Ambient Thinking Capsule ── */
+  .wb-thinking-pill {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 14px) scale(0.92);
+    z-index: 125;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 4px 7px 4px 12px;
+    border-radius: 999px;
+    background: var(--wb-surface);
+    backdrop-filter: blur(22px) saturate(1.5);
+    -webkit-backdrop-filter: blur(22px) saturate(1.5);
+    border: 1px solid var(--wb-border-strong);
+    box-shadow:
+      0 14px 36px -8px rgba(4, 6, 18, 0.55),
+      0 0 24px -4px var(--wb-accent-glow);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.28s var(--wb-ease),
+      transform 0.32s var(--wb-ease);
+  }
+  body[data-stage="thinking"] .wb-thinking-pill {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0) scale(1);
+    transition-delay: 0.08s;
+  }
+
+  .wb-thinking-pill canvas {
+    width: 22px;
+    height: 22px;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .wb-thinking-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--wb-ink);
+    white-space: nowrap;
+    min-width: 175px;
+  }
+
+  .wb-thinking-step {
+    font-size: 11px;
+    color: var(--wb-ink-muted);
+    font-family: var(--font-mono);
+    padding-right: 4px;
+  }
+
+  .wb-stop-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 26px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(251, 113, 133, 0.35);
+    background: var(--wb-danger-soft);
+    color: var(--wb-danger);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+  }
+  .wb-stop-btn:hover { filter: brightness(1.12); }
+
+  /* ── State 3: Page-Top Overlay Scrim & Editorial Card ── */
+  .wb-overlay-scrim {
+    position: fixed;
+    top: 52px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 130;
+    background: var(--wb-scrim);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s var(--wb-ease);
+  }
+  body[data-stage="overlay"] .wb-overlay-scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .wb-overlay-card {
+    width: min(740px, calc(100vw - 32px));
+    max-height: min(700px, calc(100vh - 92px));
+    display: flex;
+    flex-direction: column;
+    border-radius: 22px;
+    background: var(--wb-overlay-surface);
+    backdrop-filter: blur(32px) saturate(1.5);
+    -webkit-backdrop-filter: blur(32px) saturate(1.5);
+    border: 1px solid var(--wb-border);
+    box-shadow: var(--wb-shadow-overlay);
+    color: var(--wb-ink);
+    overflow: hidden;
+    transform: translateY(20px) scale(0.96);
+    opacity: 0;
+    transition:
+      transform 0.36s var(--wb-ease),
+      opacity 0.28s var(--wb-ease);
+  }
+  body[data-stage="overlay"] .wb-overlay-card {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  .wb-overlay-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px 13px 18px;
+    border-bottom: 1px solid var(--wb-border);
+    background: linear-gradient(180deg, var(--wb-surface-subtle), transparent);
+  }
+
+  .wb-prompt-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--wb-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .wb-meta-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--wb-accent-soft);
+    color: var(--wb-accent-bright);
+    white-space: nowrap;
+  }
+
+  .wb-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .wb-action-pill {
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 8px;
+    border: 1px solid var(--wb-border);
+    background: var(--wb-surface-subtle);
+    color: var(--wb-ink-dim);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .wb-action-pill:hover {
+    background: var(--wb-surface-hover);
+    color: var(--wb-ink);
+  }
+
+  .wb-overlay-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 22px 18px;
+    font-size: 13.75px;
+    line-height: 1.6;
+  }
+
+  .wb-verdict {
+    padding: 12px 15px;
+    border-radius: 13px;
+    background: var(--wb-accent-soft);
+    border: 1px solid rgba(108, 99, 255, 0.25);
+    margin-bottom: 15px;
+    font-size: 13.75px;
+    line-height: 1.52;
+    color: var(--wb-ink);
+  }
+  .wb-verdict strong {
+    color: var(--wb-accent-bright);
+  }
+
+  .wb-section-heading {
+    margin: 16px 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--wb-ink-muted);
+  }
+
+  .wb-findings {
+    margin: 0 0 18px;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .wb-findings li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--wb-ink-dim);
+  }
+  .wb-findings li strong {
+    color: var(--wb-ink);
+    font-weight: 600;
+  }
+  .wb-bullet {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--wb-accent-bright);
+    margin-top: 9px;
+    flex-shrink: 0;
+  }
+
+  .wb-mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 18px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--wb-border);
+    font-size: 13px;
+  }
+  .wb-mini-table th,
+  .wb-mini-table td {
+    text-align: left;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--wb-border);
+  }
+  .wb-mini-table th {
+    font-size: 11.5px;
+    font-weight: 650;
+    color: var(--wb-ink-muted);
+    background: var(--wb-surface-subtle);
+  }
+  .wb-mini-table tr:last-child td { border-bottom: none; }
+  .wb-mini-table td:first-child { font-weight: 600; color: var(--wb-ink); }
+  .wb-mini-table td { color: var(--wb-ink-dim); }
+
+  .wb-sources-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding-top: 4px;
+  }
+  .wb-source-label {
+    font-size: 11.5px;
+    color: var(--wb-ink-muted);
+    margin-right: 2px;
+  }
+  .wb-cite-btn {
+    border: 1px solid var(--wb-border);
+    background: var(--wb-surface-subtle);
+    color: var(--wb-ink-dim);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  }
+  .wb-cite-btn:hover {
+    border-color: var(--wb-border-strong);
+    color: var(--wb-ink);
+    background: var(--wb-accent-soft);
+  }
+
+  .wb-overlay-footer {
+    padding: 12px 16px 14px;
+    border-top: 1px solid var(--wb-border);
+    background: var(--wb-surface-subtle);
+  }
+  .wb-followup-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 6px 5px 13px;
+    border-radius: 13px;
+    background: var(--wb-surface-solid);
+    border: 1px solid var(--wb-border);
+  }
+  .wb-followup-row:focus-within {
+    border-color: var(--wb-border-strong);
+  }
+  .wb-followup-row input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--wb-ink);
+    font: inherit;
+    font-size: 13px;
+  }
+  .wb-followup-row input::placeholder {
+    color: var(--wb-ink-muted);
+  }
+  .wb-followup-send {
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 9px;
+    border: none;
+    background: var(--wb-accent);
+    color: #ffffff;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .wb-followup-hints {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: var(--wb-ink-muted);
+  }
+  .wb-followup-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .wb-mini-chip {
+    border: 1px solid var(--wb-border);
+    background: transparent;
+    color: var(--wb-ink-dim);
+    font: inherit;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .wb-mini-chip:hover {
+    color: var(--wb-ink);
+    border-color: var(--wb-border-strong);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body data-stage="bar">
+
+  <!-- Simulated Browser Toolbar + Prototype Stage Switcher -->
+  <header class="browser-chrome">
+    <div class="traffic-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="address-bar">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span><strong>acmecloud.io</strong>/pricing</span>
+    </div>
+
+    <button type="button" class="toolbar-action is-active" id="btn-toolbar-trigger" title="Click WebBrain extension icon (Alt+Shift+W)">
+      <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path id="toolbar-mark-path" fill-rule="evenodd"></path></svg>
+      <span>WebBrain</span>
+      <span class="kbd">⌥⇧W</span>
+    </button>
+
+    <div class="proto-controls" aria-label="Prototype Controls">
+      <div class="seg" role="group" aria-label="UI Stage">
+        <button type="button" data-set-stage="idle">0 · Idle</button>
+        <button type="button" data-set-stage="bar" class="is-on">1 · Bottom Bar</button>
+        <button type="button" data-set-stage="thinking">2 · Thinking</button>
+        <button type="button" data-set-stage="overlay">3 · Overlay</button>
+        <button type="button" class="play-btn" id="btn-autoplay">▶ Play Flow</button>
+      </div>
+      <div class="seg" role="group" aria-label="WebBrain Theme">
+        <button type="button" data-set-wb-theme="dark" class="is-on">Dark Glass</button>
+        <button type="button" data-set-wb-theme="light">Warm Cream</button>
+      </div>
+      <div class="seg" role="group" aria-label="Host Webpage">
+        <button type="button" data-set-host-theme="light" class="is-on">Light Site</button>
+        <button type="button" data-set-host-theme="dark">Dark Site</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Realistic Underlying Webpage -->
+  <main class="page-viewport" id="page-viewport">
+    <section class="site-hero">
+      <div class="site-container">
+        <div class="site-nav">
+          <div class="site-brand"><span class="site-brand-dot"></span>Acme Cloud</div>
+          <div class="site-links">
+            <span>Product</span>
+            <span>Docs</span>
+            <span><strong>Pricing</strong></span>
+            <span>Security</span>
+          </div>
+        </div>
+        <span class="site-eyebrow">Transparent Plans · Updated 2026</span>
+        <h1>Simple pricing that scales with your traffic</h1>
+        <p>Start free with full API access, upgrade when your team needs dedicated throughput, or switch to annual billing to save 20% across all paid plans.</p>
+      </div>
+    </section>
+
+    <section class="site-body">
+      <div class="site-container">
+        <div class="pricing-grid">
+          <article class="plan-card">
+            <h3>Starter</h3>
+            <div class="plan-price">$0 <span>/ month</span></div>
+            <p style="margin:0; font-size:13px; color:var(--host-dim);">For prototypes and personal apps.</p>
+            <ul>
+              <li>10,000 API requests / month</li>
+              <li>2 team members included</li>
+              <li>Community support</li>
+            </ul>
+          </article>
+
+          <article class="plan-card is-popular">
+            <h3>Pro</h3>
+            <div class="plan-price">$29 <span>/ month</span></div>
+            <p style="margin:0; font-size:13px; color:var(--host-dim);">For growing production workloads.</p>
+            <ul>
+              <li>500,000 API requests / month</li>
+              <li>Up to 5 seats included</li>
+              <li>Priority email support</li>
+            </ul>
+          </article>
+
+          <article class="plan-card">
+            <h3>Team</h3>
+            <div class="plan-price">$99 <span>/ month</span></div>
+            <p style="margin:0; font-size:13px; color:var(--host-dim);">For multi-region teams &amp; SSO.</p>
+            <ul>
+              <li>2,500,000 API requests / month</li>
+              <li>Unlimited seats + SAML SSO</li>
+              <li>99.95% uptime SLA</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="footnote-grid">
+          <article class="doc-section" id="sec-fair-use">
+            <h4>§2 Fair-Use &amp; Overage Footnote</h4>
+            <p>Pro includes 500k monthly requests, capped at 50,000 requests/day burst protection unless prepaid credits are enabled. Overages bill at $4 per 100k requests automatically.</p>
+          </article>
+          <article class="doc-section" id="sec-team-seats">
+            <h4>§3 Team Seats, SAML &amp; SLA Credits</h4>
+            <p>Annual Team subscriptions lower the effective rate to $79/month (20% discount) and add SAML SSO plus a 99.95% SLA backed by automatic 10% service credits.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- State 2 Ambient Edge Glow -->
+  <div class="wb-edge-aura" aria-hidden="true"></div>
+
+  <!-- State 1: Slim Bottom Floating Command Bar -->
+  <div class="wb-command-dock" id="wb-command-dock" role="dialog" aria-label="WebBrain Command Bar">
+    <div class="wb-starter-row">
+      <button type="button" class="wb-chip" data-prompt="Compare Pro vs Team — any hidden limits?">
+        <span class="wb-chip-dot"></span>Compare Pro vs Team
+      </button>
+      <button type="button" class="wb-chip" data-prompt="Summarize fine-print & overage fees on this page">
+        <span class="wb-chip-dot"></span>Summarize fine print
+      </button>
+      <button type="button" class="wb-chip is-act" data-prompt="Switch the toggle to annual billing and select Team" data-mode="act">
+        <span class="wb-chip-dot"></span>Act: Select annual Team
+      </button>
+    </div>
+
+    <form class="wb-bar-shell" id="wb-bar-form">
+      <span class="wb-mark-badge" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="currentColor"><path id="bar-mark-path" fill-rule="evenodd"></path></svg>
+      </span>
+      <span class="wb-context-pill"><span class="live-dot"></span>This page</span>
+      <input
+        type="text"
+        class="wb-bar-input"
+        id="wb-bar-input"
+        value="Compare Pro vs Team — any hidden limits?"
+        placeholder="Ask or instruct WebBrain on this page..."
+        autocomplete="off"
+      />
+      <div class="wb-mode-pill" role="group" aria-label="Assistant mode">
+        <button type="button" data-mode="ask" class="is-on">Ask</button>
+        <button type="button" data-mode="act">Act</button>
+      </div>
+      <button type="button" class="wb-icon-btn" id="btn-open-sidepanel" title="Open in Side Panel (fallback)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+      </button>
+      <button type="submit" class="wb-send-btn" title="Send (Enter)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- State 2: Compact Ambient Thinking Capsule (Command Bar retracted) -->
+  <div class="wb-thinking-pill" id="wb-thinking-pill" role="status" aria-live="polite">
+    <canvas id="wb-thinking-canvas"></canvas>
+    <span class="wb-thinking-label" id="wb-thinking-label">Reading accessibility tree…</span>
+    <span class="wb-thinking-step" id="wb-thinking-step">1/3</span>
+    <button type="button" class="wb-stop-btn" id="btn-stop-thinking">Stop · Esc</button>
+  </div>
+
+  <!-- State 3: Centered Page-Top Overlay Result -->
+  <div class="wb-overlay-scrim" id="wb-overlay-scrim">
+    <section class="wb-overlay-card" role="dialog" aria-modal="true" aria-label="WebBrain Answer Overlay">
+      <header class="wb-overlay-header">
+        <span class="wb-mark-badge" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="currentColor"><path id="overlay-mark-path" fill-rule="evenodd"></path></svg>
+        </span>
+        <div class="wb-prompt-title" id="wb-overlay-question">Compare Pro vs Team — any hidden limits?</div>
+        <span class="wb-meta-pill" id="wb-overlay-meta">Ask · acmecloud.io</span>
+        <div class="wb-header-actions">
+          <button type="button" class="wb-action-pill" id="btn-copy-answer" title="Copy answer">Copy</button>
+          <button type="button" class="wb-action-pill" id="btn-pin-sidepanel" title="Move conversation to Side Panel">Side panel ↗</button>
+          <button type="button" class="wb-action-pill" id="btn-close-overlay" title="Close overlay (Esc)">Esc ✕</button>
+        </div>
+      </header>
+
+      <div class="wb-overlay-body" id="wb-overlay-body">
+        <div class="wb-verdict">
+          <strong>Bottom line:</strong> Team ($99/mo, or <strong>$79/mo billed annually</strong>) is worth it once you pass 5 seats, need SAML SSO, or require the 99.95% SLA. Pro looks cheaper at $29/mo, but §2 caps bursts at <strong>50,000 requests/day</strong> and charges automatic overages.
+        </div>
+
+        <div class="wb-section-heading">Key Differences &amp; Fine Print</div>
+        <ul class="wb-findings">
+          <li><span class="wb-bullet"></span><span><strong>Daily burst cap on Pro:</strong> Even though Pro advertises 500k requests/month, §2 caps daily usage at 50k requests/day unless prepaid credits are turned on.</span></li>
+          <li><span class="wb-bullet"></span><span><strong>Automatic overage fees:</strong> Exceeding plan quota bills <strong>$4 per 100k requests</strong> automatically with no hard stop mentioned.</span></li>
+          <li><span class="wb-bullet"></span><span><strong>Annual savings &amp; enterprise features:</strong> Only Team includes unlimited seats, SAML SSO, and 99.95% SLA (10% credit on breaches).</span></li>
+        </ul>
+
+        <table class="wb-mini-table">
+          <thead>
+            <tr>
+              <th>Plan</th>
+              <th>Monthly / Annual</th>
+              <th>Quota</th>
+              <th>Notable Caveat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pro</td>
+              <td>$29 / $23.20 mo</td>
+              <td>500k req/mo</td>
+              <td>50k/day burst cap · 5 seats max</td>
+            </tr>
+            <tr>
+              <td>Team</td>
+              <td>$99 / $79.00 mo</td>
+              <td>2.5M req/mo</td>
+              <td>Unlimited seats · SAML · 99.95% SLA</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="wb-sources-row">
+          <span class="wb-source-label">From this page:</span>
+          <button type="button" class="wb-cite-btn" data-cite="sec-fair-use">§2 Fair-Use Footnote</button>
+          <button type="button" class="wb-cite-btn" data-cite="sec-team-seats">§3 Team Seats &amp; SLA</button>
+        </div>
+      </div>
+
+      <footer class="wb-overlay-footer">
+        <form class="wb-followup-row" id="wb-followup-form">
+          <input type="text" id="wb-followup-input" placeholder="Ask a follow-up about this page..." autocomplete="off" />
+          <button type="submit" class="wb-followup-send">Ask ↵</button>
+        </form>
+        <div class="wb-followup-hints">
+          <div class="wb-followup-chips">
+            <button type="button" class="wb-mini-chip" data-followup="Calculate yearly cost for 8 engineers on Pro vs Team">8-seat math</button>
+            <button type="button" class="wb-mini-chip" data-followup="Draft a short Slack summary for my team">Slack summary</button>
+          </div>
+          <span>Click backdrop or press Esc to return to page</span>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <script src="../loader-candidates/marks.js"></script>
+  <script src="../loader-candidates/loaders.js"></script>
+  <script>
+    (function () {
+      const body = document.body;
+      const html = document.documentElement;
+
+      // Populate crisp WebBrain mono mark SVG paths
+      if (window.WB_MARKS) {
+        for (const id of ['toolbar-mark-path', 'bar-mark-path', 'overlay-mark-path']) {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute('d', window.WB_MARKS.small);
+        }
+      }
+
+      // Live animated WebBrain neural circuit inside the State 2 thinking pill
+      const thinkingCanvas = document.getElementById('wb-thinking-canvas');
+      let brainLoader = null;
+      let rafId = 0;
+
+      function mountBrainLoader() {
+        if (!thinkingCanvas || !window.WBLoaders || !window.WB_MARKS) return;
+        const dpr = Math.max(2, window.devicePixelRatio || 1);
+        thinkingCanvas.width = thinkingCanvas.height = 22 * dpr;
+        brainLoader = window.WBLoaders.synapse(thinkingCanvas, {
+          size: 22,
+          variant: 'brain',
+          theme: html.getAttribute('data-wb-theme') || 'dark',
+          color: 'violet',
+          speed: 1.05,
+          mark: window.WB_MARKS.detail,
+          markSmall: window.WB_MARKS.small,
+        });
+      }
+
+      function tickBrain(now) {
+        if (brainLoader && body.getAttribute('data-stage') === 'thinking') {
+          brainLoader.frame(now);
+        }
+        rafId = requestAnimationFrame(tickBrain);
+      }
+
+      mountBrainLoader();
+      rafId = requestAnimationFrame(tickBrain);
+
+      // Stage management
+      const stageButtons = Array.from(document.querySelectorAll('[data-set-stage]'));
+      const toolbarBtn = document.getElementById('btn-toolbar-trigger');
+      const barInput = document.getElementById('wb-bar-input');
+      const thinkingLabel = document.getElementById('wb-thinking-label');
+      const thinkingStep = document.getElementById('wb-thinking-step');
+      const overlayQuestion = document.getElementById('wb-overlay-question');
+      const overlayMeta = document.getElementById('wb-overlay-meta');
+      const autoplayBtn = document.getElementById('btn-autoplay');
+
+      let flowTimers = [];
+      let currentMode = 'ask';
+
+      function clearFlowTimers() {
+        while (flowTimers.length) clearTimeout(flowTimers.pop());
+        autoplayBtn.classList.remove('is-on');
+      }
+
+      function setStage(stage, opts = {}) {
+        if (!opts.keepTimers) clearFlowTimers();
+        body.setAttribute('data-stage', stage);
+        toolbarBtn.classList.toggle('is-active', stage !== 'idle');
+        for (const btn of stageButtons) {
+          btn.classList.toggle('is-on', btn.dataset.setStage === stage);
+        }
+        if (stage === 'bar' && opts.focusInput !== false) {
+          setTimeout(() => barInput.focus(), 60);
+        }
+      }
+
+      function runThinkingToOverlay(promptText, mode) {
+        clearFlowTimers();
+        const q = (promptText || '').trim() || 'Compare Pro vs Team — any hidden limits?';
+        overlayQuestion.textContent = q;
+        overlayMeta.textContent = (mode === 'act' ? 'Act' : 'Ask') + ' · acmecloud.io';
+
+        const steps = mode === 'act'
+          ? [
+              ['Reading page elements…', '1/3'],
+              ['Toggling annual billing & Team…', '2/3'],
+              ['Verifying page state…', '3/3'],
+            ]
+          : [
+              ['Reading accessibility tree…', '1/3'],
+              ['Checking pricing & §2 footnotes…', '2/3'],
+              ['Drafting overlay summary…', '3/3'],
+            ];
+
+        thinkingLabel.textContent = steps[0][0];
+        thinkingStep.textContent = steps[0][1];
+        setStage('thinking', { keepTimers: true });
+
+        flowTimers.push(setTimeout(() => {
+          thinkingLabel.textContent = steps[1][0];
+          thinkingStep.textContent = steps[1][1];
+        }, 780));
+
+        flowTimers.push(setTimeout(() => {
+          thinkingLabel.textContent = steps[2][0];
+          thinkingStep.textContent = steps[2][1];
+        }, 1520));
+
+        flowTimers.push(setTimeout(() => {
+          setStage('overlay', { keepTimers: true });
+        }, 2200));
+      }
+
+      // Auto-play full journey: Idle -> Bar -> Thinking -> Overlay
+      autoplayBtn.addEventListener('click', () => {
+        clearFlowTimers();
+        autoplayBtn.classList.add('is-on');
+        setStage('idle', { keepTimers: true });
+        flowTimers.push(setTimeout(() => setStage('bar', { keepTimers: true }), 450));
+        flowTimers.push(setTimeout(() => runThinkingToOverlay(barInput.value, currentMode), 1650));
+      });
+
+      // Stage switcher clicks
+      for (const btn of stageButtons) {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.setStage;
+          if (next === 'thinking') {
+            thinkingLabel.textContent = 'Reading accessibility tree…';
+            thinkingStep.textContent = '2/3';
+          }
+          setStage(next);
+        });
+      }
+
+      // Toolbar extension icon click toggles Idle <-> Command Bar
+      toolbarBtn.addEventListener('click', () => {
+        const cur = body.getAttribute('data-stage');
+        setStage(cur === 'idle' ? 'bar' : 'idle');
+      });
+
+      // Mode pills (Ask / Act)
+      const modeButtons = Array.from(document.querySelectorAll('.wb-mode-pill button'));
+      function setMode(mode) {
+        currentMode = mode === 'act' ? 'act' : 'ask';
+        for (const b of modeButtons) b.classList.toggle('is-on', b.dataset.mode === currentMode);
+      }
+      for (const b of modeButtons) {
+        b.addEventListener('click', () => setMode(b.dataset.mode));
+      }
+
+      // Starter prompt chips run the real transition
+      for (const chip of document.querySelectorAll('.wb-chip')) {
+        chip.addEventListener('click', () => {
+          const p = chip.dataset.prompt || '';
+          const m = chip.dataset.mode || 'ask';
+          barInput.value = p;
+          setMode(m);
+          runThinkingToOverlay(p, m);
+        });
+      }
+
+      // Form submit triggers Thinking -> Overlay
+      document.getElementById('wb-bar-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        runThinkingToOverlay(barInput.value, currentMode);
+      });
+
+      // Follow-up submit inside Overlay re-triggers quick Thinking -> Overlay
+      document.getElementById('wb-followup-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fInput = document.getElementById('wb-followup-input');
+        const q = fInput.value.trim();
+        if (!q) return;
+        fInput.value = '';
+        runThinkingToOverlay(q, currentMode);
+      });
+
+      for (const mc of document.querySelectorAll('.wb-mini-chip')) {
+        mc.addEventListener('click', () => {
+          runThinkingToOverlay(mc.dataset.followup, 'ask');
+        });
+      }
+
+      // Stop / Close interactions
+      document.getElementById('btn-stop-thinking').addEventListener('click', () => setStage('bar'));
+      document.getElementById('btn-close-overlay').addEventListener('click', () => setStage('idle'));
+      document.getElementById('wb-overlay-scrim').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) setStage('idle');
+      });
+
+      // Copy button feedback
+      const copyBtn = document.getElementById('btn-copy-answer');
+      copyBtn.addEventListener('click', () => {
+        copyBtn.textContent = 'Copied ✓';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1400);
+      });
+
+      // Citation pulse on underlying page
+      for (const cb of document.querySelectorAll('.wb-cite-btn')) {
+        cb.addEventListener('click', () => {
+          const target = document.getElementById(cb.dataset.cite);
+          if (!target) return;
+          target.classList.add('is-cited');
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => target.classList.remove('is-cited'), 1600);
+        });
+      }
+
+      // WebBrain UI Theme toggle (Dark Glass / Warm Cream)
+      const wbThemeButtons = Array.from(document.querySelectorAll('[data-set-wb-theme]'));
+      function setWbTheme(theme) {
+        html.setAttribute('data-wb-theme', theme);
+        for (const b of wbThemeButtons) b.classList.toggle('is-on', b.dataset.setWbTheme === theme);
+        mountBrainLoader();
+      }
+      for (const b of wbThemeButtons) {
+        b.addEventListener('click', () => setWbTheme(b.dataset.setWbTheme));
+      }
+
+      // Host Webpage toggle (Light Site / Dark Site)
+      const hostThemeButtons = Array.from(document.querySelectorAll('[data-set-host-theme]'));
+      function setHostTheme(theme) {
+        html.setAttribute('data-host-theme', theme);
+        for (const b of hostThemeButtons) b.classList.toggle('is-on', b.dataset.setHostTheme === theme);
+      }
+      for (const b of hostThemeButtons) {
+        b.addEventListener('click', () => setHostTheme(b.dataset.setHostTheme));
+      }
+
+      // Keyboard shortcuts (Alt+Shift+W to toggle, Esc to dismiss/stop)
+      window.addEventListener('keydown', (e) => {
+        if (e.altKey && e.shiftKey && (e.key === 'W' || e.key === 'w')) {
+          e.preventDefault();
+          const cur = body.getAttribute('data-stage');
+          setStage(cur === 'idle' ? 'bar' : 'idle');
+        } else if (e.key === 'Escape') {
+          const cur = body.getAttribute('data-stage');
+          if (cur === 'thinking') setStage('bar');
+          else if (cur === 'overlay' || cur === 'bar') setStage('idle');
+        }
+      });
+
+      // Query params for automated clean screenshot previews
+      const params = new URLSearchParams(window.location.search);
+      const hasQueryOverrides = ['clean', 'wb', 'host', 'stage'].some((k) => params.has(k));
+      if (hasQueryOverrides) html.classList.add('is-instant');
+      if (params.get('clean') === '1') body.classList.add('is-clean-capture');
+      if (params.get('wb') === 'light' || params.get('wb') === 'dark') setWbTheme(params.get('wb'));
+      if (params.get('host') === 'light' || params.get('host') === 'dark') setHostTheme(params.get('host'));
+      const initialStage = params.get('stage');
+      if (['idle', 'bar', 'thinking', 'overlay'].includes(initialStage)) {
+        setStage(initialStage, { focusInput: false });
+        if (initialStage === 'thinking') {
+          thinkingLabel.textContent = 'Checking pricing & §2 footnotes…';
+          thinkingStep.textContent = '2/3';
+          if (brainLoader) brainLoader.frame(performance.now() + 900);
+        }
+      }
+      if (hasQueryOverrides) {
+        void body.offsetHeight;
+        requestAnimationFrame(() => html.classList.remove('is-instant'));
+      }
+    })();
+  </script>
+</body>
+</html>

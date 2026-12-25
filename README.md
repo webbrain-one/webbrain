@@ -290,16 +290,19 @@ The original and any queued chat attachment stay unchanged.
 
 ## Keyboard Shortcuts
 
-Chrome side panel shortcuts work when the WebBrain side panel has focus.
+Page-wide shortcuts work on any webpage in Chrome and Firefox. Side panel shortcuts work when the WebBrain side panel has focus (Firefox also exposes them in `about:addons` → Manage Extension Shortcuts).
 
-| Shortcut                        | What it does                                                                 |
-| ------------------------------- | ---------------------------------------------------------------------------- |
-| `Ctrl+/` or `Cmd+/`             | Focus the input                                                              |
-| `Ctrl+Shift+A` or `Cmd+Shift+A` | Start the message with `/ask`                                                |
-| `Ctrl+Shift+X` or `Cmd+Shift+X` | Start the message with `/act`                                                |
-| `Ctrl+Shift+D` or `Cmd+Shift+D` | Start the message with `/dev`                                                |
-| `Escape`                        | Stop the active run, unless it is only dismissing slash-command autocomplete |
-| `Escape` twice                  | Stop an active recording from WebBrain or browser pages                      |
+| Shortcut                        | What it does                                                                                                                                      |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Alt+Shift+W`                   | Toggle the in-page floating overlay on any webpage (falls back to the side panel / sidebar on restricted pages or when In-Page Overlay is off)    |
+| `Ctrl+Shift+Space`              | Unified voice input: opens the in-page overlay and starts WebBrain’s microphone on any webpage (tap to toggle or hold to talk). On macOS with Companion enabled, the same shortcut triggers Companion outside the browser and automatically yields to WebBrain when a supported browser is frontmost |
+| `Alt+Shift+,` / `Alt+Shift+.` / `Alt+Shift+0` | Zoom WebBrain UI out / in / reset                                                                                                   |
+| `Ctrl+/` or `Cmd+/`             | Focus the side panel input                                                                                                                        |
+| `Ctrl+Shift+A` or `Cmd+Shift+A` | Start the message with `/ask`                                                                                                                     |
+| `Ctrl+Shift+X` or `Cmd+Shift+X` | Start the message with `/act`                                                                                                                     |
+| `Ctrl+Shift+D` or `Cmd+Shift+D` | Start the message with `/dev`                                                                                                                     |
+| `Escape`                        | Stop the active run, unless it is only dismissing slash-command autocomplete (or close the in-page overlay/dictation)                             |
+| `Escape` twice                  | Stop an active recording from WebBrain or browser pages                                                                                           |
 
 ## Documentation
 

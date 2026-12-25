@@ -3292,9 +3292,16 @@ function enqueueQueuedComposerMessage(tabId, text, mode = null) {
 }
 
 function editQueuedComposerMessage(tabId, queueId) {
-  if (!sameTabId(currentTabId, tabId)) return;
-  const item = removeQueuedComposerMessage(tabId, queueId);
+  if (!sameTabId(currentTabId, tabId) || !sameTabId(renderedTabId, tabId)) return;
+  const item = getQueuedComposerMessages(tabId).find(queued => queued.id === queueId);
   if (!item) return;
+  // A queued turn can already be in the composer while its send is pending.
+  if (inputEl.value && inputEl.value !== item.text) {
+    showComposerToast(t('sp.perm.skip_hint_draft'), { duration: 5000 });
+    inputEl.focus();
+    return;
+  }
+  removeQueuedComposerMessage(tabId, queueId);
   resetComposerHistoryNavigation(tabId);
   inputEl.value = item.text;
   saveInputDraftForTab(tabId, item.text);
@@ -6190,12 +6197,12 @@ function requestVisibleSidePanelStateRefresh() {
   return refreshPromise;
 }
 
-async function refreshConversationScopeState(tabId = currentTabId, { apply = true } = {}) {
+async function refreshConversationScopeState(tabId = currentTabId, { apply = true, restoreOverlayHandoff = false } = {}) {
   const numericTabId = normalizePlanReviewTabId(tabId);
   if (numericTabId == null) return null;
   let state = null;
   try {
-    state = await sendToBackground('agent_run_state', { tabId: numericTabId });
+    state = await sendToBackground('agent_run_state', { tabId: numericTabId, restoreOverlayHandoff });
   } catch {
     return null;
   }
@@ -6336,7 +6343,7 @@ async function restoreActiveRunState(tabId = currentTabId) {
     await recoverActiveRunAfterFailedConversationClear(numericTabId);
     return;
   }
-  const state = await refreshConversationScopeState(numericTabId);
+  const state = await refreshConversationScopeState(numericTabId, { restoreOverlayHandoff: true });
   if (!state) return;
   const snapshotStillActive = await applyActiveRunState(numericTabId, state);
   if (!snapshotStillActive) return;
@@ -6525,6 +6532,36 @@ async function restorePendingCurrentClarification(tabId, state, assistantEl, sho
   return !!assistantEl.querySelector(`.clarify-card[data-clarify-id="${CSS.escape(pending.clarifyId)}"]`);
 }
 
+function hydrateOverlayTurnsIntoPanel(overlayTurns, { skipAssistantForRequestId = '' } = {}) {
+  if (!Array.isArray(overlayTurns) || !overlayTurns.length || !messagesEl) return false;
+  let hydrated = false;
+  for (const turn of overlayTurns) {
+    const turnId = String(turn?.requestId || '');
+    const question = String(turn?.question || '').trim();
+    if (!turnId || !question || clearedConversationRunRequestIds.has(turnId)) continue;
+    const existingUser = messagesEl.querySelector(`.message.user[data-overlay-turn-id="${CSS.escape(turnId)}"]`);
+    const existingAssistant = messagesEl.querySelector(`.message.assistant[data-run-request-id="${CSS.escape(turnId)}"]`);
+    if (!existingUser) {
+      const userEl = addMessage('user', question, { createdAt: turn.createdAt });
+      userEl.dataset.overlayTurnId = turnId;
+      if (existingAssistant?.parentNode === messagesEl) {
+        messagesEl.insertBefore(userEl, existingAssistant);
+      }
+      hydrated = true;
+    }
+    if (turnId !== skipAssistantForRequestId && !existingAssistant && typeof turn.answer === 'string' && turn.answer.trim()) {
+      const ansEl = addMessage('assistant', turn.answer, { createdAt: turn.createdAt });
+      ansEl.dataset.runRequestId = turnId;
+      hydrated = true;
+    }
+  }
+  if (hydrated) {
+    hideRecommendedActions();
+    schedulePersist();
+  }
+  return hydrated;
+}
+
 async function applyActiveRunState(numericTabId, state, { shouldContinue = () => true } = {}) {
   const runUi = state?.runUi && typeof state.runUi === 'object' ? state.runUi : null;
   const requestId = String(runUi?.requestId || '');
@@ -6536,6 +6573,17 @@ async function applyActiveRunState(numericTabId, state, { shouldContinue = () =>
     && sameTabId(currentTabId, numericTabId)
     && sameTabId(renderedTabId, numericTabId);
   if (!shouldApplyState()) return false;
+  if (state?.overlayTurns?.length) hydrateOverlayTurnsIntoPanel(state.overlayTurns, { skipAssistantForRequestId: requestId });
+  if (state?.overlayHandoff) {
+    applyOverlaySidePanelHandoff(state.overlayHandoff, numericTabId);
+  } else if (state?.focusComposer === true) {
+    focusComposerFromHandoff();
+  }
+  if (state?.startDictation === true) {
+    setTimeout(() => {
+      if (document.visibilityState !== 'hidden') dictation?.toggle?.();
+    }, 160);
+  }
   if (runUi?.requestId) {
     const lastAssistantEl = messagesEl.querySelector('.message.assistant:last-of-type');
     const runAssistantEl = messagesEl.querySelector(`.message.assistant[data-run-request-id="${CSS.escape(String(runUi.requestId))}"]`)
@@ -8614,7 +8662,9 @@ function reconcileFailureRecoveryCards(tabId, pending, assistantEl = currentAssi
     if (!sameTabId(card.dataset.tabId, tabId) || card.dataset.recoveryChosen === 'true') continue;
     card.dataset.recoveryCurrent = card.dataset.recoveryId === currentId ? 'true' : 'false';
     if (card.dataset.recoveryCurrent === 'false') {
-      card.querySelector('.failure-recovery-status').textContent = 'This recovery option is no longer available.';
+      // Billing notices contain diagnostics only and have no retry status.
+      const status = card.querySelector('.failure-recovery-status');
+      if (status) status.textContent = 'This recovery option is no longer available.';
     }
   }
   if (currentId) renderFailureRecoveryCard(assistantEl, pending, { tabId, requestId });
@@ -11360,6 +11410,108 @@ chrome.runtime.onMessage.addListener((msg) => {
 // transcript) so Phase 3's "Summarize" CTA can read it.
 let lastRecordingResult = null;
 let lastTranscript = null;
+
+function focusComposerFromHandoff() {
+  if (!inputEl) return;
+  const focusNow = () => {
+    if (!inputEl || inputEl.disabled || document.visibilityState === 'hidden') return;
+    try { window.focus(); } catch { /* ignore */ }
+    inputEl.focus();
+    const end = inputEl.value.length;
+    try { inputEl.setSelectionRange(end, end); } catch { /* ignore */ }
+  };
+  focusNow();
+  requestAnimationFrame(focusNow);
+  setTimeout(focusNow, 120);
+}
+
+const consumedOverlayHandoffIds = new Set();
+
+function applyOverlaySidePanelHandoff(handoff, tabId = currentTabId) {
+  if (!handoff || typeof handoff !== 'object' || !inputEl) return false;
+  const handoffId = String(handoff.id || '');
+  if (handoffId && consumedOverlayHandoffIds.has(handoffId)) return false;
+  if (handoffId) {
+    consumedOverlayHandoffIds.add(handoffId);
+    if (consumedOverlayHandoffIds.size > 60) {
+      const first = consumedOverlayHandoffIds.values().next().value;
+      if (first !== undefined) consumedOverlayHandoffIds.delete(first);
+    }
+  }
+  if (tabId != null && !sameTabId(currentTabId, tabId)) return false;
+
+  const commandText = typeof handoff.commandText === 'string' ? handoff.commandText.trim() : '';
+  const draftText = typeof handoff.draftText === 'string' ? handoff.draftText : '';
+
+  if (commandText && handoff.autoSubmit === true) {
+    resetComposerHistoryNavigation(currentTabId);
+    inputEl.value = commandText;
+    autoResizeInput();
+    syncSendButtonState();
+    hideSlashCommandAutocomplete();
+    const runCommand = async () => {
+      if ((tabId != null && !sameTabId(currentTabId, tabId)) || !inputEl || inputEl.disabled) return;
+      try {
+        await sendMessage();
+      } finally {
+        const ae = document.activeElement;
+        const insideOtherField = ae
+          && ae !== inputEl
+          && ae !== document.body
+          && ['INPUT', 'TEXTAREA', 'SELECT'].includes(ae.tagName);
+        if (!insideOtherField) focusComposerFromHandoff();
+      }
+    };
+    setTimeout(() => { void runCommand(); }, 40);
+    return true;
+  }
+
+  if (commandText) {
+    resetComposerHistoryNavigation(currentTabId);
+    inputEl.value = commandText;
+    autoResizeInput();
+    syncSendButtonState();
+    hideSlashCommandAutocomplete();
+    focusComposerFromHandoff();
+    return true;
+  }
+
+  if (draftText) {
+    resetComposerHistoryNavigation(currentTabId);
+    inputEl.value = draftText;
+    autoResizeInput();
+    syncSendButtonState();
+    focusComposerFromHandoff();
+    if (draftText.trimStart().startsWith('/')) {
+      updateSlashCommandAutocomplete();
+      setTimeout(() => {
+        if (inputEl && inputEl.value.trimStart().startsWith('/')) {
+          updateSlashCommandAutocomplete();
+        }
+      }, 130);
+    }
+    return true;
+  }
+
+  focusComposerFromHandoff();
+  return true;
+}
+
+chrome.runtime.onMessage.addListener((msg) => {
+  if (msg?.target !== 'sidepanel' || !['focus_composer', 'start_dictation', 'overlay_handoff'].includes(msg.action)) return;
+  if (msg.tabId != null && !sameTabId(currentTabId, msg.tabId)) return;
+  if (Array.isArray(msg.overlayTurns) && msg.overlayTurns.length) {
+    hydrateOverlayTurnsIntoPanel(msg.overlayTurns);
+  }
+  if (msg.action === 'overlay_handoff' && msg.handoff) {
+    applyOverlaySidePanelHandoff(msg.handoff, msg.tabId);
+    return;
+  }
+  focusComposerFromHandoff();
+  if (msg.action === 'start_dictation' && document.visibilityState !== 'hidden') {
+    setTimeout(() => { dictation?.toggle?.(); }, 120);
+  }
+});
 
 chrome.runtime.onMessage.addListener((msg) => {
   if (msg?.target !== 'sidepanel' || msg.action !== 'context_menu_prompt') return;

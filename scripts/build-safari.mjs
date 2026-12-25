@@ -70,7 +70,8 @@ function safariLocale(source) {
 // dismisses the toolbar popup.
 export function createSafariManifest(firefox) {
   const { chrome_url_overrides, sidebar_action, ...manifest } = firefox;
-  const { _execute_sidebar_action, ...commands } = firefox.commands;
+  const { _execute_sidebar_action, _execute_browser_action, ...commands } = firefox.commands;
+  const primaryActionCommand = _execute_browser_action || _execute_sidebar_action;
   return {
     ...manifest,
     name: safariName,
@@ -96,7 +97,7 @@ export function createSafariManifest(firefox) {
     // Safari limits the number of suggested shortcuts. Leave the optional
     // commands available to assign in Settings.
     commands: {
-      _execute_browser_action: _execute_sidebar_action,
+      ...(primaryActionCommand ? { _execute_browser_action: primaryActionCommand } : {}),
       ...Object.fromEntries(Object.entries(commands).map(([key, command]) => [key, { description: command.description }])),
     },
   };

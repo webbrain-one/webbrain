@@ -46182,7 +46182,7 @@ test('selected-text scope is a durable visible sidepanel state with a New conver
     assert.match(panel, /function applyConversationScopeState\(tabId, state\) \{[\s\S]*?hasOwnProperty\.call\(state, 'sourceGrounding'\)[\s\S]*?normalizeSelectionSourceGrounding\(state\.sourceGrounding\)/, `${label}: sidepanel should consume allowlisted structural source-grounding state`);
     assert.match(panel, /async function hydrateChatHistoryIdentity[\s\S]*?applyConversationScopeState\(numericTabId, identity\);/, `${label}: scope state should restore with conversation identity`);
     assert.match(panel, /async function refreshConversationScopeState[\s\S]*?sendToBackground\('agent_run_state'[\s\S]*?applyConversationScopeState\(numericTabId, state\);[\s\S]*?return state;/, `${label}: scope refresh should apply only authoritative background state`);
-    assert.match(panel, /async function restoreActiveRunState[\s\S]*?refreshConversationScopeState\(numericTabId\);[\s\S]*?applyActiveRunState/, `${label}: active-run restoration should reuse the authoritative scope refresh`);
+    assert.match(panel, /async function restoreActiveRunState[\s\S]*?refreshConversationScopeState\(numericTabId, \{ restoreOverlayHandoff: true \}\);[\s\S]*?applyActiveRunState/, `${label}: active-run restoration should reuse the authoritative scope refresh`);
     assert.match(panel, /function handleScheduledJobEvent\(data, tabId\) \{[\s\S]*?scopeChangingScheduledEvent = event === 'running'[\s\S]*?terminalScheduledEvent[\s\S]*?watchPollEvent[\s\S]*?event === 'needs_user_input'[\s\S]*?refreshConversationScopeState\(runTabId\);/, `${label}: independent scheduled-run lifecycle events should refresh selection scope`);
     assert.match(agent, /setConversationScopeChangeListener\(listener\) \{[\s\S]*?_conversationScopeChangeListener = typeof listener === 'function'/, `${label}: agent should expose a bounded scope-change listener`);
     assert.match(agent, /_clearSelectionGroundingForIndependentRun\(tabId, runOptions = \{\}\)[\s\S]*?selectionGroundingScopes\.delete\(tabId\)[\s\S]*?_conversationScopeChangeListener\?\.\(tabId, \{ sourceGrounding: null \}\)/, `${label}: independent runs should broadcast the cleared scope after persisting it`);
@@ -46967,42 +46967,68 @@ test('the Desktop page moves its language options into a top select box', () => 
   }
 });
 
-test('the blog is localized into every site language with a top language picker', () => {
+test('the blog links every site language and advertises only published translations', () => {
   const locales = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/build/languages.json'), 'utf8'));
-  const codes = locales.map((l) => l.code);
-  const optionPattern = new RegExp(
-    codes.map((code) => `<option value="${code}"`).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'),
-    'g',
-  );
-  // The blog index and every locale's blog index exist and carry the picker.
-  const blogIndexPages = ['web/blog/index.html'].concat(
-    codes.filter((code) => code !== 'en').map((code) => `web/blog/${code}/index.html`),
-  );
-  for (const rel of blogIndexPages) {
-    const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
-    const optionCodes = [...html.matchAll(/<select class="lang-dropdown"[\s\S]*?<\/select>/g)]
-      .flatMap((m) => [...m[0].matchAll(/<option value="([a-z]{2})"/g)].map((o) => o[1]));
-    assert.ok(optionCodes.length, `${rel}: top language select missing`);
-    assert.deepEqual([...new Set(optionCodes)].sort(), [...codes].sort(), `${rel}: picker should list every site language`);
+  const codes = locales.map(l => l.code);
+  const blog = path.join(ROOT, 'web/blog');
+  const sitemap = fs.readFileSync(path.join(ROOT, 'web/sitemap.xml'), 'utf8');
+  // The blog builder publishes a locale only when it has Markdown sources.
+  // Determine availability from those sources, never from the generated pages under test.
+  const posts = new Map();
+  for (const { code, isDefault } of locales) {
+    const dir = path.join(blog, 'posts', isDefault ? '' : code);
+    const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(file => file.endsWith('.md')) : [];
+    const archive = isDefault ? '/blog/' : `/blog/${code}/`;
+    assert.equal(sitemap.includes(`<loc>https://webbrain.one${archive}</loc>`), files.length > 0, archive + ': sitemap coverage');
+    if (!files.length) {
+      assert.ok(fs.existsSync(path.join(ROOT, 'web', code, 'index.html')), code + ': fallback homepage missing');
+      continue;
+    }
+    const slugs = new Set();
+    for (const file of files) {
+      const source = fs.readFileSync(path.join(dir, file), 'utf8');
+      const frontMatter = source.split(/\r?\n---\r?\n/, 1)[0];
+      if (/^draft:\s*true\s*$/m.test(frontMatter)) continue;
+      const slug = frontMatter.match(/^slug:[ \t]*(\S+)[ \t]*\r?$/m)?.[1] || path.basename(file, '.md');
+      assert.ok(!slugs.has(slug), code + ': duplicate blog slug ' + slug);
+      slugs.add(slug);
+    }
+    posts.set(code, slugs);
   }
-  // Every English post exists in every locale with matching hreflang alternates.
-  const englishPosts = fs.readdirSync(path.join(ROOT, 'web/blog'), { withFileTypes: true })
-    .filter((e) => e.isDirectory() && !['posts', 'tag', ...codes].includes(e.name)
-      && fs.existsSync(path.join(ROOT, 'web/blog', e.name, 'index.html')))
-    .map((e) => e.name);
-  assert.ok(englishPosts.length > 10, 'blog: English posts should be found');
-  for (const slug of englishPosts) {
-    for (const code of codes) {
-      const rel = code === 'en' ? `web/blog/${slug}/index.html` : `web/blog/${code}/${slug}/index.html`;
-      assert.ok(fs.existsSync(path.join(ROOT, rel)), `blog: ${slug} missing in ${code}`);
+  const english = posts.get('en');
+  assert.ok(english.size > 10, 'blog: English posts should be found');
+  for (const [code, slugs] of posts) {
+    for (const slug of slugs) assert.ok(english.has(slug), code + ': translation missing English original for ' + slug);
+  }
+
+  for (const slug of ['', ...english]) {
+    const routes = {}, alternates = {};
+    for (const { code, isDefault } of locales) {
+      const archive = isDefault ? '/blog' : '/blog/' + code;
+      const url = slug ? archive + '/' + slug : archive;
+      const available = slug ? posts.get(code)?.has(slug) === true : posts.has(code);
+      assert.equal(fs.existsSync(path.join(ROOT, 'web', url, 'index.html')), available, url + ': must match published sources');
+      // Mirror buildRoutes in scripts/build-blog.mjs. A missing post leads to
+      // the local archive. A language without an archive leads to its homepage.
+      routes[code] = available ? url : posts.has(code) ? archive : '/' + code + '/';
+      if (available) alternates[code] = 'https://webbrain.one' + url;
+    }
+    alternates['x-default'] = alternates.en;
+    for (const { code, dir, bcp47 } of locales) {
+      if (!alternates[code]) continue;
+      const rel = 'web' + routes[code] + '/index.html';
       const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
-      const language = locales.find((l) => l.code === code);
-      assert.ok(html.startsWith('<!DOCTYPE html>\n<html lang="' + code + '"'), `${rel}: wrong html lang`);
-      if (language.dir === 'rtl') assert.ok(html.includes(`<html lang="${code}" dir="rtl">`), `${rel}: RTL locale should set dir="rtl"`);
-      const hreflangs = [...html.matchAll(/<link rel="alternate" hreflang="([a-z-]+)"/g)].map((m) => m[1]);
-      assert.ok(hreflangs.includes('en') && hreflangs.includes(code) && hreflangs.includes('x-default'),
-        `${rel}: hreflang alternates incomplete`);
-      assert.ok(html.includes(`"inLanguage": "${language.bcp47}"`), `${rel}: JSON-LD inLanguage missing`);
+      const picker = html.match(/<select class="lang-dropdown"[\s\S]*?<\/select>/)?.[0] || '';
+      const options = [...picker.matchAll(/<option value="([a-z]{2})"/g)].map(m => m[1]);
+      assert.deepEqual(options, codes, rel + ': picker should list every site language once');
+      assert.deepEqual(JSON.parse(html.match(/const ROUTES = (.*);/)?.[1] || 'null'), routes, rel + ': picker targets');
+      const fallback = [...html.matchAll(/<a href="([^"]+)" hreflang="([a-z]{2})" lang="/g)];
+      assert.deepEqual(Object.fromEntries(fallback.map(m => [m[2], m[1]])), routes, rel + ': no-script routes');
+      const links = [...html.matchAll(/<link rel="alternate" hreflang="([a-z-]+)" href="([^"]+)"/g)];
+      assert.deepEqual(Object.fromEntries(links.map(m => [m[1], m[2]])), alternates, rel + ': hreflang targets');
+      assert.ok(html.startsWith('<!DOCTYPE html>\n<html lang="' + code + '"'), rel + ': wrong html lang');
+      if (dir === 'rtl') assert.ok(html.includes('<html lang="' + code + '" dir="rtl">'), rel + ': missing RTL direction');
+      if (slug) assert.ok(html.includes('"inLanguage": "' + bcp47 + '"'), rel + ': JSON-LD inLanguage missing');
     }
   }
 });
