@@ -529,9 +529,9 @@ for (const browser of ['chrome', 'firefox']) {
     }
     await providers.updateProvider('gmicloud', { model: gmicloudCard.model });
     const flatkeyCard = providers.providers.get('flatkey');
-    assert.equal(flatkeyCard.supportsVision, true, `${browser}: Flatkey's default supports images`);
+    assert.equal(flatkeyCard.supportsVision, false, `${browser}: Flatkey's default model keeps vision off`);
     for (const [model, vision] of [
-      [flatkeyCard.model, true],
+      [flatkeyCard.model, false],
       ['qwen3.8-max', true],
       ['qwen3.8-flash', true],
       ['deepseek-v4-flash', false],

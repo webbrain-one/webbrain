@@ -1163,16 +1163,22 @@ returns the live list, and the [models page](https://flatkey.ai/models) shows
 prices. Usage is billed per token from prepaid credit.
 
 In WebBrain, open **Settings → Models → LLM → Flatkey**, paste your API key,
-keep the default `deepseek-v4-1-flash-1214` model (1,000,000 tokens of
-context), then click **Test Connection**. Interactive Ask streaming and tool
-calls work through the existing OpenAI-compatible path. The default model
-accepts images, so the card starts with vision on; `deepseek-v4-flash`,
-`deepseek-v4-pro` and `glm-5.3` take text only, so they automatically skip
-screenshots even when the card's vision switch is on. The default model reasons
-before it answers, so the card probes with 48 output tokens instead of 5.
-DeepSeek models cost twice as much during DeepSeek's peak hours, so the card
-ships without a cost estimate; enter the rates from the models page if you want
-one.
+keep the default `deepseek-v4-1-flash-1214` model, then click **Test
+Connection**. Interactive Ask streaming and tool calls work through the
+existing OpenAI-compatible path. The default model's context window is 1M tokens
+according to [DeepSeek's model table](https://api-docs.deepseek.com/quick_start/pricing).
+
+The card's vision switch is on, and `qwen3.8-max` and `qwen3.8-flash` receive
+screenshots; pick one of them when a task depends on what the page looks like,
+or use one as the dedicated vision model. The default model accepts images but
+misreads the short code in the vision connection test, so WebBrain skips
+screenshots for it. The same goes for `deepseek-v4-flash`, `deepseek-v4-pro` and
+`glm-5.3`, which are text-only.
+
+The default model reasons before it answers, so the card probes with 48 output
+tokens instead of 5. DeepSeek models cost twice as much during DeepSeek's peak
+hours, so the card ships without a cost estimate; enter the rates from the
+models page if you want one.
 
 This is an **opt-in cloud provider**, not local inference. Prompts, page
 context and, when enabled, screenshots leave the browser and are sent to
