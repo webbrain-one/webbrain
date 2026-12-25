@@ -395,10 +395,11 @@ incomplete delivery; hosted clips without a measured length stay unverified.
 A measured video may be a quarter second shorter than its target, and a tenth
 of a second more for each further clip it is made of (0.95 s for eight clips),
 since each clip ends on its own frame.
-A fal.ai request that is being made is not given up for a passing failure: a
-status or result read that fails with a network error, 5xx, 408 or 429 is tried
-again (five status reads, three result reads, waiting longer each time), and so
-is the download of a finished clip (three tries). When a clip fails for good,
+A fal.ai, OpenRouter, Comfy Router or Atlas Cloud request that is being made is
+not given up for a passing failure: a status or result read that fails with a
+network error, 5xx, 408 or 429 is tried again (five status reads, three result
+reads, waiting longer each time), and so is the download of a finished clip
+(three tries). When a clip fails for good,
 the clips still being made are cancelled and the finished ones are kept for 30
 minutes in the extension's IndexedDB (`webbrain_kept_video_clips`, at most
 160 MB together, oldest dropped first), so they outlive the background worker
