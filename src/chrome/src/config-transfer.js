@@ -29,6 +29,7 @@ export const DEFAULT_CONFIG_SETTINGS = Object.freeze({
   verboseMode: false,
   composerDeliveryMode: 'queue',
   agentIndicatorStyle: 'random',
+  inPageOverlayEnabled: true,
   selectionShortcutEnabled: true,
   [AUTO_GROUP_TABS_KEY]: true,
   screenshotFallback: true,
@@ -148,6 +149,7 @@ export const CONFIG_COOKIE_BANNER_MODES = Object.freeze(['agent', 'everywhere', 
 
 const BOOLEAN_KEYS = new Set([
   'verboseMode',
+  'inPageOverlayEnabled',
   'selectionShortcutEnabled',
   AUTO_GROUP_TABS_KEY,
   'screenshotFallback',

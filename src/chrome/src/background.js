@@ -1,6 +1,8 @@
+import { createOverlayRuns } from './overlay-runs.js';
 import { installVoiceCommands } from './voice-commands.js';
 import { registerSelectionSaving } from './ui/saved-selections.js';
 import { getChatHistoryRecord } from './ui/chat-history-store.js';
+import { buildRecommendedActions, recommendedActionLimit } from './ui/recommended-actions.js';
 import { resolveDecisionConfig, listDecisionModels, DECISION_SETTINGS_KEYS, BROWSER_DECISION_PREFERENCE_KEYS, browserDecisionRunOptions } from './agent/decision-config.js';
 import { resolveCurrentDecisionConfig } from './agent/decision-availability.js';
 import { d1Request } from './providers/d1.js';
@@ -37,7 +39,10 @@ import { createFeedbackHandoff } from './feedback-handoff.js';
 const feedbackHandoff = createFeedbackHandoff(chrome);
 import { createSidePanelPresence } from './sidepanel-presence.js';
 // Which side panels are on screen; see openSidePanelForContextMenu().
-const sidePanelPresence = createSidePanelPresence(chrome);
+const sidePanelPresence = createSidePanelPresence(chrome, {
+  // The side panel closed: hand a still-running overlay run back to the page.
+  onHidden: (windowId) => { void restoreOverlayAfterPanelClosed(windowId); },
+});
 chrome.runtime.onConnect.addListener((port) => { sidePanelPresence.attach(port); });
 import { ProviderManager } from './providers/manager.js';
 import {
@@ -427,6 +432,7 @@ const MAX_AGENT_STEPS_UNLIMITED_SENTINEL = 200;
 const CONTEXT_MENU_ASK_SELECTION_ID = 'webbrain-ask-selection';
 const CONTEXT_MENU_OPEN_CHAT_ID = 'webbrain-selection-open-chat';
 const CONTEXT_MENU_OPEN_PDF_VIEWER_ID = 'webbrain-open-pdf-viewer';
+const CONTEXT_MENU_ACTION_OPEN_SIDEPANEL_ID = 'webbrain-action-open-sidepanel';
 const CONTEXT_MENU_ACTION_PREFIX = 'webbrain-selection-action-';
 const CONTEXT_MENU_TRANSLATE_ID = 'webbrain-selection-translate';
 const CONTEXT_MENU_TRANSLATE_PREFIX = 'webbrain-selection-translate-';
@@ -622,6 +628,11 @@ async function createContextMenus() {
       title: 'Open PDF with WebBrain',
       contexts: ['page'],
       visible: false,
+    });
+    create({
+      id: CONTEXT_MENU_ACTION_OPEN_SIDEPANEL_ID,
+      title: localization.locale === 'tr' ? 'Yan Paneli Aç' : 'Open Side Panel',
+      contexts: ['action'],
     });
   });
 }
@@ -1944,6 +1955,21 @@ async function handleContextMenuAsk(info, tab) {
     await chrome.tabs.update(tab.id, { url: viewerUrl });
     return;
   }
+  if (menuItemId === CONTEXT_MENU_ACTION_OPEN_SIDEPANEL_ID) {
+    let st = overlayStateByTab.get(tab.id);
+    if (!st) {
+      st = { turns: [] };
+      overlayStateByTab.set(tab.id, st);
+    }
+    st.handedOffToSidePanel = true;
+    st.openOverlay = false;
+    st.focusComposerOnSidePanel = true;
+    activeOverlayTabs.delete(tab.id);
+    openSidePanelForContextMenu(tab);
+    chrome.runtime.sendMessage({ target: 'sidepanel', action: 'focus_composer', tabId: tab.id }).catch(() => {});
+    chrome.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_DISMISS' }).catch(() => {});
+    return;
+  }
   if (menuItemId === CONTEXT_MENU_OPEN_CHAT_ID) {
     openSidePanelForContextMenu(tab);
     return;
@@ -2592,6 +2618,7 @@ function sendAgentUpdate(tabId, requestId, type, data) {
     type,
     data: event?.data ?? data,
   }).catch(() => {});
+  if (typeof overlayRuns !== 'undefined') overlayRuns.update(tabId, requestId, type, event?.data ?? data);
 }
 
 // Alert only for newly emitted plans. Journal replay never passes through
@@ -2994,30 +3021,629 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   // Synchronous response — return undefined.
 });
 
-// IMPORTANT: must be a sync handler with no awaits before sidePanel.open(),
-// otherwise the user-gesture token expires across the await and Chrome
-// silently refuses to open the panel.
-chrome.action.onClicked.addListener((tab) => {
+const IN_PAGE_OVERLAY_SETTING_KEY = 'inPageOverlayEnabled';
+let inPageOverlayEnabled = true;
+const activeOverlayTabs = new Set();
+const overlayStateByTab = new Map();
+const overlayRuns = createOverlayRuns({
+  tabs: chrome.tabs, states: overlayStateByTab, active: activeOverlayTabs, agent,
+  assertIdle: assertNoActiveTabRun,
+  panelVisible: windowId => !inPageOverlayEnabled || sidePanelPresence.isVisibleInWindow(windowId),
+  launch(action, msg, sender) {
+    launchDetachedRun(action, msg, sender);
+    return detachedRunStarts.get(msg.tabId).promise;
+  },
+});
+
+// After a handoff the Side Panel owns the run. When that panel is closed while the
+// run is still going, give the page its Thinking Capsule back (and keep the overlay
+// able to show the final answer) instead of leaving only the page-level Stop pill.
+async function restoreOverlayAfterPanelClosed(windowId) {
+  if (!inPageOverlayEnabled) return;
+  for (const [tabId, st] of [...overlayStateByTab.entries()]) {
+    if (!st?.handedOffToSidePanel) continue;
+    const tab = await chrome.tabs.get(tabId).catch(() => null);
+    if (!tab || tab.windowId !== windowId) continue;
+    if (overlayStateByTab.get(tabId) !== st || !st.handedOffToSidePanel) continue;
+    st.handedOffToSidePanel = false;
+    st.focusComposerOnSidePanel = false;
+    st.startDictationOnSidePanel = false;
+    st.pendingSidepanelHandoff = null;
+    if (st.runSettled === false && st.requestId && !st.aborted && agent.isRunning(tabId)) {
+      activeOverlayTabs.add(tabId);
+      chrome.tabs.sendMessage(tabId, {
+        type: 'WB_OVERLAY_RESUME',
+        requestId: st.requestId,
+        question: st.question || '',
+        mode: st.mode || 'auto',
+        uiMode: st.uiMode || st.mode || 'auto',
+        statusLabel: st.statusLabel || '',
+      }).catch(() => {});
+    }
+  }
+}
+let activeOverlayDictationTab = null;
+let pendingOverlayDictationTab = null;
+let overlayDictationSeq = 0;
+
+function openMicPermissionPopupFromBackground() {
+  return new Promise((resolve) => {
+    let popupId = null;
+    let settled = false;
+    const settle = (granted) => {
+      if (settled) return;
+      settled = true;
+      chrome.runtime.onMessage.removeListener(onMsg);
+      chrome.windows.onRemoved.removeListener(onRemoved);
+      resolve(granted);
+    };
+    const onMsg = (m) => {
+      if (m?.type === 'mic-permission-granted') settle(true);
+      else if (m?.type === 'mic-permission-denied') settle(false);
+    };
+    const onRemoved = (id) => { if (id === popupId) settle(false); };
+    chrome.runtime.onMessage.addListener(onMsg);
+    chrome.windows.onRemoved.addListener(onRemoved);
+    chrome.windows.create({
+      url: chrome.runtime.getURL('src/ui/mic-permission.html'),
+      type: 'popup',
+      width: 380,
+      height: 240,
+    }, (win) => { popupId = win?.id ?? null; });
+  });
+}
+
+chrome.storage.local.get(IN_PAGE_OVERLAY_SETTING_KEY).then((stored) => {
+  inPageOverlayEnabled = stored?.[IN_PAGE_OVERLAY_SETTING_KEY] !== false;
+}).catch(() => {});
+
+chrome.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName !== 'local' || !Object.prototype.hasOwnProperty.call(changes, IN_PAGE_OVERLAY_SETTING_KEY)) return;
+  inPageOverlayEnabled = changes[IN_PAGE_OVERLAY_SETTING_KEY]?.newValue !== false;
+  if (!inPageOverlayEnabled) {
+    chrome.tabs.query({}).then((tabs) => {
+      for (const tab of tabs) {
+        if (!tab?.id) continue;
+        const st = overlayStateByTab.get(tab.id);
+        if (st) {
+          st.handedOffToSidePanel = true;
+          st.openOverlay = false;
+        }
+        activeOverlayTabs.delete(tab.id);
+        chrome.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_DISMISS' }).catch(() => {});
+      }
+    }).catch(() => {});
+  }
+});
+
+function canUseInPageOverlayUrl(url) {
+  if (typeof url !== 'string' || !/^https?:\/\//i.test(url)) return false;
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.toLowerCase();
+    if (
+      host === 'chromewebstore.google.com'
+      || host === 'addons.mozilla.org'
+      || host === 'microsoftedge.microsoft.com'
+      || (host === 'chrome.google.com' && parsed.pathname.startsWith('/webstore'))
+    ) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function openSidePanelSynchronously(tab) {
   if (!tab?.id) return;
-  // Legacy fallback: keep panelTabs in sync for browsers without tabGroups.
   panelTabs.add(tab.id);
   savePanelTabs();
-  // Fire-and-forget; do NOT await — preserves user gesture for open() below.
-  // This pair (setOptions + open with no await between) is the same pattern
-  // Claude's browser extension uses; it works because we never proactively
-  // flip this tab to enabled:false elsewhere, so the open() call doesn't
-  // observe a stale "disabled" state and silently no-op.
   chrome.sidePanel.setOptions({
     tabId: tab.id,
     path: 'src/ui/sidepanel.html',
     enabled: true,
   });
   chrome.sidePanel.open({ tabId: tab.id });
-  // Now group the source tab so the visibility scope is established
-  // before the user can switch tabs. Async — we already lost the user-
-  // gesture window for sidePanel.open, but ensureWebBrainGroup doesn't
-  // need it.
   ensureWebBrainGroup(tab).catch(() => {});
+}
+
+async function toggleInPageOverlay(tab) {
+  if (!tab?.id) return;
+  try {
+    const res = await chrome.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_TOGGLE' });
+    if (res?.ok) return;
+  } catch {
+    // Content script not yet injected (e.g. tab was already open before extension reload).
+  }
+  try {
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      files: ['src/content/overlay-ui.js'],
+    });
+    await chrome.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_TOGGLE' });
+  } catch (err) {
+    console.warn('[WebBrain] Could not toggle in-page overlay on tab:', err?.message || err);
+  }
+}
+
+async function triggerInPageOverlayVoice(tab) {
+  if (!tab?.id) return;
+  try {
+    const res = await chrome.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_VOICE_TRIGGER' });
+    if (res?.ok) return;
+  } catch {
+    // Content script not yet injected on an already-open tab.
+  }
+  try {
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      files: ['src/content/overlay-ui.js'],
+    });
+    await chrome.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_VOICE_TRIGGER' });
+  } catch (err) {
+    console.warn('[WebBrain] Could not start overlay voice input on tab:', err?.message || err);
+  }
+}
+
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (!msg || typeof msg !== 'object') return;
+  if (msg.target === 'background' && msg.action === 'overlay_dictation_event') {
+    if (sender?.url !== chrome.runtime.getURL('src/offscreen/offscreen.html')) return false;
+    const tabId = Number(msg.tabId);
+    if (msg.event === 'recording' && pendingOverlayDictationTab === tabId) {
+      activeOverlayDictationTab = tabId;
+    }
+    if (['final', 'error', 'cancelled'].includes(msg.event) && activeOverlayDictationTab === tabId) {
+      activeOverlayDictationTab = null;
+    }
+    if (Number.isInteger(tabId)) {
+      chrome.tabs.sendMessage(tabId, {
+        type: 'WB_OVERLAY_DICTATION_EVENT',
+        event: msg.event,
+        label: msg.label || '',
+        text: msg.text || '',
+        error: msg.error || '',
+      }).catch(() => {});
+    }
+    sendResponse({ ok: true });
+    return false;
+  }
+  if (msg.type === 'WB_OVERLAY_DICTATION') {
+    const tabId = sender?.tab?.id;
+    if (!tabId || sender?.frameId !== 0) {
+      sendResponse({ ok: false, error: 'Dictation unavailable here.' });
+      return false;
+    }
+    const op = String(msg.op || 'toggle');
+    if (op === 'cancel') {
+      const ownsActive = activeOverlayDictationTab === tabId;
+      const ownsPending = pendingOverlayDictationTab === tabId;
+      if (!ownsActive && !ownsPending) {
+        sendResponse({ ok: true, state: 'idle', ignored: true });
+        return false;
+      }
+      if (ownsActive) activeOverlayDictationTab = null;
+      if (ownsPending) {
+        pendingOverlayDictationTab = null;
+        overlayDictationSeq += 1;
+      }
+      chrome.offscreen.hasDocument().then((has) => {
+        if (has) {
+          chrome.runtime.sendMessage({
+            target: 'offscreen-dictation',
+            action: 'cancel',
+            tabId,
+            notify: false,
+          }).catch(() => {});
+        }
+      }).catch(() => {});
+      sendResponse({ ok: true, state: 'idle' });
+      return false;
+    }
+    if (op === 'stop' || (op === 'toggle' && activeOverlayDictationTab === tabId)) {
+      if (activeOverlayDictationTab !== tabId) {
+        sendResponse({ ok: true, state: 'idle', ignored: true });
+        return false;
+      }
+      chrome.runtime.sendMessage({ target: 'offscreen-dictation', action: 'stop', tabId })
+        .then((res) => sendResponse(res || { ok: true, state: 'processing' }))
+        .catch(() => {
+          if (activeOverlayDictationTab === tabId) activeOverlayDictationTab = null;
+          sendResponse({ ok: true, state: 'idle' });
+        });
+      return true;
+    }
+    const startSeq = ++overlayDictationSeq;
+    pendingOverlayDictationTab = tabId;
+    (async () => {
+      const stored = await chrome.storage.local.get([
+        'voiceInputEnabled', 'dictationEngine', 'transcriptionModel',
+        'dictationPermission', 'providers', 'companionDictationLanguage',
+      ]);
+      if (startSeq !== overlayDictationSeq) {
+        sendResponse({ ok: false, cancelled: true });
+        return;
+      }
+      if (stored.voiceInputEnabled === false) {
+        if (pendingOverlayDictationTab === tabId) pendingOverlayDictationTab = null;
+        sendResponse({ ok: false, error: 'Voice input is disabled in Settings.' });
+        return;
+      }
+      const engine = stored.dictationEngine || 'auto';
+      if (engine === 'browser') {
+        if (pendingOverlayDictationTab === tabId) pendingOverlayDictationTab = null;
+        sendResponse({ ok: true, mode: 'browser_speech' });
+        return;
+      }
+      const isCompanion = engine === 'companion';
+      const cloudUrl = 'https://api.webbrain.one/v1/audio/transcriptions';
+      const customBase = typeof stored.transcriptionModel?.baseUrl === 'string'
+        ? stored.transcriptionModel.baseUrl.replace(/\/+$/, '') : '';
+      const expectedTargetUrl = customBase ? `${customBase}/audio/transcriptions` : cloudUrl;
+      // Cloud/remote transcription requires prior one-time audio consent in Side Panel.
+      if (!isCompanion && stored.dictationPermission !== expectedTargetUrl) {
+        if (pendingOverlayDictationTab === tabId) pendingOverlayDictationTab = null;
+        let st = overlayStateByTab.get(tabId);
+        if (!st) {
+          st = { turns: [] };
+          overlayStateByTab.set(tabId, st);
+        }
+        st.handedOffToSidePanel = true;
+        st.openOverlay = false;
+        st.focusComposerOnSidePanel = true;
+        st.startDictationOnSidePanel = true;
+        activeOverlayTabs.delete(tabId);
+        chrome.runtime.sendMessage({ target: 'sidepanel', action: 'start_dictation', tabId }).catch(() => {});
+        sendResponse({ ok: true, needsSidePanelConsent: true });
+        return;
+      }
+      let deviceId = '';
+      if (!isCompanion && !stored.transcriptionModel) {
+        try {
+          await providerManager.init?.();
+          deviceId = String(providerManager.getAll?.()?.webbrain_cloud?.deviceGuid || '');
+        } catch { /* ignore */ }
+      }
+      await ensureOffscreen();
+      if (startSeq !== overlayDictationSeq) {
+        sendResponse({ ok: false, cancelled: true });
+        return;
+      }
+      const startPayload = {
+        target: 'offscreen-dictation',
+        action: 'start',
+        tabId,
+        engine: isCompanion ? 'companion' : 'cloud',
+        companionBaseUrl: stored.providers?.webbrain_companion?.baseUrl,
+        companionLanguage: stored.companionDictationLanguage || 'auto',
+        transcriptionModel: stored.transcriptionModel || null,
+        deviceId,
+      };
+      let res = await chrome.runtime.sendMessage(startPayload);
+      if (res?.code === 'mic_permission_required' && startSeq === overlayDictationSeq) {
+        const granted = await openMicPermissionPopupFromBackground();
+        if (!granted) {
+          if (pendingOverlayDictationTab === tabId) pendingOverlayDictationTab = null;
+          sendResponse({ ok: false, error: 'Microphone permission was denied.' });
+          return;
+        }
+        if (startSeq !== overlayDictationSeq) {
+          sendResponse({ ok: false, cancelled: true });
+          return;
+        }
+        res = await chrome.runtime.sendMessage(startPayload);
+      }
+      if (pendingOverlayDictationTab === tabId) pendingOverlayDictationTab = null;
+      if (startSeq !== overlayDictationSeq) {
+        if (res?.ok) {
+          chrome.runtime.sendMessage({ target: 'offscreen-dictation', action: 'cancel', tabId, notify: false }).catch(() => {});
+        }
+        sendResponse({ ok: false, cancelled: true });
+        return;
+      }
+      if (res?.ok) activeOverlayDictationTab = tabId;
+      sendResponse(res || { ok: false, error: 'Could not start dictation.' });
+    })().catch((err) => {
+      if (pendingOverlayDictationTab === tabId) pendingOverlayDictationTab = null;
+      sendResponse({ ok: false, error: err?.message || 'Could not start dictation.' });
+    });
+    return true;
+  }
+  if (msg.type === 'WB_OVERLAY_OPEN_SIDEPANEL') {
+    const tabId = sender?.tab?.id;
+    if (tabId) {
+      openSidePanelSynchronously(sender.tab);
+      let st = overlayStateByTab.get(tabId);
+      if (!st) {
+        st = { turns: [] };
+        overlayStateByTab.set(tabId, st);
+      }
+      const commandText = typeof msg.commandText === 'string'
+        ? msg.commandText.trim().slice(0, 12000)
+        : '';
+      const draftText = !commandText && typeof msg.draftText === 'string'
+        ? msg.draftText.slice(0, 12000)
+        : '';
+      const handoff = (commandText || draftText)
+        ? {
+          id: `ovh-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          commandText,
+          draftText,
+          autoSubmit: commandText ? msg.autoSubmit === true : false,
+        }
+        : null;
+      st.handedOffToSidePanel = true;
+      st.openOverlay = false;
+      st.focusComposerOnSidePanel = true;
+      if (msg.startDictation === true) st.startDictationOnSidePanel = true;
+      if (handoff) st.pendingSidepanelHandoff = handoff;
+      activeOverlayTabs.delete(tabId);
+      const overlayTurns = Array.isArray(st.turns)
+        ? st.turns.map(t => ({
+          requestId: t.requestId,
+          question: t.question,
+          answer: t.answer,
+          createdAt: t.createdAt,
+        }))
+        : [];
+      chrome.runtime.sendMessage({
+        target: 'sidepanel',
+        action: msg.startDictation === true
+          ? 'start_dictation'
+          : (handoff ? 'overlay_handoff' : 'focus_composer'),
+        tabId,
+        ...(handoff ? { handoff } : {}),
+        overlayTurns,
+      }).catch(() => {});
+    }
+    sendResponse({ ok: true });
+    return false;
+  }
+  if (msg.type === 'WB_OVERLAY_CREATE_SHARE') {
+    const tabId = sender?.tab?.id;
+    if (!tabId || sender?.frameId !== 0) {
+      sendResponse({ ok: false, error: 'Share unavailable from this frame.' });
+      return false;
+    }
+    const responseText = typeof msg.responseText === 'string'
+      ? msg.responseText.replace(/\r\n?/g, '\n').trim().slice(0, 100000)
+      : '';
+    if (!responseText) {
+      sendResponse({ ok: false, error: 'Nothing to share.' });
+      return false;
+    }
+    (async () => {
+      const sanitizeShareUrl = (raw) => {
+        if (typeof raw !== 'string' || !raw.trim()) return null;
+        try {
+          const parsed = new URL(raw.trim());
+          if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+          parsed.username = '';
+          parsed.password = '';
+          return parsed.toString();
+        } catch {
+          return null;
+        }
+      };
+      const payload = {
+        scope: 'full',
+        response_text: responseText,
+      };
+      if (msg.includePrompt === true && typeof msg.prompt === 'string' && msg.prompt.trim()) {
+        payload.prompt = msg.prompt.replace(/\r\n?/g, '\n').trim().slice(0, 8000);
+      }
+      if (msg.includePage === true) {
+        const cleanUrl = sanitizeShareUrl(sender.tab?.url || msg.sourceUrl || '');
+        const cleanTitle = String(sender.tab?.title || msg.sourceTitle || '').trim().slice(0, 300);
+        if (cleanUrl) payload.source_url = cleanUrl;
+        if (cleanTitle) {
+          payload.source_title = cleanTitle;
+          payload.title = cleanTitle.slice(0, 200);
+        }
+      }
+      if (['ask', 'act', 'dev'].includes(String(msg.mode || '').toLowerCase())) {
+        payload.mode = String(msg.mode).toLowerCase();
+      }
+      if (msg.includeScreenshot === true) {
+        try {
+          await chrome.tabs.sendMessage(tabId, { type: 'WB_HIDE_FOR_TOOL_USE' }).catch(() => {});
+          await new Promise((r) => setTimeout(r, 90));
+          const shot = await handleMessage({ target: 'background', action: 'capture_viewport_screenshot', tabId }, sender);
+          const dataUrl = shot?.ok ? (shot.modelDataUrl || shot.dataUrl || null) : null;
+          if (typeof dataUrl === 'string' && /^data:image\/(?:png|jpeg|webp);base64,/i.test(dataUrl)) {
+            payload.screenshot = dataUrl;
+          }
+        } catch {
+          // Continue sharing without screenshot if capture fails.
+        } finally {
+          await chrome.tabs.sendMessage(tabId, { type: 'WB_SHOW_AFTER_TOOL_USE' }).catch(() => {});
+        }
+      }
+      let deviceId = '';
+      try {
+        await providerManager.init?.();
+        deviceId = String(providerManager.getAll?.()?.webbrain_cloud?.deviceGuid || '');
+      } catch { /* ignore */ }
+      const headers = {
+        'Content-Type': 'application/json',
+        'X-WebBrain-Client': 'extension',
+        ...(deviceId ? { 'X-WebBrain-Device-Id': deviceId } : {}),
+      };
+      const resp = await fetch('https://api.webbrain.one/v1/shares', {
+        method: 'POST',
+        credentials: 'omit',
+        cache: 'no-store',
+        headers,
+        body: JSON.stringify(payload),
+        signal: typeof AbortSignal?.timeout === 'function' ? AbortSignal.timeout(20000) : undefined,
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !data?.url) {
+        throw new Error(data?.error?.message || 'Could not create share link.');
+      }
+      sendResponse({
+        ok: true,
+        id: String(data.id || ''),
+        url: String(data.url),
+        delete_token: String(data.delete_token || ''),
+      });
+    })().catch((err) => {
+      sendResponse({ ok: false, error: err?.message || 'Could not create share link.' });
+    });
+    return true;
+  }
+  if (msg.type === 'WB_OVERLAY_DELETE_SHARE') {
+    const id = String(msg.id || '').trim();
+    const deleteToken = String(msg.deleteToken || '').trim();
+    if (!id || !deleteToken || sender?.frameId !== 0) {
+      sendResponse({ ok: false });
+      return false;
+    }
+    fetch(`https://api.webbrain.one/v1/shares/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      credentials: 'omit',
+      cache: 'no-store',
+      headers: { 'X-WebBrain-Share-Delete-Token': deleteToken },
+      signal: typeof AbortSignal?.timeout === 'function' ? AbortSignal.timeout(15000) : undefined,
+    }).then((resp) => sendResponse({ ok: resp.ok }))
+      .catch(() => sendResponse({ ok: false }));
+    return true;
+  }
+  if (msg.type === 'WB_OVERLAY_GET_STATE') {
+    const tabId = sender?.tab?.id;
+    const state = tabId && sender.frameId === 0 ? overlayStateByTab.get(tabId) : null;
+    const shouldOpenOverlay = state?.openOverlay === true && !state?.handedOffToSidePanel;
+    if (state && shouldOpenOverlay) state.openOverlay = false;
+    sendResponse({
+      ok: true,
+      running: !!(tabId && activeOverlayTabs.has(tabId)),
+      requestId: state?.requestId || null,
+      question: state?.question || '',
+      mode: state?.mode || 'auto',
+      uiMode: state?.uiMode || state?.mode || 'auto',
+      statusLabel: state?.statusLabel || '',
+      lastAnswer: state?.lastAnswer || '',
+      recovery: state?.runSettled && !state.handedOffToSidePanel ? overlayRuns.currentRecovery(tabId, state) : null,
+      turns: Array.isArray(state?.turns)
+        ? state.turns.map((t) => ({
+          requestId: t.requestId || '',
+          question: t.question || '',
+          answer: t.answer || '',
+          error: t.error || '',
+        }))
+        : [],
+      openOverlay: shouldOpenOverlay,
+    });
+    return false;
+  }
+  if (msg.type === 'WB_OVERLAY_ABORT') {
+    const tabId = sender?.tab?.id;
+    const st = overlayStateByTab.get(tabId);
+    if (tabId && sender.frameId === 0 && activeOverlayTabs.has(tabId) && st?.requestId === msg.requestId) {
+      st.aborted = true;
+      st.openOverlay = false;
+      st.turns.pop();
+      activeOverlayTabs.delete(tabId);
+      handleMessage({ target: 'background', action: 'abort', tabId }, sender).catch(() => {});
+    }
+    sendResponse({ ok: true });
+    return false;
+  }
+  if (msg.type === 'WB_OVERLAY_CLEAR') {
+    const tabId = sender?.tab?.id;
+    if (!tabId) {
+      sendResponse({ ok: false });
+      return false;
+    }
+    handleMessage({ target: 'background', action: 'clear_conversation', tabId }, sender)
+      .then(() => sendResponse({ ok: true }))
+      .catch(e => sendResponse({ ok: false, error: e?.message || String(e) }));
+    return true;
+  }
+  if (msg.type === 'WB_OVERLAY_GET_SUGGESTIONS') {
+    const tabId = sender?.tab?.id;
+    if (!tabId) {
+      sendResponse({ ok: true, actions: [] });
+      return false;
+    }
+    (async () => {
+      let pageInfo = null;
+      try {
+        pageInfo = await handleMessage({ target: 'background', action: 'get_page_info', tabId }, sender);
+      } catch {
+        pageInfo = null;
+      }
+      const info = (pageInfo && typeof pageInfo === 'object' && pageInfo.url)
+        ? pageInfo
+        : { url: sender.tab?.url || '', title: sender.tab?.title || '' };
+      const maxActions = recommendedActionLimit(info.url || '');
+      const raw = buildRecommendedActions(info, { max: maxActions });
+      const videoOptionsAvailable = raw.some((a) => Array.isArray(a?.videoOptions) && a.videoOptions.length > 0)
+        && await handleMessage({ target: 'background', action: 'video_download_options_available', tabId }, sender)
+          .catch(() => false);
+      const mapOption = (opt) => ({
+        id: String(opt?.id || ''),
+        label: String(opt?.label || ''),
+        optionLabel: String(opt?.optionLabel || opt?.label || ''),
+        prompt: String(opt?.prompt || ''),
+        mode: opt?.mode === 'act' ? 'act' : 'ask',
+        runOptions: opt?.runOptions || null,
+      });
+      const actions = raw
+        .filter((a) => a && a.label && (
+          (typeof a.prompt === 'string' && a.prompt.trim())
+          || (Array.isArray(a.shareOptions) && a.shareOptions.length > 0)
+        ))
+        .map((a) => ({
+          id: String(a.id || ''),
+          label: String(a.label),
+          prompt: typeof a.prompt === 'string' ? a.prompt : '',
+          mode: a.mode === 'act' ? 'act' : 'ask',
+          group: typeof a.group === 'string' ? a.group : '',
+          runOptions: a.runOptions || null,
+          ...(Array.isArray(a.shareOptions) && a.shareOptions.length
+            ? { shareOptions: a.shareOptions.map(mapOption) }
+            : {}),
+          ...(videoOptionsAvailable === true && Array.isArray(a.videoOptions) && a.videoOptions.length
+            ? { videoOptions: a.videoOptions.map(mapOption) }
+            : {}),
+        }));
+      sendResponse({ ok: true, actions });
+    })().catch(() => sendResponse({ ok: true, actions: [] }));
+    return true;
+  }
+  if (msg.type === 'WB_OVERLAY_RUN' || msg.type === 'WB_OVERLAY_RECOVER') {
+    overlayRuns.run(msg, sender).then(sendResponse, error => sendResponse({ ok: false, error: error.message }));
+    return true;
+  }
+});
+
+// IMPORTANT: must be a sync handler with no awaits before sidePanel.open(),
+// otherwise the user-gesture token expires across the await and Chrome
+// silently refuses to open the panel on restricted tabs.
+chrome.action.onClicked.addListener((tab) => {
+  if (!tab?.id) return;
+  if (activeOverlayTabs.has(tab.id)) {
+    let st = overlayStateByTab.get(tab.id);
+    if (!st) {
+      st = { turns: [] };
+      overlayStateByTab.set(tab.id, st);
+    }
+    st.handedOffToSidePanel = true;
+    st.openOverlay = false;
+    st.focusComposerOnSidePanel = true;
+    activeOverlayTabs.delete(tab.id);
+    openSidePanelSynchronously(tab);
+    chrome.runtime.sendMessage({ target: 'sidepanel', action: 'focus_composer', tabId: tab.id }).catch(() => {});
+    chrome.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_DISMISS' }).catch(() => {});
+    return;
+  }
+  if (!inPageOverlayEnabled || !canUseInPageOverlayUrl(tab.url) || pdfResponseTabs.has(tab.id)) {
+    openSidePanelSynchronously(tab);
+    return;
+  }
+  void toggleInPageOverlay(tab);
 });
 
 // (Was: chrome.tabs.onActivated + chrome.tabs.onUpdated listeners that
@@ -3050,6 +3676,25 @@ chrome.windows?.onRemoved?.addListener?.((windowId) => {
 
 chrome.tabs.onRemoved.addListener((tabId) => {
   panelTabs.delete(tabId);
+  activeOverlayTabs.delete(tabId);
+  overlayStateByTab.delete(tabId);
+  if (activeOverlayDictationTab === tabId || pendingOverlayDictationTab === tabId) {
+    if (activeOverlayDictationTab === tabId) activeOverlayDictationTab = null;
+    if (pendingOverlayDictationTab === tabId) {
+      pendingOverlayDictationTab = null;
+      overlayDictationSeq += 1;
+    }
+    chrome.offscreen.hasDocument().then((has) => {
+      if (has) {
+        chrome.runtime.sendMessage({
+          target: 'offscreen-dictation',
+          action: 'cancel',
+          tabId,
+          notify: false,
+        }).catch(() => {});
+      }
+    }).catch(() => {});
+  }
   clearRunUiSnapshot(tabId);
   clearDetachedRunFailure(tabId);
   clearTimeout(pendingContextMenuNotifications.get(tabId));
@@ -4578,6 +5223,11 @@ async function handleMessage(msg, sender) {
         }
         clearedContextMenuPromptId = tabChatClearResult.clearedContextMenuPromptId || null;
         await agent.clearConversation(tabId);
+        if (typeof overlayStateByTab !== 'undefined') {
+          activeOverlayTabs.delete(tabId);
+          overlayStateByTab.delete(tabId);
+          chrome.tabs.sendMessage(tabId, { type: 'WB_OVERLAY_CLEARED' }, { frameId: 0 }).catch(() => {});
+        }
         clearRunUiSnapshot(tabId);
         chrome.runtime.sendMessage({
           target: 'sidepanel',
@@ -4613,6 +5263,11 @@ async function handleMessage(msg, sender) {
         await scheduler.cancelForConversation(tabId, conversationId).catch(error => {
           console.warn('[WebBrain] Could not cancel recovered conversation schedules:', error);
         });
+        if (typeof overlayStateByTab !== 'undefined') {
+          activeOverlayTabs.delete(tabId);
+          overlayStateByTab.delete(tabId);
+          chrome.tabs.sendMessage(tabId, { type: 'WB_OVERLAY_CLEARED' }, { frameId: 0 }).catch(() => {});
+        }
         clearRunUiSnapshot(tabId);
         return { ok: true, ...state, record };
       } finally {
@@ -4701,6 +5356,17 @@ async function handleMessage(msg, sender) {
       // Accepted corrections no live run owns (a restart interrupted their run).
       const unappliedSteeringCount = activeState.running || starting
         ? 0 : Number(await agent.unappliedSteeringCount?.(tabId)) || 0;
+      const overlayState = typeof overlayStateByTab !== 'undefined' ? overlayStateByTab.get(tabId) : null;
+      // Startup and tab-switch probes also read agent_run_state. Only the
+      // panel restoring this tab is about to apply a one-shot handoff.
+      const takeHandoff = msg.restoreOverlayHandoff === true
+        && sender?.url?.split(/[?#]/)[0] === chrome.runtime.getURL('src/ui/sidepanel.html');
+      const focusComposer = takeHandoff && overlayState?.focusComposerOnSidePanel === true;
+      if (focusComposer) overlayState.focusComposerOnSidePanel = false;
+      const startDictation = takeHandoff && overlayState?.startDictationOnSidePanel === true;
+      if (startDictation) overlayState.startDictationOnSidePanel = false;
+      const overlayHandoff = takeHandoff && overlayState?.pendingSidepanelHandoff || null;
+      if (overlayHandoff) overlayState.pendingSidepanelHandoff = null;
       return {
         ok: true,
         ...conversationState,
@@ -4714,6 +5380,17 @@ async function handleMessage(msg, sender) {
         persistenceDegradedReason: activeState.persistenceDegradedReason || (!runUiDurable ? 'run_ui' : null),
         detachedError,
         runUi: requestedRunUi,
+        focusComposer,
+        startDictation,
+        overlayHandoff,
+        overlayTurns: Array.isArray(overlayState?.turns)
+          ? overlayState.turns.map(t => ({
+            requestId: t.requestId,
+            question: t.question,
+            answer: t.answer,
+            createdAt: t.createdAt,
+          }))
+          : [],
         unappliedSteeringCount,
       };
     }
@@ -5486,7 +6163,34 @@ async function loadProvidersForRecordingFinalize() {
 }
 
 let uiScaleCommandQueue = Promise.resolve();
-chrome.commands.onCommand.addListener(async (command) => {
+chrome.commands.onCommand.addListener(async (command, tab) => {
+  if (command === 'overlay-voice') {
+    let targetTab = tab;
+    if (targetTab?.id && (!inPageOverlayEnabled || !canUseInPageOverlayUrl(targetTab.url) || pdfResponseTabs.has(targetTab.id))) {
+      let st = overlayStateByTab.get(targetTab.id);
+      if (!st) {
+        st = { turns: [] };
+        overlayStateByTab.set(targetTab.id, st);
+      }
+      st.handedOffToSidePanel = true;
+      st.openOverlay = false;
+      st.focusComposerOnSidePanel = true;
+      st.startDictationOnSidePanel = true;
+      activeOverlayTabs.delete(targetTab.id);
+      openSidePanelSynchronously(targetTab);
+      chrome.runtime.sendMessage({ target: 'sidepanel', action: 'start_dictation', tabId: targetTab.id }).catch(() => {});
+      return;
+    }
+    if (!targetTab?.id) {
+      const [active] = await chrome.tabs.query({ active: true, lastFocusedWindow: true }).catch(() => []);
+      targetTab = active;
+    }
+    if (!targetTab?.id) return;
+    if (inPageOverlayEnabled && canUseInPageOverlayUrl(targetTab.url) && !pdfResponseTabs.has(targetTab.id)) {
+      await triggerInPageOverlayVoice(targetTab);
+    }
+    return;
+  }
   const action = uiScaleCommandAction(command);
   if (!action) return;
   uiScaleCommandQueue = uiScaleCommandQueue.then(async () => {

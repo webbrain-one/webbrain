@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "WebBrain",
-  "version": "56.1.0",
+  "version": "57.0.9",
   "description": "Open-source AI browser agent — chat with pages, automate tasks, multi-provider LLM support.",
   "permissions": [
     "activeTab",
@@ -92,6 +92,7 @@
         "src/content/chat-observation.js",
         "src/content/content.js",
         "src/content/agent-visual-indicator.js",
+        "src/content/overlay-ui.js",
         "src/content/ollama-launch-handoff.js"
       ],
       "run_at": "document_idle"
@@ -154,6 +155,7 @@
     "128": "icons/icon128.png"
   },
   "web_accessible_resources": [
+    "icons/icon128.png",
     "src/content/autoconsent-runtime.js",
     "vendor/autoconsent/autoconsent.esm.js",
     "vendor/pdfjs/index.mjs",
@@ -178,11 +180,18 @@
     }
   },
   "commands": {
-    "_execute_sidebar_action": {
+    "_execute_browser_action": {
       "suggested_key": {
         "default": "Alt+Shift+W"
       },
-      "description": "Open WebBrain panel"
+      "description": "Open WebBrain overlay or sidebar"
+    },
+    "overlay-voice": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Space",
+        "mac": "MacCtrl+Shift+Space"
+      },
+      "description": "Start WebBrain voice input on this page"
     },
     "switch-to-ask": {
       "suggested_key": {

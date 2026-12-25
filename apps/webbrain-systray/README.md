@@ -258,9 +258,17 @@ The menu also opens voice settings for installation, pairing and errors. Hold
 **Control + Shift + Space**, speak, and release. A dot in the menu bar marks
 recording. The recording stays in memory and is discarded if the key is
 held for 60 seconds. Stop from the panel or the tray menu. After a restart
-the shortcut remains off until enabled again. This global shortcut belongs
-to Companion on macOS. The browser microphone button starts dictation
-independently and does not register a global shortcut on Windows or Linux.
+the shortcut remains off until enabled again.
+
+When a supported WebBrain extension browser (Chrome, Chromium, Firefox,
+Murshid, Brave, Arc, Edge, Vivaldi, Opera, Zen, Helium, or Dia) is frontmost,
+Companion automatically yields **Control + Shift + Space** so the exact same
+shortcut opens WebBrain's in-page overlay microphone directly in the browser
+(tap to toggle or hold to talk). Switching back to Finder, Notes, Safari, or
+any non-browser app immediately re-arms Companion's global push-to-talk
+shortcut. Active Companion recordings or commands are never interrupted mid-run.
+On Windows and Linux, **Control + Shift + Space** works inside webpages via the
+browser extension without registering a system-wide OS shortcut.
 
 - **Open Finder** / **Finder aç** activates a listed app by its bundle ID.
   Finder, Safari, Notes, Mail, Calendar, Spotify, Chrome, Firefox and Murshid

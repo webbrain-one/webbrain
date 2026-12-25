@@ -109,6 +109,16 @@
       </div>
       <div class="setting-row">
         <div class="setting-info">
+          <div class="setting-label" data-i18n="st.display.in_page_overlay.label"></div>
+          <div class="setting-desc" data-i18n="st.display.in_page_overlay.desc"></div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-in-page-overlay" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
           <div class="setting-label" data-i18n="st.display.selection_shortcut.label"></div>
           <div class="setting-desc" data-i18n="st.display.selection_shortcut.desc"></div>
         </div>
@@ -257,6 +267,7 @@
             <option value="companion">WebBrain Companion · Whisper (offline)</option>
             <option value="browser">Web Speech API</option>
           </select>
+          <p class="setting-desc" data-i18n="st.speech.shortcut.desc"></p>
         </div>
         <div class="field" hidden>
           <label for="companion-dictation-language" data-i18n="sp.btn.language"></label>
