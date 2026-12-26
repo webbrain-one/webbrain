@@ -1562,14 +1562,15 @@
       case "voice-disable": run(api("POST", "/voice/disable")); break;
       case "voice-save": {
         const sheet = ui.sheet;
+        delete sheet.voiceSaveError;
         sheet.voiceSaving = true;
         renderSheet();
         try {
           await api("PATCH", "/voice/models", sheet.voiceDraft);
           Object.assign(state.voice, sheet.voiceDraft);
+          delete sheet.voiceDraft;
           toast(t("voiceSaved"));
         } catch (e) { sheet.voiceSaveError = e.message; }
-        delete sheet.voiceDraft;
         sheet.voiceSaving = false;
         renderSheet();
         break;
