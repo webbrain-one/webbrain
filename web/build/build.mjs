@@ -1132,6 +1132,7 @@ function sitemapVideo(video) {
 }
 
 async function main() {
+  const { version } = JSON.parse(await readFile(path.join(ROOT, '..', 'package.json'), 'utf8'));
   const template = await readFile(TEMPLATE_PATH, 'utf8');
   const websitesTemplate = await readFile(WEBSITES_TEMPLATE_PATH, 'utf8');
   const desktopTemplate = await readFile(DESKTOP_TEMPLATE_PATH, 'utf8');
@@ -1236,6 +1237,7 @@ async function main() {
     const shareTextWithUrl = `${shareText} ${shareUrl}`.trim();
     dict = {
       ...dict,
+      'meta.software_version': version,
       'share.x_intent_url': `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`,
       'share.linkedin_intent_url': `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`,
       'share.mastodon_intent_url': `${new URL(MASTODON_PROFILE_URL).origin}/share?text=${encodeURIComponent(shareTextWithUrl)}`,
