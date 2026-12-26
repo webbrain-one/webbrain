@@ -6,16 +6,24 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+## [57.0.10] - 2026-12-26
+
+### Fixed
+- When a microphone request moves from the page to the side panel, WebBrain preserves the latest draft and keeps the permission prompt tied to that request. Dismissing the request prevents recording from starting on a later visit.
+- Settings and installation links now download [Companion 0.6.0](https://github.com/webbrain-one/webbrain/releases/tag/systray-v0.6.0), with local dictation in supported macOS and Windows editors and optional zsh and PowerShell integrations.
+
 ### Added
 - New provider card in Settings → Models → LLM: **Flatkey** (`https://router.flatkey.ai/v1`), an OpenAI-compatible gateway for DeepSeek, Qwen, GLM, Kimi, MiniMax and Gemini. It defaults to `deepseek-v4-1-flash-1214` with 1,000,000 tokens of context. The card's vision switch is on for models such as `qwen3.8-max` and `qwen3.8-flash`; WebBrain automatically skips images for the default model, which misreads the vision connection test, and for `deepseek-v4-flash`, `deepseek-v4-pro` and `glm-5.3`, which are text-only. Settings → Models → LLM now lists 166 built-in providers on Chromium and 165 on Firefox. Chrome and Firefox.
-- New provider card in Settings → Models → LLM: **GMI Cloud** (`https://api.gmi-serving.com/v1`), a GPU cloud with OpenAI-compatible model serving. It defaults to `zai-org/GLM-5.3-Flash` with 1,048,576 tokens of context, vision on (automatically skipping images for `deepseek-ai/DeepSeek-V4-Flash` and `zai-org/GLM-5.3`, which GMI's catalog lists as text-only), and the default model's token rates for cost tracking. Settings → Models → LLM now lists 165 built-in providers on Chromium and 164 on Firefox. Chrome and Firefox.
-- Generate images and videos with **Studio Router** under Settings → Models → Generative in Chrome and Firefox (`muse-image-2` for images and `muse-video-2` for video by default). WebBrain checks clip length, aspect ratio and resolution against the model's public catalog entry before generating, and submits each clip with one idempotency key so a lost response does not create a second job.
 - The Scrokroad card now suggests `glm-5.4-uncensored` in Chrome and Firefox. The default model is unchanged.
 
 ### Changed
 - The **NotHoly** provider card now defaults to `notholy-vector` (NotHoly Vector Flash 1214). `notholy-wisp` is deprecated in NotHoly's model list and is no longer suggested. Cached input costs $0.027 per million tokens. Existing model selections are preserved. Chrome and Firefox.
 
 ## [57.0.9] - 2026-12-24
+
+### Added
+- New provider card in Settings → Models → LLM: **GMI Cloud** (`https://api.gmi-serving.com/v1`), a GPU cloud with OpenAI-compatible model serving. It defaults to `zai-org/GLM-5.3-Flash` with 1,048,576 tokens of context, vision on (automatically skipping images for `deepseek-ai/DeepSeek-V4-Flash` and `zai-org/GLM-5.3`, which GMI's catalog lists as text-only), and the default model's token rates for cost tracking. Settings → Models → LLM now lists 165 built-in providers on Chromium and 164 on Firefox. Chrome and Firefox.
+- Generate images and videos with **Studio Router** under Settings → Models → Generative in Chrome and Firefox (`muse-image-2` for images and `muse-video-2` for video by default). WebBrain checks clip length, aspect ratio and resolution against the model's public catalog entry before generating, and submits each clip with one idempotency key so a lost response does not create a second job.
 
 ### Fixed
 - The in-page overlay now shows why a task stopped. You can inspect technical details, retry from the current state or give up without opening the side panel. Retry explains any one-time change to page monitoring or the publication audit.
