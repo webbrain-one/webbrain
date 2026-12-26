@@ -250,7 +250,13 @@ func parseVoice(text string) voiceCommand {
 	if strings.HasPrefix(arg, "/") {
 		return voiceCommand{}
 	}
-	switch strings.ToLower(strings.TrimRight(fields[0], ":,")) {
+	// Whisper can put a full stop after a spoken prefix. Accept one only
+	// for reviewed tasks, leaving shortcuts and the task text untouched.
+	prefix, hasPeriod := strings.CutSuffix(fields[0], ".")
+	if !hasPeriod {
+		prefix = strings.TrimRight(prefix, ":,")
+	}
+	switch strings.ToLower(prefix) {
 	case "ask", "sor":
 		return voiceCommand{Type: "ask", Text: arg}
 	case "act", "yap":
