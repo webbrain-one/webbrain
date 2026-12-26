@@ -6,6 +6,9 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Added
+- New provider card in Settings → Models → LLM: **Voight** (`https://gateway.voight.xyz/v1`), an OpenAI-compatible gateway for models from Qwen, Z.ai, Google, Mistral and Meta. It defaults to `qwen/qwen3.8-27b` with 131,072 tokens of context, vision on; WebBrain automatically skips images for the text-only models `z-ai/glm-4.7`, `openai/gpt-oss-20b`, `ornith/ornith-9b` and `mistralai/mistral-5-nano`. Settings → Models → LLM now lists 167 built-in providers on Chromium and 166 on Firefox. Chrome and Firefox.
+
 ## [57.0.10] - 2026-12-26
 
 ### Fixed
