@@ -91,14 +91,16 @@ for (const build of ['chrome', 'firefox']) {
     const manual = await load({ saved: 'en', write: () => slow });
     const firstChoice = manual.mod.setLocale('ar');
     assert.equal(document.documentElement.dir, 'rtl');
-    assert.deepEqual(manual.changes, [['ar', 'ar']]);
+    assert.equal(document.documentElement.lang, 'ar');
     const secondChoice = manual.mod.setLocale('tr');
     assert.equal(document.documentElement.dir, 'ltr');
     assert.equal(manual.cache(), 'tr');
+    assert.equal(document.documentElement.lang, 'tr');
+    assert.deepEqual(manual.changes, []);
     release();
     await Promise.all([firstChoice, secondChoice]);
     assert.deepEqual(manual.writes, ['ar', 'tr']);
-    assert.deepEqual(manual.changes, [['ar', 'ar'], ['tr', 'tr']]);
+    assert.deepEqual(manual.changes, [['tr', 'tr']]);
 
     for (const operation of ['storage', 'languages']) {
       let finish;

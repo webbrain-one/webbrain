@@ -54125,7 +54125,7 @@ test('settings waits for immediate preference writes and theme persistence', () 
     const i18n = fs.readFileSync(path.join(ROOT, label === 'chrome' ? 'src/chrome/src/ui/i18n.js' : 'src/firefox/src/ui/i18n.js'), 'utf8');
     assert.match(
       i18n,
-      /export async function setLocale\(code\) \{[\s\S]*?await writeLocale\(code\);[\s\S]*?applyDOMTranslations\(document\);/,
+      /export async function setLocale\(code\) \{[\s\S]*?await writeLocale\(code\);[\s\S]*?document\.dispatchEvent\(new CustomEvent\('wb-locale-changed'/,
       `${label}: locale helper should await storage persistence before broadcasting`,
     );
     // The language is picked in the side panel; Settings follows the change.
