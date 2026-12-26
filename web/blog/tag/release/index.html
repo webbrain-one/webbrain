@@ -892,6 +892,18 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "WebBrain Voice: Talk to Webpages in Chrome and Command Your Mac — With Local Whisper When Speech Must Stay On-Device",
+      "url": "https://webbrain.one/blog/webbrain-voice",
+      "datePublished": "2026-12-26",
+      "description": "WebBrain Voice puts a hold-to-speak shortcut (Ctrl+Shift+Space) on every Chrome tab for asking about the page, and turns WebBrain Companion into a voice-command and dictation layer for Mac and Windows. Cloud speech stays opt-in with an ask-first default, Whisper runs fully on-device when you want it to, and we compare the whole approach honestly with OpenAI's new Skydive.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "We Didn't Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters",
       "url": "https://webbrain.one/blog/webbrain-granite4-htiny-reap50-no-loop",
       "datePublished": "2026-12-24",
@@ -969,10 +981,26 @@
   <main>
     <p class="tag-back"><a href="/blog">&larr; All posts</a></p>
     <h1 class="tag-title">Posts tagged release</h1>
-    <p class="tag-count">4 notes</p>
+    <p class="tag-count">5 notes</p>
 
     <div class="post-list">
-      <article class="post-card" data-search="We Didn&#39;t Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters We Didn&#39;t Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters We set out to build GraniteLoop — a depth-recurrent version of IBM Granite 4.0 H-Tiny (7B total, 1B active) — to overcome its 50% base Long-DOM grounding score. Controlled ablations proved the 4-attention hybrid architecture was not the bottleneck at all: standard single-pass LoRA SFT hit 94.4% on 2K–32K DOM, 83.3% at 64K, and 47.46% on 177 real WebBrain turns (2×–4× faster than Qwen3.5-4B and LingLoop-2). We are releasing both the 64-expert (4.23 GB) and domain-pruned 32-expert REAP-50 (2.39 GB) models as BF16, LoRA, and GGUF on HuggingFace. We tested whether IBM Granite 4.0 H-Tiny (7B-A1B, 36 Mamba-2 + 4 Attention layers) needed weight-shared depth looping for long-DOM browser automation. It didn&#39;t: loop-free LoRA SFT plus domain-calibrated REAP-50 expert pruning hit 94.4% Long-DOM (83.3% at 64K), 72.0% BFCL v4, and 47.46% real WebBrain tool accuracy at 969 ms TTFA. December 24, 2026 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
+      <article class="post-card" data-search="WebBrain Voice: Talk to Webpages in Chrome and Command Your Mac — With Local Whisper When Speech Must Stay On-Device WebBrain Voice: Talk to Webpages in Chrome and Command Your Mac — With Local Whisper When Speech Must Stay On-Device One shortcut, two surfaces: hold Ctrl+Shift+Space to ask a question about any page in Chrome, or speak Mac commands and dictation through WebBrain Companion. By default we ask before any audio leaves the machine; installing Whisper keeps transcription entirely local. Here is what WebBrain Voice does, where your audio actually goes, and how it differs from a full-speed desktop agent like Skydive. WebBrain Voice puts a hold-to-speak shortcut (Ctrl+Shift+Space) on every Chrome tab for asking about the page, and turns WebBrain Companion into a voice-command and dictation layer for Mac and Windows. Cloud speech stays opt-in with an ask-first default, Whisper runs fully on-device when you want it to, and we compare the whole approach honestly with OpenAI&#39;s new Skydive. December 26, 2026 2026-12-26 WebBrain Voice voice commands speech to text Whisper offline dictation local Whisper Chrome extension WebBrain Companion OpenAI Skydive computer use browser AI voice interface local AI privacy release webbrain webbrain-companion computer-use local-llm offline-ai privacy" data-tags="release webbrain webbrain-companion computer-use local-llm offline-ai privacy">
+      <a href="/blog/webbrain-voice" class="post-card-link">
+        <div class="post-meta">December 26, 2026 &middot; 7 min read</div>
+        <div class="post-title">WebBrain Voice: Talk to Webpages in Chrome and Command Your Mac — With Local Whisper When Speech Must Stay On-Device</div>
+        <div class="post-excerpt">One shortcut, two surfaces: hold Ctrl+Shift+Space to ask a question about any page in Chrome, or speak Mac commands and dictation through WebBrain Companion. By default we ask before any audio leaves the machine; installing Whisper keeps transcription entirely local. Here is what WebBrain Voice does, where your audio actually goes, and how it differs from a full-speed desktop agent like Skydive.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/release" aria-label="Posts tagged release">release</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/webbrain" aria-label="Posts tagged webbrain">webbrain</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/webbrain-companion" aria-label="Posts tagged webbrain-companion"><img class="tag-pill-icon" src="/assets/providers/webbrain_cloud.png" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">webbrain-companion</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/computer-use" aria-label="Posts tagged computer-use">computer-use</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/local-llm" aria-label="Posts tagged local-llm">local-llm</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/offline-ai" aria-label="Posts tagged offline-ai">offline-ai</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/privacy" aria-label="Posts tagged privacy">privacy</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="We Didn&#39;t Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters We Didn&#39;t Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters We set out to build GraniteLoop — a depth-recurrent version of IBM Granite 4.0 H-Tiny (7B total, 1B active) — to overcome its 50% base Long-DOM grounding score. Controlled ablations proved the 4-attention hybrid architecture was not the bottleneck at all: standard single-pass LoRA SFT hit 94.4% on 2K–32K DOM, 83.3% at 64K, and 47.46% on 177 real WebBrain turns (2×–4× faster than Qwen3.5-4B and LingLoop-2). We are releasing both the 64-expert (4.23 GB) and domain-pruned 32-expert REAP-50 (2.39 GB) models as BF16, LoRA, and GGUF on HuggingFace. We tested whether IBM Granite 4.0 H-Tiny (7B-A1B, 36 Mamba-2 + 4 Attention layers) needed weight-shared depth looping for long-DOM browser automation. It didn&#39;t: loop-free LoRA SFT plus domain-calibrated REAP-50 expert pruning hit 94.4% Long-DOM (83.3% at 64K), 72.0% BFCL v4, and 47.46% real WebBrain tool accuracy at 969 ms TTFA. December 24, 2026 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
       <a href="/blog/webbrain-granite4-htiny-reap50-no-loop" class="post-card-link">
         <div class="post-meta">December 24, 2026 &middot; 9 min read</div>
         <div class="post-title">We Didn&#39;t Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters</div>
