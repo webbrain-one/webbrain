@@ -306,9 +306,10 @@ or **Pasa el resumen de esta página a Notas**.
 
 WebBrain Compass is the default for language and vision. With voice commands
 enabled, unmatched command text goes to Compass and uses this device's
-weekly allowance, including on Free. Approved desktop tasks use the same
-allowance. The dedicated voice endpoint cannot serve arbitrary chat and
-does not enable the paid **Serve WebBrain Compass** option for other apps.
+weekly allowance, including on Free. Approved requests to Compass for
+vision use the same allowance. The dedicated voice endpoint cannot serve
+arbitrary chat and does not enable the paid **Serve WebBrain Compass**
+option for other apps.
 
 When Compass is the language model, Companion starts a TLS connection to
 WebBrain Cloud while Whisper transcribes speech on the Mac. The handshake
@@ -335,13 +336,24 @@ reviews. It stays still while you aim at its controls. Use **×** or **Escape**
 to stop the current command without disabling the shortcut. Escape is only
 registered during a command and can be unavailable if another app uses it.
 
+### Dictate into a Mac editor
+
+Place the cursor in a TextEdit document with no text selected. Hold
+**Control + Shift + Space** and say **Desktop, type meet at the north gate**
+or **Masaüstü, kuzey kapısında buluşalım yaz**. Check the app, document
+title and exact text, then choose **Insert** once. Choose **×** to cancel.
+Companion inserts a single line of up to 280 characters at the cursor.
+It never presses Return. A change of editor or cursor cancels the insertion.
+
+This shortcut requires Accessibility permission and a supported native
+editor. It works with both command models off, takes no screenshots and
+does not need screen recording permission.
+
 ### Desktop control on macOS 14 and later
 
-In a blank TextEdit window, hold **Control + Shift + Space** and say
-**Desktop, type hello in this document** or **Masaüstü, bu belgeye merhaba yaz**.
-The Mac needs Accessibility and screen
-recording permission for Companion. Review each single-window preview before
-sharing it with the selected provider. Scrolling a verified scroll bar
+For tasks such as **Desktop, summarize this window**, Companion needs
+Accessibility and screen recording permission. Review each single-window
+preview before sharing it with the selected provider. Scrolling a verified scroll bar
 and focusing a uniquely matched open window can run automatically.
 Button presses, selections, text changes and notes carried between apps
 require approval.

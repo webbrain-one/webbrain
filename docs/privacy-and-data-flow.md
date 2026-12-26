@@ -114,8 +114,17 @@ Review or edit the request before sending it to the normal chat flow. Changing
 tabs, navigating or leaving the panel dismisses the review. Browser pairing
 does not enable the microphone, install a model or authorize desktop control.
 
-On macOS 14 or later, desktop control uses a separate vision model and
-requires Accessibility and screen recording permission. **Send once** shares
+For “Desktop, type hello” and “Masaüstü, merhaba yaz”, Companion uses
+Accessibility to check the focused native editor, document metadata and
+cursor position locally. **Insert** approves only the displayed line.
+Companion takes no screenshot, reads no document text and sends no
+transcript or editor data to a command model. An unsupported or changed
+target stops the insertion. With Compass selected for language, Companion
+can still open a TLS connection during transcription. This sends no
+recording, transcript or device ID.
+
+On macOS 14 or later, other desktop tasks use a separate vision model and
+require Accessibility and screen recording permission. **Send once** shares
 one window image, the app identifier, the task and the action history
 (including inserted text and approved notes) with the selected provider.
 **Switch window** skips sending the current preview. The picker lists apps

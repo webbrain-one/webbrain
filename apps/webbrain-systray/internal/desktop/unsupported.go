@@ -2,6 +2,10 @@
 
 package desktop
 
+import "context"
+
+func Dictate(context.Context, string) error { return errUnavailable }
+
 func newPilot() (pilot, error) { return nil, errUnavailable }
 
 func newVoiceReview() (voiceReview, error) { return nil, errUnavailable }

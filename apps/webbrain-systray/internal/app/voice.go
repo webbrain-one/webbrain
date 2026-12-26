@@ -295,7 +295,7 @@ func (a *App) recognizeVoice(ctx context.Context, wav []byte, prefs settings.Set
 	if err != nil {
 		return voiceCommand{}, err
 	}
-	return resolveVoice(ctx, text, func(ctx context.Context, transcript string) (string, error) {
+	return resolveSpokenCommand(ctx, text, func(ctx context.Context, transcript string) (string, error) {
 		return desktop.Interpret(ctx, a.Proxy.Port(), transcript, prefs.VoiceModel, prefs.CompassGuid)
 	})
 }
@@ -313,6 +313,8 @@ func (a *App) runMacCommand(ctx context.Context, command voiceCommand, prefs set
 		// The native launcher already opened the verified app. Never pass
 		// a model-proposed display name to /usr/bin/open or the browser.
 		return nil
+	case "dictate":
+		return desktop.Dictate(ctx, command.Text)
 	case "desktop":
 		return desktop.Run(ctx, command.Text, a.Proxy.Port(), prefs.VoiceVisionModel, prefs.CompassGuid)
 	default:
