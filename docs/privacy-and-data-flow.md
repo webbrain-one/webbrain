@@ -146,6 +146,15 @@ scrolling can run directly. Pressing buttons, changing text and carrying
 a note between windows require separate approval. Use **×** or **Escape**
 to stop the current command.
 
+### Local zsh dictation on macOS
+
+The optional Companion shortcut runs only at a local interactive zsh
+prompt. Press **Ctrl+X**, then **Ctrl+V** to record. Press **Space** to
+finish, or **Esc** to cancel. The packaged app transcribes audio with
+local Whisper and returns one printable line to the shell editor. The
+helper receives no shell draft. It never submits the line. Check it
+before pressing Enter, since a command you run may enter shell history.
+
 ### Page actions and saved selections
 
 **Show on page**, section navigation, link previews, citation formatting and

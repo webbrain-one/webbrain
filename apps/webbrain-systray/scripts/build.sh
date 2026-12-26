@@ -72,6 +72,7 @@ go run github.com/randall77/makefat@v0.0.0-20260406194835-1b91746796b7 "$APP/Con
 chmod +x "$APP/Contents/MacOS/WebBrain Companion"
 sed "s/__VERSION__/$VERSION/g" packaging/macos/Info.plist > "$APP/Contents/Info.plist"
 cp assets/icons/app.icns "$APP/Contents/Resources/app.icns"
+cp packaging/macos/dictation.zsh "$APP/Contents/Resources/dictation.zsh"
 printf 'APPL????' > "$APP/Contents/PkgInfo"
 if command -v codesign >/dev/null 2>&1; then
   codesign --force --deep -s - "$APP"

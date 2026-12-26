@@ -391,6 +391,34 @@ approved screenshots, app IDs and reviewed actions including those notes.
 The list of available windows and apps stays local. Choose **×** to end.
 See [supported apps, permissions and limitations](internal/desktop/README.md).
 
+### Dictate at a local zsh prompt on macOS
+
+Install Whisper in **Models → Offline dictation** in the packaged Mac app.
+Run this in an interactive zsh to try it for the current session. Adjust the
+path if you installed Companion elsewhere. To keep the shortcut, add the
+same line to `~/.zshrc` after your key bindings.
+
+```zsh
+source "/Applications/WebBrain Companion.app/Contents/Resources/dictation.zsh"
+```
+
+1. At the main prompt, press **Ctrl+X**, then **Ctrl+V**. Allow microphone
+   access if macOS asks, then press the shortcut again.
+2. Wait for **WebBrain listening**, speak, then press **Space** to finish.
+   **Esc** cancels while listening. Unfinished clips expire after 60 seconds.
+3. Check the text inserted at the cursor. You can edit or undo it in zsh.
+   Only press **Enter** if you want the shell to run the resulting line.
+
+The shortcut works in emacs and vi insert mode. It skips SSH sessions,
+continuation prompts and `vared`. It cannot type into a running program or
+password prompt. Companion transcribes one line on this Mac without reading
+your draft, sending keystrokes or routing speech as commands. No global
+shortcut, Accessibility access or running tray app is required. Avoid secrets
+because a submitted line can appear in shell history.
+
+To test the editor integration without a microphone, run
+`python3 scripts/test-dictation-zsh.py` from this directory.
+
 ## Local model: Bonsai 2.5 27B
 
 Click **Bonsai 2.5 27B** in the panel to see the runtime and download size.
