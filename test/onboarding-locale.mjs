@@ -111,3 +111,20 @@ for (const build of ['chrome', 'firefox']) {
     }
   });
 }
+
+test('Companion dictation and pairing instructions cover every locale in both builds', async () => {
+  const { LANGUAGES } = await import('../src/chrome/src/ui/i18n.js');
+  const { dictationCopy } = await import('../src/chrome/src/ui/locales/dictation-copy.mjs');
+  const { dictationCopy: firefoxCopy } = await import('../src/firefox/src/ui/locales/dictation-copy.mjs');
+  const english = dictationCopy('en');
+  for (const { code } of LANGUAGES) {
+    const copy = dictationCopy(code);
+    assert.deepEqual(copy, firefoxCopy(code), code);
+    for (const [key, value] of Object.entries(english)) {
+      assert.ok(copy[key]?.trim(), `${code} is missing ${key}`);
+      if (code !== 'en') assert.notEqual(copy[key], value, `${code} still uses English for ${key}`);
+    }
+    assert.match(copy['dictation.consent'], /\{target\}/);
+    assert.match(copy['dictation.companion'], /WebBrain Companion.*Whisper/);
+  }
+});
