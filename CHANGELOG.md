@@ -12,6 +12,9 @@ This changelog was generated from the repository Git history and release tags. V
 - Generate images and videos with **Studio Router** under Settings → Models → Generative in Chrome and Firefox (`muse-image-2` for images and `muse-video-2` for video by default). WebBrain checks clip length, aspect ratio and resolution against the model's public catalog entry before generating, and submits each clip with one idempotency key so a lost response does not create a second job.
 - The Scrokroad card now suggests `glm-5.4-uncensored` in Chrome and Firefox. The default model is unchanged.
 
+### Changed
+- The **NotHoly** provider card now defaults to `notholy-vector` (NotHoly Vector Flash 1214). `notholy-wisp` is deprecated in NotHoly's model list and is no longer suggested. Cached input costs $0.027 per million tokens. Existing model selections are preserved. Chrome and Firefox.
+
 ## [57.0.9] - 2026-12-24
 
 ### Fixed
