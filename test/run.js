@@ -37197,35 +37197,33 @@ test('Apocalypse communication slot renders only a bounded fetched bulletin', as
   }
 });
 
-test('Emergency Box localization resolves every canonical key with matching placeholders in all 22 locales', async () => {
+test('Emergency Box translation tables cover all keys and every locale preserves placeholders', async () => {
   const emergencyCopy = (await import(
     pathToFileURL(path.join(ROOT, 'src/chrome/src/ui/locales/emergency-copy.mjs')).href
   )).default;
   const emergencyTranslations = (await import(
     pathToFileURL(path.join(ROOT, 'src/chrome/src/ui/locales/emergency-translations.mjs')).href
   )).default;
-  const localeCodes = ['es', 'fr', 'tr', 'zh', 'ru', 'uk', 'ar', 'ja', 'ko', 'id', 'th', 'ms', 'tl', 'pl', 'he', 'hi', 'pt', 'vi', 'bn', 'fa', 'nl', 'de'];
+  const firefoxTranslations = (await import('../src/firefox/src/ui/locales/emergency-translations.mjs')).default;
+  assert.deepEqual(firefoxTranslations, emergencyTranslations, 'Emergency Box dictionaries must match across browsers');
+  assert.ok(Object.keys(emergencyTranslations).length >= 22, 'Missing Emergency Box translation table');
+  const localeCodes = LanguagesCh.map(({ code }) => code).filter(code => code !== 'en');
   const canonicalKeys = Object.keys(emergencyCopy);
-  assert.ok(canonicalKeys.length >= 145, 'English emergency copy lost its established canonical surface');
+  assert.ok(canonicalKeys.length >= 211, 'English emergency copy lost its established canonical surface');
   const placeholdersIn = (value) => [...new Set(String(value).match(/\{[a-z]+\}/g) || [])].sort();
 
   for (const locale of localeCodes) {
+    // Some newer locales define these strings directly in their base dictionary.
+    const base = (await import(`../src/chrome/src/ui/locales/${locale}.js`)).default;
     const block = emergencyTranslations[locale];
-    assert.ok(block, `${locale}: emergency translation block is missing`);
-    const blockKeys = Object.keys(block);
-    assert.equal(blockKeys.length, 145, `${locale}: established translated Emergency copy drifted`);
-    assert.ok(blockKeys.every(key => canonicalKeys.includes(key)), `${locale}: translation contains a non-canonical key`);
-    const resolved = { ...emergencyCopy, ...block };
-    assert.deepEqual(Object.keys(resolved).sort(), [...canonicalKeys].sort(),
-      `${locale}: resolved emergency key set diverged (${canonicalKeys.length} canonical, ${Object.keys(resolved).length} present)`);
+    if (block) {
+      assert.deepEqual(Object.keys(block).sort(), [...canonicalKeys].sort(), `${locale}: incomplete Emergency Box translations`);
+    }
     for (const key of canonicalKeys) {
-      const translated = resolved[key];
+      const translated = base[key];
       assert.equal(typeof translated, 'string', `${locale}: ${key} is not a string`);
       assert.ok(translated.trim(), `${locale}: ${key} is empty`);
-      const dropped = placeholdersIn(emergencyCopy[key]).filter(
-        (placeholder) => !placeholdersIn(translated).includes(placeholder),
-      );
-      assert.deepEqual(dropped, [], `${locale}: ${key} dropped placeholder(s): ${dropped.join(', ')}`);
+      assert.deepEqual(placeholdersIn(translated), placeholdersIn(emergencyCopy[key]), `${locale}: ${key} changed placeholders`);
     }
   }
 });
