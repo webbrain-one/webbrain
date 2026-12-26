@@ -10,6 +10,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
   const { prepareFeedbackTrace } = await import(`../src/${build}/src/trace/feedback-export.js`);
   const { submitFeedbackWithTrace } = await import(`../src/${build}/src/ui/feedback-consent.js`);
   const { getFeedbackCopy } = await import(`../src/${build}/src/ui/feedback-copy.js`);
+  const { LANGUAGES } = await import(`../src/${build}/src/ui/i18n.js`);
   const { feedbackRecordingPolicy, feedbackRunsToEvict } = await import(`../src/${build}/src/trace/feedback-policy.js`);
   const { createConfigExport, parseConfigImport } = await import(`../src/${build}/src/config-transfer.js`);
   const { mayReadFeedbackDraft, isFeedbackDestination } = await import(`../src/${build}/src/feedback-handoff.js`);
@@ -20,6 +21,22 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       { runId: 'other', conversationId: 'unrelated', userMessage: 'DO NOT SHARE' }],
     getRunEvents: async () => structuredClone(events.map(event => ({ ts: 1, ...event }))),
     getScreenshot: async () => ({ blob: new Blob(['image bytes'], { type: 'image/png' }) }),
+  });
+
+  test(`${build}: feedback dialogs and diagnostic settings cover every UI language`, () => {
+    const english = getFeedbackCopy('en');
+    const placeholders = value => (value.match(/\{\w+\}/g) || []).sort();
+    assert.deepEqual(getFeedbackCopy('unsupported'), english);
+    for (const { code } of LANGUAGES) {
+      const copy = getFeedbackCopy(code);
+      for (const [key, source] of Object.entries(english)) {
+        const label = `${code}.${key}`;
+        assert.ok(copy[key]?.trim(), label);
+        assert.deepEqual(placeholders(copy[key]), placeholders(source), label);
+        // Short labels can legitimately match English in another language.
+        if (code !== 'en' && source.length > 30) assert.notEqual(copy[key], source, label);
+      }
+    }
   });
 
   test(`${build}: preparation freezes the session across tab switches, scrubs credentials and preserves screenshots`, async () => {
