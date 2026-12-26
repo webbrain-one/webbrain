@@ -1,5 +1,9 @@
 # WebBrain Companion
 
+For a terminal or an SSH server, see [WebBrain Companion CLI](CLI.md).
+Run `wbc` for an interactive prompt, or `wbc login` and then `wbc serve`
+to run the subscription proxy without a desktop.
+
 A small tray app for Windows, macOS and Linux that serves your AI subscriptions
 to [WebBrain](https://webbrain.one) on `127.0.0.1`, shows how much of each one
 you have left, can run PrismML's Bonsai 2.5 27B or WebBrain's LingLoop 8B on
@@ -490,6 +494,7 @@ any host:
 cd apps/webbrain-systray                       # from the WebBrain repository root
 VERSION=0.5.0 ./scripts/build.sh          # Windows installer, macOS (universal .app), Linux packages in dist/
 go run . --headless                       # run locally without a tray
+go build -trimpath -ldflags="-s -w" -o wbc ./cmd/wbc  # standalone terminal binary
 WBC_DEMO=1 go run . --headless            # panel with sample data (screenshots, UI work)
 ```
 

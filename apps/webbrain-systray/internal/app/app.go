@@ -15,6 +15,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/esokullu/webbrain-systray/internal/access"
 	"github.com/esokullu/webbrain-systray/internal/accounts"
 	"github.com/esokullu/webbrain-systray/internal/compass"
 	"github.com/esokullu/webbrain-systray/internal/core"
@@ -658,6 +659,10 @@ func (a *App) RotateKey() error {
 	return nil
 }
 
+func (a *App) modelAccess() gin.HandlerFunc {
+	return access.Models(a.internalKey, func() bool { return a.Store.Get().Network })
+}
+
 // proxyOptions builds the proxy configuration from the settings. The internal
 // key goes last: the management client uses it.
 func (a *App) proxyOptions(s settings.Settings, local []core.LocalUpstream) core.Options {
@@ -676,7 +681,7 @@ func (a *App) proxyOptionsOn(s settings.Settings, local []core.LocalUpstream, po
 		APIKeys:       []string{s.APIKey, a.internalKey},
 		Routes:        a.routes,
 		Local:         local,
-		Middleware:    []gin.HandlerFunc{a.activity, noCORS, a.access},
+		Middleware:    []gin.HandlerFunc{a.activity, access.NoCORS, a.modelAccess()},
 	}
 }
 

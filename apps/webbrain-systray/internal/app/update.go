@@ -27,6 +27,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"github.com/esokullu/webbrain-systray/internal/access"
 	"github.com/esokullu/webbrain-systray/internal/d1"
 	"github.com/esokullu/webbrain-systray/internal/download"
 	"github.com/esokullu/webbrain-systray/internal/logx"
@@ -497,13 +498,13 @@ func clientWork(c *gin.Context) bool {
 		return false
 	}
 	if c.IsWebsocket() {
-		return apiPath(p)
+		return access.ModelPath(p)
 	}
 	switch c.Request.Method {
 	case http.MethodGet, http.MethodHead, http.MethodOptions:
 		return false
 	}
-	return apiPath(p) || strings.HasPrefix(p, "/companion/")
+	return access.ModelPath(p) || strings.HasPrefix(p, "/companion/")
 }
 
 // activity records use of the companion for the automatic update. A request
