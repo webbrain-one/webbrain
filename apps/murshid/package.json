@@ -49,6 +49,9 @@
     "electron": "45.2.3",
     "electron-builder": "26.18.0"
   },
+  "overrides": {
+    "minimatch@9 || 10": "11.0.27"
+  },
   "build": {
     "appId": "one.webbrain.murshid",
     "beforePack": "./scripts/before-pack.cjs",
