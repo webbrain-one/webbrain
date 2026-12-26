@@ -12,6 +12,7 @@ import { fixtureControlEffectReading, fixtureFollowStateReading, fixtureHomeInst
 import { strict as assert } from 'node:assert';
 // The site's WebBrain for websites switch: the web tests check whichever side the build keeps.
 import { WEBSITES_LAUNCHED } from '../web/build/site-footer.mjs';
+import { applyLaunchBlocks } from '../web/build/build.mjs';
 import { withSocialProof } from '../web/build/social-proof.mjs';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -46514,13 +46515,8 @@ test('generated landing pages stay in sync with the web build template', () => {
     ['web/build/websites-template.html', ['web/websites/index.html'], 10],
     ['web/build/landing-template.html', landingPages, 10],
   ]) {
-    // Keep the side of each <!-- if websites --> block the build keeps
-    // (WEBSITES_LAUNCHED in web/build/site-footer.mjs).
-    const launched = WEBSITES_LAUNCHED;
-    const template = fs.readFileSync(path.join(ROOT, templateRel), 'utf8').replace(
-      /<!-- if websites -->([\s\S]*?)(?:<!-- else websites -->([\s\S]*?))?<!-- end websites -->/g,
-      (_, on, off = '') => (launched ? on : off),
-    );
+    const source = fs.readFileSync(path.join(ROOT, templateRel), 'utf8');
+    const template = withSocialProof(applyLaunchBlocks(source));
     const literals = template.split(/\{\{[^}]*\}\}/).filter((chunk) => chunk.trim().length > 0);
     assert.ok(literals.length > minimumChunks, `${templateRel}: template should split into literal chunks around placeholders`);
 
