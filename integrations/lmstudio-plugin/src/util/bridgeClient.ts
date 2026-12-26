@@ -69,6 +69,10 @@ export interface CloudSnapshot {
 
 export const TERMINAL_STATUSES = new Set(["completed", "failed", "aborted"]);
 
+// A restarted listener can miss an extension retry by up to 30 seconds.
+// Leave time for the socket and pairing handshake after that retry.
+const INITIAL_PAIRING_WINDOW_MS = 35_000;
+
 export class BridgeError extends Error {
   readonly status?: number;
   readonly code?: "COMMAND_TIMEOUT" | "COMMAND_INTERRUPTED";
@@ -127,6 +131,7 @@ export class BridgeClient {
   private pending = new Map<number, Pending>();
   private nextId = 1;
   private waiters: Array<() => void> = [];
+  private initialPairingDeadline = 0;
   private pairingKey = "";
   private pairingSource = "";
 
@@ -163,6 +168,7 @@ export class BridgeClient {
       this.pairingSource = loaded.source;
     }
 
+    this.initialPairingDeadline = Date.now() + INITIAL_PAIRING_WINDOW_MS;
     await new Promise<void>((resolve, reject) => {
       // Loopback only. Anything that can reach this port can drive the user's
       // logged-in browser, so it must never bind a routable interface.
@@ -280,6 +286,7 @@ export class BridgeClient {
       }
     }
     this.socket = socket;
+    this.initialPairingDeadline = 0;
     const waiters = this.waiters;
     this.waiters = [];
     for (const wake of waiters) wake();
@@ -333,6 +340,17 @@ export class BridgeClient {
     return this.socket !== null && this.socket.readyState === 1;
   }
 
+  /** Concurrent tools share one startup window. Shorter caller deadlines win. */
+  async connectForTool(deadline = Infinity): Promise<boolean> {
+    await this.ensureStarted();
+    if (this.isConnected()) return true;
+    const now = Date.now();
+    const waitMs = Math.min(deadline - now, Math.max(2_000, this.initialPairingDeadline - now));
+    if (waitMs <= 0) return false;
+    await this.waitForExtension(waitMs);
+    return this.isConnected();
+  }
+
   waitForExtension(timeoutMs: number): Promise<boolean> {
     if (this.isConnected()) return Promise.resolve(true);
     return new Promise((resolve) => {
@@ -351,7 +369,9 @@ export class BridgeClient {
   notConnectedMessage(): string {
     return (
       "No WebBrain browser extension is connected, so browser tools are unavailable. " +
-      `This plugin is listening on ${this.url}. To connect: install the WebBrain ` +
+      `This plugin is listening on ${this.url}. After an idle period, the listener may have restarted. ` +
+      "If already configured, click Save & test connection in WebBrain → Settings → Bridge while this plugin is active. " +
+      "To connect: install the WebBrain " +
       "extension (https://webbrain.one) in Chromium or Firefox, open it, then set WebBrain → Settings → Bridge to " +
       `${this.url}, paste the pairing key from ${this.pairingSource || "~/.webbrain/bridge-key"} ` +
       "into Pairing key, and enable it. Ask the user to copy the key themselves; never request " +

@@ -71,6 +71,7 @@ import {
   BLUESKY_PROFILE_URL,
   HUGGINGFACE_PROFILE_URL,
   MASTODON_PROFILE_URL,
+  SHOW_MASTODON,
   SITE_FOOTER_STYLES,
   USE_CASES,
   WEBSITES_LAUNCHED,
@@ -751,7 +752,7 @@ function buildHomeJsonLd(dict, locale) {
         logo: LOGO_IMAGE_URL,
         sameAs: [
           'https://github.com/webbrain-one/webbrain',
-          MASTODON_PROFILE_URL,
+          ...(SHOW_MASTODON ? [MASTODON_PROFILE_URL] : []),
           BLUESKY_PROFILE_URL,
           HUGGINGFACE_PROFILE_URL,
         ],
@@ -974,6 +975,7 @@ function applyTemplate(template, dict, locale, page = 'home', pageSlug = null) {
 
   // Build-time placeholders first (they're fixed per locale, not per key).
   let out = withSocialProof(applyLaunchBlocks(template))
+    .replace(/^[ \t]*<!-- if mastodon -->\n([\s\S]*?)[ \t]*<!-- end mastodon -->\n/gm, SHOW_MASTODON ? '$1' : '')
     .replace(/\{\{desktop_path\}\}/g, desktopPathFor(locale))
     .replace(/\{\{standalone_browser_url\}\}/g, standaloneBrowserUrlFor(locale))
     .replace(/\{\{companion_screenshot_locale\}\}/g, locale.code === 'tr' ? 'tr' : 'en')
@@ -1232,7 +1234,7 @@ async function main() {
       ...dict,
       'share.x_intent_url': `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`,
       'share.linkedin_intent_url': `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`,
-      'share.mastodon_intent_url': `https://mastoturk.org/share?text=${encodeURIComponent(shareTextWithUrl)}`,
+      'share.mastodon_intent_url': `${new URL(MASTODON_PROFILE_URL).origin}/share?text=${encodeURIComponent(shareTextWithUrl)}`,
       'share.bluesky_intent_url': `https://bsky.app/intent/compose?text=${encodeURIComponent(shareTextWithUrl)}`,
     };
 

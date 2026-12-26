@@ -207,18 +207,10 @@ async function waitForRun(
 }
 
 async function ensureConnected(
-  waitMs: number,
   deadline?: number,
 ): Promise<BrowserTaskResult | null> {
   const bridge = sharedBridge();
-  await bridge.ensureStarted();
-  const boundedWaitMs = deadline == null
-    ? waitMs
-    : Math.min(waitMs, Math.max(0, deadline - Date.now()));
-  if (!bridge.isConnected() && boundedWaitMs > 0) {
-    await bridge.waitForExtension(boundedWaitMs);
-  }
-  if (bridge.isConnected()) return null;
+  if (await bridge.connectForTool(deadline)) return null;
   return {
     ok: false,
     error: "WebBrain browser extension not connected.",
@@ -241,7 +233,7 @@ export async function browserTask(args: BrowserTaskArgs): Promise<BrowserTaskRes
   const runId = `lm_${randomUUID()}`;
 
   try {
-    const connectionError = await ensureConnected(2_000, deadline);
+    const connectionError = await ensureConnected(deadline);
     if (connectionError) return connectionError;
     if (Date.now() >= deadline) {
       return {
@@ -287,8 +279,12 @@ export async function browserStatus(
 ): Promise<BrowserConnectionResult | BrowserTaskResult> {
   const bridge = sharedBridge();
   try {
-    await bridge.ensureStarted();
-    if (!bridge.isConnected()) await bridge.waitForExtension(1_500);
+    const connectionError = await ensureConnected();
+    if (connectionError) {
+      return runId
+        ? { ...connectionError, runId }
+        : { connected: false, listeningOn: bridge.url, hint: connectionError.hint };
+    }
   } catch (error) {
     const message =
       `Could not open the bridge listener: ${
@@ -299,16 +295,6 @@ export async function browserStatus(
       : { connected: false, listeningOn: bridge.url, hint: message };
   }
 
-  if (!bridge.isConnected()) {
-    return runId
-      ? {
-          ok: false,
-          runId,
-          error: "WebBrain browser extension not connected.",
-          hint: bridge.notConnectedMessage(),
-        }
-      : { connected: false, listeningOn: bridge.url, hint: bridge.notConnectedMessage() };
-  }
   if (!runId) return { connected: true, listeningOn: bridge.url };
 
   try {
@@ -329,7 +315,7 @@ export async function browserRespond(args: BrowserRespondArgs): Promise<BrowserT
   const waitMs = timeoutMs(args.timeout);
   const deadline = Date.now() + waitMs;
   try {
-    const connectionError = await ensureConnected(2_000, deadline);
+    const connectionError = await ensureConnected(deadline);
     if (connectionError) return { ...connectionError, runId: args.runId };
     if (Date.now() >= deadline) {
       return {
@@ -379,7 +365,7 @@ export async function browserRespond(args: BrowserRespondArgs): Promise<BrowserT
 export async function browserAbort(runId: string): Promise<BrowserTaskResult> {
   const bridge = sharedBridge();
   try {
-    const connectionError = await ensureConnected(2_000);
+    const connectionError = await ensureConnected();
     if (connectionError) return { ...connectionError, runId };
 
     const snapshot = await bridge.request<CloudSnapshot>("cloud_abort", { runId });

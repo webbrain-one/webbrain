@@ -111,6 +111,12 @@ The extension connects to the plugin from an offscreen document in Chromium
    click **Save & test connection**.
 4. Ask the model to call `browser_status` to confirm.
 
+**After an idle period.** If LM Studio restarts the plugin, the extension
+may be between connection attempts. The plugin allows up to 35 seconds
+from listener startup for the next retry and pairing. A shorter task or
+response timeout still applies. To reconnect immediately, click **Save &
+test connection** while `browser_status` is running.
+
 > **One bridge at a time.** The extension holds exactly one outbound bridge
 > socket. Use port `17375` for LM Studio and port `17374` for
 > [DeepSeek Harness with the local MCP server](https://webbrain.one/docs/mcp/#deepseek-harness).
