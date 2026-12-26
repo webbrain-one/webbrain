@@ -31,14 +31,17 @@ type voiceControl struct {
 	nonces   map[string]struct{}
 }
 
+const windowsDictation = runtime.GOOS == "windows" && (runtime.GOARCH == "amd64" || runtime.GOARCH == "arm64")
+
 type voiceStatus struct {
-	Model       string `json:"model"`
-	VisionModel string `json:"vision_model"`
-	Available   bool   `json:"available"`
-	Enabled     bool   `json:"enabled"`
-	Paired      bool   `json:"paired"`
-	Phase       string `json:"phase"`
-	Error       string `json:"error,omitempty"`
+	DictationOnly bool   `json:"dictation_only,omitempty"`
+	Model         string `json:"model"`
+	VisionModel   string `json:"vision_model"`
+	Available     bool   `json:"available"`
+	Enabled       bool   `json:"enabled"`
+	Paired        bool   `json:"paired"`
+	Phase         string `json:"phase"`
+	Error         string `json:"error,omitempty"`
 }
 
 func (a *App) voiceStatus() voiceStatus {
@@ -48,8 +51,9 @@ func (a *App) voiceStatus() voiceStatus {
 	settings := a.Store.Get()
 	return voiceStatus{
 		Model: settings.VoiceModel, VisionModel: settings.VoiceVisionModel,
-		Available: runtime.GOOS == "darwin" && !a.Headless,
-		Enabled:   v.active != nil, Paired: settings.VoiceKey != "",
+		Available:     (runtime.GOOS == "darwin" || windowsDictation) && !a.Headless,
+		DictationOnly: windowsDictation,
+		Enabled:       v.active != nil, Paired: settings.VoiceKey != "",
 		Phase: v.phase, Error: v.failure,
 	}
 }
@@ -68,8 +72,8 @@ func (a *App) disableVoice() {
 }
 
 func (a *App) enableVoice() error {
-	if a.Headless || runtime.GOOS != "darwin" {
-		return errors.New("use WebBrain Companion for macOS")
+	if a.Headless || (runtime.GOOS != "darwin" && !windowsDictation) {
+		return errors.New("use the desktop app on macOS or 64-bit Windows")
 	}
 	v := &a.voice
 	v.mu.Lock()
@@ -88,11 +92,16 @@ func (a *App) enableVoice() error {
 	v.failure = ""
 	v.mu.Unlock()
 	a.changed()
+	if windowsDictation {
+		go a.startWindowsDictation(s)
+		return nil
+	}
 	// Tray callbacks are serialized on the AppKit main thread. Each press
 	// owns a child context so Escape cancels one task, never the shortcut.
 	var task context.Context
 	var interrupt context.CancelFunc
 	var hud *desktop.VoiceHUD
+	var target *desktop.DictationTarget
 	tray.PushToTalk(ctx, func(err error) {
 		if err != nil {
 			s.stop()
@@ -113,6 +122,7 @@ func (a *App) enableVoice() error {
 		v.failure = ""
 		v.mu.Unlock()
 		task, interrupt = context.WithCancel(ctx)
+		target = desktop.PinDictationTarget(task)
 		hud = desktop.Listen(tray.VoiceLevel, func() { tray.CancelVoiceCommand(ctx) }, func() {
 			if a.OpenPanel != nil {
 				a.OpenPanel("voice-models")
@@ -123,6 +133,7 @@ func (a *App) enableVoice() error {
 	}, func(pcm []byte, err error) {
 		if ctx.Err() != nil || err != nil {
 			interrupt()
+			target.Close()
 			if ctx.Err() != nil {
 				err = ctx.Err()
 			}
@@ -131,10 +142,12 @@ func (a *App) enableVoice() error {
 			a.voicePhase(s, "ready", err)
 			return
 		}
+		target.EndRecording()
 		a.voicePhase(s, "processing", nil)
 		hud.Transcribing(interrupt)
-		go func(command context.Context, stop context.CancelFunc, display *desktop.VoiceHUD) {
-			sent, err := a.runVoice(command, s, pcm)
+		go func(command context.Context, stop context.CancelFunc, display *desktop.VoiceHUD, pinned *desktop.DictationTarget) {
+			defer pinned.Close()
+			sent, err := a.runVoice(command, s, pcm, pinned)
 			stop()
 			if sent {
 				display.SentToBrowser()
@@ -143,7 +156,7 @@ func (a *App) enableVoice() error {
 			}
 			tray.EndVoiceCommand(ctx)
 			a.voicePhase(s, "ready", err)
-		}(task, interrupt, hud)
+		}(task, interrupt, hud, target)
 	}, func() {
 		if interrupt != nil {
 			interrupt()
@@ -267,7 +280,7 @@ func parseVoice(text string) voiceCommand {
 	return voiceCommand{}
 }
 
-func (a *App) runVoice(ctx context.Context, s *voiceSession, pcm []byte) (sentToBrowser bool, err error) {
+func (a *App) runVoice(ctx context.Context, s *voiceSession, pcm []byte, target *desktop.DictationTarget) (sentToBrowser bool, err error) {
 	wav := voiceWAV(pcm)
 	if wav == nil {
 		return false, errors.New("no speech detected")
@@ -278,6 +291,8 @@ func (a *App) runVoice(ctx context.Context, s *voiceSession, pcm []byte) (sentTo
 		return false, err
 	}
 	switch command.Type {
+	case "dictate":
+		return false, desktop.Dictate(ctx, command.Text, target)
 	case "ask", "act", "next_tab", "prev_tab", "scroll_up", "scroll_down":
 		err = a.sendVoice(ctx, s, command)
 		return err == nil, err
@@ -295,7 +310,7 @@ func (a *App) recognizeVoice(ctx context.Context, wav []byte, prefs settings.Set
 	if err != nil {
 		return voiceCommand{}, err
 	}
-	return resolveVoice(ctx, text, func(ctx context.Context, transcript string) (string, error) {
+	return resolveSpokenCommand(ctx, text, func(ctx context.Context, transcript string) (string, error) {
 		return desktop.Interpret(ctx, a.Proxy.Port(), transcript, prefs.VoiceModel, prefs.CompassGuid)
 	})
 }

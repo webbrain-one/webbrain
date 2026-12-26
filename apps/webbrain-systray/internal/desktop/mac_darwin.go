@@ -49,6 +49,8 @@ var (
 	setTimeout                                       func(id, float32) int32
 	copyAttribute                                    func(id, id, *id) int32
 	setAttribute                                     func(id, id, id) int32
+	settable                                         func(id, id, *bool) int32
+	numberID                                         func() uintptr
 	hitTest                                          func(id, float32, float32, *id) int32
 	perform                                          func(id, id) int32
 	getValue                                         func(id, uint32, unsafe.Pointer) bool
@@ -77,6 +79,7 @@ var setupPanels = sync.OnceValue(func() error {
 		"AXUIElementGetPid": &elementPID, "CFArrayGetTypeID": &arrayID,
 		"AXUIElementCreateApplication": &createApp, "AXUIElementSetMessagingTimeout": &setTimeout,
 		"AXUIElementCopyAttributeValue": &copyAttribute, "AXUIElementSetAttributeValue": &setAttribute,
+		"AXUIElementIsAttributeSettable": &settable, "CFNumberGetTypeID": &numberID,
 		"AXUIElementCopyElementAtPosition": &hitTest, "AXUIElementPerformAction": &perform,
 		"AXValueGetValue": &getValue, "AXValueGetTypeID": &valueID, "AXUIElementGetTypeID": &elementID,
 		"CFRetain": &retain, "CFRelease": &release, "CFEqual": &equal, "CFGetTypeID": &typeID, "CFStringGetTypeID": &stringID,
@@ -217,6 +220,10 @@ func protected(e id) bool {
 }
 
 func windowBounds(win id) (rect, error) {
+	return elementBounds(win, 64)
+}
+
+func elementBounds(win id, minimum float64) (rect, error) {
 	var r rect
 	for i, key := range []string{"AXPosition", "AXSize"} {
 		var v id
@@ -232,7 +239,7 @@ func windowBounds(win id) (rect, error) {
 			return r, errChanged
 		}
 	}
-	if !(r.Size.X >= 64 && r.Size.Y >= 64 && r.Size.X <= 16384 && r.Size.Y <= 16384) {
+	if !(r.Size.X >= minimum && r.Size.Y >= minimum && r.Size.X <= 16384 && r.Size.Y <= 16384) {
 		return r, errChanged
 	}
 	return r, nil
@@ -243,9 +250,13 @@ var errPermission = errors.New("allow Accessibility and Screen & System Audio Re
 // The insertion point (including a nonempty selection) is part of the
 // approval. Never read the selected text or the value of a text field.
 func selection(e id) ([2]int64, bool) {
+	return textRange(e, "AXSelectedTextRange")
+}
+
+func textRange(e id, name string) ([2]int64, bool) {
 	var v id
 	var result [2]int64 // CFRange on both supported architectures
-	if copyAttribute(e, ns("AXSelectedTextRange"), &v) != 0 || v == 0 {
+	if copyAttribute(e, ns(name), &v) != 0 || v == 0 {
 		return result, false
 	}
 	defer release(v)

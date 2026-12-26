@@ -72,6 +72,7 @@ go run github.com/randall77/makefat@v0.0.0-20260406194835-1b91746796b7 "$APP/Con
 chmod +x "$APP/Contents/MacOS/WebBrain Companion"
 sed "s/__VERSION__/$VERSION/g" packaging/macos/Info.plist > "$APP/Contents/Info.plist"
 cp assets/icons/app.icns "$APP/Contents/Resources/app.icns"
+cp packaging/macos/dictation.zsh "$APP/Contents/Resources/dictation.zsh"
 printf 'APPL????' > "$APP/Contents/PkgInfo"
 if command -v codesign >/dev/null 2>&1; then
   codesign --force --deep -s - "$APP"
@@ -101,10 +102,11 @@ for arch in amd64 arm64; do
   dir="$STAGE/cli-$label"
   mkdir -p "$dir"
   cp CLI.md LICENSE THIRD_PARTY_NOTICES.md "$dir/"
+  cp packaging/windows/Enable-WebBrainDictation.ps1 "$dir/"
   build windows "$arch" "$dir/wbc.exe" "" ./cmd/wbc
   sign_windows "$dir/wbc.exe"
   archive="$DIST/$NAME-cli-windows-$label.zip"
-  (cd "$dir" && rm -f "$archive" && zip -q "$archive" wbc.exe CLI.md LICENSE THIRD_PARTY_NOTICES.md)
+  (cd "$dir" && rm -f "$archive" && zip -q "$archive" wbc.exe Enable-WebBrainDictation.ps1 CLI.md LICENSE THIRD_PARTY_NOTICES.md)
   build darwin "$arch" "$dir/wbc" "" ./cmd/wbc
   if command -v codesign >/dev/null 2>&1; then
     codesign --force -s - "$dir/wbc"

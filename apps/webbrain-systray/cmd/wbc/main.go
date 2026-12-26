@@ -45,6 +45,15 @@ in your own browser. You can also run commands from a second terminal.
 `
 
 func main() {
+	if handled, err := terminalHelper(os.Args[1:]); handled {
+		if err != nil {
+			if !errors.Is(err, context.Canceled) {
+				fmt.Fprintln(os.Stderr, "wbc:", err)
+			}
+			os.Exit(1)
+		}
+		return
+	}
 	// Keep the original streams. The embedded SDK also writes to os.Stdout.
 	out, stderr := os.Stdout, os.Stderr
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)

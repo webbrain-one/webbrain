@@ -11,12 +11,12 @@ async function needsAudioGrant(api) {
   );
 }
 
-async function allow(target, api, signal, t) {
+async function allow(target, api, signal, t, review) {
   const storage = api.storage.local;
   const needsGrant = await needsAudioGrant(api);
   const saved = await storage.get('dictationPermission');
   signal.throwIfAborted();
-  if (!needsGrant && saved.dictationPermission === target.url) return true;
+  if (!review && !needsGrant && saved.dictationPermission === target.url) return true;
 
   const dialog = document.createElement('dialog');
   dialog.className = 'dictation-consent';
@@ -173,6 +173,7 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
     if (stored.voiceInputEnabled === false || stored.dictationEngine === 'browser') return cancel();
     let target;
     if (stored.dictationEngine === 'companion') {
+      if (session.review) return cancel();
       const { providers, companionDictationLanguage } = await api.storage.local.get(['providers', 'companionDictationLanguage']);
       try {
         target = await localSpeech(providers?.webbrain_companion?.baseUrl, signal, companionDictationLanguage);
@@ -186,7 +187,7 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
       target = speechDestination(stored.transcriptionModel);
     }
     session.target = target;
-    const allowed = target.local || await allow(target, api, signal, t);
+    const allowed = target.local || await allow(target, api, signal, t, session.review);
     if (signal.aborted) return;
     if (!allowed) return cancel();
     signal.throwIfAborted();
@@ -271,17 +272,25 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
     if (changes.voiceInputEnabled || changes.transcriptionModel || changes.dictationEngine
         || (changes.dictationPermission && !changes.dictationPermission.newValue)) cancel();
   });
+  function begin(review) {
+    clearIntent();
+    const controller = new AbortController();
+    const session = active = {
+      controller, signal: controller.signal, tab: tabId(), samples: 0, chunks: [], state: 'starting', review,
+    };
+    start(session).catch(error => fail(session, error));
+  }
   return {
     cancel,
+    // A handoff must neither stop an active session nor bypass the promised
+    // review if another window remembered a grant while the panel opened.
+    reviewConsent() {
+      if (!active && !document.hidden) begin(true);
+    },
     toggle() {
       if (active?.state === 'recording') return void finish(active);
       if (active) return cancel();
-      clearIntent();
-      const controller = new AbortController();
-      const session = active = {
-        controller, signal: controller.signal, tab: tabId(), samples: 0, chunks: [], state: 'starting',
-      };
-      start(session).catch(error => fail(session, error));
+      begin(false);
     },
   };
 }

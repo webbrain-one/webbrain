@@ -181,6 +181,18 @@ func main() {
 		}
 		return
 	}
+	// The line editor owns the foreground terminal. Do not acquire the app
+	// lock, initialize logging, load accounts or start a proxy for a clip.
+	if len(os.Args) == 2 && os.Args[1] == "--terminal-dictation" {
+		ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
+		err := app.TerminalDictation(ctx, os.Stdin, os.Stdout, os.Stderr)
+		stop()
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "WebBrain:", err)
+			os.Exit(1)
+		}
+		return
+	}
 	headless := flag.Bool("headless", false, "run the proxy and APIs without a tray icon (servers, CI)")
 	background := flag.Bool("background", false, "started at login: do not open the panel")
 	_ = flag.Bool("panel", false, "open the panel (the default unless --background)")

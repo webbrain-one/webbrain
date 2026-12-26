@@ -97,14 +97,18 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
         t: key => key, report: message => errors.push(message),
       });
       mic.onclick = controller.toggle;
+      window.review = controller.reviewConsent;
     }, name);
     const mic = page.locator('#mic');
     await mic.click();
     await page.locator('dialog button').first().click();
+    await page.locator('dialog').waitFor({ state: 'detached' });
     assert.equal(await page.evaluate(() => !!window.stream), false);
     await mic.click();
     await page.locator('dialog button').last().click();
     await page.locator('#mic.listening').waitFor();
+    await page.evaluate(() => window.review());
+    assert.equal(await page.locator('dialog').count(), 0, 'review must leave an active session alone');
     await page.locator('textarea').fill('Edited');
     await page.waitForTimeout(400);
     await mic.click();
@@ -119,6 +123,12 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
     assert.ok(length >= 4844);
     await page.waitForFunction(() => document.querySelector('textarea').value === 'Edited Merhaba WebBrain');
     assert.equal(await page.evaluate(() => stream.active), false);
+    // A remembered grant in another window cannot bypass an explicit review.
+    await page.evaluate(() => { window.review(); window.review(); });
+    await page.locator('dialog button').first().click();
+    await page.locator('dialog').waitFor({ state: 'detached' });
+    assert.equal(await page.evaluate(() => recordings), 1);
+    assert.equal(await page.locator('textarea').inputValue(), 'Edited Merhaba WebBrain');
     await page.evaluate(() => { window.delay = true; });
     await mic.click();
     await page.locator('#mic.listening').waitFor();

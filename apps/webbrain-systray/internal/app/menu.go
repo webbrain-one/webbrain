@@ -210,17 +210,21 @@ func voiceItems(s Snapshot, act MenuActions, enable func() error, disable func()
 		return nil
 	}
 	open := func() { act.OpenPanel("speech") }
-	settings := tray.Item{Title: i18n.T("voice_settings"), OnClick: open}
+	prefix := "voice_"
+	if s.Voice.DictationOnly {
+		prefix = "dictation_"
+	}
+	settings := tray.Item{Title: i18n.T(prefix + "settings"), OnClick: open}
 	if s.Voice.Error != "" {
-		settings.Title = i18n.T("voice_issue")
+		settings.Title = i18n.T(prefix + "issue")
 	}
 	if s.Voice.Enabled {
-		return []tray.Item{{Title: i18n.T("voice_stop"), OnClick: disable}, settings}
+		return []tray.Item{{Title: i18n.T(prefix + "stop"), OnClick: disable}, settings}
 	}
 	if !s.Speech.Ready {
-		return []tray.Item{{Title: i18n.T("voice_setup"), OnClick: open}}
+		return []tray.Item{{Title: i18n.T(prefix + "setup"), OnClick: open}}
 	}
-	return []tray.Item{{Title: i18n.T("voice_start"), OnClick: func() {
+	return []tray.Item{{Title: i18n.T(prefix + "start"), OnClick: func() {
 		if err := enable(); err != nil {
 			open()
 		}
@@ -241,7 +245,7 @@ func (a *App) Menu(act MenuActions) []tray.Item {
 		items = append(items, tray.Item{Title: i18n.T("copy") + "  " + url, Tooltip: i18n.T("copy_hint"), OnClick: func() { _ = osutil.Copy(url) }})
 	}
 	// The shortcut can be enabled without opening the speech settings.
-	if s.Voice.Available && s.Speech.Ready && s.Voice.Model != "" {
+	if s.Voice.Available && !s.Voice.DictationOnly && s.Speech.Ready && s.Voice.Model != "" {
 		provider := s.Voice.Model
 		if provider == compass.ModelID {
 			provider = i18n.T("compass")

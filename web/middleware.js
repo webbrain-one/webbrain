@@ -7,7 +7,7 @@ const NON_LANDING_MATCHERS = new Set([
 export const config = {
   matcher: [
     '/', '/desktop', '/companion', '/docs', '/docs/:page', '/use-cases/:slug',
-    '/ai-browser-agent', '/automate-chrome-with-ai', '/apocalypse-mode',
+    '/voice', '/ai-browser-agent', '/automate-chrome-with-ai', '/apocalypse-mode',
     '/local-ai-browser', '/ollama-browser-agent', '/ai-web-research',
     '/web-data-extraction', '/ai-page-summarizer', '/open-source-browser-automation',
     '/video-downloader', '/full-page-screenshot', '/screen-recorder',

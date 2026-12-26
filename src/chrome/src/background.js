@@ -3144,8 +3144,9 @@ function openSidePanelSynchronously(tab) {
     path: 'src/ui/sidepanel.html',
     enabled: true,
   });
-  chrome.sidePanel.open({ tabId: tab.id });
+  const opening = chrome.sidePanel.open({ tabId: tab.id });
   ensureWebBrainGroup(tab).catch(() => {});
+  return opening;
 }
 
 async function toggleInPageOverlay(tab) {
@@ -3284,17 +3285,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       // Cloud/remote transcription requires prior one-time audio consent in Side Panel.
       if (!isCompanion && stored.dictationPermission !== expectedTargetUrl) {
         if (pendingOverlayDictationTab === tabId) pendingOverlayDictationTab = null;
-        let st = overlayStateByTab.get(tabId);
-        if (!st) {
-          st = { turns: [] };
-          overlayStateByTab.set(tabId, st);
-        }
-        st.handedOffToSidePanel = true;
-        st.openOverlay = false;
-        st.focusComposerOnSidePanel = true;
-        st.startDictationOnSidePanel = true;
-        activeOverlayTabs.delete(tabId);
-        chrome.runtime.sendMessage({ target: 'sidepanel', action: 'start_dictation', tabId }).catch(() => {});
+        // Dismissing the overlay must not leave a mic request for the next panel open.
         sendResponse({ ok: true, needsSidePanelConsent: true });
         return;
       }
@@ -3352,22 +3343,46 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
   if (msg.type === 'WB_OVERLAY_OPEN_SIDEPANEL') {
     const tabId = sender?.tab?.id;
-    if (tabId) {
-      openSidePanelSynchronously(sender.tab);
+    const reviewDictation = msg.startDictation === true;
+    if (!tabId || (reviewDictation && sender.frameId !== 0)) {
+      sendResponse({ ok: false });
+      return false;
+    }
+    if (reviewDictation && typeof msg.draftText === 'string' && msg.draftText.length > 12000) {
+      sendResponse({ ok: false, error: 'Shorten the draft to 12,000 characters or fewer to review it in the side panel.' });
+      return false;
+    }
+    const deliver = () => {
       let st = overlayStateByTab.get(tabId);
       if (!st) {
         st = { turns: [] };
         overlayStateByTab.set(tabId, st);
       }
-      const commandText = typeof msg.commandText === 'string'
+      const commandText = !reviewDictation && typeof msg.commandText === 'string'
         ? msg.commandText.trim().slice(0, 12000)
         : '';
       const draftText = !commandText && typeof msg.draftText === 'string'
         ? msg.draftText.slice(0, 12000)
         : '';
-      const handoff = (commandText || draftText)
+      // An edited retry can reach an already visible panel before the original
+      // open() resolves. Keep the latest draft for both live delivery and restore.
+      const voiceDraft = reviewDictation && msg.voiceDraft;
+      const revision = typeof voiceDraft?.id === 'string' && voiceDraft.id
+        && Number.isSafeInteger(voiceDraft.revision) && voiceDraft.revision > 0 ? voiceDraft.revision : 0;
+      const id = revision
+        ? `voice-${tabId}-${voiceDraft.id}`
+        : `ovh-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      if (revision) {
+        if (st.voiceDraft?.id === id && st.voiceDraft.revision >= revision) {
+          sendResponse({ ok: true });
+          return;
+        }
+        st.voiceDraft = { id, revision };
+      }
+      const handoff = (commandText || draftText || reviewDictation)
         ? {
-          id: `ovh-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          ...(reviewDictation ? { reviewDictationAt: Date.now(), draftRevision: revision } : {}),
+          id,
           commandText,
           draftText,
           autoSubmit: commandText ? msg.autoSubmit === true : false,
@@ -3376,7 +3391,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       st.handedOffToSidePanel = true;
       st.openOverlay = false;
       st.focusComposerOnSidePanel = true;
-      if (msg.startDictation === true) st.startDictationOnSidePanel = true;
+      if (reviewDictation) st.startDictationOnSidePanel = false;
       if (handoff) st.pendingSidepanelHandoff = handoff;
       activeOverlayTabs.delete(tabId);
       const overlayTurns = Array.isArray(st.turns)
@@ -3389,15 +3404,24 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         : [];
       chrome.runtime.sendMessage({
         target: 'sidepanel',
-        action: msg.startDictation === true
-          ? 'start_dictation'
-          : (handoff ? 'overlay_handoff' : 'focus_composer'),
+        action: handoff ? 'overlay_handoff' : 'focus_composer',
         tabId,
         ...(handoff ? { handoff } : {}),
         overlayTurns,
       }).catch(() => {});
+      sendResponse({ ok: true });
+    };
+    if (reviewDictation) {
+      // Chrome needs the user gesture synchronously. Reopening a visible panel
+      // can tear down its existing composer and consent dialog.
+      if (!sidePanelPresence.isVisibleInWindow(sender.tab.windowId)) {
+        openSidePanelSynchronously(sender.tab).then(deliver, () => sendResponse({ ok: false }));
+        return true;
+      }
+    } else {
+      openSidePanelSynchronously(sender.tab);
     }
-    sendResponse({ ok: true });
+    deliver();
     return false;
   }
   if (msg.type === 'WB_OVERLAY_CREATE_SHARE') {

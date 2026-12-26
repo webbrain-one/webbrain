@@ -253,6 +253,33 @@ outstanding preview and consumes any detected language. The extension
 origin and recording ID must both match. Other requests receive HTTP 409
 while busy. Older extensions can omit the header for independent requests.
 
+### Dictate into a Windows editor
+
+On Windows x64 or ARM64, install Whisper under **Local models → Offline
+dictation**. Choose **Enable until quit** there or **Enable dictation** in
+the tray. Put the cursor in a text field or editor such as Notepad
+without selecting text. Hold **Ctrl + left Alt + Space** and speak. Release to
+insert the transcript. **Esc** cancels recording or transcription. A small
+status label leaves the editor focused.
+
+Companion runs Whisper locally. Dictated words become plain text, including
+phrases like “open Notes”. There is no command interpretation, browser
+pairing, clipboard copy, automatic submission or upload. Check the result
+in the editor. Use the editor’s Undo command to revert an insertion.
+
+- Supported controls are standard Windows Edit and RichEdit controls,
+  including single-line text fields. Custom editors, terminals, browsers,
+  password fields, dialog boxes and read-only controls are excluded.
+  Use the browser extension’s **Ctrl + Shift + Space** shortcut on websites.
+- Dictate a single line of up to 500 characters. Common secret patterns
+  are blocked. Avoid dictating private credentials.
+- A changed window, selection or cursor stops insertion. Recordings are
+  discarded after 60 seconds. The result expires 15 seconds after release.
+- While enabled, Windows reserves **Ctrl + Alt + Space** globally. Right
+  Alt (AltGr) cannot start recording, but the shortcut may still intercept
+  AltGr + Space on some layouts. Choose **Stop dictation** to release it.
+  The shortcut is off each time Companion starts.
+
 ### Global voice commands on macOS
 
 Install Whisper in **Local models → Offline dictation** in the packaged Mac app.
@@ -306,9 +333,10 @@ or **Pasa el resumen de esta página a Notas**.
 
 WebBrain Compass is the default for language and vision. With voice commands
 enabled, unmatched command text goes to Compass and uses this device's
-weekly allowance, including on Free. Approved desktop tasks use the same
-allowance. The dedicated voice endpoint cannot serve arbitrary chat and
-does not enable the paid **Serve WebBrain Compass** option for other apps.
+weekly allowance, including on Free. Approved requests to Compass for
+vision use the same allowance. The dedicated voice endpoint cannot serve
+arbitrary chat and does not enable the paid **Serve WebBrain Compass**
+option for other apps.
 
 When Compass is the language model, Companion starts a TLS connection to
 WebBrain Cloud while Whisper transcribes speech on the Mac. The handshake
@@ -335,13 +363,29 @@ reviews. It stays still while you aim at its controls. Use **×** or **Escape**
 to stop the current command without disabling the shortcut. Escape is only
 registered during a command and can be unavailable if another app uses it.
 
+### Dictate into a Mac editor
+
+Place the cursor in a note or another editable text field with no text selected. Hold
+**Control + Shift + Space** and say **Desktop, type meet at the north gate**
+or **Masaüstü, kuzey kapısında buluşalım yaz**. Release the keys to insert
+the text at the cursor. Press Escape while speaking to cancel.
+
+Companion can insert one line of up to 280 characters in writable native
+text fields and text areas, including TextEdit and the Notes list view.
+If it cannot identify the selected note, it shows the line for review.
+The app, field and cursor must stay the same. Moving the cursor or
+selecting text stops insertion. Companion never presses Return.
+
+Allow Accessibility for Companion. Password fields, terminal windows,
+embedded web pages and controls without a verifiable insertion point
+are excluded. For a web page, use the extension. Direct dictation works
+with both command models off and needs no screen recording access.
+
 ### Desktop control on macOS 14 and later
 
-In a blank TextEdit window, hold **Control + Shift + Space** and say
-**Desktop, type hello in this document** or **Masaüstü, bu belgeye merhaba yaz**.
-The Mac needs Accessibility and screen
-recording permission for Companion. Review each single-window preview before
-sharing it with the selected provider. Scrolling a verified scroll bar
+For tasks such as **Desktop, summarize this window**, Companion needs
+Accessibility and screen recording permission. Review each single-window
+preview before sharing it with the selected provider. Scrolling a verified scroll bar
 and focusing a uniquely matched open window can run automatically.
 Button presses, selections, text changes and notes carried between apps
 require approval.
@@ -351,6 +395,34 @@ a short note to carry between windows. A hosted model receives the task,
 approved screenshots, app IDs and reviewed actions including those notes.
 The list of available windows and apps stays local. Choose **×** to end.
 See [supported apps, permissions and limitations](internal/desktop/README.md).
+
+### Dictate at a local zsh prompt on macOS
+
+Install Whisper in **Models → Offline dictation** in the packaged Mac app.
+Run this in an interactive zsh to try it for the current session. Adjust the
+path if you installed Companion elsewhere. To keep the shortcut, add the
+same line to `~/.zshrc` after your key bindings.
+
+```zsh
+source "/Applications/WebBrain Companion.app/Contents/Resources/dictation.zsh"
+```
+
+1. At the main prompt, press **Ctrl+X**, then **Ctrl+V**. Allow microphone
+   access if macOS asks, then press the shortcut again.
+2. Wait for **WebBrain listening**, speak, then press **Space** to finish.
+   **Esc** cancels while listening. Unfinished clips expire after 60 seconds.
+3. Check the text inserted at the cursor. You can edit or undo it in zsh.
+   Only press **Enter** if you want the shell to run the resulting line.
+
+The shortcut works in emacs and vi insert mode. It skips SSH sessions,
+continuation prompts and `vared`. It cannot type into a running program or
+password prompt. Companion transcribes one line on this Mac without reading
+your draft, sending keystrokes or routing speech as commands. No global
+shortcut, Accessibility access or running tray app is required. Avoid secrets
+because a submitted line can appear in shell history.
+
+To test the editor integration without a microphone, run
+`python3 scripts/test-dictation-zsh.py` from this directory.
 
 ## Local model: Bonsai 2.5 27B
 

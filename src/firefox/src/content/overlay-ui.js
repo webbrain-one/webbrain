@@ -2374,6 +2374,10 @@
     });
   }
 
+  // If the user keeps typing while the panel opens, the next review revises
+  // the same draft. A completed transfer or a new prompt starts a new one.
+  const voiceDrafts = new WeakMap();
+
   function handOffToSidePanel(options = {}) {
     closeSlashMenu();
     closeOpenChipMenu();
@@ -2387,21 +2391,33 @@
       ? options.draftText
       : (!commandText && draftInput ? draftInput.value : '');
 
+    let voiceDraft;
+    if (options.startDictation === true && draftInput) {
+      const previous = voiceDrafts.get(draftInput);
+      voiceDraft = { id: previous?.id || newRequestId(), revision: (previous?.revision || 0) + 1 };
+      voiceDrafts.set(draftInput, voiceDraft);
+    }
     const payload = {
       type: 'WB_OVERLAY_OPEN_SIDEPANEL',
       handoff: !!req,
+      ...(voiceDraft ? { startDictation: true, voiceDraft } : {}),
       ...(commandText ? { commandText, autoSubmit } : {}),
       ...(!commandText && draftText ? { draftText } : {}),
     };
     sendBg(payload).then((res) => {
+      // The panel received only the original snapshot. Leave later edits in place.
+      if (voiceDraft && (voiceDrafts.get(draftInput) !== voiceDraft
+          || draftInput !== activeDraftInput() || draftInput.value !== draftText)) return;
       if (!res?.ok) {
         if (commandText && draftInput && !draftInput.value) draftInput.value = commandText;
         if (res?.manualRequired) showSidebarGestureHint();
         else if (activeDraftInput()) {
           showDictationBar({ mode: 'error', text: res?.error || 'Could not open the side panel.', autoHideMs: 5200 });
+          focusNoScroll(activeDraftInput());
         }
         return;
       }
+      voiceDrafts.delete(draftInput);
       if (!commandText && draftInput && draftText) {
         draftInput.value = '';
       }
@@ -2859,17 +2875,23 @@
       setMicActiveVisual(false);
       showDictationBar({
         mode: 'processing',
-        text: 'One-time audio consent is needed in Side Panel.',
+        text: 'Voice input needs your consent.',
         buttons: [
           {
-            label: 'Allow in Side Panel ↗',
+            label: 'Review in side panel ↗',
             primary: true,
             onClick: () => {
               hideDictationBar();
-              sendBg({ type: 'WB_OVERLAY_OPEN_SIDEPANEL', startDictation: true }).then(() => setStage('idle'));
+              handOffToSidePanel({ startDictation: true });
             },
           },
-          { label: 'Dismiss', onClick: () => hideDictationBar() },
+          {
+            label: 'Dismiss',
+            onClick: () => {
+              hideDictationBar();
+              focusNoScroll(activeDraftInput());
+            },
+          },
         ],
       });
       return;
@@ -3273,6 +3295,8 @@
     needsPanelHandoffReason = '';
     shareViewOpen = false;
     shareCreated = null;
+    voiceDrafts.delete(ui?.barInput);
+    voiceDrafts.delete(ui?.followupInput);
     if (ui?.barInput) ui.barInput.value = '';
     if (ui?.followupInput) ui.followupInput.value = '';
     clearAttachmentDraft();
@@ -3314,6 +3338,7 @@
     const attachments = pendingAttachments.slice();
     if (!trimmed && attachments.length === 0) return;
 
+    voiceDrafts.delete(inputEl);
     const parsed = parseOverlaySlashCommand(trimmed, attachments.length > 0);
     if (parsed) {
       if (parsed.kind === 'reset') {

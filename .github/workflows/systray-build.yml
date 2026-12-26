@@ -17,6 +17,30 @@ permissions:
   contents: read
 
 jobs:
+  windows-dictation:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/webbrain-systray
+    env:
+      CGO_ENABLED: "0"
+      WB_TEST_WINDOWS_DICTATION: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: apps/webbrain-systray/go.mod
+          cache-dependency-path: apps/webbrain-systray/go.sum
+      - name: Exercise native Windows editors on the runner desktop
+        run: go test -v -count=1 ./internal/windictation
+      - name: Check the Windows dictation shortcut and local transcription
+        run: go test -count=1 ./internal/app ./internal/tray -run Dictation
+      - name: Test the local PowerShell console handoff without a microphone
+        run: go test -count=1 -v ./cmd/wbc -run TerminalDictation
+      - name: Check PSReadLine insertion and literal text validation
+        run: pwsh -NoProfile -File ./packaging/windows/Test-WebBrainDictation.ps1
+
   build:
     runs-on: ubuntu-latest
     defaults:
@@ -64,7 +88,7 @@ jobs:
 
   release:
     if: startsWith(github.ref, 'refs/tags/systray-v')
-    needs: build
+    needs: [build, windows-dictation]
     runs-on: ubuntu-latest
     permissions:
       contents: write

@@ -75,6 +75,28 @@ Only the final text enters the editable draft. Review it before sending.
 No microphone data goes to chat, research or trace uploads through dictation.
 Submitted text follows the normal chat and history settings.
 
+### Companion dictation in Windows editors
+
+On 64-bit Windows, enable the shortcut for the current session. Pressing
+**Ctrl + left Alt + Space** checks the foreground app, window title and
+class, focused control and caret locally. Companion keeps this metadata in
+memory for the gesture. It checks character counts and selection offsets
+without reading the text. Only eligible native editors start recording.
+Release to transcribe with the installed Whisper model and insert a
+single line at the original caret. Escape cancels. Companion uses no
+clipboard, browser pairing, cloud transcription or command model for this
+shortcut. It does not press Enter.
+
+### Optional PowerShell dictation
+
+In a local Windows PowerShell or PowerShell 7 session, the optional
+PSReadLine shortcut starts a helper from the CLI package. The helper
+checks the active terminal using a temporary title and a per-use marker,
+then waits for a new Ctrl press to record locally. It returns one line
+of text through a private pipe to the calling shell. The shortcut does
+not read the draft, use the clipboard or submit the line. Review it
+before pressing Enter. Submitted lines can appear in shell history.
+
 ### Companion voice commands
 
 On macOS, enable the offline shortcut in Companion for the current session.
@@ -92,8 +114,8 @@ its own in-page overlay microphone directly (using the speech engine chosen in
 the extension). Switching away from the browser immediately restores
 Companion's shortcut without using keyboard monitoring or event taps.
 Exact tab and scroll shortcuts (when invoked via Companion) run in a focused,
-non-private browser window. Explicit Ask, Act and Desktop requests go
-straight to their respective review flows.
+non-private browser window. Explicit Ask, Act and Desktop requests skip the
+classifier. Their review steps are described below.
 
 WebBrain Compass is the default language and vision model. When the
 shortcut is enabled, Companion automatically sends unmatched command text
@@ -114,8 +136,23 @@ Review or edit the request before sending it to the normal chat flow. Changing
 tabs, navigating or leaving the panel dismisses the review. Browser pairing
 does not enable the microphone, install a model or authorize desktop control.
 
-On macOS 14 or later, desktop control uses a separate vision model and
-requires Accessibility and screen recording permission. **Send once** shares
+For “Desktop, type hello” and “Masaüstü, merhaba yaz”, Companion uses
+Accessibility to check the focused native editor, document metadata and
+cursor position locally. On shortcut press, Companion keeps that metadata
+in memory for the current command. In Notes this includes references to
+the notes list and selected row, without reading the row contents.
+Explicit dictation inserts one line into a writable native field if the
+original app, window, field and cursor still match within 10 seconds of
+key release. If Notes has no identifiable selected row, the user reviews
+the line before insertion. A model cannot request direct insertion.
+Companion takes no screenshot, reads no document text and sends no
+transcript or editor data to a command model. An unsupported or changed
+target stops the insertion. With Compass selected for language, Companion
+can still open a TLS connection during transcription. This sends no
+recording, transcript or device ID.
+
+On macOS 14 or later, other desktop tasks use a separate vision model and
+require Accessibility and screen recording permission. **Send once** shares
 one window image, the app identifier, the task and the action history
 (including inserted text and approved notes) with the selected provider.
 **Switch window** skips sending the current preview. The picker lists apps
@@ -124,6 +161,15 @@ Sharing its contents always requires a new preview and approval. Verified
 scrolling can run directly. Pressing buttons, changing text and carrying
 a note between windows require separate approval. Use **×** or **Escape**
 to stop the current command.
+
+### Local zsh dictation on macOS
+
+The optional Companion shortcut runs only at a local interactive zsh
+prompt. Press **Ctrl+X**, then **Ctrl+V** to record. Press **Space** to
+finish, or **Esc** to cancel. The packaged app transcribes audio with
+local Whisper and returns one printable line to the shell editor. The
+helper receives no shell draft. It never submits the line. Check it
+before pressing Enter, since a command you run may enter shell history.
 
 ### Page actions and saved selections
 
