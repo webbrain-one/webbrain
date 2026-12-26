@@ -138229,7 +138229,7 @@ test('Settings promotes Companion on relevant cards and preserves the legacy pro
       `subscription-guide copy should not retain removed page-level key ${removedKey}`);
   }
 
-  const localeCodes = ['es', 'fr', 'tr', 'zh', 'ru', 'uk', 'ar', 'ja', 'ko', 'id', 'th', 'ms', 'tl', 'pl', 'he', 'hi', 'pt', 'vi', 'bn', 'fa', 'nl', 'de'];
+  const localeCodes = LanguagesCh.map(({ code }) => code).filter((code) => code !== 'en');
   const englishKeys = Object.keys(chromeCopy.providerGuideEnglish).sort();
   for (const code of localeCodes) {
     const translated = chromeCopy.providerGuideTranslations[code];
@@ -138237,6 +138237,10 @@ test('Settings promotes Companion on relevant cards and preserves the legacy pro
     assert.deepEqual(Object.keys(translated).sort(), englishKeys, `${code}: subscription-guide keys diverged`);
     for (const key of englishKeys) {
       assert.ok(translated[key]?.trim(), `${code}: ${key} is empty`);
+      // Dutch and German also use the label 'Details'.
+      if (key !== 'st.providers.companion_guide.details') {
+        assert.notEqual(translated[key], chromeCopy.providerGuideEnglish[key], `${code}: ${key} fell back to English`);
+      }
       const expectedPlaceholders = [...String(chromeCopy.providerGuideEnglish[key]).matchAll(/\{\w+\}/g)].map((match) => match[0]);
       const actualPlaceholders = [...String(translated[key]).matchAll(/\{\w+\}/g)].map((match) => match[0]);
       assert.deepEqual(actualPlaceholders, expectedPlaceholders, `${code}: ${key} changed interpolation placeholders`);
