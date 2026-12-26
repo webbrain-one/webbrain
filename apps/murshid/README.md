@@ -233,8 +233,11 @@ nearly-empty subscription.
 ## Run it
 
 Download an [installer](https://murshid.one/#get) or run from source with Git,
-Node.js and npm. For a small checkout, run these commands in PowerShell on
-Windows or a terminal on macOS or Linux.
+Node.js and npm. The build tools require Node.js 22.x (22.22.2 or later),
+24.x (24.15.0 or later), or 26 and newer.
+
+For a small checkout, run these commands in PowerShell on Windows or a terminal
+on macOS or Linux.
 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/webbrain-one/webbrain.git

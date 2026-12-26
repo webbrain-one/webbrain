@@ -49,6 +49,10 @@
     "electron": "45.2.3",
     "electron-builder": "26.18.0"
   },
+  "overrides": {
+    "node-gyp@12": "13.2.0",
+    "tar@7": "8.2.1"
+  },
   "build": {
     "appId": "one.webbrain.murshid",
     "beforePack": "./scripts/before-pack.cjs",
