@@ -280,9 +280,12 @@ async function testVoicePairing(browser, build) {
     await page.locator('#voice-unpair:enabled').waitFor();
     await checkPairing(key);
   }
+  await page.evaluate(() => chrome.storage.local.set({ wbLocale: 'tr' }));
+  assert.equal(await page.locator('#voice-paired').textContent(), 'Anahtar kaydedildi');
   await input.fill(mask);
   assert.equal(await save.isDisabled(), true, 'pasted bullets cannot replace a key');
   await clear.click();
+  await page.evaluate(() => chrome.storage.local.set({ wbLocale: 'en' }));
   await checkPairing(undefined);
   await page.reload();
   await page.waitForFunction(() => document.documentElement.dataset.settingsReady === 'true');

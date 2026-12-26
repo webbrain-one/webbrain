@@ -1650,6 +1650,8 @@ if (pairingInput) {
     pairingInput.placeholder = paired ? '••••••••' : '';
     save.disabled = true;
     clear.disabled = !paired;
+    if (paired) status.dataset.i18n = 'dictation.paired';
+    else delete status.dataset.i18n;
     status.textContent = paired ? t('dictation.paired') : '';
   };
   local.get('voicePairingKey').then(data => render(valid(data.voicePairingKey)));
