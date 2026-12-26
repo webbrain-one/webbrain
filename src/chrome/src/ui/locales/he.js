@@ -79,7 +79,7 @@ export default {
   "st.display.action_guards.desc": "בדיקת הנמען ופעולות משמעותיות לפני הביצוע. כשהאפשרות כבויה, המודל מחליט אם לשלוח, לנסות שוב, למחוק או לפרסם. הרשאות האתר עדיין חלות. השינוי ייכנס לתוקף בהרצה הבאה.",
   'st.providers.title': 'שם הספק',
   ...getGenerativeMediaCopy('he'),
-  ...bidiCopy,
+  ...bidiCopy('he'),
   ...cloudBridgeCopy,
   'sp.ui_scale.label': 'הגדלת ממשק התוסף',
   'sp.ui_scale.decrease': 'הקטנת תצוגת ממשק התוסף',

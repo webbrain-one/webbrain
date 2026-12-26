@@ -79,7 +79,7 @@ export default {
   "st.display.action_guards.desc": "Prüft Empfänger und folgenreiche Aktionen vor der Ausführung. Ist dies aus, entscheidet das Modell über Senden, Wiederholen, Löschen oder Veröffentlichen. Websiteberechtigungen gelten weiterhin. Wirksam ab dem nächsten Lauf.",
   'st.providers.title': 'Anbietername',
   ...getGenerativeMediaCopy('de'),
-  ...bidiCopy,
+  ...bidiCopy('de'),
   ...cloudBridgeCopy,
   'sp.ui_scale.label': 'Erweiterungsoberfläche zoomen',
   'sp.ui_scale.decrease': 'Erweiterungsoberfläche verkleinern',

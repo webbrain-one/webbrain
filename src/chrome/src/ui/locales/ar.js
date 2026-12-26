@@ -79,7 +79,7 @@ export default {
   "st.display.action_guards.desc": "يتحقق من المستلم والإجراءات المهمة قبل تنفيذها. عند إيقافه يقرر النموذج متى يرسل أو يعيد المحاولة أو يحذف أو ينشر. تظل أذونات الموقع سارية. يسري التغيير في التشغيل التالي.",
   'st.providers.title': 'عنوان المزوّد',
   ...getGenerativeMediaCopy('ar'),
-  ...bidiCopy,
+  ...bidiCopy('ar'),
   ...cloudBridgeCopy,
   'sp.ui_scale.label': 'تكبير واجهة الإضافة',
   'sp.ui_scale.decrease': 'تصغير واجهة الإضافة',

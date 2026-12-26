@@ -77,7 +77,7 @@ export default {
   "st.display.action_guards.desc": "Verifica o destinatário e as ações importantes antes da execução. Se desativado, o modelo decide se deve enviar, tentar novamente, excluir ou publicar. As permissões do site continuam válidas. Aplica-se à próxima execução.",
   'st.providers.title': 'Nome do provedor',
   ...getGenerativeMediaCopy('pt'),
-  ...bidiCopy,
+  ...bidiCopy('pt'),
   ...cloudBridgeCopy,
   'sp.ui_scale.label': 'Zoom da interface da extensão',
   'sp.ui_scale.decrease': 'Reduzir o zoom da interface',

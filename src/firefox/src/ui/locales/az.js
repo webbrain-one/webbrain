@@ -76,7 +76,7 @@ export default {
   "st.imagegen.unavailable_output": "Saxlanmış media mövcud deyil.",
   "st.bidi.title": "Firefox etibarlı avtomatlaşdırma (eksperimental)",
   "st.bidi.desc": "Brauzer dialoqları, etibarlı kliklər və yazma, fayl yükləmələri üçün yerli Companion-dan istifadə edin. Node.js 22+ və uzaqdan avtomatlaşdırma aktiv edilmiş Firefox tələb edir.",
-  "st.bidi.setup_html": "WebBrain mənbəyindən <code>node src/firefox-companion/install.mjs</code> ilə Companion-u quraşdırın. Firefox-u <code>--remote-debugging-port 9222</code> ilə yenidən başladın.",
+  "st.bidi.setup_html": "WebBrain mənbəyindən <code>node src/firefox-companion/install.mjs</code> ilə Companion-u quraşdırın. Firefox-u <code>--remote-debugging-port 9222</code> ilə yenidən başladın. Bağlantını yalnız bu kompüterlə məhdudlaşdırın.",
   "st.bidi.enable": "Etibarlı Firefox avtomatlaşdırmasından istifadə et",
   "st.bidi.port": "Yerli Firefox portu",
   "st.bidi.test": "Bağlantını sına",

@@ -79,7 +79,7 @@ export default {
   "st.display.action_guards.desc": "Memeriksa penerima dan tindakan penting sebelum dijalankan. Jika dinonaktifkan, model memutuskan kapan harus mengirim, mencoba lagi, menghapus, atau menerbitkan. Izin situs tetap berlaku. Berlaku mulai tugas berikutnya.",
   'st.providers.title': 'Nama penyedia',
   ...getGenerativeMediaCopy('id'),
-  ...bidiCopy,
+  ...bidiCopy('id'),
   ...cloudBridgeCopy,
   'sp.ui_scale.label': 'Zoom UI ekstensi',
   'sp.ui_scale.decrease': 'Perkecil UI ekstensi',

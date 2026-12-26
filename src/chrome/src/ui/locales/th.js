@@ -79,7 +79,7 @@ export default {
   "st.display.action_guards.desc": "ตรวจสอบผู้รับและการดำเนินการสำคัญก่อนทำงาน เมื่อปิด โมเดลจะตัดสินใจว่าจะส่ง ลองอีกครั้ง ลบ หรือเผยแพร่ สิทธิ์ของเว็บไซต์ยังมีผล เริ่มใช้ในการทำงานครั้งถัดไป",
   'st.providers.title': 'ชื่อผู้ให้บริการ',
   ...getGenerativeMediaCopy('th'),
-  ...bidiCopy,
+  ...bidiCopy('th'),
   ...cloudBridgeCopy,
   'sp.ui_scale.label': 'ซูม UI ของส่วนขยาย',
   'sp.ui_scale.decrease': 'ย่อ UI ของส่วนขยาย',

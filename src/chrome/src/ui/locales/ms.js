@@ -79,7 +79,7 @@ export default {
   "st.display.action_guards.desc": "Menyemak penerima dan tindakan penting sebelum dilaksanakan. Jika dimatikan, model menentukan sama ada untuk menghantar, mencuba semula, memadam atau menerbitkan. Kebenaran laman masih berkuat kuasa. Berkuat kuasa pada tugas seterusnya.",
   'st.providers.title': 'Nama penyedia',
   ...getGenerativeMediaCopy('ms'),
-  ...bidiCopy,
+  ...bidiCopy('ms'),
   ...cloudBridgeCopy,
   'sp.ui_scale.label': 'Zum UI sambungan',
   'sp.ui_scale.decrease': 'Kecilkan UI sambungan',
