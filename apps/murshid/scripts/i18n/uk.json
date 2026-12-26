@@ -35,6 +35,14 @@
       "en": "Dev Preview",
       "uk": "Прев’ю"
     },
+    "nav.arc": {
+      "en": "For Arc users",
+      "uk": "Для користувачів Arc"
+    },
+    "nav.docs": {
+      "en": "Docs",
+      "uk": "Документація"
+    },
     "nav.github": {
       "en": "Murshid on GitHub",
       "uk": "Murshid на GitHub"
@@ -87,29 +95,13 @@
       "en": "Meet WebBrain",
       "uk": "Познайомтеся з WebBrain"
     },
-    "hero.terminal.system": {
-      "en": "Your system",
-      "uk": "Ваша система"
+    "hero.arcLink": {
+      "en": "Switching from Arc?",
+      "uk": "Переходите з Arc?"
     },
-    "hero.terminal.label": {
-      "en": "Run from source",
-      "uk": "Запустити з вихідного коду"
-    },
-    "hero.terminal.fast": {
-      "en": "Exclude binaries",
-      "uk": "Без двійкових файлів"
-    },
-    "hero.terminal.copy": {
-      "en": "Copy commands",
-      "uk": "Копіювати команди"
-    },
-    "hero.terminal.copied": {
-      "en": "Copied",
-      "uk": "Скопійовано"
-    },
-    "hero.terminal.note": {
-      "en": "Only the latest commit, and only <code>apps/murshid/</code> and the WebBrain extension it loads: no history, release zips, videos or test fixtures.",
-      "uk": "Лише останній коміт і лише <code>apps/murshid/</code> з розширенням WebBrain, яке він завантажує: без історії, zip-архівів випусків, відео й тестових файлів."
+    "hero.mcpLink": {
+      "en": "Local MCP for agents",
+      "uk": "Локальний MCP для агентів"
     },
     "hero.alt": {
       "en": "An Ottoman scholar in a white turban, his head on his hand, reading the Quran: a halftone after Osman Hamdi Bey's painting of 1902.",
@@ -140,80 +132,124 @@
       "uk": "Повноцінний браузер,<br><em>і розум для нього.</em>"
     },
     "carries.lede": {
-      "en": "Everything you expect from Chrome, with the WebBrain agent woven in instead of bolted on.",
-      "uk": "Усе, чого ви очікуєте від Chrome, — агент WebBrain вплетається в саму основу, а не прикручується зверху."
+      "en": "Organize your tabs and ask WebBrain for help without leaving the page.",
+      "uk": "Тримайте вкладки в порядку й звертайтеся по допомогу до WebBrain прямо на сторінці."
     },
     "card1.num": {
       "en": "#1 Browse",
       "uk": "#1 Перегляд"
     },
     "card1.title": {
-      "en": "Chromium, with tabs",
-      "uk": "Chromium із вкладками"
+      "en": "Tabs your way",
+      "uk": "Вкладки там, де зручно"
     },
     "card1.text": {
-      "en": "Tabs you can drag and reopen, an address bar that searches, downloads, find in page, zoom, devtools, the shortcuts your hands already know.",
-      "uk": "Вкладки, які можна перетягувати й повторно відкривати, адресний рядок, що ще й шукає, завантаження, пошук на сторінці, масштаб, інструменти розробника й скорочення, які ваші руки вже знають."
+      "en": "Keep tabs across the top or move them to the side. Group related pages and pick up where you left off.",
+      "uk": "Залиште вкладки вгорі або перемістіть їх на бічну панель. Групуйте сторінки за темами й продовжуйте з того місця, де зупинилися."
     },
     "card2.num": {
       "en": "#2 Ask &amp; act",
-      "uk": "#2 Питайтесь і дійте"
+      "uk": "#2 Запитайте й дійте"
     },
     "card2.title": {
-      "en": "WebBrain in the side panel",
-      "uk": "WebBrain у бічній панелі"
+      "en": "Get help on any page",
+      "uk": "Допомога на будь-якій сторінці"
     },
     "card2.text": {
-      "en": "Ask about any page, PDF or selection. Or tell it what you want done, and it fills the forms, clicks through the steps and compares the tabs for you.",
-      "uk": "Запитуйте про будь-яку сторінку, PDF чи виділений текст. Або скажіть, що потрібно зробити, — він заповнить форми, клацне всі кроки й порівне вкладки за вас."
+      "en": "Ask WebBrain to summarize a PDF or fill out a form. Watch it work and stop it with one click.",
+      "uk": "Попросіть WebBrain стисло переказати зміст PDF або заповнити форму. Стежте за його діями й зупиняйте роботу одним клацанням."
     },
     "card3.num": {
-      "en": "#3 Tray",
-      "uk": "#3 Трей"
+      "en": "#3 Subscriptions",
+      "uk": "#3 Підписки"
     },
     "card3.title": {
-      "en": "Your AI plans, from the tray",
-      "uk": "Ваші підписки на ШІ — з трея"
+      "en": "Use your existing AI plan",
+      "uk": "Скористайтеся своєю підпискою на ШІ"
     },
     "card3.text": {
-      "en": "WebBrain Companion sits in the system tray and serves your Claude, ChatGPT, Gemini, Grok, Kimi, Muse and Devin subscriptions to WebBrain on 127.0.0.1. No API keys.",
-      "uk": "WebBrain Companion працює в системному треї й надає WebBrain ваші підписки Claude, ChatGPT, Gemini, Grok, Kimi, Muse і Devin через 127.0.0.1. Ключі API не потрібні."
+      "en": "Sign in to ChatGPT, Claude or Gemini through WebBrain Companion. The toolbar shows how much of your plan is left.",
+      "uk": "Увійдіть у ChatGPT, Claude або Gemini через WebBrain Companion. На панелі інструментів видно, скільки залишилося до ліміту."
     },
     "card4.num": {
-      "en": "#4 New tab",
-      "uk": "#4 Нова вкладка"
+      "en": "#4 Command bar",
+      "uk": "#4 Командний рядок"
     },
     "card4.title": {
-      "en": "A new tab that listens",
-      "uk": "Нова вкладка, що слухає"
+      "en": "Find that tab again",
+      "uk": "Знайдіть потрібну вкладку"
     },
     "card4.text": {
-      "en": "Every new tab opens on WebBrain's page: type a question, a task or a search, and it goes straight to the panel. Preinstalled and on.",
-      "uk": "Кожна нова вкладка відкривається на сторінці WebBrain: наберіть запитання, задачу чи пошуковий запит — і все потрапить прямо в панель. Вже встановлено й увімкнено."
+      "en": "Type a few words to find an open tab, search the web or ask WebBrain a question.",
+      "uk": "Введіть кілька слів, щоб знайти відкриту вкладку. У тому ж рядку можна шукати в інтернеті або поставити запитання WebBrain."
     },
     "card5.num": {
-      "en": "#5 Local",
-      "uk": "#5 Локально"
+      "en": "#5 Local AI",
+      "uk": "#5 Локальний ШІ"
     },
     "card5.title": {
-      "en": "Models on your own machine",
-      "uk": "Моделі на вашому комп’ютері"
+      "en": "Run AI on your computer",
+      "uk": "Запускайте ШІ на своєму комп’ютері"
     },
     "card5.text": {
-      "en": "The Companion can run PrismML's Bonsai 2 27B and WebBrain's d1 decision model locally, sized to your GPU, checked by SHA-256.",
-      "uk": "Companion може локально запускати Bonsai 2 27B від PrismML і модель рішень WebBrain d1 — підібрані під ваш GPU, перевірені за SHA-256."
+      "en": "WebBrain Companion checks your computer’s memory and helps you install a model that fits.",
+      "uk": "WebBrain Companion перевірить, скільки пам’яті має ваш комп’ютер, і допоможе встановити відповідну модель ШІ."
     },
     "card6.num": {
-      "en": "#6 Open",
-      "uk": "#6 Відкритість"
+      "en": "#6 Open source",
+      "uk": "#6 Відкритий код"
     },
     "card6.title": {
-      "en": "Open, all the way down",
-      "uk": "Відкрите від початку до кінця"
+      "en": "See how Murshid works",
+      "uk": "Дізнайтеся, як працює Murshid"
     },
     "card6.text": {
-      "en": "GPL-3.0, built in the open with WebBrain. No telemetry in the browser. Read every line that touches your pages.",
-      "uk": "GPL-3.0, розробка відкрита разом із WebBrain. У браузері немає телеметрії. Читайте кожен рядок, що доторкається ваших сторінок."
+      "en": "Read the code to see how Murshid handles your data. It sends no usage reports.",
+      "uk": "Кожен може прочитати код і дізнатися, як Murshid обробляє ваші дані. Браузер не надсилає звітів про використання."
+    },
+    "card7.num": {
+      "en": "#7 Arc mode",
+      "uk": "#7 Режим Arc"
+    },
+    "card7.title": {
+      "en": "A space for each project",
+      "uk": "Окремий простір для кожного проєкту"
+    },
+    "card7.text": {
+      "en": "Give each project its own color and tabs. Collect notes, links and sketches on one board.",
+      "uk": "Виберіть для кожного проєкту свій колір і набір вкладок. Збирайте нотатки, посилання й ескізи на одній дошці."
+    },
+    "card7.link": {
+      "en": "Welcome, Arc users →",
+      "uk": "Ласкаво просимо, користувачі Arc →"
+    },
+    "card8.num": {
+      "en": "#8 Protection",
+      "uk": "#8 Захист"
+    },
+    "card8.title": {
+      "en": "A quieter web",
+      "uk": "Менше шуму в мережі"
+    },
+    "card8.text": {
+      "en": "Murshid blocks ads and trackers. It can also pause tabs you’re not using to free up memory.",
+      "uk": "Murshid блокує рекламу й трекери. Щоб звільнити пам’ять, він може призупиняти роботу вкладок, якими ви не користуєтеся."
+    },
+    "card9.num": {
+      "en": "#9 For developers",
+      "uk": "#9 Для розробників"
+    },
+    "card9.title": {
+      "en": "Connect your coding tools",
+      "uk": "Під’єднайте інструменти розробки"
+    },
+    "card9.text": {
+      "en": "You decide whether tools like Claude Code or Cursor can read and click through your pages. Private tabs stay off limits.",
+      "uk": "Ви вирішуєте, чи дозволяти Claude Code або Cursor читати сторінки й натискати кнопки. Вкладки в режимі інкогніто для них недоступні."
+    },
+    "card9.link": {
+      "en": "Set up MCP →",
+      "uk": "Налаштувати MCP →"
     },
     "way.eyebrow": {
       "en": "The way",
@@ -312,8 +348,8 @@
       "uk": "Завантажити установник"
     },
     "get.win.status": {
-      "en": "0.1.9 · x64 · 160 MB",
-      "uk": "0.1.9 · x64 · 160 MB"
+      "en": "0.1.12 · x64 · 161 MB",
+      "uk": "0.1.12 · x64 · 161 MB"
     },
     "get.win.fine": {
       "en": "Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.",
@@ -324,32 +360,56 @@
       "uk": "12 Monterey і новіші, Apple Silicon та Intel."
     },
     "get.mac.status": {
-      "en": "0.1.8 · Apple Silicon and Intel · 298 MB",
-      "uk": "0.1.8 · Apple Silicon та Intel · 298 MB"
+      "en": "0.1.12 · Apple Silicon and Intel · 298 MB",
+      "uk": "0.1.12 · Apple Silicon та Intel · 298 MB"
     },
     "get.mac.fine": {
-      "en": "Not notarized by Apple: right-click the app and choose <b>Open</b>, or use <b>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</b>.",
-      "uk": "Apple не проходила нотаризацію: клацніть програму правою кнопкою та виберіть <b>Відкрити</b> або скористайтеся <b>Системні налаштування &gt; Конфіденційність і безпека &gt; Усе одно відкрити</b>."
+      "en": "Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.",
+      "uk": "Програму підписано сертифікатом Developer ID. Вона не пройшла нотаризацію Apple. Якщо macOS блокує запуск, відкрийте <b>Системні параметри &gt; Приватність і безпека</b> і виберіть <b>Усе одно відкрити</b>."
     },
     "get.linux.req": {
       "en": "x64. Arm64 runs from source.",
       "uk": "x64. На Arm64 працює з вихідного коду."
     },
     "get.linux.status": {
-      "en": "0.1.9 · x64 · 183 MB · 144 MB",
-      "uk": "0.1.9 · x64 · 183 MB · 144 MB"
+      "en": "0.1.12 · x64 · 183 MB · 145 MB",
+      "uk": "0.1.12 · x64 · 183 MB · 145 MB"
     },
     "get.linux.fine": {
-      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.9-linux-amd64.deb</code>",
-      "uk": "AppImage: зробіть файл виконуваним і запустіть. У Debian або Ubuntu: <code>sudo apt install ./Murshid-0.1.9-linux-amd64.deb</code>"
+      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.12-linux-amd64.deb</code>",
+      "uk": "AppImage: зробіть файл виконуваним і запустіть. У Debian або Ubuntu: <code>sudo apt install ./Murshid-0.1.12-linux-amd64.deb</code>"
+    },
+    "get.checksums": {
+      "en": "SHA-256 checksums",
+      "uk": "Контрольні суми SHA-256"
     },
     "get.source": {
       "en": "Source on GitHub",
       "uk": "Джерельний код на GitHub"
     },
-    "get.checksums": {
-      "en": "SHA-256 checksums",
-      "uk": "Контрольні суми SHA-256"
+    "hero.terminal.system": {
+      "en": "Your system",
+      "uk": "Ваша система"
+    },
+    "hero.terminal.label": {
+      "en": "Run from source",
+      "uk": "Запустити з вихідного коду"
+    },
+    "hero.terminal.fast": {
+      "en": "Exclude binaries",
+      "uk": "Без двійкових файлів"
+    },
+    "hero.terminal.copy": {
+      "en": "Copy commands",
+      "uk": "Копіювати команди"
+    },
+    "hero.terminal.copied": {
+      "en": "Copied",
+      "uk": "Скопійовано"
+    },
+    "hero.terminal.note": {
+      "en": "Only the latest commit, and only <code>apps/murshid/</code> and the WebBrain extension it loads: no history, release zips, videos or test fixtures.",
+      "uk": "Лише останній коміт і лише <code>apps/murshid/</code> з розширенням WebBrain, яке він завантажує: без історії, zip-архівів випусків, відео й тестових файлів."
     },
     "privacy.eyebrow": {
       "en": "Privacy, thoughtfully",
@@ -360,12 +420,20 @@
       "uk": "Приватно<br><em>там, де це важливо.</em>"
     },
     "privacy.text": {
-      "en": "Murshid doesn’t save a browsing-history list. Cookies, sign-ins and site storage persist by default, so your sessions are ready when you return.",
-      "uk": "Murshid не зберігає списку історії перегляду. Файли cookie, входи й сховище сайтів зберігаються типово, тож ваші сеанси будуть готові, коли ви повернетеся."
+      "en": "Murshid keeps your history, Spaces, Boosts and permissions in your local profile. Incognito pages stay out of your history. Files you download stay on your device. WebBrain is off in Incognito.",
+      "uk": "Murshid зберігає історію, Простори, налаштування Boost і дозволи у вашому локальному профілі. Сторінки, відкриті в режимі інкогніто, не потрапляють до історії. Завантажені файли залишаються на вашому пристрої. У режимі інкогніто WebBrain вимкнено."
     },
     "footer.nav": {
       "en": "Footer",
       "uk": "Нижня частина сторінки"
+    },
+    "footer.arc": {
+      "en": "For Arc users",
+      "uk": "Для користувачів Arc"
+    },
+    "footer.docs": {
+      "en": "Docs &amp; MCP",
+      "uk": "Документація та MCP"
     },
     "footer.privacy": {
       "en": "Privacy",
@@ -374,6 +442,558 @@
     "footer.credits": {
       "en": "GPL-3.0-or-later · Fonts under the SIL Open Font License · <span>Pictures after public-domain works: Osman Hamdi Bey's <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) and <i>Public Scribe</i> (1910); a Mevlevi dervish of the Vanmour series (1700–37); and photographs of Mevlevi dervishes in Constantinople, about 1870–1910, one by Sébah &amp; Joaillier. The dervish and the photographs are in the Rijksmuseum. Privacy illustration: AI-stylized after <i>Dame Turque</i>, via Open Culture.</span>",
       "uk": "GPL-3.0-or-later · Шрифти за ліцензією SIL Open Font License · <span>Зображення створені за творами суспільного надбання: картини Османа Хамді Бея <i>Ісламський богослов</i> (1902), <i>Дресирувальник черепах</i> (1906) і <i>Публічний писар</i> (1910); дервіш-мевлевій із серії Ванмура (1700–37); і фотографії дервішів-мевлевіїв у Константинополі, близько 1870–1910, одна з майстерні Sébah &amp; Joaillier. Дервіш і фотографії зберігаються в Рейксмюсеї. Ілюстрація про конфіденційність: стилізована ШІ за <i>Dame Turque</i> через Open Culture.</span>"
+    },
+    "arc.meta.title": {
+      "en": "Murshid for Arc users — Spaces, Command Bar &amp; Boosts, open source",
+      "uk": "Murshid для користувачів Arc — Простори, командний рядок та Boost"
+    },
+    "arc.meta.description": {
+      "en": "Missing desktop Arc? Murshid brings Spaces, Favorites, Pinned folders, 24-hour Auto-Archive, Boosts, Easels, Peek, and ⌘T with WebBrain AI to Windows, macOS and Linux — open source.",
+      "uk": "Сумуєте за десктопним Arc? Murshid переносить Простори, Закріплені теки, автоархів за 24 год, Boost, Полотна, Peek і ⌘T із WebBrain на Windows, macOS і Linux."
+    },
+    "arc.meta.og.title": {
+      "en": "Murshid for Arc users — keep the workflow, open source",
+      "uk": "Murshid для користувачів Arc — збережіть свій робочий процес"
+    },
+    "arc.meta.og.description": {
+      "en": "Spaces, Pinned Folders, 24h Auto-Archive, Peek, Boosts, Easels, and WebBrain inside ⌘T — on macOS, Windows and Linux.",
+      "uk": "Простори, теки, автоархів 24 год, Peek, Boost, Полотна та WebBrain у ⌘T на macOS, Windows і Linux."
+    },
+    "arc.hero.eyebrow": {
+      "en": "Welcome, Arc users",
+      "uk": "Вітаємо, користувачі Arc"
+    },
+    "arc.hero.title": {
+      "en": "Keep the Arc workflow,<br><em>open &amp; alive.</em>",
+      "uk": "Збережіть досвід Arc,<br><em>відкритим і живим.</em>"
+    },
+    "arc.hero.lede": {
+      "en": "Arc showed what a browser could feel like — vertical spaces, pinned home tabs, command bar, Boosts and Easels — then moved away from desktop. Murshid brings that calm, spatial workspace to <strong>macOS, Windows and Linux</strong> under <strong>GPL-3.0</strong>, with the WebBrain agent woven straight into <code>⌘T</code>.",
+      "uk": "Arc показав, яким спокійним і зручним може бути браузер — вертикальні простори, закріплені вкладки, командний рядок, Boost та Полотна — а потім полишив десктоп. Murshid приносить це середовище на <strong>macOS, Windows та Linux</strong> під <strong>GPL-3.0</strong>, вбудовуючи WebBrain просто у <code>⌘T</code>."
+    },
+    "arc.hero.cta": {
+      "en": "Download Murshid",
+      "uk": "Завантажити Murshid"
+    },
+    "arc.hero.docs": {
+      "en": "Read Docs &amp; MCP",
+      "uk": "Документація та MCP"
+    },
+    "arc.hero.shotAlt": {
+      "en": "Murshid in Arc Sidebar mode with Work Space, Favorites, Pinned Reading List folder, Today tabs, and ⌘T Command Bar invoking @summarize with Ask WebBrain and Run Agent.",
+      "uk": "Murshid у режимі бічної панелі Arc із простором Work, Улюбленим, закріпленою текою Reading List, вкладками Сьогодні та відкритим командним рядком ⌘T із WebBrain."
+    },
+    "arc.hero.caption": {
+      "en": "⌘T in Arc mode · Spaces, Pinned Folders &amp; Ask WebBrain",
+      "uk": "⌘T у режимі Arc · Простори, теки та Ask WebBrain"
+    },
+    "arc.compare.eyebrow": {
+      "en": "No dogma",
+      "uk": "Без примусу"
+    },
+    "arc.compare.title": {
+      "en": "Two layouts.<br><em>One click apart.</em>",
+      "uk": "Два розклади.<br><em>На відстані кліку.</em>"
+    },
+    "arc.compare.lede": {
+      "en": "Not everyone sitting at your computer wants a vertical sidebar. Murshid asks your preference on first launch, and switches cleanly between Classical Chrome and Arc Sidebar without closing your tabs.",
+      "uk": "Не кожен хоче вертикальну бічну панель. Murshid питає про ваш вибір під час першого запуску та легко перемикається між Класичним Chrome і панеллю Arc без закриття вкладок."
+    },
+    "arc.compare.chrome.title": {
+      "en": "Classical Chrome",
+      "uk": "Класичний Chrome"
+    },
+    "arc.compare.chrome.text": {
+      "en": "Familiar horizontal tab strip with drag reorder, colored tab groups, mute/pin actions, and maximum vertical height for websites.",
+      "uk": "Звична горизонтальна смуга вкладок із перетягуванням, кольоровими групами, вимкненням звуку/закріпленням та максимумом висоти."
+    },
+    "arc.compare.chrome.alt": {
+      "en": "Murshid running in Classical Chrome mode with horizontal tabs, a colored Docs tab group, omnibox toolbar icons, WebBrain pill, and documentation viewport.",
+      "uk": "Murshid у класичному режимі Chrome із горизонтальними вкладками, кольоровою групою Docs, значками адресного рядка, кнопкою WebBrain та сторінкою документації."
+    },
+    "arc.compare.arc.title": {
+      "en": "Arc Sidebar",
+      "uk": "Бічна панель Arc"
+    },
+    "arc.compare.arc.text": {
+      "en": "Resizable left (or RTL right) sidebar holding Spaces, Favorites, Pinned URLs &amp; Folders, Today tabs with 24h auto-archive, and a <code>⌘T</code> command bar.",
+      "uk": "Змінна за шириною панель із Просторами, Улюбленими, Закріпленими URL і теками, вкладками Сьогодні (автоархів 24 год) та рядком <code>⌘T</code>."
+    },
+    "arc.compare.arc.alt": {
+      "en": "Murshid running in Arc Sidebar mode showing Work, Personal and Research Spaces, Favorites grid, Reading List pinned folder, Today tab group, and Archive button.",
+      "uk": "Murshid у режимі бічної панелі Arc із просторами Work, Personal і Research, сіткою Улюбленого, закріпленою текою Reading List, групою Сьогодні та кнопкою Архіву."
+    },
+    "arc.features.eyebrow": {
+      "en": "What moves over",
+      "uk": "Що переходить із вами"
+    },
+    "arc.features.title": {
+      "en": "Everything you loved about Arc,<br><em>plus a local agent.</em>",
+      "uk": "Усе, що ви любили в Arc,<br><em>плюс локальний агент.</em>"
+    },
+    "arc.features.lede": {
+      "en": "Built straight into Electron &amp; Chromium so tabs stay fast, local, and scriptable.",
+      "uk": "Вбудовано безпосередньо в Electron і Chromium, тож вкладки залишаються швидкими, локальними й керованими."
+    },
+    "arc.f1.num": {
+      "en": "01 · Sidebar",
+      "uk": "01 · Бічна панель"
+    },
+    "arc.f1.title": {
+      "en": "Spaces, Favorites &amp; Folders",
+      "uk": "Простори, Улюблені та Теки"
+    },
+    "arc.f1.text": {
+      "en": "Separate Work, Personal and Research with icon accents, shared Favorites, collapsible folders, and Pinned tabs that keep their home URL.",
+      "uk": "Розділяйте Роботу, Особисте й Дослідження кольорами й іконками; спільні Улюблені, згортані теки та закріплені вкладки з домашнім URL."
+    },
+    "arc.f2.num": {
+      "en": "02 · Hygiene",
+      "uk": "02 · Лад"
+    },
+    "arc.f2.title": {
+      "en": "Today tabs &amp; 24h Auto-Archive",
+      "uk": "Вкладки «Сьогодні» й автоархів за 24 год"
+    },
+    "arc.f2.text": {
+      "en": "Unpinned tabs idle for 24 hours drift neatly into a searchable Archive drawer — while active, media, form-dirty and agent tabs stay safe.",
+      "uk": "Незакріплені вкладки, неактивні 24 години, переходять у пошуковий Архів — поки активні, аудіо, форми й агентні вкладки в безпеці."
+    },
+    "arc.f3.num": {
+      "en": "03 · ⌘T + AI",
+      "uk": "03 · ⌘T + ШІ"
+    },
+    "arc.f3.title": {
+      "en": "Command Bar that runs WebBrain",
+      "uk": "Командний рядок із WebBrain"
+    },
+    "arc.f3.text": {
+      "en": "<code>⌘T</code> opens a launcher for open tabs (<code>%</code>), actions (<code>&gt;</code>) and Site Search (<code>Tab</code>) — plus <code>@</code>, <code>?</code> and <code>/act</code> to ask or drive your page with WebBrain.",
+      "uk": "<code>⌘T</code> відкриває пошук вкладок (<code>%</code>), дії (<code>&gt;</code>) і Пошук на сайтах (<code>Tab</code>) — плюс <code>@</code>, <code>?</code> і <code>/act</code> для WebBrain."
+    },
+    "arc.f4.num": {
+      "en": "04 · Quick look",
+      "uk": "04 · Швидкий погляд"
+    },
+    "arc.f4.title": {
+      "en": "Peek previews on Shift+Click",
+      "uk": "Перегляд Peek по Shift+кліку"
+    },
+    "arc.f4.text": {
+      "en": "Glance at links inside a centered floating overlay without dirtying your tab stack. Press <code>Esc</code> to drop it or <code>Cmd/Ctrl+O</code> to promote to a real tab.",
+      "uk": "Переглядайте посилання у спливаючому вікні, не засмічуючи вкладки. <code>Esc</code> закриває, <code>Cmd/Ctrl+O</code> робить повноцінною вкладкою."
+    },
+    "arc.f5.num": {
+      "en": "05 · Craft",
+      "uk": "05 · Налаштування"
+    },
+    "arc.f5.title": {
+      "en": "Boosts &amp; Element Zapper",
+      "uk": "Boost та Стирач елементів"
+    },
+    "arc.f5.text": {
+      "en": "Write per-host CSS (and optional JS) in <code>murshid://boost</code> or click any irritating banner with the isolated Shadow-DOM zapper to hide it forever.",
+      "uk": "Пишіть CSS (і опціональний JS) для сайтів у <code>murshid://boost</code> або назавжди приховуйте банери ізольованим Shadow-DOM інструментом."
+    },
+    "arc.f6.num": {
+      "en": "06 · Canvas",
+      "uk": "06 · Полотно"
+    },
+    "arc.f6.title": {
+      "en": "Easels for thinking",
+      "uk": "Полотна (Easels) для думок"
+    },
+    "arc.f6.text": {
+      "en": "Open <code>murshid://easel</code> directly from the sidebar or <code>&gt;New easel</code> to collect sticky notes, links, screenshots and freehand strokes locally.",
+      "uk": "Відкривайте <code>murshid://easel</code> із панелі або через <code>&gt;New easel</code>, щоб локально збирати нотатки, посилання, знімки й ескізи."
+    },
+    "arc.f7.num": {
+      "en": "07 · Memory",
+      "uk": "07 · Пам’ять"
+    },
+    "arc.f7.title": {
+      "en": "Sleeping Tabs &amp; Session Restore",
+      "uk": "Сон вкладок і повернення сесії"
+    },
+    "arc.f7.text": {
+      "en": "Background tabs freeze at 30 minutes and discard at 4 hours, while atomic snapshots restore windows, bounds, Spaces and tab groups across restarts.",
+      "uk": "Фонові вкладки заморожуються за 30 хв і вивантажуються за 4 год; атомарні знімки повертають вікна, групи й Простори після перезапуску."
+    },
+    "arc.f8.num": {
+      "en": "08 · Privacy",
+      "uk": "08 · Приватність"
+    },
+    "arc.f8.title": {
+      "en": "Adblock, Strict mode &amp; HTTPS-Only",
+      "uk": "Блокування реклами, Суворий режим та HTTPS-Only"
+    },
+    "arc.f8.text": {
+      "en": "EasyList, EasyPrivacy, uBlock Unbreak and custom filter lists built in — paired with main-frame HTTPS upgrades, non-modal permission bar and Incognito windows.",
+      "uk": "EasyList, EasyPrivacy, uBlock Unbreak і власні списки — разом з автопереходом на HTTPS, спокійними дозволами та Інкогніто."
+    },
+    "arc.f9.num": {
+      "en": "09 · Extensible",
+      "uk": "09 · Розширення"
+    },
+    "arc.f9.title": {
+      "en": "Local MCP + Your AI Plans",
+      "uk": "Локальний MCP + Ваші плани ШІ"
+    },
+    "arc.f9.text": {
+      "en": "Use Claude, ChatGPT, Gemini or local models via WebBrain Companion, or connect Claude Code / Cursor over an opt-in local socket with one-click Stop.",
+      "uk": "Користуйтеся Claude, ChatGPT, Gemini або локальними моделями через Companion чи підключайте Claude Code / Cursor із кнопкою Стоп."
+    },
+    "arc.keys.eyebrow": {
+      "en": "Muscle memory",
+      "uk": "Звичка рук"
+    },
+    "arc.keys.title": {
+      "en": "The shortcuts <em>already fit.</em>",
+      "uk": "Гарячі клавіші <em>вже працюють.</em>"
+    },
+    "arc.keys.lede": {
+      "en": "Shortcuts yield to web apps first (like Find and Search in Notion or GitHub) and trigger Murshid only if unhandled.",
+      "uk": "Комбінації спершу передаються вебдодаткам (наприклад Notion чи GitHub) і спрацьовують у Murshid, лише якщо сторінка їх не перехопила."
+    },
+    "arc.keys.colKey": {
+      "en": "Shortcut",
+      "uk": "Клавіші"
+    },
+    "arc.keys.colArc": {
+      "en": "Classic / Arc Action",
+      "uk": "Дія (Класика / Arc)"
+    },
+    "arc.keys.colExtra": {
+      "en": "In Murshid",
+      "uk": "У Murshid"
+    },
+    "arc.keys.k1.action": {
+      "en": "Command Bar (Arc) / New Tab (Classic)",
+      "uk": "Командний рядок (Arc) / Нова вкладка (Класика)"
+    },
+    "arc.keys.k1.extra": {
+      "en": "Type <code>@</code>, <code>?</code>, <code>/ask</code>, or <code>/act</code> to talk straight to WebBrain.",
+      "uk": "Уведіть <code>@</code>, <code>?</code>, <code>/ask</code> чи <code>/act</code> для прямого звернення до WebBrain."
+    },
+    "arc.keys.k2.action": {
+      "en": "Toggle Arc sidebar",
+      "uk": "Сховати/показати панель Arc"
+    },
+    "arc.keys.k2.extra": {
+      "en": "Yields <code>Mod+S</code> to pages like Google Docs/Notion when they capture Save first.",
+      "uk": "Поступається <code>Mod+S</code> сторінкам на кшталт Google Docs та Notion, коли ті перехоплюють збереження."
+    },
+    "arc.keys.k3.action": {
+      "en": "Focus Command Bar / Omnibox",
+      "uk": "Фокус у командний / адресний рядок"
+    },
+    "arc.keys.k3.extra": {
+      "en": "Yields to in-page command palettes first; focuses Murshid if unhandled.",
+      "uk": "Спочатку надає перевагу палітрі команд сайту; інакше фокусує Murshid."
+    },
+    "arc.keys.k4.action": {
+      "en": "Open link in Peek",
+      "uk": "Відкрити посилання у Peek"
+    },
+    "arc.keys.k4.extra": {
+      "en": "<kbd>Esc</kbd> closes preview; <kbd>Cmd/Ctrl</kbd> + <kbd>O</kbd> promotes to a full tab.",
+      "uk": "<kbd>Esc</kbd> закриває; <kbd>Cmd/Ctrl</kbd> + <kbd>O</kbd> перетворює на вкладку."
+    },
+    "arc.keys.k5.action": {
+      "en": "Toggle WebBrain Side Panel",
+      "uk": "Показати/сховати панель WebBrain"
+    },
+    "arc.keys.k5.extra": {
+      "en": "Reads pages, PDFs, or screens using your own AI plans or local models.",
+      "uk": "Читає сторінки, PDF чи екран через ваші підписки ШІ або локальні моделі."
+    },
+    "arc.keys.k6.action": {
+      "en": "New Incognito Window",
+      "uk": "Нове вікно Інкогніто"
+    },
+    "arc.keys.k6.extra": {
+      "en": "Non-persistent session: zero history written, hidden from WebBrain &amp; MCP agents.",
+      "uk": "Тимчасова сесія: історія не пишеться, приховано від WebBrain і MCP-агентів."
+    },
+    "arc.honest1.title": {
+      "en": "Cross-platform &amp; GPL-3.0",
+      "uk": "Кросплатформність і GPL-3.0"
+    },
+    "arc.honest1.text": {
+      "en": "Ships on Windows, macOS and Linux. No mandatory Arc account, no cloud waitlist, and every file stays locally in your profile.",
+      "uk": "Працює на Windows, macOS і Linux. Жодного обов’язкового облікового запису Arc чи черги очікування — усе локально."
+    },
+    "arc.honest2.title": {
+      "en": "Transparent on DRM",
+      "uk": "Відверто про DRM"
+    },
+    "arc.honest2.text": {
+      "en": "Unlike closed-source Chrome/macOS wrappers, Murshid avoids platform-only WKWebView hacks; open-source Chromium builds may not play Widevine-encrypted video streams yet.",
+      "uk": "На відміну від закритих обгорток під macOS, Murshid уникає хаків WKWebView; відкриті збірки Chromium поки можуть не відтворювати потоки Widevine."
+    },
+    "arc.honest3.title": {
+      "en": "Ready to try?",
+      "uk": "Готові спробувати?"
+    },
+    "arc.honest3.link": {
+      "en": "Grab an installer or clone from source →",
+      "uk": "Завантажте інсталятор або запустіть із коду →"
+    },
+    "footer.home": {
+      "en": "Home",
+      "uk": "Головна"
+    },
+    "footer.short": {
+      "en": "GPL-3.0-or-later · Open source Chromium browser with WebBrain built in.",
+      "uk": "GPL-3.0-or-later · Браузер Chromium із відкритим кодом і вбудованим WebBrain."
+    },
+    "docs.meta.title": {
+      "en": "Murshid Docs — Layouts, ⌘T WebBrain, Adblock &amp; Local MCP",
+      "uk": "Документація Murshid — Розклади, ⌘T WebBrain, Блокувальник і Локальний MCP"
+    },
+    "docs.meta.description": {
+      "en": "Complete guide to Murshid: switching between Classic Chrome and Arc Sidebar, WebBrain in ⌘T, Tab Sleeping, HTTPS-Only, Adblock modes, and connecting external agents via Local MCP (--mcp).",
+      "uk": "Повний посібник Murshid: перемикання Chrome і Arc, WebBrain у ⌘T, сон вкладок, HTTPS-Only, блокування реклами та локальний MCP (--mcp)."
+    },
+    "docs.meta.og.title": {
+      "en": "Murshid Docs &amp; Agent Guide",
+      "uk": "Документація Murshid та посібник з агентів"
+    },
+    "docs.meta.og.description": {
+      "en": "Classic Chrome or Arc Sidebar, WebBrain inside ⌘T, Strict Adblock, HTTPS-Only, and local Unix-socket MCP control.",
+      "uk": "Класичний Chrome чи панель Arc, WebBrain у ⌘T, Суворий режим, HTTPS-Only і локальний сокет MCP."
+    },
+    "docs.hero.eyebrow": {
+      "en": "Reference &amp; Agents",
+      "uk": "Довідник і Агенти"
+    },
+    "docs.hero.title": {
+      "en": "Inside <em>Murshid.</em>",
+      "uk": "Всередині <em>Murshid.</em>"
+    },
+    "docs.hero.lede": {
+      "en": "How Murshid combines familiar Chromium browsing, optional Arc workspaces, <code>⌘T</code> WebBrain integration, built-in protection, and opt-in Local MCP control for external agents.",
+      "uk": "Як Murshid поєднує звичний Chromium, опціональні простори Arc, інтеграцію WebBrain у <code>⌘T</code>, захист та локальний MCP."
+    },
+    "docs.hero.ctaMcp": {
+      "en": "Local MCP setup",
+      "uk": "Налаштування локального MCP"
+    },
+    "docs.hero.ctaArc": {
+      "en": "Switching from Arc?",
+      "uk": "Переходите з Arc?"
+    },
+    "docs.toc.title": {
+      "en": "Contents",
+      "uk": "Зміст"
+    },
+    "docs.toc.layouts": {
+      "en": "Chrome &amp; Arc layouts",
+      "uk": "Розклади Chrome та Arc"
+    },
+    "docs.toc.command": {
+      "en": "Command bar &amp; WebBrain",
+      "uk": "Командний рядок і WebBrain"
+    },
+    "docs.toc.tabs": {
+      "en": "Tabs, Sleep, Peek &amp; Boosts",
+      "uk": "Вкладки, Сон, Peek та Boost"
+    },
+    "docs.toc.privacy": {
+      "en": "Adblock, HTTPS-Only &amp; Privacy",
+      "uk": "Adblock, HTTPS-Only та Приватність"
+    },
+    "docs.toc.mcp": {
+      "en": "External Agents (Local MCP)",
+      "uk": "Зовнішні агенти (Локальний MCP)"
+    },
+    "docs.toc.shortcuts": {
+      "en": "Keyboard shortcuts",
+      "uk": "Гарячі клавіші"
+    },
+    "docs.layouts.num": {
+      "en": "01 · Arrangement",
+      "uk": "01 · Розклад"
+    },
+    "docs.layouts.title": {
+      "en": "Classic Chrome or Arc Sidebar",
+      "uk": "Класичний Chrome або Панель Arc"
+    },
+    "docs.layouts.p1": {
+      "en": "On first launch Murshid asks which arrangement fits you best, and lets you switch anytime with one click inside <code>murshid://settings</code>, the View menu, or <code>&gt;</code> command bar without closing open tabs.",
+      "uk": "Під час першого запуску Murshid питає про бажаний розклад і дозволяє перемикатися в один клік у <code>murshid://settings</code>, меню Вигляд або <code>&gt;</code> без закриття вкладок."
+    },
+    "docs.layouts.li1": {
+      "en": "<strong>Classical Chrome:</strong> horizontal tab strip, colored tab groups, and docked WebBrain side panel.",
+      "uk": "<strong>Класичний Chrome:</strong> горизонтальні вкладки, кольорові групи та бічна панель WebBrain."
+    },
+    "docs.layouts.li2": {
+      "en": "<strong>Arc Sidebar:</strong> resizable vertical rail with Spaces, Favorites, Pinned URLs &amp; collapsible Folders, Today tabs, and <strong>24-hour Auto-Archive</strong> (skipping active, audible, recording, form-dirty, or agent tabs).",
+      "uk": "<strong>Панель Arc:</strong> вертикальна панель із Просторами, Улюбленими, Закріпленими теками, вкладками Сьогодні та <strong>автоархівом за 24 год</strong>."
+    },
+    "docs.command.num": {
+      "en": "02 · ⌘T + Omnibox",
+      "uk": "02 · ⌘T + Рядок"
+    },
+    "docs.command.title": {
+      "en": "Search, commands &amp; WebBrain in one bar",
+      "uk": "Пошук, команди та WebBrain в одному рядку"
+    },
+    "docs.command.p1": {
+      "en": "Press <code>Cmd/Ctrl+L</code> or <code>Cmd/Ctrl+K</code> anywhere — and in Arc Sidebar mode, <code>Cmd/Ctrl+T</code> opens the command bar directly.",
+      "uk": "Натисніть <code>Cmd/Ctrl+L</code> або <code>Cmd/Ctrl+K</code> будь-де — а в режимі Arc <code>Cmd/Ctrl+T</code> одразу відкриває командний рядок."
+    },
+    "docs.command.li1": {
+      "en": "<strong>WebBrain Ask &amp; Act:</strong> start with <code>@</code>, <code>?</code>, <code>/ask</code>, or <code>/act</code> (or pick <strong>Ask WebBrain</strong> on multi-word queries) to hand prompts directly to the WebBrain panel beside your page.",
+      "uk": "<strong>WebBrain Ask і Act:</strong> почніть із <code>@</code>, <code>?</code>, <code>/ask</code> чи <code>/act</code> (або оберіть <strong>Запитати WebBrain</strong>), щоб передати запит просто до панелі WebBrain."
+    },
+    "docs.command.li2": {
+      "en": "<strong>Site Search on Tab:</strong> type <code>yt</code>, <code>gh</code>, <code>wiki</code>, <code>mdn</code>, <code>npm</code>, <code>reddit</code>, <code>g</code>, or <code>ddg</code> and press <kbd>Tab</kbd>.",
+      "uk": "<strong>Пошук сайтами за Tab:</strong> введіть <code>yt</code>, <code>gh</code>, <code>wiki</code>, <code>mdn</code>, <code>npm</code>, <code>reddit</code>, <code>g</code> або <code>ddg</code> і натисніть <kbd>Tab</kbd>."
+    },
+    "docs.command.li3": {
+      "en": "<strong>Quick modes:</strong> prefix <code>&gt;</code> for browser actions (Switch layout, Boost site, New Easel, Sleep tab) or <code>%</code> to filter open tabs. Frequent picks rise over time with local-only ranking.",
+      "uk": "<strong>Швидкі режими:</strong> префікс <code>&gt;</code> для дій браузера та <code>%</code> для вкладок, із локальним навчанням ранжування."
+    },
+    "docs.tabs.num": {
+      "en": "03 · Tabs &amp; Canvas",
+      "uk": "03 · Вкладки й Полотно"
+    },
+    "docs.tabs.title": {
+      "en": "Sleeping Tabs, Peek, Boosts &amp; Easels",
+      "uk": "Сон вкладок, Peek, Boost та Полотна"
+    },
+    "docs.tabs.li1": {
+      "en": "<strong>Tab Sleeping &amp; Discarding:</strong> idle background tabs freeze at 30 minutes and discard their renderer at 4 hours, waking automatically on click (pinned, favorite, media, dirty-form, and agent-controlled tabs stay awake).",
+      "uk": "<strong>Сон і вивантаження:</strong> неактивні фонові вкладки заморожуються через 30 хв і вивантажуються через 4 год, прокидаючись за кліком."
+    },
+    "docs.tabs.li2": {
+      "en": "<strong>Session Restore:</strong> debounced atomic snapshots restore windows, bounds, tab groups, and Spaces after restarts (excluding Incognito and app windows).",
+      "uk": "<strong>Відновлення сесії:</strong> атомарні знімки повертають вікна, межі, групи та Простори (окрім Інкогніто)."
+    },
+    "docs.tabs.li3": {
+      "en": "<strong>Peek (<code>Shift+Click</code>):</strong> opens links in a floating preview sheet; press <kbd>Esc</kbd> to dismiss or <kbd>Cmd/Ctrl+O</kbd> to promote to a full tab.",
+      "uk": "<strong>Peek (<code>Shift+клік</code>):</strong> відкриває посилання у спливаючій картці; <kbd>Esc</kbd> закриває, <kbd>Cmd/Ctrl+O</kbd> перетворює на вкладку."
+    },
+    "docs.tabs.li4": {
+      "en": "<strong>Boosts &amp; Easels:</strong> restyle hosts with CSS/JS + closed Shadow-DOM Element Zapper in <code>murshid://boost</code>, and keep local sticky notes, links, captured images, and sketches in <code>murshid://easel</code>.",
+      "uk": "<strong>Boost і Полотна:</strong> стилі CSS/JS і Shadow-DOM стирач у <code>murshid://boost</code>, локальні нотатки й малюнки в <code>murshid://easel</code>."
+    },
+    "docs.privacy.num": {
+      "en": "04 · Protection",
+      "uk": "04 · Захист"
+    },
+    "docs.privacy.title": {
+      "en": "Adblock modes, HTTPS-Only &amp; Incognito",
+      "uk": "Режими Adblock, HTTPS-Only та Інкогніто"
+    },
+    "docs.privacy.li1": {
+      "en": "<strong>Ad Blocking:</strong> bundled EasyList, EasyPrivacy &amp; uBlock Unbreak with a per-site toolbar shield, <strong>Strict</strong> telemetry blocking mode, custom filter lines, and external filter-list URLs.",
+      "uk": "<strong>Блокування реклами:</strong> EasyList, EasyPrivacy та Unbreak зі щитом сайту, <strong>Суворим</strong> режимом, власними правилами й списками."
+    },
+    "docs.privacy.li2": {
+      "en": "<strong>HTTPS-Only Mode:</strong> automatically upgrades top-level HTTP requests (skipping <code>localhost</code> / private subnets), catches downgrade redirect loops, and warns with a one-click <em>Continue to HTTP site</em> option.",
+      "uk": "<strong>HTTPS-Only:</strong> автоматично підвищує HTTP-запити (крім <code>localhost</code>/локальних мереж), ловить цикли зниження й показує <em>Продовжити на HTTP-сайт</em>."
+    },
+    "docs.privacy.li3": {
+      "en": "<strong>Non-modal Permissions &amp; Incognito:</strong> prompts appear in a slim top bar and persist per origin; Incognito windows (<kbd>Cmd/Ctrl+Shift+N</kbd>) use an isolated non-persistent session with zero history written.",
+      "uk": "<strong>Спокійні дозволи й Інкогніто:</strong> верхня панель із запам’ятовуванням за доменом; Інкогніто (<kbd>Cmd/Ctrl+Shift+N</kbd>) не зберігає історії."
+    },
+    "docs.mcp.num": {
+      "en": "05 · Agents",
+      "uk": "05 · Агенти"
+    },
+    "docs.mcp.title": {
+      "en": "Local MCP for External Agents",
+      "uk": "Локальний MCP для зовнішніх агентів"
+    },
+    "docs.mcp.p1": {
+      "en": "Murshid can act as a local MCP server (off by default) so tools like Claude Code, Claude Desktop, Cursor, or Codex can read pages, capture screenshots, and dispatch trusted input events alongside you — without opening any TCP port.",
+      "uk": "Murshid може працювати як локальний MCP-сервер (вимкнено за замовчуванням), щоб Claude Code, Cursor чи Codex читали сторінки без жодного відкритого TCP-порту."
+    },
+    "docs.mcp.setupTitle": {
+      "en": "Connect via stdio bridge",
+      "uk": "Підключення через stdio-міст"
+    },
+    "docs.mcp.setupText": {
+      "en": "Turn on <strong>External Agents (MCP)</strong> in <code>murshid://settings</code> and copy the generated snippet into your MCP client config:",
+      "uk": "Увімкніть <strong>Зовнішні агенти (MCP)</strong> у <code>murshid://settings</code> і скопіюйте конфіг у клієнт MCP:"
+    },
+    "docs.mcp.transportText": {
+      "en": "<code>--mcp</code> bridges JSON-RPC 2.0 over stdin/stdout to your running Murshid instance via a private Unix domain socket (<code>&lt;profile&gt;/mcp.sock</code>, mode <code>0600</code>) on macOS/Linux or a local named pipe on Windows.",
+      "uk": "<code>--mcp</code> передає JSON-RPC 2.0 через stdin/stdout до запущеного Murshid крізь приватний Unix-сокет (<code>&lt;profile&gt;/mcp.sock</code>, права <code>0600</code>) або канал Windows."
+    },
+    "docs.mcp.guardTitle": {
+      "en": "Built-in safety guardrails",
+      "uk": "Вбудовані межі безпеки"
+    },
+    "docs.mcp.g1": {
+      "en": "<strong>Per-client approval:</strong> new agent clients require an inline confirmation prompt before running any tool, revocable in Settings.",
+      "uk": "<strong>Підтвердження клієнта:</strong> новий агент потребує явного схвалення в панелі браузера перед викликом інструментів."
+    },
+    "docs.mcp.g2": {
+      "en": "<strong>Private &amp; internal isolation:</strong> Incognito windows, non-persistent sessions, and internal URLs (<code>murshid://</code>, <code>file://</code>, <code>chrome://</code>, <code>chrome-extension://</code>) are completely blocked.",
+      "uk": "<strong>Ізоляція приватного й внутрішнього:</strong> Інкогніто та внутрішні адреси (<code>murshid://</code>, <code>file://</code>, <code>chrome://</code>, <code>chrome-extension://</code>) заблоковані."
+    },
+    "docs.mcp.g3": {
+      "en": "<strong>Credential redaction &amp; gating:</strong> password inputs are masked in DOM snapshots and blurred in screenshots, auth/cookie headers are stripped from network logs, and <code>page_eval</code> / <code>history_search</code> require explicit opt-in toggles.",
+      "uk": "<strong>Захист паролів і заголовків:</strong> паролі маскуються й розмиваються, auth/cookie заголовки вирізаються, а <code>page_eval</code>/<code>history_search</code> вмикаються вручну."
+    },
+    "docs.mcp.g4": {
+      "en": "<strong>Visible Stop control:</strong> mutating actions raise a floating <em>“&lt;Agent&gt; is using Murshid”</em> pill with an immediate <strong>Stop</strong> button.",
+      "uk": "<strong>Помітна кнопка Стоп:</strong> дії зі зміною сторінки показують спливаючу плашку <em>«&lt;Agent&gt; is using Murshid»</em> із миттєвою кнопкою <strong>Зупинити</strong>."
+    },
+    "docs.mcp.toolsTitle": {
+      "en": "Exposed MCP tools (19)",
+      "uk": "Доступні MCP-інструменти (19)"
+    },
+    "docs.keys.num": {
+      "en": "06 · Reference",
+      "uk": "06 · Довідка"
+    },
+    "docs.keys.title": {
+      "en": "Keyboard shortcuts",
+      "uk": "Гарячі клавіші"
+    },
+    "docs.keys.p1": {
+      "en": "Find (<kbd>Mod+F</kbd>), Command Palette (<kbd>Mod+K</kbd>), and Save/Sidebar (<kbd>Mod+S</kbd>) yield to web applications first and execute in Murshid when unhandled.",
+      "uk": "Пошук (<kbd>Mod+F</kbd>), палітра (<kbd>Mod+K</kbd>) і збереження/панель (<kbd>Mod+S</kbd>) спершу віддаються вебсайту."
+    },
+    "docs.keys.colKey": {
+      "en": "Keys",
+      "uk": "Клавіші"
+    },
+    "docs.keys.colAction": {
+      "en": "Action",
+      "uk": "Дія"
+    },
+    "docs.keys.r1": {
+      "en": "Command Bar (Arc) or New Tab (Classic Chrome)",
+      "uk": "Командний рядок (Arc) або Нова вкладка (Класика)"
+    },
+    "docs.keys.r2": {
+      "en": "Focus address / command bar (<code>@</code>, <code>/act</code>, <code>&gt;</code>, <code>%</code>)",
+      "uk": "Фокус в адресний / командний рядок (<code>@</code>, <code>/act</code>, <code>&gt;</code>, <code>%</code>)"
+    },
+    "docs.keys.r3": {
+      "en": "Toggle Arc sidebar (when Arc arrangement is active)",
+      "uk": "Сховати/показати панель Arc"
+    },
+    "docs.keys.r4": {
+      "en": "Open link in Peek preview (<kbd>Esc</kbd> closes, <kbd>Cmd/Ctrl+O</kbd> promotes)",
+      "uk": "Відкрити в Peek (<kbd>Esc</kbd> закрити, <kbd>Cmd/Ctrl+O</kbd> у вкладку)"
+    },
+    "docs.keys.r5": {
+      "en": "Toggle WebBrain side panel",
+      "uk": "Відкрити/закрити бічну панель WebBrain"
+    },
+    "docs.keys.r6": {
+      "en": "Open Incognito window",
+      "uk": "Відкрити вікно Інкогніто"
+    },
+    "docs.keys.r7": {
+      "en": "Reopen last closed tab",
+      "uk": "Повернути останню закриту вкладку"
     }
   }
 }

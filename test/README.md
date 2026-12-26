@@ -1,7 +1,7 @@
 # Tests
 
 Authenticated local/Cloud workflows are separately opt-in. See
-[the setup, scenario matrix and verification limits](../website-tests/README.md).
+[the setup, scenario matrix and verification limits](website/README.md).
 `npm run test:authenticated` checks the harness without live accounts;
 `npm run authenticated -- dry-run --target live` previews scoped live cases.
 

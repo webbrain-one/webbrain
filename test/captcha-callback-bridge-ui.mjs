@@ -8,7 +8,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
-import { BidiSession } from '../firefox-companion/session.mjs';
+import { BidiSession } from '../src/firefox-companion/session.mjs';
 
 const sitekey = '10000000-ffff-ffff-ffff-000000000001';
 const server = createServer((req, res) => {

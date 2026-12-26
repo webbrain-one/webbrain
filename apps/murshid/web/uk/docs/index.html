@@ -1,0 +1,251 @@
+<!doctype html>
+<!-- Written by scripts/i18n/build.mjs from web/docs/index.html and scripts/i18n/uk.json: edit those, then run npm run web:i18n. -->
+<html lang="uk" data-hero="yellow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Документація Murshid — Розклади, ⌘T WebBrain, Блокувальник і Локальний MCP</title>
+<meta name="description" content="Повний посібник Murshid: перемикання Chrome і Arc, WebBrain у ⌘T, сон вкладок, HTTPS-Only, блокування реклами та локальний MCP (--mcp).">
+<meta name="theme-color" content="#e2aa3a">
+<script>
+  try {
+    if (localStorage.getItem('murshid-hero') === 'red') {
+      document.documentElement.dataset.hero = 'red';
+      document.querySelector('meta[name="theme-color"]').content = '#9e1b2b';
+    }
+  } catch {}
+</script>
+<meta property="og:title" content="Документація Murshid та посібник з агентів">
+<meta property="og:description" content="Класичний Chrome чи панель Arc, WebBrain у ⌘T, Суворий режим, HTTPS-Only і локальний сокет MCP.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Murshid">
+<meta property="og:url" content="https://murshid.one/uk/docs/">
+<meta property="og:image" content="https://murshid.one/art/murshid-social.png">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://murshid.one/uk/docs/">
+<link rel="alternate" hreflang="en" href="https://murshid.one/docs/">
+<link rel="alternate" hreflang="tr" href="https://murshid.one/tr/docs/">
+<link rel="alternate" hreflang="ar" href="https://murshid.one/ar/docs/">
+<link rel="alternate" hreflang="fa" href="https://murshid.one/fa/docs/">
+<link rel="alternate" hreflang="hi" href="https://murshid.one/hi/docs/">
+<link rel="alternate" hreflang="az" href="https://murshid.one/az/docs/">
+<link rel="alternate" hreflang="he" href="https://murshid.one/he/docs/">
+<link rel="alternate" hreflang="el" href="https://murshid.one/el/docs/">
+<link rel="alternate" hreflang="ru" href="https://murshid.one/ru/docs/">
+<link rel="alternate" hreflang="uk" href="https://murshid.one/uk/docs/">
+<link rel="alternate" hreflang="ku" href="https://murshid.one/ku/docs/">
+<link rel="alternate" hreflang="bg" href="https://murshid.one/bg/docs/">
+<link rel="alternate" hreflang="ro" href="https://murshid.one/ro/docs/">
+<link rel="alternate" hreflang="ka" href="https://murshid.one/ka/docs/">
+<link rel="alternate" hreflang="x-default" href="https://murshid.one/docs/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .55 0"/>
+    </filter>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Перейти до вмісту</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="../" aria-label="Головна сторінка Murshid">
+    <img src="../../art/murshid-icon.svg" alt="" width="34" height="34">
+    <span lang="en">Murshid</span>
+    <span class="badge" title="Murshid — це експериментальна версія">Прев’ю</span>
+  </a>
+  <div class="nav-end">
+    <a class="nav-link" href="../arc/">Для користувачів Arc</a>
+    <a class="nav-link" href="./" aria-current="page">Документація</a>
+    <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="Murshid на GitHub"><svg><use href="#i-github"/></svg></a>
+    <a class="button small" href="../#get"><span>Завантажити Murshid</span></a>
+    <details class="lang" data-lang>
+      <summary aria-label="Мова: українська"><svg><use href="#i-globe"/></svg><span lang="en" data-lang-code>UK</span></summary>
+      <ul>
+        <li><a href="../../docs/" hreflang="en" lang="en" data-lang-link="en">English</a></li>
+        <li><a href="../../tr/docs/" hreflang="tr" lang="tr" data-lang-link="tr">Türkçe</a></li>
+        <li><a href="../../ar/docs/" hreflang="ar" lang="ar" dir="rtl" data-lang-link="ar">العربية</a></li>
+        <li><a href="../../fa/docs/" hreflang="fa" lang="fa" dir="rtl" data-lang-link="fa">فارسی</a></li>
+        <li><a href="../../hi/docs/" hreflang="hi" lang="hi" data-lang-link="hi">हिन्दी</a></li>
+        <li><a href="../../az/docs/" hreflang="az" lang="az" data-lang-link="az">Azərbaycanca</a></li>
+        <li><a href="../../he/docs/" hreflang="he" lang="he" dir="rtl" data-lang-link="he">עברית</a></li>
+        <li><a href="../../el/docs/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
+        <li><a href="../../ru/docs/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
+        <li><a href="./" hreflang="uk" lang="uk" data-lang-link="uk" aria-current="page">Українська</a></li>
+        <li><a href="../../ku/docs/" hreflang="ku" lang="ku" data-lang-link="ku">Kurdî</a></li>
+        <li><a href="../../bg/docs/" hreflang="bg" lang="bg" data-lang-link="bg">Български</a></li>
+        <li><a href="../../ro/docs/" hreflang="ro" lang="ro" data-lang-link="ro">Română</a></li>
+        <li><a href="../../ka/docs/" hreflang="ka" lang="ka" data-lang-link="ka">ქართული</a></li>
+      </ul>
+    </details>
+    <button class="hue" type="button" data-hue aria-pressed="false" aria-label="Показати верхню частину червоним" title="Зробити верхню частину червоною" data-to-red="Зробити верхню частину червоною" data-to-yellow="Зробити верхню частину жовтою"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="subhero" aria-labelledby="docs-hero-title">
+  <div class="hero-grain" aria-hidden="true"><svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
+  <div class="hero-rays" aria-hidden="true"></div>
+  <div class="subhero-inner">
+    <p class="eyebrow">Довідник і Агенти</p>
+    <h1 id="docs-hero-title">Всередині <em>Murshid.</em></h1>
+    <p class="lede">Як Murshid поєднує звичний Chromium, опціональні простори Arc, інтеграцію WebBrain у <code>⌘T</code>, захист та локальний MCP.</p>
+    <div class="cta">
+      <a class="button" href="#mcp"><span>Налаштування локального MCP</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
+      <a class="button ghost" href="../arc/">Переходите з Arc?</a>
+    </div>
+  </div>
+</section>
+
+<div class="border-band" aria-hidden="true"></div>
+
+<div class="docs-shell">
+  <aside class="docs-toc" aria-label="Documentation sections">
+    <h2>Зміст</h2>
+    <ul>
+      <li><a href="#layouts">Розклади Chrome та Arc</a></li>
+      <li><a href="#command-bar">Командний рядок і WebBrain</a></li>
+      <li><a href="#tabs">Вкладки, Сон, Peek та Boost</a></li>
+      <li><a href="#privacy">Adblock, HTTPS-Only та Приватність</a></li>
+      <li><a href="#mcp">Зовнішні агенти (Локальний MCP)</a></li>
+      <li><a href="#shortcuts">Гарячі клавіші</a></li>
+    </ul>
+  </aside>
+
+  <div class="docs-main">
+    <section class="doc-card" id="layouts">
+      <p class="num">01 · Розклад</p>
+      <h2>Класичний Chrome або Панель Arc</h2>
+      <p>Під час першого запуску Murshid питає про бажаний розклад і дозволяє перемикатися в один клік у <code>murshid://settings</code>, меню Вигляд або <code>&gt;</code> без закриття вкладок.</p>
+      <ul>
+        <li><strong>Класичний Chrome:</strong> горизонтальні вкладки, кольорові групи та бічна панель WebBrain.</li>
+        <li><strong>Панель Arc:</strong> вертикальна панель із Просторами, Улюбленими, Закріпленими теками, вкладками Сьогодні та <strong>автоархівом за 24 год</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="command-bar">
+      <p class="num">02 · ⌘T + Рядок</p>
+      <h2>Пошук, команди та WebBrain в одному рядку</h2>
+      <p>Натисніть <code>Cmd/Ctrl+L</code> або <code>Cmd/Ctrl+K</code> будь-де — а в режимі Arc <code>Cmd/Ctrl+T</code> одразу відкриває командний рядок.</p>
+      <ul>
+        <li><strong>WebBrain Ask і Act:</strong> почніть із <code>@</code>, <code>?</code>, <code>/ask</code> чи <code>/act</code> (або оберіть <strong>Запитати WebBrain</strong>), щоб передати запит просто до панелі WebBrain.</li>
+        <li><strong>Пошук сайтами за Tab:</strong> введіть <code>yt</code>, <code>gh</code>, <code>wiki</code>, <code>mdn</code>, <code>npm</code>, <code>reddit</code>, <code>g</code> або <code>ddg</code> і натисніть <kbd>Tab</kbd>.</li>
+        <li><strong>Швидкі режими:</strong> префікс <code>&gt;</code> для дій браузера та <code>%</code> для вкладок, із локальним навчанням ранжування.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="tabs">
+      <p class="num">03 · Вкладки й Полотно</p>
+      <h2>Сон вкладок, Peek, Boost та Полотна</h2>
+      <ul>
+        <li><strong>Сон і вивантаження:</strong> неактивні фонові вкладки заморожуються через 30 хв і вивантажуються через 4 год, прокидаючись за кліком.</li>
+        <li><strong>Відновлення сесії:</strong> атомарні знімки повертають вікна, межі, групи та Простори (окрім Інкогніто).</li>
+        <li><strong>Peek (<code>Shift+клік</code>):</strong> відкриває посилання у спливаючій картці; <kbd>Esc</kbd> закриває, <kbd>Cmd/Ctrl+O</kbd> перетворює на вкладку.</li>
+        <li><strong>Boost і Полотна:</strong> стилі CSS/JS і Shadow-DOM стирач у <code>murshid://boost</code>, локальні нотатки й малюнки в <code>murshid://easel</code>.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="privacy">
+      <p class="num">04 · Захист</p>
+      <h2>Режими Adblock, HTTPS-Only та Інкогніто</h2>
+      <ul>
+        <li><strong>Блокування реклами:</strong> EasyList, EasyPrivacy та Unbreak зі щитом сайту, <strong>Суворим</strong> режимом, власними правилами й списками.</li>
+        <li><strong>HTTPS-Only:</strong> автоматично підвищує HTTP-запити (крім <code>localhost</code>/локальних мереж), ловить цикли зниження й показує <em>Продовжити на HTTP-сайт</em>.</li>
+        <li><strong>Спокійні дозволи й Інкогніто:</strong> верхня панель із запам’ятовуванням за доменом; Інкогніто (<kbd>Cmd/Ctrl+Shift+N</kbd>) не зберігає історії.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="mcp">
+      <p class="num">05 · Агенти</p>
+      <h2>Локальний MCP для зовнішніх агентів</h2>
+      <p>Murshid може працювати як локальний MCP-сервер (вимкнено за замовчуванням), щоб Claude Code, Cursor чи Codex читали сторінки без жодного відкритого TCP-порту.</p>
+
+      <h3>Підключення через stdio-міст</h3>
+      <p>Увімкніть <strong>Зовнішні агенти (MCP)</strong> у <code>murshid://settings</code> і скопіюйте конфіг у клієнт MCP:</p>
+      <pre class="code-block"><code>{
+  "mcpServers": {
+    "murshid": {
+      "command": "/path/to/Murshid",
+      "args": ["--mcp"]
+    }
+  }
+}</code></pre>
+      <p><code>--mcp</code> передає JSON-RPC 2.0 через stdin/stdout до запущеного Murshid крізь приватний Unix-сокет (<code>&lt;profile&gt;/mcp.sock</code>, права <code>0600</code>) або канал Windows.</p>
+
+      <h3>Вбудовані межі безпеки</h3>
+      <ul>
+        <li><strong>Підтвердження клієнта:</strong> новий агент потребує явного схвалення в панелі браузера перед викликом інструментів.</li>
+        <li><strong>Ізоляція приватного й внутрішнього:</strong> Інкогніто та внутрішні адреси (<code>murshid://</code>, <code>file://</code>, <code>chrome://</code>, <code>chrome-extension://</code>) заблоковані.</li>
+        <li><strong>Захист паролів і заголовків:</strong> паролі маскуються й розмиваються, auth/cookie заголовки вирізаються, а <code>page_eval</code>/<code>history_search</code> вмикаються вручну.</li>
+        <li><strong>Помітна кнопка Стоп:</strong> дії зі зміною сторінки показують спливаючу плашку <em>«&lt;Agent&gt; is using Murshid»</em> із миттєвою кнопкою <strong>Зупинити</strong>.</li>
+      </ul>
+
+      <h3>Доступні MCP-інструменти (19)</h3>
+      <ul class="tool-pills">
+        <li>tabs_list</li><li>tab_open</li><li>tab_focus</li><li>tab_close</li><li>tab_move</li><li>group_create</li>
+        <li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
+        <li>page_screenshot</li><li>page_console</li><li>page_network</li><li>page_batch</li><li>permissions_pending</li>
+        <li>page_eval</li><li>history_search</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="shortcuts">
+      <p class="num">06 · Довідка</p>
+      <h2>Гарячі клавіші</h2>
+      <p>Пошук (<kbd>Mod+F</kbd>), палітра (<kbd>Mod+K</kbd>) і збереження/панель (<kbd>Mod+S</kbd>) спершу віддаються вебсайту.</p>
+      <table class="kv-table">
+        <thead>
+          <tr>
+            <th>Клавіші</th>
+            <th>Дія</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>T</kbd></td><td>Командний рядок (Arc) або Нова вкладка (Класика)</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>L</kbd> / <kbd>K</kbd></td><td>Фокус в адресний / командний рядок (<code>@</code>, <code>/act</code>, <code>&gt;</code>, <code>%</code>)</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>S</kbd> / <kbd>\</kbd></td><td>Сховати/показати панель Arc</td></tr>
+          <tr><td><kbd>Shift</kbd> + Click</td><td>Відкрити в Peek (<kbd>Esc</kbd> закрити, <kbd>Cmd/Ctrl+O</kbd> у вкладку)</td></tr>
+          <tr><td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd></td><td>Відкрити/закрити бічну панель WebBrain</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd></td><td>Відкрити вікно Інкогніто</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd></td><td>Повернути останню закриту вкладку</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-mark" aria-hidden="true"><span class="arabic" lang="ar">مرشد</span></div>
+  <div class="footer-row">
+    <a class="brand" href="../"><img src="../../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
+    <nav aria-label="Нижня частина сторінки">
+      <a href="../">Головна</a>
+      <a href="../arc/">Для користувачів Arc</a>
+      <a href="https://webbrain.one" lang="en">WebBrain</a>
+      <a href="https://webbrain.one/companion/" lang="en">Companion</a>
+      <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
+      <a href="https://webbrain.one/privacy">Конфіденційність</a>
+    </nav>
+    <p>GPL-3.0-or-later · Браузер Chromium із відкритим кодом і вбудованим WebBrain.</p>
+  </div>
+</footer>
+
+<script src="../../site.js" defer></script>
+</body>
+</html>

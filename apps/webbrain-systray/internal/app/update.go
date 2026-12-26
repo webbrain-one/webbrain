@@ -27,6 +27,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"github.com/esokullu/webbrain-systray/internal/access"
 	"github.com/esokullu/webbrain-systray/internal/d1"
 	"github.com/esokullu/webbrain-systray/internal/download"
 	"github.com/esokullu/webbrain-systray/internal/logx"
@@ -463,7 +464,10 @@ func (a *App) autoInstallDue() bool {
 // work for a client, no open panel, no local or decision model being
 // installed or started, no sign-in in progress.
 func (a *App) idleFor() time.Duration {
-	if a.activeReqs.Load() > 0 || a.listeners() > 0 || a.Local.Busy() || a.loginPending() {
+	if a.activeReqs.Load() > 0 || a.listeners() > 0 || a.Local.Busy() || a.Speech.Busy() || a.loginPending() {
+		return 0
+	}
+	if v := a.voiceStatus(); v.Enabled && v.Phase != "ready" {
 		return 0
 	}
 	switch a.D1.Status().Phase {
@@ -494,13 +498,13 @@ func clientWork(c *gin.Context) bool {
 		return false
 	}
 	if c.IsWebsocket() {
-		return apiPath(p)
+		return access.ModelPath(p)
 	}
 	switch c.Request.Method {
 	case http.MethodGet, http.MethodHead, http.MethodOptions:
 		return false
 	}
-	return apiPath(p) || strings.HasPrefix(p, "/companion/")
+	return access.ModelPath(p) || strings.HasPrefix(p, "/companion/")
 }
 
 // activity records use of the companion for the automatic update. A request

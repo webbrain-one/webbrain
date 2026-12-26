@@ -10,6 +10,8 @@ import (
 	"net/url"
 	"strings"
 	"time"
+
+	"github.com/esokullu/webbrain-systray/internal/settings"
 )
 
 // Mgmt is a small client for the embedded proxy's v8 management API.
@@ -20,8 +22,25 @@ type Mgmt struct {
 	http   *http.Client
 }
 
+// ConnectTerminal attaches to an existing terminal server. Local clients
+// already have keyless access to /v1/models.
+func ConnectTerminal(port int, password string) (*Mgmt, error) {
+	base := fmt.Sprintf("http://127.0.0.1:%d", port)
+	m := newMgmt(base, password, "")
+	probe := *m.http
+	probe.Timeout = 2 * time.Second
+	if password == "" || !healthReady(&probe, base+"/healthz-companion", settings.InstanceID(password)) {
+		return nil, fmt.Errorf("could not verify the running wbc server on port %d", port)
+	}
+	return m, nil
+}
+
 func newMgmt(base, pass, apiKey string) *Mgmt {
-	return &Mgmt{base: base, pass: pass, apiKey: apiKey, http: &http.Client{Timeout: 60 * time.Second}}
+	return &Mgmt{base: base, pass: pass, apiKey: apiKey, http: &http.Client{
+		Timeout: 60 * time.Second,
+		// Management requests must stay on the original loopback listener.
+		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+	}}
 }
 
 type APIError struct {
@@ -146,8 +165,21 @@ type LoginStart struct {
 }
 
 func (m *Mgmt) StartLogin(ctx context.Context, provider string) (LoginStart, error) {
+	return m.startLogin(ctx, provider, true)
+}
+
+// StartTerminalLogin skips the SDK's wildcard callback listener. The CLI
+// handles the redirect on loopback or accepts a pasted URL over SSH.
+func (m *Mgmt) StartTerminalLogin(ctx context.Context, provider string) (LoginStart, error) {
+	return m.startLogin(ctx, provider, false)
+}
+
+func (m *Mgmt) startLogin(ctx context.Context, provider string, webUI bool) (LoginStart, error) {
 	var out LoginStart
-	q := url.Values{"provider": {provider}, "is_webui": {"true"}}
+	q := url.Values{"provider": {provider}}
+	if webUI {
+		q.Set("is_webui", "true")
+	}
 	err := m.do(ctx, http.MethodGet, "/v8/management/oauth/auth-url?"+q.Encode(), nil, &out)
 	return out, err
 }

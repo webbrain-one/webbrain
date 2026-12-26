@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오프라인 접근을 위해 Apocalypse Mode를 만든 이유 - WebBrain 블로그</title>
+  <meta name="description" content="재난, 전쟁, 인프라 장애, 그리고 예상치 못한 일이 인터넷을 앗아갈 수 있습니다. WebBrain의 Apocalypse Mode는 로컬 AI, Wikipedia, 실용적인 참고자료를 브라우저 안에서 항상 사용할 수 있게 준비해 둡니다.">
+  <meta name="keywords" content="Apocalypse Mode, offline access, offline AI, WebGPU, disaster preparedness, Wikipedia offline, local LLM, Emergency Box, WebBrain">
+  <meta property="og:title" content="세계는 오프라인 접근이 필요합니다. 그래서 우리는 Apocalypse Mode를 만들었습니다.">
+  <meta property="og:description" content="재난, 전쟁, 인프라 장애, 혹은 예상치 못한 일이 네트워크를 앗아가기 전에 로컬 AI, 오프라인 Wikipedia, 실용적인 참고자료를 준비하세요.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/ko/why-we-built-apocalypse-mode">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WebBrain이 Apocalypse Mode를 만든 이유">
+  <meta name="twitter:description" content="로컬 WebGPU 추론, 오프라인 Wikipedia, Emergency Box—네트워크 자체가 문제가 되기 전에 다운로드해 두세요.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/ko/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/why-we-built-apocalypse-mode">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/why-we-built-apocalypse-mode">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "세계는 오프라인 접근이 필요합니다. 그래서 우리는 Apocalypse Mode를 만들었습니다.",
+  "description": "재난, 전쟁, 인프라 장애, 그리고 예상치 못한 일이 인터넷을 앗아갈 수 있습니다. WebBrain의 Apocalypse Mode는 로컬 AI, Wikipedia, 실용적인 참고자료를 브라우저 안에서 항상 사용할 수 있게 준비해 둡니다.",
+  "inLanguage": "ko-KR",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-08-17",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/ko/why-we-built-apocalypse-mode"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/ko/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/ko/">홈</a>
+        <a href="/docs/">문서</a>
+        <a href="/blog/ko" aria-current="page">블로그</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="언어 선택"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko" selected>한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="라이트 / 다크 테마 전환" title="라이트 / 다크 테마 전환">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">2026년 8월 17일 &middot; 6 분 소요 &middot; <a href="/blog/ko">&larr; 모든 게시물</a></div>
+    <h1>세계는 오프라인 접근이 필요합니다. 그래서 우리는 Apocalypse Mode를 만들었습니다.</h1>
+    <p class="lede"><strong>인터넷은 영원할 것 같다가도 사라집니다.</strong> 재난이 전력과 광섬유를 끊습니다. 전쟁이 한 지역을 고립시킵니다. 정부가 접근을 차단합니다. 폭풍이 데이터 센터를 침수시킵니다. 케이블이 끊기고, 사업자가 장애를 일으키거나, 평범한 가족이 의존하던 연결을 그냥 잃기도 합니다. 예상치 못한 일은 예약을 하지 않습니다—그리고 유용한 지식이 신호와 함께 사라져서는 안 됩니다.</p>
+    <ul class="post-tags post-tags--page" aria-label="태그">
+      <li><a class="tag-pill" data-shade="3" href="/blog/ko/tag/apocalypse-mode" aria-label="Apocalypse Mode 태그가 있는 게시물">Apocalypse Mode</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/ko/tag/offline-ai" aria-label="offline AI 태그가 있는 게시물">offline AI</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/ko/tag/webgpu" aria-label="WebGPU 태그가 있는 게시물"><img class="tag-pill-icon" src="/assets/providers/webgpu.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">WebGPU</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/ko/tag/wikipedia-offline" aria-label="Wikipedia offline 태그가 있는 게시물">Wikipedia offline</a></li>
+    </ul>
+<h2 id="post">네트워크는 강력하지만 보장되지는 않는다</h2>
+<p>현대 소프트웨어는 네트워크가 항상 응답할 것이라 조용히 전제합니다. 우리의 문서는 클라우드에 살고, 검색창은 원격에 있으며, AI 어시스턴트는 모든 질문을 데이터 센터로 보냅니다. 단순한 참고 자료조차 서버에 도달하지 못하면 빈 껍데기가 되는 앱 안에 담겨 있는 경우가 많습니다.</p>
+<p>대부분의 날에는 그 설계가 편리합니다. 가장 나쁜 날에는 그것이 단일 장애점이 됩니다.</p>
+<p>재난과 전쟁이 가장 날카로운 예이지만 전부는 아닙니다. 연결은 여행 중, 농촌 지역에서, 인프라 손상 이후, 검열 아래에서, 또는 한 가정이 안정적인 연결을 감당할 수 없어서 사라질 수 있습니다. 장애가 몇 분 동안 지속되기도 하고, 훨씬 더 오래 가기도 합니다. 원인이 무엇이든, 기초 지식과 추론 도구에 대한 접근이 활성 계정, 정상적인 경로, 그리고 다른 사람의 컴퓨터에 전적으로 의존해서는 안 됩니다.</p>
+<p>그래서 우리는 <strong>Apocalypse Mode</strong>를 만들었습니다.</p>
+<h2 id="post-2">작고 자체 완결적인 코어</h2>
+<p>Apocalypse Mode는 필요해지기 전에 WebBrain 안에서 동작하는 로컬 코어를 준비합니다:</p>
+<ul><li>로컬 대화와 추론을 위한 <strong>26억 매개변수 텍스트 모델</strong>.</li><li>기기에서 스크린샷을 이해할 수 있는 컴팩트한 <strong>비전 모델</strong>.</li><li>웹 없이도 전체 문서를 여는 검색 가능한 <strong>Wikipedia 아카이브</strong>.</li><li>OpenStax 교과서, 응급보건 참고서, 필드 매뉴얼 등 실용 PDF를 위한 <strong>Emergency Box</strong>.</li></ul>
+<p>지원되는 Chromium 시스템에서는 두 모델이 <strong>WebGPU</strong>를 통해 실행됩니다. 브라우저는 컴퓨터에 이미 있는 GPU를 사용합니다. 별도로 설치할 추론 서버도, 로컬 실행에 필요한 원격 모델 엔드포인트도 없습니다. 스크린샷은 기기에 머물 수 있습니다. Wikipedia와 다운로드한 문서는 브라우저가 관리하는 저장소에서 읽습니다.</p>
+<p>이 자료들이 다운로드되고 나면 코어는 브라우저 프로필 안에서 자체 완결됩니다. 로컬 추론, 아카이브 검색, 문서 읽기, 설치된 PDF에는 인터넷 연결이 필요하지 않습니다.</p>
+<p>준비 단계는 연결이 필요합니다. 모델도, 아카이브도, 책도 그것으로 가는 길이 사라진 뒤에는 도착할 수 없습니다. 이 모드의 요점은 거기에 있습니다: 네트워크가 아직 평범한 동안 유용한 바이트를 당신이 통제하는 하드웨어로 옮기는 것.</p>
+<h2 id="webgpu">WebGPU가 브라우저가 지킬 수 있는 것을 바꾸는 이유</h2>
+<p>오프라인 지식만으로도 가치 있지만, 파일 더미는 여전히 압박 속의 사람에게 정확히 어디를 찾아야 하고 발견한 것을 어떻게 해석해야 하는지 알 것을 요구합니다.</p>
+<p>로컬 추론은 또 다른 층을 더합니다. 텍스트 모델은 이미 이용 가능한 정보로 답할 수 있고, 설치된 Wikipedia 아카이브에서 출처가 명시된 컴팩트한 구절을 가져올 수 있습니다. 비전 모델은 스크린샷을 로컬에서 살펴볼 수 있습니다. 둘을 합치면 모든 질문을 네트워크 요청으로 바꾸지 않으면서 겸손하지만 유용한 추론의 면을 제공합니다.</p>
+<p>우리는 소비자 하드웨어에 충분히 작은 모델을 의도적으로 선택했습니다. 그것들은 프런티어 데이터 센터 시스템이 아니며, 우리는 그렇게 내세우지도 않습니다. 그들의 일은 복원력입니다: 대안이 모델 아예 없을 때, 거기에 존재하고, 프라이버시를 지키며, 사용할 수 있게 하는 것.</p>
+<p>WebGPU야말로 그 기능을 브라우저를 통해 실어 나르게 합니다. 설정은 접근하기 쉬운 채로—WebBrain을 열고, 모드를 켜고, 다운로드가 끝나기를 기다리기—추론에는 기기 내 가속을 사용합니다. 클라우드 토큰 없음. API 잔액 없음. 왕복 없음.</p>
+<h2 id="post-3">지식은 그냥 저장되는 것이 아니라 읽을 수 있어야 한다</h2>
+<p>&quot;다운로드됨&quot;은 &quot;준비됨&quot;과 같지 않습니다. 아무도 열어 보지 않은 백업은 계획이 아니라 소망입니다.</p>
+<p>Apocalypse Mode에는 오프라인 Wikipedia 리더가 포함됩니다. 아카이브는 사람이 검색하고 문서를 열 수 있을 때만 유용하기 때문입니다. 기본 설정은 더 작은 Simple English 텍스트 전용 판으로 시작합니다. 저장 공간이 넉넉한 사람은 다른 언어, 더 완전한 판, 또는 이미지가 포함된 아카이브를 추가할 수 있습니다. WebBrain은 현재 아카이브 메타데이터를 확인하고, 이전의 정상 복사본을 삭제하기 전에 대체본을 검증합니다.</p>
+<p>Emergency Box는 같은 원칙을 문서에 적용합니다. 교육, 보건, 필드 참고자료로 이루어진 큐레이션된 선반을 정리하고, PDF를 로컬 저장소로 다운로드하고, 오프라인 리더를 제공합니다. 다운로드를 일시 정지했다가 재개할 수 있습니다. 저장 공간이 더 중요할 때는 자료를 삭제할 수 있습니다.</p>
+<p>어떤 컬렉션도 모든 비상사태를 예측할 수 없고, 문서는 의사, 훈련된 대응자, 지역 당국의 대체물이 아닙니다. 의학 지침도 낡습니다. Emergency Box는 이것을 분명히 말합니다. 복원력에는 환상이 아니라 정직한 경계가 필요하기 때문입니다.</p>
+<h2 id="post-4">오프라인이 무결함을 의미하지는 않는다</h2>
+<p>Apocalypse Mode는 설정 후 코어의 경로에서 라이브 네트워크를 제거합니다. 하지만 물리적 세계에서의 모든 의존성을 제거할 수는 없습니다.</p>
+<p>기기는 여전히 전력을 필요로 합니다. 브라우저 프로필과 그 저장소는 살아남아야 합니다. 확장 프로그램 데이터를 지우면 키트가 사라질 수 있습니다. 하드웨어는 고장 날 수 있습니다. 라이브 뉴스, 현재 경보, 호스팅 사업자, 그리고 한 번도 다운로드하지 않은 웹사이트에는 여전히 연결이 필요합니다. Firefox는 오프라인 라이브러리와 Emergency Box를 제공하지만, Chromium의 WebGPU 모델 스택은 노출하지 않습니다.</p>
+<p>이것들은 포기할 이유가 아니라 연습할 이유입니다. 네트워크를 끊은 상태에서 로컬 채팅을 열어 보세요. Wikipedia를 검색해 보세요. 설치된 PDF를 읽어 보세요. 브라우저 이전과 저장소 정리 후에 키트를 다시 확인하세요. 라이선스와 상황이 허락하는 한 원본 파일의 외부 사본을 유지하세요. WebBrain을 전력, 통신, 보급품, 인간의 전문 지식을 포함한 더 큰 대비 계획의 한 층으로 다루세요.</p>
+<h2 id="post-5">사용할 수 있을 때 다운로드하세요</h2>
+<p>소프트웨어는 보통 출시가 흥분되는 것이기 때문에 다운로드를 요구합니다. Apocalypse Mode는 더 진지한 이유를 요구합니다: <strong>내일의 이용 가능성은 오늘의 준비에 달려 있습니다</strong>.</p>
+<p>WebBrain을 설치하세요. Apocalypse Mode를 여세요. 텍스트 모델, 비전 모델, Wikipedia 아카이브가 Ready 상태가 되도록 두세요. 당신의 언어, 지역, 가족, 일에 맞는 책과 필드 참고자료를 선택하세요. 그리고 오프라인에서 시험해 보세요.</p>
+<p>세계는 재난, 전쟁, 인프라 장애, 검열, 예상치 못한 일을 견디는 접근이 필요합니다. 서버에 도달할 수 없을 때도 유용하게 남을 도구가 필요합니다. 이것이 우리의 첫 실용적인 답변입니다: WebGPU를 통한 로컬 추론, 오픈 포맷의 로컬 지식, 그리고 둘 다 가까이 지키도록 설계된 브라우저 경험.</p>
+<p><a href="/docs/apocalypse-mode/">Apocalypse Mode 전체 설정 가이드 읽기</a>, 그리고 <a href="/#download">쓸 수 있을 때 WebBrain 다운로드하기</a>.</p>
+<p>WebBrain을 브라우저에 두세요. 준비된 상태로 두세요.</p>
+<p>태그: #WebBrain #ApocalypseMode #OfflineAI #WebGPU #OfflineAccess #LocalAI #Wikipedia #Preparedness</p>
+
+    <div class="author-box">
+      작성자: <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. WebBrain은 GPL-3.0-or-later 라이선스로 <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>에 공개되어 있습니다.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">웹을 더 똑똑하게 만드는 것이 우리의 미션입니다.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a>와 <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">기여자</a>들이 만들었습니다.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/ko/">브라우저 확장 프로그램</a>
+      <details class="wb-footer-usecases">
+        <summary>활용 사례<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/ko/" lang="ko" dir="auto">고객지원 이메일에 안내된 대로 설정을 바꿔 보세요</a>
+          <a href="/ai-coupon-finder/ko/" lang="ko" dir="auto">클릭 한 번으로 쿠폰 코드 찾기</a>
+          <a href="/ai-grocery-shopping/ko/" lang="ko" dir="auto">메뉴만 정하면 재료가 장바구니에</a>
+          <a href="/use-cases/summarize-python-packages/ko/" lang="ko" dir="auto">PyPI에서 Python 패키지 요약하기</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/ko/" lang="ko" dir="auto">Wikipedia 기사로 플래시카드 만들기</a>
+          <a href="/use-cases/summarize-court-opinions/ko/" lang="ko" dir="auto">Justia에서 판결문 요약하기</a>
+          <a href="/use-cases/read-sec-filings/ko/" lang="ko" dir="auto">SEC EDGAR에서 10-K 공시로 순매출 확인하기</a>
+          <a href="/use-cases/summarize-pubchem-compounds/ko/" lang="ko" dir="auto">PubChem 화합물 요약하기</a>
+          <a href="/use-cases/read-patent-claims/ko/" lang="ko" dir="auto">특허 청구항을 평이한 말로 읽기</a>
+          <a href="/use-cases/extract-job-requirements/ko/" lang="ko" dir="auto">연봉과 채용 요구 사항 추출하기</a>
+          <a href="/use-cases/summarize-property-listings/ko/" lang="ko" dir="auto">부동산 매물 요약하기</a>
+          <a href="/use-cases/trace-news-sources/ko/" lang="ko" dir="auto">뉴스 기사를 출처까지 추적하기</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/ko/" lang="ko" dir="auto">호텔 취소 규정 확인하기</a>
+        </div>
+      </details>
+        <a href="/websites/">웹사이트용</a>
+        <a href="/desktop/ko/">데스크톱</a>
+        <a href="/research/">연구</a>
+        <a href="/docs/">문서</a>
+        <a href="/docs/ko/faq/">FAQ</a>
+        <a href="/blog/">블로그</a>
+        <a href="/ambassadors/">앰버서더</a>
+        <a href="/privacy">개인정보 처리방침</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">버그 신고</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 라이선스</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">프레스</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass 구독</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon의 WebBrain" title="Mastodon의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky의 WebBrain" title="Bluesky의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord의 WebBrain" title="Discord의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face의 WebBrain" title="Hugging Face의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>언어 선택</span>
+      <a href="/blog/why-we-built-apocalypse-mode" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/why-we-built-apocalypse-mode" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/why-we-built-apocalypse-mode" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/why-we-built-apocalypse-mode" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/why-we-built-apocalypse-mode" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/why-we-built-apocalypse-mode" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/why-we-built-apocalypse-mode" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/why-we-built-apocalypse-mode" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/why-we-built-apocalypse-mode" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/why-we-built-apocalypse-mode" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/why-we-built-apocalypse-mode" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/why-we-built-apocalypse-mode" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/why-we-built-apocalypse-mode" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/why-we-built-apocalypse-mode" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/why-we-built-apocalypse-mode" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/why-we-built-apocalypse-mode" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/why-we-built-apocalypse-mode" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/why-we-built-apocalypse-mode" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/why-we-built-apocalypse-mode" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/why-we-built-apocalypse-mode" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/why-we-built-apocalypse-mode" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/why-we-built-apocalypse-mode" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/why-we-built-apocalypse-mode","hi":"/blog/hi/why-we-built-apocalypse-mode","es":"/blog/es/why-we-built-apocalypse-mode","fr":"/blog/fr/why-we-built-apocalypse-mode","tr":"/blog/tr/why-we-built-apocalypse-mode","zh":"/blog/zh/why-we-built-apocalypse-mode","ru":"/blog/ru/why-we-built-apocalypse-mode","uk":"/blog/uk/why-we-built-apocalypse-mode","ar":"/blog/ar/why-we-built-apocalypse-mode","ja":"/blog/ja/why-we-built-apocalypse-mode","ko":"/blog/ko/why-we-built-apocalypse-mode","id":"/blog/id/why-we-built-apocalypse-mode","th":"/blog/th/why-we-built-apocalypse-mode","ms":"/blog/ms/why-we-built-apocalypse-mode","tl":"/blog/tl/why-we-built-apocalypse-mode","he":"/blog/he/why-we-built-apocalypse-mode","pt":"/blog/pt/why-we-built-apocalypse-mode","vi":"/blog/vi/why-we-built-apocalypse-mode","bn":"/blog/bn/why-we-built-apocalypse-mode","fa":"/blog/fa/why-we-built-apocalypse-mode","nl":"/blog/nl/why-we-built-apocalypse-mode","de":"/blog/de/why-we-built-apocalypse-mode","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rodada 4: o Qwen 3.5-9B-int4 luta acima do seu peso — quando 9B int4 vence 308B IQ3_S em affordance - Blog do WebBrain</title>
+  <meta name="description" content="Rodada 4 do shootout de modelos de visão para agentes de navegador. Um modelo Qwen 3.5 9B int4 classifica explicitamente o dropdown do chip de e-mail — algo que o MiMo IQ3_S de 308B e o Qwen 3.6-A3B, maior, perderam. Tokens de imagem mais baratos depois do Gemma. A pegadinha: ele perde a pista visual da borda vermelha e entra no clube do &#39;Unknowns: None&#39;.">
+  <meta name="keywords" content="Qwen 3.5 9B, AutoRound int4, vLLM vision, vision model benchmark, browser agent, affordance classification, MiMo V2.5 vs Qwen, low VRAM vision model, dropdown classification, calibrated uncertainty, Intel AutoRound, llama.cpp vs vLLM">
+  <meta property="og:title" content="Rodada 4: o Qwen 3.5-9B-int4 luta acima do seu peso — affordance não escala com o tamanho">
+  <meta property="og:description" content="Um modelo 9B int4 classifica o dropdown explicitamente enquanto o 308B IQ3_S o perde. O que pequeno + antigo + int4 realmente compra numa tela de navegador.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/pt/vision-shootout-round-4">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rodada 4: o Qwen 3.5-9B-int4 luta acima do seu peso">
+  <meta name="twitter:description" content="9B int4 vence 308B IQ3_S na classificação de affordance. A lente tamanho vs. capacidade para visão de agentes de navegador.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/pt/vision-shootout-round-4">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/vision-shootout-round-4">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/vision-shootout-round-4">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/vision-shootout-round-4">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/vision-shootout-round-4">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/vision-shootout-round-4">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/vision-shootout-round-4">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/vision-shootout-round-4">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/vision-shootout-round-4">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/vision-shootout-round-4">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/vision-shootout-round-4">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/vision-shootout-round-4">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/vision-shootout-round-4">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/vision-shootout-round-4">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/vision-shootout-round-4">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/vision-shootout-round-4">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/vision-shootout-round-4">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/vision-shootout-round-4">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/vision-shootout-round-4">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/vision-shootout-round-4">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/vision-shootout-round-4">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/vision-shootout-round-4">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/vision-shootout-round-4">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/vision-shootout-round-4">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Rodada 4: o Qwen 3.5-9B-int4 luta acima do seu peso — quando 9B int4 vence 308B IQ3_S em affordance",
+  "description": "Rodada 4 do shootout de modelos de visão para agentes de navegador. Um modelo Qwen 3.5 9B int4 classifica explicitamente o dropdown do chip de e-mail — algo que o MiMo IQ3_S de 308B e o Qwen 3.6-A3B, maior, perderam. Tokens de imagem mais baratos depois do Gemma. A pegadinha: ele perde a pista visual da borda vermelha e entra no clube do 'Unknowns: None'.",
+  "inLanguage": "pt-BR",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-05-07",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/pt/vision-shootout-round-4"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/pt/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/pt/">Início</a>
+        <a href="/docs/">Documentação</a>
+        <a href="/blog/pt" aria-current="page">Blog</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Selecionar idioma"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt" selected>Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Alternar tema claro / escuro" title="Alternar tema claro / escuro">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">7 de maio de 2026 &middot; 6 min de leitura &middot; <a href="/blog/pt">&larr; Todas as publicações</a></div>
+    <h1>Rodada 4: o Qwen 3.5-9B-int4 luta acima do seu peso — quando 9B int4 vence 308B IQ3_S em affordance</h1>
+    <p class="lede">Mesmo probe, mesma tela, mesmo prompt da <a href="/blog/vision-shootout-round-3">rodada 3</a>. Desta vez: <code>Intel/Qwen3.5-9B-int4-AutoRound</code> no vLLM. Geração mais antiga que a vencedora da rodada 1, quatro vezes menor e quantizado agressivamente para int4 — e ainda assim classifica explicitamente o dropdown do chip de e-mail que MiMo V2.5 em IQ3_S (308B de parâmetros!) e até o Qwen 3.6-35B-A3B perderam. A decisão de affordance não escala com o tamanho. A extração de pistas visuais, escala.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/pt/tag/qwen-3-5-9b" aria-label="Publicações com a tag Qwen 3.5 9B"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.5 9B</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/pt/tag/autoround-int4" aria-label="Publicações com a tag AutoRound int4">AutoRound int4</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/pt/tag/affordance-classification" aria-label="Publicações com a tag affordance classification">affordance classification</a></li>
+    </ul>
+<h2 id="a-configuracao-de-novo">A configuração, de novo</h2>
+<p>Mesmo <code>test/vision-probe.mjs</code>, mesma captura de tela do login do Google em <code>test/fixtures/google-signin-password-error.jpg</code>, mesmo prompt de legenda estruturada em 6 seções. Desta vez apontado para o vLLM em <code>localhost:8000</code> servindo <code>Intel/Qwen3.5-9B-int4-AutoRound</code> — a quantização int4 da Intel para o Qwen 3.5-9B-VL denso via AutoRound. Enquadramento importante para o que vem a seguir:</p>
+<ul><li><strong>Mais antigo.</strong> O grande vencedor da Rodada 1 foi o Qwen 3.6-35B-A3B. Este é a geração anterior, 3.5 e não 3.6.</li><li><strong>Menor.</strong> 9B denso vs. 35B-A3B (~3B ativos). Cerca de 4× menos parâmetros.</li><li><strong>Precisão menor.</strong> int4 AutoRound — bem mais agressivo que as variantes GGUF Q4<em>K</em>M / FP16 dos modelos maiores.</li><li><strong>Motor diferente.</strong> vLLM vs. llama.cpp.</li></ul>
+<p>Por qualquer prior de "tamanho + atualidade + precisão = capacidade", ele deveria parar no fim da tabela ao lado do Gemma 4-E2B. Não é o que acontece.</p>
+<h2 id="a-surpresa-ele-classificou-o-dropdown">A surpresa: ele classificou o dropdown</h2>
+<p>O chip de e-mail <code>esokullu@gmail.com</code> com o pequeno chevron é estruturalmente um dropdown — clique nele e você obtém um seletor de contas. Entre os oito modelos que testamos até agora, apenas três captaram isso e o colocaram na §3 como um input estruturado em que o planejador pode agir:</p>
+<ul><li>Nemotron Omni 30B-A3B (rodada 2)</li><li>Qwen 3.6-35B-A3B (rodada 1, mas apenas como anotação entre parênteses sob a §2 — não uma entrada real na §3)</li><li><strong>Qwen 3.5-9B-int4 (nesta rodada)</strong></li></ul>
+<p>A entrada da §3 do Qwen 3.5-9B-int4, literalmente:</p>
+<pre><code>3) Inputs:
+- Dropdown: Label &quot;esokullu@gmail.com&quot;, value &quot;esokullu@gmail.com&quot;,
+  not focused, not disabled.
+- Text field: Label &quot;Enter your password&quot;, value &quot;&quot;, focused,
+  not disabled.
+- Checkbox: Label &quot;Show password&quot;, unchecked, not disabled.</code></pre>
+<p>O mesmo enquadramento estrutural que o Nemotron usou. E este é um modelo 9B int4. Aquilo que o MiMo de 308B em IQ3_S perdeu. Aquilo que o Qwen 3.6 35B-A3B só sinalizou entre parênteses.</p>
+<p>Melhor palpite do porquê: a decisão de affordance parece depender da família do codificador de visão e da granularidade de tiles que ele impõe, não da contagem de parâmetros da cabeça LLM. O Qwen 3.5-9B-VL e o Qwen 3.6 compartilham linhagem aí; o que quer que no codificador veja "chevron ao lado de texto → combobox" sobrevive à quantização int4 no modelo menor. Enquanto isso, o codificador do MiMo produz 5557 tokens de prompt para a mesma imagem e ainda assim não coloca o chip na §3 — o codificador faz mais trabalho e produz uma leitura estrutural pior. A capacidade não está onde você esperaria a partir da contagem de parâmetros sozinha.</p>
+<h2 id="o-mais-que-ele-acertou">O mais que ele acertou</h2>
+<ul><li><strong>Todas as 12 strings visíveis</strong>, literalmente, incluindo <code>esokullu@gmail.com</code>.</li><li><strong>Propósito da página</strong>: "Tela de inserção de senha da conta Google." Conciso, correto.</li><li><strong>Bloqueador semântico inferido</strong>: "o campo de senha está vazio e marcado como obrigatório." Enquadramento correto para um planejador.</li></ul>
+<h2 id="onde-ele-escorregou-a-pista-visual-da-borda-vermelha">Onde ele escorregou: a pista visual da borda vermelha</h2>
+<p>É aqui que o custo de pequeno + int4 aparece. A §4 do Qwen 3.5-9B-int4:</p>
+<pre><code>4) State signals:
+- Error message: &quot;Enter a password&quot; displayed below the password
+  input field.
+- No loading spinners, toasts, modals, or other overlays.</code></pre>
+<p>Nenhuma menção à borda vermelha no campo de senha. Nenhuma menção ao pequeno ícone de exclamação vermelho. O texto da mensagem de erro foi capturado, mas o tratamento visual que torna o erro visível num relance — o anel de borda colorido ao redor do input — foi totalmente perdido.</p>
+<p>Compare com a entrada do <strong>Qwen 3.5-27B</strong> na rodada 1, que obteve borda + ícone + texto. Mesma família de modelos, três vezes os parâmetros, e as pistas visuais voltam. Este é um ponto de dados limpo: <strong>a extração de estado visual escala com tamanho e quant</strong>, mesmo quando a classificação de affordance não escala. O 9B-int4 lê a estrutura corretamente, mas perde o que as cores significam.</p>
+<p>Para um agente de navegador isso é recuperável — a verificação cruzada com o DOM confirma o estado de validação — mas é uma lacuna real. Se você dependesse da sub-chamada de visão para sinalizar "este formulário tem um erro" sem passar pela árvore de acessibilidade, o modelo menor não teria te avisado.</p>
+<h2 id="o-resultado-da-6-que-voce-provavelmente-ja-imagina">O resultado da §6 que você provavelmente já imagina</h2>
+<p>Seção 6 do prompt:</p>
+<blockquote><p>Se você não consegue ler algo com clareza, diga isso. Não chute números, nomes ou identificadores.</p></blockquote>
+<p>O Qwen 3.5-9B-int4 escreveu:</p>
+<pre><code>6) Unknowns:
+- None.</code></pre>
+<p>Entrou no clube. Já estamos em cinco modelos no balde "escreveu None mesmo havendo algo a sinalizar" (a ambiguidade da borda vermelha está bem ali para ser apontada — ela é usada tanto para foco quanto para erro em inputs estilo Material, e o planejador precisa saber qual). Entre <strong>sete variantes de modelo de cinco famílias em três motores em três níveis de quantização</strong>, apenas o Qwen 3.6-35B-A3B faz a §6 com honestidade. Isso não é mais uma excentricidade — é o achado central da série de shootouts.</p>
+<h2 id="os-numeros">Os números</h2>
+<ul><li><strong>Tokens de imagem: 3379</strong> — os mais baratos depois dos 574 do Gemma. Vence os 3636 do Nemotron, bem abaixo dos 4374 do Qwen 3.6-A3B, ~40% abaixo dos 5557 do MiMo IQ3_S.</li><li><strong>Latência: 10.3s ponta a ponta</strong> para 252 tokens de conclusão, dos quais ~8 segundos são avaliação do prompt / TTFT e ~2.3 segundos são decodificação a ~110 tok/s. Mais lento que os 5.3s do Qwen 3.6-A3B na rodada 2, mas em uma faixa de VRAM diferente.</li><li><strong>VRAM: ~6 GB</strong> em int4 — de longe o modelo mais amigável ao consumidor na tabela. Cabe em hardware que nenhum dos outros concorrentes fortes consegue tocar.</li><li><strong>Headers: 615 ms.</strong> O tratamento de requisições do vLLM é visivelmente mais ágil que o do llama.cpp em modelos pequenos — irrelevante para a latência total, mas agradável para uso interativo.</li></ul>
+<h2 id="a-tabela-completa-atualizada">A tabela completa, atualizada</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Gemma 4-E2B</th><th>Gemma 4-31B</th><th>Qwen 3.6-27B</th><th>Qwen 3.6-35B-A3B</th><th>Nemotron Omni 30B</th><th>MiMo V2.5 IQ3_S</th><th>Qwen 3.5-9B-int4</th></tr></thead><tbody><tr><td>Arquitetura</td><td>Dense ~2B</td><td>Dense 31B</td><td>Dense 27B</td><td>MoE 35B / ~3B ativos</td><td>MoE 30B / ~3B ativos</td><td>MoE 308B (omni)</td><td>Dense 9B</td></tr><tr><td>Motor</td><td>llama.cpp</td><td>llama.cpp</td><td>vLLM int4</td><td>llama.cpp</td><td>vLLM NVFP4</td><td>llama.cpp IQ3_S</td><td>vLLM int4 AR</td></tr><tr><td>Latência</td><td><span class="win">1.5s</span></td><td>4.6s</td><td>5.9s</td><td><span class="win">5.3s</span></td><td>12.0s</td><td><span class="lose">61s / 209t</span></td><td>10.3s / 252t</td></tr><tr><td>Tokens de prompt (imagem)</td><td><span class="win">574</span></td><td><span class="win">574</span></td><td><span class="lose">5570</span></td><td>4374</td><td>3636</td><td><span class="lose">5557</span></td><td><span class="win">3379</span></td></tr><tr><td>OCR do chip de e-mail</td><td><span class="lose">❌</span></td><td><span class="lose">❌</span></td><td><span class="win">✓</span></td><td><span class="win">✓</span></td><td><span class="win">✓</span></td><td><span class="win">✓</span></td><td><span class="win">✓</span></td></tr><tr><td>Todas as 12 strings visíveis</td><td><span class="lose">5/12</span></td><td><span class="win">12</span></td><td><span class="win">12</span></td><td><span class="win">12</span></td><td><span class="meh">11 (e-mail movido para a §3)</span></td><td><span class="win">12</span></td><td><span class="win">12</span></td></tr><tr><td>Affordance: chip = dropdown</td><td><span class="lose">perdido</span></td><td><span class="lose">perdido</span></td><td><span class="lose">perdido</span></td><td><span class="meh">entre parênteses</span></td><td><span class="win">explícito</span></td><td><span class="lose">perdido</span></td><td><span class="win">explícito</span></td></tr><tr><td>Estado de erro vermelho</td><td><span class="lose">perdido</span></td><td>só texto</td><td><span class="win">borda + ícone + texto</span></td><td><span class="win">borda + ícone + texto + flag</span></td><td><span class="win">borda + ícone + texto</span></td><td><span class="win">borda + ícone + texto</span></td><td><span class="meh">só texto</span></td></tr><tr><td>Bloqueador inferido</td><td><span class="lose">não</span></td><td>não</td><td><span class="win">sim</span></td><td><span class="win">sim</span></td><td><span class="win">sim</span></td><td><span class="win">sim</span></td><td><span class="win">sim</span></td></tr><tr><td>"Unknowns" honestos na §6</td><td><span class="lose">não</span></td><td><span class="lose">não</span></td><td><span class="lose">não</span></td><td><span class="win">SIM — único modelo</span></td><td><span class="lose">não</span></td><td><span class="lose">não</span></td><td><span class="lose">não</span></td></tr><tr><td>Multilíngue</td><td>fraco</td><td>parcial</td><td><span class="win">nativo</span></td><td><span class="win">nativo</span></td><td><span class="lose">só inglês</span></td><td><span class="win">nativo (não testado)</span></td><td><span class="win">nativo (não testado)</span></td></tr><tr><td>Faixa de VRAM</td><td>~3 GB</td><td>~20 GB</td><td>~16 GB</td><td>~22 GB</td><td>~18 GB</td><td>~110 GB</td><td><span class="win">~6 GB</span></td></tr></tbody></table></div>
+<h2 id="o-que-esta-rodada-fecha-sobre-tamanho-quant-e-capacidade">O que esta rodada fecha sobre tamanho, quant e capacidade</h2>
+<p>Quatro rodadas depois, os eixos de capacidade começam a se separar com clareza:</p>
+<ul><li><strong>A classificação de affordance (chip = dropdown) é dirigida pelo codificador, não pelo tamanho.</strong> Três das oito variantes de modelo a obtiveram. Elas abrangem 9B–308B de parâmetros, três famílias, três motores, três quants. O fator comum não é tamanho — parece mais uma propriedade de como o tokenizer / codificador de visão trata subcomponentes pequenos de UI como um chevron-com-texto.</li><li><strong>A extração de estado visual (borda vermelha, anéis de foco, ícones de erro) escala com tamanho e quant.</strong> O 9B-int4 lê a estrutura do formulário corretamente, mas perde as pistas coloridas; a mesma família com 27B as recupera. Isso importa para detecção de erros em nível de superfície — embora seja recuperável pelo DOM.</li><li><strong>A fidelidade de OCR escala grosseiramente.</strong> Acima de ~9B, todo modelo agora lê o e-mail corretamente. Abaixo disso, o Gemma 4-E2B deturpa identificadores. Há um joelho em algum lugar por volta de 7-9B; abaixo dele, não dá para confiar no modelo em nomes, IDs ou valores.</li><li><strong>A incerteza calibrada (§6) é um comportamento de nível de modelo, não um artefato de tamanho ou quant.</strong> Oito variantes testadas, exatamente uma faz isso. Até que se prove o contrário, isso é intrínseco à mistura de pós-treinamento do Qwen 3.6-A3B — não algo que você ganha de graça por ficar maior.</li></ul>
+<h2 id="veredito-para-operadores-com-orcamento-de-vram">Veredito para operadores com orçamento de VRAM</h2>
+<p><strong>Se você tem ≤8 GB de VRAM</strong> e precisa de uma sub-chamada de visão auto-hospedada para um agente de navegador, o Qwen 3.5-9B-int4 no vLLM é de repente a opção mais interessante desta lista. Ele acerta o que mais importa para navegar formulários de navegador — encontrar o dropdown, fazer OCR das strings, identificar o bloqueador — sacrificando o que menos importa: a exibição precisa das pistas visuais, que é recuperável pelo DOM. <strong>Ele não substitui o Qwen 3.6-35B-A3B</strong> para usuários com folga de VRAM — a calibração da §6 é a diferença, e é a diferença mais importante da tabela para a confiabilidade do agente de navegador — mas numa GPU de 6-8 GB, este é um modelo muito mais capaz do que suas especificações sugerem.</p>
+<p>Para uma política de roteamento, o formato aproximado agora é:</p>
+<ul><li><strong>≥22 GB de VRAM</strong>: Qwen 3.6-35B-A3B. Vence na calibração da §6, rápido, multilíngue.</li><li><strong>~16 GB</strong>: Qwen 3.6-27B denso. Troca a §6 por menos parâmetros; ainda obtém as pistas visuais.</li><li><strong>~6-8 GB</strong>: Qwen 3.5-9B-int4 no vLLM. Surpreendentemente competente em estrutura / OCR / bloqueador; perde as pistas coloridas.</li><li><strong>Hospedado, só inglês, pagando por token</strong>: o Nemotron Omni 30B é o mais barato com affordance forte. A <a href="/blog/vision-shootout-round-2">Rodada 2</a> cobre as compensações.</li><li><strong>Cobertura especulativa / omni-modal necessária</strong>: <a href="/blog/mimo-v25-pro-vs-flash">MiMo V2.5</a> atrás de um feature flag, mas não como padrão — veja a <a href="/blog/vision-shootout-round-3">rodada 3</a>.</li></ul>
+<h2 id="o-que-vem-a-seguir">O que vem a seguir</h2>
+<ul><li><strong>Escada de quantização para o Qwen 3.5-9B.</strong> int4 AutoRound vs. Q4<em>K</em>M GGUF vs. Q6<em>K vs. Q8</em>0 vs. FP16. A perda da borda vermelha se recupera em precisão maior, ou é uma lacuna de capacidade 9B-vs-27B? Este é o experimento controlado mais limpo que podemos rodar neste board.</li><li><strong>Capturas de tela multilíngues.</strong> O Qwen 3.5 é multilíngue no papel; nenhum teste neste board usa UI não inglesa ainda.</li><li>Os desdobramentos já prometidos na <a href="/blog/vision-shootout-round-3">rodada 3</a> continuam de pé: escada de quant do MiMo, limiar de colapso da §6 do Qwen 3.6-A3B, medição de cold-start.</li></ul>
+<p>O probe está inalterado desde a rodada 3 (e inalterado desde as rodadas 1-2 em tudo que afeta o comportamento do modelo — mesmo prompt, mesma temperatura, mesmo máximo de tokens). Três linhas:</p>
+<pre><code>node test/vision-probe.mjs ./shot.png http://127.0.0.1:8000 qwen3.5-9b
+node test/vision-probe.mjs ./shot.png http://127.0.0.1:8080 MiMo-V2.5-IQ3_S
+node test/vision-probe.mjs ./shot.png http://127.0.0.1:8080 Qwen3.6-35B-A3B</code></pre>
+<div class="callout">
+<strong>Ressalva de metodologia, de novo.</strong> Ainda uma captura de tela, ainda um fixture, agora oito variantes de modelo. A razão pela qual a mesma tela de login do Google continua fazendo um trabalho útil conforme adicionamos modelos é que ela expõe todos os eixos de que nos importamos: identificadores de OCR, affordances estruturadas, pistas de estado visual, ambiguidade. Páginas diferentes exporão fraquezas diferentes; se um modelo passa aqui e falha num dashboard da Stripe, vale a pena saber disso antes de integrá-lo.
+</div>
+
+    <div class="author-box">
+      Escrito por <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. O WebBrain é GPL-3.0-or-later e aberto no <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">Nossa missão: tornar a web mais inteligente.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. Construído por <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> e <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">colaboradores</a>.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/pt/">Extensão para navegador</a>
+      <details class="wb-footer-usecases">
+        <summary>Casos de uso<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/pt/" lang="pt" dir="auto">Coloque em prática as orientações do suporte</a>
+          <a href="/ai-coupon-finder/pt/" lang="pt" dir="auto">Encontre cupons de desconto com um clique</a>
+          <a href="/ai-grocery-shopping/pt/" lang="pt" dir="auto">Da ideia de uma refeição ao carrinho de compras</a>
+          <a href="/use-cases/summarize-python-packages/pt/" lang="pt" dir="auto">Resuma um pacote Python no PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/pt/" lang="pt" dir="auto">Faça flashcards de um artigo da Wikipedia</a>
+          <a href="/use-cases/summarize-court-opinions/pt/" lang="pt" dir="auto">Resuma uma decisão judicial no Justia</a>
+          <a href="/use-cases/read-sec-filings/pt/" lang="pt" dir="auto">Confira as vendas líquidas em um filing 10-K no SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/pt/" lang="pt" dir="auto">Resuma um composto do PubChem</a>
+          <a href="/use-cases/read-patent-claims/pt/" lang="pt" dir="auto">Leia reivindicações de patente em português simples</a>
+          <a href="/use-cases/extract-job-requirements/pt/" lang="pt" dir="auto">Extraia salário e requisitos de vaga</a>
+          <a href="/use-cases/summarize-property-listings/pt/" lang="pt" dir="auto">Resuma um anúncio de imóvel</a>
+          <a href="/use-cases/trace-news-sources/pt/" lang="pt" dir="auto">Rastreie uma notícia até a fonte</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/pt/" lang="pt" dir="auto">Confira as regras de cancelamento de hotel</a>
+        </div>
+      </details>
+        <a href="/websites/">Para sites</a>
+        <a href="/desktop/pt/">Desktop</a>
+        <a href="/research/">Pesquisa</a>
+        <a href="/docs/">Documentos</a>
+        <a href="/docs/pt/faq/">Perguntas frequentes</a>
+        <a href="/blog/">Blogue</a>
+        <a href="/ambassadors/">Embaixadores</a>
+        <a href="/privacy">Política de Privacidade</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">Reportar bug</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">Licença GPL-3.0</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">Imprensa</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Assinatura Compass</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="WebBrain em Mastodon" title="WebBrain em Mastodon" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="WebBrain em Bluesky" title="WebBrain em Bluesky" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="WebBrain no Discord" title="WebBrain no Discord" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain no Hugging Face" title="WebBrain no Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>Selecione o idioma</span>
+      <a href="/blog/vision-shootout-round-4" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/vision-shootout-round-4" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/vision-shootout-round-4" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/vision-shootout-round-4" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/vision-shootout-round-4" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/vision-shootout-round-4" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/vision-shootout-round-4" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/vision-shootout-round-4" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/vision-shootout-round-4" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/vision-shootout-round-4" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/vision-shootout-round-4" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/vision-shootout-round-4" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/vision-shootout-round-4" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/vision-shootout-round-4" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/vision-shootout-round-4" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/vision-shootout-round-4" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/vision-shootout-round-4" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/vision-shootout-round-4" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/vision-shootout-round-4" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/vision-shootout-round-4" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/vision-shootout-round-4" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/vision-shootout-round-4" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/vision-shootout-round-4","hi":"/blog/hi/vision-shootout-round-4","es":"/blog/es/vision-shootout-round-4","fr":"/blog/fr/vision-shootout-round-4","tr":"/blog/tr/vision-shootout-round-4","zh":"/blog/zh/vision-shootout-round-4","ru":"/blog/ru/vision-shootout-round-4","uk":"/blog/uk/vision-shootout-round-4","ar":"/blog/ar/vision-shootout-round-4","ja":"/blog/ja/vision-shootout-round-4","ko":"/blog/ko/vision-shootout-round-4","id":"/blog/id/vision-shootout-round-4","th":"/blog/th/vision-shootout-round-4","ms":"/blog/ms/vision-shootout-round-4","tl":"/blog/tl/vision-shootout-round-4","he":"/blog/he/vision-shootout-round-4","pt":"/blog/pt/vision-shootout-round-4","vi":"/blog/vi/vision-shootout-round-4","bn":"/blog/bn/vision-shootout-round-4","fa":"/blog/fa/vision-shootout-round-4","nl":"/blog/nl/vision-shootout-round-4","de":"/blog/de/vision-shootout-round-4","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

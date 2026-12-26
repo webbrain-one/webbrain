@@ -23,7 +23,7 @@ Mantenha o controle
 
 Use Ask para consultas somente leitura e Act para ações no navegador. Confira o plano antes da execução com Plan before Act, gerencie permissões por site e interrompa tarefas a qualquer momento. Dev adiciona ferramentas de inspeção e depuração de páginas.
 
-O serviço de IA escolhido processa o contexto necessário para atender à solicitação. Com modelos locais, a inferência pode ocorrer no seu computador. As ferramentas conectadas de leitura e CAPTCHA usam serviços online. A opção Help Improve WebBrain do modelo integrado vem ativada e pode ser desativada. Consulte a política de privacidade para saber como os dados são usados.
+O serviço de IA escolhido processa o contexto necessário para atender à solicitação. Com modelos locais, a inferência pode ocorrer no seu computador. As ferramentas conectadas de leitura e CAPTCHA usam serviços online. A opção Help Improve WebBrain vem desativada por padrão. Você pode ativá-la em Configurações. Consulte a política de privacidade para saber como os dados são usados.
 
 Leitura offline
 

@@ -1,0 +1,382 @@
+[
+  {
+    "pr": 733,
+    "slug": "summarize-python-packages",
+    "title": "Tóm tắt một gói Python trên PyPI",
+    "description": "Commit nào trên GitHub đã tạo ra Requests 2.34.2? Xem cách truy vết một gói Python về tận mã nguồn từ trang PyPI trước khi cài đặt.",
+    "category": "Lập trình",
+    "demoTitle": "Xem xét Requests trên PyPI trước khi cài đặt",
+    "steps": [
+      {
+        "title": "Mở Requests trên PyPI",
+        "body": "Kiểm tra phiên bản ở đầu trang dự án. Ví dụ này dùng Requests 2.34.2. Mở bảng điều khiển bên WebBrain ngay bên cạnh."
+      },
+      {
+        "title": "Chọn “Tóm tắt thư viện này”",
+        "body": "Mở bảng điều khiển bên WebBrain. Bản tóm tắt xác định repository, cả hai tệp phát hành và commit mà nhà xuất bản đã dùng."
+      },
+      {
+        "title": "Đối chiếu bản phát hành với mã nguồn",
+        "body": "Trong ví dụ này, bản tóm tắt chỉ tới commit 6e83187 trong psf/requests. Mở các tệp phát hành trên PyPI và so sánh hash commit đầy đủ trong phần chi tiết xuất xứ của từng tệp."
+      }
+    ],
+    "transcript": "Commit nào đã đi kèm Requests 2.34.2?\nChọn “Tóm tắt thư viện này” trên trang PyPI.\nWebBrain đã tìm thấy repository và commit đứng sau cả hai tệp phát hành.\nSo sánh toàn bộ 40 ký tự với commit phát hành trên PyPI. Chúng khớp nhau.",
+    "sourceUrl": "https://pypi.org/project/requests/2.34.2/",
+    "sourceLabel": "Mở Requests 2.34.2 trên PyPI",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "WebBrain có cài đặt gói này không?",
+        "answer": "Không. Hành động này đọc trang dự án và dữ liệu registry công khai. Nó không đụng đến môi trường Python hay các tệp dự án của bạn."
+      },
+      {
+        "question": "Tôi có thể tóm tắt các gói ngoài PyPI không?",
+        "answer": "Có. Hành động tương tự xuất hiện trên các trang gói được hỗ trợ ở npm, crates.io, RubyGems và Packagist, cùng nhiều nơi khác."
+      }
+    ]
+  },
+  {
+    "pr": 734,
+    "slug": "make-flashcards-from-wikipedia",
+    "title": "Tạo thẻ ghi nhớ từ một bài Wikipedia",
+    "description": "Bạn có thể giải thích quang hợp từ trí nhớ không? Biến một bài Wikipedia thành các câu hỏi luyện tập, rồi đối chiếu đáp án ngay bên cạnh nguồn.",
+    "category": "Học tập",
+    "demoTitle": "Biến bài viết về quang hợp thành thẻ học tập",
+    "previewNote": "Thẻ tương tác đang ở bản xem trước. Các phiên bản trước hiển thị câu hỏi và đáp án trong một bảng.",
+    "productionNote": "Bản xem trước cho thấy một bộ thẻ mẫu trong giao diện thẻ ghi nhớ của WebBrain.",
+    "steps": [
+      {
+        "title": "Mở bài viết",
+        "body": "Bắt đầu với bài Wikipedia về quang hợp. Mở bảng điều khiển bên WebBrain để xem các hành động học tập cho trang đó."
+      },
+      {
+        "title": "Chọn “Tạo thẻ ghi nhớ”",
+        "body": "Chọn “Tạo thẻ ghi nhớ” và đọc câu hỏi đầu tiên. Hãy thử trả lời thành tiếng trước khi chọn “Hiện đáp án”."
+      },
+      {
+        "title": "Xem từng thẻ hoặc cả bộ",
+        "body": "Dùng Next và Previous để lần lượt đi qua bộ thẻ. Chọn Table để xem toàn bộ câu hỏi và đáp án cùng lúc, rồi chọn Cards để quay lại chế độ luyện tập."
+      }
+    ],
+    "transcript": "Biến bài Wikipedia về quang hợp thành thẻ ghi nhớ.\nVì sao cây có màu xanh lá? Hãy suy nghĩ kỹ, rồi lật đáp án.\nDiệp lục phản xạ ánh sáng xanh lục. Chuyển sang thẻ kế tiếp để thử câu hỏi khác.\nChuyển sang bảng để xem cả hai mặt của mọi thẻ.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Photosynthesis",
+    "sourceLabel": "Đọc bài Photosynthesis trên Wikipedia",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Tôi có thể giấu đáp án được không?",
+        "answer": "Có. Trong chế độ Cards, mỗi câu hỏi bắt đầu với đáp án bị ẩn. Chọn “Hiện đáp án” khi bạn sẵn sàng kiểm tra."
+      },
+      {
+        "question": "Tôi có thể tạo thẻ ghi nhớ từ một bài học không?",
+        "answer": "Có. Hãy tìm “Tạo thẻ ghi nhớ” trên các trang bài học được hỗ trợ của Khan Academy, Coursera, edX và MIT OpenCourseWare."
+      }
+    ]
+  },
+  {
+    "pr": 735,
+    "slug": "summarize-court-opinions",
+    "title": "Tóm tắt một phán quyết tòa án trên Justia",
+    "description": "Tòa đã phán quyết điều gì, và vì sao? Dùng Brown v. Board of Education để tách phán quyết chính khỏi lập luận trong lúc đọc phán quyết.",
+    "category": "Nghiên cứu pháp lý",
+    "demoTitle": "Đọc Brown v. Board of Education cùng WebBrain",
+    "steps": [
+      {
+        "title": "Mở phán quyết năm 1954",
+        "body": "Tìm Brown v. Board of Education trên Justia. Kiểm tra trích dẫn 347 U.S. 483 để chắc chắn bạn đang có đúng phán quyết."
+      },
+      {
+        "title": "Chọn “Tóm tắt vụ việc này”",
+        "body": "Trong bảng điều khiển bên WebBrain, hãy tìm câu hỏi pháp lý, câu trả lời của tòa và các lý do đằng sau nó. Bản tóm tắt cũng bao gồm cách vụ việc đến được tòa."
+      },
+      {
+        "title": "Truy phán quyết chính về tận nguyên văn",
+        "body": "Tìm cụm từ “inherently unequal” trong phán quyết bằng Command+F trên Mac hoặc Ctrl+F trên Windows. Đọc trọn đoạn ở trang 495 trước khi trích dẫn vào bản tóm tắt vụ việc."
+      }
+    ],
+    "transcript": "Vì sao Tòa phán quyết như vậy trong Brown versus Board of Education?\nDùng WebBrain để xác định các bên và phán quyết.\nTìm đoạn về trường học phân biệt chủng tộc ở trang 495.\nTrước khi trích lời Tòa, hãy đọc trọn đoạn trong nguyên văn phán quyết.",
+    "sourceUrl": "https://supreme.justia.com/cases/federal/us/347/483/",
+    "sourceLabel": "Đọc Brown v. Board of Education trên Justia",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Hãy dùng bản tóm tắt như một công cụ hỗ trợ đọc. Kiểm tra phán quyết và các quyết định sau đó trước khi viện dẫn một mệnh đề pháp lý.",
+    "faq": [
+      {
+        "question": "Tôi có thể xem tòa đã trích dẫn những vụ nào không?",
+        "answer": "Chọn “Trích xuất trích dẫn chính” để thấy các căn cứ pháp lý được bàn trong phán quyết và luận điểm mà từng căn cứ nâng đỡ. Đối chiếu các trích dẫn với nguyên văn."
+      },
+      {
+        "question": "Bản tóm tắt có cho biết vụ việc còn là án lệ tốt không?",
+        "answer": "Không. WebBrain tóm tắt tài liệu bạn đã mở. Hãy dùng một citator pháp lý để kiểm tra các tòa án sau này đối xử với phán quyết ra sao."
+      }
+    ]
+  },
+  {
+    "pr": 736,
+    "slug": "read-sec-filings",
+    "title": "Kiểm tra doanh thu thuần trong hồ sơ 10-K trên SEC EDGAR",
+    "description": "Doanh thu thuần của Apple trong năm tài chính 2024 là bao nhiêu? Tóm tắt Mẫu 10-K của Apple bằng WebBrain, rồi kiểm tra kỳ báo cáo, đơn vị và tổng số trên SEC EDGAR.",
+    "category": "Nghiên cứu tài chính",
+    "demoTitle": "Xác minh doanh thu thuần năm tài chính 2024 của Apple trong Mẫu 10-K",
+    "steps": [
+      {
+        "title": "Mở Mẫu 10-K của Apple",
+        "body": "Mở báo cáo thường niên của Apple trên SEC EDGAR. Kiểm tra trang bìa ghi năm tài chính kết thúc ngày 28 tháng 9 năm 2024."
+      },
+      {
+        "title": "Chọn “Tóm tắt hồ sơ này”",
+        "body": "Mở WebBrain bên cạnh báo cáo. Dưới mục “Số liệu tài chính chính”, bản tóm tắt liệt kê doanh thu thuần $391.035 tỷ và chỉ tới Item 8, trang 29."
+      },
+      {
+        "title": "Xác minh tổng số ở trang 29",
+        "body": "Tìm “Total net sales” trong Báo cáo kết quả hoạt động kinh doanh hợp nhất. Cột năm 2024 hiển thị 391,035. Tiêu đề ghi “In millions”, nên chia cho 1,000 để được $391.035 tỷ."
+      }
+    ],
+    "transcript": "Doanh thu thuần của Apple trong năm tài chính 2024 là bao nhiêu?\nYêu cầu WebBrain tóm tắt hồ sơ thường niên. Kiểm tra năm.\nTrang 29 đưa các số liệu theo đơn vị triệu đô la.\nNhìn vào tổng số. Con số đó là hơn 391 tỷ đô la một chút.",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "sourceLabel": "Mở Mẫu 10-K năm 2024 của Apple trên SEC EDGAR",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "WebBrain chỉ đọc một phần của hồ sơ dài này. Hãy kiểm tra từng số liệu trong báo cáo tài chính gốc. Bản hướng dẫn này không cung cấp tư vấn đầu tư.",
+    "faq": [
+      {
+        "question": "Tôi có thể tập trung vào báo cáo tài chính và rủi ro không?",
+        "answer": "Chọn “Số liệu tài chính & yếu tố rủi ro chính” để tập trung vào các số liệu như doanh thu, lãi ròng, tiền và nợ, cùng những rủi ro công ty mô tả."
+      },
+      {
+        "question": "Tôi có thể so hồ sơ này với hồ sơ trước không?",
+        "answer": "Hãy tìm “So sánh với hồ sơ kỳ trước” khi URL hồ sơ SEC chứa Central Index Key (CIK) của công ty. WebBrain dùng định danh đó để tra hồ sơ cùng loại của kỳ trước."
+      }
+    ]
+  },
+  {
+    "pr": 737,
+    "slug": "summarize-pubchem-compounds",
+    "title": "Tóm tắt một hợp chất trên PubChem",
+    "description": "Công thức đó đến từ hồ sơ nào? Xem cách WebBrain tập hợp ID PubChem, công thức phân tử và khối lượng của caffeine ngay trong bảng điều khiển bên.",
+    "category": "Hóa học",
+    "demoTitle": "Tra cứu caffeine trên PubChem",
+    "steps": [
+      {
+        "title": "Mở hồ sơ hợp chất",
+        "body": "Tìm caffeine trên PubChem và mở kết quả có ID hợp chất 2519. Con số đó xác định chính xác hồ sơ bạn đang đọc."
+      },
+      {
+        "title": "Chọn “Tóm tắt hợp chất này”",
+        "body": "Chọn hành động được gợi ý hoặc mở lại nó dưới Thao tác trên trang trong lúc trò chuyện. Đối chiếu ID PubChem trong câu trả lời với con số trên hồ sơ."
+      },
+      {
+        "title": "Kiểm tra các giá trị với nguồn",
+        "body": "Tìm C₈H₁₀N₄O₂ và 194.19 g/mol trên trang caffeine. Chọn một giá trị kèm đơn vị của nó, rồi chọn Thêm… → Sao chép và lưu → Sao chép kèm nguồn để giữ liên kết hồ sơ."
+      }
+    ],
+    "transcript": "Khối lượng phân tử của caffeine là bao nhiêu? Mở hồ sơ của nó trên PubChem.\nChọn “Tóm tắt hợp chất này” và kiểm tra các số hồ sơ khớp nhau.\nWebBrain liệt kê công thức và khối lượng 194.19 gam trên mỗi mol.\nSo sánh cả hai giá trị với hồ sơ gốc. Giữ đơn vị kèm con số.",
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/2519",
+    "sourceLabel": "Mở caffeine trên PubChem",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Vì sao tôi không thấy hành động này trên trang chủ PubChem?",
+        "answer": "WebBrain tìm một hồ sơ hợp chất riêng lẻ. Hãy mở kết quả có /compound/ trong địa chỉ, rồi kiểm tra bảng điều khiển bên."
+      },
+      {
+        "question": "WebBrain có gọi trực tiếp tới PubChem không?",
+        "answer": "Có. Hành động này yêu cầu các tính chất đã tính từ dịch vụ PUG REST của PubChem bằng tên hợp chất."
+      }
+    ]
+  },
+  {
+    "pr": 738,
+    "slug": "read-patent-claims",
+    "title": "Đọc yêu sách bằng sáng chế bằng lời giản dị",
+    "description": "Hai viên gạch đồ chơi gắn vào nhau thế nào? Hãy theo giải thích của WebBrain về một bằng sáng chế năm 1961 để quay lại yêu sách được đánh số và bản vẽ.",
+    "category": "Nghiên cứu bằng sáng chế",
+    "demoTitle": "Đọc bằng sáng chế gạch xếp hình đồ chơi",
+    "steps": [
+      {
+        "title": "Mở bằng sáng chế trên Google Patents",
+        "body": "Tra cứu US3005282A, “Toy building brick”. Giữ phần bản vẽ hiển thị để bạn có thể đối chiếu lời lẽ trong các yêu sách với những bộ phận mà chúng mô tả."
+      },
+      {
+        "title": "Chọn “Tóm tắt bằng sáng chế này”",
+        "body": "WebBrain đọc tài liệu và giải thích vấn đề mà nhà phát minh đặt ra để giải quyết. Hãy tìm số của các yêu sách độc lập trong bản tóm tắt."
+      },
+      {
+        "title": "Tìm mối liên kết trong yêu sách 1",
+        "body": "Đối chiếu lời lẽ của yêu sách 1 với hình 2. Hãy nhìn bốn chốt được bố trí quanh mỗi ống và chú ý chỗ chúng chạm vào tường bên."
+      }
+    ],
+    "transcript": "Hai viên gạch đồ chơi khóa vào nhau thế nào? Mở bằng sáng chế gốc.\nYêu cầu WebBrain tóm tắt. Tìm mô tả của yêu sách đầu tiên.\nYêu sách mô tả một chốt được giữ giữa một ống và tường bên.\nNhìn vào hình hai. Mỗi nhóm bốn chốt ôm lấy một ống ở chính giữa.",
+    "sourceUrl": "https://patents.google.com/patent/US3005282A/en",
+    "sourceLabel": "Mở US3005282A trên Google Patents",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Trích đoạn này tập trung vào yêu sách 1. Bản tóm tắt chỉ phủ một phần trang. Hãy đọc toàn bộ bằng sáng chế và phần miễn trừ trước khi rút kết luận về phạm vi pháp lý.",
+    "faq": [
+      {
+        "question": "Tôi có thể xem đúng nguyên văn yêu sách không?",
+        "answer": "Chọn “Trích xuất yêu sách & trạng thái pháp lý” để lấy nguyên văn các yêu sách độc lập và bản tóm tắt các yêu sách phụ thuộc. Hãy kiểm tra lời lẽ trong tài liệu đã công bố."
+      },
+      {
+        "question": "Nếu tôi muốn so sánh các sáng chế tương tự thì sao?",
+        "answer": "Chọn “Tìm kỹ thuật trước & bằng sáng chế tương tự” để tìm kiếm trên Google Patents và Espacenet. Dùng số công bố để mở những kết quả hứa hẹn."
+      }
+    ]
+  },
+  {
+    "pr": 739,
+    "slug": "extract-job-requirements",
+    "title": "Trích xuất lương và yêu cầu công việc",
+    "description": "Vị trí kỹ sư làm việc kết hợp này trả bao nhiêu tại San Francisco? Tìm khoảng lương, lịch đến văn phòng và phúc lợi trong một tin trên Greenhouse.",
+    "category": "Tìm việc",
+    "demoTitle": "Kiểm tra khoảng lương trong một tin trên Greenhouse",
+    "steps": [
+      {
+        "title": "Mở một tin tuyển dụng",
+        "body": "Ví dụ là một vị trí kỹ sư Next.js tại Vercel. Tin này nêu cả San Francisco và New York, nên địa điểm gắn với mức lương rất quan trọng."
+      },
+      {
+        "title": "Chọn “Trích xuất lương, yêu cầu & phúc lợi”",
+        "body": "WebBrain đọc tin tuyển dụng trong tab hiện tại. Nó rút ra khoảng lương, kinh nghiệm yêu cầu và phúc lợi, kèm nguyên văn cách nhà tuyển dụng diễn đạt về lương và bằng cấp."
+      },
+      {
+        "title": "Kiểm tra khoảng lương bao phủ thành phố nào",
+        "body": "Đối chiếu trích dẫn lương với mục thù lao. Vercel ghi lương cơ bản $196,000–$294,000 cho San Francisco và nói lương ở nơi khác có thể khác. Hãy hỏi tuyển dụng viên về khoảng lương cho New York."
+      }
+    ],
+    "transcript": "Công việc kỹ sư phần mềm này trả bao nhiêu ở San Francisco?\nYêu cầu WebBrain rút khoảng lương, yêu cầu và phúc lợi.\nVị trí này làm việc kết hợp, ba ngày mỗi tuần tại văn phòng.\nTin tuyển dụng xác nhận lương cơ bản từ $196,000 đến $294,000 ở San Francisco.",
+    "sourceUrl": "https://job-boards.greenhouse.io/vercel/jobs/6137958004",
+    "sourceLabel": "Mở tin của Vercel trên Greenhouse",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Tin tuyển dụng có thể thay đổi hoặc đóng. Nếu tin này đã hết hạn, hãy thử một vị trí đang mở khác trên Greenhouse hoặc Lever.",
+    "faq": [
+      {
+        "question": "Nếu nhà tuyển dụng không ghi lương thì sao?",
+        "answer": "Hành động này yêu cầu WebBrain đánh dấu mức lương là không được nêu. Nó không đưa ra ước tính theo thị trường."
+      },
+      {
+        "question": "Việc này có gửi đơn ứng tuyển không?",
+        "answer": "Không. Hành động này chỉ đọc tin tuyển dụng. Bạn có thể xem lại các yêu cầu và tự quyết định có ứng tuyển hay không."
+      }
+    ]
+  },
+  {
+    "pr": 740,
+    "slug": "summarize-property-listings",
+    "title": "Tóm tắt một tin đăng bất động sản",
+    "description": "Giá rao thì dễ thấy. Còn các khoản phí định kỳ? Dùng WebBrain để tìm những khoản phí được liệt kê cạnh giá, diện tích và đặc điểm của ngôi nhà.",
+    "category": "Bất động sản",
+    "demoTitle": "Tìm các khoản phí định kỳ trong một tin đăng bất động sản",
+    "steps": [
+      {
+        "title": "Mở một bất động sản",
+        "body": "Mở toàn bộ tin đăng để WebBrain đọc phần mô tả và thông tin bất động sản cùng nhau. Ví dụ trên Rightmove này là một căn hộ hai phòng ngủ ở London."
+      },
+      {
+        "title": "Chọn “Tóm tắt tin đăng này”",
+        "body": "Trong bảng điều khiển bên WebBrain, bắt đầu từ giá rao £1,095,000. Cuộn xuống mục “Costs shown” để xem phí dịch vụ và kỳ tính phí của nó."
+      },
+      {
+        "title": "Kiểm tra tần suất áp dụng của từng khoản phí",
+        "body": "Đối chiếu bản tóm tắt với mục “Key features” trong tin đăng. Tác nhân trích dẫn khoảng £3,500 mỗi năm. Hãy giữ cả con số ước lượng và chu kỳ hằng năm kèm theo khoản phí."
+      }
+    ],
+    "transcript": "Ngoài giá rao, phí dịch vụ hằng năm là bao nhiêu?\nDùng WebBrain để kiểm tra tin đăng trên Rightmove của căn hộ này.\nBản tóm tắt ghi khoản phí khoảng 3,500 bảng.\nKiểm tra lời lẽ trong tin đăng. Con số đó là ước tính cho một năm.",
+    "sourceUrl": "https://www.rightmove.co.uk/properties/96295503",
+    "sourceLabel": "Mở tin đăng trên Rightmove",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Tin đăng thay đổi. Nếu ví dụ đã bị gỡ, hãy mở một bất động sản khác trên Rightmove, Zoopla hoặc Redfin.",
+    "faq": [
+      {
+        "question": "Tôi có thể xem các mức giá rao trước đây không?",
+        "answer": "WebBrain tìm các thay đổi giá trên trang bạn đang mở. Một tin đăng không có lịch sử giá có thể chỉ hiển thị giá rao hiện tại."
+      },
+      {
+        "question": "Bản tóm tắt có liên hệ môi giới không?",
+        "answer": "Không. Hành động này đọc tin đăng mà không gửi tin nhắn hay đặt lịch xem nhà."
+      }
+    ]
+  },
+  {
+    "pr": 741,
+    "slug": "trace-news-sources",
+    "title": "Truy một bài báo về tận nguồn",
+    "description": "Bao nhiêu năm mới thành “hàng thập kỷ”? Hãy theo một khẳng định về vành đai sao Hải Vương từ The Guardian tới thông báo gốc về kính thiên văn Webb và so sánh cách diễn đạt.",
+    "category": "Nghiên cứu tin tức",
+    "demoTitle": "Đối chiếu khẳng định về vành đai sao Hải Vương với thông cáo của Webb",
+    "steps": [
+      {
+        "title": "Bắt đầu từ một khẳng định",
+        "body": "Tháng 9 năm 2022, The Guardian đưa tin kính thiên văn Webb đã chụp vành đai sao Hải Vương với “chi tiết chưa từng thấy trong nhiều thập kỷ”. Đã bao lâu rồi các nhà thiên văn mới có cái nhìn rõ đến vậy?"
+      },
+      {
+        "title": "Chọn “Truy bài báo này về nguồn của nó”",
+        "body": "Mở bảng điều khiển bên WebBrain và chọn “Truy bài báo này về nguồn của nó”. Làm theo liên kết tới nguồn sơ cấp, thông cáo 2022-046 của Webb."
+      },
+      {
+        "title": "Đọc thông cáo song song với bài báo",
+        "body": "Viện Khoa học Kính viễn vọng Không gian đã công bố thông cáo 2022-046 cho NASA vào ngày 21 tháng 9 năm 2022. Thông báo mô tả quan sát rõ nhất về các vành đai trong hơn 30 năm. Điều đó ủng hộ cách diễn đạt của bài báo về các vành đai."
+      }
+    ],
+    "transcript": "Lần gần nhất chúng ta thấy vành đai sao Hải Vương rõ như vậy là khi nào?\nYêu cầu WebBrain truy bài báo về nguồn.\nMở thông báo gốc của NASA và so sánh các mốc ngày.\nHơn 30 năm. Điều đó củng cố khẳng định “nhiều thập kỷ” của tờ báo.",
+    "sourceUrl": "https://www.theguardian.com/science/2022/sep/21/neptune-and-its-rings-shown-in-striking-new-light-by-webb-telescope",
+    "sourceLabel": "Mở bài báo trên The Guardian",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Bản ghi đã bỏ qua thời gian chờ và các hộp thoại xin quyền. Hãy xem lại mọi yêu cầu truy cập một trang khác.",
+    "faq": [
+      {
+        "question": "Làm sao tôi biết mình đã có đúng thông cáo?",
+        "answer": "Đối chiếu số thông cáo, ngày công bố và chủ đề. Trong ví dụ này, thông báo ngày 21 tháng 9 mô tả ảnh vành đai sao Hải Vương của Webb. Hãy kiểm tra câu về các vành đai để biết đã bao lâu rồi."
+      },
+      {
+        "question": "Điều đó có xác minh toàn bộ bài viết không?",
+        "answer": "Không. Phép so sánh này ủng hộ khẳng định về độ rõ của các vành đai. Những chi tiết khác, gồm cả các câu trích dẫn quy cho nhà khoa học, cần nguồn riêng của chúng."
+      }
+    ]
+  },
+  {
+    "pr": 742,
+    "slug": "check-hotel-cancellation-rules",
+    "title": "Kiểm tra quy định hủy phòng khách sạn",
+    "description": "Một khách sạn ở London rao mức giá hoàn tiền toàn phần. Nếu bạn hủy đúng hạn, tiền đã trả cho bữa sáng và Wi-Fi có được hoàn lại không?",
+    "category": "Du lịch",
+    "demoTitle": "Kiểm tra những dịch vụ cộng thêm nào của khách sạn được hoàn tiền",
+    "productionNote": "Bản hướng dẫn đã biên tập này dùng một phiên WebBrain được dẫn đường trên trang công khai của Travelodge. Một mô hình cục bộ đã chọn liên kết điều khoản và trả lời từ các điều khoản truy xuất được.",
+    "steps": [
+      {
+        "title": "Bắt đầu với một phòng và một mức giá",
+        "body": "Tại Travelodge London Covent Garden, Phòng Tiêu chuẩn cho ngày 15–16 tháng 4 năm 2027 có mức Flexible Rate được đánh dấu “fully refundable”. Trang phòng không nói rõ những dịch vụ cộng thêm nào đủ điều kiện."
+      },
+      {
+        "title": "Hỏi về các dịch vụ cộng thêm",
+        "body": "Hỏi WebBrain “Mức Flexible Rate có hoàn tiền bữa sáng và WiFi trả phí không? Tìm các điều khoản hoàn tiền trong Điều khoản Đặt phòng.” Hãy xem lại yêu cầu trước khi cho đọc điều khoản của khách sạn."
+      },
+      {
+        "title": "Kiểm tra hai điều khoản",
+        "body": "Mục C bao gồm tiền phòng và đồ ăn thức uống đã trả trước nếu bạn hủy trước 12 giờ trưa ngày đến, trước khi nhận phòng. Mục F loại trừ Wi-Fi trả phí."
+      }
+    ],
+    "transcript": "Travelodge ghi “fully refundable.” Điều đó có gồm bữa sáng và Wi-Fi không?\nYêu cầu WebBrain tìm các điều khoản hoàn tiền trong điều khoản đặt phòng.\nHủy trước 12 giờ trưa ngày đến và bạn được hoàn tiền phòng cùng bữa sáng đã trả trước.\nWi-Fi trả phí bị loại trừ. Ngoại lệ đó nằm trong mục về dịch vụ cộng thêm.",
+    "sourceUrl": "https://www.travelodge.co.uk/about/booking-terms-conditions/",
+    "sourceLabel": "Đọc điều khoản đặt phòng của Travelodge",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Ví dụ này dùng các điều khoản hiển thị ngày 16 tháng 12 năm 2026. Bản ghi đã bỏ qua thời gian tải và các hộp thoại xin quyền. Hãy kiểm tra điều khoản áp dụng cho mức giá và ngày đặt phòng của chính bạn.",
+    "faq": [
+      {
+        "question": "Điều này có áp dụng cho mức giá Semi-Flex không?",
+        "answer": "Không. Điều khoản Travelodge hiển thị trong video loại trừ hoàn tiền cho đặt phòng Semi-Flex. Hãy kiểm tra tên mức giá của bạn trước khi tin vào một hạn hủy."
+      },
+      {
+        "question": "Hành động này có giữ chỗ hay hủy phòng không?",
+        "answer": "Không. WebBrain đọc trang đang mở và giải thích các điều khoản. Nó không đụng đến đặt chỗ hay thanh toán."
+      }
+    ]
+  }
+]

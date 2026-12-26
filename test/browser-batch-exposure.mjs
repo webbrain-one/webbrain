@@ -115,10 +115,10 @@ for (const build of ['chrome', 'firefox']) {
   test(`${build}: every locale labels the batch tool`, async () => {
     const directory = new URL(`../src/${build}/src/ui/locales/`, import.meta.url);
     const locales = fs.readdirSync(directory).filter(file => file.endsWith('.js'));
-    assert.equal(locales.length, 23);
+    assert.equal(locales.length, 29);
     for (const file of locales) {
       const text = fs.readFileSync(new URL(file, directory), 'utf8');
-      assert.match(text, /'tool\.browser_batch':\s*["'][^"']+["']/u, file);
+      assert.match(text, /['"]tool\.browser_batch['"]:\s*["'][^"']+["']/u, file);
     }
   });
 

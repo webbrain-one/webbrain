@@ -199,7 +199,7 @@
   "features.multi_provider.title": "多提供商 LLM",
   "features.multi_provider.desc": "兼容本地 llama.cpp、OpenAI、Claude 和 OpenRouter。使用你偏好的模型 —— 或用本地 AI 完全离线运行。",
   "features.privacy.title": "隐私优先",
-  "features.privacy.desc": "本地模型请求留在你的设备上。云端服务商会接收你发送的内容。Compass 的“帮助改进 WebBrain”默认开启，可能共享符合条件的交互内容用于改进和训练。你可以在设置中关闭此选项。完全开源。",
+  "features.privacy.desc": "本地模型请求留在你的设备上。云端服务商会接收你发送的内容。Compass 的“帮助改进 WebBrain”默认关闭。在设置中开启此选项后，Compass 可能共享符合条件的交互内容用于改进和训练。完全开源。",
   "features.smart_context.title": "智能上下文",
   "features.smart_context.desc": "自动上下文管理防止 token 溢出。智能裁剪对话历史并限制工具输出,让会话顺畅不中断。",
   "features.vision.title": "专用视觉模型",

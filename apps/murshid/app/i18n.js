@@ -20,6 +20,10 @@ const DICTIONARIES = {
   el: require('./locales/el'),
   ru: require('./locales/ru'),
   uk: require('./locales/uk'),
+  ku: require('./locales/ku'),
+  bg: require('./locales/bg'),
+  ro: require('./locales/ro'),
+  ka: require('./locales/ka'),
 };
 const SUPPORTED = Object.keys(DICTIONARIES);
 const RTL = new Set(['ar', 'fa', 'he']);
@@ -27,6 +31,10 @@ const RTL = new Set(['ar', 'fa', 'he']);
 const NATIVE_NAMES = {
   en: 'English', tr: 'Türkçe', ar: 'العربية', fa: 'فارسی', hi: 'हिन्दी',
   az: 'Azərbaycanca', he: 'עברית', el: 'Ελληνικά', ru: 'Русский', uk: 'Українська',
+  ku: 'Kurdî',
+  bg: 'Български',
+  ro: 'Română',
+  ka: 'ქართული',
 };
 const SETTINGS_FILE = 'murshid-settings.json';
 

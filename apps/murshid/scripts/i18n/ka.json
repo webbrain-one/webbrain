@@ -1,0 +1,999 @@
+{
+  "lang": "ka",
+  "dir": "ltr",
+  "locale": "ka_GE",
+  "strings": {
+    "meta.title": {
+      "en": "Murshid (Development Preview) — the browser that knows the way",
+      "ka": "Murshid (დეველოპმენტის წინასწარი ვერსია) — ბრაუზერი, რომელიც იცნობს გზას"
+    },
+    "meta.description": {
+      "en": "Development preview. Murshid is a Chromium browser with the WebBrain agent built in: ask about any page, hand it a task, and let your own AI plans run it from the system tray. Open source.",
+      "ka": "დეველოპმენტის წინასწარი ვერსია. Murshid არის Chromium ბრაუზერი ჩაშენებული WebBrain აგენტით: ჰკითხეთ ნებისმიერ გვერდზე, გადასცეთ მას ამოცანა და საკუთარი AI გეგმებით გაუშვით ის სისტემის ტრეიდან. ღია კოდი."
+    },
+    "meta.og.title": {
+      "en": "Murshid — the browser that knows the way",
+      "ka": "Murshid — ბრაუზერი, რომელიც იცნობს გზას"
+    },
+    "meta.og.description": {
+      "en": "A Chromium browser with WebBrain built in. Ask, plan, act — in your own tabs.",
+      "ka": "Chromium ბრაუზერი, რომელშიც ჩაშენებულია WebBrain. ჰკითხეთ, დაგეგმეთ, იმოქმედეთ — საკუთარ ჩანართებში."
+    },
+    "nav.skip": {
+      "en": "Skip to content",
+      "ka": "შინაარსზე გადასვლა"
+    },
+    "nav.home": {
+      "en": "Murshid home",
+      "ka": "Murshid-ის მთავარი გვერდი"
+    },
+    "nav.badge.title": {
+      "en": "Murshid is a development preview",
+      "ka": "Murshid არის დეველოპმენტის წინასწარი ვერსია"
+    },
+    "nav.badge": {
+      "en": "Dev Preview",
+      "ka": "წინასწარი ვერსია"
+    },
+    "nav.arc": {
+      "en": "For Arc users",
+      "ka": "Arc-ის მომხმარებლებისთვის"
+    },
+    "nav.docs": {
+      "en": "Docs",
+      "ka": "დოკუმენტაცია"
+    },
+    "nav.github": {
+      "en": "Murshid on GitHub",
+      "ka": "Murshid GitHub-ზე"
+    },
+    "nav.get": {
+      "en": "Get Murshid",
+      "ka": "Murshid-ის ჩამოტვირთვა"
+    },
+    "lang.label": {
+      "en": "Language: English",
+      "ka": "ენა: ინგლისური"
+    },
+    "hue.label": {
+      "en": "Show the top in red",
+      "ka": "აჩვენეთ ზედა ნაწილი წითლად"
+    },
+    "hue.to-red": {
+      "en": "Make the top red",
+      "ka": "გახადეთ ზედა ნაწილი წითელი"
+    },
+    "hue.to-yellow": {
+      "en": "Make the top yellow",
+      "ka": "გახადეთ ზედა ნაწილი ყვითელი"
+    },
+    "hero.title": {
+      "en": "The browser<br>that knows<br><em>the way.</em>",
+      "ka": "ბრაუზერი<br>რომელიც იცნობს<br><em>გზას.</em>"
+    },
+    "hero.lede": {
+      "en": "Murshid is a Chromium browser with <strong>WebBrain</strong> inside. Ask about the page in front of you, or hand it a task. It reads, clicks and types in your own tabs while you watch, and runs on the AI plans you already pay for.",
+      "ka": "Murshid არის Chromium ბრაუზერი <strong>WebBrain</strong> ჩაშენებული. ჰკითხეთ გვერდზე, რომელიც წინ გაქვთ, ან გადასცეთ მას ამოცანა. ის კითხულობს, აწკაპუნებს და წერს თქვენს ჩანართებში, სანამ თქვენ უყურებთ, და მუშაობს იმ AI გეგმებით, რომლებზეც უკვე იხდით."
+    },
+    "hero.get.win": {
+      "en": "Download for Windows",
+      "ka": "Windows-ისთვის ჩამოტვირთვა"
+    },
+    "hero.get.mac": {
+      "en": "Download for macOS",
+      "ka": "macOS-ისთვის ჩამოტვირთვა"
+    },
+    "hero.get.linux": {
+      "en": "Download for Linux",
+      "ka": "Linux-ისთვის ჩამოტვირთვა"
+    },
+    "hero.get": {
+      "en": "Get Murshid",
+      "ka": "Murshid-ის ჩამოტვირთვა"
+    },
+    "hero.meet": {
+      "en": "Meet WebBrain",
+      "ka": "გაცანით WebBrain"
+    },
+    "hero.arcLink": {
+      "en": "Switching from Arc?",
+      "ka": "Arc-დან გადახვალ?"
+    },
+    "hero.mcpLink": {
+      "en": "Local MCP for agents",
+      "ka": "ლოკალური MCP აგენტებისთვის"
+    },
+    "hero.alt": {
+      "en": "An Ottoman scholar in a white turban, his head on his hand, reading the Quran: a halftone after Osman Hamdi Bey's painting of 1902.",
+      "ka": "ოთომანელი მცოდნე თეთრი ტურბანით, თავით ხელზე დაყრდნობილი, კоранის მკითხველი: 1902 წლის Osman Hamdi Bey-ის ნახატის ჰალფტონი."
+    },
+    "hero.caption": {
+      "en": "Mürşid · the guide",
+      "ka": "Mürşid · გზამკვლევი"
+    },
+    "shot.title": {
+      "en": "Murshid at work",
+      "ka": "Murshid მუშაობაში"
+    },
+    "shot.alt": {
+      "en": "The Murshid browser on Windows. The Wikipedia article on the Mevlevi Order is open in a tab, and the WebBrain side panel beside it has read the whole page and is answering &quot;Summarize this page&quot; with a bulleted summary.",
+      "ka": "Murshid ბრაუზერი Windows-ზე. ჩანართში ღიაა ვიკიპედიის სტატია მევლვის ორდენზე, ხოლო გვერდის მხრით მდებარე WebBrain-ის გვერდითი პანელიკით კითხულობს მთელ გვერდს და პასუხობს &quot;შეაჯამეთ ეს გვერდი&quot; ჩეკლით შეჯამებით."
+    },
+    "shot.caption": {
+      "en": "A real capture of Murshid on Windows, asked to summarise the page it is on. Development preview build, on a fresh profile with no accounts.",
+      "ka": "Murshid-ის ნამდვილი გადაღება Windows-ზე, რომელსაც ვთხოვეთ მისი გვერდის შეჯამება. დეველოპმენტის წინასწარი ვერსია, ახალ პროფილზე, ანგარიშების გარეშე."
+    },
+    "carries.eyebrow": {
+      "en": "What the guide carries",
+      "ka": "რას ატარებს გზამკვლევი"
+    },
+    "carries.title": {
+      "en": "A whole browser,<br><em>and a mind for it.</em>",
+      "ka": "მთელი ბრაუზერი,<br><em>და გონება მისი.</em>"
+    },
+    "carries.lede": {
+      "en": "Organize your tabs and ask WebBrain for help without leaving the page.",
+      "ka": "დაალაგეთ ჩანართები და სთხოვეთ WebBrain-ს დახმარება, გვერდი არ დატოვოთ."
+    },
+    "card1.num": {
+      "en": "#1 Browse",
+      "ka": "#1 დათვალიერება"
+    },
+    "card1.title": {
+      "en": "Tabs your way",
+      "ka": "ჩანართები ისე, როგორც თქვენ გსურთ"
+    },
+    "card1.text": {
+      "en": "Keep tabs across the top or move them to the side. Group related pages and pick up where you left off.",
+      "ka": "ჩანართები დაიტოვეთ ზედა ზოლში ან გადაიტანოთ გვერძე. დააჯგუფეთ დაკავშირებული გვერდები და გააგრძელეთ იქედან, სადაც შეწყვიტეთ."
+    },
+    "card2.num": {
+      "en": "#2 Ask &amp; act",
+      "ka": "#2 ჰკითხეთ &amp; იმოქმედეთ"
+    },
+    "card2.title": {
+      "en": "Get help on any page",
+      "ka": "დახმარება ნებისმიერ გვერდზე"
+    },
+    "card2.text": {
+      "en": "Ask WebBrain to summarize a PDF or fill out a form. Watch it work and stop it with one click.",
+      "ka": "ჰკითხეთ WebBrain-ს, შეაჯამოს PDF ან შეავსოს ფორმა. უყურეთ მის მუშაობას და ერთი დაწკაპუნებით გააჩერეთ."
+    },
+    "card3.num": {
+      "en": "#3 Subscriptions",
+      "ka": "#3 გამოწერები"
+    },
+    "card3.title": {
+      "en": "Use your existing AI plan",
+      "ka": "გამოიყენეთ არსებული AI გეგმა"
+    },
+    "card3.text": {
+      "en": "Sign in to ChatGPT, Claude or Gemini through WebBrain Companion. The toolbar shows how much of your plan is left.",
+      "ka": "შესვლა ChatGPT, Claude ან Gemini — WebBrain Companion-ის საშუალებით. ტულბარი აჩვენებს, რა ნაწილია დარჩენილი გეგმიდან."
+    },
+    "card4.num": {
+      "en": "#4 Command bar",
+      "ka": "#4 ბრძანებათა პანელი"
+    },
+    "card4.title": {
+      "en": "Find that tab again",
+      "ka": "ხელახლა იპოვეთ ჩანართი"
+    },
+    "card4.text": {
+      "en": "Type a few words to find an open tab, search the web or ask WebBrain a question.",
+      "ka": "დაწერეთ რამდენიმე სიტყვა, რომ იპოვოთ ღია ჩანართი, მოძებნოთ ინტერნეტში ან ჰკითხოთ WebBrain-ს კითხვა."
+    },
+    "card5.num": {
+      "en": "#5 Local AI",
+      "ka": "#5 ლოკალური AI"
+    },
+    "card5.title": {
+      "en": "Run AI on your computer",
+      "ka": "გაუშვით AI საკუთარ კომპიუტერზე"
+    },
+    "card5.text": {
+      "en": "WebBrain Companion checks your computer’s memory and helps you install a model that fits.",
+      "ka": "WebBrain Companion ამოწმებს თქვენი კომპიუტერის მეხსიერებას და გეხმარებათ დააინსტალიროთ მოდელი, რომელიც მოერგება თქვენს სისტემას."
+    },
+    "card6.num": {
+      "en": "#6 Open source",
+      "ka": "#6 ღია კოდი"
+    },
+    "card6.title": {
+      "en": "See how Murshid works",
+      "ka": "ნახეთ, როგორ მუშაობს Murshid"
+    },
+    "card6.text": {
+      "en": "Read the code to see how Murshid handles your data. It sends no usage reports.",
+      "ka": "წაიკითხეთ კოდი, რომ ნახოთ, როგორ ამუშავებს Murshid თქვენს მონაცემებს. ის არ აგზავნის გამოყენების ანგარიშებს."
+    },
+    "card7.num": {
+      "en": "#7 Arc mode",
+      "ka": "#7 Arc რეჟიმი"
+    },
+    "card7.title": {
+      "en": "A space for each project",
+      "ka": "სივრცე ყოველი პროექტისთვის"
+    },
+    "card7.text": {
+      "en": "Give each project its own color and tabs. Collect notes, links and sketches on one board.",
+      "ka": "მისცეთ ყოველ პროექტს საკუთარი ფერი და ჩანართები. შეაგროვეთ შენიშვნები, ბმულები და ესკიზები ერთ დაფაზე."
+    },
+    "card7.link": {
+      "en": "Welcome, Arc users →",
+      "ka": "მოგესალმებით, Arc-ის მომხმარებლებო →"
+    },
+    "card8.num": {
+      "en": "#8 Protection",
+      "ka": "#8 დაცვა"
+    },
+    "card8.title": {
+      "en": "A quieter web",
+      "ka": "უფრო მშვიდი ვები"
+    },
+    "card8.text": {
+      "en": "Murshid blocks ads and trackers. It can also pause tabs you’re not using to free up memory.",
+      "ka": "Murshid ბლოკავს რეკლამებს და ტრეკერებს. ის ასევე შეუძლია დააპაუზოს უმოქმედო ჩანართები მეხსიერების გასათავისუფლებლად."
+    },
+    "card9.num": {
+      "en": "#9 For developers",
+      "ka": "#9 პროგრამისტებისთვის"
+    },
+    "card9.title": {
+      "en": "Connect your coding tools",
+      "ka": "დააკავშირეთ თქვენი კოდირების ინსტრუმენტები"
+    },
+    "card9.text": {
+      "en": "You decide whether tools like Claude Code or Cursor can read and click through your pages. Private tabs stay off limits.",
+      "ka": "თქვენი არჩევანია — შეუძლიათ თუ არა Claude Code ან Cursor-ს მსგავს ინსტრუმენტებს თქვენი გვერდების წაკითხვა და დაწკაპუნება. პრივატული ჩანართები დარჩება აკრძალული."
+    },
+    "card9.link": {
+      "en": "Set up MCP →",
+      "ka": "MCP-ის დაყენება →"
+    },
+    "way.eyebrow": {
+      "en": "The way",
+      "ka": "გზა"
+    },
+    "way.title": {
+      "en": "The seeker asks.<br>The guide shows.<br><em>Then you walk together.</em>",
+      "ka": "მძებნელი ჰკითხებს.<br>გზამკვლევი აჩვენებს.<br><em>შემდეგ ერთად იარეთ.</em>"
+    },
+    "way.step1.num": {
+      "en": "I",
+      "ka": "I"
+    },
+    "way.step1.title": {
+      "en": "Ask",
+      "ka": "ჰკითხეთ"
+    },
+    "way.step1.text": {
+      "en": "Ask about the page in front of you. WebBrain reads it — text, tables, forms, PDFs, even what is only on screen — and answers beside it.",
+      "ka": "ჰკითხეთ გვერდზე, რომელიც წინ გაქვთ. WebBrain კითხულობს მას — ტექსტს, ცხრილებს, ფორმებს, PDF-ებს, ეკრანზე მხოლოდ არსებულს — და პასუხობს მის გვერდით."
+    },
+    "way.step2.num": {
+      "en": "II",
+      "ka": "II"
+    },
+    "way.step2.title": {
+      "en": "See the plan",
+      "ka": "ნახეთ გეგმა"
+    },
+    "way.step2.text": {
+      "en": "For anything that clicks or types, Plan before Act lays out the steps first. Approve them, change them, or stop.",
+      "ka": "ნებისმიერ ამოცანაში, რომელიც მოიცავს დაწკაპუნებას ან დაწერას, რეჟიმი „Plan before Act“ ჯერ აჩვენებს ნაბიჯებს. დაადასტურეთ, შეცვალეთ ან გააჩერეთ."
+    },
+    "way.step3.num": {
+      "en": "III",
+      "ka": "III"
+    },
+    "way.step3.title": {
+      "en": "Walk",
+      "ka": "იარეთ"
+    },
+    "way.step3.text": {
+      "en": "Then it works in your real tabs, with your real sign-ins. Every move is visible, and you can take the wheel at any moment.",
+      "ka": "შემდეგ ის მუშაობს თქვენს რეალურ ჩანართებში, თქვენი რეალური ავტორიზაციებით. ყოველი ნაბიჯი ხილულია და ნებისმიერ მომენტში ხელში აიღებთ."
+    },
+    "tray.eyebrow": {
+      "en": "In the system tray",
+      "ka": "სისტემის ტრეიში"
+    },
+    "tray.title": {
+      "en": "The plans you already pay for,<br><em>poured for WebBrain.</em>",
+      "ka": "გეგმები, რომლებზეც უკვე იხდით,<br><em>WebBrain-ის მსახურობაში.</em>"
+    },
+    "tray.text": {
+      "en": "Murshid starts WebBrain Companion when it starts. Sign in once in the small tray app, and your subscriptions become one local endpoint that only this computer can reach, with a glance at how much of each plan is left.",
+      "ka": "Murshid WebBrain Companion-ს უშვებს საკუთარ გაშვებისას. ერთხელ შედით პატარა ტრეი-აპში, და თქვენი გამოწერები ხდებიან ერთი ლოკალური ბოლო წერტილი, რომელსაც მხოლოდ ეს კომპიუტერი მიდგება, და აჩვენებს, რა ნაწილია დარჩენილი თითოეული გეგმიდან."
+    },
+    "tray.providers": {
+      "en": "Subscriptions the Companion serves",
+      "ka": "გამოწერები, რომელსაც Companion ემსახურება"
+    },
+    "tray.local.bonsai": {
+      "en": "Bonsai 2 27B · local",
+      "ka": "Bonsai 2 27B · ლოკალური"
+    },
+    "tray.local.d1": {
+      "en": "d1 · local",
+      "ka": "d1 · ლოკალური"
+    },
+    "tray.endpoint": {
+      "en": "Companion endpoint",
+      "ka": "Companion-ის ბოლო წერტილი"
+    },
+    "get.eyebrow": {
+      "en": "Get Murshid",
+      "ka": "Murshid-ის ჩამოტვირთვა"
+    },
+    "get.title": {
+      "en": "Take the guide <em>with you.</em>",
+      "ka": "აიღეთ გზამკვლევი <em>შენთან.</em>"
+    },
+    "get.lede": {
+      "en": "Murshid is a development preview. Windows, macOS and Linux have installers with WebBrain Companion included. WebBrain and its new tab page come preinstalled.",
+      "ka": "Murshid დეველოპმენტის წინასწარი ვერსიაა. Windows, macOS და Linux-ს აქვს ინსტალატორები WebBrain Companion-ით. WebBrain და მისი ახალი ჩანართების გვერდი წინასწარ დაყენებულია."
+    },
+    "get.yours": {
+      "en": "Your system",
+      "ka": "თქვენი სისტემა"
+    },
+    "get.win.req": {
+      "en": "10 and 11, x64. Arm64 runs from source.",
+      "ka": "10 და 11, x64. Arm64 მუშაობს წყაროდან."
+    },
+    "get.download": {
+      "en": "Download installer",
+      "ka": "ინსტალატორის ჩამოტვირთვა"
+    },
+    "get.win.status": {
+      "en": "0.1.12 · x64 · 161 MB",
+      "ka": "0.1.12 · x64 · 161 MB"
+    },
+    "get.win.fine": {
+      "en": "Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.",
+      "ka": "ჯერ კოდურად არ არის მოწერული, ამიტომ Windows SmartScreen შეუძლია შეაჩეროს: აირჩიეთ <b>More info</b>, შემდეგ <b>Run anyway</b>."
+    },
+    "get.mac.req": {
+      "en": "12 Monterey and later, Apple Silicon and Intel.",
+      "ka": "12 Monterey და უფრო ახალი, Apple Silicon და Intel."
+    },
+    "get.mac.status": {
+      "en": "0.1.12 · Apple Silicon and Intel · 298 MB",
+      "ka": "0.1.12 · Apple Silicon და Intel · 298 MB"
+    },
+    "get.mac.fine": {
+      "en": "Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.",
+      "ka": "Developer ID-ითაა მოწერული. Apple ეს აპლიკაცია ჯერ არ არის ნოტარიზებული. თუ macOS შეჩერებს, გადადით <b>System Settings &gt; Privacy &amp; Security</b> და აირჩიეთ <b>Open Anyway</b>."
+    },
+    "get.linux.req": {
+      "en": "x64. Arm64 runs from source.",
+      "ka": "x64. Arm64 მუშაობს წყაროდან."
+    },
+    "get.linux.status": {
+      "en": "0.1.12 · x64 · 183 MB · 145 MB",
+      "ka": "0.1.12 · x64 · 183 MB · 145 MB"
+    },
+    "get.linux.fine": {
+      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.12-linux-amd64.deb</code>",
+      "ka": "AppImage: გახადეთ შესრულებადი და გაუშვით. Debian ან Ubuntu-ზე: <code>sudo apt install ./Murshid-0.1.12-linux-amd64.deb</code>"
+    },
+    "get.checksums": {
+      "en": "SHA-256 checksums",
+      "ka": "SHA-256 საკონტროლო ჯამები"
+    },
+    "get.source": {
+      "en": "Source on GitHub",
+      "ka": "წყარო GitHub-ზე"
+    },
+    "hero.terminal.system": {
+      "en": "Your system",
+      "ka": "თქვენი სისტემა"
+    },
+    "hero.terminal.label": {
+      "en": "Run from source",
+      "ka": "გაშვა წყაროდან"
+    },
+    "hero.terminal.fast": {
+      "en": "Exclude binaries",
+      "ka": "ბინარების გარეშე"
+    },
+    "hero.terminal.copy": {
+      "en": "Copy commands",
+      "ka": "ბრძანებების კოპირება"
+    },
+    "hero.terminal.copied": {
+      "en": "Copied",
+      "ka": "კოპირებულია"
+    },
+    "hero.terminal.note": {
+      "en": "Only the latest commit, and only <code>apps/murshid/</code> and the WebBrain extension it loads: no history, release zips, videos or test fixtures.",
+      "ka": "მხოლოდ ბოლო კომიტი, და მხოლოდ <code>apps/murshid/</code> და WebBrain გაფართოება, რომელსაც ის ტვირთავს: ისტორია, გამოცემის zip-ები, ვიდეოები ან ტესტის ფაილები გარეშე."
+    },
+    "privacy.eyebrow": {
+      "en": "Privacy, thoughtfully",
+      "ka": "კონფიდენციალურობა, გასაპროსებით"
+    },
+    "privacy.title": {
+      "en": "Private<br><em>where it matters.</em>",
+      "ka": "პრივატული<br><em>სადაც მნიშვნელოვანია.</em>"
+    },
+    "privacy.text": {
+      "en": "Murshid keeps your history, Spaces, Boosts and permissions in your local profile. Incognito pages stay out of your history. Files you download stay on your device. WebBrain is off in Incognito.",
+      "ka": "Murshid ინახავს თქვენს ისტორიას, Spaces, Boosts და ნებართვებს ლოკალურ პროფილში. ინკოგნიტო გვერდები თქვენს ისტორიაში არ ხვდება. ჩამოტვირთული ფაილები რჩება თქვენს მოწყობილობაზე. WebBrain ინკოგნიტოში გამორთულია."
+    },
+    "footer.nav": {
+      "en": "Footer",
+      "ka": "ქვედა კოლონტიტული"
+    },
+    "footer.arc": {
+      "en": "For Arc users",
+      "ka": "Arc-ის მომხმარებლებისთვის"
+    },
+    "footer.docs": {
+      "en": "Docs &amp; MCP",
+      "ka": "დოკუმენტაცია &amp; MCP"
+    },
+    "footer.privacy": {
+      "en": "Privacy",
+      "ka": "კონფიდენციალურობა"
+    },
+    "footer.credits": {
+      "en": "GPL-3.0-or-later · Fonts under the SIL Open Font License · <span>Pictures after public-domain works: Osman Hamdi Bey's <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) and <i>Public Scribe</i> (1910); a Mevlevi dervish of the Vanmour series (1700–37); and photographs of Mevlevi dervishes in Constantinople, about 1870–1910, one by Sébah &amp; Joaillier. The dervish and the photographs are in the Rijksmuseum. Privacy illustration: AI-stylized after <i>Dame Turque</i>, via Open Culture.</span>",
+      "ka": "GPL-3.0-or-later · შრიფტები SIL Open Font License-ით · <span>სურათები საზოგადოების საკუთრებაში არსებული ნამუშევრების მიხედვით: Osman Hamdi Bey-ის <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) და <i>Public Scribe</i> (1910); მევლველი დერვიში Vanmour-ის სერიიდან (1700–37); და მევლველი დერვიშების ფოტოგრაფიები კონსტანტინოპოლში, დაახლოებით 1870–1910, ერთი Sébah &amp; Joaillier-ის. დერვიში და ფოტოგრაფიები Rijksmuseum-შია. კონფიდენციალურობის ილუსტრაცია: AI-სტილიზებული <i>Dame Turque</i>-ის მიხედვით, Open Culture-ის საშუალებით.</span>"
+    },
+    "arc.meta.title": {
+      "en": "Murshid for Arc users — Spaces, Command Bar &amp; Boosts, open source",
+      "ka": "Murshid Arc-ის მომხმარებლებისთვის — Spaces, Command Bar &amp; Boosts, ღია კოდი"
+    },
+    "arc.meta.description": {
+      "en": "Missing desktop Arc? Murshid brings Spaces, Favorites, Pinned folders, 24-hour Auto-Archive, Boosts, Easels, Peek, and ⌘T with WebBrain AI to Windows, macOS and Linux — open source.",
+      "ka": "გიყვართ დესკტოპის Arc? Murshid მოაქვს Spaces, Favorites, Pinned folders, 24-hour Auto-Archive, Boosts, Easels, Peek და ⌘T WebBrain AI-ით Windows, macOS და Linux-ზე — ღია კოდი."
+    },
+    "arc.meta.og.title": {
+      "en": "Murshid for Arc users — keep the workflow, open source",
+      "ka": "Murshid Arc-ის მომხმარებლებისთვის — შეინარჩუნეთ workflow, ღია კოდი"
+    },
+    "arc.meta.og.description": {
+      "en": "Spaces, Pinned Folders, 24h Auto-Archive, Peek, Boosts, Easels, and WebBrain inside ⌘T — on macOS, Windows and Linux.",
+      "ka": "Spaces, Pinned Folders, 24h Auto-Archive, Peek, Boosts, Easels და WebBrain ⌘T-ში — macOS, Windows და Linux-ზე."
+    },
+    "arc.hero.eyebrow": {
+      "en": "Welcome, Arc users",
+      "ka": "მოგესალმებით, Arc-ის მომხმარებლებო"
+    },
+    "arc.hero.title": {
+      "en": "Keep the Arc workflow,<br><em>open &amp; alive.</em>",
+      "ka": "შეინარჩუნეთ Arc-ის workflow,<br><em>ღია &amp; ცოცხალი.</em>"
+    },
+    "arc.hero.lede": {
+      "en": "Arc showed what a browser could feel like — vertical spaces, pinned home tabs, command bar, Boosts and Easels — then moved away from desktop. Murshid brings that calm, spatial workspace to <strong>macOS, Windows and Linux</strong> under <strong>GPL-3.0</strong>, with the WebBrain agent woven straight into <code>⌘T</code>.",
+      "ka": "Arc-მა უჩვენა, რომელიც ბრაუზერმა შეძლო — ვერტიკალური სივრცეები, დამკვრელი მთავარი ჩანართები, ბრძანებათა პანელი, Boosts და Easels — შემდეგ გადავიდა დესკტოპიდან. Murshid მოაქვს ეს მშვიდი, სივრცეებზე დაფუძნებული სამუშაო გარემო <strong>macOS, Windows და Linux</strong>-ზე <strong>GPL-3.0</strong>-ის ქვეშ, WebBrain აგენტი პირდაპირ <code>⌘T</code>-ში."
+    },
+    "arc.hero.cta": {
+      "en": "Download Murshid",
+      "ka": "Murshid-ის ჩამოტვირთვა"
+    },
+    "arc.hero.docs": {
+      "en": "Read Docs &amp; MCP",
+      "ka": "წაიკითხეთ დოკუმენტაცია &amp; MCP"
+    },
+    "arc.hero.shotAlt": {
+      "en": "Murshid in Arc Sidebar mode with Work Space, Favorites, Pinned Reading List folder, Today tabs, and ⌘T Command Bar invoking @summarize with Ask WebBrain and Run Agent.",
+      "ka": "Murshid Arc Sidebar რეჟიმში, Work Space, Favorites, Pinned Reading List საქაღალდე, Today ჩანართები და ⌘T Command Bar, რომელიც იძახის @summarize Ask WebBrain და Run Agent-ით."
+    },
+    "arc.hero.caption": {
+      "en": "⌘T in Arc mode · Spaces, Pinned Folders &amp; Ask WebBrain",
+      "ka": "⌘T Arc რეჟიმში · Spaces, Pinned Folders &amp; Ask WebBrain"
+    },
+    "arc.compare.eyebrow": {
+      "en": "No dogma",
+      "ka": "არ არის დოგმა"
+    },
+    "arc.compare.title": {
+      "en": "Two layouts.<br><em>One click apart.</em>",
+      "ka": "ორი განლაგება.<br><em>ერთი დაწკაპუნების მანძილზე.</em>"
+    },
+    "arc.compare.lede": {
+      "en": "Not everyone sitting at your computer wants a vertical sidebar. Murshid asks your preference on first launch, and switches cleanly between Classical Chrome and Arc Sidebar without closing your tabs.",
+      "ka": "არ არის ყველა, ვინც თქვენს კომპიუტერთან სხედს, ვისაც სურს ვერტიკალური sidebar. Murshid პირველ გაშვებაში გკითხავთ თქვენს რჩევას და გადალაგებთ Classical Chrome და Arc Sidebar შორის, თქვენი ჩანართები დახურვის გარეშე."
+    },
+    "arc.compare.chrome.title": {
+      "en": "Classical Chrome",
+      "ka": "Classical Chrome"
+    },
+    "arc.compare.chrome.text": {
+      "en": "Familiar horizontal tab strip with drag reorder, colored tab groups, mute/pin actions, and maximum vertical height for websites.",
+      "ka": "ცნობილი ჰორიზონტალური ჩანართების ზოლი გადალაგების შესაძლებლობით, ფერადი ჩანართების ჯგუფები, დადუმება/დამაგრების ქმედებები და მაქსიმალური ვერტიკალური სიმაღლე ვებგვერდებისთვის."
+    },
+    "arc.compare.chrome.alt": {
+      "en": "Murshid running in Classical Chrome mode with horizontal tabs, a colored Docs tab group, omnibox toolbar icons, WebBrain pill, and documentation viewport.",
+      "ka": "Murshid მუშაობს Classical Chrome რეჟიმში ჰორიზონტალური ჩანართებით, ფერადი Docs ჩანართების ჯგუფით, omnibox-ის ტულბარის ხატულებით, WebBrain-ის პილულის და დოკუმენტაციის viewport-ით."
+    },
+    "arc.compare.arc.title": {
+      "en": "Arc Sidebar",
+      "ka": "Arc Sidebar"
+    },
+    "arc.compare.arc.text": {
+      "en": "Resizable left (or RTL right) sidebar holding Spaces, Favorites, Pinned URLs &amp; Folders, Today tabs with 24h auto-archive, and a <code>⌘T</code> command bar.",
+      "ka": "გადამარებელი მარცხენა (ან RTL-ით მარჯვენა) sidebar, რომელიც ინახავს Spaces, Favorites, Pinned URLs &amp; Folders, Today ჩანართებს 24სთ ავტო-არქივით, და <code>⌘T</code> ბრძანებათა პანელს."
+    },
+    "arc.compare.arc.alt": {
+      "en": "Murshid running in Arc Sidebar mode showing Work, Personal and Research Spaces, Favorites grid, Reading List pinned folder, Today tab group, and Archive button.",
+      "ka": "Murshid მუშაობს Arc Sidebar რეჟიმში, აჩვენებს Work, Personal და Research Spaces-ს, Favorites-ის ბადეს, Reading List დამაგრებულ საქაღალდეს, Today ჩანართების ჯგუფს და Archive-ის ღილაკს."
+    },
+    "arc.features.eyebrow": {
+      "en": "What moves over",
+      "ka": "რა გადადის"
+    },
+    "arc.features.title": {
+      "en": "Everything you loved about Arc,<br><em>plus a local agent.</em>",
+      "ka": "ყველა, რაც უყვართ Arc-ში,<br><em>plus ლოკალური აგენტი.</em>"
+    },
+    "arc.features.lede": {
+      "en": "Built straight into Electron &amp; Chromium so tabs stay fast, local, and scriptable.",
+      "ka": "სწორედ Electron &amp; Chromium-შია აგებული, რომ ჩანართები დარჩნენ სწრაფი, ლოკალური და სკრიპტებად აღმოსაფხვრელი."
+    },
+    "arc.f1.num": {
+      "en": "01 · Sidebar",
+      "ka": "01 · Sidebar"
+    },
+    "arc.f1.title": {
+      "en": "Spaces, Favorites &amp; Folders",
+      "ka": "Spaces, Favorites &amp; Folders"
+    },
+    "arc.f1.text": {
+      "en": "Separate Work, Personal and Research with icon accents, shared Favorites, collapsible folders, and Pinned tabs that keep their home URL.",
+      "ka": "ცალკე Work, Personal და Research ხატულების აქცენტებით, საერთო Favorites, ჩამაკეცი საქაღალდეები და დამაგრებული ჩანართები, რომლებიც ინარჩუნებენ მთავარ URL-ს."
+    },
+    "arc.f2.num": {
+      "en": "02 · Hygiene",
+      "ka": "02 · Higiena"
+    },
+    "arc.f2.title": {
+      "en": "Today tabs &amp; 24h Auto-Archive",
+      "ka": "Today ჩანართები &amp; 24-საათიანი ავტო-არქივი"
+    },
+    "arc.f2.text": {
+      "en": "Unpinned tabs idle for 24 hours drift neatly into a searchable Archive drawer — while active, media, form-dirty and agent tabs stay safe.",
+      "ka": "არ დამაგრებული ჩანართები, რომლებიც 24 საათის განმავლობაში უმოქმედობენ, მშვიდობიანად გადადიან საძიებელ Archive საქაღალდეში — აქტიური, მედია, ფორმა-შევსებული და აგენტის ჩანართები კი დაცული რჩება."
+    },
+    "arc.f3.num": {
+      "en": "03 · ⌘T + AI",
+      "ka": "03 · ⌘T + AI"
+    },
+    "arc.f3.title": {
+      "en": "Command Bar that runs WebBrain",
+      "ka": "Command Bar, რომელიც WebBrain-ს ზმიას"
+    },
+    "arc.f3.text": {
+      "en": "<code>⌘T</code> opens a launcher for open tabs (<code>%</code>), actions (<code>&gt;</code>) and Site Search (<code>Tab</code>) — plus <code>@</code>, <code>?</code> and <code>/act</code> to ask or drive your page with WebBrain.",
+      "ka": "<code>⌘T</code> ხსნის გაშვების ღია ჩანართების (<code>%</code>), ქმედებების (<code>&gt;</code>) და Site Search-ის (<code>Tab</code>) — plus <code>@</code>, <code>?</code> და <code>/act</code>, თქვენი გვერდის დასაკითხად ან დასასაყვანად WebBrain-ით."
+    },
+    "arc.f4.num": {
+      "en": "04 · Quick look",
+      "ka": "04 · სწრაფი შეხედვა"
+    },
+    "arc.f4.title": {
+      "en": "Peek previews on Shift+Click",
+      "ka": "Peek-პრევა Shift+Click-ზე"
+    },
+    "arc.f4.text": {
+      "en": "Glance at links inside a centered floating overlay without dirtying your tab stack. Press <code>Esc</code> to drop it or <code>Cmd/Ctrl+O</code> to promote to a real tab.",
+      "ka": "შეხედე ბმულებს ცენტრალურ ცურმულ overlay-ში, თქვენი ჩანართების სტაკის დაბინძურების გარეშე. დააჭირეთ <code>Esc</code>, რომ მოხსნათ, ან <code>Cmd/Ctrl+O</code>, რომ რეალურ ჩანართად ამაღლდეს."
+    },
+    "arc.f5.num": {
+      "en": "05 · Craft",
+      "ka": "05 · სaksablo"
+    },
+    "arc.f5.title": {
+      "en": "Boosts &amp; Element Zapper",
+      "ka": "Boosts &amp; Element Zapper"
+    },
+    "arc.f5.text": {
+      "en": "Write per-host CSS (and optional JS) in <code>murshid://boost</code> or click any irritating banner with the isolated Shadow-DOM zapper to hide it forever.",
+      "ka": "დაწერეთ თითოეული ჰოსტის CSS (და სურვილისამებრ JS) <code>murshid://boost</code>-ში ან დააჭირეთ ნებისმიერ მაწყალე ბანერს იზოლირებულ Shadow-DOM zapper-ით, რომ სამუდამოდ დამალეთ."
+    },
+    "arc.f6.num": {
+      "en": "06 · Canvas",
+      "ka": "06 · Canvas"
+    },
+    "arc.f6.title": {
+      "en": "Easels for thinking",
+      "ka": "Easels დაფიქრებისთვის"
+    },
+    "arc.f6.text": {
+      "en": "Open <code>murshid://easel</code> directly from the sidebar or <code>&gt;New easel</code> to collect sticky notes, links, screenshots and freehand strokes locally.",
+      "ka": "გახსენით <code>murshid://easel</code> პირდაპირ sidebar-იდან ან <code>&gt;New easel</code>, რომ შეაგროვოთ მიმაგრებადი ბარათები, ბმულები, სკრინშოტები და ხელით ნახაზები ლოკალურად."
+    },
+    "arc.f7.num": {
+      "en": "07 · Memory",
+      "ka": "07 · მეხსიერება"
+    },
+    "arc.f7.title": {
+      "en": "Sleeping Tabs &amp; Session Restore",
+      "ka": "ძინების რეჟიმში ჩანართები &amp; სესიის აღდგენა"
+    },
+    "arc.f7.text": {
+      "en": "Background tabs freeze at 30 minutes and discard at 4 hours, while atomic snapshots restore windows, bounds, Spaces and tab groups across restarts.",
+      "ka": "ფონური ჩანართები 30 წუთზე იყინება და 4 საათზე იშლება, ატომური სნეპშოტები კი გადატვირთვის შემდეგ აღადგენს ფანჯრებს, ზომებს, Spaces-ს და ჩანართების ჯგუფებს."
+    },
+    "arc.f8.num": {
+      "en": "08 · Privacy",
+      "ka": "08 · კონფიდენციალურობა"
+    },
+    "arc.f8.title": {
+      "en": "Adblock, Strict mode &amp; HTTPS-Only",
+      "ka": "Adblock, მკაცრი რეჟიმი &amp; მხოლოდ HTTPS"
+    },
+    "arc.f8.text": {
+      "en": "EasyList, EasyPrivacy, uBlock Unbreak and custom filter lists built in — paired with main-frame HTTPS upgrades, non-modal permission bar and Incognito windows.",
+      "ka": "EasyList, EasyPrivacy, uBlock Unbreak და მომხმარებლის ფილტრების სიები ჩაშენებულია — main-frame HTTPS განახლებებთან, არამოდალური ნებართვის ზოლთან და ინკოგნიტო ფანჯრებთან ერთად."
+    },
+    "arc.f9.num": {
+      "en": "09 · Extensible",
+      "ka": "09 · გაფართოებადი"
+    },
+    "arc.f9.title": {
+      "en": "Local MCP + Your AI Plans",
+      "ka": "ლოკალური MCP + თქვენი AI გეგმები"
+    },
+    "arc.f9.text": {
+      "en": "Use Claude, ChatGPT, Gemini or local models via WebBrain Companion, or connect Claude Code / Cursor over an opt-in local socket with one-click Stop.",
+      "ka": "გამოიყენეთ Claude, ChatGPT, Gemini ან ლოკალური მოდელები WebBrain Companion-ით, ან დაუკავშირდით Claude Code / Cursor-ს opt-in ლოკალური socket-ით one-click Stop-ით."
+    },
+    "arc.keys.eyebrow": {
+      "en": "Muscle memory",
+      "ka": "კუნთების მეხსიერება"
+    },
+    "arc.keys.title": {
+      "en": "The shortcuts <em>already fit.</em>",
+      "ka": "მალსახოვები <em>უკვე მოერგება.</em>"
+    },
+    "arc.keys.lede": {
+      "en": "Shortcuts yield to web apps first (like Find and Search in Notion or GitHub) and trigger Murshid only if unhandled.",
+      "ka": "მალსახოვები ჯერ web-აპლიკაციებს ვაწოლებს (მაგ. Find და Search Notion-სა ან GitHub-ში) და Murshid-ს მხოლოდ მაშინ გამოიძებენ, თუ ისინი დამუშავებული არ არის."
+    },
+    "arc.keys.colKey": {
+      "en": "Shortcut",
+      "ka": "მალსახოვი"
+    },
+    "arc.keys.colArc": {
+      "en": "Classic / Arc Action",
+      "ka": "Classic / Arc ქმედება"
+    },
+    "arc.keys.colExtra": {
+      "en": "In Murshid",
+      "ka": "Murshid-ში"
+    },
+    "arc.keys.k1.action": {
+      "en": "Command Bar (Arc) / New Tab (Classic)",
+      "ka": "Command Bar (Arc) / ახალი ჩანართი (Classic)"
+    },
+    "arc.keys.k1.extra": {
+      "en": "Type <code>@</code>, <code>?</code>, <code>/ask</code>, or <code>/act</code> to talk straight to WebBrain.",
+      "ka": "დაწერეთ <code>@</code>, <code>?</code>, <code>/ask</code> ან <code>/act</code>, რომ WebBrain-თან პირდაპირ ისაუბროთ."
+    },
+    "arc.keys.k2.action": {
+      "en": "Toggle Arc sidebar",
+      "ka": "Arc sidebar-ის გადართვა"
+    },
+    "arc.keys.k2.extra": {
+      "en": "Yields <code>Mod+S</code> to pages like Google Docs/Notion when they capture Save first.",
+      "ka": "<code>Mod+S</code> უთმობს Google Docs/Notion-ის მსგავს გვერდებს, როცა ისინი ჯერ Save-ს იჭერენ."
+    },
+    "arc.keys.k3.action": {
+      "en": "Focus Command Bar / Omnibox",
+      "ka": "Command Bar / Omnibox-ზე ფოკუსირება"
+    },
+    "arc.keys.k3.extra": {
+      "en": "Yields to in-page command palettes first; focuses Murshid if unhandled.",
+      "ka": "ჯერ უთმობს გვერდის შიდა ბრძანებათა პანელებს; თუ დამუშავებული არ იქნება, ფოკუსირებს Murshid-ზე."
+    },
+    "arc.keys.k4.action": {
+      "en": "Open link in Peek",
+      "ka": "ბმულის გახსნა Peek-ში"
+    },
+    "arc.keys.k4.extra": {
+      "en": "<kbd>Esc</kbd> closes preview; <kbd>Cmd/Ctrl</kbd> + <kbd>O</kbd> promotes to a full tab.",
+      "ka": "<kbd>Esc</kbd> ხურავს გადახედვას; <kbd>Cmd/Ctrl</kbd> + <kbd>O</kbd> აქცევს სრულ ჩანართად."
+    },
+    "arc.keys.k5.action": {
+      "en": "Toggle WebBrain Side Panel",
+      "ka": "WebBrain გვერდითი პანელის გადართვა"
+    },
+    "arc.keys.k5.extra": {
+      "en": "Reads pages, PDFs, or screens using your own AI plans or local models.",
+      "ka": "კითხულობს გვერდებს, PDF-ებს ან ეკრანებს თქვენი საკუთარი AI გეგმებით ან ლოკალური მოდელებით."
+    },
+    "arc.keys.k6.action": {
+      "en": "New Incognito Window",
+      "ka": "ახალი ინკოგნიტო ფანჯარა"
+    },
+    "arc.keys.k6.extra": {
+      "en": "Non-persistent session: zero history written, hidden from WebBrain &amp; MCP agents.",
+      "ka": "არამუდმივი სესია: ისტორია არ ჩაიწერება; დამალულია WebBrain &amp; MCP აგენტებისგან."
+    },
+    "arc.honest1.title": {
+      "en": "Cross-platform &amp; GPL-3.0",
+      "ka": "მრავალპლატფორმიანი &amp; GPL-3.0"
+    },
+    "arc.honest1.text": {
+      "en": "Ships on Windows, macOS and Linux. No mandatory Arc account, no cloud waitlist, and every file stays locally in your profile.",
+      "ka": "ხელმისაწვდომია Windows-ზე, macOS-სა და Linux-ზე. არ არის საჭირო Arc ანგარიში, არ არის ღრუბლის მოლოდინის სია — ყოველი ფაილი რჩება ლოკალურად თქვენს პროფილში."
+    },
+    "arc.honest2.title": {
+      "en": "Transparent on DRM",
+      "ka": "DRM-ზე გამჭვირვალეობა"
+    },
+    "arc.honest2.text": {
+      "en": "Unlike closed-source Chrome/macOS wrappers, Murshid avoids platform-only WKWebView hacks; open-source Chromium builds may not play Widevine-encrypted video streams yet.",
+      "ka": "განსხვავებით დახურული კოდის Chrome/macOS გარეკანებისგან, Murshid არ იყენებს მხოლოდ ერთი პლატფორმის WKWebView ხრიკებს; ღია კოდის Chromium აწყობები ჯერ ვერ უკრავენ Widevine-ით დაშიფრულ ვიდეო ნაკადებს."
+    },
+    "arc.honest3.title": {
+      "en": "Ready to try?",
+      "ka": "მზად ხართ, რომ სცადოთ?"
+    },
+    "arc.honest3.link": {
+      "en": "Grab an installer or clone from source →",
+      "ka": "ჩამოტვირთეთ ინსტალატორი ან კლონირეთ წყაროდან →"
+    },
+    "footer.home": {
+      "en": "Home",
+      "ka": "მთავარი"
+    },
+    "footer.short": {
+      "en": "GPL-3.0-or-later · Open source Chromium browser with WebBrain built in.",
+      "ka": "GPL-3.0-or-later · ღია კოდის Chromium ბრაუზერი ჩაშენებული WebBrain-ით."
+    },
+    "docs.meta.title": {
+      "en": "Murshid Docs — Layouts, ⌘T WebBrain, Adblock &amp; Local MCP",
+      "ka": "Murshid დოკუმენტაცია — განლაგებები, ⌘T WebBrain, Adblock &amp; ლოკალური MCP"
+    },
+    "docs.meta.description": {
+      "en": "Complete guide to Murshid: switching between Classic Chrome and Arc Sidebar, WebBrain in ⌘T, Tab Sleeping, HTTPS-Only, Adblock modes, and connecting external agents via Local MCP (--mcp).",
+      "ka": "სრული გზამკვლევი Murshid-ზე: Classic Chrome-სა და Arc Sidebar- შორის გადართვა, WebBrain ⌘T-ში, ძინების რეჟიმში ჩანართები, მხოლოდ HTTPS, Adblock-ის რეჟიმები და გარე აგენტების დაკავშირება ლოკალური MCP-ით (--mcp)."
+    },
+    "docs.meta.og.title": {
+      "en": "Murshid Docs &amp; Agent Guide",
+      "ka": "Murshid დოკუმენტაცია &amp; აგენტების გზამკვლევი"
+    },
+    "docs.meta.og.description": {
+      "en": "Classic Chrome or Arc Sidebar, WebBrain inside ⌘T, Strict Adblock, HTTPS-Only, and local Unix-socket MCP control.",
+      "ka": "Classic Chrome ან Arc Sidebar, WebBrain ⌘T-ის შიგნით, მკაცრი Adblock, მხოლოდ HTTPS და ლოკალური Unix-socket MCP კონტროლი."
+    },
+    "docs.hero.eyebrow": {
+      "en": "Reference &amp; Agents",
+      "ka": "საცნობარი &amp; აგენტები"
+    },
+    "docs.hero.title": {
+      "en": "Inside <em>Murshid.</em>",
+      "ka": "<em>Murshid-ის</em> შიგნით."
+    },
+    "docs.hero.lede": {
+      "en": "How Murshid combines familiar Chromium browsing, optional Arc workspaces, <code>⌘T</code> WebBrain integration, built-in protection, and opt-in Local MCP control for external agents.",
+      "ka": "როგორ აერთიანებს Murshid ნაცნობ Chromium ბრაუზინგს, არჩევითი Arc workspaces, <code>⌘T</code> WebBrain ინტეგრაციას, ჩაშენებულ დაცვას და გარე აგენტებისთვის სურვილის მიხედვით ჩართულ ლოკალური MCP კონტროლს."
+    },
+    "docs.hero.ctaMcp": {
+      "en": "Local MCP setup",
+      "ka": "ლოკალური MCP-ის დაყენება"
+    },
+    "docs.hero.ctaArc": {
+      "en": "Switching from Arc?",
+      "ka": "Arc-დან გადახვალ?"
+    },
+    "docs.toc.title": {
+      "en": "Contents",
+      "ka": "შინაარსი"
+    },
+    "docs.toc.layouts": {
+      "en": "Chrome &amp; Arc layouts",
+      "ka": "Chrome &amp; Arc განლაგებები"
+    },
+    "docs.toc.command": {
+      "en": "Command bar &amp; WebBrain",
+      "ka": "Command Bar &amp; WebBrain"
+    },
+    "docs.toc.tabs": {
+      "en": "Tabs, Sleep, Peek &amp; Boosts",
+      "ka": "ჩანართები, ძინება, Peek &amp; Boosts"
+    },
+    "docs.toc.privacy": {
+      "en": "Adblock, HTTPS-Only &amp; Privacy",
+      "ka": "Adblock, მხოლოდ HTTPS &amp; კონფიდენციალურობა"
+    },
+    "docs.toc.mcp": {
+      "en": "External Agents (Local MCP)",
+      "ka": "გარე აგენტები (ლოკალური MCP)"
+    },
+    "docs.toc.shortcuts": {
+      "en": "Keyboard shortcuts",
+      "ka": "მალსახოვები"
+    },
+    "docs.layouts.num": {
+      "en": "01 · Arrangement",
+      "ka": "01 · განლაგება"
+    },
+    "docs.layouts.title": {
+      "en": "Classic Chrome or Arc Sidebar",
+      "ka": "Classic Chrome ან Arc Sidebar"
+    },
+    "docs.layouts.p1": {
+      "en": "On first launch Murshid asks which arrangement fits you best, and lets you switch anytime with one click inside <code>murshid://settings</code>, the View menu, or <code>&gt;</code> command bar without closing open tabs.",
+      "ka": "პირველ გაშვებაში Murshid გკითხავთ, რომელი განლაგებაა თქვენთვის საუკეთესო, და ნებისმიერ დროს, ერთი წკაპუნით, <code>murshid://settings</code>-ში, View მენიუში ან <code>&gt;</code> Command Bar-ში განლაგების შეცვლის შესაძლებლობა გაქვთ — ღია ჩანართების დახურვის გარეშე."
+    },
+    "docs.layouts.li1": {
+      "en": "<strong>Classical Chrome:</strong> horizontal tab strip, colored tab groups, and docked WebBrain side panel.",
+      "ka": "<strong>კლასიკური Chrome:</strong> ჰორიზონტალური ჩანართების ზოლი, ფერადი ჩანართების ჯგუფები და დამაგრებული WebBrain გვერდითი პანელი."
+    },
+    "docs.layouts.li2": {
+      "en": "<strong>Arc Sidebar:</strong> resizable vertical rail with Spaces, Favorites, Pinned URLs &amp; collapsible Folders, Today tabs, and <strong>24-hour Auto-Archive</strong> (skipping active, audible, recording, form-dirty, or agent tabs).",
+      "ka": "<strong>Arc Sidebar:</strong> გადამარებელი ვერტიკალური რელი Spaces, Favorites, Pinned URLs &amp; ჩამაკეცი Folders, Today ჩანართებით და <strong>24-საათიანი Auto-Archive</strong>-ით (არ ეხება აქტიურ, ხმოვან, ჩაწერაში მყოფ, შევსებულ ფორმის ან აგენტის ჩანართებს)."
+    },
+    "docs.command.num": {
+      "en": "02 · ⌘T + Omnibox",
+      "ka": "02 · ⌘T + Omnibox"
+    },
+    "docs.command.title": {
+      "en": "Search, commands &amp; WebBrain in one bar",
+      "ka": "ძიება, ბრძანებები &amp; WebBrain ერთ ზოლში"
+    },
+    "docs.command.p1": {
+      "en": "Press <code>Cmd/Ctrl+L</code> or <code>Cmd/Ctrl+K</code> anywhere — and in Arc Sidebar mode, <code>Cmd/Ctrl+T</code> opens the command bar directly.",
+      "ka": "დააჭირეთ <code>Cmd/Ctrl+L</code> ან <code>Cmd/Ctrl+K</code> ნებისმიერ ადგილას — და Arc Sidebar რეჟიმში <code>Cmd/Ctrl+T</code> პირდაპირ ხსნის Command Bar-ს."
+    },
+    "docs.command.li1": {
+      "en": "<strong>WebBrain Ask &amp; Act:</strong> start with <code>@</code>, <code>?</code>, <code>/ask</code>, or <code>/act</code> (or pick <strong>Ask WebBrain</strong> on multi-word queries) to hand prompts directly to the WebBrain panel beside your page.",
+      "ka": "<strong>WebBrain Ask &amp; Act:</strong> დაიწყეთ <code>@</code>, <code>?</code>, <code>/ask</code> ან <code>/act</code>-ით (ან აირჩიეთ <strong>Ask WebBrain</strong> მრავალსიტყვიან მოთხოვნებზე), რომ მოთხოვნები პირდაპირ გადაცეთ WebBrain პანელს თქვენი გვერდის გვერდით."
+    },
+    "docs.command.li2": {
+      "en": "<strong>Site Search on Tab:</strong> type <code>yt</code>, <code>gh</code>, <code>wiki</code>, <code>mdn</code>, <code>npm</code>, <code>reddit</code>, <code>g</code>, or <code>ddg</code> and press <kbd>Tab</kbd>.",
+      "ka": "<strong>Site Search Tab-ზე:</strong> დაწერეთ <code>yt</code>, <code>gh</code>, <code>wiki</code>, <code>mdn</code>, <code>npm</code>, <code>reddit</code>, <code>g</code> ან <code>ddg</code> და დააჭირეთ <kbd>Tab</kbd>."
+    },
+    "docs.command.li3": {
+      "en": "<strong>Quick modes:</strong> prefix <code>&gt;</code> for browser actions (Switch layout, Boost site, New Easel, Sleep tab) or <code>%</code> to filter open tabs. Frequent picks rise over time with local-only ranking.",
+      "ka": "<strong>სწრაფი რეჟიმები:</strong> <code>&gt;</code> პრეფიქსი ბრაუზერის ქმედებებისთვის (განლაგების შეცვლა, საიტის Boost-ი, ახალი Easel, ჩანართის დაძინება) ან <code>%</code> ღია ჩანართების გასაფილტრად. დროთა განმავლობაში სისტემა ამაღლებს ხშირად არჩეულ ვარიანტებს, მხოლოდ ლოკალური რანჟირებით."
+    },
+    "docs.tabs.num": {
+      "en": "03 · Tabs &amp; Canvas",
+      "ka": "03 · ჩანართები &amp; Canvas"
+    },
+    "docs.tabs.title": {
+      "en": "Sleeping Tabs, Peek, Boosts &amp; Easels",
+      "ka": "ძინების რეჟიმში ჩანართები, Peek, Boosts &amp; Easels"
+    },
+    "docs.tabs.li1": {
+      "en": "<strong>Tab Sleeping &amp; Discarding:</strong> idle background tabs freeze at 30 minutes and discard their renderer at 4 hours, waking automatically on click (pinned, favorite, media, dirty-form, and agent-controlled tabs stay awake).",
+      "ka": "<strong>ჩანართების დაძინება &amp; დაშლა:</strong> უმოქმედო ფონური ჩანართები 30 წუთზე იყინება და 4 საათზე იშლება, ხოლო წკაპუნებისას ავტომატურად აქტიურ მდგომარეობაში გადადის (დამაგრებული, მედიის, შევსებული ფორმის ან აგენტის მიერ მართული ჩანართები აქტიურ რეჟიმში რჩებიან)."
+    },
+    "docs.tabs.li2": {
+      "en": "<strong>Session Restore:</strong> debounced atomic snapshots restore windows, bounds, tab groups, and Spaces after restarts (excluding Incognito and app windows).",
+      "ka": "<strong>სესიის აღდგენა:</strong> დებაუნსის ატომური სნეპშოტები გადატვირთვის შემდეგ აღადგენს ფანჯრებს, ზომებს, ჩანართების ჯგუფებს და Spaces-ს (გარდა ინკოგნიტო და აპის ფანჯრებისა)."
+    },
+    "docs.tabs.li3": {
+      "en": "<strong>Peek (<code>Shift+Click</code>):</strong> opens links in a floating preview sheet; press <kbd>Esc</kbd> to dismiss or <kbd>Cmd/Ctrl+O</kbd> to promote to a full tab.",
+      "ka": "<strong>Peek (<code>Shift+Click</code>):</strong> ბმულებს ხსნის გადახედვის ამომხტარ ფურცელში; დახურვა <kbd>Esc</kbd>-ით ან სრულ ჩანართად გადაქცევა <kbd>Cmd/Ctrl+O</kbd>-ით."
+    },
+    "docs.tabs.li4": {
+      "en": "<strong>Boosts &amp; Easels:</strong> restyle hosts with CSS/JS + closed Shadow-DOM Element Zapper in <code>murshid://boost</code>, and keep local sticky notes, links, captured images, and sketches in <code>murshid://easel</code>.",
+      "ka": "<strong>Boosts &amp; Easels:</strong> საიტის ვიზუალს უცვლის CSS/JS-ით და დახურული Shadow-DOM Element Zapper-ით <code>murshid://boost</code>-ში; მიმაგრებადი წერილები, ბმულები, ჩაჭრილი სურათები და ესკიზები <code>murshid://easel</code>-ში ინახება."
+    },
+    "docs.privacy.num": {
+      "en": "04 · Protection",
+      "ka": "04 · დაცვა"
+    },
+    "docs.privacy.title": {
+      "en": "Adblock modes, HTTPS-Only &amp; Incognito",
+      "ka": "Adblock-ის რეჟიმები, მხოლოდ HTTPS &amp; ინკოგნიტო"
+    },
+    "docs.privacy.li1": {
+      "en": "<strong>Ad Blocking:</strong> bundled EasyList, EasyPrivacy &amp; uBlock Unbreak with a per-site toolbar shield, <strong>Strict</strong> telemetry blocking mode, custom filter lines, and external filter-list URLs.",
+      "ka": "<strong>რეკლამის დაშლა:</strong> ჩაშენებულია EasyList, EasyPrivacy &amp; uBlock Unbreak საიტზე ტूलბარის ფარით, <strong>მკაცრი</strong> ტელემეტრიის დაშლის რეჟიმი, საკუთარი ფილტრის ხაზები და გარე ფილტრების URL-ები."
+    },
+    "docs.privacy.li2": {
+      "en": "<strong>HTTPS-Only Mode:</strong> automatically upgrades top-level HTTP requests (skipping <code>localhost</code> / private subnets), catches downgrade redirect loops, and warns with a one-click <em>Continue to HTTP site</em> option.",
+      "ka": "<strong>მხოლოდ HTTPS რეჟიმი:</strong> ავტომატურად აქცევს ზედა დონის HTTP მოთხოვნებს HTTPS-ად (<code>localhost</code> / კერძო ქსელების გარეშე), აჩერებს downgrade redirect-ის მარყუჟებს და აფრთხილებს ერთი წკაპუნით <em>HTTP საიტზე გაგრძელება</em> ოფციით."
+    },
+    "docs.privacy.li3": {
+      "en": "<strong>Non-modal Permissions &amp; Incognito:</strong> prompts appear in a slim top bar and persist per origin; Incognito windows (<kbd>Cmd/Ctrl+Shift+N</kbd>) use an isolated non-persistent session with zero history written.",
+      "ka": "<strong>არ-modal ნებართვები &amp; ინკოგნიტო:</strong> მოთხოვნები ჩანს თხელ ზედა ზოლში და რჩება წყაროების მიხედვით; ინკოგნიტო ფანჯრები (<kbd>Cmd/Ctrl+Shift+N</kbd>) იყენებენ იზოლირებულ, არამუდმივ სესიებს — ისტორია არ ჩაიწერება."
+    },
+    "docs.mcp.num": {
+      "en": "05 · Agents",
+      "ka": "05 · აგენტები"
+    },
+    "docs.mcp.title": {
+      "en": "Local MCP for External Agents",
+      "ka": "ლოკალური MCP გარე აგენტებისთვის"
+    },
+    "docs.mcp.p1": {
+      "en": "Murshid can act as a local MCP server (off by default) so tools like Claude Code, Claude Desktop, Cursor, or Codex can read pages, capture screenshots, and dispatch trusted input events alongside you — without opening any TCP port.",
+      "ka": "Murshid შეიძლება იყოს ლოკალური MCP სერვერი (ডিფოლტად გამორთული), რომ Claude Code, Claude Desktop, Cursor და Codex-ის მსგავსი ინსტრუმენტები თქვენთან ერთად კითხულობენ გვერდებს, იღებენ სკრინშოტებს და აგზავნიან ნდობით ღირებულ ინფუთ event-ებს — TCP პორტის გახსნის გარეშე."
+    },
+    "docs.mcp.setupTitle": {
+      "en": "Connect via stdio bridge",
+      "ka": "შემუდგობა stdio ხიდის გავლით"
+    },
+    "docs.mcp.setupText": {
+      "en": "Turn on <strong>External Agents (MCP)</strong> in <code>murshid://settings</code> and copy the generated snippet into your MCP client config:",
+      "ka": "ჩართეთ <strong>გარე აგენტები (MCP)</strong> <code>murshid://settings</code>-ში და დააკოპირეთ გენერირებული snippet-ი თქვენი MCP კლიენტის კონფიგურაციაში:"
+    },
+    "docs.mcp.transportText": {
+      "en": "<code>--mcp</code> bridges JSON-RPC 2.0 over stdin/stdout to your running Murshid instance via a private Unix domain socket (<code>&lt;profile&gt;/mcp.sock</code>, mode <code>0600</code>) on macOS/Linux or a local named pipe on Windows.",
+      "ka": "<code>--mcp</code> dakavshirs JSON-RPC 2.0 stdin/stdout-ზე მუშაობ Murshid ეგზემპლარს კერძო Unix domain socket-ით (<code>&lt;profile&gt;/mcp.sock</code>, რეჟიმი <code>0600</code>) macOS/Linux-ზე ან ლოკალური named pipe-ით Windows-ზე."
+    },
+    "docs.mcp.guardTitle": {
+      "en": "Built-in safety guardrails",
+      "ka": "ჩაშენებული უსაფრთხოების მექანიზმები"
+    },
+    "docs.mcp.g1": {
+      "en": "<strong>Per-client approval:</strong> new agent clients require an inline confirmation prompt before running any tool, revocable in Settings.",
+      "ka": "<strong>კლიენტ-მიჯავრი დამტკიცება:</strong> ახალი აგენტის კლიენტები საჭიროებენ inline დამტკიცების მოთხოვნებს ინსტრუმენტის გაშვებამდე, რომელსაც პარამეტრებში გაუქმება შეიძლება."
+    },
+    "docs.mcp.g2": {
+      "en": "<strong>Private &amp; internal isolation:</strong> Incognito windows, non-persistent sessions, and internal URLs (<code>murshid://</code>, <code>file://</code>, <code>chrome://</code>, <code>chrome-extension://</code>) are completely blocked.",
+      "ka": "<strong>კერძო და შიდა იზოლაცია:</strong> ინკოგნიტო ფანჯრები, არამუდმივი სესიები და შიდა URL-ები (<code>murshid://</code>, <code>file://</code>, <code>chrome://</code>, <code>chrome-extension://</code>) მთლიანად დაბლოკილია."
+    },
+    "docs.mcp.g3": {
+      "en": "<strong>Credential redaction &amp; gating:</strong> password inputs are masked in DOM snapshots and blurred in screenshots, auth/cookie headers are stripped from network logs, and <code>page_eval</code> / <code>history_search</code> require explicit opt-in toggles.",
+      "ka": "<strong>კრედენციალების დამალვა და შეზღუდვა:</strong> პაროლის შეყვანის ველები დამალულია DOM სნეპშოტებში და სკრინშოტებში არ იკითხება; auth/cookie ჰედერები იშლება ქსელის ჟურნალებიდან; <code>page_eval</code> / <code>history_search</code> საჭიროებენ ცხადად ჩართვას."
+    },
+    "docs.mcp.g4": {
+      "en": "<strong>Visible Stop control:</strong> mutating actions raise a floating <em>“&lt;Agent&gt; is using Murshid”</em> pill with an immediate <strong>Stop</strong> button.",
+      "ka": "<strong>ხილული Stop კონტროლი:</strong> ქმედებები, რომლებიც ცვლიან მონაცემებს, აჩენენ ამომხტარ <em>\"&lt;Agent&gt; იყენებს Murshid-ს\"</em> ფორმას მაშინვე <strong>Stop</strong> ღილაკით."
+    },
+    "docs.mcp.toolsTitle": {
+      "en": "Exposed MCP tools (19)",
+      "ka": "MCP ინსტრუმენტები (19)"
+    },
+    "docs.keys.num": {
+      "en": "06 · Reference",
+      "ka": "06 · საცნობარი"
+    },
+    "docs.keys.title": {
+      "en": "Keyboard shortcuts",
+      "ka": "მალსახოვები"
+    },
+    "docs.keys.p1": {
+      "en": "Find (<kbd>Mod+F</kbd>), Command Palette (<kbd>Mod+K</kbd>), and Save/Sidebar (<kbd>Mod+S</kbd>) yield to web applications first and execute in Murshid when unhandled.",
+      "ka": "ძიება (<kbd>Mod+F</kbd>), ბრძანებათა პანელი (<kbd>Mod+K</kbd>) და Save/Sidebar (<kbd>Mod+S</kbd>) ჯერ web-აპლიკაციებს ვაწოლებს; თუ დამუშავებული არ არის, შესრულდება Murshid-ში."
+    },
+    "docs.keys.colKey": {
+      "en": "Keys",
+      "ka": "ღილაკები"
+    },
+    "docs.keys.colAction": {
+      "en": "Action",
+      "ka": "ქმედება"
+    },
+    "docs.keys.r1": {
+      "en": "Command Bar (Arc) or New Tab (Classic Chrome)",
+      "ka": "Command Bar (Arc) ან ახალი ჩანართი (Classic Chrome)"
+    },
+    "docs.keys.r2": {
+      "en": "Focus address / command bar (<code>@</code>, <code>/act</code>, <code>&gt;</code>, <code>%</code>)",
+      "ka": "მისამართის / Command Bar-ზე ფოკუსირება (<code>@</code>, <code>/act</code>, <code>&gt;</code>, <code>%</code>)"
+    },
+    "docs.keys.r3": {
+      "en": "Toggle Arc sidebar (when Arc arrangement is active)",
+      "ka": "Arc sidebar-ის გადართვა (როცა Arc განლაგება აქტიურია)"
+    },
+    "docs.keys.r4": {
+      "en": "Open link in Peek preview (<kbd>Esc</kbd> closes, <kbd>Cmd/Ctrl+O</kbd> promotes)",
+      "ka": "ბმულის გახსნა Peek გადახედვაში (<kbd>Esc</kbd> ხურავს, <kbd>Cmd/Ctrl+O</kbd> აქცევს ჩანართად)"
+    },
+    "docs.keys.r5": {
+      "en": "Toggle WebBrain side panel",
+      "ka": "WebBrain გვერდითი პანელის გადართვა"
+    },
+    "docs.keys.r6": {
+      "en": "Open Incognito window",
+      "ka": "ინკოგნიტო ფანჯრის გახსნა"
+    },
+    "docs.keys.r7": {
+      "en": "Reopen last closed tab",
+      "ka": "ბოლო დახურული ჩანართის ხელახლა გახსნა"
+    }
+  }
+}

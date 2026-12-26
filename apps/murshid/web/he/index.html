@@ -45,6 +45,10 @@
 <link rel="alternate" hreflang="el" href="https://murshid.one/el/">
 <link rel="alternate" hreflang="ru" href="https://murshid.one/ru/">
 <link rel="alternate" hreflang="uk" href="https://murshid.one/uk/">
+<link rel="alternate" hreflang="ku" href="https://murshid.one/ku/">
+<link rel="alternate" hreflang="bg" href="https://murshid.one/bg/">
+<link rel="alternate" hreflang="ro" href="https://murshid.one/ro/">
+<link rel="alternate" hreflang="ka" href="https://murshid.one/ka/">
 <link rel="alternate" hreflang="x-default" href="https://murshid.one/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
@@ -86,6 +90,8 @@
     <span class="badge" title="Murshid הוא תצוגה מקדימה לפיתוח">תצוגה מקדימה</span>
   </a>
   <div class="nav-end">
+    <a class="nav-link" href="arc/">למשתמשי Arc</a>
+    <a class="nav-link" href="docs/">תיעוד</a>
     <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="Murshid ב־GitHub"><svg><use href="#i-github"/></svg></a>
     <a class="button small" href="#get"><span>הורד את Murshid</span></a>
     <details class="lang" data-lang>
@@ -97,10 +103,14 @@
         <li><a href="../fa/" hreflang="fa" lang="fa" dir="rtl" data-lang-link="fa">فارسی</a></li>
         <li><a href="../hi/" hreflang="hi" lang="hi" data-lang-link="hi">हिन्दी</a></li>
         <li><a href="../az/" hreflang="az" lang="az" data-lang-link="az">Azərbaycanca</a></li>
-        <li><a href="../he/" hreflang="he" lang="he" dir="rtl" data-lang-link="he" aria-current="page">עברית</a></li>
+        <li><a href="./" hreflang="he" lang="he" dir="rtl" data-lang-link="he" aria-current="page">עברית</a></li>
         <li><a href="../el/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
         <li><a href="../ru/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
         <li><a href="../uk/" hreflang="uk" lang="uk" data-lang-link="uk">Українська</a></li>
+        <li><a href="../ku/" hreflang="ku" lang="ku" data-lang-link="ku">Kurdî</a></li>
+        <li><a href="../bg/" hreflang="bg" lang="bg" data-lang-link="bg">Български</a></li>
+        <li><a href="../ro/" hreflang="ro" lang="ro" data-lang-link="ro">Română</a></li>
+        <li><a href="../ka/" hreflang="ka" lang="ka" data-lang-link="ka">ქართული</a></li>
       </ul>
     </details>
     <button class="hue" type="button" data-hue aria-pressed="false" aria-label="הצג את החלק העליון באדום" title="צבע את החלק העליון באדום" data-to-red="צבע את החלק העליון באדום" data-to-yellow="צבע את החלק העליון בצהוב"><span></span></button>
@@ -121,6 +131,9 @@
       <a class="button" href="#get" data-get data-win="הורד עבור Windows" data-mac="הורד עבור macOS" data-linux="הורד עבור Linux"><span>הורד את Murshid</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="https://webbrain.one">הכר את WebBrain</a>
     </div>
+    <p class="hero-note">
+      <a href="arc/">עוברים מ-<span lang="en">Arc</span>?</a> · <a href="docs/#mcp"><span lang="en">MCP</span> מקומי לסוכנים</a>
+    </p>
   </div>
 
   <figure class="hero-art">
@@ -157,7 +170,7 @@
   <header class="section-head">
     <p class="eyebrow">מה המדריך נושא עמו</p>
     <h2 id="carries-title">דפדפן שלם,<br><em>ובתוכו מחשבה.</em></h2>
-    <p>כל מה שאתה מצפה מ־Chrome, עם סוכן WebBrain ארוג בתוכו ולא מוברג עליו.</p>
+    <p>שמור על הסדר בלשוניות וקבל עזרה מ־<bdi>WebBrain</bdi> ישירות בדף.</p>
   </header>
 
   <div class="cards">
@@ -166,8 +179,8 @@
         <img class="photo" src="../art/halftone/card-browse.webp" width="800" height="500" loading="lazy" alt="">
       </div>
       <p class="num">#1 גלישה</p>
-      <h3>Chromium, עם לשוניות</h3>
-      <p>לשוניות שאפשר לגרור ולפתוח מחדש, שורת כתובות שיודעת גם לחפש, הורדות, חיפוש בדף, תקריב, כלי מפתחים וקיצורי המקשים שידיך כבר מכירות.</p>
+      <h3>הלשוניות שלך, בדרך שלך</h3>
+      <p>השאר את הלשוניות למעלה או העבר אותן לצד. סדר דפים קשורים בקבוצות והמשך מאיפה שעצרת.</p>
     </article>
 
     <article class="card">
@@ -175,44 +188,73 @@
         <img class="photo" src="../art/halftone/card-ask.webp" width="800" height="500" loading="lazy" alt="">
       </div>
       <p class="num">#2 שאל ופעל</p>
-      <h3>WebBrain בפאנל הצדדי</h3>
-      <p>שאל על כל דף, PDF או קטע מסומן. או אמור לו מה אתה רוצה שייעשה, והוא ימלא טפסים, ילחץ צעד אחר צעד וישווה בין הלשוניות במקומך.</p>
+      <h3>עזרה בכל דף</h3>
+      <p>בקש מ־<bdi>WebBrain</bdi> לסכם קובץ <bdi>PDF</bdi> או למלא טופס. אפשר לראות מה הוא עושה ולעצור אותו בלחיצה אחת.</p>
     </article>
 
     <article class="card">
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-tray.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#3 מגש</p>
-      <h3>תוכניות הבינה המלאכותית שלך, מהמגש</h3>
-      <p>WebBrain Companion יושב במגש המערכת ומגיש ל־WebBrain, הכתובת 127.0.0.1, את מנויי Claude, ChatGPT, Gemini, Grok, Kimi, Muse ו־Devin שלך. בלי מפתחות API.</p>
+      <p class="num">#3 מנויים</p>
+      <h3>השתמש במנוי שכבר יש לך</h3>
+      <p>התחבר ל־<bdi>ChatGPT</bdi>, ל־<bdi>Claude</bdi> או ל־<bdi>Gemini</bdi> דרך <bdi>WebBrain Companion</bdi>. בסרגל הכלים תוכל לראות כמה נשאר מהמכסה שלך.</p>
     </article>
 
     <article class="card">
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-newtab.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#4 לשונית חדשה</p>
-      <h3>לשונית חדשה שמקשיבה</h3>
-      <p>כל לשונית חדשה נפתחת בדף של WebBrain: הקלד שאלה, משימה או חיפוש, והוא עובר היישר לפאנל. מותקן מראש ופועל.</p>
+      <p class="num">#4 שורת הפקודה</p>
+      <h3>איפה הלשונית ההיא?</h3>
+      <p>הקלד כמה מילים כדי למצוא לשונית פתוחה. מאותה שורה אפשר גם לחפש באינטרנט או לשאול את <bdi>WebBrain</bdi> שאלה.</p>
     </article>
 
     <article class="card">
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-local.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#5 מקומי</p>
-      <h3>מודלים על המחשב שלך</h3>
-      <p>Companion יכול להריץ מקומית את <bdi>Bonsai 2 27B</bdi> של PrismML ואת מודל ההכרעות d1 של WebBrain, בהתאמה לגודל מעבד הגרפי שלך, מאומתים באמצעות <bdi>SHA-256</bdi>.</p>
+      <p class="num">#5 בינה מלאכותית מקומית</p>
+      <h3>בינה מלאכותית במחשב שלך</h3>
+      <p><bdi>WebBrain Companion</bdi> בודק כמה זיכרון יש במחשב ועוזר לך להתקין מודל בינה מלאכותית שמתאים לו.</p>
     </article>
 
     <article class="card">
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-open.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#6 פתוח</p>
-      <h3>פתוח, עד השורה האחרונה</h3>
-      <p>ברישיון <bdi>GPL-3.0</bdi>, ונבנה לעיני כל יחד עם WebBrain. בלי טלמטריה בדפדפן. קרא כל שורה שנוגעת בדפים שלך.</p>
+      <p class="num">#6 קוד פתוח</p>
+      <h3>איך <span lang="en">Murshid</span> עובד?</h3>
+      <p>כל אחד יכול לקרוא את הקוד ולראות איך <bdi>Murshid</bdi> מטפל בנתונים שלך. הדפדפן לא שולח דוחות שימוש.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-arc.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#7 מצב Arc</p>
+      <h3>מרחב לכל פרויקט</h3>
+      <p class="card-text">בחר לכל פרויקט צבע וקבוצת לשוניות משלו. רכז פתקים, קישורים ושרטוטים על לוח אחד.</p>
+      <a class="card-link" href="arc/">ברוכים הבאים, משתמשי Arc ←</a>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-protection.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#8 הגנה</p>
+      <h3>גלישה שקטה יותר</h3>
+      <p class="card-text"><bdi>Murshid</bdi> חוסם פרסומות וכלי מעקב. כדי לפנות זיכרון, הוא יכול גם להשהות לשוניות שאינן בשימוש.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-mcp.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#9 למפתחים</p>
+      <h3>חבר את כלי הפיתוח שלך</h3>
+      <p class="card-text">אתה מחליט אם כלים כמו <bdi>Claude Code</bdi> או <bdi>Cursor</bdi> יוכלו לקרוא דפים וללחוץ על קישורים. אין להם גישה ללשוניות גלישה בסתר.</p>
+      <a class="card-link" href="docs/#mcp">הגדרת <span lang="en">MCP</span> ←</a>
     </article>
   </div>
 </section>
@@ -278,29 +320,29 @@
       <h3>Windows</h3>
       <p>10 ו־11, x64. Arm64 פועל מהמקור.</p>
       <div class="downloads">
-        <a class="button crimson download" href="../download/Murshid-0.1.9-windows-x64-setup.exe" download>הורד את המתקין</a>
+        <a class="button crimson download" href="../download/Murshid-0.1.12-windows-x64-setup.exe" download>הורד את המתקין</a>
       </div>
-      <span class="status">0.1.9 · x64 · ‏160 MB</span>
+      <span class="status">0.1.12 · x64 · ‏161 MB</span>
       <p class="fine">עדיין לא חתום דיגיטלית, לכן Windows SmartScreen עלול לעצור אותו: בחר ב־<b>פרטים נוספים</b>, ואז ב־<b>הפעל בכל זאת</b>.</p>
     </article>
     <article class="platform" data-platform="mac" data-you="המערכת שלך">
       <h3>macOS</h3>
       <p>12 Monterey ומעלה, Apple Silicon ו־Intel.</p>
       <div class="downloads">
-        <a class="button crimson download" href="../download/Murshid-0.1.8-macos-universal.dmg" download>הורד את המתקין</a>
+        <a class="button crimson download" href="../download/Murshid-0.1.12-macos-universal.dmg" download>הורד את המתקין</a>
       </div>
-      <span class="status">0.1.8 · Apple Silicon ו־Intel · ‏298 MB</span>
-      <p class="fine">לא עבר אישור (notarization) של Apple: לחץ לחיצה ימנית על האפליקציה ובחר <b>פתח</b>, או השתמש ב־<b>הגדרות מערכת &gt; פרטיות ואבטחה &gt; פתח בכל זאת</b>.</p>
+      <span class="status">0.1.12 · Apple Silicon ו־Intel · ‏298 MB</span>
+      <p class="fine">היישום חתום באמצעות Developer ID ולא עבר אישור (notarization) של Apple. אם macOS חוסמת את הפתיחה, עברו אל <b>הגדרות המערכת &gt; פרטיות ואבטחה</b> ובחרו <b>פתיחה בכל זאת</b>.</p>
     </article>
     <article class="platform" data-platform="linux" data-you="המערכת שלך">
       <h3>Linux</h3>
       <p>x64. Arm64 פועל מהמקור.</p>
       <div class="downloads">
-        <a class="button crimson download" href="../download/Murshid-0.1.9-linux-x86_64.AppImage" download lang="en">AppImage</a>
-        <a class="button crimson" href="../download/Murshid-0.1.9-linux-amd64.deb" download>.deb</a>
+        <a class="button crimson download" href="../download/Murshid-0.1.12-linux-x86_64.AppImage" download lang="en">AppImage</a>
+        <a class="button crimson" href="../download/Murshid-0.1.12-linux-amd64.deb" download>.deb</a>
       </div>
-      <span class="status">0.1.9 · x64 · ‏183 MB · 144 MB</span>
-      <p class="fine">AppImage: הפוך אותו לקובץ הרצה והרץ אותו. ב־Debian או Ubuntu: <code>sudo apt install ./Murshid-0.1.9-linux-amd64.deb</code></p>
+      <span class="status">0.1.12 · x64 · ‏183 MB · 145 MB</span>
+      <p class="fine">AppImage: הפוך אותו לקובץ הרצה והרץ אותו. ב־Debian או Ubuntu: <code>sudo apt install ./Murshid-0.1.12-linux-amd64.deb</code></p>
     </article>
   </div>
   <p class="checksums"><a href="../download/SHA256SUMS.txt">סיכומי בדיקה <bdi>SHA-256</bdi></a></p>
@@ -335,7 +377,7 @@ cd apps/murshid; npm install; npm start</code></pre>
     <div class="section-head privacy-copy">
       <p class="eyebrow gold">פרטיות, מחשבה תחילה</p>
       <h2 id="privacy-title">פרטיות<br><em>בדברים שחשובים.</em></h2>
-      <p>Murshid לא שומר רשימת היסטוריית גלישה. עוגיות, כניסות ונתוני אתרים נשמרים כברירת מחדל, כך שישיבת הגלישה שלך מוכנה כשאתה חוזר.</p>
+      <p>Murshid שומר את ההיסטוריה, המרחבים, ה-Boosts וההרשאות שלכם בפרופיל המקומי. דפים שאתם פותחים בגלישה בסתר לא מתווספים להיסטוריה שלכם. קבצים שאתם מורידים נשארים במכשיר שלכם. WebBrain כבוי בגלישה בסתר.</p>
     </div>
     <div class="privacy-art" aria-hidden="true">
       <img src="../art/halftone/privacy-dame-turque.webp" width="1402" height="1122" loading="lazy" alt="">
@@ -350,6 +392,8 @@ cd apps/murshid; npm install; npm start</code></pre>
   <div class="footer-row">
     <a class="brand" href="#top"><img src="../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
     <nav aria-label="כותרת תחתונה">
+      <a href="arc/">למשתמשי Arc</a>
+      <a href="docs/">תיעוד ו-MCP</a>
       <a href="https://webbrain.one" lang="en">WebBrain</a>
       <a href="https://webbrain.one/companion/" lang="en">Companion</a>
       <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>

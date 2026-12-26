@@ -5,6 +5,16 @@ import { readFile } from 'node:fs/promises';
 const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...headers } });
 const workflow = { '6': { class_type: 'CLIPTextEncode', inputs: { text: '{{prompt}}' } }, '9': { class_type: 'SaveImage', inputs: { images: ['6', 0] } } };
 
+// The fields of a Studio Router catalog entry (GET /v1/models/{id}) WebBrain reads.
+const studioRouterModel = type => ({
+  id: `muse-${type}-2`, type,
+  modes: [{ mode: type === 'image' ? 'text_to_image' : 'text', options: [
+    { name: 'resolution', type: 'string', values: type === 'image' ? ['1k', '2k'] : ['720p'] },
+    ...(type === 'video' ? [{ name: 'duration', type: 'integer', min: 4, max: 30, default: 5 }] : []),
+    { name: 'aspect_ratio', type: 'string', values: ['16:9', '9:16', '1:1'] },
+  ] }],
+});
+
 for (const build of ['chrome', 'firefox']) {
   const media = await import(`../src/${build}/src/agent/generative-media.js`);
   const legacyMedia = await import(`../src/${build}/src/agent/fal-media.js`);
@@ -47,7 +57,7 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(config.mediaProvider({ apiKey: 'k', model: 'fal-ai/flux/schnell' }), 'fal');
     assert.equal(config.isImageGenConfigured({ apiKey: 'k', model: 'fal-ai/flux/schnell' }), true);
     assert.equal(config.isImageGenConfigured({ provider: 'other', apiKey: 'k', model: 'x' }), false);
-    for (const [provider, host] of [['fal', 'queue.fal.run'], ['openrouter', 'openrouter.ai'], ['comfyrouter', 'api.comfy.org'], ['atlascloud', 'api.atlascloud.ai'], ['comfyui', '127.0.0.1']]) {
+    for (const [provider, host] of [['fal', 'queue.fal.run'], ['openrouter', 'openrouter.ai'], ['comfyrouter', 'api.comfy.org'], ['yir', 'gateway.yir.ai'], ['atlascloud', 'api.atlascloud.ai'], ['studiorouter', 'api.studiorouter.com'], ['comfyui', '127.0.0.1']]) {
       assert.equal(gate.hostForCapability(gate.Capability.NETWORK, { _generativeMediaUrl: config.mediaPermissionUrl({ provider }) }, 'evil.example', 'generate_image'), host);
     }
     assert.equal(gate.hostForCapability(gate.Capability.NETWORK, { url: 'https://evil.example', provider: 'fal' }, 'example.com', 'generate_image'), '');
@@ -452,6 +462,133 @@ for (const build of ['chrome', 'firefox']) {
     assert.deepEqual(calls, ['https://api.comfy.org/v2/models/bfl/flux-2-pro/requests', 'https://api.comfy.org/v2/models/bfl/flux-2-pro/requests/job-1/status', 'https://api.comfy.org/v2/models/bfl/flux-2-pro/requests/job-1']);
   });
 
+  test(`${build}: Yir quotes and submits once, retrying only the job read`, async () => {
+    const config = { provider: 'yir', apiKey: 'test' };
+    for (const kind of ['image', 'video']) {
+      const calls = [];
+      const url = 'https://cdn.example/cup.jpg';
+      const replies = [
+        json({ primary: { amount: '0.005', kind: 'fixed' }, supply: { available: true, issues: [] } }),
+        json({ id: 'job-1', status: 'queued', error: null }), json({}, 503),
+        json({ status: 'delivering' }),
+        json({ id: 'job-1', status: 'succeeded', error: null, result: { availability: 'available',
+          files: [{ url, media_type: kind === 'image' ? 'image/png' : 'video/mp4' }] } }),
+      ];
+      const result = await media.runMediaGeneration({ config, prompt: 'cup', media: kind, pollIntervalMs: 1,
+        video: kind === 'video' ? { duration: 4 } : null, fetchImpl: async (path, init) => {
+          assert.equal(init.redirect, 'error');
+          assert.equal(init.credentials, 'omit');
+          assert.equal(init.headers.Authorization, 'Bearer test');
+          calls.push({ path, init });
+          return replies.shift();
+        } });
+      assert.equal(result.url, url);
+      assert.deepEqual(calls.map(c => c.path), [kind + 's/quotes', kind + 's/generations', 'jobs/job-1', 'jobs/job-1', 'jobs/job-1'].map(p => 'https://gateway.yir.ai/v1/' + p));
+      const body = { model: result.model, input: { type: 'text', prompt: 'cup' }, parameters: kind === 'video' ? { duration: 4 } : {} };
+      assert.deepEqual(JSON.parse(calls[0].init.body), body);
+      assert.deepEqual(JSON.parse(calls[1].init.body), { ...body, max_cost: '0.005' });
+      assert.ok(calls[1].init.headers['Idempotency-Key']);
+    }
+  });
+
+  test(`${build}: Yir plans all 1080p scenes in eight-second clips before spending`, async () => {
+    const run = video => media.runMediaGeneration({ config: { provider: 'yir', apiKey: 'test' },
+      prompt: 'cup', video: { resolution: '1080P', ...video }, fetchImpl: async () => assert.fail('unexpected quote') });
+    await assert.rejects(run({ duration: 4 }), /Supported: 8 s/);
+    const scenes = Array.from({ length: 16 }, (_, i) => ({ prompt: 'cup ' + i, duration: i % 2 ? 4 : 8 }));
+    await assert.rejects(run({ scenes, estimated_duration: 96 }), /128 s/);
+  });
+
+  test(`${build}: Yir refuses unavailable quotes and unsafe results`, async () => {
+    const run = replies => media.runMediaGeneration({ config: { provider: 'yir', apiKey: 'test' }, prompt: 'cup',
+      pollIntervalMs: 1, fetchImpl: async () => json(replies.shift()) });
+    await assert.rejects(run([{ supply: { available: false } }]), /cannot quote/);
+    const submitted = [{ primary: { amount: '0.005' }, supply: { available: true } }, { id: 'job-1' }];
+    await assert.rejects(run([...submitted, { status: 'failed', error: { code: 'rejected' } }]), /rejected/);
+    await assert.rejects(run([...submitted, { status: 'succeeded', result: { availability: 'available',
+      files: [{ url: 'http://localhost/x', media_type: 'image/png' }] } }]), /no available/);
+  });
+
+  // Answers catalog reads itself; `reply` answers the authenticated requests.
+  const studioRouter = (reply, calls = []) => ({ calls, fetchImpl: async (url, init = {}) => {
+    const path = url.replace('https://api.studiorouter.com/v1/', '');
+    assert.equal(init.credentials, 'omit');
+    if (path.startsWith('models/')) {
+      assert.equal(init.headers.Authorization, undefined, 'the public catalog is read without the key');
+      return json(studioRouterModel(path.includes('video') ? 'video' : 'image'));
+    }
+    if (url.startsWith('https://cdn.example/')) { assert.equal(init.headers, undefined, 'no key is sent with a download'); return new Response('', { status: 404 }); }
+    assert.equal(init.redirect, 'error');
+    assert.equal(init.headers.Authorization, 'Bearer test');
+    calls.push({ path, key: init.headers['Idempotency-Key'], body: init.body && JSON.parse(init.body) });
+    return reply(calls.length, path);
+  } });
+  const studioRouterJobReply = (status, extra = {}) => json({ id: 'job_1', status, output: [], error: null, ...extra });
+  const studioRouterRun = (fetchImpl, options = {}) => media.runMediaGeneration({ config: { provider: 'studiorouter', apiKey: 'test' },
+    prompt: 'cup', pollIntervalMs: 1, retryDelayMs: 1, fetchImpl, ...options });
+
+  test(`${build}: Studio Router repeats an unclear submission with the same key and returns the hosted media`, async () => {
+    for (const kind of ['image', 'video']) {
+      const file = { url: `https://cdn.example/cup.${kind}`, content_type: kind === 'image' ? 'image/png' : 'video/mp4' };
+      const { calls, fetchImpl } = studioRouter(n => {
+        if (n === 1) throw new TypeError('Failed to fetch');
+        if (n === 2) return json({ error: { code: 'service_unavailable', message: 'Try again.' } }, 503);
+        if (n === 3) return studioRouterJobReply('queued');
+        if (n === 4) return json({}, 502);
+        return n === 5 ? studioRouterJobReply('running') : studioRouterJobReply('succeeded', { output: [file] });
+      });
+      const result = await studioRouterRun(fetchImpl, { media: kind, video: kind === 'video' ? { duration: 4, resolution: '720P' } : null });
+      assert.deepEqual(result.url, file.url);
+      assert.deepEqual(calls.map(call => call.path), [...Array(3).fill('generations'), ...Array(3).fill('jobs/job_1?wait=20')]);
+      assert.match(calls[0].key, /^[\da-f-]{36}$/);
+      assert.equal(new Set(calls.slice(0, 3).map(call => call.key)).size, 1, 'one key per clip');
+      assert.deepEqual(calls[0].body, { model: `muse-${kind}-2`, prompt: 'cup', inputs: {}, options: kind === 'video' ? { duration: 4, resolution: '720p' } : {} });
+    }
+  });
+
+  test(`${build}: Studio Router refuses what the model does not accept before submitting`, async () => {
+    const { calls, fetchImpl } = studioRouter(() => assert.fail('unexpected submission'));
+    await assert.rejects(studioRouterRun(fetchImpl, { video: { duration: 3 } }), /does not make 3 s clips/);
+    await assert.rejects(studioRouterRun(fetchImpl, { video: { duration: 5, resolution: '4k' } }), /does not support resolution "4k"/);
+    await assert.rejects(studioRouterRun(fetchImpl, { media: 'image', config: { provider: 'studiorouter', apiKey: 'test', model: 'muse-video-2' } }), /does not make images/);
+    assert.equal(calls.length, 0);
+  });
+
+  test(`${build}: Studio Router never submits a clip again once its job may exist`, async () => {
+    const scenes = { scenes: [{ prompt: 'one', duration: 4 }], estimated_duration: 4 };
+    const submissions = async (reply, message, options) => {
+      const { calls, fetchImpl } = studioRouter(reply);
+      await assert.rejects(studioRouterRun(fetchImpl, { video: scenes, ...options }), message);
+      return new Set(calls.filter(call => call.path === 'generations').map(call => call.key)).size;
+    };
+    const failed = (code, message) => n => (n % 2 ? studioRouterJobReply('queued') : studioRouterJobReply('failed', { error: { code, message } }));
+    // The answer to the submission never arrives.
+    assert.equal(await submissions(() => { throw new TypeError('Failed to fetch'); }, /Failed to fetch\. The Studio Router job may still finish and be charged/), 1);
+    // The deadline passes while the job runs.
+    assert.equal(await submissions(() => studioRouterJobReply('running'), /timed out\. Studio Router job job_1 may still finish and be charged/, { timeoutMs: 100 }), 1);
+    // The job's status can no longer be read.
+    assert.equal(await submissions(n => (n === 1 ? studioRouterJobReply('queued') : json({}, 500)), /Studio Router job job_1 may still finish/), 1);
+    // The finished clip cannot be downloaded.
+    assert.equal(await submissions(() => studioRouterJobReply('succeeded', { output: [{ url: 'https://cdn.example/a.mp4', content_type: 'video/mp4' }] }),
+      /The finished clip is at https:\/\/cdn\.example\/a\.mp4/), 1);
+    // The request itself was refused, before or after a job existed.
+    assert.equal(await submissions(() => json({ error: { code: 'insufficient_credits', message: 'Add credit.' } }, 402), /out of credit/), 1);
+    assert.equal(await submissions(failed('content_blocked', 'Refused by moderation.'), /failed: Refused by moderation\. \(job job_1\)/), 1);
+    // A provider outage ended the job without a result: the clip gets its one retry.
+    assert.equal(await submissions(failed('provider_unavailable', 'Try again later.'), /Try again later/), 2);
+  });
+
+  test(`${build}: Stop ends a Studio Router wait with its own reason, and unsafe results are refused`, async () => {
+    const controller = new AbortController();
+    const stop = new DOMException('Stopped.', 'AbortError');
+    const { fetchImpl } = studioRouter(n => { if (n === 2) controller.abort(stop); return studioRouterJobReply('running'); });
+    await assert.rejects(studioRouterRun(fetchImpl, { signal: controller.signal }), error => error === stop);
+    for (const file of [{ url: 'http://localhost/x', content_type: 'image/png' }, { url: 'https://cdn.example/x', content_type: 'video/mp4' }]) {
+      await assert.rejects(studioRouterRun(studioRouter(() => studioRouterJobReply('succeeded', { output: [file] })).fetchImpl), /returned no image URL/);
+    }
+    await assert.rejects(studioRouterRun(studioRouter(() => studioRouterJobReply('queued', { id: '../balance' })).fetchImpl), /invalid job ID/);
+  });
+
   test(`${build}: Atlas Cloud polls its own prediction path and returns the hosted media`, async () => {
     const calls = [];
     const result = await media.runMediaGeneration({ prompt: 'an apple', config: { provider: 'atlascloud', apiKey: 'atlas-key', model: 'black-forest-labs/flux-3/text-to-image' }, pollIntervalMs: 1, fetchImpl: async (url, init) => {
@@ -630,8 +767,11 @@ for (const build of ['chrome', 'firefox']) {
         ['comfyrouter', { apiKey: 'k', model: 'bfl/flux-2-pro' }, [json({ id: 'bfl/flux-2-pro' }), json({ id: 'xai/grok-imagine-video-1.5-lite' })],
           ['https://api.comfy.org/v2/models/bfl/flux-2-pro', 'https://api.comfy.org/v2/models/xai/grok-imagine-video-1.5-lite'],
           ['bfl/flux-2-pro', 'xai/grok-imagine-video-1.5-lite']],
+        ['yir', { apiKey: 'k' }, [json({})], ['https://gateway.yir.ai/v1/models'], ['alibaba/z-image-turbo', 'google/veo-3.1-lite-generate-001']],
         ['atlascloud', { apiKey: 'k' }, [json({ data: [] })], ['https://api.atlascloud.ai/v1/models'],
           ['black-forest-labs/flux-3/text-to-image', 'xai/grok-imagine-video-v1.5-lite/text-to-video']],
+        ['studiorouter', { apiKey: 'k' }, [json({ balance_usd: 5 }), json(studioRouterModel('image')), json(studioRouterModel('video'))],
+          ['balance', 'models/muse-image-2', 'models/muse-video-2'].map(path => `https://api.studiorouter.com/v1/${path}`), ['muse-image-2', 'muse-video-2']],
         ['comfyui', { workflow }, [json({ system: {}, devices: [] })], ['http://127.0.0.1:8188/system_stats'], [undefined, undefined]],
       ]) {
         selected = { provider, ...values }; const calls = [];

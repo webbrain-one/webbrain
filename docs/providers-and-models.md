@@ -281,7 +281,9 @@ Configure **Settings → Models → Generative** for the
 | fal.ai | API key; image and video model IDs (optional) | `fal-ai/flux/schnell` / `xai/grok-imagine-video/v1.5/lite/text-to-video` | fal.ai queue API; existing saved fal.ai settings remain compatible |
 | OpenRouter | API key; image and video model IDs (optional) | `google/gemini-2.5-flash-image` / `x-ai/grok-imagine-video-1.5-lite` | [Dedicated Image API](https://openrouter.ai/docs/guides/overview/multimodal/image-generation) and video API; inline media appears in chat with a save link |
 | Comfy Router | Comfy API key; image and video `provider/model` IDs (optional), each with optional input JSON | `bfl/flux-2-pro` / `xai/grok-imagine-video-1.5-lite` | [Queued requests](https://docs.comfy.org/development/comfy-router/queued-delivery); hosted or inline media |
+| [Yir](https://yir.ai/?utm_source=github&utm_medium=integration&utm_campaign=webbrain) | Gateway API key and optional model IDs | `alibaba/z-image-turbo` / `google/veo-3.1-lite-generate-001` | Quotes each job, sets the quoted amount as its spending cap, then polls for a temporary media URL. Save results before the link expires. |
 | Atlas Cloud | API key; image and video model IDs (optional) | `black-forest-labs/flux-3/text-to-image` / `xai/grok-imagine-video-v1.5-lite/text-to-video` | Async `generateImage` / `generateVideo` tasks polled at `/api/v1/model/prediction/{id}`; hosted media; video inputs read from the model's public schema |
+| [Studio Router](https://studiorouter.com) | API key; image and video model IDs (optional) | `muse-image-2` / `muse-video-2` | Async jobs polled at `/v1/jobs/{id}`; hosted media whose links do not expire; what a model accepts is read from the public `/v1/models/{id}`. Each clip is submitted with one idempotency key. Stop ends the wait, but a job already accepted can still finish and be charged. |
 | ComfyUI (localhost) | Local server URL (default `http://127.0.0.1:8188`); image workflow JSON in API format, optional video workflow | — | Local `/prompt`, `/history/{prompt_id}`, and `/view` endpoints; no API key |
 
 Each provider has an image model and a video model. `generate_image` uses the
@@ -335,7 +337,7 @@ can charge for a partner generation already in flight. Inline media is limited t
 as media assets, so their previews and save links survive panel reopening without
 putting base64 bytes in the run journal or model context.
 
-With a fal.ai, OpenRouter, Comfy Router or Atlas Cloud video model, a video can be longer
+With a fal.ai, OpenRouter, Comfy Router, Yir, Atlas Cloud or Studio Router video model, a video can be longer
 than one clip. The model estimates how long the requested video should run
 (`estimated_duration`). A single clip can set `duration`, `aspect_ratio` and
 `resolution`, which are checked against what the video model accepts before
@@ -544,12 +546,14 @@ times the standard rate.
 
 ### Extended provider catalog
 
-WebBrain also ships 124 disabled-by-default provider cards. Most are sourced
+WebBrain also ships 131 disabled-by-default provider cards. Most are sourced
 from the OpenCode provider catalog snapshot at commit
 `62e4641235d7847dadc60da37cca8a023dd54fc1`; provider-specific additions use
 their official API documentation. Together with the original cards,
-Settings → Models → LLM lists **159 built-in providers on Chromium** and **158
+Settings → Models → LLM lists **166 built-in providers on Chromium** and **165
 on Firefox**. The difference is the Chromium-only in-browser WebGPU runtime.
+
+**Inception (`inception`):** The [direct Mercury API and dashboard](https://docs.inceptionlabs.ai/support/wind-down) remain available through December 28, 2026. After that, `https://api.inceptionlabs.ai/v1` will stop serving requests. Save any needed records from the dashboard before the shutdown. WebBrain does not change saved provider settings or custom endpoints automatically.
 
 Settings → Models → LLM also includes **Private** (on-device runtimes, hardware-attested
 TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
@@ -559,10 +563,10 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 
 | IDs                                                                                                                                                                                                                                                                                                                        |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `api-route`, `302ai`, `abacus`, `abliteration`, `aihubmix`, `alibaba-coding-plan`, `alibaba-coding-plan-cn`, `atlara`, `atlascloud`, `azure-cognitive-services`, `bailing`, `baseten`, `berget`, `cerebras`, `cheaperinference`, `chutes`, `clarifai`, `cloudferro-sherlock`, `cohere`, `cortecs`, `deepinfra`, `digitalocean`, `dinference`, `drun`, `evroc`, `fastrouter`, `friendli` |
-| `freebuff2api`, `google-vertex`, `google-vertex-anthropic`, `helicone`, `iflowcn`, `impact-relay`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `kunavo`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`       |
-| `nano-gpt`, `nearai`, `nebius`, `nova`, `novita-ai`, `ollama-cloud`, `opencode`, `opencode-go`, `opper`, `orcarouter`, `ovhcloud`, `perplexity`, `perplexity-agent`, `poe`, `pollinations`, `privatemode-ai`, `qihang-ai`, `qiniu-ai`, `requesty`, `runcrate`, `scaleway`, `siliconflow`, `siliconflow-cn`, `stackit`        |
-| `stepfun`, `straitly`, `submodel`, `synthetic`, `tencent-coding-plan`, `upstage`, `v0`, `venice`, `vercel`, `vivgrid`, `vultr`, `wandb`, `worldrouter`, `xiaomi`, `zai-coding-plan`, `zenmux`, `zhipuai`, `zhipuai-coding-plan`                                                                                                        |
+| `api-route`, `302ai`, `abacus`, `abliteration`, `aihubmix`, `alibaba-coding-plan`, `alibaba-coding-plan-cn`, `atlara`, `atlascloud`, `azure-cognitive-services`, `bailing`, `baseten`, `berget`, `cerebras`, `cheaperinference`, `chutes`, `clarifai`, `cloudferro-sherlock`, `cohere`, `cortecs`, `deepinfra`, `digitalocean`, `dinference`, `drun`, `evroc`, `fastrouter`, `flatkey`, `friendli` |
+| `freebuff2api`, `gmicloud`, `google-vertex`, `google-vertex-anthropic`, `helicone`, `hopscotch`, `iflowcn`, `impact-relay`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `kunavo`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`       |
+| `nano-gpt`, `nearai`, `nebius`, `niceai`, `nova`, `novita-ai`, `ollama-cloud`, `opencode`, `opencode-go`, `opper`, `orcarouter`, `ovhcloud`, `perplexity`, `perplexity-agent`, `poe`, `pollinations`, `privatemode-ai`, `qihang-ai`, `qiniu-ai`, `requesty`, `runcrate`, `scaleway`, `siliconflow`, `siliconflow-cn`, `stackit`        |
+| `stepfun`, `straitly`, `submodel`, `synthetic`, `tencent-coding-plan`, `upstage`, `v0`, `venice`, `vercel`, `vivgrid`, `vultr`, `wandb`, `worldrouter`, `xiaomi`, `xindu`, `zai-coding-plan`, `zenmux`, `zhipuai`, `zhipuai-coding-plan`                                                                                                        |
 | `cloudgpu`                                                                                                                                                                                                                                                                                                                     |
 | `standardcompute`                                                                                                                                                                                                                                                                                                              |
 | `openllm`                                                                                                                                                                                                                                                                                                                      |
@@ -570,7 +574,7 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 | `onomeo`                                                                                                                                                                                                                                                                                                                       |
 | `teamorouter`                                                                                                                                                                                                                                                                                                                  |
 | `maple`, `strata` |
-| `bitcoin-com-ai`, `dagon`, `experientiallabs`, `heabsy`, `lebrel`, `lutheos`, `lyber`, `martllm`, `nodecode`, `notholy`, `openuncensored`, `phala`, `redpill`, `refuseless`, `routerhub`, `silkcompute`, `uncensoredai`, `uncensoredlabs`, `uncensoredllm`, `unlid`, `unquant`, `unrestrictable`, `unrestricted-sh` |
+| `bf16`, `bitcoin-com-ai`, `dagon`, `experientiallabs`, `heabsy`, `lebrel`, `lutheos`, `lyber`, `martllm`, `nodecode`, `notholy`, `openuncensored`, `phala`, `redpill`, `refuseless`, `routerhub`, `scrokroad`, `silkcompute`, `uncensoredai`, `uncensoredlabs`, `uncensoredllm`, `unlid`, `unquant`, `unrestrictable`, `unrestricted-sh` |
 | `morse` |
 
 Most use the OpenAI-compatible Chat Completions contract and bearer API keys.
@@ -914,6 +918,27 @@ This is an **opt-in cloud provider**, not local inference. Prompts, page
 context and, when enabled, screenshots leave the browser and are sent to
 WorldRouter and the upstream model provider.
 
+#### Xindu
+
+The Xindu card is for text models that accept OpenAI Responses. Under
+**Settings → Models → LLM → Xindu**, paste a key for a GPT group and click
+**Load models**. The extension fetches only that key's catalog from
+`https://xindu.xyz/v1/models`. Select a model before testing the connection.
+Changing keys clears the suggestions. Load them again to choose a model
+available to the new group.
+
+Discovery respects explicit Responses endpoint metadata. When entries have
+only IDs, it suggests numbered GPT text models. Enter the exact ID manually
+for other Responses aliases. A listed model can still lack routing or
+billing access. Check the [group documentation](https://xindu.xyz/docs)
+before using **Test Connection**, which sends a potentially billable
+request to `/v1/responses`.
+
+The card starts disabled, with no model selected, vision and tools off,
+and a conservative 32,768-token working budget. Adjust the context budget
+and pricing to your model and group. Using the card sends prompts and
+included page context to Xindu and its upstream provider.
+
 #### Impact Relay
 
 [Impact Relay](https://impact-relay.com) is a prepaid OpenAI-compatible gateway
@@ -1022,6 +1047,145 @@ This cloud provider starts disabled. When you enable and use it, prompts,
 page context and any screenshots you include go to Kunavo and the upstream
 model provider. See the [privacy policy](https://kunavo.com/legal/privacy).
 
+#### Hopscotch
+
+[Hopscotch](https://hopscotchlabs.ai) is an OpenAI-compatible LLM router at
+`https://api.hopscotchlabs.ai/v1`, with a Bearer API key from the
+[Keys page](https://platform.hopscotchlabs.ai/keys). Model IDs are pinned as
+`provider/model` (`z-ai/glm-5.3`, `google-aistudio/gemini-4-neon`,
+`anthropic/claude-sonnet-4-6` and others); `GET /v1/models` with your key
+returns the live list. Bare IDs without the provider prefix are rejected.
+
+In WebBrain, open **Settings → Models → LLM → Hopscotch**, paste your API key,
+keep the default `z-ai/glm-5.3` model (1 million tokens of context, text only),
+then click **Test Connection**. Interactive Ask streaming and tool calls work
+through the existing OpenAI-compatible path. The card starts with vision off;
+turn it on if you switch to a model that accepts images, such as
+`google-aistudio/gemini-4-neon`. WebBrain sends `temperature`, which the Claude 5.5
+and Kimi K3.1 Pro IDs refuse, so the suggested models are ones that accept it.
+WebBrain uses the Hopscotch card for chat completions only. See the
+[integration docs](https://docs.hopscotchlabs.ai/integrations/overview).
+
+This is an **opt-in cloud provider**, not local inference. Prompts, page
+context and, when enabled, screenshots leave the browser and are sent to
+Hopscotch and the upstream model provider. See the
+[privacy policy](https://hopscotchlabs.ai/privacy).
+
+#### NiceAI
+
+In **Settings → Models → LLM → NiceAI**, enter a NiceAI API key from the
+[NiceAI console](https://niceai.dev/keys) and choose a group that includes the
+model you want. The card uses OpenAI-compatible Chat Completions at
+`https://api.niceai.dev/v1`. **Test Connection** sends a short request
+that is billed to your NiceAI balance.
+
+Use the model ID exactly as listed by `GET https://api.niceai.dev/v1/models`
+with your key, for example `gpt-6.2-sol` (the default) or `gpt-6.3-astra`.
+The list only shows models available to that key's group. Setup guides are in
+the [NiceAI docs](https://wiki.niceai.dev).
+
+This cloud provider starts disabled. When you enable and use it, prompts,
+page context and any screenshots you include go to [NiceAI](https://niceai.dev)
+and the upstream model provider.
+
+#### bf16.ai
+
+[bf16.ai](https://bf16.ai) is an OpenAI-compatible gateway for uncensored
+open-weight models (DeepSeek, Qwen, GLM and Kimi) behind one endpoint,
+`https://api.bf16.ai/v1`, with a Bearer key (`sk-bf16-v1-...`) from the
+[API keys page](https://bf16.ai/dashboard/keys). Model IDs use vendor prefixes
+(`deepseek/deepseek-v4.1-flash-uncensored`,
+`deepseek/deepseek-v4.1-flash-uncensored-fast`,
+`qwen/qwen4-35b-a3b-uncensored`, `zai-org/glm-5.3-flash-uncensored`,
+`zai-org/glm-5.3-uncensored`, `moonshotai/kimi-k3.1-pro-uncensored`) alongside
+smart-router aliases (`bf16/auto`, `bf16/auto:fast`, `bf16/auto:coding`,
+`bf16/auto:reasoning`); `GET https://api.bf16.ai/v1/models` returns the live
+list with context windows, capabilities and prices, and the
+[models page](https://bf16.ai/models) shows the same. Usage is billed per token
+from prepaid credit.
+
+In WebBrain, open **Settings → Models → LLM → bf16.ai**, paste your API key,
+keep the default `deepseek/deepseek-v4.1-flash-uncensored` model (1,048,576
+tokens of context, up to 131,072 output tokens), then click **Test Connection**.
+Interactive Ask streaming and tool calls work through the existing
+OpenAI-compatible path. The default model accepts images, so the card starts
+with vision on; `zai-org/glm-5.3-uncensored` is text-only and automatically
+skips screenshots even when the card's vision switch is on. The default model
+reasons before it answers, so the card probes with 48 output tokens instead of
+5. The initial cost estimates per million tokens are $0.24 input, $0.045 cached
+input and $0.90 output for the default model; update them from the
+[models page](https://bf16.ai/models) if you switch to a model with different
+prices.
+
+This is an **opt-in cloud provider**, not local inference. Prompts, page
+context and, when enabled, screenshots leave the browser and are sent to
+bf16.ai and its upstream zero-training inference providers. See the
+[privacy policy](https://bf16.ai/privacy).
+
+#### GMI Cloud
+
+[GMI Cloud](https://www.gmicloud.ai) is a GPU cloud that also serves models
+through an OpenAI-compatible API at `https://api.gmi-serving.com/v1`, with a
+Bearer API key from **Settings → API Key Management** in the
+[GMI Cloud console](https://console.gmicloud.ai/user-setting/ie/api-keys). Model
+IDs use vendor prefixes (`zai-org/GLM-5.3-Flash`,
+`MiniMaxAI/MiniMax-M3.1-Flash`, `moonshotai/kimi-k3.1-pro`,
+`deepseek-ai/DeepSeek-V4-Flash`, `zai-org/GLM-5.3` and others);
+`GET https://api.gmi-serving.com/v1/models` with a key returns the list your
+key can use, and the [pricing page](https://www.gmicloud.ai/pricing) shows
+per-token prices. Usage is billed per token.
+
+In WebBrain, open **Settings → Models → LLM → GMI Cloud**, paste your API key,
+keep the default `zai-org/GLM-5.3-Flash` model (1,048,576 tokens of context),
+then click **Test Connection**. Interactive Ask streaming and tool calls work
+through the existing OpenAI-compatible path. The default model accepts images,
+so the card starts with vision on; GMI's model catalog lists
+`deepseek-ai/DeepSeek-V4-Flash` and `zai-org/GLM-5.3` without image input,
+so they automatically skip screenshots even when the card's vision switch is
+on. The initial cost estimates per million tokens are $0.075 input, $0.015
+cached input and $0.25 output for the default model; update them if you switch
+to a model with different prices.
+
+This is an **opt-in cloud provider**, not local inference. Prompts, page
+context and, when enabled, screenshots leave the browser and are sent to GMI
+Cloud (and, for third-party proprietary models such as GPT or Gemini, their
+upstream provider). See the
+[privacy policy](https://www.gmicloud.ai/privacy-policy).
+
+#### Flatkey
+
+[Flatkey](https://flatkey.ai) is an OpenAI-compatible gateway for DeepSeek,
+Qwen, GLM, Kimi, MiniMax, Gemini and other models behind one endpoint,
+`https://router.flatkey.ai/v1`, with a Bearer key from the
+[API keys page](https://console.flatkey.ai/keys). Model IDs have no vendor
+prefix (`deepseek-v4-1-flash-1214`, `qwen3.8-max`, `qwen3.8-flash`,
+`glm-5.3` and others); `GET https://router.flatkey.ai/v1/models` with a key
+returns the live list, and the [models page](https://flatkey.ai/models) shows
+prices. Usage is billed per token from prepaid credit.
+
+In WebBrain, open **Settings → Models → LLM → Flatkey**, paste your API key,
+keep the default `deepseek-v4-1-flash-1214` model, then click **Test
+Connection**. Interactive Ask streaming and tool calls work through the
+existing OpenAI-compatible path. The default model's context window is 1M tokens
+according to [DeepSeek's model table](https://api-docs.deepseek.com/quick_start/pricing).
+
+The card's vision switch is on, and `qwen3.8-max` and `qwen3.8-flash` receive
+screenshots; pick one of them when a task depends on what the page looks like,
+or use one as the dedicated vision model. The default model accepts images but
+misreads the short code in the vision connection test, so WebBrain skips
+screenshots for it. The same goes for `deepseek-v4-flash`, `deepseek-v4-pro` and
+`glm-5.3`, which are text-only.
+
+The default model reasons before it answers, so the card probes with 48 output
+tokens instead of 5. DeepSeek models cost twice as much during DeepSeek's peak
+hours, so the card ships without a cost estimate; enter the rates from the
+models page if you want one.
+
+This is an **opt-in cloud provider**, not local inference. Prompts, page
+context and, when enabled, screenshots leave the browser and are sent to
+Flatkey and the model services it uses. See the
+[privacy policy](https://flatkey.ai/privacy).
+
 #### Private and Uncensored providers
 
 WebBrain classifies providers by primary topology (`local`, `cloud`, `router`)
@@ -1033,16 +1197,16 @@ plus **Private** and **Uncensored** capability traits in Settings → Models →
   encrypted proxy, and explicit zero-data-retention / no-logs endpoints
   (`privatemode-ai`, `maple`, `nearai`, `venice`, `phala`, `redpill`, `dagon`,
   `lebrel`, `unrestricted-sh`, `lutheos`, `lyber`, `silkcompute`,
-  `experientiallabs`, `heabsy`, `morse`, `nodecode`, `notholy`).
+  `experientiallabs`, `heabsy`, `morse`, `nodecode`, `notholy`, `bf16`).
 - **Uncensored** covers abliterated / low-refusal providers and gateways,
   including existing cards (`abliteration`, `nano-gpt`, `nearai`, `venice`) and
   the dedicated additions below:
-  - **OpenUncensored** (`https://api.openuncensored.com/v1`, `deepseek-v4.1-flash-1017-uncensored`), **UncensoredLLM.ai** (`https://api.uncensoredllm.ai/v1`), **Unrestrictable** (`https://api.unrestrictable.ai/v1`), **Unlid** (`https://api.unlid.ai/v1`), **MartLLM** (`https://api.martllm.com/v1`), **RouterHub** (`https://api.routerhub.ai/v1`), **UncensoredAI** (`https://uncensoredai.click/v1`), **Heabsy** (`https://api.heabsy.com/v1`), **RedPill** (`https://api.redpill.ai/v1`), **Dagon Inference** (`https://inference.dagon.so/v1`), **Refuseless** (`https://api.refuseless.com/v1`), **UncensoredLabs** (`https://uncensoredlabs.dev/v1`), **Phala Private Inference** (`https://inference.phala.com/v1`), **Bitcoin.com AI** (`https://ai.bitcoin.com/api/v1`), **unrestricted.sh** (`https://api.unrestricted.sh/v1`), **Silk Compute** (`https://api.silkcompute.com/v1`), **Lutheos** (`https://lutheos.com/v1`), **Experiential Labs** (`https://api.experientiallabs.ai/v1`), **Lyber** (`https://api.lyber.ai/v1`), **Lebrel** (`https://attested.lebrel.ai/v1`), [**Nodecode**](https://nodecode.ai/docs/cyber) (`https://api.nodecode.ai/v1`, `nodecode-cyber-v1`; memory-only [zero data retention](https://nodecode.ai/zero-data-retention)), [**NotHoly**](https://docs.notholy.com) (`https://api.notholy.com/v1`, `notholy-vector`; the API keeps request metadata only, not prompts or responses), and **Morse** (`https://inference.trymorse.ai/v1`, `deepseek-ai/deepseek-v4.1-flash-uncensored`; zero data retention on every model).
+  - **OpenUncensored** (`https://api.openuncensored.com/v1`, `deepseek-v4.1-flash-1017-uncensored`), **UncensoredLLM.ai** (`https://api.uncensoredllm.ai/v1`), **Unrestrictable** (`https://api.unrestrictable.ai/v1`), **Unlid** (`https://api.unlid.ai/v1`), **MartLLM** (`https://api.martllm.com/v1`), **RouterHub** (`https://api.routerhub.ai/v1`), **UncensoredAI** (`https://uncensoredai.click/v1`), **Heabsy** (`https://api.heabsy.com/v1`), **RedPill** (`https://api.redpill.ai/v1`), **Dagon Inference** (`https://inference.dagon.so/v1`), **Refuseless** (`https://api.refuseless.com/v1`), **UncensoredLabs** (`https://uncensoredlabs.dev/v1`), **Phala Private Inference** (`https://inference.phala.com/v1`), **Bitcoin.com AI** (`https://ai.bitcoin.com/api/v1`), **unrestricted.sh** (`https://api.unrestricted.sh/v1`), **Silk Compute** (`https://api.silkcompute.com/v1`), **Lutheos** (`https://lutheos.com/v1`), **Experiential Labs** (`https://api.experientiallabs.ai/v1`), **Lyber** (`https://api.lyber.ai/v1`), **Lebrel** (`https://attested.lebrel.ai/v1`), [**Nodecode**](https://nodecode.ai/docs/cyber) (`https://api.nodecode.ai/v1`, `nodecode-cyber-v1`; memory-only [zero data retention](https://nodecode.ai/zero-data-retention)), [**NotHoly**](https://docs.notholy.com) (`https://api.notholy.com/v1`, `notholy-vector`; the API keeps request metadata only, not prompts or responses), [**bf16.ai**](https://bf16.ai/docs) (`https://api.bf16.ai/v1`, `deepseek/deepseek-v4.1-flash-uncensored`; memory-only processing with zero prompt/completion storage, keeping non-content operational telemetry only), and **Morse** (`https://inference.trymorse.ai/v1`, `deepseek-ai/deepseek-v4.1-flash-uncensored`; zero data retention on every model).
   - Multi-model gateways (`experientiallabs`, `heabsy`, `routerhub`, `nano-gpt`, `venice`, `nearai`) may ship with a standard default model; select an uncensored / abliterated model ID in the card's model picker when needed.
 - **Unquant AI** (`https://api.unquant-ai.com/v1`) is also included as an opt-in
   private-access developer `cloud` endpoint (not tagged `uncensored`).
 
-All 22 new cards start disabled, use the OpenAI-compatible Chat Completions
+All of these cards start disabled, use the OpenAI-compatible Chat Completions
 contract with Bearer API keys, and send prompts, page context, and (when
 enabled) screenshots to the selected service rather than running locally.
 

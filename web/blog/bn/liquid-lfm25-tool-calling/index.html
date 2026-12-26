@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ব্রাউজার টুল কলিংয়ে Liquid LFM 2.5-8B-A1B: একটি অন-ডিভাইস MoE-র সাথে WebBrain-এর সাক্ষাত - WebBrain ব্লগ</title>
+  <meta name="description" content="আমরা আমাদের ব্রাউজার-এজেন্ট টুল-কলিং বেঞ্চমার্কে Liquid AI-র LFM 2.5-8B-A1B (মোট 8.3B / সক্রিয় 1.5B MoE) যোগ করেছি। Claude Sonnet 4.6-এর বিপক্ষে এটি দুটি ছোট Qwen-কেই ছাড়িয়ে যায়, তবে Gemma 4-E2B-এর কাছে হারে। পাশাপাশি: একটি টুল-স্কিমা ড্রিফট বাগ যা সবকিছুর স্কোরিং পদ্ধতি বদলে দেয়, এবং কেন লাইসেন্সের অসামঞ্জস্য (LFM-এর $10M রাজস্ব খাদ বনাম Gemma 4-এর সাদামাটা Apache 2.0) ডিস্টিলেশনের সিদ্ধান্তকে Gemma-র দিকে ঝুঁকিয়ে দেয়।">
+  <meta name="keywords" content="LFM 2.5, LFM2.5-8B-A1B, Liquid AI, on-device LLM, MoE, tool calling, browser agent, Claude Sonnet 4.6, WebBrain, Liquid Foundation Model, sparse mixture of experts">
+  <meta property="og:title" content="ব্রাউজার টুল কলিংয়ে Liquid LFM 2.5-8B-A1B: এটি যেখানে মানানসই">
+  <meta property="og:description" content="আমাদের ব্রাউজার-এজেন্ট বেঞ্চমার্কে Liquid AI-র 8B/1.5B-সক্রিয় অন-ডিভাইস MoE — এবং যে মেথডোলজি বাগটি এটি ধরে ফেলেছিল।">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/bn/liquid-lfm25-tool-calling">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ব্রাউজার টুল কলিংয়ে Liquid LFM 2.5-8B-A1B: এটি যেখানে মানানসই">
+  <meta name="twitter:description" content="Sonnet 4.6-এর বিপক্ষে একটি অন-ডিভাইস 8B/1.5B-সক্রিয় MoE। পাশাপাশি: একটি টুল-স্কিমা ড্রিফট বাগ যা ভবিষ্যতের সব বেঞ্চমার্কের স্কোরিং পদ্ধতি প্রত্যাবর্তীমূলকভাবে বদলে দেয়।">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/bn/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/liquid-lfm25-tool-calling">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "ব্রাউজার টুল কলিংয়ে Liquid LFM 2.5-8B-A1B: নতুন অন-ডিভাইস MoE যেখানে মানানসই",
+  "description": "আমরা আমাদের ব্রাউজার-এজেন্ট টুল-কলিং বেঞ্চমার্কে Liquid AI-র LFM 2.5-8B-A1B (মোট 8.3B / সক্রিয় 1.5B MoE) যোগ করেছি। Claude Sonnet 4.6-এর বিপক্ষে এটি দুটি ছোট Qwen-কেই ছাড়িয়ে যায়, তবে Gemma 4-E2B-এর কাছে হারে। পাশাপাশি: একটি টুল-স্কিমা ড্রিফট বাগ যা সবকিছুর স্কোরিং পদ্ধতি বদলে দেয়, এবং কেন লাইসেন্সের অসামঞ্জস্য (LFM-এর $10M রাজস্ব খাদ বনাম Gemma 4-এর সাদামাটা Apache 2.0) ডিস্টিলেশনের সিদ্ধান্তকে Gemma-র দিকে ঝুঁকিয়ে দেয়।",
+  "inLanguage": "bn-BD",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-05-31",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/bn/liquid-lfm25-tool-calling"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/bn/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/bn/">হোম</a>
+        <a href="/docs/">ডকুমেন্টেশন</a>
+        <a href="/blog/bn" aria-current="page">ব্লগ</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="ভাষা নির্বাচন করুন"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn" selected>বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="লাইট / ডার্ক থিম টগল করুন" title="লাইট / ডার্ক থিম টগল করুন">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">৩১ মে, ২০২৬ &middot; 7 মিনিট পড়া &middot; <a href="/blog/bn">&larr; সব পোস্ট</a></div>
+    <h1>ব্রাউজার টুল কলিংয়ে Liquid LFM 2.5-8B-A1B: নতুন অন-ডিভাইস MoE যেখানে মানানসই</h1>
+    <p class="lede">আমরা আমাদের ব্রাউজার-এজেন্ট টুল-কলিং বেঞ্চমার্কে Liquid AI-র <strong>LFM 2.5-8B-A1B</strong> — তাদের সম্প্রতি রিলিজ হওয়া অন-ডিভাইস স্পার্স Mixture-of-Experts মডেল — যোগ করেছি। Claude Sonnet 4.6-এর বিপক্ষে এটি দুটি ছোট Qwen (0.8B ও 2B)-কেই ছাড়িয়ে যায় এবং Gemma 4-E2B-এর নাগালের মধ্যে নামে, যদিও প্রতি টোকেনে মাত্র 1.5B প্যারামিটার সক্রিয় হয়। সেই রানেই একটি মেথডোলজি বাগও প্রকাশ পায় যা ভবিষ্যতের সব বেঞ্চমার্কের স্কোরিং পদ্ধতি প্রত্যাবর্তীমূলকভাবে বদলে দেয়: রানের ফাঁকে ফাঁকে WebBrain-এর টুল স্কিমা যখন ড্রিফট করে, তখন "vs Sonnet" স্কোর অন্যায্য হয়ে দাঁড়ায়। আমরা স্কিমা ফ্রিজ করে এটি ঠিক করেছি।</p>
+    <ul class="post-tags post-tags--page" aria-label="ট্যাগ">
+      <li><a class="tag-pill" data-shade="0" href="/blog/bn/tag/lfm-2-5" aria-label="LFM 2.5 ট্যাগযুক্ত পোস্ট">LFM 2.5</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/bn/tag/lfm2-5-8b-a1b" aria-label="LFM2.5-8B-A1B ট্যাগযুক্ত পোস্ট">LFM2.5-8B-A1B</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/bn/tag/liquid-ai" aria-label="Liquid AI ট্যাগযুক্ত পোস্ট">Liquid AI</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/bn/tag/on-device-llm" aria-label="on-device LLM ট্যাগযুক্ত পোস্ট">on-device LLM</a></li>
+    </ul>
+<h2 id="lfm-2-58ba1b">LFM 2.5-8B-A1B কী?</h2>
+<p>Liquid AI ২৮ মে ২০২৬-এ <a href="https://www.liquid.ai/blog/lfm2-5-8b-a1b" target="_blank" rel="noopener">LFM 2.5-8B-A1B</a> শিপ করেছে — এই বেঞ্চমার্কের কয়েক দিন আগে। এটি অন-ডিভাইস ডিপ্লয়মেন্টের জন্য তৈরি একটি হাইব্রিড স্পার্স-MoE: <strong>মোট 8.3B প্যারামিটার, প্রতি টোকেনে 1.5B সক্রিয়</strong> (নামের "A1B" প্রায় 1B সক্রিয়ের ইঙ্গিত দেয়)। আর্কিটেকচারটি Liquid-এর LFM2 ব্যাকবোন (24 লেয়ার: 18টি গেটেড শর্ট-কনভোলিউশন "LIV" ব্লক এবং 6টি গ্রুপড-কোয়ারি-অ্যাটেনশন ব্লক)-কে লেয়ার 3 থেকে শুরু করে প্রতি-লেয়ার স্পার্স-MoE FFN-এর সাথে জোড়া দেয় — প্রতি লেয়ারে 32টি এক্সপার্ট, নর্মালাইজড-সিগময়েড গেটিং-এর মাধ্যমে top-4 রাউটিং। কনটেক্সট উইন্ডো 131,072 টোকেন। প্রিট্রেনিং: 38T টোকেন, সাথে বড় আকারের RL পোস্ট-ট্রেনিং যা স্পষ্টতই ইনস্ট্রাকশন ফলোয়িং, টুল ব্যবহার, গণিত এবং নলেজ রিজনিং লক্ষ্য করে।</p>
+<p>ল্যাবটি MIT-র লিকুইড-নিউরাল-নেটওয়ার্কস গবেষণা থেকে স্পিন আউট হয়েছে এবং LFM সিরিজটি তৈরি করেছে এজ-এ দক্ষতার চারপাশে — ফোন, ল্যাপটপ, NPU — বরং ফ্রন্টিয়ার-স্কেল নির্ভুলতার পিছু না নিয়ে। 8B-A1B ভ্যারিয়েন্টটিও স্পষ্টতই একটি <em>রিজনিং</em> মডেল: চূড়ান্ত উত্তর দেওয়ার আগে এটি একটি স্পষ্ট চেইন অফ থট তৈরি করে। ব্রাউজার টাস্কে মডেলটি কী আচরণ করে তাতে এই বিবরণটি গুরুত্বপূর্ণ প্রমাণিত হয়েছে। ওপেন ওয়েটস আছে <a href="https://huggingface.co/LiquidAI" target="_blank" rel="noopener">Hugging Face</a>-এ। আমরা <code>localhost:11434</code>-এ <code>maternion/lfm2.5</code> Ollama প্যাকেজের মাধ্যমে পরীক্ষা করেছি — আমাদের বাকি বেঞ্চমার্কের সাথে একই হারনেস।</p>
+<p>আমাদের নজর যেটি পড়েছে: Liquid AI দাবি করে যে 2.5 লাইন IFEval ও IFBench-এ সমকক্ষ ছোট মডেলদের এগিয়ে থাকে, এবং তারা টুল ব্যবহারকে একটি ফার্স্ট-ক্লাস RL ট্রেনিং অবজেক্টিভ হিসেবে হাইলাইট করেছে। ব্রাউজার টুল কলিং আরও কঠোর পরীক্ষা — মডেলকে একটি বড় স্কিমা থেকে সঠিক টুল বেছে নিতে হয় এবং বৈধ আর্গুমেন্ট পাঠাতে হয়। আমরা দেখতে চেয়েছিলাম স্কিমা যখন আসল WebBrain টুল, তখন টুল-ইউজ ট্রেনিং-এর দাবিটি টেকে কি না।</p>
+<h2 id="post">যে বাগটি আমরা ধরেছি (এবং কী বদলেছি)</h2>
+<p>প্রথম LFM 2.5 রানটি ভয়ানক দেখাচ্ছিল — Sonnet-এর সাথে 34% ম্যাচ, 14টি মডেলের মধ্যে একেবারে শেষে। আমরা সেটি লিখতে যাচ্ছিলাম তখন একটি সন্দেহজনক বিষয় চোখে পড়ল: LFM 2.5 যে সিস্টেম প্রম্পট ও টুল লিস্ট দেখেছিল, সেগুলো এক সপ্তাহ আগে Sonnet যেগুলো দেখেছিল তার সাথে এক নয়।</p>
+<p>WebBrain-এর টুল স্কিমা <code>src/chrome/src/agent/tools.js</code>-তে থাকে এবং রিলিজের ফাঁকে ফাঁকে বিবর্তিত হয়। ২৩ মে-র বেসলাইন রান (যেটি Sonnet সংজ্ঞায়িত করেছিল) ও ৩০ মে-র LFM রানের মাঝে দুটি টুল সরানো হয়েছিল (<code>execute_js</code>, <code>download_file</code>) এবং তিনটি যোগ হয়েছিল (<code>drag_drop</code>, <code>hover</code>, <code>wait_for_stable</code>)। সিস্টেম প্রম্পটও বদলে গিয়েছিল। তাই Sonnet-এর 100টি পিকের মধ্যে 8টি এমন টুল ছিল যেগুলোতে LFM 2.5-এর অ্যাক্সেসই ছিল না। ভিন্ন স্কিমার বিপক্ষে "match with Sonnet" স্কোর করা অবৈধ।</p>
+<p>বেঞ্চমার্ক রানারে একটি <strong>ফ্রোজেন বেসলাইন</strong> মোড যোগ করে আমরা এটি ঠিক করেছি: Sonnet-এর রান থেকে সিস্টেম প্রম্পট ও টুল অ্যারে-র একটি স্ন্যাপশট, প্রতিটি তুলনার জন্য হুবহু রিপ্লে করা হয়। রানার এখন <code>--freeze freeze/baseline-2026-05-23.json</code> নেয় এবং স্কিমাকে পিন করে। ফ্রোজেন বেসলাইনে LFM 2.5 আবার চালানো হলো:</p>
+<pre><code>node test/llm/run-llamacpp.mjs \
+  --freeze freeze/baseline-2026-05-23.json \
+  --base http://localhost:11434/v1 \
+  --model maternion/lfm2.5</code></pre>
+<div class="callout">
+<strong>ফ্রিজটি কসমেটিক নয়।</strong> এটি যোগ করলে LFM 2.5 Sonnet-এর সাথে <strong>34% → 40%</strong> ম্যাচে উঠে আসে। ছয় শতাঙ্ক পয়েন্ট ফিরে এসেছে কেবল মডেলকে রেফারেন্স যে টুল লিস্ট ও সিস্টেম প্রম্পট দেখেছিল তা-ই দেওয়ায়। এটিই সেই মেথডোলজি ত্রুটির মাপ যা আমরা আগে চালাচ্ছিলাম, এবং ভবিষ্যতের যেকোনো তুলনায়ও তা বসে যেত। এখন থেকে আমরা যে বেঞ্চমার্কই প্রকাশ করি, সবগুলোতে ফ্রোজেন বেসলাইন ব্যবহৃত হয়।
+</div>
+<h2 id="lfm-2-5">LFM 2.5 কীভাবে তুলনায় দাঁড়ায়</h2>
+<p>ফ্রোজেন বেসলাইনে LFM 2.5 Sonnet-এর সাথে 40% ম্যাচে, আরও কঠোর "match when Sonnet picked a tool" মেট্রিকে 38%-এ (যেটি Sonnet-এর টুল-বিহীন 8টি কেস বাদ দেয়), এবং 83% টুল-কল রেটে অবস্থান করে। লিডারবোর্ডে এটি যেখানে বসে:</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>মডেল</th><th>Sonnet-এর বিপক্ষে ম্যাচ</th><th>ম্যাচ (শুধু টুল)</th><th>টুল-কল রেট</th><th>ক্লাস</th></tr></thead><tbody><tr><td>—</td><td><strong>Claude Sonnet 4.6</strong> <span class="badge badge-good">রেফারেন্স</span></td><td>100%</td><td>100%</td><td>92%</td><td>API</td></tr><tr><td>1</td><td>Qwen 3.6-27B</td><td>77.0%</td><td>77.2%</td><td>92%</td><td>27B ডেন্স</td></tr><tr><td>2</td><td>MiniMax M2.7</td><td>77.0%</td><td>76.1%</td><td>88%</td><td>API</td></tr><tr><td>3</td><td>Intel Gemma 4-31B-it-int4</td><td>74.0%</td><td>72.8%</td><td>88%</td><td>31B int4</td></tr><tr><td>4</td><td>Qwen 3.5-4B</td><td>73.0%</td><td>71.7%</td><td>82%</td><td>4B ডেন্স</td></tr><tr><td>5</td><td>Gemma 4-26B-A4B</td><td>71.0%</td><td>70.7%</td><td>87%</td><td>26B / 4B-সক্রিয়</td></tr><tr><td>6</td><td>Qwen 3.6-35B-A3B</td><td>70.0%</td><td>70.7%</td><td>90%</td><td>35B / 3B-সক্রিয়</td></tr><tr><td>7</td><td>Qwen 3.5-9B</td><td>70.0%</td><td>69.6%</td><td>90%</td><td>9B ডেন্স</td></tr><tr><td>8</td><td>Gemma 4-E4B</td><td>68.0%</td><td>68.5%</td><td>87%</td><td>4.5B এফেক্টিভ</td></tr><tr><td>9</td><td>Nemotron Omni 30B</td><td>67.0%</td><td>68.5%</td><td>93%</td><td>30B</td></tr><tr><td>10</td><td>Gemma 4-E2B</td><td>63.0%</td><td>60.9%</td><td>76%</td><td>2.3B এফেক্টিভ</td></tr><tr><td>11</td><td>Browser-Use 30B-A3B</td><td>43.0%</td><td>45.7%</td><td>93%</td><td>30B / 3B-সক্রিয়</td></tr><tr><td>12</td><td><strong>Liquid LFM 2.5-8B-A1B</strong> <span class="badge badge-new">নতুন</span></td><td>40.0%</td><td>38.0%</td><td>83%</td><td><strong>8.3B / 1.5B-সক্রিয়</strong></td></tr><tr><td>13</td><td>Qwen 3.5-0.8B</td><td>37.0%</td><td>34.8%</td><td>90%</td><td>0.8B ডেন্স</td></tr><tr><td>14</td><td>Qwen 3.5-2B</td><td>36.0%</td><td>34.8%</td><td>89%</td><td>2B ডেন্স</td></tr></tbody></table></div>
+<h2 id="post-2">সঠিক তুলনা: সক্রিয় / এফেক্টিভ কম্পিউট অনুযায়ী</h2>
+<p>কাঁচা র‍্যাঙ্ক (14-এর মধ্যে 12) বিভ্রান্তিকর, কারণ "total parameters" কলামটি এই মডেলগুলোতে খুব ভিন্ন ভিন্ন কাজ করছে। LFM 2.5-8B-A1B-তে 8.3B স্টোরড ওয়েট আছে কিন্তু প্রতি টোকেনে মাত্র 1.5B ফায়ার হয়। Gemma 4 E-সিরিজ MatFormer + Per-Layer Embeddings ব্যবহার করে, তাই বড় স্টোরড ফুটপ্রিন্ট সত্ত্বেও "2.3B effective" প্রকৃতপক্ষেই রানটাইম খরচ। Qwen 3.5-এর ছোট মডেলগুলো সাদামাটা ডেন্স। সৎ তুলনা হলো <em>ইনফারেন্স টাইমে সক্রিয় বা এফেক্টিভ প্যারামিটার</em> অনুযায়ী:</p>
+<div class="table-wrap"><table><thead><tr><th>মডেল</th><th>সক্রিয় / এফেক্টিভ</th><th>স্টোরড</th><th>Sonnet-এর বিপক্ষে ম্যাচ</th><th>টুল-কল রেট</th></tr></thead><tbody><tr><td>Gemma 4-E2B</td><td>2.3B এফেক্টিভ</td><td>~5.1B</td><td>63.0%</td><td>76%</td></tr><tr><td>Qwen 3.5-2B (ডেন্স)</td><td>2.0B</td><td>2.0B</td><td>36.0%</td><td>89%</td></tr><tr><td><strong>Liquid LFM 2.5-8B-A1B</strong></td><td>1.5B সক্রিয়</td><td>8.3B</td><td>40.0%</td><td>83%</td></tr><tr><td>Qwen 3.5-0.8B (ডেন্স)</td><td>0.8B</td><td>0.8B</td><td>37.0%</td><td>90%</td></tr></tbody></table></div>
+<p>1–2.5B-সক্রিয়-প্যারামিটার ব্যান্ডে, 63%-এ Gemma 4-E2Bই স্পষ্ট ব্রাউজার-এজেন্ট চ্যাম্পিয়ন — এই ওয়েট ক্লাসে কেউ তার কাছেও যায় না। LFM 2.5 তাদের মধ্যে দ্বিতীয়, 40%-এ, তুলনামূলক সক্রিয় কম্পিউটে দুটি ছোট Qwen-কে 3–4 পয়েন্টে ছাড়িয়ে যায়। লক্ষণীয়: এই গোষ্ঠীতে LFM 2.5-র <em>স্টোরড</em> ফুটপ্রিন্ট সবচেয়ে বেশি (fp16-এ 8.3 GB ওয়েট, বা int4-এ প্রায় 4.6 GB), তাই এটি রানটাইমে ছোট কিন্তু ডিস্কে ছোট নয় — MoE-র ট্রেড-অফ।</p>
+<p>2.5 লাইনটি টুল-ইউজের জন্য টিউন করা — Liquid AI-র এই দাবি ডেটা আংশিকভাবে সমর্থন করে। 83% টুল-কল রেটটি "টুল-কনফিডেন্ট-বাট-রং" ছোট Qwen-দের (89–90%) এবং Sonnet-এর বেশি মাপা 92%-এর মাঝখানে বসে। মডেলটি সঠিক হারে টুলের দিকে <em>হাত বাড়াতে</em> শিখেছে। যেখানে এটি পিছিয়ে পড়ে তা হলো টুল <em>সিলেকশনে</em> — একটি নির্দিষ্ট DOM-চালানাকারী টাস্কের জন্য সঠিক টুল বেছে নেওয়া। আমরা সন্দেহ করি এর একটি অংশ রিজনিং-অনলি ট্রেনিং-এর কারণে: একটি CoT-ফার্স্ট মডেল কাজ করার আগে বিবেচনায় টোকেন পোড়ায়, যা ওয়ান-শট বেঞ্চমার্কে "কোনো টুল কল নেই"-এর মতো দেখাতে পারে যদিও দ্বিতীয় টার্নে মূল সিদ্ধান্তটি সঠিক হতো।</p>
+<h2 id="lfm-2-5-sonnet">যেখানে LFM 2.5 Sonnet-এর সাথে একমত হয় না</h2>
+<p>পার-টাস্ক ব্রেকডাউন দেখলে বোঝা যায় বিভেদটি পদ্ধতিগত, এলোমেলো নয়। Sonnet-এর তুলনায় LFM 2.5-র একটি স্পষ্ট টুল-প্রিফারেন্স বায়াস আছে:</p>
+<ul><li><strong><code>get_accessibility_tree</code> কম ব্যবহার করে:</strong> 18টি পিক বনাম Sonnet-এর 32টি। অ্যাক্সেসিবিলিটি ট্রি হলো "কাজ করার আগে পেজের গঠন দেখে নাও" টুলের আদর্শ রূপ, এবং Sonnet অন্য যেকোনো টুলের চেয়ে বেশি এর দিকে যায়।</li><li><strong><code>navigate</code> কম ব্যবহার করে:</strong> 14 বনাম Sonnet-এর 23টি। LFM 2.5 কখনও কখনও <code>new_tab</code> বা <code>research_url</code>-এ যায় যেখানে Sonnet কেবল বর্তমান ট্যাবে নেভিগেট করে।</li><li><strong><code>read_page</code> ও <code>research_url</code> বেশি ব্যবহার করে:</strong> 13 + 9 বনাম Sonnet-এর 5 + 0। এই 100টি কেসে Sonnet কখনও <code>research_url</code> বেছে নেয় না। LFM 2.5 ডিফল্ট প্রতিক্রিয়া হিসেবে কন্টেন্ট-রিডিং টুলের দিকে হাত বাড়ায়।</li><li><strong>টুল-বিহীন রিটার্ন বেশি করে:</strong> 17টি কেসে LFM 2.5 কেবল টেক্সট বের করেছে, বনাম Sonnet-এর 8টি। তার মধ্যে তেরোটি এমন কেসের সাথে ওভারল্যাপ করে যেখানে Sonnet একটি আসল টুল বেছে নিয়েছিল।</li></ul>
+<p>এটি "মডেল ব্রাউজার অ্যাকশন নিয়ে রিজনিং করতে পারে না"-র চেয়ে কম এবং "মডেলের আগে কী করবে তার একটি ভিন্ন তত্ত্ব আছে"-এর বেশি মতো পড়া যায়। এর স্বভাব হলো কন্টেন্টের ওপর কাজ করার আগে সেটি পড়া; Sonnet-এর স্বভাব হলো প্রথমে পেজের গঠন পরীক্ষা করা। দুটিই সুসংগত কৌশল। ওগুলো কেবল আলাদা।</p>
+<h2 id="webbrain-lfm-2-5">WebBrain-এর জন্য LFM 2.5 যেখানে মানানসই</h2>
+<p>প্রতি টোকেনে 1.5B সক্রিয় প্যারামিটার নিয়ে, LFM 2.5-8B-A1B অন-ডিভাইস ইনফারেন্সের জন্য একটি কাজের নীশে বসে: Gemma 4-E2B-এর (2.3B এফেক্টিভ) সাথে তুলনীয় রানটাইম খরচ, ওপেন ওয়েটস, প্রথম দিন থেকেই ল্যাপটপ ও NPU-র জন্য ডিজাইন করা, এবং টুল-ইউজের জন্য টিউন করা। আমরা <a href="/blog/llm-tool-calling-benchmark">আগে লিখেছি</a> আসন্ন WebBrain রিলিজগুলোতে WebGPU-র মাধ্যমে ইন-ব্রাউজার ইনফারেন্স শিপ করার কথা, এবং সেই পথের মডেল-সিলেকশন সমস্যাটি "শক্তিশালী GPU-তে সেরা মডেল" প্রশ্ন থেকে মৌলিকভাবে আলাদা। আপনি এমন কিছু চান যার <em>প্রতি-টোকেন কম্পিউট</em> কম থাকে, উপলব্ধ ব্রাউজার মেমোরি বাজেটে ফিট করে, এবং ব্যবহারকারীর মেশিন লোডে থাকলে মসৃণভাবে ডিগ্রেড করে। সেই লেন্সে, এক সময়ে মাত্র 1.5B সক্রিয় করা MoE ঠিক সেই আর্কিটেকচার যা আপনি চান — আপনি একবার ওয়েট-লোড খরচ দেন, তারপর সস্তায় চালান।</p>
+<p>আজ ব্রাউজার টাস্কে পিওর টুল রাউটিংয়ের জন্য, 63%-এ Gemma 4-E2Bই ছোট-মডেল পিক। LFM 2.5 তার কম্পিউট ক্লাসে 40%-এ রানার-আপ, আর মডেলটি একেবারে নতুন — এটিই এর ওপর আমাদের প্রথম WebBrain পরিমাপ। Liquid AI-র অন-ডিভাইস ডিপ্লয়মেন্টের ফোকাস মানে এইও যে ইনফারেন্স স্টোরি (কোয়ান্টাইজেশন, মোবাইল NPU পাথ, ডিটারমিনিস্টিক লেটেন্সি) তারা ক্লাউড-স্কেল সার্ভিং-লক্ষ্য করা ল্যাবদের চেয়ে বেশি গুরুত্ব দেয়। আমাদের ইউজ কেসের জন্য এটি গুরুত্বপূর্ণ।</p>
+<p>সরাসরি দুটি বিষয় আমরা পরে চেষ্টা করব: (1) WebBrain-এর সিস্টেম প্রম্পট এমনভাবে সামান্য বদলানো যাতে টুল সিলেকশন রিড-ফার্স্ট নয় ইন্সপেক্ট-ফার্স্টের দিকে ঝোকে — শুধু এই পরিবর্তনটিই কিছু পয়েন্ট ফিরিয়ে আনতে পারে কিছুই রি-ট্রেন না করে; (2) সিঙ্গেল-শট স্কোরিং-এর বদলে মাল্টি-টার্ন এজেন্ট লুপ দিয়ে রান করা, কারণ "ফার্স্ট-টুল-কল" মূল্যায়নে একটি CoT-রিজনিং মডেল সম্ভবত কম ক্রেডিট পায়।</p>
+<h2 id="gemma-4e2b">সারমর্ম: ডিস্টিলেশনের জন্য এখনও Gemma 4-E2B</h2>
+<p>যে কেউ একটি ছোট মডেল বেছে নিতে চান <em>যার ওপর তৈরি করবেন</em> — ডিস্টিল করবেন, ফাইন-টিউন করবেন, একটি এক্সটেনশন বা অ্যাপের ভেতর শিপ করবেন — এখন সিদ্ধান্তটি মোটেও ঘনিষ্ঠ নয়। Gemma 4-E2Bই ভালো পিক, এবং কেবল 23 পয়েন্টের ব্রাউজার-টুল-কলিং ব্যবধানের (Sonnet-এর বিপক্ষে 63% বনাম 40%) জন্য নয়।</p>
+<p>লাইসেন্সিং-ও গুরুত্বপূর্ণ। Gemma 4 আসে <a href="https://ai.google.dev/gemma/terms" target="_blank" rel="noopener">সাদামাটা Apache 2.0</a>-এর অধীনে — আগের Gemma জেনারেশনের তুলনায় একটি বাস্তব পরিবর্তন, যেগুলো কাস্টম রেস্ট্রিক্টেড লাইসেন্স বহন করত। কোনো রাজস্ব থ্রেশহোল্ড নেই, কোনো ব্যবহারের caveat নেই, ফিরে এসে পুনরায় দরকষাকষির কোনো বাধ্যবাধকতা নেই। আপনি Gemma 4 ফাইন-টিউন করতে পারেন, ডেরিভেটিটি বাণিজ্যিকভাবে পুনর্বিতরণ করতে পারেন, এমনকি কাউকে জিজ্ঞেস না করেই Google-এর নিজস্ব প্রোডাক্টের সাথে প্রতিযোগিতাও করতে পারেন।</p>
+<p>LFM 2.5 আসে <a href="https://www.liquid.ai/lfm-license" target="_blank" rel="noopener">LFM Open License v1.0</a>-এর অধীনে, যা Apache-2.0-থেকে প্রাপ্ত কিন্তু একটি গুরুত্বপূর্ণ ধারা যোগ করে: বাণিজ্যিক ব্যবহার ফ্রি <em>শুধু ততক্ষণ যতক্ষণ আপনার বার্ষিক রাজস্ব $10M USD-এর নিচে</em>। থ্রেশহোল্ড পার করলেই বাণিজ্যিক গ্রান্ট শেষ — আপনাকে পেইড লাইসেন্সের জন্য <code>sales@liquid.ai</code>-এর সঙ্গে যোগাযোগ করতে হবে। Liquid-এর পক্ষ থেকে এটি পুরোপুরি যৌক্তিক। তাদের কাছে Google-এর রিসার্চ-অ্যাজ-লস-লিডার বাজেট নেই, আর $10M ফ্লোরটি ক্যালিব্রেট করা হয়েছে শখের ব্যবহারকারী, গবেষক ও প্রি-রেভিনিউ স্টার্টআপদের ফ্রি-তে মডেল ব্যবহার করতে দেওয়ার জন্য, enterprise লেজকে মনিটাইজ করে। একটি তরুণ ল্যাবের জন্য এটি যৌক্তিক বিজনেস মডেল।</p>
+<p>কিন্তু আপনি যদি এমন একটি স্টার্টআপ বা ওপেন-সোর্স প্রজেক্ট হন যা ঠিক করছে নিজের হার্ডওয়্যার টার্গেটে কোন মডেলে ডিস্টিল করবে, তাহলে সেই $10M খাদটি একটি ফিউচার-সেলফ সমস্যা যা নিয়ে ভাবা দরকার। আপনার প্রজেক্ট যদি সফল হয় এবং তিন বছরের মধ্যে থ্রেশহোল্ড পার করে, তাহলে আপনি এমন অবস্থানে পড়বেন যে হয় মাঝপথে পুনরায় দরকষাকষি করতে হবে নয়তো ভিন্ন বেসে আপনার স্ট্যাক রিরাইট করতে হবে। Gemma 4-এর মধ্যে সেই ঝুঁকিগুলোর কোনোটিই নেই — আপনি যে লাইসেন্স দিয়ে শুরু করেন, সেই লাইসেন্সই আপনি রেখে দেন।</p>
+<p>তাই: LFM 2.5 হলো দেখার মতো একটি ল্যাবের একটি আগ্রহজনক অন-ডিভাইস আর্কিটেকচার, এবং লাইনটি বিবর্তিত হওয়ার সাথে সাথে আমরা আবার পরীক্ষা করব। আজ WebBrain-এর ছোট-মডেল স্লটের জন্য, আমরা Gemma 4-E2B-তেই আছি।</p>
+<h2 id="post-3">পুনরুৎপাদনযোগ্যতা</h2>
+<p>ফ্রোজেন বেসলাইন (Sonnet-এর ২৩ মে-র রান থেকে সিস্টেম প্রম্পট + টুল অ্যারে, 41টি টুল, সিস্টেম হ্যাশ <code>5c4fac1387025050</code>) এবং রানার প্যাচটি রেপোতে আছে। নিজের Ollama ইনস্ট্যান্সের বিপক্ষে এই LFM 2.5 ফলাফলটি পুনরুৎপাদন করতে:</p>
+<pre><code>ollama pull maternion/lfm2.5
+export WB_FREEZE_BASELINE=test/llm/freeze/baseline-2026-05-23.json
+node test/llm/run-llamacpp.mjs \
+  --base http://localhost:11434/v1 \
+  --model maternion/lfm2.5</code></pre>
+<p>আপনার এমন একটি ব্যানার দেখা উচিত:</p>
+<pre><code>▸ FROZEN baseline loaded: test/llm/freeze/baseline-2026-05-23.json
+  source: anthropic/claude-sonnet-4.6 @ 2026-05-23T18-47-31-246Z
+  tools=41, systemBytes=35242, systemHash=5c4fac1387025050…</code></pre>
+<p>আপনি যদি সেই ব্যানারটি না দেখেন, রানটি লাইভ (ড্রিফটিং) স্কিমায় চলছে এবং সংখ্যাগুলো তুলনীয় নয়।</p>
+<p>সব ডেটা এবং ইন্টারঅ্যাক্টিভ এক্সপ্লোরার:</p>
+<ul><li><a href="https://github.com/webbrain-one/webbrain/tree/main/test/llm/analysis" target="_blank" rel="noopener">github.com/webbrain-one/webbrain/tree/main/test/llm/analysis</a> — স্প্রেডশিট এবং পার-টাস্ক HTML ম্যাট্রিক্স</li><li><a href="https://github.com/webbrain-one/webbrain/blob/main/test/llm/freeze/baseline-2026-05-23.json" target="_blank" rel="noopener">freeze/baseline-2026-05-23.json</a> — যে স্ন্যাপশটে রানার পিন করে</li></ul>
+<p>Tags: #LFM2.5 #LiquidAI #SmallLanguageModel #ToolCalling #BrowserAgent #OnDeviceAI</p>
+
+    <div class="author-box">
+      লিখেছেন <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>। WebBrain GPL-3.0-or-later লাইসেন্সের অধীনে <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>-এ উন্মুক্ত।
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">আমাদের মিশন: ওয়েবকে আরও স্মার্ট করে তোলা।</p>
+      <p class="wb-footer-copy">© 2026 WebBrain। <a href="https://emresokullu.com" target="_blank">এমরে সোকুল্লু</a> ও <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">অবদানকারীদের</a> দ্বারা নির্মিত.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/bn/">ব্রাউজার এক্সটেনশন</a>
+      <details class="wb-footer-usecases">
+        <summary>ব্যবহারের উদাহরণ<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/bn/" lang="bn" dir="auto">সহায়তা দলের ইমেলে দেওয়া নির্দেশনা মেনে কাজ করুন</a>
+          <a href="/ai-coupon-finder/bn/" lang="bn" dir="auto">এক ক্লিকে কুপন কোড খুঁজুন</a>
+          <a href="/ai-grocery-shopping/bn/" lang="bn" dir="auto">রান্নার ভাবনা থেকে বাজারের ঝুড়ি</a>
+          <a href="/use-cases/summarize-python-packages/bn/" lang="bn" dir="auto">PyPI-তে একটি Python প্যাকেজের সারাংশ নিন</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/bn/" lang="bn" dir="auto">Wikipedia নিবন্ধ থেকে ফ্ল্যাশকার্ড বানান</a>
+          <a href="/use-cases/summarize-court-opinions/bn/" lang="bn" dir="auto">Justia-তে আদালতের রায়ের সারাংশ নিন</a>
+          <a href="/use-cases/read-sec-filings/bn/" lang="bn" dir="auto">SEC EDGAR-তে 10-K ফাইলিং-এ নিট বিক্রয় যাচাই করুন</a>
+          <a href="/use-cases/summarize-pubchem-compounds/bn/" lang="bn" dir="auto">PubChem যৌগের সারাংশ নিন</a>
+          <a href="/use-cases/read-patent-claims/bn/" lang="bn" dir="auto">সহজ ভাষায় পেটেন্ট ক্লেইম পড়ুন</a>
+          <a href="/use-cases/extract-job-requirements/bn/" lang="bn" dir="auto">বেতন ও চাকরির প্রয়োজনীয়তা বের করুন</a>
+          <a href="/use-cases/summarize-property-listings/bn/" lang="bn" dir="auto">প্রপার্টি লিস্টিং-এর সারাংশ নিন</a>
+          <a href="/use-cases/trace-news-sources/bn/" lang="bn" dir="auto">একটি সংবাদকে তার সূত্র পর্যন্ত ধরে যান</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/bn/" lang="bn" dir="auto">হোটেলের বাতিলের নিয়ম দেখে নিন</a>
+        </div>
+      </details>
+        <a href="/websites/">ওয়েবসাইটের জন্য</a>
+        <a href="/desktop/bn/">ডেস্কটপ</a>
+        <a href="/research/">গবেষণা</a>
+        <a href="/docs/">ডক্স</a>
+        <a href="/docs/bn/faq/">FAQ</a>
+        <a href="/blog/">ব্লগ</a>
+        <a href="/ambassadors/">রাষ্ট্রদূত</a>
+        <a href="/privacy">গোপনীয়তা নীতি</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">বাগ রিপোর্ট করুন</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 লাইসেন্স</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">সংবাদ</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass সাবস্ক্রিপশন</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon-এ WebBrain" title="Mastodon-এ WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky-এ WebBrain" title="Bluesky-এ WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord-এ WebBrain" title="Discord-এ WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face-এ WebBrain" title="Hugging Face-এ WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>ভাষা নির্বাচন করুন</span>
+      <a href="/blog/liquid-lfm25-tool-calling" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/liquid-lfm25-tool-calling" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/liquid-lfm25-tool-calling" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/liquid-lfm25-tool-calling" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/liquid-lfm25-tool-calling" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/liquid-lfm25-tool-calling" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/liquid-lfm25-tool-calling" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/liquid-lfm25-tool-calling" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/liquid-lfm25-tool-calling" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/liquid-lfm25-tool-calling" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/liquid-lfm25-tool-calling" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/liquid-lfm25-tool-calling" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/liquid-lfm25-tool-calling" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/liquid-lfm25-tool-calling" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/liquid-lfm25-tool-calling" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/liquid-lfm25-tool-calling" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/liquid-lfm25-tool-calling" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/liquid-lfm25-tool-calling" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/liquid-lfm25-tool-calling" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/liquid-lfm25-tool-calling" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/liquid-lfm25-tool-calling" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/liquid-lfm25-tool-calling" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/liquid-lfm25-tool-calling","hi":"/blog/hi/liquid-lfm25-tool-calling","es":"/blog/es/liquid-lfm25-tool-calling","fr":"/blog/fr/liquid-lfm25-tool-calling","tr":"/blog/tr/liquid-lfm25-tool-calling","zh":"/blog/zh/liquid-lfm25-tool-calling","ru":"/blog/ru/liquid-lfm25-tool-calling","uk":"/blog/uk/liquid-lfm25-tool-calling","ar":"/blog/ar/liquid-lfm25-tool-calling","ja":"/blog/ja/liquid-lfm25-tool-calling","ko":"/blog/ko/liquid-lfm25-tool-calling","id":"/blog/id/liquid-lfm25-tool-calling","th":"/blog/th/liquid-lfm25-tool-calling","ms":"/blog/ms/liquid-lfm25-tool-calling","tl":"/blog/tl/liquid-lfm25-tool-calling","he":"/blog/he/liquid-lfm25-tool-calling","pt":"/blog/pt/liquid-lfm25-tool-calling","vi":"/blog/vi/liquid-lfm25-tool-calling","bn":"/blog/bn/liquid-lfm25-tool-calling","fa":"/blog/fa/liquid-lfm25-tool-calling","nl":"/blog/nl/liquid-lfm25-tool-calling","de":"/blog/de/liquid-lfm25-tool-calling","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

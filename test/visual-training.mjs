@@ -23,13 +23,15 @@ globalThis.chrome = globalThis.browser = api;
 const probe = { cssWidth: 1000, cssHeight: 500, scrollX: 0, scrollY: 0, url: 'https://catalog.example.test/list' };
 const target = { x: 25, y: 25, w: 100, h: 50, name: 'NAME_MUST_STAY_LOCAL', role: 'link', state: null };
 const viewport = () => ({ width: 1000, height: 500, url: probe.url, documentStart: 1234, left: 0, top: 0,
-  controls: [target], masks: [{ x: 12, y: 6, w: 31, h: 15 }] });
+  controls: [{ ...target }], states: [null], paint: 3, live: false });
 class Canvas {
   constructor(width = 500, height = 250) { this.width = width; this.height = height; }
-  getContext() { return { drawImage() {}, fillRect: () => { this.covered = true; } }; }
+  // A stored frame must be the canvas that was captured. No fill may ever run
+  // on it, which is what "unmasked" means in this pipeline.
+  getContext() { return { drawImage() {}, fillRect: () => { this.painted = true; } }; }
   async convertToBlob({ type }) {
     assert.equal(type, 'image/webp');
-    assert.equal(this.covered, true);
+    assert.equal(this.painted, undefined, 'A stored frame must keep the pixels it captured');
     return new Blob([webp], { type: format });
   }
 }
@@ -195,6 +197,10 @@ for (const build of ['chrome', 'firefox']) {
   test(build + ' permits public signing documentation and blocks sign-in prompts and URLs', async () => {
     for (const [label, eligible] of [
       ['Root Key Signing Key (DNSSEC)', true], ['code-signing', true], ['signing-keys', true],
+      ['Blog Index', true], ['blog-index', true], ['Logging', true], ['Logging tools', true],
+      ['Footpath', true], ['Footpaths', true], ['Secretary', true], ['Secretary of State', true],
+      ['Logging in', false], ['Log me in', false], ['LogInGoogle', false], ['Logging you in', false],
+      ['OTP', false], ['GetOtpCode', false], ['footpath OTP', false], ['Secret', false],
       ['Sign In', false], ['sign-in', false], ['sign_in', false], ['SignInGoogle', false],
       ['Signing in', false], ['signing-in', false], ['Signing Key - Sign in', false],
       ['Signing you in', false], ['Signing me back in', false], ['Signing the user in', false],
@@ -214,7 +220,10 @@ for (const build of ['chrome', 'firefox']) {
       ({ agent }) => { agent.strictSecretMode = true; },
       () => { prefs.strictSecretMode = true; },
       ({ config }) => { config.helpImproveWebBrain = false; },
+      ({ config }) => { delete config.helpImproveWebBrain; },
+      ({ config }) => { config.helpImproveWebBrain = 'true'; },
       () => { delete prefs.webbrainDeviceGuid; },
+      () => { delete prefs.helpImproveWebBrain; },
       () => { prefs.helpImproveWebBrain = 'true'; },
       () => { prefs.helpImproveWebBrain = false; },
       () => { incognito = true; },
@@ -321,12 +330,33 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(await delivery.authorizeRun(false, delivery.consentVersion()), null);
   });
 
-  test(build + ' masked canvases can be reused only for the original mask geometry', () => {
-    const scan = viewport(), raw = new Canvas(), safe = t.mask(raw, scan);
-    assert.notEqual(raw, safe);
-    assert.equal(safe.covered, true);
-    assert.equal(t.mask(safe, scan), safe);
-    assert.notEqual(t.mask(safe, viewport()), safe);
+  test(build + ' the inspected frame is stored unchanged and only its container is normalized', async () => {
+    const { agent } = fixture();
+    t.beginVisualRun(agent, 1, {}, 'Open a link');
+    const first = await t.inspectVisualFrame(agent, 1, probe);
+    const frame = { canvas: new Canvas(), kind: 'keyframe', dataUrl: 'RAW_IMAGE', id: 'f9', epoch: 1 };
+    agent._visionSessions.set(1, { keyframe: frame, epoch: 1, latestDecisionFrame: frame,
+      latestViewportDecisionFrame: frame });
+    t.registerVisualFrame(frame.canvas, first, first, null);
+    // The stored frame is the exact canvas object the model was shown.
+    assert.equal(t.currentVisualFrame(agent, 1).canvas, frame.canvas);
+    assert.equal(frame.canvas.painted, undefined);
+    const action = { step_id: 1, candidates: [{ id: 'c1', role: 'link', x: 0.025, y: 0.05, width: 0.1, height: 0.1 }],
+      proposed: { tool: 'click_at', target_id: 'c1' }, executed: { tool: 'click', target_id: 'c1' },
+      outcome: 'unknown', evidence: 'none' };
+    t.queueVisualPair(await t.getVisualContext(agent, 1), action, frame.canvas, frame.canvas);
+    await until(() => requests.length);
+    const sent = requests[0].body.action;
+    for (const side of ['before', 'after']) {
+      assert.equal(sent[side].masked, false, side);
+      assert.deepEqual([sent[side].width, sent[side].height], [500, 250], side);
+      const raw = Buffer.from(sent[side].webp, 'base64').toString('latin1');
+      // One still-image chunk, no alpha, no animation and no metadata.
+      assert.equal(raw.slice(0, 4), 'RIFF');
+      assert.equal(raw.slice(8, 12), 'WEBP');
+      assert.ok(['VP8 ', 'VP8L'].includes(raw.slice(12, 16)), raw.slice(12, 16));
+      assert.ok(!/VP8X|ALPH|ANIM|ANMF|ICCP|EXIF|XMP/.test(raw));
+    }
   });
 
   test(build + ' dense pages retain the actual target and check ambiguity before reducing candidates', async () => {
@@ -399,13 +429,17 @@ for (const build of ['chrome', 'firefox']) {
   test(build + ' no upload on ambiguous, stale, skipped or mismatched clicks, changed scans or WebP fallback', async () => {
     for (const alter of [
       c => { c.redaction = 'scan_unavailable'; }, c => { c.afterError = 'pixelate_failed'; },
-      c => { c.last.left++; }, c => { c.last.masks.push({}); }, c => { c.calls.push(c.calls[0]); },
+      c => { c.last.left++; }, c => { c.last.states.push(null); }, c => { c.calls.push(c.calls[0]); },
+      c => { c.last.documentStart++; },
+      c => { c.last.paint++; },
+      c => { c.last.live = true; },
       c => { c.calls[0]._vision.needsStabilityCheck = true; }, c => { c.calls[0]._vision.imageId = 'z2'; },
       c => { c.calls[0]._vision.clickCount = 2; }, c => { c.calls[0]._vision.tool = 'type_text'; },
       c => { c.feedback.lastUserAt++; }, c => { c.result.control.name = 'different'; },
       c => { c.result.dispatched = false; }, c => { c.result.x++; }, c => { c.result.image = 'f4'; },
       c => { c.first.scan.controls.push(target); c.last.controls.push(target); },
-      c => { c.first.scan.masks[0].h = c.last.masks[0].h = -1; }, () => { format = 'image/png'; },
+      c => { c.first.scan.controls[0].h = c.last.controls[0].h = -1; },
+      c => { c.first.scan.controls[0].x = c.last.controls[0].x = -1; }, () => { format = 'image/png'; },
       () => { prefs.webbrainDeviceGuid = null; }, () => { prefs.helpImproveWebBrain = false; },
     ]) assert.equal((await sample({ alter, expectUpload: false })).length, 0, String(alter));
     assert.equal((await sample({ mode: 'typesafe' })).length, 1);
@@ -432,24 +466,52 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(new OpenAICompatibleProvider(fixture(false).config)._headers(context)['X-WebBrain-Visual-Run-Id'], undefined);
   });
 
-  test(build + ' managed terminal events preserve the default-on visual header only on their own batch', async () => {
-    for (const [managed, help, expected] of [
-      [true, undefined, managedId], [true, true, managedId], [true, false, undefined],
-      [true, null, undefined], [true, 'true', undefined], [false, true, undefined],
-    ]) {
+  test(build + ' managed terminal events include the visual header only on the opted-in managed batch', async () => {
+    for (const [managed, expected] of [[true, managedId], [false, undefined]]) {
       const { config } = fixture(true);
       const provider = new OpenAICompatibleProvider(config);
       await outbox.enqueueCloudRuntimeEvent(session, { event_id: 'eligible', event: {} }, { visualTrainingRunId: managedId });
       await outbox.enqueueCloudRuntimeEvent(session, { event_id: 'private', event: {} });
       // Recheck live storage at flush time, even when the provider is still enabled.
       prefs.webbrainCloudManaged = managed;
-      if (help === undefined) delete prefs.helpImproveWebBrain;
-      else prefs.helpImproveWebBrain = help;
       assert.equal(await outbox.flushCloudRuntimeOutbox(provider), 2);
       const batches = requests.map(({ body, options }) =>
         [body.events.map(e => e.event_id), options.headers['X-WebBrain-Visual-Run-Id']]);
-      assert.deepEqual(batches, [[['eligible'], expected], [['private'], undefined]], JSON.stringify({ managed, help }));
+      assert.deepEqual(batches, [[['eligible'], expected], [['private'], undefined]], JSON.stringify({ managed }));
     }
+  });
+
+  test(build + ' terminal records require live opt-in at enqueue and delivery even for stale providers', async () => {
+    for (const help of [undefined, false, null, 'true', 1]) {
+      const { config } = fixture(true);
+      const provider = new OpenAICompatibleProvider(config);
+      const item = { event_id: 'pending', event: {} };
+      assert.equal(await outbox.enqueueCloudRuntimeEvent(session, item, { visualTrainingRunId: managedId }), true);
+      assert.equal(await outbox.enqueueCloudRuntimeEvent(session, { ...item, event_id: 'regular' }), true);
+      if (help === undefined) delete prefs.helpImproveWebBrain;
+      else prefs.helpImproveWebBrain = help;
+      assert.equal(await outbox.enqueueCloudRuntimeEvent(session, { ...item, event_id: 'late' }), false);
+      assert.equal(await outbox.flushCloudRuntimeOutbox(provider), 0);
+      assert.equal(requests.length, 0);
+      assert.deepEqual(prefs[outbox.CLOUD_RUNTIME_OUTBOX_STORAGE_KEY], []);
+    }
+  });
+
+  test(build + ' withdrawal invalidates a pending terminal batch even after opting back in', async () => {
+    const { provider } = fixture();
+    await outbox.enqueueCloudRuntimeEvent(session, { event_id: 'first', event: {} });
+    await outbox.enqueueCloudRuntimeEvent(session + '2', { event_id: 'second', event: {} });
+    const sent = [];
+    provider.sendRuntimeEvents = async (_id, events) => {
+      sent.push(events[0].event_id);
+      prefs.helpImproveWebBrain = false;
+      await outbox.purgeCloudRuntimeOutbox();
+      prefs.helpImproveWebBrain = true;
+      return { ok: true };
+    };
+    assert.equal(await outbox.flushCloudRuntimeOutbox(provider), 1);
+    assert.deepEqual(sent, ['first']);
+    assert.deepEqual(prefs[outbox.CLOUD_RUNTIME_OUTBOX_STORAGE_KEY], []);
   });
 
   test(build + ' cloud_run forwards an eligible ACT token internally without publishing the token', async () => {
@@ -471,7 +533,7 @@ for (const build of ['chrome', 'firefox']) {
 
   test(build + ' upgrades preserve enabled, disabled and unset Help Improve without any storage writes', async t => {
     const set = t.mock.method(api.storage.local, 'set');
-    for (const help of [true, false, undefined]) {
+    for (const help of [true, false, undefined, null, 'true', 1]) {
       const { agent, config } = fixture();
       prefs.visualTrainingEnabled = false; // stale pilot configuration cannot override the user setting
       if (help === undefined) delete prefs.helpImproveWebBrain;
@@ -482,8 +544,8 @@ for (const build of ['chrome', 'firefox']) {
         helpImproveWebBrain: prefs.helpImproveWebBrain,
         webbrainCloudManaged: prefs.webbrainCloudManaged,
       });
-      assert.equal(agent.visualHelpEnabled, help !== false);
-      assert.equal(Boolean(await delivery.authorizeRun(false, delivery.consentVersion())), help !== false);
+      assert.equal(agent.visualHelpEnabled, help === true);
+      assert.equal(Boolean(await delivery.authorizeRun(false, delivery.consentVersion())), help === true);
       assert.deepEqual(prefs, original);
     }
     assert.equal(set.mock.callCount(), 0);
@@ -502,7 +564,7 @@ for (const build of ['chrome', 'firefox']) {
         assert.ok(context);
         assert.deepEqual(t.managedVisualRunId(agent, 1, provider), {});
         const action = { step_id: 1, candidates: [], proposed: {}, executed: {}, outcome: 'unknown', evidence: 'none' };
-        t.queueMaskedPair(context, action, new Canvas(), viewport(), new Canvas(), viewport());
+        t.queueVisualPair(context, action, new Canvas(), new Canvas());
         await until(() => requests.length);
         assert.equal(requests.length, 1);
         const r = requests[0];
@@ -549,7 +611,8 @@ for (const build of ['chrome', 'firefox']) {
     };
     offer();
     await until(() => started);
-    for (const listener of listeners) listener({ helpImproveWebBrain: { oldValue: true, newValue: false } }, 'local');
+    delete prefs.helpImproveWebBrain;
+    for (const listener of listeners) listener({ helpImproveWebBrain: { oldValue: true } }, 'local');
     await until(() => withdrawn);
     assert.ok(aborted);
   });

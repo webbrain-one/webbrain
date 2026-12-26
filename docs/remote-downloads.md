@@ -28,7 +28,7 @@ WebBrain is designed to minimize remote network dependencies. All downloads fall
 | **Multilingual Semantic Model** | `huggingface.co` / Hugging Face CDN (`Xenova/multilingual-e5-small`) | ONNX weights for multilingual query embedding and vector search / candidate reranking | ~134 MB | HTTPS GET (ONNX Runtime Web / Transformers.js) | SHA-256 verification via Transformers.js manifest | Browser Cache API & IndexedDB (`transformers-cache`) |
 | **Wikipedia ZIM Archive** | `library.kiwix.org` / `download.kiwix.org` / Wikimedia Mirrors | Kiwix openZIM archives containing compressed Wikipedia editions (e.g. Simple English) | ~50 MB – 50+ GB | Metalink XML resolution + piece-by-piece chunked HTTPS download | Chunked **SHA-256** piece verification per Metalink block boundaries | OPFS (`webbrain_apocalypse_mode`) |
 | **Emergency Field PDFs** | `openstax.org`, Internet Archive, or designated mirrors | OpenStax open textbooks and public-domain survival/medical field manuals | 5 – 50 MB per document | Direct streaming HTTPS fetch | Content-length and SHA-256 document hashing | IndexedDB (`webbrain_emergency_box` store `resources`) |
-| **Local Voice Transcription** | `huggingface.co` / Hugging Face CDN (`Xenova/whisper-tiny` / `base`) | ONNX weights for local speech-to-text audio transcription | ~40 – 75 MB | HTTPS GET (Transformers.js pipeline) | SHA-256 verification via Transformers.js manifest | Browser Cache API & IndexedDB (`transformers-cache`) |
+| **Companion offline dictation** | Hugging Face and GitHub Releases | Multilingual Whisper Large V3 Turbo Q5 and whisper.cpp | ~574 MB + runtime | HTTPS GET in Companion | Pinned SHA-256 checks | Companion models directory |
 
 ---
 
@@ -85,9 +85,9 @@ flowchart TD
    - The user selects a collection kit or individual field document (e.g., Wilderness First Aid, Disaster Sanitation).
    - WebBrain streams the PDF file into the local `webbrain_emergency_box` IndexedDB store.
 
-3. **Local Whisper Speech-to-Text (`sidepanel.js`)**:
-   - Triggered when the user clicks the microphone button for the first time with local voice input configured.
-   - Downloads the quantized Whisper model from Hugging Face into the browser's Cache API.
+3. **Local Whisper Speech-to-Text (Companion)**:
+   - Choose Install in Companion → Models → Offline dictation.
+   - The extension checks local availability when you choose Companion and click the microphone. It never downloads speech models by itself.
 
 4. **WebGPU text model (`apocalypse-mode.html`)**:
    - The picker offers only Compass Tiny v2.1 (about 1.87 GB); starting its
@@ -123,6 +123,6 @@ flowchart TD
 | Storage Layer | Used For | Eviction & Persistence |
 | :--- | :--- | :--- |
 | **OPFS (Origin Private File System)** | Wikipedia `.zim` archives, Emergency Text Pack plaintext files, and SQLite FTS5 SAH-pool databases | Persistent extension storage. Isolated from regular web page caches. |
-| **Cache API / IndexedDB (`transformers-cache`)** | WebGPU text/multimodal model weights, Vision model weights, E5 semantic model, and Whisper transcription weights | Browser-managed model cache. |
+| **Cache API / IndexedDB (`transformers-cache`)** | WebGPU text/multimodal model weights, Vision model weights, and E5 semantic model | Browser-managed model cache. |
 | **IndexedDB (`webbrain_emergency_box`)** | User-selected Emergency Box PDF field manuals and catalog manifests | Persistent extension storage. |
 | **IndexedDB (`webbrain_apocalypse_mode`, `webbrain_offline_rag`)** | Archive metadata, download cursor offsets, active version pointers, and filter configurations | Persistent lightweight metadata. |

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import inspector from 'node:inspector';
 import vm from 'node:vm';
 import { test } from 'node:test';
 import { withoutFixedChoiceAnswers } from './semantic-decision-stub.mjs';
@@ -38,6 +39,34 @@ test('CDP evaluateFunction sends page data as arguments and releases the global 
   assert.equal(calls[2].params.awaitPromise, true);
   assert.equal(calls[2].params.timeout, 15000);
   assert.deepEqual(calls[3].params, { objectId: 'page-global' });
+});
+
+test('CDP evaluateFunction and callFunctionOn terminate trailing single-line comments for V8 wrapping', async () => {
+  const client = new CDPClient(), tab = 598, declarations = [];
+  client.sessions.set(tab, {});
+  client.sendCommand = async (_tab, method, params) => {
+    if (method === 'Runtime.evaluate') return { result: { objectId: 'page-global' } };
+    if (method === 'Runtime.callFunctionOn') {
+      declarations.push(params.functionDeclaration);
+      const fn = vm.runInNewContext(`(${params.functionDeclaration})`);
+      return { result: { value: fn.apply({ x: 7 }, (params.arguments || []).map(arg => arg.value)) } };
+    }
+    return {};
+  };
+
+  const withSourceUrl = 'function () { return 1 + 1; }\n//# sourceURL=webbrain-dev-execute.js';
+  const res1 = await client.evaluateFunction(tab, withSourceUrl);
+  assert.equal(res1.result.value, 2);
+  assert.equal(declarations[0], `${withSourceUrl}\n`);
+
+  const alreadyNewline = `${withSourceUrl}\n`;
+  await client.evaluateFunction(tab, alreadyNewline);
+  assert.equal(declarations[1], alreadyNewline);
+
+  const inlineComment = 'function () { return this.x; } // trailing comment';
+  const res3 = await client.callFunctionOn(tab, inlineComment, 'obj-1');
+  assert.equal(res3.result.value, 7);
+  assert.equal(declarations[2], `${inlineComment}\n`);
 });
 
 function setup(Agent, implementation = {}) {
@@ -238,10 +267,76 @@ for (const build of ['chrome', 'firefox']) {
         assert.equal(passedArgs[0].documentToken, 'execute-js-document');
         assert.ok(passedArgs[1]);
         assert.equal(cdpClient.evaluate, previousEvaluate, 'Guarded execution must not use Runtime.evaluate source construction');
+        assert.doesNotThrow(() => vm.runInNewContext(`(${declaration})`),
+          'Guarded execute_js declaration must remain valid when V8 wraps it in parentheses');
       } finally {
         cdpClient.enableDevDiagnostics = previousEnable;
         cdpClient.evaluate = previousEvaluate;
         cdpClient.evaluateFunction = previousEvaluateFunction;
+        api.tabs.sendMessage = previousSendMessage;
+        if (agent._pageFeedbackRuns.has(tab)) agent._finishPageFeedbackRun(tab);
+        agent._releaseRunEntry(tab);
+      }
+    });
+
+    test('Chrome execute_js guarded execution compiles and runs under real V8 Runtime.callFunctionOn', async () => {
+      const tab = nextTab++, agent = setup(Agent);
+      const previousSendMessage = api.tabs.sendMessage;
+      const previousEnable = cdpClient.enableDevDiagnostics;
+      const previousSendCommand = cdpClient.sendCommand;
+      const previousReleaseObject = cdpClient.releaseObject;
+      const previousWindow = globalThis.window;
+      const session = new inspector.Session();
+      session.connect();
+      const post = (method, params = {}) => new Promise((resolve, reject) => {
+        session.post(method, params, (err, res) => (err ? reject(err) : resolve(res)));
+      });
+      const dispatchedEvents = [];
+      try {
+        globalThis.window = {
+          dispatchEvent(event) {
+            dispatchedEvents.push(event);
+            return true;
+          },
+        };
+        await agent._claimRunEntry(tab, 'interactive');
+        await agent._beginPageFeedbackRun(tab, 'interactive');
+        const run = agent._pageFeedbackRuns.get(tab);
+        run.frames.set(0, { token: 'execute-js-v8-document', id: 'document-1' });
+        api.tabs.sendMessage = async (_tab, message) => message.action === 'page_monitor_dispatch'
+          ? { ready: true, guard: { runToken: run.token, documentToken: 'execute-js-v8-document',
+            revision: 3, operationId: message.params.operationId } }
+          : { ready: true };
+        cdpClient.enableDevDiagnostics = async () => {};
+        cdpClient.releaseObject = () => {};
+        cdpClient.sendCommand = async (_tab, method, params = {}) => {
+          const forwarded = { ...params };
+          delete forwarded.allowUnsafeEvalBlockedByCSP;
+          delete forwarded.timeout;
+          return await post(method, forwarded);
+        };
+
+        const sum = await agent._executeDevJavaScript(tab, { code: 'return 1+1;' });
+        assert.equal(sum.success, true, sum.error);
+        assert.equal(sum.result, 2);
+        assert.equal(dispatchedEvents.length, 1);
+        assert.equal(dispatchedEvents[0].type, 'webbrain-agent-dom-dispatch');
+
+        const withComment = await agent._executeDevJavaScript(tab, { code: 'return 2+3; // comment' });
+        assert.equal(withComment.success, true, withComment.error);
+        assert.equal(withComment.result, 5);
+
+        const failed = await agent._executeDevJavaScript(tab, { code: 'throw new Error("dev-boom");' });
+        assert.equal(failed.success, false);
+        assert.match(failed.error, /Error: dev-boom/);
+        assert.equal(failed.exception?.stack?.[0]?.url, 'webbrain-dev-execute.js');
+      } finally {
+        session.disconnect();
+        if (previousWindow === undefined) delete globalThis.window;
+        else globalThis.window = previousWindow;
+        cdpClient.enableDevDiagnostics = previousEnable;
+        cdpClient.sendCommand = previousSendCommand;
+        cdpClient.releaseObject = previousReleaseObject;
         api.tabs.sendMessage = previousSendMessage;
         if (agent._pageFeedbackRuns.has(tab)) agent._finishPageFeedbackRun(tab);
         agent._releaseRunEntry(tab);

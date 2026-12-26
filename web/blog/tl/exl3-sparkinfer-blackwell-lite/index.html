@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXL3: Pinakamagandang Quantization para sa Lokal na AI sa Blackwell Lite - WebBrain Blog</title>
+  <meta name="description" content="Ang EXL3 (trellis format na galing sa QTIP ng turboderp) ang pinakamabuting low-bit quantization para sa lokal na AI sa Blackwell lite hardware. Ngayon ay tumatakbo ito nang ~3x mas mabilis sa pamamagitan ng SparkInfer, ang vLLM fork — kabilang sa mga kakaibang bilang ng GPU at sa DGX Spark.">
+  <meta name="keywords" content="EXL3, quantization, SparkInfer, vLLM, ExLlamaV3, Blackwell, DGX Spark, RTX 5090, trellis, QTIP, local LLM, MoE, tensor parallel">
+  <meta property="og:title" content="EXL3 ang pinakamagandang quantization schema para sa lokal na AI sa kasalukuyan">
+  <meta property="og:description" content="Trellis quant na galing sa QTIP, native sa SparkInfer vLLM fork: ~3x throughput ng ExLlamaV3, fractional bpw, TP ng kakaibang card, suporta sa DGX Spark. Kasama ang mga model card ng EXL3 ni turboderp.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/tl/exl3-sparkinfer-blackwell-lite">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EXL3 ang pinakamagandang quantization schema para sa lokal na AI sa kasalukuyan">
+  <meta name="twitter:description" content="SparkInfer + EXL3 = ~3x bilis ng ExLlamaV3 sa Blackwell lite (DGX Spark / 5090 / PRO 4000 / 5000 / 6000). Gumagana sa kakaibang bilang ng card. Ang trellis ay higit sa lahat sa mababang bpw.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/tl/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/exl3-sparkinfer-blackwell-lite">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/exl3-sparkinfer-blackwell-lite">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "EXL3 ang pinakamagandang format ng quantization para sa lokal na AI sa kasalukuyan — lalo na sa Blackwell lite",
+  "description": "Ang EXL3 (trellis format na galing sa QTIP ng turboderp) ang pinakamabuting low-bit quantization para sa lokal na AI sa Blackwell lite hardware. Ngayon ay tumatakbo ito nang ~3x mas mabilis sa pamamagitan ng SparkInfer, ang vLLM fork — kabilang sa mga kakaibang bilang ng GPU at sa DGX Spark.",
+  "inLanguage": "fil-PH",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-08-11",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/tl/exl3-sparkinfer-blackwell-lite"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/tl/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/tl/">Home</a>
+        <a href="/docs/tl/">Docs</a>
+        <a href="/blog/tl" aria-current="page">Blog</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Pumili ng wika"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl" selected>Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Lumipat ng maliwanag / madilim na tema" title="Lumipat ng maliwanag / madilim na tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">Agosto 11, 2026 &middot; 6 min basahin &middot; <a href="/blog/tl">&larr; Lahat ng post</a></div>
+    <h1>EXL3 ang pinakamagandang format ng quantization para sa lokal na AI sa kasalukuyan — lalo na sa Blackwell lite</h1>
+    <p class="lede">Ginugol namin ang nakalipas na ilang buwan sa pagpapatakbo ng mga lokal na model sa lahat ng paraan — GGUF, EXL2, NVFP4, IQ quants, anuman — at lumalabas na malinaw ang hatol: ang EXL3 mula sa turboderp ang pinakamagandang quantization schema para sa lokal na AI sa kasalukuyan, at pinakamalaki ang agwat sa Blackwell lite hardware (DGX Spark, RTX 5090, RTX PRO 4000/5000/6000). Ang nagbago kamakailan ay hindi na ito nakakandado sa isang engine: integrido ng SparkInfer, ang vLLM fork, ito nang native at ngayon ay i-render nito ang mga EXL3 checkpoint sa humigit-kumulang 3x throughput na nakuha namin sa ExLlamaV3.</p>
+    <ul class="post-tags post-tags--page" aria-label="Mga tag">
+      <li><a class="tag-pill" data-shade="2" href="/blog/tl/tag/exl3" aria-label="Mga post na may tag na EXL3">EXL3</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tl/tag/sparkinfer" aria-label="Mga post na may tag na SparkInfer">SparkInfer</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tl/tag/exllamav3" aria-label="Mga post na may tag na ExLlamaV3">ExLlamaV3</a></li>
+    </ul>
+<h2 id="bakit-tatalob-ng-exl3-ang-lahat-sa-mababang-bitrate">Bakit tatalob ng EXL3 ang lahat sa mababang bitrate</h2>
+<p>Ang EXL3 ay isang pinadaling baryante ng <strong>QTIP</strong> mula sa Cornell RelaxML. Habang ang mga GGUF i-quant at EXL2 ay gumagamit ng mga trick sa per-block rounding, i-e-encode ng EXL3 ang mga high-dimensional weight vector sa <em>mga optimal na tail-biting trellis structure</em> gamit ang mga procedural codebook at isang fused Viterbi kernel. Sa praktikal na kahulugan, ibig sabihin nito ay dalawang bagay:</p>
+<ol><li><strong>Mas maraming kalidad bawat bit.</strong> Sa 3–4 bpw, pinapanatili ng EXL3 ang mga model na mag-kaayusan kung saan nagsisimulang magbulagbulag ang mga lumang format. May Llama-3.1-70B-EXL3 na mag-kaayusan sa <strong>1.6 bpw</strong> sa repo ni turboderp — may 3 bpw head at 4096-token cache, iyon ang buong 70B sa ilalim ng 16 GB ng VRAM.</li><li><strong>Mga fractional bitrate.</strong> <code>convert.py -b 4.25</code> — tinutukoy mo ang bitrate na eksaktong pupuno sa mga card mo. Walang na "4-bit kulang ng 2 GB, 5-bit hindi kasya."</li></ol>
+<p>Malaki rin ang bahagi ng kwento ng ekonomiya ng conversion. Ikinukumpara ng README ang sa <strong>AQLM</strong>: ang pag-quantize ng 70B sa AQLM ay tumatagal ng ~720 GPU-oras sa isang A100 (mga $850 noong panahong iyon). Kinokompyut ng EXL3 ang mga Hessian on the fly gamit ang fused Viterbi kernel at ginagawa ang buong conversion sa <strong>isang hakbang</strong> — ilang minuto para sa maliliit na model, ilang oras para sa 70B+, sa isang RTX 4090. Kaya nga may aklatan ng mga paunang na-quantize na model ang format sa halip na ilang showcase repo.</p>
+<p>Kabaligtaran ng EXL2 (na pinalitan ang pangalan ng mga tensor para kasya sa mundong hugis-Llama), pinapanatili ng EXL3 ang orihinal na istruktura ng HF file — eksakto iyon ang nagawa itong mailagay sa isang tunay na serving engine.</p>
+<h2 id="sparkinfer-nakawakas-ang-exl3-sa-singleuser-sandbox-ng-exllama">SparkInfer: nakawakas ang EXL3 sa single-user sandbox ng ExLlama</h2>
+<p>Ang ExLlamaV3 mismo ay nakakuha ng malaking speedup ngayong taon — halos doblehin ng mga kernel ng v1.0.0 ang throughput (Qwen3.6-27B: 29 → 50 tok/s, Qwen3.5-0.8B: 268 → 444 tok/s). May suporta sa DFlash draft, umabot ito ng 140+ tok/s sa isang RTX PRO 6000 sa mga agentic/coding trace.</p>
+<p>Ngunit ang ExLlama ay isang single-process library — masama ang concurrency, mahirap para sa serving. Kaya mahalaga ang integrasyon ng SparkInfer. <strong>Ang SparkInfer ay isang Blackwell-native fork ng vLLM</strong> (mula sa mga tao ng Local Inference Lab / Bittensor) na may sariling set ng CUDA kernel ("B12X"). Tinutukoy nito ang eksaktong consumer/edge Blackwell family — <code>sm_120</code> (RTX 50 series) at <code>sm_121</code> (DGX Spark), malinaw na <em>hindi</em> datacenter. At ang EXL3 Trellis backend nito (<a href="https://github.com/local-inference-lab/vllm/pull/139" target="_blank" rel="noopener">vLLM PR #139</a> + <a href="https://github.com/local-inference-lab/b12x/pull/49" target="_blank" rel="noopener">SparkInfer PR #49</a>) ay naglo-load ng mga native EXL3 checkpoint — kasama ang mga rank-sliced GLM/DeepSeek MoE payload — nang <strong>walang repacking o requantization</strong>. I-launch mo lang gamit ang <code>--quantization exl3</code>.</p>
+<p>Ang resulta, mula sa rig namin (4x RTX PRO 6000, TP4, CUDA 13.2, MTP speculative decoding):</p>
+<div class="callout">
+<ul>
+        <li><strong>GLM-5.2 EXL3 sa 3.0–3.5 bpw</strong> — ~48.9 tok/s single stream sa mga unang integrasyon, <strong>121 tok/s single stream may MTP3</strong> sa kasalukuyang release ng SparkInfer, 297 tok/s sa C4, 436 tok/s aggregate sa C8</li>
+        <li>8K prefill: ~3,200–3,700 tok/s</li>
+        <li>251K-token context na may fp8/NVFP4 KV sa apat na card, nananatiling mas maliit ang KV kaysa sa GGUF build ng parehong model</li>
+</ul>
+</div>
+<p>Iyon ay humigit-kumulang <strong>3x</strong> sa sustained throughput na nakuha namin mula sa mga parehong EXL3 checkpoint sa ilalim ng ExLlamaV3. Galing ang mga panalo sa mga Blackwell-native kernel mismo — iginiit ng SparkInfer ang +86% decode kaysa sa llama.cpp sa isang RTX 5090 (512 tok/s sa 128 context sa Qwen3.6-35B-A3B) — kasama ang vLLM-grade batching sa itaas ng format na dati ay single-stream lang.</p>
+<h2 id="ang-blackwell-lite-ang-natural-na-tahanan-ng-exl3">Ang Blackwell lite ang natural na tahanan ng EXL3</h2>
+<p>Ang "Blackwell lite" ay ang sm<em>120/sm</em>121 family — mga GPU na nasa iyong desk sa halip na sa rack:</p>
+<ul><li><strong>RTX 5090</strong> (32 GB) — ang hari ng 128-context decode; sinukatan ng SparkInfer ang 512 tok/s doon</li><li><strong>RTX PRO 4000 / 5000 / 6000 Blackwell</strong> — 40/96 GB workstation; ang PRO 6000 ang sweet spot para sa mga DGX-class model sa bahay nang walang ingay ng DGX</li><li><strong>DGX Spark (GB10)</strong> — 128 GB unified memory, sm_121. Ang EXL3 ang nagagawa ng mga DeepSeek-grade MoE model na talagang kasya sa isang: ang DeepSeek V4 Flash EXL3 build ay nagpapatakbo ng 262K-token, ganap na resident na 284B MoE sa <em>isang</em> Spark (~38–49 tok/s, ~1,055 tok/s prefill)</li></ul>
+<p>Halos hindi mahalaga ang malalakas na datacenter GPU dito — eksakto ang mga makina na ito ang nagpapakita ng quality-per-bit ng format bilang kasya o hindi kasya.</p>
+<h2 id="sa-wakas-ay-gumagana-ang-mga-kakaibang-bilang-ng-card">Sa wakas ay gumagana ang mga kakaibang bilang ng card</h2>
+<p>Hinangad ng stock vLLM tensor parallel na mahati nang pantay ang bilang ng head ng model sa bilang ng GPU, at hindi suportado ang <code>--tensor-parallel-size 3</code> sa maraming model. Hinawakan ng mga flexible tensor- at expert-parallel split ng ExLlamaV3 ang mga kakaibang setup mula sa unang araw (per-layer, per-expert placement na may per-layer parallelism limit), at kinokopya ng SparkInfer ang flexibility na iyon na may scheduler ng vLLM sa itaas.</p>
+<p>Mabilis ang aming 3-GPU box (5090 + dalawang PRO 4000 — oo, talaga). May mga pampublikong log ng <strong>GLM-5.2 (753B) na i-serve nang TP=3 sa tatlong DGX Spark</strong> sa 15–16 tok/s decode na may 215K context — isang laki ng model na wala sa abot ng kahit anong even-count config na kaya mong bilhin. Gumagana rin ang halo-halong laki ng card, dahil hindi pinapansin ng mga rank-sliced checkpoint ng EXL3 ang uniform na VRAM; i-parallelize mo ang mga expert at channel, hindi ang memory pool.</p>
+<h2 id="bayad-na-pindutin-ang-mga-model-card-ni-turboderp">Bayad na pindutin ang mga model card ni turboderp</h2>
+<p>Ngayon ay nagho-host ang <a href="https://huggingface.co/turboderp" target="_blank" rel="noopener">Hugging Face account</a> ni turboderp ng <strong>148 model</strong>, na may pinangangasiwaang <a href="https://hf.co/collections/turboderp/exl3-models" target="_blank" rel="noopener">EXL3 models collection</a>. Napakaganda ng mga card doon: dokumentado ng bawat isa ang mga bpw variant, KV-cache na pagpipilian, at kung aling engine ang talagang sumubok sa kanila. Ang mga kasalukuyang natatanging:</p>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Kung bakit ito kawili-wili</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/turboderp/Qwen3.6-27B-exl3" target="_blank" rel="noopener">Qwen3.6-27B-exl3</a></td><td>Ang kabaybayuhan ng komunidad (~574 download). Sa 4.15 bpw ito ay pinapabilis ng DFlash speculative decoding — 177+ tok/s sa mga coding trace, isang PRO 6000.</td></tr><tr><td><a href="https://huggingface.co/turboderp/DeepSeek-V4-Flash-0731-exl3" target="_blank" rel="noopener">DeepSeek-V4-Flash-0731-exl3</a></td><td>284B / 216 expert sa ~3 bpw. Kasya sa DGX Spark; kasama sa card ang mga Spark profile.</td></tr><tr><td><a href="https://huggingface.co/turboderp/Laguna-XS-2.1-exl3" target="_blank" rel="noopener">Laguna-XS-2.1-exl3</a></td><td>Ang maliliit na thinking model na ginawa nang tama — ang pinapatakbo namin sa lokal na path ng WebBrain para sa murang agentic task.</td></tr><tr><td><a href="https://huggingface.co/turboderp/Laguna-S-2.1-exl3" target="_blank" rel="noopener">Laguna-S-2.1-exl3</a></td><td>Kapatid ng nasa itaas, mas maraming kapasidad bawat VRAM.</td></tr><tr><td><a href="https://huggingface.co/turboderp/gpt-oss-120b-exl3" target="_blank" rel="noopener">gpt-oss-120b-exl3</a></td><td>Ang open MoE ng OpenAI, ~3 bpw; 120B sa double-digit GB range.</td></tr><tr><td><a href="https://huggingface.co/turboderp/Mistral-Small-4-119B-2603-exl3" target="_blank" rel="noopener">Mistral-Small-4-119B-2603-exl3</a></td><td>Parehong timbang, iba ang trade-off; maganda para sa 3×24GB rig.</td></tr><tr><td><a href="https://huggingface.co/turboderp/Muse-Glimmer-30B-exl3" target="_blank" rel="noopener">Muse-Glimmer-30B-exl3</a> / assistant variant</td><td>Bago pa lang (oras-oras na lang) — ang 30B creative model sa native EXL3.</td></tr><tr><td><a href="https://huggingface.co/turboderp/IQuest-Coder-V1-40B-Instruct-exl3" target="_blank" rel="noopener">IQuest-Coder-V1-40B-Instruct-exl3</a></td><td>Espesyalista sa coder; napakagandang ~2.5–3 bpw coding quality bawat GB.</td></tr></tbody></table></div>
+<h2 id="paano-talaga-ito-patakbuhin">Paano talaga ito patakbuhin</h2>
+<ul><li><strong>Isang user, isang GPU:</strong> manatili sa ExLlamaV3 + <a href="https://github.com/theroyallab/tabbyAPI/" target="_blank" rel="noopener">TabbyAPI</a> — i-install, ituro sa model dir, tapos na.</li><li><strong>Serving / maraming user / maraming GPU:</strong> gamitin ang SparkInfer vLLM fork. Asahan ang source build (CUDA 13.x para sa Blackwell), pagkatapos <code>--quantization exl3</code>, itakda ang <code>--tensor-parallel-size</code> sa bilang ng card mo (okay ang kakaibang bilang), idagdag ang <code>--kv-cache-dtype fp8</code> sa workstation o NVFP4 sa GB10.</li><li><strong>DGX Spark:</strong> sundin ang isang naka-pin na recipe (hal. ang <a href="https://github.com/0xSero/deepseek-v4-flash-0731-spark-sparkinfer" target="_blank" rel="noopener">DeepSeek V4 Flash + SparkInfer na recipe</a>) — ang sm_121 attention path at EXL3 loading ay paunang-nakakable, at mas mahalaga ang mga setting ng KV-cache kaysa sa x86.</li></ul>
+<h2 id="sa-kabuuan">Sa kabuuan</h2>
+<p>Ang GGUF ay pa rin ang ligtas na default kung kailangan mo ang CPU/Apple/AMD portability, at may lugar ang NVFP4 sa datacenter Blackwell. Ngunit kung ikaw ang may-ari ng makina, NVIDIA ang mga card, at pinapansin mo ang <strong>kalidad bawat bit bawat dolyar</strong>, ang EXL3 ang format at ang Blackwell lite + SparkInfer ang stack sa kasalukuyan. ~3x kaysa sa ExLlamaV3 sa parehong file, tunay na serving concurrency, welcome ang mga kakaibang bilang ng card, at isang first-party na aklatan ng mga na-convert nang model. Iyon ang pinakamagandang lokal na AI setup na alam ko ngayon.</p>
+
+    <div class="author-box">
+      Isinulat ni <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. Ang WebBrain ay GPL-3.0-or-later at bukas sa <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">Ang misyon namin: gawing mas matalino ang web.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. Ginawa ni <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> at ng mga <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">kontribyutor</a>.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/tl/">Browser extension</a>
+      <details class="wb-footer-usecases">
+        <summary>Mga halimbawa ng paggamit<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/tl/" lang="tl" dir="auto">Sundin ang mga tagubilin sa email ng support</a>
+          <a href="/ai-coupon-finder/tl/" lang="tl" dir="auto">Maghanap ng coupon code sa isang click</a>
+          <a href="/ai-grocery-shopping/tl/" lang="tl" dir="auto">Mula sa naisip mong lutuin hanggang sa cart</a>
+          <a href="/use-cases/summarize-python-packages/tl/" lang="tl" dir="auto">Magbuod ng Python package sa PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/tl/" lang="tl" dir="auto">Gumawa ng flashcards mula sa artikulo sa Wikipedia</a>
+          <a href="/use-cases/summarize-court-opinions/tl/" lang="tl" dir="auto">Magbuod ng court opinion sa Justia</a>
+          <a href="/use-cases/read-sec-filings/tl/" lang="tl" dir="auto">Suriin ang net sales sa 10-K filing sa SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/tl/" lang="tl" dir="auto">Magbuod ng PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/tl/" lang="tl" dir="auto">Basahin ang mga patent claim sa simpleng English</a>
+          <a href="/use-cases/extract-job-requirements/tl/" lang="tl" dir="auto">Kunin ang sahod at mga requirement ng trabaho</a>
+          <a href="/use-cases/summarize-property-listings/tl/" lang="tl" dir="auto">Magbuod ng property listing</a>
+          <a href="/use-cases/trace-news-sources/tl/" lang="tl" dir="auto">Sundan ang kwento sa balita hanggang sa source nito</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/tl/" lang="tl" dir="auto">Suriin ang patakaran sa pagkansela ng hotel</a>
+        </div>
+      </details>
+        <a href="/websites/">Para sa mga website</a>
+        <a href="/desktop/tl/">Desktop</a>
+        <a href="/research/">Pananaliksik</a>
+        <a href="/docs/tl/">Docs</a>
+        <a href="/docs/tl/faq/">FAQ</a>
+        <a href="/blog/">Blog</a>
+        <a href="/ambassadors/">Mga Ambassador</a>
+        <a href="/privacy">Patakaran sa Privacy</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">Mag-ulat ng Bug</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 License</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">Press</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass Subscription</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="WebBrain sa Mastodon" title="WebBrain sa Mastodon" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="WebBrain sa Bluesky" title="WebBrain sa Bluesky" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="WebBrain sa Discord" title="WebBrain sa Discord" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain sa Hugging Face" title="WebBrain sa Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>Pumili ng wika</span>
+      <a href="/blog/exl3-sparkinfer-blackwell-lite" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/exl3-sparkinfer-blackwell-lite" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/exl3-sparkinfer-blackwell-lite" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/exl3-sparkinfer-blackwell-lite" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/exl3-sparkinfer-blackwell-lite" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/exl3-sparkinfer-blackwell-lite" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/exl3-sparkinfer-blackwell-lite" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/exl3-sparkinfer-blackwell-lite" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/exl3-sparkinfer-blackwell-lite" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/exl3-sparkinfer-blackwell-lite" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/exl3-sparkinfer-blackwell-lite" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/exl3-sparkinfer-blackwell-lite" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/exl3-sparkinfer-blackwell-lite" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/exl3-sparkinfer-blackwell-lite" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/exl3-sparkinfer-blackwell-lite" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/exl3-sparkinfer-blackwell-lite" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/exl3-sparkinfer-blackwell-lite" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/exl3-sparkinfer-blackwell-lite" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/exl3-sparkinfer-blackwell-lite" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/exl3-sparkinfer-blackwell-lite" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/exl3-sparkinfer-blackwell-lite" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/exl3-sparkinfer-blackwell-lite" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/exl3-sparkinfer-blackwell-lite","hi":"/blog/hi/exl3-sparkinfer-blackwell-lite","es":"/blog/es/exl3-sparkinfer-blackwell-lite","fr":"/blog/fr/exl3-sparkinfer-blackwell-lite","tr":"/blog/tr/exl3-sparkinfer-blackwell-lite","zh":"/blog/zh/exl3-sparkinfer-blackwell-lite","ru":"/blog/ru/exl3-sparkinfer-blackwell-lite","uk":"/blog/uk/exl3-sparkinfer-blackwell-lite","ar":"/blog/ar/exl3-sparkinfer-blackwell-lite","ja":"/blog/ja/exl3-sparkinfer-blackwell-lite","ko":"/blog/ko/exl3-sparkinfer-blackwell-lite","id":"/blog/id/exl3-sparkinfer-blackwell-lite","th":"/blog/th/exl3-sparkinfer-blackwell-lite","ms":"/blog/ms/exl3-sparkinfer-blackwell-lite","tl":"/blog/tl/exl3-sparkinfer-blackwell-lite","he":"/blog/he/exl3-sparkinfer-blackwell-lite","pt":"/blog/pt/exl3-sparkinfer-blackwell-lite","vi":"/blog/vi/exl3-sparkinfer-blackwell-lite","bn":"/blog/bn/exl3-sparkinfer-blackwell-lite","fa":"/blog/fa/exl3-sparkinfer-blackwell-lite","nl":"/blog/nl/exl3-sparkinfer-blackwell-lite","de":"/blog/de/exl3-sparkinfer-blackwell-lite","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

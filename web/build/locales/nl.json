@@ -199,7 +199,7 @@
   "features.multi_provider.title": "Multi-Provider LLM",
   "features.multi_provider.desc": "Werkt met lokaal llama.cpp, OpenAI, Claude en OpenRouter. Gebruik uw favoriete model — of draag volledig offline met lokale AI.",
   "features.privacy.title": "Privacy First",
-  "features.privacy.desc": "Verzoeken aan lokale modellen blijven op uw apparaat. Cloudproviders ontvangen de inhoud die u verstuurt. De Compass-optie «Help WebBrain verbeteren» staat standaard aan en kan daarvoor in aanmerking komende interacties delen voor verbetering en training. U kunt deze uitschakelen in Instellingen. Volledig open source.",
+  "features.privacy.desc": "Verzoeken aan lokale modellen blijven op uw apparaat. Cloudproviders ontvangen de inhoud die u verstuurt. De Compass-optie «Help WebBrain verbeteren» staat standaard uit. Als u deze optie in Instellingen inschakelt, kan Compass daarvoor in aanmerking komende interacties delen voor verbetering en training. Volledig open source.",
   "features.smart_context.title": "Slimme Context",
   "features.smart_context.desc": "Automatisch contextbeheer voorkomt token-overschrijding. Slim bijsnijden van gespreksgeschiedenis en beperking van tooluitvoer voor vloeiende, onderbroken sessies.",
   "features.vision.title": "Gewijd Vision Model",

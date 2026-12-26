@@ -111,7 +111,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       const functions = [
         'sameTabId', 'getQueuedComposerMessages', 'setQueuedComposerMessages',
         'queueUnconsumedSteeringMessages', 'steerComposerMessage', 'syncComposerDeliveryState',
-        'queuedComposerButton', 'renderQueuedComposerMessages', 'removeQueuedComposerMessage',
+        'queuedComposerButton', 'renderQueuedComposerMessages', 'removeQueuedComposerMessage', 'editQueuedComposerMessage',
         'enqueueQueuedComposerMessage', 'composerSubmissionIsCurrent', 'queuedComposerSubmissionIsCurrent',
         'syncSendButtonState', 'sendMessage',
       ].map(name => extract(source, name)).join('\n');
@@ -184,7 +184,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         function handleSlashCommandKeydown() { return false; }
         function editLastQueuedComposerMessageForCurrentTab() { return false; }
         function navigateComposerHistory() { return false; }
-        function editQueuedComposerMessage() {}
+        function updateSlashCommandAutocomplete() {}
         function deleteQueuedComposerMessage(tabId, id) { removeQueuedComposerMessage(tabId, id); }
         function sendToBackground(action, data) {
           sent.push({ action, ...data });
@@ -213,7 +213,22 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       await page.waitForFunction(() => getQueuedComposerMessages(1).length === 1);
       assert.equal(await page.evaluate(() => sent.length), 0, 'Alt+Shift+Enter queues even when Steer is the default');
       assert.equal(await page.evaluate(() => composerDeliveryMode), 'steer', 'The shortcut does not change the saved default');
-      await page.evaluate(() => { queuedComposerMessagesByTab.clear(); renderQueuedComposerMessages(); });
+      await input.fill('Unsent correction');
+      await page.locator('.queued-message-edit').click();
+      assert.equal(await input.inputValue(), 'Unsent correction', 'Editing another message preserves the current draft');
+      assert.equal(await page.locator('.queued-message-text').innerText(), 'Queue through the explicit shortcut');
+      assert.equal(await page.evaluate(() => notices.at(-1)), 'sp.perm.skip_hint_draft');
+      await input.fill('');
+      await page.locator('.queued-message-edit').click();
+      assert.equal(await input.inputValue(), 'Queue through the explicit shortcut');
+      assert.equal(await page.locator('.queued-message').count(), 0);
+      await input.press('Alt+Shift+Enter');
+      await page.waitForFunction(() => getQueuedComposerMessages(1).length === 1);
+      await input.fill('Queue through the explicit shortcut');
+      await page.locator('.queued-message-edit').click();
+      assert.equal(await page.locator('.queued-message').count(), 0, 'The staged message itself can still be taken out of the queue');
+      assert.equal(await input.inputValue(), 'Queue through the explicit shortcut');
+      assert.equal(await page.evaluate(() => sent.length), 0);
       await deliverySetting.selectOption('queue');
       await page.waitForFunction(() => composerDeliveryMode === 'queue');
       assert.equal(await page.evaluate(() => storageData.composerDeliveryMode), 'queue');

@@ -210,6 +210,88 @@ async function testCompassPlan(browser, build) {
   console.log('PASS ' + build + ': Compass plan, free credit, paid and unavailable usage');
 }
 
+async function testCompanionDictationLanguage(browser, build) {
+  const { page, errors } = await open(browser, build, 'settings.html#speech', {
+    lang: 'tr', width: 390, seed: { dictationPermission: 'saved' },
+  });
+  const engine = page.locator('#dictation-engine');
+  const language = page.getByLabel('Dil', { exact: true });
+  await page.waitForFunction(() => document.documentElement.dataset.settingsReady === 'true');
+  assert.equal(await language.isVisible(), false);
+  await engine.selectOption('companion');
+  await language.waitFor();
+  assert.equal(await language.inputValue(), 'auto', 'the interface language is not a speech preference');
+  assert.equal(await language.locator('option:checked').textContent(), 'Otomatik');
+  assert.equal(await language.locator('option').count(), 101);
+  assert.equal(await language.locator('option[value="tr"]').textContent(), 'Türkçe');
+  assert.equal(await language.locator('option[value="en"]').textContent(), 'English');
+  assert.equal(await language.locator('option[value="yue"]').textContent(), '粵語');
+  await language.selectOption('tr');
+  assert.equal(await store(page, 'companionDictationLanguage'), 'tr');
+  await page.reload();
+  await language.waitFor();
+  assert.equal(await language.inputValue(), 'tr');
+  await engine.selectOption('browser');
+  assert.equal(await language.isVisible(), false);
+  await engine.selectOption('auto');
+  assert.equal(await language.isVisible(), false);
+  await engine.selectOption('companion');
+  assert.equal(await language.inputValue(), 'tr');
+  await page.evaluate(() => chrome.storage.local.set({ companionDictationLanguage: 'en' }));
+  assert.equal(await language.inputValue(), 'en');
+  await language.selectOption('auto');
+  assert.equal(await store(page, 'companionDictationLanguage'), 'auto');
+  assert.equal(await store(page, 'dictationPermission'), 'saved');
+  assert.equal(await page.evaluate(() => window.testPermissionRequests?.length || 0), 0);
+  assert.deepEqual(errors, []);
+  await page.close();
+  console.log(`PASS ${build}: Companion dictation language, localization, persistence and scope`);
+}
+
+async function testVoicePairing(browser, build) {
+  const { page, errors } = await open(browser, build, 'settings.html#speech', {
+    seed: { voicePairingKey: 'invalid' },
+  });
+  const input = page.locator('#voice-pairing-key');
+  const save = page.locator('#voice-pair');
+  const clear = page.locator('#voice-unpair');
+  const mask = '••••••••';
+  async function checkPairing(savedKey) {
+    const paired = !!savedKey;
+    assert.equal(await input.inputValue(), '', 'a saved key must never repopulate the field');
+    assert.equal(await input.evaluate(el => el.placeholder), paired ? mask : '');
+    if (paired) assert.ok(await input.evaluate(el => el.matches(':placeholder-shown')));
+    assert.equal(await page.locator('#voice-paired').textContent(), paired ? 'Key saved' : '');
+    assert.equal(await save.isDisabled(), true);
+    assert.equal(await clear.isEnabled(), paired);
+    assert.equal(await store(page, 'voicePairingKey'), savedKey);
+  }
+
+  await page.waitForFunction(() => document.documentElement.dataset.settingsReady === 'true');
+  assert.equal(await input.getAttribute('type'), 'password');
+  assert.equal(await input.getAttribute('aria-describedby'), 'voice-paired');
+  assert.equal(await input.evaluate(el => el.placeholder), '', 'invalid storage must not show a mask');
+  for (const key of ['a'.repeat(64), 'b'.repeat(64)]) {
+    await input.fill(key);
+    assert.equal(await input.evaluate(el => el.matches(':placeholder-shown')), false);
+    await save.click();
+    await checkPairing(key);
+    await page.reload();
+    await page.locator('#voice-unpair:enabled').waitFor();
+    await checkPairing(key);
+  }
+  await input.fill(mask);
+  assert.equal(await save.isDisabled(), true, 'pasted bullets cannot replace a key');
+  await clear.click();
+  await checkPairing(undefined);
+  await page.reload();
+  await page.waitForFunction(() => document.documentElement.dataset.settingsReady === 'true');
+  await checkPairing(undefined);
+  assert.deepEqual(errors, [], `${build}: voice pairing errors`);
+  await page.close();
+  console.log(`PASS ${build}: Companion pairing mask, reload, replacement and clear`);
+}
+
 async function testBridgeSetup(browser, build) {
   const mcp = 'ws://127.0.0.1:17374/extension';
   const manual = 'ws://localhost:18374/extension';
@@ -306,6 +388,8 @@ try {
     if (process.env.SETTINGS_PAGES_BROWSER && process.env.SETTINGS_PAGES_BROWSER !== build) continue;
     const browser = await engine.launch();
     try {
+      await testCompanionDictationLanguage(browser, build);
+      await testVoicePairing(browser, build);
       await testCompassPlan(browser, build);
       await testBridgeSetup(browser, build);
       // --- settings.html: tabs, moved controls, defaults ---
@@ -361,6 +445,11 @@ try {
 
       // One switch records traces with full request details, or neither.
       await page.locator('[data-tab="advanced"]').click();
+      const helpImprove = page.locator('#toggle-help-improve');
+      assert.equal(await helpImprove.isChecked(), false, `${build}: sharing starts unchecked`);
+      assert.equal(await store(page, 'helpImproveWebBrain'), undefined);
+      await helpImprove.locator('..').click();
+      await page.waitForFunction(() => window.testStore.helpImproveWebBrain === true);
       const actionGuards = page.locator('#toggle-enforce-action-guards');
       assert.equal(await actionGuards.isChecked(), true);
       const leanBefore = await page.locator('#select-lean-mode').inputValue();
@@ -370,6 +459,9 @@ try {
       await page.waitForFunction(() => document.getElementById('toggle-enforce-action-guards')?.checked === false);
       assert.equal(await page.locator('#select-lean-mode').inputValue(), leanBefore);
       await page.locator('[data-tab="advanced"]').click();
+      assert.equal(await helpImprove.isChecked(), true, `${build}: an explicit opt-in survives reload`);
+      await helpImprove.locator('..').click();
+      await page.waitForFunction(() => window.testStore.helpImproveWebBrain === false);
       await actionGuards.locator('..').click();
       assert.equal(await store(page, 'enforceActionGuards'), true);
       await page.locator('#toggle-tracing').locator('..').click();

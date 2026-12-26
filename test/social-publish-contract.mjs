@@ -1779,6 +1779,74 @@ for (const browser of ['chrome', 'firefox']) {
     }
   });
 
+  test(`${browser}: private sends require a planned conversation, verified recipient and native DM binding at dispatch`, async () => {
+    for (const url of ['https://x.com/i/chat/123-456', 'https://bsky.app/messages/abc']) {
+      for (const scenario of ['click', 'enter', 'unplanned', 'wrong-page', 'not-send', 'nearby', 'changed', 'repeat']) {
+        const { agent, tabId, guard, provider } = setup('Send Alice a private message saying Hello');
+        let current = scenario === 'wrong-page' ? new URL(url).origin + '/home' : url;
+        agent._currentUrl = async () => current;
+        agent._skipPermissionGate = true;
+        agent._ensureGateSetting = async () => true;
+        agent._persistNow = async () => ({ ok: true });
+        agent._detectLikelySubmitAction = async () => null;
+        agent._captureFormValidationState = async () => [];
+        if (scenario !== 'unplanned') {
+          guard.messaging = { target_kind: 'named', recipients: [{ identity: '@alice', role: 'to' }] };
+          guard.siteWorkflow = agent._resolvePlannerSiteWorkflow(url, { request_kind: 'execute',
+            requires_submission: true, messaging: guard.messaging });
+        }
+        const sent = [];
+        agent._messageRecipientGuardProbe = async (_tab, params) => {
+          if (params.tool === 'observe_active_conversation') return null;
+          assert.equal(params.requireSocialDm, true);
+          if (scenario === 'changed') current = 'https://example.org/';
+          return { success: true, conclusive: true, messageSend: scenario !== 'not-send',
+            strongRecipientCandidates: [{ identity: '@alice', role: 'to' }],
+            existingMessageIds: ['message-prior'], messageBody: 'Hello', messageBodyBaselineCount: 0,
+            messageRecipientDispatchBinding: { token: 'fixture', socialDm: scenario !== 'nearby' } };
+        };
+        agent.executeTool = async (_tab, _name, _args, _onUpdate, context) => {
+          sent.push(context.messageRecipientDispatchBinding);
+          return { success: true, dispatched: true };
+        };
+        const name = ['enter', 'repeat'].includes(scenario) ? 'press_keys' : 'click';
+        const args = name === 'press_keys' ? { key: 'Enter', repeat: scenario === 'repeat' ? 2 : 1 } : { selector: '#send' };
+        const messages = [], notices = [];
+        const interactive = scenario === 'changed' || scenario === 'nearby';
+        const requestId = 'panel-dm';
+        if (interactive) {
+          agent._runningTabs.add(tabId);
+          agent._beginLeanRun(tabId, 'act');
+          agent._beginSteeringRun(tabId, () => {}, { detachedRequestId: requestId, allowGuardChoice: true });
+        }
+        let answer;
+        const attempt = step => agent._executeToolBatch(tabId, [{ id: `dm-${step}`, function: { name, arguments: JSON.stringify(args) } }],
+          messages, (type, data) => {
+            if (type !== 'guard_supervision_notice') return;
+            notices.push(step);
+            if (interactive) answer = agent.respondToGuardNotice(tabId, { requestId, choiceId: data.choiceId,
+              decision: scenario === 'changed' ? 'disable' : 'keep' });
+          }, provider, '', new Set([name]), step);
+        const first = await attempt(1);
+        if (interactive) {
+          assert.deepEqual(answer, { accepted: true, disabled: scenario === 'changed' });
+          assert.equal(first.action, 'continue');
+          assert.equal(agent._actionGuardsEnabled(tabId), scenario !== 'changed');
+          assert.deepEqual(sent, [], 'a guard choice must not replay a send after the conversation changes');
+        }
+        if (scenario === 'nearby') {
+          await attempt(2);
+          assert.equal((await attempt(3)).status, 'loop_stopped');
+        }
+        const success = ['click', 'enter'].includes(scenario);
+        assert.deepEqual(notices, success ? [] : [1]);
+        assert.deepEqual(sent, success ? [{ token: 'fixture', socialDm: true }] : [],
+          `${url} ${scenario}: ${JSON.stringify(messages).slice(-700)}`);
+        if (!success) assert.match(JSON.stringify(messages), /noDispatch/);
+      }
+    }
+  });
+
   test(`${browser}: phone API dispatch retains API permission and Ask-mode gates`, async () => {
     for (const scenario of ['allowed', 'no-api-permission', 'ask', 'retargeted-to-social']) {
       const f = setup('Call the business in Turkish');

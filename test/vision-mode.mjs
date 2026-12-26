@@ -37,6 +37,39 @@ const visionTools = await import('../src/chrome/src/agent/vision-tools.js');
 const visionMode = await import('../src/chrome/src/agent/vision-mode.js');
 const { VisionSession } = sessionModule;
 
+test('vision typing explains clipped previews without turning dispatch into verification', () => {
+  const { visionTypeTextResult } = visionTools;
+  const body = 'a'.repeat(100) + 'b'.repeat(1667);
+  const input = Object.freeze({
+    method: 'cdp-insert-focused', success: true, dispatched: true, text: body.slice(0, 100),
+    unverifiedWrite: true, unverified: { reason: 'readback_unproven' },
+    guardAdvisories: [{ note: 'Check the field before relying on it.' }],
+  });
+  const { previewNote, ...unchanged } = visionTypeTextResult(body, input);
+  assert.deepEqual(unchanged, input);
+  assert.match(previewNote, /1767 characters to the editor.*"text".*first 100 characters/);
+  assert.match(previewNote, /distinctive visible match in the intended field/);
+  assert.match(previewNote, /error.*full verification.*recipients and amounts exactly/);
+  assert.ok(!previewNote.includes('bbbb'));
+
+  const subject = '📨' + 'a'.repeat(104);
+  const prefix = subject.slice(0, 100);
+  for (const preview of [{ method: 'cdp-insert-focused', text: prefix }, { value: prefix }]) {
+    const result = visionTypeTextResult(subject, { success: true, verified: true, ...preview });
+    assert.match(result.previewNote, /105 characters to the editor.*first 99 characters/);
+    assert.equal(result.verified, true);
+  }
+  assert.equal(visionTypeTextResult(input.text, input), input);
+  for (const issue of [
+    { success: false }, { dispatched: false }, { noDispatch: true }, { outcomeUnknown: true },
+    { error: 'Failed' }, { text: 'different' }, { verified: false }, { unverified: { reason: 'readback_mismatch' } },
+    { unverified: { reason: 'element_replaced' } }, { text: undefined, value: input.text },
+  ]) {
+    const result = { ...input, ...issue };
+    assert.equal(visionTypeTextResult(body, result), result);
+  }
+});
+
 test('profiles: model ids pick the provider family before router names', () => {
   const pick = (name, model, extra = {}) => budget.detectVisionProfile({ name, config: { model, ...extra } }).id;
   assert.equal(pick('anthropic', 'claude-sonnet-5'), 'anthropic');
@@ -500,6 +533,19 @@ for (const build of ['chrome', 'firefox']) {
     assert.match(tools.getVisionActPrompt({ tier: 'compact' }), /cannot schedule/);
   });
 
+  test(`${build}: vision spot-checks entered prose while keeping recipient and submission checks`, () => {
+    for (const tier of ['compact', 'mid', 'full']) {
+      const prompt = tools.getVisionActPrompt({ tier });
+      assert.match(prompt, /Spot-check prose you entered.*visible part matches in the intended field/);
+      assert.match(prompt, /specific sign of error or the user requested full verification/);
+      assert.match(prompt, /Do not scroll, zoom, take another screenshot or retype.*off-screen.*preview/);
+      assert.match(prompt, /Never claim you verified unseen text/);
+      assert.match(prompt, /Verify recipients and amounts exactly/);
+      assert.match(prompt, /After submitting, CONFIRM success on screen.*"Message sent"/);
+      assert.doesNotMatch(prompt, /checking truncated text\/replies/);
+    }
+  });
+
   test(`${build}: the vision Act prompt says how a file gets attached without the element tools`, () => {
     // upload_file is not a vision tool; clicking the upload control hands it over.
     for (const tier of ['compact', 'mid', 'full']) {
@@ -547,7 +593,7 @@ for (const build of ['chrome', 'firefox']) {
     const dir = path.join(ROOT, `src/${build}/src/ui/locales`);
     const english = (await import(`../src/${build}/src/ui/locales/en.js`)).default;
     const locales = fs.readdirSync(dir).filter(name => /^[a-z]{2}\.js$/.test(name));
-    assert.equal(locales.length, 23);
+    assert.equal(locales.length, 29);
     const keys = ['vision_mode.label', 'vision_mode.desc', 'vision_mode.auto', 'vision_mode.off', 'vision_quality.label', 'vision_quality.desc',
       'vision_quality.economy', 'vision_quality.balanced', 'vision_quality.sharp'];
     for (const file of locales) {

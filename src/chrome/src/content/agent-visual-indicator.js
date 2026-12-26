@@ -2098,6 +2098,11 @@
     // Until the saved style has loaded, the loader starts the effect.
     if (styleLoaded) startEffect();
 
+    if (window.__wbOverlayOwnsStopButton === true) {
+      if (stopContainerEl) stopContainerEl.style.display = 'none';
+      return;
+    }
+
     if (stopContainerEl) {
       // The container lays its button out as flex (createStopButton).
       stopContainerEl.style.display = 'flex';

@@ -15,6 +15,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/esokullu/webbrain-systray/internal/access"
 	"github.com/esokullu/webbrain-systray/internal/accounts"
 	"github.com/esokullu/webbrain-systray/internal/compass"
 	"github.com/esokullu/webbrain-systray/internal/core"
@@ -25,6 +26,7 @@ import (
 	"github.com/esokullu/webbrain-systray/internal/osutil"
 	"github.com/esokullu/webbrain-systray/internal/quota"
 	"github.com/esokullu/webbrain-systray/internal/settings"
+	"github.com/esokullu/webbrain-systray/internal/speech"
 	"github.com/esokullu/webbrain-systray/internal/update"
 )
 
@@ -42,6 +44,8 @@ type App struct {
 	Proxy     *core.Proxy
 	Local     *localmodel.Manager
 	D1        *d1.Manager
+	Speech    *speech.Manager
+	voice     voiceControl
 	restartMu sync.Mutex // serializes settings changes and their proxy restarts
 	queueMu   sync.Mutex // orders restarts requested by the panel before they run
 	queueTail chan struct{}
@@ -121,6 +125,7 @@ func New(version string, store *settings.Store) *App {
 	a.lastActive.Store(time.Now().UnixNano())
 	a.Local = localmodel.NewManager(store, a.registerLocal, a.changed)
 	a.D1 = d1.NewManager(store, a.changed)
+	a.Speech = speech.New(a.ctx, a.changed)
 	return a
 }
 
@@ -335,6 +340,7 @@ func (a *App) Start() error {
 // Shutdown stops child servers and the proxy.
 func (a *App) Shutdown() {
 	a.cancel()
+	a.Speech.CloseIdleWorker()
 	a.Local.BeginShutdown()
 	a.D1.BeginShutdown()
 	if err := a.Local.StopExplicit(); err != nil {
@@ -653,6 +659,10 @@ func (a *App) RotateKey() error {
 	return nil
 }
 
+func (a *App) modelAccess() gin.HandlerFunc {
+	return access.Models(a.internalKey, func() bool { return a.Store.Get().Network })
+}
+
 // proxyOptions builds the proxy configuration from the settings. The internal
 // key goes last: the management client uses it.
 func (a *App) proxyOptions(s settings.Settings, local []core.LocalUpstream) core.Options {
@@ -671,7 +681,7 @@ func (a *App) proxyOptionsOn(s settings.Settings, local []core.LocalUpstream, po
 		APIKeys:       []string{s.APIKey, a.internalKey},
 		Routes:        a.routes,
 		Local:         local,
-		Middleware:    []gin.HandlerFunc{a.activity, noCORS, a.access},
+		Middleware:    []gin.HandlerFunc{a.activity, access.NoCORS, a.modelAccess()},
 	}
 }
 

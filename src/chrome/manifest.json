@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "WebBrain",
-  "version": "51.2.0",
+  "version": "57.0.10",
   "default_locale": "en",
   "description": "__MSG_extDescription__",
   "permissions": [
@@ -44,7 +44,7 @@
     }
   },
   "content_security_policy": {
-    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src * data: blob:;"
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src * wss://api.webbrain.one data: blob:;"
   },
   "background": {
     "service_worker": "src/background.js",
@@ -85,13 +85,14 @@
         "src/content/chat-observation.js",
         "src/content/content.js",
         "src/content/agent-visual-indicator.js",
+        "src/content/overlay-ui.js",
         "src/content/ollama-launch-handoff.js"
       ],
       "run_at": "document_idle"
     },
     {
       "matches": ["<all_urls>"],
-      "js": ["src/content/selection-shortcut.js"],
+      "js": ["src/content/page-reader.js", "src/content/selection-shortcut.js"],
       "run_at": "document_start"
     },
     {
@@ -149,7 +150,10 @@
       "suggested_key": {
         "default": "Alt+Shift+W"
       },
-      "description": "Open WebBrain panel"
+      "description": "Open WebBrain overlay or side panel"
+    },
+    "overlay-voice": {
+      "description": "Start WebBrain voice input on this page"
     },
     "decrease-ui-scale": {
       "suggested_key": {
@@ -172,7 +176,7 @@
   },
   "web_accessible_resources": [
     {
-      "resources": ["src/content/autoconsent-runtime.js", "vendor/autoconsent/autoconsent.esm.js", "vendor/pdfjs/index.mjs", "vendor/pdfjs/worker.mjs", "vendor/pdfjs/compat.mjs", "vendor/pdfjs/pdf.mjs", "vendor/pdfjs/pdf.worker.mjs", "skills/*"],
+      "resources": ["icons/icon128.png", "src/content/autoconsent-runtime.js", "vendor/autoconsent/autoconsent.esm.js", "vendor/pdfjs/index.mjs", "vendor/pdfjs/worker.mjs", "vendor/pdfjs/compat.mjs", "vendor/pdfjs/pdf.mjs", "vendor/pdfjs/pdf.worker.mjs", "skills/*"],
       "matches": ["<all_urls>"]
     }
   ]

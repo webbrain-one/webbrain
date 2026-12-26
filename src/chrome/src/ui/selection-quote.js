@@ -1,7 +1,7 @@
 const ELEMENT_NODE = 1;
 const TEXT_NODE = 3;
 const QUOTE_CHROME_TAGS = new Set(['BUTTON', 'INPUT', 'TEXTAREA', 'SELECT', 'SCRIPT', 'STYLE', 'TEMPLATE']);
-const QUOTE_CHROME_CLASSES = new Set(['code-block-header', 'code-copy-btn', 'code-lang', 'msg-copy-btn']);
+const QUOTE_CHROME_CLASSES = new Set(['code-block-header', 'code-copy-btn', 'code-lang', 'msg-copy-btn', 'msg-share-btn', 'pa-evidence']);
 
 function normalizedSelectionText(text) {
   return String(text == null ? '' : text).replace(/\r\n?/g, '\n').trim();

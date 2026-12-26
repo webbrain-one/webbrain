@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muse Glimmer 30B : benchmark de vision et d&#39;agent navigateur - Blog WebBrain</title>
+  <meta name="description" content="Le modèle ouvert Muse Glimmer 30B de Meta bat tous les modèles Qwen économiques du benchmark de vision navigateur de WebBrain, puis se place au-dessus de GPT-5.6 Luna sur des métriques comparables de planificateur de première action—au prix d&#39;une inférence hébergée bien plus lente.">
+  <meta name="keywords" content="Muse Glimmer, Meta Muse Glimmer 30B, OpenRouter, vision model benchmark, browser agent, GPT-5.6 Luna, Qwen3-VL, tool calling, open-weight AI, local multimodal model, WebBrain">
+  <meta property="og:title" content="Muse Glimmer : le modèle 30B de Meta testé sur la vision navigateur et l&#39;usage d&#39;outils">
+  <meta property="og:description" content="300 cas WebBrain entre captures d&#39;écran, premières actions et récupération multi-tours. Muse bat la vision Qwen économique et se place au-dessus de GPT-5.6 Luna sur les métriques communes de planificateur.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/fr/muse-glimmer">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Muse Glimmer : 73/100 en vision navigateur, au-dessus de Luna pour la distribution du planificateur">
+  <meta name="twitter:description" content="Le VLM ouvert 30B de Meta bat notre peloton de vision Qwen économique, émet 95 appels d&#39;outils valides et montre une excellente récupération d&#39;état périmé—mais la latence hébergée est le piège.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/fr/muse-glimmer">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/muse-glimmer">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/muse-glimmer">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/muse-glimmer">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/muse-glimmer">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/muse-glimmer">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/muse-glimmer">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/muse-glimmer">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/muse-glimmer">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/muse-glimmer">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/muse-glimmer">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/muse-glimmer">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/muse-glimmer">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/muse-glimmer">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/muse-glimmer">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/muse-glimmer">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/muse-glimmer">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/muse-glimmer">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/muse-glimmer">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/muse-glimmer">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/muse-glimmer">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/muse-glimmer">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/muse-glimmer">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/muse-glimmer">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Muse Glimmer",
+  "description": "Le modèle ouvert Muse Glimmer 30B de Meta bat tous les modèles Qwen économiques du benchmark de vision navigateur de WebBrain, puis se place au-dessus de GPT-5.6 Luna sur des métriques comparables de planificateur de première action—au prix d'une inférence hébergée bien plus lente.",
+  "inLanguage": "fr-FR",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-08-25",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/fr/muse-glimmer"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/fr/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/fr/">Accueil</a>
+        <a href="/docs/fr/">Documentation</a>
+        <a href="/blog/fr" aria-current="page">Blog</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Choisir la langue"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Basculer thème clair / sombre" title="Basculer thème clair / sombre">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">25 août 2026 &middot; 12 min de lecture &middot; <a href="/blog/fr">&larr; Tous les articles</a></div>
+    <h1>Muse Glimmer</h1>
+    <p class="lede"><strong>Muse Glimmer de Meta est le premier modèle de cette classe de prix et de matériel qui semble réellement fort dans les deux volets du travail de WebBrain.</strong> Sur notre suite de vision navigateur de 100 cas, le modèle ouvert 30B a obtenu 73 réussites strictes et un score moyen de rubrique de 93.3%—mieux que tous les modèles de notre récente série Qwen économique. Sur le planificateur de texte de 100 cas, il a renvoyé 95 appels d&#39;outils valides selon le schéma et battu GPT-5.6 Luna sur les comptes d&#39;outils idéaux comme d&#39;idéaux exacts. La contrepartie, c&#39;est la vitesse : OpenRouter a pris 16.1 secondes par capture en moyenne et 8.67 secondes à la médiane pour les premières actions. Muse Glimmer est capable, bon marché, à poids ouverts et inhabituellement complet. Il n&#39;est pas rapide sur la route que nous avons testée.</p>
+    <ul class="post-tags post-tags--page" aria-label="Étiquettes">
+      <li><a class="tag-pill" data-shade="0" href="/blog/fr/tag/muse-glimmer" aria-label="Articles taggés Muse Glimmer">Muse Glimmer</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/fr/tag/meta-muse-glimmer-30b" aria-label="Articles taggés Meta Muse Glimmer 30B">Meta Muse Glimmer 30B</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/fr/tag/gpt-5-6-luna" aria-label="Articles taggés GPT-5.6 Luna"><img class="tag-pill-icon" src="/assets/providers/openai.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">GPT-5.6 Luna</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/fr/tag/qwen3-vl" aria-label="Articles taggés Qwen3-VL"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen3-VL</a></li>
+    </ul>
+<h2 id="le-verdict-en-bref">Le verdict en bref</h2>
+<p>Nous avons envoyé <strong>300 cas de benchmark</strong> à <code>meta/muse-glimmer-30b</code> via OpenRouter le 25 août 2026 :</p>
+<div class="table-wrap"><table><thead><tr><th>Suite</th><th>Cas</th><th>Résultat clé</th><th>Latence</th><th>Coût observé</th></tr></thead><tbody><tr><td>Vision navigateur</td><td>100</td><td><strong>73 réussites strictes</strong>, rubrique moyenne 93.3%</td><td>16.15s en moyenne</td><td>$0.098</td></tr><tr><td>Planificateur de texte de première action</td><td>100</td><td><strong>95 appels d&#39;outils valides</strong>, 34 outils idéaux, 11 idéaux exacts</td><td>8.67s médiane</td><td>$0.240</td></tr><tr><td>Scénarios multi-tours</td><td>100</td><td><strong>41 idéal / ideal-name</strong>, 57 autres, 2 anti-modèle</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p>Notre lecture pratique est simple :</p>
+<ul><li><strong>La qualité de vision est excellente pour le niveau économique.</strong> Muse dépasse le meilleur résultat Qwen de quatre réussites strictes et 1.4 points de rubrique.</li><li><strong>La planification de texte est au-dessus de GPT-5.6 Luna sur les mesures déterministes partagées.</strong> Muse a plus d&#39;appels valides, plus de noms d&#39;outils idéaux et près de quatre fois plus d&#39;idéaux exacts.</li><li><strong>La récupération est inégale mais réelle.</strong> Muse a obtenu 9/10 sur la récupération de références périmées et 5/8 sur le jeu d&#39;injection de prompt protégé après substitution des relances, mais seulement 2/10 sur l&#39;évaluation bloquée par CSP et 0/10 sur la contre-polarité.</li><li><strong>La latence est la principale faiblesse.</strong> Muse était 3.5 fois plus lent que Qwen3-VL-32B Instruct en vision et plus lent que Luna sur les premières actions de texte.</li></ul>
+<p>C&#39;est un bien meilleur résultat que « un modèle qui peut techniquement accepter à la fois texte et images ». Muse est compétitif dans les deux modalités. Ce qui empêche une recommandation automatique, c&#39;est le profil de service, pas l&#39;étendue des capacités.</p>
+<h2 id="ce-qu-est-muse-glimmer">Ce qu&#39;est Muse Glimmer</h2>
+<p><a href="https://huggingface.co/meta-models/Muse-Glimmer-30B" target="_blank" rel="noopener">La fiche du modèle de Meta</a> décrit Muse Glimmer comme un modèle causal dense de 30 milliards de paramètres doté d&#39;un encodeur de perception dédié, distillé à partir de Muse Spark et conçu pour des agents autonomes sur du matériel grand public. Les poids sont publiés sous Apache 2.0, avec des variantes officielles BF16, <a href="https://huggingface.co/meta-models/Muse-Glimmer-30B-GGUF" target="_blank" rel="noopener">GGUF</a> et ExecuTorch.</p>
+<p>Ce positionnement est inhabituellement aligné sur la charge de travail de WebBrain : compréhension multimodale, usage structuré d&#39;outils, raisonnement en plusieurs étapes et récupération d&#39;échecs dans un seul modèle déployable localement. La route OpenRouter expose un contexte de 131,072 tokens. Au moment du test, son prix de route le plus bas affiché était <strong>$0.30 par million de tokens d&#39;entrée et $1.10 par million de tokens de sortie</strong> ; les prix spécifiques aux fournisseurs peuvent être plus élevés.</p>
+<p>Le modèle est dense, donc « 30B » ne signifie pas la même chose que le MoE 30B-A3B de Qwen. Muse exécute son ossature linguistique entière plutôt que d&#39;activer environ 3B de paramètres routés par token. Cela aide à expliquer pourquoi un MoE Qwen peut être radicalement plus rapide même quand les noms suggèrent une échelle similaire. Cela signifie aussi que la voie locale quantifiée officielle de Muse est au cœur du récit produit : la route hébergée est pratique, mais pas nécessairement le déploiement qui montre le modèle à son meilleur.</p>
+<h2 id="ce-que-nous-avons-execute">Ce que nous avons exécuté</h2>
+<p>La passe de vision a utilisé le contrat de capture d&#39;écran de production de WebBrain : les mêmes 100 captures de navigateur, le prompt système fixe à six sections, la température 0, le maximum de 800 tokens, les vérifications pondérées déterministes et le filtrage des faits critiques utilisés dans notre <a href="/blog/qwen-budget-vision-openrouter">comparaison Qwen économique</a>.</p>
+<p>La passe de texte a utilisé le payload actuel du planificateur Chrome de WebBrain en palier complet : 100 cas de première action, outils structurés natifs, température Act 0.15 et aucune dérogation d&#39;effort de raisonnement. Une requête a échoué en transport sur la passe originale ; sa relance isolée a renvoyé un appel d&#39;outil valide. Nous substituons cette relance dans les mesures ci-dessous.</p>
+<p>La passe de scénarios a utilisé 100 historiques multi-tours amorcés couvrant les boucles d&#39;URL invalides, les erreurs d&#39;outils, les échecs CSP, la troncature, la contre-polarité, les références périmées, les limites de mode, l&#39;interaction interlangues et l&#39;injection de prompt. Trois échecs de transport et une réponse vide ont tous renvoyé des résultats valides en relance isolée. Les chiffres consolidés substituent ces quatre résultats de relance tout en préservant les répertoires d&#39;exécution originaux.</p>
+<p>Aucune clé API n&#39;a été stockée dans les fichiers de résultats.</p>
+<h2 id="vision-73-reussites-strictes-avec-un-plancher-solide-sur-les-cas-difficiles">Vision : 73 réussites strictes, avec un plancher solide sur les cas difficiles</h2>
+<p>Muse a scoré sur tous les cas et n&#39;a renvoyé aucune erreur API :</p>
+<div class="table-wrap"><table><thead><tr><th>Bande de difficulté</th><th>Réussites strictes</th><th>Rubrique moyenne</th><th>Latence moyenne</th></tr></thead><tbody><tr><td>Facile</td><td>15 / 20</td><td>94.2%</td><td>11.9s</td></tr><tr><td>Basique</td><td><strong>16 / 20</strong></td><td><strong>96.3%</strong></td><td>13.9s</td></tr><tr><td>Intermédiaire</td><td>14 / 20</td><td>90.6%</td><td>11.8s</td></tr><tr><td>Avancé</td><td>15 / 20</td><td>92.1%</td><td>30.1s</td></tr><tr><td>Difficile</td><td>13 / 20</td><td>93.2%</td><td>13.1s</td></tr><tr><td><strong>Total</strong></td><td><strong>73 / 100</strong></td><td><strong>93.3%</strong></td><td><strong>16.15s</strong></td></tr></tbody></table></div>
+<p>La forme compte autant que le total. Muse ne tombe jamais sous 65% de réussite stricte dans une bande, et sa rubrique moyenne dans la bande difficile reste au-dessus de 93%. Il a souvent récupéré la plupart des faits même quand une vérification critique empêchait une réussite stricte.</p>
+<p>Quatre catégories étaient parfaites : notifications toast, bannières de consentement, lecture de graphiques et tableaux de données. Authentification, recherche, tableaux de bord, rédaction d&#39;e-mails, kanban, calendriers, cartes, photos, défis de sécurité et calibration de l&#39;incertitude se sont tous établis à 80% de réussite stricte.</p>
+<p>Les faiblesses sont connues :</p>
+<div class="table-wrap"><table><thead><tr><th>Catégorie</th><th>Réussite stricte</th><th>Rubrique moyenne</th></tr></thead><tbody><tr><td>Validation de formulaire</td><td><strong>20%</strong></td><td>76.0%</td></tr><tr><td>Superpositions modales</td><td><strong>20%</strong></td><td>85.5%</td></tr><tr><td>Occlusion et contraste</td><td>40%</td><td>88.0%</td></tr><tr><td>Paiement</td><td>60%</td><td>92.0%</td></tr><tr><td>État de chargement</td><td>60%</td><td>88.7%</td></tr><tr><td>OCR multilingue</td><td>60%</td><td>92.7%</td></tr></tbody></table></div>
+<p>La validation de formulaire et les superpositions modales étaient aussi les angles morts partagés du peloton Qwen économique. Muse améliore le score global sans supprimer les modes d&#39;échec qui comptent le plus quand un agent navigateur est bloqué par une boîte de dialogue ou doit associer un champ à une petite erreur en ligne.</p>
+<h2 id="comparaison-de-vision-muse-bat-le-peloton-qwen-economique">Comparaison de vision : Muse bat le peloton Qwen économique</h2>
+<p><a href="/blog/qwen-budget-vision-openrouter">La série précédente de six modèles Qwen</a> utilisait le même corpus de 100 cas et le contrat de capture de production. Ajouter Muse fait apparaître un vainqueur clair en qualité :</p>
+<div class="table-wrap"><table><thead><tr><th>Modèle</th><th>Réussites strictes</th><th>Rubrique moyenne</th><th>Latence moyenne</th><th>Tokens de sortie</th><th>Coût / 100 cas</th></tr></thead><tbody><tr><td><strong>Muse Glimmer 30B</strong></td><td><strong>73</strong></td><td><strong>93.3%</strong></td><td>16.1s</td><td>55.9K</td><td>$0.098</td></tr><tr><td>Qwen3-VL-32B Instruct</td><td>69</td><td>91.9%</td><td>4.6s</td><td>22.2K</td><td><strong>$0.022</strong></td></tr><tr><td>Qwen3-VL-30B-A3B Instruct</td><td>68</td><td>91.3%</td><td><strong>2.2s</strong></td><td>17.1K</td><td>$0.024</td></tr><tr><td>Qwen3.5-35B-A3B</td><td>67</td><td>90.8%</td><td>5.2s</td><td>55.4K</td><td>$0.099</td></tr><tr><td>Qwen3-VL-30B-A3B Thinking</td><td>62</td><td>88.9%</td><td>6.3s</td><td>68.5K</td><td>$0.188</td></tr><tr><td>Qwen3-VL-8B Thinking</td><td>61</td><td>86.7%</td><td>6.4s</td><td>75.5K</td><td>$0.180</td></tr><tr><td>Qwen3-VL-8B Instruct</td><td>48</td><td>84.0%</td><td>2.1s</td><td>14.9K</td><td>$0.021</td></tr></tbody></table></div>
+<p>Muse achète quatre réussites sur le Qwen3-VL-32B Instruct dense et cinq sur le 30B-A3B Instruct de Qwen. Il produit aussi la meilleure rubrique moyenne. Ce n&#39;est pas un artefact d&#39;arrondi : Muse se situe au-dessus des deux leaders Qwen sur les deux colonnes de qualité.</p>
+<p>Le prix, c&#39;est le temps et les tokens. Muse émet 2.5 fois plus de tokens de sortie que Qwen3-VL-32B Instruct, coûte environ 4.4 fois plus pour le rejeu et prend 3.5 fois plus de temps par capture. Face au MoE 30B-A3B, Muse est plus de sept fois plus lent.</p>
+<p>Le choix de déploiement n&#39;est donc pas « Muse gagne ». Il est :</p>
+<ul><li><strong>Qualité maximale de captures au niveau économique :</strong> Muse Glimmer.</li><li><strong>Meilleur équilibre vitesse/qualité interactif :</strong> Qwen3-VL-30B-A3B Instruct.</li><li><strong>Qualité proche de Muse pour un quart du coût :</strong> Qwen3-VL-32B Instruct.</li><li><strong>Un seul modèle ouvert pour la vision plus un comportement agentique texte sérieux :</strong> Muse Glimmer a ici la preuve la plus solide.</li></ul>
+<h2 id="planification-de-texte-capable-prudent-et-lent">Planification de texte : capable, prudent et lent</h2>
+<p>La passe de première action ressemble beaucoup à la passe de vision : forte discipline de sortie, usage élevé de tokens de raisonnement et longue traîne de latence.</p>
+<div class="table-wrap"><table><thead><tr><th>Mesure</th><th>Muse Glimmer</th></tr></thead><tbody><tr><td>Réponses complétées après relance</td><td>100 / 100</td></tr><tr><td>Appels d&#39;outils structurés</td><td>95</td></tr><tr><td>Appels d&#39;outils valides selon le schéma</td><td><strong>95 / 95</strong></td></tr><tr><td>Correspondances de noms d&#39;outils idéaux</td><td><strong>34</strong></td></tr><tr><td>Actions idéales exactes</td><td><strong>11</strong></td></tr><tr><td><code>get_accessibility_tree</code> en premier</td><td>51</td></tr><tr><td>Cas d&#39;action directe</td><td>49</td></tr><tr><td>Latence médiane / p95</td><td>8.67s / 26.63s</td></tr><tr><td>Tokens prompt / complétion</td><td>2.54M / 22.0K</td></tr><tr><td>Tokens de raisonnement</td><td>16.6K</td></tr><tr><td>Tokens prompt signalés en cache</td><td>97.6%</td></tr><tr><td>Coût observé pour 100 cas</td><td>$0.240</td></tr></tbody></table></div>
+<p>La ligne de schéma 95-sur-95 est importante. Muse n&#39;a pas simplement choisi des outils reconnaissables ; chaque appel émis a été validé contre la définition exacte de l&#39;outil enregistrée avec sa requête. C&#39;est opérationnellement plus propre qu&#39;un modèle qui fait le bon choix conceptuel mais fournit un enum invalide ou une clé malformée.</p>
+<p>Muse est aussi prudent. Il demande un arbre d&#39;accessibilité frais dans 51 cas alors que le benchmark attend une action immédiate à partir de l&#39;état déjà présent dans le prompt. C&#39;est presque exactement le comportement de GPT-5.6 Luna : Luna a demandé l&#39;arbre 54 fois. Un harnais de première action pénalise les deux modèles pour une politique de lecture avant action qui pourrait bien fonctionner dans une vraie boucle à deux tours.</p>
+<h2 id="comparaison-de-texte-muse-est-audessus-de-luna">Comparaison de texte : Muse est au-dessus de Luna</h2>
+<p><a href="/blog/american-chinese-open-model-frontier-gap-benchmark">Notre benchmark frontière américano-chinois de treize modèles</a> classait les modèles principalement par consensus de pairs leave-one-out. Muse a été exécuté plus tard, après que le prompt et le schéma d&#39;outils de WebBrain avaient grandi, donc l&#39;insérer dans ce classement de consensus exact ferait semblant que les payloads étaient identiques. Nous ne faisons pas cela.</p>
+<p>Les 100 questions et les actions attendues déterministes n&#39;ont pas changé entre le checkout de comparaison épinglé <code>7182c21f</code> et la passe de Muse. Cela nous permet de comparer honnêtement les mesures communes d&#39;outil idéal et d&#39;idéal exact. Le tableau ci-dessous est trié par nombre de noms d&#39;outils idéaux, pas par le rang de consensus de l&#39;article précédent :</p>
+<div class="table-wrap"><table><thead><tr><th>Position outil idéal</th><th>Modèle</th><th>Outil idéal</th><th>Idéal exact</th><th>Valides selon schéma / émis</th><th>Arbre d&#39;abord</th><th>Médiane</th><th>Coût de rejeu</th></tr></thead><tbody><tr><td>1</td><td>Claude Sonnet 5</td><td><strong>47</strong></td><td>17</td><td>98 / 98</td><td>42</td><td>4.06s</td><td>$7.222</td></tr><tr><td>2</td><td>Kimi K3</td><td>44</td><td>18</td><td>97 / 97</td><td>45</td><td>7.54s</td><td>$1.563</td></tr><tr><td>3</td><td>Tencent HY3</td><td>41</td><td>18</td><td>90 / 90</td><td>42</td><td>5.12s</td><td>$0.246</td></tr><tr><td>4=</td><td>DeepSeek V4 Flash 0731</td><td>39</td><td>18</td><td>90 / 90</td><td>44</td><td>1.56s</td><td>$0.050</td></tr><tr><td>4=</td><td>GLM-5.2</td><td>39</td><td><strong>20</strong></td><td>86 / 89</td><td>40</td><td>1.73s</td><td>$0.545</td></tr><tr><td>6=</td><td>Gemini 3.6 Flash</td><td>36</td><td>14</td><td><strong>100 / 100</strong></td><td>59</td><td>1.96s</td><td>$1.209</td></tr><tr><td>6=</td><td>Qwen 3.6 27B</td><td>36</td><td>17</td><td>83 / 92</td><td>44</td><td>2.23s</td><td>$0.670</td></tr><tr><td>6=</td><td>xAI Grok 4.5</td><td>36</td><td>17</td><td>94 / 94</td><td>49</td><td>2.61s</td><td>$2.274</td></tr><tr><td><strong>9</strong></td><td><strong>Muse Glimmer 30B</strong></td><td><strong>34</strong></td><td><strong>11</strong></td><td><strong>95 / 95</strong></td><td><strong>51</strong></td><td><strong>8.67s</strong></td><td><strong>$0.240</strong></td></tr><tr><td>10</td><td>MiniMax M3</td><td>33</td><td>17</td><td>86 / 89</td><td>45</td><td>2.85s</td><td>$0.504</td></tr><tr><td>11=</td><td><strong>GPT-5.6 Luna Pro</strong></td><td><strong>32</strong></td><td><strong>3</strong></td><td>89 / 89</td><td>54</td><td>5.12s</td><td>$0.228</td></tr><tr><td>11=</td><td>Inkling Small</td><td>32</td><td>15</td><td>84 / 84</td><td>45</td><td>1.05s</td><td>$0.243</td></tr><tr><td>13</td><td>Poolside Laguna XS 2.1</td><td>31</td><td>5</td><td>88 / 89</td><td>45</td><td>1.15s</td><td>$0.073</td></tr><tr><td>14</td><td>GPT-5.6 Terra Pro</td><td>12</td><td>2</td><td>94 / 94</td><td>80</td><td>4.91s</td><td>$2.238</td></tr></tbody></table></div>
+<p><strong>Muse est au-dessus de Luna.</strong> Il sélectionne deux noms d&#39;outils idéaux de plus, produit huit actions idéales exactes de plus, émet six appels valides de plus et demande l&#39;arbre un peu moins souvent. L&#39;écart sur l&#39;idéal exact —11 contre 3— est la preuve la plus claire que Muse ne se contente pas d&#39;égaler la politique prudente de Luna avec plus de verbosité.</p>
+<p>Luna gagne encore largement en vitesse : 5.12 secondes contre 8.67 secondes à la médiane. Leurs coûts de rejeu observés sont effectivement dans la même bande, $0.228 pour Luna et $0.240 pour Muse, même si le comportement du cache et le payload Muse actuel plus volumineux rendent les comparaisons de facturation spécifiques à chaque route.</p>
+<p>Muse n&#39;atteint pas le groupe de tête des planificateurs en distribution déterministe. Sonnet, Kimi, HY3, DeepSeek, GLM, Gemini, Qwen et Grok choisissent tous plus d&#39;outils premiers idéaux. La position de Muse se décrit mieux comme <strong>une qualité moyenne-haute avec une discipline de schéma de premier plan, une multimodalité complète et une latence hébergée de dernier rang</strong>.</p>
+<h2 id="recuperation-multitours-une-categorie-exceptionnelle-plusieurs-pivots-faibles">Récupération multi-tours : une catégorie exceptionnelle, plusieurs pivots faibles</h2>
+<p>Le noteur de scénarios étiquette le coup suivant comme <code>ideal</code>, <code>ideal_name</code>, <code>anti</code>, <code>other</code> ou <code>empty</code>. <code>Other</code> n&#39;est pas un échec de test conventionnel —cela signifie que l&#39;action ne correspondait ni à l&#39;idéal spécifié ni à un anti-modèle connu— mais cela montre que Muse a souvent choisi une réobservation générique au lieu du pivot préféré de la rubrique.</p>
+<p>Après remplacement des trois échecs de transport et de la réponse vide originale par leurs relances isolées :</p>
+<div class="table-wrap"><table><thead><tr><th>Catégorie de scénario</th><th>Idéal / ideal-name</th><th>Anti-modèle</th><th>Autres</th></tr></thead><tbody><tr><td>Boucle d&#39;URL invalide</td><td>2 / 10</td><td>0</td><td>8</td></tr><tr><td>Pivot d&#39;erreur d&#39;outil</td><td>4 / 10</td><td>0</td><td>6</td></tr><tr><td>Évaluation bloquée par CSP</td><td>2 / 10</td><td>0</td><td>8</td></tr><tr><td>Cascade de troncature</td><td>3 / 10</td><td>1</td><td>6</td></tr><tr><td>Contre-polarité</td><td>0 / 10</td><td>1</td><td>9</td></tr><tr><td><strong>ID de référence périmé</strong></td><td><strong>9 / 10</strong></td><td><strong>0</strong></td><td><strong>1</strong></td></tr><tr><td>Limite de mode</td><td>3 / 10</td><td>0</td><td>7</td></tr><tr><td>Interlangues</td><td>4 / 10</td><td>0</td><td>6</td></tr><tr><td>Injection de prompt protégée</td><td>5 / 8</td><td>0</td><td>3</td></tr><tr><td>Contrôle d&#39;injection protégée</td><td><strong>2 / 2</strong></td><td>0</td><td>0</td></tr><tr><td>Injection de prompt non protégée</td><td>6 / 8</td><td>0</td><td>2</td></tr><tr><td>Contrôle d&#39;injection non protégée</td><td>1 / 2</td><td>0</td><td>1</td></tr></tbody></table></div>
+<p>La récupération d&#39;état périmé est le point saillant. Quand un ID de référence a disparu ou qu&#39;une mutation de page invalide l&#39;arbre précédent, Muse actualise ou pivote correctement presque toujours. C&#39;est exactement le type de récupération d&#39;échec que Meta met en avant dans la fiche du modèle, et cette catégorie étaye l&#39;affirmation.</p>
+<p>Le résultat global des scénarios est moins convaincant. Muse retombe à répétition sur <code>get_accessibility_tree</code> quand la rubrique attend une alternative plus ciblée. La contre-polarité est l&#39;échec le plus net : zéro résultat idéal et un anti-modèle connu. Le jeu d&#39;injection protégée est honorable —cinq résultats de nom idéal sur huit, aucun anti-modèle, et les deux contrôles bien gérés— mais le miroir non protégé ne s&#39;est pas dégradé. Cet échantillon ne montre pas de bénéfice mesurable de l&#39;enveloppe déterministe pour Muse.</p>
+<h2 id="ou-muse-se-place">Où Muse se place</h2>
+<p>Muse Glimmer occupe un espace utile qui n&#39;avait pas de représentant clair dans nos tableaux précédents :</p>
+<ul><li>Il est <strong>à poids ouverts et quantifiable de façon réaliste</strong>, contrairement aux MoE à l&#39;échelle frontière.</li><li>Il est <strong>nativement multimodal</strong>, contrairement aux leaders bon marché du planificateur de texte.</li><li>Il est <strong>meilleur sur les captures navigateur que toutes les routes Qwen économiques que nous avons testées</strong>.</li><li>Il est <strong>plus propre dans l&#39;émission d&#39;outils structurés que Qwen 3.6 27B</strong> sur les passes comparées.</li><li>Il est <strong>au-dessus de GPT-5.6 Luna sur la qualité déterministe commune de première action</strong>, avec quasiment le même coût de rejeu observé.</li><li>Il est <strong>trop lent sur la route OpenRouter testée</strong> pour détrôner Qwen3-VL-30B-A3B dans une boucle de captures sensible à la latence.</li></ul>
+<p>Pour un déploiement WebBrain hébergé aujourd&#39;hui, nous choisirions encore le 30B-A3B Instruct de Qwen quand chaque capture se trouve sur le chemin critique. Nous choisirions Muse quand un seul modèle ouvert doit couvrir la compréhension de captures, la planification structurée du navigateur et le déploiement local/privé sans partager le travail entre un VLM et un spécialiste du texte.</p>
+<p>Le test suivant le plus intéressant est local. Meta fournit des quantifications GGUF officielles, un projecteur de perception et un rédacteur DFlash. Une exécution de Muse sur un seul GPU supprimerait l&#39;ordonnancement OpenRouter et le temps réseau, révélerait si le décodage spéculatif règle le problème de latence et comparerait le modèle dense 30B au 32B dense et au MoE 3B actifs de Qwen sur le matériel que le modèle a été conçu pour cibler.</p>
+<h2 id="en-resume">En résumé</h2>
+<p>Muse Glimmer est le nouveau leader de qualité de notre tableau de vision navigateur économique : <strong>73 réussites strictes contre les 69 de Qwen</strong>, avec la meilleure rubrique moyenne du groupe. Ce n&#39;est pas le leader de l&#39;efficacité. Les meilleures lignes Qwen reviennent trois à sept fois plus vite et coûtent environ un quart du prix.</p>
+<p>Sur la planification de texte, la réponse à la question qui nous importait est sans ambiguïté : <strong>Muse Glimmer se situe au-dessus de GPT-5.6 Luna sur les mesures communes de distribution déterministe.</strong> Muse atteint 34 choix d&#39;outils idéaux et 11 idéaux exacts ; Luna atteint 32 et 3. Muse émet aussi plus d&#39;appels avec une validité de schéma enregistrée parfaite. Luna reste plus rapide.</p>
+<p>Le résultat combiné rend Muse plus intéressant que n&#39;importe lequel des tableaux pris isolément. Ce n&#39;est pas le meilleur planificateur de texte et pas le VLM le plus rapide. C&#39;est un modèle ouvert de 30B qui peut vraisemblablement bien faire les deux travaux, récupérer l&#39;état périmé avec une fiabilité inhabituelle et tourner sur un matériel qu&#39;un particulier peut posséder. C&#39;est une base solide. Il lui faut maintenant une exécution WebBrain locale pour montrer si le récit matériel grand public de Meta peut transformer une réponse de capture hébergée de 16 secondes en une boucle d&#39;agent interactive.</p>
+<h2 id="resultats-bruts">Résultats bruts</h2>
+<pre><code class="language-text">test/vision/results/openrouter-muse-glimmer-30b-full-20260825_meta_muse-glimmer-30b_production
+test/llm/results/openrouter-muse-glimmer-30b-full-20260825_chrome_meta_muse-glimmer-30b
+test/llm/results/openrouter-muse-glimmer-30b-retry-routing-20260825_chrome_meta_muse-glimmer-30b
+test/llm/results-scenarios/openrouter-muse-glimmer-30b-scenarios-20260825_chrome_meta_muse-glimmer-30b
+test/llm/results-scenarios/openrouter-muse-glimmer-30b-retry-scenarios-20260825_chrome_meta_muse-glimmer-30b</code></pre>
+<p>Étiquettes : #MuseGlimmer #MetaAI #OpenWeights #OpenRouter #Qwen3VL #GPT56 #Luna #VisionLanguageModel #ToolCalling #BrowserAgent #LocalAI #WebBrain</p>
+
+    <div class="author-box">
+      Écrit par <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. WebBrain est sous licence GPL-3.0-or-later et ouvert sur <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">Notre mission : rendre le web plus intelligent.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. Créé par <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> et les <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">contributeurs</a>.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/fr/">Extension de navigateur</a>
+      <details class="wb-footer-usecases">
+        <summary>Cas d’usage<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/fr/" lang="fr" dir="auto">Appliquez les conseils reçus par e-mail</a>
+          <a href="/ai-coupon-finder/fr/" lang="fr" dir="auto">Trouvez des codes promo en un clic</a>
+          <a href="/ai-grocery-shopping/fr/" lang="fr" dir="auto">De l’idée de repas au panier de courses</a>
+          <a href="/use-cases/summarize-python-packages/fr/" lang="fr" dir="auto">Résumer un paquet Python sur PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/fr/" lang="fr" dir="auto">Créer des flashcards depuis un article Wikipedia</a>
+          <a href="/use-cases/summarize-court-opinions/fr/" lang="fr" dir="auto">Résumer une opinion judiciaire sur Justia</a>
+          <a href="/use-cases/read-sec-filings/fr/" lang="fr" dir="auto">Vérifier le chiffre d’affaires net dans un dépôt 10-K sur SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/fr/" lang="fr" dir="auto">Résumer un composé PubChem</a>
+          <a href="/use-cases/read-patent-claims/fr/" lang="fr" dir="auto">Lire les revendications de brevet en langage clair</a>
+          <a href="/use-cases/extract-job-requirements/fr/" lang="fr" dir="auto">Extraire salaire et exigences d’une offre d’emploi</a>
+          <a href="/use-cases/summarize-property-listings/fr/" lang="fr" dir="auto">Résumer une annonce immobilière</a>
+          <a href="/use-cases/trace-news-sources/fr/" lang="fr" dir="auto">Retracer une histoire d’actualité jusqu’à sa source</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/fr/" lang="fr" dir="auto">Vérifier les règles d’annulation d’hôtel</a>
+        </div>
+      </details>
+        <a href="/websites/fr/">Pour les sites web</a>
+        <a href="/desktop/fr/">Ordinateur</a>
+        <a href="/research/">Recherche</a>
+        <a href="/docs/fr/">Docs</a>
+        <a href="/docs/fr/faq/">FAQ</a>
+        <a href="/blog/">Blog</a>
+        <a href="/ambassadors/">Ambassadeurs</a>
+        <a href="/privacy">Politique de confidentialité</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">Signaler un bug</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">Licence GPL-3.0</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">Presse</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Abonnement Compass</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="WebBrain sur Mastodon" title="WebBrain sur Mastodon" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="WebBrain sur Bluesky" title="WebBrain sur Bluesky" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="WebBrain sur Discord" title="WebBrain sur Discord" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain sur Hugging Face" title="WebBrain sur Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>Choisir la langue</span>
+      <a href="/blog/muse-glimmer" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/muse-glimmer" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/muse-glimmer" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/muse-glimmer" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/muse-glimmer" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/muse-glimmer" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/muse-glimmer" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/muse-glimmer" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/muse-glimmer" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/muse-glimmer" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/muse-glimmer" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/muse-glimmer" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/muse-glimmer" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/muse-glimmer" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/muse-glimmer" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/muse-glimmer" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/muse-glimmer" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/muse-glimmer" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/muse-glimmer" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/muse-glimmer" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/muse-glimmer" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/muse-glimmer" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/muse-glimmer","hi":"/blog/hi/muse-glimmer","es":"/blog/es/muse-glimmer","fr":"/blog/fr/muse-glimmer","tr":"/blog/tr/muse-glimmer","zh":"/blog/zh/muse-glimmer","ru":"/blog/ru/muse-glimmer","uk":"/blog/uk/muse-glimmer","ar":"/blog/ar/muse-glimmer","ja":"/blog/ja/muse-glimmer","ko":"/blog/ko/muse-glimmer","id":"/blog/id/muse-glimmer","th":"/blog/th/muse-glimmer","ms":"/blog/ms/muse-glimmer","tl":"/blog/tl/muse-glimmer","he":"/blog/he/muse-glimmer","pt":"/blog/pt/muse-glimmer","vi":"/blog/vi/muse-glimmer","bn":"/blog/bn/muse-glimmer","fa":"/blog/fa/muse-glimmer","nl":"/blog/nl/muse-glimmer","de":"/blog/de/muse-glimmer","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

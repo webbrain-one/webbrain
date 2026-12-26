@@ -15,7 +15,10 @@ function buildContextMenu(ctx, tab, params, contents) {
 
   if (params.linkURL) {
     add({ label: t('context.openLinkTab'), click: () => w?.addTab({ url: params.linkURL, active: false, after: tab || undefined }) });
-    add({ label: t('context.openLinkWindow'), click: () => ctx.createWindow({ url: params.linkURL }) });
+    if (/^https?:/i.test(params.linkURL)) {
+      add({ label: t('context.peekLink'), click: () => w?.openPeek?.(params.linkURL) });
+    }
+    add({ label: t('context.openLinkWindow'), click: () => ctx.createWindow({ url: params.linkURL, incognito: Boolean(w?.incognito) }) });
     add({ label: t('context.copyLink'), click: () => clipboard.writeText(params.linkURL) });
     sep();
   }
@@ -66,7 +69,7 @@ function buildContextMenu(ctx, tab, params, contents) {
     sep();
   }
 
-  if (tab) {
+  if (tab && !w.incognito) {
     try {
       const extensionItems = ctx.extensions.getContextMenuItems(wc, params);
       if (extensionItems.length) {

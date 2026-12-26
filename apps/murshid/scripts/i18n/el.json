@@ -35,6 +35,14 @@
       "en": "Dev Preview",
       "el": "Προεπισκόπηση"
     },
+    "nav.arc": {
+      "en": "For Arc users",
+      "el": "Για χρήστες Arc"
+    },
+    "nav.docs": {
+      "en": "Docs",
+      "el": "Τεκμηρίωση"
+    },
     "nav.github": {
       "en": "Murshid on GitHub",
       "el": "Murshid στο GitHub"
@@ -87,29 +95,13 @@
       "en": "Meet WebBrain",
       "el": "Γνωρίστε το WebBrain"
     },
-    "hero.terminal.system": {
-      "en": "Your system",
-      "el": "Το σύστημά σας"
+    "hero.arcLink": {
+      "en": "Switching from Arc?",
+      "el": "Ερχόσαστε από τον Arc;"
     },
-    "hero.terminal.label": {
-      "en": "Run from source",
-      "el": "Εκτέλεση από την πηγή"
-    },
-    "hero.terminal.fast": {
-      "en": "Exclude binaries",
-      "el": "Εξαίρεση των δυαδικών αρχείων"
-    },
-    "hero.terminal.copy": {
-      "en": "Copy commands",
-      "el": "Αντιγραφή εντολών"
-    },
-    "hero.terminal.copied": {
-      "en": "Copied",
-      "el": "Αντιγράφηκε"
-    },
-    "hero.terminal.note": {
-      "en": "Only the latest commit, and only <code>apps/murshid/</code> and the WebBrain extension it loads: no history, release zips, videos or test fixtures.",
-      "el": "Μόνο το τελευταίο commit, και μόνο ο φάκελος <code>apps/murshid/</code> με την επέκταση WebBrain που φορτώνει: χωρίς ιστορικό, αρχεία zip εκδόσεων, βίντεο ή αρχεία δοκιμών."
+    "hero.mcpLink": {
+      "en": "Local MCP for agents",
+      "el": "Τοπικό MCP για agents"
     },
     "hero.alt": {
       "en": "An Ottoman scholar in a white turban, his head on his hand, reading the Quran: a halftone after Osman Hamdi Bey's painting of 1902.",
@@ -140,80 +132,124 @@
       "el": "Ένας πλήρης φυλλομετρητής,<br><em>με μυαλό μέσα του.</em>"
     },
     "carries.lede": {
-      "en": "Everything you expect from Chrome, with the WebBrain agent woven in instead of bolted on.",
-      "el": "Όλα όσα περιμένετε από το Chrome, με τον πράκτορα WebBrain πλεγμένο μέσα του και όχι προσαρτημένη προσθήκη."
+      "en": "Organize your tabs and ask WebBrain for help without leaving the page.",
+      "el": "Οργανώστε τις καρτέλες σας και ζητήστε βοήθεια από το WebBrain απευθείας στη σελίδα."
     },
     "card1.num": {
       "en": "#1 Browse",
       "el": "#1 Περιήγηση"
     },
     "card1.title": {
-      "en": "Chromium, with tabs",
-      "el": "Chromium, με καρτέλες"
+      "en": "Tabs your way",
+      "el": "Καρτέλες όπως σας βολεύει"
     },
     "card1.text": {
-      "en": "Tabs you can drag and reopen, an address bar that searches, downloads, find in page, zoom, devtools, the shortcuts your hands already know.",
-      "el": "Καρτέλες που μπορείτε να σύρετε και να ξαναανοίξετε, γραμμή διεύθυνσης που κάνει και αναζητήσεις, λήψεις, εύρεση στη σελίδα, ζουμ, εργαλεία προγραμματιστή και οι συντομεύσεις που τα χέρια σας ήδη γνωρίζουν."
+      "en": "Keep tabs across the top or move them to the side. Group related pages and pick up where you left off.",
+      "el": "Κρατήστε τις καρτέλες επάνω ή μετακινήστε τις στο πλάι. Βάλτε τις σχετικές σελίδες σε ομάδες και συνεχίστε από εκεί που σταματήσατε."
     },
     "card2.num": {
       "en": "#2 Ask &amp; act",
       "el": "#2 Ρωτήστε &amp; δράστε"
     },
     "card2.title": {
-      "en": "WebBrain in the side panel",
-      "el": "WebBrain στον πλευρικό πίνακα"
+      "en": "Get help on any page",
+      "el": "Βοήθεια σε κάθε σελίδα"
     },
     "card2.text": {
-      "en": "Ask about any page, PDF or selection. Or tell it what you want done, and it fills the forms, clicks through the steps and compares the tabs for you.",
-      "el": "Ρωτήστε για οποιαδήποτε σελίδα, PDF ή επιλογή κειμένου. Ή πείτε του τι θέλετε να γίνει, και αυτό συμπληρώνει τις φόρμες, κάνει κλικ σε κάθε βήμα και συγκρίνει τις καρτέλες για εσάς."
+      "en": "Ask WebBrain to summarize a PDF or fill out a form. Watch it work and stop it with one click.",
+      "el": "Ζητήστε από το WebBrain να συνοψίσει ένα PDF ή να συμπληρώσει μια φόρμα. Δείτε τι κάνει και σταματήστε το με ένα κλικ."
     },
     "card3.num": {
-      "en": "#3 Tray",
-      "el": "#3 Εικονογείο"
+      "en": "#3 Subscriptions",
+      "el": "#3 Συνδρομές"
     },
     "card3.title": {
-      "en": "Your AI plans, from the tray",
-      "el": "Τα πακέτα τεχνητής νοημοσύνης σας, από το εικονογείο"
+      "en": "Use your existing AI plan",
+      "el": "Η συνδρομή AI που έχετε ήδη"
     },
     "card3.text": {
-      "en": "WebBrain Companion sits in the system tray and serves your Claude, ChatGPT, Gemini, Grok, Kimi, Muse and Devin subscriptions to WebBrain on 127.0.0.1. No API keys.",
-      "el": "Το WebBrain Companion κάθεται στο εικονογείο του συστήματος και προσφέρει τις συνδρομές σας σε Claude, ChatGPT, Gemini, Grok, Kimi, Muse και Devin στο WebBrain μέσω της διεύθυνσης 127.0.0.1. Χωρίς κλειδιά API."
+      "en": "Sign in to ChatGPT, Claude or Gemini through WebBrain Companion. The toolbar shows how much of your plan is left.",
+      "el": "Συνδεθείτε στο ChatGPT, το Claude ή το Gemini μέσω του WebBrain Companion. Στη γραμμή εργαλείων βλέπετε πόσο σας απομένει από το πακέτο σας."
     },
     "card4.num": {
-      "en": "#4 New tab",
-      "el": "#4 Νέα καρτέλα"
+      "en": "#4 Command bar",
+      "el": "#4 Γραμμή εντολών"
     },
     "card4.title": {
-      "en": "A new tab that listens",
-      "el": "Μια νέα καρτέλα που ακούει"
+      "en": "Find that tab again",
+      "el": "Βρείτε ξανά μια καρτέλα"
     },
     "card4.text": {
-      "en": "Every new tab opens on WebBrain's page: type a question, a task or a search, and it goes straight to the panel. Preinstalled and on.",
-      "el": "Κάθε νέα καρτέλα ανοίγει στη σελίδα του WebBrain: πληκτρολογήστε μια ερώτηση, μια εργασία ή μια αναζήτηση, και πάει κατευθείαν στον πίνακα. Προεγκατεστημένη και ενεργή."
+      "en": "Type a few words to find an open tab, search the web or ask WebBrain a question.",
+      "el": "Γράψτε λίγες λέξεις για να βρείτε μια ανοιχτή καρτέλα. Από την ίδια γραμμή μπορείτε να ψάξετε στο διαδίκτυο ή να ρωτήσετε το WebBrain."
     },
     "card5.num": {
-      "en": "#5 Local",
-      "el": "#5 Τοπικά"
+      "en": "#5 Local AI",
+      "el": "#5 Τοπική AI"
     },
     "card5.title": {
-      "en": "Models on your own machine",
-      "el": "Μοντέλα στον ίδιο σας τον υπολογιστή"
+      "en": "Run AI on your computer",
+      "el": "AI στον υπολογιστή σας"
     },
     "card5.text": {
-      "en": "The Companion can run PrismML's Bonsai 2 27B and WebBrain's d1 decision model locally, sized to your GPU, checked by SHA-256.",
-      "el": "Το Companion μπορεί να εκτελεί τοπικά το Bonsai 2 27B της PrismML και το μοντέλο απόφασης d1 του WebBrain, προσαρμοσμένο στην κάρτα γραφικών σας, με επαλήθευση SHA-256."
+      "en": "WebBrain Companion checks your computer’s memory and helps you install a model that fits.",
+      "el": "Το WebBrain Companion ελέγχει πόση μνήμη διαθέτει ο υπολογιστής σας και σας βοηθά να εγκαταστήσετε ένα κατάλληλο μοντέλο AI."
     },
     "card6.num": {
-      "en": "#6 Open",
-      "el": "#6 Ανοιχτό"
+      "en": "#6 Open source",
+      "el": "#6 Ανοιχτός κώδικας"
     },
     "card6.title": {
-      "en": "Open, all the way down",
-      "el": "Ανοιχτό, σε κάθε επίπεδο"
+      "en": "See how Murshid works",
+      "el": "Δείτε πώς λειτουργεί το Murshid"
     },
     "card6.text": {
-      "en": "GPL-3.0, built in the open with WebBrain. No telemetry in the browser. Read every line that touches your pages.",
-      "el": "GPL-3.0, χτισμένο στο φως της δημοσιότητας μαζί με το WebBrain. Χωρίς τηλεμετρία στον φυλλομετρητή. Διαβάστε κάθε γραμμή που ακουμπά τις σελίδες σας."
+      "en": "Read the code to see how Murshid handles your data. It sends no usage reports.",
+      "el": "Όλοι μπορούν να διαβάσουν τον κώδικα και να δουν πώς χειρίζεται το Murshid τα δεδομένα σας. Ο φυλλομετρητής δεν στέλνει αναφορές χρήσης."
+    },
+    "card7.num": {
+      "en": "#7 Arc mode",
+      "el": "#7 Λειτουργία Arc"
+    },
+    "card7.title": {
+      "en": "A space for each project",
+      "el": "Ένας χώρος για κάθε έργο"
+    },
+    "card7.text": {
+      "en": "Give each project its own color and tabs. Collect notes, links and sketches on one board.",
+      "el": "Δώστε σε κάθε έργο το δικό του χρώμα και τις δικές του καρτέλες. Συγκεντρώστε σημειώσεις, συνδέσμους και σκίτσα σε έναν πίνακα."
+    },
+    "card7.link": {
+      "en": "Welcome, Arc users →",
+      "el": "Καλώς ήρθατε, χρήστες Arc →"
+    },
+    "card8.num": {
+      "en": "#8 Protection",
+      "el": "#8 Προστασία"
+    },
+    "card8.title": {
+      "en": "A quieter web",
+      "el": "Πιο ήρεμη περιήγηση"
+    },
+    "card8.text": {
+      "en": "Murshid blocks ads and trackers. It can also pause tabs you’re not using to free up memory.",
+      "el": "Το Murshid μπλοκάρει διαφημίσεις και ιχνηλάτες. Μπορεί επίσης να βάζει σε παύση τις καρτέλες που δεν χρησιμοποιείτε για να ελευθερώνει μνήμη."
+    },
+    "card9.num": {
+      "en": "#9 For developers",
+      "el": "#9 Για προγραμματιστές"
+    },
+    "card9.title": {
+      "en": "Connect your coding tools",
+      "el": "Συνδέστε τα εργαλεία προγραμματισμού σας"
+    },
+    "card9.text": {
+      "en": "You decide whether tools like Claude Code or Cursor can read and click through your pages. Private tabs stay off limits.",
+      "el": "Εσείς αποφασίζετε αν εργαλεία όπως το Claude Code ή το Cursor μπορούν να διαβάζουν τις σελίδες σας και να κάνουν κλικ. Δεν έχουν πρόσβαση στις ιδιωτικές καρτέλες."
+    },
+    "card9.link": {
+      "en": "Set up MCP →",
+      "el": "Ρύθμιση MCP →"
     },
     "way.eyebrow": {
       "en": "The way",
@@ -312,8 +348,8 @@
       "el": "Λήψη εγκαταστάτη"
     },
     "get.win.status": {
-      "en": "0.1.9 · x64 · 160 MB",
-      "el": "0.1.9 · x64 · 160 MB"
+      "en": "0.1.12 · x64 · 161 MB",
+      "el": "0.1.12 · x64 · 161 MB"
     },
     "get.win.fine": {
       "en": "Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.",
@@ -324,32 +360,56 @@
       "el": "12 Monterey και νεότερες, Apple Silicon και Intel."
     },
     "get.mac.status": {
-      "en": "0.1.8 · Apple Silicon and Intel · 298 MB",
-      "el": "0.1.8 · Apple Silicon και Intel · 298 MB"
+      "en": "0.1.12 · Apple Silicon and Intel · 298 MB",
+      "el": "0.1.12 · Apple Silicon και Intel · 298 MB"
     },
     "get.mac.fine": {
-      "en": "Not notarized by Apple: right-click the app and choose <b>Open</b>, or use <b>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</b>.",
-      "el": "Δεν έχει πιστοποιηθεί από την Apple: κάντε δεξί κλικ στην εφαρμογή και επιλέξτε <b>Άνοιγμα</b>, ή χρησιμοποιήστε το <b>Ρυθμίσεις συστήματος &gt; Απόρρητο και ασφάλεια &gt; Άνοιγμα παρόλα αυτά</b>."
+      "en": "Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.",
+      "el": "Η εφαρμογή φέρει υπογραφή Developer ID. Δεν έχει πιστοποιηθεί από την Apple. Αν το macOS εμποδίσει το άνοιγμα, μεταβείτε στις <b>Ρυθμίσεις συστήματος &gt; Απόρρητο και ασφάλεια</b> και επιλέξτε <b>Άνοιγμα παρόλα αυτά</b>."
     },
     "get.linux.req": {
       "en": "x64. Arm64 runs from source.",
       "el": "x64. Το Arm64 εκτελείται από την πηγή."
     },
     "get.linux.status": {
-      "en": "0.1.9 · x64 · 183 MB · 144 MB",
-      "el": "0.1.9 · x64 · 183 MB · 144 MB"
+      "en": "0.1.12 · x64 · 183 MB · 145 MB",
+      "el": "0.1.12 · x64 · 183 MB · 145 MB"
     },
     "get.linux.fine": {
-      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.9-linux-amd64.deb</code>",
-      "el": "AppImage: κάντε το εκτελέσιμο και εκτελέστε το. Σε Debian ή Ubuntu: <code>sudo apt install ./Murshid-0.1.9-linux-amd64.deb</code>"
+      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.12-linux-amd64.deb</code>",
+      "el": "AppImage: κάντε το εκτελέσιμο και εκτελέστε το. Σε Debian ή Ubuntu: <code>sudo apt install ./Murshid-0.1.12-linux-amd64.deb</code>"
+    },
+    "get.checksums": {
+      "en": "SHA-256 checksums",
+      "el": "Αθροίσματα ελέγχου SHA-256"
     },
     "get.source": {
       "en": "Source on GitHub",
       "el": "Ο πηγαίος κώδικας στο GitHub"
     },
-    "get.checksums": {
-      "en": "SHA-256 checksums",
-      "el": "Αθροίσματα ελέγχου SHA-256"
+    "hero.terminal.system": {
+      "en": "Your system",
+      "el": "Το σύστημά σας"
+    },
+    "hero.terminal.label": {
+      "en": "Run from source",
+      "el": "Εκτέλεση από την πηγή"
+    },
+    "hero.terminal.fast": {
+      "en": "Exclude binaries",
+      "el": "Εξαίρεση των δυαδικών αρχείων"
+    },
+    "hero.terminal.copy": {
+      "en": "Copy commands",
+      "el": "Αντιγραφή εντολών"
+    },
+    "hero.terminal.copied": {
+      "en": "Copied",
+      "el": "Αντιγράφηκε"
+    },
+    "hero.terminal.note": {
+      "en": "Only the latest commit, and only <code>apps/murshid/</code> and the WebBrain extension it loads: no history, release zips, videos or test fixtures.",
+      "el": "Μόνο το τελευταίο commit, και μόνο ο φάκελος <code>apps/murshid/</code> με την επέκταση WebBrain που φορτώνει: χωρίς ιστορικό, αρχεία zip εκδόσεων, βίντεο ή αρχεία δοκιμών."
     },
     "privacy.eyebrow": {
       "en": "Privacy, thoughtfully",
@@ -360,12 +420,20 @@
       "el": "Ιδιωτικό<br><em>εκεί που μετράει.</em>"
     },
     "privacy.text": {
-      "en": "Murshid doesn’t save a browsing-history list. Cookies, sign-ins and site storage persist by default, so your sessions are ready when you return.",
-      "el": "Το Murshid δεν κρατά λίστα ιστορικού περιήγησης. Τα cookies, οι συνδεδεμένοι λογαριασμοί και η αποθήκευση των ιστότοπων διατηρούνται από προεπιλογή, ώστε οι συνεδρίες σας να είναι έτοιμες όταν επιστρέφετε."
+      "en": "Murshid keeps your history, Spaces, Boosts and permissions in your local profile. Incognito pages stay out of your history. Files you download stay on your device. WebBrain is off in Incognito.",
+      "el": "Το Murshid αποθηκεύει το ιστορικό, τους Χώρους, τα Boosts και τις άδειές σας στο τοπικό σας προφίλ. Οι σελίδες που ανοίγετε στην ανώνυμη περιήγηση δεν προστίθενται στο ιστορικό σας. Τα αρχεία που κατεβάζετε παραμένουν στη συσκευή σας. Το WebBrain είναι απενεργοποιημένο στην ανώνυμη περιήγηση."
     },
     "footer.nav": {
       "en": "Footer",
       "el": "Υποσέλιδο"
+    },
+    "footer.arc": {
+      "en": "For Arc users",
+      "el": "Για χρήστες Arc"
+    },
+    "footer.docs": {
+      "en": "Docs &amp; MCP",
+      "el": "Τεκμηρίωση &amp; MCP"
     },
     "footer.privacy": {
       "en": "Privacy",
@@ -374,6 +442,558 @@
     "footer.credits": {
       "en": "GPL-3.0-or-later · Fonts under the SIL Open Font License · <span>Pictures after public-domain works: Osman Hamdi Bey's <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) and <i>Public Scribe</i> (1910); a Mevlevi dervish of the Vanmour series (1700–37); and photographs of Mevlevi dervishes in Constantinople, about 1870–1910, one by Sébah &amp; Joaillier. The dervish and the photographs are in the Rijksmuseum. Privacy illustration: AI-stylized after <i>Dame Turque</i>, via Open Culture.</span>",
       "el": "GPL-3.0-or-later · Γραμματοσειρές βάσει της άδειας SIL Open Font License · <span>Εικόνες βασισμένες σε έργα που ανήκουν στο δημόσιο πεδίο: οι πίνακες του Osman Hamdi Bey <i>Ισλαμικός Θεολόγος</i> (1902), <i>Ο Εκπαιδευτής Χελωνών</i> (1906) και <i>Δημόσιος Γραφέας</i> (1910)· ένας δερβίσης Μεβλεβήδων από τη σειρά του Vanmour (1700–37)· και φωτογραφίες δερβίσηδων Μεβλεβήδων στην Κωνσταντινούπολη, γύρω στο 1870–1910, μία από το στούντιο Sébah &amp; Joaillier. Ο δερβίσης και οι φωτογραφίες βρίσκονται στο Rijksmuseum. Εικονογράφηση απορρήτου: σε στιλ τεχνητής νοημοσύνης, βασισμένη στον πίνακα <i>Dame Turque</i>, μέσω του Open Culture.</span>"
+    },
+    "arc.meta.title": {
+      "en": "Murshid for Arc users — Spaces, Command Bar &amp; Boosts, open source",
+      "el": "Murshid για χρήστες Arc — Χώροι, Γραμμή εντολών &amp; Boosts"
+    },
+    "arc.meta.description": {
+      "en": "Missing desktop Arc? Murshid brings Spaces, Favorites, Pinned folders, 24-hour Auto-Archive, Boosts, Easels, Peek, and ⌘T with WebBrain AI to Windows, macOS and Linux — open source.",
+      "el": "Σας λείπει ο Arc desktop; Ο Murshid φέρνει Χώρους, Αγαπημένα, Καρφιτσωμένους φακέλους, Αρχειοθέτηση 24ω, Boosts, Easels, Peek και WebBrain στο ⌘T σε Windows, macOS και Linux."
+    },
+    "arc.meta.og.title": {
+      "en": "Murshid for Arc users — keep the workflow, open source",
+      "el": "Murshid για χρήστες Arc — κρατήστε τη ροή εργασίας ανοιχτή"
+    },
+    "arc.meta.og.description": {
+      "en": "Spaces, Pinned Folders, 24h Auto-Archive, Peek, Boosts, Easels, and WebBrain inside ⌘T — on macOS, Windows and Linux.",
+      "el": "Χώροι, Φάκελοι, Αρχειοθέτηση 24ω, Peek, Boosts, Easels και WebBrain στο ⌘T σε macOS, Windows και Linux."
+    },
+    "arc.hero.eyebrow": {
+      "en": "Welcome, Arc users",
+      "el": "Καλώς ήρθατε, χρήστες Arc"
+    },
+    "arc.hero.title": {
+      "en": "Keep the Arc workflow,<br><em>open &amp; alive.</em>",
+      "el": "Κρατήστε τη ροή του Arc,<br><em>ανοιχτή &amp; ζωντανή.</em>"
+    },
+    "arc.hero.lede": {
+      "en": "Arc showed what a browser could feel like — vertical spaces, pinned home tabs, command bar, Boosts and Easels — then moved away from desktop. Murshid brings that calm, spatial workspace to <strong>macOS, Windows and Linux</strong> under <strong>GPL-3.0</strong>, with the WebBrain agent woven straight into <code>⌘T</code>.",
+      "el": "Ο Arc έδειξε πώς μπορεί να είναι ένα πρόγραμμα περιήγησης — κάθετοι χώροι, καρφιτσωμένες καρτέλες, γραμμή εντολών, Boosts και Easels — πριν αποσυρθεί από το desktop. Ο Murshid φέρνει αυτόν τον χώρο σε <strong>macOS, Windows και Linux</strong> υπό άδεια <strong>GPL-3.0</strong>, με τον πράκτορα WebBrain υφασμένο μέσα στο <code>⌘T</code>."
+    },
+    "arc.hero.cta": {
+      "en": "Download Murshid",
+      "el": "Λήψη Murshid"
+    },
+    "arc.hero.docs": {
+      "en": "Read Docs &amp; MCP",
+      "el": "Τεκμηρίωση &amp; MCP"
+    },
+    "arc.hero.shotAlt": {
+      "en": "Murshid in Arc Sidebar mode with Work Space, Favorites, Pinned Reading List folder, Today tabs, and ⌘T Command Bar invoking @summarize with Ask WebBrain and Run Agent.",
+      "el": "Ο Murshid σε λειτουργία Πλαϊνής μπάρας Arc με Χώρο Work, Αγαπημένα, φάκελο Reading List, καρτέλες Σήμερα και ανοιχτή γραμμή εντολών ⌘T για κλήση WebBrain."
+    },
+    "arc.hero.caption": {
+      "en": "⌘T in Arc mode · Spaces, Pinned Folders &amp; Ask WebBrain",
+      "el": "⌘T σε λειτουργία Arc · Χώροι, Καρφιτσωμένοι φάκελοι &amp; WebBrain"
+    },
+    "arc.compare.eyebrow": {
+      "en": "No dogma",
+      "el": "Χωρίς δόγμα"
+    },
+    "arc.compare.title": {
+      "en": "Two layouts.<br><em>One click apart.</em>",
+      "el": "Δύο διατάξεις.<br><em>Ένα κλικ μακριά.</em>"
+    },
+    "arc.compare.lede": {
+      "en": "Not everyone sitting at your computer wants a vertical sidebar. Murshid asks your preference on first launch, and switches cleanly between Classical Chrome and Arc Sidebar without closing your tabs.",
+      "el": "Δεν θέλουν όλοι κάθετη πλαϊνή μπάρα. Ο Murshid ρωτά στην πρώτη εκκίνηση και αλλάζει καθαρά ανάμεσα σε Κλασικό Chrome και Πλαϊνή Μπάρα Arc χωρίς να κλείνει τις καρτέλες σας."
+    },
+    "arc.compare.chrome.title": {
+      "en": "Classical Chrome",
+      "el": "Κλασικός Chrome"
+    },
+    "arc.compare.chrome.text": {
+      "en": "Familiar horizontal tab strip with drag reorder, colored tab groups, mute/pin actions, and maximum vertical height for websites.",
+      "el": "Γνώριμη οριζόντια μπάρα καρτελών με σύρσιμο, έγχρωμες ομάδες, σίγαση/καρφίτσωμα και μέγιστο ύψος για ιστότοπους."
+    },
+    "arc.compare.chrome.alt": {
+      "en": "Murshid running in Classical Chrome mode with horizontal tabs, a colored Docs tab group, omnibox toolbar icons, WebBrain pill, and documentation viewport.",
+      "el": "Ο Murshid σε λειτουργία Κλασικού Chrome με οριζόντιες καρτέλες, έγχρωμη ομάδα Docs, εικονίδια γραμμής διευθύνσεων, κουμπί WebBrain και προβολή τεκμηρίωσης."
+    },
+    "arc.compare.arc.title": {
+      "en": "Arc Sidebar",
+      "el": "Πλαϊνή μπάρα Arc"
+    },
+    "arc.compare.arc.text": {
+      "en": "Resizable left (or RTL right) sidebar holding Spaces, Favorites, Pinned URLs &amp; Folders, Today tabs with 24h auto-archive, and a <code>⌘T</code> command bar.",
+      "el": "Ρυθμιζόμενη πλαϊνή στήλη με Χώρους, Αγαπημένα, Καρφιτσωμένα URL &amp; Φακέλους, καρτέλες Σήμερα με αρχειοθέτηση 24ω και γραμμή <code>⌘T</code>."
+    },
+    "arc.compare.arc.alt": {
+      "en": "Murshid running in Arc Sidebar mode showing Work, Personal and Research Spaces, Favorites grid, Reading List pinned folder, Today tab group, and Archive button.",
+      "el": "Ο Murshid σε λειτουργία Πλαϊνής μπάρας Arc που δείχνει Χώρους Work, Personal και Research, Αγαπημένα, φάκελο Reading List, ομάδα Σήμερα και κουμπί Αρχείου."
+    },
+    "arc.features.eyebrow": {
+      "en": "What moves over",
+      "el": "Τι μεταφέρεται"
+    },
+    "arc.features.title": {
+      "en": "Everything you loved about Arc,<br><em>plus a local agent.</em>",
+      "el": "Όλα όσα αγαπήσατε στον Arc,<br><em>συν έναν τοπικό πράκτορα.</em>"
+    },
+    "arc.features.lede": {
+      "en": "Built straight into Electron &amp; Chromium so tabs stay fast, local, and scriptable.",
+      "el": "Χτισμένο απευθείας στο Electron και το Chromium ώστε οι καρτέλες να μένουν γρήγορες, τοπικές και αυτοματοποιήσιμες."
+    },
+    "arc.f1.num": {
+      "en": "01 · Sidebar",
+      "el": "01 · Πλαϊνή μπάρα"
+    },
+    "arc.f1.title": {
+      "en": "Spaces, Favorites &amp; Folders",
+      "el": "Χώροι, Αγαπημένα &amp; Φάκελοι"
+    },
+    "arc.f1.text": {
+      "en": "Separate Work, Personal and Research with icon accents, shared Favorites, collapsible folders, and Pinned tabs that keep their home URL.",
+      "el": "Ξεχωρίστε Εργασία, Προσωπικό και Έρευνα με εικονίδια και χρώματα, κοινά Αγαπημένα, φακέλους και καρτέλες που θυμούνται την αρχική διεύθυνση."
+    },
+    "arc.f2.num": {
+      "en": "02 · Hygiene",
+      "el": "02 · Τάξη"
+    },
+    "arc.f2.title": {
+      "en": "Today tabs &amp; 24h Auto-Archive",
+      "el": "Καρτέλες Σήμερα &amp; Αρχειοθέτηση 24ω"
+    },
+    "arc.f2.text": {
+      "en": "Unpinned tabs idle for 24 hours drift neatly into a searchable Archive drawer — while active, media, form-dirty and agent tabs stay safe.",
+      "el": "Ακαρφίτσωτες καρτέλες ανενεργές για 24 ώρες μεταφέρονται σε αναζητήσιμο Αρχείο — ενώ ενεργές, ήχου, φορμών και πρακτόρων μένουν ασφαλείς."
+    },
+    "arc.f3.num": {
+      "en": "03 · ⌘T + AI",
+      "el": "03 · ⌘T + ΤΝ"
+    },
+    "arc.f3.title": {
+      "en": "Command Bar that runs WebBrain",
+      "el": "Γραμμή εντολών που τρέχει WebBrain"
+    },
+    "arc.f3.text": {
+      "en": "<code>⌘T</code> opens a launcher for open tabs (<code>%</code>), actions (<code>&gt;</code>) and Site Search (<code>Tab</code>) — plus <code>@</code>, <code>?</code> and <code>/act</code> to ask or drive your page with WebBrain.",
+      "el": "Το <code>⌘T</code> ανοίγει καρτέλες (<code>%</code>), ενέργειες (<code>&gt;</code>) και Αναζήτηση ιστότοπου (<code>Tab</code>) — μαζί με <code>@</code>, <code>?</code> και <code>/act</code> για το WebBrain."
+    },
+    "arc.f4.num": {
+      "en": "04 · Quick look",
+      "el": "04 · Γρήγορη ματιά"
+    },
+    "arc.f4.title": {
+      "en": "Peek previews on Shift+Click",
+      "el": "Προεπισκόπηση Peek με Shift+Κλικ"
+    },
+    "arc.f4.text": {
+      "en": "Glance at links inside a centered floating overlay without dirtying your tab stack. Press <code>Esc</code> to drop it or <code>Cmd/Ctrl+O</code> to promote to a real tab.",
+      "el": "Δείτε συνδέσμους σε αιωρούμενη κάρτα χωρίς να γεμίζετε καρτέλες. Πατήστε <code>Esc</code> για κλείσιμο ή <code>Cmd/Ctrl+O</code> για προαγωγή σε καρτέλα."
+    },
+    "arc.f5.num": {
+      "en": "05 · Craft",
+      "el": "05 · Τροποποίηση"
+    },
+    "arc.f5.title": {
+      "en": "Boosts &amp; Element Zapper",
+      "el": "Boosts &amp; Εξολοθρευτής Στοιχείων"
+    },
+    "arc.f5.text": {
+      "en": "Write per-host CSS (and optional JS) in <code>murshid://boost</code> or click any irritating banner with the isolated Shadow-DOM zapper to hide it forever.",
+      "el": "Γράψτε CSS (και προαιρετικό JS) ανά ιστότοπο στο <code>murshid://boost</code> ή σβήστε ενοχλητικά banners μόνιμα με τον απομονωμένο Shadow-DOM zapper."
+    },
+    "arc.f6.num": {
+      "en": "06 · Canvas",
+      "el": "06 · Καμβάς"
+    },
+    "arc.f6.title": {
+      "en": "Easels for thinking",
+      "el": "Easels για ιδέες"
+    },
+    "arc.f6.text": {
+      "en": "Open <code>murshid://easel</code> directly from the sidebar or <code>&gt;New easel</code> to collect sticky notes, links, screenshots and freehand strokes locally.",
+      "el": "Ανοίξτε το <code>murshid://easel</code> από την πλαϊνή μπάρα ή με <code>&gt;New easel</code> για σημειώσεις, συνδέσμους, στιγμιότυπα και σχέδια τοπικά."
+    },
+    "arc.f7.num": {
+      "en": "07 · Memory",
+      "el": "07 · Μνήμη"
+    },
+    "arc.f7.title": {
+      "en": "Sleeping Tabs &amp; Session Restore",
+      "el": "Ύπνος καρτελών &amp; Επαναφορά συνεδρίας"
+    },
+    "arc.f7.text": {
+      "en": "Background tabs freeze at 30 minutes and discard at 4 hours, while atomic snapshots restore windows, bounds, Spaces and tab groups across restarts.",
+      "el": "Καρτέλες παρασκηνίου παγώνουν στα 30 λεπτά και αποφορτώνονται στις 4 ώρες· ατομικά στιγμιότυπα επαναφέρουν παράθυρα, Χώρους και ομάδες."
+    },
+    "arc.f8.num": {
+      "en": "08 · Privacy",
+      "el": "08 · Απόρρητο"
+    },
+    "arc.f8.title": {
+      "en": "Adblock, Strict mode &amp; HTTPS-Only",
+      "el": "Φίλτρο διαφημίσεων, Αυστηρό &amp; HTTPS-Only"
+    },
+    "arc.f8.text": {
+      "en": "EasyList, EasyPrivacy, uBlock Unbreak and custom filter lists built in — paired with main-frame HTTPS upgrades, non-modal permission bar and Incognito windows.",
+      "el": "EasyList, EasyPrivacy, uBlock Unbreak και προσαρμοσμένες λίστες — μαζί με αναβαθμίσεις HTTPS, ήπια μπάρα αδειών και Ανώνυμη περιήγηση."
+    },
+    "arc.f9.num": {
+      "en": "09 · Extensible",
+      "el": "09 · Επεκτάσιμο"
+    },
+    "arc.f9.title": {
+      "en": "Local MCP + Your AI Plans",
+      "el": "Τοπικό MCP + Τα πλάνα ΤΝ σας"
+    },
+    "arc.f9.text": {
+      "en": "Use Claude, ChatGPT, Gemini or local models via WebBrain Companion, or connect Claude Code / Cursor over an opt-in local socket with one-click Stop.",
+      "el": "Χρησιμοποιήστε Claude, ChatGPT, Gemini ή τοπικά μοντέλα μέσω Companion, ή συνδέστε Claude Code / Cursor με κουμπί Διακοπής ενός κλικ."
+    },
+    "arc.keys.eyebrow": {
+      "en": "Muscle memory",
+      "el": "Μνήμη χεριών"
+    },
+    "arc.keys.title": {
+      "en": "The shortcuts <em>already fit.</em>",
+      "el": "Οι συντομεύσεις <em>ταιριάζουν ήδη.</em>"
+    },
+    "arc.keys.lede": {
+      "en": "Shortcuts yield to web apps first (like Find and Search in Notion or GitHub) and trigger Murshid only if unhandled.",
+      "el": "Οι συντομεύσεις δίνουν προτεραιότητα στις ιστοσελίδες (όπως Notion ή GitHub) και εκτελούνται στον Murshid μόνο αν δεν χρησιμοποιηθούν."
+    },
+    "arc.keys.colKey": {
+      "en": "Shortcut",
+      "el": "Συντόμευση"
+    },
+    "arc.keys.colArc": {
+      "en": "Classic / Arc Action",
+      "el": "Κλασική / Arc ενέργεια"
+    },
+    "arc.keys.colExtra": {
+      "en": "In Murshid",
+      "el": "Στον Murshid"
+    },
+    "arc.keys.k1.action": {
+      "en": "Command Bar (Arc) / New Tab (Classic)",
+      "el": "Γραμμή εντολών (Arc) / Νέα καρτέλα (Κλασικός)"
+    },
+    "arc.keys.k1.extra": {
+      "en": "Type <code>@</code>, <code>?</code>, <code>/ask</code>, or <code>/act</code> to talk straight to WebBrain.",
+      "el": "Πληκτρολογήστε <code>@</code>, <code>?</code>, <code>/ask</code> ή <code>/act</code> για απευθείας συνομιλία με το WebBrain."
+    },
+    "arc.keys.k2.action": {
+      "en": "Toggle Arc sidebar",
+      "el": "Εναλλαγή πλαϊνής μπάρας Arc"
+    },
+    "arc.keys.k2.extra": {
+      "en": "Yields <code>Mod+S</code> to pages like Google Docs/Notion when they capture Save first.",
+      "el": "Παραχωρεί το <code>Mod+S</code> σε σελίδες όπως Google Docs/Notion όταν κρατούν την Αποθήκευση."
+    },
+    "arc.keys.k3.action": {
+      "en": "Focus Command Bar / Omnibox",
+      "el": "Εστίαση σε Γραμμή Εντολών / Διεύθυνσης"
+    },
+    "arc.keys.k3.extra": {
+      "en": "Yields to in-page command palettes first; focuses Murshid if unhandled.",
+      "el": "Δίνει προτεραιότητα στις παλέτες εντολών της σελίδας πρώτα· αλλιώς εστιάζει στον Murshid."
+    },
+    "arc.keys.k4.action": {
+      "en": "Open link in Peek",
+      "el": "Άνοιγμα συνδέσμου σε Peek"
+    },
+    "arc.keys.k4.extra": {
+      "en": "<kbd>Esc</kbd> closes preview; <kbd>Cmd/Ctrl</kbd> + <kbd>O</kbd> promotes to a full tab.",
+      "el": "<kbd>Esc</kbd> κλείνει· <kbd>Cmd/Ctrl</kbd> + <kbd>O</kbd> μετατρέπει σε καρτέλα."
+    },
+    "arc.keys.k5.action": {
+      "en": "Toggle WebBrain Side Panel",
+      "el": "Εναλλαγή πλαϊνού πλαισίου WebBrain"
+    },
+    "arc.keys.k5.extra": {
+      "en": "Reads pages, PDFs, or screens using your own AI plans or local models.",
+      "el": "Διαβάζει σελίδες, PDF ή οθόνη με τα δικά σας πλάνα ΤΝ ή τοπικά μοντέλα."
+    },
+    "arc.keys.k6.action": {
+      "en": "New Incognito Window",
+      "el": "Νέο Ανώνυμο παράθυρο"
+    },
+    "arc.keys.k6.extra": {
+      "en": "Non-persistent session: zero history written, hidden from WebBrain &amp; MCP agents.",
+      "el": "Μη μόνιμη συνεδρία: μηδενικό ιστορικό, κρυφό από WebBrain &amp; MCP agents."
+    },
+    "arc.honest1.title": {
+      "en": "Cross-platform &amp; GPL-3.0",
+      "el": "Πολυπλατφορμικό &amp; GPL-3.0"
+    },
+    "arc.honest1.text": {
+      "en": "Ships on Windows, macOS and Linux. No mandatory Arc account, no cloud waitlist, and every file stays locally in your profile.",
+      "el": "Τρέχει σε Windows, macOS και Linux. Χωρίς υποχρεωτικό λογαριασμό Arc, χωρίς λίστα αναμονής, όλα μένουν τοπικά."
+    },
+    "arc.honest2.title": {
+      "en": "Transparent on DRM",
+      "el": "Ειλικρίνεια για DRM"
+    },
+    "arc.honest2.text": {
+      "en": "Unlike closed-source Chrome/macOS wrappers, Murshid avoids platform-only WKWebView hacks; open-source Chromium builds may not play Widevine-encrypted video streams yet.",
+      "el": "Σε αντίθεση με κλειστά περιβλήματα, ο Murshid αποφεύγει κόλπα μόνο για macOS (WKWebView)· ανοιχτά builds Chromium δεν παίζουν ακόμα προστατευμένο βίντεο Widevine."
+    },
+    "arc.honest3.title": {
+      "en": "Ready to try?",
+      "el": "Έτοιμοι να δοκιμάσετε;"
+    },
+    "arc.honest3.link": {
+      "en": "Grab an installer or clone from source →",
+      "el": "Κατεβάστε εγκαταστάτη ή τρέξτε από τον κώδικα →"
+    },
+    "footer.home": {
+      "en": "Home",
+      "el": "Αρχική"
+    },
+    "footer.short": {
+      "en": "GPL-3.0-or-later · Open source Chromium browser with WebBrain built in.",
+      "el": "GPL-3.0-or-later · Φυλλομετρητής Chromium ανοιχτού κώδικα με ενσωματωμένο WebBrain."
+    },
+    "docs.meta.title": {
+      "en": "Murshid Docs — Layouts, ⌘T WebBrain, Adblock &amp; Local MCP",
+      "el": "Τεκμηρίωση Murshid — Διατάξεις, ⌘T WebBrain, Adblock &amp; Τοπικό MCP"
+    },
+    "docs.meta.description": {
+      "en": "Complete guide to Murshid: switching between Classic Chrome and Arc Sidebar, WebBrain in ⌘T, Tab Sleeping, HTTPS-Only, Adblock modes, and connecting external agents via Local MCP (--mcp).",
+      "el": "Πλήρης οδηγός Murshid: εναλλαγή Chrome και Arc, WebBrain στο ⌘T, Ύπνος Καρτελών, HTTPS-Only, Adblock και Τοπικό MCP (--mcp)."
+    },
+    "docs.meta.og.title": {
+      "en": "Murshid Docs &amp; Agent Guide",
+      "el": "Τεκμηρίωση Murshid &amp; Οδηγός Agents"
+    },
+    "docs.meta.og.description": {
+      "en": "Classic Chrome or Arc Sidebar, WebBrain inside ⌘T, Strict Adblock, HTTPS-Only, and local Unix-socket MCP control.",
+      "el": "Κλασικός Chrome ή Arc, WebBrain στο ⌘T, Αυστηρό Adblock, HTTPS-Only και τοπικός έλεγχος MCP."
+    },
+    "docs.hero.eyebrow": {
+      "en": "Reference &amp; Agents",
+      "el": "Αναφορά &amp; Agents"
+    },
+    "docs.hero.title": {
+      "en": "Inside <em>Murshid.</em>",
+      "el": "Μέσα στον <em>Murshid.</em>"
+    },
+    "docs.hero.lede": {
+      "en": "How Murshid combines familiar Chromium browsing, optional Arc workspaces, <code>⌘T</code> WebBrain integration, built-in protection, and opt-in Local MCP control for external agents.",
+      "el": "Πώς ο Murshid συνδυάζει οικεία περιήγηση Chromium, προαιρετικούς χώρους Arc, ενσωμάτωση WebBrain στο <code>⌘T</code>, προστασία και τοπικό MCP."
+    },
+    "docs.hero.ctaMcp": {
+      "en": "Local MCP setup",
+      "el": "Ρύθμιση τοπικού MCP"
+    },
+    "docs.hero.ctaArc": {
+      "en": "Switching from Arc?",
+      "el": "Μετάβαση από Arc;"
+    },
+    "docs.toc.title": {
+      "en": "Contents",
+      "el": "Περιεχόμενα"
+    },
+    "docs.toc.layouts": {
+      "en": "Chrome &amp; Arc layouts",
+      "el": "Διατάξεις Chrome &amp; Arc"
+    },
+    "docs.toc.command": {
+      "en": "Command bar &amp; WebBrain",
+      "el": "Γραμμή εντολών &amp; WebBrain"
+    },
+    "docs.toc.tabs": {
+      "en": "Tabs, Sleep, Peek &amp; Boosts",
+      "el": "Καρτέλες, Ύπνος, Peek &amp; Boosts"
+    },
+    "docs.toc.privacy": {
+      "en": "Adblock, HTTPS-Only &amp; Privacy",
+      "el": "Adblock, HTTPS-Only &amp; Απόρρητο"
+    },
+    "docs.toc.mcp": {
+      "en": "External Agents (Local MCP)",
+      "el": "Εξωτερικοί Agents (Τοπικό MCP)"
+    },
+    "docs.toc.shortcuts": {
+      "en": "Keyboard shortcuts",
+      "el": "Συντομεύσεις πληκτρολογίου"
+    },
+    "docs.layouts.num": {
+      "en": "01 · Arrangement",
+      "el": "01 · Διάταξη"
+    },
+    "docs.layouts.title": {
+      "en": "Classic Chrome or Arc Sidebar",
+      "el": "Κλασικός Chrome ή Πλαϊνή μπάρα Arc"
+    },
+    "docs.layouts.p1": {
+      "en": "On first launch Murshid asks which arrangement fits you best, and lets you switch anytime with one click inside <code>murshid://settings</code>, the View menu, or <code>&gt;</code> command bar without closing open tabs.",
+      "el": "Στην πρώτη εκκίνηση ο Murshid ρωτά ποια διάταξη προτιμάτε και επιτρέπει εναλλαγή με ένα κλικ από <code>murshid://settings</code>, το μενού Προβολής ή τη γραμμή <code>&gt;</code>."
+    },
+    "docs.layouts.li1": {
+      "en": "<strong>Classical Chrome:</strong> horizontal tab strip, colored tab groups, and docked WebBrain side panel.",
+      "el": "<strong>Κλασικός Chrome:</strong> οριζόντια μπάρα καρτελών, έγχρωμες ομάδες και πλαϊνό πλαίσιο WebBrain."
+    },
+    "docs.layouts.li2": {
+      "en": "<strong>Arc Sidebar:</strong> resizable vertical rail with Spaces, Favorites, Pinned URLs &amp; collapsible Folders, Today tabs, and <strong>24-hour Auto-Archive</strong> (skipping active, audible, recording, form-dirty, or agent tabs).",
+      "el": "<strong>Πλαϊνή μπάρα Arc:</strong> κάθετη στήλη με Χώρους, Αγαπημένα, Καρφιτσωμένα URL &amp; Φακέλους, Σήμερα και <strong>Αυτόματη Αρχειοθέτηση 24ω</strong>."
+    },
+    "docs.command.num": {
+      "en": "02 · ⌘T + Omnibox",
+      "el": "02 · ⌘T + Γραμμή"
+    },
+    "docs.command.title": {
+      "en": "Search, commands &amp; WebBrain in one bar",
+      "el": "Αναζήτηση, εντολές &amp; WebBrain σε μία μπάρα"
+    },
+    "docs.command.p1": {
+      "en": "Press <code>Cmd/Ctrl+L</code> or <code>Cmd/Ctrl+K</code> anywhere — and in Arc Sidebar mode, <code>Cmd/Ctrl+T</code> opens the command bar directly.",
+      "el": "Πατήστε <code>Cmd/Ctrl+L</code> ή <code>Cmd/Ctrl+K</code> παντού — και στη διάταξη Arc, το <code>Cmd/Ctrl+T</code> ανοίγει κατευθείαν τη γραμμή εντολών."
+    },
+    "docs.command.li1": {
+      "en": "<strong>WebBrain Ask &amp; Act:</strong> start with <code>@</code>, <code>?</code>, <code>/ask</code>, or <code>/act</code> (or pick <strong>Ask WebBrain</strong> on multi-word queries) to hand prompts directly to the WebBrain panel beside your page.",
+      "el": "<strong>WebBrain Ask &amp; Act:</strong> ξεκινήστε με <code>@</code>, <code>?</code>, <code>/ask</code> ή <code>/act</code> (ή επιλέξτε <strong>Ask WebBrain</strong>) για άμεση αποστολή στο πλαϊνό WebBrain."
+    },
+    "docs.command.li2": {
+      "en": "<strong>Site Search on Tab:</strong> type <code>yt</code>, <code>gh</code>, <code>wiki</code>, <code>mdn</code>, <code>npm</code>, <code>reddit</code>, <code>g</code>, or <code>ddg</code> and press <kbd>Tab</kbd>.",
+      "el": "<strong>Αναζήτηση ιστότοπου με Tab:</strong> πληκτρολογήστε <code>yt</code>, <code>gh</code>, <code>wiki</code>, <code>mdn</code>, <code>npm</code>, <code>reddit</code>, <code>g</code> ή <code>ddg</code> και πατήστε <kbd>Tab</kbd>."
+    },
+    "docs.command.li3": {
+      "en": "<strong>Quick modes:</strong> prefix <code>&gt;</code> for browser actions (Switch layout, Boost site, New Easel, Sleep tab) or <code>%</code> to filter open tabs. Frequent picks rise over time with local-only ranking.",
+      "el": "<strong>Γρήγορες λειτουργίες:</strong> πρόθεμα <code>&gt;</code> για ενέργειες ή <code>%</code> για φιλτράρισμα καρτελών, με τοπική κατάταξη προτιμήσεων."
+    },
+    "docs.tabs.num": {
+      "en": "03 · Tabs &amp; Canvas",
+      "el": "03 · Καρτέλες &amp; Καμβάς"
+    },
+    "docs.tabs.title": {
+      "en": "Sleeping Tabs, Peek, Boosts &amp; Easels",
+      "el": "Ύπνος καρτελών, Peek, Boosts &amp; Easels"
+    },
+    "docs.tabs.li1": {
+      "en": "<strong>Tab Sleeping &amp; Discarding:</strong> idle background tabs freeze at 30 minutes and discard their renderer at 4 hours, waking automatically on click (pinned, favorite, media, dirty-form, and agent-controlled tabs stay awake).",
+      "el": "<strong>Ύπνος &amp; Απόρριψη:</strong> ανενεργές καρτέλες παγώνουν στα 30 λεπτά και αποφορτώνονται στις 4 ώρες· ξυπνούν με ένα κλικ."
+    },
+    "docs.tabs.li2": {
+      "en": "<strong>Session Restore:</strong> debounced atomic snapshots restore windows, bounds, tab groups, and Spaces after restarts (excluding Incognito and app windows).",
+      "el": "<strong>Επαναφορά συνεδρίας:</strong> ατομικά στιγμιότυπα επαναφέρουν παράθυρα, όρια, ομάδες και Χώρους (εκτός Ανώνυμης)."
+    },
+    "docs.tabs.li3": {
+      "en": "<strong>Peek (<code>Shift+Click</code>):</strong> opens links in a floating preview sheet; press <kbd>Esc</kbd> to dismiss or <kbd>Cmd/Ctrl+O</kbd> to promote to a full tab.",
+      "el": "<strong>Peek (<code>Shift+Κλικ</code>):</strong> ανοίγει συνδέσμους σε αιωρούμενη κάρτα· <kbd>Esc</kbd> κλείνει, <kbd>Cmd/Ctrl+O</kbd> μετατρέπει σε καρτέλα."
+    },
+    "docs.tabs.li4": {
+      "en": "<strong>Boosts &amp; Easels:</strong> restyle hosts with CSS/JS + closed Shadow-DOM Element Zapper in <code>murshid://boost</code>, and keep local sticky notes, links, captured images, and sketches in <code>murshid://easel</code>.",
+      "el": "<strong>Boosts &amp; Easels:</strong> CSS/JS και Shadow-DOM zapper στο <code>murshid://boost</code>, και τοπικές σημειώσεις/σχέδια στο <code>murshid://easel</code>."
+    },
+    "docs.privacy.num": {
+      "en": "04 · Protection",
+      "el": "04 · Προστασία"
+    },
+    "docs.privacy.title": {
+      "en": "Adblock modes, HTTPS-Only &amp; Incognito",
+      "el": "Λειτουργίες Adblock, HTTPS-Only &amp; Ανώνυμη"
+    },
+    "docs.privacy.li1": {
+      "en": "<strong>Ad Blocking:</strong> bundled EasyList, EasyPrivacy &amp; uBlock Unbreak with a per-site toolbar shield, <strong>Strict</strong> telemetry blocking mode, custom filter lines, and external filter-list URLs.",
+      "el": "<strong>Αποκλεισμός διαφημίσεων:</strong> EasyList, EasyPrivacy &amp; Unbreak με ασπίδα ιστότοπου, <strong>Αυστηρή</strong> λειτουργία, προσαρμοσμένους κανόνες και λίστες."
+    },
+    "docs.privacy.li2": {
+      "en": "<strong>HTTPS-Only Mode:</strong> automatically upgrades top-level HTTP requests (skipping <code>localhost</code> / private subnets), catches downgrade redirect loops, and warns with a one-click <em>Continue to HTTP site</em> option.",
+      "el": "<strong>Λειτουργία HTTPS-Only:</strong> αναβαθμίζει αιτήματα HTTP (παραλείπει <code>localhost</code>/τοπικά), ανιχνεύει βρόχους υποβάθμισης και προσφέρει εξαίρεση <em>Συνέχεια σε HTTP</em>."
+    },
+    "docs.privacy.li3": {
+      "en": "<strong>Non-modal Permissions &amp; Incognito:</strong> prompts appear in a slim top bar and persist per origin; Incognito windows (<kbd>Cmd/Ctrl+Shift+N</kbd>) use an isolated non-persistent session with zero history written.",
+      "el": "<strong>Μη αποκλειστικές άδειες &amp; Ανώνυμη:</strong> λεπτή άνω μπάρα ανά προέλευση· Ανώνυμα παράθυρα (<kbd>Cmd/Ctrl+Shift+N</kbd>) χωρίς ιστορικό."
+    },
+    "docs.mcp.num": {
+      "en": "05 · Agents",
+      "el": "05 · Agents"
+    },
+    "docs.mcp.title": {
+      "en": "Local MCP for External Agents",
+      "el": "Τοπικό MCP για εξωτερικούς Agents"
+    },
+    "docs.mcp.p1": {
+      "en": "Murshid can act as a local MCP server (off by default) so tools like Claude Code, Claude Desktop, Cursor, or Codex can read pages, capture screenshots, and dispatch trusted input events alongside you — without opening any TCP port.",
+      "el": "Ο Murshid λειτουργεί προαιρετικά ως τοπικός διακομιστής MCP (απενεργοποιημένος εξ αρχής) για Claude Code, Cursor ή Codex χωρίς κανένα ανοιχτό TCP port."
+    },
+    "docs.mcp.setupTitle": {
+      "en": "Connect via stdio bridge",
+      "el": "Σύνδεση μέσω γέφυρας stdio"
+    },
+    "docs.mcp.setupText": {
+      "en": "Turn on <strong>External Agents (MCP)</strong> in <code>murshid://settings</code> and copy the generated snippet into your MCP client config:",
+      "el": "Ενεργοποιήστε το <strong>External Agents (MCP)</strong> στο <code>murshid://settings</code> και αντιγράψτε το JSON στον πελάτη MCP:"
+    },
+    "docs.mcp.transportText": {
+      "en": "<code>--mcp</code> bridges JSON-RPC 2.0 over stdin/stdout to your running Murshid instance via a private Unix domain socket (<code>&lt;profile&gt;/mcp.sock</code>, mode <code>0600</code>) on macOS/Linux or a local named pipe on Windows.",
+      "el": "Το <code>--mcp</code> γεφυρώνει JSON-RPC 2.0 πάνω από stdin/stdout μέσω ιδιωτικού Unix socket (<code>&lt;profile&gt;/mcp.sock</code>, <code>0600</code>) ή Windows named pipe."
+    },
+    "docs.mcp.guardTitle": {
+      "en": "Built-in safety guardrails",
+      "el": "Ενσωματωμένα όρια ασφαλείας"
+    },
+    "docs.mcp.g1": {
+      "en": "<strong>Per-client approval:</strong> new agent clients require an inline confirmation prompt before running any tool, revocable in Settings.",
+      "el": "<strong>Έγκριση ανά πελάτη:</strong> κάθε νέος agent απαιτεί επιβεβαίωση στη μπάρα προτού καλέσει εργαλείο."
+    },
+    "docs.mcp.g2": {
+      "en": "<strong>Private &amp; internal isolation:</strong> Incognito windows, non-persistent sessions, and internal URLs (<code>murshid://</code>, <code>file://</code>, <code>chrome://</code>, <code>chrome-extension://</code>) are completely blocked.",
+      "el": "<strong>Απομόνωση ιδιωτικών &amp; εσωτερικών:</strong> Ανώνυμα παράθυρα και εσωτερικές διευθύνσεις (<code>murshid://</code>, <code>file://</code>, <code>chrome://</code>, <code>chrome-extension://</code>) μπλοκάρονται."
+    },
+    "docs.mcp.g3": {
+      "en": "<strong>Credential redaction &amp; gating:</strong> password inputs are masked in DOM snapshots and blurred in screenshots, auth/cookie headers are stripped from network logs, and <code>page_eval</code> / <code>history_search</code> require explicit opt-in toggles.",
+      "el": "<strong>Προστασία διαπιστευτηρίων:</strong> κωδικοί αποκρύπτονται/θολώνουν, αφαιρούνται headers αυθεντικοποίησης, και τα <code>page_eval</code> / <code>history_search</code> απαιτούν ρητή ενεργοποίηση."
+    },
+    "docs.mcp.g4": {
+      "en": "<strong>Visible Stop control:</strong> mutating actions raise a floating <em>“&lt;Agent&gt; is using Murshid”</em> pill with an immediate <strong>Stop</strong> button.",
+      "el": "<strong>Ορατό κουμπί Διακοπής:</strong> ενέργειες τροποποίησης εμφανίζουν το <em>“&lt;Agent&gt; is using Murshid”</em> με άμεσο κουμπί <strong>Διακοπή</strong>."
+    },
+    "docs.mcp.toolsTitle": {
+      "en": "Exposed MCP tools (19)",
+      "el": "Διαθέσιμα εργαλεία MCP (19)"
+    },
+    "docs.keys.num": {
+      "en": "06 · Reference",
+      "el": "06 · Αναφορά"
+    },
+    "docs.keys.title": {
+      "en": "Keyboard shortcuts",
+      "el": "Συντομεύσεις πληκτρολογίου"
+    },
+    "docs.keys.p1": {
+      "en": "Find (<kbd>Mod+F</kbd>), Command Palette (<kbd>Mod+K</kbd>), and Save/Sidebar (<kbd>Mod+S</kbd>) yield to web applications first and execute in Murshid when unhandled.",
+      "el": "Εύρεση (<kbd>Mod+F</kbd>), Παλέτα (<kbd>Mod+K</kbd>) και Αποθήκευση/Πλαϊνή (<kbd>Mod+S</kbd>) προηγούνται στη σελίδα ιστού."
+    },
+    "docs.keys.colKey": {
+      "en": "Keys",
+      "el": "Πλήκτρα"
+    },
+    "docs.keys.colAction": {
+      "en": "Action",
+      "el": "Ενέργεια"
+    },
+    "docs.keys.r1": {
+      "en": "Command Bar (Arc) or New Tab (Classic Chrome)",
+      "el": "Γραμμή εντολών (Arc) ή Νέα καρτέλα (Κλασικός Chrome)"
+    },
+    "docs.keys.r2": {
+      "en": "Focus address / command bar (<code>@</code>, <code>/act</code>, <code>&gt;</code>, <code>%</code>)",
+      "el": "Εστίαση γραμμής διεύθυνσης / εντολών (<code>@</code>, <code>/act</code>, <code>&gt;</code>, <code>%</code>)"
+    },
+    "docs.keys.r3": {
+      "en": "Toggle Arc sidebar (when Arc arrangement is active)",
+      "el": "Εναλλαγή πλαϊνής μπάρας Arc"
+    },
+    "docs.keys.r4": {
+      "en": "Open link in Peek preview (<kbd>Esc</kbd> closes, <kbd>Cmd/Ctrl+O</kbd> promotes)",
+      "el": "Άνοιγμα συνδέσμου σε Peek (<kbd>Esc</kbd> κλείνει, <kbd>Cmd/Ctrl+O</kbd> καρτέλα)"
+    },
+    "docs.keys.r5": {
+      "en": "Toggle WebBrain side panel",
+      "el": "Εναλλαγή πλαϊνού πλαισίου WebBrain"
+    },
+    "docs.keys.r6": {
+      "en": "Open Incognito window",
+      "el": "Νέο Ανώνυμο παράθυρο"
+    },
+    "docs.keys.r7": {
+      "en": "Reopen last closed tab",
+      "el": "Εκ νέου άνοιγμα κλειστής καρτέλας"
     }
   }
 }

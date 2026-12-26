@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'">
+<style>
+  :root {
+    --bg: #1c1512;
+    --text: #f1e6d0;
+    --gold: #d4a64a;
+    --crimson: #c8283a;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden; background: transparent;
+    font: 12.5px/1.2 system-ui, -apple-system, sans-serif;
+    user-select: none;
+  }
+  #pill {
+    height: 36px; margin: 4px auto;
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 8px 0 12px;
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--gold);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  #dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none;
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  #msg { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+  #stop {
+    border: 0; background: var(--crimson); color: #fff;
+    border-radius: 999px; padding: 4px 12px; font: inherit; font-weight: 600; cursor: pointer;
+    flex: none;
+  }
+  #stop:hover { filter: brightness(1.12); }
+</style>
+</head>
+<body>
+  <div id="pill">
+    <span id="dot"></span>
+    <span id="msg"></span>
+    <button id="stop" type="button"></button>
+  </div>
+  <script src="toast.js"></script>
+</body>
+</html>

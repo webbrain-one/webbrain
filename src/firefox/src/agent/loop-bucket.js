@@ -213,7 +213,7 @@ export function bucketArgsKey(name, args) {
     const bucket = resourceBucket(args.url);
     const method = (args.method || 'GET').toUpperCase();
     const pageSourceRange = name === 'read_page_source' ? _pageSourceRangeKey(args) : '';
-    const fetchTextWindow = name === 'fetch_url' ? _fetchTextWindowKey(args) : '';
+    const fetchTextWindow = name === 'fetch_url' || name === 'research_url' ? _fetchTextWindowKey(args) : '';
     return `url:${bucket}|${method}${pageSourceRange}${fetchTextWindow}`;
   }
   return canonicalJson(args || {});

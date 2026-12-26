@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
 import { chromium, firefox } from 'playwright';
-import { createNativeActionMarker } from '../firefox-companion/session.mjs';
+import { createNativeActionMarker } from '../src/firefox-companion/session.mjs';
 
 const RUN = 'contract-run';
 const html = `<!doctype html><style>
@@ -116,7 +116,10 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       await t.test('an unrelated typeahead render does not veto the next key and stays observable', async () => {
         const { context, page } = await fixture(browser, build);
         try {
-          const result = await typeKeys(page, page => page.evaluate(() => {
+          const result = await typeKeys(page, page => page.evaluate(async () => {
+            // Playwright can return from keyup before the input attribution
+            // timer runs. Render the unrelated suggestions in the next timer task.
+            await new Promise(resolve => setTimeout(resolve, 0));
             document.getElementById('suggest').innerHTML = '<li>Istanbul</li><li>Izmir</li>';
           }));
           assert.deepEqual(result, { typed: 'Ist', veto: '' });
@@ -308,7 +311,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
   test(`${build}: a vision point's trusted click and hover through the companion belong to the agent`, { timeout: 60000 }, async t => {
     const browser = await engine.launch({ headless: true });
     // As the run prepares a vision point (page-feedback.js) and the companion
-    // validates and marks before trusted input (firefox-companion/session.mjs),
+    // validates and marks before trusted input (src/firefox-companion/session.mjs),
     // with the element content.js _visionBidiPrepare marks: the one
     // document.elementFromPoint gives for the point.
     const trusted = async (page, { x, y, kind = 'click', mark = null }) => {

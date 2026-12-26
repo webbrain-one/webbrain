@@ -212,7 +212,7 @@ test/           Node 测试套件、LLM 场景基准、安全语料
 ## 浏览器一致性
 
 Firefox 构建在智能体本身方面与 Chrome 一致；差异在浏览器传输层（没有 CDP）。
-可信输入可通过可选的 [Firefox BiDi 伴生程序](../../firefox-companion/README.md)
+可信输入可通过可选的 [Firefox BiDi 伴生程序](../../src/firefox-companion/README.md)
 获得。完整且最新的对比：**[Firefox 一致性](../zh-CN/firefox-parity.md)**。
 
 ## 贡献
@@ -239,6 +239,21 @@ lms clone webbrain/web-tools
 
 源代码：[`integrations/lmstudio-plugin/`](../../integrations/lmstudio-plugin/)。
 
+
+## 赞助商
+
+<p align="center">
+  <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank" title="为网页抓取和 AI 智能体提供支持的合规住宅代理基础设施">
+    <img src="../../assets/sponsors/byteful.png" alt="Byteful" width="224">
+  </a>
+  <a href="https://www.swiftproxy.net/?ref=webbrain" target="_blank">
+    <img src="../../assets/sponsors/swiftproxy.png" alt="Swiftproxy" width="224">
+  </a>
+</p>
+
+<a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank">Byteful</a> 提供合规的住宅、移动、ISP 和数据中心代理，以及网页抓取和 AI 自动化工具。使用优惠码 <b>WEBBRAIN10</b>：住宅代理享 9 折（立减 10%）。
+
+<p align="center"><sub><i>想让您的产品展示在这里吗？请发送邮件至 <a href="mailto:esokullu@gmail.com">esokullu@gmail.com</a> 咨询更多赞助机会。</i></sub></p>
 
 ## 贡献者
 

@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benchmark DeepSeek V4 Flash Vision Exp di OpenRouter - Blog WebBrain</title>
+  <meta name="description" content="Kami menguji DeepSeek V4 Flash Vision Exp pada 200 kasus agen browser WebBrain. Perencanaan teksnya mengalahkan Qwen3.8 Flash dan GLM-5.3 Flash, tetapi jalur vision eksperimentalnya tertinggal dari keduanya.">
+  <meta name="keywords" content="DeepSeek V4 Flash Vision Exp, DeepSeek V4 Flash 0731, OpenRouter, multimodal model benchmark, browser agent, mixture of experts, vision language model, tool calling, AI API pricing, WebBrain">
+  <meta property="og:title" content="DeepSeek V4 Flash Vision Exp: 200 tes agen browser">
+  <meta property="og:description" content="MoE dengan total 284B dan 13B aktif menang dalam perbandingan perencanaan teks kami tetapi tertinggal dari Qwen dan GLM pada vision browser. Arsitektur, harga dinamis, latensi, biaya, dan hasil mentah.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/id/deepseek-v4-flash-vision-openrouter">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DeepSeek V4 Flash Vision Exp: perencana cepat, mata eksperimental">
+  <meta name="twitter:description" content="45 hasil perencana kanonik atau terminal, 16 route persis, dan median 2,60 detik. Vision cepat dengan median 5,13 detik tetapi hanya mencapai 68/100 kelulusan ketat.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/id/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/deepseek-v4-flash-vision-openrouter">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/deepseek-v4-flash-vision-openrouter">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "DeepSeek V4 Flash Vision Exp diuji: perencana hebat dengan mata eksperimental",
+  "description": "Kami menguji DeepSeek V4 Flash Vision Exp pada 200 kasus agen browser WebBrain. Perencanaan teksnya mengalahkan Qwen3.8 Flash dan GLM-5.3 Flash, tetapi jalur vision eksperimentalnya tertinggal dari keduanya.",
+  "inLanguage": "id-ID",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-08-27",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/id/deepseek-v4-flash-vision-openrouter"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/id/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/id/">Beranda</a>
+        <a href="/docs/id/">Dokumentasi</a>
+        <a href="/blog/id" aria-current="page">Blog</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Pilih bahasa"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id" selected>Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Ganti tema terang / gelap" title="Ganti tema terang / gelap">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">27 Agustus 2026 &middot; 9 menit baca &middot; <a href="/blog/id">&larr; Semua tulisan</a></div>
+    <h1>DeepSeek V4 Flash Vision Exp diuji: perencana hebat dengan mata eksperimental</h1>
+    <p class="lede"><strong>Jalur multimodal eksperimental DeepSeek adalah perencana browser yang lebih baik daripada namanya menyiratkan—dan model vision yang lebih lemah daripada namanya mungkin mengimplikasikan.</strong> Kami mengirimkan <code>deepseek/deepseek-v4-flash-vision-exp</code> melalui korpus perencanaan Chrome 100 kasus WebBrain dan 100 tangkapan layar prompt produksi di OpenRouter. Semua 200 permintaan selesai. DeepSeek menghasilkan lebih banyak aksi pertama kanonik daripada Qwen3.8 Flash atau GLM-5.3 Flash, menyamai latensi perencana Qwen yang sangat baik, dan memberikan p95 terbaik. Pada tangkapan layar ia tercepat di antara ketiganya, namun kualitas ketat turun ke <strong>68/100</strong>, sebelas kelulusan di belakang Qwen. Ini adalah model teks agentik yang kuat dengan mata eksperimental yang berguna—belum menjadi default multimodal serbaguna terbaik.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tag">
+      <li><a class="tag-pill" data-shade="5" href="/blog/id/tag/deepseek-v4-flash-vision-exp" aria-label="Tulisan dengan tag DeepSeek V4 Flash Vision Exp"><img class="tag-pill-icon" src="/assets/providers/deepseek.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">DeepSeek V4 Flash Vision Exp</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/id/tag/deepseek-v4-flash-0731" aria-label="Tulisan dengan tag DeepSeek V4 Flash 0731"><img class="tag-pill-icon" src="/assets/providers/deepseek.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">DeepSeek V4 Flash 0731</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/id/tag/ai-api-pricing" aria-label="Tulisan dengan tag AI API pricing">AI API pricing</a></li>
+    </ul>
+<h2 id="putusan-singkat">Putusan singkat</h2>
+<p>DeepSeek V4 Flash Vision Exp terbelah bersih menjadi dua kepribadian:</p>
+<div class="table-wrap"><table><thead><tr><th>Peran</th><th>Hasil DeepSeek</th><th>Posisi di antara tiga model Flash</th></tr></thead><tbody><tr><td>Perencanaan teks</td><td><strong>45</strong> hasil nama ideal atau terminal; <strong>16</strong> ideal persis</td><td><strong>Kepatuhan routing terbaik</strong></td></tr><tr><td>Latensi perencana</td><td>median 2,60 s; <strong>p95 8,55 s</strong></td><td>Hampir seri dengan Qwen di median; latensi ekor terbaik</td></tr><tr><td>Vision browser</td><td>68 kelulusan ketat; rubrik rata-rata 89,5%</td><td>Ketiga, di belakang Qwen dengan 79 dan GLM dengan 76</td></tr><tr><td>Latensi vision</td><td><strong>median 5,13 s; p95 7,60 s</strong></td><td><strong>Tercepat</strong></td></tr><tr><td>Biaya teramati</td><td>$0,0942 untuk semua 200 panggilan</td><td>Sedikit di bawah Qwen pada run kami; di atas promo GLM</td></tr></tbody></table></div>
+<p>Jalur ini masuk akal ketika teks, coding, penalaran, atau penggunaan tool mendominasi dan tangkapan layar bersifat insidental. Jika vision browser adalah beban kerja kelas satu, Qwen3.8 Flash tetap default satu-model yang lebih kuat. Jika peran dapat dipisah, DeepSeek adalah perencana menarik yang dipasangkan dengan spesialis vision yang lebih baik.</p>
+<h2 id="apa-yang-sebenarnya-ada-di-balik-jalur-vision">Apa yang sebenarnya ada di balik jalur vision?</h2>
+<p><a href="https://openrouter.ai/deepseek/deepseek-v4-flash-vision-exp" target="_blank" rel="noopener">OpenRouter menggambarkan DeepSeek V4 Flash Vision Exp</a> sebagai versi eksperimental dengan dukungan gambar dari <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731" target="_blank" rel="noopener">DeepSeek V4 Flash 0731</a>. Model menerima teks dan gambar, mengembalikan teks, membuka jendela konteks 1.048.576 token, dan mendukung pemanggilan tool serta upaya penalaran <code>low</code>, <code>high</code>, dan <code>max</code>.</p>
+<p>Bagian yang terdokumentasi dengan baik adalah backbone teksnya. Lampiran vision yang persis belum didokumentasikan secara publik. OpenRouter mengatakan jalur ini menambahkan pemahaman gambar sambil mempertahankan kapabilitas teks model dasar, tetapi baik listing-nya maupun model card 0731 publik DeepSeek tidak menentukan encoder visual, projector, anggaran token gambar, atau resep pelatihan multimodal. Detail-detail itu tidak boleh direkayasa mundur dari salinan pemasaran, jadi artikel ini memperlakukan stack vision sebagai black box yang diukur.</p>
+<h3 id="model-284b-dengan-jalur-panas-13b">Model 284B dengan jalur panas 13B</h3>
+<p><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash" target="_blank" rel="noopener">Arsitektur DeepSeek V4</a> yang mendasari adalah mixture of experts yang sparse dengan <strong>284 miliar parameter inti dan 13 miliar aktif per token</strong>. Sangat besar dalam kapasitas tersimpan tetapi seukuran Flash dalam komputasi langsung. Checkpoint instruct menyimpan bobot expert MoE dalam FP4 sementara sebagian besar parameter attention, normalisasi, dan router tetap FP8.</p>
+<p>DeepSeek menggabungkan dua mekanisme konteks panjang:</p>
+<ul><li><strong>Compressed Sparse Attention (CSA)</strong> mengambil sekumpulan kecil posisi relevan alih-alih memperhatikan secara padat di seluruh sekuens.</li><li><strong>Heavily Compressed Attention (HCA)</strong> mempertahankan representasi riwayat yang lebih luas jauh lebih kecil.</li></ul>
+<p>Laporan resmi mengatakan keluarga V4 mencapai konteks satu juta token sementara model Pro-nya menggunakan 27% FLOPs inferensi satu-token DeepSeek V3.2 dan 10% KV cache-nya pada panjang itu. Manifold-Constrained Hyper-Connections memperkuat aliran sinyal lintas lapisan, dan stack pelatihan beralih ke optimizer Muon. DeepSeek pra-latih V4 pada lebih dari 32 triliun token, menumbuhkan expert domain-spesifik dengan fine-tuning tersupervisi dan GRPO, lalu mengonsolidasikannya melalui distilasi on-policy.</p>
+<p>Revisi 0731 menambahkan <strong>decoding spekulatif DSpark</strong> ke checkpoint. Model card DeepSeek mengatakan komponen target dan draft dikirim bersama dan dapat mengajukan tujuh token spekulatif per langkah di vLLM. Ini juga menjelaskan sepasang angka yang membingungkan: OpenRouter menggambarkan core sebagai 284B/13B, sementara metadata Hugging Face untuk repositori 0731 melaporkan sekitar 304B parameter tersimpan setelah modul spekulatif yang menempel. Penjelasan itu adalah inferensi dari struktur checkpoint yang dipublikasikan, bukan klaim parameter terpisah dari DeepSeek.</p>
+<p>Ini poin arsitektural yang penting: DeepSeek V4 Flash bukan model kecil. Ia model sparse yang sangat besar, dirancang untuk hanya menjaga sebagian kecil kapasitasnya tetap panas, mengompresi memori konteks panjang secara agresif, dan berspekulasi ke depan selama decoding.</p>
+<h2 id="harga-openrouter-punya-jam-menempel">Harga OpenRouter punya jam menempel</h2>
+<p>Pada 27 Agustus 2026, API models OpenRouter mencantumkan tarif standar ini:</p>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th><th>Baca cache / 1M</th><th>Konteks</th></tr></thead><tbody><tr><td><code>deepseek/deepseek-v4-flash-vision-exp</code></td><td>$0,22</td><td>$0,66</td><td><strong>$0,007</strong></td><td>1.048.576</td></tr><tr><td><code>qwen/qwen3.8-flash</code></td><td>$0,15</td><td>$0,47</td><td>$0,016</td><td>1.000.000</td></tr><tr><td><code>z-ai/glm-5.3-flash</code></td><td><strong>$0,075 promo</strong></td><td><strong>$0,25 promo</strong></td><td>$0,015</td><td>1.310.720</td></tr></tbody></table></div>
+<p>DeepSeek bukan jalur termurah dalam grup ini. Pada tarif standar, input non-cachenya 47% lebih mahal dari Qwen dan outputnya 40% lebih mahal. Promosi peluncuran sementara GLM membuat selisihnya jauh lebih besar.</p>
+<p>Ada juga override waktu-jam yang tidak biasa. Record model OpenRouter langsung melipatduakan DeepSeek Vision Exp menjadi <strong>input $0,44, output $1,32, dan baca cache $0,014 per juta token</strong> pada hari kerja dari <strong>01:00–04:00 UTC</strong> dan <strong>06:00–10:00 UTC</strong>. Akhir pekan dan sisa jam hari kerja memakai tarif standar. Karena itu model biaya produksi harus menyertakan penjadwalan UTC, bukan hanya harga headline.</p>
+<p>Tes kami berjalan di luar jendela puncak itu. OpenRouter melaporkan:</p>
+<div class="table-wrap"><table><thead><tr><th>Beban kerja</th><th>Token prompt</th><th>Token completion</th><th>Biaya teramati</th></tr></thead><tbody><tr><td>100 panggilan perencana teks</td><td>2,587M</td><td>25,2K</td><td>$0,0495</td></tr><tr><td>100 panggilan vision produksi</td><td>75,1K</td><td>50,7K</td><td>$0,0447</td></tr><tr><td><strong>Total</strong></td><td><strong>2,662M</strong></td><td><strong>76,0K</strong></td><td><strong>$0,0942</strong></td></tr></tbody></table></div>
+<p>Total itu sekitar empat persen lebih rendah dari run Qwen kami meskipun tarif daftar DeepSeek lebih tinggi, sebagian besar karena provider men-tokenisasi dan menghitung meteran gambar secara berbeda. Total itu 43% di atas tagihan promo GLM. Perlakukan total teramati tersebut sebagai pengukuran jalur-dan-beban-kerja, bukan pengganti harga token.</p>
+<h2 id="apa-yang-kami-jalankan">Apa yang kami jalankan</h2>
+<p><strong>Benchmark LLM reguler</strong> memakai korpus aksi pertama Chrome 100 kasus WebBrain di tier Full. Setiap kasus membawa prompt sistem saat ini, konteks halaman, dan skema tool kompatibel-OpenAI produksi. Runner menangkap satu respons dan tidak mengeksekusi aksinya. Kami memakai suhu yang sama dan tanpa override upaya penalaran seperti pada perbandingan Qwen3.8 Flash dan GLM-5.3 Flash.</p>
+<p><code>idealFirstToolCall</code> kanonik sengaja berupa petunjuk routing, bukan nilai tugas yang lengkap. Model yang berhati-hati dapat memeriksa accessibility tree di tempat fixture mengharapkan klik langsung dan tetap berperilaku baik dalam loop langsung. Kecocokan persis berguna untuk pengujian regresi, tetapi tidak setara dengan keberhasilan browser end-to-end.</p>
+<p><strong>Benchmark vision</strong> mengirim 100 tangkapan layar browser melalui kontrak vision produksi persis WebBrain: prompt sistem tetap enam bagian, suhu 0, maksimum 800 token, pemeriksaan fakta berbobot, dan gating fakta kritis. Kelulusan ketat membutuhkan ambang skor dan setiap fakta kritis sekaligus.</p>
+<p>DeepSeek merekomendasikan suhu 1,0 dan anggaran penalaran lebih besar untuk tugas agen tersulitnya. Kami sengaja tidak mengadopsi pengaturan itu: run ini mengukur model di bawah jalur perencana cepat dan tangkapan layar normal WebBrain, apples-to-apples dengan dua model lainnya—bukan langit-langit penalaran maksimum DeepSeek.</p>
+<p>Semua 200 permintaan kembali dengan sukses. Tidak ada API key maupun header otorisasi di hasil tersimpan.</p>
+<h2 id="perencanaan-teks-deepseek-mengambil-lead">Perencanaan teks: DeepSeek mengambil lead</h2>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Panggilan tool</th><th>Nama ideal atau jawaban terminal</th><th>Ideal persis</th><th>Tree dulu</th><th>Median</th><th>p95</th><th>Biaya teramati</th></tr></thead><tbody><tr><td><strong>DeepSeek V4 Flash Vision Exp</strong></td><td>93 + 7 respons prosa</td><td><strong>45</strong></td><td><strong>16</strong></td><td><strong>43</strong></td><td>2,60 s</td><td><strong>8,55 s</strong></td><td>$0,0495</td></tr><tr><td>GLM-5.3 Flash</td><td><strong>100</strong></td><td>41</td><td>13</td><td>48</td><td>7,24 s</td><td>16,49 s</td><td><strong>$0,0446 promo</strong></td></tr><tr><td>Qwen3.8 Flash</td><td>97 + 3 respons prosa</td><td>36</td><td>12</td><td>54</td><td><strong>2,55 s</strong></td><td>11,54 s</td><td>$0,0572</td></tr></tbody></table></div>
+<p>DeepSeek menang di kedua kolom kepatuhan. Ia memilih nama tool yang diharapkan pada 39 kasus dan memberikan jawaban prosa terminal yang benar pada enam kasus <code>done</code>, menghasilkan 45 hasil nama-ideal-atau-terminal. Enam belas panggilan juga mencocokkan argumen kanonik secara persis. Total panggilan terstruktur yang lebih rendah tidak sekuat yang tampak pertama kali: enam dari tujuh respons prosa adalah jawaban terminal yang benar, sementara yang ketujuh meminta klarifikasi yang diharapkan dalam teks biasa alih-alih memanggil tool <code>clarify</code>.</p>
+<p>Ia juga membaca accessibility tree kurang refleksif. DeepSeek memilih <code>get_accessibility_tree</code> terlebih dahulu 43 kali, versus 48 untuk GLM dan 54 untuk Qwen. Itu membantu kepatuhan kanonik ketika navigasi langsung atau tool khusus sudah terjustifikasi, meskipun membaca dulu tetap bisa bijaksana di sesi browser nyata.</p>
+<p>Latensi adalah kemenangan yang lebih menentukan. Qwen tetap 43 milidetik lebih cepat di median—secara fungsional seri—tetapi DeepSeek memangkas p95 Qwen tiga detik dan p95 GLM hampir delapan. Di seluruh set, DeepSeek rata-rata 3,46 detik per respons.</p>
+<p>Hasil ini cocok dengan positioning rilis 0731. DeepSeek secara khusus mem-post-train ulang Flash untuk kerja agentik dan mengirim skema tool native plus modul decoding spekulatif. Di harness kami, perbaikan itu muncul sebagai disiplin rute pertama yang lebih baik sekaligus ekor latensi yang lebih rapat.</p>
+<h2 id="vision-tercepat-tetapi-sebelas-kelulusan-di-belakang-qwen">Vision: tercepat, tetapi sebelas kelulusan di belakang Qwen</h2>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Kelulusan ketat</th><th>Rubrik rata-rata</th><th>Median</th><th>p95</th><th>Token output</th><th>Biaya teramati</th></tr></thead><tbody><tr><td><strong>DeepSeek V4 Flash Vision Exp</strong></td><td>68 / 100</td><td>89,5%</td><td><strong>5,13 s</strong></td><td><strong>7,60 s</strong></td><td>50,7K</td><td>$0,0447</td></tr><tr><td>GLM-5.3 Flash</td><td>76 / 100</td><td>93,8%</td><td>5,49 s</td><td>8,92 s</td><td>45,1K</td><td><strong>$0,0211 promo</strong> / ~$0,042 standar</td></tr><tr><td>Qwen3.8 Flash</td><td><strong>79 / 100</strong></td><td><strong>94,8%</strong></td><td>8,42 s</td><td>13,43 s</td><td>45,3K</td><td>$0,0411</td></tr></tbody></table></div>
+<p>DeepSeek jelas cepat. Ia mengungguli GLM di median maupun p95 dan jauh lebih cepat dari Qwen. Tetapi kesenjangan kualitas terlalu besar untuk ditepis sebagai noise ambang: DeepSeek kehilangan delapan kelulusan ketat dari GLM dan sebelas dari Qwen, sementara rubrik rata-ratanya turun lebih dari empat poin di bawah Qwen.</p>
+<p>Kurva kesulitan membuat polanya terlihat:</p>
+<div class="table-wrap"><table><thead><tr><th>Kesulitan</th><th>DeepSeek</th><th>GLM</th><th>Qwen</th></tr></thead><tbody><tr><td>Easy</td><td>70%</td><td><strong>80%</strong></td><td>70%</td></tr><tr><td>Basic</td><td>75%</td><td>70%</td><td><strong>85%</strong></td></tr><tr><td>Intermediate</td><td>75%</td><td><strong>85%</strong></td><td><strong>85%</strong></td></tr><tr><td>Advanced</td><td>65%</td><td><strong>80%</strong></td><td><strong>80%</strong></td></tr><tr><td>Challenging</td><td>55%</td><td>65%</td><td><strong>75%</strong></td></tr></tbody></table></div>
+<p>Jalur eksperimental bertahan pada formulir, tabel, dan dashboard biasa, lalu terdegradasi lebih cepat saat tangkapan layar menjadi padat, multibahasa, teroklusi, atau kaya kalibrasi. Ia lulus semua lima kasus pada notifikasi toast, banner persetujuan, pembacaan grafik, tabel data, dan papan kanban. Ia hanya mencapai 2/5 untuk autentikasi, kalender, dan OCR multibahasa, 1/5 untuk validasi formulir, dan 0/5 untuk modal overlay.</p>
+<p>Seberapa dari kegagalan itu bersifat bersama. Qwen dan GLM juga mencetak 0/5 pada modal overlay dan 1/5 pada validasi formulir di run yang sama. Jalur vision tidak rusak secara unik di sana. Kekhawatiran yang lebih tajam adalah band challenging, tempat Qwen mempertahankan 15 kelulusan, GLM 13, dan DeepSeek 11.</p>
+<p>Dengan 68 kelulusan ketat, DeepSeek mendarat tepat sejajar dengan hasil Qwen3-VL-30B-A3B yang lebih lama dan satu di belakang Qwen3-VL-32B dari <a href="/blog/qwen-budget-vision-openrouter">perbandingan vision budget</a> kami. Itu patut diacungi jempol untuk kapabilitas eksperimental yang baru menempel, tetapi tidak mereset tier vision budget seperti yang dilakukan Qwen3.8 Flash dan GLM-5.3 Flash.</p>
+<h2 id="cara-yang-tepat-untuk-mendeploynya">Cara yang tepat untuk men-deploy-nya</h2>
+<ul><li><strong>Alasan terbaik memilih DeepSeek:</strong> agen browser yang kaya teks. Ia memimpin routing kanonik, hampir menyamai median Qwen, dan punya p95 terbaik.</li><li><strong>Default multimodal satu-model terbaik:</strong> Qwen3.8 Flash. Perencananya sama responsifnya di median dan kualitas vision-nya secara material lebih kuat.</li><li><strong>Nilai terbaik saat ini untuk tangkapan layar yang sering:</strong> GLM-5.3 Flash selama diskon peluncuran berlaku. Ia mempertahankan sebagian besar kualitas Qwen, mendekati kecepatan vision DeepSeek, dan hari ini jauh lebih murah.</li><li><strong>Konfigurasi split terbaik:</strong> DeepSeek sebagai perencana utama, dengan Qwen atau GLM menangani deskripsi tangkapan layar. WebBrain dapat mengonfigurasi kedua peran secara terpisah.</li></ul>
+<p>DeepSeek V4 Flash Vision Exp tetap berguna sebagai endpoint satu-model ketika gambar bersifat insidental dan berpindah provider tidak diinginkan. Ia menerima gambar, menghasilkan deskripsi terstruktur dengan cepat, dan menjaga backbone agen V4 Flash yang sangat baik tetap tersedia untuk sisa loopnya. Sufiks <code>exp</code> pada model ID sebaiknya benar-benar dianggap serius: stack vision terukur dan fungsional, tetapi belum sematang sisi teks.</p>
+<h2 id="hasil-mentah">Hasil mentah</h2>
+<pre><code class="language-text">test/llm/results/2026-08-27-openrouter-full_chrome_deepseek_deepseek-v4-flash-vision-exp
+test/vision/results/2026-08-27-openrouter-full_deepseek_deepseek-v4-flash-vision-exp_production</code></pre>
+<p>Harness benchmark, tangkapan layar, rubrik, dan berkas hasil lengkap ada di <a href="https://github.com/webbrain-one/webbrain/tree/main/test/llm" target="_blank" rel="noopener"><code>test/llm</code></a> dan <a href="https://github.com/webbrain-one/webbrain/tree/main/test/vision" target="_blank" rel="noopener"><code>test/vision</code></a>. Analisis Qwen3.8 Flash dan GLM-5.3 Flash yang dapat dibandingkan langsung ada di <a href="/blog/qwen38-flash-vs-glm53-flash">posting kami sebelumnya</a>.</p>
+<p>Tags: #DeepSeekV4 #DeepSeekFlash #OpenRouter #MultimodalAI #MixtureOfExperts #VisionLanguageModel #ToolCalling #BrowserAgent #WebBrain</p>
+
+    <div class="author-box">
+      Ditulis oleh <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. WebBrain berlisensi GPL-3.0-or-later dan terbuka di <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">Misi kami: membuat web lebih cerdas.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. Dibangun oleh <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> dan <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">kontributor</a>.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/id/">Ekstensi peramban</a>
+      <details class="wb-footer-usecases">
+        <summary>Contoh penggunaan<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/id/" lang="id" dir="auto">Jalankan petunjuk dari email tim dukungan</a>
+          <a href="/ai-coupon-finder/id/" lang="id" dir="auto">Temukan kode kupon dengan sekali klik</a>
+          <a href="/ai-grocery-shopping/id/" lang="id" dir="auto">Dari ide masakan ke keranjang belanja</a>
+          <a href="/use-cases/summarize-python-packages/id/" lang="id" dir="auto">Ringkas paket Python di PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/id/" lang="id" dir="auto">Buat kartu flash dari artikel Wikipedia</a>
+          <a href="/use-cases/summarize-court-opinions/id/" lang="id" dir="auto">Ringkas putusan pengadilan di Justia</a>
+          <a href="/use-cases/read-sec-filings/id/" lang="id" dir="auto">Periksa penjualan bersih dalam laporan 10-K di SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/id/" lang="id" dir="auto">Ringkas senyawa PubChem</a>
+          <a href="/use-cases/read-patent-claims/id/" lang="id" dir="auto">Baca klaim paten dengan bahasa sederhana</a>
+          <a href="/use-cases/extract-job-requirements/id/" lang="id" dir="auto">Ekstrak gaji dan persyaratan kerja</a>
+          <a href="/use-cases/summarize-property-listings/id/" lang="id" dir="auto">Ringkas iklan properti</a>
+          <a href="/use-cases/trace-news-sources/id/" lang="id" dir="auto">Telusuri berita hingga ke sumbernya</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/id/" lang="id" dir="auto">Periksa aturan pembatalan hotel</a>
+        </div>
+      </details>
+        <a href="/websites/">Untuk situs web</a>
+        <a href="/desktop/id/">Desktop</a>
+        <a href="/research/">Riset</a>
+        <a href="/docs/id/">Docs</a>
+        <a href="/docs/id/faq/">FAQ</a>
+        <a href="/blog/">Blog</a>
+        <a href="/ambassadors/">Ambassador</a>
+        <a href="/privacy">Kebijakan Privasi</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">Laporkan Bug</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">Lisensi GPL-3.0</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">Pers</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Langganan Compass</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="WebBrain di Mastodon" title="WebBrain di Mastodon" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="WebBrain di Bluesky" title="WebBrain di Bluesky" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="WebBrain di Discord" title="WebBrain di Discord" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain di Hugging Face" title="WebBrain di Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>Pilih bahasa</span>
+      <a href="/blog/deepseek-v4-flash-vision-openrouter" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/deepseek-v4-flash-vision-openrouter" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/deepseek-v4-flash-vision-openrouter" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/deepseek-v4-flash-vision-openrouter" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/deepseek-v4-flash-vision-openrouter" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/deepseek-v4-flash-vision-openrouter" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/deepseek-v4-flash-vision-openrouter" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/deepseek-v4-flash-vision-openrouter" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/deepseek-v4-flash-vision-openrouter" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/deepseek-v4-flash-vision-openrouter" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/deepseek-v4-flash-vision-openrouter" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/deepseek-v4-flash-vision-openrouter" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/deepseek-v4-flash-vision-openrouter" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/deepseek-v4-flash-vision-openrouter" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/deepseek-v4-flash-vision-openrouter" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/deepseek-v4-flash-vision-openrouter" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/deepseek-v4-flash-vision-openrouter" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/deepseek-v4-flash-vision-openrouter" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/deepseek-v4-flash-vision-openrouter" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/deepseek-v4-flash-vision-openrouter" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/deepseek-v4-flash-vision-openrouter" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/deepseek-v4-flash-vision-openrouter" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/deepseek-v4-flash-vision-openrouter","hi":"/blog/hi/deepseek-v4-flash-vision-openrouter","es":"/blog/es/deepseek-v4-flash-vision-openrouter","fr":"/blog/fr/deepseek-v4-flash-vision-openrouter","tr":"/blog/tr/deepseek-v4-flash-vision-openrouter","zh":"/blog/zh/deepseek-v4-flash-vision-openrouter","ru":"/blog/ru/deepseek-v4-flash-vision-openrouter","uk":"/blog/uk/deepseek-v4-flash-vision-openrouter","ar":"/blog/ar/deepseek-v4-flash-vision-openrouter","ja":"/blog/ja/deepseek-v4-flash-vision-openrouter","ko":"/blog/ko/deepseek-v4-flash-vision-openrouter","id":"/blog/id/deepseek-v4-flash-vision-openrouter","th":"/blog/th/deepseek-v4-flash-vision-openrouter","ms":"/blog/ms/deepseek-v4-flash-vision-openrouter","tl":"/blog/tl/deepseek-v4-flash-vision-openrouter","he":"/blog/he/deepseek-v4-flash-vision-openrouter","pt":"/blog/pt/deepseek-v4-flash-vision-openrouter","vi":"/blog/vi/deepseek-v4-flash-vision-openrouter","bn":"/blog/bn/deepseek-v4-flash-vision-openrouter","fa":"/blog/fa/deepseek-v4-flash-vision-openrouter","nl":"/blog/nl/deepseek-v4-flash-vision-openrouter","de":"/blog/de/deepseek-v4-flash-vision-openrouter","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

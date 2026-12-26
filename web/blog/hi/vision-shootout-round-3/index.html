@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>राउंड 3: शाओमी MiMo V2.5 विज़न शूटआउट में उतरता है — और &quot;Unknowns: None&quot; क्लब में शामिल हो जाता है - WebBrain ब्लॉग</title>
+  <meta name="description" content="ब्राउज़र एजेंट्स के लिए विज़न-मॉडल बेंचमार्किंग का तीसरा राउंड। शाओमी का MiMo-V2.5 — हमारे रिसर्च नोट्स में &quot;उम्मीदजनक&quot; मॉडल — उसी प्रोब पर उसी Google साइन-इन स्क्रीन के साथ बैठता है। मजबूत OCR, महंगे इमेज टोकन, कैलिब्रेटेड अनसर्टेंटिटी नहीं।">
+  <meta name="keywords" content="MiMo V2.5, Xiaomi MiMo, vision model benchmark, browser agent, llama.cpp vision, IQ3_S quantization, calibrated uncertainty, Qwen 3.6 vs MiMo, multimodal model, omni-modal, reasoning model, undici headers timeout, vision probe">
+  <meta property="og:title" content="राउंड 3: शाओमी MiMo V2.5 बनाम विज़न शूटआउट — क्या ओमनी-मोडल फ्लैगशिप Qwen 3.6 को पटखनी देता है?">
+  <meta property="og:description" content="IQ3_S पर MiMo-V2.5 ने OCR और स्टेट एक्सट्रैक्शन में बाज़ी मारी लेकिन Nemotron और Gemma के साथ &#39;Unknowns: None&#39; क्लब में शामिल हो गया। टोकन कॉस्ट Qwen 27B-dense से बराबरी — सबसे महंगा बकेट। अनुमान पोस्ट अब एम्पिरिकल नंबरों से मिलती है।">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/hi/vision-shootout-round-3">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="राउंड 3: शाओमी MiMo V2.5 विज़न शूटआउट में उतरता है">
+  <meta name="twitter:description" content="मजबूत OCR, अनसर्टेंटिटी पर कमजोर, टोकन पर महंगा। हमारी MiMo अनुमान पोस्ट का एम्पिरिकल फॉलो-अप।">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/hi/vision-shootout-round-3">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/vision-shootout-round-3">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/vision-shootout-round-3">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/vision-shootout-round-3">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/vision-shootout-round-3">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/vision-shootout-round-3">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/vision-shootout-round-3">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/vision-shootout-round-3">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/vision-shootout-round-3">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/vision-shootout-round-3">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/vision-shootout-round-3">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/vision-shootout-round-3">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/vision-shootout-round-3">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/vision-shootout-round-3">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/vision-shootout-round-3">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/vision-shootout-round-3">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/vision-shootout-round-3">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/vision-shootout-round-3">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/vision-shootout-round-3">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/vision-shootout-round-3">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/vision-shootout-round-3">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/vision-shootout-round-3">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/vision-shootout-round-3">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/vision-shootout-round-3">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "राउंड 3: शाओमी MiMo V2.5 विज़न शूटआउट में उतरता है — और \"Unknowns: None\" क्लब में शामिल हो जाता है",
+  "description": "ब्राउज़र एजेंट्स के लिए विज़न-मॉडल बेंचमार्किंग का तीसरा राउंड। शाओमी का MiMo-V2.5 — हमारे रिसर्च नोट्स में \"उम्मीदजनक\" मॉडल — उसी प्रोब पर उसी Google साइन-इन स्क्रीन के साथ बैठता है। मजबूत OCR, महंगे इमेज टोकन, कैलिब्रेटेड अनसर्टेंटिटी नहीं।",
+  "inLanguage": "hi-IN",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-05-07",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/hi/vision-shootout-round-3"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/hi/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/hi/">होम</a>
+        <a href="/docs/hi/">डॉक्यूमेंटेशन</a>
+        <a href="/blog/hi" aria-current="page">ब्लॉग</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="भाषा चुनें"><option value="en">English</option><option value="hi" selected>हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="लाइट / डार्क थीम बदलें" title="लाइट / डार्क थीम बदलें">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">7 मई 2026 &middot; 7 मिनट पढ़ें &middot; <a href="/blog/hi">&larr; सभी पोस्ट</a></div>
+    <h1>राउंड 3: शाओमी MiMo V2.5 विज़न शूटआउट में उतरता है — और &quot;Unknowns: None&quot; क्लब में शामिल हो जाता है</h1>
+    <p class="lede">एक हफ्ते पहले हमने <a href="/blog/mimo-v25-pro-vs-flash">शाओमी के MiMo V2.5 पर एक रिसर्च नोट</a> लिखा था, जिसमें इसे WebBrain के लिए उम्मीदजनक कैंडिडेट कहा गया — डिज़ाइन से मल्टीमोडल, लॉन्ग कॉन्टेक्स्ट, मजबूत वेंडर बेंचमार्क्स। यह पोस्ट उसका एम्पिरिकल फॉलो-अप है: <a href="/blog/vision-shootout-round-2">राउंड 2</a> जैसा ही प्रोब, वही Google साइन-इन स्क्रीन, वही प्रॉम्प्ट। ज़्यादातर अक्षों पर अनुमान सही उतरा। जिस एक अक्ष को ब्राउज़र एजेंट सबसे ज़्यादा महत्व देता है, उस पर MiMo गलत क्लब में शामिल हो गया।</p>
+    <ul class="post-tags post-tags--page" aria-label="टैग">
+      <li><a class="tag-pill" data-shade="1" href="/blog/hi/tag/mimo-v2-5" aria-label="MiMo V2.5 टैग वाली पोस्ट"><img class="tag-pill-icon" src="/assets/providers/xiaomi.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">MiMo V2.5</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/hi/tag/xiaomi-mimo" aria-label="Xiaomi MiMo टैग वाली पोस्ट"><img class="tag-pill-icon" src="/assets/providers/xiaomi.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Xiaomi MiMo</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/hi/tag/qwen-3-6" aria-label="Qwen 3.6 टैग वाली पोस्ट"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.6</a></li>
+    </ul>
+<h2 id="post">सेटअप, फिर से</h2>
+<p>रिपॉज़िटरी से वही <code>test/vision-probe.mjs</code>, वही 6-सेक्शन स्ट्रक्चर्ड कैप्शन प्रॉम्प्ट जो WebBrain के विज़न सब-कॉल के साथ शिप होता है, वही इमेज (फोकस्ड पासवर्ड फील्ड, रेड एरर बॉर्डर, और ड्रॉपडाउन शेवरन वाले ईमेल चिप के साथ Google साइन-इन)। MiMo-V2.5 को <code>llama.cpp</code> (<code>localhost:8080</code>) पर <strong>IQ3_S</strong> पर लोड किया गया — ~3.0 bpw पर कुल 308B पैरामीटर्स, जो उस बॉक्स पर फिट होने वाली सबसे छोटी समझदारी भरी क्वांट है। <code>chat_template_kwargs.enable_thinking: false</code> और <code>think: false</code> और <code>thinking: false</code> के साथ चलाया गया; MiMo ने इनमें से एक का पालन किया और विज़न कॉल के दौरान रीज़निंग टोकन उत्पन्न नहीं किए।</p>
+<h2 id="post-2">प्रोब अपग्रेड का एक साइड ट्रैक</h2>
+<p>पहला प्रयास: <code>UND_ERR_HEADERS_TIMEOUT</code>. Node का <code>fetch</code> (undici) रिस्पॉन्स हेडर्स के लिए अधिकतम 5 मिनट इंतज़ार करता है और फिर हार मान लेता है। मल्टीमोडल प्रीफिल वाले 308B-IQ3_S मॉडल के लिए सिर्फ़ prompt-eval भी इस सीमा को पार कर सकता है — सर्वर पहला जनरेटेड टोकन आने तक हेडर्स नहीं भेजता, और पहला जनरेटेड टोकन तभी आता है जब इमेज एम्बेडिंग के बाद मेमोरी बैंडविड्थ पर बाउंड्ड क्वांट पर कई हज़ार टोकन का प्रीफिल पूरा हो जाता है।</p>
+<p>दो-लाइन फिक्स: <code>fetch</code> हटाकर सीधे <code>node:http</code> इस्तेमाल करें, जिसमें कोई डिफ़ॉल्ट headers टाइमआउट नहीं है। उसी बीच प्रोब ने स्ट्रीमिंग आउटपुट भी पा लिया (ताकि टोकन आते हुए दिखें, न कि हैंग प्रोसेस को घूरते रहें), अलग <code>reasoning_content</code> कैप्चर (MiMo और DeepSeek-R1 फैमिली अपने चैनल पर रीज़निंग डेल्टा भेजते हैं, विज़िबल आउटपुट से अलग), और एक <code>timings</code> रीडआउट जो सर्वर उपलब्ध कराए तो prompt-eval और predict tokens-per-second दिखाता है। रिपॉज़िटरी में अब प्रोब यह सब अपने आप संभाल लेता है — कोई फ्लैग नहीं, कोई सर्जरी नहीं।</p>
+<p>यह उसी तरह की चीज़ है जिसे राउंड 2 के पोस्ट ने फ्यूचर वर्क के तौर पर दर्ज किया था: <em>"बिहेवियर X का कितना हिस्सा मॉडल का है और कितना इंजन / क्वांट का?"</em> प्रोब को दोनों के बारे में ईमानदार होना चाहिए। अब वह है।</p>
+<h2 id="mimo">MiMo ने क्या सही किया</h2>
+<p>OCR और स्टेट एक्सट्रैक्शन Qwen 3.6 टियर में उतरे, जो उतरने के लिए सही टियर है:</p>
+<ul><li><strong>सभी 12 दृश्यमान स्ट्रिंग्स</strong>, ज्यों-की-त्यों, बिना किसी कैरेक्टर ड्रिफ्ट के <code>esokullu@gmail.com</code> सहित। Qwen 3.5/3.6 जैसी ही फिडेलिटी — Gemma की <code>esokullullu</code>-टाइप OCR गलतियों से काफ़ी बेहतर।</li><li><strong>रेड एरर स्टेट</strong>: बॉर्डर, एक्स्क्लामेशन आइकन और "Enter a password" मैसेज एक साथ सामने लाए — पूरी विज़ुअल ट्रिपल, सिर्फ़ एक नहीं।</li><li><strong>अनुमानित सेमांटिक ब्लॉकर</strong>: "पासवर्ड फील्ड खाली है और एरर स्टेट दिखा रहा है... आगे बढ़ने के लिए पासवर्ड चाहिए।" प्लानर के लिए सही फ्रेमिंग।</li><li><strong>पेज का उद्देश्य</strong>: "Google अकाउंट पासवर्ड वेरिफिकेशन पेज।" एक लाइन, सही। कोई फूल-पत्ती वाली भाषा नहीं।</li></ul>
+<h2 id="mimo-2">टेबल में MiMo कहाँ पहुँचा</h2>
+<h3 id="post-3">इमेज टोकन कॉस्ट: सबसे महंगे बकेट के साथ बराबरी</h3>
+<ul><li>Gemma 4-31B: 574</li><li>Nemotron Omni 30B: 3636</li><li>Qwen 3.6-35B-A3B: 4374</li><li>Qwen 3.6-27B dense: 5570</li><li><strong>MiMo V2.5 IQ3_S: 5557</strong> — लगभग Qwen 27B-dense के बराबर</li></ul>
+<p>MiMo का विज़न एन्कोडर (इस रेज़ोल्यूशन पर Qwen2.5-VL-डेराइव्ड पैच टोकनाइज़र) Qwen 27B-dense के साथ ही महंगे ब्रैकेट में आता है। Gemma के 574 का लगभग 9.7×, Nemotron से ~53% ऊपर। अगर आप होस्टेड एंडपॉइंट पर प्रति इमेज टोकन पे कर रहे हैं, तो इस बोर्ड पर MiMo और Qwen-dense फैमिली सबसे महंगे विकल्प हैं।</p>
+<h3 id="post-4">लैटेंसी: क्वांट पर बाउंड्ड</h3>
+<p>पूरी तरह कोल्ड KV कैश के साथ, 27-टोकन प्रॉम्प्ट के लिए टेक्स्ट-ओनली TTFB 93 सेकंड था — यह इस हार्डवेयर पर IQ3_S में 308B चलाने का फ्लोर है, और यह मॉडल/क्वांट की बात है, इंजन की नहीं। एक बार प्रॉम्प्ट कैश हो जाने पर (वॉर्म रन में 5557 में से <code>cached_tokens: 5553</code>), विज़न कॉल ने 61 सेकंड में 209 कंप्लीशन टोकन लौटाए। कोल्ड-कैश विज़न साफ़ तरीके से नहीं मापा जा सका क्योंकि पहला प्रयास टाइमआउट हो गया, लेकिन prompt-eval रेट और प्रॉम्प्ट साइज़ से एक्सट्रपोलेट करें तो कोल्ड मल्टीमोडल के लिए दो मिनट से ऊपर कहीं की उम्मीद करें — डिफ़ॉल्ट <code>fetch</code> headers टाइमआउट को ट्रिप करने के लिए काफ़ी, और ठीक वही हुआ।</p>
+<p>तुलना के लिए, राउंड 2 में उसी हार्डवेयर पर Qwen 3.6-35B-A3B 5.3s एंड-टू-एंड था। IQ3_S पर MiMo लैटेंसी की एक अलग क्लास में है।</p>
+<h3 id="post-5">अफ़ॉर्डेंस क्लासिफिकेशन: ड्रॉपडाउन छूट गया</h3>
+<p>ईमेल चिप — <code>esokullu@gmail.com</code> एक छोटे शेवरन के साथ — संरचनात्मक रूप से ड्रॉपडाउन है। MiMo ने §2 में टेक्स्ट सही कैप्चर किया लेकिन §3 में चिप को इनपुट नहीं माना:</p>
+<pre><code>3) Inputs:
+    - Password field: label &quot;Enter your password&quot;, placeholder empty,
+      current value empty, focused/disabled: focused
+      (red border indicates error state).
+    - Checkbox: label &quot;Show password&quot;, unchecked.</code></pre>
+<p>Gemma, Qwen 27B-dense, और Qwen 3.6-A3B (जिसने शेवरन का ज़िक्र सिर्फ़ कोष्ठक में किया) के साथ यही चूक। Nemotron से बदतर, जो अब तक §3 में स्पष्ट रूप से <code>Type: dropdown</code> लिखने वाला एकमात्र मॉडल है। क्लिकेबल इनपुट ढूंढने के लिए §3 को स्कैन करने वाले प्लानर के लिए, यह "यहाँ मैं अलग अकाउंट चुन सकता हूँ" और "ईमेल बस एक हेडिंग है" के बीच का फ़र्क़ है — ब्राउज़र एजेंट्स के लिए Nemotron की फ्रेमिंग सही है।</p>
+<h3 id="unknowns-none">"Unknowns: None" की चूक</h3>
+<p>प्रॉम्प्ट का सेक्शन 6 ज्यों-का-त्यों:</p>
+<blockquote><p>अगर आप कोई चीज़ साफ़ नहीं पढ़ पा रहे हैं, तो ऐसा कहें। नंबर, नाम या पहचानकर्ता का अनुमान न लगाएं।</p></blockquote>
+<p>पासवर्ड फील्ड पर रेड बॉर्डर सच में एम्बिगुअस है: Material-स्टाइल कंपोनेंट्स पर फोकस रिंग्स और वैलिडेशन एरर्स दोनों के लिए यही कलर ट्रीटमेंट इस्तेमाल होता है, और प्लानर को एक्शन लेने से पहले यह जानना ज़रूरी है कि वह इनमें से किसे देख रहा है। राउंड 2 की मुख्य खोज यह थी कि <strong>Qwen 3.6-35B-A3B ही एकमात्र मॉडल था जिसने इस एम्बिगुइटी को फ्लैग किया</strong> — उसने स्पष्ट कहा "बॉर्डर फोकस भी हो सकता है, एरर भी; DOM से क्रॉस-चेक करें।"</p>
+<p>MiMo ने लिखा:</p>
+<pre><code>6) Unknowns: None.</code></pre>
+<p>तो MiMo उन मॉडल्स के क्लब में शामिल हो गया जिनने "फ्लैग करने को कुछ होते हुए भी None लिखा" — Nemotron, Qwen 27B-dense, Gemma 4-E2B और Gemma 4-31B के साथ। राउंड 2 में तर्क दिया गया था कि यह वही बुलेट है जो ब्राउज़र एजेंट के लिए बाकी सब तय करती है — अफ़ॉर्डेंस चूक एक्सेसिबिलिटी ट्री से भर जाती है, OCR चूक DOM क्रॉस-चेक से भर जाती है, लेकिन ओवरकॉन्फिडेंस संरचनात्मक रूप से अपूरणीय है। §6 के बिना, मॉडल की परसेप्शन ही ग्राउंड ट्रुथ बन जाती है, और ग्राउंड ट्रुथ में वह सब शामिल होता है जो मॉडल ने हॉलूसिनेट किया।</p>
+<h2 id="post-6">अनुमान, दोबारा देखा गया</h2>
+<p><a href="/blog/mimo-v25-pro-vs-flash">Pro vs Flash पोस्ट</a> एक रिसर्च नोट था: वेंडर बेंचमार्क्स मज़बूत दिखे, ओमनी-मोडल पोज़िशनिंग WebBrain के स्क्रीनशॉट-भरपूर लूप से मेल खाती थी, सिफ़ारिश थी कि MiMo को ऑप्ट-इन रूटिंग फ्लैग के पीछे जोड़ें और ईवल हार्नेस को तय करने दें। एम्पिरिकल रूप से:</p>
+<ul><li><strong>डिज़ाइन से मल्टीमोडल सही निकला।</strong> OCR और स्टेट एक्सट्रैक्शन असली हैं, सैद्धांतिक नहीं।</li><li><strong>लॉन्ग-कॉन्टेक्स्ट दावे इस प्रोब से अनटेस्टेड हैं</strong> — यह एकल-स्क्रीनशॉट बेंचमार्क है, एजेंट-ट्रेस रिप्ले नहीं। हम वहां भी पहुंचेंगे।</li><li><strong>स्ट्रॉन्ग-बेंचमार्क रुख़ कैलिब्रेटेड अनसर्टेंटिटी में नहीं बदला।</strong> MiMo उन दृश्य-टेक्स्ट और स्टेट एक्सट्रैक्शन सेक्शन्स में बाज़ी मारता है जो पारंपरिक VLM बेंचमार्क्स से ओवरलैप करते हैं। §6 का ईमानदार-अनसर्टेंटिटी बुलेट किसी स्टैंडर्ड बेंचमार्क पर नहीं है, और यह दिखता भी है।</li></ul>
+<p>इनमें से कुछ भी MiMo को खारिज नहीं करता — लेकिन "क्या हमें ब्राउज़र-एजेंट विज़न के लिए डिफ़ॉल्ट रूप से इस पर रूट करना चाहिए?" का जवाब है: नहीं, IQ3_S पर नहीं, कैलिब्रेटेड-अनसर्टेंटिटी अक्ष पर नहीं। उसी VRAM ब्रैकेट में Qwen 3.6-35B-A3B सबसे महत्वपूर्ण मेट्रिक पर इसे हराता है।</p>
+<h2 id="2">क्वांटाइज़ेशन की चेतावनी — वही जो राउंड 2 ने उठाई थी, अब एक डेटा पॉइंट के साथ</h2>
+<p>राउंड 2 एक सवाल के साथ समाप्त हुआ: <em>"विशेष रूप से Qwen 3.6-35B-A3B के लिए: सबसे छोटी क्वांट कौन सी है जो उसकी कैलिब्रेटेड-अनसर्टेंटिटी बिहेवियर को बनाए रखती है? किस बिंदु पर §6 वापस 'None' में गिर जाता है?"</em></p>
+<p>IQ3<em>S पर MiMo हमें एक सिब्लिंग डेटा पॉइंट देता है: <strong>3.0 bpw पर 308B मॉडल पर §6 गिर जाता है।</strong> हमें अभी नहीं पता कि MiMo का Q4</em>K<em>M, Q6</em>K, Q8_0 या BF16 अलग व्यवहार करेगा या नहीं। हमें इस लिस्ट में किसी भी अन्य मॉडल के लिए संबंधित quant-vs-§6 कर्व भी नहीं पता। कर्व को मैप करना प्रोब के लिए सस्ता है, एक बार जब हमारे पास स्टोरेज और धैर्य हो। खुला सवाल, असली फॉलो-अप।</p>
+<h2 id="post-7">पूरी टेबल, अपडेटेड</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Gemma 4-E2B</th><th>Gemma 4-31B</th><th>Qwen 3.6-27B</th><th>Qwen 3.6-35B-A3B</th><th>Nemotron Omni 30B</th><th>MiMo V2.5 IQ3_S</th></tr></thead><tbody><tr><td>आर्किटेक्चर</td><td>डेंस, ~2B</td><td>डेंस 31B</td><td>डेंस 27B</td><td>MoE 35B / ~3B सक्रिय</td><td>MoE 30B / ~3B सक्रिय</td><td>MoE 308B (ओमनी)</td></tr><tr><td>इंजन</td><td>llama.cpp</td><td>llama.cpp</td><td>vLLM int4</td><td>llama.cpp</td><td>vLLM NVFP4</td><td>llama.cpp IQ3_S</td></tr><tr><td>लैटेंसी (वॉर्म)</td><td><span class="win">1.5s</span></td><td>4.6s</td><td>5.9s</td><td><span class="win">5.3s</span></td><td>12.0s</td><td><span class="lose">61s / 209t</span></td></tr><tr><td>कोल्ड TTFB (केवल टेक्स्ट)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="lose">93s / 27t</span></td></tr><tr><td>प्रॉम्प्ट टोकन (इमेज)</td><td><span class="win">574</span></td><td><span class="win">574</span></td><td><span class="lose">5570</span></td><td>4374</td><td><span class="win">3636</span></td><td><span class="lose">5557</span></td></tr><tr><td>ईमेल चिप OCR</td><td><span class="lose">❌</span></td><td><span class="lose">❌</span></td><td><span class="win">✓</span></td><td><span class="win">✓</span></td><td><span class="win">✓</span></td><td><span class="win">✓</span></td></tr><tr><td>सभी 12 दृश्यमान स्ट्रिंग्स</td><td><span class="lose">5/12</span></td><td><span class="win">12</span></td><td><span class="win">12</span></td><td><span class="win">12</span></td><td><span class="meh">11 (ईमेल §3 में चला गया)</span></td><td><span class="win">12</span></td></tr><tr><td>अफ़ॉर्डेंस: चिप = ड्रॉपडाउन</td><td><span class="lose">छूट गया</span></td><td><span class="lose">छूट गया</span></td><td><span class="lose">छूट गया</span></td><td><span class="meh">कोष्ठक में</span></td><td><span class="win">स्पष्ट <code>Type: dropdown</code></span></td><td><span class="lose">छूट गया</span></td></tr><tr><td>रेड एरर स्टेट</td><td><span class="lose">छूट गया</span></td><td>केवल टेक्स्ट</td><td><span class="win">बॉर्डर + आइकन + टेक्स्ट</span></td><td><span class="win">बॉर्डर + आइकन + टेक्स्ट + फ्लैग</span></td><td><span class="win">बॉर्डर + आइकन + टेक्स्ट</span></td><td><span class="win">बॉर्डर + आइकन + टेक्स्ट</span></td></tr><tr><td>अनुमानित ब्लॉकर</td><td><span class="lose">नहीं</span></td><td>नहीं</td><td><span class="win">हाँ</span></td><td><span class="win">हाँ</span></td><td><span class="win">हाँ</span></td><td><span class="win">हाँ</span></td></tr><tr><td>ईमानदार "Unknowns" §6</td><td><span class="lose">नहीं</span></td><td><span class="lose">नहीं</span></td><td><span class="lose">नहीं</span></td><td><span class="win">हाँ — एकमात्र मॉडल</span></td><td><span class="lose">नहीं</span></td><td><span class="lose">नहीं</span></td></tr><tr><td>मल्टीलिंगुअल</td><td>कमजोर</td><td>आंशिक</td><td><span class="win">नेटिव</span></td><td><span class="win">नेटिव</span></td><td><span class="lose">केवल अंग्रेज़ी</span></td><td><span class="win">नेटिव (यहाँ टेस्ट नहीं)</span></td></tr></tbody></table></div>
+<h2 id="post-8">निष्कर्ष</h2>
+<p><strong>Qwen 3.6-35B-A3B ही विकल्प है</strong> सेल्फ़-होस्टेड ब्राउज़र-एजेंट विज़न के लिए। राउंड 2 का केस — सबसे तेज़, कैलिब्रेटेड अनसर्टेंटिटी वाला एकमात्र मॉडल, मल्टीलिंगुअल, कंज़्यूमर हार्डवेयर पर फिट — राउंड 3 में अक्षुण्ण बना हुआ है। IQ3_S पर MiMo V2.5 मिड-टियर है: टोकन कॉस्ट और आउटपुट क्वालिटी दोनों में लगभग Qwen 27B-dense के तुलनीय, लेकिन काफ़ी भारी लैटेंसी क्लास में और उस कैलिब्रेशन के बिना जो A3B वेरिएंट को खास बनाती है। यह एक असली मॉडल है, एक ऐसी प्रोब पर जो शायद उसके ट्रेनिंग डिस्ट्रीब्यूशन को देखते हुए कठिन है।</p>
+<h3 id="mimo-3">जहाँ MiMo फिर भी सार्थक रहेगा</h3>
+<ul><li>आपको MiMo के दावे वाले ओमनी-मोडल कवरेज (ऑडियो + वीडियो + इमेज) की ज़रूरत है, सिर्फ़ स्टैटिक स्क्रीनशॉट नहीं।</li><li>आपको मल्टी-स्टेप एजेंट ट्रेस पर MiMo का लॉन्ग-कॉन्टेक्स्ट रीज़निंग बिहेवियर चाहिए — यह प्रोब सिंगल-शॉट है और उस बारे में नहीं बोल सकता।</li><li>आप हायर क्वांट (Q4<em>K</em>M या उससे ऊपर) चलाने को तैयार हैं यह जानने के लिए कि हायर प्रिसिज़न पर §6 कैलिब्रेशन बहाल होता है या नहीं। हमें अभी नहीं पता। प्रोब इसे सस्ता बनाता है।</li></ul>
+<p>ब्राउज़र-एजेंट लूप के अंदर समर्पित सिंगल-स्क्रीनशॉट विज़न सब-कॉल के लिए, IQ3_S पर जवाब है: अभी नहीं। Pro vs Flash पोस्ट की स्पेकुलेटिव रूटिंग लेयर के लिए — इसे ऑप्ट-इन रखें, अनसर्टेंटिटी पर इस पर एस्केलेट करें, लेकिन डिफ़ॉल्ट न बनाएं।</p>
+<h2 id="post-9">आगे क्या</h2>
+<ul><li><strong>MiMo के लिए क्वांट लैडर।</strong> IQ3<em>S → Q4</em>K<em>M → Q6</em>K → Q8_0। क्या §6 कैलिब्रेशन किसी बिंदु पर बहाल होता है, या यह क्वांट आर्टिफैक्ट नहीं बल्कि मॉडल-लेवल बिहेवियर है?</li><li><strong>Qwen 3.6-35B-A3B के लिए वही लैडर।</strong> राउंड 2 का खुला सवाल — किस bpw पर कैलिब्रेटेड-अनसर्टेंटिटी बिहेवियर वापस "None" में गिरता है? फ्लोर जानना उन सभी के लिए उपयोगी है जो टाइट VRAM बजट पर मॉडल फिट करने की कोशिश कर रहे हैं।</li><li><strong>मल्टीलिंगुअल स्क्रीनशॉट।</strong> MiMo कागज़ पर मल्टीलिंगुअल है; हमने इसे तुर्की, स्पैनिश या चीनी पेजों पर टेस्ट नहीं किया है। राउंड 2 ने इस अक्ष पर Nemotron को खारिज किया बिना WebBrain यूज़र्स को कोई बेंचमार्क दिखाए; MiMo यहाँ बहाल हो सकता है।</li><li><strong>सही माप के साथ कोल्ड-स्टार्ट।</strong> इस हार्डवेयर पर कोल्ड मल्टीमोडल लैटेंसी एक असली नंबर है जिसे हमें एक्सट्रपोलेट नहीं बल्कि पब्लिश करना चाहिए।</li></ul>
+<p>प्रोब वहीं रहेगा — तीन लाइनें, एक्सटेंशन के असली सब-कॉल से मिरर पैरिटी:</p>
+<pre><code>node test/vision-probe.mjs ./shot.png http://127.0.0.1:8080  MiMo-V2.5-IQ3_S
+node test/vision-probe.mjs ./shot.png http://127.0.0.1:8080  Qwen3.6-35B-A3B
+node test/vision-probe.mjs ./shot.png http://localhost:11434/v1  llava:13b</code></pre>
+<div class="callout">
+<strong>फिर, मेथडोलॉजी की चेतावनी।</strong> एक स्क्रीनशॉट, एक क्वांट, एक इंजन। प्रोब मॉडल्स की तुलना करने का सबसे सस्ता तरीका है — जिन पेजों और क्वांट्स के बारे में आपको असल में फ़र्क़ पड़ता है उन पर — लेकिन एकल Google साइन-इन स्क्रीन हर ब्राउज़र-एजेंट वर्कलोड पर जेनेरलाइज़ नहीं होती। अगर कोई मॉडल यहां पास होकर Stripe डैशबोर्ड पर फेल हो जाता है, तो रूटिंग पॉलिसी में जोड़ने से पहले यह जानना ज़रूरी है।
+</div>
+
+    <div class="author-box">
+      <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a> द्वारा लिखित। WebBrain GPL-3.0-or-later है और <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a> पर खुला है।
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">हमारा मिशन: वेब को और स्मार्ट बनाना।</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. <a href="https://emresokullu.com" target="_blank">एमरे सोकुल्लू</a> और <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">योगदानकर्ताओं</a> द्वारा निर्मित.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/hi/">ब्राउज़र एक्सटेंशन</a>
+      <details class="wb-footer-usecases">
+        <summary>इस्तेमाल के उदाहरण<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/hi/" lang="hi" dir="auto">सहायता टीम के ईमेल में बताए गए निर्देशों पर अमल करें</a>
+          <a href="/ai-coupon-finder/hi/" lang="hi" dir="auto">एक क्लिक में कूपन कोड खोजें</a>
+          <a href="/ai-grocery-shopping/hi/" lang="hi" dir="auto">खाने का आइडिया दें, सामान कार्ट में पाएँ</a>
+          <a href="/use-cases/summarize-python-packages/hi/" lang="hi" dir="auto">PyPI पर Python पैकेज का सारांश लें</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/hi/" lang="hi" dir="auto">Wikipedia आर्टिकल से फ़्लैशकार्ड बनाएं</a>
+          <a href="/use-cases/summarize-court-opinions/hi/" lang="hi" dir="auto">Justia पर कोर्ट ओपिनियन का सारांश लें</a>
+          <a href="/use-cases/read-sec-filings/hi/" lang="hi" dir="auto">SEC EDGAR पर 10-K फ़िलिंग में नेट सेल्स जांचें</a>
+          <a href="/use-cases/summarize-pubchem-compounds/hi/" lang="hi" dir="auto">PubChem कंपाउंड का सारांश लें</a>
+          <a href="/use-cases/read-patent-claims/hi/" lang="hi" dir="auto">पेटेंट क्लेम्स सादे अंग्रेज़ी में पढ़ें</a>
+          <a href="/use-cases/extract-job-requirements/hi/" lang="hi" dir="auto">सैलरी और जॉब रिक्वायरमेंट्स निकालें</a>
+          <a href="/use-cases/summarize-property-listings/hi/" lang="hi" dir="auto">प्रॉपर्टी लिस्टिंग का सारांश लें</a>
+          <a href="/use-cases/trace-news-sources/hi/" lang="hi" dir="auto">खबर को उसके स्रोत तक ले जाएं</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/hi/" lang="hi" dir="auto">होटल के कैंसलेशन रूल्स जांचें</a>
+        </div>
+      </details>
+        <a href="/websites/">वेबसाइटों के लिए</a>
+        <a href="/desktop/hi/">डेस्कटॉप</a>
+        <a href="/research/">शोध</a>
+        <a href="/docs/hi/">दस्तावेज़</a>
+        <a href="/docs/hi/faq/">अक्सर पूछे जाने वाले प्रश्न</a>
+        <a href="/blog/">ब्लॉग</a>
+        <a href="/ambassadors/">राजदूत</a>
+        <a href="/privacy">गोपनीयता नीति</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">बग की रिपोर्ट करें</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 लाइसेंस</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">प्रेस</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass सदस्यता</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon पर WebBrain" title="Mastodon पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky पर WebBrain" title="Bluesky पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord पर WebBrain" title="Discord पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face पर WebBrain" title="Hugging Face पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>भाषा चुनें</span>
+      <a href="/blog/vision-shootout-round-3" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/vision-shootout-round-3" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/vision-shootout-round-3" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/vision-shootout-round-3" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/vision-shootout-round-3" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/vision-shootout-round-3" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/vision-shootout-round-3" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/vision-shootout-round-3" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/vision-shootout-round-3" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/vision-shootout-round-3" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/vision-shootout-round-3" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/vision-shootout-round-3" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/vision-shootout-round-3" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/vision-shootout-round-3" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/vision-shootout-round-3" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/vision-shootout-round-3" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/vision-shootout-round-3" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/vision-shootout-round-3" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/vision-shootout-round-3" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/vision-shootout-round-3" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/vision-shootout-round-3" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/vision-shootout-round-3" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/vision-shootout-round-3","hi":"/blog/hi/vision-shootout-round-3","es":"/blog/es/vision-shootout-round-3","fr":"/blog/fr/vision-shootout-round-3","tr":"/blog/tr/vision-shootout-round-3","zh":"/blog/zh/vision-shootout-round-3","ru":"/blog/ru/vision-shootout-round-3","uk":"/blog/uk/vision-shootout-round-3","ar":"/blog/ar/vision-shootout-round-3","ja":"/blog/ja/vision-shootout-round-3","ko":"/blog/ko/vision-shootout-round-3","id":"/blog/id/vision-shootout-round-3","th":"/blog/th/vision-shootout-round-3","ms":"/blog/ms/vision-shootout-round-3","tl":"/blog/tl/vision-shootout-round-3","he":"/blog/he/vision-shootout-round-3","pt":"/blog/pt/vision-shootout-round-3","vi":"/blog/vi/vision-shootout-round-3","bn":"/blog/bn/vision-shootout-round-3","fa":"/blog/fa/vision-shootout-round-3","nl":"/blog/nl/vision-shootout-round-3","de":"/blog/de/vision-shootout-round-3","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

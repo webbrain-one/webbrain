@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' murshid: https: http: data:; style-src 'self'; script-src 'self'">
+<title>{{t:page.easel.title}}</title>
+<link rel="stylesheet" href="pages.css">
+</head>
+<body data-page="easel">
+<main class="wrap wide">
+  <div class="mark"><img src="murshid://assets/icons/murshid.svg" alt=""><span lang="en" dir="ltr">Murshid</span></div>
+  <h1>{{rich:page.easel.heading}}</h1>
+  <p class="lede">{{t:page.easel.lede}}</p>
+
+  <div class="easel-toolbar">
+    <select id="easel-select" aria-label="{{t:page.easel.title}}"></select>
+    <input id="easel-title" type="text" dir="auto" maxlength="120" aria-label="{{t:page.easel.title}}">
+    <button class="button" id="easel-new" type="button">{{t:page.easel.new}}</button>
+    <button class="button" id="easel-add-note" type="button">{{t:page.easel.addNote}}</button>
+    <button class="button" id="easel-capture" type="button">{{t:page.easel.captureTab}}</button>
+    <button class="button" id="easel-draw-toggle" type="button">{{t:page.easel.draw}}</button>
+    <button class="button" id="easel-clear-draw" type="button">{{t:page.easel.clearDraw}}</button>
+    <button class="button primary" id="easel-save" type="button" disabled>{{t:page.easel.save}}</button>
+  </div>
+
+  <p class="warn" id="easel-capture-error" role="alert" hidden>{{t:page.easel.captureFailed}}</p>
+  <div id="easel-stage">
+    <canvas id="easel-canvas" width="1100" height="620"></canvas>
+    <div id="easel-items"></div>
+  </div>
+</main>
+<script src="pages.js"></script>
+</body>
+</html>

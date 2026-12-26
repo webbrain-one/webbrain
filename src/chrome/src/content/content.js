@@ -7397,6 +7397,7 @@
             messageIds: Object.freeze([...dispatch.nativeChatMessageBaseline.messageIds]) }) : null,
       ...(Array.isArray(dispatch.existingMessageIds) ? { existingMessageIds: [...dispatch.existingMessageIds] } : {}),
       twitterEmptyConversationBaseline: dispatch.twitterEmptyConversationBaseline === true,
+      requireSocialDm: dispatch.requireSocialDm === true,
       gmailComposeFlow: dispatch.gmailComposeFlow === true,
       composerSubject: String(dispatch.composerSubject || ''),
       composerSubjectAvailable: dispatch.composerSubjectAvailable === true,
@@ -7595,6 +7596,7 @@
       bindDispatch: false,
       expectedDispatchTarget: expected.actionTarget,
       expectedComposer: expected.composer,
+      requireSocialDm: expected.requireSocialDm,
       adapterName: expected.adapterName,
       expectedRecipients: expected.expectedRecipients,
       supportsRecipientSets: expected.supportsRecipientSets,
@@ -9788,6 +9790,8 @@
       };
       const addStrongIdentity = (el) => {
         if (!visible(el) || editable(el) || el.closest?.('input,textarea,[contenteditable="true"]')) return;
+        if (params.requireSocialDm && !twitterConversation
+            && el.closest('[data-testid="convoScreen"]') !== composer.closest('[data-testid="convoScreen"]')) return;
         if (!inConversationHeaderBand(el) || independentScrollableRegion(el, composer)) return;
         const text = compact(
           el.getAttribute?.('aria-label')
@@ -10332,6 +10336,46 @@
         params.expectedMessageBody,
         composer,
       );
+      // A nearby button alone does not distinguish a private send from a
+      // public post. Only issue a DM binding inside the app's own conversation,
+      // and repeat this proof when consuming the token just before dispatch.
+      if (params.requireSocialDm === true) {
+        const nativeDmAction = () => {
+          if (!messageSend || strongRecipients.length !== 1 || window !== window.top
+              || location.protocol !== 'https:' || !visible(composer)) return false;
+          const host = location.hostname.replace(/^www\./, '');
+          const xChat = (host === 'x.com' || host === 'twitter.com') && twitterConversation
+            && twitterBaselineComplete && composer.matches('textarea[data-testid="dm-composer-textarea"]');
+          // The chat-input- suffix is a React id. The URL, conversation
+          // pane and recipient identify the chat across the two probes.
+          const bskyChat = host === 'bsky.app' && /^\/messages\/[a-z0-9_-]+\/?$/i.test(location.pathname)
+            && composer.closest('[id^="chat-input-"]')?.closest('[data-testid="convoScreen"]');
+          if (bskyChat && composerCandidates.some(other => other !== composer
+              && other.closest('[data-testid="convoScreen"]'))) return false;
+          if ((!xChat && !bskyChat) || composer.closest('form,dialog,[role="dialog"],[role="alertdialog"],[role="log"],article,[inert]')) return false;
+          if (tool === 'press_keys') return args.key === 'Enter' && Number(args.repeat ?? 1) === 1
+            && dispatchTarget === composer && document.activeElement === composer;
+          if (tool !== 'click' && tool !== 'click_ax') return false;
+          const send = dispatchTarget?.closest('button,[role="button"]');
+          if (!visible(send) || send.disabled || send.getAttribute('aria-disabled') === 'true'
+              || send.closest('form,dialog,[role="dialog"],[role="alertdialog"],[role="log"],[role="feed"],article,[inert],[hidden],[contenteditable="true"]')
+              || send.matches('[form],[formaction],[onclick],[data-action],[command],[commandfor],[aria-haspopup]')
+              || send.querySelector('a,button,input,[role="button"],[onclick],[data-action]')
+              || (bskyChat && send.closest('[data-testid="convoScreen"]') !== bskyChat)) return false;
+          // The editor and Send must share a local container, not just a
+          // conversation screen or a position near the bottom of the page.
+          const owner = _messageRecipientUploadOwner(send, composer);
+          if (!owner || owner === bskyChat || send.closest('footer') !== composer.closest('footer')
+              || owner.querySelector('[role="log"],[role="feed"],[data-testid^="tweetTextarea_"],[data-testid="composerTextInput"]')
+              || composerCandidates.some(other => other !== composer && owner.contains(other))) return false;
+          const marker = send.getAttribute('data-testid');
+          if (marker) return xChat && /^(?:dmComposerSendButton|dm-composer-send-button)$/.test(marker);
+          const captions = [send.getAttribute('aria-label'), send.innerText, send.title].map(_pageReadingText).filter(Boolean);
+          return captions.length > 0 && captions.every(value => _messageControlReading(value) === 'send');
+        };
+        if (!nativeDmAction()) return { success: false, conclusive: false, messageSend: null,
+          reasonCode: 'private_message_unverified', identityCandidates: [] };
+      }
       const messageRecipientDispatchToken = params.bindDispatch === true
         && messageSend === true
         && (tool === 'upload_file' || !!messageBody)
@@ -10341,6 +10385,7 @@
           : strongRecipients.length === 1)
           || (params.allowUnidentifiedRecipient === true && strongRecipients.length === 0 && tool !== 'upload_file'))
         ? _rememberMessageRecipientDispatchBinding(composer, strongRecipients, {
+            requireSocialDm: params.requireSocialDm === true,
             allowUnidentified: params.allowUnidentifiedRecipient === true && strongRecipients.length === 0,
             tool,
             args,
@@ -10402,7 +10447,8 @@
         strongRecipientCandidates: strongRecipients.slice(0, 16),
         observedRecipientCandidates: observedRecipientCandidates.slice(0, 16),
         ...(messageRecipientDispatchToken
-          ? { messageRecipientDispatchBinding: { token: messageRecipientDispatchToken } }
+          ? { messageRecipientDispatchBinding: { token: messageRecipientDispatchToken,
+            ...(params.requireSocialDm === true ? { socialDm: true } : {}) } }
           : {}),
       };
     } catch (error) {

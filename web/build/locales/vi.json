@@ -199,7 +199,7 @@
   "features.multi_provider.title": "LLM đa nhà cung cấp",
   "features.multi_provider.desc": "Hoạt động với llama.cpp, OpenAI, Claude và OpenRouter cục bộ. Sử dụng mô hình ưa thích của bạn — hoặc chạy hoàn toàn ngoại tuyến với AI cục bộ.",
   "features.privacy.title": "Quyền riêng tư đầu tiên",
-  "features.privacy.desc": "Các yêu cầu gửi đến mô hình cục bộ vẫn ở trên thiết bị của bạn. Nhà cung cấp đám mây nhận nội dung bạn gửi. Tùy chọn «Giúp cải thiện WebBrain» của Compass được bật mặc định và có thể chia sẻ các tương tác đủ điều kiện để cải thiện và huấn luyện. Bạn có thể tắt tùy chọn này trong Cài đặt. Hoàn toàn mã nguồn mở.",
+  "features.privacy.desc": "Các yêu cầu gửi đến mô hình cục bộ vẫn ở trên thiết bị của bạn. Nhà cung cấp đám mây nhận nội dung bạn gửi. Tùy chọn «Giúp cải thiện WebBrain» của Compass mặc định bị tắt. Nếu bạn bật tùy chọn này trong Cài đặt, Compass có thể chia sẻ các tương tác đủ điều kiện để cải thiện và huấn luyện. Hoàn toàn mã nguồn mở.",
   "features.smart_context.title": "Bối cảnh thông minh",
   "features.smart_context.desc": "Quản lý bối cảnh tự động ngăn chặn tình trạng tràn mã thông báo. Cắt bớt lịch sử hội thoại một cách thông minh và giới hạn đầu ra của công cụ để đảm bảo các phiên diễn ra suôn sẻ, không bị gián đoạn.",
   "features.vision.title": "Mô hình tầm nhìn chuyên dụng",

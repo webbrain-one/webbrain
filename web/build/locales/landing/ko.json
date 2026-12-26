@@ -1,0 +1,2768 @@
+{
+  "chrome": {
+    "star_github": "GitHub에서 별표 주기",
+    "how_title": "작동 방식",
+    "what_it_does": "무엇을 할 수 있나요",
+    "what_people_use": "사람들이 이렇게 사용합니다",
+    "go_deeper": "더 깊이 살펴보기",
+    "tutorial_kicker": "튜토리얼 & 연동",
+    "questions_answered": "질문에 답합니다",
+    "spotlight_watch_duration": "{duration}초 안내 영상 보기",
+    "spotlight_offline": "오프라인 키트 둘러보기",
+    "spotlight_apocalypse_title": "아포칼립스 모드",
+    "main_nav_aria": "주요 탐색",
+    "firefox_label": "Firefox에 추가 — 무료",
+    "edge_label": "Edge에 추가 — 무료",
+    "edge_label_other": "다운로드 옵션 보기",
+    "watch_film": "영상 보기",
+    "film_aria": "아포칼립스 모드 영상",
+    "close_video_aria": "영상 닫기",
+    "film_video_aria": "아포칼립스 모드 속 WebBrain",
+    "film_note_before": "현재 버전에서는 다음으로 이동하세요:",
+    "film_note_link": "설정 → 오프라인 → 아포칼립스 모드 열기",
+    "kit_heading": "당신의 오프라인 키트",
+    "kit_aria": "오프라인 키트 둘러보기",
+    "kit_tab_prepare": "떠나기 전에",
+    "kit_tab_offline": "오프라인",
+    "kit_chat_title": "로컬 채팅",
+    "kit_chat_prepared": "아포칼립스 모드에서 텍스트 모델을 선택하고 다운로드가 끝날 때까지 기다리세요. 연결이 끊기기 전에 미리 질문도 해 보세요.",
+    "kit_chat_disconnected": "로컬 모델에 지문 설명이나 글 개요를 요청하세요. 호스팅 모델은 여전히 연결이 필요합니다.",
+    "kit_vision_title": "로컬 비전",
+    "kit_vision_prepared": "이미지를 읽을 수 있는 모델을 선택하거나, 지원되는 기기에서 별도의 로컬 비전 모델을 설정하세요.",
+    "kit_vision_disconnected": "기기에서 실행 중인 이미지 지원 모델로 도해를 읽거나 스크린샷에 대해 질문하세요.",
+    "kit_wiki_title": "Wikipedia",
+    "kit_wiki_prepared": "언어를 선택하고 파일 크기를 확인한 뒤 다운로드를 확정하세요. 직접 준비한 ZIM 아카이브도 가져올 수 있습니다.",
+    "kit_wiki_disconnected": "다운로드한 판을 검색하고 전체 기사를 읽으세요. AI 모델이 실행 중이 아니어도 아카이브는 동작합니다.",
+    "kit_emergency_title": "비상 키트",
+    "kit_emergency_prepared": "핵심 설정을 마쳤다면 비상 키트를 열고 보관할 추가 참고 자료를 선택하세요.",
+    "kit_emergency_disconnected": "미리 저장해 둔 교과서, 참고 PDF, 추가 Wikipedia 판을 열어 보세요.",
+    "kit_setup_before": "연결된 상태에서 WebBrain의",
+    "kit_setup_strong": "설정 → 오프라인 → 아포칼립스 모드 열기",
+    "kit_setup_after": "을(를) 미리 열어 두세요.",
+    "kit_setup_guide": "설정 가이드",
+    "uc_feature_preview": "기능 미리보기",
+    "uc_read_docs": "문서 읽기",
+    "uc_follow_along": "직접 따라하기",
+    "uc_demo_details": "데모 상세 정보",
+    "uc_transcript_credits": "전사문 & 크레딧",
+    "uc_video_transcript": "영상 전사문",
+    "uc_what_video_shows": "영상이 보여주는 것",
+    "uc_more_use_cases": "더 많은 사용 사례",
+    "uc_open_video": "영상 열기",
+    "uc_caption_narrated": "{duration}초 · 영어 내레이션 & 자막",
+    "uc_caption_plain": "{duration}초 · 영어 자막",
+    "uc_music_prefix": "음악 “Switch” — WebBrain, 다음에 따라 편집 및 믹싱:",
+    "uc_disclosure": "이 편집된 안내 영상에는 AI 합성 음성이 사용되었습니다."
+  },
+  "relatedTitle": "WebBrain을 사용하는 더 많은 방법",
+  "closing": {
+    "title": "무료, 오픈 소스 — 1분 만에 브라우저에서",
+    "body": "WebBrain은 GPL-3.0-or-later 라이선스로 Chrome, Edge, Firefox에서 동작하며 계정이 필요 없습니다. 로컬 모델까지, 원하는 모델을 가져오세요.",
+    "cta": "Chrome에 추가 — 무료",
+    "github": "GitHub에서 별표 주기"
+  },
+  "pages": [
+    {
+      "comparisons": [
+        {
+          "heading": "WebBrain과 Monica 비교: 브라우저 프롬프트 재사용",
+          "columns": [
+            "작업",
+            "WebBrain",
+            "Monica"
+          ],
+          "rows": [
+            [
+              "프롬프트 저장",
+              "프롬프트에 이름을 붙여 텍스트를 저장하세요. 이 기기에는 최대 50개.",
+              "개인 프롬프트를 만들거나 공개 프롬프트를 즐겨찾기에 추가합니다."
+            ],
+            [
+              "다시 찾기",
+              "`/prompts review`를 입력해 프롬프트 이름과 본문에서 “review”를 검색하세요.",
+              "`/`를 입력하거나 채팅창의 프롬프트 라이브러리 버튼을 누릅니다."
+            ],
+            [
+              "맞춰 쓰기",
+              "프롬프트를 초안으로 넣고 현재 페이지에 맞게 고친 뒤 보내세요.",
+              "템플릿의 질문에 답합니다. 다룰 주제나 쓸 언어 같은 항목입니다."
+            ]
+          ],
+          "note": "예를 들어 “갱신일, 취소 가능 기간, 요금을 적어 줘.”를 저장해 두면, 각 업체 페이지에 삽입하고 확인하고 싶은 조건을 덧붙일 수 있습니다.",
+          "sources": "[Monica의 채팅·프롬프트 라이브러리 안내](https://monica.im/help/Features/Chat)와 [Monica의 프롬프트 템플릿](https://monica.im/help/Features/Prompt/Prompt_template)을 참고하세요."
+        }
+      ],
+      "slug": "ai-browser-agent",
+      "featuredGuide": "make-flashcards-from-wikipedia",
+      "featureTools": true,
+      "intent": "AI 브라우저 에이전트",
+      "title": "당신이 이미 일하는 곳에서 동작하는 AI 브라우저 에이전트",
+      "metaTitle": "AI 브라우저 에이전트 — Chrome, Edge & Firefox용 무료 오픈 소스 | WebBrain",
+      "metaDescription": "WebBrain은 Chrome, Edge, Firefox용 무료 오픈 소스 AI 브라우저 에이전트입니다. 페이지를 읽고, 질문에 답하고, 데이터를 추출하고, 사용자의 승인으로 작업을 마칩니다. 로컬 모델(Ollama, LM Studio, llama.cpp)이나 OpenAI 호환 API와 함께 동작합니다.",
+      "lede": "WebBrain은 브라우저 사이드패널에 산다. 지금 보고 있는 페이지를 읽고, 그 페이지에 대해 답하고, 구조화된 데이터를 꺼내고, 대신 클릭·입력·이동을 하며 여러 단계의 작업을 수행한다. 무료이고 오픈 소스이며, 로컬 모델로 직접 돌릴 수 있다.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-browser-agent.mp4",
+        "poster": "/assets/landing/ai-browser-agent-poster.jpg",
+        "caption": "WebBrain이 검토용으로 샘플 워크숍 양식을 작성하고, 런던 부동산 매물에서 연 관리비를 찾는 모습을 보세요."
+      },
+      "steps": [
+        {
+          "title": "확장 프로그램 설치",
+          "body": "클릭 한 번으로 Chrome, Edge 또는 Firefox에 WebBrain을 추가하세요. 계정도 설정 마법도 없습니다. 사이드패널을 열면 지금 보고 있는 어떤 페이지에서든 바로 준비됩니다."
+        },
+        {
+          "title": "묻거나, 실행하거나",
+          "body": "묻기 모드는 현재 페이지를 읽고 아무것도 바꾸지 않은 채 답합니다. 실행 모드는 일을 해냅니다: 클릭, 입력, 스크롤, 이동, 탭 열기. 모드는 당신이 묻는 말로 정해집니다 — 페이지가 에이전트를 말려들게 해 실행하게 할 수는 없습니다."
+        },
+        {
+          "title": "제어는 당신의 손에",
+          "body": "결과가 큰 동작 — 양식 제출, 결제, 게시, 삭제 — 은 당신의 승인을 기다립니다. 모든 실행은 단계가 그대로 보이고, 언제든 멈추고 정확히 무슨 일이 있었는지 볼 수 있습니다."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "어떤 페이지든 이해합니다",
+          "body": "기사, 대시보드, 양식, SPA, PDF — WebBrain은 HTML 소스가 아닌 실제 접근성 트리를 읽기에, 당신 눈에 보이는 것을 그대로 봅니다."
+        },
+        {
+          "title": "여러 단계 작업",
+          "body": "명령 한 문장이 실행이 됩니다: 이동하고, 작성하고, 추출하고, 탭을 넘어 비교하고, 출처와 함께 보고합니다."
+        },
+        {
+          "title": "어떤 모델이든 가져오세요",
+          "body": "Ollama, LM Studio, llama.cpp, OpenAI, Claude, OpenRouter 또는 OpenAI 호환 엔드포인트 — 언제든 전환할 수 있습니다."
+        },
+        {
+          "title": "오픈 소스",
+          "body": "GPL-3.0-or-later. 코드를 살펴보고, 기기 밖으로 나가는 것을 감사하고, 포크하고, 셀프 호스팅하세요."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "조사와 비교",
+          "body": "여러 사이트를 열고 읽어, 추측이 아니라 출처가 있는 답변을 얻으세요."
+        },
+        {
+          "title": "양식과 백오피스 잡무",
+          "body": "반복 입력, CMS 업데이트, 티켓 항목 — 작업은 한 번만 설명하면 됩니다."
+        },
+        {
+          "title": "부르면 오는 데이터",
+          "body": "어떤 페이지에서든 표, 목록, 카탈로그를 꺼내 복사할 수 있게 준비합니다."
+        },
+        {
+          "title": "읽기 보조",
+          "body": "지금 눈앞의 페이지에서 요약, 번역, 질문에 대한 답변을 얻으세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "AI 브라우저 에이전트란 무엇인가요?",
+          "a": "언어 모델을 사용해 사람처럼 웹 브라우저를 다루는 소프트웨어입니다: 페이지를 읽고, 클릭하고, 입력하고, 이동하고, 결과를 보고합니다. WebBrain은 당신의 실제 브라우저 안에서 확장 프로그램으로 실행되므로 로그인, 쿠키, 북마크를 그대로 씁니다 — 설정할 별도 헤드리스 인스턴스는 없습니다."
+        },
+        {
+          "q": "Claude in Chrome이나 OpenAI의 에이전트와 WebBrain은 무엇이 다른가요?",
+          "a": "WebBrain은 무료 오픈 소스이고, Chrome, Edge, Firefox에서 동작하며, 완전 로컬 모델을 포함해 당신이 고른 모델으로 실행됩니다. 특정 업체의 클라우드에 잠기지 않고, 에이전트를 쓰라고 요구하는 구독도 없습니다."
+        },
+        {
+          "q": "AI 브라우저 에이전트에 구독이 필요한가요?",
+          "a": "아닙니다. WebBrain 자체는 무료(GPL-3.0)입니다. 가져온 모델 비용만 들 뿐이고 — Ollama, LM Studio, llama.cpp를 쓰면 모델도 무료입니다."
+        },
+        {
+          "q": "AI가 내 브라우저를 조작하게 맡겨도 안전한가요?",
+          "a": "WebBrain은 기본적으로 읽기 전용 묻기 모드입니다. 실행은 단계별로 눈에 보이고 중단할 수 있으며, 위험한 몇 가지에는 강한 가드가 거부합니다: 잘못된 채팅 수신인, 데이터 삭제, 결제, 자격 증명 조작, 시키지 않은 게시. 모든 검사는 [보안 모델](/docs/safety/) 문서에 정리되어 있습니다."
+        },
+        {
+          "q": "로그인이 필요한 사이트에서도 동작하나요?",
+          "a": "네 — 로그인한 브라우저 안에서 실행됩니다. Gmail, LinkedIn, 사내 대시보드, 유료 페이지 모두 이미 갖고 있는 세션으로 동작합니다."
+        }
+      ],
+      "tutorial": {
+        "title": "몇 분 만에 WebBrain 설정",
+        "href": "/docs/settings/",
+        "body": "설치하고, 모델을 고르고, 첫 작업을 실행하세요 — 스크린샷과 함께."
+      }
+    },
+    {
+      "slug": "automate-chrome-with-ai",
+      "featureTools": true,
+      "intent": "브라우저 자동화",
+      "title": "AI로 Chrome 자동화 — 코드도 Selenium도 없이",
+      "metaTitle": "AI로 Chrome 자동화 — 무료 오픈 소스 브라우저 자동화 | WebBrain",
+      "metaDescription": "사이드패널에서 AI로 Chrome을 자동화하세요: WebBrain은 당신이 로그인한 실제 브라우저에서 클릭, 입력, 이동, 쿠키 배너 닫기, 양식 작성을 수행합니다. 스크립트도 드라이버도 유지보수도 없습니다. 무료 오픈 소스.",
+      "lede": "작업을 평범한 말로 설명하세요. WebBrain은 자동화 프레임워크가 쓰는 것과 같은 디버깅 프로토콜로 Chrome(그리고 Edge, Brave, Vivaldi, Firefox)을 움직입니다 — 다만 사이드패널에서, 기존 로그인을 그대로 써서, 쓰거나 유지할 것 없이.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/automate-chrome-with-ai.mp4",
+        "poster": "/assets/landing/automate-chrome-with-ai-poster.jpg",
+        "caption": "WebBrain이 두 페이지에 걸친 Show HN 게시물 60개를 비교하고, 점수 동점을 깨고 댓글이 가장 많은 토론을 여는 모습."
+      },
+      "steps": [
+        {
+          "title": "해야 할 일을 말하세요",
+          "body": "\u201c이 업체 양식을 내 프로필로 채워서 제출해 줘.\u201d 사이드패널에 명령 한 줄이면 됩니다 — 셀렉터도 테스트 하네스도 없이."
+        },
+        {
+          "title": "WebBrain이 페이지를 움직입니다",
+          "body": "버튼, 입력창, 선택상자, 메뉴, 대화상자처럼 페이지의 실제 컨트롤을 읽고, Chrome 디버깅 프로토콜로 클릭·입력·제출을 수행합니다. 페이지를 추론하기 전에 쿠키 배너부터 닫습니다."
+        },
+        {
+          "title": "중요한 것은 승인하세요",
+          "body": "기본은 읽기 전용이고, 제출·결제·게시는 당신의 OK를 기다립니다. 어떤 실행이든 도중에 멈출 수 있고, 반복할 작업은 워크플로로 저장해 클릭 한 번으로 다시 실행할 수 있습니다."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "당신의 실제 브라우저",
+          "body": "로그인한 세션, 확장 프로그램, 북마크, 기록 — 빈 헤드리스 프로필이 아니라 당신이 멈춘 자리에서 시작하는 자동화입니다."
+        },
+        {
+          "title": "양식, 대화상자, 업로드",
+          "body": "날짜 선택기, 드롭다운, 확인 대화상자, 파일 업로드까지 꼼수가 아닌 일급 동작으로 처리합니다."
+        },
+        {
+          "title": "반복 가능한 워크플로",
+          "body": "성공한 실행을 매개변수가 있는 워크플로로 컴파일해, 나중에 사이드패널이나 [워크플로 편집기](/workflow-editor/)에서 다시 실행하세요."
+        },
+        {
+          "title": "어떤 모델이든",
+          "body": "로컬 Ollama 모델로 무료로 자동화를 돌리고, 까다로운 사이트에는 프런티어 모델을 쓰세요."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "반복적인 양식 입력",
+          "body": "업체 포털, HR 시스템, 티켓 큐 — 한 번 입력하면 영원히 재실행."
+        },
+        {
+          "title": "CMS와 백오피스 업데이트",
+          "body": "WordPress, Ghost, Drupal, Shopify 등 사이트 어댑터는 안전할 때 공식 API를 우선합니다."
+        },
+        {
+          "title": "사이트를 넘나드는 잡무",
+          "body": "가격 비교, 이메일 내용을 양식으로 옮기기, 세 탭에 같은 것 작성하기."
+        },
+        {
+          "title": "당신의 브라우저를 모는 코딩 에이전트",
+          "body": "[MCP 서버](/docs/mcp/)로 Claude Code, Codex, Cursor가 로그인한 탭에서 작업을 돌릴 수 있습니다."
+        }
+      ],
+      "faq": [
+        {
+          "q": "코드 없이 AI로 Chrome을 자동화하려면 어떻게 하나요?",
+          "a": "WebBrain 확장 프로그램을 설치하고 사이드패널에 작업을 설명하세요. Playwright, Selenium, browser-use 스크립트와 달리 쓰거나, 돌리거나, 유지할 것이 없습니다: 에이전트가 라이브 페이지를 읽고 페이지가 바뀌면 적응합니다."
+        },
+        {
+          "q": "내가 로그인한 상태에서 AI가 Chrome을 자동화할 수 있나요?",
+          "a": "네. WebBrain은 당신 자신의 Chrome 프로필 안에서 실행되므로 Gmail, LinkedIn, 대시보드, 인트라넷이 이미 갖고 있는 세션으로 동작합니다 — 헤드리스 로그인도, 봇 탐지와의 숨바꼭질도 없습니다."
+        },
+        {
+          "q": "쿠키 배너와 팝업도 처리하나요?",
+          "a": "동의 배너(OneTrust, Cookiebot, Didomi, Quantcast)는 에이전트가 페이지를 추론하기 전에 자동으로 닫힙니다. 유료 월페이저는 넘어간 척 지어내지 않고 감지해 정직하게 보고합니다."
+        },
+        {
+          "q": "자동화를 나중에 다시 실행할 수 있나요?",
+          "a": "네. 성공한 실행은 선언된 매개변수를 가진 워크플로로 컴파일되어 Chrome이나 Firefox에서 다시 실행됩니다 — 같은 정의가 양쪽 모두에서 동작합니다."
+        },
+        {
+          "q": "비용은 얼마인가요?",
+          "a": "WebBrain은 무료 오픈 소스(GPL-3.0)입니다. 모델은 자유롭게 가져오세요: 로컬 Ollama, LM Studio, llama.cpp는 비용이 없고, 클라우드 모델은 기존처럼 과금됩니다."
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain MCP 서버",
+        "href": "/docs/mcp/",
+        "body": "같은 자동화를 Claude, ChatGPT 또는 모든 MCP 클라이언트에서 구동하세요."
+      }
+    },
+    {
+      "slug": "apocalypse-mode",
+      "intent": "오프라인 AI와 Wikipedia",
+      "title": "아포칼립스 모드",
+      "metaTitle": "아포칼립스 모드 — 오프라인 Wikipedia와 로컬 AI | WebBrain",
+      "metaDescription": "인터넷 중단에 대비해 WebBrain을 준비하세요. Wikipedia를 다운로드하고, 로컬 채팅과 비전을 설정하고, 참고 자료를 브라우저에서 오프라인으로 이용할 수 있게 유지하세요.",
+      "lede": "연결되어 있을 때 Wikipedia와 로컬 AI 모델을 다운로드하세요. 신호가 사라진 뒤에도 읽고 질문할 수 있습니다.",
+      "faq": [
+        {
+          "q": "인터넷이 끊기기 전에 무엇을 해야 하나요?",
+          "a": "온라인 상태에서 아포칼립스 모드를 켜세요. 필요한 다운로드를 끝낸 뒤 Wi-Fi를 끄고 기사 열기와 질문 시도를 해 보세요. 기기 전원은 여전히 필요합니다."
+        },
+        {
+          "q": "AI 모델 없이도 사용할 수 있나요?",
+          "a": "네. 모델 없이도 다운로드한 Wikipedia 아카이브를 검색하고 읽을 수 있습니다. 오프라인에서 답변을 생성하려면 동작하는 로컬 모델이 필요합니다. 라이브 사이트, 클라우드 모델, 새 다운로드는 여전히 인터넷이 필요합니다."
+        },
+        {
+          "q": "용량은 얼마나 필요한가요?",
+          "a": "각 다운로드를 확정하기 전에 표시되는 크기를 확인하세요. 모델은 수 기가바이트에 달할 수 있습니다. Wikipedia 판은 언어와 이미지 포함 여부에 따라 크기가 다릅니다. 이미 갖고 있는 호환 .zim 파일을 가져올 수도 있습니다."
+        },
+        {
+          "q": "아포칼립스 모드는 Firefox에서도 되나요?",
+          "a": "Firefox는 오프라인 라이브러리를 지원합니다. 내장 WebGPU 모델은 지원되는 Chromium 브라우저와 호환되는 하드웨어가 필요합니다. Firefox에서 오프라인 채팅을 하려면 [로컬 모델 프로바이더](/local-ai-browser/)를 연결하세요."
+        },
+        {
+          "q": "왜 오프라인 브라우저 도구를 만들었나요?",
+          "a": "인터넷이 끊기면 검색도 클라우드 AI도 끊깁니다. [아포칼립스 모드 뒤의 이야기](/blog/why-we-built-apocalypse-mode/)와 오프라인 라이브러리가 어떻게 만들어졌는지 읽어 보세요."
+        }
+      ],
+      "closing": {
+        "title": "신호가 끊기기 전에 미리 해 보세요.",
+        "body": "WebBrain에서 설정 → 오프라인을 열면 시작할 수 있습니다. [재난 대비 가이드(영어)](/blog/doomsday-preparedness-guide)에서 설정 단계별 화면과 인쇄용 가족 비상 계획표를 확인하세요."
+      }
+    },
+    {
+      "slug": "local-ai-browser",
+      "offlineGuide": true,
+      "intent": "로컬 AI 브라우저",
+      "title": "AI 에이전트를 로컬에서 돌리다 — 페이지는 기기를 벗어나지 않습니다",
+      "metaTitle": "AI 브라우저 에이전트 로컬 실행 — 프라이빗, 오프라인, 무료 | WebBrain",
+      "metaDescription": "Ollama, LM Studio, llama.cpp로 브라우저 AI 에이전트를 완전 오프라인으로 실행하세요. WebBrain은 페이지, 프롬프트, 기록을 기기에만 둡니다 — 클라우드도 API 키도 구독도 없습니다. 아포칼립스 모드에서는 인터넷 없이도 동작합니다.",
+      "lede": "WebBrain을 로컬 모델에 향하게 하면 읽기, 계획, 실행으로 이어지는 에이전트 루프 전체가 당신의 하드웨어에서 돌아갑니다. API 키도, 토큰당 비용도, 기기 밖으로 나가는 페이지 내용도 없습니다. 인터넷이 끊길 때조차 다운로드한 Wikipedia 판으로 계속 동작합니다.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/local-ai-browser.mp4",
+        "poster": "/assets/landing/local-ai-browser-poster.jpg",
+        "caption": "WebBrain 설정을 열고, 실행 중인 llama.cpp 서버에서 모델을 불러와 연결을 테스트하고 채팅 모델로 선택하는 모습."
+      },
+      "steps": [
+        {
+          "title": "로컬 런타임 설치",
+          "body": "Ollama, LM Studio 또는 llama.cpp. `ollama pull gemma3:27b` 한 줄이면 되거나 데스크톱 앱으로 설치하세요. [프로바이더 가이드](/docs/providers/)에 검증된 모델과 VRAM이 정리되어 있습니다."
+        },
+        {
+          "title": "WebBrain을 연결하세요",
+          "body": "설정에서 프로바이더를 고르고 루프백 엔드포인트(`http://localhost:11434`)를 붙여넣으세요. 나머지는 그대로입니다: 같은 에이전트가 이제 당신의 GPU에서 돌아갑니다."
+        },
+        {
+          "title": "오프라인 우선으로 작업하세요",
+          "body": "모든 것을 기기에 둔 채로 묻고, 추출하고, 자동화하세요. 토큰을 아끼는 프롬프트, 압축된 스크린샷, 정리된 컨텍스트가 작은 GPU도 실용적으로 만듭니다."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "구조적으로 프라이빗",
+          "body": "로컬 프로바이더를 쓰면 페이지 내용, 프롬프트, 기록이 기기를 결코 벗어나지 않습니다. 모든 바이트의 흐름을 그려 낸 [프라이버시 & 데이터 흐름 문서](https://github.com/webbrain-one/webbrain/blob/main/docs/privacy-and-data-flow.md)도 있습니다."
+        },
+        {
+          "title": "로컬 비전도",
+          "body": "계획용 빠른 텍스트 모델과 스크린샷 읽기용 로컬 비전 모델을 조합하세요 — 전용 비전 설정은 llama.cpp와 Ollama 멀티모달 모델에서 동작합니다."
+        },
+        {
+          "title": "구독 없음",
+          "body": "API 청구서는 곧 전기요금입니다. 당신의 하드웨어에서 무제한 실행."
+        },
+        {
+          "title": "아포칼립스 모드",
+          "body": "인터넷이 끊긴 동안에도 Wikipedia, 로컬 채팅, 선별한 참고 자료를 이용할 수 있게 유지하세요. [설정 가이드를 읽으세요](/docs/apocalypse-mode/)."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "민감한 업무",
+          "body": "의료, 법률, 금융: 제3자 API로 보내서는 안 되는 문서와 대시보드."
+        },
+        {
+          "title": "굳게 잠긴 기기",
+          "body": "루프백 엔드포인트만 허용되는 기업 또는 에어갭 환경."
+        },
+        {
+          "title": "한계 비용 0",
+          "body": "토큰 눈금을 지켜보지 않고 하루 종일 자동화하세요."
+        },
+        {
+          "title": "모델 가지고 놀기",
+          "body": "GGUF와 양자화를 자유롭게 바꿔도 — 에이전트 계약은 그대로입니다."
+        }
+      ],
+      "faq": [
+        {
+          "q": "어떤 로컬 모델이 브라우저 에이전트와 동작하나요?",
+          "a": "당신 하드웨어에 올라가는 도구 호출 지원 모델입니다: Gemma 3/4, Qwen 3, Mistral, DeepSeek, 그리고 비전 지원 LFM2.5-VL 또는 Qwen-VL — Ollama, LM Studio, llama.cpp가 서빙하는 것이라면 무엇이든. [프로바이더 가이드](/docs/providers/)에 VRAM별로 검증된 선택지를 정리했습니다."
+        },
+        {
+          "q": "GPU가 꼭 필요한가요?",
+          "a": "있으면 유리하지만 필수는 아닙니다. WebBrain은 토큰을 아낍니다: 컴팩트한 프롬프트, 작은 도구 세트, 반복 압축되는 스크린샷, 컨텍스트 정리로 8–12GB GPU — 그리고 인내심 있는 CPU 전용 장비도 — 쓸 수 있게 만듭니다."
+        },
+        {
+          "q": "Ollama가 WebBrain 요청을 거부해요 — 왜 그런가요?",
+          "a": "Ollama는 기본적으로 브라우저 오리진을 제한합니다. `OLLAMA_ORIGINS`를 설정해 확장 프로그램을 허용하세요 — [Ollama 가이드](/docs/ollama/)와 FAQ에 정확한 값이 나 있습니다."
+        },
+        {
+          "q": "정말 인터넷 없이도 돌 수 있나요?",
+          "a": "네. 아포칼립스 모드는 로컬 모델, 로컬 비전 모델, 오프라인 Wikipedia 판 하나, 비상 키트를 아울러 오프라인에서도 지식과 채팅이 계속 동작하게 합니다."
+        },
+        {
+          "q": "로컬과 클라우드 모델을 전환하면 무엇이 바뀌나요?",
+          "a": "프로바이더뿐입니다. 페이지, 프롬프트, 도구, 실행 기록은 똑같이 유지되므로 쉬운 작업은 로컬에서 돌리고 어려운 작업은 대화 중간에 클라우드 모델로 끌어올릴 수 있습니다."
+        }
+      ],
+      "tutorial": {
+        "title": "프로바이더 & 모델",
+        "href": "/docs/providers/",
+        "body": "어떤 로컬·클라우드 모델이 동작하고, 각각 무엇이 필요한지."
+      }
+    },
+    {
+      "slug": "ollama-browser-agent",
+      "offlineGuide": true,
+      "intent": "Ollama 브라우저 에이전트",
+      "title": "WebBrain + Ollama: 로컬 모델로 움직이는 브라우저 에이전트",
+      "metaTitle": "WebBrain + Ollama — 로컬 모델 기반 AI 브라우저 에이전트 | WebBrain",
+      "metaDescription": "무료 오픈 소스 AI 브라우저 에이전트 WebBrain을 모든 Ollama 모델로 실행하세요. 모델을 받고, WebBrain을 localhost:11434에 연결하고, 프라이빗 로컬 AI로 Chrome이나 Firefox를 자동화하세요 — API 키도 클라우드도 없이.",
+      "lede": "Ollama가 모델을 돌리고, WebBrain이 브라우저를 움직입니다. 도구 호출 지원 모델을 아무거나 받으세요 — WebBrain이 페이지를 읽고, 데이터를 추출하고, 작업을 자동화하는 동안 모든 것은 당신의 기기에 남습니다. 무료, 로컬, 그리고 당신의 것입니다.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ollama-browser-agent.mp4",
+        "poster": "/assets/landing/ollama-browser-agent-poster.jpg",
+        "caption": "설정에서 Ollama로 전환하고, 로컬에 설치된 Qwen 모델을 골라 연결을 테스트한 뒤 채팅 모델로 선택하는 모습."
+      },
+      "steps": [
+        {
+          "title": "모델 받기",
+          "body": "`ollama pull gemma3:27b` — 또는 GPU에 맞게 무엇이든. 요구 조건은 도구 호출 지원뿐입니다 — [Ollama 가이드](/docs/ollama/)에 추천 모델을 정리해 두었습니다."
+        },
+        {
+          "title": "WebBrain에게 넘기기",
+          "body": "설정 → 프로바이더에서 Ollama를 선택하고 엔드포인트를 지정하세요. Ollama의 실행 핸드오프로 터미널 명령 한 줄이면 선택한 모델에 맞게 WebBrain을 설정할 수 있습니다 — [블로그에서 발표했습니다](/blog/ollama-launch-handoff/)."
+        },
+        {
+          "title": "로컬 두뇌로 브라우징하기",
+          "body": "묻고, 추출하고, 실행하세요. 패널이 생각하는 것을 지켜보고, `ollama stats`로 토큰 사용을 확인하고, 페이지 내용은 기기에만 두세요."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "모든 Ollama 모델",
+          "body": "실행 사이에서 모델을 바꿔도 — Gemma, Qwen, Mistral, DeepSeek — 에이전트 계약은 동일합니다."
+        },
+        {
+          "title": "비전 모델도",
+          "body": "Ollama의 멀티모달 모델(LFM2.5-VL, Qwen3-VL)을 전용 비전 설정에서 빠른 텍스트 플래너와 짝지어 쓰세요."
+        },
+        {
+          "title": "문서화된 오리진",
+          "body": "`OLLAMA_ORIGINS` 함정, Chrome과 Firefox의 차이, 검증된 설정 — 전부 [Ollama 가이드](/docs/ollama/)에 있습니다."
+        },
+        {
+          "title": "LM Studio와 llama.cpp도",
+          "body": "다른 런타임을 선호해도 OpenAI 호환 엔드포인트로 같은 로컬 우선 이야기를 이어가세요."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "프라이빗 조사",
+          "body": "클라우드 노출 0으로 민감한 페이지를 읽고 비교하세요."
+        },
+        {
+          "title": "무료 자동화",
+          "body": "양식 작성과 데이터 실행을 어떤 규모로든 — 종량제 토큰 없이."
+        },
+        {
+          "title": "실험",
+          "body": "설정 한 번으로 새 Ollama 릴리스를 브라우저 에이전트의 두뇌로 시험해 보세요."
+        },
+        {
+          "title": "교육과 데모",
+          "body": "노트북 GPU에서 돌리고, 멈추고, 설명할 수 있는 브라우저 에이전트."
+        }
+      ],
+      "faq": [
+        {
+          "q": "어떤 Ollama 모델이 브라우저 에이전트로 가장 잘 맞나요?",
+          "a": "VRAM에 무리 없이 올라가는 도구 호출 지원 모델입니다: Gemma 3/4의 12B–31B, Qwen 3의 14B–32B, 스크린샷 기반 실행에는 비전 지원 LFM2.5-VL. 부드럽게 올라가는 가장 큰 모델부터 시작해 버거우면 낮추세요."
+        },
+        {
+          "q": "Ollama가 WebBrain 요청을 거부해요 — 어떻게 고치나요?",
+          "a": "Ollama는 기본적으로 브라우저 오리진을 제한합니다. `OLLAMA_ORIGINS`에 확장 프로그램의 오리진을 포함하세요 — [가이드](/docs/ollama/)와 FAQ에 정확한 값이 있습니다. 또는 localhost용 CORS를 설정해 Ollama를 서빙하세요."
+        },
+        {
+          "q": "WebBrain이 Ollama로 비전 모델을 쓸 수 있나요?",
+          "a": "네. Ollama는 멀티모달 모델을 서빙합니다. 전용 비전 모델로 하나를 설정하고 계획용으로는 빠른 텍스트 전용 모델을 두세요 — 거대한 모델 하나가 둘 다 하는 것보다 저렴하고 빠릅니다."
+        },
+        {
+          "q": "Ollama 에이전트가 Firefox에서도 동작하나요?",
+          "a": "네. WebBrain은 Ollama와 로컬 엔드포인트를 포함해 같은 프로바이더 지원을 갖춘 Chrome과 Firefox 빌드로 배포됩니다."
+        },
+        {
+          "q": "비용이 있나요?",
+          "a": "WebBrain과 Ollama는 모두 무료입니다. 당신의 GPU와 전기요금이 청구서의 전부입니다."
+        }
+      ],
+      "tutorial": {
+        "title": "Ollama 가이드",
+        "href": "/docs/ollama/",
+        "body": "localhost의 Ollama에 WebBrain을 연결하는 과정을 단계별로."
+      }
+    },
+    {
+      "comparisons": [
+        {
+          "heading": "WebBrain과 Mendeley Web Importer 비교: 출처 모으기",
+          "columns": [
+            "작업",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "출처 모으기",
+              "**링크 미리보기**를 열고 공개 링크 여러 개를 골라 한 번에 저장하세요.",
+              "논문 페이지나 논문 목록에서 참고문헌을 가져옵니다."
+            ],
+            [
+              "근거 보관",
+              "구절을 출처와 함께, 가능하면 PDF 페이지 번호까지 저장하세요.",
+              "참고문헌 정보와 확보된 본문 PDF를 Mendeley 라이브러리에 추가합니다."
+            ],
+            [
+              "목록 공유",
+              "**저장한 링크**를 Markdown 목록으로 복사하세요.",
+              "Mendeley 그룹과 참고문헌·PDF를 공유합니다."
+            ]
+          ],
+          "note": "WebBrain은 이 기기에서 최대 100개의 서로 다른 링크를 보관합니다. 링크를 저장하면 논문을 내려받지 않고 제목과 주소만 기록합니다.",
+          "sources": "[Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer)와 [Mendeley의 Chrome 확장 프로그램](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB)을 참고하세요."
+        }
+      ],
+      "slug": "ai-web-research",
+      "featuredGuide": "trace-news-sources",
+      "intent": "AI 웹 리서치",
+      "title": "AI로 웹사이트를 조사하다 — 출처 그 자체에서",
+      "metaTitle": "AI로 웹사이트 조사 — 출처가 있는 답변을 브라우저에서 | WebBrain",
+      "metaDescription": "여러 웹사이트에서 저장한 구절을 비교하고, 인용문을 URL과 함께 보관하며, WebBrain 사이드패널에서 주장의 원 출처까지 따라가 보세요.",
+      "lede": "더 싼 자전거 렌털에 헬멧도 포함될까요? 각 가게 페이지의 관련 줄을 저장하고 WebBrain에 총비용 비교를 요청하세요. 예약 전에 원문 조건도 확인하세요.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-web-research.mp4",
+        "poster": "/assets/landing/ai-web-research-poster.jpg",
+        "caption": "헬멧 요금까지 포함해 두 렌털 견적을 비교해 어느 자전거 가게가 더 싼지 확인하는 모습."
+      },
+      "steps": [
+        {
+          "title": "조건을 저장하세요",
+          "body": "각 사이트에서 가격과 조건을 선택하세요. WebBrain 메뉴에서 **더보기… → 복사 및 저장 → 선택 영역 저장**을 고르세요."
+        },
+        {
+          "title": "구절을 비교하세요",
+          "body": "**페이지 작업 → 저장한 선택 영역**을 열고 두 구절을 선택한 뒤 **비교**를 누르세요."
+        },
+        {
+          "title": "총액 확인하기",
+          "body": "“각 가게에서 헬멧 포함 하루 전체 요금은 얼마?”라고 물어보세요. 금액을 원문 조건과 대조하세요."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "저장한 선택 영역",
+          "body": "한 채팅에서 2~6개 구절을 비교하세요. WebBrain은 모델이 각 출처를 번호로 인용하도록 요청합니다."
+        },
+        {
+          "title": "출처와 함께 복사",
+          "body": "인용문을 제목과 링크와 함께 일반 텍스트나 Markdown으로 보관하세요. 과제 인용은 [인용 비교: WebBrain과 Scribbr](/ai-for-students/#webbrain-vs-scribbr)를 보세요."
+        },
+        {
+          "title": "원문 찾기",
+          "body": "지원되는 페이지에서는 답변의 인용문과 일치하는 지점을 찾아 그 주변 문장을 읽어 보세요."
+        },
+        {
+          "title": "로컬이든 클라우드든",
+          "body": "보낸 구절을 읽을 모델을 고르세요. 로컬 설정은 [Ollama 안내](/docs/ollama/)를 보세요."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "제안 비교",
+          "body": "요금, 제외 항목, 갱신 조건 중 총비용을 바꾸는 것이 무엇인지 확인하세요."
+        },
+        {
+          "title": "문헌 검토",
+          "body": "같은 지표의 정의를 두 개 저장하고 어떻게 다른지 물어보세요. [인용 비교: WebBrain과 Citeasy](/ai-research-assistant/#webbrain-vs-citeasy)를 보세요."
+        },
+        {
+          "title": "뉴스 사안 추적",
+          "body": "뉴스 기사의 출처로 들어가기 전에 **링크 미리보기**로 그 연구의 주소와 주변 텍스트를 확인하세요."
+        },
+        {
+          "title": "정책 변경 확인",
+          "body": "정책의 게시된 두 버전을 비교해 바뀐 조항을 찾아내세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "여러 웹사이트의 정보를 비교할 수 있나요?",
+          "a": "네. 각 사이트의 관련 텍스트를 저장한 뒤 비교할 구절을 고르세요. 단위, 날짜, 예외까지 포함하면 모델이 조건이 갈리는 지점을 구분할 수 있습니다."
+        },
+        {
+          "q": "WebBrain이 내 탭을 모두 읽어야 하나요?",
+          "a": "아닙니다. 저장할 것은 당신이 고릅니다. 현재 페이지에 대해 물어보거나 특정 URL을 직접 줄 수도 있습니다."
+        },
+        {
+          "q": "WebBrain은 구절을 어디에 저장하나요?",
+          "a": "WebBrain은 구절을 이 브라우저에 저장합니다. 비교하면 선택한 텍스트와 출처 정보가 설정한 모델로 전송됩니다. 시크릿 창에서는 저장이 지원되지 않습니다."
+        },
+        {
+          "q": "로컬 모델을 쓸 수 있나요?",
+          "a": "네. WebBrain은 Ollama, LM Studio, llama.cpp와 동작합니다. 사이트 방문과 링크된 출처 가져오기는 여전히 네트워크를 사용합니다."
+        },
+        {
+          "q": "인용이 일치하면 답변이 맞다는 뜻인가요?",
+          "a": "아닙니다. 일치는 텍스트를 찾는 데 도움이 될 뿐입니다. 주변 문단을 읽어 결론이 성립하는지, 어떤 예외가 적용되는지 확인하세요."
+        },
+        {
+          "q": "논문의 결론에 의문을 제기한 연구를 찾을 수 있나요?",
+          "a": "지원되는 논문 페이지에서 **논문 관련 작업 더 보기** 메뉴를 열고 누가 핵심 주장을 검증했는지 물어보세요. 직접 검증한 연구와 해당 논문을 인용만 한 연구를 구분해 보세요. [WebBrain과 alphaXiv의 연구 지원 기능 비교](/ai-research-assistant/#webbrain-vs-alphaxiv)"
+        }
+      ],
+      "tutorial": {
+        "title": "웹사이트용 WebBrain",
+        "href": "/docs/websites/",
+        "body": "같은 읽기 엔진을 당신의 사이트에 직접 심어 보세요."
+      }
+    },
+    {
+      "slug": "web-data-extraction",
+      "intent": "웹 데이터 추출",
+      "title": "어떤 웹사이트에서든 데이터 추출 — 표, 목록, 카탈로그",
+      "metaTitle": "어떤 웹사이트에서든 데이터 추출 — 코드 없는 AI 웹 스크레이핑 | WebBrain",
+      "metaDescription": "AI로 어떤 웹 페이지에서든 구조화된 데이터를 꺼내세요: 표, 목록, 제품 카탈로그, 검색 결과. 셀렉터도 스크레이퍼 유지보수도 없습니다 — 페이지가 바뀌면 적응하고, 로그인한 브라우저에서 동작하고, 로컬 모델로 실행됩니다.",
+      "lede": "데이터를 요청하면 데이터를 얻습니다. WebBrain은 접근성 트리까지 페이지를 읽고, 표, 목록, 반복 항목을 찾아 구조화된 형태로 돌려줍니다 — 시트에 바로 복사할 수 있게. 쓸 셀렉터도, 돌볼 스크레이퍼도 없습니다.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/web-data-extraction.mp4",
+        "poster": "/assets/landing/web-data-extraction-poster.jpg",
+        "caption": "네 개의 제품 매물을 항목명, 크기, 가격 표로 바꾸는 모습."
+      },
+      "steps": [
+        {
+          "title": "원하는 데이터를 말하세요",
+          "body": "\u201c이 페이지에서 모든 제품명, 가격, 재고 상태를 추출해 줘.\u201d CSS 셀렉터나 XPath가 아니라 평범한 말로."
+        },
+        {
+          "title": "실제 구조를 읽습니다",
+          "body": "표, 카드, 정의 목록, JS가 많은 SPA까지 — WebBrain은 페이지의 접근성 트리로 동작하므로, 개편이 당신의 추출을 깨지 않습니다."
+        },
+        {
+          "title": "가져가세요",
+          "body": "결과는 복사할 수 있는 깔끔한 표로 도착합니다. 실행을 매개변수화된 워크플로로 저장해 업데이트된 페이지에서 반복하세요."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "유지보수할 셀렉터가 없습니다",
+          "body": "DOM 경로가 아니라 데이터를 설명하세요. 사이트가 바뀌면 에이전트가 사람처럼 적응합니다."
+        },
+        {
+          "title": "동적 페이지도 다룹니다",
+          "body": "게으른 로딩을 깨우도록 스크롤하고, 표가 채워지기를 기다리고, 시키면 페이지 넘기기도 합니다."
+        },
+        {
+          "title": "필요할 때는 구조화된 출력",
+          "body": "MCP나 Cloud로 스크립트에서 구동하면 추출 실행이 JSON 스키마로 검증됩니다 — 산문이 아니라 타입이 있는 결과."
+        },
+        {
+          "title": "로그인한 상태의 데이터",
+          "body": "대시보드, 주문 기록, 사내 도구: 당신의 세션이 볼 수 있는 것을 추출합니다."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "제품과 가격 카탈로그",
+          "body": "어떤 상점 페이지에서든 이름, 가격, 구매 가능 여부를."
+        },
+        {
+          "title": "검색 결과와 디렉터리",
+          "body": "결과 목록을 데이터 목록으로 바꾸세요."
+        },
+        {
+          "title": "기사·보고서의 표",
+          "body": "숫자를 다시 치지 않고 가져오세요."
+        },
+        {
+          "title": "PDF와 문서",
+          "body": "PDF와 긴 문서 안의 표를 추측이 아니라 진행 상황을 보이며 읽습니다."
+        }
+      ],
+      "faq": [
+        {
+          "q": "AI 데이터 추출은 웹 스크레이퍼와 무엇이 다른가요?",
+          "a": "스크레이퍼는 페이지가 바뀌면 깨집니다. WebBrain은 실제로 렌더링된 것 — 접근성 트리 — 을 읽기에 개편에도 적응하고, 셀렉터를 쓰지 않고 평범한 말로 데이터를 설명하면 됩니다."
+        },
+        {
+          "q": "JavaScript가 많은 사이트에서도 추출할 수 있나요?",
+          "a": "네. 실제 브라우저 안에서 실행되므로 SPA가 완전히 렌더링된 뒤에 읽습니다. 게으른 로딩 콘텐츠를 깨우도록 스크롤하고 표가 채워지기를 기다립니다."
+        },
+        {
+          "q": "사이트 규칙을 지키나요?",
+          "a": "당신이 운전합니다: WebBrain은 프록시 팜이 아니라 당신의 브라우징을 자동화합니다. 사이트에 유료 월페이저나 captcha가 있으면 읽은 척하지 않고 알려 줍니다."
+        },
+        {
+          "q": "추출한 데이터를 내보낼 수 있나요?",
+          "a": "사이드패널에서 결과를 바로 복사하거나, 출력 스키마와 함께 스크립트(MCP 또는 Cloud)로 WebBrain을 실행해 검증된 JSON을 어디로든 흘려보내세요."
+        },
+        {
+          "q": "로컬 모델로도 동작하나요?",
+          "a": "추출은 작은 로컬 모델에 가장 잘 맞는 작업 중 하나입니다: 짧은 프롬프트, 토큰을 아끼는 읽기, 기기 밖으로 나가지 않는 페이지 내용."
+        }
+      ],
+      "tutorial": {
+        "title": "내보내기 & 워크플로 형식",
+        "href": "/docs/formats/",
+        "body": "복사하고, 내보내고, 저장된 워크플로로 재실행할 수 있는 구조화된 행."
+      }
+    }
+  ,
+    {
+      "comparisons": [
+        {
+          "heading": "WebBrain과 DeepL 비교: 번역과 텍스트 편집",
+          "columns": [
+            "작업",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "문장 번역",
+              "**번역 → 문체 → 다른 표현**으로 모델에 같은 내용의 다른 표현을 요청하세요.",
+              "텍스트를 선택하고 대상 언어를 고른 뒤 번역 창에서 다른 표현을 확인합니다."
+            ],
+            [
+              "용어 확인",
+              "120자 이하 선택 영역에서는 **사전**이 모델에 용어 설명을 요청합니다.",
+              "사전에서 단어를 찾거나 다른 번역안을 확인합니다."
+            ],
+            [
+              "답장 다듬기",
+              "**교정**으로 더 짧고 명확하게, 격식체나 친근하게 고른 뒤 결과를 복사하세요.",
+              "DeepL Write로 문법과 어조를 조정한 뒤 입력창 텍스트를 바꿉니다."
+            ]
+          ],
+          "note": "WebBrain은 선택한 텍스트를 당신이 설정한 모델로 보냅니다. 제안을 검토하는 동안 원문 초안은 그대로 남아 있습니다.",
+          "sources": "[DeepL 번역 안내](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), [DeepL Write 안내](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions), [DeepL Chrome 확장 프로그램](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)을 참고하세요."
+        }
+      ],
+      "slug": "ai-page-summarizer",
+      "featuredGuide": "check-hotel-cancellation-rules",
+      "intent": "AI 페이지 요약기",
+      "title": "어떤 웹페이지든 요약 — 기사, 보고서, PDF",
+      "metaTitle": "AI로 어떤 웹페이지든 요약 — 무료 오픈 소스 | WebBrain",
+      "metaDescription": "사이드패널에서 웹페이지와 PDF를 요약하세요. 제목을 따라 기사를 살펴보고, 인용된 구절을 찾고, 비전 모델에 그림 설명을 요청할 수도 있습니다.",
+      "lede": "기사나 보고서의 핵심을 물어보세요. 세부 사항이 중요해지면 그 구절로 돌아가 주변 섹션을 읽거나, 그림을 선택해 자세히 보세요.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-page-summarizer.mp4",
+        "poster": "/assets/landing/ai-page-summarizer-poster.jpg",
+        "caption": "짧은 기사를 세 가지 요점으로 요약해 기러기가 왜 V자로 나는지 알아보는 모습."
+      },
+      "steps": [
+        {
+          "title": "페이지를 여세요",
+          "body": "브라우저에서 읽을 수 있는 기사, 보고서, PDF로 시작하세요."
+        },
+        {
+          "title": "짧은 요약 요청",
+          "body": "“핵심 결과 세 가지를 말하고, 각각을 뒷받침하는 문장을 인용해 줘”라고 요청해 보세요."
+        },
+        {
+          "title": "표현 확인하기",
+          "body": "지원되는 웹페이지에서 답변 아래 **페이지에서 보기**를 골라 일치하는 구절을 찾으세요. 그 앞뒤에 오는 내용도 읽어 보세요."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "읽기 안내",
+          "body": "**페이지 작업**에서 **페이지 내용 차례로 살펴보기**를 고르면 제목 사이를 이동하며 특정 섹션에 대해 물어볼 수 있습니다."
+        },
+        {
+          "title": "PDF 요약",
+          "body": "텍스트를 추출할 수 있는 PDF에서 특정 페이지나 섹션에 대해 물어보세요."
+        },
+        {
+          "title": "영역 설명",
+          "body": "그림과 범례를 선택하고 잘라낸 영역을 확인한 뒤 비전 모델로 보내세요. 무엇이 바뀌었는지, 어떤 단위를 쓰는지 물어볼 수 있습니다."
+        },
+        {
+          "title": "다국어 요약",
+          "body": "당신의 언어로 요약을 요청하되 핵심 용어는 원문 표현으로 남기세요."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "긴 글과 뉴스레터",
+          "body": "핵심 주장을 파악하고, 어느 섹션을 자세히 읽을지 정하세요."
+        },
+        {
+          "title": "논문과 보고서",
+          "body": "지원되는 논문 페이지에서 재현 체크리스트를 요청하고 어떤 연구 방법이나 설정이 누락되었는지 확인하세요. [논문 읽기 비교: WebBrain과 Moonlight](/ai-research-assistant/#webbrain-vs-moonlight)를 보세요."
+        },
+        {
+          "title": "약관과 정책",
+          "body": "취소 기한을 찾고, 어떤 예외가 적용되는지 확인하세요."
+        },
+        {
+          "title": "스레드와 댓글",
+          "body": "작성자의 주장과 눈에 보이는 답글 속 반론을 구분하세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "PDF도 요약할 수 있나요?",
+          "a": "네, PDF에 읽을 수 있는 텍스트가 있을 때 가능합니다. 이미지나 스캔은 비전 모델이 보이는 영역을 설명하는 데 도움이 됩니다."
+        },
+        {
+          "q": "아주 긴 기사는요?",
+          "a": "WebBrain은 긴 페이지를 나눠 읽습니다. 어떤 섹션을 다뤘는지 묻고, 놓친 섹션은 더 자세히 읽도록 요청하세요."
+        },
+        {
+          "q": "유료 페이지에서도 되나요?",
+          "a": "WebBrain은 접근할 수 있는 텍스트만 요약합니다. 미리보기만 보인다면, 답변이 기사 전체를 다루는지 확인하세요."
+        },
+        {
+          "q": "요약하려고 페이지가 바뀌진 않나요?",
+          "a": "묻기 모드는 읽기 전용입니다. 양식을 제출하거나 페이지를 수정하지 않고 요약을 검토하고 후속 질문을 할 수 있습니다."
+        },
+        {
+          "q": "어떤 모델을 써야 하나요?",
+          "a": "Ollama나 LM Studio의 로컬 모델로도 텍스트를 요약할 수 있습니다. 잘라낸 그림에 대해 물어보려면 이미지를 받는 모델을 고르세요."
+        }
+      ],
+      "tutorial": {
+        "title": "페이지 읽기 원리",
+        "href": "/docs/faq/",
+        "body": "묻기 모드, 접근성 트리, 페이지 컨텍스트를 설명합니다."
+      }
+    },
+    {
+      "slug": "open-source-browser-automation",
+      "featureTools": true,
+      "intent": "오픈 소스 브라우저 자동화",
+      "title": "실제로 읽어 볼 수 있는 오픈 소스 브라우저 자동화",
+      "metaTitle": "Chrome & Firefox용 오픈 소스 브라우저 자동화 | WebBrain",
+      "metaDescription": "WebBrain은 GPL-3.0 오픈 소스 브라우저 자동화입니다: 브라우저 확장 안에 들어 있는 완전한 AI 에이전트 — 플래너, 도구, 가드, UI — 처음부터 끝까지 감사 가능하고 로컬 모델로 실행됩니다. 헤드리스 팜도 블랙박스도 없습니다.",
+      "lede": "대부분의 \u201cAI 브라우저 자동화\u201d는 닫힌 클라우드 서비스가 당신이 보지 못하는 헤드리스 브라우저를 모는 형태입니다. WebBrain은 그 반대입니다: 플래너, 도구, 가드, 인터페이스까지 에이전트 전체가 당신의 브라우저에서 도는 GPL-3.0 확장 하나입니다. 코드를 읽고, 로컬 모델에 향하게 하면, 당신이 허락하지 않는 한 아무것도 기기를 벗어나지 않습니다.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/open-source-browser-automation.mp4",
+        "poster": "/assets/landing/open-source-browser-automation-poster.jpg",
+        "caption": "WebBrain 포크에서 WebBrain이 pull request를 여는 모습."
+      },
+      "steps": [
+        {
+          "title": "전체를 읽어 보세요",
+          "body": "저장소 하나, GPL-3.0-or-later: 에이전트 루프, 모든 도구, 가드 시스템, UI까지. 서버 쪽의 미스터리는 없습니다 — [아키텍처 문서](/docs/settings/)가 처음부터 끝까지 안내합니다."
+        },
+        {
+          "title": "당신 방식대로 실행하세요",
+          "body": "Chrome 웹스토어에서 설치하거나 소스에서 압축 풀지 않은 상태로 불러오세요. 모델은 자유롭게: OpenAI, Claude, OpenRouter, 또는 Ollama, LM Studio, llama.cpp로 완전 로컬."
+        },
+        {
+          "title": "모든 동작을 감사하세요",
+          "body": "각 실행은 trace를 남깁니다: 모든 프롬프트, 도구 호출, 페이지 읽기가 브라우저에 보이고 내보낼 수 있습니다. 포크하고, 패치하고, 모델을 셀프 호스팅하세요 — 당신의 것이니까요."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "헤드리스 팜이 아니라 당신의 브라우저",
+          "body": "이미 쓰는 실제 Chrome, Edge, Firefox를 자동화합니다 — 로그인, 쿠키, 확장까지 그대로."
+        },
+        {
+          "title": "모든 것이 검사 가능합니다",
+          "body": "프롬프트, 도구 스키마, 가드가 평범한 소스에 있습니다. 보안 검토와 컴플라이언스 질문에 실질적인 답을 줄 수 있습니다."
+        },
+        {
+          "title": "로컬 우선 옵션",
+          "body": "모델을 당신의 하드웨어에서 돌리고 페이지 내용을 기기에 유지하세요. 흔한 포크 이유이고, 업스트림이 지원합니다."
+        },
+        {
+          "title": "확장하도록 만들었습니다",
+          "body": "도구 추가는 문서화되고 테스트 가능한 작업입니다 — 스키마 하나, 핸들러 하나, 로케일 문자열 하나."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "컴플라이언스에 민감한 팀",
+          "body": "데이터가 네트워크를 벗어날 일이 없는 웹 자동화."
+        },
+        {
+          "title": "만지길 좋아하는 사람과 포커",
+          "body": "브랜딩을 바꾸고, 모델을 교체하고, 커스텀 빌드를 내놓으세요 — GPL이라 허락도 필요 없습니다."
+        },
+        {
+          "title": "에이전트의 원리 학습",
+          "body": "존재하는 가장 읽기 쉬운 브라우저 에이전트 참고 구현."
+        },
+        {
+          "title": "셀프 호스팅 스택",
+          "body": "당신의 GPU에서 llama.cpp나 Ollama와 짝지어 완전 로컬 자동화 스택을 만드세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "WebBrain이 정말 오픈 소스인가요?",
+          "a": "네 — GPL-3.0-or-later이며 [github.com/webbrain-one/webbrain](https://github.com/webbrain-one/webbrain)에서 오픈 개발됩니다. Chrome 웹스토어에 나가는 것도 같은 코드입니다."
+        },
+        {
+          "q": "클라우드 API 없이도 돌릴 수 있나요?",
+          "a": "네. Ollama, LM Studio, llama.cpp, 심지어 브라우저 내 WebGPU 모델까지 일급 대상입니다."
+        },
+        {
+          "q": "Playwright나 Selenium과 무엇이 다른가요?",
+          "a": "그것들은 당신이 스크립트를 짜고 유지하는 코드 라이브러리입니다. WebBrain은 당신이 지시하는 에이전트이고, 당신의 세션이 있는 실제 브라우저 안에서 실행됩니다."
+        },
+        {
+          "q": "기여할 수 있나요?",
+          "a": "저장소는 pull request를 받고, 커뮤니티 문서에 단골 장소들이 정리되어 있습니다. 도구 추가와 현지화 기여를 가장 반깁니다."
+        },
+        {
+          "q": "오픈 소스란 지원이 없다는 뜻인가요?",
+          "a": "확장은 무료이고 커뮤니티 지원이며, 같은 제작자들이 WebBrain Cloud와 데스크톱 앱을 운영해 개발을 뒷받침합니다."
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain이 GPL인 이유",
+        "href": "/blog/why-webbrain-33-is-gpl/",
+        "body": "라이선스 결정을 평이하게 — 포크와 기여에 무슨 의미인지까지."
+      }
+    },
+    {
+      "comparisons": [
+        {
+          "heading": "WebBrain과 CocoCut 비교: 비디오 다운로드 옵션",
+          "columns": [
+            "작업",
+            "WebBrain",
+            "CocoCut"
+          ],
+          "rows": [
+            [
+              "영상 고르기",
+              "지원되는 공개 영상 게시물을 열고 사이드패널의 다운로드 제안을 쓰세요.",
+              "툴바 아이콘을 열고 감지된 파일을 고릅니다. 페이지에 따라 먼저 재생해야 할 수 있습니다."
+            ],
+            [
+              "화질 설정",
+              "**다운로드 옵션**을 열고 최대 높이를 360p 또는 720p로 정하세요.",
+              "감지된 스트림에서 이용 가능한 해상도를 고릅니다."
+            ],
+            [
+              "오디오 저장",
+              "**오디오만**을 골라 사운드트랙을 요청하세요.",
+              "이용 가능한 오디오 형식을 선택합니다."
+            ]
+          ],
+          "note": "WebBrain은 공개 URL과 당신의 선택을 FreeSkillz.xyz로 보냅니다. 이 메뉴에는 내장 서비스가 필요합니다. 형식과 화질은 출처가 정하므로, 720p로 정해도 더 작은 영상이 내려받을 수 있습니다.",
+          "sources": "[CocoCut 다운로드 안내](https://cococut.net/tutorial.html)와 [지원 형식·해상도](https://cococut.net/articles/supported-formats.html)를 참고하세요."
+        }
+      ],
+      "slug": "video-downloader",
+      "relatedGroup": "browser-tools",
+      "intent": "비디오 다운로더",
+      "title": "공개 영상을 MP4로 저장하세요",
+      "metaTitle": "Chrome, Edge, Firefox용 비디오 다운로더 | WebBrain",
+      "metaDescription": "지원되는 공개 게시물에서 오디오를 담은 MP4 하나를 다운로드하세요. WebBrain의 FreeSkillz.xyz 연동 사용법과 무엇을 공유하는지 알아보세요.",
+      "lede": "공개 게시물을 열고 WebBrain에게 **이 영상 다운로드해 줘**라고 요청하세요. 지원되는 사이트에서는 기본 다운로드가 화면과 소리가 함께 담긴 MP4입니다. 오디오만 요청하거나 해상도 상한을 정할 수도 있습니다.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/video-downloader.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "노을 영상이 Downloads에 london-sunset.mp4로 저장된 예시."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "게시물을 여세요",
+          "body": "개별 게시물이나 영상을 별도 탭에서 여세요. 당신이 소유하거나 다운로드 권한이 있는 영상을 고르세요."
+        },
+        {
+          "title": "WebBrain에게 저장해 달라고 하세요",
+          "body": "새 채팅에서 **실행**을 고르세요. 기본 MP4는 “이 영상 다운로드해 줘”라고 요청하고, 제안 옆 화살표로 오디오만이나 해상도 상한을 선택할 수 있습니다. 다운로드를 허용하라는 메시지가 나오면 승인하세요."
+        },
+        {
+          "title": "파일 찾기",
+          "body": "FreeSkillz.xyz가 파일 준비를 마치면 브라우저의 다운로드 목록에서 재생하거나 디스크에서 찾으세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "어떤 사이트에서 되나요?",
+          "a": "WebBrain은 Instagram, TikTok, Reddit, X, Bluesky 등 사이트의 공개 영상 게시물을 시도할 수 있습니다. 가능 여부는 개별 게시물과 사이트가 제공하는 형식에 따라 달라집니다."
+        },
+        {
+          "q": "로그인하면 비공개 영상도 다운로드할 수 있나요?",
+          "a": "아니요. 다운로드 서비스는 공개 링크에만 접근할 수 있습니다. 당신의 로그인한 세션을 쓰거나 보호되는 스트림을 다운로드할 수 없습니다."
+        },
+        {
+          "q": "FreeSkillz.xyz는 무엇을 받나요?",
+          "a": "WebBrain은 영상 URL과 다운로드 옵션을 우리가 운영하는 서비스 FreeSkillz.xyz로 보냅니다. 브라우저 쿠키나 로그인 정보는 보내지 않습니다. 파일 저장 후 WebBrain은 서비스에 임시 작업 삭제를 요청합니다. [개인정보 처리방침을 읽으세요](/privacy)."
+        },
+        {
+          "q": "다운로드 도구가 보이지 않아요.",
+          "a": "설정 → 스킬에서 FreeSkillz.xyz가 켜져 있는지, 실행 모드를 쓰는지 확인하세요. Compact 등급 프로바이더에서는 다운로드 도구를 쓸 수 없습니다."
+        }
+      ]
+    },
+    {
+      "comparisons": [
+        {
+          "heading": "WebBrain과 Scrnli 비교: 스크린샷에 표시 추가",
+          "columns": [
+            "작업",
+            "WebBrain",
+            "Scrnli"
+          ],
+          "rows": [
+            [
+              "페이지 캡처",
+              "보이는 탭이나 전체 페이지를, 지원되는 스크롤 패널까지 캡처하세요.",
+              "전체 페이지, 보이는 영역, 지정한 영역 중 하나를 고릅니다."
+            ],
+            [
+              "세부 표시",
+              "**표시 추가**에서 화살표를 그리고, 텍스트를 강조하고, 사각형으로 세부 정보를 가리세요.",
+              "스크린샷 편집기에서 화살표·강조·그림·텍스트를 추가합니다."
+            ],
+            [
+              "결과 공유",
+              "편집을 담은 별도 PNG를 저장해 그 파일을 공유하세요.",
+              "편집한 스크린샷을 내려받거나 공유 링크를 만듭니다."
+            ]
+          ],
+          "note": "가리기 사각형은 내보낸 사본에만 적용됩니다. 원본과 채팅에 이미 첨부된 이미지는 그대로 남습니다.",
+          "sources": "[Scrnli 스크린샷 도구](https://scrnli.com/)와 [Scrnli 확장 프로그램 사용법](https://scrnli.com/how-to-use-scrnli-extension)을 참고하세요."
+        }
+      ],
+      "slug": "full-page-screenshot",
+      "relatedGroup": "browser-tools",
+      "intent": "전체 페이지 스크린샷",
+      "title": "페이지 전체를 PNG 한 장으로 담으세요",
+      "metaTitle": "Chrome용 전체 페이지 스크린샷 확장 프로그램 | WebBrain",
+      "metaDescription": "웹 페이지 전체를 PNG 한 장으로 저장하세요. 화면 아래 내용과 지원되는 스크롤 패널까지. 저장하거나 공유하기 전에 미리 확인하세요.",
+      "lede": "기사 전체도, 영수증도, 대화도 이미지 한 장에 담으세요. WebBrain이 페이지를 대신 스크롤해 주고, 스스로 스크롤되는 지원 패널까지 잡아냅니다.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/full-page-screenshot.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "긴 기사를 제목부터 마지막 문단까지 PNG 한 장으로 담은 그림."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "페이지를 불러오세요",
+          "body": "페이지를 열고 남기고 싶은 섹션을 펼쳐 두세요. 이미지 등 콘텐츠가 로드되기를 기다리세요."
+        },
+        {
+          "title": "전체 길이를 캡처하세요",
+          "body": "WebBrain에 `/screenshot --full-page`를 입력하세요. WebBrain이 스크롤하고 위치를 되돌리는 동안 탭을 건드리지 마세요."
+        },
+        {
+          "title": "미리보기를 확인하세요",
+          "body": "**다른 이름으로 저장…**으로 원본 PNG를 보관하거나 **표시 추가**로 편집한 사본을 저장하세요. 채팅에 첨부된 이미지는 보내기 전에 따로 확인하세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "화면에 보이는 부분만 캡처하려면요?",
+          "a": "/screenshot만 쓰면 탭의 보이는 부분이 캡처됩니다. 창 아래로 이어지는 내용은 /screenshot --full-page를 쓰세요."
+        },
+        {
+          "q": "아주 긴 페이지에서는 어떻게 되나요?",
+          "a": "WebBrain이 매우 큰 이미지를 PNG 한 장에 맞추려 축약할 수 있습니다. 계속 새 콘텐츠를 불러오는 페이지는 캡처 한도에 도달할 수 있습니다. 경고가 뜨는지 보고 미리보기 아래쪽을 확인하세요."
+        },
+        {
+          "q": "Firefox에서도 쓸 수 있나요?",
+          "a": "네. 전체 페이지 캡처에는 로컬 컴패니언 설치와 [설정 → 브리지](/docs/settings/#bridge)의 Firefox 신뢰 자동화 활성화가 필요합니다. 보이는 영역 스크린샷은 컴패니언 없이도 동작합니다."
+        }
+      ]
+    },
+    {
+      "slug": "screen-recorder",
+      "relatedGroup": "browser-tools",
+      "intent": "Chrome 화면 녹화",
+      "title": "탭, 창, 화면 전체를 녹화하세요",
+      "metaTitle": "오디오 지원 Chrome 화면 녹화 | WebBrain",
+      "metaDescription": "WebBrain으로 Chrome 탭, 창, 화면을 오디오와 함께 WebM 파일로 녹화하세요. 오디오 캡처, 녹화 중지, 선택적 전사 요청 방법도 알아보세요.",
+      "lede": "동료에게 버그 재현을 보여 주거나 새 기능을 안내하세요. Chrome에서 시작해 녹화를 WebM 파일로 저장하면 됩니다.",
+      "chromeOnly": true,
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/screen-recorder.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "타이머와 오디오 파형과 함께 진행 중인 Chrome 탭 녹화 예시."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "공유할 것을 고르세요",
+          "body": "WebBrain에 `/record`를 입력해 현재 Chrome 탭을 녹화하세요. `/record --full-screen`으로 창이나 화면 전체를 고를 수 있습니다."
+        },
+        {
+          "title": "오디오를 확인하세요",
+          "body": "탭 오디오와 마이크 입력은 소스와 권한에 달려 있습니다. 먼저 짧은 테스트 클립을 만들어 보세요. 녹화할 사람이 있으면 허락을 받세요."
+        },
+        {
+          "title": "멈추고 저장하세요",
+          "body": "**중지**를 클릭하거나 Escape를 두 번 누르세요. WebM 파일이 Chrome의 다운로드 목록에 나타날 때까지 기다리세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "다른 탭을 보여주지 않고 탭 하나만 녹화할 수 있나요?",
+          "a": "네. 보여 주고 싶은 탭에서 /record로 시작하세요. 탭 여러 개를 보여야 할 때만 창 또는 화면 캡처를 쓰세요."
+        },
+        {
+          "q": "얼마나 길게 녹화할 수 있나요?",
+          "a": "녹화는 2시간 후 자동으로 멈춥니다. 긴 세션을 시작하기 전 영상에 충분한 빈 공간이 있는지 확인하세요."
+        },
+        {
+          "q": "전사문도 받을 수 있나요?",
+          "a": "/record --transcribe로 시작하세요. 멈추면 WebBrain이 오디오를 설정된 전사 프로바이더로 보내 전사문을 텍스트 파일로 저장합니다. 호환 프로바이더가 필요합니다."
+        },
+        {
+          "q": "Firefox에서도 녹화가 되나요?",
+          "a": "화면 녹화는 현재 Chrome에서만 지원합니다. 정지 이미지는 Firefox에서 [스크린샷을 찍을](/full-page-screenshot/) 수 있습니다."
+        }
+      ],
+      "closing": {
+        "title": "Chrome에서 첫 녹화를 해 보세요",
+        "body": "WebBrain을 설치하고, 보여 줄 탭을 열고, 사이드패널에 `/record`를 입력하세요."
+      }
+    },
+    {
+      "slug": "ai-form-filler",
+      "relatedGroup": "browser-tools",
+      "intent": "AI 양식 작성기",
+      "title": "저장한 정보로 양식을 채우세요",
+      "metaTitle": "Chrome용 AI 양식 작성기 — 무료 & 오픈 소스 | WebBrain",
+      "metaDescription": "WebBrain으로 Chrome, Edge, Firefox에서 프롬프트나 선택적 저장 프로필로 양식 항목을 채우세요. 답변 검토와 데이터 관리 방법을 알아보세요.",
+      "lede": "한 양식에 쓸 정보를 WebBrain에게 주거나, 매주 쓰는 답변을 저장해 두세요. 항목을 채워 달라고 하고 검토하도록 양식을 열어 두면 됩니다.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/ai-form-filler.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "가상의 연락처 정보로 채워져 검토를 기다리는 회원가입 양식 예시."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "정보를 정하세요",
+          "body": "요청에 답변을 바로 적거나, **설정 → 메모리 → 프로필 자동 채우기**를 여세요. 짧은 프로필을 저장하고 다시 쓸 거라면 켜 두세요."
+        },
+        {
+          "title": "양식을 채워 달라고 하세요",
+          "body": "양식을 열고 **실행**을 선택해 이렇게 시도하세요: \u201c이 양식을 내 저장된 프로필로 채워 줘. 애매한 건 비워 두고, 제출하기 전에 물어봐 줘.\u201d"
+        },
+        {
+          "title": "답변을 하나씩 검토하세요",
+          "body": "항목, 드롭다운, 체크박스를 확인하세요. 실수를 고치고 제출 전에 약관을 읽으세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "저장된 프로필이 꼭 필요한가요?",
+          "a": "아니요. 프로필 자동 채우기는 기본이 꺼져 있습니다. 한 번 쓸 답변을 요청에 바로 적어도 됩니다."
+        },
+        {
+          "q": "내 저장 정보를 누가 볼 수 있나요?",
+          "a": "WebBrain은 프로필 텍스트를 암호화하지 않고 브라우저에 저장합니다. 켜 둔 동안 프로필은 양식을 작성하지 않을 때도 선택한 모델 프로바이더의 일반 요청에 포함됩니다. 비밀번호 등 비밀 정보는 넣지 마세요."
+        },
+        {
+          "q": "프로필 자동 채우기는 어떻게 끄나요?",
+          "a": "/profile로 전환하거나 [설정 → 메모리](/docs/settings/#memory)를 여세요. 꺼도 저장된 텍스트는 남습니다. 지우려면 지우기를 선택하세요."
+        },
+        {
+          "q": "로그인 너머의 양식도 채울 수 있나요?",
+          "a": "네 — 이미 로그인되어 있고 WebBrain이 페이지에 접근할 수 있다면요. 일부 커스텀 항목이나 인증 단계는 당신의 도움이 필요할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "slug": "ai-web-scraping-extension",
+      "intent": "AI 웹 스크레이핑 확장 프로그램",
+      "title": "HTML만이 아니라 페이지를 읽는 AI 웹 스크레이핑 확장",
+      "metaTitle": "Chrome용 AI 웹 스크레이핑 확장 — 셀렉터 없이 | WebBrain",
+      "metaDescription": "WebBrain은 Chrome용 AI 웹 스크레이핑 확장입니다. 평범한 영어로 항목을 말하면 어떤 페이지에서든 표, 목록, 제품 데이터를 꺼냅니다. 접근성 트리를 읽고, SPA와 페이지 넘기기를 처리하고, 깔끔한 행으로 내보냅니다. 유지할 셀렉터가 없습니다.",
+      "lede": "셀렉터 기반 스크레이퍼는 사이트가 개편된 주에 깨지고, SPA는 당신의 스크레이퍼가 보지 못하는 JavaScript 뒤에 데이터를 숨깁니다. WebBrain은 사람이 읽는 방식으로 스크레이핑합니다: 페이지가 실제로 보여주는 것 — 섀도 DOM과 동적 콘텐츠까지 — 을 보고, 당신이 말한 항목을 꺼내, 깔끔한 행으로 돌려줍니다.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-web-scraping-extension.mp4",
+        "poster": "/assets/landing/ai-web-scraping-extension-poster.jpg",
+        "caption": "샘플 페스티벌 프로그램에서 재즈 공연만 뽑아 공연장과 시간을 CSV 형식으로 정리하는 모습."
+      },
+      "steps": [
+        {
+          "title": "페이지를 여세요",
+          "body": "이미 볼 수 있는 어떤 페이지든 — 로그인한 대시보드도 포함. 설정할 스크레이퍼 프로젝트는 없습니다."
+        },
+        {
+          "title": "원하는 것을 말하세요",
+          "body": "\u201c제목, 가격, 평점과 함께 모든 책을.\u201d WebBrain이 반복 구조를 스스로 찾아 모든 행을 읽습니다."
+        },
+        {
+          "title": "데이터를 가져가세요",
+          "body": "결과를 복사하거나 내보내고, 실행을 저장해 비슷한 모든 페이지에서 다시 실행하세요."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "CSS 셀렉터 없음",
+          "body": "마크업이 바뀌어도 유지할 것이 없습니다 — 에이전트가 매번 사람처럼 페이지를 다시 읽습니다."
+        },
+        {
+          "title": "동적 페이지를 봅니다",
+          "body": "JavaScript로 렌더링된 콘텐츠, 무한 스크롤, 페이지 넘기기 — 읽는 페이지의 일부일 뿐입니다."
+        },
+        {
+          "title": "구조화된 출력",
+          "body": "행을 요청하면 행을 얻습니다: 스프레드시트에 붙이거나 아래에서 파싱할 수 있는 일관된 항목."
+        },
+        {
+          "title": "탭을 넘는 스크레이핑",
+          "body": "열려 있는 여러 탭에서 모으고 병합하세요 — 실행 한 번으로 가게 간 가격을 비교."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "가격과 재고 감시",
+          "body": "저장한 추출을 매주 재실행하고 결과를 비교하세요."
+        },
+        {
+          "title": "디렉터리에서 리드 목록 만들기",
+          "body": "API를 좀처럼 내놓지 않는 리스팅 페이지에서 이름, 링크, 상세를 꺼내세요."
+        },
+        {
+          "title": "리서치 표",
+          "body": "기사 통계, 표, 댓글 스레드를 깔끔한 데이터로 바꾸세요."
+        },
+        {
+          "title": "개인 아카이빙",
+          "body": "스크레이퍼 도구판 없이, 페이지에서 보관할 만한 부분만 챙기세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Web Scraper나 ParseHub와 무엇이 다른가요?",
+          "a": "그것들은 셀렉터 기반 프로젝트를 만들어 유지해야 합니다. WebBrain은 평범한 영어 한 문장을 받고 매 실행마다 페이지를 새로 읽습니다."
+        },
+        {
+          "q": "로그인이 필요한 사이트도 스크레이핑할 수 있나요?",
+          "a": "네 — 당신의 실제 브라우저 안에서 실행되므로, 인증된 페이지, 대시보드, 유료 콘텐츠도 기존 세션으로 동작합니다."
+        },
+        {
+          "q": "무한 스크롤과 페이지 넘기기도 처리하나요?",
+          "a": "사람처럼 스크롤하고 페이지를 넘기며, 요청한 집합이 완성될 때까지 진행합니다."
+        },
+        {
+          "q": "CSV나 JSON으로 내보낼 수 있나요?",
+          "a": "결과는 복사하거나 내보낼 수 있는 구조화된 행이고, 저장된 실행은 워크플로로 재실행됩니다 — [내보내기 및 워크플로 형식](/docs/formats/)을 보세요."
+        },
+        {
+          "q": "무료인가요?",
+          "a": "확장은 무료 오픈 소스(GPL-3.0)입니다. 가져온 모델 비용만 듭니다 — 로컬 모델이면 비용이 0."
+        }
+      ],
+      "tutorial": {
+        "title": "내보내기 & 워크플로 형식",
+        "href": "/docs/formats/",
+        "body": "WebBrain이 돌려주는 것 — 그리고 추출을 저장된 워크플로로 다시 실행하는 법."
+      }
+    }
+  ,
+    {
+      "slug": "browser-agent-existing-tabs",
+      "featuredGuide": "trace-news-sources",
+      "intent": "이미 열어 둔 탭에서 쓰는 브라우저 에이전트",
+      "title": "이미 열어 둔 탭에서 동작하는 브라우저 에이전트",
+      "metaTitle": "이미 열어 둔 브라우저 탭용 AI 에이전트 | WebBrain",
+      "metaDescription": "WebBrain은 당신의 실제 브라우저 안에서 동작합니다 — 이미 열어 둔 탭, 로그인, 쿠키, 북마크를 그대로. 현재 페이지를 묻고, 탭을 넘어 비교하고, 탭 사이에서 데이터를 옮기세요. Chrome, Edge, Firefox. 무료, 오픈 소스.",
+      "lede": "대부분의 AI 브라우저는 자기들 브라우저로 이사 오라고 합니다. WebBrain은 당신의 브라우저로 이사 옵니다: 보고 있는 탭을 읽고, 이미 열어 둔 탭들을 가로질러 일하고, 이미 로그인한 세션을 그대로 씁니다 — Gmail, LinkedIn, 그 사내 대시보드까지.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/browser-agent-existing-tabs.mp4",
+        "poster": "/assets/landing/browser-agent-existing-tabs-poster.jpg",
+        "caption": "열려 있는 샘플 대시보드에서 부분 결제 내역을 인보이스에 대조하세요. 어떤 고객이 얼마를 미납했는지 찾아냅니다."
+      },
+      "steps": [
+        {
+          "title": "평소처럼 브라우징하세요",
+          "body": "당신의 탭, 당신의 북마크, 당신의 로그인. WebBrain은 이미 쓰는 브라우저의 사이드패널에 자리합니다."
+        },
+        {
+          "title": "이 페이지에 대해 물어보세요",
+          "body": "묻기 모드는 현재 탭을 읽고 답합니다 — 이동도, 변경도, 위험도 없이."
+        },
+        {
+          "title": "탭을 넘어 일하세요",
+          "body": "열려 있는 탭들을 비교하고, 한 곳에서 다른 곳의 양식으로 옮기고, 실행 한 번으로 여러 출처를 모으세요."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "현재 페이지 인식",
+          "body": "패널이 당신이 무엇을 보고 있는지 압니다 — 기사, 대시보드, PDF, 브라우저 속 스프레드시트까지."
+        },
+        {
+          "title": "새 세션이 아니라 당신의 세션",
+          "body": "로그인한 사이트는 그냥 동작합니다. 에이전트를 위한 재인증도, 2FA 진풍경도 없습니다."
+        },
+        {
+          "title": "탭별 대화",
+          "body": "탭마다 자기 채팅 컨텍스트를 유지해, 은행에 대한 질문이 뉴스에 대한 질문과 섞이지 않습니다."
+        },
+        {
+          "title": "탭 사이로 데이터 옮기기",
+          "body": "한 탭에서 읽고 다른 탭에 쓰기 — 수동 브라우징하는 사람이라면 누구나 아는 그 이어 붙이기 작업."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "비교 쇼핑",
+          "body": "제품 탭 다섯 개, 질문 하나: 배송비 포함해 진짜 제일 싼 건 무엇?"
+        },
+        {
+          "title": "여러 출처 리서치",
+          "body": "출처들을 열어 두고, 에이전트로 그들 사이에서 인용하게 하세요."
+        },
+        {
+          "title": "복사-붙여넣기 자동화",
+          "body": "인보이스 탭에서 회계 탭으로, 반복적으로."
+        },
+        {
+          "title": "당신의 대시보드",
+          "body": "분석 탭에 이번 주 무엇이 변했는지 물어보세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "새 브라우저로 갈아타야 하나요?",
+          "a": "아니요. WebBrain은 Chrome, Edge, Firefox용 확장 프로그램입니다 — 이미 쓰는 브라우저 안에서, 이미 열어 둔 탭 위에서 동작합니다."
+        },
+        {
+          "q": "로그인한 페이지도 읽을 수 있나요?",
+          "a": "네 — 당신의 실제 브라우저 세션을 쓰므로 Gmail, LinkedIn, 사내 도구를 추가 로그인 없이 읽을 수 있습니다."
+        },
+        {
+          "q": "내 탭을 닫거나 어지럽히진 않나요?",
+          "a": "가리키는 곳에서 동작합니다. 실행은 눈에 보이고 중단할 수 있고, 결과가 큰 동작은 당신의 승인을 기다립니다 — [보안 모델](/docs/safety/)을 보세요."
+        },
+        {
+          "q": "어떤 탭을 골라야 하는지는 어떻게 알아요?",
+          "a": "기본은 현재 탭이고, 요청에서 다른 열려 있는 탭을 이름으로 부르나 가리킬 수도 있습니다."
+        },
+        {
+          "q": "시크릿/프라이빗 창에서도 되나요?",
+          "a": "네 — 다른 브라우저 확장 프로그램처럼, 시크릿 모드에서 확장을 허용하면 됩니다."
+        }
+      ],
+      "tutorial": {
+        "title": "보안 모델",
+        "href": "/docs/safety/",
+        "body": "페이지 내용을 신뢰할 수 없는 입력으로 다루는 방식과, 당신의 승인이 실제로 무엇을 커버하는지."
+      }
+    },
+    {
+      "slug": "no-code-browser-automation",
+      "featureTools": true,
+      "intent": "코딩 없는 브라우저 자동화",
+      "title": "코드 한 줄 쓰지 않는 브라우저 자동화",
+      "metaTitle": "코딩 없는 브라우저 자동화 — 말하면 끝 | WebBrain",
+      "metaDescription": "작업을 평범한 영어로 설명해 브라우저를 자동화하세요. WebBrain이 대신 클릭, 입력, 이동, 추출을 합니다 — 스크립트도, 셀렉터도, 설정도 없습니다. 무료 Chrome 확장, 오픈 소스, 기존 로그인을 그대로 씁니다.",
+      "lede": "Playwright와 Selenium은 강력합니다 — 그리고 개발자, 러너, 끝없는 유지보수가 필요하지요. WebBrain은 다른 선택지입니다: 작업을 한 문장으로 설명하고, 지켜보고, 위험한 부분에 승인하세요. 반복할 만한 작업은 클릭 한 번으로 재실행하는 저장된 워크플로가 됩니다.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/no-code-browser-automation.mp4",
+        "poster": "/assets/landing/no-code-browser-automation-poster.jpg",
+        "caption": "샘플 정보로 워크숍 양식을 채우고 예약을 검토용으로 남겨 두는 모습."
+      },
+      "steps": [
+        {
+          "title": "작업을 설명하세요",
+          "body": "\u201c이 양식을 랜덤 테스트 데이터로 채워서 제출해 줘.\u201d \u201c매주 월요일 이 대시보드를 확인하고 바뀐 점을 알려 줘.\u201d 문법은 없습니다."
+        },
+        {
+          "title": "지켜보고 방향을 잡으세요",
+          "body": "모든 단계가 벌어지는 그대로 눈에 보입니다. 실행 도중에 평범한 말로 바로잡으면 — 당신의 교정을 이어받습니다."
+        },
+        {
+          "title": "반복 가능하게 만드세요",
+          "body": "잘 끝난 실행은 워크플로로 저장됩니다: 재실행하고, 매개변수를 주고, 예약하세요 — 여전히 코드 0."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "평범한 영어 실행",
+          "body": "명령이 곧 스크립트입니다. 페이지는 바뀌지만, 당신의 문장은 유지보수가 필요 없습니다."
+        },
+        {
+          "title": "저장된 워크플로",
+          "body": "한 번 녹화하면 영원히 재실행 — 스크립트 없는 테스트 스크립트의 노코드 판."
+        },
+        {
+          "title": "구조화된 답변",
+          "body": "데이터를 정해진 모양으로 요청하면 깔끔한 행으로 돌아옵니다 — 파서 없이."
+        },
+        {
+          "title": "기본이 보호 모드",
+          "body": "실행을 시키기 전에는 읽기 전용; 제출, 결제, 삭제는 당신의 승인을 기다립니다."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "주간 리포트",
+          "body": "대시보드 요약을 예약하거나, 한 번만 필요한 보고에는 저장한 프롬프트를 다시 쓰세요. [프롬프트 라이브러리 비교: WebBrain과 Monica](/ai-browser-agent/#webbrain-vs-monica)를 보세요."
+        },
+        {
+          "title": "반복 입력",
+          "body": "주에 열다섯 번 쓰는 양식을, 문장 하나로 채우세요."
+        },
+        {
+          "title": "변화 감시",
+          "body": "페이지에서 가격, 재고, 공지 변화를 지켜보세요."
+        },
+        {
+          "title": "개인 잡무",
+          "body": "정리, 구독 취소, 보관 — 평범한 말로 하는 받은편지함·계정 정비."
+        }
+      ],
+      "faq": [
+        {
+          "q": "정말 노코드인가요?",
+          "a": "네 — 작업은 문장 하나이고, 반복 작업은 패널에서 재실행하는 저장된 워크플로입니다. 셀렉터도 스크립트 편집기도 없습니다."
+        },
+        {
+          "q": "내 실제 계정에서 믿고 써도 되나요?",
+          "a": "기본은 읽기 전용 묻기 모드이고, 실행은 눈에 보이고 중단 가능하고, 결과가 큰 단계에서 가드가 섭니다 — [보안 모델](/docs/safety/)에 모든 검사가 정리되어 있습니다."
+        },
+        {
+          "q": "무엇은 자동화할 수 없나요?",
+          "a": "웹만요. 네이티브 데스크톱 앱은 범위 밖이고, Chrome, Edge, Firefox 안의 것은 전부 공평한 대상입니다."
+        },
+        {
+          "q": "비용은 얼마인가요?",
+          "a": "확장은 무료 오픈 소스(GPL-3.0)입니다. 모델 사용료만 듭니다 — 로컬 모델을 돌리면 전액 무료."
+        },
+        {
+          "q": "Zapier와 무엇이 다른가요?",
+          "a": "Zapier는 앱 API 사이를 자동화합니다. WebBrain은 브라우저 안에서 자동화합니다 — API 없는 사이트와 사내 도구까지."
+        }
+      ],
+      "tutorial": {
+        "title": "내보내기 & 워크플로 형식",
+        "href": "/docs/formats/",
+        "body": "저장된 워크플로의 저장과 재실행 — 노코드의 반복 버튼."
+      }
+    },
+    {
+      "slug": "ai-for-developers",
+      "intent": "개발자를 위한 AI",
+      "title": "개발자, 문서, 의존성을 위한 AI 브라우저 에이전트",
+      "metaTitle": "개발자를 위한 AI — 문서, 패키지, 에러를 브라우저에서 | WebBrain",
+      "metaDescription": "WebBrain은 개발자를 위한 무료 오픈 소스 AI 브라우저 에이전트입니다. npm/PyPI/crates.io 패키지를 요약하고, 버전과 보안 권고를 확인하고, Stack Overflow 답변, GitHub 이슈, CI 실패를 설명하고, 스택 트레이스를 해독합니다 — 읽기 전용, 로컬 모델 지원.",
+      "lede": "WebBrain이 개발자 웹을 대신 읽습니다: 패키지 레지스트리, 문서 사이트, Stack Overflow, GitHub 이슈와 Actions 실행, 날것의 스택 트레이스까지. 이미 열어 둔 페이지에서 요약하고, 버전과 권고를 확인하고, 에러를 설명합니다 — 읽기 전용이라 설치도 push도 하지 않습니다.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-python-packages"
+      },
+      "steps": [
+        {
+          "title": "보고 있는 페이지를 여세요",
+          "body": "패키지, 문서 페이지, Stack Overflow 스레드, 실패한 CI 실행, 콘솔 에러 — WebBrain은 HTML만이 아니라 실제 페이지를 읽습니다."
+        },
+        {
+          "title": "제안된 동작을 고르세요",
+          "body": "클릭 한 번으로 라이브러리 요약, 버전·권고 확인, Q&A 또는 빌드 설명, 스택 트레이스 해독."
+        },
+        {
+          "title": "읽기 전용으로 남습니다",
+          "body": "묻기 모드는 설치, 실행, 댓글, push를 하지 않습니다. 쓰는 무료 JSON API를 명시하므로 로컬 모델로도 돌릴 수 있습니다."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "패키지 인텔",
+          "body": "npm, PyPI, crates.io, Go, RubyGems, Packagist 패키지 요약 — 용도, 라이선스, 인기, 의존성, 유지 상태."
+        },
+        {
+          "title": "버전 & 보안 권고",
+          "body": "최신 버전 비교와 GitHub Advisory Database의 알려진 보안 권고 수집."
+        },
+        {
+          "title": "에러와 스레드 설명",
+          "body": "스택 트레이스 해독, Stack Overflow 답변, GitHub 이슈, 실패한 Actions 실행 요약."
+        },
+        {
+          "title": "어떤 모델이든",
+          "body": "Ollama, LM Studio, llama.cpp나 OpenAI 호환 엔드포인트, 그리고 클라우드 모델과 함께 동작합니다."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "의존성 평가",
+          "body": "추가하기 전에 라이브러리가 유지되는지, 라이선스가 어떤지, 안전한지 판단하세요."
+        },
+        {
+          "title": "더 빠른 디버깅",
+          "body": "빨간 스택 트레이스 벽을 원인과 해결 단계로 바꾸세요."
+        },
+        {
+          "title": "이슈 & CI 트리아지",
+          "body": "버그 리포트나 실패한 빌드를 검토하세요. 문제를 보여 주려면 [스크린샷 표시 비교: WebBrain과 Scrnli](/full-page-screenshot/#webbrain-vs-scrnli)를 보세요."
+        },
+        {
+          "title": "새 API 학습",
+          "body": "탭을 떠나지 않고 실제 사용 예시와 문서를 꺼내세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "뭘 설치하거나 실행하진 않나요?",
+          "a": "아니요. 개발자 동작은 읽기 전용 묻기 실행입니다 — 요약하고 설명할 뿐, 설치·실행·push는 하지 않습니다."
+        },
+        {
+          "q": "취약성 확인은 어디서 오나요?",
+          "a": "무료 GitHub Advisory Database에서, 읽기 전용 모드에서도 되는 GET 요청으로."
+        },
+        {
+          "q": "로컬 모델로도 되나요?",
+          "a": "네. 프롬프트가 정확한 엔드포인트를 명시하므로 작은 로컬 모델도 전체 흐름을 돌릴 수 있습니다."
+        }
+      ],
+      "tutorial": {
+        "title": "PyPI 릴리스를 GitHub로 추적하기",
+        "href": "/use-cases/summarize-python-packages",
+        "body": "30초 안내를 따라가며 Requests의 커밋 해시를 릴리스 파일과 비교해 보세요."
+      }
+    },
+    {
+      "slug": "ai-for-lawyers",
+      "featuredGuide": "read-patent-claims",
+      "intent": "법률가를 위한 AI",
+      "title": "판례, 소송 기록, 법령, 법안을 위한 AI 브라우저 에이전트",
+      "metaTitle": "법률가를 위한 AI — 판결문, 법령, 법안을 브라우저에서 | WebBrain",
+      "metaDescription": "WebBrain은 법률 업무를 위한 무료 오픈 소스 AI 브라우저 에이전트입니다. CourtListener, Google Scholar Case Law, Cornell LII의 판결문을 요약하고, 선례와 유사 사건을 찾고, 인용을 추출하고, 소송 기록·법령·법안을 요약하세요 — 읽기 전용, 법률 자문 아님.",
+      "lede": "WebBrain이 당신과 함께 법을 읽습니다: 판결문, 소송 기록, 법령과 규정, 의회 법안까지. 판결 취지를 요약하고, 선례를 찾고, 문서가 의존하는 근거를 추출하고, 기한을 보고합니다 — 읽기 전용이고, 모든 요약에는 법률 자문이 아니라고 또렷이 적혀 있습니다.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-court-opinions"
+      },
+      "steps": [
+        {
+          "title": "문서를 여세요",
+          "body": "CourtListener나 Google Scholar의 판결문, eCFR이나 Cornell LII의 법령, congress.gov의 법안 — WebBrain은 페이지를 읽습니다 (PDF 판결문은 read_pdf로)."
+        },
+        {
+          "title": "동작을 고르세요",
+          "body": "사건 요약, 선례 찾기, 핵심 인용 추출, 소송 기록의 기한 요약, 법령 현행 문안 확인."
+        },
+        {
+          "title": "시테이터를 흉내 내지 않습니다",
+          "body": "렌더링된 케이스로 검색을 쓰고, 후속 처리가 검증되지 않았을 때는 그렇게 말합니다 — KeyCite나 Shepard's인 척하지 않습니다."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "사건 요약",
+          "body": "당사자와 절차, 법적 쟁점, 판결 취지와 이유, 반대의견, 페이지 참조와 함께한 결론."
+        },
+        {
+          "title": "선례 & 인용",
+          "body": "인용하는 판결 및 유사 판결 찾기, 문서가 의존하는 근거 목록."
+        },
+        {
+          "title": "소송 기록, 법령 & 법안",
+          "body": "기한이 보이는 연대기적 소송 기록 요약, 법령과 법안의 현행 문안·상태 읽기."
+        },
+        {
+          "title": "읽기 전용 & 프라이빗",
+          "body": "제출도, 서명도, 수정도 하지 않고, 기기 밖으로 내보내기 싫다면 로컬 모델로 실행됩니다."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "1차 읽기",
+          "body": "긴 판결문, 본문 전체에 매달리기 전에 윤곽을 잡으세요."
+        },
+        {
+          "title": "기한 트리아지",
+          "body": "소송 기록에서 다가오는 날짜를 한눈에 꺼내세요."
+        },
+        {
+          "title": "리서치 시작",
+          "body": "관련 근거와 인용된 법령을 링크와 함께 끌어올리세요."
+        },
+        {
+          "title": "입법 추적",
+          "body": "법안과 그 진척 상태를 요약하세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "이게 법률 자문인가요?",
+          "a": "아닙니다. 모든 요약은 법률 자문이 아님으로 표기되고, WebBrain은 제출도 서명도 하지 않습니다."
+        },
+        {
+          "q": "판결이 여전히 유효한 법인지 확인하나요?",
+          "a": "인용하는 판결 및 유사 판결은 찾지만, 후속 처리가 검증되지 않았을 때는 그렇게 말합니다 — 시테이터에는 여전히 사람이 필요합니다."
+        },
+        {
+          "q": "어떤 사이트를 읽나요?",
+          "a": "CourtListener, Google Scholar Case Law, Cornell LII, Justia, eCFR, EUR-Lex, legislation.gov.uk, Legifrance, congress.gov 등입니다."
+        }
+      ],
+      "tutorial": {
+        "title": "판결문에서 인용 검증하기",
+        "href": "/use-cases/summarize-court-opinions",
+        "body": "Brown v. Board of Education의 논리를 따라가며 495페이지 구절을 확인해 보세요."
+      }
+    },
+    {
+      "comparisons": [
+        {
+          "heading": "WebBrain과 Scribbr Citation Generator 비교: 과제 인용",
+          "columns": [
+            "작업",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "출처 확인",
+              "페이지나 PDF가 제공하는 제목, 저자, 날짜와 함께 구절을 저장하세요.",
+              "제목, URL, ISBN, DOI로 출처를 찾습니다."
+            ],
+            [
+              "구절 인용",
+              "가능하면 PDF 페이지를 넣은 APA 또는 MLA 본문 인용 초안을 복사하세요.",
+              "APA, MLA, Chicago, Harvard 등 형식으로 본문 인용문을 생성합니다."
+            ],
+            [
+              "참고문헌 목록",
+              "**저장한 선택 영역 → 참고문헌 복사**로 중복을 없앤 목록을 복사하세요.",
+              "참고문헌 목록을 Word 또는 Bib(La)TeX로 내보냅니다."
+            ]
+          ],
+          "note": "WebBrain에서 APA, MLA, BibTeX 참고문헌 항목을 만들려면 제목, 저자, 연도가 필요합니다. 정보가 부족한 출처도 넣으려면 Markdown을 선택하세요. 제출 전에 이름, 날짜, 인쇄본 페이지 번호를 확인하세요.",
+          "sources": "[Scribbr Citation Generator](https://www.scribbr.com/citation/generator/)를 참고하세요."
+        }
+      ],
+      "slug": "ai-for-students",
+      "intent": "학생을 위한 AI",
+      "title": "무료 AI 학습 도우미: 설명, 플래시카드, 자가 퀴즈",
+      "metaTitle": "AI 학습 도우미 — 어떤 페이지든 설명, 플래시카드, 퀴즈 | WebBrain",
+      "metaDescription": "WebBrain은 Chrome과 Firefox용 무료 오픈 소스 AI 학습 도우미입니다. 강의나 Wikipedia 기사를 쉽게 설명하고, 플래시카드를 만들고, 자가 퀴즈를 내고, 강의 영상을 요약하고, Canvas나 Google Classroom 기한으로 학습 계획을 세우세요 — 읽기 전용.",
+      "lede": "WebBrain은 어떤 강의, 기사, 강의 영상, 시라버스든 학습 자료로 바꿉니다: 평이한 설명, 플래시카드, 자가 퀴즈, 기한을 아는 학습 계획. 읽고 훈련시킬 뿐 — 퀴즈를 대신 풀거나 과제를 제출하지는 않습니다.",
+      "media": {
+        "type": "use-case",
+        "slug": "make-flashcards-from-wikipedia"
+      },
+      "steps": [
+        {
+          "title": "학습 중인 것을 여세요",
+          "body": "Khan Academy 강의, Wikipedia 기사, Coursera 또는 MIT OCW 페이지, PDF 읽기 자료, 녹화된 강의."
+        },
+        {
+          "title": "학습 동작을 고르세요",
+          "body": "쉽게 설명, 플래시카드 만들기, 퀴즈 내기, 강의 요약, LMS 기한으로 학습 계획 세우기."
+        },
+        {
+          "title": "학습은 당신이 합니다",
+          "body": "설명하고, 훈련시키고, 계획할 뿐 — 당신의 답을 대신 입력하거나 과제를 제출하지는 않습니다."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "쉽게 설명하기",
+          "body": "평이한 말, 구체적인 비유, 선행 개념 정의, 핵심 정리."
+        },
+        {
+          "title": "플래시카드 & 퀴즈",
+          "body": "답은 한 번에 하나씩 공개하세요. 테이블로 전환해 모든 질문과 답을 검토하고 같은 카드로 돌아올 수 있습니다."
+        },
+        {
+          "title": "강의 요약",
+          "body": "강의를 요약하거나 전사문으로 플래시카드를 만드세요. 저장할 권한이 있는 공개 강의는 [오디오 다운로드 비교: WebBrain과 CocoCut](/video-downloader/#webbrain-vs-cococut)를 보세요."
+        },
+        {
+          "title": "기한을 아는 계획",
+          "body": "Canvas, Google Classroom, Schoology, D2L를 읽고 하루하루 계획을 세우세요."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "시험 대비",
+          "body": "한 챕터나 강의를 카드와 연습 퀴즈로 바꾸세요."
+        },
+        {
+          "title": "어려운 개념 이해",
+          "body": "선행 지식을 포함한 평이한 설명을 얻으세요."
+        },
+        {
+          "title": "기한 관리",
+          "body": "수업 전체에서 무엇이 다가오고 무엇이 위험한지 보세요."
+        },
+        {
+          "title": "읽기 계획 세우기",
+          "body": "논문 한 편을 출발점으로 삼아 관련 논문 5편을 읽기 좋은 순서대로 추천해 달라고 하세요. [PDF 탐색 비교: WebBrain과 Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)를 보세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "숙제를 대신해 주나요?",
+          "a": "설명하고 훈련시키지만, 제출하거나 대신 답하지는 않습니다 — 학습은 당신의 몫으로 남습니다."
+        },
+        {
+          "q": "강의 영상에서도 되나요?",
+          "a": "네. 전사문을 이용해 요약하고 플래시카드를 만들며, 전사문이 없을 때는 그렇게 말합니다."
+        },
+        {
+          "q": "무료이고 프라이빗한가요?",
+          "a": "무료 오픈 소스이고, 로컬 모델을 쓰면 아무것도 기기를 벗어나지 않습니다."
+        }
+      ],
+      "tutorial": {
+        "title": "Wikipedia로 플래시카드 만들기",
+        "href": "/use-cases/make-flashcards-from-wikipedia",
+        "body": "광합성 기사를 짧은 퀴즈로 바꾸고 답을 출처와 대조해 보세요."
+      }
+    },
+    {
+      "comparisons": [
+        {
+          "heading": "WebBrain과 Moonlight 비교: 논문 읽기",
+          "columns": [
+            "작업",
+            "WebBrain",
+            "Moonlight"
+          ],
+          "rows": [
+            [
+              "논문 훑어보기",
+              "연구 질문, 방법, 핵심 수치, 한계를 물어보세요.",
+              "3줄 요약과 자동 PDF 하이라이트로 시작합니다."
+            ],
+            [
+              "그림 읽기",
+              "그림을 잘라 비전 모델에 축이 무엇을 나타내는지 물어보세요.",
+              "그림·표·수식을 선택해 문맥 속 설명을 얻습니다."
+            ],
+            [
+              "인용 추적",
+              "이 논문의 참고문헌과 이후 이를 인용한 연구를 찾아보세요.",
+              "읽는 동안 인용된 논문의 요약을 미리봅니다."
+            ]
+          ],
+          "sources": "Moonlight의 [리더 기능](https://www.themoonlight.io/en), [논문 읽기 안내](https://www.themoonlight.io/en/reading-guide), [Chrome Web Store 등록 페이지](https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi)를 참고하세요."
+        },
+        {
+          "heading": "WebBrain과 Citeasy 비교: 인용과 참고문헌",
+          "columns": [
+            "작업",
+            "WebBrain",
+            "Citeasy"
+          ],
+          "rows": [
+            [
+              "출처 저장",
+              "브라우저에서 선택한 텍스트를 저장하거나 출처와 함께 복사하세요.",
+              "논문·학위논문·도서·보고서의 참고문헌을 Citeasy에 저장합니다."
+            ],
+            [
+              "인용문 얻기",
+              "페이지에 메타데이터가 충분하면 APA, MLA, BibTeX 초안을 복사하세요.",
+              "Citeasy가 인식한 출처 정보로 APA 또는 MLA 인용문을 복사합니다."
+            ],
+            [
+              "리뷰 쓰기",
+              "저장한 구절들을 비교해 두 출처가 갈리는 지점을 확인하세요.",
+              "데스크톱 앱에서 인용을 삽입하고 참고문헌을 정렬합니다."
+            ]
+          ],
+          "sources": "[Citeasy의 Chrome Web Store 등록 페이지](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk)를 참고하세요(한국어 페이지입니다)."
+        },
+        {
+          "heading": "WebBrain과 Google Scholar PDF Reader 비교: 논문 탐색",
+          "columns": [
+            "작업",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "인용 따라가기",
+              "[3] 같은 번호 인용에서 PDF의 해당 참고문헌으로 이동하세요.",
+              "인용된 논문을 미리보고 PDF 링크를 찾습니다."
+            ],
+            [
+              "그림 찾기",
+              "같은 번호의 그림·표로 따라간 뒤 **Back to page**로 읽기를 이어가세요.",
+              "그림 언급을 눌러 그림을 본 뒤 본문으로 돌아갑니다."
+            ],
+            [
+              "구절 다시 보기",
+              "발췌를 기기에 저장하고 2~6개를 골라 논문끼리 비교하세요.",
+              "본문에 하이라이트와 댓글을 달고 Scholar 라이브러리에서 찾습니다."
+            ]
+          ],
+          "note": "WebBrain의 PDF 뷰어는 문서 내부 링크를 따라갑니다. 텍스트가 있는 100페이지 이하 PDF에서는 번호 라벨을 유일한 목적지와 일치시킬 수도 있습니다. 링크가 걸리지 않은 그림·표 라벨은 영어여야 합니다.",
+          "sources": "[Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB)와 [Google Scholar 읽기 안내](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)를 참고하세요."
+        },
+        {
+          "heading": "연구 논문 읽기를 위한 WebBrain과 alphaXiv 비교",
+          "columns": [
+            "작업",
+            "WebBrain",
+            "alphaXiv"
+          ],
+          "rows": [
+            [
+              "결과 비교하기",
+              "비교 가능한 기준 결과와 정확한 수치를 텍스트 그래프로 보여 달라고 하세요.",
+              "채팅에서 @ 기호로 다른 논문을 언급해 벤치마크 결과를 비교하세요."
+            ],
+            [
+              "근거 확인하기",
+              "어떤 후속 연구가 핵심 주장을 검증하거나 그에 의문을 제기했는지 물어보세요.",
+              "참고문헌 항목에 마우스를 올려 인용된 논문을 미리 보고 나중에 읽을 수 있도록 저장하세요."
+            ],
+            [
+              "다음에 읽을 논문 고르기",
+              "논문 5편을 읽을 순서대로 추천하고 각각의 추천 이유를 알려 달라고 하세요.",
+              "저자와 연구실을 팔로우해 새 연구를 확인하세요."
+            ]
+          ],
+          "note": "두 도구 모두 기준 모델과 결과를 비교하고, 재현을 위한 체크리스트를 만들고, 논문 다섯 편을 읽을 순서를 제안하고, 후속 연구를 찾을 수 있습니다.",
+          "sources": "[Chrome Web Store의 alphaXiv](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [alphaXiv 소개](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
+        }
+      ],
+      "slug": "ai-research-assistant",
+      "featuredGuide": "trace-news-sources",
+      "intent": "AI 리서치 어시스턴트",
+      "title": "논문, 프리프린트, PDF를 위한 AI 리서치 어시스턴트",
+      "metaTitle": "논문·PDF·인용을 위한 AI 리서치 어시스턴트 | WebBrain",
+      "metaDescription": "브라우저에서 논문을 읽고, 철회 공지를 확인하고, BibTeX를 얻으세요. PDF 읽기는 Moonlight과, 인용은 Citeasy와 비교해 보세요.",
+      "lede": "arXiv나 PubMed에서 논문을 여세요. 저자가 결과를 어떻게 측정했는지 묻고, 정정을 찾고, 메모용 인용문을 얻으세요. WebBrain은 사이드패널에서 로컬이든 클라우드든 당신이 고른 모델로 동작합니다.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-pubchem-compounds"
+      },
+      "steps": [
+        {
+          "title": "논문을 여세요",
+          "body": "지원되는 저널이나 프리프린트 페이지에서 시작하세요. 채팅 도중 사이드패널의 **페이지 작업**을 열면 논문 도구로 돌아올 수 있습니다."
+        },
+        {
+          "title": "결과 확인하기",
+          "body": "바로가기 6개 아래에서 **논문 관련 작업 더 보기** 메뉴를 펼치세요. 논문에 나온 수치를 비교하거나 재현에 필요한 정보 중 빠진 항목을 표시한 체크리스트를 만들 수 있습니다."
+        },
+        {
+          "title": "인용하기 전에",
+          "body": "**Check retraction & status**를 쓴 뒤 **Get citation & BibTeX**를 쓰세요. 제목, 저자, DOI를 당신이 읽은 버전과 대조해 확인하세요."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "방법과 결과",
+          "body": "같은 조건에서 시험한 기준 모델이나 방법 중 성능이 가장 좋은 것과 논문의 주요 결과를 그래프로 비교하세요. 원본 표와 대조해 수치와 단위를 확인하세요."
+        },
+        {
+          "title": "저자 조사",
+          "body": "소속, ORCID 프로필, 인용 수를 찾아보세요. 기관을 비교해 이름이 비슷한 저자를 구별하세요."
+        },
+        {
+          "title": "정정과 철회",
+          "body": "OpenAlex와 Crossref에서 공지를 확인하세요. 적용 범위가 제각각이므로 출판사 페이지도 함께 보세요."
+        },
+        {
+          "title": "관련 논문과 코드",
+          "body": "인용한 논문, 데이터, 코드를 찾으세요. [출처 저장 비교: WebBrain과 Mendeley Web Importer](/ai-web-research/#webbrain-vs-mendeley-web-importer)를 보세요."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "문헌 검토 계획 세우기",
+          "body": "토대를 마련한 연구부터 후속 검증 연구까지, 추가로 읽을 논문 5편을 순서대로 추천해 달라고 하세요. 각 논문에서 무엇을 눈여겨봐야 할지도 알려 줍니다."
+        },
+        {
+          "title": "그림 읽기",
+          "body": "**영역 설명**을 고르고 그림과 범례를 선택한 뒤, 비전 모델로 보내기 전에 잘라낸 영역을 확인하세요."
+        },
+        {
+          "title": "두 연구 비교",
+          "body": "각 기사에서 구절을 저장한 뒤 [선택 영역 비교](/ai-web-research/)로 저자들이 같은 결과를 측정했는지 확인하세요."
+        },
+        {
+          "title": "맥락과 함께 인용 보관",
+          "body": "**출처와 함께 복사**를 쓰면 가능하면 페이지 제목과 링크와 함께 원문 표현이 남습니다."
+        }
+      ],
+      "faq": [
+        {
+          "q": "WebBrain이 PDF나 유료 월페이저 논문을 요약할 수 있나요?",
+          "a": "WebBrain은 접근할 수 있는 PDF에서 텍스트를 추출합니다. 스캔한 페이지는 비전 모델이 필요할 수 있습니다. 초록만 볼 수 있다면 그 요약은 초록을 읽은 결과로 이해하세요."
+        },
+        {
+          "q": "WebBrain은 철회를 어떻게 확인하나요?",
+          "a": "지원되는 논문에서 상태 확인 동작은 논문 식별자와 연결된 공지를 찾습니다. 결과가 없으면 기록이 없거나 불완전하다는 뜻일 수 있습니다. 인용 전에 저널 페이지를 확인하세요."
+        },
+        {
+          "q": "APA, MLA, BibTeX 인용문을 복사할 수 있나요?",
+          "a": "네. 제목, 저자, 출판 연도가 제공되는 페이지에서 텍스트를 선택하세요. 더보기… → 복사 및 저장을 고르면 인용문 초안이 복사됩니다. 쓰기 전에 이름, 날짜, 형식을 원문과 대조하세요."
+        },
+        {
+          "q": "논문용 추가 기능 4가지는 어느 사이트에서 쓸 수 있나요?",
+          "a": "alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar 및 지원되는 출판사 사이트에서 개별 논문을 열어 보세요. 메뉴는 페이지 URL에 따라 달라집니다. Google Scholar 검색 결과, 임상시험 등록 정보, 일반 PDF에는 각각 다른 메뉴가 표시됩니다."
+        }
+      ],
+      "tutorial": {
+        "title": "리서치 기능 게시물 읽기",
+        "href": "/blog/scientific-paper-suggested-actions",
+        "body": "WebBrain의 논문 동작이 출처를 감지하고 열린 PDF를 읽는 방식."
+      }
+    },
+    {
+      "slug": "ai-for-investors",
+      "intent": "투자자를 위한 AI",
+      "title": "SEC 공시와 시장 페이지를 위한 AI 브라우저 에이전트",
+      "metaTitle": "투자자를 위한 AI — 10-K 공시와 주가 페이지를 브라우저에서 | WebBrain",
+      "metaDescription": "WebBrain은 투자자를 위한 무료 오픈 소스 AI 브라우저 에이전트입니다. SEC EDGAR 공시를 요약하고, 핵심 재무와 리스크 요인을 꺼내고, data.sec.gov로 이전 공시와 비교하고, 기업 재무와 주가 페이지를 읽으세요 — 읽기 전용, 투자 자문 아님.",
+      "lede": "WebBrain이 당신의 공시와 주가를 읽습니다: 10-K나 10-Q 요약, 핵심 재무와 리스크 요인 추출, 무료 SEC 데이터 API로 전기 비교, 기업의 재무와 주가를 움직이는 것까지 — 읽기 전용이고, 매매는 결코 아닙니다.",
+      "media": {
+        "type": "use-case",
+        "slug": "read-sec-filings"
+      },
+      "steps": [
+        {
+          "title": "문서나 주가를 여세요",
+          "body": "SEC EDGAR의 10-K, 10-Q, 8-K, 또는 Yahoo Finance, Nasdaq 등의 주가 페이지."
+        },
+        {
+          "title": "동작을 고르세요",
+          "body": "공시 요약, 재무와 리스크 추출, 이전 공시와 비교, 주가를 움직이는 것 확인."
+        },
+        {
+          "title": "매매는 하지 않습니다",
+          "body": "읽기 전용 묻기 동작; 모든 수치는 그 섹션에 결속되고 투자 자문이 아님으로 표기됩니다."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "공시 요약",
+          "body": "제출자, 서식, 기간, 중요한 전개, 핵심 수치, 섹션 참조가 있는 리스크 요인."
+        },
+        {
+          "title": "재무 & 리스크",
+          "body": "매출, 이익, 현금과 부채, 가이던스, 평이한 말로 쓴 주요 리스크."
+        },
+        {
+          "title": "전기 비교",
+          "body": "data.sec.gov로 대응 공시를 찾아 연도 간 변화를 보고합니다."
+        },
+        {
+          "title": "주가 맥락",
+          "body": "이동을 설명하는 기업 펀더멘털과 최근 공시·뉴스."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "10-K 훑어보기",
+          "body": "전문을 읽기 전에 긴 공시의 실질만 선별해 얻으세요."
+        },
+        {
+          "title": "리스크 변화 추적",
+          "body": "공시 사이에 새로 생기거나 사라진 리스크 요인을 보세요."
+        },
+        {
+          "title": "이동 이해",
+          "body": "가격 변화 뒤의 공시와 뉴스를 끌어올리세요."
+        },
+        {
+          "title": "기간 비교",
+          "body": "핵심 지표로 올해와 작년의 줄을 맞추세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "이게 투자 자문인가요?",
+          "a": "아닙니다. 모든 읽기는 투자 자문이 아님으로 표기되고, 매매를 주문하는 일은 결코 없습니다."
+        },
+        {
+          "q": "데이터는 어디서 오나요?",
+          "a": "무료 SEC EDGAR 데이터 API와, 탭에 열어 둔 공개 페이지에서."
+        },
+        {
+          "q": "미국 외 공시도 다루나요?",
+          "a": "SEC EDGAR와 주요 시장 사이트에 집중하며, 다른 공시는 일반 문서로 읽습니다."
+        }
+      ],
+      "tutorial": {
+        "title": "10-K에서 순매출 찾기",
+        "href": "/use-cases/read-sec-filings",
+        "body": "수치를 Apple의 연차 공시까지 역추적해 보고 기간과 단위를 확인해 보세요."
+      }
+    }
+  ,
+    {
+      "slug": "ai-for-doctors",
+      "intent": "임상의를 위한 AI",
+      "title": "약물 라벨, 화합물, 건강 페이지를 위한 AI 브라우저 에이전트",
+      "metaTitle": "의사를 위한 AI — 약물 라벨, 화합물, 가이드를 브라우저에서 | WebBrain",
+      "metaDescription": "WebBrain은 의학 참고 자료를 위한 무료 오픈 소스 AI 브라우저 에이전트입니다. DailyMed의 FDA 약물 라벨을 요약하고, 부작용과 상호작용을 꺼내고, PubChem 화합물을 요약하고, MedlinePlus 질환을 설명하고, CDC/WHO 가이드를 요약하세요 — 읽기 전용, 의학 자문 아님.",
+      "lede": "WebBrain이 의학 참고 웹을 읽습니다: FDA 약물 라벨, PubChem 화합물, MedlinePlus 질환, CDC/WHO 가이드. 적응증, 용법·용량, 금기, 부작용, 상호작용을 요약합니다 — 읽기 전용이고, 모든 요약에는 의학 자문이 아니라고 또렷이 적혀 있습니다.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-pubchem-compounds"
+      },
+      "steps": [
+        {
+          "title": "참고 자료를 여세요",
+          "body": "DailyMed 라벨, PubChem 화합물, MedlinePlus 페이지, CDC/WHO 가이드 문서."
+        },
+        {
+          "title": "동작을 고르세요",
+          "body": "라벨 요약, 부작용·상호작용 추출, 화합물 요약, 질환을 평이하게 설명."
+        },
+        {
+          "title": "용법을 대신 정하지 않습니다",
+          "body": "읽기 전용; 처방하지 않고, 의학 자문이 아님을 표시합니다."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "약물 라벨 요약",
+          "body": "섹션별 적응증, 용법·용량, 금기, 경고, 상호작용, 특수 집단."
+        },
+        {
+          "title": "안전성 프로파일",
+          "body": "흔하고 심각한 이상 반응, 박스 경고, 주요 상호작용."
+        },
+        {
+          "title": "화합물 정보",
+          "body": "화합물 ID가 PubChem 기록의 번호와 일치하는지 확인하세요. 분자식과 분자량을 선택한 뒤 **출처와 함께 복사**를 골라 단위와 기록 링크를 메모에 남기세요."
+        },
+        {
+          "title": "평이한 질환 설명",
+          "body": "원인, 증상, 치료, 언제 진료를 받아야 하는지."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "라벨 빠른 읽기",
+          "body": "전체 PDF를 해부하지 않고 약물 라벨의 핵심을 얻으세요."
+        },
+        {
+          "title": "상호작용 확인",
+          "body": "라벨에 오른 임상적으로 중요한 상호작용을 드러내세요."
+        },
+        {
+          "title": "환자용 설명",
+          "body": "질환 페이지를 평이한 말로 다시 쓰세요."
+        },
+        {
+          "title": "가이드 요약",
+          "body": "CDC/WHO 권고를 날짜와 함께 요약하세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "이게 의학 자문인가요?",
+          "a": "아닙니다. 모든 동작은 의학 자문이 아님으로 표기되고, 용법을 정하거나 진단하지 않습니다."
+        },
+        {
+          "q": "임상 시험도 다루나요?",
+          "a": "ClinicalTrials.gov의 임상시험 기록에는 인용 및 시험 상태 확인 도구가 있습니다. PubMed에서 발표된 논문을 열어 후속 연구를 찾거나 재현 체크리스트를 요청하세요."
+        },
+        {
+          "q": "데이터는 어디서 오나요?",
+          "a": "WebBrain은 열린 페이지를 읽고 PubChem에 계산 속성을 요청합니다. 값을 쓰기 전에 화합물 ID와 단위를 원본 기록과 대조하세요."
+        }
+      ],
+      "tutorial": {
+        "title": "PubChem에서 화합물 확인하기",
+        "href": "/use-cases/summarize-pubchem-compounds",
+        "body": "30초 안내를 따라가며 카페인 분자식과 분자량이 기록과 일치하는지 검증해 보세요."
+      }
+    },
+    {
+      "slug": "ai-patent-search",
+      "intent": "특허를 위한 AI",
+      "title": "특허 읽기와 검색을 위한 AI 브라우저 에이전트",
+      "metaTitle": "특허를 위한 AI — 청구항 요약과 선행 기술 찾기 | WebBrain",
+      "metaDescription": "WebBrain은 특허를 위한 무료 오픈 소스 AI 브라우저 에이전트입니다. Google Patents, Espacenet, USPTO에서 특허를 요약하고, 선행 기술과 유사 특허를 찾고, 청구항과 법적 상태를 추출하세요 — 읽기 전용, 법률 의견 아님.",
+      "lede": "WebBrain은 가장 빽빽한 문서, 특허를 읽습니다. 식별자, 당사자, 날짜, 독립 청구항을 요약하고, 선행 기술과 유사 특허를 찾고, 청구항과 페이지가 보여주는 법적 상태를 목록으로 정리합니다 — 읽기 전용이고, 범위·유효성에 대한 법률 의견은 아닙니다.",
+      "media": {
+        "type": "use-case",
+        "slug": "read-patent-claims"
+      },
+      "steps": [
+        {
+          "title": "특허를 여세요",
+          "body": "Google Patents, Espacenet, FreePatentsOnline, USPTO 페이지 (특허 PDF는 read_pdf 사용)."
+        },
+        {
+          "title": "동작을 고르세요",
+          "body": "특허 요약, 선행 기술·유사 특허 찾기, 청구항과 법적 상태 추출."
+        },
+        {
+          "title": "법률 읽기를 가장하지 않습니다",
+          "body": "페이지가 반영하는 상태를 말하고, 범위와 유효성은 독립적으로 검증되지 않았다고 밝힙니다."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "특허 요약",
+          "body": "식별자, 양수인과 발명자, 날짜, 분야, 문제, 독립 청구항."
+        },
+        {
+          "title": "선행 기술",
+          "body": "Espacenet와 Google Patents 검색을 렌더링하고 관련 문서를 그룹화합니다."
+        },
+        {
+          "title": "청구항 & 상태",
+          "body": "독립 청구항 원문, 종속 청구항 요약, 그리고 상태와 패밀리 이벤트."
+        },
+        {
+          "title": "읽기 전용",
+          "body": "출원도, 납부도, 기록 수정도 하지 않습니다."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "특허 이해",
+          "body": "명세서 전체를 읽기 전에 청구항을 평이한 말로 파악하세요."
+        },
+        {
+          "title": "선행 기술 검색 시작",
+          "body": "이전 및 관련 문서를 링크와 함께 드러내세요."
+        },
+        {
+          "title": "상태 확인",
+          "body": "페이지가 유지, 만료, 포기 중 무엇을 보이는지 보세요."
+        },
+        {
+          "title": "패밀리 지도",
+          "body": "페이지의 관련 출원과 유지 이벤트를 기록하세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "이게 법률 의견인가요?",
+          "a": "아닙니다. 문서를 요약하고, 범위·유효성에 대한 법률 의견이 아님으로 표기합니다."
+        },
+        {
+          "q": "정식 선행 기술 검색을 하나요?",
+          "a": "공개 데이터베이스에 걸친 출발 검색이지, 정식 의견은 아닙니다."
+        },
+        {
+          "q": "어떤 사이트를 읽나요?",
+          "a": "Google Patents, Espacenet, FreePatentsOnline, USPTO입니다."
+        }
+      ],
+      "tutorial": {
+        "title": "장난감 블록 특허의 첫 청구항 읽기",
+        "href": "/use-cases/read-patent-claims",
+        "body": "요약을 원문 청구항과 비교해 돌기가 블록을 어떻게 붙드는지 확인해 보세요."
+      }
+    },
+    {
+      "slug": "ai-job-search",
+      "intent": "구직자를 위한 AI",
+      "title": "채용 공고, 리스팅, 기업을 위한 AI 브라우저 에이전트",
+      "metaTitle": "구직을 위한 AI — 공고, 연봉, 기업을 브라우저에서 | WebBrain",
+      "metaDescription": "WebBrain은 구직을 위한 무료 오픈 소스 AI 브라우저 에이전트입니다. 공고를 요약해 저장한 프로필과 매칭하고, 연봉과 요구 사항을 추출하고, 맞춤 지원서를 초안하고, 오프닝 목록을 순위 매기고, 기업을 조사하세요 — 읽기 전용, 대신 지원하지 않습니다.",
+      "lede": "WebBrain이 채용 공고를 대신 읽습니다: 포지션을 요약해 저장한 프로필과 매칭하고, 연봉과 요구 사항을 꺼내고, 제출하지 않고 맞춤 지원서를 초안하고, 보드의 리스팅을 순위 매기고, 기업을 조사합니다 — 읽기 전용이라 당신을 대신해 지원하지 않습니다.",
+      "media": {
+        "type": "use-case",
+        "slug": "extract-job-requirements"
+      },
+      "steps": [
+        {
+          "title": "공고를 여세요",
+          "body": "Indeed, Greenhouse, Lever, Workday, LinkedIn Jobs, Glassdoor의 채용 공고."
+        },
+        {
+          "title": "동작을 고르세요",
+          "body": "요약해 프로필과 매칭, 연봉·요구 사항 추출, 맞춤 지원서 초안."
+        },
+        {
+          "title": "조종은 당신이 합니다",
+          "body": "읽고 초안 쓸 뿐 — 양식을 채우거나, 지원하거나, 팔로우하거나, 메시지를 보내지는 않습니다."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "프로필과 매칭",
+          "body": "포지션, 요구 사항, 시니어티 — 그리고 당신이 어디 일치하고 어디 빈칸이 있는지."
+        },
+        {
+          "title": "조건 추출",
+          "body": "연봉 범위와 통화, 필수 스킬, 복리후생, 지원 단계."
+        },
+        {
+          "title": "맞춤 초안",
+          "body": "공고 자체의 키워드를 쓴 커버 노트와 이력서 불릿."
+        },
+        {
+          "title": "순위 매기기 & 조사",
+          "body": "리스팅 목록을 트리아지하고, 기업과 후기를 조사하세요."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "피드 거르기",
+          "body": "많은 리스팅을 적합성, 급여, 위치로 순위 매기세요."
+        },
+        {
+          "title": "지원서 맞춤화",
+          "body": "경력을 공고의 표현에 매핑하세요."
+        },
+        {
+          "title": "연봉 찾아내기",
+          "body": "깊숙이 묻혀 있어도 급여 범위를 꺼내세요."
+        },
+        {
+          "title": "고용주 검증",
+          "body": "규모, 펀딩, 문화, 후기를 요약하세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "대신 지원해 주나요?",
+          "a": "아니요. 텍스트를 초안하고 읽을 뿐, 시키지 않는 한 양식을 채우거나 제출하지 않습니다."
+        },
+        {
+          "q": "LinkedIn에서도 되나요?",
+          "a": "네 — 채용 경로에는 채용 동작이, 기업 페이지에는 조사가, /in/ 프로필에는 인물 조사 동작이 유지됩니다."
+        },
+        {
+          "q": "어떤 보드요?",
+          "a": "Indeed, Greenhouse, Lever, Workday, LinkedIn Jobs, Glassdoor, Wellfound, RemoteOK, We Work Remotely, Dice 등입니다."
+        }
+      ],
+      "tutorial": {
+        "title": "당신 도시의 연봉 범위 확인하기",
+        "href": "/use-cases/extract-job-requirements",
+        "body": "공고의 급여 범위가 두 지역 중 어디를 커버하는지 보세요."
+      }
+    },
+    {
+      "slug": "ai-real-estate",
+      "intent": "부동산을 위한 AI",
+      "title": "부동산 매물과 포털을 위한 AI 브라우저 에이전트",
+      "metaTitle": "부동산을 위한 AI — 매물, 가치, 비교 매물을 브라우저에서 | WebBrain",
+      "metaDescription": "WebBrain은 주택 찾기를 위한 무료 오픈 소스 AI 브라우저 에이전트입니다. 매물을 요약하고, 가치를 추정해 위험 신호를 표시하고, 인근 매물과 비교하고, 포털 검색 결과를 순위 매기세요 — 읽기 전용, Zillow, Redfin, Rightmove, Idealista, Hepsiemlak 등.",
+      "lede": "WebBrain이 매물을 안내합니다: 가격, 면적, 특징, 요금을 요약하고, 가치를 추정해 위험 신호를 표시하고, 인근 매물과 비교하고, 포털 검색을 당신의 기준으로 순위 매깁니다 — 읽기 전용이고, 에이전트에게 연락하거나 투어 예약을 하지 않습니다.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-property-listings"
+      },
+      "steps": [
+        {
+          "title": "매물을 여세요",
+          "body": "Zillow, Redfin, Realtor, Rightmove, Zoopla, Idealista, Hepsiemlak, Sahibinden 등의 부동산."
+        },
+        {
+          "title": "동작을 고르세요",
+          "body": "매물 요약, 가치 추정·위험 신호 표시, 인근 매물과 비교."
+        },
+        {
+          "title": "대신 연락하지 않습니다",
+          "body": "읽기 전용; 에이전트에게 연락하거나, 투어를 예약하거나, 무언가를 바꾸지 않습니다."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "매물 요약",
+          "body": "페이지에서 인용한 가격과 통화, 침실/욕실, 면적, 특징, 가격 이력과 요금."
+        },
+        {
+          "title": "가치 & 위험 신호",
+          "body": "가격 이력, 면적당 가격, 상태와 비용 유의 사항 — 대략의 읽기이지 감정이 아님."
+        },
+        {
+          "title": "비교 매물",
+          "body": "포털에서 유사 매물을 검색해 가격, 시점, 유연성을 저울질합니다."
+        },
+        {
+          "title": "검색 순위 매기기",
+          "body": "많은 매물을 저장한 기준으로 트리아지하세요."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "매물 스크리닝",
+          "body": "문의하기 전에 사실과 요금을 파악하세요."
+        },
+        {
+          "title": "과잉 가격 알아채기",
+          "body": "호가와 이력·면적당 가격을 비교하세요."
+        },
+        {
+          "title": "검색 숏리스트",
+          "body": "많은 결과를 적합성으로 순위 매기세요."
+        },
+        {
+          "title": "여러 시장",
+          "body": "미국, 영국, EU, 터키 포털."
+        }
+      ],
+      "faq": [
+        {
+          "q": "이게 감정인가요?",
+          "a": "아닙니다. 페이지에서 읽은 대략의 판단이고, 금융 자문이 아님으로 표기됩니다."
+        },
+        {
+          "q": "에이전트에게 연락하나요?",
+          "a": "아니요. 읽고 비교할 뿐, 문의를 보내거나 투어를 예약하지 않습니다."
+        },
+        {
+          "q": "어떤 포털요?",
+          "a": "Zillow, Redfin, Realtor, Trulia, Rightmove, Zoopla, Idealista, ImmoScout24, SeLoger, Hepsiemlak, Sahibinden, Emlakjet 등입니다."
+        }
+      ],
+      "tutorial": {
+        "title": "연 관리비 찾기",
+        "href": "/use-cases/summarize-property-listings",
+        "body": "Rightmove 매물에서 반복 요금을 확인하고 금액이 추정치인지 보세요."
+      }
+    },
+    {
+      "slug": "ai-news-digest",
+      "intent": "뉴스 읽기를 위한 AI",
+      "title": "뉴스를 비평적으로 읽기 위한 AI 브라우저 에이전트",
+      "metaTitle": "AI 뉴스 다이제스트 — 출처 추적, 펀딩 확인, 주장 표시 | WebBrain",
+      "metaDescription": "WebBrain은 뉴스를 위한 무료 오픈 소스 AI 브라우저 에이전트입니다. 기사를 1차 출처까지 추적하고, 매체의 펀딩·소유주를 확인하고, 출처 있는 주장과 근거 없는 주장을 가려 요약하세요 — 읽기 전용, 주요 매체 전반.",
+      "lede": "WebBrain은 헤드라인 너머를 읽습니다: 기사가 기대선 연구, 공시, 보도자료까지 추적하고, 매체의 펀딩·소유주를 확인하고, 출처 있는 주장과 근거 없는 주장을 가려 요약해 줍니다 — 읽기 전용이고, 정식 팩트 체크는 아닙니다.",
+      "media": {
+        "type": "use-case",
+        "slug": "trace-news-sources"
+      },
+      "steps": [
+        {
+          "title": "기사를 여세요",
+          "body": "NYT, Guardian, BBC, Reuters, AP 등 주요 매체의 기사."
+        },
+        {
+          "title": "동작을 고르세요",
+          "body": "출처까지 추적, 펀딩·소유주 확인, 요약하며 미검증 주장 표시."
+        },
+        {
+          "title": "판정은 내리지 않습니다",
+          "body": "무엇에 출처가 있고 1차 출처가 어디인지 보여 줄 뿐, 판단은 당신 몫입니다."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "출처 추적",
+          "body": "연구, 공시, 데이터셋, 보도자료를 찾아 기사와 대조합니다."
+        },
+        {
+          "title": "펀딩 & 소유주",
+          "body": "스폰서십, 고지, 매체 소유주를 드러냅니다."
+        },
+        {
+          "title": "주장 표시",
+          "body": "핵심 주장마다 출처 있음/없음을 논평 없이 표시합니다."
+        },
+        {
+          "title": "섹션 인식",
+          "body": "기사 페이지만 해당되고, 홈과 토픽 페이지는 건드리지 않습니다."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "연구 기반 기사 읽기",
+          "body": "주장이 실제로 무엇에 기대는지 보세요."
+        },
+        {
+          "title": "스폰서십 확인",
+          "body": "유료 또는 오피니언 콘텐츠를 알아채세요."
+        },
+        {
+          "title": "중립적 요약",
+          "body": "기사가 주장하는 것을 주장별로 정리하세요."
+        },
+        {
+          "title": "미디어 리터러시",
+          "body": "매체 뒤에 누가 있는지 이해하세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "이게 팩트 체크인가요?",
+          "a": "아닙니다. 출처 있는 것과 없는 것을 보여 줄 뿐, 판정을 내리지는 않습니다."
+        },
+        {
+          "q": "어떤 매체요?",
+          "a": "주요 영어 매체의 큐레이션된 목록과 일부 터키어 매체."
+        },
+        {
+          "q": "아무 블로그에서나 작동하나요?",
+          "a": "아니요 — 알려진 매체의 기사 페이지만 해당되고, 홈이나 섹션 페이지는 아닙니다."
+        }
+      ],
+      "tutorial": {
+        "title": "헤드라인을 NASA까지 추적하기",
+        "href": "/use-cases/trace-news-sources",
+        "body": "해왕성 고리에 대한 기사와 원 발표문을 비교해 보세요."
+      }
+    },
+    {
+      "slug": "ai-travel-planning",
+      "intent": "여행을 위한 AI",
+      "title": "항공, 호텔, 일정을 위한 AI 브라우저 에이전트",
+      "metaTitle": "여행을 위한 AI — 옵션, 운임 규정, 일정을 브라우저에서 | WebBrain",
+      "metaDescription": "WebBrain은 여행을 위한 무료 오픈 소스 AI 브라우저 에이전트입니다. 항공·호텔 옵션과 요금을 요약하고, 운임·취소 규정을 설명하고, 대안과 비교하고, 확정서와 기한을 요약하세요 — 읽기 전용, 예약도 결제도 하지 않습니다.",
+      "lede": "WebBrain이 예약 미로를 읽습니다: 항공·호텔과 체크아웃에 나타나는 요금을 요약하고, 취소·변경 규정을 설명하고, 대안과 비교하고, 확정서에서 핵심 날짜를 꺼냅니다 — 읽기 전용이고, 예약도 결제도 카드도 건드리지 않습니다.",
+      "media": {
+        "type": "use-case",
+        "slug": "check-hotel-cancellation-rules"
+      },
+      "steps": [
+        {
+          "title": "여행 페이지를 여세요",
+          "body": "Booking.com, Expedia, Kayak, Skyscanner, Airbnb, Google Travel의 항공, 호텔, 렌털."
+        },
+        {
+          "title": "동작을 고르세요",
+          "body": "옵션 요약, 운임·취소 규정 설명, 대안과 비교, 확정서 요약."
+        },
+        {
+          "title": "예약하지 않습니다",
+          "body": "읽기 전용; 확보도, 결제도, 카드 입력도 하지 않고, 가격은 변동 가능으로 표시됩니다."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "옵션 요약",
+          "body": "가격과 커버리지, 날짜, 경로 또는 위치, 유형, 체크아웃에 붙는 요금."
+        },
+        {
+          "title": "운임 & 취소 규정",
+          "body": "변경·취소 기한과 요금, 환불 가능성, 수하물, 보증금."
+        },
+        {
+          "title": "비교 대상",
+          "body": "당신 날짜로 사이트에서 유사 옵션을 검색합니다."
+        },
+        {
+          "title": "일정 & 기한",
+          "body": "확정 번호, 체크인·보딩 시간, 결제·취소 기한."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "약관 세밀히 읽기",
+          "body": "확정하기 전에 취소 규정을 알아두세요."
+        },
+        {
+          "title": "실제 가격 보기",
+          "body": "체크아웃에서 나타나는 세금과 요금을 드러내세요."
+        },
+        {
+          "title": "옵션 비교",
+          "body": "총가격, 일정, 유연성을 저울질하세요."
+        },
+        {
+          "title": "예약 정리",
+          "body": "확정서를 날짜와 기한으로 바꾸세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "예약이나 결제를 하나요?",
+          "a": "아니요. 읽고 비교할 뿐, 확보하거나 결제를 입력하지 않습니다."
+        },
+        {
+          "q": "가격은 확정 가격인가요?",
+          "a": "페이지에 표시된 그대로이며, 변동 가능으로 표시됩니다."
+        },
+        {
+          "q": "어떤 사이트요?",
+          "a": "Booking.com, Expedia, Kayak, Skyscanner, Airbnb, Hotels.com, TripAdvisor, Priceline, Agoda, Google Travel."
+        }
+      ],
+      "tutorial": {
+        "title": "호텔 취소 정책 확인하기",
+        "href": "/use-cases/check-hotel-cancellation-rules",
+        "body": "100% 환불 요금에 조식과 유료 Wi-Fi도 포함되는지 알아보세요."
+      }
+    },
+    {
+      "slug": "ai-customer-support",
+      "intent": "지원팀을 위한 AI",
+      "title": "지원 티켓 큐를 위한 AI 브라우저 에이전트",
+      "metaTitle": "고객 지원을 위한 AI — 티켓 요약 & 헬프센터 검색 | WebBrain",
+      "metaDescription": "WebBrain은 지원팀을 위한 무료 오픈 소스 AI 브라우저 에이전트입니다. Zendesk, Intercom, Freshdesk, Help Scout 티켓을 다음 단계와 함께 요약하고, 답변을 초안하고, 보고된 에러로 회사 헬프센터를 검색하세요 — 읽기 전용, 전송도 마감도 하지 않습니다.",
+      "lede": "WebBrain이 큐를 함께 돌봅니다: 지원 티켓과 다음 단계를 요약하고, 보내지 않고 답변을 초안하고, 정확한 에러로 회사 헬프센터를 검색합니다 — 읽기 전용이라 전송의 제어는 에이전트가 잡습니다.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-customer-support.mp4",
+        "poster": "/assets/landing/ai-customer-support-poster.jpg",
+        "caption": "샘플 지원 티켓과 배송 추적 정보로 배송 업데이트를 초안해 검토를 기다리는 모습."
+      },
+      "steps": [
+        {
+          "title": "티켓을 여세요",
+          "body": "Zendesk, Intercom, Freshdesk, Help Scout의 대화."
+        },
+        {
+          "title": "동작을 고르세요",
+          "body": "티켓과 다음 단계 요약, 답변 초안, 헬프센터 검색."
+        },
+        {
+          "title": "자동 전송은 없습니다",
+          "body": "읽고 초안 쓸 뿐 — 당신 없이 보내거나, 배정하거나, 태그하거나, 마감하지 않습니다."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "티켓 트리아지",
+          "body": "문제, 환경, 시도한 것, 상태, 그리고 다음 행동 하나."
+        },
+        {
+          "title": "답변 초안",
+          "body": "최신 메시지에 대한 간결하고 정중한 답변, 텍스트로만."
+        },
+        {
+          "title": "헬프센터 조회",
+          "body": "보고된 에러나 증상에 대한 지식베이스 기사를 찾습니다."
+        },
+        {
+          "title": "큐 안전",
+          "body": "읽기 전용; 전송의 제어는 에이전트가 유지합니다."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "스레드 따라잡기",
+          "body": "긴 티켓을 읽고 상태와 다음 단계를 얻으세요."
+        },
+        {
+          "title": "KB로 답하기",
+          "body": "문제에 대한 기존 헬프 기사를 찾아내세요."
+        },
+        {
+          "title": "응답 초안",
+          "body": "편집해 보낼 수 있는 답변을 얻으세요. [다국어 답변 비교: WebBrain과 DeepL](/ai-page-summarizer/#webbrain-vs-deepl)를 보세요."
+        },
+        {
+          "title": "빠른 온보딩",
+          "body": "새 에이전트가 스레드를 클릭하지 않고 맥락을 얻습니다."
+        }
+      ],
+      "faq": [
+        {
+          "q": "고객에게 답변을 보내나요?",
+          "a": "초안만 씁니다; 시키지 않는 한 보내거나, 배정하거나, 마감하지 않습니다."
+        },
+        {
+          "q": "어떤 콘솔요?",
+          "a": "Zendesk, Intercom, Freshdesk, Help Scout의 에이전트 티켓 페이지."
+        },
+        {
+          "q": "받은편지함 목록에서도 작동하나요?",
+          "a": "아니요 — 식별자가 있는 열린 대화만 해당됩니다."
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain이 안전하게 실행되는 방식",
+        "href": "/docs/",
+        "body": "기본 읽기 전용, 승인 게이트가 있는 동작, 모든 실행의 단계 표시 — 티켓 큐 옆에서 안전한 이유."
+      }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "고객지원 이메일 도우미",
+      "title": "고객지원 이메일에 안내된 대로 설정을 바꿔 보세요",
+      "metaTitle": "AI로 고객지원 이메일의 안내 따라 하기 | WebBrain",
+      "metaDescription": "Gmail이나 Outlook으로 받은 고객지원 안내를 WebBrain으로 따라 해 보세요. 계정 설정을 찾아 새 지급 기준액을 입력하고 저장 전에 확인하세요.",
+      "lede": "고객지원팀이 설정을 바꾸는 방법을 알려 줬다면, 이제 WebBrain에 사이트에서 해당 설정을 찾아 변경을 준비해 달라고 요청하세요.",
+      "example": {
+        "type": "support-reply",
+        "label": "고객지원 답변 예시",
+        "reply": "계정 설정에서 지급 기준액을 변경할 수 있습니다. 설정 가능한 최솟값은 0.11 XMR입니다. 저장하려면 비밀번호가 필요합니다.",
+        "requestLabel": "요청 문구",
+        "prompt": "고객지원팀이 안내한 대로 지급 기준액을 0.11 XMR로 낮춰 줄래? 저장하기 전에 멈춰 줘. 자동으로 저장된다면 입력란 위치만 알려 줘.",
+        "copy": "요청 문구 복사",
+        "copied": "복사됨",
+        "fallback": "복사하려면 텍스트를 선택하세요",
+        "sites": "Gmail · Outlook"
+      },
+      "steps": [
+        {
+          "title": "사이트를 직접 여세요",
+          "body": "신뢰할 수 있는 북마크로 사이트를 열고 로그인한 뒤 올바른 계정인지 확인하세요. 설정 페이지 옆에 WebBrain을 여세요."
+        },
+        {
+          "title": "한 번에 요청하세요",
+          "body": "Gmail이나 Outlook에서 필요한 문장만 WebBrain에 복사한 뒤 원하는 작업을 덧붙이세요. 이름, 문의 번호, 계정 정보는 빼세요."
+        },
+        {
+          "title": "새 기준액을 확인하세요",
+          "body": "이 예시에서는 기준액을 1 XMR에서 0.11 XMR로 낮춥니다. 사이트에서 금액과 단위, 허용 범위를 확인하세요. 비밀번호 입력과 저장은 직접 하세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "이메일만으로 변경 권한이 부여되나요?",
+          "a": "아니요. 어떤 작업을 할지는 사용자가 결정합니다. 메시지에서 비밀번호를 요구하거나 낯선 링크가 의심스러우면 해당 서비스의 공식 도움말 페이지에서 확인하세요."
+        },
+        {
+          "q": "설정이 보이지 않으면 어떻게 하나요?",
+          "a": "WebBrain에 찾은 내용을 보여 달라고 하세요. 계정에 적용되는 한도가 다르다면 설정을 그대로 두고 고객지원팀에 문의하세요."
+        },
+        {
+          "q": "이메일 전체를 공유해야 하나요?",
+          "a": "아니요. 요점만 간단히 정리해서 알려 주면 됩니다. 비밀번호, 지갑 주소, 인증 코드는 채팅에 입력하지 마세요. [권한 및 페이지 접근](/docs/safety/)에 대해 알아보세요."
+        }
+      ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "온라인 쇼핑용 쿠폰 검색 도구",
+      "title": "클릭 한 번으로 쿠폰 코드 찾기",
+      "metaTitle": "Chrome과 Firefox에서 클릭 한 번으로 쿠폰 찾기 | WebBrain",
+      "metaDescription": "WebBrain으로 Amazon, Hepsiburada, Trendyol에서 쿠폰 코드를 찾아보세요. 지원되는 장바구니에서는 결제 전에 실제 할인 금액을 확인할 수 있습니다.",
+      "lede": "온라인 쇼핑 중이신가요? WebBrain 사이드 패널에서 쿠폰을 찾아보세요. 결제 전에 쇼핑몰에서 어떤 코드를 사용할 수 있는지, 얼마나 절약할 수 있는지 확인할 수 있습니다.",
+      "example": {
+        "type": "coupon",
+        "label": "장바구니 예시",
+        "item": "캔버스 백팩",
+        "shipping": "배송비",
+        "action": "쿠폰 코드 찾기",
+        "expired": "기간 만료",
+        "discount": "상품 가격 10% 할인",
+        "total": "합계",
+        "saving": "6달러 절약",
+        "sites": "Amazon · Hepsiburada · Trendyol"
+      },
+      "steps": [
+        {
+          "title": "쇼핑 페이지 열기",
+          "body": "Best Buy, Etsy, Trendyol 등 지원되는 쇼핑몰에서 상품, 장바구니 또는 결제 페이지를 여세요. WebBrain에서 새 채팅을 시작하세요."
+        },
+        {
+          "title": "‘Find coupon codes’ 클릭",
+          "body": "‘추천 작업’에서 버튼을 찾으세요. WebBrain이 쇼핑몰 자체 혜택을 먼저 확인한 다음 코드를 최대 5개 더 찾습니다. 권한 요청이 오면 승인하세요."
+        },
+        {
+          "title": "최종 금액 확인",
+          "body": "쿠폰 입력란이 보이면 WebBrain이 코드를 하나씩 적용해 볼 수 있습니다. 쇼핑몰에서 코드를 승인했고 할인 금액이나 총액이 달라졌는지 확인하세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Amazon, Hepsiburada, Trendyol에서 쿠폰을 어떻게 확인하나요?",
+          "a": "Amazon에서는 선택한 모델과 판매자가 할인 대상인지 확인하세요. Hepsiburada나 Trendyol에서는 장바구니의 최종 금액을 기존 할인이 적용된 금액과 비교하세요. 바로가기 표시 여부는 페이지에 따라 달라집니다."
+        },
+        {
+          "q": "바로가기가 보이지 않는 이유는 무엇인가요?",
+          "a": "쇼핑몰과 페이지에 따라 다릅니다. 상품이 담긴 장바구니를 열고 새 채팅을 시작하거나 ‘이 쇼핑몰에서 누구나 쓸 수 있는 할인 코드를 찾아줘’라고 입력하세요."
+        },
+        {
+          "q": "쿠폰 입력란이 없으면 어떻게 되나요?",
+          "a": "WebBrain이 아직 확인하지 못한 코드 목록을 보여줄 수 있습니다. 코드 확인만을 위해 상품을 담거나 결제 단계로 넘어가지는 않습니다."
+        },
+        {
+          "q": "기존 할인을 바꾸거나 상품을 구매하나요?",
+          "a": "기존 코드를 복원할 수 있을 때만 교체하도록 되어 있습니다. 결제 전에 적용된 할인 내역을 확인하세요. 쿠폰 검색은 주문을 확정하기 전에 멈춥니다."
+        }
+      ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "AI 장보기 도우미",
+      "title": "메뉴만 정하면 재료가 장바구니에",
+      "metaTitle": "AI로 레시피에 필요한 재료 장보기 | WebBrain",
+      "metaDescription": "Walmart나 Getir 같은 사이트에서 레시피에 필요한 재료를 장바구니에 담으세요. WebBrain에 예산과 선호 브랜드를 알려 주고 결제 전에 재료를 확인하세요.",
+      "lede": "무엇을 만들지, 평소 어떤 제품을 사는지 WebBrain에 알려 주세요. 같은 그릴드 치즈 샌드위치라도 알뜰하게 장볼 때와 좋아하는 브랜드로 고를 때를 비교해 보세요.",
+      "example": {
+        "type": "groceries",
+        "label": "장바구니 예시",
+        "options": [
+          {
+            "label": "알뜰형",
+            "prompt": "그릴드 치즈 샌드위치 두 개 만들 재료를 사 줘. 마트 자체 브랜드로 총 12달러 미만이 되게 장바구니에 담아 줘. 다른 상품으로 바꾸기 전에 물어보고 결제 단계로 넘어가기 전에 멈춰 줘.",
+            "items": [
+              "식빵",
+              "슬라이스 체더 치즈",
+              "마트 자체 브랜드 버터"
+            ]
+          },
+          {
+            "label": "프리미엄",
+            "prompt": "그릴드 치즈 샌드위치 두 개 만들 재료를 사 줘. 사워도우 빵, 숙성 체더 치즈, 평소 쓰는 브랜드의 버터를 담아 줘. 다른 상품으로 바꾸기 전에 물어보고 결제 단계로 넘어가기 전에 멈춰 줘.",
+            "items": [
+              "사워도우 빵",
+              "숙성 체더 치즈",
+              "선호 브랜드 버터"
+            ]
+          }
+        ],
+        "subtotal": "상품 소계(추가 비용 제외)",
+        "copy": "프롬프트 복사",
+        "copied": "복사됨",
+        "fallback": "텍스트를 선택해 복사하세요",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "동네 마트 선택",
+          "body": "마트 배달 사이트를 열고 배달 지역을 설정하세요. 영업 중인 매장과 브라우저에서 주문할 수 있는지 확인하세요."
+        },
+        {
+          "title": "메뉴 설명",
+          "body": "WebBrain에 재료를 찾아 장바구니에 담아 달라고 하세요. 인분 수, 브랜드, 예산을 알려 주세요. 집에 버터가 있으면 그것도 말씀하세요."
+        },
+        {
+          "title": "장바구니 확인",
+          "body": "용량과 재고, 대체 상품을 확인하세요. 최소 주문 금액, 배달비, 최종 금액을 확인한 후 직접 주문하세요."
+        }
+      ],
+      "faq": [
+        {
+          "q": "선호 사항을 저장할 수 있나요?",
+          "a": "네. [사용자 메모리](/docs/settings/#memory)를 켜고 `/memory --add` 뒤에 “기본 식재료는 마트 자체 브랜드로, 샌드위치에는 숙성 체더 치즈로”처럼 선호 사항을 입력하세요."
+        },
+        {
+          "q": "지역 배달 서비스에서도 쓸 수 있나요?",
+          "a": "먼저 배달 지역을 설정하세요. 웹 주문이 가능하다면 동네 마트나 Walmart, Getir, Yemeksepeti Mahalle에서 시도해 보세요. 인도에서는 Swiggy Instamart도 이용해 보세요. 앱 전용 단계는 직접 진행해야 합니다."
+        },
+        {
+          "q": "원하는 브랜드가 품절이면 어떻게 하나요?",
+          "a": "WebBrain에 단위당 가격과 함께 대체 상품 두 가지를 보여 주고 선택할 때까지 기다려 달라고 하세요. 식이 제한이 있다면 제품 표시를 직접 확인하세요."
+        }
+      ]
+    }
+  ]
+}

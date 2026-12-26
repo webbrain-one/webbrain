@@ -350,11 +350,19 @@ def unlist_replaced(auth, channel_id, original, replacement):
         code = None
     if code is not None and code not in TRANSIENT:
         check(code, raw, operation="videos.update")
-    after = video_statuses(auth, [old]).get(old, {})
-    if (after.get("snippet", {}).get("channelId") != channel_id
-            or after.get("status", {}).get("privacyStatus") != "unlisted"):
-        raise Stop("Could not verify the visibility change. Check the original in Studio.")
-    return "unlisted"
+    # A successful update can be visible to videos.list a few seconds later.
+    # Retry only reads of a still-public original, never the visibility write.
+    for delay in (0, 2, 4, 8, 16):
+        if delay:
+            time.sleep(delay)
+        after = video_statuses(auth, [old]).get(old)
+        if not _public(after, channel_id):
+            if after and after.get("status", {}).get("privacyStatus") == "unlisted":
+                return "unlisted"
+            break
+        if code not in (200, 201):
+            break
+    raise Stop("Could not verify the visibility change. Check the original in Studio.")
 
 
 def transfer(session, data, auth, resume):

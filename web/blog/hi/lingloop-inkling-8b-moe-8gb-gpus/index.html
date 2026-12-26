@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LingLoop: एक Inkling-प्रेरित 8B MoE जो टूल कॉलिंग में 27B टर्नरी मॉडल को हराता है - WebBrain ब्लॉग</title>
+  <meta name="description" content="हमने Ling-3.0-tiny के कोर लेयर्स को उसी तरह लूप किया जिस तरह Thinking Machines Inkling 2 Mini को लूप करता है, बेस को फ्रीज़ रखकर 12.63M-पैरामीटर का एडैप्टर ट्रेन किया, और WebBrain-LingLoop-8B-A1.3B प्राप्त किया। हमारे मैच्ड क्वांटाइज़्ड रन में, 5.62 GB Q4_K_M बिल्ड ने हमारे सैंपल्ड BFCL औसत पर 59.38% स्कोर किया, जबकि 5.99 GB टर्नरी Bonsai 2.5 27B ने 57.50%।">
+  <meta name="keywords" content="LingLoop, WebBrain, Inkling, looped transformer, mixture of experts, MoE, tool calling, BFCL, llama.cpp, 8 GB GPU, local LLM, Bonsai">
+  <meta property="og:title" content="8 GB GPUs के लिए LingLoop: एक Inkling-प्रेरित 8B MoE">
+  <meta property="og:description" content="फ्रीज़ की गई 8B MoE बेस पर लूप्ड डेप्थ: सैंपल्ड BFCL पर बेस से +10.63 अंक, और एक मैच्ड Q4_K_M रन जो 5.99 GB टर्नरी Bonsai 2.5 27B से बेहतर स्कोर करता है।">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/hi/lingloop-inkling-8b-moe-8gb-gpus">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LingLoop: 8B लूप्ड MoE, 1.3B एक्टिव, 8 GB में फिट">
+  <meta name="twitter:description" content="फ्रीज़ बेस + 12.63M-पैरामीटर लूप एडैप्टर। 61.25% सैंपल्ड BFCL; मैच्ड Q4_K_M रन में टर्नरी Bonsai 2.5 27B को हराता है।">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/hi/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/lingloop-inkling-8b-moe-8gb-gpus">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/lingloop-inkling-8b-moe-8gb-gpus">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "LingLoop: एक Inkling-प्रेरित 8B MoE जो टूल कॉलिंग में 27B टर्नरी मॉडल को हराता है",
+  "description": "हमने Ling-3.0-tiny के कोर लेयर्स को उसी तरह लूप किया जिस तरह Thinking Machines Inkling 2 Mini को लूप करता है, बेस को फ्रीज़ रखकर 12.63M-पैरामीटर का एडैप्टर ट्रेन किया, और WebBrain-LingLoop-8B-A1.3B प्राप्त किया। हमारे मैच्ड क्वांटाइज़्ड रन में, 5.62 GB Q4_K_M बिल्ड ने हमारे सैंपल्ड BFCL औसत पर 59.38% स्कोर किया, जबकि 5.99 GB टर्नरी Bonsai 2.5 27B ने 57.50%।",
+  "inLanguage": "hi-IN",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-12-03",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/hi/lingloop-inkling-8b-moe-8gb-gpus"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/hi/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/hi/">होम</a>
+        <a href="/docs/hi/">डॉक्यूमेंटेशन</a>
+        <a href="/blog/hi" aria-current="page">ब्लॉग</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="भाषा चुनें"><option value="en">English</option><option value="hi" selected>हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="लाइट / डार्क थीम बदलें" title="लाइट / डार्क थीम बदलें">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">3 दिसंबर 2026 &middot; 7 मिनट पढ़ें &middot; <a href="/blog/hi">&larr; सभी पोस्ट</a></div>
+    <h1>LingLoop: एक Inkling-प्रेरित 8B MoE जो टूल कॉलिंग में 27B टर्नरी मॉडल को हराता है</h1>
+    <p class="lede">हमने <a href="https://huggingface.co/inclusionAI/Ling-3.0-tiny" target="_blank" rel="noopener"><code>inclusionAI/Ling-3.0-tiny</code></a> लिया, उसके 16 कोर लेयर्स को दो बार चलवाया जिस तरह <a href="/blog/thinking-machines-inkling-openrouter-planner-benchmark">Inkling 2 Mini</a> अपने मिडल लेयर्स को लूप करता है, और बेस वेट्स को फ्रीज़ रखकर एक <strong>12.63M-पैरामीटर एडैप्टर</strong> ट्रेन किया। नतीजा है <a href="https://huggingface.co/webbrain-one/WebBrain-LingLoop-8B-A1.3B" target="_blank" rel="noopener">WebBrain-LingLoop-8B-A1.3B</a>: कुल मिलाकर लगभग 8B पैरामीटर, प्रति टोकन 1.3B एक्टिव, क्वांटाइज़्ड लगभग 5.3 GB, और <strong>एक मैच्ड क्वांटाइज़्ड रन में हमारे सैंपल्ड BFCL टूल-कॉलिंग औसत पर 59.38%</strong> — 57.50% पर रहे 5.99 GB टर्नरी Bonsai 2.5 27B से आगे। हमने पूरी जानकारी <a href="https://www.reddit.com/r/LocalLLaMA/comments/1ybm0lc/lingloop_an_inklinginspired_8b_moe_for_8_gb_gpus/" target="_blank" rel="noopener">r/LocalLLaMA</a> पर पोस्ट की।</p>
+    <ul class="post-tags post-tags--page" aria-label="टैग">
+      <li><a class="tag-pill" data-shade="4" href="/blog/hi/tag/lingloop" aria-label="LingLoop टैग वाली पोस्ट">LingLoop</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/hi/tag/inkling" aria-label="Inkling टैग वाली पोस्ट">Inkling</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/hi/tag/bonsai" aria-label="Bonsai टैग वाली पोस्ट">Bonsai</a></li>
+    </ul>
+<h2 id="lingloop">LingLoop क्या है</h2>
+<p>LingLoop हमारा पहला लूप्ड-डेप्थ मॉडल है। यह विचार Thinking Machines के Inkling 2 Mini से आता है, एक लूप्ड ट्रांसफॉर्मर जिसके 12 मिडल लेयर्स हर फॉरवर्ड पास में तीन बार चलते हैं, जिसे हमने पहले अपने OpenRouter प्लैनर हार्नेस पर बेंचमार्क किया था। Inkling 2 Mini बड़ा है — कुल 26.4B, 5.4B एक्टिव, मिक्स प्रिसिज़न में लगभग 20 GB — इसलिए यह 8 GB GPU क्लास में नहीं आता जिसकी WebBrain निशाना साधता है।</p>
+<p>LingLoop उसी संरचनात्मक विचार को एक छोटी, पहले से ओपन बेस पर लागू करता है: Ling-3.0-tiny, एक 24-लेयर हाइब्रिड मिक्सचर-ऑफ-एक्सपर्ट्स मॉडल जिसमें 128 एक्सपर्ट्स हैं (प्रति टोकन 8 एक्टिव)। बेस वेट्स फ्रीज़ रहते हैं; हम सिर्फ एक छोटा क्रॉस-पास एडैप्टर ट्रेन करते हैं जो लूप्ड लेयर्स के दूसरे पास को पहले से स्टेट पढ़ने देता है। लगभग 12.63M ट्रेनेबल पैरामीटर्स ने यह काम किया।</p>
+<p>यह डिज़ाइन चुनाव ही पूरे मकसद का सार है। लूप्ड डेप्थ को आमतौर पर आर्किटेक्चर बदलाव के रूप में पेश किया जाता है — आप मॉडल को दोबारा ट्रेन या री-इम्प्लीमेंट करते हैं। यहां यह एक ऐड-ऑन है: बेस चेकपॉइंट अपरिवर्तित है, एडैप्टर छोटा है, और दूसरा पास फिज़िकल लेयर्स के बजाय आइसोलेटेड वर्चुअल लेयर्स से होता है, इसलिए पहला पास ओरिजिनल मॉडल के पहले पास का बित-फॉर-बित रूप है।</p>
+<h2 id="post">लूप कैसे काम करता है</h2>
+<p>Ling-3.0-tiny के 24 लेयर्स को <code>[3 KDA + 1 MLA]</code> के छह ब्लॉक्स में व्यवस्थित किया गया है — हर ब्लॉक में तीन KDA अटेंशन लेयर्स प्लस एक MLA लेयर। LingLoop का लेआउट यह है:</p>
+<ul><li><strong>प्रिल्यूड, लेयर्स 0..3:</strong> एक बार चलते हैं</li><li><strong>कोर, लेयर्स 4..19:</strong> दो बार चलते हैं</li><li><strong>कोडा, लेयर्स 20..23:</strong> एक बार चलते हैं</li></ul>
+<p>पास 0 फिज़िकल स्लॉट्स <code>4..19</code> इस्तेमाल करता है। पास 1 उन्हीं 16 लॉजिकल लेयर्स को दोबारा चलाता है, लेकिन <strong>आइसोलेटेड वर्चुअल स्लॉट्स <code>24..39</code></strong> के ज़रिए — रिकरेंट स्टेट के लिए अलग वेट सेट्स, इसलिए दूसरा पास पहले को ओवरराइट नहीं कर सकता।</p>
+<p>दोनों पासों के बीच, स्टेट ट्रेन्ड एडैप्टर के ज़रिए एक्सचेंज होता है:</p>
+<pre><code>h&#39; = h - tanh(W_f · r(h, m)) * h + tanh(W_g · r(h, m)) * m</code></pre>
+<p>जोड़े गए 12.63M पैरामीटर्स उस एक्सचेंज के डेप्थ-अटेंशन रीडर्स और रैंक-64 ज़ीरो-इनिट गेट्स हैं। ज़ीरो-इनिट का मतलब है कि ट्रेनिंग की शुरुआत में एडैप्टर एक आइडेंटिटी पास के करीब होता है, जिससे फ्रीज़ बेस का व्यवहार बरकरार रहता है जबकि लूप दूसरी ट्रैवर्सल से कुछ उपयोगी करना सीखता है।</p>
+<p>मॉडल फिर भी एक 8B-पैरामीटर मशीन है जिसमें प्रति टोकन लगभग 1.3B एक्टिव हैं। कोर लेयर्स पर 2x पास कैपेसिटी नहीं, कंप्यूट खर्च करता है — और यही वह सौदा है जो एक 5.3 GB क्वांटाइज़्ड बिल्ड 8 GB GPU पर वहन कर सकता है।</p>
+<p>हमने यह विचार पहले एक बड़ी बेस पर चलाया: <a href="https://huggingface.co/webbrain-one/WebBrain-RingLoop-16B-A1.4B-GGUF" target="_blank" rel="noopener">WebBrain-RingLoop-16B-A1.4B</a> Ring-mini-2.0 के लेयर्स 5..14 को 10.5M जोड़े गए पैरामीटर्स के साथ लूप करता है। LingLoop छोटा सिब्लिंग है, जिसे हाइब्रिड KDA/MLA बेस पर लागू किया गया है:</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>RingLoop-16B-A1.4B</th><th>LingLoop-8B-A1.3B</th></tr></thead><tbody><tr><td>बेस</td><td>Ring-mini-2.0</td><td>Ling-3.0-tiny</td></tr><tr><td>कुल / एक्टिव</td><td>16.4B / 1.4B</td><td>~8B / 1.3B</td></tr><tr><td>फिज़िकल लेयर्स</td><td>20</td><td>24</td></tr><tr><td>लूप्ड लेयर्स</td><td><code>5..14</code></td><td><code>4..19</code></td></tr><tr><td>पास</td><td>2</td><td>2</td></tr><tr><td>वर्चुअल स्लॉट्स</td><td><code>20..29</code></td><td><code>24..39</code></td></tr><tr><td>जोड़े गए पैरामीटर्स</td><td>10.5M</td><td>12.63M</td></tr><tr><td>GGUF आर्क</td><td><code>bailingmoe2_loop</code></td><td><code>bailingmoe3_loop</code></td></tr></tbody></table></div>
+<h2 id="10-63">टूल कॉलिंग: बेस से +10.63 अंक</h2>
+<p>बेंचमार्क हमारा सैंपल्ड BFCL टूल-कॉलिंग इवल्यूएशन है: 80 सिंगल-टर्न Python AST केस और 20 मल्टी-टर्न सिमुलेटर केस। नीचे दिए गए सभी छह मॉडल्स ने वही केस चलाए। हमने LingLoop को उसके safetensors चेकपॉइंट से, Inkling-2-Mini को IQ4<em>NL GGUF के रूप में, और अन्य बेसलाइन्स को Q4</em>K_M GGUF के रूप में इवल्यूएट किया; औसत दोनों सुइट्स को बराबर वेट देता है।</p>
+<p>| मॉडल | BFCL दो-सुइट औसत | | --- | --: | | Qwen3.8-27B | 67.50% | | <strong>WebBrain-LingLoop-8B-A1.3B</strong> | <strong>61.25%</strong> | | Qwen3.6-35B-A3B | 53.13% | | Ling-3.0-tiny | 50.63% | | Inkling-2-Mini | 40.63% | | SenseNova-Loop-9B | 11.88% |</p>
+<p>लूप्ड मॉडल 35B-एक्टिव Qwen3.6 MoE और Inkling 2 Mini को बड़े अंतर से हराता है, और प्रति टोकन लगभग एक-तिहाई एक्टिव पैरामीटर्स के साथ 27B-डेंस Qwen3.8 से 6.25 अंक के भीतर आ जाता है।</p>
+<p>विभाजन में ही दिलचस्प हिस्सा है। Ling-3.0-tiny बेस के मुकाबले:</p>
+<ul><li>सिंगल-टर्न: <strong>73/80 → 74/80</strong> — बेस वन-शॉट टूल कॉल्स पर पहले से अपनी सीलिंग के करीब था, इसलिए लूप वहां लगभग कुछ नहीं जोड़ता।</li><li>मल्टी-टर्न: <strong>2/20 → 6/20</strong> — लूप ने मल्टी-टर्न कंप्लीशन तीन गुना कर दिया।</li></ul>
+<p>यह पैटर्न एजेंट सेटिंग्स में लूप्ड डेप्थ का तर्क है: वन-शॉट टूल कॉल्स छोटे MoE मॉडल्स के लिए सुलझी हुई समस्या है, लेकिन मल्टी-टर्न टूल यूज़ वही जगह है जहां 8B-क्लास मॉडल बिखर जाते हैं, और कोर लेयर्स पर दूसरा पास मॉडल को दूसरा मौका देने का सस्ता तरीका है कि वह मल्टी-स्टेप टूल बातचीत का धागा बनाए रखे।</p>
+<h2 id="8-gb-lingloop-q4km-bonsai-2-5-27b">मैच्ड 8 GB रन: LingLoop Q4<em>K</em>M बनाम Bonsai 2.5 27B</h2>
+<p>इस वेट साइज़ पर टूल कॉलिंग के लिए, हमने LingLoop को मौजूदा बेस्ट टर्नरी-क्वांटाइज़्ड विकल्प से मैच किया: <a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF" target="_blank" rel="noopener">Ternary Bonsai 2.5 27B PTQ1_0</a>, जिस पर हमने ओपन-सोर्सिंग होने पर लेख लिखा था। दोनों GGUF बिल्ड्स ने मैच्ड प्रॉम्प्ट्स, टोकन कैप्स और स्कोरिंग के साथ वही केस चलाए। फाइल साइज़्स डेसिमल GB में हैं।</p>
+<p>| मैच्ड बेंचमार्क | LingLoop Q4<em>K</em>M (5.62 GB) | Bonsai PTQ1_0 (5.99 GB) | | --- | --: | --: | | BFCL सिंगल-टर्न | <strong>75/80 (93.75%)</strong> | 72/80 (90.00%) | | BFCL मल्टी-टर्न | 5/20 (25.00%) | 5/20 (25.00%) | | IFEval स्ट्रिक्ट | <strong>77/120 (64.17%)</strong> | 73/120 (60.83%) |</p>
+<p>LingLoop सिंगल-टर्न और IFEval में मार्जिन लेता है और मल्टी-टर्न बराबर रहता है। हमारे सैंपल्ड औसत पर: <strong>59.38% vs 57.50%</strong> — 1.3B एक्टिव पैरामीटर्स वाला 8B मॉडल, 0.37 GB बड़े 27B टर्नरी मॉडल से बेहतर स्कोर कर रहा है, उस टूल-कॉलिंग वर्कलोड पर जिससे एक ब्राउज़र एजेंट का जीना-मरना है।</p>
+<p>दो ईमानदार चेतावनियां। मल्टी-टर्न दोनों मॉडल्स के लिए अब भी 25% है, जो निरपेक्ष रूप से कम है; लूप ने LingLoop के लिए उसके बेस के मुकाबले इसे दोगुना कर दिया, लेकिन पूरी मॉडल क्लास अभी लगातार टूल बातचीत में अच्छी नहीं है। और दोनों आंकड़े हमारे सैंपल्ड सबसेट से हैं, पूरी BFCL सुइट से नहीं।</p>
+<h2 id="lingloop-2">LingLoop क्या नहीं है</h2>
+<p>कुछ सीमाएं जिनके बारे में पहले बताना ज़रूरी है, क्योंकि हम उन्हें मॉडल कार्ड में भी दर्ज करते हैं:</p>
+<ul><li><strong>सिर्फ टेक्स्ट।</strong> LingLoop एक टेक्स्ट मॉडल है। अगर आप एक ऐसा लोकल मॉडल चाहते हैं जो पेज भी देख सके, तो वह अलग पोस्ट है।</li><li><strong>इसे एक विशिष्ट llama.cpp बिल्ड चाहिए।</strong> GGUF आर्क <code>bailingmoe3_loop</code> है, जो अभी स्टॉक llama.cpp में नहीं है। <code>bailingmoe_loop</code> फैमिली सपोर्ट वाले बिल्ड का उपयोग करें — हमारे वैलिडेशन में <code>bailingmoe2_loop</code>, <code>bailingmoe3_loop</code>, और <code>inkling2_loop</code> पर <code>test-llama-archs -a loop</code> ग्रीन रहा।</li><li><strong>क्वांटाइज़्ड बिल्ड्स एक्सपेरिमेंटल हैं।</strong> BF16 और क्वांटाइज़्ड चेकपॉइंट्स सिंगल-पास मॉडल का करीब-करीब पुनरुत्पादन करते हैं — 58-टोकन पैरिटी प्रॉम्प्ट पर PPL 4.326 (Python), 4.424 (GGUF BF16), 4.300 (Q6<em>K), 4.290 (Q4</em>K_M) था — लेकिन इन्हें प्रोडक्शन पाथ्स पर इस्तेमाल करने से पहले स्वतंत्र इवल्यूएशन की सिफारिश की जाती है।</li></ul>
+<p>हालांकि 8 GB में फिट होना ही मुख्य बात है: Q4<em>K</em>M बिल्ड फुल ऑफलोड के साथ एक अकेले 8 GB GPU पर चलता है।</p>
+<h2 id="post-2">शुरुआत करें</h2>
+<p>डाउनलोड्स (साइज़्स डेसिमल GB में, <a href="https://huggingface.co/webbrain-one/WebBrain-LingLoop-8B-A1.3B" target="_blank" rel="noopener">मॉडल पेज</a> से):</p>
+<p>| फाइल | टाइप | साइज़ | | --- | --- | --: | | <code>WebBrain-LingLoop-8B-A1.3B.gguf</code> | BF16 | ~15.9 GB | | <code>WebBrain-LingLoop-8B-A1.3B-Q6_K.gguf</code> | Q6<em>K | ~6.9 GB | | <code>WebBrain-LingLoop-8B-A1.3B-Q4_K_M.gguf</code> | Q4</em>K_M | ~5.3 GB |</p>
+<p><code>bailingmoe3_loop</code>-सक्षम llama.cpp बिल्ड के साथ क्विकस्टार्ट:</p>
+<pre><code class="language-bash">./llama-completion --no-conversation \
+  -m WebBrain-LingLoop-8B-A1.3B-Q4_K_M.gguf \
+  -p &quot;Question: What is 17 times 23? Answer:&quot; \
+  -n 32 --temp 0 -ngl 99 --device CUDA0</code></pre>
+<p>यही कंप्लीशन पाथ हमारा वैलिडेशन उत्तर (<code>391</code> for 17 × 23) देता है। बेस Ling चैट टेम्पलेट लागू करने के लिए <code>--no-conversation</code> के बजाय <code>--single-turn</code> इस्तेमाल करें; चैट पाथ पर मॉडल फाइनल उत्तर से पहले एक छोटा चेन-ऑफ-थॉट जारी कर सकता है।</p>
+<h2 id="post-3">कम्युनिटी चर्चा, और हम क्या देख रहे हैं</h2>
+<p><a href="https://www.reddit.com/r/LocalLLaMA/comments/1ybm0lc/lingloop_an_inklinginspired_8b_moe_for_8_gb_gpus/" target="_blank" rel="noopener">r/LocalLLaMA थ्रेड</a> वही जगह है जहां डिटेल्स और सवाल रहते हैं। दो चीजें जिन पर हम सबसे ज़्यादा नज़र रख रहे हैं:</p>
+<ol><li><strong>लूप्ड आर्क का अपस्ट्रीमिंग।</strong> <code>bailingmoe3_loop</code> हमारे llama.cpp बिल्ड में काम करता है, लेकिन मॉडल चलाना तब तक आसान नहीं जब तक लूप्ड-MoE आर्क्स स्टॉक या व्यापक रूप से उपयोग किए जाने वाले बिल्ड में न आ जाएं। हर अतिरिक्त इकोसिस्टम बिल्ड जो इसका सपोर्ट करता है, रिलीज़ को और लोगों के लिए असली बनाता है।</li><li><strong>मल्टी-टर्न ही असली फ्रंटियर है।</strong> मैच्ड 8 GB रन पर 25% मल्टी-टर्न इस साइज़ पर हमारा सबसे अच्छा आंकड़ा है, लेकिन निरपेक्ष रूप में यह अब भी खराब है। लूप ने इसे बेस पर तीन गुना किया, जो बताता है कि दिशा सही है; शेष अंतर का आकार बताता है कि छोटे-मॉडल एजेंट ट्रेनिंग में बहुत काम बाकी है।</li></ol>
+<p>और अगर 8 GB की कहानी सही साबित होती है, तो स्पष्ट अगला कदम 12–16 GB क्लास के लिए 16B पर RingLoop है — वही लूप, बड़ी बेस, पहले से Hugging Face पर।</p>
+<h2 id="post-4">निष्कर्ष</h2>
+<p>LingLoop एक बड़े विचार पर छोटी शर्त है: कि लूप्ड डेप्थ छोटी ओपन MoE बेस के लिए पूरी आर्किटेक्चर रीराइट के बजाय एक सस्ता, ऐडिटिव अपग्रेड है। एक फ्रीज़ 8B मॉडल प्लस 12.63M ट्रेनेबल पैरामीटर्स ने अपने बेस पर सैंपल्ड BFCL के 10.63 अंक जोड़े, मैच्ड क्वांटाइज़्ड रन्स में 35B-एक्टिव MoE और 27B टर्नरी मॉडल को हराया, और एक अकेले 8 GB GPU में फिट हो गया।</p>
+<p>यह सिर्फ-टेक्स्ट है, इसे एक विशिष्ट llama.cpp बिल्ड चाहिए, और इसका मल्टी-टर्न स्कोर निरपेक्ष रूप से कम है। लेकिन 5.3 GB पर, यह फिलहाल हमारा सबसे मज़बूत टूल-कॉलिंग मॉडल है जिसकी ओर हम छोटे-GPU वाली WebBrain इंस्टॉलेशन भेज सकते हैं — और यह हमारा है, इसलिए हम इसे बेहतर बनाते रह सकते हैं।</p>
+
+    <div class="author-box">
+      <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a> द्वारा लिखित। WebBrain GPL-3.0-or-later है और <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a> पर खुला है।
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">हमारा मिशन: वेब को और स्मार्ट बनाना।</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. <a href="https://emresokullu.com" target="_blank">एमरे सोकुल्लू</a> और <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">योगदानकर्ताओं</a> द्वारा निर्मित.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/hi/">ब्राउज़र एक्सटेंशन</a>
+      <details class="wb-footer-usecases">
+        <summary>इस्तेमाल के उदाहरण<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/hi/" lang="hi" dir="auto">सहायता टीम के ईमेल में बताए गए निर्देशों पर अमल करें</a>
+          <a href="/ai-coupon-finder/hi/" lang="hi" dir="auto">एक क्लिक में कूपन कोड खोजें</a>
+          <a href="/ai-grocery-shopping/hi/" lang="hi" dir="auto">खाने का आइडिया दें, सामान कार्ट में पाएँ</a>
+          <a href="/use-cases/summarize-python-packages/hi/" lang="hi" dir="auto">PyPI पर Python पैकेज का सारांश लें</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/hi/" lang="hi" dir="auto">Wikipedia आर्टिकल से फ़्लैशकार्ड बनाएं</a>
+          <a href="/use-cases/summarize-court-opinions/hi/" lang="hi" dir="auto">Justia पर कोर्ट ओपिनियन का सारांश लें</a>
+          <a href="/use-cases/read-sec-filings/hi/" lang="hi" dir="auto">SEC EDGAR पर 10-K फ़िलिंग में नेट सेल्स जांचें</a>
+          <a href="/use-cases/summarize-pubchem-compounds/hi/" lang="hi" dir="auto">PubChem कंपाउंड का सारांश लें</a>
+          <a href="/use-cases/read-patent-claims/hi/" lang="hi" dir="auto">पेटेंट क्लेम्स सादे अंग्रेज़ी में पढ़ें</a>
+          <a href="/use-cases/extract-job-requirements/hi/" lang="hi" dir="auto">सैलरी और जॉब रिक्वायरमेंट्स निकालें</a>
+          <a href="/use-cases/summarize-property-listings/hi/" lang="hi" dir="auto">प्रॉपर्टी लिस्टिंग का सारांश लें</a>
+          <a href="/use-cases/trace-news-sources/hi/" lang="hi" dir="auto">खबर को उसके स्रोत तक ले जाएं</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/hi/" lang="hi" dir="auto">होटल के कैंसलेशन रूल्स जांचें</a>
+        </div>
+      </details>
+        <a href="/websites/">वेबसाइटों के लिए</a>
+        <a href="/desktop/hi/">डेस्कटॉप</a>
+        <a href="/research/">शोध</a>
+        <a href="/docs/hi/">दस्तावेज़</a>
+        <a href="/docs/hi/faq/">अक्सर पूछे जाने वाले प्रश्न</a>
+        <a href="/blog/">ब्लॉग</a>
+        <a href="/ambassadors/">राजदूत</a>
+        <a href="/privacy">गोपनीयता नीति</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">बग की रिपोर्ट करें</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 लाइसेंस</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">प्रेस</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass सदस्यता</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon पर WebBrain" title="Mastodon पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky पर WebBrain" title="Bluesky पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord पर WebBrain" title="Discord पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face पर WebBrain" title="Hugging Face पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>भाषा चुनें</span>
+      <a href="/blog/lingloop-inkling-8b-moe-8gb-gpus" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/lingloop-inkling-8b-moe-8gb-gpus" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/lingloop-inkling-8b-moe-8gb-gpus" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/lingloop-inkling-8b-moe-8gb-gpus" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/lingloop-inkling-8b-moe-8gb-gpus" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/lingloop-inkling-8b-moe-8gb-gpus" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/lingloop-inkling-8b-moe-8gb-gpus" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/lingloop-inkling-8b-moe-8gb-gpus" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/lingloop-inkling-8b-moe-8gb-gpus" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/lingloop-inkling-8b-moe-8gb-gpus" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/lingloop-inkling-8b-moe-8gb-gpus" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/lingloop-inkling-8b-moe-8gb-gpus" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/lingloop-inkling-8b-moe-8gb-gpus" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/lingloop-inkling-8b-moe-8gb-gpus" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/lingloop-inkling-8b-moe-8gb-gpus" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/lingloop-inkling-8b-moe-8gb-gpus" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/lingloop-inkling-8b-moe-8gb-gpus" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/lingloop-inkling-8b-moe-8gb-gpus" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/lingloop-inkling-8b-moe-8gb-gpus" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/lingloop-inkling-8b-moe-8gb-gpus" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/lingloop-inkling-8b-moe-8gb-gpus" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/lingloop-inkling-8b-moe-8gb-gpus" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/lingloop-inkling-8b-moe-8gb-gpus","hi":"/blog/hi/lingloop-inkling-8b-moe-8gb-gpus","es":"/blog/es/lingloop-inkling-8b-moe-8gb-gpus","fr":"/blog/fr/lingloop-inkling-8b-moe-8gb-gpus","tr":"/blog/tr/lingloop-inkling-8b-moe-8gb-gpus","zh":"/blog/zh/lingloop-inkling-8b-moe-8gb-gpus","ru":"/blog/ru/lingloop-inkling-8b-moe-8gb-gpus","uk":"/blog/uk/lingloop-inkling-8b-moe-8gb-gpus","ar":"/blog/ar/lingloop-inkling-8b-moe-8gb-gpus","ja":"/blog/ja/lingloop-inkling-8b-moe-8gb-gpus","ko":"/blog/ko/lingloop-inkling-8b-moe-8gb-gpus","id":"/blog/id/lingloop-inkling-8b-moe-8gb-gpus","th":"/blog/th/lingloop-inkling-8b-moe-8gb-gpus","ms":"/blog/ms/lingloop-inkling-8b-moe-8gb-gpus","tl":"/blog/tl/lingloop-inkling-8b-moe-8gb-gpus","he":"/blog/he/lingloop-inkling-8b-moe-8gb-gpus","pt":"/blog/pt/lingloop-inkling-8b-moe-8gb-gpus","vi":"/blog/vi/lingloop-inkling-8b-moe-8gb-gpus","bn":"/blog/bn/lingloop-inkling-8b-moe-8gb-gpus","fa":"/blog/fa/lingloop-inkling-8b-moe-8gb-gpus","nl":"/blog/nl/lingloop-inkling-8b-moe-8gb-gpus","de":"/blog/de/lingloop-inkling-8b-moe-8gb-gpus","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

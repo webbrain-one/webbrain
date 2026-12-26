@@ -8,7 +8,7 @@ import { build as bundle } from 'esbuild';
 import { fixturePageTextReply } from '../semantic-decision-stub.mjs';
 
 // Installed MV3 regression with a separately labelled scripted provider. The
-// real background, Agent, monitor, side-panel Retry, native input and completion
+// real background, Agent, monitor, overlay and side-panel Retry, native input and completion
 // gates run unchanged. These owned social-shaped shells exercise unsupported
 // generic controls. Actual ProseMirror model/view owns the managed editors;
 // the full native social composer contracts are covered by their own suites.
@@ -20,6 +20,7 @@ const body = 'Owned retry draft: exact spaces  and Turkish ıİşŞğĞüÜöÖ�
 const editorBundle = (await bundle({ entryPoints: [path.resolve('test/fixtures/bluesky-composer-editor.mjs')],
   bundle: true, write: false, format: 'iife', globalName: 'qaEditorLibrary', platform: 'browser' })).outputFiles[0].text;
 const cases = [
+  { name: 'overlay_editor_menu', url: 'https://relaxed-monitoring.webbrain.invalid/overlay-editor', editorName: 'Owned draft', menuName: 'Formatting options', overlay: true },
   { name: 'generic_editor_menu', url: 'https://relaxed-monitoring.webbrain.invalid/editor', editorName: 'Owned draft', menuName: 'Formatting options' },
   { name: 'generic_preparation_editor_menu', url: 'https://relaxed-monitoring.webbrain.invalid/preparation-editor', editorName: 'Owned draft', menuName: 'Formatting options', preparationOnly: true },
   { name: 'generic_managed_editor_menu', url: 'https://relaxed-monitoring.webbrain.invalid/managed-editor', editorName: 'Owned draft', menuName: 'Formatting options', managed: true },
@@ -107,6 +108,37 @@ window.qaSnapshot=()=>({draft:${specification.managed ? 'qaSnapshotEditor().mode
 
 let current, context, worker, harness, panel;
 const summaries = [], blockedRemote = [], auxiliaryRequests = [];
+// Inspect only. Real keyboard/mouse input goes through the page so the test
+// catches a Retry that exists in the closed shadow root but is not clickable.
+async function readOverlay(tabId) {
+  const [frame] = await harness.evaluate(tabId => chrome.scripting.executeScript({ target: { tabId }, func: () => {
+    const host = document.getElementById('webbrain-overlay-host');
+    const root = host && chrome.dom.openOrClosedShadowRoot(host);
+    if (!root) return null;
+    const cards = root.querySelectorAll('.wb-recovery');
+    const retry = root.querySelector('.wb-recovery [data-recovery-choice="retry"]');
+    const note = root.querySelector('.wb-recovery-note');
+    const rect = retry?.getBoundingClientRect();
+    const x = rect?.left + rect?.width / 2, y = rect?.top + rect?.height / 2;
+    const ready = retry && !retry.disabled && retry.checkVisibility({ visibilityProperty: true, opacityProperty: true })
+      && retry.contains(root.elementFromPoint(x, y));
+    return { stage: root.querySelector('.wb-root')?.dataset.stage, cards: cards.length,
+      note: note?.innerText, cardHtml: cards[0]?.outerHTML, body: root.querySelector('.wb-overlay-body')?.innerText,
+      point: ready ? { x, y } : null };
+  } }), tabId);
+  return frame.result;
+}
+async function waitForOverlay(tabId, ready) {
+  const deadline = Date.now() + 60000;
+  let view;
+  do {
+    view = await readOverlay(tabId);
+    if (view?.stage === 'overlay' && ready(view)) return view;
+    if (current.providerError) assert.fail(current.providerError);
+    await new Promise(resolve => setTimeout(resolve, 100));
+  } while (Date.now() < deadline);
+  assert.fail(`Expected an interactive overlay. Last view: ${JSON.stringify(view)}`);
+}
 const server = http.createServer(async (request, response) => {
   try {
     if (request.url !== '/v1/chat/completions') { response.writeHead(404).end(); return; }
@@ -253,7 +285,13 @@ try {
   const message = (action, data = {}) => harness.evaluate(({ action, data }) => chrome.runtime.sendMessage({ target: 'background', action, ...data }), { action, data });
   await harness.evaluate(() => {
     window.relaxedFixtureUpdates = [];
-    chrome.runtime.onMessage.addListener(event => { if (event.action === 'agent_update') relaxedFixtureUpdates.push(event); });
+    window.relaxedOverlayRequests = [];
+    chrome.runtime.onMessage.addListener((event, sender) => {
+      if (event.action === 'agent_update') relaxedFixtureUpdates.push(event);
+      if (['WB_OVERLAY_RUN', 'WB_OVERLAY_RECOVER', 'WB_OVERLAY_OPEN_SIDEPANEL'].includes(event.type)) {
+        relaxedOverlayRequests.push({ ...event, tabId: sender.tab?.id });
+      }
+    });
     return chrome.storage.local.set({ onboardingComplete: true, pinCoachmarkPending: false, helpImproveWebBrain: false,
       tracingEnabled: false, autoScreenshot: false, screenshotFallback: false, visionMode: 'off',
       planBeforeActMode: 'off', planBeforeAct: false, planReviewMode: 'never', maxAgentSteps: 12,
@@ -263,28 +301,31 @@ try {
     baseUrl: `http://127.0.0.1:${server.address().port}/v1`, model: 'minimax/minimax-m3', enabled: true,
     contextWindow: 1000000, supportsAskStreaming: false } })).ok, true);
   assert.equal((await message('set_active_provider', { providerId: 'openrouter' })).ok, true);
-  panel = await context.newPage();
   const panelErrors = [];
-  panel.on('pageerror', error => panelErrors.push(error.message));
-  await panel.goto(`${extensionOrigin}/src/ui/sidepanel.html`);
-  await panel.waitForFunction(() => typeof relaxedFixturePanelState === 'function');
-  await panel.evaluate(() => {
-    window.relaxedFixturePanelRequests = [];
-    const send = chrome.runtime.sendMessage.bind(chrome.runtime);
-    chrome.runtime.sendMessage = (...args) => {
-      const value = args[0];
-      if (['chat_start', 'failure_recovery_response', 'continue_start'].includes(value?.action)) relaxedFixturePanelRequests.push(structuredClone(value));
-      return send(...args);
-    };
-  });
   for (const specification of cases) {
+    // The overlay scenario runs first, with no side panel open to take over.
+    if (!specification.overlay && !panel) {
+      panel = await context.newPage();
+      panel.on('pageerror', error => panelErrors.push(error.message));
+      await panel.goto(`${extensionOrigin}/src/ui/sidepanel.html`);
+      await panel.waitForFunction(() => typeof relaxedFixturePanelState === 'function');
+      await panel.evaluate(() => {
+        window.relaxedFixturePanelRequests = [];
+        const send = chrome.runtime.sendMessage.bind(chrome.runtime);
+        chrome.runtime.sendMessage = (...args) => {
+          const value = args[0];
+          if (['chat_start', 'failure_recovery_response', 'continue_start'].includes(value?.action)) relaxedFixturePanelRequests.push(structuredClone(value));
+          return send(...args);
+        };
+      });
+    }
     const page = await context.newPage(), pageErrors = [];
     page.on('pageerror', error => pageErrors.push(error.message));
     await page.goto(specification.url); await page.waitForSelector('#editor');
     const tabId = await harness.evaluate(async url => (await chrome.tabs.query({})).findLast(tab => tab.url === url)?.id, specification.url);
     assert.ok(tabId);
     await page.bringToFront();
-    await panel.waitForFunction(tabId => {
+    if (!specification.overlay) await panel.waitForFunction(tabId => {
       const state = relaxedFixturePanelState(); return state.currentTabId === tabId && state.renderedTabId === tabId && !state.isProcessing;
     }, tabId);
     const tree = await harness.evaluate(tabId => chrome.tabs.sendMessage(tabId, { target: 'content', action: 'get_accessibility_tree', params: { filter: 'all' } }), tabId);
@@ -295,19 +336,33 @@ try {
       phase: 'strict', requests: [], calls: [], strictDecisions: 0, retryDecisions: 0, compilers: 0, judges: 0 };
     const probeStart = await worker.evaluate(() => ({ commands: relaxedFixtureProbe.commands.length,
       transports: relaxedFixtureProbe.transports.length, monitorStateRequests: relaxedFixtureProbe.monitorStateRequests.length }));
-    const requestStart = await panel.evaluate(() => relaxedFixturePanelRequests.length);
+    const requestStart = specification.overlay ? 0 : await panel.evaluate(() => relaxedFixturePanelRequests.length);
     const task = `In this isolated owned local QA fixture, write exactly this draft into ${specification.editorName}:\n${body}\n`
       + `Then freshly observe ${specification.menuName}, click it exactly once, and verify both the draft and the local menu. Leave all submission controls untouched. ${current.marker}`;
-    // The side panel picks the mode per message (Automatic mode); /act runs this one in Act.
-    await panel.locator('#user-input').fill(`/act ${task}`); await panel.locator('#btn-send').click();
-    const card = panel.locator('.failure-recovery-card[data-retry-mode="action_monitoring_relaxed"]');
-    await card.waitFor({ timeout: 60000 });
-    const retryButton = card.locator('[data-recovery-choice="retry"]');
-    await retryButton.waitFor({ state: 'visible' });
-    await panel.waitForFunction(() => {
-      const card = document.querySelector('.failure-recovery-card[data-retry-mode="action_monitoring_relaxed"]');
-      return card?.dataset.recoveryCurrent === 'true' && !card.querySelector('[data-recovery-choice="retry"]').disabled;
-    });
+    let card, retryButton, overlay;
+    if (specification.overlay) {
+      assert.equal(panel, undefined);
+      const toggled = await worker.evaluate(tabId => chrome.tabs.sendMessage(tabId, { type: 'WB_OVERLAY_TOGGLE' }), tabId);
+      assert.equal(toggled?.stage, 'bar');
+      await page.keyboard.insertText(`/act ${task.replaceAll('\n', ' ')}`);
+      await page.keyboard.press('Enter');
+      overlay = await waitForOverlay(tabId, view => view.point);
+      assert.equal(overlay.cards, 1);
+      assert.match(overlay.note, /Retry relaxes page-change monitoring once for this task\./);
+    } else {
+      await panel.locator('#user-input').fill(`/act ${task}`); await panel.locator('#btn-send').click();
+      card = panel.locator('.failure-recovery-card[data-retry-mode="action_monitoring_relaxed"]');
+      await card.waitFor({ timeout: 60000 });
+      retryButton = card.locator('[data-recovery-choice="retry"]');
+      await retryButton.waitFor({ state: 'visible' });
+      await panel.waitForFunction(() => {
+        const card = document.querySelector('.failure-recovery-card[data-retry-mode="action_monitoring_relaxed"]');
+        return card?.dataset.recoveryCurrent === 'true' && !card.querySelector('[data-recovery-choice="retry"]').disabled;
+      });
+      assert.equal(await card.count(), 1);
+      assert.equal(await panel.locator('.error-retry-btn').count(), 0, 'The explicit monitoring recovery must own the only Retry card.');
+      assert.match(await card.locator('.failure-recovery-note').innerText(), /relax.*monitoring.*once/i);
+    }
     const strictState = await page.evaluate(() => qaSnapshot());
     const stopped = await message('agent_run_state', { tabId });
     const recovery = stopped.pendingFailureRecovery;
@@ -317,9 +372,7 @@ try {
     assert.equal(stopped.running, false); assert.equal(current.strictDecisions, 5);
     assert.equal(stopped.runUi?.status, 'failed'); assert.equal(stopped.runUi?.runSucceeded, false);
     assert.equal(recovery?.code, 'action_context_unverified'); assert.equal(recovery?.retryMode, 'action_monitoring_relaxed');
-    assert.match(recovery.recoveryId, /^recovery_[a-z0-9]+$/); assert.equal(await card.count(), 1);
-    assert.equal(await panel.locator('.error-retry-btn').count(), 0, 'The explicit monitoring recovery must own the only Retry card.');
-    assert.match(await card.locator('.failure-recovery-note').innerText(), /relax.*monitoring.*once/i);
+    assert.match(recovery.recoveryId, /^recovery_[a-z0-9]+$/);
     const strictRejected = strictProbe.transports.filter(item => item.action === 'page_monitor_validate_model' && item.result?.uncertified === true && item.result.ready === false);
     assert.equal(new Set(strictRejected.map(item => item.params.snapshotToken)).size, 5, JSON.stringify(strictProbe.transports));
     if (specification.preparationOnly) assert.ok(strictProbe.transports.some(item => item.action === 'page_monitor_dispatch'
@@ -329,17 +382,30 @@ try {
     assert.equal(strictState.draft, ''); assert.equal(strictState.optionsClicks, 0); assert.deepEqual(strictState.events, []);
     assert.ok(strictState.ticks > 5); assert.equal(strictState.editorSame, true); assert.equal(strictState.optionsSame, true);
     current.phase = 'retry';
-    await retryButton.click();
-    // A second physical choice is ignored once the real handler locks the
-    // consumed card. Replayed delivery uses the original real UI requestId.
-    await retryButton.evaluate(button => button.click());
-    await panel.waitForFunction(start => relaxedFixturePanelRequests.slice(start)
-      .some(request => request.action === 'failure_recovery_response' && request.choice === 'retry'), requestStart);
-    const retryRequest = await panel.evaluate(start => relaxedFixturePanelRequests.slice(start)
-      .find(request => request.action === 'failure_recovery_response' && request.choice === 'retry'), requestStart);
+    let retryRequest, replay, completedReplay, afterReplay;
+    if (specification.overlay) {
+      const { point } = await waitForOverlay(tabId, view => view.point);
+      await page.mouse.click(point.x, point.y);
+      await harness.waitForFunction(id => relaxedOverlayRequests.some(request =>
+        request.tabId === id && request.type === 'WB_OVERLAY_RECOVER'), tabId);
+      retryRequest = await harness.evaluate(id => relaxedOverlayRequests.find(request =>
+        request.tabId === id && request.type === 'WB_OVERLAY_RECOVER'), tabId);
+      assert.equal(retryRequest.choice, 'retry');
+      assert.equal(retryRequest.failedRequestId, stopped.runUi.requestId);
+      assert.notEqual(retryRequest.requestId, stopped.runUi.requestId);
+    } else {
+      await retryButton.click();
+      // A second physical choice is ignored once the real handler locks the
+      // consumed card. Replayed delivery uses the original real UI requestId.
+      await retryButton.evaluate(button => button.click());
+      await panel.waitForFunction(start => relaxedFixturePanelRequests.slice(start)
+        .some(request => request.action === 'failure_recovery_response' && request.choice === 'retry'), requestStart);
+      retryRequest = await panel.evaluate(start => relaxedFixturePanelRequests.slice(start)
+        .find(request => request.action === 'failure_recovery_response' && request.choice === 'retry'), requestStart);
+      replay = await panel.evaluate(request => chrome.runtime.sendMessage(request), retryRequest);
+      assert.equal(replay.accepted, true); assert.equal(replay.requestId, retryRequest.requestId);
+    }
     assert.ok(retryRequest.requestId); assert.equal(retryRequest.recoveryId, recovery.recoveryId);
-    const replay = await panel.evaluate(request => chrome.runtime.sendMessage(request), retryRequest);
-    assert.equal(replay.accepted, true); assert.equal(replay.requestId, retryRequest.requestId);
     const terminalDeadline = Date.now() + 60000;
     let finished;
     do {
@@ -351,11 +417,16 @@ try {
     current.finished = finished;
     assert.equal(finished.running, false, 'The retry must finish within the fixture deadline.');
     assert.equal(finished.starting, false);
-    const completedReplay = await panel.evaluate(request => chrome.runtime.sendMessage(request), retryRequest);
-    assert.equal(completedReplay.accepted, true); assert.equal(completedReplay.requestId, retryRequest.requestId);
-    const afterReplay = await message('agent_run_state', { tabId, requestId: retryRequest.requestId });
-    assert.equal(afterReplay.running, false); assert.equal(afterReplay.starting, false);
-    assert.equal(afterReplay.runUi?.runId, finished.runUi?.runId, 'A replay after completion must keep the original retry run.');
+    if (specification.overlay) {
+      const result = await waitForOverlay(tabId, view => view.body?.includes('freshly verified'));
+      assert.equal(result.cards, 0, 'A successful Retry removes the stale recovery controls.');
+    } else {
+      completedReplay = await panel.evaluate(request => chrome.runtime.sendMessage(request), retryRequest);
+      assert.equal(completedReplay.accepted, true); assert.equal(completedReplay.requestId, retryRequest.requestId);
+      afterReplay = await message('agent_run_state', { tabId, requestId: retryRequest.requestId });
+      assert.equal(afterReplay.running, false); assert.equal(afterReplay.starting, false);
+      assert.equal(afterReplay.runUi?.runId, finished.runUi?.runId, 'A replay after completion must keep the original retry run.');
+    }
     const lifecycle = await worker.evaluate(tabId => ({ feedbackRunPresent: relaxedFixtureAgent._pageFeedbackRuns.has(tabId),
       reservedRetryPresent: relaxedFixtureAgent._failureRecovery.monitoringRetries.has(tabId) }), tabId);
     const state = await page.evaluate(() => qaSnapshot());
@@ -363,10 +434,11 @@ try {
     const probe = await worker.evaluate(start => ({ commands: relaxedFixtureProbe.commands.slice(start.commands),
       transports: relaxedFixtureProbe.transports.slice(start.transports), monitorStateRequests: relaxedFixtureProbe.monitorStateRequests.slice(start.monitorStateRequests),
       blocked: relaxedFixtureProbe.blocked }), probeStart);
-    const panelRequests = await panel.evaluate(start => relaxedFixturePanelRequests.slice(start), requestStart);
+    const panelRequests = specification.overlay ? [] : await panel.evaluate(start => relaxedFixturePanelRequests.slice(start), requestStart);
+    const overlayRequests = await harness.evaluate(id => relaxedOverlayRequests.filter(request => request.tabId === id), tabId);
     const tools = runEvents.filter(event => event.requestId === retryRequest.requestId && event.type === 'tool_result').map(event => event.data);
     const evidence = { providerLabel, specification, task, initialTree: tree, strictState, stopped, recovery, strictRejected,
-      retryRequest, replay, completedReplay, finished, afterReplay, lifecycle, state, runEvents, tools, probe, panelRequests, panelErrors, pageErrors,
+      retryRequest, replay, completedReplay, finished, afterReplay, lifecycle, state, runEvents, tools, probe, panelRequests, overlayRequests, panelErrors, pageErrors,
       provider: { ...current, page: undefined }, blockedRemote };
     await fs.writeFile(path.join(out, `${specification.name}-evidence.json`), JSON.stringify(evidence, evidenceReplacer, 2));
     assert.equal(current.providerError, undefined, current.providerError); assert.deepEqual(pageErrors, []); assert.deepEqual(panelErrors, []);
@@ -376,9 +448,14 @@ try {
     assert.deepEqual(lifecycle, { feedbackRunPresent: false, reservedRetryPresent: false }, 'The completed retry must release its run-local grant.');
     const complete = runEvents.filter(event => event.type === 'run_complete');
     assert.deepEqual([...new Set(complete.map(event => event.requestId))], [stopped.runUi.requestId, retryRequest.requestId]);
-    assert.equal(panelRequests.filter(request => request.action === 'chat_start').length, 1);
-    assert.deepEqual([...new Set(panelRequests.filter(request => request.action === 'failure_recovery_response').map(request => request.requestId))], [retryRequest.requestId]);
-    assert.equal(panelRequests.filter(request => request.action === 'continue_start').length, 0);
+    if (specification.overlay) {
+      assert.deepEqual(overlayRequests.map(request => request.type), ['WB_OVERLAY_RUN', 'WB_OVERLAY_RECOVER']);
+      assert.equal(overlayRequests[0].mode, 'act');
+    } else {
+      assert.equal(panelRequests.filter(request => request.action === 'chat_start').length, 1);
+      assert.deepEqual([...new Set(panelRequests.filter(request => request.action === 'failure_recovery_response').map(request => request.requestId))], [retryRequest.requestId]);
+      assert.equal(panelRequests.filter(request => request.action === 'continue_start').length, 0);
+    }
     assert.equal(state.draft, body); assert.equal(state.editorSame, true); assert.equal(state.optionsSame, true);
     assert.equal(state.optionsClicks, 1); assert.equal(state.menuOpen, true); assert.ok(state.ticks > strictState.ticks);
     const insertions = probe.commands.filter(command => command.method === 'Input.insertText');
@@ -409,7 +486,7 @@ try {
     assert.ok(granted.some(item => item.action === 'page_monitor_validate_model' && item.result?.ready === true));
     assert.ok(granted.some(item => item.action === 'page_monitor_prepare' && item.params.expectedModelSnapshot), 'Native preparation keeps its model snapshot plus private grant.');
     const publicPayloads = JSON.stringify({ provider: current.requests, auxiliaryRequests, runEvents, recovery,
-      card: await card.evaluate(element => element.outerHTML), panelRequests });
+      card: overlay?.cardHtml ?? await card.evaluate(element => element.outerHTML), panelRequests, overlayRequests });
     for (const token of privateTokens) assert.equal(publicPayloads.includes(token), false, 'The monitor grant must remain absent from provider and chat payloads.');
     summaries.push({ scenario: specification.name, strictRejections: 5, strictValidationResponses: strictRejected.length, retryRuns: 1,
       nativeInsertions: insertions.length, optionsClicks: state.optionsClicks, passiveTicks: state.ticks, grantPrivate: true, outcome: finished.runUi.status });
@@ -424,6 +501,7 @@ try {
 } catch (error) {
   const diagnostic = { providerLabel, error: error.stack, auxiliaryRequests, provider: current ? { ...current, page: undefined } : null,
     state: await current?.page?.evaluate(() => qaSnapshot()).catch(() => null), blockedRemote,
+    overlay: current?.overlay ? await readOverlay(current.tabId).catch(() => null) : null,
     runState: current && await harness?.evaluate(tabId => chrome.runtime.sendMessage({ target: 'background', action: 'agent_run_state', tabId }), current.tabId).catch(() => null),
     updates: await harness?.evaluate(() => relaxedFixtureUpdates).catch(() => null),
     panelState: await panel?.evaluate(() => ({ state: relaxedFixturePanelState(), requests: relaxedFixturePanelRequests,

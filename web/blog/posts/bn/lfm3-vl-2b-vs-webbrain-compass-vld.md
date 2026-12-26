@@ -1,0 +1,494 @@
+---
+title: >
+  Liquid LFM3-VL-2B বনাম WebBrain Compass VLD: লঞ্চের দিনের একটি বেঞ্চমার্ক
+slug: lfm3-vl-2b-vs-webbrain-compass-vld
+sortOrder: -420
+date: 2026-10-28
+readTime: 8 min read
+description: >
+  LFM3 লঞ্চের রাতে আমরা Liquid-এর নতুন LFM3-VL-2B-কে WebBrain Compass VLD Tiny v5-এর বিরুদ্ধে চালিয়েছি, যা আমাদের MiniCPM-V-4.7-1B-এর ফাইন-টিউন; প্রতি মডেলে 4,857টি BenchKit টাস্ক। নয়টি স্যুটের ছয়টিতেই LFM3 জিতেছে।
+excerpt: >
+  সাধারণ ভিশন ও টেক্সট নয়টি স্যুটের ছয়টিতে LFM3-VL-2B Compass VLD Tiny v5-কে হারায়, তিনটিতে ড্র করে, একটিতেও হারে না। Compass এখনও দুটির মধ্যে একমাত্র মডেল যা একই সাথে একটি সিদ্ধান্ত-মডেলও বটে। পরের পদক্ষেপ: LFM3-ভিত্তিক একটি VLD।
+titleTag: >
+  LFM3-VL-2B vs WebBrain Compass VLD Tiny v5 - WebBrain ব্লগ
+ogTitle: >
+  Liquid LFM3-VL-2B বনাম WebBrain Compass VLD: লঞ্চের দিনের একটি বেঞ্চমার্ক
+ogDescription: >
+  একই টাস্ক, একই llama.cpp বিল্ড, একই ভাড়া GPU। আমাদের MiniCPM-ভিত্তিক Compass-এর বিরুদ্ধে নয়টি BenchKit স্যুটের ছয়টিতে LFM3-VL-2B জিতেছে। Compass-এর একটি সুবিধা রয়ে গেছে: এটি একই সাথে একটি সিদ্ধান্ত-মডেলও।
+twitterTitle: >
+  LFM3-VL-2B vs WebBrain Compass VLD Tiny v5
+twitterDescription: >
+  লঞ্চের দিনে প্রতি মডেলে 4,857টি BenchKit টাস্ক। ভিশন ও টেক্সটে LFM3 জিতে; Compass এখনও সিদ্ধান্তগুলো একই মডেলে যুক্ত করে। পরে আমরা একটি LFM3-ভিত্তিক VLD তৈরি করব।
+keywords:
+  - Liquid LFM3
+  - LFM3-VL-2B
+  - d1-2B
+  - WebBrain Compass VLD Tiny v5
+  - MiniCPM-V-4.7-1B
+  - BenchKit
+  - vision language model
+  - decision model
+  - llama.cpp
+  - RunPod
+tags:
+  - Liquid LFM3
+  - LFM3-VL-2B
+  - d1-2B
+  - WebBrain Compass VLD Tiny v5
+author: Emre Sokullu
+authorUrl: https://emresokullu.com
+html: true
+lede: >
+  **Liquid 27 অক্টোবর LFM3 প্রকাশ করে, এবং সেই রাতেই আমরা LFM3-VL-2B-কে WebBrain Compass VLD Tiny v5-এর বিরুদ্ধে চালিয়েছি—WebBrain-এর ভিতরের ছোট অন-ডিভাইস মডেলটি।** একই টাস্ক, একই ইঞ্জিন, একই GPU: ভাড়া RTX A4000-এ প্রতি মডেলে 4,857টি BenchKit টাস্ক। স্পষ্টভাবে বললে, Compass হারে: LFM3-VL-2B নয়টি স্যুটের ছয়টিতে জিতে আর Compass একটিতেও জয়ী হয় না। Compass এখনও দুটির মধ্যে একমাত্র মডেল যা একই সাথে একটি সিদ্ধান্ত-মডেলও বটে, এবং সেটাই আমাদের পরের কাজের রূপ ঠিক করে।
+---
+
+## Compass আসলে কী
+
+WebBrain Compass VLD Tiny v5 এমন কোনো মডেল নয় যে আমরা শূন্য থেকে ট্রেইন করেছি। এটি [OpenBMB-এর MiniCPM-V-4.7-1B](https://huggingface.co/openbmb/MiniCPM-V-4.7-1B)-এর আমাদের ফাইন-টিউন, একটি RTX 5090-এ দুই রাউন্ডে ট্রেইন করা, মোট প্রায় 20 ঘণ্টা:
+
+- **রাউন্ড 1:** 344,139টি নমুনার এক পাস: WebBrain-এর নিজস্ব স্ক্রিনশট ডেটা, MolmoPoint-এর GUI grounding, WebChain ট্রাজেক্টরি এবং Compass-এর টেক্সট রিলিজ। ভাষা-মডেলের প্রতিটি লিনিয়ার লেয়ারে LoRA (rank 64), ভিশন-থেকে-ভাষা মার্জার পুরোপুরি ট্রেইন করা, ভিশন টাওয়ার ফ্রিজ রাখা।
+- **রাউন্ড 2:** আরও 51,811টি নমুনা, যেখানে d1 পেজ-স্টেট সিদ্ধান্তের ডেটা, টেক্সটের বড় অংশ এবং ভিজ্যুয়াল ডেটার এক রিপ্লে যোগ হয়েছে।
+
+ফলাফল: তিনটি কাজের জন্য একটিই চেকপয়েন্ট—ভিশন-ভাষা (স্ক্রিনশট পড়া, এলিমেন্টের দিকে ইশারা), টেক্সট ও টুল কল, এবং সিদ্ধান্ত (কাজ শেষ হয়েছে কি না, কোন অপশন পেজের সাথে মেলে)। নামের VLD-র অর্থই এটি। [মডেল কার্ডে](https://huggingface.co/webbrain-one/webbrain-compass-vld-tiny-v5) পুরো রেসিপি আছে।
+
+## প্রথমে আকার
+
+দুটি মডেলের আকার এক নয়, এবং তারা প্যারামিটার খরচ করে ভিন্ন জায়গায়। এই সংখ্যাগুলো প্রতিটি চেকপয়েন্টের ওয়েট থেকেই সরাসরি নেওয়া:
+
+| | Compass VLD Tiny v5 (MiniCPM-V-4.7-1B) | LFM3-VL-2B |
+| --- | ---: | ---: |
+| মোট প্যারামিটার | 1.55B | 1.92B |
+| ভাষা-মডেল, লেয়ার | 498M | 1,467M |
+| ভাষা-মডেল, এমবেডিং ও আউটপুট হেড | 508M | 262M |
+| ভিশন এনকোডার | 522M | 164M |
+| ভিশন-থেকে-ভাষা প্রজেক্টর | 26M | 25M |
+| ভাষা-মডেলের নকশা | Qwen3.5-0.8B-ধাঁচের: 18টি Gated DeltaNet + 6টি অ্যাটেনশন লেয়ার | LFM3: 13টি গেটেড শর্ট কনভলিউশন, 5টি স্লাইডিং-উইন্ডো ও 6টি গ্লোবাল অ্যাটেনশন লেয়ার |
+
+সামগ্রিকভাবে LFM3-VL-2B প্রায় এক-চতুর্থাংশ বড়। এটি ভাষা-মডেলের লেয়ারে প্রায় তিন গুণ বেশি প্যারামিটার বসায়, আর MiniCPM তার ভিশন এনকোডারে প্রায় তিন গুণ বেশি বসায়। নিচের আলোচনায় এটি মাথায় রাখুন: টেক্সট-প্রধান স্যুটগুলো বড় ভাষা-মডেলের পক্ষে, আর ছোট মডেলটি দ্রুত ডিকোড করে।
+
+## আমরা কীভাবে চালিয়েছি
+
+- **হারনেস:** [BenchKit](https://github.com/DogukanUrker/BenchKit) v0.2.1, হেডলেস, টেম্পারেচার 0, প্রতি টাস্কে 300 সেকেন্ড। নয়টি স্যুট: চারটি ভিশনের (MMVP, V* Bench, OCRBench, ChartQA) ও পাঁচটি টেক্সটের (BenchKit-এর স্যানিটি সেট, IFEval, GSM8K, MMLU-Pro, BANKING77)। ChartQA, GSM8K, MMLU-Pro ও BANKING77 নির্দিষ্ট স্লাইসে চলে, আর BenchKit ভিশনের স্লাইসগুলো ক্যাটাগরিতে ভাগ করে দেয়।
+- **ইঞ্জিন:** লঞ্চের দিন কোনো vLLM বা SGLang রিলিজ LFM3-VL পরিবেশন করতে পারছিল না, আর llama.cpp-এর সাপোর্ট ছিল একটি খোলা pull request, [#31252](https://github.com/ggml-org/llama.cpp/pull/31252)। আমরা পডেই ওই ব্রাঞ্চ বিল্ড করেছি; সেদিনই পরে তা llama.cpp-এ মার্জ হয়। দুটি মডেলই সেই একই বিল্ডে চলেছে, BF16 ওয়েট ও F16 ভিশন এনকোডার, একসাথে 16টি রিকোয়েস্ট। Compass-এর মার্জ করা ওয়েট থেকে llama.cpp-এর নিজস্ব কনভার্টার দিয়ে GGUF-এ রূপান্তর করেছি।
+- **সেটিংস:** দুটির জন্যই thinking বন্ধ। Compass-এ thinking মোড নেই আর LFM3 ডিফল্টে তা চালু রাখে, তাই সমতার জন্য আমরা তা বন্ধ করেছি। LFM3-এ Liquid-এর প্রস্তাবিত repeat penalty 1.1 রাখা হয়েছে; Compass কোনোটিই রাখে না।
+- **হার্ডওয়্যার:** RunPod কমিউনিটি ক্লাউডে একটি RTX A4000 16 GB। পুরো সেশন লেগেছে 121 মিনিট, যার মধ্যে দুটি llama.cpp বিল্ড, রূপান্তর, নিচে d1-2B-এর রান এবং শেষের দিকে কিছু ফাঁকা সময় রয়েছে।
+- **পোর্ট নিয়ে এক যাচাই:** thinking বন্ধ অবস্থায় LFM3-এর স্কোর Liquid-এর নিজস্ব মডেল কার্ডের প্রায় এক পয়েন্টের মধ্যে: V* 79.6 vs 80.6, OCRBench 81.5 vs 82.2, ChartQA 82.0 vs 81.4। রিলিজ-পূর্ববর্তী llama.cpp সাপোর্ট ঠিকভাবেই আচরণ করে।
+
+দুটি মডেলই হুবহু একই টাস্কের উত্তর দিয়েছে, তাই আমরা টাস্ক-প্রতি-টাস্ক তুলনা করি। টেবিলে জোড়া পার্থক্য ও তার 95% ব্যবধান দেওয়া আছে, এবং একটি স্যুটকে তখনই জয় বলা হয় যখন সেই ব্যবধান শূন্যের এক পাশেই থাকে।
+
+## ফলাফল
+
+<div class="bench-style">
+<style>
+.bench, .bench-fig { --m-lfm3: #8b83ff; --m-compass: #2dd4bf; --m-d1: #fbbf24; }
+[data-theme="light"] .bench, [data-theme="light"] .bench-fig { --m-lfm3: #5b52e8; --m-compass: #0f766e; --m-d1: #a16207; }
+.bench table { font-variant-numeric: tabular-nums; }
+.bench td.num, .bench th.num { text-align: right; }
+.bench td.win { font-weight: 700; color: var(--text); }
+.bench td.w-lfm3 { background: color-mix(in srgb, var(--m-lfm3) 18%, transparent); box-shadow: inset 3px 0 0 var(--m-lfm3); }
+.bench td.w-compass { background: color-mix(in srgb, var(--m-compass) 18%, transparent); box-shadow: inset 3px 0 0 var(--m-compass); }
+.bench td.w-d1 { background: color-mix(in srgb, var(--m-d1) 20%, transparent); box-shadow: inset 3px 0 0 var(--m-d1); }
+.bench .pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.bench .pill.lfm3 { color: var(--text); background: color-mix(in srgb, var(--m-lfm3) 26%, transparent); }
+.bench .pill.compass { color: var(--text); background: color-mix(in srgb, var(--m-compass) 26%, transparent); }
+.bench .pill.tie { color: var(--text-dim); background: var(--tint-medium); }
+.bench-note { color: var(--text-dim); font-size: 13px; margin: -12px 0 24px; }
+.bench-fig { margin: 28px 0 36px; }
+.bench-fig h3 { margin-bottom: 6px; }
+.bench-fig figcaption { color: var(--text-dim); font-size: 14px; line-height: 1.6; margin: 0 0 10px; }
+.bench-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--text-dim); margin: 0 0 8px; }
+.bench-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.bench-legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.bench-legend i.lfm3 { background: var(--m-lfm3); }
+.bench-legend i.compass { background: var(--m-compass); }
+.bench-legend i.d1 { background: var(--m-d1); }
+.bench-legend i.tie { background: var(--text-dim); }
+.bench-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 8px 6px; background: var(--tint-soft-2); }
+.bench-scroll svg { display: block; width: 100%; min-width: 600px; height: auto; }
+.bench-fig svg text { font-family: inherit; }
+.bench-fig .lab { fill: var(--text); font-size: 13px; }
+.bench-fig .grp { fill: var(--text-dim); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.bench-fig .tick { fill: var(--text-dim); font-size: 12px; }
+.bench-fig .val { fill: var(--text-dim); font-size: 12px; }
+.bench-fig .val.strong { fill: var(--text); font-weight: 700; }
+.bench-fig .grid { stroke: var(--border); stroke-width: 1; }
+.bench-fig .zero { stroke: var(--text-dim); stroke-width: 1.5; }
+.bench-fig .conn { stroke: var(--text-dim); stroke-width: 1; opacity: .45; }
+.bench-fig .f-lfm3 { fill: var(--m-lfm3); } .bench-fig .s-lfm3 { stroke: var(--m-lfm3); }
+.bench-fig .f-compass { fill: var(--m-compass); } .bench-fig .s-compass { stroke: var(--m-compass); }
+.bench-fig .f-d1 { fill: var(--m-d1); } .bench-fig .s-d1 { stroke: var(--m-d1); }
+.bench-fig .f-tie { fill: var(--text-dim); } .bench-fig .s-tie { stroke: var(--text-dim); }
+.bench-fig .ci { stroke-width: 2.5; stroke-linecap: round; }
+.bench-fig .ci.soft { opacity: .5; }
+</style>
+</div>
+
+<div class="table-wrap bench">
+<table>
+<thead><tr>
+<th>স্যুট</th><th class="num">টাস্ক</th><th class="num">LFM3-VL-2B</th><th class="num">Compass v5</th><th>পার্থক্য (95% ব্যবধান)</th><th>রায়</th>
+</tr></thead>
+<tbody>
+<tr><td>MMVP</td><td class="num">300</td><td class="num">75.3</td><td class="num">73.7</td><td>+1.7 (−3.8 থেকে +7.2)</td><td><span class="pill tie">খুব কাছাকাছি</span></td></tr>
+<tr><td>V* Bench</td><td class="num">191</td><td class="num win w-lfm3">79.6</td><td class="num">65.4</td><td>+14.1 (+6.0 থেকে +22.3)</td><td><span class="pill lfm3">LFM3</span></td></tr>
+<tr><td>OCRBench</td><td class="num">1,000</td><td class="num win w-lfm3">81.5</td><td class="num">72.6</td><td>+8.9 (+6.1 থেকে +11.7)</td><td><span class="pill lfm3">LFM3</span></td></tr>
+<tr><td>ChartQA</td><td class="num">1,000</td><td class="num win w-lfm3">82.0</td><td class="num">65.6</td><td>+16.4 (+13.5 থেকে +19.3)</td><td><span class="pill lfm3">LFM3</span></td></tr>
+<tr><td>Sanity</td><td class="num">25</td><td class="num">64.0</td><td class="num">48.0</td><td>+16.0 (−8.5 থেকে +40.5)</td><td><span class="pill tie">খুব কাছাকাছি</span></td></tr>
+<tr><td>IFEval</td><td class="num">541</td><td class="num win w-lfm3">69.5</td><td class="num">54.9</td><td>+14.6 (+9.9 থেকে +19.3)</td><td><span class="pill lfm3">LFM3</span></td></tr>
+<tr><td>GSM8K</td><td class="num">500</td><td class="num">68.2</td><td class="num">70.6</td><td>−2.4 (−7.4 থেকে +2.6)</td><td><span class="pill tie">খুব কাছাকাছি</span></td></tr>
+<tr><td>MMLU-Pro</td><td class="num">300</td><td class="num win w-lfm3">46.7</td><td class="num">23.0</td><td>+23.7 (+17.1 থেকে +30.2)</td><td><span class="pill lfm3">LFM3</span></td></tr>
+<tr><td>BANKING77</td><td class="num">1,000</td><td class="num win w-lfm3">38.0</td><td class="num">31.6</td><td>+6.4 (+3.3 থেকে +9.5)</td><td><span class="pill lfm3">LFM3</span></td></tr>
+</tbody>
+</table>
+</div>
+
+**LFM3-VL-2B নয়টি স্যুটের ছয়টিতে জিতেছে, তিনটি এত কাছাকাছি যে বলা যায় না, আর Compass একটিতেও জেতে না।** এই সংখ্যাগুলো চার্ট আকারে [পরিশিষ্টে](#appendix-charts) আছে।
+
+**ভিশনের ব্যবধান আসল।** LFM3, V* Bench-এ 14 পয়েন্টে এগিয়ে—এতে উচ্চ-রেজোলিউশন ছবির ছোটখাটো বিস্তারিত নিয়ে জিজ্ঞেস করা হয়; ChartQA-তে 16; OCRBench-এ 9। MMVP, যেখানে ছবির জোড়া একটি বিস্তারিতে আলাদা, সেটি ড্র। OCRBench-এর ভিতরে নথি-সম্পর্কিত প্রশ্নে (65.5 vs 80.0), মূল্যবান তথ্য নিষ্কাশনে (64.5 vs 79.0) এবং হাতে লেখা গণিতে (46.0 vs 70.0) Compass সবচেয়ে পিছিয়ে। শৈল্পিক টেক্সটে এটি এগিয়ে (92.0 vs 84.0)। ChartQA-তে ব্যবধান সবচেয়ে বড় যন্ত্র-তৈরি প্রশ্নে (74.4 vs 94.2), আর মানুষের লেখা প্রশ্নেও 13 পয়েন্ট (56.8 vs 69.8)।
+
+**টেক্সটের ব্যবধান ভাষা-মডেলের আকারকেই অনুসরণ করে।** LFM3, IFEval-এ 14.6 পয়েন্ট, MMLU-Pro-তে 23.7 এবং BANKING77-এ 6.4 পয়েন্টে এগিয়ে। GSM8K ব্যতিক্রম: পরিসংখ্যানগতভাবে ড্র, Compass সামান্য এগিয়ে 70.6 বনাম 68.2।
+
+**হারনেসের দুটি প্রভাব উভয় পক্ষকেই কাটে।** BenchKit দুটোকেই ভুল উত্তর ধরে। thinking বন্ধ থাকলেও LFM3 দীর্ঘ ব্যাখ্যা লেখে, প্রতি MMLU-Pro প্রশ্নে প্রায় 1,080 টোকেন, আর তার 300টি উত্তরের 52টি 300 সেকেন্ডের সীমা পেরিয়ে যায়। repeat penalty না থাকায় Compass পুনরাবৃত্তির লুপে পড়ে যেগুলো BenchKit থামিয়ে দিয়েছে: IFEval-এ 60 বার এবং GSM8K-এ 24 বার। Compass খুব সংক্ষেপেও উত্তর দেয়, গড়ে প্রতি MMLU-Pro প্রশ্নে 63 টোকেন—সেটাই আংশিক কারণ সেখানে তার স্কোর কম, আর আংশিক কারণ সে দ্রুত।
+
+**টোকেনপ্রতি Compass-ই দ্রুততর মডেল।** A4000-এ, একবারে একটি রিকোয়েস্ট, এটি সেকেন্ডে 157 টোকেন ডিকোড করে, যেখানে LFM3-এর 91। এটি ছোট ভাষা-মডেল থেকেই আসে, এবং ব্যবহারকারীর মেশিনে এটি গুরুত্বপূর্ণ: একটি RTX 5090-এ ব্রাউজারের ভিতরে Compass প্রায় 0.94 সেকেন্ডে একটি পেজ-স্টেট সিদ্ধান্তের রিকোয়েস্টের উত্তর দেয়।
+
+আমরা LFM3-এর thinking মোড বন্ধ রেখেছি। Liquid তা চালু থাকলে বেশি স্কোরের কথা জানায় (ChartQA 92.7, V* 86.4), কিন্তু বহুগুণ বেশি টোকেন তৈরির খরচে।
+
+## এগুলো সাধারণ বেঞ্চমার্ক, WebBrain-এর টাস্ক নয়
+
+BenchKit-এর স্যুটগুলো সাধারণ ভিশন ও টেক্সট দক্ষতা পরীক্ষা করে। WebBrain-এর নিজস্ব কাজগুলো অনেক সরু: একটি পেজ কি সম্পন্ন কাজ দেখাচ্ছে তা সিদ্ধান্ত নেওয়া, সঠিক এলিমেন্টের দিকে ইশারা করা, সঠিক ব্রাউজার টুল বেছে নেওয়া। Compass ঠিক এগুলোর জন্যই টিউন করা, এবং আমাদের নিজস্ব মূল্যায়নে d1 পেজ-স্টেট পরীক্ষায় এটি 126-এর 120 পায়, কোনো মিথ্যা সম্পন্ন না দেখিয়ে, এবং আমাদের ভিজ্যুয়াল grounding সেটে তার 65.5% পয়েন্ট লক্ষ্যবস্তু থেকে 0.05-এর মধ্যে থাকে। LFM3-VL-2B-কে এই পরীক্ষাগুলোতে এখনও চালাইনি, তাই এই পোস্টটা WebBrain-এর ভিতরে কোন মডেল ভালো সে বিচার করে না।
+
+## Compass একই সাথে একটি সিদ্ধান্ত-মডেল
+
+বড় পার্থক্যটি হলো প্রতিটি চেকপয়েন্ট কী করে। Compass একটি VLD: যে মডেলটি স্ক্রিনশট পড়ে ও টুল কল করে, সেই একই মডেল WebBrain-এর সিদ্ধান্তের প্রশ্নেরও উত্তর দেয়। এটি প্রতিটি অপশনকে একটি হ্যাঁ/না যাচাই পাস আর তার উপর একটি ছোট প্রোব দিয়ে স্কোর করে, সবকিছু ব্রাউজারের ভিতরেই।
+
+Liquid এই কাজগুলো আলাদা করে। LFM3-VL-2B হলো ভিশন-ভাষা চ্যাট মডেল, আর সিদ্ধান্ত আসে আলাদা একটি চেকপয়েন্ট থেকে, [d1-2B](https://huggingface.co/LiquidAI/d1-2B), যেটি একই LFM3-VL-2B ব্যাকবোনের উপর তৈরি। এটি একটি পাসেই প্রতিটি অপশনের জন্য ক্যালিব্রেটেড সম্ভাবনা ফেরত দেয়, টেক্সট তৈরি না করে। আজ Liquid-এর একটিও মডেল নেই যে দুটোই করে।
+
+আমরা d1-2B-ও চালিয়েছি, llama.cpp-এর সিদ্ধান্ত এন্ডপয়েন্টের মাধ্যমে (`/v1/systemone`, সাপোর্ট এখনও pull request [#31275](https://github.com/ggml-org/llama.cpp/pull/31275)-এ), সেই চারটি স্যুটে যেগুলো BenchKit সিদ্ধান্ত মোডে স্কোর করতে পারে। উপরের হুবহু একই টাস্ক:
+
+<div class="table-wrap bench">
+<table>
+<thead><tr>
+<th>স্যুট</th><th class="num">d1-2B (সিদ্ধান্ত)</th><th class="num">LFM3-VL-2B (চ্যাট)</th><th class="num">Compass v5 (চ্যাট)</th><th class="num">ক্যালিব্রেশন ত্রুটি</th><th class="num">মিডিয়ান লেটেন্সি</th>
+</tr></thead>
+<tbody>
+<tr><td>MMVP</td><td class="num win w-d1">80.7</td><td class="num">75.3</td><td class="num">73.7</td><td class="num">0.045</td><td class="num">119 ms</td></tr>
+<tr><td>V* Bench</td><td class="num win w-d1">82.7</td><td class="num win w-lfm3">79.6</td><td class="num">65.4</td><td class="num">0.073</td><td class="num">1,930 ms</td></tr>
+<tr><td>MMLU-Pro</td><td class="num">32.0</td><td class="num win w-lfm3">46.7</td><td class="num">23.0</td><td class="num">0.048</td><td class="num">130 ms</td></tr>
+<tr><td>BANKING77</td><td class="num win w-d1">86.6</td><td class="num">38.0</td><td class="num">31.6</td><td class="num">0.058</td><td class="num">186 ms</td></tr>
+</tbody>
+</table>
+</div>
+
+প্রতিটি সারির সেরা স্কোর হাইলাইট করা। V* Bench-এ d1-2B ও LFM3-VL-2B পরস্পরের 95% ব্যবধানের মধ্যে আছে, তাই দুটোই চিহ্নিত।
+
+তালিকাভুক্ত অপশনের ভিতর থেকে বাছাই করার জন্যই d1 তৈরি, এবং তা বোঝা যায়। BANKING77-এ চ্যাট মডেলগুলোকে 77টি ইন্টেন্ট-নামের একটি হুবহু লিখতে হয়, আর d1-এর শুধু একটি বেছে নিতে হয়। তার সম্ভাবনাগুলো ভালোভাবে ক্যালিব্রেটেড, এবং A4000-এ একটি সিদ্ধান্ত নিতে লাগে 120 থেকে 190 মিলিসেকেন্ড, V*-এর বড় ছবিতে প্রায় 1.9 সেকেন্ড। MMLU-Pro-তে চ্যাট LFM3-এর কাছে হারে, যেখানে যুক্তি লিখে বের করা কাজে লাগে।
+
+BenchKit Compass-এ সিদ্ধান্ত মোড চালাতে পারে না, কারণ llama.cpp সেই এন্ডপয়েন্টে শুধু নেটিভ সিদ্ধান্ত আর্কিটেকচার পরিবেশন করে। Compass-এর সিদ্ধান্তের সংখ্যাগুলো উপরের আমাদের নিজস্ব d1 পরীক্ষা থেকে এসেছে।
+
+## আমরা কী নিয়েছি
+
+সাধারণ ভিশন ও টেক্সটে LFM3-VL-2B MiniCPM-V-4.7-1B-এর চেয়ে স্পষ্টতই শক্তিশালী বেস, প্রায় এক-চতুর্থাংশ বেশি প্যারামিটারে ও ডিকোড গতির প্রায় 60% রেখে। Compass-এর সুবিধা হলো সে সিদ্ধান্তগুলো আগে থেকেই একই মডেলে যুক্ত করে, যা Liquid-এর লাইনআপে নেই।
+
+তাই পরের পদক্ষেপ দুটি ধারণাকে মেলানো: **একটি LFM3-ভিত্তিক VLD**, Compass-এর রেসিপি দিয়ে (আমাদের স্ক্রিনশট ডেটা, Compass-এর টেক্সট রিলিজ ও d1 সিদ্ধান্তের ডেটা) ফাইন-টিউন করা LFM3-VL-2B। আমরা এটা দেখব, এবং যদি আমাদের নিজস্ব সিদ্ধান্ত, grounding ও routing পরীক্ষায় এটি দাঁড়ায় এবং ব্রাউজারে যথেষ্ট দ্রুত চলে, তাহলে ফাইন-টিউনিং শেষ হলে একে WebBrain-এর ডিফল্ট অন-ডিভাইস মডেল বানানোর আশা করি। Liquid ইতিমধ্যেই LFM3-VL-2B-এর একটি ONNX বিল্ড প্রকাশ করে, যা WebGPU পথে সাহায্য করে।
+
+এর মধ্যে, LFM3-VL-2B llama.cpp-এর মাধ্যমে WebBrain-এ লোকাল মডেল হিসেবে চলছেই।
+
+## পরিশিষ্ট: চার্ট
+
+<figure class="bench-fig" id="chart-difference">
+<h3>A. স্যুটপ্রতি পার্থক্য</h3>
+<figcaption>LFM3-VL-2B বিয়োগ Compass v5, পয়েন্টে, টাস্কপ্রতি পার্থক্যের 95% ব্যবধানসহ। শূন্যের ডান পাশ LFM3-এর পক্ষে। একটি স্যুট তখনই জয়, যখন তার ব্যবধান শূন্যের এক পাশেই থাকে।</figcaption>
+<div class="bench-legend"><span><i class="lfm3"></i>LFM3-VL-2B</span><span><i class="tie"></i>বলা যাবে না, খুব কাছাকাছি</span></div>
+<div class="bench-scroll">
+<svg viewBox="0 0 720 392" role="img" aria-label="LFM3-VL-2B minus Compass v5 per suite, with 95% intervals" xmlns="http://www.w3.org/2000/svg"><title>স্যুটপ্রতি LFM3-VL-2B বিয়োগ Compass v5, 95% ব্যবধানসহ</title>
+<line class="grid" x1="118.0" x2="118.0" y1="18" y2="340"/>
+<text class="tick" x="118.0" y="358" text-anchor="middle">−10</text>
+<line class="zero" x1="215.8" x2="215.8" y1="18" y2="340"/>
+<text class="tick" x="215.8" y="358" text-anchor="middle">0</text>
+<line class="grid" x1="313.6" x2="313.6" y1="18" y2="340"/>
+<text class="tick" x="313.6" y="358" text-anchor="middle">+10</text>
+<line class="grid" x1="411.5" x2="411.5" y1="18" y2="340"/>
+<text class="tick" x="411.5" y="358" text-anchor="middle">+20</text>
+<line class="grid" x1="509.3" x2="509.3" y1="18" y2="340"/>
+<text class="tick" x="509.3" y="358" text-anchor="middle">+30</text>
+<line class="grid" x1="607.1" x2="607.1" y1="18" y2="340"/>
+<text class="tick" x="607.1" y="358" text-anchor="middle">+40</text>
+<text class="tick" x="207.8" y="380" text-anchor="end">← Compass ভালো</text>
+<text class="tick" x="223.8" y="380">LFM3 ভালো →</text>
+<text class="grp" x="0" y="36">ভিশন</text>
+<text class="lab" x="0" y="67.0">MMVP</text>
+<line class="ci s-tie" x1="178.6" x2="286.2" y1="63.0" y2="63.0"/>
+<circle class="f-tie" cx="232.4" cy="63.0" r="5.5"/>
+<text class="val" x="294.2" y="67.0">+1.7</text>
+<text class="lab" x="0" y="97.0">V* Bench</text>
+<line class="ci s-lfm3" x1="274.5" x2="434.0" y1="93.0" y2="93.0"/>
+<circle class="f-lfm3" cx="353.7" cy="93.0" r="5.5"/>
+<text class="val strong" x="442.0" y="97.0">+14.1</text>
+<text class="lab" x="0" y="127.0">OCRBench</text>
+<line class="ci s-lfm3" x1="275.5" x2="330.3" y1="123.0" y2="123.0"/>
+<circle class="f-lfm3" cx="302.9" cy="123.0" r="5.5"/>
+<text class="val strong" x="338.3" y="127.0">+8.9</text>
+<text class="lab" x="0" y="157.0">ChartQA</text>
+<line class="ci s-lfm3" x1="347.9" x2="404.6" y1="153.0" y2="153.0"/>
+<circle class="f-lfm3" cx="376.2" cy="153.0" r="5.5"/>
+<text class="val strong" x="412.6" y="157.0">+16.4</text>
+<text class="grp" x="0" y="178">টেক্সট</text>
+<text class="lab" x="0" y="209.0">Sanity</text>
+<line class="ci s-tie" x1="132.7" x2="612.0" y1="205.0" y2="205.0"/>
+<circle class="f-tie" cx="372.3" cy="205.0" r="5.5"/>
+<text class="val" x="620.0" y="209.0">+16.0</text>
+<text class="lab" x="0" y="239.0">IFEval</text>
+<line class="ci s-lfm3" x1="312.7" x2="404.6" y1="235.0" y2="235.0"/>
+<circle class="f-lfm3" cx="358.6" cy="235.0" r="5.5"/>
+<text class="val strong" x="412.6" y="239.0">+14.6</text>
+<text class="lab" x="0" y="269.0">GSM8K</text>
+<line class="ci s-tie" x1="143.4" x2="241.3" y1="265.0" y2="265.0"/>
+<circle class="f-tie" cx="192.3" cy="265.0" r="5.5"/>
+<text class="val" x="249.3" y="269.0">−2.4</text>
+<text class="lab" x="0" y="299.0">MMLU-Pro</text>
+<line class="ci s-lfm3" x1="383.1" x2="511.2" y1="295.0" y2="295.0"/>
+<circle class="f-lfm3" cx="447.6" cy="295.0" r="5.5"/>
+<text class="val strong" x="519.2" y="299.0">+23.7</text>
+<text class="lab" x="0" y="329.0">BANKING77</text>
+<line class="ci s-lfm3" x1="248.1" x2="308.7" y1="325.0" y2="325.0"/>
+<circle class="f-lfm3" cx="278.4" cy="325.0" r="5.5"/>
+<text class="val strong" x="316.7" y="329.0">+6.4</text>
+</svg>
+</div>
+</figure>
+
+<figure class="bench-fig" id="chart-scores">
+<h3>B. স্যুটপ্রতি স্কোর</h3>
+<figcaption>দুটি মডেলেরই 100-এর উপর স্কোর, 95% Wilson ব্যবধানসহ। ডান পাশের সংখ্যা দুটি হলো সেই দুটি স্কোর।</figcaption>
+<div class="bench-legend"><span><i class="lfm3"></i>LFM3-VL-2B</span><span><i class="compass"></i>Compass VLD Tiny v5</span></div>
+<div class="bench-scroll">
+<svg viewBox="0 0 720 328" role="img" aria-label="Score per suite for both models, with 95% Wilson intervals" xmlns="http://www.w3.org/2000/svg"><title>দুটি মডেলের স্যুটপ্রতি স্কোর, 95% Wilson ব্যবধানসহ</title>
+<line class="grid" x1="118.0" x2="118.0" y1="10" y2="298"/>
+<text class="tick" x="118.0" y="316" text-anchor="middle">0</text>
+<line class="grid" x1="240.5" x2="240.5" y1="10" y2="298"/>
+<text class="tick" x="240.5" y="316" text-anchor="middle">25</text>
+<line class="grid" x1="363.0" x2="363.0" y1="10" y2="298"/>
+<text class="tick" x="363.0" y="316" text-anchor="middle">50</text>
+<line class="grid" x1="485.5" x2="485.5" y1="10" y2="298"/>
+<text class="tick" x="485.5" y="316" text-anchor="middle">75</text>
+<line class="grid" x1="608.0" x2="608.0" y1="10" y2="298"/>
+<text class="tick" x="608.0" y="316" text-anchor="middle">100</text>
+<text class="lab" x="0" y="30.0">MMVP</text>
+<line class="conn" x1="487.0" x2="479.1" y1="26.0" y2="26.0"/>
+<line class="ci soft s-lfm3" x1="462.0" x2="509.5" y1="21.0" y2="21.0"/>
+<circle class="f-lfm3" cx="487.0" cy="21.0" r="5"/>
+<line class="ci soft s-compass" x1="453.2" x2="501.7" y1="31.0" y2="31.0"/>
+<circle class="f-compass" cx="479.1" cy="31.0" r="5"/>
+<text class="val f-lfm3" x="622" y="30.0">75.3</text>
+<text class="val f-compass" x="668" y="30.0">73.7</text>
+<text class="lab" x="0" y="62.0">V* Bench</text>
+<line class="conn" x1="508.0" x2="438.5" y1="58.0" y2="58.0"/>
+<line class="ci soft s-lfm3" x1="477.2" x2="533.0" y1="53.0" y2="53.0"/>
+<circle class="f-lfm3" cx="508.0" cy="53.0" r="5"/>
+<line class="ci soft s-compass" x1="404.6" x2="469.8" y1="63.0" y2="63.0"/>
+<circle class="f-compass" cx="438.5" cy="63.0" r="5"/>
+<text class="val f-lfm3" x="622" y="62.0">79.6</text>
+<text class="val f-compass" x="668" y="62.0">65.4</text>
+<text class="lab" x="0" y="94.0">OCRBench</text>
+<line class="conn" x1="517.3" x2="473.7" y1="90.0" y2="90.0"/>
+<line class="ci soft s-lfm3" x1="505.1" x2="528.6" y1="85.0" y2="85.0"/>
+<circle class="f-lfm3" cx="517.3" cy="85.0" r="5"/>
+<line class="ci soft s-compass" x1="460.0" x2="487.0" y1="95.0" y2="95.0"/>
+<circle class="f-compass" cx="473.7" cy="95.0" r="5"/>
+<text class="val f-lfm3" x="622" y="94.0">81.5</text>
+<text class="val f-compass" x="668" y="94.0">72.6</text>
+<text class="lab" x="0" y="126.0">ChartQA</text>
+<line class="conn" x1="519.8" x2="439.4" y1="122.0" y2="122.0"/>
+<line class="ci soft s-lfm3" x1="507.6" x2="531.1" y1="117.0" y2="117.0"/>
+<circle class="f-lfm3" cx="519.8" cy="117.0" r="5"/>
+<line class="ci soft s-compass" x1="424.7" x2="453.7" y1="127.0" y2="127.0"/>
+<circle class="f-compass" cx="439.4" cy="127.0" r="5"/>
+<text class="val f-lfm3" x="622" y="126.0">82.0</text>
+<text class="val f-compass" x="668" y="126.0">65.6</text>
+<text class="lab" x="0" y="158.0">Sanity</text>
+<line class="conn" x1="431.6" x2="353.2" y1="154.0" y2="154.0"/>
+<line class="ci soft s-lfm3" x1="336.1" x2="509.0" y1="149.0" y2="149.0"/>
+<circle class="f-lfm3" cx="431.6" cy="149.0" r="5"/>
+<line class="ci soft s-compass" x1="265.0" x2="443.9" y1="159.0" y2="159.0"/>
+<circle class="f-compass" cx="353.2" cy="159.0" r="5"/>
+<text class="val f-lfm3" x="622" y="158.0">64.0</text>
+<text class="val f-compass" x="668" y="158.0">48.0</text>
+<text class="lab" x="0" y="190.0">IFEval</text>
+<line class="conn" x1="458.5" x2="387.0" y1="186.0" y2="186.0"/>
+<line class="ci soft s-lfm3" x1="438.9" x2="476.7" y1="181.0" y2="181.0"/>
+<circle class="f-lfm3" cx="458.5" cy="181.0" r="5"/>
+<line class="ci soft s-compass" x1="366.4" x2="407.1" y1="191.0" y2="191.0"/>
+<circle class="f-compass" cx="387.0" cy="191.0" r="5"/>
+<text class="val f-lfm3" x="622" y="190.0">69.5</text>
+<text class="val f-compass" x="668" y="190.0">54.9</text>
+<text class="lab" x="0" y="222.0">GSM8K</text>
+<line class="conn" x1="452.2" x2="463.9" y1="218.0" y2="218.0"/>
+<line class="ci soft s-lfm3" x1="431.6" x2="471.3" y1="213.0" y2="213.0"/>
+<circle class="f-lfm3" cx="452.2" cy="213.0" r="5"/>
+<line class="ci soft s-compass" x1="443.9" x2="482.6" y1="223.0" y2="223.0"/>
+<circle class="f-compass" cx="463.9" cy="223.0" r="5"/>
+<text class="val f-lfm3" x="622" y="222.0">68.2</text>
+<text class="val f-compass" x="668" y="222.0">70.6</text>
+<text class="lab" x="0" y="254.0">MMLU-Pro</text>
+<line class="conn" x1="346.8" x2="230.7" y1="250.0" y2="250.0"/>
+<line class="ci soft s-lfm3" x1="319.4" x2="374.3" y1="245.0" y2="245.0"/>
+<circle class="f-lfm3" cx="346.8" cy="245.0" r="5"/>
+<line class="ci soft s-compass" x1="209.1" x2="255.7" y1="255.0" y2="255.0"/>
+<circle class="f-compass" cx="230.7" cy="255.0" r="5"/>
+<text class="val f-lfm3" x="622" y="254.0">46.7</text>
+<text class="val f-compass" x="668" y="254.0">23.0</text>
+<text class="lab" x="0" y="286.0">BANKING77</text>
+<line class="conn" x1="304.2" x2="272.8" y1="282.0" y2="282.0"/>
+<line class="ci soft s-lfm3" x1="289.5" x2="318.9" y1="277.0" y2="277.0"/>
+<circle class="f-lfm3" cx="304.2" cy="277.0" r="5"/>
+<line class="ci soft s-compass" x1="259.1" x2="287.0" y1="287.0" y2="287.0"/>
+<circle class="f-compass" cx="272.8" cy="287.0" r="5"/>
+<text class="val f-lfm3" x="622" y="286.0">38.0</text>
+<text class="val f-compass" x="668" y="286.0">31.6</text>
+</svg>
+</div>
+</figure>
+
+<figure class="bench-fig" id="chart-categories">
+<h3>C. ভিশন স্যুটগুলোর ভিতরে</h3>
+<figcaption>OCRBench, ChartQA ও V* Bench যে ক্যাটাগরিগুলো রিপোর্ট করে, 100-এর উপর। প্রতিটি স্যুটের ভিতরে Compass যেসব সারিতে সবচেয়ে পিছিয়ে সেগুলো আগে।</figcaption>
+<div class="bench-legend"><span><i class="lfm3"></i>LFM3-VL-2B</span><span><i class="compass"></i>Compass VLD Tiny v5</span></div>
+<div class="bench-scroll">
+<svg viewBox="0 0 720 566" role="img" aria-label="Per-category scores inside OCRBench, ChartQA and V* Bench for both models" xmlns="http://www.w3.org/2000/svg"><title>দুটি মডেলের OCRBench, ChartQA ও V* Bench-এর ভিতরে ক্যাটাগরিপ্রতি স্কোর</title>
+<line class="grid" x1="206.0" x2="206.0" y1="6" y2="540"/>
+<text class="tick" x="206.0" y="558" text-anchor="middle">0</text>
+<line class="grid" x1="323.0" x2="323.0" y1="6" y2="540"/>
+<text class="tick" x="323.0" y="558" text-anchor="middle">25</text>
+<line class="grid" x1="440.0" x2="440.0" y1="6" y2="540"/>
+<text class="tick" x="440.0" y="558" text-anchor="middle">50</text>
+<line class="grid" x1="557.0" x2="557.0" y1="6" y2="540"/>
+<text class="tick" x="557.0" y="558" text-anchor="middle">75</text>
+<line class="grid" x1="674.0" x2="674.0" y1="6" y2="540"/>
+<text class="tick" x="674.0" y="558" text-anchor="middle">100</text>
+<text class="grp" x="0" y="20">OCRBench</text>
+<text class="lab" x="0" y="44.5">হাতে লেখা গণিত</text>
+<rect class="f-lfm3" x="206.0" y="30.0" width="327.6" height="9" rx="3"/>
+<text class="val" x="538.6" y="38.0">70.0</text>
+<rect class="f-compass" x="206.0" y="42.0" width="215.3" height="9" rx="3"/>
+<text class="val" x="426.3" y="50.0">46.0</text>
+<text class="lab" x="0" y="77.5">নথি-সম্পর্কিত প্রশ্ন</text>
+<rect class="f-lfm3" x="206.0" y="63.0" width="374.4" height="9" rx="3"/>
+<text class="val" x="585.4" y="71.0">80.0</text>
+<rect class="f-compass" x="206.0" y="75.0" width="306.5" height="9" rx="3"/>
+<text class="val" x="517.5" y="83.0">65.5</text>
+<text class="lab" x="0" y="110.5">মূল্যবান তথ্য নিষ্কাশন</text>
+<rect class="f-lfm3" x="206.0" y="96.0" width="369.7" height="9" rx="3"/>
+<text class="val" x="580.7" y="104.0">79.0</text>
+<rect class="f-compass" x="206.0" y="108.0" width="301.9" height="9" rx="3"/>
+<text class="val" x="512.9" y="116.0">64.5</text>
+<text class="lab" x="0" y="143.5">বেসমান্তিক টেক্সট</text>
+<rect class="f-lfm3" x="206.0" y="129.0" width="411.8" height="9" rx="3"/>
+<text class="val" x="622.8" y="137.0">88.0</text>
+<rect class="f-compass" x="206.0" y="141.0" width="365.0" height="9" rx="3"/>
+<text class="val" x="576.0" y="149.0">78.0</text>
+<text class="lab" x="0" y="176.5">হস্তলিপি</text>
+<rect class="f-lfm3" x="206.0" y="162.0" width="374.4" height="9" rx="3"/>
+<text class="val" x="585.4" y="170.0">80.0</text>
+<rect class="f-compass" x="206.0" y="174.0" width="337.0" height="9" rx="3"/>
+<text class="val" x="548.0" y="182.0">72.0</text>
+<text class="lab" x="0" y="209.5">নিয়মিত টেক্সট</text>
+<rect class="f-lfm3" x="206.0" y="195.0" width="449.3" height="9" rx="3"/>
+<text class="val" x="660.3" y="203.0">96.0</text>
+<rect class="f-compass" x="206.0" y="207.0" width="421.2" height="9" rx="3"/>
+<text class="val" x="632.2" y="215.0">90.0</text>
+<text class="lab" x="0" y="242.5">বেনিয়মিত টেক্সট</text>
+<rect class="f-lfm3" x="206.0" y="228.0" width="421.2" height="9" rx="3"/>
+<text class="val" x="632.2" y="236.0">90.0</text>
+<rect class="f-compass" x="206.0" y="240.0" width="421.2" height="9" rx="3"/>
+<text class="val" x="632.2" y="248.0">90.0</text>
+<text class="lab" x="0" y="275.5">দৃশ্যের টেক্সট-সম্পর্কিত প্রশ্ন</text>
+<rect class="f-lfm3" x="206.0" y="261.0" width="386.1" height="9" rx="3"/>
+<text class="val" x="597.1" y="269.0">82.5</text>
+<rect class="f-compass" x="206.0" y="273.0" width="386.1" height="9" rx="3"/>
+<text class="val" x="597.1" y="281.0">82.5</text>
+<text class="lab" x="0" y="308.5">অঙ্কের সারি</text>
+<rect class="f-lfm3" x="206.0" y="294.0" width="402.5" height="9" rx="3"/>
+<text class="val" x="613.5" y="302.0">86.0</text>
+<rect class="f-compass" x="206.0" y="306.0" width="411.8" height="9" rx="3"/>
+<text class="val" x="622.8" y="314.0">88.0</text>
+<text class="lab" x="0" y="341.5">শৈল্পিক টেক্সট</text>
+<rect class="f-lfm3" x="206.0" y="327.0" width="393.1" height="9" rx="3"/>
+<text class="val" x="604.1" y="335.0">84.0</text>
+<rect class="f-compass" x="206.0" y="339.0" width="430.6" height="9" rx="3"/>
+<text class="val" x="641.6" y="347.0">92.0</text>
+<text class="grp" x="0" y="374">ChartQA</text>
+<text class="lab" x="0" y="398.5">যন্ত্র-তৈরি প্রশ্ন</text>
+<rect class="f-lfm3" x="206.0" y="384.0" width="440.9" height="9" rx="3"/>
+<text class="val" x="651.9" y="392.0">94.2</text>
+<rect class="f-compass" x="206.0" y="396.0" width="348.2" height="9" rx="3"/>
+<text class="val" x="559.2" y="404.0">74.4</text>
+<text class="lab" x="0" y="431.5">মানুষের লেখা প্রশ্ন</text>
+<rect class="f-lfm3" x="206.0" y="417.0" width="326.7" height="9" rx="3"/>
+<text class="val" x="537.7" y="425.0">69.8</text>
+<rect class="f-compass" x="206.0" y="429.0" width="265.8" height="9" rx="3"/>
+<text class="val" x="476.8" y="437.0">56.8</text>
+<text class="grp" x="0" y="464">V* Bench</text>
+<text class="lab" x="0" y="488.5">বস্তুর বৈশিষ্ট্য</text>
+<rect class="f-lfm3" x="206.0" y="474.0" width="386.6" height="9" rx="3"/>
+<text class="val" x="597.6" y="482.0">82.6</text>
+<rect class="f-compass" x="206.0" y="486.0" width="313.6" height="9" rx="3"/>
+<text class="val" x="524.6" y="494.0">67.0</text>
+<text class="lab" x="0" y="521.5">আপেক্ষিক অবস্থান</text>
+<rect class="f-lfm3" x="206.0" y="507.0" width="351.0" height="9" rx="3"/>
+<text class="val" x="562.0" y="515.0">75.0</text>
+<rect class="f-compass" x="206.0" y="519.0" width="295.8" height="9" rx="3"/>
+<text class="val" x="506.8" y="527.0">63.2</text>
+</svg>
+</div>
+</figure>
+
+<figure class="bench-fig" id="chart-decisions">
+<h3>D. সিদ্ধান্ত মোডে d1-2B</h3>
+<figcaption>একই টাস্কে দুটি চ্যাট মডেলের পাশাপাশি Liquid-এর সিদ্ধান্ত মডেল, 100-এর উপর।</figcaption>
+<div class="bench-legend"><span><i class="d1"></i>d1-2B (সিদ্ধান্ত মোড)</span><span><i class="lfm3"></i>LFM3-VL-2B</span><span><i class="compass"></i>Compass VLD Tiny v5</span></div>
+<div class="bench-scroll">
+<svg viewBox="0 0 720 240" role="img" aria-label="d1-2B in decision mode next to LFM3-VL-2B and Compass v5 in chat mode" xmlns="http://www.w3.org/2000/svg"><title>সিদ্ধান্ত মোডে d1-2B, চ্যাট মোডে LFM3-VL-2B ও Compass v5-এর পাশাপাশি</title>
+<line class="grid" x1="118.0" x2="118.0" y1="6" y2="214"/>
+<text class="tick" x="118.0" y="232" text-anchor="middle">0</text>
+<line class="grid" x1="257.0" x2="257.0" y1="6" y2="214"/>
+<text class="tick" x="257.0" y="232" text-anchor="middle">25</text>
+<line class="grid" x1="396.0" x2="396.0" y1="6" y2="214"/>
+<text class="tick" x="396.0" y="232" text-anchor="middle">50</text>
+<line class="grid" x1="535.0" x2="535.0" y1="6" y2="214"/>
+<text class="tick" x="535.0" y="232" text-anchor="middle">75</text>
+<line class="grid" x1="674.0" x2="674.0" y1="6" y2="214"/>
+<text class="tick" x="674.0" y="232" text-anchor="middle">100</text>
+<text class="lab" x="0" y="28.0">MMVP</text>
+<rect class="f-d1" x="118.0" y="6.0" width="448.7" height="10" rx="3"/>
+<text class="val" x="571.7" y="15.0">80.7</text>
+<rect class="f-lfm3" x="118.0" y="19.0" width="418.7" height="10" rx="3"/>
+<text class="val" x="541.7" y="28.0">75.3</text>
+<rect class="f-compass" x="118.0" y="32.0" width="409.8" height="10" rx="3"/>
+<text class="val" x="532.8" y="41.0">73.7</text>
+<text class="lab" x="0" y="80.0">V* Bench</text>
+<rect class="f-d1" x="118.0" y="58.0" width="459.8" height="10" rx="3"/>
+<text class="val" x="582.8" y="67.0">82.7</text>
+<rect class="f-lfm3" x="118.0" y="71.0" width="442.6" height="10" rx="3"/>
+<text class="val" x="565.6" y="80.0">79.6</text>
+<rect class="f-compass" x="118.0" y="84.0" width="363.6" height="10" rx="3"/>
+<text class="val" x="486.6" y="93.0">65.4</text>
+<text class="lab" x="0" y="132.0">MMLU-Pro</text>
+<rect class="f-d1" x="118.0" y="110.0" width="177.9" height="10" rx="3"/>
+<text class="val" x="300.9" y="119.0">32.0</text>
+<rect class="f-lfm3" x="118.0" y="123.0" width="259.7" height="10" rx="3"/>
+<text class="val" x="382.7" y="132.0">46.7</text>
+<rect class="f-compass" x="118.0" y="136.0" width="127.9" height="10" rx="3"/>
+<text class="val" x="250.9" y="145.0">23.0</text>
+<text class="lab" x="0" y="184.0">BANKING77</text>
+<rect class="f-d1" x="118.0" y="162.0" width="481.5" height="10" rx="3"/>
+<text class="val" x="604.5" y="171.0">86.6</text>
+<rect class="f-lfm3" x="118.0" y="175.0" width="211.3" height="10" rx="3"/>
+<text class="val" x="334.3" y="184.0">38.0</text>
+<rect class="f-compass" x="118.0" y="188.0" width="175.7" height="10" rx="3"/>
+<text class="val" x="298.7" y="197.0">31.6</text>
+</svg>
+</div>
+</figure>
+
+Tags: #WebBrain #LFM3 #LiquidAI #CompassVLD #MiniCPM #BenchKit #VisionLanguage #DecisionModels #llamacpp #RunPod

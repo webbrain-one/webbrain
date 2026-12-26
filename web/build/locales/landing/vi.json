@@ -1,0 +1,2764 @@
+{
+  "chrome": {
+    "star_github": "Tặng sao trên GitHub",
+    "how_title": "Cách hoạt động",
+    "what_it_does": "WebBrain làm được gì",
+    "what_people_use": "Mọi người dùng để làm gì",
+    "go_deeper": "Tìm hiểu sâu hơn",
+    "tutorial_kicker": "Hướng dẫn & tích hợp",
+    "questions_answered": "Giải đáp thắc mắc",
+    "spotlight_watch_duration": "Xem hướng dẫn {duration} giây",
+    "spotlight_offline": "Khám phá bộ công cụ ngoại tuyến",
+    "spotlight_apocalypse_title": "Chế độ Apocalypse",
+    "main_nav_aria": "Điều hướng chính",
+    "firefox_label": "Thêm vào Firefox — miễn phí",
+    "edge_label": "Thêm vào Edge — miễn phí",
+    "edge_label_other": "Xem các tùy chọn tải xuống",
+    "watch_film": "Xem đoạn phim",
+    "film_aria": "Phim ngắn về Chế độ Apocalypse",
+    "close_video_aria": "Đóng video",
+    "film_video_aria": "WebBrain trong Chế độ Apocalypse",
+    "film_note_before": "Ở phiên bản hiện tại, vào",
+    "film_note_link": "Cài đặt → Ngoại tuyến → Mở Chế độ Apocalypse",
+    "kit_heading": "Bộ công cụ ngoại tuyến của bạn",
+    "kit_aria": "Khám phá bộ công cụ ngoại tuyến",
+    "kit_tab_prepare": "Trước khi mất kết nối",
+    "kit_tab_offline": "Ngoại tuyến",
+    "kit_chat_title": "Trò chuyện cục bộ",
+    "kit_chat_prepared": "Chọn một mô hình văn bản trong Chế độ Apocalypse và chờ tải xong. Hãy thử đặt một câu hỏi trước khi ngắt kết nối.",
+    "kit_chat_disconnected": "Nhờ mô hình cục bộ giải thích một đoạn văn hoặc dàn ý cho bản nháp. Mô hình trên đám mây vẫn cần kết nối.",
+    "kit_vision_title": "Tầm nhìn cục bộ",
+    "kit_vision_prepared": "Chọn mô hình có khả năng đọc hình ảnh, hoặc thiết lập một mô hình tầm nhìn cục bộ riêng trên thiết bị được hỗ trợ.",
+    "kit_vision_disconnected": "Đọc một sơ đồ hoặc hỏi về ảnh chụp màn hình bằng mô hình xử lý được hình ảnh chạy ngay trên máy bạn.",
+    "kit_wiki_title": "Wikipedia",
+    "kit_wiki_prepared": "Chọn ngôn ngữ, kiểm tra dung lượng tệp và xác nhận tải xuống. Bạn cũng có thể nhập kho lưu trữ ZIM của riêng mình.",
+    "kit_wiki_disconnected": "Tìm kiếm trong phiên bản Wikipedia đã tải và đọc toàn văn bài viết. Kho lưu trữ vẫn hoạt động ngay cả khi không có mô hình AI nào đang chạy.",
+    "kit_emergency_title": "Hộp Khẩn Cấp",
+    "kit_emergency_prepared": "Sau khi phần thiết lập cốt lõi sẵn sàng, mở Hộp Khẩn Cấp và chọn thêm các tài liệu tham khảo bạn muốn giữ.",
+    "kit_emergency_disconnected": "Mở các sách giáo khoa, PDF tham khảo và các phiên bản Wikipedia bổ sung mà bạn đã lưu từ trước.",
+    "kit_setup_before": "Mở",
+    "kit_setup_strong": "Cài đặt → Ngoại tuyến → Mở Chế độ Apocalypse",
+    "kit_setup_after": "trong WebBrain khi bạn còn kết nối.",
+    "kit_setup_guide": "Hướng dẫn thiết lập",
+    "uc_feature_preview": "Xem trước tính năng",
+    "uc_read_docs": "Đọc tài liệu",
+    "uc_follow_along": "Làm theo từng bước",
+    "uc_demo_details": "Chi tiết bản demo",
+    "uc_transcript_credits": "Bản chép lời & ghi công",
+    "uc_video_transcript": "Bản chép lời video",
+    "uc_what_video_shows": "Video cho thấy gì",
+    "uc_more_use_cases": "Thêm trường hợp sử dụng",
+    "uc_open_video": "Mở video",
+    "uc_caption_narrated": "{duration} giây · Thuyết minh & phụ đề tiếng Anh",
+    "uc_caption_plain": "{duration} giây · Phụ đề tiếng Anh",
+    "uc_music_prefix": "Nhạc “Switch” do WebBrain thực hiện, được cắt ghép và hòa âm dưới",
+    "uc_disclosure": "Bản hướng dẫn đã biên tập này sử dụng giọng nói do AI tạo."
+  },
+  "relatedTitle": "Thêm cách dùng WebBrain",
+  "closing": {
+    "title": "Miễn phí, mã nguồn mở, có ngay trong trình duyệt của bạn chưa đầy một phút",
+    "body": "WebBrain được cấp phép GPL-3.0-or-later, hoạt động trên Chrome, Edge và Firefox, không cần tài khoản. Dùng bất kỳ mô hình nào bạn muốn — kể cả mô hình cục bộ.",
+    "cta": "Thêm vào Chrome — miễn phí",
+    "github": "Tặng sao trên GitHub"
+  },
+  "pages": [
+    {
+      "comparisons": [
+        {
+          "heading": "So sánh WebBrain và Monica: dùng lại câu lệnh trong trình duyệt",
+          "columns": [
+            "Nhiệm vụ",
+            "WebBrain",
+            "Monica"
+          ],
+          "rows": [
+            [
+              "Lưu một câu lệnh",
+              "Đặt tên cho câu lệnh và lưu văn bản của nó. Giữ tối đa 50 câu lệnh trên thiết bị này.",
+              "Tạo câu lệnh cá nhân hoặc thêm câu lệnh công khai vào mục yêu thích."
+            ],
+            [
+              "Tìm lại câu lệnh",
+              "Gõ `/prompts review` để tìm chữ “review” trong tên và nội dung câu lệnh.",
+              "Gõ `/` hoặc dùng nút thư viện câu lệnh trong ô trò chuyện."
+            ],
+            [
+              "Điều chỉnh câu lệnh",
+              "Chèn câu lệnh dưới dạng bản nháp, sửa cho hợp với trang đang xem và gửi khi sẵn sàng.",
+              "Trả lời các câu hỏi của mẫu, chẳng hạn chủ đề cần bao quát hay ngôn ngữ sử dụng."
+            ]
+          ],
+          "note": "Ví dụ, hãy lưu “Liệt kê ngày gia hạn, thời hạn hủy và các mức phí.” Chèn câu lệnh đó trên trang của từng nhà cung cấp và thêm bất kỳ điều khoản nào bạn muốn kiểm tra.",
+          "sources": "Xem [hướng dẫn trò chuyện và thư viện câu lệnh của Monica](https://monica.im/help/Features/Chat) và [các mẫu câu lệnh của Monica](https://monica.im/help/Features/Prompt/Prompt_template)."
+        }
+      ],
+      "slug": "ai-browser-agent",
+      "featuredGuide": "make-flashcards-from-wikipedia",
+      "featureTools": true,
+      "intent": "Tác nhân trình duyệt AI",
+      "title": "Tác nhân trình duyệt AI hoạt động ngay nơi bạn vẫn làm việc",
+      "metaTitle": "Tác nhân trình duyệt AI — Miễn phí, mã nguồn mở cho Chrome, Edge & Firefox | WebBrain",
+      "metaDescription": "WebBrain là tác nhân trình duyệt AI miễn phí, mã nguồn mở cho Chrome, Edge và Firefox. Nó đọc trang, trả lời câu hỏi, trích xuất dữ liệu và hoàn thành tác vụ với sự phê duyệt của bạn. Hoạt động với mô hình cục bộ (Ollama, LM Studio, llama.cpp) hoặc bất kỳ API tương thích OpenAI nào.",
+      "lede": "WebBrain nằm trong bảng điều khiển bên của trình duyệt. Nó đọc trang bạn đang xem, trả lời câu hỏi về trang đó, trích xuất dữ liệu có cấu trúc và thực hiện các tác vụ nhiều bước — nhấp chuột, gõ phím và điều hướng thay bạn. Miễn phí, mã nguồn mở và do bạn tự chạy trên các mô hình cục bộ.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-browser-agent.mp4",
+        "poster": "/assets/landing/ai-browser-agent-poster.jpg",
+        "caption": "Xem WebBrain điền một biểu mẫu workshop mẫu để bạn rà soát, rồi tìm mức phí dịch vụ thường niên trong một tin đăng bất động sản ở London."
+      },
+      "steps": [
+        {
+          "title": "Cài đặt tiện ích mở rộng",
+          "body": "Thêm WebBrain vào Chrome, Edge hoặc Firefox chỉ với một cú nhấp. Không tài khoản, không trình hướng dẫn thiết lập. Mở bảng điều khiển bên và mọi thứ đã sẵn sàng trên bất kỳ trang nào bạn đang xem."
+        },
+        {
+          "title": "Hỏi hoặc hành động",
+          "body": "Chế độ hỏi đọc trang hiện tại và trả lời mà không thay đổi gì. Chế độ hành động thực hiện công việc: nhấp, gõ, cuộn, điều hướng, mở tab. Chế độ được chọn dựa trên điều bạn hỏi — một trang web không bao giờ có thể dụ tác nhân hành động."
+        },
+        {
+          "title": "Luôn làm chủ",
+          "body": "Những thao tác hệ trọng — gửi biểu mẫu, chi tiền, đăng bài, xóa dữ liệu — đều chờ bạn phê duyệt. Mỗi lượt chạy đều hiển thị các bước, và bạn có thể dừng bất cứ lúc nào để xem chính xác những gì đã diễn ra."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Hiểu mọi trang",
+          "body": "Bài viết, dashboard, biểu mẫu, SPA và PDF — WebBrain đọc cây khả năng truy cập thực tế, không chỉ mã nguồn HTML, nên nó thấy đúng những gì bạn thấy."
+        },
+        {
+          "title": "Tác vụ nhiều bước",
+          "body": "Một câu lệnh hóa thành cả quá trình: điều hướng, điền, trích xuất, so sánh giữa các tab và báo cáo kèm nguồn."
+        },
+        {
+          "title": "Dùng mọi mô hình",
+          "body": "Ollama, LM Studio, llama.cpp, OpenAI, Claude, OpenRouter hoặc bất kỳ endpoint tương thích OpenAI nào — chuyển đổi bất cứ lúc nào."
+        },
+        {
+          "title": "Mã nguồn mở",
+          "body": "GPL-3.0-or-later. Xem xét mã nguồn, kiểm toán những gì rời khỏi máy bạn, fork nó, tự triển khai nó."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Nghiên cứu và so sánh",
+          "body": "Mở nhiều trang, đọc chúng và nhận câu trả lời có nguồn thay vì phỏng đoán."
+        },
+        {
+          "title": "Biểu mẫu và việc nội bộ lặp lại",
+          "body": "Nhập liệu lặp lại, cập nhật CMS, trường ticket — chỉ cần mô tả công việc một lần."
+        },
+        {
+          "title": "Dữ liệu theo yêu cầu",
+          "body": "Bảng, danh sách và danh mục từ bất kỳ trang nào, sẵn sàng để sao chép."
+        },
+        {
+          "title": "Hỗ trợ đọc hiểu",
+          "body": "Tóm tắt, dịch thuật và giải đáp câu hỏi ngay từ trang trước mặt bạn."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Tác nhân trình duyệt AI là gì?",
+          "a": "Phần mềm dùng mô hình ngôn ngữ để vận hành trình duyệt web như một con người: đọc trang, nhấp chuột, gõ phím, điều hướng và báo cáo kết quả. WebBrain chạy dưới dạng tiện ích mở rộng ngay trong trình duyệt thật của bạn, nên nó dùng sẵn các phiên đăng nhập, cookie và dấu trang của bạn — không cần cấu hình một instance headless riêng."
+        },
+        {
+          "q": "WebBrain khác gì Claude in Chrome hay tác nhân của OpenAI?",
+          "a": "WebBrain miễn phí và mã nguồn mở, hoạt động trên Chrome, Edge và Firefox, chạy trên mô hình bạn chọn — kể cả mô hình hoàn toàn cục bộ. Bạn không bị khóa vào đám mây của một nhà cung cấp duy nhất, và không cần thuê bao để dùng tác nhân."
+        },
+        {
+          "q": "Tác nhân trình duyệt AI có cần thuê bao không?",
+          "a": "Không. Bản thân WebBrain hoàn toàn miễn phí (GPL-3.0). Bạn chỉ trả phí cho mô hình bạn mang theo — và với Ollama, LM Studio hoặc llama.cpp, mô hình cũng miễn phí luôn."
+        },
+        {
+          "q": "Để AI điều khiển trình duyệt của tôi có an toàn không?",
+          "a": "WebBrain mặc định ở Chế độ hỏi chỉ đọc. Các lượt chạy Act hiển thị từng bước và có thể gián đoạn, còn các lớp bảo vệ cứng rắn từ chối vài rủi ro chính: nhầm người nhận chat, xóa dữ liệu, chi tiền, động vào thông tin đăng nhập và đăng thứ bạn không yêu cầu. [Mô hình bảo mật](/docs/safety/) tài liệu hóa mọi bước kiểm tra."
+        },
+        {
+          "q": "Nó có chạy được trên những trang cần đăng nhập không?",
+          "a": "Có — nó chạy ngay trong trình duyệt đã đăng nhập của bạn. Gmail, LinkedIn, dashboard nội bộ và trang có tường phí đều dùng được với phiên bạn đang có."
+        }
+      ],
+      "tutorial": {
+        "title": "Thiết lập WebBrain trong vài phút",
+        "href": "/docs/settings/",
+        "body": "Cài đặt, chọn mô hình và chạy tác vụ đầu tiên — kèm ảnh chụp màn hình."
+      }
+    },
+    {
+      "slug": "automate-chrome-with-ai",
+      "featureTools": true,
+      "intent": "Tự động hóa trình duyệt",
+      "title": "Tự động hóa Chrome bằng AI — không code, không Selenium",
+      "metaTitle": "Tự động hóa Chrome bằng AI — Tự động hóa trình duyệt miễn phí, mã nguồn mở | WebBrain",
+      "metaDescription": "Tự động hóa Chrome bằng AI ngay từ bảng điều khiển bên: WebBrain nhấp, gõ, điều hướng, đóng banner cookie và điền biểu mẫu trong trình duyệt thật đã đăng nhập của bạn. Không script, không driver, không bảo trì. Miễn phí và mã nguồn mở.",
+      "lede": "Mô tả công việc bằng ngôn ngữ thường ngày. WebBrain điều khiển Chrome (cùng Edge, Brave, Vivaldi và Firefox) qua chính giao thức gỡ lỗi mà các framework tự động hóa sử dụng — nhưng từ bảng điều khiển bên, với sẵn các phiên đăng nhập của bạn, và không có gì phải viết hay bảo trì.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/automate-chrome-with-ai.mp4",
+        "poster": "/assets/landing/automate-chrome-with-ai-poster.jpg",
+        "caption": "WebBrain so sánh 60 bài Show HN trên hai trang, phân định hai bài ngang điểm rồi mở thảo luận có nhiều bình luận nhất."
+      },
+      "steps": [
+        {
+          "title": "Nói ra việc cần làm",
+          "body": "\"Điền biểu mẫu nhà cung cấp này bằng hồ sơ của tôi và gửi đi.\" Một câu lệnh trong bảng điều khiển bên — không selector, không bộ khung thử nghiệm."
+        },
+        {
+          "title": "WebBrain điều khiển trang",
+          "body": "Nó đọc các điều khiển thật của trang — nút, ô nhập, select, menu, hộp thoại — rồi nhấp, gõ và gửi qua giao thức gỡ lỗi của Chrome. Banner cookie được đóng trước khi nó phân tích trang."
+        },
+        {
+          "title": "Phê duyệt những gì quan trọng",
+          "body": "Mặc định chỉ đọc; việc gửi biểu mẫu, thanh toán và đăng bài chờ bạn xác nhận. Dừng bất kỳ lượt chạy nào giữa chừng, và lưu các công việc lặp lại thành workflow để chạy lại chỉ với một cú nhấp."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Trình duyệt thật của bạn",
+          "body": "Phiên đăng nhập, tiện ích mở rộng, dấu trang và lịch sử — tự động hóa bắt đầu đúng nơi bạn dừng lại, không phải một hồ sơ headless trống trơn."
+        },
+        {
+          "title": "Biểu mẫu, hộp thoại, tải tệp",
+          "body": "Bộ chọn ngày gốc, dropdown, hộp thoại xác nhận và tải tệp lên đều được xử lý như hành động hạng nhất, không phải mẹo chắp vá."
+        },
+        {
+          "title": "Workflow chạy lại được",
+          "body": "Biên dịch một lượt chạy thành công thành workflow có tham số và chạy lại sau đó từ bảng điều khiển bên hoặc [trình chỉnh sửa workflow](/workflow-editor/)."
+        },
+        {
+          "title": "Mọi mô hình",
+          "body": "Chạy tự động hóa trên mô hình Ollama cục bộ miễn phí, hoặc mô hình hàng đầu cho những trang web khó nhằn."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Nhập biểu mẫu lặp lại",
+          "body": "Cổng nhà cung cấp, hệ thống nhân sự, hàng đợi ticket — nhập một lần, chạy lại mãi mãi."
+        },
+        {
+          "title": "Cập nhật CMS và hệ thống nội bộ",
+          "body": "Bộ chuyển tiếp cho WordPress, Ghost, Drupal, Shopify và nhiều nền tảng khác ưu tiên API chính thức khi an toàn."
+        },
+        {
+          "title": "Việc vặt xuyên trang",
+          "body": "So giá, chép thông tin từ email vào biểu mẫu, điền cùng nội dung trên ba tab."
+        },
+        {
+          "title": "Tác nhân lập trình điều khiển trình duyệt của bạn",
+          "body": "[Máy chủ MCP](/docs/mcp/) cho phép Claude Code, Codex hoặc Cursor chạy tác vụ trong chính các tab đã đăng nhập của bạn."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Làm sao tự động hóa Chrome bằng AI mà không cần viết code?",
+          "a": "Cài tiện ích mở rộng WebBrain và mô tả tác vụ trong bảng điều khiển bên. Khác với script Playwright, Selenium hay browser-use, bạn không phải viết, chạy hay bảo trì gì cả: tác nhân đọc trang đang sống và tự thích ứng khi trang thay đổi."
+        },
+        {
+          "q": "AI có thể tự động hóa Chrome khi tôi đang đăng nhập không?",
+          "a": "Có. WebBrain chạy ngay trong hồ sơ Chrome của bạn, nên Gmail, LinkedIn, dashboard và mạng nội bộ đều dùng được phiên bạn đang có — không đăng nhập headless, không rượt đuổi với hệ thống phát hiện bot."
+        },
+        {
+          "q": "Nó có xử lý banner cookie và popup không?",
+          "a": "Banner đồng ý (OneTrust, Cookiebot, Didomi, Quantcast) được đóng tự động trước khi tác nhân phân tích trang. Tường phí được phát hiện và báo cáo thẳng thắn thay vì bị 'ảo giác' cho qua."
+        },
+        {
+          "q": "Tôi có thể chạy lại một tác vụ tự động hóa sau đó không?",
+          "a": "Có. Những lượt chạy thành công được biên dịch thành workflow với tham số được khai báo, rồi chạy lại trên Chrome hoặc Firefox — cùng một định nghĩa chạy được trên cả hai."
+        },
+        {
+          "q": "Chi phí là bao nhiêu?",
+          "a": "WebBrain miễn phí và mã nguồn mở (GPL-3.0). Dùng mọi mô hình: Ollama, LM Studio hay llama.cpp cục bộ không tốn xu nào; mô hình đám mây tính phí như bình thường."
+        }
+      ],
+      "tutorial": {
+        "title": "Máy chủ MCP WebBrain",
+        "href": "/docs/mcp/",
+        "body": "Điều khiển đúng quy trình tự động hóa đó từ Claude, ChatGPT hoặc bất kỳ MCP client nào."
+      }
+    },
+    {
+      "slug": "apocalypse-mode",
+      "intent": "AI và Wikipedia ngoại tuyến",
+      "title": "Chế độ Apocalypse",
+      "metaTitle": "Chế độ Apocalypse — Wikipedia ngoại tuyến và AI cục bộ | WebBrain",
+      "metaDescription": "Chuẩn bị WebBrain cho sự cố mất internet. Tải Wikipedia, thiết lập trò chuyện và tầm nhìn cục bộ, và giữ sách tham khảo dùng được ngoại tuyến ngay trong trình duyệt.",
+      "lede": "Tải Wikipedia và một mô hình AI cục bộ khi bạn còn kết nối. Tiếp tục đọc và đặt câu hỏi khi sóng biến mất.",
+      "faq": [
+        {
+          "q": "Tôi nên làm gì trước khi mất internet?",
+          "a": "Bật Chế độ Apocalypse khi còn online. Hoàn tất các lượt tải bạn cần, rồi tắt Wi-Fi và thử mở một bài viết cùng đặt một câu hỏi. Thiết bị của bạn vẫn cần có điện."
+        },
+        {
+          "q": "Tôi có thể dùng nó mà không cần mô hình AI không?",
+          "a": "Có. Bạn có thể tìm kiếm và đọc kho Wikipedia đã tải mà không cần mô hình. Để tạo câu trả lời ngoại tuyến thì cần một mô hình cục bộ hoạt động. Trang trực tiếp, mô hình đám mây và các lượt tải mới vẫn cần internet."
+        },
+        {
+          "q": "Tôi sẽ cần bao nhiêu dung lượng?",
+          "a": "Hãy kiểm tra dung lượng hiển thị trước khi xác nhận mỗi lượt tải. Một mô hình có thể chiếm vài gigabyte. Các phiên bản Wikipedia khác nhau theo ngôn ngữ và việc có kèm hình ảnh hay không. Bạn cũng có thể nhập một tệp .zim tương thích đã có sẵn."
+        },
+        {
+          "q": "Chế độ Apocalypse có chạy trên Firefox không?",
+          "a": "Firefox hỗ trợ thư viện ngoại tuyến. Các mô hình WebGPU tích hợp yêu cầu trình duyệt Chromium được hỗ trợ và phần cứng tương thích. Để trò chuyện ngoại tuyến trên Firefox, hãy kết nối một [nhà cung cấp mô hình cục bộ](/local-ai-browser/)."
+        },
+        {
+          "q": "Vì sao xây dựng một công cụ trình duyệt ngoại tuyến?",
+          "a": "Mất internet cắt đứt cả tìm kiếm lẫn AI đám mây. [Đọc câu chuyện đằng sau Chế độ Apocalypse](/blog/why-we-built-apocalypse-mode/) và cách thư viện ngoại tuyến được hình thành."
+        }
+      ],
+      "closing": {
+        "title": "Hãy thử trước khi mất sóng.",
+        "body": "Mở Cài đặt → Ngoại tuyến trong WebBrain để bắt đầu. [Cẩm nang ứng phó với thiên tai bằng tiếng Anh](/blog/doomsday-preparedness-guide) có ảnh chụp màn hình từng bước thiết lập và mẫu kế hoạch khẩn cấp cho gia đình để bạn in ra."
+      }
+    },
+    {
+      "slug": "local-ai-browser",
+      "offlineGuide": true,
+      "intent": "Trình duyệt AI cục bộ",
+      "title": "Chạy tác nhân AI cục bộ — trang web không bao giờ rời khỏi máy bạn",
+      "metaTitle": "Chạy tác nhân trình duyệt AI cục bộ — Riêng tư, ngoại tuyến, miễn phí | WebBrain",
+      "metaDescription": "Chạy tác nhân AI trình duyệt hoàn toàn ngoại tuyến với Ollama, LM Studio hoặc llama.cpp. WebBrain giữ trang, prompt và lịch sử trên thiết bị của bạn — không đám mây, không API key, không thuê bao. Thậm chí vẫn chạy khi mất internet nhờ Chế độ Apocalypse.",
+      "lede": "Chỉ cần trỏ WebBrain vào một mô hình cục bộ là toàn bộ vòng lặp tác nhân — đọc, lập kế hoạch, hành động — chạy trên phần cứng của bạn. Không API key, không phí theo token, không nội dung trang rời khỏi máy. Ngay cả khi internet mất, nó vẫn chạy được với phiên bản Wikipedia đã tải về.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/local-ai-browser.mp4",
+        "poster": "/assets/landing/local-ai-browser-poster.jpg",
+        "caption": "Mở Cài đặt WebBrain, nạp mô hình từ máy chủ llama.cpp đang chạy, kiểm tra kết nối và chọn mô hình đó cho trò chuyện."
+      },
+      "steps": [
+        {
+          "title": "Cài một runtime cục bộ",
+          "body": "Ollama, LM Studio hoặc llama.cpp. Chỉ một lệnh — `ollama pull gemma3:27b` — hoặc một ứng dụng máy tính để bàn. [Hướng dẫn nhà cung cấp](/docs/providers/) liệt kê các mô hình đã kiểm thử và mức VRAM."
+        },
+        {
+          "title": "Trỏ WebBrain vào đó",
+          "body": "Chọn nhà cung cấp trong Cài đặt và dán endpoint loopback của bạn (`http://localhost:11434`). Không có gì khác thay đổi: vẫn tác nhân đó giờ chạy trên GPU của bạn."
+        },
+        {
+          "title": "Làm việc ưu tiên ngoại tuyến",
+          "body": "Hỏi, trích xuất và tự động hóa mà mọi thứ vẫn ở trên thiết bị. Prompt tiết kiệm token, ảnh chụp màn hình nén và ngữ cảnh được cắt gọn giúp GPU nhỏ cũng dùng được thực tế."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Riêng tư ngay trong thiết kế",
+          "body": "Với nhà cung cấp cục bộ, nội dung trang, prompt và lịch sử không bao giờ rời khỏi máy. Có [tài liệu về quyền riêng tư và luồng dữ liệu](https://github.com/webbrain-one/webbrain/blob/main/docs/privacy-and-data-flow.md) chỉ rõ từng byte."
+        },
+        {
+          "title": "Tầm nhìn cục bộ cũng vậy",
+          "body": "Ghép một mô hình văn bản nhanh để lập kế hoạch với một mô hình tầm nhìn cục bộ để đọc ảnh chụp màn hình — cài đặt tầm nhìn riêng hoạt động với các mô hình đa phương thức của llama.cpp và Ollama."
+        },
+        {
+          "title": "Không thuê bao",
+          "body": "Tiền điện chính là hóa đơn API của bạn. Chạy không giới hạn trên phần cứng của riêng bạn."
+        },
+        {
+          "title": "Chế độ Apocalypse",
+          "body": "Giữ Wikipedia, trò chuyện cục bộ và các sách tham khảo đã chọn dùng được trong lúc mất kết nối. [Đọc hướng dẫn thiết lập](/docs/apocalypse-mode/)."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Công việc nhạy cảm",
+          "body": "Y tế, pháp lý, tài chính: những tài liệu và dashboard không được phép đi qua API của bên thứ ba."
+        },
+        {
+          "title": "Máy bị khóa chặt",
+          "body": "Môi trường doanh nghiệp hoặc air-gapped, nơi chỉ endpoint loopback được phép."
+        },
+        {
+          "title": "Chi phí biên bằng không",
+          "body": "Tự động hóa cả ngày mà không phải nhìn đồng hồ token."
+        },
+        {
+          "title": "Vọc mô hình",
+          "body": "Tùy ý đổi tệp GGUF và mức lượng tử hóa — cơ chế làm việc của tác nhân giữ nguyên."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Những mô hình cục bộ nào chạy được với tác nhân trình duyệt?",
+          "a": "Các mô hình hỗ trợ gọi công cụ vừa với phần cứng của bạn: Gemma 3/4, Qwen 3, Mistral, DeepSeek, cùng LFM2.5-VL hoặc Qwen-VL có tầm nhìn — bất cứ thứ gì được phục vụ bởi Ollama, LM Studio hoặc llama.cpp. [Hướng dẫn nhà cung cấp](/docs/providers/) liệt kê các lựa chọn đã kiểm thử theo mức VRAM."
+        },
+        {
+          "q": "Tôi có cần GPU không?",
+          "a": "Có GPU thì tốt, nhưng không bắt buộc. WebBrain rất tiết kiệm token: prompt gọn, bề mặt công cụ nhỏ hơn, ảnh chụp màn hình nén lặp lại và cắt gọn ngữ cảnh giúp GPU 8–12 GB — thậm chí máy chỉ có CPU nếu bạn kiên nhẫn — đều dùng được."
+        },
+        {
+          "q": "Ollama từ chối yêu cầu của WebBrain — vì sao?",
+          "a": "Ollama mặc định hạn chế origin trình duyệt. Hãy đặt `OLLAMA_ORIGINS` để cho phép tiện ích mở rộng; [hướng dẫn Ollama](/docs/ollama/) và FAQ nêu giá trị chính xác."
+        },
+        {
+          "q": "Nó thực sự chạy được khi không có internet?",
+          "a": "Có. Chế độ Apocalypse ghép một mô hình cục bộ, một mô hình tầm nhìn cục bộ, một phiên bản Wikipedia ngoại tuyến và Hộp Khẩn Cấp để tri thức và trò chuyện vẫn hoạt động offline."
+        },
+        {
+          "q": "Điều gì thay đổi khi tôi chuyển giữa mô hình cục bộ và đám mây?",
+          "a": "Chỉ có nhà cung cấp là thay đổi. Trang, prompt, công cụ và nhật ký chạy của bạn giữ nguyên, nên bạn có thể chạy việc dễ trên mô hình cục bộ và đẩy việc khó lên mô hình đám mây ngay giữa cuộc trò chuyện."
+        }
+      ],
+      "tutorial": {
+        "title": "Nhà cung cấp & mô hình",
+        "href": "/docs/providers/",
+        "body": "Mô hình cục bộ và đám mây nào chạy được, và mỗi loại cần gì."
+      }
+    },
+    {
+      "slug": "ollama-browser-agent",
+      "offlineGuide": true,
+      "intent": "Tác nhân trình duyệt với Ollama",
+      "title": "WebBrain + Ollama: tác nhân trình duyệt trên các mô hình cục bộ của bạn",
+      "metaTitle": "WebBrain + Ollama — Tác nhân trình duyệt AI trên mô hình cục bộ | WebBrain",
+      "metaDescription": "Chạy WebBrain, tác nhân trình duyệt AI miễn phí mã nguồn mở, trên bất kỳ mô hình Ollama nào. Kéo một mô hình, trỏ WebBrain tới localhost:11434 và tự động hóa Chrome hoặc Firefox bằng AI cục bộ riêng tư — không API key, không đám mây.",
+      "lede": "Ollama chạy mô hình; WebBrain chạy trình duyệt. Kéo bất kỳ mô hình nào hỗ trợ gọi công cụ, và WebBrain đọc trang, trích xuất dữ liệu, tự động hóa tác vụ mà mọi thứ vẫn ở trên máy bạn — miễn phí, cục bộ và là của bạn.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ollama-browser-agent.mp4",
+        "poster": "/assets/landing/ollama-browser-agent-poster.jpg",
+        "caption": "Chuyển sang Ollama trong Cài đặt, chọn một mô hình Qwen đã cài cục bộ, kiểm tra kết nối và chọn mô hình đó cho trò chuyện."
+      },
+      "steps": [
+        {
+          "title": "Kéo một mô hình",
+          "body": "`ollama pull gemma3:27b` — hoặc bất kỳ mô hình nào vừa GPU của bạn. Yêu cầu duy nhất là hỗ trợ gọi công cụ; [hướng dẫn Ollama](/docs/ollama/) liệt kê các lựa chọn."
+        },
+        {
+          "title": "Giao cho WebBrain",
+          "body": "Chọn Ollama trong Cài đặt → Nhà cung cấp và thiết lập endpoint. Tính năng chuyển giao khởi chạy từ nhánh Ollama có thể cấu hình WebBrain cho một mô hình đã chọn bằng một lệnh terminal — [thông báo trên blog](/blog/ollama-launch-handoff/)."
+        },
+        {
+          "title": "Duyệt web với bộ não cục bộ",
+          "body": "Hỏi, trích xuất, hành động. Xem panel suy nghĩ, kiểm tra mức dùng token bằng `ollama stats`, và giữ nội dung trang trên thiết bị."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Mọi mô hình Ollama",
+          "body": "Đổi mô hình giữa các lượt chạy — Gemma, Qwen, Mistral, DeepSeek — cơ chế làm việc của tác nhân hoàn toàn giống nhau."
+        },
+        {
+          "title": "Mô hình tầm nhìn cũng vậy",
+          "body": "Các mô hình đa phương thức của Ollama (LFM2.5-VL, Qwen3-VL) ghép với một mô hình lập kế hoạch văn bản nhanh trong cài đặt tầm nhìn riêng."
+        },
+        {
+          "title": "Origin đã có tài liệu",
+          "body": "Những điểm dễ vấp với `OLLAMA_ORIGINS`, khác biệt giữa Chrome và Firefox, cùng các cấu hình đã kiểm thử — tất cả trong [hướng dẫn Ollama](/docs/ollama/)."
+        },
+        {
+          "title": "LM Studio và llama.cpp cũng thế",
+          "body": "Cùng câu chuyện ưu tiên cục bộ qua các endpoint tương thích OpenAI nếu bạn thích một runtime khác."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Nghiên cứu riêng tư",
+          "body": "Đọc và so sánh các trang nhạy cảm mà không tiếp xúc chút nào với đám mây."
+        },
+        {
+          "title": "Tự động hóa miễn phí",
+          "body": "Điền biểu mẫu và chạy dữ liệu ở mọi quy mô — không token tính phí."
+        },
+        {
+          "title": "Thử nghiệm",
+          "body": "Trải nghiệm mỗi bản phát hành Ollama mới làm bộ não cho tác nhân trình duyệt chỉ bằng một lần đổi cài đặt."
+        },
+        {
+          "title": "Giảng dạy và demo",
+          "body": "Một tác nhân trình duyệt bạn có thể chạy, dừng và giải thích trên GPU laptop."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Mô hình Ollama nào hoạt động tốt nhất làm tác nhân trình duyệt?",
+          "a": "Các mô hình hỗ trợ gọi công cụ mà bạn nhét vừa VRAM một cách thoải mái: Gemma 3/4 cỡ 12B–31B, Qwen 3 cỡ 14B–32B, và LFM2.5-VL có tầm nhìn cho các lượt chạy dựa trên ảnh chụp màn hình. Hãy bắt đầu với mô hình lớn nhất chạy mượt, rồi hạ xuống nếu nó quá sức."
+        },
+        {
+          "q": "Ollama từ chối yêu cầu của WebBrain — sửa thế nào?",
+          "a": "Ollama mặc định giới hạn origin trình duyệt. Hãy đặt `OLLAMA_ORIGINS` để bao gồm origin của tiện ích mở rộng ([hướng dẫn](/docs/ollama/) và FAQ chỉ rõ giá trị), hoặc chạy Ollama với CORS được cấu hình cho localhost."
+        },
+        {
+          "q": "WebBrain có thể dùng mô hình tầm nhìn qua Ollama không?",
+          "a": "Có. Ollama phục vụ các mô hình đa phương thức; hãy đặt một mô hình làm mô hình tầm nhìn chuyên dụng và giữ một mô hình văn bản thuần nhanh cho việc lập kế hoạch — rẻ và nhanh hơn để một mô hình khổng lồ làm cả hai."
+        },
+        {
+          "q": "Tác nhân dùng Ollama có chạy trên Firefox không?",
+          "a": "Có. WebBrain phát hành bản Chrome và Firefox với cùng hỗ trợ nhà cung cấp, gồm cả Ollama và endpoint cục bộ."
+        },
+        {
+          "q": "Có tốn phí không?",
+          "a": "Cả WebBrain và Ollama đều miễn phí. GPU và tiền điện là toàn bộ hóa đơn của bạn."
+        }
+      ],
+      "tutorial": {
+        "title": "Hướng dẫn Ollama",
+        "href": "/docs/ollama/",
+        "body": "Trỏ WebBrain vào Ollama trên localhost, theo từng bước."
+      }
+    },
+    {
+      "comparisons": [
+        {
+          "heading": "So sánh WebBrain và Mendeley Web Importer: thu thập nguồn tài liệu",
+          "columns": [
+            "Nhiệm vụ",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "Thu thập nguồn",
+              "Mở **Xem trước liên kết**, chọn vài liên kết công khai và lưu tất cả cùng lúc.",
+              "Nhập tài liệu tham khảo từ một trang bài viết hoặc một danh sách bài báo."
+            ],
+            [
+              "Giữ bằng chứng",
+              "Lưu một đoạn kèm nguồn và số trang PDF khi có.",
+              "Thêm thông tin tham khảo và PDF toàn văn khả dụng vào thư viện Mendeley."
+            ],
+            [
+              "Chia sẻ danh sách",
+              "Sao chép **Liên kết đã lưu** thành một danh sách Markdown.",
+              "Chia sẻ tài liệu tham khảo và PDF với một nhóm Mendeley."
+            ]
+          ],
+          "note": "WebBrain giữ tối đa 100 liên kết khác nhau trên thiết bị này. Lưu một liên kết chỉ ghi lại tiêu đề và địa chỉ của nó chứ không tải bài báo về.",
+          "sources": "Xem [Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) và [tiện ích Chrome của Mendeley](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB)."
+        }
+      ],
+      "slug": "ai-web-research",
+      "featuredGuide": "trace-news-sources",
+      "intent": "Nghiên cứu web bằng AI",
+      "title": "Nghiên cứu website bằng AI — ngay từ chính các nguồn",
+      "metaTitle": "Nghiên cứu website bằng AI — Câu trả lời có nguồn ngay trong trình duyệt | WebBrain",
+      "metaDescription": "So sánh các đoạn đã chọn từ nhiều website, giữ trích dẫn kèm URL và truy một khẳng định về tận nguồn gốc — ngay trong bảng điều khiển bên của WebBrain.",
+      "lede": "Tiệm thuê xe rẻ hơn có kèm mũ bảo hiểm không? Lưu những dòng liên quan trên trang của từng tiệm và nhờ WebBrain so sánh tổng chi phí. Kiểm tra điều khoản gốc trước khi đặt.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-web-research.mp4",
+        "poster": "/assets/landing/ai-web-research-poster.jpg",
+        "caption": "So sánh hai báo giá thuê xe, gồm cả phí mũ bảo hiểm, để xem cửa hàng xe đạp nào rẻ hơn."
+      },
+      "steps": [
+        {
+          "title": "Lưu các điều khoản",
+          "body": "Chọn giá và điều kiện trên từng site. Trong menu của WebBrain, hãy chọn **Thêm… → Sao chép và lưu → Lưu phần đã chọn**."
+        },
+        {
+          "title": "So sánh các đoạn",
+          "body": "Mở **Thao tác trên trang → Đoạn trích đã lưu**. Chọn cả hai đoạn rồi nhấp **So sánh**."
+        },
+        {
+          "title": "Kiểm tra tổng chi phí",
+          "body": "Hỏi “Một ngày thuê trọn vẹn kèm mũ bảo hiểm ở mỗi tiệm là bao nhiêu?” Đối chiếu các khoản tiền với điều khoản gốc."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Đoạn trích đã lưu",
+          "body": "So sánh từ hai đến sáu đoạn trong cùng một cuộc trò chuyện. WebBrain yêu cầu mô hình của bạn trích dẫn từng nguồn theo số thứ tự."
+        },
+        {
+          "title": "Sao chép kèm nguồn",
+          "body": "Giữ một trích dẫn kèm tiêu đề và liên kết ở dạng văn bản thuần hoặc Markdown. Cho bài tập, hãy [so sánh trích dẫn giữa WebBrain và Scribbr](/ai-for-students/#webbrain-vs-scribbr)."
+        },
+        {
+          "title": "Tìm câu chữ gốc",
+          "body": "Trên các trang được hỗ trợ, định vị một trích dẫn khớp với câu trả lời và đọc những dòng xung quanh nó."
+        },
+        {
+          "title": "Cục bộ hay đám mây",
+          "body": "Chọn mô hình sẽ đọc các đoạn bạn gửi. Để thiết lập mô hình cục bộ, xem [hướng dẫn Ollama](/docs/ollama/)."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "So sánh báo giá",
+          "body": "Kiểm tra những mức phí, mục loại trừ và điều khoản gia hạn nào làm thay đổi tổng chi phí."
+        },
+        {
+          "title": "Tổng quan tài liệu",
+          "body": "Lưu hai định nghĩa của cùng một thước đo và hỏi chúng khác nhau thế nào. Xem [So sánh WebBrain và Citeasy về trích dẫn](/ai-research-assistant/#webbrain-vs-citeasy)."
+        },
+        {
+          "title": "Theo dõi một tin tức",
+          "body": "Chọn **Xem trước liên kết** để xem địa chỉ và văn bản lân cận của một nghiên cứu trước khi theo nguồn mà bài báo dẫn."
+        },
+        {
+          "title": "Kiểm tra một thay đổi chính sách",
+          "body": "So sánh hai phiên bản đã công bố của một chính sách và chỉ ra những điều khoản đã thay đổi."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Tôi có thể so sánh thông tin từ các website khác nhau không?",
+          "a": "Có. Lưu văn bản liên quan từ mỗi site, rồi chọn các đoạn cần so sánh. Hãy kèm đơn vị, ngày tháng và các ngoại lệ để mô hình nhận ra khi nào điều khoản khác nhau."
+        },
+        {
+          "q": "WebBrain có cần đọc hết các tab của tôi không?",
+          "a": "Không. Bạn tự chọn thứ cần lưu. Bạn cũng có thể đặt câu hỏi về trang đang xem hoặc cung cấp một URL cụ thể."
+        },
+        {
+          "q": "WebBrain lưu các đoạn ở đâu?",
+          "a": "WebBrain lưu các đoạn trong trình duyệt này. Khi so sánh, văn bản đã chọn và thông tin nguồn được gửi tới mô hình bạn đã cấu hình. Không lưu được trong cửa sổ ẩn danh."
+        },
+        {
+          "q": "Tôi có thể dùng mô hình cục bộ không?",
+          "a": "Có. WebBrain hoạt động với Ollama, LM Studio và llama.cpp. Việc truy cập website và lấy các nguồn được liên kết vẫn dùng mạng."
+        },
+        {
+          "q": "Một trích dẫn khớp có chứng minh câu trả lời là đúng không?",
+          "a": "Không. Điểm khớp chỉ giúp bạn định vị lại văn bản. Hãy đọc đoạn xung quanh để biết kết luận có thực sự rút ra từ đó và những ngoại lệ nào được áp dụng."
+        },
+        {
+          "q": "Tôi có thể tìm những nghiên cứu đặt nghi vấn về kết luận của một bài báo không?",
+          "a": "Trên trang bài báo được hỗ trợ, mở **Thêm thao tác với bài báo** và hỏi ai đã kiểm chứng luận điểm chính. Xem nghiên cứu nào đã kiểm chứng trực tiếp và nghiên cứu nào chỉ trích dẫn bài báo. [So sánh WebBrain và alphaXiv trong nghiên cứu](/ai-research-assistant/#webbrain-vs-alphaxiv)"
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain cho website",
+        "href": "/docs/websites/",
+        "body": "Cùng engine đọc trang đó, nhúng ngay vào website của bạn."
+      }
+    },
+    {
+      "slug": "web-data-extraction",
+      "intent": "Trích xuất dữ liệu web",
+      "title": "Trích xuất dữ liệu từ mọi website — bảng, danh sách, danh mục",
+      "metaTitle": "Trích xuất dữ liệu từ mọi website — Scraping web bằng AI không cần code | WebBrain",
+      "metaDescription": "Rút dữ liệu có cấu trúc từ bất kỳ trang web nào bằng AI: bảng, danh sách, danh mục sản phẩm, kết quả tìm kiếm. Không selector, không bảo trì scraper — nó thích ứng khi trang thay đổi, chạy trong trình duyệt đã đăng nhập của bạn và hoạt động với mô hình cục bộ.",
+      "lede": "Hỏi dữ liệu, nhận dữ liệu. WebBrain đọc trang tới tận cây khả năng truy cập, tìm bảng, danh sách và các mục lặp lại, rồi trả về có cấu trúc — sẵn sàng chép vào bảng tính. Không phải viết selector, không phải trông chừng scraper.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/web-data-extraction.mp4",
+        "poster": "/assets/landing/web-data-extraction-poster.jpg",
+        "caption": "Biến bốn tin đăng sản phẩm thành bảng gồm tên, kích cỡ và giá."
+      },
+      "steps": [
+        {
+          "title": "Gọi tên dữ liệu bạn muốn",
+          "body": "\"Trích xuất mọi tên sản phẩm, giá và tình trạng còn hàng từ trang này.\" Ngôn ngữ thường ngày, không phải CSS selector hay XPath."
+        },
+        {
+          "title": "Nó đọc cấu trúc thật",
+          "body": "Bảng, thẻ, danh sách định nghĩa, thậm chí SPA nặng JS — WebBrain làm việc từ cây khả năng truy cập của trang, nên thiết kế lại không phá hỏng việc trích xuất của bạn."
+        },
+        {
+          "title": "Mang dữ liệu đi",
+          "body": "Kết quả đến dưới dạng bảng sạch để bạn sao chép. Lặp lại công việc trên các trang đã cập nhật bằng cách lưu lượt chạy thành workflow có tham số."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Không selector phải bảo trì",
+          "body": "Mô tả dữ liệu, không phải đường dẫn DOM của nó. Khi site thay đổi, tác nhân thích ứng theo cách một con người vẫn làm."
+        },
+        {
+          "title": "Xử lý trang động",
+          "body": "Cuộn để kích hoạt tải chậm, chờ bảng được nạp đầy và chuyển trang khi bạn yêu cầu."
+        },
+        {
+          "title": "Có cấu trúc khi bạn cần",
+          "body": "Khi được script điều khiển qua MCP hoặc Cloud, các lượt trích xuất được kiểm theo JSON schema — kết quả có kiểu rõ ràng, không phải văn xuôi."
+        },
+        {
+          "title": "Dữ liệu sau đăng nhập",
+          "body": "Dashboard, lịch sử đơn hàng và công cụ nội bộ: nó trích xuất những gì phiên của bạn nhìn thấy."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Danh mục sản phẩm và giá",
+          "body": "Tên, giá, tình trạng còn hàng — từ bất kỳ trang cửa hàng nào."
+        },
+        {
+          "title": "Kết quả tìm kiếm và danh bạ",
+          "body": "Biến một danh sách kết quả thành một danh sách dữ liệu."
+        },
+        {
+          "title": "Bảng trong bài viết và báo cáo",
+          "body": "Lấy các con số mà không phải gõ lại."
+        },
+        {
+          "title": "PDF và tài liệu",
+          "body": "Bảng trong PDF và tài liệu dài được đọc kèm tiến trình, không phải đoán mò."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Trích xuất dữ liệu bằng AI khác gì web scraper?",
+          "a": "Scraper hỏng khi trang thay đổi. WebBrain đọc thứ thực sự được hiển thị — cây khả năng truy cập — nên nó thích ứng với các bản thiết kế lại, và bạn mô tả dữ liệu bằng ngôn ngữ thường ngày thay vì viết selector."
+        },
+        {
+          "q": "Nó có trích xuất được từ những site nặng JavaScript không?",
+          "a": "Có. Nó chạy trong trình duyệt thật, nên SPA hiển thị đầy đủ trước khi được đọc. Nó cuộn để kích hoạt nội dung tải chậm và chờ bảng nạp dữ liệu."
+        },
+        {
+          "q": "Nó có tôn trọng quy định của site không?",
+          "a": "Bạn là người cầm lái: WebBrain tự động hóa chính việc duyệt web của bạn, không phải một nông trại proxy. Nếu site hiện tường phí hay captcha, nó báo bạn thay vì giả vờ đã đọc."
+        },
+        {
+          "q": "Tôi có thể xuất dữ liệu đã trích xuất không?",
+          "a": "Sao chép kết quả trực tiếp từ bảng điều khiển bên, hoặc chạy WebBrain từ script (MCP hoặc Cloud) với schema đầu ra để có JSON đã kiểm chứng và đưa đi bất cứ đâu."
+        },
+        {
+          "q": "Nó có chạy với mô hình cục bộ không?",
+          "a": "Trích xuất là một trong những việc hợp nhất với mô hình cục bộ nhỏ: prompt ngắn, đọc tiết kiệm token và không nội dung trang rời khỏi máy bạn."
+        }
+      ],
+      "tutorial": {
+        "title": "Định dạng xuất & workflow",
+        "href": "/docs/formats/",
+        "body": "Các hàng dữ liệu có cấu trúc để bạn sao chép, xuất hoặc chạy lại như một workflow đã lưu."
+      }
+    },
+    {
+      "comparisons": [
+        {
+          "heading": "So sánh WebBrain và DeepL: dịch và chỉnh sửa văn bản",
+          "columns": [
+            "Nhiệm vụ",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "Dịch một cụm từ",
+              "Chọn **Dịch → Văn phong → Cách diễn đạt khác** để nhờ mô hình gợi các cách diễn đạt khác cho một đoạn.",
+              "Chọn văn bản, chọn ngôn ngữ đích và xem các phương án trong cửa sổ dịch."
+            ],
+            [
+              "Tra một thuật ngữ",
+              "Với đoạn đã chọn tối đa 120 ký tự, **Từ điển** nhờ mô hình giải thích thuật ngữ.",
+              "Tra một từ trong từ điển hoặc xem các bản dịch thay thế."
+            ],
+            [
+              "Chỉnh lại câu trả lời",
+              "Chọn **Soát lỗi** để có bản ngắn hơn, rõ hơn, trang trọng hoặc thân thiện. Sao chép kết quả khi sẵn sàng.",
+              "Dùng DeepL Write để chỉnh ngữ pháp và giọng điệu, rồi thay văn bản trong ô nhập."
+            ]
+          ],
+          "note": "WebBrain gửi đoạn đã chọn đến mô hình bạn đã cấu hình. Bản nháp gốc vẫn giữ nguyên trong lúc bạn xem xét đề xuất.",
+          "sources": "Xem [hướng dẫn dịch của DeepL](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), [hướng dẫn DeepL Write](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions) và [tiện ích DeepL cho Chrome](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)."
+        }
+      ],
+      "slug": "ai-page-summarizer",
+      "featuredGuide": "check-hotel-cancellation-rules",
+      "intent": "Công cụ tóm tắt trang bằng AI",
+      "title": "Tóm tắt mọi trang web — bài viết, báo cáo, PDF",
+      "metaTitle": "Tóm tắt mọi trang web bằng AI — Miễn phí, mã nguồn mở | WebBrain",
+      "metaDescription": "Tóm tắt trang web và PDF trong bảng điều khiển bên. Lần theo bài viết từng mục, tìm một đoạn trích dẫn hoặc nhờ mô hình thị giác giải thích một biểu đồ.",
+      "lede": "Hỏi những ý chính của một bài viết hay báo cáo. Khi một chi tiết trở nên quan trọng, hãy quay lại đoạn đó, đọc phần xung quanh hoặc chọn một biểu đồ để xem kỹ hơn.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-page-summarizer.mp4",
+        "poster": "/assets/landing/ai-page-summarizer-poster.jpg",
+        "caption": "Tìm hiểu vì sao ngỗng bay theo đội hình chữ V bằng bản tóm tắt ba ý từ một bài viết ngắn."
+      },
+      "steps": [
+        {
+          "title": "Mở trang",
+          "body": "Bắt đầu với một bài viết, một báo cáo hay một PDF mà bạn đọc được trong trình duyệt."
+        },
+        {
+          "title": "Xin bản tóm tắt ngắn",
+          "body": "Thử “Hãy cho tôi ba phát hiện chính và trích câu văn ủng hộ từng phát hiện.”"
+        },
+        {
+          "title": "Kiểm tra câu chữ",
+          "body": "Chọn **Hiện trên trang** dưới một câu trả lời để tìm đoạn khớp trên trang web được hỗ trợ. Hãy đọc phần trước và sau đoạn đó."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Đọc có hướng dẫn",
+          "body": "Chọn **Hướng dẫn tôi xem từng phần của trang** trong **Thao tác trên trang** để di chuyển giữa các mục và hỏi về từng phần."
+        },
+        {
+          "title": "Tóm tắt PDF",
+          "body": "Hỏi về một trang hoặc một mục cụ thể của PDF có văn bản trích xuất được."
+        },
+        {
+          "title": "Giải thích vùng đã chọn",
+          "body": "Chọn một biểu đồ cùng chú thích của nó, xem lại phần cắt và gửi cho mô hình thị giác. Hỏi điều gì đã thay đổi và biểu đồ dùng đơn vị nào."
+        },
+        {
+          "title": "Tóm tắt đa ngôn ngữ",
+          "body": "Xin bản tóm tắt bằng ngôn ngữ của bạn và giữ các thuật ngữ chính theo câu chữ gốc."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Bài dài và bản tin",
+          "body": "Tìm luận điểm chính và quyết định phần nào xứng đáng được xem kỹ."
+        },
+        {
+          "title": "Bài báo và báo cáo",
+          "body": "Trên trang bài báo được hỗ trợ, hãy yêu cầu lập danh sách kiểm tra để tái lập nghiên cứu và xem còn thiếu thông tin nào về phương pháp hoặc thông số. Xem [So sánh WebBrain và Moonlight để đọc bài nghiên cứu](/ai-research-assistant/#webbrain-vs-moonlight)."
+        },
+        {
+          "title": "Điều khoản và chính sách",
+          "body": "Tìm hạn chót hủy, rồi kiểm tra những ngoại lệ nào được áp dụng."
+        },
+        {
+          "title": "Thread và bình luận",
+          "body": "Tách các khẳng định của tác giả khỏi những phản biện trong các lượt trả lời đang hiển thị."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Nó có tóm tắt được PDF không?",
+          "a": "Có, khi PDF chứa văn bản đọc được. Với ảnh hoặc bản scan, một mô hình thị giác có thể giúp giải thích một vùng nhìn thấy."
+        },
+        {
+          "q": "Còn bài viết cực dài thì sao?",
+          "a": "WebBrain đọc trang dài theo từng phần. Hãy hỏi nó đã bao quát những mục nào, rồi yêu cầu đọc kỹ hơn bất kỳ mục nào nó bỏ sót."
+        },
+        {
+          "q": "Nó có chạy trên trang có tường phí không?",
+          "a": "WebBrain chỉ tóm tắt được văn bản nó truy cập được. Nếu bạn chỉ thấy bản xem trước, hãy kiểm tra xem câu trả lời có bao quát toàn bộ bài viết không."
+        },
+        {
+          "q": "Việc tóm tắt có làm thay đổi trang không?",
+          "a": "Chế độ hỏi chỉ đọc. Bạn có thể xem lại bản tóm tắt và hỏi tiếp mà không gửi biểu mẫu hay chỉnh sửa trang."
+        },
+        {
+          "q": "Tôi nên dùng mô hình nào?",
+          "a": "Bạn có thể tóm tắt văn bản bằng mô hình cục bộ qua Ollama hay LM Studio. Muốn hỏi về một hình bị cắt, hãy chọn mô hình chấp nhận hình ảnh."
+        }
+      ],
+      "tutorial": {
+        "title": "Cách đọc trang hoạt động",
+        "href": "/docs/faq/",
+        "body": "Giải thích Chế độ hỏi, cây khả năng truy cập và ngữ cảnh trang."
+      }
+    },
+    {
+      "slug": "open-source-browser-automation",
+      "featureTools": true,
+      "intent": "Tự động hóa trình duyệt mã nguồn mở",
+      "title": "Tự động hóa trình duyệt mã nguồn mở mà bạn thực sự đọc được",
+      "metaTitle": "Tự động hóa trình duyệt mã nguồn mở cho Chrome & Firefox | WebBrain",
+      "metaDescription": "WebBrain là tự động hóa trình duyệt mã nguồn mở GPL-3.0: một tác nhân AI hoàn chỉnh nằm trong tiện ích mở rộng trình duyệt — bộ lập kế hoạch, công cụ, lớp bảo vệ và giao diện — kiểm toán được từ đầu đến cuối và chạy trên mô hình cục bộ. Không nông trại headless, không hộp đen.",
+      "lede": "Phần lớn \"tự động hóa trình duyệt bằng AI\" là một dịch vụ đám mây đóng điều khiển một trình duyệt headless mà bạn không bao giờ thấy. WebBrain đảo ngược điều đó: toàn bộ tác nhân — bộ lập kế hoạch, công cụ, lớp bảo vệ, giao diện — được phát hành dưới dạng một tiện ích mở rộng GPL-3.0 chạy ngay trong trình duyệt của bạn. Đọc mã nguồn, trỏ nó vào một mô hình cục bộ, và không gì rời khỏi máy bạn trừ khi bạn cho phép.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/open-source-browser-automation.mp4",
+        "poster": "/assets/landing/open-source-browser-automation-poster.jpg",
+        "caption": "Xem WebBrain mở một pull request trên một bản fork của WebBrain."
+      },
+      "steps": [
+        {
+          "title": "Đọc toàn bộ mã nguồn",
+          "body": "Một repo duy nhất, GPL-3.0-or-later: vòng lặp tác nhân, từng công cụ, hệ thống bảo vệ và giao diện. Không có bí ẩn phía máy chủ — [tài liệu kiến trúc](/docs/settings/) đi qua mọi thứ từ đầu đến cuối."
+        },
+        {
+          "title": "Chạy theo cách của bạn",
+          "body": "Cài từ Chrome Web Store hoặc nạp bản chưa đóng gói từ mã nguồn. Dùng mọi mô hình: OpenAI, Claude, OpenRouter, hoặc hoàn toàn cục bộ qua Ollama, LM Studio, llama.cpp."
+        },
+        {
+          "title": "Kiểm toán từng hành động",
+          "body": "Mỗi lượt chạy để lại một nhật ký: từng prompt, lời gọi công cụ và lượt đọc trang, hiển thị ngay trong trình duyệt và xuất được. Fork nó, vá nó, tự triển khai mô hình — nó là của bạn."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Trình duyệt của bạn, không phải nông trại headless",
+          "body": "Nó tự động hóa chính Chrome, Edge hay Firefox thật mà bạn vẫn dùng — kèm các phiên đăng nhập, cookie và tiện ích mở rộng của bạn."
+        },
+        {
+          "title": "Mọi thứ đều xem xét được",
+          "body": "Prompt, schema công cụ và lớp bảo vệ nằm trong mã nguồn tường minh. Các buổi đánh giá bảo mật và câu hỏi tuân thủ nhận được câu trả lời thực sự."
+        },
+        {
+          "title": "Tùy chọn ưu tiên cục bộ",
+          "body": "Chạy mô hình trên phần cứng của bạn và giữ nội dung trang trên máy. Một lý do fork phổ biến, được hỗ trợ ngay từ bản gốc."
+        },
+        {
+          "title": "Xây dựng để mở rộng",
+          "body": "Thêm một công cụ là việc đã được tài liệu hóa và kiểm thử được — một schema, một handler, một chuỗi locale."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Đội ngũ nhạy cảm về tuân thủ",
+          "body": "Tự động hóa web ở nơi dữ liệu không bao giờ phải rời khỏi mạng của bạn."
+        },
+        {
+          "title": "Người thích mày mò và fork",
+          "body": "Đổi thương hiệu, đổi mô hình, phát hành bản build tùy chỉnh — GPL, không cần xin phép."
+        },
+        {
+          "title": "Học cách tác nhân hoạt động",
+          "body": "Bản triển khai tham khảo về tác nhân trình duyệt dễ đọc nhất đang tồn tại."
+        },
+        {
+          "title": "Stack tự triển khai",
+          "body": "Ghép với llama.cpp hoặc Ollama trên GPU của bạn để có một stack tự động hóa hoàn toàn cục bộ."
+        }
+      ],
+      "faq": [
+        {
+          "q": "WebBrain có thực sự mã nguồn mở không?",
+          "a": "Có — GPL-3.0-or-later, được phát triển công khai tại [github.com/webbrain-one/webbrain](https://github.com/webbrain-one/webbrain). Cùng mã nguồn đó được phát hành lên Chrome Web Store."
+        },
+        {
+          "q": "Tôi có thể chạy nó mà không cần API đám mây nào không?",
+          "a": "Có. Ollama, LM Studio, llama.cpp và thậm chí mô hình WebGPU trong trình duyệt đều là công dân hạng nhất."
+        },
+        {
+          "q": "Nó khác gì Playwright hay Selenium?",
+          "a": "Chúng là thư viện code mà bạn phải viết script và bảo trì. WebBrain là tác nhân bạn ra lệnh — và nó chạy trong trình duyệt thật của bạn, với các phiên của bạn."
+        },
+        {
+          "q": "Tôi có thể đóng góp không?",
+          "a": "Repo chấp nhận pull request, và tài liệu cộng đồng liệt kê các kênh quen thuộc. Đóng góp thêm công cụ và bản địa hóa được chào đón nhất."
+        },
+        {
+          "q": "Mã nguồn mở có nghĩa là không có hỗ trợ?",
+          "a": "Tiện ích mở rộng miễn phí và do cộng đồng hỗ trợ; cũng những tác giả đó vận hành WebBrain Cloud và ứng dụng Desktop, nguồn tài trợ cho sự phát triển."
+        }
+      ],
+      "tutorial": {
+        "title": "Vì sao WebBrain dùng GPL",
+        "href": "/blog/why-webbrain-33-is-gpl/",
+        "body": "Quyết định giấy phép nói bằng lời giản dị — và ý nghĩa của nó với các bản fork và đóng góp."
+      }
+    },
+    {
+      "comparisons": [
+        {
+          "heading": "So sánh WebBrain và CocoCut: tùy chọn tải video",
+          "columns": [
+            "Nhiệm vụ",
+            "WebBrain",
+            "CocoCut"
+          ],
+          "rows": [
+            [
+              "Chọn một video",
+              "Mở một bài đăng video công khai được hỗ trợ và dùng gợi ý tải xuống trong bảng điều khiển bên.",
+              "Mở biểu tượng trên thanh công cụ và chọn một tệp được phát hiện. Một số trang cần phát video trước."
+            ],
+            [
+              "Đặt chất lượng",
+              "Mở **Tùy chọn tải xuống** và đặt chiều cao tối đa 360p hoặc 720p.",
+              "Chọn một độ phân giải khả dụng từ các luồng đã phát hiện."
+            ],
+            [
+              "Lưu âm thanh",
+              "Chọn **Chỉ âm thanh** để chỉ lấy phần tiếng.",
+              "Chọn một định dạng âm thanh trong các tùy chọn khả dụng."
+            ]
+          ],
+          "note": "WebBrain gửi URL công khai và các lựa chọn của bạn tới FreeSkillz.xyz. Menu này cần đến dịch vụ tích hợp sẵn đó. Nguồn quyết định định dạng và chất lượng khả dụng, nên giới hạn 720p vẫn có thể trả về video nhỏ hơn.",
+          "sources": "Xem [hướng dẫn tải xuống của CocoCut](https://cococut.net/tutorial.html) và [các định dạng cùng độ phân giải được hỗ trợ](https://cococut.net/articles/supported-formats.html)."
+        }
+      ],
+      "slug": "video-downloader",
+      "relatedGroup": "browser-tools",
+      "intent": "Công cụ tải video",
+      "title": "Lưu một video công khai thành MP4",
+      "metaTitle": "Công cụ tải video cho Chrome, Edge và Firefox | WebBrain",
+      "metaDescription": "Tải video từ một bài đăng công khai được hỗ trợ thành một tệp MP4 kèm âm thanh. Tìm hiểu cách dùng tích hợp FreeSkillz.xyz của WebBrain và những gì nó chia sẻ.",
+      "lede": "Mở một bài đăng công khai và yêu cầu WebBrain **tải video này**. Trên các trang được hỗ trợ, bản tải xuống mặc định là một tệp MP4 có cả hình lẫn tiếng. Bạn cũng có thể chỉ lấy âm thanh hoặc đặt giới hạn độ phân giải video.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/video-downloader.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Ví dụ video hoàng hôn được lưu thành london-sunset.mp4 trong mục Tải xuống."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Mở bài đăng",
+          "body": "Mở riêng bài đăng hoặc video trong một tab. Chọn video bạn sở hữu hoặc được phép tải xuống."
+        },
+        {
+          "title": "Nhờ WebBrain lưu lại",
+          "body": "Chọn **Act** trong một cuộc trò chuyện mới. Hỏi “Tải video này” để có MP4 mặc định, hoặc dùng mũi tên bên cạnh gợi ý để chỉ lấy âm thanh hay đặt giới hạn độ phân giải. Cho phép tải xuống khi được hỏi."
+        },
+        {
+          "title": "Tìm tệp",
+          "body": "Khi FreeSkillz.xyz chuẩn bị tệp xong, mở danh sách Tải xuống của trình duyệt để phát hoặc tìm tệp trên ổ đĩa."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Những trang nào hoạt động?",
+          "a": "WebBrain có thể thử với các bài đăng video công khai trên những trang gồm Instagram, TikTok, Reddit, X và Bluesky. Khả năng tải phụ thuộc vào từng bài đăng và định dạng mà trang cung cấp."
+        },
+        {
+          "q": "Tôi có thể tải video riêng tư nếu đã đăng nhập không?",
+          "a": "Không. Dịch vụ tải chỉ truy cập được các liên kết công khai. Nó không dùng phiên đăng nhập của bạn hay tải các luồng được bảo vệ."
+        },
+        {
+          "q": "FreeSkillz.xyz nhận được gì?",
+          "a": "WebBrain gửi URL video và các tùy chọn tải xuống tới FreeSkillz.xyz, một dịch vụ do chúng tôi vận hành. Nó không gửi cookie hay thông tin đăng nhập trình duyệt của bạn. Sau khi lưu tệp, WebBrain yêu cầu dịch vụ xóa tác vụ tạm. [Đọc chính sách bảo mật](/privacy)."
+        },
+        {
+          "q": "Vì sao thiếu công cụ tải xuống?",
+          "a": "Hãy kiểm tra FreeSkillz.xyz đã được bật trong Cài đặt → Skills và bạn đang dùng chế độ Act. Công cụ tải xuống không khả dụng với các nhà cung cấp gói Compact."
+        }
+      ]
+    },
+    {
+      "comparisons": [
+        {
+          "heading": "So sánh WebBrain và Scrnli: chú thích ảnh chụp màn hình",
+          "columns": [
+            "Nhiệm vụ",
+            "WebBrain",
+            "Scrnli"
+          ],
+          "rows": [
+            [
+              "Chụp một trang",
+              "Chụp tab đang hiển thị hoặc toàn trang, gồm cả các panel cuộn được hỗ trợ.",
+              "Chọn toàn trang, vùng hiển thị hoặc một vùng tự khoanh."
+            ],
+            [
+              "Đánh dấu một chi tiết",
+              "Mở **Đánh dấu** để vẽ mũi tên, tô sáng văn bản hoặc che một chi tiết bằng khung đặc.",
+              "Thêm mũi tên, chỗ tô sáng, hình vẽ hoặc văn bản trong trình chỉnh sửa ảnh chụp."
+            ],
+            [
+              "Chia sẻ kết quả",
+              "Lưu một tệp PNG riêng chứa các chỉnh sửa của bạn và chia sẻ tệp đó.",
+              "Tải ảnh chụp đã chỉnh sửa hoặc tạo liên kết chia sẻ."
+            ]
+          ],
+          "note": "Khung che chỉ áp dụng cho bản xuất ra. Ảnh gốc và mọi ảnh đã đính sẵn trong cuộc trò chuyện của bạn vẫn giữ nguyên.",
+          "sources": "Xem [công cụ chụp màn hình của Scrnli](https://scrnli.com/) và [hướng dẫn dùng tiện ích Scrnli](https://scrnli.com/how-to-use-scrnli-extension)."
+        }
+      ],
+      "slug": "full-page-screenshot",
+      "relatedGroup": "browser-tools",
+      "intent": "Chụp toàn trang",
+      "title": "Chụp cả trang trong một tệp PNG",
+      "metaTitle": "Tiện ích chụp toàn trang cho Chrome | WebBrain",
+      "metaDescription": "Lưu toàn bộ trang web thành một tệp PNG, gồm cả nội dung bên dưới vùng hiển thị và các panel cuộn độc lập được hỗ trợ. Xem trước ảnh chụp trước khi lưu hoặc chia sẻ.",
+      "lede": "Giữ trọn bài viết, hóa đơn hay đoạn chat trong một ảnh. WebBrain cuộn trang thay bạn, gồm cả những panel cuộn độc lập được hỗ trợ.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/full-page-screenshot.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Minh họa một bài viết dài được chụp từ tiêu đề đến đoạn cuối trong một tệp PNG duy nhất."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Nạp trang",
+          "body": "Mở trang và bung mọi mục bạn muốn giữ. Chờ hình ảnh và nội dung khác tải xong."
+        },
+        {
+          "title": "Chụp toàn bộ chiều dài",
+          "body": "Gõ `/screenshot --full-page` trong WebBrain. Giữ tab đứng yên trong lúc WebBrain cuộn và khôi phục vị trí của bạn."
+        },
+        {
+          "title": "Kiểm tra bản xem trước",
+          "body": "Chọn **Lưu dưới dạng…** cho tệp PNG gốc hoặc **Đánh dấu** để lưu một bản đã chỉnh sửa. Hãy kiểm tra riêng mọi ảnh đính kèm trong cuộc trò chuyện trước khi gửi."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Làm sao chỉ chụp phần đang hiển thị trên màn hình?",
+          "a": "Chỉ dùng /screenshot để chụp phần nhìn thấy được của tab. Dùng /screenshot --full-page cho nội dung trải dài bên dưới cửa sổ."
+        },
+        {
+          "q": "Chuyện gì xảy ra với trang rất dài?",
+          "a": "WebBrain có thể thu nhỏ ảnh rất cao để vừa một tệp PNG. Trang liên tục nạp nội dung mới có thể chạm giới hạn chụp. Hãy để ý cảnh báo và kiểm tra phần dưới của bản xem trước."
+        },
+        {
+          "q": "Tôi có thể dùng nó trên Firefox không?",
+          "a": "Có. Để chụp toàn trang, hãy cài companion cục bộ và bật tự động hóa đáng tin cậy cho Firefox trong [Cài đặt → Bridge](/docs/settings/#bridge). Chụp vùng hiển thị thì không cần companion."
+        }
+      ]
+    },
+    {
+      "slug": "screen-recorder",
+      "relatedGroup": "browser-tools",
+      "intent": "Công cụ quay màn hình Chrome",
+      "title": "Quay một tab, một cửa sổ hoặc toàn màn hình của bạn",
+      "metaTitle": "Công cụ quay màn hình cho Chrome kèm âm thanh | WebBrain",
+      "metaDescription": "Quay tab, cửa sổ hoặc màn hình Chrome thành tệp WebM với WebBrain. Tìm hiểu cách ghi âm thanh, dừng bản quay và yêu cầu bản chép lời tùy chọn.",
+      "lede": "Cho đồng nghiệp xem cách tái hiện một lỗi hoặc hướng dẫn họ qua một tính năng mới. Bắt đầu trong Chrome và lưu bản quay thành tệp WebM.",
+      "chromeOnly": true,
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/screen-recorder.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Ví dụ đang quay một tab Chrome với đồng hồ bấm giờ và sóng âm thanh."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Chọn nội dung muốn chia sẻ",
+          "body": "Gõ `/record` trong WebBrain để quay tab Chrome hiện tại. Dùng `/record --full-screen` để chọn một cửa sổ hoặc toàn bộ màn hình."
+        },
+        {
+          "title": "Kiểm tra âm thanh",
+          "body": "Âm thanh của tab và micro phụ thuộc vào nguồn và quyền bạn cấp. Hãy quay một đoạn thử ngắn trước. Xin phép những người bạn dự định quay."
+        },
+        {
+          "title": "Dừng và lưu",
+          "body": "Nhấp **Stop** hoặc nhấn Escape hai lần. Chờ tệp WebM xuất hiện trong danh sách Tải xuống của Chrome."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Tôi có thể quay một tab duy nhất mà không lộ các tab khác không?",
+          "a": "Có. Hãy bắt đầu bằng /record ngay trong tab bạn muốn quay. Chỉ dùng quay cửa sổ hoặc màn hình khi cần hiện nhiều hơn một tab."
+        },
+        {
+          "q": "Tôi có thể quay bao lâu?",
+          "a": "Bản quay tự dừng sau hai giờ. Kiểm tra còn đủ dung lượng trống cho video trước khi bắt đầu một phiên quay dài."
+        },
+        {
+          "q": "Tôi có thể lấy bản chép lời không?",
+          "a": "Hãy bắt đầu bằng /record --transcribe. Sau khi dừng, WebBrain gửi âm thanh tới nhà cung cấp phiên âm bạn đã cấu hình và lưu bản chép lời thành tệp văn bản. Cần một nhà cung cấp tương thích."
+        },
+        {
+          "q": "Quay màn hình có chạy trên Firefox không?",
+          "a": "Quay màn hình hiện chỉ khả dụng trên Chrome. Nếu cần ảnh tĩnh, bạn có thể [chụp màn hình](/full-page-screenshot/) trên Firefox."
+        }
+      ],
+      "closing": {
+        "title": "Tạo bản quay đầu tiên trong Chrome",
+        "body": "Cài WebBrain, mở tab bạn muốn chia sẻ và gõ `/record` trong bảng điều khiển bên."
+      }
+    },
+    {
+      "slug": "ai-form-filler",
+      "relatedGroup": "browser-tools",
+      "intent": "Công cụ điền biểu mẫu AI",
+      "title": "Điền biểu mẫu bằng thông tin đã lưu của bạn",
+      "metaTitle": "Điền biểu mẫu AI cho Chrome — Miễn phí & mã nguồn mở | WebBrain",
+      "metaDescription": "Dùng WebBrain để điền các trường biểu mẫu từ một câu lệnh hoặc hồ sơ đã lưu tùy chọn trên Chrome, Edge và Firefox. Tìm hiểu cách rà soát câu trả lời và quản lý dữ liệu của bạn.",
+      "lede": "Cung cấp thông tin cho một biểu mẫu, hoặc lưu những câu trả lời bạn dùng hằng tuần. Hãy bảo WebBrain điền các trường và để ngỏ biểu mẫu cho bạn rà soát.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/ai-form-filler.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Ví dụ biểu mẫu đăng ký đã điền thông tin liên hệ hư cấu, sẵn sàng để rà soát."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Chọn thông tin của bạn",
+          "body": "Gõ thẳng câu trả lời vào yêu cầu, hoặc mở **Cài đặt → Memory → Tự điền hồ sơ**. Lưu một hồ sơ ngắn và bật nó nếu bạn muốn dùng lại."
+        },
+        {
+          "title": "Nhờ nó điền biểu mẫu",
+          "body": "Mở biểu mẫu, chọn **Act** và thử “Điền biểu mẫu này bằng hồ sơ đã lưu của tôi. Để trống bất cứ gì bạn không chắc. Hỏi trước khi gửi.”"
+        },
+        {
+          "title": "Rà soát từng câu trả lời",
+          "body": "Kiểm tra các trường, dropdown và checkbox. Sửa mọi sai sót và đọc điều khoản trước khi gửi."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Tôi có cần hồ sơ đã lưu không?",
+          "a": "Không. Tự điền hồ sơ mặc định đang tắt. Bạn có thể đưa các câu trả lời dùng một lần thẳng vào yêu cầu."
+        },
+        {
+          "q": "Ai xem được thông tin đã lưu của tôi?",
+          "a": "WebBrain lưu văn bản hồ sơ không mã hóa trong trình duyệt của bạn. Khi được bật, hồ sơ sẽ đi kèm trong các yêu cầu thường nhật gửi tới nhà cung cấp mô hình bạn chọn, kể cả khi bạn không điền biểu mẫu. Đừng để mật khẩu và các bí mật khác vào đó."
+        },
+        {
+          "q": "Tắt tự điền hồ sơ thế nào?",
+          "a": "Dùng /profile để bật/tắt, hoặc mở [Cài đặt → Memory](/docs/settings/#memory). Tắt đi vẫn giữ văn bản đã lưu. Chọn Clear để xóa hẳn."
+        },
+        {
+          "q": "WebBrain có điền được biểu mẫu sau lớp đăng nhập không?",
+          "a": "Có, nếu bạn đã đăng nhập và WebBrain truy cập được trang. Một số trường tùy biến hoặc bước xác minh có thể cần bạn hỗ trợ."
+        }
+      ]
+    },
+    {
+      "slug": "ai-web-scraping-extension",
+      "intent": "Tiện ích scraping web bằng AI",
+      "title": "Tiện ích scraping web AI đọc trang, không chỉ HTML",
+      "metaTitle": "Tiện ích scraping web AI cho Chrome — Không selector | WebBrain",
+      "metaDescription": "WebBrain là tiện ích scraping web bằng AI cho Chrome: gọi tên các trường bằng ngôn ngữ thường ngày và nó rút bảng, danh sách, dữ liệu sản phẩm từ mọi trang. Đọc cây khả năng truy cập, xử lý SPA và phân trang, xuất các hàng gọn sạch. Không selector phải bảo trì.",
+      "lede": "Scraper dựa trên selector hỏng ngay tuần mà site đổi thiết kế, còn SPA giấu dữ liệu sau lớp JavaScript mà scraper của bạn không bao giờ thấy. WebBrain scrape theo cách con người đọc: nó nhìn vào thứ trang thực sự hiển thị — gồm cả shadow DOM và nội dung động — rút đúng các trường bạn gọi tên và trả về những hàng dữ liệu gọn sạch.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-web-scraping-extension.mp4",
+        "poster": "/assets/landing/ai-web-scraping-extension-poster.jpg",
+        "caption": "Chỉ trích xuất các tiết mục jazz từ một chương trình lễ hội mẫu, kèm địa điểm và giờ dưới định dạng CSV."
+      },
+      "steps": [
+        {
+          "title": "Mở trang",
+          "body": "Bất kỳ trang nào bạn đã nhìn thấy — kể cả dashboard sau đăng nhập. Không dự án scraper nào phải cấu hình."
+        },
+        {
+          "title": "Gọi tên thứ bạn muốn",
+          "body": "\"Mọi cuốn sách kèm tên, giá và đánh giá.\" WebBrain tự tìm cấu trúc lặp và đọc từng hàng."
+        },
+        {
+          "title": "Mang dữ liệu theo",
+          "body": "Sao chép kết quả, xuất ra, hoặc lưu lượt chạy thành workflow để chạy lại trên bất kỳ trang tương tự nào."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Không CSS selector",
+          "body": "Không gì phải bảo trì khi markup thay đổi — tác nhân đọc lại trang như một con người ở mỗi lần chạy."
+        },
+        {
+          "title": "Nhìn thấy trang động",
+          "body": "Nội dung hiển thị bằng JavaScript, cuộn vô hạn và phân trang chỉ là một phần của trang mà nó đọc."
+        },
+        {
+          "title": "Đầu ra có cấu trúc",
+          "body": "Hỏi hàng dữ liệu và nhận hàng dữ liệu: các trường nhất quán để bạn dán vào bảng tính hoặc xử lý tiếp."
+        },
+        {
+          "title": "Scraping đa tab",
+          "body": "Thu thập từ nhiều tab đang mở và gộp lại — so giá giữa các cửa hàng trong một lượt chạy."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Theo dõi giá và tồn kho",
+          "body": "Chạy lại một lượt trích xuất đã lưu mỗi tuần và so chênh lệch kết quả."
+        },
+        {
+          "title": "Danh sách khách hàng tiềm năng từ danh bạ",
+          "body": "Rút tên, liên kết và chi tiết từ những trang liệt kê không hề có API."
+        },
+        {
+          "title": "Bảng phục vụ nghiên cứu",
+          "body": "Biến số liệu, bảng trong bài viết và chuỗi bình luận thành dữ liệu gọn sạch."
+        },
+        {
+          "title": "Lưu trữ cá nhân",
+          "body": "Lấy những phần đáng giữ của một trang mà không cần cả bộ tiện ích scraper."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Khác gì so với Web Scraper hay ParseHub?",
+          "a": "Chúng buộc bạn xây một dự án dựa trên selector và bảo trì nó. WebBrain chỉ cần một câu bằng ngôn ngữ thường ngày và đọc lại trang mới hoàn toàn ở mỗi lượt chạy."
+        },
+        {
+          "q": "Nó có scrape được những site cần đăng nhập không?",
+          "a": "Có — nó chạy trong trình duyệt thật của bạn, nên trang đã xác thực, dashboard và nội dung sau tường phí đều dùng được phiên sẵn có."
+        },
+        {
+          "q": "Nó có xử lý cuộn vô hạn và phân trang không?",
+          "a": "Nó cuộn và chuyển trang như con người vẫn làm, cho tới khi tập dữ liệu bạn yêu cầu là đầy đủ."
+        },
+        {
+          "q": "Tôi có thể xuất CSV hoặc JSON không?",
+          "a": "Kết quả là các hàng có cấu trúc để bạn sao chép hoặc xuất, và lượt chạy đã lưu có thể chạy lại thành workflow — xem [định dạng xuất và workflow](/docs/formats/)."
+        },
+        {
+          "q": "Có miễn phí không?",
+          "a": "Tiện ích mở rộng miễn phí và mã nguồn mở (GPL-3.0). Bạn chỉ trả phí cho mô hình mang theo — hoặc không tốn gì với mô hình cục bộ."
+        }
+      ],
+      "tutorial": {
+        "title": "Định dạng xuất & workflow",
+        "href": "/docs/formats/",
+        "body": "Những gì WebBrain trả về — và cách chạy lại một lượt trích xuất như workflow đã lưu."
+      }
+    },
+    {
+      "slug": "browser-agent-existing-tabs",
+      "featuredGuide": "trace-news-sources",
+      "intent": "Tác nhân trình duyệt cho các tab đang mở",
+      "title": "Tác nhân trình duyệt làm việc với chính các tab bạn đang mở",
+      "metaTitle": "Tác nhân AI cho các tab trình duyệt đang mở của bạn | WebBrain",
+      "metaDescription": "WebBrain hành động ngay trong trình duyệt thật của bạn — các tab bạn đang mở, phiên đăng nhập, cookie và dấu trang. Hỏi về trang hiện tại, so sánh giữa các tab, hoặc chuyển dữ liệu qua lại. Chrome, Edge, Firefox. Miễn phí, mã nguồn mở.",
+      "lede": "Phần lớn trình duyệt AI muốn bạn chuyển sang trình duyệt của họ. WebBrain chuyển vào trình duyệt của bạn: nó đọc tab bạn đang xem, làm việc trên các tab bạn đang mở, và dùng sẵn những phiên bạn đã đăng nhập — Gmail, LinkedIn, cái dashboard nội bộ kia.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/browser-agent-existing-tabs.mp4",
+        "poster": "/assets/landing/browser-agent-existing-tabs-poster.jpg",
+        "caption": "Đối chiếu các khoản thanh toán một phần với hóa đơn trong một dashboard mẫu đang mở. Tìm xem khách hàng nào còn nợ và quá hạn bao lâu."
+      },
+      "steps": [
+        {
+          "title": "Vẫn duyệt web như bình thường",
+          "body": "Tab của bạn, dấu trang của bạn, phiên đăng nhập của bạn. WebBrain nằm trong bảng điều khiển bên của chính trình duyệt bạn vẫn dùng."
+        },
+        {
+          "title": "Hỏi về trang này",
+          "body": "Chế độ hỏi đọc tab hiện tại và trả lời — không điều hướng, không thay đổi, không rủi ro."
+        },
+        {
+          "title": "Làm việc xuyên tab",
+          "body": "So sánh các tab đang mở, chép thứ gì đó từ tab này vào biểu mẫu ở tab khác, hoặc thu thập từ nhiều nguồn trong một lượt chạy."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Nhận biết trang hiện tại",
+          "body": "Panel biết bạn đang nhìn gì — bài viết, dashboard, PDF, bảng tính trong trình duyệt."
+        },
+        {
+          "title": "Phiên của bạn, không phải phiên mới",
+          "body": "Các trang đã đăng nhập cứ thế hoạt động. Không phải xác thực lại, không màn vũ hội 2FA cho tác nhân."
+        },
+        {
+          "title": "Hội thoại theo từng tab",
+          "body": "Mỗi tab giữ ngữ cảnh trò chuyện riêng, nên câu hỏi về ngân hàng không bao giờ lẫn với câu hỏi về tin tức."
+        },
+        {
+          "title": "Chuyển dữ liệu giữa các tab",
+          "body": "Đọc từ tab này, ghi vào tab khác — việc dán nối mà ai tự thao tác cũng biết."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Mua sắm so giá",
+          "body": "Năm tab sản phẩm đang mở, một câu hỏi: tính cả phí ship thì cái nào rẻ nhất?"
+        },
+        {
+          "title": "Nghiên cứu đa nguồn",
+          "body": "Giữ các nguồn đang mở để tác nhân trích dẫn xuyên suốt chúng."
+        },
+        {
+          "title": "Tự động hóa copy-paste",
+          "body": "Từ tab hóa đơn sang tab kế toán, lặp đi lặp lại."
+        },
+        {
+          "title": "Dashboard của chính bạn",
+          "body": "Hỏi tab phân tích xem tuần này có gì thay đổi."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Tôi có phải chuyển sang một trình duyệt mới không?",
+          "a": "Không. WebBrain là tiện ích mở rộng cho Chrome, Edge và Firefox — nó chạy trong trình duyệt bạn đang dùng, trên các tab bạn đang mở."
+        },
+        {
+          "q": "Nó có đọc được trang sau đăng nhập không?",
+          "a": "Có — nó dùng phiên trình duyệt thật của bạn, nên Gmail, LinkedIn và công cụ nội bộ đều đọc được mà không cần đăng nhập thêm."
+        },
+        {
+          "q": "Nó có đóng hay làm xáo trộn các tab của tôi không?",
+          "a": "Nó hành động đúng nơi bạn chỉ. Mỗi lượt chạy đều hiển thị và có thể gián đoạn, còn các hành động hệ trọng chờ bạn phê duyệt — xem [mô hình bảo mật](/docs/safety/)."
+        },
+        {
+          "q": "Nó chọn đúng tab bằng cách nào?",
+          "a": "Mặc định là tab hiện tại; bạn cũng có thể nêu tên hoặc chỉ nó tới một tab đang mở khác trong yêu cầu."
+        },
+        {
+          "q": "Nó có chạy trong cửa sổ riêng tư/ẩn danh không?",
+          "a": "Có, sau khi bạn cho phép tiện ích hoạt động ở chế độ ẩn danh — như mọi tiện ích trình duyệt khác."
+        }
+      ],
+      "tutorial": {
+        "title": "Mô hình bảo mật",
+        "href": "/docs/safety/",
+        "body": "Cách nội dung trang được xem là đầu vào không đáng tin, và sự phê duyệt của bạn thực sự bao phạm vi nào."
+      }
+    },
+    {
+      "slug": "no-code-browser-automation",
+      "featureTools": true,
+      "intent": "Tự động hóa trình duyệt không cần code",
+      "title": "Tự động hóa trình duyệt mà không viết một dòng code",
+      "metaTitle": "Tự động hóa trình duyệt không cần code — Cứ mô tả, xong | WebBrain",
+      "metaDescription": "Tự động hóa trình duyệt bằng cách mô tả tác vụ bằng ngôn ngữ thường ngày. WebBrain nhấp, gõ, điều hướng và trích xuất thay bạn — không script, không selector, không thiết lập. Tiện ích Chrome miễn phí, mã nguồn mở, dùng sẵn các phiên đăng nhập của bạn.",
+      "lede": "Playwright và Selenium mạnh mẽ — nhưng cần một lập trình viên, một trình chạy và bảo trì liên tục. WebBrain là lựa chọn khác: mô tả công việc bằng một câu, xem nó diễn ra, phê duyệt những phần rủi ro. Việc đáng lặp lại trở thành workflow đã lưu để bạn chạy lại bằng một cú nhấp.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/no-code-browser-automation.mp4",
+        "poster": "/assets/landing/no-code-browser-automation-poster.jpg",
+        "caption": "Điền một biểu mẫu workshop bằng thông tin mẫu và để ngỏ lượt đặt chỗ cho bạn rà soát."
+      },
+      "steps": [
+        {
+          "title": "Mô tả tác vụ",
+          "body": "\"Điền biểu mẫu này bằng dữ liệu thử ngẫu nhiên và gửi đi.\" \"Kiểm tra dashboard này mỗi thứ Hai và báo tôi có gì thay đổi.\" Không cú pháp gì cả."
+        },
+        {
+          "title": "Xem và lái",
+          "body": "Mỗi bước đều hiện ra khi diễn ra. Chỉnh hướng giữa lượt chạy bằng ngôn ngữ thường ngày — nó tiếp nhận ngay lời sửa của bạn."
+        },
+        {
+          "title": "Biến thành việc lặp lại được",
+          "body": "Một lượt chạy tốt được lưu thành workflow: chạy lại, thêm tham số hoặc đặt lịch — vẫn không một dòng code."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Lượt chạy bằng ngôn ngữ thường ngày",
+          "body": "Câu lệnh chính là script. Trang thay đổi; câu nói của bạn thì không cần bảo trì."
+        },
+        {
+          "title": "Workflow đã lưu",
+          "body": "Ghi một lần, chạy lại mãi mãi — phiên bản không-code của một test script, bỏ hẳn phần script."
+        },
+        {
+          "title": "Câu trả lời có cấu trúc",
+          "body": "Yêu cầu dữ liệu theo một hình dạng cố định và nhận về các hàng gọn sạch, không phải viết parser."
+        },
+        {
+          "title": "Mặc định có bảo vệ",
+          "body": "Chỉ đọc trừ khi bạn yêu cầu hành động; việc gửi, thanh toán và xóa đều chờ bạn phê duyệt."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Báo cáo hằng tuần",
+          "body": "Đặt lịch cho một bản tóm tắt dashboard hoặc dùng lại câu lệnh đã lưu cho một báo cáo bất kỳ. [So sánh thư viện câu lệnh của WebBrain và Monica](/ai-browser-agent/#webbrain-vs-monica)."
+        },
+        {
+          "title": "Nhập liệu lặp lại",
+          "body": "Cái biểu mẫu bạn điền mười lăm lần mỗi tuần, giờ được điền bằng một câu."
+        },
+        {
+          "title": "Theo dõi thay đổi",
+          "body": "Canh một trang xem giá, tồn kho hay thông báo có đổi không."
+        },
+        {
+          "title": "Việc vặt cá nhân",
+          "body": "Phân loại, hủy đăng ký, lưu trữ — dọn hộp thư và tài khoản bằng lời thường ngày."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Thật sự không cần code sao?",
+          "a": "Đúng vậy — tác vụ là một câu, và việc lặp lại là workflow đã lưu để bạn chạy lại từ panel. Không selector, không trình soạn script."
+        },
+        {
+          "q": "Tôi có thể tin nó trên các tài khoản thật của mình không?",
+          "a": "Mặc định là Chế độ hỏi chỉ đọc; các lượt hành động đều hiển thị, gián đoạn được và có bảo vệ ở các bước hệ trọng — [mô hình bảo mật](/docs/safety/) liệt kê mọi bước kiểm tra."
+        },
+        {
+          "q": "Nó không tự động hóa được gì?",
+          "a": "Chỉ có web. Ứng dụng desktop gốc nằm ngoài phạm vi; bất cứ thứ gì trong Chrome, Edge hay Firefox đều chơi được."
+        },
+        {
+          "q": "Giá bao nhiêu?",
+          "a": "Tiện ích miễn phí và mã nguồn mở (GPL-3.0). Bạn chỉ trả tiền dùng mô hình — không mất gì nếu chạy mô hình cục bộ."
+        },
+        {
+          "q": "Khác gì so với Zapier?",
+          "a": "Zapier tự động hóa giữa API của các ứng dụng. WebBrain tự động hóa ngay trong trình duyệt của bạn — gồm cả những trang và công cụ nội bộ không có API."
+        }
+      ],
+      "tutorial": {
+        "title": "Định dạng xuất & workflow",
+        "href": "/docs/formats/",
+        "body": "Cách workflow đã lưu được lưu trữ và chạy lại — nút lặp lại không cần code."
+      }
+    },
+    {
+      "slug": "ai-for-developers",
+      "intent": "AI cho lập trình viên",
+      "title": "Tác nhân trình duyệt AI cho lập trình viên, tài liệu và dependency",
+      "metaTitle": "AI cho lập trình viên — Đọc tài liệu, gói & lỗi ngay trong trình duyệt | WebBrain",
+      "metaDescription": "WebBrain là tác nhân trình duyệt AI miễn phí, mã nguồn mở cho lập trình viên. Tóm tắt gói trên npm/PyPI/crates.io, kiểm phiên bản và cảnh báo bảo mật, giải thích câu trả lời Stack Overflow, GitHub issue và lỗi CI, và giải mã stack trace — chỉ đọc, chạy được với mô hình cục bộ.",
+      "lede": "WebBrain đọc thế giới web của lập trình viên thay bạn: registry gói, trang tài liệu, Stack Overflow, GitHub issue và lượt chạy Actions, cùng stack trace thô. Nó tóm tắt, kiểm phiên bản và cảnh báo, và giải thích lỗi từ chính trang bạn đang mở — chỉ đọc, nên không bao giờ cài đặt hay push.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-python-packages"
+      },
+      "steps": [
+        {
+          "title": "Mở trang bạn đang xem",
+          "body": "Một gói, một trang tài liệu, một thread Stack Overflow, một lượt CI hỏng hay một lỗi console — WebBrain đọc trang thật, không chỉ HTML."
+        },
+        {
+          "title": "Chọn một hành động được gợi ý",
+          "body": "Một cú nhấp tóm tắt thư viện, kiểm phiên bản và cảnh báo, giải thích hỏi-đáp hay bản build, hoặc giải mã stack trace."
+        },
+        {
+          "title": "Ở nguyên chế độ chỉ đọc",
+          "body": "Chế độ hỏi không bao giờ cài đặt, chạy, bình luận hay push. Nó nêu đích danh các API JSON miễn phí mà nó dùng, nên cả mô hình cục bộ cũng chạy được."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Thông tin về gói",
+          "body": "Tóm tắt các gói trên npm, PyPI, crates.io, Go, RubyGems và Packagist — mục đích, giấy phép, độ phổ biến, dependency và mức độ bảo trì."
+        },
+        {
+          "title": "Phiên bản & cảnh báo",
+          "body": "So với phiên bản mới nhất và lấy các cảnh báo bảo mật đã biết từ GitHub Advisory Database."
+        },
+        {
+          "title": "Giải thích lỗi & thread",
+          "body": "Giải mã stack trace, tóm tắt một câu trả lời Stack Overflow, một GitHub issue hay một lượt Actions thất bại."
+        },
+        {
+          "title": "Dùng mọi mô hình",
+          "body": "Hợp với Ollama, LM Studio, llama.cpp hay bất kỳ endpoint tương thích OpenAI nào, và cả mô hình đám mây."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Đánh giá một dependency",
+          "body": "Quyết định thư viện có được bảo trì, cấp phép và an toàn hay không trước khi thêm vào."
+        },
+        {
+          "title": "Gỡ lỗi nhanh hơn",
+          "body": "Biến cả bức tường chữ đỏ stack trace thành nguyên nhân và các bước sửa."
+        },
+        {
+          "title": "Phân loại issue & CI",
+          "body": "Xem lại một báo cáo lỗi hay một bản build thất bại. Để làm rõ vấn đề, hãy [so sánh chú thích ảnh chụp màn hình trong WebBrain và Scrnli](/full-page-screenshot/#webbrain-vs-scrnli)."
+        },
+        {
+          "title": "Học một API mới",
+          "body": "Lấy ví dụ sử dụng thực tế và tài liệu mà không rời khỏi tab."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Nó có cài đặt hay chạy gì không?",
+          "a": "Không. Các hành động cho lập trình viên là lượt hỏi chỉ đọc — nó tóm tắt và giải thích, không bao giờ cài đặt, chạy hay push."
+        },
+        {
+          "q": "Kiểm tra lỗ hổng lấy từ đâu?",
+          "a": "Từ GitHub Advisory Database miễn phí, qua một yêu cầu GET hoạt động được ở chế độ chỉ đọc."
+        },
+        {
+          "q": "Nó có chạy với mô hình cục bộ không?",
+          "a": "Có. Prompt nêu đích danh các endpoint, nên mô hình cục bộ nhỏ vẫn chạy được cả quy trình."
+        }
+      ],
+      "tutorial": {
+        "title": "Truy vết một bản phát hành PyPI về GitHub",
+        "href": "/use-cases/summarize-python-packages",
+        "body": "Theo bản hướng dẫn 30 giây và đối chiếu hash commit của Requests với các tệp phát hành của nó."
+      }
+    },
+    {
+      "slug": "ai-for-lawyers",
+      "featuredGuide": "read-patent-claims",
+      "intent": "AI cho luật sư",
+      "title": "Tác nhân trình duyệt AI cho án lệ, hồ sơ vụ kiện, đạo luật và dự luật",
+      "metaTitle": "AI cho luật sư — Đọc phán quyết, đạo luật & dự luật ngay trong trình duyệt | WebBrain",
+      "metaDescription": "WebBrain là tác nhân trình duyệt AI miễn phí, mã nguồn mở cho công việc pháp lý. Tóm tắt phán quyết trên CourtListener, Google Scholar Case Law và Cornell LII, tìm tiền lệ và vụ việc tương tự, trích xuất trích dẫn, và tóm tắt hồ sơ vụ kiện, đạo luật cùng dự luật — chỉ đọc, không phải tư vấn pháp lý.",
+      "lede": "WebBrain đọc luật cùng bạn: phán quyết tòa án, hồ sơ vụ kiện, đạo luật và quy định, cùng dự luật của cơ quan lập pháp. Nó tóm tắt phán quyết chính, tìm tiền lệ, trích xuất các căn cứ pháp lý mà tài liệu dựa vào và báo hạn chót — chỉ đọc, và mọi bản tóm tắt đều nói rõ đây không phải tư vấn pháp lý.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-court-opinions"
+      },
+      "steps": [
+        {
+          "title": "Mở tài liệu",
+          "body": "Một phán quyết trên CourtListener hay Google Scholar, một đạo luật trên eCFR hay Cornell LII, hoặc một dự luật trên congress.gov — WebBrain đọc trang (phán quyết PDF đi qua read_pdf)."
+        },
+        {
+          "title": "Chọn một hành động",
+          "body": "Tóm tắt vụ việc, tìm tiền lệ, trích xuất trích dẫn chính, tóm tắt hạn chót của hồ sơ vụ kiện, hoặc kiểm văn bản hiện hành của một đạo luật."
+        },
+        {
+          "title": "Không giả làm citator",
+          "body": "Nó dùng tìm kiếm án lệ đã hiển thị và nói rõ khi diễn biến sau đó chưa được xác minh — không mạo nhận là KeyCite hay Shepard's."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Tóm tắt vụ việc",
+          "body": "Các bên và tư thế vụ kiện, câu hỏi pháp lý, phán quyết và lập luận, ý kiến bất đồng, và kết cục kèm tham chiếu trang."
+        },
+        {
+          "title": "Tiền lệ & trích dẫn",
+          "body": "Tìm các phán quyết trích dẫn và phán quyết tương tự, và liệt kê căn cứ pháp lý mà tài liệu dựa vào."
+        },
+        {
+          "title": "Hồ sơ vụ kiện, đạo luật & dự luật",
+          "body": "Tóm tắt hồ sơ vụ kiện theo thời gian kèm hạn chót, cùng đọc văn bản hiện hành và trạng thái của đạo luật và dự luật."
+        },
+        {
+          "title": "Chỉ đọc & riêng tư",
+          "body": "Nó không bao giờ nộp, ký hay sửa, và chạy trên mô hình cục bộ nếu bạn muốn không gì rời khỏi máy."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Đọc lượt đầu",
+          "body": "Nắm hình hài một phán quyết dài trước khi cam kết đọc toàn văn."
+        },
+        {
+          "title": "Phân loại hạn chót",
+          "body": "Lấy các ngày sắp tới từ một hồ sơ vụ kiện chỉ trong một cái nhìn."
+        },
+        {
+          "title": "Khởi đầu nghiên cứu",
+          "body": "Dâng lên các căn cứ liên quan và đạo luật được trích dẫn kèm liên kết."
+        },
+        {
+          "title": "Theo dõi lập pháp",
+          "body": "Tóm tắt một dự luật và xem nó đang ở đâu."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Đây có phải tư vấn pháp lý không?",
+          "a": "Không. Mọi bản tóm tắt đều được dán nhãn không phải tư vấn pháp lý, và WebBrain không bao giờ nộp hay ký bất cứ gì."
+        },
+        {
+          "q": "Nó có kiểm tra một vụ việc còn là án lệ tốt không?",
+          "a": "Nó tìm các phán quyết trích dẫn và tương tự nhưng nói rõ khi diễn biến sau đó chưa được xác minh — citator vẫn cần con người."
+        },
+        {
+          "q": "Nó đọc những trang nào?",
+          "a": "CourtListener, Google Scholar Case Law, Cornell LII, Justia, eCFR, EUR-Lex, legislation.gov.uk, Legifrance và congress.gov, cùng nhiều trang khác."
+        }
+      ],
+      "tutorial": {
+        "title": "Xác minh một câu trích từ phán quyết tòa án",
+        "href": "/use-cases/summarize-court-opinions",
+        "body": "Theo dõi lập luận trong Brown v. Board of Education và kiểm tra đoạn ở trang 495."
+      }
+    },
+    {
+      "comparisons": [
+        {
+          "heading": "So sánh WebBrain và Scribbr Citation Generator: trích dẫn và tài liệu tham khảo",
+          "columns": [
+            "Nhiệm vụ",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "Nhận diện một nguồn",
+              "Lưu một đoạn kèm tiêu đề, tác giả và ngày do trang hoặc PDF cung cấp.",
+              "Tìm nguồn theo tiêu đề, URL, ISBN hoặc DOI."
+            ],
+            [
+              "Trích dẫn một đoạn",
+              "Sao chép bản nháp trích dẫn trong bài theo APA hoặc MLA kèm số trang PDF khi có.",
+              "Tạo trích dẫn trong bài theo các kiểu gồm APA, MLA, Chicago và Harvard."
+            ],
+            [
+              "Lập danh mục nguồn",
+              "Chọn **Đoạn trích đã lưu → Sao chép tài liệu tham khảo** để sao chép danh sách đã loại bỏ trùng lặp.",
+              "Xuất danh mục tài liệu tham khảo sang Word hoặc Bib(La)TeX."
+            ]
+          ],
+          "note": "Mục tài liệu tham khảo APA, MLA và BibTeX trong WebBrain cần có tiêu đề, tác giả và năm. Chọn Markdown để bao gồm cả nguồn chưa đầy đủ. Hãy kiểm tra tên, ngày và số trang in trước khi nộp bài.",
+          "sources": "Xem [Scribbr Citation Generator](https://www.scribbr.com/citation/generator/)."
+        }
+      ],
+      "slug": "ai-for-students",
+      "intent": "AI cho sinh viên",
+      "title": "Trợ lý học tập AI miễn phí: giải thích, thẻ ghi nhớ và tự kiểm tra",
+      "metaTitle": "Trợ lý học tập AI — Giải thích, thẻ ghi nhớ & kiểm tra từ mọi trang | WebBrain",
+      "metaDescription": "WebBrain là trợ lý học tập AI miễn phí, mã nguồn mở cho Chrome và Firefox. Giải thích một bài học hay bài Wikipedia thật đơn giản, tạo thẻ ghi nhớ, tự kiểm tra, tóm tắt video bài giảng và lập kế hoạch học từ hạn nộp trên Canvas hay Google Classroom — chỉ đọc.",
+      "lede": "WebBrain biến mọi bài học, bài viết, video bài giảng hay đề cương thành tài liệu học: lời giải thích giản dị, thẻ ghi nhớ, bài tự kiểm tra và kế hoạch học bám sát hạn nộp. Nó đọc và luyện cùng bạn — không bao giờ trả lời hộ bài kiểm tra hay nộp bài hộ.",
+      "media": {
+        "type": "use-case",
+        "slug": "make-flashcards-from-wikipedia"
+      },
+      "steps": [
+        {
+          "title": "Mở thứ bạn đang học",
+          "body": "Một bài học Khan Academy, một bài Wikipedia, một trang Coursera hay MIT OCW, một PDF phải đọc, hoặc một bài giảng ghi hình."
+        },
+        {
+          "title": "Chọn một hành động học tập",
+          "body": "Giải thích đơn giản, tạo thẻ ghi nhớ, cho tôi làm bài kiểm tra, tóm tắt bài giảng, hoặc lập kế hoạch học từ hạn nộp trên LMS của bạn."
+        },
+        {
+          "title": "Bạn là người học",
+          "body": "Nó giải thích, luyện tập và lên kế hoạch — không bao giờ gõ câu trả lời hay nộp bài thay bạn."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Giải thích đơn giản",
+          "body": "Ngôn ngữ thường ngày, một liên tưởng cụ thể, các khái niệm nền được định nghĩa, và những điểm cốt lõi."
+        },
+        {
+          "title": "Thẻ ghi nhớ & bài kiểm tra",
+          "body": "Lật từng đáp án một. Chuyển sang Table để xem toàn bộ câu hỏi và đáp án, rồi quay lại đúng thẻ đó."
+        },
+        {
+          "title": "Tóm tắt bài giảng",
+          "body": "Tóm tắt một bài giảng hoặc tạo thẻ ghi nhớ từ bản chép lời của nó. Với các bài giảng công khai mà bạn có quyền lưu, hãy [so sánh tải âm thanh trong WebBrain và CocoCut](/video-downloader/#webbrain-vs-cococut)."
+        },
+        {
+          "title": "Lên kế hoạch theo hạn nộp",
+          "body": "Đọc Canvas, Google Classroom, Schoology hay D2L và lập kế hoạch từng ngày."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Ôn thi",
+          "body": "Biến một chương hay một bài giảng thành thẻ ghi nhớ và bài kiểm tra thử."
+        },
+        {
+          "title": "Hiểu một chủ đề khó",
+          "body": "Nhận lời giải thích giản dị kèm các kiến thức nền."
+        },
+        {
+          "title": "Nắm chắc hạn nộp",
+          "body": "Xem môn nào sắp đến hạn và đang có rủi ro."
+        },
+        {
+          "title": "Lên kế hoạch đọc",
+          "body": "Bắt đầu từ một bài báo và yêu cầu đề xuất năm bài liên quan theo thứ tự nên đọc. [So sánh điều hướng PDF trong WebBrain và Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Nó có làm bài tập hộ tôi không?",
+          "a": "Nó giải thích và luyện cùng bạn, nhưng không nộp hay trả lời hộ — việc học vẫn là của bạn."
+        },
+        {
+          "q": "Nó có chạy với video bài giảng không?",
+          "a": "Có. Nó dùng bản chép lời để tóm tắt và tạo thẻ ghi nhớ, và nói rõ khi không có bản chép lời."
+        },
+        {
+          "q": "Có miễn phí và riêng tư không?",
+          "a": "Miễn phí và mã nguồn mở; với mô hình cục bộ thì không gì rời khỏi máy bạn."
+        }
+      ],
+      "tutorial": {
+        "title": "Tạo thẻ ghi nhớ từ Wikipedia",
+        "href": "/use-cases/make-flashcards-from-wikipedia",
+        "body": "Biến bài viết về quang hợp thành một bài kiểm tra ngắn và đối chiếu đáp án với nguồn."
+      }
+    },
+    {
+      "comparisons": [
+        {
+          "heading": "So sánh WebBrain và Moonlight: đọc bài nghiên cứu",
+          "columns": [
+            "Nhiệm vụ",
+            "WebBrain",
+            "Moonlight"
+          ],
+          "rows": [
+            [
+              "Đọc nhanh bài báo",
+              "Hỏi về câu hỏi nghiên cứu, phương pháp, số liệu chính và các giới hạn.",
+              "Bắt đầu bằng bản tóm tắt ba dòng và các chỗ tô sáng PDF tự động."
+            ],
+            [
+              "Xem một hình vẽ",
+              "Cắt một biểu đồ và hỏi mô hình thị giác xem các trục thể hiện gì.",
+              "Chọn hình, bảng hoặc công thức để được giải thích theo ngữ cảnh."
+            ],
+            [
+              "Theo dấu trích dẫn",
+              "Tra tài liệu tham khảo của bài và các nghiên cứu sau này trích dẫn nó.",
+              "Xem trước tóm tắt các bài được trích dẫn ngay khi đọc."
+            ]
+          ],
+          "sources": "Xem [các tính năng đọc của Moonlight](https://www.themoonlight.io/en), [hướng dẫn đọc bài báo](https://www.themoonlight.io/en/reading-guide) và [trang Moonlight trên Chrome Web Store](https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi)."
+        },
+        {
+          "heading": "So sánh WebBrain và Citeasy: trích dẫn và tài liệu tham khảo",
+          "columns": [
+            "Nhiệm vụ",
+            "WebBrain",
+            "Citeasy"
+          ],
+          "rows": [
+            [
+              "Lưu một nguồn",
+              "Lưu đoạn văn bản đã chọn trong trình duyệt hoặc sao chép kèm nguồn.",
+              "Lưu tài liệu tham khảo cho bài báo, luận văn, sách và báo cáo vào Citeasy."
+            ],
+            [
+              "Lấy một trích dẫn",
+              "Sao chép bản nháp APA, MLA hoặc BibTeX khi trang có đủ siêu dữ liệu.",
+              "Sao chép trích dẫn APA hoặc MLA từ thông tin nguồn mà Citeasy nhận diện."
+            ],
+            [
+              "Viết bài tổng quan",
+              "So sánh các đoạn đã lưu để xem hai nguồn bất đồng ở đâu.",
+              "Chèn trích dẫn và sắp xếp tài liệu tham khảo bằng ứng dụng trên máy tính."
+            ]
+          ],
+          "sources": "Xem [trang Citeasy trên Chrome Web Store](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (bằng tiếng Hàn)."
+        },
+        {
+          "heading": "So sánh WebBrain và Google Scholar PDF Reader: điều hướng trong bài báo",
+          "columns": [
+            "Nhiệm vụ",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "Theo một trích dẫn",
+              "Nhảy từ trích dẫn đánh số như [3] đến tài liệu tham khảo tương ứng trong PDF.",
+              "Xem trước bài được trích dẫn và tìm liên kết tới PDF của nó."
+            ],
+            [
+              "Tìm một hình vẽ",
+              "Lần theo số hình hoặc bảng tương ứng. Chọn **Back to page** để tiếp tục đọc.",
+              "Nhấp vào chỗ nhắc đến hình để xem hình, rồi quay lại văn bản."
+            ],
+            [
+              "Quay lại một đoạn",
+              "Lưu các đoạn trích trên máy và chọn từ hai đến sáu đoạn để so sánh giữa các bài báo.",
+              "Tô sáng đoạn và thêm bình luận. Tìm các chỗ tô sáng trong thư viện Scholar của bạn."
+            ]
+          ],
+          "note": "Trình xem PDF của WebBrain lần theo các liên kết nội bộ. Với PDF chứa văn bản dài tối đa 100 trang, nó còn có thể ghép một nhãn đánh số với một vị trí đích duy nhất. Nhãn hình và bảng không gắn liên kết phải bằng tiếng Anh.",
+          "sources": "Xem [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) và [hướng dẫn đọc của Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
+        },
+        {
+          "heading": "So sánh WebBrain và alphaXiv khi đọc bài báo khoa học",
+          "columns": [
+            "Nhiệm vụ",
+            "WebBrain",
+            "alphaXiv"
+          ],
+          "rows": [
+            [
+              "So sánh kết quả",
+              "Yêu cầu vẽ biểu đồ bằng văn bản, kèm các mốc đối chứng có thể so sánh và số liệu chính xác.",
+              "Dùng @ trong cuộc trò chuyện để nhắc đến các bài báo khác và so sánh kết quả trên các bộ đánh giá chuẩn."
+            ],
+            [
+              "Kiểm tra bằng chứng",
+              "Hỏi xem những nghiên cứu nào sau đó đã kiểm chứng hoặc đặt nghi vấn về luận điểm chính.",
+              "Di chuột lên mục tài liệu tham khảo để xem trước bài báo được trích dẫn và lưu lại để đọc sau."
+            ],
+            [
+              "Chọn bài đọc tiếp theo",
+              "Yêu cầu đề xuất năm bài báo theo thứ tự đọc, kèm lý do cho từng bài.",
+              "Theo dõi tác giả và phòng thí nghiệm để cập nhật các công trình mới."
+            ]
+          ],
+          "note": "Cả hai trợ lý đều có thể so sánh kết quả với phương pháp cơ sở, lập danh sách kiểm tra để tái lập nghiên cứu, gợi ý thứ tự đọc năm bài báo và tìm các nghiên cứu tiếp theo.",
+          "sources": "[alphaXiv trên Chrome Web Store](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [Giới thiệu về alphaXiv](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
+        }
+      ],
+      "slug": "ai-research-assistant",
+      "featuredGuide": "trace-news-sources",
+      "intent": "Trợ lý nghiên cứu AI",
+      "title": "Trợ lý nghiên cứu AI cho bài báo, bản thảo công bố sớm và PDF",
+      "metaTitle": "Trợ lý nghiên cứu AI cho bài báo, PDF & trích dẫn | WebBrain",
+      "metaDescription": "Đọc bài báo, kiểm tra thông báo rút bài và lấy BibTeX ngay trong trình duyệt. So sánh WebBrain với Moonlight về đọc PDF và với Citeasy về trích dẫn.",
+      "lede": "Mở một bài báo trên arXiv hoặc PubMed. Hỏi tác giả đã đo lường kết quả thế nào, tìm các bản đính chính và lấy trích dẫn cho ghi chú của bạn. WebBrain làm việc trong bảng điều khiển bên với mô hình cục bộ hay đám mây tùy bạn chọn.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-pubchem-compounds"
+      },
+      "steps": [
+        {
+          "title": "Mở một bài báo",
+          "body": "Bắt đầu trên trang tạp chí hoặc bản thảo công bố sớm được hỗ trợ. Mở **Thao tác trên trang** trong bảng điều khiển bên để quay lại các công cụ bài báo giữa cuộc trò chuyện."
+        },
+        {
+          "title": "Kiểm chứng kết quả",
+          "body": "Mở rộng **Thêm thao tác với bài báo** bên dưới sáu lối tắt. So sánh các số liệu đã công bố hoặc lập danh sách kiểm tra để tái lập nghiên cứu, có đánh dấu những chi tiết còn thiếu."
+        },
+        {
+          "title": "Trước khi trích dẫn",
+          "body": "Dùng **Check retraction & status**, rồi **Get citation & BibTeX**. Đối chiếu tiêu đề, tác giả và DOI với phiên bản bạn đã đọc."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Phương pháp và kết quả",
+          "body": "Vẽ biểu đồ so sánh kết quả chính với phương pháp đối chứng đạt kết quả tốt nhất trong cùng điều kiện thử nghiệm. Đối chiếu số liệu và đơn vị với bảng gốc."
+        },
+        {
+          "title": "Tra cứu tác giả",
+          "body": "Tra đơn vị công tác, hồ sơ ORCID và số lượt trích dẫn. So sánh các tổ chức để phân biệt những tác giả trùng tên."
+        },
+        {
+          "title": "Đính chính và rút bài",
+          "body": "Kiểm tra OpenAlex và Crossref xem có thông báo nào không. Độ phủ khác nhau tùy nguồn, nên hãy kiểm tra cả trang của nhà xuất bản."
+        },
+        {
+          "title": "Bài báo liên quan và mã nguồn",
+          "body": "Tìm các bài được trích dẫn, dữ liệu và mã nguồn. [So sánh WebBrain và Mendeley Web Importer về lưu nguồn](/ai-web-research/#webbrain-vs-mendeley-web-importer)."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Lên kế hoạch tổng quan tài liệu",
+          "body": "Yêu cầu đề xuất thứ tự đọc năm bài báo khác, từ nghiên cứu nền tảng đến các nghiên cứu kiểm chứng sau này. Mỗi đề xuất đều nêu rõ điểm cần chú ý khi đọc."
+        },
+        {
+          "title": "Đọc một biểu đồ",
+          "body": "Chọn **Giải thích vùng đã chọn**, khoanh biểu đồ cùng chú thích của nó, rồi xem lại phần cắt trước khi gửi cho mô hình thị giác."
+        },
+        {
+          "title": "So sánh hai nghiên cứu",
+          "body": "Lưu một đoạn từ mỗi bài viết, rồi [so sánh các đoạn đã lưu](/ai-web-research/) để xem các tác giả có đo cùng một kết quả hay không."
+        },
+        {
+          "title": "Giữ trích dẫn đúng ngữ cảnh",
+          "body": "Dùng **Sao chép kèm nguồn** để giữ câu chữ gốc kèm tiêu đề trang và một liên kết khi có."
+        }
+      ],
+      "faq": [
+        {
+          "q": "WebBrain có tóm tắt được PDF hoặc bài báo sau tường phí không?",
+          "a": "WebBrain có thể trích văn bản từ một PDF truy cập được. Trang scan có thể cần mô hình thị giác. Nếu chỉ xem được abstract của bài, hãy coi bản tóm tắt như một lượt đọc abstract đó."
+        },
+        {
+          "q": "WebBrain kiểm tra rút bài thế nào?",
+          "a": "Với các bài được hỗ trợ, hành động trạng thái tìm những thông báo gắn với định danh của bài. Một lượt tìm trống có thể nghĩa là hồ sơ còn thiếu hoặc chưa đầy đủ. Hãy kiểm tra trang tạp chí trước khi trích dẫn."
+        },
+        {
+          "q": "Tôi có thể sao chép trích dẫn APA, MLA hoặc BibTeX không?",
+          "a": "Có. Chọn văn bản trên trang có tiêu đề, tác giả và năm xuất bản. Chọn Thêm… → Sao chép và lưu để sao chép bản nháp trích dẫn. Đối chiếu tên, ngày và định dạng với bản gốc trước khi dùng."
+        },
+        {
+          "q": "Bốn thao tác bổ sung cho bài báo xuất hiện trên những trang nào?",
+          "a": "Hãy mở từng bài báo trên alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar hoặc trang của nhà xuất bản được hỗ trợ. Trình đơn tùy thuộc vào URL của trang. Kết quả tìm kiếm trên Google Scholar, hồ sơ thử nghiệm lâm sàng và tệp PDF thông thường có trình đơn khác nhau."
+        }
+      ],
+      "tutorial": {
+        "title": "Đọc bài viết về tính năng nghiên cứu",
+        "href": "/blog/scientific-paper-suggested-actions",
+        "body": "Cách các hành động với bài báo của WebBrain phát hiện nguồn và đọc PDF mở."
+      }
+    },
+    {
+      "slug": "ai-for-investors",
+      "intent": "AI cho nhà đầu tư",
+      "title": "Tác nhân trình duyệt AI cho hồ sơ SEC và trang thị trường",
+      "metaTitle": "AI cho nhà đầu tư — Đọc hồ sơ 10-K & báo giá cổ phiếu ngay trong trình duyệt | WebBrain",
+      "metaDescription": "WebBrain là tác nhân trình duyệt AI miễn phí, mã nguồn mở cho nhà đầu tư. Tóm tắt hồ sơ trên SEC EDGAR, rút số liệu tài chính và yếu tố rủi ro chính, so với hồ sơ kỳ trước qua data.sec.gov, và đọc tài chính công ty cùng trang báo giá — chỉ đọc, không phải tư vấn đầu tư.",
+      "lede": "WebBrain đọc hồ sơ và báo giá cùng bạn: tóm tắt 10-K hay 10-Q, rút số liệu tài chính và rủi ro chính, so với kỳ trước qua API dữ liệu miễn phí của SEC, và đọc tài chính công ty cùng điều gì đang làm cổ phiếu dao động — chỉ đọc, và không bao giờ đặt lệnh.",
+      "media": {
+        "type": "use-case",
+        "slug": "read-sec-filings"
+      },
+      "steps": [
+        {
+          "title": "Mở tài liệu hoặc báo giá",
+          "body": "Một hồ sơ 10-K, 10-Q hay 8-K trên SEC EDGAR, hoặc trang báo giá trên Yahoo Finance, Nasdaq và nhiều trang khác."
+        },
+        {
+          "title": "Chọn một hành động",
+          "body": "Tóm tắt hồ sơ, trích xuất số liệu tài chính và rủi ro, so với hồ sơ kỳ trước, hoặc xem điều gì đang làm cổ phiếu dao động."
+        },
+        {
+          "title": "Không bao giờ đặt lệnh",
+          "body": "Hành động hỏi chỉ đọc; mỗi số liệu đều gắn với mục của nó và được dán nhãn không phải tư vấn đầu tư."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Tóm tắt hồ sơ",
+          "body": "Bên nộp, loại hồ sơ và kỳ, diễn biến trọng yếu, số liệu chính, và các yếu tố rủi ro kèm tham chiếu mục."
+        },
+        {
+          "title": "Tài chính & rủi ro",
+          "body": "Doanh thu, lợi nhuận, tiền và nợ, dự báo dẫn dắt, và các rủi ro chính yếu nói bằng lời giản dị."
+        },
+        {
+          "title": "So sánh kỳ trước",
+          "body": "Tìm hồ sơ tương đương qua data.sec.gov và báo thay đổi theo năm."
+        },
+        {
+          "title": "Bối cảnh báo giá",
+          "body": "Nền tảng doanh nghiệp cùng hồ sơ và tin tức gần đây giải thích một nhịp dao động."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Đọc nhanh 10-K",
+          "body": "Nắm cốt lõi của một hồ sơ dài trước khi đọc toàn văn."
+        },
+        {
+          "title": "Theo dõi thay đổi rủi ro",
+          "body": "Thấy các yếu tố rủi ro mới xuất hiện hoặc bị bỏ giữa hai kỳ hồ sơ."
+        },
+        {
+          "title": "Hiểu một nhịp dao động",
+          "body": "Dâng lên những hồ sơ và tin tức đứng sau một thay đổi giá."
+        },
+        {
+          "title": "So sánh các kỳ",
+          "body": "Xếp năm nay cạnh năm ngoái trên các chỉ số chính."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Đây có phải tư vấn đầu tư không?",
+          "a": "Không. Mỗi lượt đọc đều được dán nhãn không phải tư vấn đầu tư, và nó không bao giờ đặt lệnh."
+        },
+        {
+          "q": "Dữ liệu đến từ đâu?",
+          "a": "API dữ liệu miễn phí của SEC EDGAR và trang mở mà bạn đang có trong tab."
+        },
+        {
+          "q": "Nó có phủ hồ sơ ngoài Mỹ không?",
+          "a": "Nó tập trung vào SEC EDGAR và các trang thị trường lớn; hồ sơ khác được đọc như tài liệu thường."
+        }
+      ],
+      "tutorial": {
+        "title": "Tìm doanh thu thuần trong một hồ sơ 10-K",
+        "href": "/use-cases/read-sec-filings",
+        "body": "Truy các số liệu về tận hồ sơ thường niên của Apple và kiểm tra kỳ báo cáo cùng đơn vị."
+      }
+    },
+    {
+      "slug": "ai-for-doctors",
+      "intent": "AI cho bác sĩ",
+      "title": "Tác nhân trình duyệt AI cho nhãn thuốc, hợp chất và trang sức khỏe",
+      "metaTitle": "AI cho bác sĩ — Đọc nhãn thuốc, hợp chất & hướng dẫn ngay trong trình duyệt | WebBrain",
+      "metaDescription": "WebBrain là tác nhân trình duyệt AI miễn phí, mã nguồn mở cho tra cứu y khoa. Tóm tắt nhãn thuốc FDA trên DailyMed, rút tác dụng phụ và tương tác, tóm tắt hợp chất trên PubChem, giải thích một tình trạng bệnh trên MedlinePlus, và tóm tắt hướng dẫn CDC/WHO — chỉ đọc, không phải tư vấn y khoa.",
+      "lede": "WebBrain đọc mảng tra cứu y khoa: nhãn thuốc FDA, hợp chất PubChem, tình trạng bệnh trên MedlinePlus, và hướng dẫn CDC/WHO. Nó tóm tắt chỉ định, liều dùng, chống chỉ định, tác dụng phụ và tương tác — chỉ đọc, và mọi bản tóm tắt đều nói rõ đây không phải tư vấn y khoa.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-pubchem-compounds"
+      },
+      "steps": [
+        {
+          "title": "Mở tài liệu tra cứu",
+          "body": "Một nhãn trên DailyMed, một hợp chất trên PubChem, một trang MedlinePlus, hoặc một tài liệu hướng dẫn của CDC/WHO."
+        },
+        {
+          "title": "Chọn một hành động",
+          "body": "Tóm tắt nhãn thuốc, rút tác dụng phụ và tương tác, tóm tắt hợp chất, hoặc giải thích tình trạng bệnh một cách giản dị."
+        },
+        {
+          "title": "Không bao giờ kê liều",
+          "body": "Chỉ đọc; nó không kê đơn, và luôn gắn nhãn rằng đây không phải tư vấn y khoa."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Tóm tắt nhãn thuốc",
+          "body": "Chỉ định, liều dùng, chống chỉ định, cảnh báo, tương tác và các nhóm đối tượng đặc biệt, theo từng mục."
+        },
+        {
+          "title": "Hồ sơ an toàn",
+          "body": "Phản ứng có hại thường gặp và nghiêm trọng, cảnh báo trong khung, và các tương tác chính."
+        },
+        {
+          "title": "Thông tin hợp chất",
+          "body": "Đối chiếu mã hợp chất với hồ sơ trên PubChem. Chọn công thức và khối lượng, rồi chọn **Sao chép kèm nguồn** để giữ đơn vị và liên kết hồ sơ trong ghi chú của bạn."
+        },
+        {
+          "title": "Tình trạng bệnh bằng lời giản dị",
+          "body": "Nguyên nhân, triệu chứng, cách điều trị và khi nào cần đi khám."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Đọc nhanh nhãn thuốc",
+          "body": "Nắm phần cốt lõi của nhãn thuốc mà không phải mổ xẻ cả tệp PDF đầy đủ."
+        },
+        {
+          "title": "Kiểm tra tương tác",
+          "body": "Dâng lên những tương tác quan trọng về lâm sàng mà nhãn thuốc liệt kê."
+        },
+        {
+          "title": "Giải thích cho bệnh nhân",
+          "body": "Viết lại trang về tình trạng bệnh bằng ngôn ngữ thường ngày."
+        },
+        {
+          "title": "Tóm tắt hướng dẫn",
+          "body": "Tóm tắt các khuyến nghị của CDC/WHO kèm ngày tháng."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Đây có phải tư vấn y khoa không?",
+          "a": "Không. Mọi hành động đều được dán nhãn không phải tư vấn y khoa và nó không bao giờ kê liều hay chẩn đoán."
+        },
+        {
+          "q": "Nó có phủ thử nghiệm lâm sàng không?",
+          "a": "Hồ sơ trên ClinicalTrials.gov có công cụ trích dẫn và kiểm tra trạng thái thử nghiệm. Mở nghiên cứu đã công bố trên PubMed để tìm các nghiên cứu tiếp theo hoặc yêu cầu danh sách kiểm tra để tái lập nghiên cứu."
+        },
+        {
+          "q": "Dữ liệu đến từ đâu?",
+          "a": "WebBrain đọc trang mở và yêu cầu các thuộc tính tính toán từ PubChem. Hãy đối chiếu mã hợp chất và đơn vị với hồ sơ gốc trước khi dùng các giá trị."
+        }
+      ],
+      "tutorial": {
+        "title": "Kiểm tra một hợp chất trên PubChem",
+        "href": "/use-cases/summarize-pubchem-compounds",
+        "body": "Theo bản hướng dẫn 30 giây để đối chiếu công thức và khối lượng phân tử của caffeine với hồ sơ của nó."
+      }
+    },
+    {
+      "slug": "ai-patent-search",
+      "intent": "AI cho bằng sáng chế",
+      "title": "Tác nhân trình duyệt AI để đọc và tìm kiếm bằng sáng chế",
+      "metaTitle": "AI cho bằng sáng chế — Tóm tắt yêu sách & tìm kỹ thuật trước ngay trong trình duyệt | WebBrain",
+      "metaDescription": "WebBrain là tác nhân trình duyệt AI miễn phí, mã nguồn mở cho bằng sáng chế. Tóm tắt một bằng sáng chế trên Google Patents, Espacenet hay USPTO, tìm kỹ thuật trước và bằng sáng chế tương tự, và trích xuất yêu sách cùng trạng thái pháp lý — chỉ đọc, không phải ý kiến pháp lý.",
+      "lede": "WebBrain đọc những tài liệu dày đặc nhất: bằng sáng chế. Nó tóm tắt các định danh, các bên, ngày tháng và yêu sách độc lập, tìm kỹ thuật trước và bằng sáng chế tương tự, và liệt kê các yêu sách cùng trạng thái pháp lý mà trang hiển thị — chỉ đọc, và không phải ý kiến pháp lý về phạm vi hay hiệu lực.",
+      "media": {
+        "type": "use-case",
+        "slug": "read-patent-claims"
+      },
+      "steps": [
+        {
+          "title": "Mở bằng sáng chế",
+          "body": "Một trang trên Google Patents, Espacenet, FreePatentsOnline hay USPTO (PDF bằng sáng chế dùng read_pdf)."
+        },
+        {
+          "title": "Chọn một hành động",
+          "body": "Tóm tắt bằng sáng chế, tìm kỹ thuật trước và bằng sáng chế tương tự, hoặc trích xuất các yêu sách và trạng thái pháp lý."
+        },
+        {
+          "title": "Không mạo nhận đọc pháp lý",
+          "body": "Nó nói rõ trạng thái mà trang phản ánh, và phạm vi cùng hiệu lực chưa được xác minh độc lập."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Tóm tắt bằng sáng chế",
+          "body": "Định danh, bên được chuyển giao và nhà phát minh, ngày tháng, lĩnh vực, vấn đề được giải quyết, và các yêu sách độc lập."
+        },
+        {
+          "title": "Kỹ thuật trước",
+          "body": "Hiển thị các tìm kiếm trên Espacenet và Google Patents rồi gom các tài liệu liên quan."
+        },
+        {
+          "title": "Yêu sách & trạng thái",
+          "body": "Yêu sách độc lập nguyên văn, yêu sách phụ thuộc được tóm tắt, cùng trạng thái và các sự kiện của họ bằng sáng chế."
+        },
+        {
+          "title": "Chỉ đọc",
+          "body": "Nó không bao giờ nộp đơn, trả phí hay sửa một hồ sơ."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Hiểu một bằng sáng chế",
+          "body": "Nắm các yêu sách bằng lời giản dị trước khi đọc toàn bộ bản mô tả."
+        },
+        {
+          "title": "Bắt đầu tìm kỹ thuật trước",
+          "body": "Dâng lên các tài liệu sớm hơn và liên quan kèm liên kết."
+        },
+        {
+          "title": "Kiểm tra trạng thái",
+          "body": "Xem trang hiển thị bằng sáng chế còn hiệu lực, hết hạn hay bị bỏ."
+        },
+        {
+          "title": "Vẽ họ bằng sáng chế",
+          "body": "Ghi nhận các hồ sơ liên quan và sự kiện duy trì trên trang."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Đây có phải ý kiến pháp lý không?",
+          "a": "Không. Nó tóm tắt tài liệu và dán nhãn rằng đây không phải ý kiến pháp lý về phạm vi hay hiệu lực."
+        },
+        {
+          "q": "Nó có thực hiện tìm kiếm kỹ thuật trước chính thức không?",
+          "a": "Đó là tìm kiếm khởi đầu trên các cơ sở dữ liệu công khai, không phải một ý kiến chính thức."
+        },
+        {
+          "q": "Nó đọc những trang nào?",
+          "a": "Google Patents, Espacenet, FreePatentsOnline và USPTO."
+        }
+      ],
+      "tutorial": {
+        "title": "Đọc yêu sách đầu tiên của bằng sáng chế gạch đồ chơi",
+        "href": "/use-cases/read-patent-claims",
+        "body": "Đối chiếu bản tóm tắt với yêu sách gốc để xem các chốt giữ những viên gạch khớp với nhau thế nào."
+      }
+    },
+    {
+      "slug": "ai-job-search",
+      "intent": "AI cho người tìm việc",
+      "title": "Tác nhân trình duyệt AI cho tin tuyển dụng, danh sách việc làm và công ty",
+      "metaTitle": "AI cho tìm việc — Đọc tin tuyển dụng, lương & công ty ngay trong trình duyệt | WebBrain",
+      "metaDescription": "WebBrain là tác nhân trình duyệt AI miễn phí, mã nguồn mở cho việc tìm việc. Tóm tắt một tin tuyển dụng và đối khớp với hồ sơ đã lưu, trích xuất lương và yêu cầu, phác đơn ứng tuyển được may đo, xếp hạng danh sách vị trí đang mở, và nghiên cứu một công ty — chỉ đọc, và không bao giờ ứng tuyển hộ bạn.",
+      "lede": "WebBrain đọc tin tuyển dụng thay bạn: tóm tắt một vị trí và đối khớp với hồ sơ đã lưu, rút mức lương và yêu cầu, phác đơn ứng tuyển vừa vặn mà không gửi đi, xếp hạng các tin trên một trang tuyển dụng, và nghiên cứu công ty — chỉ đọc, nên không bao giờ ứng tuyển thay bạn.",
+      "media": {
+        "type": "use-case",
+        "slug": "extract-job-requirements"
+      },
+      "steps": [
+        {
+          "title": "Mở tin tuyển dụng",
+          "body": "Một vị trí trên Indeed, Greenhouse, Lever, Workday, LinkedIn Jobs hay Glassdoor."
+        },
+        {
+          "title": "Chọn một hành động",
+          "body": "Tóm tắt và đối khớp với hồ sơ của bạn, trích xuất lương và yêu cầu, hoặc phác đơn ứng tuyển được may đo."
+        },
+        {
+          "title": "Bạn vẫn làm chủ",
+          "body": "Nó đọc và phác thảo; không bao giờ điền biểu mẫu, ứng tuyển, theo dõi hay nhắn tin."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Đối khớp với hồ sơ của bạn",
+          "body": "Vị trí, yêu cầu, cấp bậc — và điểm bạn khớp cùng điểm còn thiếu."
+        },
+        {
+          "title": "Trích xuất điều kiện",
+          "body": "Khoảng lương và đơn vị tiền tệ, kỹ năng bắt buộc, phúc lợi và các bước ứng tuyển."
+        },
+        {
+          "title": "Bản nháp may đo",
+          "body": "Thư xin việc và các gạch đầu dòng CV dùng đúng từ khóa của tin tuyển dụng."
+        },
+        {
+          "title": "Xếp hạng & nghiên cứu",
+          "body": "Phân loại một danh sách tin tuyển dụng, và nghiên cứu công ty cùng các đánh giá về nó."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Lọc nguồn tin",
+          "body": "Xếp hạng nhiều tin theo độ khớp, lương và địa điểm."
+        },
+        {
+          "title": "May đo từng đơn ứng tuyển",
+          "body": "Ánh xạ kinh nghiệm của bạn vào cách dùng từ của tin tuyển dụng."
+        },
+        {
+          "title": "Bắt mức lương",
+          "body": "Rút khoảng lương dù nó bị chôn sâu."
+        },
+        {
+          "title": "Thẩm định nhà tuyển dụng",
+          "body": "Tóm tắt quy mô, nguồn vốn, văn hóa và đánh giá."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Nó có ứng tuyển hộ tôi không?",
+          "a": "Không. Nó đọc và phác văn bản; không bao giờ điền biểu mẫu hay gửi đi trừ khi bạn yêu cầu."
+        },
+        {
+          "q": "Nó có chạy trên LinkedIn không?",
+          "a": "Có — các trang việc làm nhận hành động tuyển dụng, trang công ty nhận nghiên cứu, và hồ sơ /in/ giữ hành động nghiên cứu chân dung."
+        },
+        {
+          "q": "Những trang tuyển dụng nào?",
+          "a": "Indeed, Greenhouse, Lever, Workday, LinkedIn Jobs, Glassdoor, Wellfound, RemoteOK, We Work Remotely, Dice và nhiều trang khác."
+        }
+      ],
+      "tutorial": {
+        "title": "Kiểm tra khoảng lương cho thành phố của bạn",
+        "href": "/use-cases/extract-job-requirements",
+        "body": "Xem khoảng lương trong một tin tuyển dụng bao địa điểm nào trong hai nơi được nêu."
+      }
+    },
+    {
+      "slug": "ai-real-estate",
+      "intent": "AI cho bất động sản",
+      "title": "Tác nhân trình duyệt AI cho tin đăng bất động sản và cổng tin",
+      "metaTitle": "AI cho bất động sản — Đọc tin đăng, giá trị & nhà đất so sánh ngay trong trình duyệt | WebBrain",
+      "metaDescription": "WebBrain là tác nhân trình duyệt AI miễn phí, mã nguồn mở cho việc tìm nhà. Tóm tắt một tin đăng bất động sản, ước lượng giá trị và gắn cờ đỏ, so với các tin đăng lân cận, và xếp hạng kết quả tìm kiếm trên cổng tin — chỉ đọc, phủ Zillow, Redfin, Rightmove, Idealista, Hepsiemlak và nhiều trang khác.",
+      "lede": "WebBrain cùng bạn đi qua một tin đăng: tóm tắt giá, diện tích, đặc điểm và phí, ước lượng giá trị và gắn cờ đỏ, so với các tin đăng lân cận, và xếp hạng kết quả tìm kiếm theo tiêu chí của bạn — chỉ đọc, và không bao giờ liên hệ môi giới hay đặt lịch xem nhà.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-property-listings"
+      },
+      "steps": [
+        {
+          "title": "Mở tin đăng",
+          "body": "Một bất động sản trên Zillow, Redfin, Realtor, Rightmove, Zoopla, Idealista, Hepsiemlak, Sahibinden và nhiều trang khác."
+        },
+        {
+          "title": "Chọn một hành động",
+          "body": "Tóm tắt tin đăng, ước lượng giá trị và gắn cờ đỏ, hoặc so với các tin đăng lân cận."
+        },
+        {
+          "title": "Nó không chủ động liên hệ",
+          "body": "Chỉ đọc; nó không bao giờ liên hệ môi giới, đặt lịch xem nhà hay thay đổi bất cứ gì."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Tóm tắt tin đăng",
+          "body": "Giá và đơn vị tiền tệ, số phòng ngủ/phòng tắm, diện tích, đặc điểm, lịch sử giá và phí, trích nguyên văn từ trang."
+        },
+        {
+          "title": "Giá trị & cờ đỏ",
+          "body": "Lịch sử giá, giá trên mỗi đơn vị diện tích, tình trạng và lưu ý về chi phí — một nhận định sơ bộ, không phải định giá chuyên môn."
+        },
+        {
+          "title": "Nhà đất so sánh",
+          "body": "Tìm trên cổng tin các tin đăng tương tự rồi cân nhắc giá, thời điểm và độ linh hoạt."
+        },
+        {
+          "title": "Xếp hạng một lượt tìm",
+          "body": "Phân loại nhiều tin đăng theo tiêu chí đã lưu của bạn."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Sàng một tin đăng",
+          "body": "Nắm thông tin và các khoản phí trước khi hỏi han."
+        },
+        {
+          "title": "Bắt giá ảo",
+          "body": "So giá rao với lịch sử giá và giá theo diện tích."
+        },
+        {
+          "title": "Chốt danh sách rút gọn",
+          "body": "Xếp hạng nhiều kết quả theo độ khớp."
+        },
+        {
+          "title": "Xuyên thị trường",
+          "body": "Các cổng tin ở Mỹ, Anh, EU và Thổ Nhĩ Kỳ."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Đây có phải định giá không?",
+          "a": "Không. Đó là nhận định sơ bộ từ trang, được dán nhãn không phải tư vấn tài chính."
+        },
+        {
+          "q": "Nó có liên hệ môi giới không?",
+          "a": "Không. Nó đọc và so sánh; không bao giờ gửi hỏi hay đặt lịch xem nhà."
+        },
+        {
+          "q": "Những cổng tin nào?",
+          "a": "Zillow, Redfin, Realtor, Trulia, Rightmove, Zoopla, Idealista, ImmoScout24, SeLoger, Hepsiemlak, Sahibinden, Emlakjet và nhiều trang khác."
+        }
+      ],
+      "tutorial": {
+        "title": "Tìm phí dịch vụ thường niên",
+        "href": "/use-cases/summarize-property-listings",
+        "body": "Kiểm tra một tin đăng trên Rightmove xem các khoản phí định kỳ và liệu con số đó là ước lượng hay không."
+      }
+    },
+    {
+      "slug": "ai-news-digest",
+      "intent": "AI cho đọc tin tức",
+      "title": "Tác nhân trình duyệt AI để đọc tin tức một cách phản biện",
+      "metaTitle": "Bản tin AI — Truy nguồn, kiểm tài trợ & gắn cờ khẳng định | WebBrain",
+      "metaDescription": "WebBrain là tác nhân trình duyệt AI miễn phí, mã nguồn mở cho tin tức. Truy một bài báo về tận nguồn sơ cấp, kiểm ai tài trợ hay sở hữu tòa soạn, và tóm tắt bài viết trong khi tách các khẳng định có nguồn khỏi những khẳng định không nguồn — chỉ đọc, phủ các tòa soạn lớn.",
+      "lede": "WebBrain đọc xa hơn dòng tít: truy một bài báo về tới nghiên cứu, hồ sơ hay thông cáo báo chí mà nó dựa vào, kiểm ai tài trợ hay sở hữu tòa soạn, và nhận bản tóm tắt tách bạch khẳng định có nguồn khỏi khẳng định không nguồn — chỉ đọc, và không phải kiểm chứng thông tin chính thức.",
+      "media": {
+        "type": "use-case",
+        "slug": "trace-news-sources"
+      },
+      "steps": [
+        {
+          "title": "Mở bài viết",
+          "body": "Một bài trên NYT, Guardian, BBC, Reuters, AP và các tòa soạn lớn khác."
+        },
+        {
+          "title": "Chọn một hành động",
+          "body": "Truy bài về nguồn, kiểm tài trợ và sở hữu, hoặc tóm tắt và gắn cờ các khẳng định chưa xác minh."
+        },
+        {
+          "title": "Không phán quyết",
+          "body": "Nó cho thấy điều gì có nguồn và nguồn sơ cấp ở đâu; bạn là người phán xét."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Truy vết nguồn",
+          "body": "Tìm nghiên cứu, hồ sơ, bộ dữ liệu hay thông cáo báo chí và đối chiếu bài viết với nó."
+        },
+        {
+          "title": "Tài trợ & sở hữu",
+          "body": "Dâng lên tài trợ, các công bố và quyền sở hữu tòa soạn."
+        },
+        {
+          "title": "Gắn cờ khẳng định",
+          "body": "Đánh dấu từng khẳng định chính là có nguồn hay không nguồn, không thêm bình luận."
+        },
+        {
+          "title": "Nhận biết chuyên mục",
+          "body": "Chỉ trang bài viết đủ điều kiện; trang chủ và trang chuyên mục được để yên."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Đọc bài báo dựa trên nghiên cứu",
+          "body": "Xem khẳng định thực sự đứng trên cái gì."
+        },
+        {
+          "title": "Kiểm tra tài trợ",
+          "body": "Bắt nội dung trả phí hay quan điểm cá nhân."
+        },
+        {
+          "title": "Tóm tắt trung lập",
+          "body": "Nắm những gì bài viết khẳng định, từng khẳng định một."
+        },
+        {
+          "title": "Hiểu biết truyền thông",
+          "body": "Hiểu ai đứng sau tòa soạn."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Đây có phải kiểm chứng thông tin không?",
+          "a": "Không. Nó cho thấy điều gì có nguồn và điều gì không; nó không đưa ra phán quyết."
+        },
+        {
+          "q": "Những tòa soạn nào?",
+          "a": "Danh sách được tuyển chọn các tòa soạn lớn tiếng Anh cộng một số tòa soạn Thổ Nhĩ Kỳ."
+        },
+        {
+          "q": "Nó có kích hoạt trên bất kỳ blog nào không?",
+          "a": "Không — chỉ trang bài viết của các tòa soạn được công nhận, không phải trang chủ hay trang chuyên mục."
+        }
+      ],
+      "tutorial": {
+        "title": "Truy một dòng tít về tận NASA",
+        "href": "/use-cases/trace-news-sources",
+        "body": "So sánh một bài viết về vành đai sao Hải Vương với thông báo gốc."
+      }
+    },
+    {
+      "slug": "ai-travel-planning",
+      "intent": "AI cho du lịch",
+      "title": "Tác nhân trình duyệt AI cho vé máy bay, khách sạn và lịch trình",
+      "metaTitle": "AI cho du lịch — Đọc phương án, quy định giá vé & lịch trình ngay trong trình duyệt | WebBrain",
+      "metaDescription": "WebBrain là tác nhân trình duyệt AI miễn phí, mã nguồn mở cho du lịch. Tóm tắt một phương án bay hay khách sạn kèm chi phí, giải thích quy định giá vé và hủy, so với các phương án thay thế, và tóm tắt xác nhận đặt chỗ cùng hạn chót của nó — chỉ đọc, và không bao giờ đặt chỗ hay trả tiền.",
+      "lede": "WebBrain đọc cả mê cung đặt chỗ: tóm tắt chuyến bay hay khách sạn và các khoản phí hiện ra lúc thanh toán, giải thích quy định hủy và thay đổi, so với các phương án thay thế, và rút những ngày quan trọng từ một xác nhận — chỉ đọc, và không bao giờ đặt, trả tiền hay chạm vào thẻ của bạn.",
+      "media": {
+        "type": "use-case",
+        "slug": "check-hotel-cancellation-rules"
+      },
+      "steps": [
+        {
+          "title": "Mở trang chuyến đi",
+          "body": "Một chuyến bay, khách sạn hay chỗ thuê trên Booking.com, Expedia, Kayak, Skyscanner, Airbnb hay Google Travel."
+        },
+        {
+          "title": "Chọn một hành động",
+          "body": "Tóm tắt phương án, giải thích quy định giá vé và hủy, so với các phương án thay thế, hoặc tóm tắt một xác nhận đặt chỗ."
+        },
+        {
+          "title": "Nó không đặt chỗ",
+          "body": "Chỉ đọc; nó không bao giờ giữ chỗ, trả tiền hay nhập thẻ, và giá được gắn nhãn là có thể thay đổi."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Tóm tắt phương án",
+          "body": "Giá và phạm vi bao gồm, ngày tháng, lộ trình hoặc vị trí, loại hình, và các khoản phí cộng thêm lúc thanh toán."
+        },
+        {
+          "title": "Quy định giá vé & hủy",
+          "body": "Hạn chót và phí thay đổi, hủy, khả năng hoàn tiền, hành lý và tiền đặt cọc."
+        },
+        {
+          "title": "Phương án so sánh",
+          "body": "Tìm trên trang các phương án tương tự trong đúng ngày của bạn."
+        },
+        {
+          "title": "Lịch trình & hạn chót",
+          "body": "Mã xác nhận, giờ nhận phòng và lên máy bay, cùng hạn thanh toán và hủy."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Đọc dòng chữ nhỏ",
+          "body": "Biết quy định hủy trước khi cam kết."
+        },
+        {
+          "title": "Thấy giá thật",
+          "body": "Dâng lên những khoản thuế và phí chỉ hiện ra lúc thanh toán."
+        },
+        {
+          "title": "So sánh phương án",
+          "body": "Cân nhắc tổng giá, thời điểm và độ linh hoạt."
+        },
+        {
+          "title": "Nắm gọn một lượt đặt chỗ",
+          "body": "Biến một xác nhận thành ngày giờ và hạn chót."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Nó có đặt chỗ hay trả tiền không?",
+          "a": "Không. Nó đọc và so sánh; không bao giờ giữ chỗ hay nhập thanh toán."
+        },
+        {
+          "q": "Giá đã chốt chưa?",
+          "a": "Giá đúng như trang hiển thị và được gắn nhãn là có thể thay đổi."
+        },
+        {
+          "q": "Những trang nào?",
+          "a": "Booking.com, Expedia, Kayak, Skyscanner, Airbnb, Hotels.com, TripAdvisor, Priceline, Agoda và Google Travel."
+        }
+      ],
+      "tutorial": {
+        "title": "Kiểm tra chính sách hủy của khách sạn",
+        "href": "/use-cases/check-hotel-cancellation-rules",
+        "body": "Tìm hiểu xem một giá hoàn toàn có thể hoàn tiền có bao gồm bữa sáng và Wi-Fi trả phí hay không."
+      }
+    },
+    {
+      "slug": "ai-customer-support",
+      "intent": "AI cho đội hỗ trợ",
+      "title": "Tác nhân trình duyệt AI cho hàng đợi ticket hỗ trợ",
+      "metaTitle": "AI cho hỗ trợ khách hàng — Tóm tắt ticket & tìm trong Trung tâm trợ giúp | WebBrain",
+      "metaDescription": "WebBrain là tác nhân trình duyệt AI miễn phí, mã nguồn mở cho đội hỗ trợ. Tóm tắt một ticket trên Zendesk, Intercom, Freshdesk hay Help Scout kèm bước tiếp theo, phác thảo câu trả lời, và tìm lỗi được báo cáo trong trung tâm trợ giúp của công ty — chỉ đọc, và không bao giờ gửi hay đóng ticket.",
+      "lede": "WebBrain xử lý hàng đợi: tóm tắt một ticket hỗ trợ và bước tiếp theo, phác câu trả lời mà không gửi đi, và tìm đúng lỗi được báo cáo trong trung tâm trợ giúp của công ty — chỉ đọc, nên nhân viên hỗ trợ vẫn nắm mọi cú gửi.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-customer-support.mp4",
+        "poster": "/assets/landing/ai-customer-support-poster.jpg",
+        "caption": "Phác một bản cập nhật giao hàng từ một ticket hỗ trợ mẫu cùng thông tin vận đơn, sẵn sàng để rà soát."
+      },
+      "steps": [
+        {
+          "title": "Mở ticket",
+          "body": "Một hội thoại trong Zendesk, Intercom, Freshdesk hay Help Scout."
+        },
+        {
+          "title": "Chọn một hành động",
+          "body": "Tóm tắt ticket và các bước tiếp theo, phác câu trả lời, hoặc tìm trong trung tâm trợ giúp."
+        },
+        {
+          "title": "Không gì tự động gửi",
+          "body": "Nó đọc và phác thảo; không bao giờ gửi, gán, gắn thẻ hay đóng khi chưa có bạn."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Phân loại ticket",
+          "body": "Vấn đề, môi trường, những gì đã thử, trạng thái, và một hành động tiếp theo."
+        },
+        {
+          "title": "Bản nháp trả lời",
+          "body": "Câu trả lời ngắn gọn, lịch sự cho tin nhắn mới nhất, thuần văn bản."
+        },
+        {
+          "title": "Tra cứu trung tâm trợ giúp",
+          "body": "Tìm bài viết trong cơ sở tri thức cho lỗi hoặc triệu chứng được báo cáo."
+        },
+        {
+          "title": "An toàn cho hàng đợi",
+          "body": "Chỉ đọc; nhân viên hỗ trợ vẫn nắm việc gửi."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Bắt kịp một hội thoại",
+          "body": "Đọc một ticket dài và nắm trạng thái cùng bước tiếp theo."
+        },
+        {
+          "title": "Trả lời từ cơ sở tri thức",
+          "body": "Dâng lên bài trợ giúp đã có cho vấn đề."
+        },
+        {
+          "title": "Phác phản hồi",
+          "body": "Nhận câu trả lời để bạn sửa rồi gửi đi. [So sánh WebBrain và DeepL cho phản hồi đa ngôn ngữ](/ai-page-summarizer/#webbrain-vs-deepl)."
+        },
+        {
+          "title": "Hòa nhập nhanh hơn",
+          "body": "Nhân viên mới nắm ngữ cảnh mà không phải bấm qua cả hội thoại."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Nó có trả lời khách hàng không?",
+          "a": "Nó phác thảo; không bao giờ gửi, gán hay đóng trừ khi bạn yêu cầu."
+        },
+        {
+          "q": "Những hệ thống nào?",
+          "a": "Trang ticket của nhân viên hỗ trợ trên Zendesk, Intercom, Freshdesk và Help Scout."
+        },
+        {
+          "q": "Nó có kích hoạt trên danh sách hộp thư không?",
+          "a": "Không — chỉ một hội thoại đang mở kèm định danh mới đủ điều kiện."
+        }
+      ],
+      "tutorial": {
+        "title": "Cách WebBrain chạy an toàn",
+        "href": "/docs/",
+        "body": "Mặc định chỉ đọc, hành động có cổng phê duyệt, và mỗi lượt chạy đều hiện các bước — vì sao nó an toàn cạnh hàng đợi ticket của bạn."
+      }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "Trợ lý email hỗ trợ",
+      "title": "Làm theo hướng dẫn trong email hỗ trợ",
+      "metaTitle": "Dùng AI để làm theo hướng dẫn trong email hỗ trợ | WebBrain",
+      "metaDescription": "Dùng WebBrain làm theo hướng dẫn hỗ trợ trong Gmail hoặc Outlook. Tìm cài đặt tài khoản, nhập ngưỡng thanh toán mới và kiểm tra trước khi lưu.",
+      "lede": "Bộ phận hỗ trợ đã giải thích cách thay đổi một cài đặt. Giờ bạn có thể nhờ WebBrain tìm mục đó trên trang web và chuẩn bị thay đổi.",
+      "example": {
+        "type": "support-reply",
+        "label": "Ví dụ về phản hồi từ bộ phận hỗ trợ",
+        "reply": "Bạn có thể thay đổi ngưỡng thanh toán trong phần cài đặt tài khoản. Giá trị thấp nhất là 0.11 XMR. Bạn cần nhập mật khẩu để lưu.",
+        "requestLabel": "Lời nhắc của bạn",
+        "prompt": "Bạn có thể hạ ngưỡng thanh toán của tôi xuống 0.11 XMR theo hướng dẫn của bộ phận hỗ trợ không? Hãy dừng trước khi lưu. Nếu trang web tự động lưu thay đổi thì chỉ cho tôi vị trí ô đó thôi.",
+        "copy": "Sao chép lời nhắc",
+        "copied": "Đã sao chép",
+        "fallback": "Chọn văn bản để sao chép",
+        "sites": "Gmail · Outlook"
+      },
+      "steps": [
+        {
+          "title": "Tự mở trang web",
+          "body": "Dùng dấu trang đáng tin cậy, đăng nhập và kiểm tra xem bạn đã vào đúng tài khoản chưa. Mở WebBrain bên cạnh trang cài đặt."
+        },
+        {
+          "title": "Đưa ra một yêu cầu",
+          "body": "Chỉ sao chép câu liên quan từ Gmail hoặc Outlook vào WebBrain rồi thêm yêu cầu của bạn. Bỏ tên, mã yêu cầu hỗ trợ và thông tin tài khoản."
+        },
+        {
+          "title": "Kiểm tra ngưỡng mới",
+          "body": "Trong ví dụ này, ngưỡng giảm từ 1 xuống 0.11 XMR. Kiểm tra số tiền, đơn vị và khoảng giá trị cho phép trên trang web. Tự nhập mật khẩu và lưu thay đổi."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Email có thể cấp quyền thay đổi cài đặt không?",
+          "a": "Không. Bạn quyết định hành động cần thực hiện. Nếu một tin nhắn yêu cầu mật khẩu hoặc một liên kết lạ có vẻ đáng ngờ, hãy xác minh trên trang trợ giúp chính thức của dịch vụ."
+        },
+        {
+          "q": "Nếu không có mục cài đặt đó thì sao?",
+          "a": "Yêu cầu WebBrain cho bạn xem những gì đã tìm thấy. Nếu tài khoản có giới hạn khác, hãy giữ nguyên cài đặt và hỏi bộ phận hỗ trợ."
+        },
+        {
+          "q": "Tôi có cần chia sẻ toàn bộ email không?",
+          "a": "Không. Chỉ cần tóm tắt ngắn gọn bằng lời của bạn. Đừng nhập mật khẩu, địa chỉ ví hay mã xác minh vào cuộc trò chuyện. Đọc thêm về [quyền hạn và quyền truy cập trang web](/docs/safety/)."
+        }
+      ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "Công cụ tìm mã giảm giá khi mua sắm trực tuyến",
+      "title": "Tìm mã giảm giá chỉ bằng một cú nhấp",
+      "metaTitle": "Tìm mã giảm giá chỉ với một cú nhấp trên Chrome và Firefox | WebBrain",
+      "metaDescription": "Dùng WebBrain tìm mã giảm giá trên Amazon, Hepsiburada và Trendyol. Kiểm tra số tiền thực tiết kiệm được trong giỏ hàng được hỗ trợ trước khi thanh toán.",
+      "lede": "Bạn đang mua sắm trực tuyến? Hãy tìm mã giảm giá từ bảng điều khiển bên của WebBrain. Trước khi thanh toán, bạn sẽ biết cửa hàng chấp nhận mã nào và bạn tiết kiệm được bao nhiêu.",
+      "example": {
+        "type": "coupon",
+        "label": "Giỏ hàng mẫu",
+        "item": "Ba lô vải canvas",
+        "shipping": "Phí vận chuyển",
+        "action": "Tìm mã giảm giá",
+        "expired": "Hết hạn",
+        "discount": "Giảm 10% giá sản phẩm",
+        "total": "Tổng cộng",
+        "saving": "Bạn tiết kiệm được 6 USD",
+        "sites": "Amazon · Hepsiburada · Trendyol"
+      },
+      "steps": [
+        {
+          "title": "Mở trang mua sắm",
+          "body": "Mở trang sản phẩm, giỏ hàng hoặc trang thanh toán của một cửa hàng được hỗ trợ như Best Buy, Etsy hoặc Trendyol. Bắt đầu cuộc trò chuyện mới trong WebBrain."
+        },
+        {
+          "title": "Nhấp vào Find coupon codes",
+          "body": "Tìm nút này trong mục Hành động được đề xuất. WebBrain kiểm tra ưu đãi của cửa hàng trước, sau đó tìm thêm tối đa năm mã. Hãy cấp quyền khi có yêu cầu."
+        },
+        {
+          "title": "Kiểm tra giá cuối cùng",
+          "body": "Nếu ô nhập mã hiển thị, WebBrain có thể thử lần lượt từng mã. Hãy kiểm tra xem cửa hàng đã chấp nhận mã và số tiền giảm hoặc tổng tiền đã thay đổi chưa."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Làm sao để kiểm tra mã giảm giá trên Amazon, Hepsiburada hoặc Trendyol?",
+          "a": "Trên Amazon, hãy xem ưu đãi có áp dụng cho mẫu sản phẩm và người bán bạn chọn không. Trên Hepsiburada hoặc Trendyol, hãy so sánh tổng tiền cuối cùng trong giỏ với số tiền sau khi áp dụng ưu đãi cũ. Nút tắt chỉ hiện trên một số trang."
+        },
+        {
+          "q": "Tại sao tôi không thấy nút tắt?",
+          "a": "Điều này tùy thuộc vào cửa hàng và trang bạn đang xem. Hãy mở giỏ hàng đã có sản phẩm rồi bắt đầu cuộc trò chuyện mới hoặc nhập “Tìm mã giảm giá công khai cho cửa hàng này.”"
+        },
+        {
+          "q": "Nếu không có ô nhập mã thì sao?",
+          "a": "WebBrain có thể liệt kê các mã chưa được xác minh. WebBrain sẽ không thêm sản phẩm hoặc bắt đầu thanh toán chỉ để thử mã."
+        },
+        {
+          "q": "WebBrain có thay thế ưu đãi hoặc mua hàng không?",
+          "a": "WebBrain chỉ nên thay mã khi có thể khôi phục mã cũ. Hãy kiểm tra các ưu đãi đang áp dụng trước khi thanh toán. Quá trình tìm mã kết thúc trước khi đặt hàng."
+        }
+      ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "Trợ lý AI đi chợ",
+      "title": "Từ ý tưởng món ăn đến giỏ hàng",
+      "metaTitle": "Mua nguyên liệu theo công thức bằng AI | WebBrain",
+      "metaDescription": "Đi chợ theo công thức trên các trang như Walmart hoặc Getir. Cho WebBrain biết ngân sách và thương hiệu yêu thích, rồi kiểm tra nguyên liệu trước khi thanh toán.",
+      "lede": "Cho WebBrain biết bạn định nấu gì và thường mua sắm ra sao. Cùng làm bánh mì kẹp phô mai nướng, thử so sánh giỏ hàng tiết kiệm với giỏ gồm các thương hiệu yêu thích.",
+      "example": {
+        "type": "groceries",
+        "label": "Giỏ hàng mẫu",
+        "options": [
+          {
+            "label": "Tiết kiệm",
+            "prompt": "Mua giúp tôi nguyên liệu làm hai chiếc bánh mì kẹp phô mai nướng. Thêm vào giỏ các sản phẩm nhãn riêng của siêu thị với tổng giá dưới 12 USD. Hỏi tôi trước khi đổi món và dừng trước bước thanh toán.",
+            "items": [
+              "Bánh mì sandwich",
+              "Cheddar lát",
+              "Bơ nhãn riêng siêu thị"
+            ]
+          },
+          {
+            "label": "Cao cấp",
+            "prompt": "Mua giúp tôi nguyên liệu làm hai chiếc bánh mì kẹp phô mai nướng. Thêm bánh mì men tự nhiên, phô mai cheddar ủ lâu và bơ của hãng tôi hay mua. Hỏi tôi trước khi đổi món và dừng trước bước thanh toán.",
+            "items": [
+              "Bánh mì men tự nhiên",
+              "Cheddar ủ lâu",
+              "Bơ ưa thích"
+            ]
+          }
+        ],
+        "subtotal": "Tạm tính chưa gồm phí",
+        "copy": "Sao chép câu lệnh",
+        "copied": "Đã sao chép",
+        "fallback": "Chọn văn bản để sao chép",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "Chọn cửa hàng gần nhà",
+          "body": "Mở trang web giao thực phẩm và chọn khu vực giao hàng. Xem cửa hàng nào đang mở và có nhận đơn qua trình duyệt không."
+        },
+        {
+          "title": "Mô tả món ăn",
+          "body": "Nhờ WebBrain tìm nguyên liệu và thêm vào giỏ. Nêu số khẩu phần, thương hiệu và ngân sách. Nhà còn bơ? Hãy nói rõ."
+        },
+        {
+          "title": "Kiểm tra giỏ hàng",
+          "body": "Kiểm tra quy cách đóng gói, hàng còn sẵn và sản phẩm thay thế. Xem mức đặt tối thiểu, phí giao hàng và tổng tiền trước khi tự đặt đơn."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Tôi có thể lưu sở thích không?",
+          "a": "Có. Bật [bộ nhớ người dùng](/docs/settings/#memory), nhập `/memory --add` rồi ghi sở thích, chẳng hạn “Đồ thiết yếu mua nhãn riêng siêu thị, bánh mì kẹp dùng cheddar ủ lâu.”"
+        },
+        {
+          "q": "Có dùng được với dịch vụ giao hàng địa phương không?",
+          "a": "Chọn khu vực giao hàng trước. Thử cửa hàng gần nhà, Walmart, Getir hoặc Yemeksepeti Mahalle nếu có nhận đơn qua web. Ở Ấn Độ, hãy thử Swiggy Instamart. Bạn cần tự thực hiện các bước chỉ có trên ứng dụng."
+        },
+        {
+          "q": "Nếu thương hiệu tôi thích hết hàng thì sao?",
+          "a": "Nhờ WebBrain đưa ra hai lựa chọn thay thế kèm đơn giá và chờ bạn chọn. Nếu có chế độ ăn kiêng riêng, hãy tự kiểm tra nhãn sản phẩm."
+        }
+      ]
+    }
+]}

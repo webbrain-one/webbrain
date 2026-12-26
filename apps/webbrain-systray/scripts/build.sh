@@ -2,7 +2,7 @@
 # Builds WebBrain Companion for Windows, macOS and Linux from any host
 # (everything is pure Go: CGO_ENABLED=0). Packages land in dist/.
 #
-#   VERSION=0.1.0 ./scripts/build.sh
+#   VERSION=0.5.0 ./scripts/build.sh
 #
 # Optional: RCODESIGN=/path/to/rcodesign ad-hoc signs the macOS app bundle
 # on Linux (on macOS the system codesign is used instead).
@@ -13,7 +13,7 @@
 # The Windows installer needs makensis (NSIS 3, apt install nsis).
 set -euo pipefail
 
-VERSION="${VERSION:-0.1.0}"
+VERSION="${VERSION:-0.5.0}"
 # Windows version resources want four numbers.
 NUMVER=$(printf '%s' "$VERSION" | sed -nE 's/^([0-9]+)\.([0-9]+)\.([0-9]+).*/\1.\2.\3.0/p')
 NUMVER="${NUMVER:-0.0.0.0}"
@@ -36,9 +36,9 @@ go run github.com/tc-hib/go-winres@v0.3.3 simply \
   --copyright "Copyright 2026 Emre Sokullu" --original-filename "WebBrainCompanion.exe" \
   --arch amd64,arm64 --out rsrc
 
-build() { # goos goarch out [extra ldflags]
-  echo "==> $1/$2"
-  GOOS="$1" GOARCH="$2" go build -trimpath -ldflags "$LDFLAGS ${4:-}" -o "$3" .
+build() { # goos goarch out [extra ldflags] [package]
+  echo "==> $1/$2 ${5:-.}"
+  GOOS="$1" GOARCH="$2" go build -trimpath -ldflags "$LDFLAGS ${4:-}" -o "$3" "${5:-.}"
 }
 
 sign_windows() {
@@ -92,6 +92,28 @@ for arch in amd64 arm64; do
   cp assets/icons/app-256.png "$dir/webbrain-companion.png"
   cp README.md LICENSE "$dir/"
   tar -C "$STAGE/linux-$label" -czf "$DIST/$NAME-linux-$label.tar.gz" webbrain-companion
+done
+
+# Ship the CLI separately. Windows needs the console subsystem, and a
+# single-architecture Mac binary keeps each terminal download small.
+for arch in amd64 arm64; do
+  label=$([ "$arch" = amd64 ] && echo x64 || echo arm64)
+  dir="$STAGE/cli-$label"
+  mkdir -p "$dir"
+  cp CLI.md LICENSE THIRD_PARTY_NOTICES.md "$dir/"
+  build windows "$arch" "$dir/wbc.exe" "" ./cmd/wbc
+  sign_windows "$dir/wbc.exe"
+  archive="$DIST/$NAME-cli-windows-$label.zip"
+  (cd "$dir" && rm -f "$archive" && zip -q "$archive" wbc.exe CLI.md LICENSE THIRD_PARTY_NOTICES.md)
+  build darwin "$arch" "$dir/wbc" "" ./cmd/wbc
+  if command -v codesign >/dev/null 2>&1; then
+    codesign --force -s - "$dir/wbc"
+  elif [ -n "${RCODESIGN:-}" ]; then
+    "$RCODESIGN" sign "$dir/wbc" >/dev/null
+  fi
+  tar -C "$dir" -czf "$DIST/$NAME-cli-macos-$label.tar.gz" wbc CLI.md LICENSE THIRD_PARTY_NOTICES.md
+  build linux "$arch" "$dir/wbc" "" ./cmd/wbc
+  tar -C "$dir" -czf "$DIST/$NAME-cli-linux-$label.tar.gz" wbc CLI.md LICENSE THIRD_PARTY_NOTICES.md
 done
 
 rm -rf "$STAGE"

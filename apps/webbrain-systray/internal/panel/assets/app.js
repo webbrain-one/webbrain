@@ -82,6 +82,47 @@
       starting: "Loading into memory…",
       stopping: "Stopping…",
       loading: "Loading…",
+      voiceModels: "Command models",
+      voiceCompass: "WebBrain Compass (default)",
+      voiceSharing: "Companion automatically sends unrecognized command text to {name}. Audio stays on your Mac.",
+      voiceLocalOnly: "No language model receives unrecognized commands. Audio stays on your Mac.",
+      voiceQuota: "WebBrain Compass runs in the cloud and uses your quota.",
+      voiceModel: "Language model",
+      voiceModelHint: "Interprets commands beyond the built-in shortcuts. Apps can open, tabs can switch and pages can scroll immediately.",
+      voiceVision: "Vision model",
+      voiceVisionHint: "Desktop tasks need a model that accepts images. You approve every screenshot before sharing it. Scrolling and switching to an open window may happen automatically.",
+      voiceProviderHint: "These choices persist across restarts. To disable either model, select Off and save. Other providers may charge for use.",
+      voiceUnavailable: "Unavailable",
+      voiceSave: "Save choices",
+      voiceSaved: "Model choices saved",
+      voiceBrowser: "Browser pairing",
+      voiceEnable: "Enable until quit",
+      voiceDisable: "Stop commands",
+      voiceTitle: "Voice commands · ⌃⇧Space",
+      voiceOff: "Shortcut off. Enable it here or from the menu bar each time Companion starts.",
+      voiceHint: "Hold Control + Shift + Space outside the browser while speaking, then release within 60 seconds. Try “Open Finder”. Start with “Desktop” to review actions in the front window. Inside Chrome, Firefox, or Murshid, the same shortcut yields to WebBrain’s in-page microphone.",
+      voicePairHint: "To use “next tab” or “scroll down”, pair one browser. Copy the private key into WebBrain’s Speech settings. Keep WebBrain open with an empty draft to review Ask or Act.",
+      voicePair: "Create pairing key",
+      voiceUnpair: "Unpair browser",
+      voiceCopy: "Copy pairing key",
+      voice_recording: "Recording…",
+      voice_processing: "Working…",
+      voice_ready: "Shortcut enabled",
+      voice_starting: "Waiting for microphone access…",
+      speechName: "Offline dictation",
+      speechHint: "Download whisper.cpp and multilingual Whisper Large V3 Turbo (Q5). Select Companion in WebBrain’s Speech settings. Audio is processed on this computer.",
+      speechMac: "Apple Silicon requires macOS 13.3 or later. Intel Macs need whisper-cpp from Homebrew.",
+      speechRemove: "Delete the downloaded speech model and runtime?",
+      speechWarm: "Preparing Whisper…",
+      speechCuda: "NVIDIA GPU acceleration",
+      speechCudaOffer: "CUDA support is optional ({size} download). Whisper can still run on the CPU.",
+      speechCudaInstall: "Install CUDA support",
+      speechCudaInstalling: "Installing CUDA support…",
+      speechCudaInstalled: "CUDA support is installed. If the GPU is unavailable, Whisper runs on the CPU.",
+      speechCudaRemove: "Remove CUDA support",
+      speechCudaConfirm: "Remove only CUDA support? Whisper will stay installed and run on the CPU.",
+      speechRemoveFiles: "Delete all dictation files",
+      speechRemoveAll: "Delete the speech model, runtime and CUDA support?",
       ready: "Ready",
       readyServed: "Ready, {n} decisions served",
       notSupported: "Not available for this platform yet",
@@ -149,7 +190,7 @@
       compassServeTitle: "WebBrain Compass",
       compassServe: "Serve WebBrain Compass to apps on this computer",
       compassServeHelp: "Adds compass and compass-max to the local endpoint, so a coding agent can use your weekly allowance. This computer only.",
-      compassServePaid: "Needs a paid WebBrain Compass plan. Free plans keep Compass in the WebBrain extension.",
+      compassServePaid: "Serving Compass to other apps requires a paid plan. Free plans include the WebBrain extension and voice commands.",
       compassServeNetwork: "Turn network access off first: Compass is served to this computer only.",
       networkToggle: "Allow other devices on this network",
       networkHelp: "Listens on 0.0.0.0 instead of 127.0.0.1. Other devices connect with the API key; your system may ask you to allow incoming connections.",
@@ -278,6 +319,47 @@
       starting: "Belleğe yükleniyor…",
       stopping: "Durduruluyor…",
       loading: "Yükleniyor…",
+      voiceModels: "Komut modelleri",
+      voiceCompass: "WebBrain Compass (varsayılan)",
+      voiceSharing: "Companion, tanınmayan komutların metnini otomatik olarak {name} modeline gönderir. Sesiniz Mac’inizde kalır.",
+      voiceLocalOnly: "Tanınmayan komutlar hiçbir dil modeline gönderilmez. Sesiniz Mac’inizde kalır.",
+      voiceQuota: "WebBrain Compass bulutta çalışır ve kotanızı kullanır.",
+      voiceModel: "Dil modeli",
+      voiceModelHint: "Yerleşik kısayolların dışındaki komutları yorumlar. Uygulama açma, sekme değiştirme ve sayfayı kaydırma komutları hemen çalışabilir.",
+      voiceVision: "Görüntü modeli",
+      voiceVisionHint: "Masaüstü görevleri için görüntü kabul eden bir model gerekir. Her ekran görüntüsünü paylaşmadan önce onaylarsınız. Kaydırma ve açık pencereye geçiş otomatik olabilir.",
+      voiceProviderHint: "Seçimleriniz yeniden başlattıktan sonra da geçerlidir. Bir modeli devre dışı bırakmak için “Kapalı” seçeneğini kaydedin. Diğer sağlayıcılar kullanım ücreti alabilir.",
+      voiceUnavailable: "Kullanılamıyor",
+      voiceSave: "Seçimleri kaydet",
+      voiceSaved: "Model seçimleri kaydedildi",
+      voiceBrowser: "Tarayıcı eşleştirme",
+      voiceEnable: "Uygulama kapanana kadar aç",
+      voiceDisable: "Komutları durdur",
+      voiceTitle: "Sesli komutlar · ⌃⇧Boşluk",
+      voiceOff: "Kısayol kapalı. Companion her başladığında buradan veya menü çubuğundan açabilirsiniz.",
+      voiceHint: "Tarayıcı dışındayken konuşurken Control + Shift + Boşluk tuşlarını basılı tutun ve 60 saniye içinde bırakın. “Notları aç” diyebilirsiniz. Ön plandaki pencerede işlem yapmak için komuta “Masaüstü” ile başlayın. Chrome, Firefox veya Murshid ön plandayken aynı kısayol otomatik olarak WebBrain sayfa içi mikrofonuna geçer.",
+      voicePairHint: "“Sonraki sekme” veya “aşağı kaydır” için bir tarayıcı eşleştirin. Gizli anahtarı WebBrain’in konuşma ayarlarına kopyalayın. Sor veya Yap komutları için WebBrain açık, yazı alanı boş olmalı.",
+      voicePair: "Eşleştirme anahtarı oluştur",
+      voiceUnpair: "Eşleştirmeyi kaldır",
+      voiceCopy: "Anahtarı kopyala",
+      voice_recording: "Kaydediliyor…",
+      voice_processing: "Çalışıyor…",
+      voice_ready: "Kısayol açık",
+      voice_starting: "Mikrofon izni bekleniyor…",
+      speechName: "Çevrimdışı dikte",
+      speechHint: "whisper.cpp ve çok dilli Whisper Large V3 Turbo (Q5) modelini indirin. WebBrain’in konuşma ayarlarında Companion’ı seçin. Sesiniz bu bilgisayarda işlenir.",
+      speechMac: "Apple Silicon için macOS 13.3 veya üstü gerekir. Intel Mac’lerde Homebrew üzerinden whisper-cpp kurun.",
+      speechRemove: "İndirilen ses modeli ve motoru silinsin mi?",
+      speechWarm: "Whisper hazırlanıyor…",
+      speechCuda: "NVIDIA GPU hızlandırması",
+      speechCudaOffer: "İsteğe bağlı CUDA desteği için {size} indirilir. Whisper, CUDA olmadan da CPU’da çalışır.",
+      speechCudaInstall: "CUDA desteğini kur",
+      speechCudaInstalling: "CUDA desteği kuruluyor…",
+      speechCudaInstalled: "CUDA desteği kurulu. GPU kullanılamazsa Whisper işlemcide (CPU) çalışır.",
+      speechCudaRemove: "CUDA desteğini kaldır",
+      speechCudaConfirm: "Yalnızca CUDA desteği kaldırılsın mı? Whisper kurulu kalır ve işlemcide (CPU) çalışır.",
+      speechRemoveFiles: "Tüm dikte dosyalarını sil",
+      speechRemoveAll: "Ses modeli, motoru ve CUDA desteği silinsin mi?",
       ready: "Hazır",
       readyServed: "Hazır, {n} karar verildi",
       notSupported: "Bu platformda henüz yok",
@@ -345,7 +427,7 @@
       compassServeTitle: "WebBrain Compass",
       compassServe: "WebBrain Compass'ı bu bilgisayardaki uygulamalara sun",
       compassServeHelp: "Yerel uç noktaya compass ve compass-max ekler; bir kodlama ajanı haftalık kotanı kullanabilir. Yalnızca bu bilgisayar.",
-      compassServePaid: "Ücretli bir WebBrain Compass planı gerekir. Ücretsiz planlarda Compass WebBrain uzantısında kalır.",
+      compassServePaid: "Compass’ı diğer uygulamalara sunmak için ücretli plan gerekir. WebBrain uzantısı ve sesli komutlar ücretsiz plana dahildir.",
       compassServeNetwork: "Önce ağ erişimini kapat: Compass yalnızca bu bilgisayara sunulur.",
       networkToggle: "Bu ağdaki diğer cihazlara izin ver",
       networkHelp: "127.0.0.1 yerine 0.0.0.0'da dinler. Diğer cihazlar API anahtarıyla bağlanır; sistemin gelen bağlantılara izin vermeni isteyebilir.",
@@ -421,6 +503,22 @@
     [/^llama\.cpp runtime \((.+)\)$/, (m) => `llama.cpp çalışma ortamı (${m[1]})`],
     [/^Unpacking llama\.cpp runtime$/, () => "llama.cpp çalışma ortamı açılıyor"],
     [/^(Bonsai .+) MLX pack$/, (m) => `${m[1]} MLX paketi`],
+    [/^allow microphone access in System Settings/, () => "Sistem Ayarları → Gizlilik ve Güvenlik bölümünden mikrofona erişime izin verin."],
+    [/^could not open the microphone$/, () => "Mikrofon açılamadı."],
+    [/^Control Shift Space is unavailable$/, () => "Control + Shift + Boşluk kullanılamıyor."],
+    [/^recording cancelled at 60 seconds$/, () => "60 saniye dolduğu için kayıt iptal edildi."],
+    [/^no speech detected$/, () => "Konuşma algılanmadı."],
+    [/^Whisper CUDA installation failed\. Check your connection and available storage$/, () => "Whisper için CUDA desteği kurulamadı. Bağlantınızı ve boş disk alanını kontrol edin."],
+    [/^Whisper CUDA preparation failed\. Dictation will use the CPU$/, () => "Whisper için CUDA hazırlığı başarısız oldu. Dikte işlemcide (CPU) çalışacak."],
+    [/^Whisper CUDA requires Windows x64 and an NVIDIA driver supporting CUDA 12\.4 or newer$/, () => "Whisper için CUDA desteği, Windows x64 ve CUDA 12.4 veya üstünü destekleyen bir NVIDIA sürücüsü gerektirir."],
+    [/^Install offline speech before adding CUDA$/, () => "CUDA desteğini eklemeden önce çevrimdışı dikteyi kurun."],
+    [/^choose an available model or turn it off$/, () => "Kullanılabilen bir model seçin veya “Kapalı” seçeneğini kaydedin."],
+    [/^choose an available language model in Offline dictation settings$/, () => "Çevrimdışı dikte ayarlarında kullanılabilen bir dil modeli seçin."],
+    [/^choose an available vision model in Offline dictation settings$/, () => "Çevrimdışı dikte ayarlarında kullanılabilen bir görüntü modeli seçin."],
+    [/^finish the current voice command first$/, () => "Önce geçerli sesli komutun tamamlanmasını bekleyin."],
+    [/^no paired browser listening$/, () => "Eşleştirilmiş bir tarayıcı beklemiyor."],
+    [/^command not recognized/, () => "Komut tanınmadı. “Sonraki sekme” ya da “Notları aç” diyebilirsiniz."],
+    [/^could not open this application$/, () => "Uygulama açılamadı."],
     [/^Model files$/, () => "Model dosyaları"],
     [/^uv \(Python manager\)$/, () => "uv (Python yöneticisi)"],
     [/^Creating Python (\S+) environment$/, (m) => `Python ${m[1]} ortamı hazırlanıyor`],
@@ -817,11 +915,102 @@
     </li>`;
   }
 
+  function speechInfo(S) {
+    if (S.installing) {
+      const progress = progressText(S.progress);
+      const text = S.cuda_installing ? [t("speechCudaInstalling"), progress].filter(Boolean).join(" ") : progress || t("speechWarm");
+      return { dot: "busy", text, act: ["speech-cancel", t("cancel")], prog: progressOf(S.progress) };
+    }
+    if (S.ready) return { dot: S.running ? "busy" : "on", text: t(S.running ? "running" : "ready") };
+    if (S.error) return { dot: "warn", tone: "warn", text: S.error, act: ["speech-install", t("retry")] };
+    return { text: t("downloadSize", { size: gb(S.download_bytes) }), act: ["speech-install", t("install")] };
+  }
+
+  // Voice uses Compass directly, even when it is absent from the proxy's model list.
+  const voiceCompass = "compass";
+  function voiceControls(V) {
+    if (!V?.available) return "";
+    const secret = ui.sheet.voiceKey;
+    const language = V.model ?? voiceCompass;
+    const usesCompass = language === voiceCompass || (V.vision_model ?? voiceCompass) === voiceCompass;
+    const sharing = language ? t("voiceSharing", { name: language === voiceCompass ? t("compass") : language }) : t("voiceLocalOnly");
+    return `<h4>${t("voiceTitle")}</h4>
+      <p class="sheet-note voice-sharing" id="voice-sharing">${esc(sharing)}${usesCompass ? " " + t("voiceQuota") : ""}</p>
+      <p class="sheet-note">${t("voiceHint")}</p>
+      <div role="status">${esc(t(V.enabled ? "voice_" + V.phase : "voiceOff"))}</div>
+      ${V.error ? `<div role="alert" class="error-box">${esc(goText(V.error))}</div>` : ""}
+      <div class="sheet-actions">${V.enabled
+        ? `<button class="btn small danger" data-act="voice-disable">${t("voiceDisable")}</button>`
+        : `<button class="btn small primary" data-act="voice-enable" aria-describedby="voice-sharing" ${state.speech.ready ? "" : "disabled"}>${t("voiceEnable")}</button>`}</div>
+      ${voiceModelControls(V)}
+      <h4>${t("voiceBrowser")}</h4>
+      <p class="sheet-note">${t("voicePairHint")}</p>
+      <div class="sheet-actions">
+        ${secret ? `<button class="btn small" data-act="voice-copy">${t("voiceCopy")}</button>` : ""}
+        ${V.paired || secret ? `<button class="btn small danger" data-act="voice-unpair">${t("voiceUnpair")}</button>`
+          : `<button class="btn small" data-act="voice-pair">${t("voicePair")}</button>`}
+      </div>`;
+  }
+
+  function voiceModelControls(V) {
+    const models = new Set([voiceCompass, ...(state.models || []).filter((id) => /^[A-Za-z0-9][A-Za-z0-9_:.+/-]{0,127}$/.test(id))]);
+    const draft = ui.sheet.voiceDraft || {};
+    const busy = ui.sheet.voiceSaving || V.phase === "recording" || V.phase === "processing";
+    const choice = (field, label) => {
+      const value = draft[field] ?? V[field] ?? voiceCompass;
+      const missing = value && !models.has(value);
+      return `<label class="setting"><span>${t(label)}</span>
+        <select data-change="voice-model" data-id="${field}" aria-describedby="${label}-hint voice-provider" ${busy ? "disabled" : ""}>
+          ${[...models].map((id) => `<option value="${esc(id)}" ${id === value ? "selected" : ""}>${id === voiceCompass ? t("voiceCompass") : esc(id)}</option>`).join("")}
+          ${missing ? `<option selected disabled value="${esc(value)}">${t("voiceUnavailable")} · ${esc(value)}</option>` : ""}
+          <option value="" ${!value ? "selected" : ""}>${t("off")}</option>
+        </select></label>
+        <p id="${label}-hint" class="sheet-note">${t(label + "Hint")}</p>`;
+    };
+    return `<h4>${t("voiceModels")}</h4>
+      <div class="opts voice-models">
+        ${choice("model", "voiceModel")}
+        ${choice("vision_model", "voiceVision")}
+        <p id="voice-provider" class="sheet-note">${t("voiceProviderHint")}</p>
+        ${ui.sheet.voiceSaveError ? `<div role="alert" class="error-box">${esc(goText(ui.sheet.voiceSaveError))}</div>` : ""}
+        <button class="btn small" data-act="voice-save" ${busy || !Object.keys(draft).length ? "disabled" : ""}>${t("voiceSave")}</button>
+      </div>`;
+  }
+
+  function speechCudaControls(S) {
+    if (S.installing || !S.ready || (!S.cuda_available && !S.cuda_installed)) return "";
+    const installed = S.cuda_installed;
+    const note = installed ? t("speechCudaInstalled") : t("speechCudaOffer", { size: gb(S.cuda_bytes) });
+    const action = installed ? "ask-speech-cuda-remove" : "speech-cuda-install";
+    return `<section aria-labelledby="speech-cuda-title">
+      <h4 id="speech-cuda-title">${t("speechCuda")}</h4>
+      ${S.cuda_error ? `<div class="error-box" role="alert">${esc(goText(S.cuda_error))}</div>` : ""}
+      <p class="sheet-note" id="speech-cuda-note" role="status">${esc(note)}</p>
+      ${installed && !S.running && confirming("speech-cuda-remove")
+        ? confirmRow(t("speechCudaConfirm"), "speech-cuda-remove", t("speechCudaRemove"))
+        : `<div class="sheet-actions"><button class="btn small" data-act="${action}" aria-describedby="speech-cuda-note" ${S.running ? "disabled" : ""}>${t(installed ? "speechCudaRemove" : "speechCudaInstall")}</button></div>`}
+    </section>`;
+  }
+
+  function speechSheet() {
+    const S = state.speech;
+    const cuda = speechCudaControls(S);
+    return sheetHead(t("speechName"), t("speechHint"))
+      + statusBlock(speechInfo(S))
+      + (state.os === "darwin" ? `<p class="sheet-note">${t("speechMac")}</p>` : "")
+      + cuda
+      + voiceControls(state.voice)
+      + (S.has_files && !S.installing && !S.running && !state.voice?.enabled ? (confirming("speech-remove")
+        ? confirmRow(t(S.cuda_installed ? "speechRemoveAll" : "speechRemove"), "speech-remove", t("delete"))
+        : `<div class="${cuda ? "sheet-foot" : "sheet-actions end"}"><button class="btn small danger" data-act="ask-speech-remove">${t(cuda ? "speechRemoveFiles" : "removeFiles")}</button></div>`) : "");
+  }
+
   function modelsSection() {
     return `<section aria-labelledby="h-models">
       <div class="sec-head"><h2 id="h-models">${t("models")}</h2></div>
       <ul class="rows">
         ${modelRow("row-local", "local-open", state.local.engine === "lingloop" ? "L" : "B", state.local.engine === "lingloop" ? "--h:205;--s:45%;--l:36%" : "--h:150;--s:42%;--l:34%", state.local.model_name, localInfo(state.local))}
+        ${modelRow("row-speech", "speech-open", "W", "--h:205;--s:45%;--l:36%", t("speechName"), speechInfo(state.speech))}
         ${modelRow("row-d1", "d1-open", state.decision.id === "d1" ? "d1" : "C", "--h:336;--s:58%;--l:46%", decisionName(state.decision), d1Info(state.decision))}
       </ul>
     </section>`;
@@ -1216,6 +1405,7 @@
       case "account": html = accountSheet(s.name); break;
       case "compass": html = compassSheet(); break;
       case "local": html = localSheet(); break;
+      case "speech": html = speechSheet(); break;
       case "decision": html = decisionSheet(); break;
       case "settings": html = settingsSheet(); break;
       default: html = addSheet(s);
@@ -1345,6 +1535,51 @@
       case "local-quant": run(api("PATCH", "/local", { quant: el.dataset.quant })); break;
       case "ask-local-remove": ui.confirm = { type: "local-remove" }; reRender(); break;
       case "local-remove": ui.confirm = null; run(api("POST", "/local/remove", { format: state.local.format })); reRender(); break;
+      case "voice-enable": run(api("POST", "/voice/enable")); break;
+      case "voice-disable": run(api("POST", "/voice/disable")); break;
+      case "voice-save": {
+        const sheet = ui.sheet;
+        sheet.voiceSaving = true;
+        renderSheet();
+        try {
+          await api("PATCH", "/voice/models", sheet.voiceDraft);
+          Object.assign(state.voice, sheet.voiceDraft);
+          toast(t("voiceSaved"));
+        } catch (e) { sheet.voiceSaveError = e.message; }
+        delete sheet.voiceDraft;
+        sheet.voiceSaving = false;
+        renderSheet();
+        break;
+      }
+      case "voice-pair": {
+        const sheet = ui.sheet;
+        el.disabled = true;
+        try {
+          const result = await api("POST", "/voice/pair");
+          if (ui.sheet === sheet) { sheet.voiceKey = result.key; renderSheet(); }
+        } catch (e) { toast(e.message); el.disabled = false; }
+        break;
+      }
+      case "voice-copy": if (ui.sheet?.voiceKey) copy(ui.sheet.voiceKey); break;
+      case "voice-unpair":
+        delete ui.sheet.voiceKey;
+        run(api("POST", "/voice/unpair"));
+        reRender(); break;
+      case "speech-open": openSheet({ view: "speech" }, "row-speech"); break;
+      case "speech-install": run(api("POST", "/speech/install")); break;
+      case "speech-cancel": run(api("POST", "/speech/cancel")); break;
+      case "ask-speech-cuda-remove": ui.confirm = { type: "speech-cuda-remove" }; reRender(); break;
+      case "speech-cuda-install":
+      case "speech-cuda-remove":
+        ui.confirm = null;
+        el.disabled = true;
+        try { await api("POST", act === "speech-cuda-install" ? "/speech/cuda/install" : "/speech/cuda/remove"); }
+        catch (e) { toast(goText(e.message)); }
+        el.disabled = false;
+        reRender();
+        break;
+      case "ask-speech-remove": ui.confirm = { type: "speech-remove" }; reRender(); break;
+      case "speech-remove": ui.confirm = null; run(api("POST", "/speech/remove")); reRender(); break;
       case "d1-install": run(api("POST", "/decision/install")); break;
       case "d1-cancel": run(api("POST", "/decision/cancel")); break;
       case "d1-load": run(api("POST", "/decision/load")); break;
@@ -1396,6 +1631,16 @@
       case "local-vision": run(api("PATCH", "/local", { vision: v })); el.blur(); break;
       case "local-context": state.local_context_setting = parseInt(v, 10); run(api("PATCH", "/local", { context: parseInt(v, 10) })); el.blur(); break;
       case "local-autostart": run(api("PATCH", "/local", { auto_start: v })); break;
+      case "voice-model": {
+        const field = el.dataset.id;
+        delete ui.sheet.voiceSaveError;
+        const draft = ui.sheet.voiceDraft ||= {};
+        if (v === (state.voice[field] ?? voiceCompass)) delete draft[field];
+        else draft[field] = v;
+        el.blur();
+        renderSheet();
+        break;
+      }
     }
   });
 
@@ -1452,9 +1697,11 @@
     $app.innerHTML = `<header class="top"><img src="static/logo-64.png" alt="" width="34" height="34"><h1>WebBrain Companion</h1></header><p class="empty">${msg}</p>`;
   };
   function openView(view) {
-    if (view === "add") openSheet({ view: "pick" }, "btn-add");
+    if (view === "voice-models") openSheet({ view: "speech" }, "row-speech");
+    else if (view === "add") openSheet({ view: "pick" }, "btn-add");
     else if (view === "settings") openSheet({ view: "settings" }, "btn-settings");
     else if (view === "compass") openSheet({ view: "compass" }, "row-compass");
+    else if (view === "speech") openSheet({ view: "speech" }, "row-speech");
     else if (view === "local") openSheet({ view: "local" }, "row-local");
     else if (view === "decision") openSheet({ view: "decision" }, "row-d1");
     else if (view.startsWith("account:")) {

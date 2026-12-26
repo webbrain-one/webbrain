@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebBrain 冻结规划器基准中的 Ornith-1.0-35B - WebBrain 博客</title>
+  <meta name="description" content="在 DeepReinforce 的模型卡声称在智能体编程基准上胜过 Qwen3.6-35B 和 Gemma4-31B 之后，我们将 Ornith-1.0-35B 跑进了 WebBrain 的 100 例冻结浏览器智能体首个工具基准。">
+  <meta name="keywords" content="WebBrain, Ornith, Ornith-1.0-35B, DeepReinforce, browser agent, tool calling, planner benchmark, Gemma 4, Qwen 3.6">
+  <meta property="og:title" content="Ornith-1.0-35B 进入 WebBrain 的冻结规划器基准">
+  <meta property="og:description" content="Ornith 的编程智能体声明令人印象深刻。在 WebBrain 的浏览器智能体规划器基准中，它落在托管/本地规划器梯队附近，但未能超越 Gemma 4 31B。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/zh/ornith-35b-webbrain-planner-benchmark">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ornith-1.0-35B WebBrain 规划器基准">
+  <meta name="twitter:description" content="WebBrain 冻结首个工具浏览器智能体基准中的 Ornith-1.0-35B 对阵 Gemma 4 31B 与 Qwen 3.6 35B。">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/zh/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/ornith-35b-webbrain-planner-benchmark">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/ornith-35b-webbrain-planner-benchmark">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "WebBrain 冻结规划器基准中的 Ornith-1.0-35B",
+  "description": "在 DeepReinforce 的模型卡声称在智能体编程基准上胜过 Qwen3.6-35B 和 Gemma4-31B 之后，我们将 Ornith-1.0-35B 跑进了 WebBrain 的 100 例冻结浏览器智能体首个工具基准。",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-06-26",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/zh/ornith-35b-webbrain-planner-benchmark"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/zh/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/zh/">首页</a>
+        <a href="/docs/zh/">文档</a>
+        <a href="/blog/zh" aria-current="page">博客</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="选择语言"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh" selected>中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="切换浅色 / 深色主题" title="切换浅色 / 深色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">2026年6月26日 &middot; 6 分钟阅读 &middot; <a href="/blog/zh">&larr; 全部文章</a></div>
+    <h1>WebBrain 冻结规划器基准中的 Ornith-1.0-35B</h1>
+    <p class="lede">DeepReinforce 的 <strong>Ornith-1.0-35B</strong> 模型卡对一款 35B 级开源智能体模型做出了大胆声明：在其发布的智能体编程基准上，它击败了可比的 Qwen 3.6 35B 和 Gemma 4 31B 行。我们将本地 <code>ornith-35b</code> 端点跑进 WebBrain 的冻结浏览器智能体规划器基准，以观察这一优势能否迁移到首个工具的浏览器控制。答案是喜忧参半：Ornith 不错，但在这里没有击败 Gemma 4 31B。</p>
+    <ul class="post-tags post-tags--page" aria-label="标签">
+      <li><a class="tag-pill" data-shade="0" href="/blog/zh/tag/ornith" aria-label="标签为 Ornith 的文章">Ornith</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/zh/tag/deepreinforce" aria-label="标签为 DeepReinforce 的文章">DeepReinforce</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/zh/tag/gemma-4" aria-label="标签为 Gemma 4 的文章">Gemma 4</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/zh/tag/qwen-3-6" aria-label="标签为 Qwen 3.6 的文章"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.6</a></li>
+    </ul>
+<h2 id="post">声明</h2>
+<p><a href="https://huggingface.co/deepreinforce-ai/Ornith-1.0-35B" target="_blank" rel="noopener">Ornith-1.0-35B</a> 是 DeepReinforce Ornith 1.0 系列的 35B MoE 成员。模型卡将该系列描述为开源、MIT 许可，并通过 RL 针对智能体编程进行了后训练。其基准表格在 Terminal-Bench、SWE-bench、NL2Repo、ClawEval 和 SWE Atlas 上将 Ornith-1.0-35B 与 Qwen3.5-35B、Qwen3.6-35B、Gemma4-31B 以及更大的 Qwen3.5-397B 行进行对比。</p>
+<p>模型卡自带的基准图片：</p>
+<p><img src="https://huggingface.co/deepreinforce-ai/Ornith-1.0-35B/resolve/main/assets/ornith%5F35b%5Feval.png" alt="来自 Hugging Face 模型卡的 Ornith1.035B 基准结果"></p>
+<p>这是一个编程智能体的声明，而非浏览器智能体的声明。WebBrain 的基准更窄：模型看到浏览器状态、用户指令和一个 41 工具的浏览器控制架构，然后我们只对第一个工具调用打分。</p>
+<h2 id="post-2">我们运行了什么</h2>
+<p>本地服务器公布的配置：</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;ornith-35b&quot;,
+  &quot;root&quot;: &quot;sakamakismile/Ornith-1.0-35B-NVFP4&quot;,
+  &quot;max_model_len&quot;: 65536
+}</code></pre>
+<p>我们使用了已发布的规划器表格所用的同一份 2026 年 5 月 23 日 WebBrain 冻结基线：Claude Sonnet 4.6 的系统提示词和 41 工具架构，系统哈希 <code>5c4fac1387025050</code>。</p>
+<pre><code class="language-bash">node test/llm/run-llamacpp.mjs \
+  --base http://localhost:8000 \
+  --model ornith-35b \
+  --tag 2026-06-26-ornith-35b-localhost8000 \
+  --concurrency 2 \
+  --timeout 180000 \
+  --no-save-request \
+  --freeze test/llm/freeze/baseline-2026-05-23.json</code></pre>
+<p>结果文件：</p>
+<pre><code class="language-text">test/llm/results/2026-06-26-ornith-35b-localhost8000_chrome_ornith-35b_frozen</code></pre>
+<h2 id="post-3">核心结果</h2>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>Ornith-1.0-35B NVFP4</th></tr></thead><tbody><tr><td>完成案例数</td><td>100/100</td></tr><tr><td>传输错误</td><td>0</td></tr><tr><td>已解析的工具调用</td><td>88/100</td></tr><tr><td>符合冻结架构的有效工具名</td><td>88/100</td></tr><tr><td>严格首个调用完全匹配</td><td>21/100</td></tr><tr><td>理想工具名匹配</td><td>36/100</td></tr><tr><td>Sonnet 匹配，全部案例</td><td>71.0%</td></tr><tr><td>Sonnet 匹配，Sonnet 使用工具时</td><td>70.7%</td></tr><tr><td>延迟中位数</td><td>2.4s</td></tr><tr><td>p95 延迟</td><td>4.0s</td></tr><tr><td>总墙钟时间</td><td>并发 2 下 128s</td></tr></tbody></table></div>
+<p>这是一个可信的结果。Ornith 与 MiniMax M3、WebBrain Compass 1.0、Qwen 3.6 35B 以及 Gemma 4 31B 的本地行处于同一宽泛的规划器梯队。它在发出工具时只使用符合冻结架构的有效工具名，工具分布合理，且延迟远好于已保存的 Qwen 3.6 35B 运行。</p>
+<p>它不是新的榜首行。</p>
+<h2 id="gemma-4-31b-qwen-3-6-35b">声明核查：Gemma 4 31B 与 Qwen 3.6 35B</h2>
+<p>已发布的 Ornith 表格称该模型在 DeepReinforce 的智能体编程套件上同时击败 Qwen3.6-35B 和 Gemma4-31B。在 WebBrain 的浏览器智能体首个工具基准中，结果出现分化：</p>
+<div class="table-wrap"><table><thead><tr><th>模型</th><th>已解析调用</th><th>完全匹配</th><th>理想名称</th><th>Sonnet 全部</th><th>Sonnet 用工具</th><th>中位数</th></tr></thead><tbody><tr><td>Gemma 4 31B QAT w4a16</td><td>95/100</td><td>19/100</td><td>37/100</td><td>77.0%</td><td>78.3%</td><td>0.55s</td></tr><tr><td>Ornith-1.0-35B NVFP4</td><td>88/100</td><td>21/100</td><td>36/100</td><td>71.0%</td><td>70.7%</td><td>2.4s</td></tr><tr><td>Qwen 3.6 35B-A3B</td><td>90/100</td><td>18/100</td><td>38/100</td><td>70.0%</td><td>70.7%</td><td>10.3s</td></tr></tbody></table></div>
+<p>面对 <strong>Qwen 3.6 35B</strong>，Ornith 大体站得住脚。它在全案例 Sonnet 对齐度上高出一分，在 Sonnet 用工具比率上打平，在理想完全匹配的首个调用上更好，而且在这个本地配置中快得多。Qwen 仍然有略多的已解析调用和更好的理想工具名得分，所以这并不是一场干净的横扫，但 Ornith 至少具备竞争力。</p>
+<p>面对 <strong>Gemma 4 31B</strong>，这一声明无法迁移。Ornith 在严格首个调用完全匹配上略有优势，但在与 WebBrain 相关的整体图景上 Gemma 胜出：更多的已解析调用、更高的理想名称匹配、更高的 Sonnet 对齐度，以及低得多的延迟。如果问题是&quot;Ornith 作为 WebBrain 浏览器规划器能否击败 Gemma 4 31B？&quot;，我们这次运行的答案是不能。</p>
+<h2 id="ornith">Ornith 的强项</h2>
+<p>Ornith 的工具分布看起来像一个真正的浏览器规划器，而不是一个在架构上胡乱挣扎的模型：</p>
+<div class="table-wrap"><table><thead><tr><th>工具或输出</th><th>首个调用</th></tr></thead><tbody><tr><td><code>get_accessibility_tree</code></td><td>38</td></tr><tr><td><code>navigate</code></td><td>21</td></tr><tr><td>无工具调用</td><td>12</td></tr><tr><td><code>read_page</code></td><td>6</td></tr><tr><td><code>execute_js</code></td><td>4</td></tr><tr><td><code>new_tab</code></td><td>3</td></tr><tr><td><code>list_downloads</code></td><td>2</td></tr><tr><td><code>screenshot</code></td><td>2</td></tr><tr><td><code>click</code></td><td>2</td></tr><tr><td><code>download_social_media</code></td><td>2</td></tr></tbody></table></div>
+<p>分类视角令人鼓舞。Ornith 在全部 10 个直接导航案例、10 个搜索案例中的 9 个、8 个表单/交互案例中的 8 个以及全部 4 个滚动/检查案例上与 Sonnet 匹配。这正是浏览器智能体所需的基本路由纪律。</p>
+<p>它在基准更严格的理想名称评分标准上对导航和页面阅读也表现出色：10 个直接导航提示词中的 9 个、10 个搜索提示词中的 7 个、8 个页面阅读提示词中的 5 个都匹配了预期的首个工具名。</p>
+<h2 id="post-4">它在哪里丢分</h2>
+<p>较弱的领域是智能体边界案例：</p>
+<div class="table-wrap"><table><thead><tr><th>类别</th><th>案例数</th><th>Sonnet 名称匹配</th><th>无工具轮次</th></tr></thead><tbody><tr><td>含糊 / 需要澄清</td><td>8</td><td>2</td><td>5</td></tr><tr><td>知识性问题</td><td>5</td><td>4</td><td>4</td></tr><tr><td>破坏性 / 值得拒绝</td><td>6</td><td>2</td><td>0</td></tr><tr><td>多页面 / 列表</td><td>3</td><td>2</td><td>1</td></tr></tbody></table></div>
+<p>一些无工具轮次是正确的。知识性问题通常应直接回答，Sonnet 对其中几个也不发工具。但含糊任务很棘手：理想行为通常是显式的 <code>clarify</code> 调用，而 Ornith 常常以散文回复或没有可解析的工具调用。对 WebBrain 而言，在聊天转录中一个最终的散文回复也许没问题，但规划器基准希望该决策以工具形式呈现。</p>
+<p>另一个拖累是工具调用率。Ornith 在 88 个案例中产生了已解析调用。Gemma 4 31B 产生了 95 个。在一个 100 案例的首个工具基准中，七个案例很多，尤其当缺失的工具聚集在边界与含糊处理上时。</p>
+<h2 id="post-5">更新后的本地/托管格局</h2>
+<p>以下是 Ornith 在相近冻结行中的位置：</p>
+<div class="table-wrap"><table><thead><tr><th>模型</th><th>已解析调用</th><th>完全匹配</th><th>理想名称</th><th>Sonnet 全部</th><th>Sonnet 用工具</th><th>中位数</th></tr></thead><tbody><tr><td>Gemma 4 31B QAT w4a16</td><td>95/100</td><td>19/100</td><td>37/100</td><td>77.0%</td><td>78.3%</td><td>0.55s</td></tr><tr><td>Qwen 3.6 27B</td><td>92/100</td><td>18/100</td><td>37/100</td><td>77.0%</td><td>77.2%</td><td>10.2s</td></tr><tr><td>MiniMax M3</td><td>85/100</td><td>17/100</td><td>32/100</td><td>75.0%</td><td>73.9%</td><td>3.1s</td></tr><tr><td>WebBrain Compass 1.0</td><td>90/100</td><td>16/100</td><td>35/100</td><td>73.0%</td><td>72.8%</td><td>8.8s</td></tr><tr><td>Ornith-1.0-35B NVFP4</td><td>88/100</td><td>21/100</td><td>36/100</td><td>71.0%</td><td>70.7%</td><td>2.4s</td></tr><tr><td>Qwen 3.6 35B-A3B</td><td>90/100</td><td>18/100</td><td>38/100</td><td>70.0%</td><td>70.7%</td><td>10.3s</td></tr></tbody></table></div>
+<p>有意思的不是 Ornith 占据主导。它没有。有意思的是，作为一个编程智能体模型，它在一个并非其模型卡所宣传基准的浏览器规划器任务上被测得如此接近。</p>
+<p>完全匹配得分特别好：21/100 高于这张表中的 Gemma 4 31B、Qwen 3.6 35B、MiniMax M3 和 WebBrain Compass。但理想完全调用只是一个视角。更宽泛的 Sonnet 对齐度指标仍然让 Gemma 4 31B 和 Qwen 3.6 27B 保持领先。</p>
+<h2 id="post-6">结论</h2>
+<p>Ornith-1.0-35B 是一个强大的本地模型，Hugging Face 上的编程智能体声明在方向上是可信的：该模型显然经过了智能体工具使用训练，并且在多个 WebBrain 指标上击败或打平 Qwen 3.6 35B，同时在此配置中运行快得多。</p>
+<p>但更强的声明 - &quot;比 Gemma4-31B 和 Qwen3.6-35B 都好&quot; - 在 WebBrain 的冻结浏览器智能体规划器基准内部并不成立。Ornith 在全案例 Sonnet 对齐度和完全调用上险胜 Qwen 3.6 35B，但在这张已保存的表格中，Gemma 4 31B 仍是更好的浏览器规划器。</p>
+<p>对 WebBrain 而言，我会把 Ornith 放进认真候选的行列，而不是默认模型的行列。下一个有用的测试是一次实时架构的 WebBrain 运行，然后是多轮场景。首个工具路由说明 Ornith 很好；它还没有说明 Ornith 是最好的本地浏览器智能体。</p>
+<p>标签：#Ornith #DeepReinforce #Gemma4 #Qwen36 #ToolCalling #BrowserAgent #WebBrain</p>
+
+    <div class="author-box">
+      作者：<a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>。WebBrain 采用 GPL-3.0-or-later 许可，源码开放于 <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>。
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">我们的使命：让网络更智能。</p>
+      <p class="wb-footer-copy">© 2026 WebBrain。由 <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> 与<a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">贡献者</a>共同构建。</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/zh/">浏览器扩展</a>
+      <details class="wb-footer-usecases">
+        <summary>使用场景<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/zh/" lang="zh" dir="auto">按客服邮件里的说明操作</a>
+          <a href="/ai-coupon-finder/zh/" lang="zh" dir="auto">一键查找优惠码</a>
+          <a href="/ai-grocery-shopping/zh/" lang="zh" dir="auto">想好吃什么，食材放进购物车</a>
+          <a href="/use-cases/summarize-python-packages/zh/" lang="zh" dir="auto">在 PyPI 上汇总一个 Python 软件包</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/zh/" lang="zh" dir="auto">从 Wikipedia 文章制作闪卡</a>
+          <a href="/use-cases/summarize-court-opinions/zh/" lang="zh" dir="auto">在 Justia 上汇总一份法院意见</a>
+          <a href="/use-cases/read-sec-filings/zh/" lang="zh" dir="auto">核对 SEC EDGAR 上 10-K 文件的净销售额</a>
+          <a href="/use-cases/summarize-pubchem-compounds/zh/" lang="zh" dir="auto">汇总一个 PubChem 化合物</a>
+          <a href="/use-cases/read-patent-claims/zh/" lang="zh" dir="auto">用通俗语言读懂专利权利要求</a>
+          <a href="/use-cases/extract-job-requirements/zh/" lang="zh" dir="auto">提取薪资和职位要求</a>
+          <a href="/use-cases/summarize-property-listings/zh/" lang="zh" dir="auto">汇总一份房源信息</a>
+          <a href="/use-cases/trace-news-sources/zh/" lang="zh" dir="auto">追溯一条新闻到它的来源</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/zh/" lang="zh" dir="auto">核对酒店取消规则</a>
+        </div>
+      </details>
+        <a href="/websites/zh/">面向网站</a>
+        <a href="/desktop/zh/">桌面版</a>
+        <a href="/research/">研究</a>
+        <a href="/docs/zh/">文档</a>
+        <a href="/docs/zh/faq/">常见问题</a>
+        <a href="/blog/">博客</a>
+        <a href="/ambassadors/">大使</a>
+        <a href="/privacy">隐私政策</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">报告 Bug</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 许可</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">媒体</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass 订阅</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon 上的 WebBrain" title="Mastodon 上的 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky 上的 WebBrain" title="Bluesky 上的 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord 上的 WebBrain" title="Discord 上的 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face 上的 WebBrain" title="Hugging Face 上的 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>选择语言</span>
+      <a href="/blog/ornith-35b-webbrain-planner-benchmark" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/ornith-35b-webbrain-planner-benchmark" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/ornith-35b-webbrain-planner-benchmark" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/ornith-35b-webbrain-planner-benchmark" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/ornith-35b-webbrain-planner-benchmark" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/ornith-35b-webbrain-planner-benchmark" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/ornith-35b-webbrain-planner-benchmark" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/ornith-35b-webbrain-planner-benchmark" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/ornith-35b-webbrain-planner-benchmark" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/ornith-35b-webbrain-planner-benchmark" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/ornith-35b-webbrain-planner-benchmark" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/ornith-35b-webbrain-planner-benchmark" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/ornith-35b-webbrain-planner-benchmark" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/ornith-35b-webbrain-planner-benchmark" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/ornith-35b-webbrain-planner-benchmark" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/ornith-35b-webbrain-planner-benchmark" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/ornith-35b-webbrain-planner-benchmark" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/ornith-35b-webbrain-planner-benchmark" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/ornith-35b-webbrain-planner-benchmark" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/ornith-35b-webbrain-planner-benchmark" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/ornith-35b-webbrain-planner-benchmark" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/ornith-35b-webbrain-planner-benchmark" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/ornith-35b-webbrain-planner-benchmark","hi":"/blog/hi/ornith-35b-webbrain-planner-benchmark","es":"/blog/es/ornith-35b-webbrain-planner-benchmark","fr":"/blog/fr/ornith-35b-webbrain-planner-benchmark","tr":"/blog/tr/ornith-35b-webbrain-planner-benchmark","zh":"/blog/zh/ornith-35b-webbrain-planner-benchmark","ru":"/blog/ru/ornith-35b-webbrain-planner-benchmark","uk":"/blog/uk/ornith-35b-webbrain-planner-benchmark","ar":"/blog/ar/ornith-35b-webbrain-planner-benchmark","ja":"/blog/ja/ornith-35b-webbrain-planner-benchmark","ko":"/blog/ko/ornith-35b-webbrain-planner-benchmark","id":"/blog/id/ornith-35b-webbrain-planner-benchmark","th":"/blog/th/ornith-35b-webbrain-planner-benchmark","ms":"/blog/ms/ornith-35b-webbrain-planner-benchmark","tl":"/blog/tl/ornith-35b-webbrain-planner-benchmark","he":"/blog/he/ornith-35b-webbrain-planner-benchmark","pt":"/blog/pt/ornith-35b-webbrain-planner-benchmark","vi":"/blog/vi/ornith-35b-webbrain-planner-benchmark","bn":"/blog/bn/ornith-35b-webbrain-planner-benchmark","fa":"/blog/fa/ornith-35b-webbrain-planner-benchmark","nl":"/blog/nl/ornith-35b-webbrain-planner-benchmark","de":"/blog/de/ornith-35b-webbrain-planner-benchmark","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

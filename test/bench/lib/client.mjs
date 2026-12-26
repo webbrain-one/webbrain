@@ -87,6 +87,7 @@ export async function callChatCompletion({
 
   let attempts = 0;
   let lastError = null;
+  let timedOut = false;
   const retrySet = new Set(retryStatuses);
 
   while (attempts <= retryMax) {
@@ -140,6 +141,7 @@ export async function callChatCompletion({
       };
     } catch (err) {
       lastError = String(err?.message || err);
+      timedOut = err?.name === 'TimeoutError';
       if (attempts <= retryMax) {
         await new Promise(r => setTimeout(r, retryDelayMs * attempts));
         continue;
@@ -151,6 +153,7 @@ export async function callChatCompletion({
     ok: false,
     status: 0,
     error: lastError || 'request_failed',
+    timedOut,
     latencyMs: 0,
     attempts,
     request: body,

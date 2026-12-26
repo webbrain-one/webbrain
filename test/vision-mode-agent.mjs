@@ -10,6 +10,13 @@ import { withoutFixedChoiceAnswers } from './semantic-decision-stub.mjs';
 import { cdpClient } from '../src/chrome/src/cdp/cdp-client.js';
 
 const PAGE = 'https://owned.example.test/form';
+// A stored training frame is the captured frame itself, so the fake scene frame
+// has to be encodable exactly like a real capture is.
+const storedFrame = (width, height) => ({
+  width, height,
+  getContext: () => ({ drawImage() {}, getImageData: (_x, _y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4), width: w, height: h }) }),
+  convertToBlob: async ({ type }) => new Blob([Buffer.from('UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=', 'base64')], { type }),
+});
 const area = { get: async () => ({}), set: async () => {}, remove: async () => {} };
 const api = {
   storage: { local: area, session: area, onChanged: { addListener() {} } },
@@ -152,7 +159,7 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
       // Platform layer: the fake scene instead of CDP / captureTab.
       _visionPlatformProbe: async () => ({ cssWidth: scene.cssWidth, cssHeight: scene.cssHeight, scrollX: scene.scrollX, scrollY: scene.scrollY, devicePixelRatio: scene.devicePixelRatio, url: scene.url }),
       _visionPlatformCapture: async (_tab, options) => { scene.captures++; return `fake:${JSON.stringify(options.cssRegion || null)}`; },
-      _visionRasterize: async (_dataUrl, width, height) => ({ canvas: { width, height }, pixels: scene.render(width, height), width, height, sourceWidth: width * scene.devicePixelRatio, sourceHeight: height * scene.devicePixelRatio }),
+      _visionRasterize: async (_dataUrl, width, height) => ({ canvas: storedFrame(width, height), pixels: scene.render(width, height), width, height, sourceWidth: width * scene.devicePixelRatio, sourceHeight: height * scene.devicePixelRatio }),
       _visionEncodeRegion: async (canvas, region, options) => {
         const w = region ? region.width : canvas.width; const h = region ? region.height : canvas.height;
         return { dataUrl: `data:${options.mimeType};base64,${Buffer.from(`${w}x${h}`).toString('base64')}`, mimeType: options.mimeType, bytes: w * h, width: w, height: h };
@@ -178,9 +185,9 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
     };
     return { agent, requests, dispatched, platform, scene, provider: scripted };
   }
-  const runLoop = (agent, tab, streaming, text = 'Fill the form.') => streaming
-    ? agent.processMessageStream(tab, text, () => {}, 'act', { detachedRequestId: `vision-${tab}` })
-    : agent.processMessage(tab, text, () => {}, 'act', [], { detachedRequestId: `vision-${tab}` });
+  const runLoop = (agent, tab, streaming, text = 'Fill the form.', onUpdate = () => {}) => streaming
+    ? agent.processMessageStream(tab, text, onUpdate, 'act', { detachedRequestId: `vision-${tab}` })
+    : agent.processMessage(tab, text, onUpdate, 'act', [], { detachedRequestId: `vision-${tab}` });
   const visionMessages = messages => messages.filter(message => message.webbrainVisionFrame);
   const imageCount = message => (Array.isArray(message.content) ? message.content.filter(block => block.type === 'image_url').length : 0);
   const textOf = message => (Array.isArray(message.content) ? message.content.filter(block => block.type === 'text').map(block => block.text).join('\n') : String(message.content || ''));
@@ -1198,6 +1205,86 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
     assert.equal(refused.length, 3, 'the third identical refusal stopped it');
     assert.equal(ctx.dispatched.filter(entry => entry.name === 'click').length, 0);
     assert.match(JSON.stringify(result), /refused the same action three times/);
+  });
+
+  for (const site of ['X', 'Bluesky']) {
+    test(`${build}: ${site} unresolved publication clicks stop across marks, zoom drift and intervening tools`, async () => {
+      const scene = createScene({ cssWidth: 984, cssHeight: 745 });
+      const [cx, cy] = site === 'X' ? [672, 584] : [696, 179];
+      const original = scene.probe;
+      scene.probe = request => request.listCandidates
+        ? { candidates: [{ role: 'button', label: 'Follow example', cx, cy, rect: { x: cx - 35, y: cy - 14, w: 70, h: 28 } }] }
+        : original(request);
+      const sequence = site === 'X'
+        ? ['mark', 'zoom', 'point', 'list_webmcp_tools', 'take_screenshot', 'mark']
+        : ['mark', 'press_keys', 'mark', 'zoom', 'point'];
+      const ctx = runAgent((step, messages) => {
+        const action = sequence[step - 1];
+        if (!action) return { content: 'Should have stopped.' };
+        if (action === 'mark') {
+          const mark = messages.map(textOf).join('\n').match(/([fp]\d+:\d+) button "Follow example"/)?.[1];
+          assert.ok(mark);
+          return { toolCalls: [call('click_at', { mark })] };
+        }
+        if (action === 'zoom') return { toolCalls: [call('zoom', { x: cx - 50, y: cy - 30, width: 100, height: 60 })] };
+        if (action === 'point') {
+          const image = messages.map(textOf).join('\n').match(/UNTRUSTED ZOOM (z\d+)/)?.[1];
+          assert.ok(image);
+          return { toolCalls: [call('click_at', { x: site === 'X' ? 91 : 100, y: site === 'X' ? 61 : 59, image })] };
+        }
+        return { toolCalls: [call(action, action === 'press_keys' ? { key: 'Tab' } : {})] };
+      }, { scene, onDispatch: name => {
+        if (name === 'press_keys') scene.rects.push({ x: 50, y: 10, w: 80, h: 20, color: [20, 30, 40] });
+      } });
+      const refused = [];
+      ctx.agent._workflowPreSubmitDispatchBlock = async (_tab, name, args) => {
+        if (name !== 'click') return null;
+        refused.push(args);
+        return { success: false, dispatched: false, noDispatch: true, socialPublicationGuard: true, targetUnresolved: true, error: 'Unidentified control.' };
+      };
+      const notices = [];
+      const result = await runLoop(ctx.agent, nextTab++, false, 'Follow example.', (type, data) => {
+        if (type === 'guard_supervision_notice') notices.push({ reason: data.reason, refusals: refused.length, decisions: ctx.requests.length });
+      });
+      assert.deepEqual(notices, [{ reason: 'action_guard_refusal', refusals: 1, decisions: 1 }],
+        'notify once on the first refusal, before the next model call');
+      assert.equal(refused.length, 3);
+      assert.ok(refused.some(p => p.x !== cx || p.y !== cy), 'a zoom lands a few pixels off the mark');
+      assert.equal(ctx.dispatched.some(c => c.name === 'click'), false);
+      assert.match(JSON.stringify(result), /refused the same action three times/);
+      assert.equal(ctx.requests.length, sequence.length);
+    });
+  }
+
+  test(`${build}: unresolved clicks get a fresh budget for a different control, page, or successful action`, () => {
+    const agent = new Agent({});
+    const tab = nextTab++;
+    const point = { x: 210, y: 110, coordinate_space: 'css' };
+    const refusal = { success: false, dispatched: false, noDispatch: true, socialPublicationGuard: true, targetUnresolved: true };
+    const target = { cx: 210, cy: 110, role: 'button', name: 'Example A' };
+    const session = { keyframe: { url: PAGE }, clickScreenVersion: 1, clickMarks: { targets: new Map([['f1:1', target]]) } };
+    agent._visionRunState = () => ({ active: true });
+    agent._visionSessions = new Map([[tab, session]]);
+    const refuse = () => agent._noteRefusalWithoutDispatch(tab, 'click', point, refusal);
+    const through = name => agent._resetRefusalsAfterDispatch(agent._guardRunState(tab), name, {});
+    for (const change of [
+      () => { target.name = 'Example B'; },
+      () => { session.keyframe.url = PAGE + '/other'; },
+      () => { through('click'); },
+      () => { session.clickMarks = null; },
+      () => { session.clickScreenVersion++; },
+      () => { point.x += 50; },
+      () => { agent.currentRunId.set(tab, 'next'); },
+    ]) {
+      assert.equal(refuse(), null);
+      assert.equal(refuse(), null);
+      through('read_page');
+      change();
+    }
+    assert.equal(refuse(), null);
+    assert.equal(refuse(), null);
+    assert.match(refuse(), /refused the same action three times/);
+    assert.equal(refuse(), null, 'a recovery starts fresh');
   });
 
   test(`${build}: refusals stop counting once an action goes through`, () => {

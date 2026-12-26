@@ -7,9 +7,18 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 for (const browser of ['chrome', 'firefox']) {
   const prefix = path.join(ROOT, 'src', browser, 'src');
-  const { ADDITIONAL_PROVIDER_DEFAULTS, ADDITIONAL_PROVIDER_UI } = await import(
+  const { ADDITIONAL_PROVIDER_DEFAULTS, ADDITIONAL_PROVIDER_UI, usesInceptionDirectEndpoint } = await import(
     pathToFileURL(path.join(prefix, 'providers', 'provider-catalog.js')).href
   );
+
+  const inception = ADDITIONAL_PROVIDER_DEFAULTS.inception;
+  assert.equal(inception.enabled, false);
+  assert.equal(inception.baseUrl, 'https://api.inceptionlabs.ai/v1');
+  assert.equal(usesInceptionDirectEndpoint('inception', inception.baseUrl), true);
+  assert.equal(usesInceptionDirectEndpoint('inception', ` ${inception.baseUrl}/ `), true);
+  assert.equal(usesInceptionDirectEndpoint('inception', 'https://custom.example/v1'), false);
+  assert.equal(usesInceptionDirectEndpoint('inception', ''), false);
+  assert.equal(usesInceptionDirectEndpoint('inference', inception.baseUrl), false);
 
   const apiRoute = ADDITIONAL_PROVIDER_DEFAULTS['api-route'];
   assert.equal(apiRoute.type, 'openai');
@@ -115,6 +124,88 @@ for (const browser of ['chrome', 'firefox']) {
   );
   assert.ok(providerIconUrl('straitly').endsWith('/straitly.svg'));
 
+  const bf16 = ADDITIONAL_PROVIDER_DEFAULTS.bf16;
+  assert.equal(bf16.type, 'openai', `${browser}: bf16.ai must use the OpenAI-compatible adapter`);
+  assert.equal(bf16.baseUrl, 'https://api.bf16.ai/v1', `${browser}: bf16.ai endpoint changed`);
+  assert.equal(bf16.model, 'deepseek/deepseek-v4.1-flash-uncensored');
+  assert.equal(bf16.contextWindow, 1048576);
+  assert.equal(bf16.maxOutputTokens, 131072);
+  assert.equal(bf16.testConnectionMaxTokens, 48);
+  assert.equal(bf16.enabled, false);
+  assert.equal(bf16.apiKey, '');
+  assert.equal(bf16.supportsVision, true);
+  assert.equal(bf16.supportsTools, true);
+  assert.equal(bf16.supportsAskStreaming, true);
+  assert.equal(bf16.supportsStreamUsageOptions, false);
+  assert.equal(bf16.apiKeyUrl, 'https://bf16.ai/dashboard/keys');
+  assert.equal(ADDITIONAL_PROVIDER_UI.bf16.apiKeyPlaceholder, 'sk-bf16-v1-...');
+  assert.equal(bf16.inputCostPerMillionUsd, 0.24);
+  assert.equal(bf16.cacheReadCostPerMillionUsd, 0.045);
+  assert.equal(bf16.outputCostPerMillionUsd, 0.9);
+  assert.deepEqual(
+    ADDITIONAL_PROVIDER_UI.bf16.suggestions,
+    [
+      'deepseek/deepseek-v4.1-flash-uncensored',
+      'deepseek/deepseek-v4.1-flash-uncensored-fast',
+      'qwen/qwen4-35b-a3b-uncensored',
+      'zai-org/glm-5.3-flash-uncensored',
+      'zai-org/glm-5.3-uncensored',
+      'moonshotai/kimi-k3.1-pro-uncensored',
+      'bf16/auto',
+      'bf16/auto:fast',
+      'bf16/auto:coding',
+      'bf16/auto:reasoning',
+    ],
+  );
+  assert.ok(providerIconUrl('bf16').endsWith('/bf16.svg'));
+
+  const gmicloud = ADDITIONAL_PROVIDER_DEFAULTS.gmicloud;
+  assert.equal(gmicloud.type, 'openai', `${browser}: GMI Cloud must use the OpenAI-compatible adapter`);
+  assert.equal(gmicloud.category, 'router');
+  assert.equal(gmicloud.baseUrl, 'https://api.gmi-serving.com/v1', `${browser}: GMI Cloud endpoint changed`);
+  assert.equal(gmicloud.model, 'zai-org/GLM-5.3-Flash');
+  assert.equal(gmicloud.contextWindow, 1048576);
+  assert.equal(gmicloud.enabled, false);
+  assert.equal(gmicloud.apiKey, '');
+  assert.equal(gmicloud.supportsVision, true);
+  assert.equal(gmicloud.supportsTools, true);
+  assert.equal(gmicloud.supportsAskStreaming, true);
+  assert.equal(gmicloud.supportsStreamUsageOptions, false);
+  assert.equal(gmicloud.apiKeyUrl, 'https://console.gmicloud.ai/user-setting/ie/api-keys');
+  assert.equal(gmicloud.inputCostPerMillionUsd, 0.075);
+  assert.equal(gmicloud.cacheReadCostPerMillionUsd, 0.015);
+  assert.equal(gmicloud.outputCostPerMillionUsd, 0.25);
+  assert.deepEqual(
+    ADDITIONAL_PROVIDER_UI.gmicloud.suggestions,
+    [
+      'zai-org/GLM-5.3-Flash',
+      'MiniMaxAI/MiniMax-M3.1-Flash',
+      'moonshotai/kimi-k3.1-pro',
+      'deepseek-ai/DeepSeek-V4-Flash',
+      'zai-org/GLM-5.3',
+    ],
+  );
+  assert.ok(providerIconUrl('gmicloud').endsWith('/gmicloud.svg'));
+
+  const flatkey = ADDITIONAL_PROVIDER_DEFAULTS.flatkey;
+  assert.equal(flatkey.type, 'openai', `${browser}: Flatkey must use the OpenAI-compatible adapter`);
+  assert.equal(flatkey.category, 'router');
+  assert.equal(flatkey.baseUrl, 'https://router.flatkey.ai/v1', `${browser}: Flatkey endpoint changed`);
+  assert.equal(flatkey.model, 'deepseek-v4-1-flash-1214');
+  assert.equal(flatkey.contextWindow, 1000000);
+  assert.equal(flatkey.enabled, false);
+  assert.equal(flatkey.apiKey, '');
+  assert.equal(flatkey.supportsVision, true);
+  assert.equal(flatkey.supportsTools, true);
+  assert.equal(flatkey.supportsAskStreaming, true);
+  assert.equal(flatkey.supportsStreamUsageOptions, false);
+  assert.equal(flatkey.apiKeyUrl, 'https://console.flatkey.ai/keys');
+  assert.deepEqual(
+    ADDITIONAL_PROVIDER_UI.flatkey.suggestions,
+    ['deepseek-v4-1-flash-1214', 'qwen3.8-max', 'qwen3.8-flash', 'glm-5.3'],
+  );
+  assert.ok(providerIconUrl('flatkey').endsWith('/flatkey.svg'));
+
   const atlara = ADDITIONAL_PROVIDER_DEFAULTS.atlara;
   assert.equal(atlara.type, 'openai', `${browser}: Atlara must use the OpenAI-compatible adapter`);
   assert.equal(atlara.baseUrl, 'https://api.atlara.ai/v1', `${browser}: Atlara endpoint changed`);
@@ -153,6 +244,21 @@ for (const browser of ['chrome', 'firefox']) {
   assert.deepEqual(ADDITIONAL_PROVIDER_UI.kunavo.suggestions, ['claude-haiku-4-5', 'claude-sonnet-4-6']);
   assert.ok(providerIconUrl('kunavo').endsWith('/kunavo.svg'));
 
+  const niceai = ADDITIONAL_PROVIDER_DEFAULTS.niceai;
+  assert.equal(niceai.type, 'openai');
+  assert.equal(niceai.baseUrl, 'https://api.niceai.dev/v1');
+  assert.equal(niceai.model, 'gpt-6.2-sol');
+  assert.equal(niceai.enabled, false);
+  assert.equal(niceai.apiKey, '');
+  assert.equal(niceai.apiKeyUrl, 'https://niceai.dev/keys');
+  assert.equal(niceai.supportsVision, true);
+  assert.equal(niceai.supportsTools, true);
+  assert.equal(niceai.supportsAskStreaming, true);
+  assert.equal(niceai.inputCostPerMillionUsd, undefined);
+  assert.equal(niceai.outputCostPerMillionUsd, undefined);
+  assert.deepEqual(ADDITIONAL_PROVIDER_UI.niceai.suggestions, ['gpt-6.2-sol', 'gpt-6.3-astra', 'gpt-6.2-astra', 'gpt-6.1-sol', 'gpt-6-sol', 'gpt-6-astra']);
+  assert.ok(providerIconUrl('niceai').endsWith('/niceai.svg'));
+
   const llmtr = ADDITIONAL_PROVIDER_DEFAULTS.llmtr;
   assert.equal(llmtr.type, 'openai', `${browser}: LLMTR must use the OpenAI-compatible adapter`);
   assert.equal(llmtr.baseUrl, 'https://llmtr.com/v1', `${browser}: LLMTR endpoint changed`);
@@ -168,6 +274,23 @@ for (const browser of ['chrome', 'firefox']) {
   assert.deepEqual(
     ADDITIONAL_PROVIDER_UI.llmtr.suggestions,
     ['qwen/qwen3.8-flash', 'qwen/qwen3.8-max', 'mistral/mistral-large-4', 'qwen/qwen3.8-27b-free'],
+  );
+
+  const hopscotch = ADDITIONAL_PROVIDER_DEFAULTS.hopscotch;
+  assert.equal(hopscotch.type, 'openai', `${browser}: Hopscotch must use the OpenAI-compatible adapter`);
+  assert.equal(hopscotch.baseUrl, 'https://api.hopscotchlabs.ai/v1', `${browser}: Hopscotch endpoint changed`);
+  assert.equal(hopscotch.model, 'z-ai/glm-5.3');
+  assert.equal(hopscotch.contextWindow, 1000000);
+  assert.equal(hopscotch.enabled, false);
+  assert.equal(hopscotch.apiKey, '');
+  assert.equal(hopscotch.supportsVision, false);
+  assert.equal(hopscotch.supportsTools, true);
+  assert.equal(hopscotch.supportsAskStreaming, true);
+  assert.equal(hopscotch.apiKeyUrl, 'https://platform.hopscotchlabs.ai/keys');
+  assert.ok(providerIconUrl('hopscotch').endsWith('/hopscotch.svg'));
+  assert.deepEqual(
+    ADDITIONAL_PROVIDER_UI.hopscotch.suggestions,
+    ['z-ai/glm-5.3', 'google-aistudio/gemini-4-neon', 'anthropic/claude-sonnet-4-6', 'anthropic/claude-haiku-4-5-20251001'],
   );
 
   const aigrow = ADDITIONAL_PROVIDER_DEFAULTS.aigrow;
@@ -244,6 +367,7 @@ for (const browser of ['chrome', 'firefox']) {
   assert.deepEqual(providerCategories('privatemode-ai', ADDITIONAL_PROVIDER_DEFAULTS['privatemode-ai']), ['local', 'private']);
 
   const uncensoredCatalogExpectations = [
+    ['bf16', 'https://api.bf16.ai/v1', 'deepseek/deepseek-v4.1-flash-uncensored', ['router', 'private', 'uncensored']],
     ['bitcoin-com-ai', 'https://ai.bitcoin.com/api/v1', 'deepseek/deepseek-v4.1-flash-abliterated', ['router', 'uncensored']],
     ['dagon', 'https://inference.dagon.so/v1', 'deepseek-v4.1-flash-abliterated', ['router', 'private', 'uncensored']],
     ['experientiallabs', 'https://api.experientiallabs.ai/v1', 'gpt-6-luna', ['router', 'private', 'uncensored']],
@@ -260,6 +384,7 @@ for (const browser of ['chrome', 'firefox']) {
     ['redpill', 'https://api.redpill.ai/v1', 'phala/deepseek-v4.1-flash-1017-uncensored', ['router', 'private', 'uncensored']],
     ['refuseless', 'https://api.refuseless.com/v1', 'deepseek-v4.1-flash-abliterated', ['cloud', 'uncensored']],
     ['routerhub', 'https://api.routerhub.ai/v1', 'deepseek/deepseek-v4.1-flash', ['router', 'uncensored']],
+    ['scrokroad', 'https://api.scrokroad.com/v1', 'deepseek-v4.1-flash-uncensored', ['cloud', 'uncensored']],
     ['silkcompute', 'https://api.silkcompute.com/v1', 'deepseek-v4.1-flash-1017-uncensored', ['cloud', 'private', 'uncensored']],
     ['uncensoredai', 'https://uncensoredai.click/v1', 'DeepSeek_V4.1_Flash_1017_Fast_Uncensored', ['cloud', 'uncensored']],
     ['uncensoredlabs', 'https://uncensoredlabs.dev/v1', 'deepseek-v4.1-flash-1017-abliterated', ['cloud', 'uncensored']],
@@ -296,9 +421,13 @@ for (const browser of ['chrome', 'firefox']) {
   assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.notholy.supportsVision, true, `${browser}: NotHoly Vector Flash 1214 takes image input`);
   assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.notholy.maxOutputTokens, 131072, `${browser}: NotHoly maxOutputTokens mismatch`);
   assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.notholy.inputCostPerMillionUsd, 0.14, `${browser}: NotHoly input pricing mismatch`);
-  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.notholy.cacheReadCostPerMillionUsd, 0.024, `${browser}: NotHoly cache-read pricing mismatch`);
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.notholy.cacheReadCostPerMillionUsd, 0.027, `${browser}: NotHoly cache-read pricing mismatch`);
   assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.notholy.outputCostPerMillionUsd, 0.52, `${browser}: NotHoly output pricing mismatch`);
   assert.equal(ADDITIONAL_PROVIDER_UI.notholy.apiKeyPlaceholder, 'nh_live_...', `${browser}: NotHoly key placeholder mismatch`);
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.scrokroad.supportsStreamUsageOptions, true, `${browser}: Scrokroad stream usage options mismatch`);
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.scrokroad.maxOutputTokens, 32768, `${browser}: Scrokroad maxOutputTokens mismatch`);
+  assert.equal(ADDITIONAL_PROVIDER_UI.scrokroad.apiKeyPlaceholder, 'sk_sr_...', `${browser}: Scrokroad key placeholder mismatch`);
+  assert.ok(ADDITIONAL_PROVIDER_UI.scrokroad.suggestions.includes('glm-5.4-uncensored'), `${browser}: Scrokroad GLM-5.4 suggestion missing`);
 
   const manager = fs.readFileSync(path.join(prefix, 'providers', 'manager.js'), 'utf8');
   assert.match(manager, /LOCAL_MODEL_LIST_PROVIDER_IDS = \[[^\]]*'freebuff2api'/, `${browser}: Freebuff2API model discovery is not enabled`);
@@ -365,6 +494,120 @@ for (const browser of ['chrome', 'firefox']) {
         `${browser}: resolve Impact Relay vision for ${model}`);
     }
     await providers.updateProvider('impact-relay', { model: impactRelayCard.model });
+    const bf16Card = providers.providers.get('bf16');
+    assert.equal(bf16Card.supportsVision, true, `${browser}: bf16.ai's default supports images`);
+    for (const model of [
+      bf16Card.model,
+      'deepseek/deepseek-v4.1-flash-uncensored-fast',
+      'qwen/qwen4-35b-a3b-uncensored',
+      'zai-org/glm-5.3-flash-uncensored',
+      'zai-org/glm-5.3-uncensored',
+      'moonshotai/kimi-k3.1-pro-uncensored',
+      'bf16/auto',
+      'bf16/auto:fast',
+      'bf16/auto:coding',
+      'bf16/auto:reasoning',
+    ]) {
+      await providers.updateProvider('bf16', { apiKey: 'synthetic-bf16-key', model });
+      assert.equal(
+        providers.providers.get('bf16').supportsVision,
+        model !== 'zai-org/glm-5.3-uncensored',
+        `${browser}: resolve bf16.ai vision for ${model}`,
+      );
+    }
+    await providers.updateProvider('bf16', { model: bf16Card.model });
+    const gmicloudCard = providers.providers.get('gmicloud');
+    assert.equal(gmicloudCard.supportsVision, true, `${browser}: GMI Cloud's default supports images`);
+    for (const [model, vision] of [
+      [gmicloudCard.model, true],
+      ['MiniMaxAI/MiniMax-M3.1-Flash', true],
+      ['moonshotai/kimi-k3.1-pro', true],
+      ['deepseek-ai/DeepSeek-V4-Flash', false],
+      ['zai-org/GLM-5.3', false],
+    ]) {
+      await providers.updateProvider('gmicloud', { apiKey: 'synthetic-gmicloud-key', model });
+      assert.equal(providers.providers.get('gmicloud').supportsVision, vision, `${browser}: resolve GMI Cloud vision for ${model}`);
+    }
+    await providers.updateProvider('gmicloud', { model: gmicloudCard.model });
+    const flatkeyCard = providers.providers.get('flatkey');
+    assert.equal(flatkeyCard.supportsVision, false, `${browser}: Flatkey's default model keeps vision off`);
+    for (const [model, vision] of [
+      [flatkeyCard.model, false],
+      ['qwen3.8-max', true],
+      ['qwen3.8-flash', true],
+      ['deepseek-v4-flash', false],
+      ['deepseek-v4-pro', false],
+      ['glm-5.3', false],
+    ]) {
+      await providers.updateProvider('flatkey', { apiKey: 'synthetic-flatkey-key', model });
+      assert.equal(providers.providers.get('flatkey').supportsVision, vision, `${browser}: resolve Flatkey vision for ${model}`);
+    }
+    await providers.updateProvider('flatkey', { model: flatkeyCard.model });
+    const scrokroadCard = providers.providers.get('scrokroad');
+    assert.equal(scrokroadCard.supportsVision, false, `${browser}: Scrokroad's default model keeps vision off`);
+    for (const [model, vision] of [
+      ['qwen4-35b-uncensored', true],
+      ['glm-5.3-flash-uncensored', true],
+      ['kimi-k3.1-pro-uncensored', true],
+      ['deepseek-v4.1-flash', false],
+      ['deepseek-v4.1-flash-1214', false],
+      ['deepseek-v4.1-flash-uncensored-turbo', false],
+      ['glm-5.3-uncensored', false],
+      ['minimax-m3.1-flash', false],
+      ['waypoint-1.0', false],
+    ]) {
+      await providers.updateProvider('scrokroad', { apiKey: 'synthetic-scrokroad-key', model });
+      assert.equal(providers.providers.get('scrokroad').supportsVision, vision, `${browser}: Scrokroad vision mismatch for ${model}`);
+    }
+    await providers.updateProvider('scrokroad', { model: scrokroadCard.model });
+    // Cards saved before the vision flag flipped, through load(): what is stored, what is used, and no write on reload.
+    const { supportsVision: _flag, ...savedScrokroad } = structuredClone(ADDITIONAL_PROVIDER_DEFAULTS.scrokroad);
+    const savedCards = [
+      ['no vision key', {}, true],
+      ['vision false', { supportsVision: false }, true],
+      ['saved key', { supportsVision: false, apiKey: 'synthetic-scrokroad-key', configured: true }, false],
+      ['other model', { supportsVision: false, model: 'qwen4-35b-uncensored' }, false],
+      ['other base URL', { supportsVision: false, baseUrl: 'https://proxy.example.test/v1' }, false],
+    ];
+    const suiteChrome = globalThis.chrome;
+    const suiteBrowser = globalThis.browser;
+    try {
+      for (const [name, changes, flag] of savedCards) {
+        const local = { providers: { scrokroad: { ...savedScrokroad, configured: false, ...changes } } };
+        let providerWrites = 0;
+        const storage = { local: {
+          async get(keys) {
+            return Object.fromEntries([keys].flat().filter(key => key in local).map(key => [key, structuredClone(local[key])]));
+          },
+          async set(values) {
+            if ('providers' in values) providerWrites += 1;
+            Object.assign(local, structuredClone(values));
+          },
+          async remove(keys) { for (const key of [keys].flat()) delete local[key]; },
+        } };
+        globalThis.chrome = { storage };
+        globalThis.browser = globalThis.chrome;
+        const first = new ProviderManager();
+        await first.load();
+        const card = first.providers.get('scrokroad');
+        assert.equal(card.config.supportsVision, flag, `${browser}: Scrokroad saved card (${name}) flag`);
+        assert.equal(card.supportsVision, false, `${browser}: Scrokroad saved card (${name}) must not send images`);
+        for (const [key, value] of Object.entries(changes)) {
+          if (key !== 'supportsVision') assert.equal(card.config[key], value, `${browser}: Scrokroad saved card (${name}) keeps ${key}`);
+        }
+        await first.save();
+        providerWrites = 0;
+        const saved = structuredClone(local.providers);
+        const second = new ProviderManager();
+        await second.load();
+        assert.equal(providerWrites, 0, `${browser}: Scrokroad saved card (${name}) must not be rewritten on reload`);
+        assert.deepEqual(local.providers, saved);
+        assert.equal(second.providers.get('scrokroad').config.supportsVision, flag);
+      }
+    } finally {
+      globalThis.chrome = suiteChrome;
+      globalThis.browser = suiteBrowser;
+    }
     const morseProvider = providers.providers.get('morse');
     const morseTool = {
       type: 'function',
@@ -429,6 +672,28 @@ for (const browser of ['chrome', 'firefox']) {
     assert.deepEqual(llmtrRequests.at(-1).tools, [morseTool]);
     assert.deepEqual(llmtrResult.toolCalls, [morseToolCall]);
 
+    await providers.updateProvider('hopscotch', { apiKey: 'synthetic-hopscotch-key' });
+    const hopscotchProvider = providers.providers.get('hopscotch');
+    const hopscotchRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://api.hopscotchlabs.ai/v1/chat/completions');
+      const body = JSON.parse(options.body);
+      hopscotchRequests.push(body);
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    for (const model of ['z-ai/glm-5.3', 'google-aistudio/gemini-4-neon']) {
+      await providers.updateProvider('hopscotch', { model });
+      const result = await providers.testProvider('hopscotch');
+      assert.equal(result.ok, true, `${browser}: Hopscotch connection probe must succeed`);
+      assert.equal(hopscotchRequests.at(-1).model, model);
+      assert.equal(hopscotchRequests.at(-1).max_tokens, 5);
+    }
+    const hopscotchResult = await hopscotchProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(hopscotchRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(hopscotchRequests.at(-1).tools, [morseTool]);
+    assert.deepEqual(hopscotchResult.toolCalls, [morseToolCall]);
+
     await providers.updateProvider('impact-relay', { apiKey: 'synthetic-impact-relay-key' });
     const impactRelayProvider = providers.providers.get('impact-relay');
     const impactRelayRequests = [];
@@ -468,6 +733,94 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(straitlyRequests.at(-1).tool_choice, 'auto');
     assert.deepEqual(straitlyRequests.at(-1).tools, [morseTool]);
     assert.deepEqual(straitlyResult.toolCalls, [morseToolCall]);
+
+    await providers.updateProvider('bf16', { apiKey: 'synthetic-bf16-key' });
+    const bf16Provider = providers.providers.get('bf16');
+    const bf16Requests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://api.bf16.ai/v1/chat/completions');
+      assert.equal(new Headers(options.headers).get('Authorization'), 'Bearer synthetic-bf16-key');
+      const body = JSON.parse(options.body);
+      bf16Requests.push(body);
+      if (body.stream) {
+        return new Response('data: {"choices":[{"delta":{"content":"Ready"}}]}\n\ndata: [DONE]\n\n', {
+          headers: { 'Content-Type': 'text/event-stream' },
+        });
+      }
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    const bf16Probe = await providers.testProvider('bf16');
+    assert.equal(bf16Probe.ok, true, `${browser}: bf16.ai connection probe must succeed`);
+    assert.equal(bf16Requests.at(-1).model, 'deepseek/deepseek-v4.1-flash-uncensored');
+    assert.equal(bf16Requests.at(-1).max_tokens, 48);
+    const bf16Result = await bf16Provider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(bf16Requests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(bf16Requests.at(-1).tools, [morseTool]);
+    assert.deepEqual(bf16Result.toolCalls, [morseToolCall]);
+    const bf16Chunks = [];
+    for await (const chunk of bf16Provider.chatStream(morseMessages)) {
+      if (chunk.type === 'text') bf16Chunks.push(chunk.content);
+    }
+    assert.equal(bf16Requests.at(-1).model, 'deepseek/deepseek-v4.1-flash-uncensored');
+    assert.equal(bf16Requests.at(-1).stream, true);
+    assert.equal(Object.hasOwn(bf16Requests.at(-1), 'stream_options'), false);
+    assert.equal(bf16Chunks.join(''), 'Ready');
+
+    await providers.updateProvider('gmicloud', { apiKey: 'synthetic-gmicloud-key' });
+    const gmicloudProvider = providers.providers.get('gmicloud');
+    const gmicloudRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://api.gmi-serving.com/v1/chat/completions');
+      assert.equal(new Headers(options.headers).get('Authorization'), 'Bearer synthetic-gmicloud-key');
+      const body = JSON.parse(options.body);
+      gmicloudRequests.push(body);
+      if (body.stream) {
+        return new Response('data: {"choices":[{"delta":{"content":"Ready"}}]}\n\ndata: [DONE]\n\n', {
+          headers: { 'Content-Type': 'text/event-stream' },
+        });
+      }
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    const gmicloudProbe = await providers.testProvider('gmicloud');
+    assert.equal(gmicloudProbe.ok, true, `${browser}: GMI Cloud connection probe must succeed`);
+    assert.equal(gmicloudRequests.at(-1).model, 'zai-org/GLM-5.3-Flash');
+    assert.equal(gmicloudRequests.at(-1).max_tokens, 5);
+    const gmicloudResult = await gmicloudProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(gmicloudRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(gmicloudRequests.at(-1).tools, [morseTool]);
+    assert.deepEqual(gmicloudResult.toolCalls, [morseToolCall]);
+    await providers.updateProvider('gmicloud', { model: 'deepseek-ai/DeepSeek-V4-Flash' });
+    const gmicloudChunks = [];
+    for await (const chunk of providers.providers.get('gmicloud').chatStream(morseMessages)) {
+      if (chunk.type === 'text') gmicloudChunks.push(chunk.content);
+    }
+    assert.equal(gmicloudRequests.at(-1).model, 'deepseek-ai/DeepSeek-V4-Flash');
+    assert.equal(gmicloudRequests.at(-1).stream, true);
+    assert.equal(Object.hasOwn(gmicloudRequests.at(-1), 'stream_options'), false);
+    assert.equal(gmicloudChunks.join(''), 'Ready');
+    await providers.updateProvider('gmicloud', { model: gmicloudCard.model });
+
+    await providers.updateProvider('flatkey', { apiKey: 'synthetic-flatkey-key' });
+    const flatkeyProvider = providers.providers.get('flatkey');
+    const flatkeyRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://router.flatkey.ai/v1/chat/completions');
+      assert.equal(new Headers(options.headers).get('Authorization'), 'Bearer synthetic-flatkey-key');
+      const body = JSON.parse(options.body);
+      flatkeyRequests.push(body);
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    const flatkeyProbe = await providers.testProvider('flatkey');
+    assert.equal(flatkeyProbe.ok, true, `${browser}: Flatkey connection probe must succeed`);
+    assert.equal(flatkeyRequests.at(-1).model, 'deepseek-v4-1-flash-1214');
+    assert.equal(flatkeyRequests.at(-1).max_tokens, 48);
+    const flatkeyResult = await flatkeyProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(flatkeyRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(flatkeyRequests.at(-1).tools, [morseTool]);
+    assert.deepEqual(flatkeyResult.toolCalls, [morseToolCall]);
 
     await providers.updateProvider('atlara', { apiKey: 'synthetic-atlara-key' });
     const atlaraProvider = providers.providers.get('atlara');
@@ -517,6 +870,151 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(kunavoRequests.at(-1).model, 'claude-sonnet-4-6');
     assert.equal(kunavoRequests.at(-1).stream, true);
     assert.equal(kunavoChunks.join(''), 'Ready');
+
+    await providers.updateProvider('niceai', { apiKey: 'synthetic-niceai-key' });
+    const niceaiRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://api.niceai.dev/v1/chat/completions');
+      assert.equal(new Headers(options.headers).get('Authorization'), 'Bearer synthetic-niceai-key');
+      const body = JSON.parse(options.body);
+      niceaiRequests.push(body);
+      if (body.stream) {
+        return new Response('data: {"choices":[{"delta":{"content":"Ready"}}]}\n\ndata: [DONE]\n\n', {
+          headers: { 'Content-Type': 'text/event-stream' },
+        });
+      }
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    assert.equal((await providers.testProvider('niceai')).ok, true);
+    assert.equal(niceaiRequests.at(-1).model, 'gpt-6.2-sol');
+    const niceaiResult = await providers.providers.get('niceai').chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.deepEqual(niceaiRequests.at(-1).tools, [morseTool]);
+    assert.equal(niceaiRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(niceaiResult.toolCalls, [morseToolCall]);
+    await providers.updateProvider('niceai', { model: 'gpt-6.3-astra' });
+    const niceaiChunks = [];
+    for await (const chunk of providers.providers.get('niceai').chatStream(morseMessages)) {
+      if (chunk.type === 'text') niceaiChunks.push(chunk.content);
+    }
+    assert.equal(niceaiRequests.at(-1).model, 'gpt-6.3-astra');
+    assert.equal(niceaiRequests.at(-1).stream, true);
+    assert.equal(niceaiChunks.join(''), 'Ready');
+
+    // Model availability depends on the key's group. Do not guess one for
+    // existing installations, perform automatic discovery or cache across keys.
+    const { xindu } = allProviders;
+    assert.equal(xindu.enabled, false);
+    assert.equal(xindu.configured, false);
+    assert.equal(xindu.apiFormat, 'responses');
+    assert.equal(xindu.model, '');
+    assert.equal(xindu.supportsTools, false);
+    assert.equal(xindu.supportsVision, false);
+    assert.equal(xindu.keyScopedModels, true);
+    assert.equal(xindu.strictBaseUrlProbe, true);
+    assert.equal(xindu.requiresExplicitModelLoad, true);
+    assert.deepEqual(ADDITIONAL_PROVIDER_UI.xindu.suggestions, []);
+    assert.ok(providerIconUrl('xindu').endsWith('/xindu.png'));
+    const settings = fs.readFileSync(path.join(prefix, 'ui', 'settings.js'), 'utf8');
+    const managerSrc = fs.readFileSync(path.join(prefix, 'providers', 'manager.js'), 'utf8');
+    assert.doesNotMatch(settings, /xindu/i, `${browser}: settings.js must use catalog capabilities rather than hardcoding xindu`);
+    assert.doesNotMatch(managerSrc, /xindu/i, `${browser}: manager.js must use catalog capabilities rather than hardcoding xindu`);
+    assert.match(settings, /keyScopedModelProviders/);
+    const xinduRequests = [];
+    globalThis.fetch = async (url, options) => {
+      xinduRequests.push({ url, options });
+      return Response.json({ data: [
+        { id: 'gpt-6.1-sol', supported_endpoint_types: [] },
+        { id: 'gpt-6.1-sol' }, { id: 'gpt-6' }, { id: 'gpt-5.6' },
+        { id: 'o4-mini' }, { id: 'codex-mini' }, { id: 'openai/gpt-5-codex' },
+        null, { id: 2 },
+        { id: 'gpt-5-chat', supported_endpoint_types: ['openai'] },
+        { id: 'gpt-4o-realtime-preview' }, { id: 'gpt-image-1' }, { id: 'gpt-5<invalid>' },
+        { id: 'group/model', supported_endpoint_types: ['OpenAI-Response'] },
+        { id: 'text-embedding-3-small' }, { id: 'Qwen/Qwen3-Coder' },
+      ] });
+    };
+    assert.match((await providers.listProviderModels('xindu')).error, /key is required/);
+    await providers.updateProvider('xindu', { apiKey: 'fixture-a', baseUrl: '' });
+    assert.deepEqual(await providers.listProviderModels('xindu', { detectServerIdentity: true }), { ok: true, models: [] });
+    assert.equal(xinduRequests.length, 0);
+    assert.deepEqual(
+      await providers.listProviderModels('xindu'),
+      { ok: true, models: ['gpt-6.1-sol', 'gpt-6', 'gpt-5.6', 'o4-mini', 'codex-mini', 'openai/gpt-5-codex', 'group/model'] },
+    );
+    assert.equal(xinduRequests.length, 1);
+    assert.equal(xinduRequests[0].url, 'https://xindu.xyz/v1/models');
+    assert.equal(xinduRequests[0].options.headers.Authorization, 'Bearer fixture-a');
+    assert.equal(xinduRequests[0].options.cache, 'no-store');
+    assert.equal(xinduRequests[0].options.redirect, 'error');
+    assert.equal(xinduRequests[0].options.credentials, 'omit');
+    assert.equal((await providers.testProvider('xindu')).ok, false);
+    assert.equal(xinduRequests.length, 1, 'missing model should block the probe locally');
+    let finishCatalog;
+    let inFlightSignal;
+    globalThis.fetch = (_url, options) => {
+      inFlightSignal = options?.signal;
+      return new Promise(resolve => { finishCatalog = resolve; });
+    };
+    const pendingCatalog = providers.listProviderModels('xindu');
+    await providers.updateProvider('xindu', { apiKey: 'fixture-b' });
+    assert.equal(inFlightSignal?.aborted, true, 'changing key must abort in-flight discovery via AbortController');
+    finishCatalog(Response.json({ data: [{ id: 'gpt-6.1-sol' }] }));
+    assert.match((await pendingCatalog).error, /settings changed/);
+    globalThis.fetch = async (_url, options) => {
+      assert.equal(options.headers.Authorization, 'Bearer fixture-b');
+      return Response.json({ data: [{ id: 'openai/gpt-5.5' }] });
+    };
+    assert.deepEqual(await providers.listProviderModels('xindu'), { ok: true, models: ['openai/gpt-5.5'] });
+    globalThis.fetch = async () => Response.json({ message: 'fixture-b' }, { status: 401 });
+    const denied = await providers.listProviderModels('xindu');
+    assert.match(denied.error, /401/);
+    assert.doesNotMatch(denied.error, /fixture-b/);
+    globalThis.fetch = async () => Response.json({ data: [] });
+    assert.equal((await providers.listProviderModels('xindu')).ok, false);
+    globalThis.fetch = async () => new Response('not json');
+    assert.equal((await providers.listProviderModels('xindu')).ok, false);
+    // Same-origin baseUrl update preserves apiKey; cross-origin baseUrl update clears apiKey.
+    await providers.updateProvider('xindu', { baseUrl: 'https://xindu.xyz/v1/' });
+    assert.equal(providers.getAll().xindu.apiKey, 'fixture-b');
+    await providers.updateProvider('xindu', { baseUrl: 'https://example.org/v1' });
+    assert.equal(providers.getAll().xindu.apiKey, '', 'cross-origin baseUrl change must clear previous apiKey');
+    await providers.updateProvider('xindu', { baseUrl: 'https://example.org/v1', apiKey: 'other-host-key' });
+    assert.match((await providers.listProviderModels('xindu')).error, /base URL/);
+    await providers.updateProvider('xindu', { model: 'openai/gpt-5.5', baseUrl: 'https://xindu.xyz/v1', apiKey: 'fixture-b' });
+    let probeCount = 0;
+    globalThis.fetch = async () => {
+      probeCount++;
+      return Response.json({ error: { message: 'Rejected' } }, { status: 403 });
+    };
+    assert.equal((await providers.testProvider('xindu')).ok, false);
+    assert.equal(probeCount, 1, 'a rejected Xindu probe should not retry different URL paths');
+    const xinduBody = { status: 'completed', output: [
+      { type: 'message', role: 'assistant', content: [{ type: 'output_text', text: 'Ready' }] },
+    ] };
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://xindu.xyz/v1/responses');
+      assert.equal(options.headers.Authorization, 'Bearer fixture-b');
+      const body = JSON.parse(options.body);
+      assert.equal(body.model, 'openai/gpt-5.5');
+      assert.ok(Array.isArray(body.input));
+      assert.equal(body.store, false);
+      assert.ok(!('messages' in body) && !('tools' in body));
+      if (!body.stream) return Response.json(xinduBody);
+      const events = [
+        { type: 'response.output_text.delta', delta: 'Ready' },
+        { type: 'response.completed', response: xinduBody },
+      ];
+      return new Response(events.map(event => 'data: ' + JSON.stringify(event) + '\n\n').join(''),
+        { headers: { 'Content-Type': 'text/event-stream' } });
+    };
+    const xinduProvider = providers.providers.get('xindu');
+    assert.equal((await providers.testProvider('xindu')).ok, true);
+    assert.equal((await xinduProvider.chat(morseMessages)).content, 'Ready');
+    const xinduChunks = [];
+    for await (const chunk of xinduProvider.chatStream(morseMessages)) xinduChunks.push(chunk);
+    assert.deepEqual(xinduChunks.map(chunk => chunk.type), ['text', 'done']);
+    assert.equal(xinduChunks[0].content, 'Ready');
 
     const { maple, strata } = allProviders;
     for (const [id, config] of Object.entries({ maple, strata })) {

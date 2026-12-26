@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="pt" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resuma um pacote Python no PyPI | WebBrain</title>
+  <meta name="description" content="Qual commit do GitHub produziu o Requests 2.34.2? Veja como rastrear um pacote Python até a fonte a partir da página do PyPI antes de instalá-lo.">
+  <meta property="og:title" content="Resuma um pacote Python no PyPI | WebBrain">
+  <meta property="og:description" content="Qual commit do GitHub produziu o Requests 2.34.2? Veja como rastrear um pacote Python até a fonte a partir da página do PyPI antes de instalá-lo.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://webbrain.one/use-cases/summarize-python-packages/pt/">
+  <meta property="og:site_name" content="WebBrain">
+  <meta property="og:locale" content="pt-BR">
+  <meta property="og:image" content="https://webbrain.one/assets/use-cases/summarize-python-packages.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Resuma um pacote Python no PyPI | WebBrain">
+  <meta name="twitter:description" content="Qual commit do GitHub produziu o Requests 2.34.2? Veja como rastrear um pacote Python até a fonte a partir da página do PyPI antes de instalá-lo.">
+  <meta name="twitter:image" content="https://webbrain.one/assets/use-cases/summarize-python-packages.jpg">
+  <meta property="og:image:alt" content="Revise o Requests no PyPI antes de instalá-lo">
+  <meta name="twitter:image:alt" content="Revise o Requests no PyPI antes de instalá-lo">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/use-cases/summarize-python-packages/pt/">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/use-cases/summarize-python-packages">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/use-cases/summarize-python-packages/hi/">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/use-cases/summarize-python-packages/es/">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/use-cases/summarize-python-packages/fr/">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/use-cases/summarize-python-packages/tr/">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/use-cases/summarize-python-packages/zh/">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/use-cases/summarize-python-packages/ru/">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/use-cases/summarize-python-packages/uk/">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/use-cases/summarize-python-packages/ar/">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/use-cases/summarize-python-packages/ja/">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/use-cases/summarize-python-packages/ko/">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/use-cases/summarize-python-packages/id/">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/use-cases/summarize-python-packages/th/">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/use-cases/summarize-python-packages/ms/">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/use-cases/summarize-python-packages/tl/">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/use-cases/summarize-python-packages/he/">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/use-cases/summarize-python-packages/pt/">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/use-cases/summarize-python-packages/vi/">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/use-cases/summarize-python-packages/bn/">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/use-cases/summarize-python-packages/fa/">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/use-cases/summarize-python-packages/nl/">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/use-cases/summarize-python-packages/de/">
+  <link rel="alternate" hreflang="az" href="https://webbrain.one/use-cases/summarize-python-packages/az/">
+  <link rel="alternate" hreflang="el" href="https://webbrain.one/use-cases/summarize-python-packages/el/">
+  <link rel="alternate" hreflang="ku" href="https://webbrain.one/use-cases/summarize-python-packages/ku/">
+  <link rel="alternate" hreflang="bg" href="https://webbrain.one/use-cases/summarize-python-packages/bg/">
+  <link rel="alternate" hreflang="ro" href="https://webbrain.one/use-cases/summarize-python-packages/ro/">
+  <link rel="alternate" hreflang="ka" href="https://webbrain.one/use-cases/summarize-python-packages/ka/">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/use-cases/summarize-python-packages">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://webbrain.one/use-cases/summarize-python-packages/pt/",
+  "name": "Resuma um pacote Python no PyPI | WebBrain",
+  "description": "Qual commit do GitHub produziu o Requests 2.34.2? Veja como rastrear um pacote Python até a fonte a partir da página do PyPI antes de instalá-lo.",
+  "inLanguage": "pt-BR",
+  "mainEntity": {
+    "@type": "VideoObject",
+    "@id": "https://webbrain.one/use-cases/summarize-python-packages/pt/#video",
+    "name": "Revise o Requests no PyPI antes de instalá-lo",
+    "description": "Qual commit do GitHub produziu o Requests 2.34.2? Veja como rastrear um pacote Python até a fonte a partir da página do PyPI antes de instalá-lo.",
+    "thumbnailUrl": "https://webbrain.one/assets/use-cases/summarize-python-packages.jpg",
+    "contentUrl": "https://webbrain.one/assets/use-cases/en/summarize-python-packages.mp4",
+    "duration": "PT30S",
+    "uploadDate": "2026-12-16",
+    "inLanguage": "en",
+    "transcript": "Qual commit foi lançado com o Requests 2.34.2?\nEscolha “Resuma esta biblioteca” na página do PyPI.\nO WebBrain encontrou o repositório e o commit por trás dos dois arquivos de lançamento.\nCompare todos os 40 caracteres com o commit de publicação no PyPI. Eles coincidem.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "WebBrain",
+      "url": "https://webbrain.one/"
+    }
+  }
+}
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.08);
+      --border-strong: rgba(255,255,255,0.16);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-hover: #5a52d5;
+      --accent-text: #9d97ff;
+      --accent2: #a78bfa;
+      --accent-glow: rgba(108,99,255,0.22);
+      --success: #34d399;
+      --success-bg: rgba(52,211,153,0.10);
+      --amber: #f4cc7d;
+      --warning: #fbbf24;
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --shadow-card: rgba(0,0,0,0.32);
+      --nav-bg: rgba(11,14,23,0.80);
+      --grid-line: rgba(255,255,255,0.035);
+      --code-bg: #0f1420;
+      --code-text: #e4e4ec;
+      --site-width: min(calc(100% - 48px), 1180px);
+      --wb-footer-width: var(--site-width);
+      --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --border-strong: rgba(89,55,25,0.28);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-hover: #4940ce;
+      --accent-text: #5b52e8;
+      --accent2: #7c6ce6;
+      --accent-glow: rgba(91,82,232,0.12);
+      --success: #247554;
+      --success-bg: rgba(36,117,84,0.09);
+      --amber: #946000;
+      --warning: #b97a00;
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --shadow-card: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --grid-line: rgba(89,55,25,0.05);
+      --code-bg: #fffdf8;
+      --code-text: #2c1810;
+      color-scheme: light;
+    }
+
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font);
+      background: radial-gradient(circle at 76% 10%, var(--accent-glow), transparent 30%), var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 820px;
+      z-index: -1;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: linear-gradient(to bottom, black, transparent 88%);
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
+      pointer-events: none;
+    }
+    a { color: var(--accent-text); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    code { font-family: var(--mono); font-size: 0.92em; background: var(--code-bg); color: var(--code-text); padding: 1px 6px; border-radius: 5px; border: 1px solid var(--border); }
+
+    /* ----- Nav (same as the homepage) ----- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+    }
+    .nav-inner { width: var(--site-width); min-height: 66px; margin: 0 auto; display: flex; align-items: center; gap: 24px; }
+    .nav-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-word { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-brand:hover { text-decoration: none; }
+    .brand-tile { width: 30px; height: 30px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 8px; background: #060d32; box-shadow: 0 6px 16px var(--accent-glow); }
+    .brand-tile img { width: 22px; height: 22px; display: block; }
+    .brand-domain { margin-inline-start: 3px; font-weight: 400; opacity: 0.55; }
+    .nav-links { display: flex; align-items: center; gap: 22px; margin-inline-start: auto; }
+    .nav-links a { color: var(--text-dim); font-size: 14px; font-weight: 550; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--text); text-decoration: none; }
+    /* Developers: For websites, Research, WebBrain Cloud and MCP in one menu. */
+    .nav-dev { position: relative; }
+    .nav-dev summary { display: inline-flex; align-items: center; gap: 4px; color: var(--text-dim); font-size: 14px; font-weight: 550; white-space: nowrap; cursor: pointer; list-style: none; }
+    .nav-dev summary::-webkit-details-marker { display: none; }
+    .nav-dev summary:hover, .nav-dev[open] summary, .nav-dev.is-current summary { color: var(--text); }
+    .nav-dev summary:focus-visible { outline: 2px solid var(--accent2); outline-offset: 4px; border-radius: 4px; }
+    .nav-dev summary svg { width: 14px; height: 14px; transition: transform 0.2s; }
+    .nav-dev[open] summary svg { transform: rotate(180deg); }
+    .nav-dev-menu { position: absolute; z-index: 110; top: calc(100% + 14px); inset-inline-start: -12px; width: 300px; padding: 6px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 18px 45px var(--shadow-card); }
+    .nav-links .nav-dev-menu a { display: flex; flex-direction: column; gap: 2px; padding: 9px 11px; border-radius: 7px; color: var(--text); white-space: normal; }
+    .nav-links .nav-dev-menu a:hover, .nav-links .nav-dev-menu a[aria-current="page"] { background: var(--tint-soft-2); color: var(--text); }
+    .nav-dev-menu strong { font-size: 14px; font-weight: 650; }
+    .nav-dev-menu span { color: var(--text-dim); font-size: 12.5px; line-height: 1.4; }
+    .nav-tools { display: flex; align-items: center; gap: 10px; }
+    /* Header language switcher: links the same page in every site language. */
+    .wb-lang-switch { position: relative; }
+    .wb-lang-switch-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px;
+      border: 1px solid var(--border); border-radius: 8px; background: transparent;
+      color: var(--text-dim); font-size: 13px; font-weight: 600; cursor: pointer;
+      list-style: none;
+    }
+    .wb-lang-switch-btn::-webkit-details-marker { display: none; }
+    .wb-lang-switch-btn:hover, .wb-lang-switch[open] .wb-lang-switch-btn { border-color: var(--accent); color: var(--text); }
+    .wb-lang-switch-btn svg { width: 14px; height: 14px; }
+    .wb-lang-switch-caret { transition: transform 0.2s; }
+    .wb-lang-switch[open] .wb-lang-switch-caret { transform: rotate(180deg); }
+    .wb-lang-switch-menu {
+      position: absolute; z-index: 120; top: calc(100% + 8px); inset-inline-end: 0;
+      width: min(94vw, 340px); max-height: 66vh; overflow-y: auto;
+      padding: 6px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+      box-shadow: 0 18px 45px var(--shadow-card); display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    }
+    .wb-lang-switch-menu a {
+      display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; border-radius: 7px;
+      color: var(--text); text-decoration: none; font-size: 13.5px; white-space: nowrap;
+    }
+    .wb-lang-switch-menu a:hover { background: var(--tint-soft-2); }
+    .wb-lang-switch-menu a[aria-current="true"] { color: var(--accent-text); font-weight: 700; }
+    @media (max-width: 420px) { .wb-lang-switch-menu { grid-template-columns: 1fr; } }
+    .nav-cta {
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--accent-hover); text-decoration: none; }
+    .theme-toggle {
+      appearance: none; -webkit-appearance: none;
+      width: 32px; height: 32px;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text-dim);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .theme-toggle:hover { background: var(--tint-medium); border-color: var(--accent); color: var(--text); }
+    .theme-toggle svg {
+      width: 16px; height: 16px; display: block;
+      position: absolute; top: 50%; left: 50%;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    /* Sun/moon swap: on toggle the outgoing icon sinks down and fades out
+       while the incoming one rises up into its place, and vice versa. */
+    .theme-toggle .icon-sun { transform: translate(-50%, -50%); opacity: 1; }
+    .theme-toggle .icon-moon { transform: translate(-50%, calc(-50% + 18px)); opacity: 0; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { transform: translate(-50%, calc(-50% + 18px)); opacity: 0; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { transform: translate(-50%, -50%); opacity: 1; }
+    /* Real rise and set, always left to right: the incoming icon rises from
+       bottom-left, over the top, into the center while the outgoing one
+       leaves center, over the top, and sets at bottom-right. */
+    .theme-toggle svg.icon-rise-in { animation: icon-rise-in 0.45s ease forwards; }
+    .theme-toggle svg.icon-set-out { animation: icon-set-out 0.45s ease forwards; }
+    @keyframes icon-rise-in {
+      0% { transform: translate(calc(-50% - 11px), calc(-50% + 12px)); opacity: 0; }
+      45% { opacity: 1; }
+      55% { transform: translate(calc(-50% - 4px), calc(-50% - 9px)); }
+      100% { transform: translate(-50%, -50%); opacity: 1; }
+    }
+    @keyframes icon-set-out {
+      0% { transform: translate(-50%, -50%); opacity: 1; }
+      45% { opacity: 1; }
+      55% { transform: translate(calc(-50% + 4px), calc(-50% - 9px)); }
+      100% { transform: translate(calc(-50% + 11px), calc(-50% + 12px)); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .theme-toggle svg { transition: none; }
+      .theme-toggle svg.icon-rise-in, .theme-toggle svg.icon-set-out { animation: none; }
+      .theme-toggle .icon-moon,
+      :root[data-theme="light"] .theme-toggle .icon-sun { transform: translate(-50%, -50%); }
+    }
+
+    @media (max-width: 1080px) {
+      .nav-links .nav-secondary { display: none; }
+    }
+    @media (max-width: 768px) {
+      .nav-inner { width: 100%; padding: 12px 10px; gap: 8px; }
+      .nav-brand { min-width: 0; font-size: 17px; gap: 6px; }
+      .nav-links { gap: 8px; flex-shrink: 0; }
+      .nav-links a:not(.nav-cta), .nav-links .nav-dev { display: none; }
+      .nav-cta { padding: 8px 14px; font-size: 12px; }
+      /* The theme toggle would overflow the 24px-padded header at phone
+         widths. prefers-color-scheme still auto-picks the right theme
+         on mobile, so visitors aren't stranded — just no manual flip. */
+      .theme-toggle { display: none; }
+    }
+
+    /* The feature badges link to their original sources even when the install
+       action is tailored to another browser. */
+    .hero-proof { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 18px; }
+    .hero-proof-cell { display: flex; color: var(--text-dim); font-size: 13px; font-weight: 550; }
+    .hero-proof-cell:hover { color: var(--text); text-underline-offset: 3px; }
+    .hero-proof-label { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; }
+    .hero-proof-icon { width: 16px; height: 16px; }
+
+    .voices-section { padding-bottom: clamp(28px, 3vw, 46px); scroll-margin-top: 80px; }
+    .voices-section h2 {
+      display: flex; align-items: center; gap: 18px;
+      margin: 0 0 22px; color: var(--text-dim);
+      font-size: 14px; font-weight: 600; letter-spacing: .02em;
+    }
+    .voices-section h2::before, .voices-section h2::after {
+      content: ''; flex: 1; height: 1px; background: var(--border-strong);
+    }
+    .voices-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr; }
+    .voice {
+      display: grid; grid-template-columns: auto minmax(0, 1fr);
+      align-items: center; align-content: center;
+      gap: 8px 16px; padding: 6px clamp(12px, 1.6vw, 24px);
+    }
+    .voice + .voice { border-inline-start: 1px solid var(--border-strong); }
+    .voice-portrait {
+      grid-row: span 2; width: clamp(56px, 6vw, 76px); height: auto;
+      border-radius: 50%; background: #fff;
+    }
+    :root[data-theme="dark"] .voice-portrait { filter: brightness(.9); }
+    .voice blockquote { font: 16px/1.4 Georgia, 'Times New Roman', serif; text-wrap: pretty; }
+    .voice-featured blockquote { font-size: clamp(19px, 1.8vw, 23px); line-height: 1.25; }
+    .voice-featured .voice-portrait { width: clamp(64px, 7vw, 90px); }
+    .voice figcaption { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; font-size: 13px; }
+    .voice-name { font-weight: 700; }
+    .voice-source { text-decoration: underline; text-underline-offset: 3px; }
+
+    .recording { container-type: inline-size; min-width: 0; }
+    .recording video {
+      display: block;
+      width: 100%;
+      height: auto;
+      /* Keep native playback controls below the captions in the 4:3 recording. */
+      height: calc(75cqw + 62px);
+      object-fit: contain;
+      object-position: center top;
+      border-radius: 14px;
+      background: #0e1826;
+      box-shadow: 0 0 0 1px var(--border-strong), 0 20px 48px -20px var(--shadow-card);
+    }
+    .recording video:fullscreen { height: 100%; object-position: center; }
+    .recording video:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 4px; }
+    .recording figcaption {
+      margin-top: 14px;
+      display: grid;
+      gap: 4px;
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+    .recording-title { color: var(--text); font-weight: 600; }
+    .recording .preview a { text-decoration: underline; text-underline-offset: .18em; }
+    .recording-notes summary {
+      display: flex; flex-wrap: wrap; gap: 4px 16px;
+      min-height: 24px; cursor: pointer; list-style: none;
+    }
+    .recording-notes summary::-webkit-details-marker { display: none; }
+    .recording-notes summary span:last-child { color: var(--accent-text); }
+    .recording-notes summary span:last-child::before { content: '▸ '; }
+    .recording-notes[open] summary span:last-child::before { content: '▾ '; }
+    .recording-notes summary:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+    .recording-notes p { margin-top: 8px; }
+    .recording-notes .transcript { white-space: pre-line; color: var(--text); line-height: 1.65; }
+    @media (max-width: 920px) {
+      .voices-grid { grid-template-columns: minmax(0, 1fr); }
+      .voices-section h2 { margin-bottom: 8px; }
+      .voice { padding: 20px 0; grid-template-columns: 74px minmax(0, 1fr); }
+      .voice + .voice { border-inline-start: none; border-top: 1px solid var(--border); }
+      .voice .voice-portrait { justify-self: center; width: 66px; }
+      .voice-featured .voice-portrait { width: 74px; }
+    }
+    @media (max-width: 500px) {
+      .recording video { border-radius: 9px; }
+      .hero-proof { gap: 2px 14px; margin-top: 12px; }
+      .hero-proof-cell { font-size: 12px; }
+    }
+    @media (max-width: 420px) {
+      .hero-proof { display: grid; grid-template-columns: 1.15fr 1.1fr .8fr; gap: 4px; }
+      .hero-proof-cell { justify-content: center; }
+      .hero-proof-label { flex-direction: column; gap: 5px; text-align: center; text-wrap: balance; }
+      .hero-proof-icon { width: 18px; height: 18px; }
+    }
+
+/* The real recording gets the largest share of the page. */
+main {
+  width: var(--site-width);
+  margin: 0 auto;
+  padding-bottom: clamp(20px, 4vw, 64px);
+  overflow-wrap: anywhere;
+}
+.demo, .guide {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  column-gap: clamp(32px, 5vw, 72px);
+}
+.demo { align-items: center; padding: clamp(40px, 5vw, 72px) 0; }
+.category {
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  flex-wrap: wrap;
+  font-weight: 660;
+  color: var(--accent-text);
+  font-size: 15px;
+}
+.category span {
+  padding-inline-start: .8em;
+  border-inline-start: 1px solid var(--border-strong);
+  font-weight: 500;
+  color: var(--text-dim);
+}
+h1, h2, h3 { text-wrap: balance; }
+h1 {
+  font-size: clamp(36px, 4.15vw, 56px);
+  line-height: 1.07;
+  letter-spacing: -.035em;
+  margin: 16px 0 20px;
+}
+.description { font-size: clamp(17px, 1.55vw, 20px); line-height: 1.55; color: var(--text-dim); }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; margin-top: 28px; }
+.actions a { display: inline-flex; align-items: center; min-height: 46px; font-size: 15px; font-weight: 660; }
+.install { padding: 10px 20px; border-radius: 10px; background: #5b52e8; color: #fff; }
+.install:hover { background: #4940ce; text-decoration: none; }
+.source { text-decoration: underline; text-underline-offset: .18em; }
+.source:hover { color: var(--text); }
+.guide { padding: clamp(36px, 4.5vw, 64px) 0; border-top: 1px solid var(--border); }
+h2 { font-size: clamp(25px, 2.6vw, 34px); line-height: 1.2; letter-spacing: -.025em; }
+.source { display: inline-block; margin-top: 14px; font-weight: 570; }
+.source svg { vertical-align: -.1em; margin-inline-start: 3px; }
+.guide p { margin-top: 6px; max-width: 67ch; color: var(--text-dim); font-size: 17px; line-height: 1.62; }
+.guide ol { padding-inline-start: 1.45rem; }
+.guide ol li { padding-inline-start: 10px; }
+.guide ol li::marker { color: var(--accent-text); font-weight: 680; font-size: 20px; }
+.guide ol li + li { margin-top: 30px; }
+h3 { font-size: 20px; line-height: 1.45; letter-spacing: -.01em; }
+.guide .note { margin-top: 30px; padding-inline-start: 18px; border-inline-start: 3px solid var(--accent-text); font-size: 15px; }
+.guide summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-weight: 630;
+  font-size: 18px;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+  min-height: 44px;
+}
+.guide summary::-webkit-details-marker { display: none; }
+.guide summary::after { content: '+'; font-size: 24px; line-height: 1; color: var(--accent-text); }
+.guide details[open] summary::after { content: '−'; }
+.guide details + details { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 12px; }
+.guide details p { margin: 8px 0 18px; }
+.transcript { white-space: pre-line; }
+.guide ul { list-style: none; }
+.guide li a { display: inline-block; padding: 9px 0; font-size: 17px; font-weight: 560; }
+@media (max-width: 920px) {
+  .demo, .guide { grid-template-columns: 1fr; gap: 26px; }
+  main { max-width: 700px; }
+  .demo { padding-top: 32px; }
+  h1 { font-size: clamp(32px, 6vw, 46px); margin: 10px 0 14px; }
+  .actions { margin-top: 18px; }
+}
+@media (max-width: 500px) {
+  main { width: calc(100% - 36px); }
+  .actions { gap: 6px 16px; }
+  .actions a { font-size: 14px; }
+  .install { padding: 10px 14px; }
+  .guide p, .description { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  </style>
+
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="https://webbrain.one/pt/" class="nav-brand" aria-label="WebBrain">
+      <span class="brand-tile"><img src="/favicon.png" alt="" width="22" height="22"></span>
+      <span class="brand-word">WebBrain<span class="brand-domain">.one</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="/pt/">Extensão para navegador</a>
+      <details class="nav-dev" id="nav-dev">
+        <summary>Desenvolvedores<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="nav-dev-menu">
+          <a href="/websites/"><strong>Para sites</strong><span>Um assistente de IA para o seu site, com uma tag script</span></a>
+          <a href="/research/"><strong>Pesquisa</strong><span>Nossos modelos, conjuntos de dados e benchmarks</span></a>
+          <a href="https://webbrain.cloud"><strong>WebBrain Cloud</strong><span>Execute tarefas do navegador por meio de uma API</span></a>
+          <a href="/docs/mcp/"><strong>Servidor MCP</strong><span>Use o WebBrain no Claude Code, Codex ou Cursor</span></a>
+        </div>
+      </details>
+      <a href="/docs/" class="nav-secondary">Documentos</a>
+      <a href="/blog/" class="nav-secondary">Blogue</a>
+    </nav>
+    <div class="nav-tools">
+      <details class="wb-lang-switch">
+      <summary class="wb-lang-switch-btn" aria-label="Selecione o idioma" title="Selecione o idioma">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 2a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v3h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-3H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z"/></svg>
+        <span>Português</span>
+        <svg class="wb-lang-switch-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="wb-lang-switch-menu"><a href="/use-cases/summarize-python-packages/" lang="en">English</a><a href="/use-cases/summarize-python-packages/hi/" lang="hi">हिन्दी</a><a href="/use-cases/summarize-python-packages/es/" lang="es">Español</a><a href="/use-cases/summarize-python-packages/fr/" lang="fr">Français</a><a href="/use-cases/summarize-python-packages/tr/" lang="tr">Türkçe</a><a href="/use-cases/summarize-python-packages/zh/" lang="zh">中文</a><a href="/use-cases/summarize-python-packages/ru/" lang="ru">Русский</a><a href="/use-cases/summarize-python-packages/uk/" lang="uk">Українська</a><a href="/use-cases/summarize-python-packages/ar/" lang="ar" dir="rtl">العربية</a><a href="/use-cases/summarize-python-packages/ja/" lang="ja">日本語</a><a href="/use-cases/summarize-python-packages/ko/" lang="ko">한국어</a><a href="/use-cases/summarize-python-packages/id/" lang="id">Bahasa Indonesia</a><a href="/use-cases/summarize-python-packages/th/" lang="th">ไทย</a><a href="/use-cases/summarize-python-packages/ms/" lang="ms">Bahasa Melayu</a><a href="/use-cases/summarize-python-packages/tl/" lang="tl">Filipino</a><a href="/use-cases/summarize-python-packages/he/" lang="he" dir="rtl">עברית</a><a href="/use-cases/summarize-python-packages/pt/" lang="pt" aria-current="true">Português</a><a href="/use-cases/summarize-python-packages/vi/" lang="vi">Tiếng Việt</a><a href="/use-cases/summarize-python-packages/bn/" lang="bn">বাংলা</a><a href="/use-cases/summarize-python-packages/fa/" lang="fa" dir="rtl">فارسی</a><a href="/use-cases/summarize-python-packages/nl/" lang="nl">Nederlands</a><a href="/use-cases/summarize-python-packages/de/" lang="de">Deutsch</a><a href="/use-cases/summarize-python-packages/az/" lang="az">Azərbaycanca</a><a href="/use-cases/summarize-python-packages/el/" lang="el">Ελληνικά</a><a href="/use-cases/summarize-python-packages/ku/" lang="ku">Kurdî</a><a href="/use-cases/summarize-python-packages/bg/" lang="bg">Български</a><a href="/use-cases/summarize-python-packages/ro/" lang="ro">Română</a><a href="/use-cases/summarize-python-packages/ka/" lang="ka">ქართული</a></div>
+    </details>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <a class="nav-cta" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Baixar</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="demo" aria-labelledby="demo-title">
+    <div class="intro">
+      <p class="category">Programação <span>Prévia do recurso</span></p>
+      <h1 id="demo-title">Resuma um pacote Python no PyPI</h1>
+      <p class="description">Qual commit do GitHub produziu o Requests 2.34.2? Veja como rastrear um pacote Python até a fonte a partir da página do PyPI antes de instalá-lo.</p>
+      <div class="actions">
+        <a class="install" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Instalar extensão</a>
+        <a href="/docs/">Ler a documentação</a>
+      </div>
+    <div class="hero-proof">
+      <a class="hero-proof-cell" href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">
+        <span class="hero-proof-label hero-proof-featured">
+          <img class="hero-proof-icon" src="/assets/browser-chrome.svg" alt="" aria-hidden="true" width="15" height="15" decoding="async" draggable="false">
+          Destaque no Chrome
+        </span>
+      </a>
+      <a class="hero-proof-cell" href="https://blog.mozilla.org/addons/2026/11/20/developer-spotlight-webbrain/" target="_blank" rel="noopener noreferrer">
+        <span class="hero-proof-label hero-proof-featured">
+          <img class="hero-proof-icon" src="/assets/browser-firefox.svg" alt="" aria-hidden="true" width="15" height="15" decoding="async" draggable="false">
+          Destaque no Firefox
+        </span>
+      </a>
+      <a class="hero-proof-cell" href="https://www.producthunt.com/products/webbrain" target="_blank" rel="noopener noreferrer">
+        <span class="hero-proof-label hero-proof-hunt">
+          <svg class="hero-proof-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#da552f"/><path fill="#fff" d="M9 6.5h4.5a4 4 0 1 1 0 8H12v3H9v-11Zm3 3v2h1.5a1 1 0 1 0 0-2H12Z"/></svg>
+          Product Hunt
+        </span>
+      </a>
+      <a class="hero-proof-cell" style="display: none" href="https://www.marktechpost.com/2026/07/02/meet-webbrain-an-open-source-local-first-ai-browser-agent-that-reads-pages-and-automates-tasks-in-chrome-and-firefox/" target="_blank" rel="noopener noreferrer">
+        <span class="hero-proof-label hero-proof-press">
+          <img class="hero-proof-icon" src="/assets/marktechpost.svg" alt="" aria-hidden="true" width="15" height="15" decoding="async" draggable="false">
+          MarkTechPost
+        </span>
+      </a>
+    </div>
+    </div>
+    <figure class="recording">
+      <video id="video" controls playsinline preload="none" width="1440" height="1080" poster="/assets/use-cases/summarize-python-packages.jpg"
+             aria-label="Revise o Requests no PyPI antes de instalá-lo" aria-describedby="video-caption">
+        <source src="/assets/use-cases/en/summarize-python-packages.mp4" type="video/mp4">
+        <a href="/assets/use-cases/en/summarize-python-packages.mp4">Abrir o vídeo</a>
+      </video>
+      <figcaption>
+        <span class="recording-title">Revise o Requests no PyPI antes de instalá-lo</span>
+        <details class="recording-notes">
+          <summary><span id="video-caption">30 seg · Narração e legendas em inglês</span><span>Transcrição e créditos</span></summary>
+          <p class="transcript">Qual commit foi lançado com o Requests 2.34.2?
+Escolha “Resuma esta biblioteca” na página do PyPI.
+O WebBrain encontrou o repositório e o commit por trás dos dois arquivos de lançamento.
+Compare todos os 40 caracteres com o commit de publicação no PyPI. Eles coincidem.</p>
+          <p>Este passeio editado usa uma voz gerada por IA. Música “Switch” do WebBrain, cortada e mixada sob <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
+        </details>
+      </figcaption>
+    </figure>
+  </section>
+
+<section class="section voices-section" id="voices" lang="en" dir="ltr" aria-labelledby="voices-title">
+  <h2 id="voices-title">Word on the web</h2>
+  <div class="voices-grid">
+    <figure class="voice">
+      <img class="voice-portrait" src="/assets/voices/chris-messina.png" alt="Illustrated portrait of Chris Messina" width="76" height="76" loading="lazy" decoding="async">
+      <blockquote cite="https://www.producthunt.com/products/webbrain">“The power of this approach is that the assistant has access to your sessions, cookies, and context — <em>intact</em>.”</blockquote>
+      <figcaption>
+        <span class="voice-name">Chris Messina</span>
+        <a class="voice-source" href="https://www.producthunt.com/products/webbrain" target="_blank" rel="noopener noreferrer">Product Hunt</a>
+      </figcaption>
+    </figure>
+    <figure class="voice voice-featured">
+      <img class="voice-portrait" src="/assets/voices/robert-scoble.png" alt="Illustrated portrait of Robert Scoble" width="90" height="90" loading="lazy" decoding="async">
+      <blockquote cite="https://x.com/Scobleizer/status/2098481418687123967">“Makes Google Chrome a lot more useful.”</blockquote>
+      <figcaption>
+        <span class="voice-name">Robert Scoble</span>
+        <a class="voice-source" href="https://x.com/Scobleizer/status/2098481418687123967" target="_blank" rel="noopener noreferrer">X / Scobleizer</a>
+      </figcaption>
+    </figure>
+    <figure class="voice">
+      <img class="voice-portrait" src="/assets/voices/scott-devaney.png" alt="Illustrated portrait of Scott DeVaney" width="76" height="76" loading="lazy" decoding="async">
+      <blockquote cite="https://blog.mozilla.org/addons/2026/11/20/developer-spotlight-webbrain/">“WebBrain offers an impressively robust free tier of usage.”</blockquote>
+      <figcaption>
+        <span class="voice-name">Scott DeVaney</span>
+        <a class="voice-source" href="https://blog.mozilla.org/addons/2026/11/20/developer-spotlight-webbrain/" target="_blank" rel="noopener noreferrer">Mozilla</a>
+      </figcaption>
+    </figure>
+    <!-- Held back for now: the MarkTechPost quote and Asif Razzaq's portrait
+         stay in the markup, display:none, so they are one attribute away from
+         coming back. Out of the visible order so no grid column or divider is
+         spent on them. -->
+    <figure class="voice" style="display: none">
+      <img class="voice-portrait" src="/assets/voices/asif-razzaq.png" alt="Illustrated portrait of Asif Razzaq" width="76" height="76" loading="lazy" decoding="async">
+      <blockquote cite="https://www.marktechpost.com/2026/07/02/meet-webbrain-an-open-source-local-first-ai-browser-agent-that-reads-pages-and-automates-tasks-in-chrome-and-firefox/">“Run the agent against a local model, and no page data leaves your machine.”</blockquote>
+      <figcaption>
+        <span class="voice-name">Asif Razzaq</span>
+        <a class="voice-source" href="https://www.marktechpost.com/2026/07/02/meet-webbrain-an-open-source-local-first-ai-browser-agent-that-reads-pages-and-automates-tasks-in-chrome-and-firefox/" target="_blank" rel="noopener noreferrer">MarkTechPost</a>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="guide" aria-labelledby="steps-title">
+    <div>
+      <h2 id="steps-title">Acompanhe</h2>
+      <a class="source" href="https://pypi.org/project/requests/2.34.2/" target="_blank" rel="noopener noreferrer">Abra o Requests 2.34.2 no PyPI
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3H3v10h10v-3M4 12l9-9M8 3h5v5"/></svg>
+      </a>
+    </div>
+    <div>
+      <ol>
+        <li>
+          <h3>Abra o Requests no PyPI</h3>
+          <p>Confira a versão no topo da página do projeto. Este exemplo usa o Requests 2.34.2. Abra o painel lateral do WebBrain ao lado dele.</p>
+        </li>
+        <li>
+          <h3>Escolha “Resuma esta biblioteca”</h3>
+          <p>Abra o painel lateral do WebBrain. O resumo identifica o repositório, os dois arquivos de lançamento e o commit usado pelo publicador.</p>
+        </li>
+        <li>
+          <h3>Combine o lançamento com a fonte</h3>
+          <p>Neste exemplo, o resumo aponta para o commit 6e83187 em psf/requests. Abra os arquivos de lançamento no PyPI e compare o hash completo do commit nos detalhes de proveniência de cada arquivo.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+<section class="guide" aria-labelledby="details-title">
+    <h2 id="details-title">Detalhes da demonstração</h2>
+    <div>
+      <details>
+        <summary>O WebBrain instala o pacote?</summary>
+        <p>Não. Esta ação lê a página do projeto e os dados públicos do registro. Ela deixa seu ambiente Python e os arquivos do projeto em paz.</p>
+      </details>
+      <details>
+        <summary>Posso resumir pacotes fora do PyPI?</summary>
+        <p>Sim. A mesma ação aparece em páginas de pacotes compatíveis no npm, crates.io, RubyGems e Packagist, entre outros.</p>
+      </details>
+    </div>
+  </section>
+
+<nav class="guide" aria-labelledby="related-title">
+    <h2 id="related-title">Mais casos de uso</h2>
+    <ul><li><a href="/use-cases/make-flashcards-from-wikipedia/pt/">Faça flashcards de um artigo da Wikipedia</a></li>
+      <li><a href="/use-cases/summarize-court-opinions/pt/">Resuma uma decisão judicial no Justia</a></li>
+      <li><a href="/use-cases/read-sec-filings/pt/">Confira as vendas líquidas em um filing 10-K no SEC EDGAR</a></li></ul>
+  </nav>
+</main>
+
+<!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">Nossa missão: tornar a web mais inteligente.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. Construído por <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> e <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">colaboradores</a>.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/pt/">Extensão para navegador</a>
+      <details class="wb-footer-usecases">
+        <summary>Casos de uso<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/pt/" lang="pt" dir="auto">Coloque em prática as orientações do suporte</a>
+          <a href="/ai-coupon-finder/pt/" lang="pt" dir="auto">Encontre cupons de desconto com um clique</a>
+          <a href="/ai-grocery-shopping/pt/" lang="pt" dir="auto">Da ideia de uma refeição ao carrinho de compras</a>
+          <a href="/use-cases/summarize-python-packages/pt/" lang="pt" dir="auto">Resuma um pacote Python no PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/pt/" lang="pt" dir="auto">Faça flashcards de um artigo da Wikipedia</a>
+          <a href="/use-cases/summarize-court-opinions/pt/" lang="pt" dir="auto">Resuma uma decisão judicial no Justia</a>
+          <a href="/use-cases/read-sec-filings/pt/" lang="pt" dir="auto">Confira as vendas líquidas em um filing 10-K no SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/pt/" lang="pt" dir="auto">Resuma um composto do PubChem</a>
+          <a href="/use-cases/read-patent-claims/pt/" lang="pt" dir="auto">Leia reivindicações de patente em português simples</a>
+          <a href="/use-cases/extract-job-requirements/pt/" lang="pt" dir="auto">Extraia salário e requisitos de vaga</a>
+          <a href="/use-cases/summarize-property-listings/pt/" lang="pt" dir="auto">Resuma um anúncio de imóvel</a>
+          <a href="/use-cases/trace-news-sources/pt/" lang="pt" dir="auto">Rastreie uma notícia até a fonte</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/pt/" lang="pt" dir="auto">Confira as regras de cancelamento de hotel</a>
+        </div>
+      </details>
+        <a href="/websites/">Para sites</a>
+        <a href="/desktop/pt/">Desktop</a>
+        <a href="/research/">Pesquisa</a>
+        <a href="/docs/">Documentos</a>
+        <a href="/docs/pt/faq/">Perguntas frequentes</a>
+        <a href="/blog/">Blogue</a>
+        <a href="/ambassadors/">Embaixadores</a>
+        <a href="/privacy">Política de Privacidade</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">Reportar bug</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">Licença GPL-3.0</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">Imprensa</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Assinatura Compass</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="WebBrain em Mastodon" title="WebBrain em Mastodon" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="WebBrain em Bluesky" title="WebBrain em Bluesky" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="WebBrain no Discord" title="WebBrain no Discord" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain no Hugging Face" title="WebBrain no Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>Selecione o idioma</span>
+      <a href="/use-cases/summarize-python-packages/" hreflang="en" lang="en">English</a>
+      <a href="/use-cases/summarize-python-packages/hi/" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/use-cases/summarize-python-packages/zh/" hreflang="zh" lang="zh">中文</a>
+      <a href="/use-cases/summarize-python-packages/ar/" hreflang="ar" lang="ar">العربية</a>
+      <a href="/use-cases/summarize-python-packages/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/use-cases/summarize-python-packages/bn/" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/use-cases/summarize-python-packages/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/use-cases/summarize-python-packages/nl/" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/use-cases/summarize-python-packages/tl/" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/use-cases/summarize-python-packages/fr/" hreflang="fr" lang="fr">Français</a>
+      <a href="/use-cases/summarize-python-packages/ka/" hreflang="ka" lang="ka">ქართული</a>
+      <a href="/use-cases/summarize-python-packages/de/" hreflang="de" lang="de">Deutsch</a>
+      <a href="/use-cases/summarize-python-packages/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/use-cases/summarize-python-packages/he/" hreflang="he" lang="he">עברית</a>
+      <a href="/use-cases/summarize-python-packages/id/" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/use-cases/summarize-python-packages/ja/" hreflang="ja" lang="ja">日本語</a>
+      <a href="/use-cases/summarize-python-packages/ko/" hreflang="ko" lang="ko">한국어</a>
+      <a href="/use-cases/summarize-python-packages/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/use-cases/summarize-python-packages/ms/" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/use-cases/summarize-python-packages/fa/" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/use-cases/summarize-python-packages/pt/" hreflang="pt" lang="pt">Português</a>
+      <a href="/use-cases/summarize-python-packages/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/use-cases/summarize-python-packages/ru/" hreflang="ru" lang="ru">Русский</a>
+      <a href="/use-cases/summarize-python-packages/es/" hreflang="es" lang="es">Español</a>
+      <a href="/use-cases/summarize-python-packages/th/" hreflang="th" lang="th">ไทย</a>
+      <a href="/use-cases/summarize-python-packages/tr/" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/use-cases/summarize-python-packages/uk/" hreflang="uk" lang="uk">Українська</a>
+      <a href="/use-cases/summarize-python-packages/vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+
+<script>
+  // Match the homepage's Firefox and Windows-only Edge install destinations.
+  (function () {
+    if (document.querySelector('[data-chrome-only]')) return;
+    const agent = navigator.userAgent;
+    const platform = navigator.userAgentData?.platform || navigator.platform;
+    let href, label;
+    if (/Firefox\//.test(agent)) {
+      href = 'https://addons.mozilla.org/en-US/firefox/addon/webbrain/';
+      label = "Adicionar ao Firefox — grátis";
+    } else if (/Edg\//.test(agent)) {
+      const windows = /^Win/i.test(platform);
+      href = windows ? 'https://microsoftedge.microsoft.com/addons/detail/dfbioajafcijomhljabppcelecgdgfeo' : '/#download';
+      label = windows ? "Adicionar ao Edge — grátis" : "Ver opções de download";
+    } else {
+      return;
+    }
+    document.querySelectorAll('[data-install]').forEach(link => {
+      link.href = href;
+      if (!link.classList.contains('nav-cta')) link.textContent = label;
+    });
+  })();
+</script>
+
+<script>
+  (function () {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    function setTheme(theme, persist) {
+      root.setAttribute('data-theme', theme);
+      if (persist) {
+        try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+      }
+    }
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      setTheme(next, true);
+      var incoming = btn.querySelector(next === 'light' ? '.icon-moon' : '.icon-sun');
+      var outgoing = btn.querySelector(next === 'light' ? '.icon-sun' : '.icon-moon');
+      [incoming, outgoing].forEach(function (el) {
+        el.classList.remove('icon-rise-in', 'icon-set-out');
+        void el.offsetWidth;
+      });
+      incoming.classList.add('icon-rise-in');
+      outgoing.classList.add('icon-set-out');
+    });
+    btn.addEventListener('animationend', function (e) {
+      e.target.classList.remove('icon-rise-in', 'icon-set-out');
+    });
+    var mq = window.matchMedia('(prefers-color-scheme: light)');
+    function onMQ(e) {
+      try { if (localStorage.getItem('webbrain-theme')) return; } catch (_) {}
+      setTheme(e.matches ? 'light' : 'dark', false);
+    }
+    if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+    else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+  })();
+</script>
+
+<script>
+  // The Developers menu is a <details>: it works without script. This closes
+  // it on a click elsewhere or Escape.
+  (function () {
+    var menu = document.getElementById('nav-dev');
+    if (!menu) return;
+    document.addEventListener('click', function (event) {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

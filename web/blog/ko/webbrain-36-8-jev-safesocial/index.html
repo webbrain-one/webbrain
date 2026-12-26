@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jev와 SafeSocial이 WebBrain 36.8.0에 등장 - WebBrain 블로그</title>
+  <meta name="description" content="WebBrain 36.8.0은 선택적인 빠른 브라우저 판단을 위한 Jev와, 우리가 직접 만든 13.6 MB 로컬 Instagram 이미지 분류기 SafeSocial을 추가합니다. 우리의 결과는 의도적으로 엇갈립니다. Jev는 우리의 워크로드를 더 빠르게 만들지 않았지만, 훨씬 더 작은 SafeSocial 모델은 자신의 좁은 역할에서는 잘 동작합니다.">
+  <meta name="keywords" content="WebBrain 36.8.0, Jev, SafeSocial, open model, Hugging Face, TypeSafe, browser agent, browser automation, image classifier, Instagram, local AI, EfficientNet-Lite0">
+  <meta property="og:title" content="Jev와 SafeSocial이 WebBrain 36.8.0에 등장">
+  <meta property="og:description" content="두 개의 소형 모델 추가, 두 개의 매우 다른 결과: Jev는 우리 브라우저 에이전트 워크로드를 빠르게 하지 못했지만, SafeSocial은 컴팩트한 로컬 Instagram 필터를 실용적으로 만듭니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/ko/webbrain-36-8-jev-safesocial">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jev와 SafeSocial이 WebBrain 36.8.0에 등장">
+  <meta name="twitter:description" content="Jev는 분류기 더하기 LLM 사이드카입니다. SafeSocial은 13.6 MB 로컬 Instagram 이미지 분류기입니다. 우리는 둘 다 출시했고, 성능 이야기는 같지 않습니다.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/ko/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/webbrain-36-8-jev-safesocial">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/webbrain-36-8-jev-safesocial">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Jev와 SafeSocial이 WebBrain 36.8.0에 등장",
+  "description": "WebBrain 36.8.0은 선택적인 빠른 브라우저 판단을 위한 Jev와, 우리가 직접 만든 13.6 MB 로컬 Instagram 이미지 분류기 SafeSocial을 추가합니다. 우리의 결과는 의도적으로 엇갈립니다. Jev는 우리의 워크로드를 더 빠르게 만들지 않았지만, 훨씬 더 작은 SafeSocial 모델은 자신의 좁은 역할에서는 잘 동작합니다.",
+  "inLanguage": "ko-KR",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-09-20",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/ko/webbrain-36-8-jev-safesocial"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/ko/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/ko/">홈</a>
+        <a href="/docs/">문서</a>
+        <a href="/blog/ko" aria-current="page">블로그</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="언어 선택"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko" selected>한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="라이트 / 다크 테마 전환" title="라이트 / 다크 테마 전환">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">2026년 9월 20일 &middot; 8 분 소요 &middot; <a href="/blog/ko">&larr; 모든 게시물</a></div>
+    <h1>Jev와 SafeSocial이 WebBrain 36.8.0에 등장</h1>
+    <p class="lede">WebBrain 36.8.0은 더 큰 시스템을 집중된 상태로 유지하기 위해 소형 모델을 사용하는 두 개의 선택적 기능을 탑재합니다. <strong>Jev</strong>는 브라우저 작업을 고르는 것을 돕고, <strong>SafeSocial</strong>은 사용자의 기기에서 Instagram 이미지를 분류합니다. 같은 아이디어의 변형처럼 들립니다. 실제로는 유용한 교훈을 얻었습니다: 질문이 좁을 때 소형 모델은 탁월할 수 있지만, 범용 브라우저 루프에 하나를 추가한다고 해서 루프가 자동으로 빨라지지는 않습니다.</p>
+    <ul class="post-tags post-tags--page" aria-label="태그">
+      <li><a class="tag-pill" data-shade="4" href="/blog/ko/tag/webbrain-36-8-0" aria-label="WebBrain 36.8.0 태그가 있는 게시물">WebBrain 36.8.0</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/ko/tag/jev" aria-label="Jev 태그가 있는 게시물">Jev</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/ko/tag/safesocial" aria-label="SafeSocial 태그가 있는 게시물">SafeSocial</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/ko/tag/hugging-face" aria-label="Hugging Face 태그가 있는 게시물">Hugging Face</a></li>
+    </ul>
+<h2 id="post">두 개의 소형 모델, 매우 다른 두 개의 일</h2>
+<p>36.8.0의 헤드라인은 요약하기 쉽습니다: <strong>이제 WebBrain에서 Jev와 SafeSocial을 사용할 수 있습니다.</strong> 더 흥미로운 이야기는 두개가 거의 정반대의 문제를 푼다는 것입니다.</p>
+<p>Jev는 메인 브라우저 에이전트 옆에 자리합니다. 페이지의 한정되고 구조화된 뷰를 살펴보고 다음에 지원되는 작업을 분류할 수 있습니다: 클릭, 입력, 선택, 체크, 스크롤, 대기, 또는 가능한 완료. 더 큰 모델은 추론, 시각 입력, 지원되지 않는 컨트롤, 텍스트 생성, 검증을 위해 계속 사용할 수 있습니다. 다시 말해 Jev는 대체 뇌가 아닙니다. 그것은 뇌 주위의 빠른 의사결정 계층입니다.</p>
+<p>SafeSocial은 훨씬 더 좁습니다. Instagram 이미지나 비디오 포스터를 보고 작은 분류 질문 세트에 답합니다: 이것이 로맨스와 질투, 사치와 지위, 여행과 라이프스타일, 소셜 FOMO, 또는 선택된 다른 사회적 비교 범주로 보이는가? 점수가 설정된 임계값을 넘으면, WebBrain은 이미지를 드러낼지 결정하기 전에 흐림, 숨김, 어둡게 함 또는 경고를 할 수 있습니다.</p>
+<p>그 차이가 중요합니다. 의사결정 경계가 명확하다면 분류기는 전체 작업을 이해할 필요가 없습니다. 브라우저 에이전트에는 보통 그것이 필요합니다.</p>
+<figure>
+  <img src="/assets/webbrain-36-8-jev.jpg" alt="유머 있는 비교 밈에서 훨씬 더 큰 트랜스포머 분류기 옆에 서 있는 Jev" loading="lazy">
+  <figcaption>때로는 작은 분류기가 정확히 맞는 도구입니다. 때로는 페이지가 여전히 브라우저 에이전트의 문제입니다.</figcaption>
+</figure>
+<h2 id="jev-llm">Jev: 분류기 더하기 LLM</h2>
+<p>우리의 Jev 통합을 생각하는 가장 간단한 방법은 <strong>분류기 + LLM</strong>입니다.</p>
+<p>브라우저 상태는 관측된 컨트롤의 컴팩트한 목록으로 변환됩니다. Jev는 다음 작업을 분류하고, 필요하면 그 목록에서 대상 컨트롤을 분류합니다. 선택된 작업이 필드 입력이라면, 언어 모델이 여전히 텍스트 값을 준비합니다. 페이지가 시각적 이해, iframe, canvas, 파일 업로드, 임의의 키보드 위젯, 또는 지원 집합 밖의 동작을 필요로 하면 WebBrain은 메인 모델로 폴백합니다. 선택된 대상은 관측된 문서 상태에 바인딩되고 실행 전에 한 번 더 확인됩니다.</p>
+<p>이 배치가 매력적인 이유가 있습니다: 브라우저 단계 대부분은 열린 끝의 쓰기 작업이 아닙니다. 안정적인 페이지에서 “이 보이는 버튼을 클릭”은 “브라우저 트랜스크립트 전체, 툴 스키마, 스크린샷에 대해 추론한 뒤 유효한 툴 호출을 출력”보다 훨씬 작은 질문입니다. 전문가는 더 작은 출력 공간으로 그 작은 질문에 답할 수 있습니다.</p>
+<p>하지만 사이드카는 자신의 존재 비용을 치러야 합니다. WebBrain은 여전히 페이지를 관측하고, 한정된 상태를 구성하고, Jev 요청을 하고, 결과를 검증하고, 메인 모델이 필요한지 결정해야 합니다. 페이지를 자주 바꾸고, 스크린샷을 요청하고, 검증이 필요하거나, 메인 모델로 폴백하는 워크플로에서는 그 추가 단계들이 지배적일 수 있습니다.</p>
+<h2 id="post-2">정직한 성능 결과</h2>
+<p>여기서 우리의 경험은 커뮤니티에서 Jev 통합을 둘러싼 흥분과 다릅니다.</p>
+<p><a href="https://github.com/browser-use/jev-ultrafast" target="_blank" rel="noopener">Browser Use Jev Ultrafast 프로젝트</a>는 작은 짝지어진 Google Flights 비교에서 중앙값 작업 시간이 25% 낮다고 보고합니다: 9.450초에서 7.092초로. 또한 브라우저 프로토콜 호출의 큰 감소를 보고합니다. 중앙값 1,092에서 101로. <a href="https://github.com/browser-use/jev-ultrafast/blob/main/docs/performance.md" target="_blank" rel="noopener">성능 노트</a>는 경계에 대해 드물게 명확합니다: 여섯 번의 교차 실행, 하나의 작업, 하나의 Chrome 프로필, 세 쌍, 그리고 이것이 넓은 에이전트 벤치마크라는 주장은 없습니다. <a href="https://x.com/Layton_Gott/status/2101031818413650111" target="_blank" rel="noopener">X의 커뮤니티 토론</a>은 같은 기본적인 약속을 담습니다: 루프가 인덱싱된 동작과 작은 헬퍼 모델 주위에 짜여 있을 때, Jev는 브라우저 에이전트를 극적으로 빠르게 할 수 있습니다.</p>
+<p>우리는 WebBrain에서 Jev로부터 그 성능 향상을 얻지 못했습니다.</p>
+<p>그것은 Jev가 느리다는 주장도, Browser Use의 결과가 틀렸다는 주장도 아닙니다. 우리의 워크로드와 아키텍처에 대한 보고입니다. WebBrain에서는 메인 모델이 깔끔한 동작 선택 이상의 것을 다루어야 하는 경우가 많습니다: 스크린샷, 페이지 해석, 작업에 의존하는 값, 안전 게이트, 오래된 페이지 복구, 완료 증거, 그리고 좁은 구조화된 컨트롤 경로에 맞지 않는 사이트. Jev는 작고 지원되는 단계를 확신 있게 취할 수 있을 때 유용합니다. 시스템이 이미 관측 비용을 치렀고 직후 여전히 메인 모델을 필요로 할 때는 덜 유용합니다.</p>
+<p>그래서 현재 36.8.0의 권장 사항은 겸손합니다: 빠른 동작 사이드카를 실험하고 싶고 사용 가능한 TypeSafe 구성이 있다면 Jev를 켜되, 보장된 속도 배수를 기대하고 켜지는 마세요. 당신의 작업을 직접 측정하세요. 상태 표현, 폴백 정책, 동작 커버리지가 개선되면서 결과가 바뀔 수 있습니다.</p>
+<h2 id="safesocial">SafeSocial: 질문에 맞는 소형 모델</h2>
+<p>SafeSocial은 일이 의도적으로 작기 때문에 훨씬 친근한 성능 이야기를 가지고 있습니다.</p>
+<p>  그것은 <strong>선택적 로컬 멀티라벨 이미지 분류기</strong>이며, 채팅 제공자가 아닙니다. SafeSocial은 우리가 직접 만든 모델입니다: WebBrain의 사회적 비교 사용 사례를 위해 트리거 분류기를 만들었고, 다른 프로젝트들도 사용할 수 있도록 <a href="https://huggingface.co/webbrain-one/safesocial-trigger-classifier-efficientnet-lite0" target="_blank" rel="noopener">Hugging Face</a>에 공개했습니다. 활성화하면 Hugging Face에서 13.6 MB EfficientNet-Lite0 모델을 한 번 다운로드하고 브라우저에 보관합니다. 이미지 분류는 기기에서 실행됩니다. 기본적으로 꺼져 있으며, Instagram 이미지와 비디오 커버 이미지에만 동작합니다.</p>
+<p>  이것은 비공개 기능 체크포인트와의 중요한 구분입니다. 브라우저 통합은 우리의 것이지만, 모델은 독립적인 산출물로 사용할 수 있습니다. 피드 필터, 브라우저 확장, 배치 분석 도구, 또는 다른 로컬 우선 실험을 만들고 있다면, 분류기를 시도하기 위해 WebBrain UI를 재현할 필요가 없습니다. <a href="https://huggingface.co/webbrain-one/safesocial-trigger-classifier-efficientnet-lite0" target="_blank" rel="noopener">공개 SafeSocial 모델</a>에서 시작해 라벨, 임계값, 표시에 대한 당신의 판단을 하세요.</p>
+<p>현재 범주들은 사회적 비교 트리거 주위에 설계되었습니다:</p>
+<ul><li>로맨스와 질투</li><li>소셜 FOMO</li><li>사치와 지위</li><li>여행과 라이프스타일</li><li>신체와 미모 비교</li><li>성취와 성공</li><li>인기</li><li>독점성과 접근</li></ul>
+<p>당신에게 중요한 범주를 고르고, 점수 임계값을 조정하고, 일치할 때 어떤 일이 벌어질지 고릅니다. 필터링된 이미지는 언제나 드러낼 수 있습니다. 분류기는 안전 보장이 아닙니다. 점수는 모델 추정치이며, 이 기능은 의도적으로 실험적입니다.</p>
+<figure>
+  <img src="/assets/webbrain-36-8-safesocial-settings.png" alt="선택적 로컬 Instagram 이미지 분류기, 범주, 점수 임계값을 보여주는 WebBrain SafeSocial 설정" loading="lazy">
+  <figcaption>SafeSocial은 옵트인이며, 설정 가능하고, 한 번의 모델 다운로드 이후에는 로컬입니다.</figcaption>
+</figure>
+<p>모델은 약 13.6 MB에 불과하지만 중요한 부분은 파일 크기 자체가 아닙니다. 중요한 부분은 모델이 이미지가 당신의 피드에 들어오는 순간에 답의 공간이 작은 질문을 한다는 것입니다. 단락을 쓰거나, 사이트를 탐색하거나, 다단계 목표를 추론하거나, 작업이 끝났는지 결정할 필요가 없습니다. 충분히 유용한 라벨을 빠르게 생성하면 됩니다.</p>
+<p>그런 순간순간의 Instagram 결정에 대해, 단순한 분류기는 우리 사용에서 놀라울 만큼 효과적이었습니다. 그것이 우리가 선택적 기능에서 원하는 종류의 결과입니다: 필요하지 않으면 무시할 만큼 작고, 분류를 당신의 기기에 유지할 만큼 로컬이며, 무엇을 하는지 설명할 수 있을 만큼 집중되어 있습니다.</p>
+<figure>
+  <img src="/assets/webbrain-36-8-safesocial-instagram.png" alt="SafeSocial에 의해 흐려진 이미지와 「이미지 보기」 버튼이 있는 Instagram 피드" loading="lazy">
+  <figcaption>SafeSocial이 선택된 범주와 일치하면 이미지가 부드럽게 표시되고 명시적으로 드러낼 수 있습니다.</figcaption>
+</figure>
+<h2 id="post-3">왜 그 대비가 유용한가</h2>
+<p>Jev와 SafeSocial은 모두 같은 광범위한 엔지니어링 직관의 사례입니다: 좁은 판단을, 범용 모델에게 모든 것을 시키는 대신 더 작은 모델로 라우팅하는 것.</p>
+<p>직관은 건전하지만, 경제성은 다릅니다.</p>
+<p>SafeSocial의 경우 분류기는 그렇지 않으면 당신의 주의를 필요로 했을 판단을 대체합니다. 피드의 가장자리에서, 고정된 라벨 세트와 한 번 다운로드하면 될 만큼 작은 로컬 모델로 실행됩니다. 이미지마다 범용 LLM을 깨울 필요가 없습니다.</p>
+<p>Jev의 경우 분류기는 더 큰 에이전트 루프 안에 삽입됩니다. 메인 모델의 부담을 줄일 수 있지만, 원격 판단, 상태 추출 경로, 검증, 폴백도 추가합니다. 그것들의 비용이 피하는 추론 작업보다 작을 때 이깁니다. 시각 추론, 페이지 전환, 또는 검증이 워크플로를 지배할 때는 지거나, 단순히 본전입니다.</p>
+<p>이것은 또한 “소형 모델”이 그 자체로 성능 범주가 아닌 이유입니다. 올바른 질문은:</p>
+<ol><li>정확한 의사결정 경계는 무엇인가?</li><li>소형 모델은 폴백 없이 얼마나 자주 답할 수 있는가?</li><li>입력을 준비하고 검증하는 비용이 대체하는 작업보다 작은가?</li><li>불확신할 때 어떤 일이 벌어지는가?</li></ol>
+<p>SafeSocial은 오늘 네 질문에 모두 명확한 답을 가지고 있습니다. Jev는 우리 더 넓은 브라우저 에이전트 워크로드에 대해 여전히 활발한 실험입니다.</p>
+<h2 id="36-8-0">36.8.0에서 기대할 것</h2>
+<p>두 기능 모두 선택적입니다.</p>
+<p>분류기 더하기 LLM 브라우저 경로를 당신의 작업에서 테스트하고 싶을 때 Jev를 사용하세요. 추론, 시각적 이해, 지원되지 않는 컨트롤, 독립적인 완료 검증이 필요한 부분은 메인 모델이 책임지도록 두세요.</p>
+<p>선택된 Instagram 비교 주제에 대해 설정 가능한 완충 장치를 원할 때 SafeSocial을 사용하세요. 꺼진 상태로 시작하고, 준비할 때만 작은 모델을 다운로드하며, 로컬에서 분류하고, 필터링한 것은 무엇이든 드러낼 수 있게 합니다.</p>
+<p>이 릴리스의 더 큰 교훈은 기분 좋게 화려하지 않습니다: 우리는 두 기능을 출시하고, 정직하게 측정했으며, 두 개의 다른 답을 얻었습니다. 경로가 좁아지고 브라우저 루프의 더 많은 부분이 구조화된 판단으로 처리될 수 있게 되면 Jev는 WebBrain에서 더 빨라질 수 있습니다. SafeSocial은 이미, 질문이 충분히 작을 때 단순하고 집중된 분류기가 얼마나 멀리 갈 수 있는지를 보여줍니다.</p>
+<p>그것은 시작하기 좋은 지점입니다.</p>
+<p>태그: #WebBrain #WebBrain368 #Jev #SafeSocial #TypeSafe #BrowserAgents #LocalAI #Instagram #ImageClassification</p>
+
+    <div class="author-box">
+      작성자: <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. WebBrain은 GPL-3.0-or-later 라이선스로 <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>에 공개되어 있습니다.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">웹을 더 똑똑하게 만드는 것이 우리의 미션입니다.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a>와 <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">기여자</a>들이 만들었습니다.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/ko/">브라우저 확장 프로그램</a>
+      <details class="wb-footer-usecases">
+        <summary>활용 사례<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/ko/" lang="ko" dir="auto">고객지원 이메일에 안내된 대로 설정을 바꿔 보세요</a>
+          <a href="/ai-coupon-finder/ko/" lang="ko" dir="auto">클릭 한 번으로 쿠폰 코드 찾기</a>
+          <a href="/ai-grocery-shopping/ko/" lang="ko" dir="auto">메뉴만 정하면 재료가 장바구니에</a>
+          <a href="/use-cases/summarize-python-packages/ko/" lang="ko" dir="auto">PyPI에서 Python 패키지 요약하기</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/ko/" lang="ko" dir="auto">Wikipedia 기사로 플래시카드 만들기</a>
+          <a href="/use-cases/summarize-court-opinions/ko/" lang="ko" dir="auto">Justia에서 판결문 요약하기</a>
+          <a href="/use-cases/read-sec-filings/ko/" lang="ko" dir="auto">SEC EDGAR에서 10-K 공시로 순매출 확인하기</a>
+          <a href="/use-cases/summarize-pubchem-compounds/ko/" lang="ko" dir="auto">PubChem 화합물 요약하기</a>
+          <a href="/use-cases/read-patent-claims/ko/" lang="ko" dir="auto">특허 청구항을 평이한 말로 읽기</a>
+          <a href="/use-cases/extract-job-requirements/ko/" lang="ko" dir="auto">연봉과 채용 요구 사항 추출하기</a>
+          <a href="/use-cases/summarize-property-listings/ko/" lang="ko" dir="auto">부동산 매물 요약하기</a>
+          <a href="/use-cases/trace-news-sources/ko/" lang="ko" dir="auto">뉴스 기사를 출처까지 추적하기</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/ko/" lang="ko" dir="auto">호텔 취소 규정 확인하기</a>
+        </div>
+      </details>
+        <a href="/websites/">웹사이트용</a>
+        <a href="/desktop/ko/">데스크톱</a>
+        <a href="/research/">연구</a>
+        <a href="/docs/">문서</a>
+        <a href="/docs/ko/faq/">FAQ</a>
+        <a href="/blog/">블로그</a>
+        <a href="/ambassadors/">앰버서더</a>
+        <a href="/privacy">개인정보 처리방침</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">버그 신고</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 라이선스</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">프레스</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass 구독</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon의 WebBrain" title="Mastodon의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky의 WebBrain" title="Bluesky의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord의 WebBrain" title="Discord의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face의 WebBrain" title="Hugging Face의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>언어 선택</span>
+      <a href="/blog/webbrain-36-8-jev-safesocial" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/webbrain-36-8-jev-safesocial" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/webbrain-36-8-jev-safesocial" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/webbrain-36-8-jev-safesocial" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/webbrain-36-8-jev-safesocial" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/webbrain-36-8-jev-safesocial" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/webbrain-36-8-jev-safesocial" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/webbrain-36-8-jev-safesocial" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/webbrain-36-8-jev-safesocial" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/webbrain-36-8-jev-safesocial" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/webbrain-36-8-jev-safesocial" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/webbrain-36-8-jev-safesocial" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/webbrain-36-8-jev-safesocial" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/webbrain-36-8-jev-safesocial" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/webbrain-36-8-jev-safesocial" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/webbrain-36-8-jev-safesocial" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/webbrain-36-8-jev-safesocial" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/webbrain-36-8-jev-safesocial" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/webbrain-36-8-jev-safesocial" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/webbrain-36-8-jev-safesocial" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/webbrain-36-8-jev-safesocial" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/webbrain-36-8-jev-safesocial" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/webbrain-36-8-jev-safesocial","hi":"/blog/hi/webbrain-36-8-jev-safesocial","es":"/blog/es/webbrain-36-8-jev-safesocial","fr":"/blog/fr/webbrain-36-8-jev-safesocial","tr":"/blog/tr/webbrain-36-8-jev-safesocial","zh":"/blog/zh/webbrain-36-8-jev-safesocial","ru":"/blog/ru/webbrain-36-8-jev-safesocial","uk":"/blog/uk/webbrain-36-8-jev-safesocial","ar":"/blog/ar/webbrain-36-8-jev-safesocial","ja":"/blog/ja/webbrain-36-8-jev-safesocial","ko":"/blog/ko/webbrain-36-8-jev-safesocial","id":"/blog/id/webbrain-36-8-jev-safesocial","th":"/blog/th/webbrain-36-8-jev-safesocial","ms":"/blog/ms/webbrain-36-8-jev-safesocial","tl":"/blog/tl/webbrain-36-8-jev-safesocial","he":"/blog/he/webbrain-36-8-jev-safesocial","pt":"/blog/pt/webbrain-36-8-jev-safesocial","vi":"/blog/vi/webbrain-36-8-jev-safesocial","bn":"/blog/bn/webbrain-36-8-jev-safesocial","fa":"/blog/fa/webbrain-36-8-jev-safesocial","nl":"/blog/nl/webbrain-36-8-jev-safesocial","de":"/blog/de/webbrain-36-8-jev-safesocial","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

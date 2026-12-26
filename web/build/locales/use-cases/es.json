@@ -1,0 +1,382 @@
+[
+  {
+    "pr": 733,
+    "slug": "summarize-python-packages",
+    "title": "Resumir un paquete de Python en PyPI",
+    "description": "¿Qué commit de GitHub produjo Requests 2.34.2? Mira cómo rastrear un paquete de Python hasta su código fuente desde la página de PyPI antes de instalarlo.",
+    "category": "Programación",
+    "demoTitle": "Revisa Requests en PyPI antes de instalarlo",
+    "steps": [
+      {
+        "title": "Abre Requests en PyPI",
+        "body": "Comprueba la versión en la parte superior de la página del proyecto. Este ejemplo usa Requests 2.34.2. Abre el panel lateral de WebBrain junto a ella."
+      },
+      {
+        "title": "Elige «Resumir esta biblioteca»",
+        "body": "Abre el panel lateral de WebBrain. El resumen identifica el repositorio, ambos archivos de versión y el commit que usó el publicador."
+      },
+      {
+        "title": "Relaciona la versión con el código fuente",
+        "body": "En este ejemplo, el resumen señala el commit 6e83187 en psf/requests. Abre los archivos de versión en PyPI y compara el hash completo del commit en los detalles de procedencia de cada archivo."
+      }
+    ],
+    "transcript": "¿Qué commit se distribuyó con Requests 2.34.2?\nElige «Resumir esta biblioteca» en la página de PyPI.\nWebBrain encontró el repositorio y el commit tras ambos archivos de versión.\nCompara los 40 caracteres con el commit de publicación en PyPI. Coinciden.",
+    "sourceUrl": "https://pypi.org/project/requests/2.34.2/",
+    "sourceLabel": "Abre Requests 2.34.2 en PyPI",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "¿WebBrain instala el paquete?",
+        "answer": "No. Esta acción lee la página del proyecto y los datos públicos del registro. Deja intactos tu entorno de Python y los archivos de tu proyecto."
+      },
+      {
+        "question": "¿Puedo resumir paquetes fuera de PyPI?",
+        "answer": "Sí. La misma acción aparece en páginas compatibles de paquetes en npm, crates.io, RubyGems y Packagist, entre otros."
+      }
+    ]
+  },
+  {
+    "pr": 734,
+    "slug": "make-flashcards-from-wikipedia",
+    "title": "Crear tarjetas desde un artículo de Wikipedia",
+    "description": "¿Podrías explicar la fotosíntesis de memoria? Convierte un artículo de Wikipedia en preguntas de práctica y luego comprueba tus respuestas junto a la fuente.",
+    "category": "Estudio",
+    "demoTitle": "Convierte el artículo sobre la fotosíntesis en tarjetas de estudio",
+    "previewNote": "Las tarjetas interactivas están en vista previa. Las versiones anteriores muestran las preguntas y respuestas en una tabla.",
+    "productionNote": "La vista previa muestra un mazo de ejemplo en la interfaz de tarjetas de WebBrain.",
+    "steps": [
+      {
+        "title": "Abre el artículo",
+        "body": "Empieza con el artículo de Wikipedia sobre la fotosíntesis. Abre el panel lateral de WebBrain para ver las acciones de estudio de esa página."
+      },
+      {
+        "title": "Elige «Crear tarjetas»",
+        "body": "Selecciona «Crear tarjetas» y lee la primera pregunta. Intenta responderla en voz alta antes de elegir «Mostrar respuesta»."
+      },
+      {
+        "title": "Revisa tarjetas individuales o todo el conjunto",
+        "body": "Usa Siguiente y Anterior para recorrer el mazo. Elige Tabla para ver todas las preguntas y respuestas juntas, y luego Tarjetas para volver a practicar."
+      }
+    ],
+    "transcript": "Convierte el artículo de Wikipedia sobre la fotosíntesis en tarjetas.\n¿Por qué las plantas se ven verdes? Piénsalo, luego revela la respuesta.\nLa clorofila refleja la luz verde. Pasa a la siguiente tarjeta para probar otra pregunta.\nCambia a la tabla para revisar ambos lados de cada tarjeta.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Photosynthesis",
+    "sourceLabel": "Lee Fotosíntesis en Wikipedia",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "¿Puedo mantener las respuestas ocultas?",
+        "answer": "Sí. En la vista Tarjetas cada pregunta empieza con su respuesta oculta. Selecciona «Mostrar respuesta» cuando estés listo para comprobarla."
+      },
+      {
+        "question": "¿Puedo crear tarjetas desde una lección de un curso?",
+        "answer": "Sí. Busca «Crear tarjetas» en páginas de lecciones admitidas de Khan Academy, Coursera, edX y MIT OpenCourseWare."
+      }
+    ]
+  },
+  {
+    "pr": 735,
+    "slug": "summarize-court-opinions",
+    "title": "Resumir una opinión judicial en Justia",
+    "description": "¿Qué decidió el tribunal y por qué? Usa Brown v. Board of Education para separar el fallo del razonamiento mientras lees la opinión.",
+    "category": "Investigación jurídica",
+    "demoTitle": "Lee Brown v. Board of Education con WebBrain",
+    "steps": [
+      {
+        "title": "Abre la opinión de 1954",
+        "body": "Busca Brown v. Board of Education en Justia. Comprueba la cita, 347 U.S. 483, para asegurarte de que tienes la decisión correcta."
+      },
+      {
+        "title": "Elige «Resumir este caso»",
+        "body": "En el panel lateral de WebBrain busca la cuestión jurídica, la respuesta del tribunal y las razones tras ella. El resumen también explica cómo llegó el caso al tribunal."
+      },
+      {
+        "title": "Rastrea el fallo hasta la opinión",
+        "body": "Busca «inherently unequal» en la opinión con Command+F en Mac o Ctrl+F en Windows. Lee el párrafo completo de la página 495 antes de citarlo en un escrito."
+      }
+    ],
+    "transcript": "¿Por qué el Tribunal falló así en Brown contra Board of Education?\nUsa WebBrain para identificar a las partes y el fallo.\nEncuentra el pasaje sobre escuelas segregadas en la página 495.\nAntes de citar al Tribunal, lee el párrafo completo en la opinión original.",
+    "sourceUrl": "https://supreme.justia.com/cases/federal/us/347/483/",
+    "sourceLabel": "Lee Brown v. Board of Education en Justia",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Usa el resumen como ayuda de lectura. Comprueba la opinión y las decisiones posteriores antes de apoyarte en una proposición jurídica.",
+    "faq": [
+      {
+        "question": "¿Puedo ver qué casos citó el tribunal?",
+        "answer": "Elige «Extraer citas clave» para ver las autoridades tratadas en la opinión y el punto que cada una apoya. Comprueba las citas frente al texto original."
+      },
+      {
+        "question": "¿El resumen me dice si el caso sigue vigente?",
+        "answer": "No. WebBrain resume el documento que abriste. Usa un citador jurídico para comprobar cómo han tratado la decisión los tribunales posteriores."
+      }
+    ]
+  },
+  {
+    "pr": 736,
+    "slug": "read-sec-filings",
+    "title": "Comprobar las ventas netas en una presentación 10-K en SEC EDGAR",
+    "description": "¿Cuáles fueron las ventas netas de Apple en el ejercicio 2024? Resume su Formulario 10-K con WebBrain y luego comprueba el periodo, las unidades y el total en SEC EDGAR.",
+    "category": "Investigación financiera",
+    "demoTitle": "Verifica las ventas netas de Apple en el ejercicio 2024 en su Formulario 10-K",
+    "steps": [
+      {
+        "title": "Abre el Formulario 10-K de Apple",
+        "body": "Ve al informe anual de Apple en SEC EDGAR. Comprueba en la portada el ejercicio cerrado el 28 de septiembre de 2024."
+      },
+      {
+        "title": "Elige «Resumir esta presentación»",
+        "body": "Abre WebBrain junto al informe. En «Cifras financieras clave», el resumen enumera unas ventas netas de $391.035 mil millones y señala el Item 8, página 29."
+      },
+      {
+        "title": "Verifica el total en la página 29",
+        "body": "Encuentra «Ventas netas totales» en los Estados Financieros Consolidados. La columna de 2024 muestra 391,035. El encabezado dice «En millones», así que divide entre 1,000 para obtener $391.035 mil millones."
+      }
+    ],
+    "transcript": "¿Cuáles fueron las ventas netas de Apple en el ejercicio 2024?\nPide a WebBrain que resuma la presentación anual. Comprueba el año.\nLa página 29 da las cifras en millones de dólares.\nMira el total. Eso suma poco más de 391 mil millones de dólares.",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "sourceLabel": "Abre el Formulario 10-K de 2024 de Apple en SEC EDGAR",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "WebBrain solo leyó parte de esta larga presentación. Comprueba cada cifra en los estados financieros originales. Este recorrido no ofrece asesoramiento de inversión.",
+    "faq": [
+      {
+        "question": "¿Puedo centrarme en los estados financieros y los riesgos?",
+        "answer": "Elige «Finanzas clave y factores de riesgo» para centrarte en cifras como ingresos, beneficio neto, efectivo y deuda, junto con los riesgos que describe la empresa."
+      },
+      {
+        "question": "¿Puedo comparar esta presentación con la anterior?",
+        "answer": "Busca «Comparar con la presentación anterior» cuando la URL de la presentación ante la SEC incluya la Central Index Key (CIK) de la empresa. WebBrain usa ese identificador para localizar la presentación anterior del mismo tipo."
+      }
+    ]
+  },
+  {
+    "pr": 737,
+    "slug": "summarize-pubchem-compounds",
+    "title": "Resumir un compuesto de PubChem",
+    "description": "¿De qué registro salió esa fórmula? Mira cómo WebBrain reúne en el panel lateral el ID de PubChem de la cafeína, su fórmula molecular y su peso.",
+    "category": "Química",
+    "demoTitle": "Busca la cafeína en PubChem",
+    "steps": [
+      {
+        "title": "Abre el registro del compuesto",
+        "body": "Busca la cafeína en PubChem y abre el resultado con ID de compuesto 2519. Ese número identifica el registro exacto que estás leyendo."
+      },
+      {
+        "title": "Elige «Resumir este compuesto»",
+        "body": "Elige la acción sugerida o vuelve a abrirla en Acciones de la página durante un chat. Contrasta el ID de PubChem de la respuesta con el número del registro."
+      },
+      {
+        "title": "Comprueba los valores frente a la fuente",
+        "body": "Busca C₈H₁₀N₄O₂ y 194.19 g/mol en la página de la cafeína. Selecciona un valor con su unidad y elige Más… → Copiar y guardar → Copiar con fuente para conservar el enlace al registro."
+      }
+    ],
+    "transcript": "¿Cuál es el peso molecular de la cafeína? Abre su registro en PubChem.\nElige «Resumir este compuesto» y comprueba que los números del registro coinciden.\nWebBrain enumera la fórmula y un peso de 194.19 gramos por mol.\nCompara ambos valores con el registro original. Conserva las unidades junto al número.",
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/2519",
+    "sourceLabel": "Abre la cafeína en PubChem",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "¿Por qué no veo la acción en la página principal de PubChem?",
+        "answer": "WebBrain busca un registro individual de compuesto. Abre un resultado con /compound/ en su dirección y luego consulta el panel lateral."
+      },
+      {
+        "question": "¿WebBrain contacta directamente con PubChem?",
+        "answer": "Sí. La acción solicita propiedades calculadas al servicio PUG REST de PubChem usando el nombre del compuesto."
+      }
+    ]
+  },
+  {
+    "pr": 738,
+    "slug": "read-patent-claims",
+    "title": "Leer reivindicaciones de patente en lenguaje sencillo",
+    "description": "¿Cómo se mantienen unidos dos bloques de juguete? Sigue la explicación de WebBrain de una patente de 1961 hasta la reivindicación numerada y el dibujo.",
+    "category": "Investigación de patentes",
+    "demoTitle": "Lee la patente del bloque de construcción de juguete",
+    "steps": [
+      {
+        "title": "Abre la patente en Google Patents",
+        "body": "Busca US3005282A, «Toy building brick». Mantén los dibujos visibles para comparar las palabras de las reivindicaciones con las piezas que describen."
+      },
+      {
+        "title": "Elige «Resumir esta patente»",
+        "body": "WebBrain lee el documento y explica el problema que el inventor se propuso resolver. Busca los números de las reivindicaciones independientes en el resumen."
+      },
+      {
+        "title": "Encuentra la conexión en la reivindicación 1",
+        "body": "Compara la redacción de la reivindicación 1 con la figura 2. Mira los cuatro salientes agrupados alrededor de cada tubo y observa dónde tocan las paredes laterales."
+      }
+    ],
+    "transcript": "¿Cómo se fijan dos bloques de juguete? Abre la patente original.\nPide un resumen a WebBrain. Encuentra la descripción de la primera reivindicación.\nLa reivindicación describe un saliente sujeto entre un tubo y una pared lateral.\nMira la figura dos. Cada grupo de cuatro salientes agarra un tubo en el centro.",
+    "sourceUrl": "https://patents.google.com/patent/US3005282A/en",
+    "sourceLabel": "Abre US3005282A en Google Patents",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Este extracto se centra en la reivindicación 1. El resumen cubrió parte de la página. Lee la patente completa y su descargo antes de sacar conclusiones sobre el alcance legal.",
+    "faq": [
+      {
+        "question": "¿Puedo ver la redacción exacta de la reivindicación?",
+        "answer": "Elige «Extraer reivindicaciones y estado legal» para solicitar el texto original de las reivindicaciones independientes y un resumen de las dependientes. Comprueba la redacción en el documento publicado."
+      },
+      {
+        "question": "¿Qué pasa si quiero comparar invenciones similares?",
+        "answer": "Elige «Buscar arte previo y patentes similares» para buscar en Google Patents y Espacenet. Usa los números de publicación para abrir coincidencias prometedoras."
+      }
+    ]
+  },
+  {
+    "pr": 739,
+    "slug": "extract-job-requirements",
+    "title": "Extraer salario y requisitos de un empleo",
+    "description": "¿Cuánto paga este puesto híbrido de ingeniería en San Francisco? Encuentra el rango salarial, el horario en oficina y las ventajas en un anuncio de Greenhouse.",
+    "category": "Búsqueda de empleo",
+    "demoTitle": "Comprueba el rango salarial en un anuncio de Greenhouse",
+    "steps": [
+      {
+        "title": "Abre una única oferta de empleo",
+        "body": "El ejemplo es un puesto de ingeniería con Next.js en Vercel. El anuncio nombra tanto San Francisco como New York City, así que importa la ubicación a la que está vinculado el salario."
+      },
+      {
+        "title": "Elige «Extraer salario, requisitos y ventajas»",
+        "body": "WebBrain lee la oferta en la pestaña actual. Extrae el rango salarial, la experiencia exigida y las ventajas, con la redacción del empleador para la paga y las cualificaciones."
+      },
+      {
+        "title": "Comprueba qué ciudad cubre el rango",
+        "body": "Compara la cita de pago con la sección de compensación. Vercel enumera $196,000–$294,000 de salario base para San Francisco y dice que la paga en otros lugares puede variar. Pregunta al reclutador por el rango de New York City."
+      }
+    ],
+    "transcript": "¿Cuánto paga este empleo de ingeniería de software en San Francisco?\nPide a WebBrain que extraiga el rango salarial, los requisitos y las ventajas.\nEl puesto es híbrido, con tres días a la semana en la oficina.\nEl anuncio confirma un salario base de $196,000 a $294,000 en San Francisco.",
+    "sourceUrl": "https://job-boards.greenhouse.io/vercel/jobs/6137958004",
+    "sourceLabel": "Abre el anuncio de Vercel en Greenhouse",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Las ofertas pueden cambiar o cerrarse. Si esta ha caducado, prueba otro puesto abierto en Greenhouse o Lever.",
+    "faq": [
+      {
+        "question": "¿Qué ocurre si el empleador omite el salario?",
+        "answer": "La acción pide a WebBrain que marque la paga como no indicada. No solicita una estimación de mercado."
+      },
+      {
+        "question": "¿Esto envía una candidatura?",
+        "answer": "No. Esta acción lee la oferta. Puedes revisar los requisitos y decidir si postularte tú mismo."
+      }
+    ]
+  },
+  {
+    "pr": 740,
+    "slug": "summarize-property-listings",
+    "title": "Resumir un anuncio de inmueble",
+    "description": "El precio pedido es fácil de ver. ¿Y los gastos recurrentes? Usa WebBrain para encontrar los cargos enumerados junto al precio de una vivienda, su superficie y características.",
+    "category": "Sector inmobiliario",
+    "demoTitle": "Encuentra gastos recurrentes en un anuncio de inmueble",
+    "steps": [
+      {
+        "title": "Abre un inmueble",
+        "body": "Abre el anuncio completo para que WebBrain pueda leer la descripción y los detalles del inmueble juntos. Este ejemplo de Rightmove muestra un piso de dos dormitorios en Londres."
+      },
+      {
+        "title": "Elige «Resumir este anuncio»",
+        "body": "En el panel lateral de WebBrain empieza por el precio pedido de £1,095,000. Desplázate hasta «Costes mostrados» para ver el cargo por servicios y su periodo de facturación."
+      },
+      {
+        "title": "Comprueba con qué frecuencia aplica cada gasto",
+        "body": "Compara el resumen con «Características clave» del anuncio. El agente cita aproximadamente £3,500 al año. Conserva tanto la estimación como el periodo anual junto a la cantidad."
+      }
+    ],
+    "transcript": "Más allá del precio pedido, ¿cuál es el cargo anual por servicios?\nUsa WebBrain para consultar el anuncio de Rightmove de este piso.\nEl resumen sitúa el cargo en unos 3,500 libras.\nComprueba la redacción del anuncio. Esa cifra es una estimación para un año.",
+    "sourceUrl": "https://www.rightmove.co.uk/properties/96295503",
+    "sourceLabel": "Abre el anuncio de Rightmove",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Los anuncios cambian. Si el ejemplo se eliminó, abre otro inmueble en Rightmove, Zoopla o Redfin.",
+    "faq": [
+      {
+        "question": "¿Puedo ver precios pedidos anteriores?",
+        "answer": "WebBrain busca cambios de precio en la página que tienes abierta. Un anuncio sin historial de precios puede mostrar solo el precio pedido actual."
+      },
+      {
+        "question": "¿El resumen contacta con el agente?",
+        "answer": "No. La acción lee el anuncio sin enviar un mensaje ni reservar una visita."
+      }
+    ]
+  },
+  {
+    "pr": 741,
+    "slug": "trace-news-sources",
+    "title": "Rastrear una noticia hasta su fuente",
+    "description": "¿Cuántos años componen «decades»? Sigue una afirmación sobre los anillos de Neptuno desde The Guardian hasta el anuncio original del telescopio Webb y compara la redacción.",
+    "category": "Investigación de noticias",
+    "demoTitle": "Comprueba una afirmación sobre los anillos de Neptuno frente al comunicado de Webb",
+    "steps": [
+      {
+        "title": "Empieza con una afirmación",
+        "body": "En septiembre de 2022, The Guardian informó de que el telescopio Webb había captado los anillos de Neptuno con un «detalle no visto en décadas». ¿Cuánto había pasado desde que los astrónomos tenían una vista tan clara?"
+      },
+      {
+        "title": "Elige «Rastrear esta historia hasta su fuente»",
+        "body": "Abre el panel lateral de WebBrain y elige «Rastrear esta historia hasta su fuente». Sigue el enlace hasta la fuente primaria, el comunicado Webb 2022-046."
+      },
+      {
+        "title": "Lee el comunicado junto a la historia",
+        "body": "El Space Telescope Science Institute publicó el comunicado 2022-046 para la NASA el 21 de septiembre de 2022. El anuncio describe la vista más clara de los anillos en más de 30 años. Eso apoya la redacción del artículo sobre los anillos."
+      }
+    ],
+    "transcript": "¿Cuándo vimos por última vez los anillos de Neptuno tan claramente?\nPide a WebBrain que rastree la historia hasta su fuente.\nAbre el anuncio original de la NASA y compara las fechas.\nMás de 30 años. Eso respalda la afirmación del periódico sobre las décadas.",
+    "sourceUrl": "https://www.theguardian.com/science/2022/sep/21/neptune-and-its-rings-shown-in-striking-new-light-by-webb-telescope",
+    "sourceLabel": "Abre la historia en The Guardian",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "La grabación omite el tiempo de espera y los avisos de permiso. Revisa cualquier solicitud de acceso a otro sitio.",
+    "faq": [
+      {
+        "question": "¿Cómo sé que tengo el comunicado correcto?",
+        "answer": "Relaciona el número del comunicado, la fecha de publicación y el tema. En este ejemplo el anuncio del 21 de septiembre describe la imagen de Webb de los anillos de Neptuno. Comprueba la frase sobre los anillos para ver cuánto tiempo había pasado."
+      },
+      {
+        "question": "¿Eso verifica el artículo entero?",
+        "answer": "No. Esta comparación apoya la afirmación sobre la claridad de los anillos. Otros detalles, incluidas citas atribuidas a científicos, necesitan sus propias fuentes."
+      }
+    ]
+  },
+  {
+    "pr": 742,
+    "slug": "check-hotel-cancellation-rules",
+    "title": "Comprobar las reglas de cancelación de un hotel",
+    "description": "Un hotel de Londres enumera una tarifa totalmente reembolsable. Si cancelas a tiempo, ¿también recuperarás el dinero pagado por el desayuno y el Wi-Fi?",
+    "category": "Viajes",
+    "demoTitle": "Comprueba qué extras del hotel son reembolsables",
+    "productionNote": "Este recorrido editado usa una sesión guiada de WebBrain en el sitio público de Travelodge. Un modelo local seleccionó el enlace de los términos y respondió desde las cláusulas recuperadas.",
+    "steps": [
+      {
+        "title": "Empieza con una habitación y una tarifa",
+        "body": "En Travelodge London Covent Garden, la Standard Room del 15–16 de abril de 2027 tenía una Flexible Rate marcada como «totalmente reembolsable». La página de la habitación omitía qué extras califican."
+      },
+      {
+        "title": "Pregunta por los extras",
+        "body": "Pregunta a WebBrain «¿La Flexible Rate reembolsa el desayuno y el Wi-Fi de pago? Encuentra las cláusulas de reembolso en los Términos de reserva». Revisa la solicitud de leer los términos del hotel."
+      },
+      {
+        "title": "Comprueba las dos cláusulas",
+        "body": "La Sección C cubre la habitación y la comida y bebida prepagadas si cancelas antes del mediodía del día de llegada, antes de registrarte. La Sección F excluye el Wi-Fi de pago."
+      }
+    ],
+    "transcript": "Travelodge dice «totalmente reembolsable». ¿Eso incluye el desayuno y el Wi-Fi?\nPide a WebBrain que encuentre las cláusulas de reembolso en los términos de reserva.\nCancela antes del mediodía del día de llegada y recuperas la habitación y el desayuno prepagado.\nEl Wi-Fi de pago queda excluido. Esa excepción está en la sección de extras.",
+    "sourceUrl": "https://www.travelodge.co.uk/about/booking-terms-conditions/",
+    "sourceLabel": "Lee los términos de reserva de Travelodge",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Este ejemplo usa los términos mostrados el 16 de diciembre de 2026. La grabación omite el tiempo de carga y los avisos de permiso. Comprueba los términos de tu propia tarifa y fecha de reserva.",
+    "faq": [
+      {
+        "question": "¿Esto también aplica a la tarifa Semi-Flex?",
+        "answer": "No. Los términos de Travelodge mostrados en el vídeo excluyen los reembolsos de reservas Semi-Flex. Comprueba el nombre de tu tarifa antes de apoyarte en un plazo de cancelación."
+      },
+      {
+        "question": "¿Esta acción reserva o cancela una habitación?",
+        "answer": "No. WebBrain lee la página abierta y explica los términos. Deja intactas las reservas y los pagos."
+      }
+    ]
+  }
+]

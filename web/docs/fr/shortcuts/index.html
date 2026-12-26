@@ -89,8 +89,9 @@
   <div class="docs-shell"><aside class="docs-sidebar" aria-label="Sommaire de la documentation"><div class="sidebar-group"><div class="sidebar-label">Commencer ici</div><nav><a href="/docs/fr/">Vue d'ensemble</a><a href="/docs/fr/faq/">FAQ</a></nav></div><div class="sidebar-group"><div class="sidebar-label">Utiliser WebBrain</div><nav><a href="/docs/fr/settings/">Paramètres, expliqués</a><a href="/docs/fr/shortcuts/" aria-current="page">Raccourcis clavier</a><a href="/docs/fr/providers/">Fournisseurs et modèles</a><a href="/companion/">WebBrain Companion</a><a href="/docs/fr/safety/">Modes, sécurité et confidentialité</a><a href="/docs/fr/apocalypse-mode/">Mode Apocalypse</a><a href="/docs/fr/formats/">Exports et flux de travail</a><a href="/docs/fr/mcp/">Serveur MCP</a><a href="/docs/fr/lm-studio/">Plugin LM Studio</a><a href="/docs/fr/ollama/">Ollama</a></nav></div><div class="sidebar-group"><div class="sidebar-label">Communauté</div><nav><a href="https://discord.gg/cgC325ssfw">Assistance Discord</a></nav></div></aside>
     <main class="doc-main" id="main">
       <div class="breadcrumb"><a href="/docs/fr/">Documentation</a> / Raccourcis clavier</div>
-      <section class="doc-hero"><div class="eyebrow">Pilotez le panneau latéral au clavier</div><h1>Des raccourcis qui vous évitent un clic.</h1><p class="lede">Les raccourcis du panneau latéral Chrome fonctionnent quand le panneau latéral WebBrain a le focus. Firefox n’a pas encore de raccourcis globaux ; utilisez la souris ou les commandes slash ci-dessous.</p></section>
-      <section class="doc-section" id="shortcuts"><h2>Raccourcis clavier</h2><div class="table-wrap"><table><thead><tr><th>Raccourci</th><th>Ce qu’il fait</th></tr></thead><tbody><tr><td><code>Ctrl+/ or Cmd+/</code></td><td>Cibler la zone de saisie</td></tr><tr><td><code>Ctrl+Shift+A or Cmd+Shift+A</code></td><td>Démarrer le message avec <code>/ask</code></td></tr><tr><td><code>Ctrl+Shift+X or Cmd+Shift+X</code></td><td>Démarrer le message avec <code>/act</code></td></tr><tr><td><code>Ctrl+Shift+D or Cmd+Shift+D</code></td><td>Démarrer le message avec <code>/dev</code></td></tr><tr><td><code>Escape</code></td><td>Arrêter l’exécution en cours, sauf s’il ne s’agit que de fermer l’autocomplétion des commandes slash</td></tr><tr><td><code>Escape twice</code></td><td>Arrêter un enregistrement en cours depuis WebBrain ou les pages du navigateur</td></tr></tbody></table></div></section>
+      <section class="doc-hero"><div class="eyebrow">Pilotez WebBrain au clavier</div><h1>Des raccourcis qui vous évitent un clic.</h1><p class="lede">Ouvrez la barre flottante ou lancez la saisie vocale depuis n’importe quelle page web dans Chrome et Firefox. Sur macOS, <code>Ctrl+Shift+Space</code> est unifié : il active le micro de WebBrain dans le navigateur et passe automatiquement à Companion en dehors.</p></section>
+      <section class="doc-section" id="page-shortcuts"><h2>Sur n’importe quelle page web (Chrome &amp; Firefox)</h2><div class="table-wrap"><table><thead><tr><th>Raccourci</th><th>Ce qu’il fait</th></tr></thead><tbody><tr><td><code>Alt+Shift+W</code></td><td>Afficher ou masquer la superposition flottante sur n’importe quelle page web (ouvre le panneau latéral sur les pages restreintes ou si la superposition est désactivée)</td></tr><tr><td><code>Ctrl+Shift+Space</code></td><td><strong>Raccourci vocal unifié :</strong> ouvre la superposition et lance le micro WebBrain (appui bref pour basculer, ou maintien pour parler puis relâcher). Sur macOS avec Companion activé, Companion cède automatiquement ce raccourci quand le navigateur est au premier plan et le reprend en dehors.</td></tr><tr><td><code>Alt+Shift+,</code> / <code>Alt+Shift+.</code> / <code>Alt+Shift+0</code></td><td>Réduire, agrandir ou réinitialiser le zoom de l’interface WebBrain</td></tr></tbody></table></div></section>
+      <section class="doc-section" id="shortcuts"><h2>Dans le panneau latéral</h2><div class="table-wrap"><table><thead><tr><th>Raccourci</th><th>Ce qu’il fait</th></tr></thead><tbody><tr><td><code>Ctrl+/ or Cmd+/</code></td><td>Cibler la zone de saisie</td></tr><tr><td><code>Ctrl+Shift+A or Cmd+Shift+A</code></td><td>Démarrer le message avec <code>/ask</code></td></tr><tr><td><code>Ctrl+Shift+X or Cmd+Shift+X</code></td><td>Démarrer le message avec <code>/act</code></td></tr><tr><td><code>Ctrl+Shift+D or Cmd+Shift+D</code></td><td>Démarrer le message avec <code>/dev</code></td></tr><tr><td><code>Escape</code></td><td>Fermer la superposition/dictée ou arrêter l’exécution en cours, sauf s’il ne s’agit que de fermer l’autocomplétion slash</td></tr><tr><td><code>Escape twice</code></td><td>Arrêter un enregistrement en cours depuis WebBrain ou les pages du navigateur</td></tr></tbody></table></div></section>
     </main>
   </div><!-- Site footer: start -->
 <footer class="wb-footer">
@@ -105,16 +106,19 @@
       <details class="wb-footer-usecases">
         <summary>Cas d’usage<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
-          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
-          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
-          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
-          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
-          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
-          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
-          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
+          <a href="/support-email-actions/fr/" lang="fr" dir="auto">Appliquez les conseils reçus par e-mail</a>
+          <a href="/ai-coupon-finder/fr/" lang="fr" dir="auto">Trouvez des codes promo en un clic</a>
+          <a href="/ai-grocery-shopping/fr/" lang="fr" dir="auto">De l’idée de repas au panier de courses</a>
+          <a href="/use-cases/summarize-python-packages/fr/" lang="fr" dir="auto">Résumer un paquet Python sur PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/fr/" lang="fr" dir="auto">Créer des flashcards depuis un article Wikipedia</a>
+          <a href="/use-cases/summarize-court-opinions/fr/" lang="fr" dir="auto">Résumer une opinion judiciaire sur Justia</a>
+          <a href="/use-cases/read-sec-filings/fr/" lang="fr" dir="auto">Vérifier le chiffre d’affaires net dans un dépôt 10-K sur SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/fr/" lang="fr" dir="auto">Résumer un composé PubChem</a>
+          <a href="/use-cases/read-patent-claims/fr/" lang="fr" dir="auto">Lire les revendications de brevet en langage clair</a>
+          <a href="/use-cases/extract-job-requirements/fr/" lang="fr" dir="auto">Extraire salaire et exigences d’une offre d’emploi</a>
+          <a href="/use-cases/summarize-property-listings/fr/" lang="fr" dir="auto">Résumer une annonce immobilière</a>
+          <a href="/use-cases/trace-news-sources/fr/" lang="fr" dir="auto">Retracer une histoire d’actualité jusqu’à sa source</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/fr/" lang="fr" dir="auto">Vérifier les règles d’annulation d’hôtel</a>
         </div>
       </details>
         <a href="/websites/fr/">Pour les sites web</a>

@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebBrain MCP: Claude Code + OpenCode + Codex आपके असली ब्राउज़र में - WebBrain ब्लॉग</title>
+  <meta name="description" content="WebBrain MCP सर्वर किसी भी MCP-सक्षम कोडिंग एजेंट — Claude Code, OpenCode, Codex, Cursor — को ब्राउज़र कार्य आपके असली, पहले से प्रामाणिकृत ब्राउज़र को सौंपने देता है। कोई हेडलेस लॉगिन का नाच नहीं, कोई कुकी स्थानांतरण नहीं। बस अपने एजेंट से एक फॉर्म भरने, डैशबोर्ड जांचने या SSO के पीछे के पृष्ठ को पढ़ने को कहें, और वह आपके असली ब्राउज़र में चलता है।">
+  <meta name="keywords" content="WebBrain, MCP, Model Context Protocol, Claude Code, OpenCode, Codex, Cursor, browser agent, automation, authentication, headless browser, local LLM, Chrome extension">
+  <meta property="og:title" content="WebBrain MCP: Claude Code, OpenCode, Codex आपके असली ब्राउज़र में">
+  <meta property="og:description" content="WebBrain MCP सर्वर किसी भी MCP-सक्षम एजेंट को ब्राउज़र कार्य आपके असली, प्रामाणिकृत Chromium सेशन को सौंपने देता है। कोई हेडलेस लॉगिन दीवार नहीं।">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/hi/mcp-server-introduction">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WebBrain MCP: Claude Code, OpenCode, Codex आपके असली ब्राउज़र में">
+  <meta name="twitter:description" content="अपने कोडिंग एजेंट को उस किसी भी पृष्ठ के साथ संवाद करने की क्षमता दें जिसमें आप पहले से लॉग इन हैं — Stripe, Gmail, GitHub, बैंकिंग। बस पूछें।">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/hi/mcp-server-introduction">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/mcp-server-introduction">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/mcp-server-introduction">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/mcp-server-introduction">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/mcp-server-introduction">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/mcp-server-introduction">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/mcp-server-introduction">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/mcp-server-introduction">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/mcp-server-introduction">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/mcp-server-introduction">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/mcp-server-introduction">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/mcp-server-introduction">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/mcp-server-introduction">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/mcp-server-introduction">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/mcp-server-introduction">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/mcp-server-introduction">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/mcp-server-introduction">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/mcp-server-introduction">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/mcp-server-introduction">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/mcp-server-introduction">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/mcp-server-introduction">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/mcp-server-introduction">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/mcp-server-introduction">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/mcp-server-introduction">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "WebBrain MCP: Claude Code, OpenCode और Codex को आपके असली ब्राउज़र सेशन तक पहुंच दें",
+  "description": "WebBrain MCP सर्वर किसी भी MCP-सक्षम कोडिंग एजेंट — Claude Code, OpenCode, Codex, Cursor — को ब्राउज़र कार्य आपके असली, पहले से प्रामाणिकृत ब्राउज़र को सौंपने देता है। कोई हेडलेस लॉगिन का नाच नहीं, कोई कुकी स्थानांतरण नहीं। बस अपने एजेंट से एक फॉर्म भरने, डैशबोर्ड जांचने या SSO के पीछे के पृष्ठ को पढ़ने को कहें, और वह आपके असली ब्राउज़र में चलता है।",
+  "inLanguage": "hi-IN",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-08-08",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/hi/mcp-server-introduction"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/hi/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/hi/">होम</a>
+        <a href="/docs/hi/">डॉक्यूमेंटेशन</a>
+        <a href="/blog/hi" aria-current="page">ब्लॉग</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="भाषा चुनें"><option value="en">English</option><option value="hi" selected>हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="लाइट / डार्क थीम बदलें" title="लाइट / डार्क थीम बदलें">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">8 अगस्त 2026 &middot; 11 मिनट पढ़ें &middot; <a href="/blog/hi">&larr; सभी पोस्ट</a></div>
+    <h1>WebBrain MCP: Claude Code, OpenCode और Codex को आपके असली ब्राउज़र सेशन तक पहुंच दें</h1>
+    <p class="lede">हमने WebBrain MCP सर्वर इस तरह बनाया ताकि कोई भी MCP-सक्षम कोडिंग एजेंट — Claude Code, OpenCode, Codex, Cursor — ब्राउज़र कार्य उपयोगकर्ता के असली, पहले से प्रामाणिकृत Chromium सेशन को सौंप सके। हर चीज़ से लॉग-आउट होकर शुरू होने वाला हेडलेस ब्राउज़र चलाने के बजाय, एजेंट एक लक्ष्य उपयोगकर्ता द्वारा पहले से उपयोग किए जा रहे ब्राउज़र प्रोफ़ाइल में चल रहे WebBrain को सौंपता है, और एक्सटेंशन उसे सक्रिय टैब में पूरा करता है। यह पोस्ट समझाती है कि यह कैसे काम करता है, अन्य ब्राउज़र MCP दृष्टिकोणों से कैसे भिन्न है, और अपने चुने हुए एजेंट से इसे कैसे जोड़ें।</p>
+    <ul class="post-tags post-tags--page" aria-label="टैग">
+      <li><a class="tag-pill" data-shade="2" href="/blog/hi/tag/mcp" aria-label="MCP टैग वाली पोस्ट">MCP</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/hi/tag/claude-code" aria-label="Claude Code टैग वाली पोस्ट"><img class="tag-pill-icon" src="/assets/providers/anthropic.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Claude Code</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/hi/tag/opencode" aria-label="OpenCode टैग वाली पोस्ट">OpenCode</a></li>
+    </ul>
+<pre><code>┌──────────┐  stdio  ┌─────────────────┐  ws://127.0.0.1:17374  ┌──────────────┐
+│ Claude   │ ──────▶ │  webbrain-mcp   │ ────────────────────▶ │  Extension   │
+│ Code     │  (MCP)  │     server      │    (loopback-only)     │  (authenticated)│
+│ OpenCode │         └─────────────────┘                        │  browser      │
+│ Codex    │                                                  └──────────────┘
+└──────────┘                                                         │
+                                                                     ▼
+                                                            ┌────────────────┐
+                                                            │  Your tabs     │
+                                                            │  (signed in,   │
+                                                            │   MFA passed)  │
+                                                            └────────────────┘</code></pre>
+<h2 id="mcp">ब्राउज़र ऑटोमेशन के लिए MCP सर्वर क्यों?</h2>
+<p>एक हेडलेस ब्राउज़र ऑटोमेशन टूल हर बार नए सिरे से शुरू होता है। कोई कुकीज़ नहीं। कोई साइन-इन सेशन नहीं। कोई MFA टोकन नहीं। पहला उपयोगी पृष्ठ आपको लॉगिन दीवार से टकराता है, और आपको या तो क्रेडेंशियल्स एक स्क्रिप्ट में हार्डकोड करने होंगे या हर रीस्टार्ट के बाद कुकीज़ मैन्युअल रूप से दोहरानी होंगी।</p>
+<p>WebBrain डिज़ाइन से ही अलग है। इसका MCP ब्रिज Chromium एक्सटेंशन — Chrome, Edge, Brave, Opera या Vivaldi — के अंदर चलता है, जिसमें एक एम्बेडेड एजेंट लूप उपयोगकर्ता की अपनी ब्राउज़र प्रोफ़ाइल के भीतर रहता है। आप GitHub, अपने बैंकिंग पोर्टल, अपने Stripe डैशबोर्ड और अपने आंतरिक एडमिन टूल्स में पहले से साइन इन हैं। एक्सटेंशन उपयोगकर्ता की पूर्ण अनुमतियों के साथ उन तक पहुंच सकता है, बिल्कुल जैसे कोई इंसान क्लिक कर रहा हो। सामान्य Firefox एक्सटेंशन अब भी एक स्टैंडअलोन ब्राउज़र एजेंट की तरह काम करता है, लेकिन यह इस ब्रिज को होस्ट नहीं कर सकता क्योंकि Firefox में मेल खाता हुआ MV3 ऑफस्क्रीन-डॉक्यूमेंट रनटाइम नहीं है।</p>
+<p>MCP सर्वर उस क्षमता को किसी भी MCP क्लाइंट के लिए उपलब्ध कराता है:</p>
+<pre><code>Claude Code ──stdio──▶ webbrain-mcp ──ws://127.0.0.1:17374──▶ WebBrain extension ──▶ your tabs</code></pre>
+<p>MCP क्लाइंट (Claude Code, OpenCode, Codex, Cursor) <code>npx -y @webbrain/mcp-server</code> को एक चाइल्ड प्रोसेस के रूप में लॉन्च करता है। वह प्रोसेस <code>127.0.0.1:17374</code> पर एक लोकल WebSocket लिसनर होस्ट करता है। WebBrain एक्सटेंशन उस लिसनर की ओर <strong>बाहर</strong> डायल करता है — Manifest V3 एक्सटेंशन सॉकेट्स पर सुन नहीं सकते, इसलिए दिशा तय है। हैंडशेक के बाद, MCP क्लाइंट एक कार्य भेजता है; एक्सटेंशन उसे ब्राउज़र में चलाता है; परिणाम उसी चैनल से वापस आता है।</p>
+<h2 id="mcp-2">हेडलेस ब्राउज़र MCP टूल्स से यह कैसे भिन्न है</h2>
+<p>इकोसिस्टम में अन्य ब्राउज़र MCP सर्वर आमतौर पर Playwright या इसी तरह के ज़रिए एक <strong>हेडलेस Chromium</strong> को रैप करते हैं। इस दृष्टिकोण के ट्रेडऑफ़ हैं:</p>
+<div class="table-wrap"><table><thead><tr><th></th><th><strong>WebBrain MCP</strong></th><th><strong>हेडलेस ब्राउज़र MCP</strong></th></tr></thead><tbody><tr><td><strong>प्रमाणीकरण</strong></td><td>आपका असली ब्राउज़र सेशन — पहले से साइन इन, MFA पास</td><td>नया ब्राउज़र — पहले उपयोगी पृष्ठ पर लॉगिन दीवारें</td></tr><tr><td><strong>कुकी प्रबंधन</strong></td><td>कुछ भी ज़रूरी नहीं — मौजूदा सेशन कुकीज़ का उपयोग</td><td>मैन्युअल एक्सपोर्ट/रिप्ले, या कोड में क्रेडेंशियल इंजेक्शन</td></tr><tr><td><strong>MFA</strong></td><td>जस-का-तस काम करता है — आपका ब्राउज़र पहले से पास कर चुका</td><td>MFA प्रोग्रामैटिकली पास नहीं कर सकता</td></tr><tr><td><strong>टूल सरफेस</strong></td><td>6 टास्क-लेवल टूल्स (डिगेशन पैटर्न)</td><td>8–12 प्राइमिटिव टूल्स (नेविगेट, क्लिक, टाइप, स्क्रीनशॉट…)</td></tr><tr><td><strong>सुरक्षा मॉडल</strong></td><td>Ask/Act/Dev मोड, प्रति-क्रिया अनुमति गेट</td><td>विश्वास सीमा केवल MCP क्लाइंट पर</td></tr><tr><td><strong>लोकल मॉडल</strong></td><td>पूर्ण लोकल प्रोवाइडर सपोर्ट (llama.cpp, vLLM, Ollama, LM Studio)</td><td>MCP सर्वर को रैप करने वाले एजेंट फ्रेमवर्क पर निर्भर</td></tr><tr><td><strong>क्रॉस-ओरिजिन फ्रेम्स</strong></td><td>एक्सटेंशन iframes में सीधे इंजेक्ट होता है (Stripe विजेट्स, एम्बेडेड फॉर्म्स)</td><td>same-origin नीति से ब्लॉक, जब तक स्पष्ट रूप से संभाला न जाए</td></tr></tbody></table></div>
+<p>मुख्य आर्किटेक्चरल अंतर <strong>विश्वास सीमा की स्थिति</strong> का है। हेडलेस टूल्स MCP के ज़रिए बारीक ब्राउज़र प्राइमिटिव्स (<code>click</code>, <code>type</code>, <code>navigate</code>, <code>screenshot</code>) उपलब्ध कराते हैं — यही पूरा सरफेस एरिया है। WebBrain जानबूझकर ऐसा <strong>नहीं</strong> करता। इसके बजाय यह छह <strong>टास्क-लेवल</strong> टूल्स उपलब्ध कराता है:</p>
+<div class="table-wrap"><table><thead><tr><th>टूल</th><th>उद्देश्य</th></tr></thead><tbody><tr><td><code>webbrain_run</code></td><td>एक ब्राउज़र कार्य सौंपें। <code>mode=&#39;ask&#39;</code> रीड-ओनली है; <code>mode=&#39;act&#39;</code> क्लिक और टाइप कर सकता है, इन-ब्राउज़र अनुमोदन से गेटेड।</td></tr><tr><td><code>webbrain_extract</code></td><td>कॉलर द्वारा दिए गए JSON Schema से मेल खाता हुआ प्रामाणिकृत पृष्ठ डेटा लौटाएं। हमेशा रीड-ओनली Ask मोड का उपयोग करता है।</td></tr><tr><td><code>webbrain_status</code></td><td>एक रन को पोल करें, या हर रन की सूची देखें।</td></tr><tr><td><code>webbrain_respond</code></td><td><code>needs_user_input</code> पर रुके रन का उत्तर दें।</td></tr><tr><td><code>webbrain_abort</code></td><td>एक रन रोकें। पहले की गई क्रियाएं वापस नहीं होंगी।</td></tr><tr><td><code>webbrain_connection</code></td><td>रिपोर्ट करें कि एक्सटेंशन अटैच है या नहीं, और नहीं तो इसे कैसे ठीक करें।</td></tr></tbody></table></div>
+<p>यह कोई सीमांकन नहीं — यह एक सुरक्षा निर्णय है। WebBrain का capability × origin अनुमति गेट एक्सटेंशन के एजेंट लूप (<code>_executeToolBatch</code>) के अंदर चलता है, MCP टूल एग्जीक्यूशन पाथ के अंदर नहीं। <code>click</code> को सीधे कॉल करने वाला हेडलेस MCP टूल उस हर अनुमोदन प्रॉम्प्ट को बायपास कर जाता है जिस पर यह प्रोडक्ट बना है। इसके बजाय एक लक्ष्य सौंपने से विश्वास सीमा ब्राउज़र में ही रहती है, जहां इंसान है।</p>
+<h2 id="mcp-3">सेटअप: MCP सर्वर रजिस्टर करें</h2>
+<p>सर्वर npm पर <code>@webbrain/mcp-server</code> के रूप में प्रकाशित है। इसे अपने MCP क्लाइंट के कॉन्फ़िगरेशन में जोड़ें:</p>
+<h3 id="claude-code">Claude Code</h3>
+<pre><code class="language-bash">claude mcp add --transport stdio webbrain -- npx -y @webbrain/mcp-server</code></pre>
+<h3 id="opencode">OpenCode</h3>
+<p><code>~/.config/opencode/opencode.json</code> में जोड़ें:</p>
+<pre><code class="language-json">{
+  &quot;mcp&quot;: {
+    &quot;webbrain&quot;: {
+      &quot;type&quot;: &quot;local&quot;,
+      &quot;command&quot;: [&quot;npx&quot;, &quot;-y&quot;, &quot;@webbrain/mcp-server&quot;]
+    }
+  }
+}</code></pre>
+<h3 id="codex">Codex</h3>
+<pre><code class="language-bash">codex mcp add webbrain -- npx -y @webbrain/mcp-server</code></pre>
+<p>Codex इसे <code>~/.codex/config.toml</code> में एक stdio MCP सर्वर के रूप में स्टोर करता है। Codex ऐप, CLI और IDE एक्सटेंशन उस होस्ट कॉन्फ़िगरेशन को साझा करते हैं।</p>
+<h3 id="cursor">Cursor</h3>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;webbrain&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@webbrain/mcp-server&quot;]
+    }
+  }
+}</code></pre>
+<p>कॉन्फ़िगरेशन जोड़ने के बाद MCP क्लाइंट रीस्टार्ट करें। शुरू होते ही यह <code>npx -y @webbrain/mcp-server</code> को एक चाइल्ड प्रोसेस के रूप में स्पॉन करता है। वह प्रोसेस <code>127.0.0.1:17374</code> से बंध जाता है और एक्सटेंशन के कनेक्ट होने का इंतज़ार करता है।</p>
+<h2 id="post">ब्राउज़र एक्सटेंशन कनेक्ट करें</h2>
+<p>अकेला MCP सर्वर काफ़ी नहीं — आपको WebBrain एक्सटेंशन इंस्टॉल करके उसे उसकी ओर निर्देशित करना होगा:</p>
+<ol><li>Chrome, Edge, Brave, Opera या Vivaldi में <a href="https://webbrain.one" target="_blank" rel="noopener">WebBrain extension</a> इंस्टॉल करें और ब्राउज़र खोलें।</li><li><strong>WebBrain → Settings → Bridge</strong> में URL को <code>ws://127.0.0.1:17374/extension</code> पर सेट करें और उसे सक्षम करें।</li><li>अपने MCP क्लाइंट को रीस्टार्ट करें (या बस MCP सर्वर प्रोसेस रीस्टार्ट करें) और सत्यापन के लिए क्लाइंट से <code>webbrain_connection</code> कॉल करने को कहें।</li></ol>
+<p>एक्सटेंशन ठीक एक आउटबाउंड ब्रिज सॉकेट रखता है। उसे यहां निर्देशित करना इसका मतलब है कि वह WebBrain Cloud (पोर्ट <code>17373</code>) या LM Studio प्लगइन (पोर्ट <code>17375</code>) पर <em>नहीं</em> निर्देशित है। गंतव्य बदलने की ज़रूरत होने पर <strong>Settings → Bridge</strong> के तहत बदलें।</p>
+<div class="callout">
+**नेटवर्क बाइंडिंग केवल लूपबैक है।** लिसनर केवल `127.0.0.1` से बंधता है। जो भी इस पोर्ट तक पहुंच सकता है वह आपके साइन-इन किए हुए ब्राउज़र को चला सकता है — इसे कभी नेटवर्क या कंटेनर ब्रिज पर एक्सपोज़ न करें। शिपिंग एक्सटेंशन कोई शेयर्ड सीक्रेट नहीं भेजता, इसलिए पोर्ट को trusted-local मानें।
+</div>
+<h2 id="post-2">उपयोग का उदाहरण</h2>
+<p>कॉन्फ़िगर होने के बाद MCP क्लाइंट अपनी टूल लिस्ट में छह WebBrain टूल्स देखता है। आप उनसे स्वाभाविक रूप से संवाद करते हैं:</p>
+<blockquote><p>"मेरा Stripe डैशबोर्ड खोलें और पिछले हफ़्ते की विफल भुगतानों की रकम और ग्राहक ईमेल के साथ सूची दें।"</p></blockquote>
+<p>एजेंट यह कॉल करता है:</p>
+<pre><code>webbrain_run(
+  task: &quot;open the Stripe dashboard and list last week&#39;s failed payments with amounts and customer emails&quot;,
+  mode: &quot;ask&quot;
+)</code></pre>
+<p>एक्सटेंशन कार्य प्राप्त करता है, पहले से प्रामाणिकृत डैशबोर्ड पर नेविगेट करता है, परिणाम पढ़ता है और एक सारांश लौटाता है। <code>mode=&#39;ask&#39;</code> रीड-ओनली है — यह क्लिक, टाइप या सबमिट नहीं कर सकता। संवाद के लिए <code>mode=&#39;act&#39;</code> का उपयोग करें, जिसमें capability × origin अनुमति गेट के ज़रिए महत्वपूर्ण क्रियाओं के लिए इन-ब्राउज़र अनुमोदन ज़रूरी होता है।</p>
+<p>अगर कोई रन <code>needs_user_input</code> स्थिति पर रुकता है, तो एक्सटेंशन कोई स्पष्टीकरण प्रश्न पूछ रहा है। स्नैपशॉट से <code>run_id</code> और <code>clarify_id</code> पास करके <code>webbrain_respond</code> से उसका उत्तर दें।</p>
+<p>मशीन-रीडेबल परिणाम के लिए <code>webbrain_extract</code> का उपयोग एक JSON Schema के साथ करें। यह Ask मोड में उसी एजेंट लूप से चलता है, लेकिन अंतिम उत्तर को अनुरोधित संरचना से मेल खाता हुआ चाहता है:</p>
+<pre><code>webbrain_extract(
+  task: &quot;extract each overdue invoice with customer, amount, and due date&quot;,
+  output_schema: {
+    type: &quot;object&quot;,
+    properties: {
+      invoices: {
+        type: &quot;array&quot;,
+        items: {
+          type: &quot;object&quot;,
+          properties: {
+            customer: { type: &quot;string&quot; },
+            amount: { type: &quot;number&quot; },
+            due_date: { type: &quot;string&quot; }
+          },
+          required: [&quot;customer&quot;, &quot;amount&quot;, &quot;due_date&quot;]
+        }
+      }
+    },
+    required: [&quot;invoices&quot;]
+  }
+)</code></pre>
+<h2 id="post-3">कॉन्फ़िगरेशन वेरिएबल्स</h2>
+<p>ये सब एनवायरनमेंट-संचालित हैं; गैर-डिफ़ॉल्ट व्यवहार चाहिए तो MCP सर्वर लॉन्च करने से पहले इन्हें सेट करें:</p>
+<div class="table-wrap"><table><thead><tr><th>वेरिएबल</th><th>डिफ़ॉल्ट</th><th>अर्थ</th></tr></thead><tbody><tr><td><code>WEBBRAIN_BRIDGE_PORT</code></td><td><code>17374</code></td><td>एक्सटेंशन जिस पोर्ट से कनेक्ट होता है।</td></tr><tr><td><code>WEBBRAIN_BRIDGE_PATH</code></td><td><code>/extension</code></td><td>पाथ सेगमेंट; Settings में URL से मेल खाना चाहिए।</td></tr><tr><td><code>WEBBRAIN_COMMAND_TIMEOUT_MS</code></td><td><code>30000</code></td><td>प्रति-कमांड रिप्लाई टाइमआउट।</td></tr><tr><td><code>WEBBRAIN_RUN_TIMEOUT_MS</code></td><td><code>300000</code></td><td><code>webbrain_run</code> पोलिंग की डिफ़ॉल्ट सीमा।</td></tr><tr><td><code>WEBBRAIN_POLL_INTERVAL_MS</code></td><td><code>1000</code></td><td>स्थिति पोलिंग अंतराल।</td></tr></tbody></table></div>
+<h2 id="webbrain-mcp">WebBrain MCP कब उपयोग करें</h2>
+<p>WebBrain MCP तब चुनें जब:</p>
+<ul><li>आपको <strong>उन साइटों के साथ संवाद करना है जिन पर आप पहले से प्रामाणिकृत हैं</strong> (बैंकिंग, SaaS डैशबोर्ड, एडमिन पैनल, ईमेल)</li><li><strong>MFA</strong> शामिल है और आप प्रोग्रामैटिकली लॉग इन नहीं कर सकते</li><li>आपको <strong>स्पष्ट सुरक्षा मोड</strong> चाहिए (पहले रीड-ओनली, फिर गेटेड इंटरैक्टिव मोड)</li><li>आप अपने खुद के LLMs के साथ <strong>लोकल-फर्स्ट एग्जीक्यूशन</strong> चाहते हैं — कोई API कॉल आपकी मशीन से बाहर नहीं जाता</li><li>आपको एक्सटेंशन से <strong>क्रॉस-ओरिजिन iframes</strong> संभालने हैं (Stripe चेकआउट विजेट्स, एम्बेडेड फॉर्म्स)</li></ul>
+<h2 id="post-4">सुरक्षा मॉडल</h2>
+<p>एक्सटेंशन <code>&lt;all_urls&gt;</code> होस्ट अनुमतियों के साथ चलता है। पूरा थ्रेट मॉडल <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/security-model.md" target="_blank" rel="noopener"><code>docs/security-model.md</code></a> में है। मुख्य बिंदु:</p>
+<ul><li><strong>Ask मोड रीड-ओनली है</strong> — केवल सेमांटिक रीड टूल्स (<code>get_accessibility_tree</code>, <code>read_page</code>, <code>extract_data</code>, आदि) उपलब्ध हैं। कोई क्लिक नहीं, टाइपिंग नहीं, नेविगेशन नहीं।</li><li><strong>Act मोड के लिए प्रति-क्रिया अनुमोदन ज़रूरी है</strong> — हर महत्वपूर्ण टूल (click, type, navigate, execute_js, network, download) एक डिटर्मिनिस्टिक <code>(capability, host)</code> अनुमति गेट से गुज़रता है। आप प्रति ओरिजिन Allow/Always/Deny चुनते हैं।</li><li><strong>Plan-before-Act</strong> — कोई भी ब्राउज़र टूल चलने से पहले एक वैकल्पिक स्ट्रक्चर्ड प्लानर चलता है, और साइड पैनल अनुमोदन के लिए एक संपादन-योग्य रिव्यू कार्ड दिखाता है।</li><li><strong>लूप डिटेक्शन</strong> — तीन स्वतंत्र डिटेक्टर (जनरल रिपीट, कोऑर्डिनेट क्लिक, नेविगेशन) एजेंट को रोक देते हैं अगर वह क्रियाएं दोहराने में फंस जाए।</li><li><strong>प्रॉम्प्ट इंजेक्शन डिफेंस</strong> — पृष्ठ से प्राप्त सामग्री को <code>&lt;untrusted_page_content&gt;</code> मार्करों में लपेटा जाता है ताकि मॉडल उसे डेटा माने, निर्देश नहीं।</li></ul>
+<p>खुद ब्रिज केवल लूपबैक है। HTTP(S) पेजों और नॉन-एक्सटेंशन ब्राउज़र ओरिजिंस से कनेक्शन खारिज हो जाते हैं इससे पहले कि वे एक्सटेंशन सॉकेट को प्रतिस्थापित कर सकें। स्वीकृत कनेक्शन्स को एक्सटेंशन का <code>hello</code> फ्रेम <code>client: &quot;webbrain-extension&quot;</code> के साथ प्रस्तुत करना होगा।</p>
+<p>टैग: #MCP #ModelContextProtocol #ClaudeCode #OpenCode #Codex #Cursor #BrowserAgent #Automation #LocalLLM</p>
+
+    <div class="author-box">
+      <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a> द्वारा लिखित। WebBrain GPL-3.0-or-later है और <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a> पर खुला है।
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">हमारा मिशन: वेब को और स्मार्ट बनाना।</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. <a href="https://emresokullu.com" target="_blank">एमरे सोकुल्लू</a> और <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">योगदानकर्ताओं</a> द्वारा निर्मित.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/hi/">ब्राउज़र एक्सटेंशन</a>
+      <details class="wb-footer-usecases">
+        <summary>इस्तेमाल के उदाहरण<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/hi/" lang="hi" dir="auto">सहायता टीम के ईमेल में बताए गए निर्देशों पर अमल करें</a>
+          <a href="/ai-coupon-finder/hi/" lang="hi" dir="auto">एक क्लिक में कूपन कोड खोजें</a>
+          <a href="/ai-grocery-shopping/hi/" lang="hi" dir="auto">खाने का आइडिया दें, सामान कार्ट में पाएँ</a>
+          <a href="/use-cases/summarize-python-packages/hi/" lang="hi" dir="auto">PyPI पर Python पैकेज का सारांश लें</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/hi/" lang="hi" dir="auto">Wikipedia आर्टिकल से फ़्लैशकार्ड बनाएं</a>
+          <a href="/use-cases/summarize-court-opinions/hi/" lang="hi" dir="auto">Justia पर कोर्ट ओपिनियन का सारांश लें</a>
+          <a href="/use-cases/read-sec-filings/hi/" lang="hi" dir="auto">SEC EDGAR पर 10-K फ़िलिंग में नेट सेल्स जांचें</a>
+          <a href="/use-cases/summarize-pubchem-compounds/hi/" lang="hi" dir="auto">PubChem कंपाउंड का सारांश लें</a>
+          <a href="/use-cases/read-patent-claims/hi/" lang="hi" dir="auto">पेटेंट क्लेम्स सादे अंग्रेज़ी में पढ़ें</a>
+          <a href="/use-cases/extract-job-requirements/hi/" lang="hi" dir="auto">सैलरी और जॉब रिक्वायरमेंट्स निकालें</a>
+          <a href="/use-cases/summarize-property-listings/hi/" lang="hi" dir="auto">प्रॉपर्टी लिस्टिंग का सारांश लें</a>
+          <a href="/use-cases/trace-news-sources/hi/" lang="hi" dir="auto">खबर को उसके स्रोत तक ले जाएं</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/hi/" lang="hi" dir="auto">होटल के कैंसलेशन रूल्स जांचें</a>
+        </div>
+      </details>
+        <a href="/websites/">वेबसाइटों के लिए</a>
+        <a href="/desktop/hi/">डेस्कटॉप</a>
+        <a href="/research/">शोध</a>
+        <a href="/docs/hi/">दस्तावेज़</a>
+        <a href="/docs/hi/faq/">अक्सर पूछे जाने वाले प्रश्न</a>
+        <a href="/blog/">ब्लॉग</a>
+        <a href="/ambassadors/">राजदूत</a>
+        <a href="/privacy">गोपनीयता नीति</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">बग की रिपोर्ट करें</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 लाइसेंस</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">प्रेस</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass सदस्यता</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon पर WebBrain" title="Mastodon पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky पर WebBrain" title="Bluesky पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord पर WebBrain" title="Discord पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face पर WebBrain" title="Hugging Face पर WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>भाषा चुनें</span>
+      <a href="/blog/mcp-server-introduction" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/mcp-server-introduction" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/mcp-server-introduction" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/mcp-server-introduction" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/mcp-server-introduction" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/mcp-server-introduction" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/mcp-server-introduction" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/mcp-server-introduction" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/mcp-server-introduction" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/mcp-server-introduction" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/mcp-server-introduction" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/mcp-server-introduction" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/mcp-server-introduction" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/mcp-server-introduction" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/mcp-server-introduction" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/mcp-server-introduction" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/mcp-server-introduction" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/mcp-server-introduction" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/mcp-server-introduction" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/mcp-server-introduction" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/mcp-server-introduction" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/mcp-server-introduction" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/mcp-server-introduction","hi":"/blog/hi/mcp-server-introduction","es":"/blog/es/mcp-server-introduction","fr":"/blog/fr/mcp-server-introduction","tr":"/blog/tr/mcp-server-introduction","zh":"/blog/zh/mcp-server-introduction","ru":"/blog/ru/mcp-server-introduction","uk":"/blog/uk/mcp-server-introduction","ar":"/blog/ar/mcp-server-introduction","ja":"/blog/ja/mcp-server-introduction","ko":"/blog/ko/mcp-server-introduction","id":"/blog/id/mcp-server-introduction","th":"/blog/th/mcp-server-introduction","ms":"/blog/ms/mcp-server-introduction","tl":"/blog/tl/mcp-server-introduction","he":"/blog/he/mcp-server-introduction","pt":"/blog/pt/mcp-server-introduction","vi":"/blog/vi/mcp-server-introduction","bn":"/blog/bn/mcp-server-introduction","fa":"/blog/fa/mcp-server-introduction","nl":"/blog/nl/mcp-server-introduction","de":"/blog/de/mcp-server-introduction","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

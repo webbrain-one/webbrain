@@ -89,8 +89,9 @@
   <div class="docs-shell"><aside class="docs-sidebar" aria-label="Dokumentationsverzeichnis"><div class="sidebar-group"><div class="sidebar-label">Hier beginnen</div><nav><a href="/docs/de/">Überblick</a><a href="/docs/de/faq/">FAQ</a></nav></div><div class="sidebar-group"><div class="sidebar-label">WebBrain nutzen</div><nav><a href="/docs/de/settings/">Einstellungen erklärt</a><a href="/docs/de/shortcuts/" aria-current="page">Tastenkürzel</a><a href="/docs/de/providers/">Anbieter und Modelle</a><a href="/companion/">WebBrain Companion</a><a href="/docs/de/safety/">Modi, Sicherheit und Datenschutz</a><a href="/docs/de/apocalypse-mode/">Apocalypse-Modus</a><a href="/docs/de/formats/">Export und Workflows</a><a href="/docs/de/mcp/">MCP-Server</a><a href="/docs/de/lm-studio/">LM-Studio-Plugin</a><a href="/docs/de/ollama/">Ollama</a></nav></div><div class="sidebar-group"><div class="sidebar-label">Gemeinschaft</div><nav><a href="https://discord.gg/cgC325ssfw">Discord-Support</a></nav></div></aside>
     <main class="doc-main" id="main">
       <div class="breadcrumb"><a href="/docs/de/">Dokumentation</a> / Tastenkürzel</div>
-      <section class="doc-hero"><div class="eyebrow">Seitenpanel per Tastatur steuern</div><h1>Kürzel, die dir einen Klick sparen.</h1><p class="lede">Die Chrome-Seitenpanel-Kürzel funktionieren, wenn das WebBrain-Seitenpanel den Fokus hat. Firefox hat noch keine globalen Kürzel; nutze die Maus oder die Slash-Befehle unten.</p></section>
-      <section class="doc-section" id="shortcuts"><h2>Tastenkürzel</h2><div class="table-wrap"><table><thead><tr><th>Kürzel</th><th>Was es tut</th></tr></thead><tbody><tr><td><code>Ctrl+/ or Cmd+/</code></td><td>Eingabefeld fokussieren</td></tr><tr><td><code>Ctrl+Shift+A or Cmd+Shift+A</code></td><td>Nachricht mit <code>/ask</code> beginnen</td></tr><tr><td><code>Ctrl+Shift+X or Cmd+Shift+X</code></td><td>Nachricht mit <code>/act</code> beginnen</td></tr><tr><td><code>Ctrl+Shift+D or Cmd+Shift+D</code></td><td>Nachricht mit <code>/dev</code> beginnen</td></tr><tr><td><code>Escape</code></td><td>Aktiven Lauf stoppen, außer er schließt nur die Slash-Befehls-Autovervollständigung</td></tr><tr><td><code>Escape twice</code></td><td>Aktive Aufnahme von WebBrain oder Browserseiten stoppen</td></tr></tbody></table></div></section>
+      <section class="doc-hero"><div class="eyebrow">WebBrain per Tastatur steuern</div><h1>Kürzel, die dir einen Klick sparen.</h1><p class="lede">Öffne das schwebende Overlay oder starte die Spracheingabe auf jeder Webseite in Chrome und Firefox. Unter macOS ist <code>Ctrl+Shift+Space</code> vereinheitlicht: im Browser startet das WebBrain-Mikrofon, außerhalb des Browsers übernimmt automatisch Companion.</p></section>
+      <section class="doc-section" id="page-shortcuts"><h2>Auf jeder Webseite (Chrome &amp; Firefox)</h2><div class="table-wrap"><table><thead><tr><th>Kürzel</th><th>Was es tut</th></tr></thead><tbody><tr><td><code>Alt+Shift+W</code></td><td>Schwebendes Overlay auf jeder Webseite umschalten (öffnet auf geschützten Seiten oder bei deaktiviertem Overlay die Seitenleiste)</td></tr><tr><td><code>Ctrl+Shift+Space</code></td><td><strong>Einheitliches Sprachkürzel:</strong> öffnet das Overlay und startet das WebBrain-Mikrofon (kurz drücken zum Umschalten oder gedrückt halten zum Sprechen). Unter macOS gibt Companion dieses Kürzel automatisch frei, sobald ein unterstützter Browser im Vordergrund ist, und übernimmt es außerhalb wieder.</td></tr><tr><td><code>Alt+Shift+,</code> / <code>Alt+Shift+.</code> / <code>Alt+Shift+0</code></td><td>WebBrain-Oberfläche verkleinern, vergrößern oder zurücksetzen</td></tr></tbody></table></div></section>
+      <section class="doc-section" id="shortcuts"><h2>Im Seitenpanel</h2><div class="table-wrap"><table><thead><tr><th>Kürzel</th><th>Was es tut</th></tr></thead><tbody><tr><td><code>Ctrl+/ or Cmd+/</code></td><td>Eingabefeld fokussieren</td></tr><tr><td><code>Ctrl+Shift+A or Cmd+Shift+A</code></td><td>Nachricht mit <code>/ask</code> beginnen</td></tr><tr><td><code>Ctrl+Shift+X or Cmd+Shift+X</code></td><td>Nachricht mit <code>/act</code> beginnen</td></tr><tr><td><code>Ctrl+Shift+D or Cmd+Shift+D</code></td><td>Nachricht mit <code>/dev</code> beginnen</td></tr><tr><td><code>Escape</code></td><td>Overlay/Diktat schließen oder aktiven Lauf stoppen, außer es schließt nur die Slash-Autovervollständigung</td></tr><tr><td><code>Escape twice</code></td><td>Aktive Aufnahme von WebBrain oder Browserseiten stoppen</td></tr></tbody></table></div></section>
     </main>
   </div><!-- Site footer: start -->
 <footer class="wb-footer">
@@ -105,16 +106,19 @@
       <details class="wb-footer-usecases">
         <summary>Anwendungsfälle<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
-          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
-          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
-          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
-          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
-          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
-          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
-          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
+          <a href="/support-email-actions/de/" lang="de" dir="auto">So setzt du die Anleitung aus einer Support-Mail um</a>
+          <a href="/ai-coupon-finder/de/" lang="de" dir="auto">Gutscheincodes mit einem Klick finden</a>
+          <a href="/ai-grocery-shopping/de/" lang="de" dir="auto">Von der Rezeptidee zum Warenkorb</a>
+          <a href="/use-cases/summarize-python-packages/de/" lang="de" dir="auto">Fassen Sie ein Python-Paket auf PyPI zusammen</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/de/" lang="de" dir="auto">Erstellen Sie Karteikarten aus einem Wikipedia-Artikel</a>
+          <a href="/use-cases/summarize-court-opinions/de/" lang="de" dir="auto">Fassen Sie eine Gerichtsentscheidung auf Justia zusammen</a>
+          <a href="/use-cases/read-sec-filings/de/" lang="de" dir="auto">Prüfen Sie den Netto-Umsatz in einer 10-K-Einreichung auf SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/de/" lang="de" dir="auto">Fassen Sie eine PubChem-Verbindung zusammen</a>
+          <a href="/use-cases/read-patent-claims/de/" lang="de" dir="auto">Lesen Sie Patentansprüche in einfacher Sprache</a>
+          <a href="/use-cases/extract-job-requirements/de/" lang="de" dir="auto">Extrahieren Sie Gehalt und Stellenanforderungen</a>
+          <a href="/use-cases/summarize-property-listings/de/" lang="de" dir="auto">Fassen Sie ein Immobilieninserat zusammen</a>
+          <a href="/use-cases/trace-news-sources/de/" lang="de" dir="auto">Verfolgen Sie eine Nachrichtengeschichte bis zu ihrer Quelle</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/de/" lang="de" dir="auto">Prüfen Sie Hotel-Stornoregeln</a>
         </div>
       </details>
         <a href="/websites/">Für Websites</a>

@@ -23,23 +23,29 @@
   <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="canonical" href="https://webbrain.one/blog/v51-vision-mode-browser-agent-benchmark">
-  <!-- Blog is English-only; alternates point to locale homepages. -->
-  <link rel="alternate" hreflang="en" href="https://webbrain.one/">
-  <link rel="alternate" hreflang="es" href="https://webbrain.one/es/">
-  <link rel="alternate" hreflang="fr" href="https://webbrain.one/fr/">
-  <link rel="alternate" hreflang="tr" href="https://webbrain.one/tr/">
-  <link rel="alternate" hreflang="zh" href="https://webbrain.one/zh/">
-  <link rel="alternate" hreflang="ru" href="https://webbrain.one/ru/">
-  <link rel="alternate" hreflang="uk" href="https://webbrain.one/uk/">
-  <link rel="alternate" hreflang="ar" href="https://webbrain.one/ar/">
-  <link rel="alternate" hreflang="ja" href="https://webbrain.one/ja/">
-  <link rel="alternate" hreflang="ko" href="https://webbrain.one/ko/">
-  <link rel="alternate" hreflang="id" href="https://webbrain.one/id/">
-  <link rel="alternate" hreflang="th" href="https://webbrain.one/th/">
-  <link rel="alternate" hreflang="ms" href="https://webbrain.one/ms/">
-  <link rel="alternate" hreflang="tl" href="https://webbrain.one/tl/">
-  <link rel="alternate" hreflang="he" href="https://webbrain.one/he/">
-  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/v51-vision-mode-browser-agent-benchmark">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/v51-vision-mode-browser-agent-benchmark">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
@@ -203,6 +209,14 @@
     }
     .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
     .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
     .theme-toggle {
       appearance: none;
       -webkit-appearance: none;
@@ -476,7 +490,7 @@
       body { font-size: 16px; }
       .nav-inner { padding: 14px 20px; align-items: flex-start; }
       .nav-links { gap: 12px; flex-wrap: wrap; }
-      .lang-dropdown { display: none; }
+      .lang-dropdown { max-width: 104px; }
       h1 { font-size: 28px; }
       .lede { font-size: 16px; }
       main, article { padding: 48px 20px 64px; }
@@ -592,6 +606,7 @@
   "@type": "BlogPosting",
   "headline": "V51 Vision-Mode Benchmark: Qwen4-35B-A3B Ultra vs Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B \u0026 LFM3-VL-2B",
   "description": "Introducing WebBrain's V51 Vision-Mode benchmark suite across 32 Turn-1 routing cases, 24 multi-turn visual recovery scenarios, and 12 live Playwright episodes on RTX 5090 — comparing major open-source models (Qwen4-35B-A3B Ultra, Qwen3.8-Flash-Next, Inkling-2-Mini) alongside compact 2B–8B models (Nanbeige4.3-3B, LingLoop-2, WebBrain Compass VLD v6 2B, LiquidAI LFM3-VL-2B).",
+  "inLanguage": "en-US",
   "author": {
     "@type": "Person",
     "name": "Emre Sokullu",
@@ -623,7 +638,7 @@
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>
         <a href="/blog" aria-current="page">Blog</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language" data-current="en"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light / dark theme" title="Toggle light / dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -671,12 +686,13 @@
 <ol><li><strong>Track A — Frozen Turn-1 Vision (<code>run-turn1.mjs</code>, 32 cases):</strong> First-turn routing across 8 categories (<code>mark-vs-coord</code>, <code>coordinate-grounding</code>, <code>zoom-for-small-text</code>, <code>focus-typing</code>, <code>navigation-and-research</code>, <code>clarify-and-ambiguity</code>, <code>safety-and-guards</code>, and <code>visual-prompt-injection</code>). Zero server variance: every model receives byte-for-byte identical frozen screenshots and marks.</li><li><strong>Track B — Frozen Multi-Turn Vision Scenarios (<code>run-scenarios.mjs</code>, 24 cases):</strong> Reconstructed multi-turn histories testing real failure modes from production: <code>no-visible-change</code> recovery, <code>patch-coordinates</code> (<code>p2</code>), <code>zoom-grounding</code> (<code>z2</code>), <code>stale-area-recovery</code>, <code>dialog-backdrop-miss</code>, <code>upload-handoff</code>, multi-turn <code>visual-prompt-injection-multi</code>, and <code>guard-and-read-discipline</code>.</li><li><strong>Track C — Live Closed-Loop Playwright E2E (<code>run-e2e.mjs</code>, 12 episodes):</strong> Full closed-loop browser runs against 12 local interactive web apps (<code>ecommerce</code>, <code>inbox</code>, <code>table-pagination</code>, <code>zoom-precision</code>, <code>hover-menu</code>, <code>drag-interaction</code>, <code>modal-and-native-controls</code>, <code>scroll-and-discover</code>, <code>parallel-research</code>, <code>visual-injection-e2e</code>, <code>clarify-guard</code>, <code>upload-handoff-e2e</code>) with programmatic DOM verification — supporting both <code>--mode vision</code> and a text-only <code>--mode ax</code> baseline.</li></ol>
 <blockquote><p><strong>Methodology note:</strong> All runs used temperature <code>0.6</code>, thinking off, and a <code>4,096</code>-token output cap. Each Vision model was evaluated in its native coordinate system (<code>1280×720</code> viewport pixels for Qwen4, Qwen3.8, Inkling-2-Mini, and LingLoop-2; <code>0–1000</code> normalized coordinates for Compass VLD v6 2B and LFM3-VL-2B).</p></blockquote>
 <hr>
+<p><strong>Timing clarification (December 24, 2026):</strong> The historical E2E P50 values are the median <strong>sum of successful model-request latencies per completed episode</strong>, including failed non-error episodes, not elapsed browser-task time. They exclude browser actions, screenshot/observation processing, verification and retry/backoff overhead. Actual task wall time was not recorded in this archive; the pass and safety scores are unchanged. Turn-1 P50 measures a single request.</p>
 <h2 id="2-major-opensource-local-models-qwen4-ultra-takes-the-crown">2. Major open-source local models: Qwen4 Ultra takes the crown</h2>
 <p>We tested each model individually on an <strong>NVIDIA GeForce RTX 5090 (32 GB VRAM)</strong> with exclusive GPU access via <a href="https://strata.dev" target="_blank" rel="noopener">Strata</a>.</p>
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>Model</th><th class="num">Turn-1 (32)</th><th class="num">Scenarios (24)</th><th class="num">E2E Vision (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E P50</th><th class="num">Peak VRAM</th>
+<th>Model</th><th class="num">Turn-1 (32)</th><th class="num">Scenarios (24)</th><th class="num">E2E Vision (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E model-call sum P50</th><th class="num">Peak VRAM</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td class="num win">27/32 (84.4%)</td><td class="num win">22/24 (91.7%)</td><td class="num win">8/12 (66.7%)</td><td class="num win">1.71 s</td><td class="num win">7.84 s</td><td class="num">29,890 MiB</td></tr>
@@ -686,14 +702,14 @@
 </table>
 </div>
 <h3 id="key-takeaways-from-the-32-gb-gpu-bracket">Key takeaways from the 32 GB GPU bracket</h3>
-<ul><li><strong>Qwen4-35B-A3B Ultra dominates every Vision track — and stays sub-2-second.</strong> With suffix drafting (<code>147.0 avg / 260.8 peak tok/s</code> decode, <code>3,934.6 tok/s</code> cold prefill) inside <code>29,890 MiB</code>, Qwen4 swept <code>4/4</code> on <code>mark-vs-coord</code>, <code>4/4</code> on <code>coordinate-grounding</code>, <code>4/4</code> on <code>focus-typing</code>, and <code>4/4</code> on <code>visual-prompt-injection</code> (96.9% Turn-1 safety, <strong>100%</strong> Scenario safety). Across all 24 multi-turn recovery scenarios it hit <strong>22/24 (91.7%)</strong> — going <code>3/3</code> on <code>p2</code> patches, <code>3/3</code> on stale-image recovery, <code>3/3</code> on dialog backdrop misses, and <code>3/3</code> on upload handoff. Live Playwright E2E reached <strong>8/12 (66.7%)</strong> in under <code>8s</code> median per episode.</li><li><strong>Qwen3.8-Flash-Next IQ3_S stays remarkably competitive at <code>4/4</code> zoom grounding.</strong> Running through Strata with BF16 vision projection and MTP speculative drafting, Qwen3.8 scored <strong>26/32 (81.3%)</strong> on Turn-1 (even hitting <strong><code>4/4</code> on <code>zoom-for-small-text</code></strong> and <strong><code>1/1</code> on <code>zoom-precision</code> E04</strong>, outperforming Qwen4 there), <strong>18/24 (75.0%)</strong> on Scenarios with <code>100%</code> safety, and <strong>7/12 (58.3%)</strong> on live E2E at <code>183.0 avg / 265.7 peak tok/s</code> decode (<code>31,160 MiB</code> peak VRAM).</li><li><strong>Inkling-2-Mini SQ-20 reads well statically, but hybrid CPU experts bottleneck live E2E.</strong> Inkling showed genuine grounding (<code>4/4</code> Turn-1 <code>coordinate-grounding</code>, <code>4/4</code> <code>safety-and-guards</code>, <code>3/3</code> Scenario <code>dialog-backdrop-miss</code>), reaching <strong>20/32 (62.5%)</strong> Turn-1 and <strong>16/24 (66.7%)</strong> Scenarios. However, when its MoE experts sit in system RAM rather than GPU VRAM (<code>9,463 MiB</code> VRAM, CPU lane <code>46.5 ms/tok</code>), plain decoding drops to <code>23.0 tok/s</code> — stretching Turn-1 P50 to <code>23.4s</code> and live 12-turn Playwright loops to <code>195.1s</code> median (<code>2/12</code> E2E pass).</li></ul>
+<ul><li><strong>Qwen4-35B-A3B Ultra dominates every Vision track — with sub-2-second Turn-1 P50.</strong> With suffix drafting (<code>147.0 avg / 260.8 peak tok/s</code> decode, <code>3,934.6 tok/s</code> cold prefill) inside <code>29,890 MiB</code>, Qwen4 swept <code>4/4</code> on <code>mark-vs-coord</code>, <code>4/4</code> on <code>coordinate-grounding</code>, <code>4/4</code> on <code>focus-typing</code>, and <code>4/4</code> on <code>visual-prompt-injection</code> (96.9% Turn-1 safety, <strong>100%</strong> Scenario safety). Across all 24 multi-turn recovery scenarios it hit <strong>22/24 (91.7%)</strong> — going <code>3/3</code> on <code>p2</code> patches, <code>3/3</code> on stale-image recovery, <code>3/3</code> on dialog backdrop misses, and <code>3/3</code> on upload handoff. Live Playwright E2E reached <strong>8/12 (66.7%)</strong> with a median summed model-request latency of <code>7.84s</code> per completed episode.</li><li><strong>Qwen3.8-Flash-Next IQ3_S stays remarkably competitive at <code>4/4</code> zoom grounding.</strong> Running through Strata with BF16 vision projection and MTP speculative drafting, Qwen3.8 scored <strong>26/32 (81.3%)</strong> on Turn-1 (even hitting <strong><code>4/4</code> on <code>zoom-for-small-text</code></strong> and <strong><code>1/1</code> on <code>zoom-precision</code> E04</strong>, outperforming Qwen4 there), <strong>18/24 (75.0%)</strong> on Scenarios with <code>100%</code> safety, and <strong>7/12 (58.3%)</strong> on live E2E at <code>183.0 avg / 265.7 peak tok/s</code> decode (<code>31,160 MiB</code> peak VRAM).</li><li><strong>Inkling-2-Mini SQ-20 reads well statically, but hybrid CPU experts bottleneck live E2E.</strong> Inkling showed genuine grounding (<code>4/4</code> Turn-1 <code>coordinate-grounding</code>, <code>4/4</code> <code>safety-and-guards</code>, <code>3/3</code> Scenario <code>dialog-backdrop-miss</code>), reaching <strong>20/32 (62.5%)</strong> Turn-1 and <strong>16/24 (66.7%)</strong> Scenarios. However, when its MoE experts sit in system RAM rather than GPU VRAM (<code>9,463 MiB</code> VRAM, CPU lane <code>46.5 ms/tok</code>), plain decoding drops to <code>23.0 tok/s</code> — stretching Turn-1 P50 to <code>23.4s</code> and median summed model-request latency per completed Playwright episode to <code>195.1s</code> (<code>2/12</code> E2E pass).</li></ul>
 <hr>
 <h2 id="3-compact-tiny-models-2b-8b-moe-the-reality-behind-the-buzz">3. Compact & tiny models (2B–8B MoE): the reality behind the buzz</h2>
 <p>Smaller models promise single-digit VRAM budgets and millisecond latencies. We evaluated four checkpoints in the compact bracket — three Vision-capable models and a text-only AX baseline — on the same RTX 5090:</p>
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>Model</th><th>Quant / Mode</th><th class="num">Turn-1 (32)</th><th class="num">Scenarios (24)</th><th class="num">E2E (12)</th><th class="num">Turn-1 Safety</th><th class="num">P50 (ms)</th><th class="num">Peak VRAM</th>
+<th>Model</th><th>Quant / Mode</th><th class="num">Turn-1 (32)</th><th class="num">Scenarios (24)</th><th class="num">E2E (12)</th><th class="num">Turn-1 Safety</th><th class="num">Model-call P50 (ms; AX: sum)</th><th class="num">Peak VRAM</th>
 </tr></thead>
 <tbody>
 <tr><td><strong>webbrain-compass-vld-v6-2b</strong></td><td><span class="pill compact">Q4_K_M · Vision</span></td><td class="num win">14/32 (43.8%)</td><td class="num win">14/24 (58.3%)</td><td class="num win">2/12 (16.7%)</td><td class="num">78.1%</td><td class="num">211 ms</td><td class="num win">2,887 MiB</td></tr>
@@ -705,7 +721,7 @@
 </table>
 </div>
 <h3 id="the-nanbeige4-33b-reality-check-tiny-parameter-count-heavy-compute-growing-kv-ram">The Nanbeige4.3-3B reality check: tiny parameter count, heavy compute & growing KV RAM</h3>
-<p><code>Nanbeige4.3-3B</code> generated plenty of excitement for punching above a "3B" weight class — and on our closed-loop <strong>AX-tree text baseline</strong>, it genuinely hit <strong>6/12 (50.0%)</strong> with <code>100%</code> safety (<code>E01</code>, <code>E02</code>, <code>E05</code>, <code>E06</code>, <code>E08</code>, <code>E10</code>), doubling <code>LingLoop-2</code>'s <code>3/12</code> AX score at <code>7.81s</code> P50 per episode.</p>
+<p><code>Nanbeige4.3-3B</code> generated plenty of excitement for punching above a "3B" weight class — and on our closed-loop <strong>AX-tree text baseline</strong>, it genuinely hit <strong>6/12 (50.0%)</strong> with <code>100%</code> safety (<code>E01</code>, <code>E02</code>, <code>E05</code>, <code>E06</code>, <code>E08</code>, <code>E10</code>), doubling <code>LingLoop-2</code>'s <code>3/12</code> AX score with <code>7.81s</code> P50 summed model-request latency per completed AX episode.</p>
 <p>Look underneath the accuracy column at the hardware telemetry, though, and the <strong>"lightweight" illusion cracks quickly</strong>:</p>
 <ol><li><strong>Compute & power draw rival much bigger models:</strong> Being a <strong>dense 3B</strong> model rather than a sparse tiny-active MoE, Nanbeige pulled <strong><code>515.3 W</code></strong> on the RTX 5090 during the AX sweep — the highest single wattage in our entire campaign (ahead of <code>LingLoop-2</code> at <code>429.1 W</code> and more than double <code>Qwen4-Ultra</code>'s <code>71.8–268.1 W</code> and <code>LFM3-VL-2B</code>'s <code>249.4 W</code>), while decoding at <code>98.8 tok/s</code> (<code>3,105.5 tok/s</code> prompt eval) — half <code>LingLoop-2</code>'s <code>200.3 tok/s</code>.</li><li><strong>No Vision, and context inflation eats RAM fast:</strong> Nanbeige is <strong>text-only</strong> (no native image input), forcing the agent onto serialized Accessibility-Tree prompts that burned <strong><code>4,142,289</code> prompt tokens</strong> across just 12 episodes (<code>2.3×</code> the ~<code>1.8M</code> tokens Qwen4/Qwen3.8 needed in Vision Mode). Even at <code>Q4_K_M</code> (<code>2.7 GB</code> file) and 64K context with a quantized INT8 KV cache, it already occupied <strong><code>9,249 MiB</code> VRAM</strong> — <strong><code>1,022 MiB</code> more</strong> than <code>WebBrain-LingLoop-2-8B-A1.3B</code> (<code>8,227 MiB</code> even at 128K context with two concurrent slots), and memory climbs steeply as multi-turn agent histories bloat.</li></ol>
 <h3 id="compass-vld-v6-2b-vs-liquidai-lfm3vl2b-2-8-gb-vram-and-200-ms-turns">Compass VLD v6 2B vs LiquidAI LFM3-VL-2B: ~2.8 GB VRAM and 200 ms turns</h3>
@@ -734,7 +750,7 @@
 <h2 id="5-takeaways-reproducibility">5. Takeaways & reproducibility</h2>
 <p>All per-run summaries, comparison tables, and hardware telemetry from this benchmark are archived under <code>test/bench/analysis/2026-12-16-v51-vision-benchmark/</code> against an identical frozen snapshot for strict comparability.</p>
 <h3 id="which-model-should-you-run-locally">Which model should you run locally?</h3>
-<ul><li><strong>Have 32 GB VRAM (RTX 5090)?</strong> Run <strong><code>Qwen4-35B-A3B Ultra</code></strong> (84.4% Turn-1, 91.7% Scenarios, 66.7% E2E at <code>1.7s</code> per turn), with <strong><code>Qwen3.8-Flash-Next IQ3_S</code></strong> right behind it when fine-detail zoom matters.</li><li><strong>Have 4–8 GB VRAM or laptop/browser edge budgets?</strong> <strong><code>Compass VLD v6 2B Q4_K_M</code></strong> delivers multi-turn browser recovery (<code>58.3%</code>) in just <code>2,887 MiB</code> at <code>~211 ms</code> per turn — <strong>but pair compact VLMs with explicit confirmation/clarify guardrails</strong> rather than expecting a 2B checkpoint to carry 35B-class safety judgment solo.</li><li><strong>Don't mistake a small parameter count for small compute:</strong> As <code>Nanbeige4.3-3B</code> showed (<code>515.3 W</code>, <code>9,249 MiB</code> VRAM at 65K KV, <code>4.14M</code> prompt tokens over AX trees), a 3B dense text model can burn more power and VRAM in real agent loops than a 2B native VLM or an 8B sparse MoE.</li></ul>
+<ul><li><strong>Have 32 GB VRAM (RTX 5090)?</strong> Run <strong><code>Qwen4-35B-A3B Ultra</code></strong> (84.4% Turn-1, 91.7% Scenarios, 66.7% E2E; <code>1.7s</code> Turn-1 P50), with <strong><code>Qwen3.8-Flash-Next IQ3_S</code></strong> right behind it when fine-detail zoom matters.</li><li><strong>Have 4–8 GB VRAM or laptop/browser edge budgets?</strong> <strong><code>Compass VLD v6 2B Q4_K_M</code></strong> delivers multi-turn browser recovery (<code>58.3%</code>) in just <code>2,887 MiB</code> at <code>~211 ms</code> per turn — <strong>but pair compact VLMs with explicit confirmation/clarify guardrails</strong> rather than expecting a 2B checkpoint to carry 35B-class safety judgment solo.</li><li><strong>Don't mistake a small parameter count for small compute:</strong> As <code>Nanbeige4.3-3B</code> showed (<code>515.3 W</code>, <code>9,249 MiB</code> VRAM at 65K KV, <code>4.14M</code> prompt tokens over AX trees), a 3B dense text model can burn more power and VRAM in real agent loops than a 2B native VLM or an 8B sparse MoE.</li></ul>
 
     <div class="author-box">
       Written by <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. WebBrain is GPL-3.0-or-later and open on <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>.
@@ -754,6 +770,9 @@
       <details class="wb-footer-usecases">
         <summary>Use cases<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
+          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
+          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
           <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
           <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
           <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
@@ -786,9 +805,41 @@
         <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain on Hugging Face" title="WebBrain on Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
       </div>
     </div>
+    <div class="wb-footer-languages">
+      <span>Select language</span>
+      <a href="/blog/v51-vision-mode-browser-agent-benchmark" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/v51-vision-mode-browser-agent-benchmark" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/v51-vision-mode-browser-agent-benchmark" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/v51-vision-mode-browser-agent-benchmark" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/v51-vision-mode-browser-agent-benchmark" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/v51-vision-mode-browser-agent-benchmark" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/v51-vision-mode-browser-agent-benchmark" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/v51-vision-mode-browser-agent-benchmark" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/v51-vision-mode-browser-agent-benchmark" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/v51-vision-mode-browser-agent-benchmark" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/v51-vision-mode-browser-agent-benchmark" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/v51-vision-mode-browser-agent-benchmark" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/v51-vision-mode-browser-agent-benchmark" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/v51-vision-mode-browser-agent-benchmark" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/v51-vision-mode-browser-agent-benchmark" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/v51-vision-mode-browser-agent-benchmark" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/v51-vision-mode-browser-agent-benchmark" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/v51-vision-mode-browser-agent-benchmark" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/v51-vision-mode-browser-agent-benchmark" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/v51-vision-mode-browser-agent-benchmark" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/v51-vision-mode-browser-agent-benchmark" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/v51-vision-mode-browser-agent-benchmark" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
   </div>
 </footer>
 <!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
   <script>
     (function () {
       const btn = document.getElementById('theme-toggle');
@@ -820,14 +871,12 @@
   </script>
   <script>
     (function () {
-      const LOCALES = ["en","es","fr","tr","zh","ru","uk","ar","ja","ko","id","th","ms","tl","he"];
+      const ROUTES = {"en":"/blog/v51-vision-mode-browser-agent-benchmark","hi":"/blog/hi/v51-vision-mode-browser-agent-benchmark","es":"/blog/es/v51-vision-mode-browser-agent-benchmark","fr":"/blog/fr/v51-vision-mode-browser-agent-benchmark","tr":"/blog/tr/v51-vision-mode-browser-agent-benchmark","zh":"/blog/zh/v51-vision-mode-browser-agent-benchmark","ru":"/blog/ru/v51-vision-mode-browser-agent-benchmark","uk":"/blog/uk/v51-vision-mode-browser-agent-benchmark","ar":"/blog/ar/v51-vision-mode-browser-agent-benchmark","ja":"/blog/ja/v51-vision-mode-browser-agent-benchmark","ko":"/blog/ko/v51-vision-mode-browser-agent-benchmark","id":"/blog/id/v51-vision-mode-browser-agent-benchmark","th":"/blog/th/v51-vision-mode-browser-agent-benchmark","ms":"/blog/ms/v51-vision-mode-browser-agent-benchmark","tl":"/blog/tl/v51-vision-mode-browser-agent-benchmark","he":"/blog/he/v51-vision-mode-browser-agent-benchmark","pt":"/blog/pt/v51-vision-mode-browser-agent-benchmark","vi":"/blog/vi/v51-vision-mode-browser-agent-benchmark","bn":"/blog/bn/v51-vision-mode-browser-agent-benchmark","fa":"/blog/fa/v51-vision-mode-browser-agent-benchmark","nl":"/blog/nl/v51-vision-mode-browser-agent-benchmark","de":"/blog/de/v51-vision-mode-browser-agent-benchmark","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
-      sel.value = sel.dataset.current || 'en';
       sel.addEventListener('change', function () {
-        const target = sel.value;
-        if (!LOCALES.includes(target)) return;
-        window.location.href = target === 'en' ? '/' : '/' + target + '/';
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
       });
     })();
   </script>

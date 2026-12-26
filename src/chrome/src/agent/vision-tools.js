@@ -181,6 +181,26 @@ export function visionToolDefinitions({ coordinates = 'pixel' } = {}) {
 
 const VISION_TYPE_TEXT_DESCRIPTION = 'Type into the focused field. If the browser reports that the intended editor is already focused, type directly. Otherwise focus it with click_at first. clear:true replaces the field\'s current content (WebBrain proves the field empty first; if it cannot, nothing is typed). For a native dropdown, click it and type the option label. For a native date or time field (a calendar or clock picker), click it and type one ISO value, whatever order the screen shows: YYYY-MM-DD, HH:MM (24-hour), YYYY-MM-DDTHH:MM, YYYY-MM or YYYY-Www.';
 
+// The focused Chrome path echoes the input prefix. Content scripts can
+// instead return a prefix of the field value. Neither preview proves a write.
+export function visionTypeTextResult(text, result) {
+  if (typeof text !== 'string' || text.length <= 100 || result?.success !== true
+      || result.error || result.noDispatch || result.dispatched === false || result.outcomeUnknown
+      || result.cancelled || result.skipped || result.verified === false) return result;
+
+  const prefix = text.slice(0, 100);
+  const inputPreview = result.method === 'cdp-insert-focused' && result.text === prefix;
+  const fieldPreview = result.verified === true && result.value === prefix;
+  if (!inputPreview && !fieldPreview) return result;
+  if (result.verified !== true && !(result.dispatched === true && result.unverified?.reason === 'readback_unproven')) return result;
+
+  return {
+    ...result,
+    previewNote: `WebBrain sent ${Array.from(text).length} characters to the editor. "${inputPreview ? 'text' : 'value'}" shows only the first ${Array.from(prefix).length} characters as a preview. `
+      + 'For prose, a distinctive visible match in the intended field is enough unless you see an error or the user requested full verification. Check recipients and amounts exactly.',
+  };
+}
+
 /** type_text without selector targeting: in vision mode the focus decides. */
 export function visionTypeTextTool(baseTool) {
   const properties = baseTool?.function?.parameters?.properties || {};
@@ -348,7 +368,9 @@ TYPING AND FORMS:
 - When the browser reports a focused editor, match its position to the intended field on the screen and use type_text({text}) directly. Otherwise click the field first. clear:true replaces the current value. press_keys for Enter, Tab, Escape and arrows.
 - Type only values the user gave or facts the page states; a value the page pre-fills for a date, amount or recipient is not the user's choice. When a needed value is missing, ask with clarify (require_explicit_answer:true) instead of choosing.
 - Before filling an external email/message/post composer, settle the exact recipient, subject and body; save a long body as [pending draft] with scratchpad_write first.
-- After submitting, CONFIRM success on screen (the new item in a list/profile, or a detail page). An item that existed before is not yours. Do not chase transient toast buttons (they vanish mid-click). When verifying on a known SPA destination URL (such as a profile or items list), prefer navigate({url}) over clicking a sidebar link that can show stale cached data; once the complete new item is visible there, skip clicking into its detail page unless asked for its permalink or checking truncated text/replies.
+- Spot-check prose you entered, including subject lines, in the automatic screen update. If a distinctive visible part matches in the intended field, proceed unless there is a specific sign of error or the user requested full verification. Do not scroll, zoom, take another screenshot or retype just because text is off-screen or a tool preview is clipped. Never claim you verified unseen text.
+- Verify recipients and amounts exactly. After submitting, CONFIRM success on screen with a fresh confirmation tied to your action (such as "Message sent"), a new item in a list/profile or a detail page. An item that existed before is not yours. Do not chase transient toast buttons (they vanish mid-click).
+- When verifying on a known SPA destination URL (such as a profile or items list), prefer navigate({url}) over clicking a sidebar link that can show stale cached data. Once the list confirms the new item, open its detail page only to resolve a specific doubt or get requested details such as a permalink or replies.
 - When a dialog is open, finish or dismiss it before acting behind it.
 - CAPTCHAs: never dismiss or resubmit a verification challenge; stop and ask the user unless a CAPTCHA solver note says otherwise.
 - File uploads: to attach ${uploadSource}, click the page's own attach or upload control once with click_at. WebBrain blocks the OS file dialog, which screenshots cannot show, and gives you upload_file for the next steps; screenshots come back after the upload. Only if WebBrain then says the upload is unavailable, finish the rest and tell the user.

@@ -4,6 +4,7 @@ const sanitizeText = (value, max = 240) => sanitizeSharedText(value, max, { coll
 
 const VALID_STATUSES = new Set(['pending', 'acted', 'processed', 'skipped', 'failed']);
 const TERMINAL_STATUSES = new Set(['processed', 'skipped', 'failed']);
+const ACCOUNT_ACTIONS = new Set(['follow', 'unfollow', 'connect', 'block', 'unblock', 'send']);
 const CLICK_ACTION_TOOLS = new Set(['click', 'click_ax', 'iframe_click']);
 const APP_OWNED_BOOLEAN_FIELD_KEYS = new Set(['completionRequirement', 'classifierTarget']);
 const APP_OWNED_INTEGER_FIELD_KEYS = new Set(['expectedOrdinal']);
@@ -206,6 +207,50 @@ function identityEntries(item) {
 
 export function progressIdentityKeys(item) {
   return [...identityEntries(item).keys()];
+}
+
+// A profile can be unavailable before a click is possible. Remember a
+// visit only for a single matching row, never as evidence of a dispatch.
+export function visitedAccountRow(rows, url) {
+  let page;
+  try { page = new URL(url); } catch { return null; }
+  if (page.protocol !== 'https:') return null;
+  const host = page.hostname.replace(/^www\./, '');
+  const path = page.pathname.replace(/\/+$/, '');
+  const handle = host === 'bsky.app' ? path.match(/^\/profile\/([^/]+)$/)?.[1]
+    : ['x.com', 'twitter.com'].includes(host) ? path.match(/^\/([a-z0-9_]{1,15})$/i)?.[1] : '';
+  if (!handle || (host !== 'bsky.app' && /^(home|explore|messages|notifications|search|settings|i)$/i.test(handle))) return null;
+  const matches = rows.filter(row => {
+    if (!ACCOUNT_ACTIONS.has(row.action) || row.status !== 'pending') return false;
+    if (row.url) return identityEntries(row).has(`url:${page.hostname}${path.toLowerCase()}`);
+    return normalizeIdentityText(row.target || row.id) === handle.toLowerCase();
+  });
+  return matches.length === 1 ? matches[0] : null;
+}
+
+// An individual failure may come from a control on a list page. A blanket
+// failure must not turn all the accounts after one blocked click into failed
+// attempts. Only prior row state counts, never evidence in this same update.
+export function reconcileAccountFailures(rows, items, sessionId, defaultAction) {
+  const unchanged = { items, keptPending: 0 };
+  if (items.filter(item => item?.status === 'failed').length < 2) return unchanged;
+  const prior = new Map(rows.map(row => [ledgerRowKey(row), row]));
+  const failures = new Set();
+  const pending = new Set();
+  const updates = items.map(item => {
+    if (item?.status !== 'failed') return item;
+    const key = ledgerRowKey({ ...item, sessionId: sessionId || item.sessionId });
+    const row = prior.get(key);
+    const action = row?.action || item.action || defaultAction;
+    if (!key || !ACCOUNT_ACTIONS.has(action)) return item;
+    failures.add(key);
+    if (row?.status === 'acted' || row?.profileVisited || row?.status === 'failed') return item;
+    if (isTerminalLedgerStatus(row?.status)) return { id: row.id, label: row.label, status: row.status };
+    pending.add(key);
+    return { id: item.id, label: row?.label || item.label, target: row?.target || item.target,
+      url: row?.url || item.url, action, status: 'pending' };
+  });
+  return failures.size > 1 ? { items: updates, keptPending: pending.size } : unchanged;
 }
 
 export function progressIdentitiesAreUnique(items = []) {
@@ -717,6 +762,7 @@ export function upsertLedgerItems(rows = [], items = [], opts = {}) {
     };
     if (!Object.keys(merged.fields || {}).length) delete merged.fields;
     if (!merged.emptyFields?.length) delete merged.emptyFields;
+    if (merged.status !== 'pending') delete merged.profileVisited;
     if (!merged.sessionId) delete merged.sessionId;
     if (!merged.pageScope) delete merged.pageScope;
     if (!merged.taskKey) delete merged.taskKey;
@@ -774,13 +820,20 @@ export function formatLedgerSummary(rows = [], opts = {}) {
 export function ledgerDoneBlock(rows = [], opts = {}) {
   const unresolved = unresolvedLedgerRows(rows, { limit: opts.limit || 12 });
   if (!unresolved.length) return null;
+  // An honest partial can leave accounts for a later run. Never waive
+  // verification of an action already sent, including beyond the preview.
+  const pendingAccounts = rows.every(row => isTerminalLedgerStatus(row?.status)
+    || (row?.status === 'pending' && ACCOUNT_ACTIONS.has(row.action)));
+  if (pendingAccounts && ['partial', 'failed'].includes(opts.outcome)) return null;
   const counts = progressCounts(rows);
   const examples = unresolved.map(formatLedgerRow).join('\n');
   return {
     blocked: true,
     counts,
     unresolved,
-    error: `The app-owned progress ledger still has ${counts.unresolved} unresolved row(s). Before calling done, use progress_update to mark each as processed, skipped, or failed, including any collected fields such as email/null. Unresolved rows:\n${examples}`,
+    error: `The app-owned progress ledger still has ${counts.unresolved} unresolved row(s). Use progress_update to record each attempted item's result and collected fields before success. `
+      + (pendingAccounts ? 'If blocked, leave untouched accounts pending and report partial. ' : '')
+      + `Unresolved rows:\n${examples}`,
   };
 }
 

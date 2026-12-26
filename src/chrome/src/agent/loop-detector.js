@@ -99,6 +99,30 @@ export class LoopDetector {
     return name === 'click' && this._loopVisionRun(tabId) ? 'click_at' : name;
   }
 
+  // Before dispatch, a zoom can change both the image id and the exact point
+  // of a refused click. Match the nearby mark across incidental screen updates
+  // (e.g. Tab moved focus). Without a mark, require the same screen. This
+  // comparison only counts refusals and never identifies a control for input.
+  _countRefusedVisionClick(state, session, screen, { x, y }) {
+    const near = (cx, cy) => Math.abs(cx - x) <= VISION_REPEAT_RADIUS_PX && Math.abs(cy - y) <= VISION_REPEAT_RADIUS_PX;
+    const marks = [...(session.clickMarks?.targets.values() || [])].filter(m => near(m.cx, m.cy));
+    const mark = marks.length === 1 ? marks[0] : null;
+    const target = JSON.stringify([session.keyframe.url, mark ? [mark.role, mark.name] : screen]);
+    const last = state.refusedVisionClick;
+    if (!last || last.target !== target || !near(last.x, last.y)) {
+      state.refusedVisionClick = { target, x, y, count: 0 };
+    }
+    return ++state.refusedVisionClick.count;
+  }
+
+  _resetRefusalsAfterDispatch(state, name, args) {
+    state.refusals = null;
+    // Read-only calls and focus changes do not resolve a refused point.
+    if (!state.refusedVisionClick || (name !== 'clarify' && !this._isBrowserMutationTool(name))) return;
+    if (name === 'press_keys' && /^tab$/i.test(String(args?.key ?? args?.keys))) return;
+    state.refusedVisionClick = null;
+  }
+
   _isToolResultErroredForLoop(name, _args, result) {
     if (!result || typeof result !== 'object') return false;
     // A vision click on a native dropdown focuses it for type_text instead of

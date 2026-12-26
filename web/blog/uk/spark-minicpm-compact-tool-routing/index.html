@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spark X2.5 проти MiniCPM5: протестовано три компактні моделі браузерних інструментів - Блог WebBrain</title>
+  <meta name="description" content="Тести на RTX 5090 для Spark-X2.5-4B, MiniCPM5-2B і Spark-X2.5-1.7B, а також повне порівняння 15 компактних моделей.">
+  <meta name="keywords" content="Spark-X2.5, MiniCPM5-2B, browser agent benchmark, tool calling, RTX 5090">
+  <meta property="og:title" content="Spark X2.5 проти MiniCPM5: протестовано три компактні моделі браузерних інструментів">
+  <meta property="og:description" content="Тести на RTX 5090 для Spark-X2.5-4B, MiniCPM5-2B і Spark-X2.5-1.7B, а також повне порівняння 15 компактних моделей.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/uk/spark-minicpm-compact-tool-routing">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Spark X2.5 проти MiniCPM5: протестовано три компактні моделі браузерних інструментів">
+  <meta name="twitter:description" content="Тести на RTX 5090 для Spark-X2.5-4B, MiniCPM5-2B і Spark-X2.5-1.7B, а також повне порівняння 15 компактних моделей.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/uk/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/spark-minicpm-compact-tool-routing">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/spark-minicpm-compact-tool-routing">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Spark X2.5 проти MiniCPM5: протестовано три компактні моделі браузерних інструментів",
+  "description": "Тести на RTX 5090 для Spark-X2.5-4B, MiniCPM5-2B і Spark-X2.5-1.7B, а також повне порівняння 15 компактних моделей.",
+  "inLanguage": "uk-UA",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-09-26",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/uk/spark-minicpm-compact-tool-routing"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/uk/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/uk/">Головна</a>
+        <a href="/docs/">Документація</a>
+        <a href="/blog/uk" aria-current="page">Блог</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Вибрати мову"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk" selected>Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Світла / темна тема" title="Світла / темна тема">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">26 вересня 2026 р. &middot; 6 хв читання &middot; <a href="/blog/uk">&larr; Усі записи</a></div>
+    <h1>Spark X2.5 проти MiniCPM5: протестовано три компактні моделі браузерних інструментів</h1>
+    <p class="lede">Ми запустили <strong>Spark-X2.5-4B, MiniCPM5-2B і Spark-X2.5-1.7B</strong> локально на RTX 5090 з офіційними файлами Q4<em>K</em>M GGUF. Spark-X2.5-4B лідирує серед трьох за суворим зіставленням наступної дії з результатом <strong>11/89</strong>. Spark-X2.5-1.7B лідирує за вільнішою мірою сімейства інструментів — <strong>37/89 (41.6%)</strong>.</p>
+    <ul class="post-tags post-tags--page" aria-label="Теги">
+      <li><a class="tag-pill" data-shade="0" href="/blog/uk/tag/spark-x2-5" aria-label="Записи з тегом Spark-X2.5">Spark-X2.5</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/uk/tag/minicpm5-2b" aria-label="Записи з тегом MiniCPM5-2B">MiniCPM5-2B</a></li>
+    </ul>
+<h2 id="1">Порівняння 1: три нові запуски</h2>
+<p>Набір тестів містить 100 запитів першого ходу та 100 сценаріїв із заданими seed. Одинадцять сценаріїв Dev перебувають поза режимом Compact, тому <strong>89 сценаріїв оцінюються</strong>. Суворе зіставлення означає, що збігаються і назва еталонного інструмента, <strong>і аргументи</strong>. Вільне зіставлення додає збіги лише за назвою та текстові відповіді, зараховані як очікуване сімейство інструментів. Покриття структурених викликів вимірює формат виводу; жоден із цих стовпців не вимірює виконані браузерні задачі.</p>
+<div class="table-wrap"><table><thead><tr><th>Модель</th><th>Параметри</th><th>Структуровані виклики першого ходу (/100)</th><th>Суворе точне зіставлення дії (/89)</th><th>Вільне зіставлення сімейства інструментів (/89)</th><th>Частка вільних збігів</th></tr></thead><tbody><tr><td><strong>Spark-X2.5-4B (новий Q4)</strong></td><td>4B</td><td>96</td><td>11</td><td>30</td><td>33.7%</td></tr><tr><td><strong>MiniCPM5-2B (новий Q4)</strong></td><td>2.52B</td><td>96</td><td>9</td><td>31</td><td>34.8%</td></tr><tr><td><strong>Spark-X2.5-1.7B (новий Q4)</strong></td><td>1.7B</td><td>99</td><td>9</td><td>37</td><td>41.6%</td></tr></tbody></table></div>
+<p>Усі три моделі використовували ті самі збережені входи, бекенд, квантування, розмір контексту, параметри семплінгу та по одному запиту за раз. Три файли GGUF разом займають <strong>4.91 GiB</strong>, а їхні хеші SHA-256 збіглися з хешами LFS видавців. Тестові запуски використовувалися для перевірки обслуговування та парсингу; таблиця спирається лише на повні набори тестів.</p>
+<h2 id="post">Що показують відповіді</h2>
+<p>Високе покриття викликів інструментів приховує сильну схильність до інспектування сторінки. Spark 4B викликав <code>get_accessibility_tree</code> у 78/100 запитів першого ходу, MiniCPM — у 84/100, а Spark 1.7B — у 88/100. Їхні оцінки точного збігу з еталоном за перший хід становили 5, 2 та 1 зі 100 відповідно. Інспектування може бути доцільним, але часто відрізняється від наступної дії, зазначеної в еталоні.</p>
+<div class="table-wrap"><table><thead><tr><th>Модель</th><th>Точний еталон першого ходу (/100)</th><th>Виклики дерева доступності за перший хід (/100)</th><th>Антипатерни сценаріїв (/89)</th><th>Помилки транспорту</th><th>Обмеження довжини виводу</th></tr></thead><tbody><tr><td>Spark-X2.5-4B</td><td>5</td><td>78</td><td>2</td><td>0</td><td>0</td></tr><tr><td>MiniCPM5-2B</td><td>2</td><td>84</td><td>3</td><td>0</td><td>1</td></tr><tr><td>Spark-X2.5-1.7B</td><td>1</td><td>88</td><td>1</td><td>0</td><td>1</td></tr></tbody></table></div>
+<p>Антипатерни виявляють у повному наборі тестів окремі невдалі наступні дії, зокрема цикли повторних спроб, помилки пагінації та підтвердження. Це не виключно збої prompt-injection. Вільна оцінка включає 9, 18 і 24 зарахування лише за текст для Spark 4B, MiniCPM і Spark 1.7B. Ці зарахування не доводять, що модель виконала б задачу чи протистояла б атаці в реальному браузері.</p>
+<p>Дві відповіді досягли обмеження у 4,096 токенів: сценарій MiniCPM про погоду німецькою (072) оцінено як <code>no_tool</code>, тоді як повторюваний турецький переказ Spark 1.7B (073) усе одно отримав <code>ideal_name</code>, бо очікуваною дією було завершення. Обидва виводи збережено. Тому лідерство Spark 1.7B за вільною мірою потребує особливої обережності: 24 із його 37 зарахувань — це лише текст, а оцінювач не судить про фактологічну якість цього тексту.</p>
+<h2 id="post-2">Повне порівняння, включно з попередніми запусками</h2>
+<p>У таблиці нижче порівнюються <strong>15 моделей</strong>, відсортованих за суворою оцінкою, а потім — за вільною. Вона включає моделі з попереднього порівняння Compact і звітів Compass Tiny v1 та v2. Qwen3.5-9B, яку пропустили в оновленні для десяти моделей, додано знову.</p>
+<div class="table-wrap"><table><thead><tr><th>Модель</th><th>Параметри</th><th>Структуровані виклики першого ходу (/100)</th><th>Суворе точне зіставлення дії (/89)</th><th>Вільне зіставлення сімейства інструментів (/89)</th><th>Частка вільних збігів</th></tr></thead><tbody><tr><td>Qwen3.8-27B</td><td>27B</td><td>99</td><td>17</td><td>39</td><td>43.8%</td></tr><tr><td>WebBrain Compass Tiny v2</td><td>~2.6B</td><td>94</td><td>16</td><td>41</td><td>46.1%</td></tr><tr><td>Qwen3.5-4B</td><td>4B</td><td>89</td><td>16</td><td>36</td><td>40.4%</td></tr><tr><td>Gemma 4 E4B</td><td>7.5B</td><td>90</td><td>15</td><td>43</td><td>48.3%</td></tr><tr><td>Qwen3.6-35B-A3B</td><td>35B A3B</td><td>89</td><td>15</td><td>42</td><td>47.2%</td></tr><tr><td>Nanbeige4.2-3B</td><td>4.2B за заявою</td><td>89</td><td>13</td><td>37</td><td>41.6%</td></tr><tr><td>Gemma 4 12B QAT</td><td>12B</td><td>90</td><td>12</td><td>34</td><td>38.2%</td></tr><tr><td><strong>Spark-X2.5-4B (новий Q4)</strong></td><td>4B</td><td>96</td><td>11</td><td>30</td><td>33.7%</td></tr><tr><td>Qwen3.5-2B</td><td>2B</td><td>92</td><td>11</td><td>28</td><td>31.5%</td></tr><tr><td><strong>Spark-X2.5-1.7B (новий Q4)</strong></td><td>1.7B</td><td>99</td><td>9</td><td>37</td><td>41.6%</td></tr><tr><td><strong>MiniCPM5-2B (новий Q4)</strong></td><td>2.52B</td><td>96</td><td>9</td><td>31</td><td>34.8%</td></tr><tr><td>Gemma 4 E2B</td><td>4.6B</td><td>74</td><td>8</td><td>45</td><td>50.6%</td></tr><tr><td>WebBrain Compass Tiny v1</td><td>2.6B</td><td>81</td><td>4</td><td>42</td><td>47.2%</td></tr><tr><td>LFM2.5-2.6B base</td><td>2.6B</td><td>80</td><td>4</td><td>34</td><td>38.2%</td></tr><tr><td>Qwen3.5-9B</td><td>9B</td><td>84</td><td>2</td><td>12</td><td>13.5%</td></tr></tbody></table></div>
+<p>Попередній запуск Qwen3.8-27B лідирує за суворим зіставленням із результатом 17/89; жоден із трьох нових запусків його не перевищує. Ранішій запуск Gemma 4 E2B досі має найвищу вільну оцінку — 45/89. Це історичні точки порівняння: ревізії моделей, середовища виконання, точність, конкурентність і деякі процедури відновлення транспорту відрізняються. Старі оцінки збережено в опублікованому вигляді, без перезапуску чи переоцінювання.</p>
+<h2 id="post-3">Метод і відтворюваність</h2>
+<p>Prompt, що постачався у релізі, змінився після 7 вересня. Щоб зберегти узгодженість цього раунду з попереднім порівнянням, ми відтворили збережені повідомлення для кожного випадку від 7 вересня та 24 схеми інструментів Act. 15 схем Ask відновлено з коду від 7 вересня на коміті <code>5e12c0003</code>. Знімок зберігає історії з seed, еталонні дії сценаріїв та всі 11 пропущених випадків. Аудит перевіряє всі 600 записів випадків повного набору, 567 фактично надісланих запитів, їхні корисні навантаження, ідентичності моделей у відповідях та оцінки сценаріїв.</p>
+<p>Обслуговування використовувало середовище виконання llama.cpp CUDA від LM Studio <strong>2.46.0</strong> із вбудованими нативними шаблонами чату та його сумісним з OpenAI парсером інструментів. Налаштування: <strong>thinking вимкнено</strong>, seed <strong>3407</strong>, температура Act <strong>0.15</strong>, температура Ask <strong>0.3</strong>, top-p <strong>1</strong>, top-k <strong>0</strong>, min-p <strong>0</strong>, штраф за повторення <strong>1</strong>, контекст <strong>32,768</strong> і щонайбільше <strong>4,096 згенерованих токенів</strong>. Ми зберегли повні тіла запитів і відповіді API. Дії в браузері не виконувалися. Це тестує фіксовану конфігурацію браузерної маршрутизації; це не відтворення бенчмарків режиму міркування чи рекомендованого семплінгу з карток моделей.</p>
+<p>Еталонна дія, створена Sonnet, — це ціль регресійного тестування, а не оракул для кожної розумної браузерної стратегії. Це по одному запуску на кожну нову модель, а історичні рядки не є контрольованим порівнянням швидкості.</p>
+<div class="table-wrap"><table><thead><tr><th>Модель</th><th>Офіційний репозиторій GGUF</th><th>Зафіксована ревізія</th><th>SHA-256 GGUF</th></tr></thead><tbody><tr><td>Spark-X2.5-4B</td><td><a href="https://huggingface.co/XHToken/Spark-X2.5-4B-GGUF" target="_blank" rel="noopener">XHToken/Spark-X2.5-4B-GGUF</a></td><td><code>9826e0be84e6e6e8b9668abc91421109a1df1e2d</code></td><td><code>adfcfa19a4ed6a5985da8bf565fe15f8e1a7e131d79bae2d19d48d1c40109428</code></td></tr><tr><td>MiniCPM5-2B</td><td><a href="https://huggingface.co/openbmb/MiniCPM5-2B-GGUF" target="_blank" rel="noopener">openbmb/MiniCPM5-2B-GGUF</a></td><td><code>2079a22f3beaa4e306449978533478fe0522f4b3</code></td><td><code>ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd</code></td></tr><tr><td>Spark-X2.5-1.7B</td><td><a href="https://huggingface.co/XHToken/Spark-X2.5-1.7B-GGUF" target="_blank" rel="noopener">XHToken/Spark-X2.5-1.7B-GGUF</a></td><td><code>1f7fa33b1245c14730da39e125714ad3a327901b</code></td><td><code>902bde2522394954ac17821b3e5fd0df02defbc6944f122253f2580acf0503f4</code></td></tr></tbody></table></div>
+<p>Поточна картка моделі MiniCPM повідомляє про 2,516,756,480 загальних параметрів; у новій таблиці це округлено до 2.52B. Історичні позначки параметрів збережено в опублікованому вигляді. Див. оригінальні картки моделей для <a href="https://huggingface.co/XHToken/Spark-X2.5-4B" target="_blank" rel="noopener">Spark 4B</a>, <a href="https://huggingface.co/openbmb/MiniCPM5-2B" target="_blank" rel="noopener">MiniCPM5-2B</a> та <a href="https://huggingface.co/XHToken/Spark-X2.5-1.7B" target="_blank" rel="noopener">Spark 1.7B</a>.</p>
+<p>Завантажте <a href="/blog/spark-minicpm-compact-tool-routing/comparison.json">дані порівняння</a>. Збережені запити, відповіді, хеші для кожного випадку, налаштування запуску та генератор звітів містяться в <code>test/llm</code>. Відтворіть підготовлене порівняння за допомогою:</p>
+<pre><code class="language-powershell">node test/llm/run-spark-minicpm-comparison.mjs
+node test/llm/report-spark-minicpm-comparison.mjs
+node scripts/build-blog.mjs</code></pre>
+<p>Засіб запуску очікує зафіксовані файли GGUF у каталозі моделей LM Studio; <code>GGUF_MODEL_ROOT</code> і <code>LLAMA_SERVER</code> перевизначають каталог моделей і середовище виконання. Він відмовляється перезаписувати завершені запуски; відтворюйте в окремій робочій копії, перемістивши каталоги результатів із датами цього раунду та файли метаданих запуску. Попередні результати взято з <a href="/blog/compact-tool-routing-models-compared">порівняння десяти моделей</a>, <a href="/blog/webbrain-compass-tiny-v1">Compass Tiny v1</a> та <a href="/blog/webbrain-compass-v2">Compass Tiny v2</a>.</p>
+
+    <div class="author-box">
+      Автор: <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. WebBrain поширюється під ліцензією GPL-3.0-or-later і відкритий на <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">Наша місія — зробити інтернет розумнішим.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. Створено <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> та <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">учасниками</a>.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/uk/">Розширення для браузера</a>
+      <details class="wb-footer-usecases">
+        <summary>Приклади використання<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/uk/" lang="uk" dir="auto">Виконайте вказівки з листа підтримки</a>
+          <a href="/ai-coupon-finder/uk/" lang="uk" dir="auto">Знайдіть промокоди в один клік</a>
+          <a href="/ai-grocery-shopping/uk/" lang="uk" dir="auto">Від задуму страви до кошика з продуктами</a>
+          <a href="/use-cases/summarize-python-packages/uk/" lang="uk" dir="auto">Резюме Python-пакунка на PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/uk/" lang="uk" dir="auto">Картки зі статті Wikipedia</a>
+          <a href="/use-cases/summarize-court-opinions/uk/" lang="uk" dir="auto">Резюме рішення суду на Justia</a>
+          <a href="/use-cases/read-sec-filings/uk/" lang="uk" dir="auto">Перевірте чистий продаж у звіті 10-K на SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/uk/" lang="uk" dir="auto">Резюме сполуки PubChem</a>
+          <a href="/use-cases/read-patent-claims/uk/" lang="uk" dir="auto">Читаємо патентні формули простою мовою</a>
+          <a href="/use-cases/extract-job-requirements/uk/" lang="uk" dir="auto">Витягніть зарплату й вимоги вакансії</a>
+          <a href="/use-cases/summarize-property-listings/uk/" lang="uk" dir="auto">Резюме оголошення про нерухомість</a>
+          <a href="/use-cases/trace-news-sources/uk/" lang="uk" dir="auto">Простежте новину до її джерела</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/uk/" lang="uk" dir="auto">Перевірте правила скасування готельного бронювання</a>
+        </div>
+      </details>
+        <a href="/websites/">Для сайтів</a>
+        <a href="/desktop/uk/">Для комп’ютера</a>
+        <a href="/research/">Дослідження</a>
+        <a href="/docs/">Документація</a>
+        <a href="/docs/uk/faq/">FAQ</a>
+        <a href="/blog/">Блог</a>
+        <a href="/ambassadors/">Амбасадори</a>
+        <a href="/privacy">Політика конфіденційності</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">Повідомити про помилку</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">Ліцензія GPL-3.0</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">Преса</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Підписка Compass</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="WebBrain у Mastodon" title="WebBrain у Mastodon" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="WebBrain у Bluesky" title="WebBrain у Bluesky" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="WebBrain у Discord" title="WebBrain у Discord" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain у Hugging Face" title="WebBrain у Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>Обрати мову</span>
+      <a href="/blog/spark-minicpm-compact-tool-routing" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/spark-minicpm-compact-tool-routing" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/spark-minicpm-compact-tool-routing" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/spark-minicpm-compact-tool-routing" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/spark-minicpm-compact-tool-routing" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/spark-minicpm-compact-tool-routing" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/spark-minicpm-compact-tool-routing" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/spark-minicpm-compact-tool-routing" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/spark-minicpm-compact-tool-routing" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/spark-minicpm-compact-tool-routing" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/spark-minicpm-compact-tool-routing" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/spark-minicpm-compact-tool-routing" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/spark-minicpm-compact-tool-routing" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/spark-minicpm-compact-tool-routing" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/spark-minicpm-compact-tool-routing" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/spark-minicpm-compact-tool-routing" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/spark-minicpm-compact-tool-routing" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/spark-minicpm-compact-tool-routing" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/spark-minicpm-compact-tool-routing" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/spark-minicpm-compact-tool-routing" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/spark-minicpm-compact-tool-routing" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/spark-minicpm-compact-tool-routing" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/spark-minicpm-compact-tool-routing","hi":"/blog/hi/spark-minicpm-compact-tool-routing","es":"/blog/es/spark-minicpm-compact-tool-routing","fr":"/blog/fr/spark-minicpm-compact-tool-routing","tr":"/blog/tr/spark-minicpm-compact-tool-routing","zh":"/blog/zh/spark-minicpm-compact-tool-routing","ru":"/blog/ru/spark-minicpm-compact-tool-routing","uk":"/blog/uk/spark-minicpm-compact-tool-routing","ar":"/blog/ar/spark-minicpm-compact-tool-routing","ja":"/blog/ja/spark-minicpm-compact-tool-routing","ko":"/blog/ko/spark-minicpm-compact-tool-routing","id":"/blog/id/spark-minicpm-compact-tool-routing","th":"/blog/th/spark-minicpm-compact-tool-routing","ms":"/blog/ms/spark-minicpm-compact-tool-routing","tl":"/blog/tl/spark-minicpm-compact-tool-routing","he":"/blog/he/spark-minicpm-compact-tool-routing","pt":"/blog/pt/spark-minicpm-compact-tool-routing","vi":"/blog/vi/spark-minicpm-compact-tool-routing","bn":"/blog/bn/spark-minicpm-compact-tool-routing","fa":"/blog/fa/spark-minicpm-compact-tool-routing","nl":"/blog/nl/spark-minicpm-compact-tool-routing","de":"/blog/de/spark-minicpm-compact-tool-routing","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -15,6 +15,7 @@ import { initD1Settings } from './d1-settings.js';
  */
 
 import { getLocale, t, translationsForKey } from './i18n.js';
+import { COMPANION_DICTATION_LANGUAGES, normalizeCompanionDictationLanguage } from './dictation-audio.js';
 import { escapeHtml } from './utils.js';
 import { formatQuotaUsd } from './compass-quota.js';
 import { MEDIA_PROVIDERS, FAL_SELF_HOST_EXAMPLE, mediaProvider, validateMediaConfig, falVideoResolution } from '../agent/media-config.js';
@@ -68,7 +69,7 @@ import {
   PROVIDER_SHORT_LABELS,
   sniffProviderIdFromBaseUrl,
 } from './provider-icons.js';
-import { ADDITIONAL_PROVIDER_UI, aigrowDefaultContextWindow } from '../providers/provider-catalog.js';
+import { ADDITIONAL_PROVIDER_DEFAULTS, ADDITIONAL_PROVIDER_UI, aigrowDefaultContextWindow, usesInceptionDirectEndpoint } from '../providers/provider-catalog.js';
 import { providerCategories } from '../providers/provider-categories.js';
 import { AUTO_VISION_PROVIDER_IDS, visionDetectionMatches } from '../providers/vision-capabilities.js';
 import { canonicalizeOllamaBaseUrl } from '../providers/context-windows.js';
@@ -117,7 +118,7 @@ const SUBSCRIPTION_GUIDE_PRODUCTS = Object.freeze({
 
 // Version shown in the subtitle. Kept here so it only needs one update per
 // release; the subtitle string itself is translated.
-const EXT_VERSION = '51.2.0';
+const EXT_VERSION = '57.0.10';
 
 const providersContainer = document.getElementById('providers');
 const generalSearchInput = document.getElementById('input-general-search');
@@ -129,6 +130,7 @@ const composerDeliveryModeSelect = document.getElementById('select-composer-deli
 const agentIndicatorStyleSelect = document.getElementById('select-agent-indicator-style');
 // Read by content/agent-visual-indicator.js; 'random' is the default.
 const AGENT_INDICATOR_STYLES = ['random', 'circuit', 'aurora', 'scan', 'gears', 'classic', 'off'];
+const inPageOverlayToggle = document.getElementById('toggle-in-page-overlay');
 const selectionShortcutToggle = document.getElementById('toggle-selection-shortcut');
 const pdfViewerToggle = document.getElementById('toggle-pdf-viewer');
 const autoGroupTabsToggle = document.getElementById('toggle-auto-group-tabs');
@@ -702,7 +704,7 @@ async function init() {
   permissionsLoad.catch(() => {}); // awaited further down
 
   // Load display settings
-  const stored = await chrome.storage.local.get([...DECISION_SETTINGS_KEYS, 'verboseMode', 'composerDeliveryMode', 'agentIndicatorStyle', 'selectionShortcutEnabled', 'pdfViewerEnabled', AUTO_GROUP_TABS_KEY, 'helpImproveWebBrain', 'newTabEnabled', 'maxAgentSteps', 'autoScreenshot', 'useSiteAdapters', 'researchEscalationEnabled', 'researchEscalationEngine', 'voiceInputEnabled', 'alwaysAllowApiMutations', 'apiMutationObserverEnabled', 'webMcpEnabled', 'openaiAskStreamingEnabled', 'planBeforeActMode', 'planBeforeAct', 'planReviewMode', 'planReviewConfidenceThreshold', DOWNLOAD_DIRECTORY_STORAGE_KEY, 'notifySound', 'completionConfetti', 'completionFlashTab', 'tracingEnabled', 'feedbackDiagnosticsEnabled', 'strictSecretMode', 'enforceActionGuards', 'strictGuards', 'leanMode', 'visionMode', 'visionQuality', 'agentAllowLocalNetwork', 'scheduledTasksEnabled', 'scheduledRequireConsequentialConfirmation', 'systemOneEnabled', 'systemOneWatchEnabled', 'systemOneCompletionEnabled', 'systemOneFastClassifications', 'systemOneFastBrowser', 'systemOneWatchThreshold', 'systemOneCompletionThreshold', 'typesafeApiKey', 'providerFilter', 'requestTimeoutMs', 'clarifyTimeoutSec', 'clarifyTimeoutSemanticsV2', 'clarifyTimeoutPolicy', 'costAllowanceSessionUsd', 'costAllowanceTotalUsd', 'meteredProviderCostSpentUsd', 'screenshotRedaction', 'imageDetail', 'maxScreenshotsPerTurn', 'maxImageDimension']);
+  const stored = await chrome.storage.local.get([...DECISION_SETTINGS_KEYS, 'verboseMode', 'composerDeliveryMode', 'agentIndicatorStyle', 'inPageOverlayEnabled', 'selectionShortcutEnabled', 'pdfViewerEnabled', AUTO_GROUP_TABS_KEY, 'helpImproveWebBrain', 'newTabEnabled', 'maxAgentSteps', 'autoScreenshot', 'useSiteAdapters', 'researchEscalationEnabled', 'researchEscalationEngine', 'voiceInputEnabled', 'alwaysAllowApiMutations', 'apiMutationObserverEnabled', 'webMcpEnabled', 'openaiAskStreamingEnabled', 'planBeforeActMode', 'planBeforeAct', 'planReviewMode', 'planReviewConfidenceThreshold', DOWNLOAD_DIRECTORY_STORAGE_KEY, 'notifySound', 'completionConfetti', 'completionFlashTab', 'tracingEnabled', 'feedbackDiagnosticsEnabled', 'strictSecretMode', 'enforceActionGuards', 'strictGuards', 'leanMode', 'visionMode', 'visionQuality', 'agentAllowLocalNetwork', 'scheduledTasksEnabled', 'scheduledRequireConsequentialConfirmation', 'systemOneEnabled', 'systemOneWatchEnabled', 'systemOneCompletionEnabled', 'systemOneFastClassifications', 'systemOneFastBrowser', 'systemOneWatchThreshold', 'systemOneCompletionThreshold', 'typesafeApiKey', 'providerFilter', 'requestTimeoutMs', 'clarifyTimeoutSec', 'clarifyTimeoutSemanticsV2', 'clarifyTimeoutPolicy', 'costAllowanceSessionUsd', 'costAllowanceTotalUsd', 'meteredProviderCostSpentUsd', 'screenshotRedaction', 'imageDetail', 'maxScreenshotsPerTurn', 'maxImageDimension']);
   if (typeof stored.providerFilter === 'string' && ['all','active','local','cloud','router','private','uncensored'].includes(stored.providerFilter)) {
     providerFilter = stored.providerFilter;
   }
@@ -714,10 +716,11 @@ async function init() {
   if (agentIndicatorStyleSelect) {
     agentIndicatorStyleSelect.value = AGENT_INDICATOR_STYLES.includes(stored.agentIndicatorStyle) ? stored.agentIndicatorStyle : 'random';
   }
+  if (inPageOverlayToggle) inPageOverlayToggle.checked = stored.inPageOverlayEnabled !== false;
   if (selectionShortcutToggle) selectionShortcutToggle.checked = stored.selectionShortcutEnabled !== false;
   if (pdfViewerToggle) pdfViewerToggle.checked = stored.pdfViewerEnabled === undefined || stored.pdfViewerEnabled === true;
   if (autoGroupTabsToggle) autoGroupTabsToggle.checked = stored[AUTO_GROUP_TABS_KEY] !== false;
-  if (helpImproveToggle) helpImproveToggle.checked = stored.helpImproveWebBrain !== false; // on by default
+  if (helpImproveToggle) helpImproveToggle.checked = stored.helpImproveWebBrain === true;
   if (newTabToggle) newTabToggle.checked = stored.newTabEnabled === true; // opt-in: off until chosen
   // On Edge the new tab cannot be handed back to the browser (the local-ntp scheme
   // is blocked and edge://newtab re-triggers our override), so the gate always shows
@@ -1521,6 +1524,10 @@ verboseToggle?.addEventListener('change', async () => {
   await chrome.storage.local.set({ verboseMode: verboseToggle.checked }).catch(() => {});
 });
 
+inPageOverlayToggle?.addEventListener('change', async () => {
+  await chrome.storage.local.set({ inPageOverlayEnabled: inPageOverlayToggle.checked }).catch(() => {});
+});
+
 selectionShortcutToggle?.addEventListener('change', async () => {
   await chrome.storage.local.set({ selectionShortcutEnabled: selectionShortcutToggle.checked }).catch(() => {});
 });
@@ -1628,6 +1635,71 @@ if (researchEscalationToggle) {
       researchEscalationEnabled: researchEscalationToggle.checked,
       researchEscalationEngine: 'chatgpt',
     }).catch(() => {});
+  });
+}
+
+const pairingInput = document.getElementById('voice-pairing-key');
+if (pairingInput) {
+  const save = document.getElementById('voice-pair');
+  const clear = document.getElementById('voice-unpair');
+  const status = document.getElementById('voice-paired');
+  const local = chrome.storage.local;
+  const valid = value => /^[0-9a-f]{64}$/.test(value || '');
+  const render = paired => {
+    pairingInput.value = '';
+    pairingInput.placeholder = paired ? '••••••••' : '';
+    save.disabled = true;
+    clear.disabled = !paired;
+    status.textContent = paired ? t('dictation.paired') : '';
+  };
+  local.get('voicePairingKey').then(data => render(valid(data.voicePairingKey)));
+  pairingInput.addEventListener('input', () => { save.disabled = !valid(pairingInput.value); });
+  save.onclick = async () => {
+    if (!valid(pairingInput.value)) return;
+    await local.set({ voicePairingKey: pairingInput.value });
+    render(true);
+  };
+  clear.onclick = async () => {
+    await local.remove('voicePairingKey');
+    render(false);
+  };
+}
+
+const dictationEngine = document.getElementById('dictation-engine');
+const revokeDictation = document.getElementById('dictation-revoke');
+if (dictationEngine && revokeDictation) {
+  const install = document.getElementById('dictation-install');
+  const language = document.getElementById('companion-dictation-language');
+  const languages = Object.entries(COMPANION_DICTATION_LANGUAGES).sort((a, b) => a[1].localeCompare(b[1]));
+  for (const [code, name] of languages) language.add(new Option(name, code));
+  const renderEngine = () => {
+    const offline = dictationEngine.value === 'companion';
+    install.hidden = !offline;
+    language.closest('.field').hidden = !offline;
+  };
+  const local = chrome.storage.local;
+  local.get(['dictationEngine', 'dictationPermission', 'companionDictationLanguage']).then(saved => {
+    dictationEngine.value = saved.dictationEngine || 'auto';
+    language.value = normalizeCompanionDictationLanguage(saved.companionDictationLanguage);
+    renderEngine();
+    revokeDictation.hidden = !saved.dictationPermission;
+  });
+  dictationEngine.addEventListener('change', () => {
+    renderEngine();
+    local.set({ dictationEngine: dictationEngine.value });
+  });
+  language.addEventListener('change', () => local.set({ companionDictationLanguage: language.value }));
+  revokeDictation.addEventListener('click', () => local.remove('dictationPermission'));
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local') return;
+    if (changes.dictationEngine) {
+      dictationEngine.value = changes.dictationEngine.newValue || 'auto';
+      renderEngine();
+    }
+    if (changes.companionDictationLanguage) {
+      language.value = normalizeCompanionDictationLanguage(changes.companionDictationLanguage.newValue);
+    }
+    if (changes.dictationPermission) revokeDictation.hidden = !changes.dictationPermission.newValue;
   });
 }
 
@@ -4328,10 +4400,13 @@ function renderProviders() {
       .sort((a, b) => a.rank - b.rank || a.index - b.index)
       .map(({ entry }) => entry);
   }
+  const keyScopedModelProviders = Object.entries(ADDITIONAL_PROVIDER_DEFAULTS)
+    .filter(([, def]) => def.keyScopedModels)
+    .map(([providerId]) => providerId);
   const modelLoadingProviders = [
     'llamacpp', 'ollama', 'ods', 'lmstudio', 'osaurus', 'jan', 'rapidmlx', 'vllm',
     'sglang', 'localai', 'gpt4all', 'webbrain_companion', 'local_openai_proxy',
-    'unsloth', 'maple', 'strata',
+    'unsloth', 'maple', 'strata', ...keyScopedModelProviders,
   ];
   let visibleCount = 0;
   for (const [id, config] of entries) {
@@ -4527,6 +4602,13 @@ function renderProviders() {
          </div>`;
     }
     const extensionOrigin = chrome.runtime.getURL('').replace(/\/$/, '');
+    const inceptionWarning = usesInceptionDirectEndpoint(definitionId, config.baseUrl)
+      ? `<aside class="provider-warning" role="note">
+           <p>${escapeHtml(t('st.providers.inception_wind_down.body'))}</p>
+           <a href="https://docs.inceptionlabs.ai/support/wind-down"
+              target="_blank" rel="noopener noreferrer">${escapeHtml(t('st.providers.inception_wind_down.link'))} ↗</a>
+         </aside>`
+      : '';
     const ollamaWarningTitleId = `ollama-warning-title-${id}`;
     const ollamaWarning = definitionId === 'ollama'
       ? `<aside class="provider-warning provider-ollama-warning" role="note"
@@ -4560,6 +4642,7 @@ function renderProviders() {
       ${fieldsHTML}
       ${providerNote}
       ${id === 'webbrain_cloud' ? '<div class="compass-usage" role="status" hidden></div><div class="webbrain-payment-notice" role="status" hidden></div>' : ''}
+      ${inceptionWarning}
       ${ollamaWarning}
       ${isCompanion ? '' : compatibilitySettings}
       <div class="btn-row">
@@ -4618,6 +4701,32 @@ function renderProviders() {
     const eventName = input.tagName === 'SELECT' ? 'change' : 'input';
     input.addEventListener(eventName, () => {
       markProviderDirty(input.dataset.provider);
+      const { provider: id, key } = input.dataset;
+      const defId = providerDefinitionId(id, providersData[id]);
+      const catalogDef = ADDITIONAL_PROVIDER_DEFAULTS[defId];
+      if ((key === 'apiKey' || key === 'baseUrl') && catalogDef?.keyScopedModels) {
+        if (key === 'baseUrl') {
+          const prevBase = String(providersData[id]?.baseUrl || catalogDef.baseUrl || '').trim();
+          const nextBase = String(input.value || '').trim();
+          if (prevBase && nextBase) {
+            let clearKey = false;
+            try {
+              clearKey = new URL(prevBase).origin !== new URL(nextBase).origin;
+            } catch {
+              clearKey = true;
+            }
+            if (clearKey) {
+              const keyInput = document.querySelector(`input[data-provider="${id}"][data-key="apiKey"]`);
+              if (keyInput && keyInput.value) keyInput.value = '';
+              if (providersData[id]) providersData[id].apiKey = '';
+            }
+          }
+        }
+        // Discard the previous group's list even if its request is still in flight.
+        providerModelLoadGenerations.set(id, (providerModelLoadGenerations.get(id) || 0) + 1);
+        clearProviderLoadedModels(id);
+        setProviderLoadModelsStatus(id, '');
+      }
       if (input.dataset.key === 'contextWindow') {
         input.dataset.manuallyEdited = 'true';
         input.dataset.editVersion = String((Number(input.dataset.editVersion) || 0) + 1);

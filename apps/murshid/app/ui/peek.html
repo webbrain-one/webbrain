@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'">
+<style>
+  :root {
+    --card: #fbf7ef;
+    --text: #2a1d16;
+    --muted: #7a6656;
+    --border: #d8c8ae;
+    --gold: #a87a22;
+    --hover: rgba(42, 29, 22, 0.08);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --card: #221a16;
+      --text: #f1e6d0;
+      --muted: #a8977f;
+      --border: #3a2c24;
+      --gold: #d4a64a;
+      --hover: rgba(241, 230, 208, 0.08);
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: rgba(15, 11, 9, 0.45);
+    font: 12.5px/1.3 system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    user-select: none;
+  }
+  #card {
+    position: absolute;
+    background: var(--card);
+    border: 1px solid var(--gold);
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    overflow: hidden;
+  }
+  #header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  #url {
+    flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    color: var(--muted); font-size: 12px;
+  }
+  button {
+    border: 1px solid var(--border); background: none; color: var(--text);
+    border-radius: 8px; padding: 5px 10px; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  button:hover { background: var(--hover); border-color: var(--gold); }
+  #open { background: var(--gold); color: #140f0d; border-color: var(--gold); }
+</style>
+</head>
+<body>
+  <div id="card">
+    <div id="header">
+      <span id="url" dir="ltr"></span>
+      <button id="open" type="button"></button>
+      <button id="close" type="button">✕</button>
+    </div>
+  </div>
+  <script src="peek.js"></script>
+</body>
+</html>

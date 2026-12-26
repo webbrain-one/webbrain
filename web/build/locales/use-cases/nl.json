@@ -1,0 +1,382 @@
+[
+  {
+    "pr": 733,
+    "slug": "summarize-python-packages",
+    "title": "Vat een Python-pakket op PyPI samen",
+    "description": "Welke GitHub-commit produceerde Requests 2.34.2? Zie hoe je een Python-pakket vanaf de PyPI-pagina naar de bron traceert voordat je het installeert.",
+    "category": "Programmeren",
+    "demoTitle": "Bekijk Requests op PyPI voordat je hem installeert",
+    "steps": [
+      {
+        "title": "Open Requests op PyPI",
+        "body": "Controleer de versie bovenaan de projectpagina. Dit voorbeeld gebruikt Requests 2.34.2. Open ernaast het WebBrain-zijpaneel."
+      },
+      {
+        "title": "Kies “Vat deze bibliotheek samen”",
+        "body": "Open het WebBrain-zijpaneel. De samenvatting identificeert de repository, beide releasebestanden en de commit die de publisher gebruikte."
+      },
+      {
+        "title": "Breng de release met de bron in verband",
+        "body": "In dit voorbeeld wijst de samenvatting naar commit 6e83187 in psf/requests. Open de releasebestanden op PyPI en vergelijk de volledige commit-hash in de provenancegegevens van elk bestand."
+      }
+    ],
+    "transcript": "Welke commit zat in Requests 2.34.2?\nKies “Vat deze bibliotheek samen” op de PyPI-pagina.\nWebBrain vond de repository en de commit achter beide releasebestanden.\nVergelijk alle 40 karakters met de publish-commit op PyPI. Ze komen overeen.",
+    "sourceUrl": "https://pypi.org/project/requests/2.34.2/",
+    "sourceLabel": "Open Requests 2.34.2 op PyPI",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Installeert WebBrain het pakket?",
+        "answer": "Nee. Deze actie leest de projectpagina en publieke registergegevens. Je Python-omgeving en projectbestanden laat hij met rust."
+      },
+      {
+        "question": "Kan ik pakketten buiten PyPI samenvatten?",
+        "answer": "Ja. Dezelfde actie verschijnt op ondersteunde pakketpagina's op npm, crates.io, RubyGems en Packagist, onder andere."
+      }
+    ]
+  },
+  {
+    "pr": 734,
+    "slug": "make-flashcards-from-wikipedia",
+    "title": "Maak flashcards van een Wikipedia-artikel",
+    "description": "Kun je fotosynthese uit je hoofd uitleggen? Zet een Wikipedia-artikel om in oefenvragen en controleer je antwoorden naast de bron.",
+    "category": "Studeren",
+    "demoTitle": "Zet het artikel over fotosynthese om in studeerkaarten",
+    "previewNote": "Interactieve kaarten zijn in preview. Eerdere versies tonen de vragen en antwoorden in een tabel.",
+    "productionNote": "De preview toont een voorbeelddeck in de flashcard-interface van WebBrain.",
+    "steps": [
+      {
+        "title": "Open het artikel",
+        "body": "Begin met het Wikipedia-artikel over fotosynthese. Open het WebBrain-zijpaneel om de studieacties voor die pagina te zien."
+      },
+      {
+        "title": "Kies “Maak flashcards”",
+        "body": "Selecteer “Maak flashcards” en lees de eerste vraag. Probeer hem hardop te beantwoorden voordat je “Toon antwoord” kiest."
+      },
+      {
+        "title": "Bekijk losse kaarten of de hele set",
+        "body": "Gebruik Volgende en Vorige om het deck te doorlopen. Kies Tabel om alle vragen en antwoorden samen te bekijken en daarna Kaarten om terug te gaan naar oefenen."
+      }
+    ],
+    "transcript": "Zet het Wikipedia-artikel over fotosynthese om in flashcards.\nWaarom planten groen lijken? Denk erover na en onthul dan het antwoord.\nChlorofyl kaatst groen licht af. Ga naar de volgende kaart voor nog een vraag.\nSchakel over naar de tabel om beide kanten van elke kaart te bekijken.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Photosynthesis",
+    "sourceLabel": "Lees het artikel over fotosynthese op Wikipedia",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Kan ik de antwoorden verborgen houden?",
+        "answer": "Ja. In de Kaarten-weergave begint elke vraag met het antwoord verborgen. Kies “Toon antwoord” als je het wilt controleren."
+      },
+      {
+        "question": "Kan ik flashcards maken van een cursusles?",
+        "answer": "Ja. Zoek “Maak flashcards” op ondersteunde lespagina's van Khan Academy, Coursera, edX en MIT OpenCourseWare."
+      }
+    ]
+  },
+  {
+    "pr": 735,
+    "slug": "summarize-court-opinions",
+    "title": "Vat een arrest op Justia samen",
+    "description": "Wat besliste het hof, en waarom? Gebruik Brown v. Board of Education om de uitspraak van de motivering te scheiden terwijl je het arrest leest.",
+    "category": "Juridisch onderzoek",
+    "demoTitle": "Lees Brown v. Board of Education met WebBrain",
+    "steps": [
+      {
+        "title": "Open het arrest uit 1954",
+        "body": "Zoek Brown v. Board of Education op Justia. Controleer de citatie, 347 U.S. 483, om zeker te weten dat je de juiste beslissing hebt."
+      },
+      {
+        "title": "Kies “Vat deze zaak samen”",
+        "body": "Zoek in het WebBrain-zijpaneel de rechtsvraag, het antwoord van het hof en de redenen dahinter. De samenvatting behandelt ook hoe de zaak bij het hof terechtkwam."
+      },
+      {
+        "title": "Traceer de uitspraak naar het arrest",
+        "body": "Zoek in het arrest naar “inherently unequal” met Command+F op de Mac of Ctrl+F op Windows. Lees de volledige alinea op pagina 495 voordat je hem citeert in een case brief."
+      }
+    ],
+    "transcript": "Waarom oordeelde het hof in Brown versus Board of Education zoals het deed?\nGebruik WebBrain om de partijen en de uitspraak te identificeren.\nVind de passage over gesegregeerde scholen op pagina 495.\nLees de hele alinea in het originele arrest voordat je het hof citeert.",
+    "sourceUrl": "https://supreme.justia.com/cases/federal/us/347/483/",
+    "sourceLabel": "Lees Brown v. Board of Education op Justia",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Gebruik de samenvatting als leessteun. Controleer het arrest en latere beslissingen voordat je je op een juridisch standpunt verlaat.",
+    "faq": [
+      {
+        "question": "Kan ik zien welke zaken het hof citeerde?",
+        "answer": "Kies “Extraheer belangrijke citaten” voor de gezaghebbende bronnen die in het arrest worden besproken en het punt dat elk ondersteunt. Controleer de citaten tegen de originele tekst."
+      },
+      {
+        "question": "Zegt de samenvatting of de zaak nog goed recht is?",
+        "answer": "Nee. WebBrain vat het document samen dat je opende. Gebruik een juridische citator om te controleren hoe latere rechters de beslissing hebben behandeld."
+      }
+    ]
+  },
+  {
+    "pr": 736,
+    "slug": "read-sec-filings",
+    "title": "Controleer de netto-omzet in een 10-K-filing op SEC EDGAR",
+    "description": "Wat was de netto-omzet van Apple in boekjaar 2024? Vat zijn Form 10-K samen met WebBrain en controleer op SEC EDGAR de rapportageperiode, eenheden en het totaal.",
+    "category": "Financieel onderzoek",
+    "demoTitle": "Verifieer de netto-omzet van Apple over boekjaar 2024 in zijn Form 10-K",
+    "steps": [
+      {
+        "title": "Open Apples Form 10-K",
+        "body": "Ga naar het jaarverslag van Apple op SEC EDGAR. Controleer op de omslag het boekjaar dat op 28 september 2024 eindigde."
+      },
+      {
+        "title": "Kies “Vat deze filing samen”",
+        "body": "Open WebBrain naast het rapport. Onder “Belangrijkste financiële cijfers” noemt de samenvatting een netto-omzet van $391,035 miljard en verwijst naar Item 8, pagina 29."
+      },
+      {
+        "title": "Verifieer het totaal op pagina 29",
+        "body": "Zoek “Total net sales” in de Consolidated Statements of Operations. De kolom 2024 toont 391,035. Het kopje zegt “In millions”, dus deel door 1.000 om op $391,035 miljard te komen."
+      }
+    ],
+    "transcript": "Wat was de netto-omzet van Apple in boekjaar 2024?\nVraag WebBrain de jaarlijkse filing samen te vatten. Controleer het jaar.\nOp pagina 29 staan de cijfers in miljoenen dollars.\nKijk naar het totaal. Dat komt op net iets meer dan 391 miljard dollar.",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "sourceLabel": "Open Apples Form 10-K van 2024 op SEC EDGAR",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "WebBrain las slechts een deel van deze lange filing. Controleer elk cijfer in de originele financiële staten. Deze rondleiding is geen beleggingsadvies.",
+    "faq": [
+      {
+        "question": "Kan ik focussen op de financiële staten en risico's?",
+        "answer": "Kies “Belangrijkste cijfers & risicofactoren” om je te richten op cijfers als omzet, nettoresultaat, cash en schuld, samen met de risico's die het bedrijf beschrijft."
+      },
+      {
+        "question": "Kan ik deze filing met de vorige vergelijken?",
+        "answer": "Zoek naar “Vergelijk met vorige filing” wanneer de SEC-filing-URL de Central Index Key (CIK) van het bedrijf bevat. WebBrain gebruikt die identificator om de vorige filing van hetzelfde type op te zoeken."
+      }
+    ]
+  },
+  {
+    "pr": 737,
+    "slug": "summarize-pubchem-compounds",
+    "title": "Vat een PubChem-verbinding samen",
+    "description": "Uit welk record kwam die formule? Zie hoe WebBrain het PubChem-ID, de molecuulformule en het gewicht van cafeïne in het zijpaneel samenbrengt.",
+    "category": "Scheikunde",
+    "demoTitle": "Zoek cafeïne op in PubChem",
+    "steps": [
+      {
+        "title": "Open het verbindingrecord",
+        "body": "Zoek op PubChem naar cafeïne en open het resultaat met compound ID 2519. Dat nummer identificeert het exacte record dat je leest."
+      },
+      {
+        "title": "Kies “Vat deze verbinding samen”",
+        "body": "Kies de voorgestelde actie of open hem opnieuw onder Pagina-acties tijdens een chat. Koppel het PubChem-ID in het antwoord aan het nummer op de record."
+      },
+      {
+        "title": "Controleer de waarden tegen de bron",
+        "body": "Zoek C₈H₁₀N₄O₂ en 194,19 g/mol op de pagina van cafeïne. Selecteer een waarde met de eenheid en kies dan Meer… → Kopiëren en opslaan → Kopiëren met bron om de link naar de record te behouden."
+      }
+    ],
+    "transcript": "Wat is het molecuulgewicht van cafeïne? Open het record op PubChem.\nKies “Vat deze verbinding samen” en controleer of de recordnummers overeenkomen.\nWebBrain noemt de formule en een gewicht van 194,19 gram per mol.\nVergelijk beide waarden met het originele record. Houd de eenheden bij het getal.",
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/2519",
+    "sourceLabel": "Open cafeïne op PubChem",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Waarom zie ik de actie niet op de startpagina van PubChem?",
+        "answer": "WebBrain zoekt naar een individueel verbindingrecord. Open een resultaat met /compound/ in het adres en kijk dan in het zijpaneel."
+      },
+      {
+        "question": "Neemt WebBrain rechtstreeks contact op met PubChem?",
+        "answer": "Ja. De actie vraagt berekende eigenschappen op bij de PUG REST-service van PubChem, op basis van de naam van de verbinding."
+      }
+    ]
+  },
+  {
+    "pr": 738,
+    "slug": "read-patent-claims",
+    "title": "Lees octrooiclaims in gewone taal",
+    "description": "Hoe houden twee speelgoedstenen elkaar vast? Volg WebBreins uitleg van een octrooi uit 1961 terug naar de genummerde claim en de tekening.",
+    "category": "Octrooionderzoek",
+    "demoTitle": "Lees het octrooi op speelgoedbouwstenen",
+    "steps": [
+      {
+        "title": "Open het octrooi op Google Patents",
+        "body": "Zoek US3005282A op, “Toy building brick”. Houd de tekeningen zichtbaar zodat je de bewoordingen van de claims kunt vergelijken met de onderdelen die ze beschrijven."
+      },
+      {
+        "title": "Kies “Vat dit octrooi samen”",
+        "body": "WebBrain leest het document en legt uit welk probleem de uitvinder wilde oplossen. Zoek in de samenvatting naar de nummers van de onafhankelijke claims."
+      },
+      {
+        "title": "Vind de koppeling in claim 1",
+        "body": "Vergelijk de bewoording van claim 1 met figuur 2. Kijk naar de vier noppen die rond elke buis gegroepeerd zijn en merk op waar ze de wanden raken."
+      }
+    ],
+    "transcript": "Hoe vergrendelen twee speelgoedstenen elkaar? Open het originele octrooi.\nVraag WebBrain om een samenvatting. Vind de beschrijving van de eerste claim.\nDe claim beschrijft een nop die tussen een buis en een wand wordt gehouden.\nKijk naar figuur twee. Elke groep van vier noppen grijpt een buis in het midden.",
+    "sourceUrl": "https://patents.google.com/patent/US3005282A/en",
+    "sourceLabel": "Open US3005282A op Google Patents",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Dit fragment richt zich op claim 1. De samenvatting behandelde een deel van de pagina. Lees het volledige octrooi en zijn disclaimer voordat je conclusies trekt over de juridische reikwijdte.",
+    "faq": [
+      {
+        "question": "Kan ik de exacte formulering van de claim zien?",
+        "answer": "Kies “Extraheer claims & juridische status” voor de originele tekst van de onafhankelijke claims en een samenvatting van de afhankelijke. Controleer de bewoording in het gepubliceerde document."
+      },
+      {
+        "question": "En als ik vergelijkbare uitvindingen wil vergelijken?",
+        "answer": "Kies “Vind prior art & vergelijkbare octrooien” om Google Patents en Espacenet te doorzoeken. Gebruik de publicatienummers om veelbelovende treffers te openen."
+      }
+    ]
+  },
+  {
+    "pr": 739,
+    "slug": "extract-job-requirements",
+    "title": "Extraheer salaris en functievereisten",
+    "description": "Wat verdient deze hybrid engineering-rol in San Francisco? Vind de salarisrange, het kantoorritme en de secundaire arbeidsvoorwaarden in een Greenhouse-listing.",
+    "category": "Banen zoeken",
+    "demoTitle": "Bekijk de salarisrange in een Greenhouse-listing",
+    "steps": [
+      {
+        "title": "Open één vacature",
+        "body": "Het voorbeeld is een Next.js engineering-rol bij Vercel. De listing noemt zowel San Francisco als New York, dus de locatie die aan het salaris hangt, doet ter zake."
+      },
+      {
+        "title": "Kies “Extraheer salaris, vereisten & voorwaarden”",
+        "body": "WebBrain leest de vacature in het huidige tabblad. Het haalt de salarisrange, de vereiste ervaring en de secundaire arbeidsvoorwaarden op, met de eigen bewoording van de werkgever over salaris en kwalificaties."
+      },
+      {
+        "title": "Controleer welke stad de range dekt",
+        "body": "Vergelijk het salariscitaat met de compensatiesectie. Vercel noemt $196.000–$294.000 basissalaris voor San Francisco en zegt dat het salaris elders kan afwijken. Vraag de recruiter naar de range voor New York."
+      }
+    ],
+    "transcript": "Wat verdient deze software engineering-job in San Francisco?\nVraag WebBrain de salarisrange, de vereisten en de arbeidsvoorwaarden op te halen.\nDe rol is hybride, met drie dagen per week op kantoor.\nDe listing bevestigt een basissalaris van $196.000 tot $294.000 in San Francisco.",
+    "sourceUrl": "https://job-boards.greenhouse.io/vercel/jobs/6137958004",
+    "sourceLabel": "Open de listing van Vercel op Greenhouse",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Joblistings kunnen veranderen of sluiten. Als deze is verlopen, probeer dan een andere openstaande rol op Greenhouse of Lever.",
+    "faq": [
+      {
+        "question": "Wat als de werkgever het salaris weglaat?",
+        "answer": "De actie vraagt WebBrain het salaris als niet-vermeld te markeren. Er wordt geen marktschatting gevraagd."
+      },
+      {
+        "question": "Wordt hiermee gesolliciteerd?",
+        "answer": "Nee. Deze actie leest de vacature. Je bekijkt de vereisten en beslist zelf of je solliciteert."
+      }
+    ]
+  },
+  {
+    "pr": 740,
+    "slug": "summarize-property-listings",
+    "title": "Vat een woningaanbod samen",
+    "description": "De vraagprijs is makkelijk te vinden. Maar wat dacht je van terugkerende kosten? Gebruik WebBrain om de kosten op te sporen die naast de prijs, vloeroppervlakte en kenmerken van een woning staan.",
+    "category": "Onroerend goed",
+    "demoTitle": "Vind terugkerende kosten in een woningaanbod",
+    "steps": [
+      {
+        "title": "Open één woning",
+        "body": "Open het volledige aanbod zodat WebBrain de beschrijving en de woninggegevens samen kan lezen. Dit Rightmove-voorbeeld toont een appartement met twee slaapkamers in Londen."
+      },
+      {
+        "title": "Kies “Vat dit aanbod samen”",
+        "body": "Begin in het WebBrain-zijpaneel bij de vraagprijs van £1.095.000. Scroll naar “Costs shown” om de servicekosten en de bijbehorende factureringsperiode te zien."
+      },
+      {
+        "title": "Controleer hoe vaak elke kostenpost geldt",
+        "body": "Vergelijk de samenvatting met “Key features” in het aanbod. De agent citeert circa £3.500 per jaar. Houd zowel de schatting als de jaarlijke periode bij het bedrag."
+      }
+    ],
+    "transcript": "Wat zijn de jaarlijkse servicekosten, los van de vraagprijs?\nGebruik WebBrain om het Rightmove-aanbod van dit appartement te controleren.\nDe samenvatting stelt de kosten op circa 3.500 pond.\nControleer de bewoording in het aanbod. Dat getal is een schatting voor één jaar.",
+    "sourceUrl": "https://www.rightmove.co.uk/properties/96295503",
+    "sourceLabel": "Open het Rightmove-aanbod",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Listings veranderen. Als het voorbeeld is verwijderd, open dan een andere woning op Rightmove, Zoopla of Redfin.",
+    "faq": [
+      {
+        "question": "Kan ik eerdere vraagprijzen zien?",
+        "answer": "WebBrain zoekt op de geopende pagina naar prijswijzigingen. Een aanbod zonder prijsgeschiedenis toont mogelijk alleen de huidige vraagprijs."
+      },
+      {
+        "question": "Neemt de samenvatting contact op met de makelaar?",
+        "answer": "Nee. De actie leest het aanbod zonder een bericht te sturen of een bezichtiging te boeken."
+      }
+    ]
+  },
+  {
+    "pr": 741,
+    "slug": "trace-news-sources",
+    "title": "Traceer een newsstory naar de bron",
+    "description": "Hoeveel jaar zitten er in “decades”? Volg een bewering over de ringen van Neptunus van The Guardian naar de originele Webb-telescoopaankondiging en vergelijk de formulering.",
+    "category": "Nieuwsonderzoek",
+    "demoTitle": "Toets een bewering over de ringen van Neptunus aan het Webb-persbericht",
+    "steps": [
+      {
+        "title": "Begin met één bewering",
+        "body": "In september 2022 meldde The Guardian dat de Webb-telescoop de ringen van Neptunus had vastgelegd in “detail not seen in decades”. Hoe lang was het geleden dat astronomen zo'n duidelijk beeld hadden?"
+      },
+      {
+        "title": "Kies “Traceer dit verhaal naar de bron”",
+        "body": "Open het WebBrain-zijpaneel en kies “Traceer dit verhaal naar de bron”. Volg de link naar de primaire bron, Webb-release 2022-046."
+      },
+      {
+        "title": "Lees het persbericht naast het artikel",
+        "body": "Het Space Telescope Science Institute publiceerde release 2022-046 voor NASA op 21 september 2022. De aankondiging beschrijft het duidelijkste beeld van de ringen in meer dan 30 jaar. Dat ondersteunt de formulering van het artikel over de ringen."
+      }
+    ],
+    "transcript": "Wanneer zagen we de ringen van Neptunus voor het laatst zo duidelijk?\nVraag WebBrain het verhaal naar de bron te traceren.\nOpen de originele NASA-aankondiging en vergelijk de datums.\nMeer dan 30 jaar. Dat onderbouwt de bewering van de krant over decennia.",
+    "sourceUrl": "https://www.theguardian.com/science/2022/sep/21/neptune-and-its-rings-shown-in-striking-new-light-by-webb-telescope",
+    "sourceLabel": "Open het verhaal in The Guardian",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "De opname slaat wachttijden en toestemmingsprompten over. Beoordeel elk verzoek om een andere site te benaderen.",
+    "faq": [
+      {
+        "question": "Hoe weet ik dat ik het juiste persbericht heb?",
+        "answer": "Match het persberichtnummer, de publicatiedatum en het onderwerp. In dit voorbeeld beschrijft de aankondiging van 21 september het beeld van de ringen van Neptunus door Webb. Controleer de zin over de ringen om te zien hoe lang het geleden was."
+      },
+      {
+        "question": "Verifieert dat het hele artikel?",
+        "answer": "Nee. Deze vergelijking ondersteunt de bewering over de helderheid van de ringen. Andere details, inclusief citaten die aan wetenschappers worden toegeschreven, hebben eigen bronnen nodig."
+      }
+    ]
+  },
+  {
+    "pr": 742,
+    "slug": "check-hotel-cancellation-rules",
+    "title": "Controleer annuleringsregels van een hotel",
+    "description": "Een Londens hotel toont een volledig restitueerbaar tarief. Als je op tijd annuleert, krijg je dan ook het geld voor ontbijt en wifi terug?",
+    "category": "Reizen",
+    "demoTitle": "Bekijk welke hotelextra's restitueerbaar zijn",
+    "productionNote": "Deze bewerkte rondleiding gebruikt een geleide WebBrain-sessie op de publieke site van Travelodge. Een lokaal model koos de link naar de voorwaarden en antwoordde vanuit de opgehaalde clausules.",
+    "steps": [
+      {
+        "title": "Begin met een kamer en tarief",
+        "body": "Bij Travelodge London Covent Garden had de Standard Room voor 15–16 april 2027 een Flexible Rate die als “fully refundable” stond gemarkeerd. De kamerpagina liet weg welke extra's in aanmerking komen."
+      },
+      {
+        "title": "Vraag naar de extra's",
+        "body": "Vraag WebBrain: “Geeft de Flexible Rate ook ontbijt en betaalde wifi terug? Vind de restitutieclausules in de Booking T&Cs.” Beoordeel het verzoek om de hotelvoorwaarden te lezen."
+      },
+      {
+        "title": "Controleer de twee clausules",
+        "body": "Sectie C dekt de kamer en vooraf betaalde eten en drinken als je vóór twaalf uur op de aankomstdag annuleert, vóór het inchecken. Sectie F sluit betaalde wifi uit."
+      }
+    ],
+    "transcript": "Travelodge zegt “fully refundable”. Geldt dat ook voor ontbijt en wifi?\nVraag WebBrain de restitutieclausules in de boekingsvoorwaarden te vinden.\nAnnuleer vóór twaalf uur op de aankomstdag en je krijgt de kamer en vooraf betaald ontbijt terug.\nBetaalde wifi is uitgesloten. Die uitzondering staat in de sectie over extra's.",
+    "sourceUrl": "https://www.travelodge.co.uk/about/booking-terms-conditions/",
+    "sourceLabel": "Lees de boekingsvoorwaarden van Travelodge",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Dit voorbeeld gebruikt de voorwaarden zoals getoond op 16 december 2026. De opname slaat laadtijden en toestemmingsprompten over. Controleer de voorwaarden voor je eigen tarief en boekingsdatum.",
+    "faq": [
+      {
+        "question": "Geldt dit ook voor het Semi-Flex-tarief?",
+        "answer": "Nee. De in de video getoonde Travelodge-voorwaarden sluiten restitutie voor Semi-Flex-boekingen uit. Controleer de naam van je tarief voordat je je op een annuleringsdeadline verlaat."
+      },
+      {
+        "question": "Reserveert of annuleert deze actie een kamer?",
+        "answer": "Nee. WebBrain leest de geopende pagina en legt de voorwaarden uit. Boekingen en betalingen laat het onaangeroerd."
+      }
+    ]
+  }
+]

@@ -17,28 +17,34 @@
   <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="WebBrain Blog">
-  <meta name="twitter:description" content="Engineering notes from WebBrain.">
+  <meta name="twitter:description" content="Engineering notes from WebBrain - the open-source AI browser agent.">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="canonical" href="https://webbrain.one/blog">
-  <!-- Blog is English-only; alternates point to locale homepages. -->
-  <link rel="alternate" hreflang="en" href="https://webbrain.one/">
-  <link rel="alternate" hreflang="es" href="https://webbrain.one/es/">
-  <link rel="alternate" hreflang="fr" href="https://webbrain.one/fr/">
-  <link rel="alternate" hreflang="tr" href="https://webbrain.one/tr/">
-  <link rel="alternate" hreflang="zh" href="https://webbrain.one/zh/">
-  <link rel="alternate" hreflang="ru" href="https://webbrain.one/ru/">
-  <link rel="alternate" hreflang="uk" href="https://webbrain.one/uk/">
-  <link rel="alternate" hreflang="ar" href="https://webbrain.one/ar/">
-  <link rel="alternate" hreflang="ja" href="https://webbrain.one/ja/">
-  <link rel="alternate" hreflang="ko" href="https://webbrain.one/ko/">
-  <link rel="alternate" hreflang="id" href="https://webbrain.one/id/">
-  <link rel="alternate" hreflang="th" href="https://webbrain.one/th/">
-  <link rel="alternate" hreflang="ms" href="https://webbrain.one/ms/">
-  <link rel="alternate" hreflang="tl" href="https://webbrain.one/tl/">
-  <link rel="alternate" hreflang="he" href="https://webbrain.one/he/">
-  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
@@ -202,6 +208,14 @@
     }
     .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
     .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
     .theme-toggle {
       appearance: none;
       -webkit-appearance: none;
@@ -475,7 +489,7 @@
       body { font-size: 16px; }
       .nav-inner { padding: 14px 20px; align-items: flex-start; }
       .nav-links { gap: 12px; flex-wrap: wrap; }
-      .lang-dropdown { display: none; }
+      .lang-dropdown { max-width: 104px; }
       h1 { font-size: 28px; }
       .lede { font-size: 16px; }
       main, article { padding: 48px 20px 64px; }
@@ -871,10 +885,155 @@
   "@context": "https://schema.org",
   "@type": "Blog",
   "name": "WebBrain Blog",
+  "inLanguage": "en-US",
   "description": "Engineering notes from WebBrain - the open-source AI browser agent.",
   "url": "https://webbrain.one/blog",
   "image": "https://webbrain.one/og-image.png",
   "blogPost": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Muse Glimmer 1.5 30B: Meta's dense agentic model gets quantization-aware distillation, 1M context and a 15.7 GB GGUF",
+      "url": "https://webbrain.one/blog/muse-glimmer-1-5-30b",
+      "datePublished": "2026-12-26",
+      "description": "Meta Superintelligence Labs released Muse Glimmer 1.5 30B in December 2026 under Apache 2.0: a ~29.6B dense causal transformer with a 1.8B perception encoder, 1M+ context, QAD-trained INT4 and NVFP4 quantizations, an official 15.7 GB GGUF, and merged llama.cpp vision support.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "edama-petit-0.1-31b-a3b: a three-person Tokyo team's from-scratch Mamba-2 MoE reasoning model",
+      "url": "https://webbrain.one/blog/edama-petit-0-1-31b-a3b",
+      "datePublished": "2026-12-25",
+      "description": "Third Intelligence released edama-petit-0.1-31b-a3b on December 21, 2026: a 31.2B-total / 3.2B-active hybrid Mamba-2 + attention MoE reasoning model trained from scratch for Japanese and English, Apache 2.0. Official GGUF quants start at 17.8 GB and were checked with a recent llama.cpp build.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Why open-weight AI matters for browser agents - and what it does not fix",
+      "url": "https://webbrain.one/blog/open-weight-ai-browser-agents",
+      "datePublished": "2026-12-24",
+      "description": "Open-weight models are the technical foundation for local privacy, user-level economics and vendor neutrality in browser AI agents. This post explains what open weights actually buy you, where the apocalyptic AI debate deserves serious engagement, and which risks open licensing does not solve.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Nemotron-Labs Dory2.0-4B: NVIDIA's looped 4B model buys accuracy with inference-time compute",
+      "url": "https://webbrain.one/blog/nemotron-dory2-0-4b",
+      "datePublished": "2026-12-24",
+      "description": "NVIDIA released Dory2.0-4B on December 22, 2026: a 4B looped hybrid language model that runs a shared 24-layer block one to four times per request, trading inference compute for accuracy. AIME25 rises 74.8 to 94.6 and SWE-bench Verified 47.1 to 65.5 from one to four loops (vendor-reported). Official BF16 GGUF is ~7.7 GiB and fits a single 16 GB card.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "We Didn't Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters",
+      "url": "https://webbrain.one/blog/webbrain-granite4-htiny-reap50-no-loop",
+      "datePublished": "2026-12-24",
+      "description": "We tested whether IBM Granite 4.0 H-Tiny (7B-A1B, 36 Mamba-2 + 4 Attention layers) needed weight-shared depth looping for long-DOM browser automation. It didn't: loop-free LoRA SFT plus domain-calibrated REAP-50 expert pruning hit 94.4% Long-DOM (83.3% at 64K), 72.0% BFCL v4, and 47.46% real WebBrain tool accuracy at 969 ms TTFA.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "WebBrain for Websites: the WordPress plugin is out",
+      "url": "https://webbrain.one/blog/webbrain-wordpress-plugin",
+      "datePublished": "2026-12-23",
+      "description": "WebBrain for Websites brings the AI assistant to your WordPress site. See the release and installation instructions, including visitor consent controls.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Nemotron-Labs Cascade-3 30B-A3B: NVIDIA's open agentic-coding MoE finally has GGUF quants",
+      "url": "https://webbrain.one/blog/nemotron-cascade-3-30b-a3b",
+      "datePublished": "2026-12-23",
+      "description": "NVIDIA released Nemotron-Labs Cascade-3 30B-A3B on December 18, 2026: a 30B Mamba-hybrid MoE with 3B active parameters, post-trained for agentic coding with Cascade RL, and now available as GGUF quants from ~16.7 GiB. SWE-bench Verified 75.7 and Terminal-Bench 2.1 85.3, all vendor-reported for now.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "SmolSwarm-9B: Hugging Face's open recipe for training a model to be a swarm teammate",
+      "url": "https://webbrain.one/blog/smolswarm-9b-swarm-recipe",
+      "datePublished": "2026-12-22",
+      "description": "Hugging Face released SmolSwarm-9B on December 15, 2026: a 9B Qwen3.5 fine-tune trained on its own successful multi-agent collaborations, with a fully open recipe, Apache 2.0 weights, and GGUF quants from 5.68 GB. Four agents beat sixteen on the same math budget with 4.7x fewer tokens.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Loyal 6GB: a 27B ternary model in 6.16 GB for local planners",
+      "url": "https://webbrain.one/blog/loyal-6gb-ternary-27b",
+      "datePublished": "2026-12-21",
+      "description": "Loyal AI released Loyal 6GB on December 16, 2026: a 26.90B ternary model built on Qwen3.8-27B that fits in a single 6.16 GB GGUF. Full 262K context, thinking, and tool calls — with vendor benchmarks that beat both the 16-bit base and Ternary Bonsai 2.5.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Nemotron 3.5 Decision 8B: NVIDIA's open decision model for agent gating",
+      "url": "https://webbrain.one/blog/nemotron-3-5-decision-8b-architecture",
+      "datePublished": "2026-12-20",
+      "description": "NVIDIA released Nemotron 3.5 Decision 8B on December 15, 2026: an 8.49B dense decision model with bidirectional attention that returns JSON choices, probabilities, and scores instead of text. Official ggml-org GGUFs start at 5.77 GB, and independent Decision Index scores put it in the running for local agent routing.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Doomsday preparedness for ordinary households",
+      "url": "https://webbrain.one/blog/doomsday-preparedness-guide",
+      "datePublished": "2026-12-19",
+      "description": "Prepare for war, blackouts and internet outages with a 72-hour emergency kit, a printable family plan, safe food and water, and WebBrain's offline library.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "What's new in 53.0.0",
+      "url": "https://webbrain.one/blog/whats-new-in-53",
+      "datePublished": "2026-12-19",
+      "description": "Explore six changes in WebBrain 53.0.0 for Chrome and Firefox, from checking a quote on a page to marking up screenshots and reusing prompts.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
     {
       "@type": "BlogPosting",
       "headline": "V51 Vision-Mode Benchmark: Qwen4-35B-A3B Ultra vs Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B \u0026 LFM3-VL-2B",
@@ -1968,7 +2127,7 @@
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>
         <a href="/blog" aria-current="page">Blog</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language" data-current="en"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light / dark theme" title="Toggle light / dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -1998,14 +2157,157 @@
         <kbd class="search-key" aria-hidden="true">/</kbd>
       </div>
       <div class="archive-status" role="status" aria-live="polite" aria-atomic="true">
-        <span id="results-count">90 notes</span>
+        <span id="results-count">102 notes</span>
         <span class="archive-status-rule" aria-hidden="true"></span>
         <span id="page-status"></span>
       </div>
     </section>
 
     <div class="post-list" id="post-list">
-      <article class="post-card" data-search="V51 Vision-Mode Benchmark: Qwen4-35B-A3B Ultra vs Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B &amp; LFM3-VL-2B V51 Vision-Mode Benchmark: Qwen4-35B-A3B Ultra vs Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B &amp; LFM3-VL-2B We retired our legacy AX-tree and caption-only benchmarks and built the V51 Vision-Mode suite: 68 deterministic checks across Turn-1 grounding, multi-turn patch/zoom recovery, and live Playwright loops. On an RTX 5090, Qwen4-35B-A3B Ultra sweeps all three Vision tracks (84.4% / 91.7% / 66.7%), while our hardware telemetry shows why tiny 2B–3B models trade off compute, KV-cache RAM bloat, and safety guardrails differently. Introducing WebBrain&#39;s V51 Vision-Mode benchmark suite across 32 Turn-1 routing cases, 24 multi-turn visual recovery scenarios, and 12 live Playwright episodes on RTX 5090 — comparing major open-source models (Qwen4-35B-A3B Ultra, Qwen3.8-Flash-Next, Inkling-2-Mini) alongside compact 2B–8B models (Nanbeige4.3-3B, LingLoop-2, WebBrain Compass VLD v6 2B, LiquidAI LFM3-VL-2B). December 16, 2026 2026-12-16 WebBrain V51 Vision Mode benchmark Qwen4-35B-A3B Ultra Qwen3.8-Flash-Next Inkling-2-Mini Nanbeige4.3-3B WebBrain LingLoop-2 WebBrain Compass VLD v6 LFM3-VL-2B browser agent benchmark Playwright E2E RTX 5090 Vision Mode Benchmark Qwen4 Qwen3.8 Inkling-2-Mini Nanbeige4.3-3B LingLoop-2 Compass VLD v6 LFM3-VL-2B" data-tags="vision-mode benchmark qwen4 qwen3-8 inkling-2-mini nanbeige4-3-3b lingloop-2 compass-vld-v6 lfm3-vl-2b">
+      <article class="post-card" data-search="Muse Glimmer 1.5 30B: Meta&#39;s dense agentic model gets quantization-aware distillation, 1M context and a 15.7 GB GGUF Muse Glimmer 1.5 30B: Meta&#39;s dense agentic model gets quantization-aware distillation, 1M context and a 15.7 GB GGUF Muse Glimmer 1.5 keeps the Glimmer 1.0 dense architecture but adds quantization-aware distillation (QAD), DFlash-2 speculative decoding, 1M+ context and native image/video input. The official INT4 Q4_K GGUF is 15.7 GB - it fits a 32 GB card or a 2x16 GB stack, not a single 16 GB card. Independent testing on a 24 GB L4 scored 325/400 on MMLU-Pro. Meta Superintelligence Labs released Muse Glimmer 1.5 30B in December 2026 under Apache 2.0: a ~29.6B dense causal transformer with a 1.8B perception encoder, 1M+ context, QAD-trained INT4 and NVFP4 quantizations, an official 15.7 GB GGUF, and merged llama.cpp vision support. December 26, 2026 2026-12-26 Muse Glimmer 1.5 Meta open weights dense transformer QAD quantization DFlash-2 GGUF llama.cpp local LLM browser agent Muse Glimmer GGUF llama.cpp quantization" data-tags="muse-glimmer gguf llama-cpp quantization">
+      <a href="/blog/muse-glimmer-1-5-30b" class="post-card-link">
+        <div class="post-meta">December 26, 2026 &middot; 9 min read</div>
+        <div class="post-title">Muse Glimmer 1.5 30B: Meta&#39;s dense agentic model gets quantization-aware distillation, 1M context and a 15.7 GB GGUF</div>
+        <div class="post-excerpt">Muse Glimmer 1.5 keeps the Glimmer 1.0 dense architecture but adds quantization-aware distillation (QAD), DFlash-2 speculative decoding, 1M+ context and native image/video input. The official INT4 Q4_K GGUF is 15.7 GB - it fits a 32 GB card or a 2x16 GB stack, not a single 16 GB card. Independent testing on a 24 GB L4 scored 325/400 on MMLU-Pro.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/muse-glimmer" aria-label="Posts tagged Muse Glimmer">Muse Glimmer</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/gguf" aria-label="Posts tagged GGUF">GGUF</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/llama-cpp" aria-label="Posts tagged llama.cpp">llama.cpp</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/quantization" aria-label="Posts tagged quantization">quantization</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="edama-petit-0.1-31b-a3b: a three-person Tokyo team&#39;s from-scratch Mamba-2 MoE reasoning model edama-petit-0.1-31b-a3b: a three-person Tokyo team&#39;s from-scratch Mamba-2 MoE reasoning model edama-petit is a from-scratch Japanese/English reasoning model built by three engineers in about 2.8 months on the NVIDIA Nemotron 3 Nano architecture: 52 layers mixing Mamba-2, MoE and six attention layers. Vendor benchmarks show strong Japanese knowledge and multi-step dialogue but weak single-turn function calling. Official GGUFs from 17.8 GB; no OpenRouter listing yet. Third Intelligence released edama-petit-0.1-31b-a3b on December 21, 2026: a 31.2B-total / 3.2B-active hybrid Mamba-2 + attention MoE reasoning model trained from scratch for Japanese and English, Apache 2.0. Official GGUF quants start at 17.8 GB and were checked with a recent llama.cpp build. December 25, 2026 2026-12-25 edama-petit Third Intelligence Mamba-2 hybrid MoE Nemotron 3 Nano Japanese LLM GGUF local LLM Mamba-2 MoE Nemotron GGUF" data-tags="mamba-2 moe nemotron gguf">
+      <a href="/blog/edama-petit-0-1-31b-a3b" class="post-card-link">
+        <div class="post-meta">December 25, 2026 &middot; 8 min read</div>
+        <div class="post-title">edama-petit-0.1-31b-a3b: a three-person Tokyo team&#39;s from-scratch Mamba-2 MoE reasoning model</div>
+        <div class="post-excerpt">edama-petit is a from-scratch Japanese/English reasoning model built by three engineers in about 2.8 months on the NVIDIA Nemotron 3 Nano architecture: 52 layers mixing Mamba-2, MoE and six attention layers. Vendor benchmarks show strong Japanese knowledge and multi-step dialogue but weak single-turn function calling. Official GGUFs from 17.8 GB; no OpenRouter listing yet.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/mamba-2" aria-label="Posts tagged Mamba-2">Mamba-2</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/moe" aria-label="Posts tagged MoE">MoE</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/nemotron" aria-label="Posts tagged Nemotron">Nemotron</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/gguf" aria-label="Posts tagged GGUF">GGUF</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Why open-weight AI matters for browser agents - and what it does not fix Why open-weight AI matters for browser agents - and what it does not fix The case for open-weight AI is usually argued as ideology or piracy. For browser agents it is an engineering fact: local privacy, compute you own, and independence from any single vendor all require weights you can download. But open weights do not answer the safety questions - they relocate them. Here is an honest accounting of both sides. Open-weight models are the technical foundation for local privacy, user-level economics and vendor neutrality in browser AI agents. This post explains what open weights actually buy you, where the apocalyptic AI debate deserves serious engagement, and which risks open licensing does not solve. December 24, 2026 2026-12-24 open-weight models open-source AI local LLM browser AI agent vendor neutrality model licensing AI safety debate WebGPU inference Open Weights Local AI Privacy WebBrain" data-tags="open-weights local-ai privacy webbrain">
+      <a href="/blog/open-weight-ai-browser-agents" class="post-card-link">
+        <div class="post-meta">December 24, 2026 &middot; 7 min read</div>
+        <div class="post-title">Why open-weight AI matters for browser agents - and what it does not fix</div>
+        <div class="post-excerpt">The case for open-weight AI is usually argued as ideology or piracy. For browser agents it is an engineering fact: local privacy, compute you own, and independence from any single vendor all require weights you can download. But open weights do not answer the safety questions - they relocate them. Here is an honest accounting of both sides.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/open-weights" aria-label="Posts tagged Open Weights">Open Weights</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/local-ai" aria-label="Posts tagged Local AI">Local AI</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/privacy" aria-label="Posts tagged Privacy">Privacy</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/webbrain" aria-label="Posts tagged WebBrain">WebBrain</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Nemotron-Labs Dory2.0-4B: NVIDIA&#39;s looped 4B model buys accuracy with inference-time compute Nemotron-Labs Dory2.0-4B: NVIDIA&#39;s looped 4B model buys accuracy with inference-time compute Dory2.0-4B is NVIDIA&#39;s elastic-recurrence play: one checkpoint whose shared block repeats 1-4 times per request, so you pick the compute budget at inference. At four loops NVIDIA reports AIME25 94.6, SWE-bench Verified 65.5 and tau3-Banking 20.0 - all vendor-reported, no independent results yet. The official GGUF is a single 8.2 GB BF16 file, llama.cpp and vLLM support is still in open PRs, and it is English-only. NVIDIA released Dory2.0-4B on December 22, 2026: a 4B looped hybrid language model that runs a shared 24-layer block one to four times per request, trading inference compute for accuracy. AIME25 rises 74.8 to 94.6 and SWE-bench Verified 47.1 to 65.5 from one to four loops (vendor-reported). Official BF16 GGUF is ~7.7 GiB and fits a single 16 GB card. December 24, 2026 2026-12-24 Nemotron-Labs Dory2.0 NVIDIA Nemotron looped language model elastic latent recurrence Gated DeltaProduct inference compute GGUF local LLM NVIDIA Nemotron" data-tags="nvidia nemotron">
+      <a href="/blog/nemotron-dory2-0-4b" class="post-card-link">
+        <div class="post-meta">December 24, 2026 &middot; 8 min read</div>
+        <div class="post-title">Nemotron-Labs Dory2.0-4B: NVIDIA&#39;s looped 4B model buys accuracy with inference-time compute</div>
+        <div class="post-excerpt">Dory2.0-4B is NVIDIA&#39;s elastic-recurrence play: one checkpoint whose shared block repeats 1-4 times per request, so you pick the compute budget at inference. At four loops NVIDIA reports AIME25 94.6, SWE-bench Verified 65.5 and tau3-Banking 20.0 - all vendor-reported, no independent results yet. The official GGUF is a single 8.2 GB BF16 file, llama.cpp and vLLM support is still in open PRs, and it is English-only.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/nvidia" aria-label="Posts tagged NVIDIA"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/nemotron" aria-label="Posts tagged Nemotron">Nemotron</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="We Didn&#39;t Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters We Didn&#39;t Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters We set out to build GraniteLoop — a depth-recurrent version of IBM Granite 4.0 H-Tiny (7B total, 1B active) — to overcome its 50% base Long-DOM grounding score. Controlled ablations proved the 4-attention hybrid architecture was not the bottleneck at all: standard single-pass LoRA SFT hit 94.4% on 2K–32K DOM, 83.3% at 64K, and 47.46% on 177 real WebBrain turns (2×–4× faster than Qwen3.5-4B and LingLoop-2). We are releasing both the 64-expert (4.23 GB) and domain-pruned 32-expert REAP-50 (2.39 GB) models as BF16, LoRA, and GGUF on HuggingFace. We tested whether IBM Granite 4.0 H-Tiny (7B-A1B, 36 Mamba-2 + 4 Attention layers) needed weight-shared depth looping for long-DOM browser automation. It didn&#39;t: loop-free LoRA SFT plus domain-calibrated REAP-50 expert pruning hit 94.4% Long-DOM (83.3% at 64K), 72.0% BFCL v4, and 47.46% real WebBrain tool accuracy at 969 ms TTFA. December 24, 2026 2026-12-24 IBM Granite 4.0 H-Tiny GraniteMoeHybrid Mamba-2 MoE REAP-50 expert pruning browser agent WebBrain GGUF llama.cpp local LLM Benchmark MoE Release" data-tags="benchmark moe release">
+      <a href="/blog/webbrain-granite4-htiny-reap50-no-loop" class="post-card-link">
+        <div class="post-meta">December 24, 2026 &middot; 9 min read</div>
+        <div class="post-title">We Didn&#39;t Need to Loop Granite 4.0 H-Tiny: Beating Qwen3.5-4B on Real Browser Agents at 1B Active Parameters</div>
+        <div class="post-excerpt">We set out to build GraniteLoop — a depth-recurrent version of IBM Granite 4.0 H-Tiny (7B total, 1B active) — to overcome its 50% base Long-DOM grounding score. Controlled ablations proved the 4-attention hybrid architecture was not the bottleneck at all: standard single-pass LoRA SFT hit 94.4% on 2K–32K DOM, 83.3% at 64K, and 47.46% on 177 real WebBrain turns (2×–4× faster than Qwen3.5-4B and LingLoop-2). We are releasing both the 64-expert (4.23 GB) and domain-pruned 32-expert REAP-50 (2.39 GB) models as BF16, LoRA, and GGUF on HuggingFace.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/benchmark" aria-label="Posts tagged Benchmark">Benchmark</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/moe" aria-label="Posts tagged MoE">MoE</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/release" aria-label="Posts tagged Release">Release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="WebBrain for Websites: the WordPress plugin is out WebBrain for Websites: the WordPress plugin is out The AI assistant for your WordPress site is out. See how to install the updated plugin ZIP and configure the optional visitor consent gate. WebBrain for Websites brings the AI assistant to your WordPress site. See the release and installation instructions, including visitor consent controls. December 23, 2026 2026-12-23 WebBrain for Websites WordPress plugin AI assistant embed.js visitor consent WordPress release wordpress" data-tags="release wordpress">
+      <a href="/blog/webbrain-wordpress-plugin" class="post-card-link">
+        <div class="post-meta">December 23, 2026 &middot; 3 min read</div>
+        <div class="post-title">WebBrain for Websites: the WordPress plugin is out</div>
+        <div class="post-excerpt">The AI assistant for your WordPress site is out. See how to install the updated plugin ZIP and configure the optional visitor consent gate.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/release" aria-label="Posts tagged release">release</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/wordpress" aria-label="Posts tagged wordpress">wordpress</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Nemotron-Labs Cascade-3 30B-A3B: NVIDIA&#39;s open agentic-coding MoE finally has GGUF quants Nemotron-Labs Cascade-3 30B-A3B: NVIDIA&#39;s open agentic-coding MoE finally has GGUF quants Cascade-3 is NVIDIA&#39;s third-generation open agentic-coding model: a 31.6B Nemotron-H hybrid (23 Mamba, 23 MoE, 6 attention layers) with 3B active parameters, trained on nearly 1M coding and terminal environments. It matches Qwen4-35B-A3B on Terminal-Bench 2.1 at 3B active, posts 75.7 on SWE-bench Verified, and 97 quantization repos mean it finally runs locally — Q4_K_M at ~24.7 GB fits a 32 GB card or a 2x16 GB stack. NVIDIA released Nemotron-Labs Cascade-3 30B-A3B on December 18, 2026: a 30B Mamba-hybrid MoE with 3B active parameters, post-trained for agentic coding with Cascade RL, and now available as GGUF quants from ~16.7 GiB. SWE-bench Verified 75.7 and Terminal-Bench 2.1 85.3, all vendor-reported for now. December 23, 2026 2026-12-23 Nemotron-Labs Cascade-3 NVIDIA Nemotron 30B-A3B MoE Mamba Nemotron-H agentic coding SWE-bench Terminal-Bench GGUF local LLM NVIDIA Nemotron MoE" data-tags="nvidia nemotron moe">
+      <a href="/blog/nemotron-cascade-3-30b-a3b" class="post-card-link">
+        <div class="post-meta">December 23, 2026 &middot; 8 min read</div>
+        <div class="post-title">Nemotron-Labs Cascade-3 30B-A3B: NVIDIA&#39;s open agentic-coding MoE finally has GGUF quants</div>
+        <div class="post-excerpt">Cascade-3 is NVIDIA&#39;s third-generation open agentic-coding model: a 31.6B Nemotron-H hybrid (23 Mamba, 23 MoE, 6 attention layers) with 3B active parameters, trained on nearly 1M coding and terminal environments. It matches Qwen4-35B-A3B on Terminal-Bench 2.1 at 3B active, posts 75.7 on SWE-bench Verified, and 97 quantization repos mean it finally runs locally — Q4_K_M at ~24.7 GB fits a 32 GB card or a 2x16 GB stack.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/nvidia" aria-label="Posts tagged NVIDIA"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/nemotron" aria-label="Posts tagged Nemotron">Nemotron</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/moe" aria-label="Posts tagged MoE">MoE</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="SmolSwarm-9B: Hugging Face&#39;s open recipe for training a model to be a swarm teammate SmolSwarm-9B: Hugging Face&#39;s open recipe for training a model to be a swarm teammate SmolSwarm-9B is not a bigger planner — it is a 9B teammate model fine-tuned on 4,119 of its own collaboration transcripts. On AoPS-400, four of them hit 76.0% where four base agents hit 67.7%, and the gains hold for teams of 8 and 16. Apache 2.0, open dataset, open training code, and Q4_K_M GGUF at 5.68 GB make it cheap to test as a parallel-verification unit. Hugging Face released SmolSwarm-9B on December 15, 2026: a 9B Qwen3.5 fine-tune trained on its own successful multi-agent collaborations, with a fully open recipe, Apache 2.0 weights, and GGUF quants from 5.68 GB. Four agents beat sixteen on the same math budget with 4.7x fewer tokens. December 22, 2026 2026-12-22 SmolSwarm SmolSwarm-9B multi-agent agent swarm Hugging Face Qwen3.5 self-distillation message board Legion GGUF local LLM Hugging Face multi-agent" data-tags="hugging-face multi-agent">
+      <a href="/blog/smolswarm-9b-swarm-recipe" class="post-card-link">
+        <div class="post-meta">December 22, 2026 &middot; 8 min read</div>
+        <div class="post-title">SmolSwarm-9B: Hugging Face&#39;s open recipe for training a model to be a swarm teammate</div>
+        <div class="post-excerpt">SmolSwarm-9B is not a bigger planner — it is a 9B teammate model fine-tuned on 4,119 of its own collaboration transcripts. On AoPS-400, four of them hit 76.0% where four base agents hit 67.7%, and the gains hold for teams of 8 and 16. Apache 2.0, open dataset, open training code, and Q4_K_M GGUF at 5.68 GB make it cheap to test as a parallel-verification unit.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/hugging-face" aria-label="Posts tagged Hugging Face">Hugging Face</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/multi-agent" aria-label="Posts tagged multi-agent">multi-agent</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Loyal 6GB: a 27B ternary model in 6.16 GB for local planners Loyal 6GB: a 27B ternary model in 6.16 GB for local planners Loyal 6GB packs a 27B Qwen3.8-based model into one 6.16 GB file with ternary weights, keeping the full 262K context window plus thinking and tool calls. Vendor-reported scores lead Ternary Bonsai 2.5 on instruction following and tool calling. The catch: it needs a patched llama.cpp build, and no independent benchmarks exist yet. Loyal AI released Loyal 6GB on December 16, 2026: a 26.90B ternary model built on Qwen3.8-27B that fits in a single 6.16 GB GGUF. Full 262K context, thinking, and tool calls — with vendor benchmarks that beat both the 16-bit base and Ternary Bonsai 2.5. December 21, 2026 2026-12-21 Loyal 6GB ternary quantization Qwen3.8-27B local LLM GGUF tool calling planner benchmark Loyal AI ternary quantization local LLM Qwen 3.8" data-tags="loyal-ai ternary-quantization local-llm qwen-3-8">
+      <a href="/blog/loyal-6gb-ternary-27b" class="post-card-link">
+        <div class="post-meta">December 21, 2026 &middot; 6 min read</div>
+        <div class="post-title">Loyal 6GB: a 27B ternary model in 6.16 GB for local planners</div>
+        <div class="post-excerpt">Loyal 6GB packs a 27B Qwen3.8-based model into one 6.16 GB file with ternary weights, keeping the full 262K context window plus thinking and tool calls. Vendor-reported scores lead Ternary Bonsai 2.5 on instruction following and tool calling. The catch: it needs a patched llama.cpp build, and no independent benchmarks exist yet.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/loyal-ai" aria-label="Posts tagged Loyal AI">Loyal AI</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/ternary-quantization" aria-label="Posts tagged ternary quantization">ternary quantization</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/local-llm" aria-label="Posts tagged local LLM">local LLM</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/qwen-3-8" aria-label="Posts tagged Qwen 3.8"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.8</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Nemotron 3.5 Decision 8B: NVIDIA&#39;s open decision model for agent gating Nemotron 3.5 Decision 8B: NVIDIA&#39;s open decision model for agent gating Nemotron 3.5 Decision 8B is not a chat model. It reads state plus questions and returns structured JSON decisions in one forward pass — choice, boolean, and score outputs with probability vectors. Built on Ministral 3 with bidirectional attention, it ships under OpenMDW-1.1 with official GGUF quantizations from 5.77 GB, making it a candidate local gate for WebBrain-style tool routing and action review. NVIDIA released Nemotron 3.5 Decision 8B on December 15, 2026: an 8.49B dense decision model with bidirectional attention that returns JSON choices, probabilities, and scores instead of text. Official ggml-org GGUFs start at 5.77 GB, and independent Decision Index scores put it in the running for local agent routing. December 20, 2026 2026-12-20 Nemotron 3.5 Decision NVIDIA decision model agent gating model routing tool selection bidirectional attention Ministral 3 GGUF local LLM NVIDIA Nemotron" data-tags="nvidia nemotron">
+      <a href="/blog/nemotron-3-5-decision-8b-architecture" class="post-card-link">
+        <div class="post-meta">December 20, 2026 &middot; 8 min read</div>
+        <div class="post-title">Nemotron 3.5 Decision 8B: NVIDIA&#39;s open decision model for agent gating</div>
+        <div class="post-excerpt">Nemotron 3.5 Decision 8B is not a chat model. It reads state plus questions and returns structured JSON decisions in one forward pass — choice, boolean, and score outputs with probability vectors. Built on Ministral 3 with bidirectional attention, it ships under OpenMDW-1.1 with official GGUF quantizations from 5.77 GB, making it a candidate local gate for WebBrain-style tool routing and action review.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/nvidia" aria-label="Posts tagged NVIDIA"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/nemotron" aria-label="Posts tagged Nemotron">Nemotron</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Doomsday preparedness for ordinary households Doomsday preparedness for ordinary households What would you do if the lights went out, the taps stopped and nobody could call home? Build a 72-hour kit, print a family plan and test your offline library. Prepare for war, blackouts and internet outages with a 72-hour emergency kit, a printable family plan, safe food and water, and WebBrain&#39;s offline library. December 19, 2026 2026-12-19 doomsday preparedness apocalypse preparedness how to prepare for war as a civilian emergency preparedness checklist 72-hour emergency kit family emergency plan emergency binder go bag checklist blackout preparedness emergency water storage communication during an internet outage offline maps offline Wikipedia offline AI WebBrain Apocalypse Mode disaster preparedness Apocalypse Mode offline AI Wikipedia offline" data-tags="disaster-preparedness apocalypse-mode offline-ai wikipedia-offline">
+      <a href="/blog/doomsday-preparedness-guide" class="post-card-link">
+        <div class="post-meta">December 19, 2026 &middot; 65 min read</div>
+        <div class="post-title">Doomsday preparedness for ordinary households</div>
+        <div class="post-excerpt">What would you do if the lights went out, the taps stopped and nobody could call home? Build a 72-hour kit, print a family plan and test your offline library.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/disaster-preparedness" aria-label="Posts tagged disaster preparedness">disaster preparedness</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/apocalypse-mode" aria-label="Posts tagged Apocalypse Mode">Apocalypse Mode</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/offline-ai" aria-label="Posts tagged offline AI">offline AI</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/wikipedia-offline" aria-label="Posts tagged Wikipedia offline">Wikipedia offline</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="What&#39;s new in 53.0.0 What&#39;s new in 53.0.0 Compare the old and new screens for page actions, translation, PDF navigation, screenshot markup, saved prompts and video downloads. Explore six changes in WebBrain 53.0.0 for Chrome and Firefox, from checking a quote on a page to marking up screenshots and reusing prompts. December 19, 2026 2026-12-19 WebBrain 53.0.0 page actions saved prompts screenshot markup PDF navigation translation release" data-tags="release">
+      <a href="/blog/whats-new-in-53" class="post-card-link">
+        <div class="post-meta">December 19, 2026 &middot; 4 min read</div>
+        <div class="post-title">What&#39;s new in 53.0.0</div>
+        <div class="post-excerpt">Compare the old and new screens for page actions, translation, PDF navigation, screenshot markup, saved prompts and video downloads.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/release" aria-label="Posts tagged release">release</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="V51 Vision-Mode Benchmark: Qwen4-35B-A3B Ultra vs Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B &amp; LFM3-VL-2B V51 Vision-Mode Benchmark: Qwen4-35B-A3B Ultra vs Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B &amp; LFM3-VL-2B We retired our legacy AX-tree and caption-only benchmarks and built the V51 Vision-Mode suite: 68 deterministic checks across Turn-1 grounding, multi-turn patch/zoom recovery, and live Playwright loops. On an RTX 5090, Qwen4-35B-A3B Ultra sweeps all three Vision tracks (84.4% / 91.7% / 66.7%), while our hardware telemetry shows why tiny 2B–3B models trade off compute, KV-cache RAM bloat, and safety guardrails differently. Introducing WebBrain&#39;s V51 Vision-Mode benchmark suite across 32 Turn-1 routing cases, 24 multi-turn visual recovery scenarios, and 12 live Playwright episodes on RTX 5090 — comparing major open-source models (Qwen4-35B-A3B Ultra, Qwen3.8-Flash-Next, Inkling-2-Mini) alongside compact 2B–8B models (Nanbeige4.3-3B, LingLoop-2, WebBrain Compass VLD v6 2B, LiquidAI LFM3-VL-2B). December 16, 2026 2026-12-16 WebBrain V51 Vision Mode benchmark Qwen4-35B-A3B Ultra Qwen3.8-Flash-Next Inkling-2-Mini Nanbeige4.3-3B WebBrain LingLoop-2 WebBrain Compass VLD v6 LFM3-VL-2B browser agent benchmark Playwright E2E RTX 5090 Vision Mode Benchmark Qwen4 Qwen3.8 Inkling-2-Mini Nanbeige4.3-3B LingLoop-2 Compass VLD v6 LFM3-VL-2B" data-tags="vision-mode benchmark qwen4 qwen3-8 inkling-2-mini nanbeige4-3-3b lingloop-2 compass-vld-v6 lfm3-vl-2b">
       <a href="/blog/v51-vision-mode-browser-agent-benchmark" class="post-card-link">
         <div class="post-meta">December 16, 2026 &middot; 12 min read</div>
         <div class="post-title">V51 Vision-Mode Benchmark: Qwen4-35B-A3B Ultra vs Qwen3.8, Inkling-2-Mini, Nanbeige4.3-3B, LingLoop-2, Compass VLD v6 2B &amp; LFM3-VL-2B</div>
@@ -3149,6 +3451,9 @@
       <details class="wb-footer-usecases">
         <summary>Use cases<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
+          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
+          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
           <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
           <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
           <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
@@ -3181,9 +3486,41 @@
         <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain on Hugging Face" title="WebBrain on Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
       </div>
     </div>
+    <div class="wb-footer-languages">
+      <span>Select language</span>
+      <a href="/blog" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
   </div>
 </footer>
 <!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
   <script>
     (function () {
       const btn = document.getElementById('theme-toggle');
@@ -3215,20 +3552,25 @@
   </script>
   <script>
     (function () {
-      const LOCALES = ["en","es","fr","tr","zh","ru","uk","ar","ja","ko","id","th","ms","tl","he"];
+      const ROUTES = {"en":"/blog","hi":"/blog/hi","es":"/blog/es","fr":"/blog/fr","tr":"/blog/tr","zh":"/blog/zh","ru":"/blog/ru","uk":"/blog/uk","ar":"/blog/ar","ja":"/blog/ja","ko":"/blog/ko","id":"/blog/id","th":"/blog/th","ms":"/blog/ms","tl":"/blog/tl","he":"/blog/he","pt":"/blog/pt","vi":"/blog/vi","bn":"/blog/bn","fa":"/blog/fa","nl":"/blog/nl","de":"/blog/de","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
-      sel.value = sel.dataset.current || 'en';
       sel.addEventListener('change', function () {
-        const target = sel.value;
-        if (!LOCALES.includes(target)) return;
-        window.location.href = target === 'en' ? '/' : '/' + target + '/';
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
       });
     })();
   </script>
   <script>
     (function () {
       const PAGE_SIZE = 24;
+      const UI = {"noteOne":"{n} note","noteOther":"{n} notes","foundOne":"{n} note found","foundOther":"{n} notes found","pageOf":"Page {page} of {total}","goToPage":"Go to page {n}"};
+      function fmt(template, values) {
+        return Object.entries(values).reduce(
+          (text, [key, value]) => text.replaceAll('{' + key + '}', String(value)),
+          template,
+        );
+      }
       const searchInput = document.getElementById('blog-search');
       const clearButton = document.getElementById('search-clear');
       const emptyClearButton = document.getElementById('empty-clear');
@@ -3311,7 +3653,7 @@
           button.type = 'button';
           button.className = 'page-button';
           button.textContent = String(entry);
-          button.setAttribute('aria-label', 'Go to page ' + entry);
+          button.setAttribute('aria-label', fmt(UI.goToPage, { n: entry }));
           if (entry === currentPage) button.setAttribute('aria-current', 'page');
           button.addEventListener('click', function () { goToPage(entry); });
           pageNumbers.appendChild(button);
@@ -3336,9 +3678,9 @@
         previousButton.disabled = currentPage === 1;
         nextButton.disabled = currentPage === totalPages;
         resultsCount.textContent = query
-          ? matches.length + (matches.length === 1 ? ' note found' : ' notes found')
-          : matches.length + (matches.length === 1 ? ' note' : ' notes');
-        pageStatus.textContent = matches.length ? 'Page ' + currentPage + ' of ' + totalPages : '';
+          ? fmt(matches.length === 1 ? UI.foundOne : UI.foundOther, { n: matches.length })
+          : fmt(matches.length === 1 ? UI.noteOne : UI.noteOther, { n: matches.length });
+        pageStatus.textContent = matches.length ? fmt(UI.pageOf, { page: currentPage, total: totalPages }) : '';
         renderPageButtons(totalPages);
         writeUrl(historyMode);
       }

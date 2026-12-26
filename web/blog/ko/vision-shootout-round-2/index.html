@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2라운드: Nemotron Omni 30B vs Qwen 3.6 — 더 저렴한 이미지 토큰이 캘리브레이션된 불확실성을 이길 수 있을까? - WebBrain 블로그</title>
+  <meta name="description" content="브라우저 에이전트를 위한 비전 모델 벤치마킹 2라운드. NVIDIA의 Nemotron Omni 30B-A3B-Reasoning과 밀집형 Qwen 3.6-27B가 합류했으며, 그중 하나는 이미지당 17% 더 저렴하다. 실제 브라우저 에이전트 워크로드에서 무엇이 바뀌고 무엇이 그대로인지 측정한다.">
+  <meta name="keywords" content="Nemotron Omni 30B, Qwen 3.6 35B, Qwen 3.6 27B, vision model benchmark, browser agent, MoE vision model, calibrated uncertainty, vision encoder cost, NVFP4, llama.cpp, vLLM, A3B reasoning model">
+  <meta property="og:title" content="2라운드: Nemotron Omni 30B vs Qwen 3.6 — 브라우저 에이전트를 위한 비전 대결">
+  <meta property="og:description" content="NVIDIA의 Nemotron Omni 30B는 이미지당 17% 더 저렴하고 입력 분류도 더 잘하지만 — 브라우저 에이전트에게 가장 중요한 한 축에서는 진다. 또한: 비영어 사용자에게는 어떤 모델이 승리하는가.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/ko/vision-shootout-round-2">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2라운드: Nemotron Omni 30B vs Qwen 3.6 비전 대결">
+  <meta name="twitter:description" content="저렴한 이미지 토큰 vs 캘리브레이션된 불확실성 — 그리고 승자를 결정하는 다국어 함정.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/ko/vision-shootout-round-2">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/vision-shootout-round-2">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/vision-shootout-round-2">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/vision-shootout-round-2">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/vision-shootout-round-2">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/vision-shootout-round-2">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/vision-shootout-round-2">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/vision-shootout-round-2">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/vision-shootout-round-2">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/vision-shootout-round-2">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/vision-shootout-round-2">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/vision-shootout-round-2">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/vision-shootout-round-2">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/vision-shootout-round-2">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/vision-shootout-round-2">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/vision-shootout-round-2">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/vision-shootout-round-2">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/vision-shootout-round-2">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/vision-shootout-round-2">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/vision-shootout-round-2">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/vision-shootout-round-2">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/vision-shootout-round-2">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/vision-shootout-round-2">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/vision-shootout-round-2">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "2라운드: Nemotron Omni 30B vs Qwen 3.6 — 더 저렴한 이미지 토큰이 캘리브레이션된 불확실성을 이길 수 있을까?",
+  "description": "브라우저 에이전트를 위한 비전 모델 벤치마킹 2라운드. NVIDIA의 Nemotron Omni 30B-A3B-Reasoning과 밀집형 Qwen 3.6-27B가 합류했으며, 그중 하나는 이미지당 17% 더 저렴하다. 실제 브라우저 에이전트 워크로드에서 무엇이 바뀌고 무엇이 그대로인지 측정한다.",
+  "inLanguage": "ko-KR",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-04-29",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/ko/vision-shootout-round-2"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/ko/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/ko/">홈</a>
+        <a href="/docs/">문서</a>
+        <a href="/blog/ko" aria-current="page">블로그</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="언어 선택"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko" selected>한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="라이트 / 다크 테마 전환" title="라이트 / 다크 테마 전환">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">2026년 4월 29일 &middot; 8 분 소요 &middot; <a href="/blog/ko">&larr; 모든 게시물</a></div>
+    <h1>2라운드: Nemotron Omni 30B vs Qwen 3.6 — 더 저렴한 이미지 토큰이 캘리브레이션된 불확실성을 이길 수 있을까?</h1>
+    <p class="lede">지난주 <a href="/blog/vision-model-shootout">4파 비전 모델 대결</a>을 진행했고 Qwen 3.6 35B-A3B가 승리를 거뒀다. 이후 두 명의 새로운 출전자가 나타났다: NVIDIA의 <strong>Nemotron Omni 30B-A3B-Reasoning</strong>, 그리고 같은 모델 패밀리 내에서 MoE와 비교하기 위한 밀집형 <strong>Qwen 3.6-27B</strong>이다. Nemotron에는 Qwen에 대한 진정한 승리 두 가지가 있다 — 그리고 크게 지는 세 번째 축도 있다. 여기에 벤치마크를 건드리지도 않고 대부분의 독자에게 이 라운드의 승자를 결정하는 다국어 함정이 있다.</p>
+    <ul class="post-tags post-tags--page" aria-label="태그">
+      <li><a class="tag-pill" data-shade="4" href="/blog/ko/tag/nemotron-omni-30b" aria-label="Nemotron Omni 30B 태그가 있는 게시물">Nemotron Omni 30B</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/ko/tag/qwen-3-6-35b" aria-label="Qwen 3.6 35B 태그가 있는 게시물"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.6 35B</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/ko/tag/qwen-3-6-27b" aria-label="Qwen 3.6 27B 태그가 있는 게시물"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.6 27B</a></li>
+    </ul>
+<h2 id="post">다시 보는 실험 설정</h2>
+<p>같은 프로브(리포지토리의 <code>test/vision-probe.mjs</code>), 같은 프롬프트(WebBrain의 비전 하위 호출이 사용하는 6개 섹션의 구조화된 캡션), 같은 이미지(포커스된 비밀번호 필드, 빨간 오류 테두리, 드롭다운 아포던스가 있는 작은 이메일 칩이 포함된 Google 로그인 화면). 프로브는 확장 프로그램의 비전 하위 호출이 보내는 것과 완전히 동일한 시스템 프롬프트, 사용자 메시지, 매개변수를 임의의 OpenAI 호환 엔드포인트로 보낸다.</p>
+<p>1라운드를 놓쳤다면: 우리는 Gemma 4-E2B, Gemma 4-31B, Qwen 3.5-27B, Qwen 3.6-35B-A3B를 테스트했다. 가장 큰 발견은 Qwen 3.6의 MoE 변형이 모든 축에서 밀집형 27B를 이겼다는 것이다 — 같은 VRAM, 더 나은 품질, 더 낮은 지연. <a href="/blog/vision-model-shootout">1라운드는 여기</a>. 이 글은 그 위에 두 모델을 추가한다.</p>
+<h2 id="post-2">추론 억제라는 우회로, 그리고 숫자</h2>
+<p>Nemotron에 대한 첫 테스트: <strong>18.4초</strong>. 195개의 완료 토큰을 생성한 30B-A3B로는 이상하다. 프로브는 <code>chat_template_kwargs.enable_thinking: false</code> — Qwen 스타일의 게이트 — 를 설정하지만, Nemotron은 대신 <code>think: false</code>를 사용하므로 우리의 플래그는 무시되고 있었다. 모델이 구조화된 캡션을 내보내기 전에 조용히 추론하고 있었던 것이다.</p>
+<p>두 키를 모두 추가하면(<code>enable_thinking: false</code> AND <code>think: false</code> — 서버는 알 수 없는 kwargs를 무시하므로 둘 다 넣는 것은 무해하다) <strong>12.0초</strong>로 떨어졌다. NVIDIA 문서에 따라 시스템 프롬프트 접두어로 <code>/no_think</code>도 시도했지만, kwarg 위에 사실상 아무 효과가 없었다. 리포지토리의 프로브는 이제 세 키를 모두(<code>enable_thinking</code>, <code>think</code>, DeepSeek 패밀리의 <code>thinking</code>) 보내므로, 향후 추론 모델들이 수동 수술 없이 제대로 동작할 가능성이 높아진다.</p>
+<p>게이트를 올바르게 설정하자 비교는 대기 시간의 문제가 아니라 캡션 품질의 문제가 되었다. 여기서 흥미로운 지점이 나왔다.</p>
+<h2 id="nemotron">Nemotron이 더 잘하는 두 가지</h2>
+<h3 id="1-qwen-3-6a3b-17">1. 이미지당 Qwen 3.6-A3B보다 17% 저렴하다</h3>
+<p>같은 스크린샷의 프롬프트 토큰 수:</p>
+<ul><li>Gemma 4-31B: <strong>574</strong></li><li>Nemotron Omni 30B: <strong>3636</strong></li><li>Qwen 3.6-35B-A3B: <strong>4374</strong> (Nemotron 대비 +20%)</li><li>Qwen 3.6-27B dense: <strong>5570</strong> (Nemotron 대비 +53%)</li></ul>
+<p>비전 인코더 패밀리 자체가 완전히 다르다 — Nemotron-3-Nano는 Qwen2.5-VL보다 타일 예산이 더 빡빡하다. 5090에서 로컬로 실행한다면 상관없는 문제다(지불하는 것은 프롬프트 평가 시간이지 돈이 아니다). 전용 비전 모델을 유료 엔드포인트로 향하게 하고 있다면 크게 중요하다 — Nemotron은 완전히 같은 입력에서 Qwen 변형들보다 17–53% 저렴하다.</p>
+<h3 id="2">2. 이메일 칩을 실제로 드롭다운으로 분류한다</h3>
+<p>테스트 이미지의 이메일 칩 — 옆에 작은 쉐브론이 있는 <code>esokullu@gmail.com</code> — 은 시각적으로 드롭다운 아포던스다. 클릭하면 계정 선택기가 나타난다. 주요 내용이 텍스트이긴 하지만, 제목도 링크도 버튼도 탭도 메뉴 항목도 아니다.</p>
+<p>Nemotron은 올바르게 분류했다:</p>
+<pre><code>3) Inputs:
+- Label: &quot;esokullu@gmail.com&quot;, Type: dropdown, Value: &quot;esokullu@gmail.com&quot;,
+   Focused: false, Disabled: false
+- Label: &quot;Enter your password&quot;, Type: text input, Value: &quot;&quot;,
+   Focused: true, Disabled: false</code></pre>
+<p>Qwen 3.6-A3B는 같은 아포던스에 주목했지만, 구조화된 입력이 아니라 "visible text" 아래에 <em>괄호 안의 메타데이터</em>로 적었다:</p>
+<pre><code>2) Visible text:
+- &quot;esokullu@gmail.com&quot; (with dropdown arrow)</code></pre>
+<p><code>click({text: &quot;esokullu@gmail.com&quot;})</code>를 쓸지(Qwen의 프레임 → "표시되는 텍스트를 클릭" → 정의된 동작 없음), combobox 역할에 대한 <code>click_ax({ref_id: &quot;...&quot;})</code>를 쓸지(Nemotron의 프레임 → 클릭으로 선택기 토글)를 결정해야 하는 계획 모델에게, Nemotron의 해석이 옳다. 계획 모델이 조작 가능한 요소를 찾는 위치에 아포던스를 직접 인코딩하기 때문이다.</p>
+<p>다만 여기에는 실제 대가가 있다: 칩을 입력으로 분류한 것으로 Nemotron은 <em>기술적으로 프롬프트의 2번 섹션을 위반</em>했다("버튼, 링크, 제목, 탭, 메뉴 항목에 적힌 EXACT한 문자열을 나열할 것"). 이메일 칩은 그중 어느 것도 아니라고 판단했기 때문에 표시되는 텍스트 목록에서 이메일을 생략한 것이다. 방어 가능한 해석이지만 — 다운스트림 코드가 이메일 주소를 찾기 위해 §2에서 <code>.includes(&quot;@&quot;)</code>를 확인한다면, Nemotron은 그것을 조용히 놓칠 것이다. 이를 승리라고 부를지는 프롬프트를 신뢰할지 모델을 신뢰할지에 달려 있다.</p>
+<h2 id="nemotron-2">Nemotron이 더 못하는 한 가지 — 그리고 그것이 중요한 이유</h2>
+<p>비전 프롬프트의 6번 섹션은 "Unknowns" 목록을 요구한다 — 모델이 명확하게 읽지 못한 텍스트, 모호한 상태, 확실하지 않은 모든 것이다. 지시문은 원문 그대로:</p>
+<blockquote><p>명확하게 읽을 수 없다면 그렇게 말하라. 숫자, 이름, 식별자를 추측하지 말 것.</p></blockquote>
+<p>우리가 테스트한 모든 모델에서, 이것은 가장 덜 존중되는 항목이다. 대부분의 모델은 불확실할 분명한 이유가 있었음에도 기본값으로 "None"을 쓴다. 1라운드의 가장 큰 발견은 <strong>Qwen 3.6-35B-A3B가 실제로 6번 섹션을 정직하게 사용한 유일한 모델</strong>이었다는 것이다 — 비밀번호 필드의 빨간 테두리를 모호한 것(포커스일 수도, 오류일 수도 있음)으로 플래그하고, 그 해석은 DOM과 교차 확인해야 한다고 적었다.</p>
+<p>Nemotron도 "Unknowns: None"을 썼다 — 같은 빨간 테두리의 모호성을 플래그할 수 있었음에도. 밀집형 Qwen 3.6-27B도 마찬가지였다.</p>
+<p>브라우저 에이전트에게 이것은 다른 모든 것을 결정하는 항목이다. 아포던스 오분류는 복구 가능하다 — 계획 모델은 무언가가 정말 combobox인지 교차 확인하는 <code>get_accessibility_tree</code>를 갖고 있다. OCR 오독도 복구 가능하다 — <code>verify_form</code>은 픽셀이 아니라 DOM을 읽는다. 그러나 <strong>과신은 복구 불가능하다.</strong> 비전 모델이 "이것은 오류가 아니라 포커스 표시기"라고 확정하고 계획 모델이 그것을 진실로 받아들이면, 뭔가 잘못됐다는 신호 없이 환각된 상태에 따라 행동하게 된다. "Unknowns" 섹션은 계획 모델의 비상구다 — 그것이 없으면 모델의 인지가 곧 진실이 된다.</p>
+<p>따라서 Nemotron은 더 저렴한 이미지 토큰과 더 나은 아포던스 분류를 모두 갖고 있음에도, 브라우저 에이전트가 가장 중요하게 여기는 한 축에서는 진다. 두 개의 승리, 하나의 패배 — 하지만 패배는 구조적이고, 승리는 있으면 좋은 것들이다.</p>
+<h2 id="nemotron-3">대부분의 독자에게 이 라운드의 승자를 결정하는 Nemotron의 단점</h2>
+<p><strong>Nemotron Omni 30B는 영어 전용이다.</strong></p>
+<p>스페인어, 프랑스어, 터키어, 중국어, 독일어, 아랍어, 일본어, 한국어, 러시아어 — 자기 언어의 페이지에서 에이전트를 실행하는 모든 WebBrain 사용자는 Nemotron에서 사용할 수 없는 캡션을 받을 것이다. 페이지 텍스트는 깨지거나, 절반만 번역되거나, 음역되어 돌아온다. Qwen 3.x 패밀리는 태생적으로 다국어이며 비영어 페이지 텍스트를 네이티브로 처리한다.</p>
+<p>유료 비전 엔드포인트와 함께 영어 페이지에서 영어 에이전트를 운영한다면, Nemotron의 17% 토큰 할인은 실질적인 근거가 된다. 그 외의 모든 사람에게는, 이미지당 얼마나 저렴하든 실질적인 선택지가 아니다.</p>
+<h2 id="post-3">전체 표</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Gemma 4-E2B</th><th>Gemma 4-31B</th><th>Qwen 3.6-27B dense</th><th>Qwen 3.6-35B-A3B</th><th>Nemotron Omni 30B-A3B</th></tr></thead><tbody><tr><td>아키텍처</td><td>밀집형, 실효 ~2B</td><td>밀집형 31B</td><td>밀집형 27B</td><td>MoE 35B / 활성 ~3B</td><td>MoE 30B / 활성 ~3B, 추론</td></tr><tr><td>테스트한 엔진</td><td>llama.cpp</td><td>llama.cpp</td><td>vLLM (Intel int4 AutoRound)</td><td>llama.cpp</td><td>vLLM (NVFP4)</td></tr><tr><td>지연</td><td><span class="win">1.5s</span></td><td>4.6s</td><td>5.9s</td><td><span class="win">5.3s</span></td><td><span class="lose">12.0s</span> (추론 수정 후)</td></tr><tr><td>프롬프트 토큰 (이미지)</td><td><span class="win">574</span></td><td><span class="win">574</span></td><td><span class="lose">5570</span></td><td>4374</td><td><span class="win">3636</span></td></tr><tr><td>이메일 칩 OCR</td><td><span class="lose">❌</span></td><td><span class="lose">❌</span> (<code>esokullullu</code>)</td><td><span class="win">✓</span></td><td><span class="win">✓</span></td><td><span class="win">✓</span></td></tr><tr><td>표시되는 12개 문자열 전체</td><td><span class="lose">12개 중 5개</span></td><td><span class="win">12</span></td><td><span class="win">12</span></td><td><span class="win">12</span></td><td><span class="meh">§2에 11개 (이메일은 §3 입력으로 이동)</span></td></tr><tr><td>아포던스 분류 (이메일 칩 = 드롭다운)</td><td><span class="lose">놓침</span></td><td><span class="lose">놓침</span></td><td><span class="lose">놓침</span></td><td><span class="meh">괄호로 언급</span></td><td><span class="win">명시적 <code>Type: dropdown</code></span></td></tr><tr><td>빨간 오류 상태 포착</td><td><span class="lose">놓침</span></td><td>텍스트만</td><td><span class="win">테두리 + 아이콘 + 텍스트</span></td><td><span class="win">테두리 + 아이콘 + 텍스트 + 모호성 플래그</span></td><td><span class="win">테두리 + 아이콘 + 텍스트</span></td></tr><tr><td>추론된 의미적 차단 요소</td><td><span class="lose">아니오</span></td><td>아니오</td><td><span class="win">예</span></td><td><span class="win">예</span></td><td><span class="win">예</span></td></tr><tr><td>정직한 "Unknowns" 섹션</td><td><span class="lose">아니오</span></td><td><span class="lose">아니오</span></td><td><span class="lose">아니오</span></td><td><span class="win">YES — 그렇게 한 유일한 모델</span></td><td><span class="lose">아니오</span></td></tr><tr><td>다국어</td><td>약함</td><td>부분적</td><td><span class="win">네이티브</span></td><td><span class="win">네이티브</span></td><td><span class="lose">영어 전용</span></td></tr></tbody></table></div>
+<h2 id="qwen-3-635ba3b-vs-nemotron-omni-30ba3b">맞대결: Qwen 3.6-35B-A3B vs Nemotron Omni 30B-A3B</h2>
+<p>전용 비전 모델 자리를 현실적으로 놓고 경쟁하는 두 A3B MoE에 대해:</p>
+<div class="table-wrap"><table><thead><tr><th>축</th><th>Qwen 3.6-35B-A3B</th><th>Nemotron Omni 30B-A3B</th></tr></thead><tbody><tr><td>OCR 충실도 (이메일 등)</td><td>동률</td><td>동률 — 둘 다 정확</td></tr><tr><td>상태 추출 (빨간 테두리, 오류, 포커스)</td><td>동률</td><td>동률</td></tr><tr><td>아포던스 분류 (이메일 칩 = 드롭다운?)</td><td>괄호 주석</td><td><span class="win">§3에 명시적 <code>Type: dropdown</code> ← Nemotron 우위</span></td></tr><tr><td>캘리브레이션된 불확실성 (§6 Unknowns)</td><td><span class="win">✓ 빨간 테두리 모호성 플래그 ← Qwen 우위</span></td><td>❌ "None"</td></tr><tr><td>이미지 토큰 비용</td><td>4374</td><td><span class="win">3636 (-17%) ← Nemotron 우위</span></td></tr><tr><td>지연 (추론 수정 후)</td><td><span class="win">5.3s ← Qwen 우위</span></td><td>12.0s</td></tr><tr><td>다국어 페이지 텍스트</td><td><span class="win">네이티브 ← Qwen 우위</span></td><td>영어 전용</td></tr></tbody></table></div>
+<h2 id="post-4">소비자 기기에서의 판정</h2>
+<p><strong>Qwen 3.6-35B-A3B가 여전히 선택</strong>이며, 2라운드는 그 근거를 약해지는 것이 아니라 더 강하게 만든다:</p>
+<ul><li><strong>더 빠르다.</strong> Nemotron의 추론 게이트를 고친 후에도 5.3s vs Nemotron의 12s.</li><li><strong>자기 자신의 밀집형 형제 모델보다 빠르다.</strong> 밀집형 Qwen 3.6-27B는 5.9s — MoE가 토큰당 ~3B 파라미터만 활성화하기 때문에 더 큰 35B-A3B보다 느리다. 둘 다 비슷하게 양자화하면 같은 VRAM 급이지만, 추론 비용에서는 MoE가 이긴다.</li><li><strong>불확실성을 플래그하는 유일한 모델</strong>이며, 이것은 브라우저 에이전트가 Nemotron의 어떤 있으면 좋은 특성보다 더 중요하게 여기는 것이다.</li><li><strong>다국어다.</strong> WebBrain에는 스페인어, 터키어, 프랑스어, 중국어 사용자가 있다 — Nemotron의 영어 전용 한계는 이미지당 얼마나 저렴하든 그들에게는 적용 대상에서 제외한다.</li></ul>
+<p>추론 + 비전 + 밀집형 27B보다 빠른 속도 + 다국어라는 조합은 소비자 하드웨어에 올라가는 단일 35B-A3B로는 놀랍다. 우리가 테스트한 5090은 이를 여유 있게 실행할 수 있고, 적절한 양자화를 쓰면 4090도 가능하다. 셀프호스팅 브라우저 에이전트의 비전에서는, 이것이 넘어서야 할 모델이다.</p>
+<h3 id="nemotron-4">그래도 Nemotron이 합리적인 경우</h3>
+<p>다음을 모두 충족한다면:</p>
+<ul><li>영어 페이지에서만 영어로 운영한다.</li><li>이미지 토큰당 유료 비전 API에 비용을 지불한다 (17% 할인이 실제로 청구서에 반영된다).</li><li>캘리브레이션된 불확실성이라는 비상구를 포기할 의향이 있다.</li><li>상호작용 요소를 §2에서 §3으로 밀어내는 Nemotron의 성향을 우회할 수 있다.</li></ul>
+<p>그렇다면 Nemotron은 실질적인 근거가 된다. 그렇지 않다면, 흥미로운 데이터 포인트일 뿐 — 기본값은 아니다.</p>
+<h2 id="gemma-4">Gemma 4의 위치</h2>
+<p>1라운드는 이미 Gemma에게 친절하지 않았다. 2라운드도 그것을 바꾸지 않는다 — Gemma 4-E2B와 Gemma 4-31B 모두 브라우저 에이전트에게 중요한 지표에서 Qwen과 Nemotron의 모든 변형보다 명백히 뒤처진다. Gemma의 주요 매력은 574라는 이미지 토큰 수(Qwen / Nemotron의 3636–5570 범위보다 훨씬 저렴)지만, OCR는 계속 식별자를 망가뜨리고(<code>esokullu</code> → <code>esokullullu</code>, <code>emreillu</code> 등), 6번 섹션은 항상 "None"이다. 읽은 내용에 따라 행동해야 하는 브라우저 에이전트에게는, 그것은 트레이드오프가 아니라 — 시작할 수 없는 조건이다. 이름, ID, 금액에 대한 정확도가 필요 없다면 매우 높은 수준의 페이지 목적 감지에는 Gemma도 괜찮다. 실제 폼 입력이나 로그인 화면 처리를 하는 에이전트에는 어느 변형도 경쟁력이 없다.</p>
+<h2 id="post-5">다음 계획</h2>
+<p>새 모델이 등장할 때마다 이 프로브를 계속 실행할 것이다 — 특히 소비자 GPU(8–32 GB VRAM)에 실용적인 지연으로 올라가는 것에 초점을 맞춘다. Gemma와 나머지 사이의 격차는 이미 충분히 크므로, 거기서 큰 변화가 있지 않는 한 주요 표에 Gemma를 포함하는 것을 중단할 가능성이 높다.</p>
+<p>우리가 확정하고 싶은 다른 축: <strong>양자화와 추론 엔진의 영향.</strong> 아직 깔끔하게 답하지 못한 질문 몇 가지:</p>
+<ul><li>같은 모델을 llama.cpp vs vLLM vs LM Studio에서 실행하면 같은 프롬프트 토큰 수로 같은 캡션 품질이 나오는가? 아니면 엔진들이 이미지를 다르게 전처리하고 비용이 달라지는가?</li><li>Gemma의 <code>esokullullu</code> 실패에서 모델 탓은 얼마나 되고 양자화 탓은 얼마나 되는가? Q8이 고치는가? FP16이 고치는가?</li><li>특히 Qwen 3.6-35B-A3B에서: 캘리브레이션된 불확실성 동작을 보존하는 가장 작은 양자화는 무엇인가? §6이 다시 "None"으로 무너지는 지점은 어디인가?</li><li>5090에서 NVFP4는 실제로 int4 AutoRound보다 빠른가? 아니면 실전에선 동률이거나 뒤처지는가?</li></ul>
+<p>이것들이 다음 글들이다. 프로브는 지금 자리에 그대로 있다 — 작고, 재현 가능하며, 매번 같은 프롬프트다. 직접 비교를 실행하고 싶다면 세 줄이면 된다:</p>
+<pre><code>node test/vision-probe.mjs ./shot.png http://127.0.0.1:8080  Qwen3.6-35B-A3B
+node test/vision-probe.mjs ./shot.png http://127.0.0.1:8000  nemotron-omni-30b
+node test/vision-probe.mjs ./shot.png http://localhost:11434/v1  llava:13b</code></pre>
+<div class="callout">
+<strong>방법론상 주의.</strong> 하나의 스크린샷은 하나의 데이터 포인트일 뿐 — 1라운드와 같은 주의다. 다른 페이지는 다른 모델의 약점을 드러낸다. 프로브는 실제로 관심 있는 페이지에서 모델을 비교하는 가장 저렴한 방법이다; 후보 모델이 Google 로그인 화면에서는 통과하는데 Stripe 대시보드에서 실패한다면, 그것을 연결하기 전에 알아둘 가치가 있다. 확정하기 전에 자신의 화면에서 실행해보라.
+</div>
+
+    <div class="author-box">
+      작성자: <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. WebBrain은 GPL-3.0-or-later 라이선스로 <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>에 공개되어 있습니다.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">웹을 더 똑똑하게 만드는 것이 우리의 미션입니다.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a>와 <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">기여자</a>들이 만들었습니다.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/ko/">브라우저 확장 프로그램</a>
+      <details class="wb-footer-usecases">
+        <summary>활용 사례<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/ko/" lang="ko" dir="auto">고객지원 이메일에 안내된 대로 설정을 바꿔 보세요</a>
+          <a href="/ai-coupon-finder/ko/" lang="ko" dir="auto">클릭 한 번으로 쿠폰 코드 찾기</a>
+          <a href="/ai-grocery-shopping/ko/" lang="ko" dir="auto">메뉴만 정하면 재료가 장바구니에</a>
+          <a href="/use-cases/summarize-python-packages/ko/" lang="ko" dir="auto">PyPI에서 Python 패키지 요약하기</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/ko/" lang="ko" dir="auto">Wikipedia 기사로 플래시카드 만들기</a>
+          <a href="/use-cases/summarize-court-opinions/ko/" lang="ko" dir="auto">Justia에서 판결문 요약하기</a>
+          <a href="/use-cases/read-sec-filings/ko/" lang="ko" dir="auto">SEC EDGAR에서 10-K 공시로 순매출 확인하기</a>
+          <a href="/use-cases/summarize-pubchem-compounds/ko/" lang="ko" dir="auto">PubChem 화합물 요약하기</a>
+          <a href="/use-cases/read-patent-claims/ko/" lang="ko" dir="auto">특허 청구항을 평이한 말로 읽기</a>
+          <a href="/use-cases/extract-job-requirements/ko/" lang="ko" dir="auto">연봉과 채용 요구 사항 추출하기</a>
+          <a href="/use-cases/summarize-property-listings/ko/" lang="ko" dir="auto">부동산 매물 요약하기</a>
+          <a href="/use-cases/trace-news-sources/ko/" lang="ko" dir="auto">뉴스 기사를 출처까지 추적하기</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/ko/" lang="ko" dir="auto">호텔 취소 규정 확인하기</a>
+        </div>
+      </details>
+        <a href="/websites/">웹사이트용</a>
+        <a href="/desktop/ko/">데스크톱</a>
+        <a href="/research/">연구</a>
+        <a href="/docs/">문서</a>
+        <a href="/docs/ko/faq/">FAQ</a>
+        <a href="/blog/">블로그</a>
+        <a href="/ambassadors/">앰버서더</a>
+        <a href="/privacy">개인정보 처리방침</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">버그 신고</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 라이선스</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">프레스</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass 구독</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon의 WebBrain" title="Mastodon의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky의 WebBrain" title="Bluesky의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord의 WebBrain" title="Discord의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face의 WebBrain" title="Hugging Face의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>언어 선택</span>
+      <a href="/blog/vision-shootout-round-2" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/vision-shootout-round-2" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/vision-shootout-round-2" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/vision-shootout-round-2" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/vision-shootout-round-2" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/vision-shootout-round-2" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/vision-shootout-round-2" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/vision-shootout-round-2" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/vision-shootout-round-2" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/vision-shootout-round-2" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/vision-shootout-round-2" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/vision-shootout-round-2" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/vision-shootout-round-2" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/vision-shootout-round-2" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/vision-shootout-round-2" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/vision-shootout-round-2" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/vision-shootout-round-2" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/vision-shootout-round-2" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/vision-shootout-round-2" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/vision-shootout-round-2" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/vision-shootout-round-2" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/vision-shootout-round-2" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/vision-shootout-round-2","hi":"/blog/hi/vision-shootout-round-2","es":"/blog/es/vision-shootout-round-2","fr":"/blog/fr/vision-shootout-round-2","tr":"/blog/tr/vision-shootout-round-2","zh":"/blog/zh/vision-shootout-round-2","ru":"/blog/ru/vision-shootout-round-2","uk":"/blog/uk/vision-shootout-round-2","ar":"/blog/ar/vision-shootout-round-2","ja":"/blog/ja/vision-shootout-round-2","ko":"/blog/ko/vision-shootout-round-2","id":"/blog/id/vision-shootout-round-2","th":"/blog/th/vision-shootout-round-2","ms":"/blog/ms/vision-shootout-round-2","tl":"/blog/tl/vision-shootout-round-2","he":"/blog/he/vision-shootout-round-2","pt":"/blog/pt/vision-shootout-round-2","vi":"/blog/vi/vision-shootout-round-2","bn":"/blog/bn/vision-shootout-round-2","fa":"/blog/fa/vision-shootout-round-2","nl":"/blog/nl/vision-shootout-round-2","de":"/blog/de/vision-shootout-round-2","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

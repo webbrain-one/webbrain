@@ -28,12 +28,15 @@ Most brand marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons)
 | runcrate | Runcrate logo mark (runcrate.ai) |
 | openllm | OpenLLM official logo mark (`icon.svg` from the OpenLLM docs site, openllm.sh; black, white in dark mode) |
 | standardcompute | Standard Compute logo mark (standardcompute.com) |
+| xindu.png | [Xindu 64px brand mark](https://xindu.xyz/brand/xindu-mark-64.png) |
 | worldrouter | WorldRouter logo mark (router.worldclaw.ai/logos/worldclaw-black.svg; black on the light provider chip in both themes) |
 | teamorouter | TeamoRouter logo mark (teamorouter.com/teamo-mark.svg) |
 | llmtr | LLMTR logo mark (llmtr.com/favicon.svg) |
+| hopscotch | Hopscotch logo mark (hopscotchlabs.ai) |
 | impact-relay | Impact Relay logo mark (impact-relay.com/icons/favicon.svg; dark fill kept in both themes) |
 | straitly | Straitly logo mark (straitly.ai/straitly-mark.svg) |
 | kunavo | Generic proxy icon adapted from WebBrain’s `local_openai_proxy.svg` |
+| niceai | NiceAI logo mark (niceai.dev/brand/niceai-mark-v1.svg) |
 | atlara | Atlara logo mark (atlara.ai) |
 | abliteration | [Abliteration.ai official icon](https://abliteration.ai/icon.svg) |
 | aigrow | AIGROW "A" mark, white on black (aigrow.gg) |
@@ -56,6 +59,10 @@ Most brand marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons)
 | unquant | [Unquant AI official mark](https://unquant-ai.com/) |
 | nodecode | [Nodecode official axolotl mark](https://nodecode.ai/docs) |
 | notholy | [NotHoly official icon](https://notholy.com/favicon.svg) |
+| scrokroad | [Scrokroad official mark](https://scrokroad.com/icon.svg) |
+| bf16 | [bf16.ai official icon](https://bf16.ai/favicon.svg) |
+| gmicloud | GMI Cloud official logo mark (the pixel mark from `gmi-cloud-logo.svg` on the GMI Cloud docs site, docs.gmicloud.ai; same mark as the gmicloud.ai favicon; black, white in dark mode) |
+| flatkey | Flatkey official logo mark (flatkey.ai/flatkey-mark.svg) |
 | bitcoin-com-ai, dagon, lutheos, refuseless, routerhub | WebBrain-authored geometric brand marks |
 | morse | [Morse official icon](https://trymorse.ai/brand/favicon.svg) |
 

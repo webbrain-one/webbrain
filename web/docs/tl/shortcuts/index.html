@@ -89,8 +89,9 @@
   <div class="docs-shell"><aside class="docs-sidebar" aria-label="Mga nilalaman ng dokumentasyon"><div class="sidebar-group"><div class="sidebar-label">Magsimula dito</div><nav><a href="/docs/tl/">Pangkalahatang-tanaw</a><a href="/docs/tl/faq/">Mga Madalas Itanong</a></nav></div><div class="sidebar-group"><div class="sidebar-label">Paggamit ng WebBrain</div><nav><a href="/docs/tl/settings/">Mga Setting, Paliwanag</a><a href="/docs/tl/shortcuts/" aria-current="page">Mga keyboard shortcut</a><a href="/docs/tl/providers/">Mga Provider at Modelo</a><a href="/companion/">WebBrain Companion</a><a href="/docs/tl/safety/">Mga Mode, Kaligtasan at Privacy</a><a href="/docs/tl/apocalypse-mode/">Apocalypse Mode</a><a href="/docs/tl/formats/">Mga Export at Workflow</a><a href="/docs/tl/mcp/">MCP server</a><a href="/docs/tl/lm-studio/">Plugin ng LM Studio</a><a href="/docs/tl/ollama/">Ollama</a></nav></div><div class="sidebar-group"><div class="sidebar-label">Komunidad</div><nav><a href="https://discord.gg/cgC325ssfw">Suporta sa Discord</a></nav></div></aside>
     <main class="doc-main" id="main">
       <div class="breadcrumb"><a href="/docs/tl/">Mga Dokumento</a> / Mga keyboard shortcut</div>
-      <section class="doc-hero"><div class="eyebrow">Gabiin ang side panel gamit ang keyboard</div><h1>Mga shortcut na nakakatipid ng isang click.</h1><p class="lede">Gumagana ang mga side panel shortcut ng Chrome kapag may focus ang WebBrain side panel. Wala pang global shortcut ang Firefox; gamitin ang mouse o ang mga slash command sa ibaba.</p></section>
-      <section class="doc-section" id="shortcuts"><h2>Mga keyboard shortcut</h2><div class="table-wrap"><table><thead><tr><th>Shortcut</th><th>Ginagawa nito</th></tr></thead><tbody><tr><td><code>Ctrl+/ or Cmd+/</code></td><td>I-focus ang input</td></tr><tr><td><code>Ctrl+Shift+A or Cmd+Shift+A</code></td><td>Simulan ang mensahe nang <code>/ask</code></td></tr><tr><td><code>Ctrl+Shift+X or Cmd+Shift+X</code></td><td>Simulan ang mensahe nang <code>/act</code></td></tr><tr><td><code>Ctrl+Shift+D or Cmd+Shift+D</code></td><td>Simulan ang mensahe nang <code>/dev</code></td></tr><tr><td><code>Escape</code></td><td>Ihinto ang aktibong run, maliban kung isinasara lang nito ang slash-command autocomplete</td></tr><tr><td><code>Escape twice</code></td><td>Ihinto ang aktibong recording mula sa WebBrain o mga browser page</td></tr></tbody></table></div></section>
+      <section class="doc-hero"><div class="eyebrow">Gamitin ang WebBrain gamit ang keyboard</div><h1>Mga shortcut na nakakatipid ng isang click.</h1><p class="lede">Buksan ang floating overlay o simulan ang voice input sa kahit anong webpage sa Chrome at Firefox. Sa macOS, iisa ang <code>Ctrl+Shift+Space</code>: mikropono ng WebBrain sa browser at awtomatikong Companion sa labas ng browser.</p></section>
+      <section class="doc-section" id="page-shortcuts"><h2>Sa kahit anong webpage (Chrome at Firefox)</h2><div class="table-wrap"><table><thead><tr><th>Shortcut</th><th>Ginagawa nito</th></tr></thead><tbody><tr><td><code>Alt+Shift+W</code></td><td>Buksan o isara ang floating overlay sa kahit anong webpage (bumubukas sa side panel sa mga restricted page o kapag naka-off ang overlay)</td></tr><tr><td><code>Ctrl+Shift+Space</code></td><td><strong>Pinag-isang voice shortcut:</strong> binubuksan ang overlay at sinisimulan ang mikropono ng WebBrain (i-tap para i-toggle, o pindutin nang matagal habang nagsasalita). Sa macOS kapag naka-on ang Companion, awtomatikong ibinibigay ng Companion ang shortcut na ito kapag nakaharap ang browser at binabawi sa labas nito.</td></tr><tr><td><code>Alt+Shift+,</code> / <code>Alt+Shift+.</code> / <code>Alt+Shift+0</code></td><td>I-zoom out, i-zoom in, o i-reset ang laki ng WebBrain UI</td></tr></tbody></table></div></section>
+      <section class="doc-section" id="shortcuts"><h2>Sa loob ng side panel</h2><div class="table-wrap"><table><thead><tr><th>Shortcut</th><th>Ginagawa nito</th></tr></thead><tbody><tr><td><code>Ctrl+/ or Cmd+/</code></td><td>I-focus ang input</td></tr><tr><td><code>Ctrl+Shift+A or Cmd+Shift+A</code></td><td>Simulan ang mensahe nang <code>/ask</code></td></tr><tr><td><code>Ctrl+Shift+X or Cmd+Shift+X</code></td><td>Simulan ang mensahe nang <code>/act</code></td></tr><tr><td><code>Ctrl+Shift+D or Cmd+Shift+D</code></td><td>Simulan ang mensahe nang <code>/dev</code></td></tr><tr><td><code>Escape</code></td><td>Isara ang overlay/dictation o ihinto ang aktibong run, maliban kung isinasara lang ang slash autocomplete</td></tr><tr><td><code>Escape twice</code></td><td>Ihinto ang aktibong recording mula sa WebBrain o mga browser page</td></tr></tbody></table></div></section>
     </main>
   </div><!-- Site footer: start -->
 <footer class="wb-footer">
@@ -105,16 +106,19 @@
       <details class="wb-footer-usecases">
         <summary>Mga halimbawa ng paggamit<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
-          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
-          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
-          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
-          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
-          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
-          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
-          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
+          <a href="/support-email-actions/tl/" lang="tl" dir="auto">Sundin ang mga tagubilin sa email ng support</a>
+          <a href="/ai-coupon-finder/tl/" lang="tl" dir="auto">Maghanap ng coupon code sa isang click</a>
+          <a href="/ai-grocery-shopping/tl/" lang="tl" dir="auto">Mula sa naisip mong lutuin hanggang sa cart</a>
+          <a href="/use-cases/summarize-python-packages/tl/" lang="tl" dir="auto">Magbuod ng Python package sa PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/tl/" lang="tl" dir="auto">Gumawa ng flashcards mula sa artikulo sa Wikipedia</a>
+          <a href="/use-cases/summarize-court-opinions/tl/" lang="tl" dir="auto">Magbuod ng court opinion sa Justia</a>
+          <a href="/use-cases/read-sec-filings/tl/" lang="tl" dir="auto">Suriin ang net sales sa 10-K filing sa SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/tl/" lang="tl" dir="auto">Magbuod ng PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/tl/" lang="tl" dir="auto">Basahin ang mga patent claim sa simpleng English</a>
+          <a href="/use-cases/extract-job-requirements/tl/" lang="tl" dir="auto">Kunin ang sahod at mga requirement ng trabaho</a>
+          <a href="/use-cases/summarize-property-listings/tl/" lang="tl" dir="auto">Magbuod ng property listing</a>
+          <a href="/use-cases/trace-news-sources/tl/" lang="tl" dir="auto">Sundan ang kwento sa balita hanggang sa source nito</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/tl/" lang="tl" dir="auto">Suriin ang patakaran sa pagkansela ng hotel</a>
         </div>
       </details>
         <a href="/websites/">Para sa mga website</a>

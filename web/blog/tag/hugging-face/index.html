@@ -22,23 +22,29 @@
   <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="canonical" href="https://webbrain.one/blog/tag/hugging-face">
-  <!-- Blog is English-only; alternates point to locale homepages. -->
-  <link rel="alternate" hreflang="en" href="https://webbrain.one/">
-  <link rel="alternate" hreflang="es" href="https://webbrain.one/es/">
-  <link rel="alternate" hreflang="fr" href="https://webbrain.one/fr/">
-  <link rel="alternate" hreflang="tr" href="https://webbrain.one/tr/">
-  <link rel="alternate" hreflang="zh" href="https://webbrain.one/zh/">
-  <link rel="alternate" hreflang="ru" href="https://webbrain.one/ru/">
-  <link rel="alternate" hreflang="uk" href="https://webbrain.one/uk/">
-  <link rel="alternate" hreflang="ar" href="https://webbrain.one/ar/">
-  <link rel="alternate" hreflang="ja" href="https://webbrain.one/ja/">
-  <link rel="alternate" hreflang="ko" href="https://webbrain.one/ko/">
-  <link rel="alternate" hreflang="id" href="https://webbrain.one/id/">
-  <link rel="alternate" hreflang="th" href="https://webbrain.one/th/">
-  <link rel="alternate" hreflang="ms" href="https://webbrain.one/ms/">
-  <link rel="alternate" hreflang="tl" href="https://webbrain.one/tl/">
-  <link rel="alternate" hreflang="he" href="https://webbrain.one/he/">
-  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/tag/hugging-face">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/tag/hugging-face">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/tag/hugging-face">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/tag/hugging-face">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/tag/hugging-face">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/tag/hugging-face">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/tag/hugging-face">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/tag/hugging-face">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/tag/hugging-face">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/tag/hugging-face">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/tag/hugging-face">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/tag/hugging-face">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/tag/hugging-face">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/tag/hugging-face">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/tag/hugging-face">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/tag/hugging-face">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/tag/hugging-face">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/tag/hugging-face">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/tag/hugging-face">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/tag/hugging-face">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/tag/hugging-face">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/tag/hugging-face">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/tag/hugging-face">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
@@ -202,6 +208,14 @@
     }
     .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
     .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
     .theme-toggle {
       appearance: none;
       -webkit-appearance: none;
@@ -475,7 +489,7 @@
       body { font-size: 16px; }
       .nav-inner { padding: 14px 20px; align-items: flex-start; }
       .nav-links { gap: 12px; flex-wrap: wrap; }
-      .lang-dropdown { display: none; }
+      .lang-dropdown { max-width: 104px; }
       h1 { font-size: 28px; }
       .lede { font-size: 16px; }
       main, article { padding: 48px 20px 64px; }
@@ -871,10 +885,23 @@
   "@context": "https://schema.org",
   "@type": "Blog",
   "name": "WebBrain Blog - Hugging Face",
+  "inLanguage": "en-US",
   "description": "WebBrain blog posts tagged Hugging Face.",
   "url": "https://webbrain.one/blog/tag/hugging-face",
   "image": "https://webbrain.one/og-image.png",
   "blogPost": [
+    {
+      "@type": "BlogPosting",
+      "headline": "SmolSwarm-9B: Hugging Face's open recipe for training a model to be a swarm teammate",
+      "url": "https://webbrain.one/blog/smolswarm-9b-swarm-recipe",
+      "datePublished": "2026-12-22",
+      "description": "Hugging Face released SmolSwarm-9B on December 15, 2026: a 9B Qwen3.5 fine-tune trained on its own successful multi-agent collaborations, with a fully open recipe, Apache 2.0 weights, and GGUF quants from 5.68 GB. Four agents beat sixteen on the same math budget with 4.7x fewer tokens.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
     {
       "@type": "BlogPosting",
       "headline": "Jev and SafeSocial arrive in WebBrain 36.8.0",
@@ -900,7 +927,7 @@
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>
         <a href="/blog" aria-current="page">Blog</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language" data-current="en"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light / dark theme" title="Toggle light / dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -918,10 +945,21 @@
   <main>
     <p class="tag-back"><a href="/blog">&larr; All posts</a></p>
     <h1 class="tag-title">Posts tagged Hugging Face</h1>
-    <p class="tag-count">1 note</p>
+    <p class="tag-count">2 notes</p>
 
     <div class="post-list">
-      <article class="post-card" data-search="Jev and SafeSocial arrive in WebBrain 36.8.0 Jev and SafeSocial arrive in WebBrain 36.8.0 WebBrain 36.8.0 adds two very different small-model features. Jev is a classifier-plus-LLM browser sidecar that did not produce a meaningful speedup in our tests. SafeSocial is our homegrown, public 13.6 MB local classifier that performs surprisingly well on moment-to-moment Instagram filtering. WebBrain 36.8.0 adds Jev for optional fast browser decisions and SafeSocial, our homegrown 13.6 MB local Instagram image classifier. Our results are deliberately mixed: Jev did not make our workloads faster, while the much smaller SafeSocial model works well for its narrow job. September 20, 2026 2026-09-20 WebBrain 36.8.0 Jev SafeSocial open model Hugging Face TypeSafe browser agent browser automation image classifier Instagram local AI EfficientNet-Lite0 WebBrain 36.8.0 Jev SafeSocial Hugging Face" data-tags="webbrain-36-8-0 jev safesocial hugging-face">
+      <article class="post-card" data-search="SmolSwarm-9B: Hugging Face&#39;s open recipe for training a model to be a swarm teammate SmolSwarm-9B: Hugging Face&#39;s open recipe for training a model to be a swarm teammate SmolSwarm-9B is not a bigger planner — it is a 9B teammate model fine-tuned on 4,119 of its own collaboration transcripts. On AoPS-400, four of them hit 76.0% where four base agents hit 67.7%, and the gains hold for teams of 8 and 16. Apache 2.0, open dataset, open training code, and Q4_K_M GGUF at 5.68 GB make it cheap to test as a parallel-verification unit. Hugging Face released SmolSwarm-9B on December 15, 2026: a 9B Qwen3.5 fine-tune trained on its own successful multi-agent collaborations, with a fully open recipe, Apache 2.0 weights, and GGUF quants from 5.68 GB. Four agents beat sixteen on the same math budget with 4.7x fewer tokens. December 22, 2026 2026-12-22 SmolSwarm SmolSwarm-9B multi-agent agent swarm Hugging Face Qwen3.5 self-distillation message board Legion GGUF local LLM Hugging Face multi-agent" data-tags="hugging-face multi-agent">
+      <a href="/blog/smolswarm-9b-swarm-recipe" class="post-card-link">
+        <div class="post-meta">December 22, 2026 &middot; 8 min read</div>
+        <div class="post-title">SmolSwarm-9B: Hugging Face&#39;s open recipe for training a model to be a swarm teammate</div>
+        <div class="post-excerpt">SmolSwarm-9B is not a bigger planner — it is a 9B teammate model fine-tuned on 4,119 of its own collaboration transcripts. On AoPS-400, four of them hit 76.0% where four base agents hit 67.7%, and the gains hold for teams of 8 and 16. Apache 2.0, open dataset, open training code, and Q4_K_M GGUF at 5.68 GB make it cheap to test as a parallel-verification unit.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/hugging-face" aria-label="Posts tagged Hugging Face">Hugging Face</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/multi-agent" aria-label="Posts tagged multi-agent">multi-agent</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Jev and SafeSocial arrive in WebBrain 36.8.0 Jev and SafeSocial arrive in WebBrain 36.8.0 WebBrain 36.8.0 adds two very different small-model features. Jev is a classifier-plus-LLM browser sidecar that did not produce a meaningful speedup in our tests. SafeSocial is our homegrown, public 13.6 MB local classifier that performs surprisingly well on moment-to-moment Instagram filtering. WebBrain 36.8.0 adds Jev for optional fast browser decisions and SafeSocial, our homegrown 13.6 MB local Instagram image classifier. Our results are deliberately mixed: Jev did not make our workloads faster, while the much smaller SafeSocial model works well for its narrow job. September 20, 2026 2026-09-20 WebBrain 36.8.0 Jev SafeSocial open model Hugging Face TypeSafe browser agent browser automation image classifier Instagram local AI EfficientNet-Lite0 WebBrain 36.8.0 Jev SafeSocial Hugging Face" data-tags="webbrain-36-8-0 jev safesocial hugging-face">
       <a href="/blog/webbrain-36-8-jev-safesocial" class="post-card-link">
         <div class="post-meta">September 20, 2026 &middot; 8 min read</div>
         <div class="post-title">Jev and SafeSocial arrive in WebBrain 36.8.0</div>
@@ -950,6 +988,9 @@
       <details class="wb-footer-usecases">
         <summary>Use cases<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
+          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
+          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
           <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
           <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
           <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
@@ -982,9 +1023,41 @@
         <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain on Hugging Face" title="WebBrain on Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
       </div>
     </div>
+    <div class="wb-footer-languages">
+      <span>Select language</span>
+      <a href="/blog/tag/hugging-face" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/tag/hugging-face" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/tag/hugging-face" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/tag/hugging-face" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/tag/hugging-face" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/tag/hugging-face" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/tag/hugging-face" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/tag/hugging-face" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/tag/hugging-face" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/tag/hugging-face" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/tag/hugging-face" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/tag/hugging-face" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/tag/hugging-face" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/tag/hugging-face" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/tag/hugging-face" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/tag/hugging-face" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/tag/hugging-face" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/tag/hugging-face" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/tag/hugging-face" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/tag/hugging-face" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/tag/hugging-face" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/tag/hugging-face" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
   </div>
 </footer>
 <!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
   <script>
     (function () {
       const btn = document.getElementById('theme-toggle');
@@ -1016,14 +1089,12 @@
   </script>
   <script>
     (function () {
-      const LOCALES = ["en","es","fr","tr","zh","ru","uk","ar","ja","ko","id","th","ms","tl","he"];
+      const ROUTES = {"en":"/blog/tag/hugging-face","hi":"/blog/hi/tag/hugging-face","es":"/blog/es/tag/hugging-face","fr":"/blog/fr/tag/hugging-face","tr":"/blog/tr/tag/hugging-face","zh":"/blog/zh/tag/hugging-face","ru":"/blog/ru/tag/hugging-face","uk":"/blog/uk/tag/hugging-face","ar":"/blog/ar/tag/hugging-face","ja":"/blog/ja/tag/hugging-face","ko":"/blog/ko/tag/hugging-face","id":"/blog/id/tag/hugging-face","th":"/blog/th/tag/hugging-face","ms":"/blog/ms/tag/hugging-face","tl":"/blog/tl/tag/hugging-face","he":"/blog/he/tag/hugging-face","pt":"/blog/pt/tag/hugging-face","vi":"/blog/vi/tag/hugging-face","bn":"/blog/bn/tag/hugging-face","fa":"/blog/fa/tag/hugging-face","nl":"/blog/nl/tag/hugging-face","de":"/blog/de/tag/hugging-face","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
-      sel.value = sel.dataset.current || 'en';
       sel.addEventListener('change', function () {
-        const target = sel.value;
-        if (!LOCALES.includes(target)) return;
-        window.location.href = target === 'en' ? '/' : '/' + target + '/';
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
       });
     })();
   </script>

@@ -1,3 +1,4 @@
+import { dictationCopy } from './locales/dictation-copy.mjs';
 import { decisionEnglish, decisionTranslations } from './locales/decision-copy.mjs';
 // Minimal i18n for WebBrain extension pages (sidepanel, settings, traces).
 // Reuse the page cache synchronously after the initial language choice.
@@ -15,6 +16,7 @@ import { flashcardTranslations } from './locales/flashcards-copy.mjs';
 import { permissionSkipTranslations } from './locales/permission-skip-copy.mjs';
 import { cloudBridgeTranslations } from './locales/cloud-bridge-copy.mjs';
 import { safeSocialEnglish, safeSocialTranslations } from './locales/safesocial-copy.mjs';
+import { responseShareEnglish, responseShareTranslations } from './locales/response-share-copy.mjs';
 import es from './locales/es.js';
 import fr from './locales/fr.js';
 import tr from './locales/tr.js';
@@ -37,12 +39,21 @@ import bn from './locales/bn.js';
 import fa from './locales/fa.js';
 import nl from './locales/nl.js';
 import de from './locales/de.js';
+import az from './locales/az.js';
+import bg from './locales/bg.js';
+import el from './locales/el.js';
+import ka from './locales/ka.js';
+import ku from './locales/ku.js';
+import ro from './locales/ro.js';
 import { providerGuideEnglish, providerGuideTranslations } from './locales/provider-guide-copy.mjs';
 import { pdfViewerEnglish, pdfViewerTranslations } from './locales/pdf-viewer-copy.mjs';
+import { inPageOverlayEnglish, inPageOverlayTranslations } from './locales/in-page-overlay-copy.mjs';
+import { setRecommendedActionsTranslator } from './recommended-actions-i18n.js';
 
-const DICTS = Object.fromEntries(Object.entries({ en, es, fr, tr, zh, ru, uk, ar, ja, ko, id, th, ms, tl, pl, he, hi, pt, vi, bn, fa, nl, de })
+const DICTS = Object.fromEntries(Object.entries({ en, es, fr, tr, zh, ru, uk, ar, ja, ko, id, th, ms, tl, pl, he, hi, pt, vi, bn, fa, nl, de, az, bg, el, ka, ku, ro })
   .map(([code, dict]) => [code, {
     ...dict,
+    ...dictationCopy(code),
     ...feedbackTranslations[code],
     ...(composerDeliveryTranslations[code] || {}),
     ...(permissionSkipTranslations[code] || {}),
@@ -53,7 +64,9 @@ const DICTS = Object.fromEntries(Object.entries({ en, es, fr, tr, zh, ru, uk, ar
     ...memcodeEnglish,
     ...providerGuideEnglish,
     ...pdfViewerEnglish,
+    ...inPageOverlayEnglish,
     ...safeSocialEnglish,
+    ...responseShareEnglish,
     ...captchaEnglish,
     ...settingsPresetsEnglish,
     ...settingsLayoutEnglish,
@@ -63,8 +76,10 @@ const DICTS = Object.fromEntries(Object.entries({ en, es, fr, tr, zh, ru, uk, ar
     ...(settingsPresetsTranslations[code] || {}),
     ...(settingsLayoutTranslations[code] || {}),
     ...(safeSocialTranslations[code] || {}),
+    ...(responseShareTranslations[code] || {}),
     ...(providerGuideTranslations[code] || {}),
     ...(pdfViewerTranslations[code] || {}),
+    ...(inPageOverlayTranslations[code] || {}),
   }]));
 const LS_KEY = 'wbLocale';
 const RTL_LOCALES = new Set(['ar', 'he', 'fa']);
@@ -74,20 +89,26 @@ export const LANGUAGES = [
   { code: 'zh', label: '中文', englishLabel: 'Chinese', flagCode: 'cn' },
   // English and Chinese stay pinned first; the rest are sorted by English name.
   { code: 'ar', label: 'العربية', englishLabel: 'Arabic', flagCode: 'sa' },
+  { code: 'az', label: 'Azərbaycanca', englishLabel: 'Azerbaijani', flagCode: 'az' },
   { code: 'bn', label: 'বাংলা', englishLabel: 'Bengali', flagCode: 'bd' },
+  { code: 'bg', label: 'Български', englishLabel: 'Bulgarian', flagCode: 'bg' },
   { code: 'nl', label: 'Nederlands', englishLabel: 'Dutch', flagCode: 'nl' },
   { code: 'tl', label: 'Filipino', englishLabel: 'Filipino', flagCode: 'ph' },
   { code: 'fr', label: 'Français', englishLabel: 'French', flagCode: 'fr' },
+  { code: 'ka', label: 'ქართული', englishLabel: 'Georgian', flagCode: 'ge' },
   { code: 'de', label: 'Deutsch', englishLabel: 'German', flagCode: 'de' },
+  { code: 'el', label: 'Ελληνικά', englishLabel: 'Greek', flagCode: 'gr' },
   { code: 'he', label: 'עברית', englishLabel: 'Hebrew', flagCode: 'il' },
   { code: 'hi', label: 'हिन्दी', englishLabel: 'Hindi', flagCode: 'in' },
   { code: 'id', label: 'Bahasa Indonesia', englishLabel: 'Indonesian', flagCode: 'id' },
   { code: 'ja', label: '日本語', englishLabel: 'Japanese', flagCode: 'jp' },
   { code: 'ko', label: '한국어', englishLabel: 'Korean', flagCode: 'kr' },
+  { code: 'ku', label: 'Kurdî', englishLabel: 'Kurdish (Kurmanji)', flagCode: 'ku' },
   { code: 'ms', label: 'Bahasa Melayu', englishLabel: 'Malay', flagCode: 'my' },
   { code: 'fa', label: 'فارسی', englishLabel: 'Persian', flagCode: 'ir' },
   { code: 'pl', label: 'Polski', englishLabel: 'Polish', flagCode: 'pl' },
   { code: 'pt', label: 'Português', englishLabel: 'Portuguese', flagCode: 'br' },
+  { code: 'ro', label: 'Română', englishLabel: 'Romanian', flagCode: 'ro' },
   { code: 'ru', label: 'Русский', englishLabel: 'Russian', flagCode: 'ru' },
   { code: 'es', label: 'Español', englishLabel: 'Spanish', flagCode: 'es' },
   { code: 'th', label: 'ไทย', englishLabel: 'Thai', flagCode: 'th' },
@@ -203,6 +224,7 @@ export function t(key, params) {
   }
   return s;
 }
+setRecommendedActionsTranslator(t);
 
 export function translationsForKey(key) {
   const fallback = DICTS.en[key];

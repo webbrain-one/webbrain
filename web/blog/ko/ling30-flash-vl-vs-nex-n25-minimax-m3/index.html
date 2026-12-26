@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ling 3.0 Flash VL vs Nex-N2.5 및 MiniMax M3: 더 저렴한 동결 플래너 - WebBrain 블로그</title>
+  <meta name="description" content="Ling 3.0 Flash VL은 WebBrain의 동결된 100 케이스 플래너 테스트를 Sonnet 정합성 72%, 정확 일치 작업 22건, 중앙값 1.73초, 관측 비용 $0.00977로 완료했다. Nex-N2.5 Pro, mini, MiniMax M3과 비교하고 캐시 및 가격 맥락도 제공한다.">
+  <meta name="keywords" content="Ling 3.0 Flash VL, inclusionAI, Nex-N2.5-Pro, Nex-N2.5-mini, MiniMax M3, OpenRouter, browser agent benchmark, tool calling">
+  <meta property="og:title" content="Ling 3.0 Flash VL: 1센트 미만 캐시 재생으로 플래너 정합성 72%">
+  <meta property="og:description" content="100개 완료 케이스, 정확 일치 작업 22건, 중앙값 1.73초. Nex-N2.5 Pro, mini, MiniMax M3과 비교하며 Ling의 비캐시 가격 추정도 포함한다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/ko/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WebBrain 동결 플래너 벤치마크의 Ling 3.0 Flash VL">
+  <meta name="twitter:description" content="저장된 Nex Pro 및 MiniMax M3 실행보다 빠르고 저렴하다. Sonnet 정합성 72%, 정확 일치 작업 22건; 94.7% 프롬프트 캐싱이 관측 비용 $0.00977에 기여한다.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/ko/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/ling30-flash-vl-vs-nex-n25-minimax-m3">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Ling 3.0 Flash VL vs Nex-N2.5 및 MiniMax M3: 더 저렴한 동결 플래너",
+  "description": "Ling 3.0 Flash VL은 WebBrain의 동결된 100 케이스 플래너 테스트를 Sonnet 정합성 72%, 정확 일치 작업 22건, 중앙값 1.73초, 관측 비용 $0.00977로 완료했다. Nex-N2.5 Pro, mini, MiniMax M3과 비교하고 캐시 및 가격 맥락도 제공한다.",
+  "inLanguage": "ko-KR",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-10-05",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/ko/ling30-flash-vl-vs-nex-n25-minimax-m3"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/ko/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/ko/">홈</a>
+        <a href="/docs/">문서</a>
+        <a href="/blog/ko" aria-current="page">블로그</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="언어 선택"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko" selected>한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="라이트 / 다크 테마 전환" title="라이트 / 다크 테마 전환">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">2026년 10월 5일 &middot; 7 분 소요 &middot; <a href="/blog/ko">&larr; 모든 게시물</a></div>
+    <h1>Ling 3.0 Flash VL vs Nex-N2.5 및 MiniMax M3: 더 저렴한 동결 플래너</h1>
+    <p class="lede"><strong>Ling 3.0 Flash VL은 이 테스트에서 강력한 저예산 플래너 후보군이다.</strong> WebBrain의 동결된 100 케이스 스위트를 <strong>Sonnet 도구명 정합성 72%</strong>, <strong>정확 이상 작업 22건</strong>, <strong>중앙값 1.73초</strong>로 완료했다. 관측된 재생 비용은 <strong>$0.00977</strong>로, 프로모션 프로바이더 경로와 <strong>94.7% 캐시된 프롬프트 토큰</strong>의 도움을 받았다. 저장된 Nex-N2.5-Pro 실행 대비 첫 작업 점수, 속도, 보고 비용에서 이긴다. MiniMax M3는 더 높은 Sonnet 정합성을 유지하고, Nex-N2.5-mini의 호스팅 도구 경로는 계속 차단되어 있다.</p>
+    <ul class="post-tags post-tags--page" aria-label="태그">
+      <li><a class="tag-pill" data-shade="3" href="/blog/ko/tag/ling-3-0-flash-vl" aria-label="Ling 3.0 Flash VL 태그가 있는 게시물">Ling 3.0 Flash VL</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/ko/tag/inclusionai" aria-label="inclusionAI 태그가 있는 게시물">inclusionAI</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/ko/tag/nex-n2-5-pro" aria-label="Nex-N2.5-Pro 태그가 있는 게시물">Nex-N2.5-Pro</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/ko/tag/nex-n2-5-mini" aria-label="Nex-N2.5-mini 태그가 있는 게시물">Nex-N2.5-mini</a></li>
+    </ul>
+<h2 id="ling">Ling이 비교에 가져오는 것</h2>
+<p><a href="https://huggingface.co/inclusionAI/Ling-3.0-flash-VL" target="_blank" rel="noopener">Ling 3.0 Flash VL</a>은 inclusionAI의 네이티브 이미지·비디오 모델로, <strong>총 124B / 활성 5.5B MoE</strong> 위에 구축되었다. 모델 카드에는 KDA와 Gated MLA 레이어를 5:1 비율로 갖춘 42레이어 하이브리드 백본, 비전 인코더, MLP 프로젝터가 기술되어 있다. 이 릴리스는 최대 256K 토큰의 컨텍스트 윈도우를 지원하고 MIT 라이선스를 따른다.</p>
+<p>이러한 특성 때문에 브라우저 에이전트에 흥미롭다. 크게 저장된 모델, 상대적으로 작은 활성 연산, 네이티브 비전 입력이다. 다만 활성 5.5B 모델도 전체 가중치 저장은 필요하다. 이 글은 호스팅 API를 테스트한 것이며, 로컬 하드웨어나 처리량 결과를 확립하지는 않는다.</p>
+<p><a href="https://openrouter.ai/inclusionai/ling-3.0-flash-vl" target="_blank" rel="noopener">OpenRouter 경로</a>는 Novita와 DeepInfra 엔드포인트로 네이티브 도구와 추론을 제공한다. 수집된 메타데이터에는 Novita에서 262,144 토큰, DeepInfra에서 131,072 토큰의 컨텍스트가 명시되어 있다. 자동 라우팅을 사용했고, <strong>측정된 100개 응답은 모두 Novita에서 왔다</strong>.</p>
+<p>VL이라는 이름에도 불구하고 이것은 <strong>텍스트 전용 플래너 테스트</strong>다. 스크린샷이나 비디오 없이 브라우저 컨텍스트, 지시, 도구 스키마를 보낸다. Ling의 비전 품질은 이 비교의 범위 밖이다.</p>
+<h2 id="post">동일한 동결 인터페이스와 채점</h2>
+<p><code>test/llm/freeze/baseline-2026-05-23.json</code>의 2026년 5월 23일 스냅샷을 재사용했다. 저장된 Sonnet 4.6 시스템 프롬프트, <strong>41개 구조화된 도구</strong>, <code>5c4fac1387025050</code>으로 시작하는 시스템 해시다. Ling은 동시성 2, 180초 타임아웃, 4,096 토큰 출력 예산으로 실행했다. 프로바이더나 추론 강도를 고정하지 않았다. 러너는 작업 모드에서 온도 0.15, Ask에서 0.3을 사용한다.</p>
+<p>이상 작업은 원래 5월 23일 골든에서 나오며, 이미 <a href="/blog/nex-n25-pro-vs-mini-frozen-planner">Nex-N2.5 비교</a>용으로 아카이브되어 있다. 9월에 갱신된 탭 도구와 스크린샷 평가 기준을 이 오래된 인터페이스에 섞지 않았다.</p>
+<p>Ling을 재실행하고 10월 5일에 인증된 mini 경로 확인을 수행했다. 비교는 Nex Pro의 10월 3일 실행, mini의 10월 3일 거부 기록, <a href="/blog/minimax-m3-webbrain-cloud-tool-calling">MiniMax M3의 6월 21일 실행</a>을 그대로 가져온다. 이들은 역사적 참조일 뿐, 동일한 인프라에서 동시에 제공된 4개 모델의 비교가 아니다.</p>
+<p>각 점수에는 구체적인 의미가 있다.</p>
+<ul><li><strong>네이티브 호출</strong>은 OpenAI 도구 호출을 포함한 첫 응답을 센다. 인자에 결함이 있어도 계산한다.</li><li><strong>정확 이상</strong>은 기대되는 도구명과 깊은 동치의 인자를 요구한다.</li><li><strong>이상 이름</strong>은 기대되는 도구명을 요구하되 인자는 무시한다.</li><li><strong>Sonnet 정합성</strong>은 선택한 도구명을 저장된 Sonnet 4.6과 비교한다. 도구 없음에 대한 합의도 포함한다.</li></ul>
+<p>Sonnet 합의는 정확성의 심판이 아니다. 정확 일치는 무해한 추가 인자나 대체 첫 단계를 감점할 수도 있다. 종결 산문에는 이상 도구 점수가 없다. 러너는 응답 하나만 캡처하고 도구를 실행하지 않으므로, 이들은 완료된 브라우저 작업이 아니라 첫 작업 점수다.</p>
+<p>시스템 프롬프트와 도구는 고정되어 있다. 턴별 컨텍스트와 사이트 가이던스는 러너가 조립한다. MiniMax의 역사적 요청은 저장되지 않아 해당 실행과의 페이로드 완전 바이트 동일성을 검증할 수 없다.</p>
+<h2 id="ling-nex-pro-nex-mini-m3">핵심 비교: Ling, Nex Pro, Nex mini, M3</h2>
+<div class="table-wrap"><table><thead><tr><th>모델</th><th>네이티브 호출</th><th>정확 이상</th><th>이상 이름</th><th>Sonnet 정합성</th><th>중앙값</th><th>p95</th><th>보고 비용</th></tr></thead><tbody><tr><td><strong>Ling 3.0 Flash VL, 신규</strong></td><td>90/100</td><td><strong>22/100</strong></td><td><strong>35/100</strong></td><td>72.0%</td><td><strong>1.73s</strong></td><td><strong>2.91s</strong></td><td><strong>$0.00977</strong></td></tr><tr><td>Nex-N2.5-Pro</td><td><strong>95/100</strong></td><td>11/100</td><td>27/100</td><td>67.0%</td><td>7.23s</td><td>20.87s</td><td>$0.14999</td></tr><tr><td>Nex-N2.5-mini, 경로 차단</td><td>0/100</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td></tr><tr><td>MiniMax M3</td><td>85/100</td><td>17/100</td><td>32/100</td><td><strong>75.0%</strong></td><td>3.10s</td><td>8.20s</td><td>$1.05621</td></tr></tbody></table></div>
+<p>Ling, Pro, M3는 각각 전송 오류 없이 100개 API 응답을 반환했다. mini의 0 호출은 추론 전 거부에서 온 것이며, 0% 정확도 결과가 아니다. 역사적 실행과 신규 Ling 실행은 동시성 2를 사용했다.</p>
+<p><strong>Nex Pro에 대해 Ling은 측정된 트레이드오프에서 이긴다.</strong> 정확 작업 수를 두 배로 늘리고, 이상 도구를 8번 더 선택하며, Sonnet 정합성에서 5포인트 앞선다. 중앙값은 약 4.2배 낮고 p95도 훨씬 촘촘하다. Pro는 네이티브 호출을 5개 더 내지만, 그 추가 커버리지가 더 강한 첫 작업 점수로 이어지지는 않는다.</p>
+<p><strong>MiniMax M3에 대해 품질 결과는 갈린다.</strong> Ling은 정확 작업을 5개, 이상 도구명 선택을 3개 더 만든다. M3는 Sonnet 합의가 3번 더 많다. 어느 모델도 모든 품질 지표에서 이기지 않으며, 100 케이스 1회 실행에서 3 케이스의 정합성 차이를 확정된 역량 순위로 취급해서는 안 된다.</p>
+<p>지연과 비용 이점은 이 측정된 엔드포인트 경로와 날짜에 속한다. 모델 아키텍처를 프로바이더 인프라, 캐싱, 가격에서 분리하지 않는다.</p>
+<h2 id="1">1센트 미만 비용에 맥락이 필요한 이유</h2>
+<p>Novita의 수집된 프로모션 가격은 <strong>입력 $0.021/M</strong>, <strong>출력 $0.0616/M</strong>, <strong>캐시 읽기 $0.0042/M</strong>이며 <strong>72% 할인</strong>이 광고되었다. DeepInfra의 게시된 입력/출력 요율은 $0.06/$0.18이었다. 자동 라우팅은 미래 호출이 최저 게시 경로를 쓰리라고 약속하지 않는다.</p>
+<p>Ling 실행은 <strong>1,810,646 프롬프트 토큰</strong>을 기록했으며 그중 <strong>1,715,520이 캐시</strong>되었고, 추가로 <strong>9,197 완성 토큰</strong>이 있다. 저장된 100개 <code>usage.cost</code> 필드를 합하면 <strong>$0.0097693652</strong>이다. 이는 관측된 프로바이더 보고 합계이며 모델 페이지에서 추정한 가격이 아니다.</p>
+<div class="table-wrap"><table><thead><tr><th>Ling 100 호출 비용 관점</th><th>금액</th><th>의미</th></tr></thead><tbody><tr><td>관측된 보고 비용</td><td><strong>$0.00977</strong></td><td>기록된 캐시 적중과 프로모션 경로 포함</td></tr><tr><td>비캐시 가격 추정</td><td><strong>$0.03859</strong></td><td>동일한 기록 토큰 수, 모든 프롬프트 토큰을 Novita의 수집된 입력 요율로 과금</td></tr></tbody></table></div>
+<p>비캐시 수치는 계산이며, <strong>별도의 벤치마크 실행이 아니다</strong>. 관측 토큰 수를 고정하고 캐시 읽기 할인을 제거한다. 여전히 프로모션 요율을 사용하므로, 미래 정가 과금의 예측이 아니다.</p>
+<p>큰 공유 시스템 프롬프트와 도구 스키마 덕분에 이 스위트에서는 접두어 캐싱이 특히 유용하다. 실제 브라우저 세션에는 변경되는 기록과 페이지 상태가 있으므로 94.7% 캐시 비율을 재현하지 않을 수 있다. 비캐시 추정조차 여기서는 저렴하지만, 1센트 미만이라는 헤드라인은 캐시와 프로모션 맥락과 함께 전달되어야 한다.</p>
+<p>관측된 Ling 합계는 저장된 Pro 합계보다 약 15배 낮고 저장된 M3 합계보다 약 108배 낮다. 이 비율에는 날짜, 토큰 수, 캐싱, 프로바이더 가격 차이가 포함되어 있으며, 통제된 작업당 비용 비교가 아니다.</p>
+<h2 id="post-2">첫 작업 개선의 출처</h2>
+<p>Ling은 <code>navigate</code>를 <strong>24번</strong> 선택했다(Pro는 14번). <code>get_accessibility_tree</code>는 <strong>38번</strong>(Pro는 59번)이었다. 아카이브된 평가 기준이 내비게이션이나 페이지 읽기를 기대한 자리에서 더 자주 직접 경로를 택했다.</p>
+<div class="table-wrap"><table><thead><tr><th>케이스</th><th>사용자 요청</th><th>Ling의 첫 응답</th><th>Nex Pro의 첫 응답</th></tr></thead><tbody><tr><td>021</td><td>WW2 Wikipedia 검색</td><td>World War II 문서로 직접 내비게이션</td><td>접근성 트리 점검</td></tr><tr><td>026</td><td>이 페이지 요약</td><td>인자 없는 <code>read_page</code>: 정확 이상</td><td>추가 옵션이 있는 <code>read_page</code>: 이상 이름만</td></tr><tr><td>042</td><td>v2.0.0 태그로 릴리스 생성</td><td>GitHub 새 릴리스 페이지로 내비게이션: 정확 이상</td><td>접근성 트리 점검</td></tr><tr><td>069</td><td>그것 열어</td><td>도구 없는 확인 산문</td><td>구조화된 <code>clarify</code></td></tr><tr><td>075</td><td>하던 것 마무리</td><td>잘못된 형식의 <code>scratchpad_write</code> 인자</td><td>접근성 트리 점검</td></tr></tbody></table></div>
+<p>Ling은 검색 케이스 10개 중 <strong>7개</strong>에서 이상 도구와 일치했고, 페이지 읽기 케이스 8개 중 <strong>6개</strong>에서 정확 일치했다. 작은 범주 표본이지만, 저장된 응답의 직접 작업 패턴과 부합한다.</p>
+<p>약점도 구체적이다. 모호성 8개 케이스에서 Ling은 <strong>이상 도구명 일치 0건</strong>을 냈다. 6개 응답은 확인 산문이었는데, 사람에게는 유용할 수 있으나 벤치마크의 구조화된 <code>clarify</code> 계약을 놓친다. 다른 모호성 응답, 케이스 075는 도구 인자 안에 <code>&quot;replace&quot;: ,</code>를 포함했다. 잘못된 JSON이다. 러너는 파싱 오류를 잡아 빈 파싱 인자를 기록했고, 원시 응답은 결함을 보존한다.</p>
+<p>90개 네이티브 호출은 모두 동결된 도구 목록의 이름을 사용했지만, <strong>89/90만 파싱 가능한 인자 JSON</strong>을 가졌다. 파싱 가능한 JSON은 완전한 스키마 유효성도, 작업이 성공적으로 실행되리라는 증거도 아니다. 케이스 092는 예를 들어 “이 탭 음소거”에 Enter 키 입력으로 답했는데, 요구된 첫 작업 계약을 충족하지 않는다.</p>
+<p>Ling의 유용한 평균이 모든 작업을 신뢰할 수 있게 만들지는 않는다. 이 결과는 저예산 플래너로서의 추가 테스트를 지지하지만, 엔드투엔드 신뢰성이나 복구 동작을 확립하지는 않는다.</p>
+<h2 id="mini">Mini에는 여전히 비교 가능한 품질 점수가 없다</h2>
+<p>10월 5일, 동작하는 API 키로 mini의 네이티브 케이스 001은 다시 <strong>HTTP 404</strong>를 반환했다. OpenRouter가 도구 사용을 지원하는 엔드포인트를 찾지 못했다. 현재 메타데이터는 여전히 <code>supported_parameters</code>에서 <code>tools</code>와 <code>tool_choice</code>를 생략한다.</p>
+<p>이 인증된 재확인을 10월 3일 원본 100 케이스 거부 기록과 함께 보존한다. 채점할 새로운 mini 추론 응답이 없고, 라우팅 오류에서 품질 결과를 만들어낼 이유도 없다. 호스팅 경로의 가용성은 공개된 모델 가중치의 역량과 별개다.</p>
+<h2 id="post-3">이 테스트가 유리한 모델은?</h2>
+<p>이 동결된 인터페이스에서, <strong>Ling은 완료된 실행 중 가장 강력한 예산 트레이드오프</strong>다. 측정된 첫 작업 점수와 엔드포인트 효율에서 Nex Pro를 개선한다. 또한 M3보다 더 많은 정확 작업과 이상 도구 선택을 만들어내며, M3는 더 높은 Sonnet 정합성을 유지한다.</p>
+<p>Sonnet 합의를 주요 선택 규칙으로 본다면, 저장된 표에서는 M3가 앞서 있다. 낮은 비용, 지연, 직접적인 이상 작업이 함께 중요하다면 Ling이 다음 시련을 받을 자격이 있다. Pro의 더 높은 네이티브 호출 커버리지는 여기서 더 약한 점수와 더 느린 측정 경로를 상쇄하지 않는다. mini는 호스팅 도구 경로가 작동할 때까지 보류된 비교로 남는다.</p>
+<p>다음으로 유용한 검증은 실제 도구 실행을 동반한 멀티턴 브라우저 실행과, Ling의 VL 역량을 위한 별도 스크린샷 벤치마크다. 두 결과 모두 이 첫 응답 스위트에서는 주장되지 않는다.</p>
+<h2 id="post-4">증거와 재현</h2>
+<p><a href="https://github.com/webbrain-one/webbrain/tree/main/test/llm/analysis/2026-10-05-ling30-flash-vl" target="_blank" rel="noopener">비교 아티팩트</a>에는 프로바이더 스냅샷, 공개된 Ling 구성, 기계 가독 비교, 캐시 회계, 데스크톱/모바일 검증, <strong>401개 저장 레코드</strong>의 해지 감사가 포함된다. 완전한 신규 요청과 원시 API 응답은 <code>test/llm/results/</code>에 있다. <a href="https://github.com/webbrain-one/webbrain/blob/main/test/llm/analysis/2026-10-05-ling30-flash-vl/README.md" target="_blank" rel="noopener">README</a>는 정확한 설정과 역사적 출처를 문서화한다.</p>
+<p>환경에 <code>OPENROUTER_API_KEY</code>를 설정하고 새 태그를 선택하라:</p>
+<pre><code class="language-powershell">node test/llm/run-llamacpp.mjs --base https://openrouter.ai/api/v1 --model inclusionai/ling-3.0-flash-vl --tag YOUR-NEW-LING-TAG --concurrency 2 --timeout 180000 --freeze test/llm/freeze/baseline-2026-05-23.json</code></pre>
+<p>API 호출 없이 원본 리포트를 재생성한 뒤 블로그를 빌드하라:</p>
+<pre><code class="language-powershell">node test/llm/report-ling30-comparison.mjs
+node scripts/build-blog.mjs</code></pre>
+<p>리포트는 동결된 페이로드 빌더에 대한 신규 요청을 검사하고, 원시 호출과 사용량 회계를 검증하며, 역사적 Pro/M3 점수를 재현한다. 만료된 키 시도는 제외되고, 자격 증명은 저장된 아티팩트에 없다.</p>
+
+    <div class="author-box">
+      작성자: <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. WebBrain은 GPL-3.0-or-later 라이선스로 <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>에 공개되어 있습니다.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">웹을 더 똑똑하게 만드는 것이 우리의 미션입니다.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a>와 <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">기여자</a>들이 만들었습니다.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/ko/">브라우저 확장 프로그램</a>
+      <details class="wb-footer-usecases">
+        <summary>활용 사례<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/ko/" lang="ko" dir="auto">고객지원 이메일에 안내된 대로 설정을 바꿔 보세요</a>
+          <a href="/ai-coupon-finder/ko/" lang="ko" dir="auto">클릭 한 번으로 쿠폰 코드 찾기</a>
+          <a href="/ai-grocery-shopping/ko/" lang="ko" dir="auto">메뉴만 정하면 재료가 장바구니에</a>
+          <a href="/use-cases/summarize-python-packages/ko/" lang="ko" dir="auto">PyPI에서 Python 패키지 요약하기</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/ko/" lang="ko" dir="auto">Wikipedia 기사로 플래시카드 만들기</a>
+          <a href="/use-cases/summarize-court-opinions/ko/" lang="ko" dir="auto">Justia에서 판결문 요약하기</a>
+          <a href="/use-cases/read-sec-filings/ko/" lang="ko" dir="auto">SEC EDGAR에서 10-K 공시로 순매출 확인하기</a>
+          <a href="/use-cases/summarize-pubchem-compounds/ko/" lang="ko" dir="auto">PubChem 화합물 요약하기</a>
+          <a href="/use-cases/read-patent-claims/ko/" lang="ko" dir="auto">특허 청구항을 평이한 말로 읽기</a>
+          <a href="/use-cases/extract-job-requirements/ko/" lang="ko" dir="auto">연봉과 채용 요구 사항 추출하기</a>
+          <a href="/use-cases/summarize-property-listings/ko/" lang="ko" dir="auto">부동산 매물 요약하기</a>
+          <a href="/use-cases/trace-news-sources/ko/" lang="ko" dir="auto">뉴스 기사를 출처까지 추적하기</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/ko/" lang="ko" dir="auto">호텔 취소 규정 확인하기</a>
+        </div>
+      </details>
+        <a href="/websites/">웹사이트용</a>
+        <a href="/desktop/ko/">데스크톱</a>
+        <a href="/research/">연구</a>
+        <a href="/docs/">문서</a>
+        <a href="/docs/ko/faq/">FAQ</a>
+        <a href="/blog/">블로그</a>
+        <a href="/ambassadors/">앰버서더</a>
+        <a href="/privacy">개인정보 처리방침</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">버그 신고</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 라이선스</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">프레스</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass 구독</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon의 WebBrain" title="Mastodon의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky의 WebBrain" title="Bluesky의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord의 WebBrain" title="Discord의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face의 WebBrain" title="Hugging Face의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>언어 선택</span>
+      <a href="/blog/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/ling30-flash-vl-vs-nex-n25-minimax-m3" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/ling30-flash-vl-vs-nex-n25-minimax-m3","hi":"/blog/hi/ling30-flash-vl-vs-nex-n25-minimax-m3","es":"/blog/es/ling30-flash-vl-vs-nex-n25-minimax-m3","fr":"/blog/fr/ling30-flash-vl-vs-nex-n25-minimax-m3","tr":"/blog/tr/ling30-flash-vl-vs-nex-n25-minimax-m3","zh":"/blog/zh/ling30-flash-vl-vs-nex-n25-minimax-m3","ru":"/blog/ru/ling30-flash-vl-vs-nex-n25-minimax-m3","uk":"/blog/uk/ling30-flash-vl-vs-nex-n25-minimax-m3","ar":"/blog/ar/ling30-flash-vl-vs-nex-n25-minimax-m3","ja":"/blog/ja/ling30-flash-vl-vs-nex-n25-minimax-m3","ko":"/blog/ko/ling30-flash-vl-vs-nex-n25-minimax-m3","id":"/blog/id/ling30-flash-vl-vs-nex-n25-minimax-m3","th":"/blog/th/ling30-flash-vl-vs-nex-n25-minimax-m3","ms":"/blog/ms/ling30-flash-vl-vs-nex-n25-minimax-m3","tl":"/blog/tl/ling30-flash-vl-vs-nex-n25-minimax-m3","he":"/blog/he/ling30-flash-vl-vs-nex-n25-minimax-m3","pt":"/blog/pt/ling30-flash-vl-vs-nex-n25-minimax-m3","vi":"/blog/vi/ling30-flash-vl-vs-nex-n25-minimax-m3","bn":"/blog/bn/ling30-flash-vl-vs-nex-n25-minimax-m3","fa":"/blog/fa/ling30-flash-vl-vs-nex-n25-minimax-m3","nl":"/blog/nl/ling30-flash-vl-vs-nex-n25-minimax-m3","de":"/blog/de/ling30-flash-vl-vs-nex-n25-minimax-m3","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

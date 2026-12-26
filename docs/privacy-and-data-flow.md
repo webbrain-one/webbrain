@@ -4,6 +4,156 @@
 
 ## What Leaves the Browser
 
+### Microphone dictation
+
+Clicking the microphone asks permission for the chosen destination before
+recording. Settings → Speech can forget that permission, choose browser
+speech recognition (provider and offline behavior depend on the browser),
+or set an OpenAI-compatible speech URL, model and optional key. Use HTTPS
+except for loopback. A failed custom provider never forwards audio elsewhere.
+If unset, dictation uses WebBrain Cloud with the device ID and an explicit
+audio consent header. Cloud sends the audio and static product vocabulary to
+OpenAI for transcription. Compass usage applies. Firefox also requests the
+optional identifying information and communications permissions when supported.
+
+With remembered Cloud consent, hovering over the microphone or focusing it
+with the keyboard for 150 ms can prepare a connection to Cloud and OpenAI.
+Cloud receives the device ID, consent header and product vocabulary. The
+microphone stays off and no audio is sent until you start dictation. An idle
+connection closes after six seconds. A ticket counts toward the request limit
+and can temporarily reserve quota (up to 30 seconds for an unredeemed ticket).
+There is no audio charge for an unused connection. Forgetting the permission
+in Settings → Speech cancels preparation.
+
+Select **WebBrain Companion · Whisper** to use a model installed in
+Companion → Models → Offline dictation. This choice always uses the local
+service even if a custom transcription URL is saved. Only the configured
+loopback port is used, default 8327. If Companion or Whisper is unavailable
+recording does not start. The microphone audio stays on this computer.
+The selected dictation language is stored locally in the browser profile.
+An explicit selection sends its language code with each WAV to Companion.
+Auto leaves language detection to the local model. On Windows x64, the
+extension can send 1.25 seconds of audible input to the same local service
+for early detection. Companion keeps a confident language code in memory
+for that recording only. The final request consumes the code. Starting a
+different recording's transcription or unloading the idle worker also
+clears it. The browser setting remains Auto.
+
+After microphone access is granted, Chrome and Firefox can send an empty
+preparation request to the local Companion. On Windows x64 and Apple Silicon
+the model stays in memory for up to two minutes after use. The worker does
+not open the microphone. Only the browser captures audio.
+
+While recording, Chrome and Firefox send overlapping WAV clips of up to
+10 seconds to the same loopback endpoint for provisional text. When the
+local worker confirms CUDA, the browser can send an additional early
+preview after 1.3 seconds of audible input. The browser keeps this device
+hint only for the current recording. A random ID links language detection,
+previews and the final request for one recording. The ID stays in
+memory and is sent only to Companion. A timeout disables previews for the
+rest of that recording. Stop cancels the pending preview and sends the
+complete recording to Companion for the final transcript. Companion can
+finish an ongoing language check for that same request. Cancelling the
+recording discards the preview and stops further requests. Audio already
+sent may have been processed locally.
+
+The optional Windows CUDA download starts only when requested in the
+Companion panel and uses generated silence for setup. GPU fallback stays
+on the local CPU.
+Sending the finished text to a chat provider is a separate action.
+
+Cloud dictation opens a single-use ticket and streams 100 ms PCM frames over
+WSS through Compass to OpenAI while you speak. The service meters forwarded
+audio even if cancelled. Partial words appear only in the preview. If the live
+route is absent or explicitly disabled, the same destination gets one WAV
+after stop. No fallback after a stream starts. Custom endpoints receive the
+WAV only after recording.
+
+Recordings are bounded to two minutes in memory. Press the microphone again
+to finish, or Escape to cancel. Closing the panel or switching tabs cancels.
+Only the final text enters the editable draft. Review it before sending.
+No microphone data goes to chat, research or trace uploads through dictation.
+Submitted text follows the normal chat and history settings.
+
+### Companion voice commands
+
+On macOS, enable the offline shortcut in Companion for the current session.
+Copy a pairing key from Companion into **Settings → Speech** in one profile.
+The extension keeps the key in local storage. Clear it there to stop polling
+or revoke it in Companion to invalidate all copies. The extension uses this
+key to authenticate loopback polls and replies. Neither the key nor the
+shortcut recording is sent over this connection.
+
+Hold **Control + Shift + Space** outside the browser and release after
+speaking. Whisper runs locally. When a supported WebBrain browser (Chrome,
+Firefox, Murshid, Brave, Arc, Edge, etc.) is frontmost, Companion yields
+**Control + Shift + Space** without recording so the browser extension opens
+its own in-page overlay microphone directly (using the speech engine chosen in
+the extension). Switching away from the browser immediately restores
+Companion's shortcut without using keyboard monitoring or event taps.
+Exact tab and scroll shortcuts (when invoked via Companion) run in a focused,
+non-private browser window. Explicit Ask, Act and Desktop requests go
+straight to their respective review flows.
+
+WebBrain Compass is the default language and vision model. When the
+shortcut is enabled, Companion automatically sends unmatched command text
+to Compass for classification. The classifier receives no audio, screenshots
+or list of installed apps. Requests to the dedicated Compass voice endpoint
+include the device ID and count against the device's weekly quota. This
+works on Free without exposing general chat to other apps. Choose another
+provider, a local model or **Off** under **Offline dictation → Command models**.
+The two preferences persist independently across restarts. Companion never
+falls back to another provider automatically.
+
+Tab changes, scrolling and
+unambiguous launches of regular apps in standard locations can run
+immediately. An unclear classification stops without executing a command.
+
+Ask and Act requests need a visible WebBrain panel with an empty draft.
+Review or edit the request before sending it to the normal chat flow. Changing
+tabs, navigating or leaving the panel dismisses the review. Browser pairing
+does not enable the microphone, install a model or authorize desktop control.
+
+On macOS 14 or later, desktop control uses a separate vision model and
+requires Accessibility and screen recording permission. **Send once** shares
+one window image, the app identifier, the task and the action history
+(including inserted text and approved notes) with the selected provider.
+**Switch window** skips sending the current preview. The picker lists apps
+and windows locally. A unique open window can gain focus automatically.
+Sharing its contents always requires a new preview and approval. Verified
+scrolling can run directly. Pressing buttons, changing text and carrying
+a note between windows require separate approval. Use **×** or **Escape**
+to stop the current command.
+
+### Page actions and saved selections
+
+**Show on page**, section navigation, link previews, citation formatting and
+copying use local document data. Previewing a link does not request its target.
+Asking about a section, checking a claim or requesting a link summary starts
+a read-only Ask turn. These requests can send the selected context to the
+configured provider and access sources through the usual permission checks.
+
+Expanding **More paper actions** only reveals the available prompts. Choosing
+one starts a read-only Ask turn. The reading path and follow-up prompts ask the
+model to search public indexes such as OpenAlex using published titles or
+public identifiers. Paper recognition uses the tab URL locally.
+
+**Explain an area** uses the viewport screenshot path, including the user's
+redaction preference. The preview stays in the panel. Only the accepted
+crop is attached to the draft. Sending it uses the usual image attachment
+and conversation history rules.
+
+**Save selection** stores up to 100 passages of 8,000 characters each under
+`wbSavedSelections` in browser local storage. Records include the selection,
+title, timestamp, and a source URL and PDF page when available. Private
+windows cannot save or browse selections. Source links omit credentials,
+most query parameters and some private addresses. Selected text and titles
+can still contain sensitive information.
+
+**Compare** sends the chosen passages and their source details to the model
+in a selection-only Ask turn. The saved list is separate from chat history.
+Deleting an entry does not remove earlier chats or clipboard copies.
+
 ### LLM Provider Requests
 
 The user's message, the current page content (AX tree, screenshot, or extracted text), and the tool-call history are sent to the **configured LLM provider** on every turn.
@@ -243,7 +393,13 @@ Strict Secret Mode disables judging; offline loopback decisions remain available
 ### WebBrain Compass improvement data
 
 Help Improve WebBrain is available under Settings → Advanced and is
-on by default. When it is on, WebBrain may retain eligible Compass prompts, model
+off by default in Chrome, Firefox and Murshid. Users can opt in during
+onboarding or in Settings. Updates preserve saved choices. Only the boolean
+value `true` enables sharing. Missing or invalid preferences keep it off.
+Sharing consent stays local to the profile. Restoring a settings backup,
+including one from a version that enabled sharing by default, cannot grant consent.
+
+When it is on, WebBrain may retain eligible Compass prompts, model
 responses, relevant page text, tool calls, browser-agent actions, feedback, and
 task outcome information for evaluation, development, improvement, fine-tuning,
 training, safety, and browser-automation research. Screenshots and uploaded
@@ -319,9 +475,9 @@ extension to retain one bounded terminal tool call/result and the final run
 status in a local durable outbox until the Compass improvement endpoint
 acknowledges it. Delivery is retried on a later Compass run after transient
 network/server failures. The outbox is not created for local or bring-your-own
-providers, and disabling Help Improve stops new terminal records; any older
-queued records are sent with the disabled preference so the server discards
-them and the client can remove them.
+providers. Disabling Help Improve stops new terminal records. When the
+extension checks the queue with sharing off, it discards pending records
+locally without uploading them.
 
 Current clients explicitly send `X-WebBrain-Help-Improve: 1` or `0`. Older
 WebBrain Compass clients that send neither the preference header nor a session id

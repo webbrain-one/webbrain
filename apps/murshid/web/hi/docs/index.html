@@ -1,0 +1,251 @@
+<!doctype html>
+<!-- Written by scripts/i18n/build.mjs from web/docs/index.html and scripts/i18n/hi.json: edit those, then run npm run web:i18n. -->
+<html lang="hi" data-hero="yellow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murshid दस्तावेज़ — लेआउट, ⌘T WebBrain, एडब्लॉक और स्थानीय MCP</title>
+<meta name="description" content="Murshid की पूरी गाइड: Classic Chrome और Arc साइडबार, ⌘T में WebBrain, टैब स्लीपिंग, HTTPS-Only, विज्ञापन अवरोध और स्थानीय MCP (--mcp)।">
+<meta name="theme-color" content="#e2aa3a">
+<script>
+  try {
+    if (localStorage.getItem('murshid-hero') === 'red') {
+      document.documentElement.dataset.hero = 'red';
+      document.querySelector('meta[name="theme-color"]').content = '#9e1b2b';
+    }
+  } catch {}
+</script>
+<meta property="og:title" content="Murshid दस्तावेज़ और एजेंट गाइड">
+<meta property="og:description" content="Classic Chrome या Arc साइडबार, ⌘T में WebBrain, Strict एडब्लॉक, HTTPS-Only और स्थानीय MCP नियंत्रण।">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Murshid">
+<meta property="og:url" content="https://murshid.one/hi/docs/">
+<meta property="og:image" content="https://murshid.one/art/murshid-social.png">
+<meta property="og:locale" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://murshid.one/hi/docs/">
+<link rel="alternate" hreflang="en" href="https://murshid.one/docs/">
+<link rel="alternate" hreflang="tr" href="https://murshid.one/tr/docs/">
+<link rel="alternate" hreflang="ar" href="https://murshid.one/ar/docs/">
+<link rel="alternate" hreflang="fa" href="https://murshid.one/fa/docs/">
+<link rel="alternate" hreflang="hi" href="https://murshid.one/hi/docs/">
+<link rel="alternate" hreflang="az" href="https://murshid.one/az/docs/">
+<link rel="alternate" hreflang="he" href="https://murshid.one/he/docs/">
+<link rel="alternate" hreflang="el" href="https://murshid.one/el/docs/">
+<link rel="alternate" hreflang="ru" href="https://murshid.one/ru/docs/">
+<link rel="alternate" hreflang="uk" href="https://murshid.one/uk/docs/">
+<link rel="alternate" hreflang="ku" href="https://murshid.one/ku/docs/">
+<link rel="alternate" hreflang="bg" href="https://murshid.one/bg/docs/">
+<link rel="alternate" hreflang="ro" href="https://murshid.one/ro/docs/">
+<link rel="alternate" hreflang="ka" href="https://murshid.one/ka/docs/">
+<link rel="alternate" hreflang="x-default" href="https://murshid.one/docs/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .55 0"/>
+    </filter>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">सामग्री पर जाएँ</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="../" aria-label="Murshid होम">
+    <img src="../../art/murshid-icon.svg" alt="" width="34" height="34">
+    <span lang="en">Murshid</span>
+    <span class="badge" title="Murshid एक डेवलपमेंट प्रीव्यू है">प्रीव्यू</span>
+  </a>
+  <div class="nav-end">
+    <a class="nav-link" href="../arc/">Arc उपयोगकर्ताओं के लिए</a>
+    <a class="nav-link" href="./" aria-current="page">दस्तावेज़</a>
+    <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="GitHub पर Murshid"><svg><use href="#i-github"/></svg></a>
+    <a class="button small" href="../#get"><span>Murshid पाएँ</span></a>
+    <details class="lang" data-lang>
+      <summary aria-label="भाषा: हिन्दी"><svg><use href="#i-globe"/></svg><span lang="en" data-lang-code>HI</span></summary>
+      <ul>
+        <li><a href="../../docs/" hreflang="en" lang="en" data-lang-link="en">English</a></li>
+        <li><a href="../../tr/docs/" hreflang="tr" lang="tr" data-lang-link="tr">Türkçe</a></li>
+        <li><a href="../../ar/docs/" hreflang="ar" lang="ar" dir="rtl" data-lang-link="ar">العربية</a></li>
+        <li><a href="../../fa/docs/" hreflang="fa" lang="fa" dir="rtl" data-lang-link="fa">فارسی</a></li>
+        <li><a href="./" hreflang="hi" lang="hi" data-lang-link="hi" aria-current="page">हिन्दी</a></li>
+        <li><a href="../../az/docs/" hreflang="az" lang="az" data-lang-link="az">Azərbaycanca</a></li>
+        <li><a href="../../he/docs/" hreflang="he" lang="he" dir="rtl" data-lang-link="he">עברית</a></li>
+        <li><a href="../../el/docs/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
+        <li><a href="../../ru/docs/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
+        <li><a href="../../uk/docs/" hreflang="uk" lang="uk" data-lang-link="uk">Українська</a></li>
+        <li><a href="../../ku/docs/" hreflang="ku" lang="ku" data-lang-link="ku">Kurdî</a></li>
+        <li><a href="../../bg/docs/" hreflang="bg" lang="bg" data-lang-link="bg">Български</a></li>
+        <li><a href="../../ro/docs/" hreflang="ro" lang="ro" data-lang-link="ro">Română</a></li>
+        <li><a href="../../ka/docs/" hreflang="ka" lang="ka" data-lang-link="ka">ქართული</a></li>
+      </ul>
+    </details>
+    <button class="hue" type="button" data-hue aria-pressed="false" aria-label="शीर्ष लाल दिखाएँ" title="शीर्ष लाल करें" data-to-red="शीर्ष लाल करें" data-to-yellow="शीर्ष पीला करें"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="subhero" aria-labelledby="docs-hero-title">
+  <div class="hero-grain" aria-hidden="true"><svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
+  <div class="hero-rays" aria-hidden="true"></div>
+  <div class="subhero-inner">
+    <p class="eyebrow">संदर्भ और एजेंट्स</p>
+    <h1 id="docs-hero-title"><em>Murshid</em> के भीतर।</h1>
+    <p class="lede">कैसे Murshid परिचित Chromium ब्राउज़िंग, वैकल्पिक Arc कार्यक्षेत्र, <code>⌘T</code> WebBrain एकीकरण, सुरक्षा और स्थानीय MCP नियंत्रण को जोड़ता है।</p>
+    <div class="cta">
+      <a class="button" href="#mcp"><span>स्थानीय MCP सेटअप</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
+      <a class="button ghost" href="../arc/">Arc से आ रहे हैं?</a>
+    </div>
+  </div>
+</section>
+
+<div class="border-band" aria-hidden="true"></div>
+
+<div class="docs-shell">
+  <aside class="docs-toc" aria-label="Documentation sections">
+    <h2>विषय-सूची</h2>
+    <ul>
+      <li><a href="#layouts">Chrome और Arc लेआउट</a></li>
+      <li><a href="#command-bar">कमांड बार और WebBrain</a></li>
+      <li><a href="#tabs">टैब, स्लीप, Peek और Boosts</a></li>
+      <li><a href="#privacy">एडब्लॉक, HTTPS-Only और गोपनीयता</a></li>
+      <li><a href="#mcp">बाहरी एजेंट्स (स्थानीय MCP)</a></li>
+      <li><a href="#shortcuts">कीबोर्ड शॉर्टकट</a></li>
+    </ul>
+  </aside>
+
+  <div class="docs-main">
+    <section class="doc-card" id="layouts">
+      <p class="num">01 · व्यवस्था</p>
+      <h2>Classic Chrome या Arc साइडबार</h2>
+      <p>पहली बार लॉन्च पर Murshid आपकी पसंद पूछता है और बिना टैब बंद किए <code>murshid://settings</code>, View मेनू या <code>&gt;</code> से स्विच करने देता है।</p>
+      <ul>
+        <li><strong>Classic Chrome:</strong> क्षैतिज टैब पट्टी, रंगीन टैब समूह और डॉक किया गया WebBrain साइड पैनल।</li>
+        <li><strong>Arc साइडबार:</strong> Spaces, पसंदीदा, पिन किए गए URL और फ़ोल्डर, Today टैब और <strong>24 घंटे का ऑटो-आर्काइव</strong>।</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="command-bar">
+      <p class="num">02 · ⌘T + ओम्निबॉक्स</p>
+      <h2>एक बार में खोज, कमांड और WebBrain</h2>
+      <p>कहीं भी <code>Cmd/Ctrl+L</code> या <code>Cmd/Ctrl+K</code> दबाएँ — और Arc साइडबार मोड में <code>Cmd/Ctrl+T</code> सीधे कमांड बार खोलता है।</p>
+      <ul>
+        <li><strong>WebBrain Ask और Act:</strong> सीधे साइड पैनल को प्रॉम्प्ट भेजने के लिए <code>@</code>, <code>?</code>, <code>/ask</code> या <code>/act</code> से शुरू करें (या <strong>WebBrain से पूछें</strong> चुनें)।</li>
+        <li><strong>Tab पर साइट खोज:</strong> <code>yt</code>, <code>gh</code>, <code>wiki</code>, <code>mdn</code>, <code>npm</code>, <code>reddit</code>, <code>g</code> या <code>ddg</code> लिखकर <kbd>Tab</kbd> दबाएँ।</li>
+        <li><strong>त्वरित मोड:</strong> ब्राउज़र कमांड के लिए <code>&gt;</code> या खुले टैब फ़िल्टर करने के लिए <code>%</code> लिखें; स्थानीय रैंकिंग चयन से सीखती है।</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="tabs">
+      <p class="num">03 · टैब और कैनवास</p>
+      <h2>स्लीपिंग टैब, Peek, Boosts और Easels</h2>
+      <ul>
+        <li><strong>टैब स्लीपिंग:</strong> निष्क्रिय पृष्ठभूमि टैब 30 मिनट में फ़्रीज़ और 4 घंटे में डिस्कार्ड होकर क्लिक पर पुनः जागते हैं।</li>
+        <li><strong>सेशन रीस्टोर:</strong> परमाणु स्नैपशॉट रीस्टार्ट के बाद विंडो, आकार, समूह और Spaces बहाल करते हैं (गुप्त विंडो को छोड़कर)।</li>
+        <li><strong>Peek (<code>Shift+क्लिक</code>):</strong> लिंक को फ़्लोटिंग कार्ड में खोलता है; <kbd>Esc</kbd> बंद करता है और <kbd>Cmd/Ctrl+O</kbd> टैब बनाता है।</li>
+        <li><strong>Boosts और Easels:</strong> <code>murshid://boost</code> में CSS/JS और Shadow-DOM ज़ैपर, तथा <code>murshid://easel</code> में स्थानीय नोट्स व स्केच।</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="privacy">
+      <p class="num">04 · सुरक्षा</p>
+      <h2>एडब्लॉक मोड, HTTPS-Only और गुप्त विंडो</h2>
+      <ul>
+        <li><strong>एड ब्लॉकिंग:</strong> प्रति-साइट शील्ड, <strong>Strict</strong> टेलीमेट्री अवरोध, कस्टम नियम और बाहरी सूची URL के साथ EasyList, EasyPrivacy और Unbreak।</li>
+        <li><strong>HTTPS-Only मोड:</strong> मुख्य HTTP अनुरोधों को स्वचालित अपग्रेड करता है (<code>localhost</code> और स्थानीय पते छोड़कर), डाउनग्रेड लूप पकड़ता है और <em>HTTP साइट जारी रखें</em> विकल्प देता है।</li>
+        <li><strong>इनलाइन अनुमतियाँ और गुप्त मोड:</strong> ऊपरी बार में सहेजी गई अनुमतियाँ; गुप्त विंडो (<kbd>Cmd/Ctrl+Shift+N</kbd>) बिना किसी इतिहास के चलती है।</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="mcp">
+      <p class="num">05 · एजेंट्स</p>
+      <h2>बाहरी एजेंट्स के लिए स्थानीय MCP</h2>
+      <p>Murshid बिना कोई TCP पोर्ट खोले Claude Code, Claude Desktop, Cursor या Codex को पेज पढ़ने और विश्वसनीय इनपुट भेजने के लिए स्थानीय MCP सर्वर (डिफ़ॉल्ट बंद) बन सकता है।</p>
+
+      <h3>stdio ब्रिज से जुड़ें</h3>
+      <p><code>murshid://settings</code> में <strong>External Agents (MCP)</strong> चालू करें और अपने MCP क्लाइंट में यह कॉन्फ़िग डालें:</p>
+      <pre class="code-block"><code>{
+  "mcpServers": {
+    "murshid": {
+      "command": "/path/to/Murshid",
+      "args": ["--mcp"]
+    }
+  }
+}</code></pre>
+      <p><code>--mcp</code> stdin/stdout JSON-RPC 2.0 को macOS/Linux पर निजी Unix सॉकेट (<code>&lt;profile&gt;/mcp.sock</code>, मोड <code>0600</code>) या Windows पर नेम्ड पाइप से जोड़ता है।</p>
+
+      <h3>अंतर्निहित सुरक्षा गार्डरेल्स</h3>
+      <ul>
+        <li><strong>प्रति-क्लाइंट स्वीकृति:</strong> नए क्लाइंट को किसी भी टूल से पहले इनलाइन स्वीकृति चाहिए।</li>
+        <li><strong>निजी और आंतरिक अलगाव:</strong> गुप्त विंडो और आंतरिक URL (<code>murshid://</code>, <code>file://</code>, <code>chrome://</code>, <code>chrome-extension://</code>) पूरी तरह अवरुद्ध हैं।</li>
+        <li><strong>क्रेडेंशियल सुरक्षा:</strong> स्नैपशॉट में पासवर्ड छिपे रहते हैं, स्क्रीनशॉट में धुंधले होते हैं, auth/cookie हेडर हटाए जाते हैं, और <code>page_eval</code>/<code>history_search</code> वैकल्पिक हैं।</li>
+        <li><strong>स्पष्ट Stop बटन:</strong> परिवर्तन करने वाले कार्य <em>“&lt;Agent&gt; is using Murshid”</em> फ़्लोटिंग पिल और तुरंत <strong>Stop</strong> बटन दिखाते हैं।</li>
+      </ul>
+
+      <h3>उपलब्ध MCP टूल (19)</h3>
+      <ul class="tool-pills">
+        <li>tabs_list</li><li>tab_open</li><li>tab_focus</li><li>tab_close</li><li>tab_move</li><li>group_create</li>
+        <li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
+        <li>page_screenshot</li><li>page_console</li><li>page_network</li><li>page_batch</li><li>permissions_pending</li>
+        <li>page_eval</li><li>history_search</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="shortcuts">
+      <p class="num">06 · संदर्भ</p>
+      <h2>कीबोर्ड शॉर्टकट</h2>
+      <p>Find (<kbd>Mod+F</kbd>), Command Palette (<kbd>Mod+K</kbd>) और Save/Sidebar (<kbd>Mod+S</kbd>) पहले वेब ऐप को अवसर देते हैं।</p>
+      <table class="kv-table">
+        <thead>
+          <tr>
+            <th>कुंजियाँ</th>
+            <th>कार्रवाई</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>T</kbd></td><td>कमांड बार (Arc) या नया टैब (Classic Chrome)</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>L</kbd> / <kbd>K</kbd></td><td>एड्रेस / कमांड बार फ़ोकस (<code>@</code>, <code>/act</code>, <code>&gt;</code>, <code>%</code>)</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>S</kbd> / <kbd>\</kbd></td><td>Arc साइडबार टॉगल करें</td></tr>
+          <tr><td><kbd>Shift</kbd> + Click</td><td>Peek प्रीव्यू में लिंक खोलें (<kbd>Esc</kbd> बंद, <kbd>Cmd/Ctrl+O</kbd> टैब)</td></tr>
+          <tr><td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd></td><td>WebBrain साइड पैनल टॉगल करें</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd></td><td>गुप्त विंडो खोलें</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd></td><td>अंतिम बंद टैब पुनः खोलें</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-mark" aria-hidden="true"><span class="arabic" lang="ar">مرشد</span></div>
+  <div class="footer-row">
+    <a class="brand" href="../"><img src="../../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
+    <nav aria-label="फ़ुटर">
+      <a href="../">होम</a>
+      <a href="../arc/">Arc उपयोगकर्ताओं के लिए</a>
+      <a href="https://webbrain.one" lang="en">WebBrain</a>
+      <a href="https://webbrain.one/companion/" lang="en">Companion</a>
+      <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
+      <a href="https://webbrain.one/privacy">गोपनीयता</a>
+    </nav>
+    <p>GPL-3.0-or-later · WebBrain अंतर्निहित ओपन-सोर्स Chromium ब्राउज़र।</p>
+  </div>
+</footer>
+
+<script src="../../site.js" defer></script>
+</body>
+</html>

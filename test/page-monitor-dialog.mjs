@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
 import { chromium, firefox } from 'playwright';
-import { createNativeActionMarker } from '../firefox-companion/session.mjs';
+import { createNativeActionMarker } from '../src/firefox-companion/session.mjs';
 import { sharedBrowsers } from './lib/shared-browsers.mjs';
 import { scaled, suiteTimeout } from './lib/time-budget.mjs';
 

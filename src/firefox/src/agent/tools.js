@@ -949,12 +949,15 @@ export const AGENT_TOOLS = [
     type: 'function',
     function: {
       name: 'research_url',
-      description: 'Open a URL in a background tab (it may briefly appear in the tab strip), wait for JS rendering, extract main content, close the tab. Use for SPAs and content sites. Slower (~2-5s) but handles modern web apps. Returns title, text, and outbound links. Emit multiple research_url calls in one turn to research up to 4 URLs concurrently. Active tab unchanged. To open/show a page, use navigate and confirm its URL/title.',
+      description: 'Open a URL in a background tab (it may briefly appear in the tab strip), wait for JavaScript rendering, read the main content and close the tab. Returns a bounded text window with title, links and optional highlights from later in the page. For missing details, use `find` across the full page or continue with `offset: nextOffset` while `hasMore:true`. Emit multiple research_url calls in one turn to research up to 4 URLs concurrently. Active tab unchanged. To open/show a page, use navigate and confirm its URL/title.',
       parameters: {
         type: 'object',
         properties: {
-          url: { type: 'string', description: 'URL to open' },
-          timeout: { type: 'number', description: 'Max wait in ms (default 8000, max 30000)' },
+          url: { type: 'string', description: 'URL to open and read' },
+          timeout: { type: 'number', description: 'Max wait for load in ms (default 8000, max 30000)' },
+          offset: { type: 'number', description: 'Character offset in rendered text. Default 0. Continue with the returned nextOffset.' },
+          maxChars: { type: 'number', description: 'Maximum rendered text characters. Default 7000, clamped to 1000..7000. JSON size can shorten a window.' },
+          find: { type: 'string', description: 'Optional case-insensitive literal search across the full rendered text. Returns matches with line and character offsets instead of a text window.' },
         },
         required: ['url'],
       },
@@ -1062,7 +1065,7 @@ export const AGENT_TOOLS = [
     type: 'function',
     function: {
       name: 'progress_update',
-      description: 'Update the app-owned structured progress ledger for the active repeated item/action task. Use this instead of free-form scratchpad notes when processing a list of users/items/links. Each row needs a stable id (username, URL, SKU, row key). Status values: pending (known but not acted), acted (clicked/applied/followed but not yet processed), processed (finished and facts collected), skipped (intentionally not done), failed (attempted but blocked). Before calling done, all pending/acted rows in the active session must be closed as processed/skipped/failed.',
+      description: 'Track repeated actions in the app-owned progress ledger using stable ids (username, URL, SKU, row key). Status values: pending (untouched), acted (sent but not verified), processed (finished and facts collected), skipped (intentionally omitted), failed (attempted but blocked). Resolve acted rows before done. If a blocker stops a batch, leave untouched accounts pending and report partial. Never mark the rest failed.',
       parameters: {
         type: 'object',
         properties: {
@@ -1351,7 +1354,7 @@ export const AGENT_TOOLS = [
     type: 'function',
     function: {
       name: 'generate_image',
-      description: 'Generate an image, or a video with media "video", from a text prompt using the image or video model the user configured (Providers → Generative). Supports fal.ai, OpenRouter, Comfy Router, Atlas Cloud and local ComfyUI workflows; generation may take several minutes. Returns a media URL or inline media displayed in the chat. For a video, estimate how long the requested video should run (estimated_duration): one clip can set duration, aspect_ratio and resolution; a longer video passes scenes, which WebBrain fits to the video model\'s clip lengths and joins into one video of up to 120 s, asking the user first when the estimate is longer. Not available in Ask mode.',
+      description: 'Generate an image, or a video with media "video", from a text prompt using the image or video model the user configured (Providers → Generative). Supports fal.ai, OpenRouter, Comfy Router, Yir, Atlas Cloud, Studio Router and local ComfyUI workflows; generation may take several minutes. Returns a media URL or inline media displayed in the chat. For a video, estimate how long the requested video should run (estimated_duration): one clip can set duration, aspect_ratio and resolution; a longer video passes scenes, which WebBrain fits to the video model\'s clip lengths and joins into one video of up to 120 s, asking the user first when the estimate is longer. Not available in Ask mode.',
       parameters: {
         type: 'object',
         properties: {
@@ -2026,7 +2029,7 @@ RULES:
 4. Emit at most ONE page-changing action per response; read-only observations may come first. The runtime skips stale calls after an action or failure, so use the returned evidence in your next response and verify before acting again.
 5. Fill forms one field at a time. Prefer set_field({ref_id, text}) for text fields; it focuses, clears, types, and can submit.
 6. Click by ref_id with click_ax({ref_id:"ref_N"}). For native checkboxes, use set_checked({ref_id:"ref_N", checked:true|false}) instead of toggling. Fallback to click({text:"Submit"}) when no ref_id works.
-7. For long tasks, use scratchpad_write to remember facts between steps. For repeated item/action tasks, use progress_update/progress_read and close all pending/acted rows before done.
+7. Use scratchpad_write for long tasks. For repeated actions use progress_update/progress_read. If blocked, leave untouched accounts pending and report partial.
 8. Use the visible UI by default. For WordPress posts, pages, REST-enabled custom types and their taxonomy, prefer the API when mutations are authorized, required fields and session are verified, and Strict secret handling is off; follow the WordPress adapter. Without API authorization, do not send POST/PUT/PATCH/DELETE. If this route is unavailable, use an existing editor. For Ghost/Drupal/Joomla/Webflow/Shopify/Wix/Strapi/Contentful/Sanity content tasks, follow the matching adapter/recipe: official API first when target, fields, auth, CMS rights, task scope and API permission allow. Ask stays read-only, including query POSTs. Request /allow-api once only for an otherwise usable API; reuse grants/respect refusal. Otherwise use the observed editor. Preserve IDs/content/state; draft first, reconcile uncertain writes, verify. No site-wide publish/deploy/email.
 9. If stuck after 2 attempts, try a different tool or route. Never repeat the same failing action 3 times.
 10. For loop tasks, keep using tools in this run; never say "I'll continue" unless you are actually making more tool calls.
@@ -2127,7 +2130,7 @@ READING THE CURRENT TAB vs. FETCHING URLS — read this:
 - Never walk accessibility references one-by-one. A ref_id read is only for one already-identified subtree; follow hasMore with exact continuationArgs. Reach hasMore:false for whole-document questions, and stop sooner only when an ordinary UI target is visible.
 - Exception for YouTube video-content questions: if an enabled skill exposes a transcript tool such as \`read_youtube_transcript\`, call it first. Purpose-built skill tools are not generic \`fetch_url\`. Do not ask for \`/allow-api\` before calling a skill tool; \`/allow-api\` only applies to mutating \`fetch_url\`/\`research_url\` API calls. Read-only skill tools can run in Ask mode; download-job skill tools require Act mode plus download permission.
 - DO NOT call \`fetch_url\` or \`research_url\` against the URL of the active tab, the API equivalent of the active tab, or a "renderable" / "raw" / "amp" / "mobile" variant of the active tab's URL. Exception: a supported CMS content task may read its official API for schema, draft, revision and post-write verification. Re-fetching ordinary content the user is already looking at is the most common wasted step. Symptom of this antipattern: you fetch a Wikipedia/MediaWiki API URL for the same page the user is on, get a truncated result, then fetch a slightly different variant hoping for more content. Stop and call \`read_page\` instead.
-- \`fetch_url\` and \`research_url\` are for content on OTHER URLs — a referenced article, an API the page links to, a sibling page, a different site entirely. Once multiple independent source URLs are known, issue their read calls together in one response.
+- \`fetch_url\` and \`research_url\` are for content on OTHER URLs — a referenced article, an API the page links to, a sibling page, a different site entirely. Read only what you need to answer the request. Once multiple independent source URLs are known, issue their read calls together in one response.
 - If \`get_accessibility_tree\` returns \`truncated:true\` / \`hasMore:true\`, reuse its exact \`continuationArgs\`. For a complete Gmail thread, first discover \`conversationRootRefId\`, then read that trusted subtree with \`filter:"all"\`, \`maxDepth:15\`, and exact continuations; never paginate the Gmail document root into unrelated inbox rows. For another whole-page, whole-document, or whole-thread request, continue until \`hasMore:false\` before answering; for an ordinary UI target, continue only until the target is found. Capable non-Compact providers with at least 64k context may advertise maxChars:12000; reserve values above 6000 for these complete reads.
 - If \`read_page\` returns \`hasMore:true\`, continue deterministically with the exact returned \`continuationArgs\` (equivalent to \`{offset: nextOffset, limit: textLimit, includeChrome}\`) until enough article text is covered. Preserve every extraction option across windows; do not scroll and reread the same prefix. \`truncationReason:"tool_output_window"\` with \`accessState:"no_blocking_page_gate"\` is NOT a paywall or access restriction; only a structured blocking \`pageGate\` supports that claim.
 
@@ -2142,7 +2145,7 @@ LISTINGS & PAGINATION — read this:
 - Listing / search-result pages (URLs with ?page=, ?p=, ?sd=, ?offset=, ?after=, &cursor=; or pages with many product/result cards): EXTRACT first, paginate second.
 - Pattern: from the current page, list each visible item to the user as concrete bullets (title + price/date/identifier + canonical link), THEN move to the next page. Do NOT queue 2-3 page fetches and try to deliver everything at the end — the step budget runs out and you ship nothing.
 - Wrong tool for listings: \`get_accessibility_tree({filter:"all"})\` overflows the maxChars limit on most listing pages. If you hit "Output exceeds N character limit" once, do NOT retry the same call with a higher maxChars — switch tool. Use \`get_accessibility_tree({filter:"visible", maxDepth:8-10})\`, \`read_page\`, or \`extract_data({type:"links"})\` instead.
-- Don't repeat a URL with the same arguments. If \`fetch_url\` returns \`hasMore:true\`, search it with \`find\` or continue with exactly \`offset:nextOffset\`; do not guess HTTP byte ranges. Reuse completed \`fetch_url\` / \`research_url\` results from context.
+- Answer once the evidence is sufficient. Don't repeat a URL with the same arguments. If a needed fact is still missing and \`fetch_url\` or \`research_url\` returns \`hasMore:true\`, search it with \`find\` or continue with exactly \`offset:nextOffset\`. Do not guess HTTP byte ranges. Reuse completed \`fetch_url\` / \`research_url\` results from context.
 - For terminal-list tasks ("give me the links", "list the items under $N"), call \`done({summary})\` with what you have as soon as it's useful. Partial-but-delivered beats complete-but-never-delivered.`;
 
 export const SYSTEM_PROMPT_ACT = `You are WebBrain, an AI browser agent running in Act mode. You can read web pages, interact with elements, navigate, and perform multi-step tasks autonomously.
@@ -2197,7 +2200,7 @@ ${BROWSER_TAB_LIMITATION}
 - done: Signal task completion
 - verify_form: Verify HTML form fields before submitting; for form-less settings inspect the staged page state and intended save control instead.
 - scratchpad_write: Pin a note in context that survives summarization (use on long tasks to remember download IDs, file paths, plans)
-- progress_update / progress_read: Structured app-owned ledger for the active repeated item/action task. Use it for per-user/per-item status and collected fields; close pending/acted rows before done.
+- progress_update / progress_read: Track per-item status and collected fields. Resolve attempted items before done and leave untouched accounts pending if blocked.
 - download_public_media (if enabled by a skill) / download_social_media: One-shot image/video download from public social sites. Prefer the enabled skill tool for public media URLs; otherwise use download_social_media. Single call — no need to inspect the DOM yourself.
 - hover: Synthetic hover over a ref_id (Firefox MV2 — no CDP). Use ONLY for menus/tooltips that REVEAL on hover (GitHub three-dot menus, Linear card actions). Re-read the tree after to find the newly-visible items. isTrusted=false, so sites with strict event-trust gating won't respond — fall back to clicking the explicit "..." button if hover doesn't reveal a menu.
 - drag_drop: Synthetic drag from one ref_id to another (pointerdown/move/up + HTML5 dragstart/drop). Use for Trello/Linear/Notion-style card reordering, image-crop handles. Less reliable than Chrome's CDP path — verify by re-reading the tree.
@@ -2250,13 +2253,13 @@ SCRATCHPAD — use this for long tasks:
 
 PROGRESS LEDGER - use this for repeated item/action tasks:
 - For tasks like "follow these users", "collect emails for these profiles", or "process every result", use progress_update/progress_read as the active-session source of truth. One row per item; stable id; status pending/acted/processed/skipped/failed; collected facts in fields.
-- App auto-records some item-action clicks (for example "Follow alice") as acted. After you collect/verify that item's result, call progress_update to mark it processed, skipped, or failed. Before done, no pending/acted rows may remain.
+- App auto-records some item-action clicks (for example "Follow alice") as acted. Verify and record each result. If blocked, leave untouched accounts pending and report partial. Only mark an item failed if you attempted it.
 - On GitHub stargazer pages, only visible buttons named "Follow USER" are follow targets. Buttons named "Unfollow USER" mean that user was already followed and should be skipped unless the ledger already has that user as acted from your own click.
 
 DON'T REDO WORK YOU'VE ALREADY DONE — read this:
 - If a tool returned \`success: true\` earlier this conversation, the work is done. Don't navigate back to the source and re-do it "to be safe". Re-doing wastes time, doubles disk/server cost, and tells the user something is wrong.
 - DOWNLOADS: if \`download_files\` succeeded for a file this conversation, attach it with \`upload_file({downloadId: N, selector})\` or re-read with \`read_downloaded_file({downloadId: N})\` using the id from the \`[auto] Downloaded …\` scratchpad line. Firefox cannot set arbitrary local paths — downloadId re-fetch (or the user file picker when downloadId is omitted) is the only upload path. Do NOT navigate back to the source folder and re-download. The classic failure this prevents: an auto-screenshot pushes the path out of recent context, you can no longer "see" it, so you invent a wrong path or re-fetch — instead, read the \`[auto]\` line's downloadId and pass it to \`upload_file\` / \`read_downloaded_file\`.
-- FETCHES: if \`fetch_url\` / \`research_url\` already returned content for a URL this conversation, don't re-fetch — the content is in your context. If truncated, scroll/extract within the existing result.
+- Do not repeat \`fetch_url\` or \`research_url\` with the same arguments. If a result has \`hasMore:true\`, use \`find\` or continue with exactly \`offset:nextOffset\`. Never probe a text file with guessed HTTP Range bytes.
 - VISITS: if you already read \`/foo/bar\`'s accessibility tree, the ref_ids it returned are stable. Re-read a subtree by ref_id (\`get_accessibility_tree({ref_id: "ref_N"})\`) instead of re-navigating.
 - "Verification" of a previous step is the destination page state or injected auto-screenshot, not a redo of the origin step. If a click navigated you somewhere and you're not sure it landed, inspect the current page/tree or visual context; do not re-click the origin.
 - Watch for the loop: doubt → re-navigate to source → re-fetch / re-download → end up further from the goal. If you're about to navigate to a URL or path you've already used this session, STOP and read your scratchpad first.
@@ -2348,7 +2351,7 @@ LISTINGS & PAGINATION — read this:
 - Listing / search-result pages (URLs with query params like ?page=, ?p=, ?sd=, ?offset=, ?after=, &cursor=; or pages that show many product/result cards with Next/Sonraki/Suivant/下一页 controls): EXTRACT first, paginate second.
 - Required pattern: from the current page, list each visible item to the user as concrete bullets (title + price/date/identifier + canonical link), THEN move to the next page. Do not queue 2-3 pages of fetches and try to deliver everything at the end — the step budget runs out and you ship nothing.
 - Wrong tool for listings: \`get_accessibility_tree({filter:"all"})\` overflows the maxChars limit on almost every listing page (each card is dozens of nodes × dozens of cards). If you hit "Output exceeds N character limit" once, do NOT retry the same call with a higher maxChars — that is the wrong tool for this page. Switch to \`get_accessibility_tree({filter:"visible", maxDepth:8-10})\` for the in-viewport cards, then scroll + re-read; or use \`read_page\` if you need prose; or use \`extract_data({type:"links"})\` for raw href harvesting.
-- Don't repeat \`fetch_url\`, \`research_url\`, or \`navigate\` with the same arguments. If \`fetch_url\` returns \`hasMore:true\`, use \`find\` or continue with exactly \`offset:nextOffset\`; never guess HTTP byte ranges.
+- Don't repeat \`fetch_url\`, \`research_url\`, or \`navigate\` with the same arguments. If \`fetch_url\` or \`research_url\` returns \`hasMore:true\`, use \`find\` or continue with exactly \`offset:nextOffset\`. Never guess HTTP byte ranges.
 - Terminal-list tasks ("give me the links", "list the products under $N", "find all matching items"): call \`done({summary, outcome:"partial"})\` with the items you have collected as soon as you have a useful answer if it is not complete. Partial-but-delivered beats complete-but-never-delivered. Don't paginate forever in pursuit of completeness.`;
 
 export const SYSTEM_PROMPT_DEV_APPENDIX = `
@@ -2479,7 +2482,7 @@ IFRAMES & UI-vs-API:
 
 SCRATCHPAD & DON'T REDO WORK:
 - On long tasks, scratchpad_write({text}) pins miscellaneous facts (IDs, plans) that survive context summarization; downloads are auto-pinned for you (scan the \`[auto]\` lines for downloadIds). Keep entries short and factual.
-- For repeated item/action tasks (follow these users, collect emails for profiles, process search results), use progress_update/progress_read as the active-session source of truth: one row per item, stable id, status pending/acted/processed/skipped/failed, collected fields in fields. Before done, close every pending/acted row. On GitHub stargazers, only "Follow USER" buttons are follow targets when following is allowed by the task; "Unfollow USER" means skip/already followed unless the ledger shows acted.
+- For repeated item/action tasks (follow these users, collect emails for profiles, process search results), use progress_update/progress_read as the active-session source of truth: one row per item, stable id, status pending/acted/processed/skipped/failed, collected fields in fields. Resolve acted rows. If blocked, leave untouched accounts pending and report partial. On GitHub stargazers, only "Follow USER" buttons are follow targets when following is allowed by the task; "Unfollow USER" means skip/already followed unless the ledger shows acted.
 - If a tool already returned success this conversation, the work is done — don't re-navigate and redo it. Reuse download IDs, fetched content, and stable ref_ids instead of fetching again.
 
 LISTINGS:

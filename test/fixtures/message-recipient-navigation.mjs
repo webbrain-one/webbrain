@@ -467,6 +467,96 @@ export function registerMessageRecipientNavigationFixtures({
       assert.equal(evidence(await observe()),null, 'duplicate message identities fail closed');
     });
 
+    for (const [site, url, adapterName, identity, publishMarker] of [
+      ['X', 'https://x.com/i/chat/123-456', 'twitter', '@fixture', 'tweetButton'],
+      ['Bluesky', 'https://bsky.app/messages/abc123', 'generic-messaging', '@fixture.bsky.social', 'composerPublishBtn'],
+    ]) register(`${kind}: ${site} DM proof binds the private Send control and rechecks it before dispatch`, async page => {
+      const isX = site === 'X';
+      await page.route('**/*', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html>' }));
+      await page.goto(url);
+      await setupContentHtml(page, `<!doctype html><style>
+        #header {position:fixed;left:400px;top:20px}
+        [role=log] {position:fixed;left:400px;top:100px;width:400px;height:300px}
+        footer {position:fixed;left:400px;bottom:20px;display:flex;align-items:center;gap:8px}
+        textarea {width:360px;height:50px} button {width:80px;height:36px}
+      </style><main ${isX ? '' : 'data-testid="convoScreen"'}>
+      ${isX ? '<a id="header" href="/fixture"><span data-testid="dm-conversation-username">Fixture</span></a>'
+        : '<h2 id="header">@fixture.bsky.social</h2>'}
+      <div role="log" ${isX ? 'data-testid="dm-message-scroller"' : ''} aria-busy="false"></div>
+      <footer ${isX ? '' : 'id="chat-input-abc123"'}>
+        <textarea ${isX ? 'data-testid="dm-composer-textarea"' : ''}>Hello Fixture</textarea>
+        <button type="button" id="send">Gönder</button>
+        <button type="button" id="other">Details</button>
+      </footer>
+      <div style="position:fixed;left:720px;bottom:100px"><button type="button" id="sibling">Send</button></div>
+      <div role="dialog" style="position:fixed;left:620px;bottom:100px" hidden><button type="button" id="modal-send">Send</button></div>
+      </main>
+      <form style="position:fixed;left:780px;bottom:100px"><button type="button" id="foreign">Send</button></form>`, kind);
+      await page.evaluate(() => {
+        window.fixtureClicks = [];
+        document.addEventListener('click', event => window.fixtureClicks.push(event.target.id));
+      });
+      const probe = (tool, args) => guardCall(page, {
+        adapterName, tool, args, bindDispatch: true, requireSocialDm: true,
+        expectedRecipients: [{ identity, role: 'to' }],
+      });
+      const binding = async (tool, args) => {
+        const result = await probe(tool, args);
+        assert.equal(result.messageRecipientDispatchBinding?.socialDm, true, JSON.stringify(result));
+        assert.equal(result.messageBody, 'Hello Fixture');
+        assert.deepEqual(result.strongRecipientCandidates, [{ identity, role: 'to' }]);
+        assert.ok(result.messageRecipientDispatchBinding.token);
+        return result.messageRecipientDispatchBinding;
+      };
+      await page.locator('textarea').focus();
+      await binding('press_keys', { key: 'Enter' });
+      const repeated = await probe('press_keys', { key: 'Enter', repeat: 2 });
+      assert.equal(repeated.messageRecipientDispatchBinding, undefined);
+      const button = page.locator('#send');
+      const args = { selector: '#send' };
+      const authorized = await binding('click', args);
+      const unrelated = await probe('click', { selector: '#other' });
+      assert.equal(unrelated.messageRecipientDispatchBinding, undefined, 'proximity alone cannot prove Send');
+      if (!isX) {
+        await page.evaluate(() => document.body.prepend(document.querySelector('#header')));
+        const otherChat = await probe('click', args);
+        assert.equal(otherChat.messageRecipientDispatchBinding, undefined, 'a foreign header cannot identify this chat');
+        await page.evaluate(() => document.querySelector('main').prepend(document.querySelector('#header')));
+      }
+      const foreign = await probe('click', { selector: '#foreign' });
+      assert.equal(foreign.messageRecipientDispatchBinding, undefined, 'a nearby form has its own Send');
+      const sibling = await probe('click', { selector: '#sibling' });
+      assert.equal(sibling.messageRecipientDispatchBinding, undefined, 'a nearby unrelated Send cannot borrow the composer');
+      await page.locator('[role=dialog]').evaluate(el => { el.hidden = false; });
+      const modal = await probe('click', { selector: '#modal-send' });
+      assert.equal(modal.messageRecipientDispatchBinding, undefined, 'a dialog has its own Send');
+      await page.locator('[role=dialog]').evaluate(el => { el.hidden = true; });
+
+      // Keep the same element, draft, recipient and Send caption. Only the
+      // app's action marker has changed since the recipient check.
+      await button.evaluate((el, value) => { el.dataset.testid = value; }, publishMarker);
+      const stale = await call(page, 'click', {
+        ...args, messageRecipientGuardRequired: true, messageRecipientDispatchBinding: authorized,
+      });
+      assert.equal(stale.noDispatch, true, JSON.stringify(stale));
+      assert.deepEqual(await page.evaluate(() => window.fixtureClicks), []);
+      const publish = await probe('click', args);
+      assert.equal(publish.messageRecipientDispatchBinding, undefined, 'a Send caption cannot authorize a public post');
+
+      await button.evaluate(el => { delete el.dataset.testid; });
+      if (isX) {
+        await button.evaluate(el => { el.dataset.testid = 'dmComposerSendButton'; el.textContent = ''; });
+        await binding('click', args);
+        await button.evaluate(el => { el.dataset.testid = 'dm-composer-send-button'; });
+      }
+      const verified = await binding('click', args);
+      const clicked = await call(page, 'click', {
+        ...args, messageRecipientGuardRequired: true, messageRecipientDispatchBinding: verified,
+      });
+      assert.equal(clicked.success, true, JSON.stringify(clicked));
+      assert.deepEqual(await page.evaluate(() => window.fixtureClicks), ['send']);
+    });
+
     register(`${kind}: X named DM recipients resolve header aliases and retain the canonical handle`, async (page) => {
       const { agent } = await setup(page);
       const url = 'https://x.com/i/chat/123-456';

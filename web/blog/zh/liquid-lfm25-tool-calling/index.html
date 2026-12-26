@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>浏览器工具调用上的 Liquid LFM 2.5-8B-A1B：一个端侧 MoE 遇上 WebBrain - WebBrain 博客</title>
+  <meta name="description" content="我们把 Liquid AI 的 LFM 2.5-8B-A1B（总 8.3B / 激活 1.5B 的 MoE）加入了浏览器智能体工具调用基准。面对 Claude Sonnet 4.6，它胜过两个小 Qwen，但输给 Gemma 4-E2B。另外：一个工具模式漂移 bug 改变了我们对所有结果的评分方式，以及为什么许可证的不对称（LFM 的 1000 万美元营收悬崖 vs Gemma 4 的朴素 Apache 2.0）让蒸馏决策倾向于 Gemma。">
+  <meta name="keywords" content="LFM 2.5, LFM2.5-8B-A1B, Liquid AI, on-device LLM, MoE, tool calling, browser agent, Claude Sonnet 4.6, WebBrain, Liquid Foundation Model, sparse mixture of experts">
+  <meta property="og:title" content="浏览器工具调用上的 Liquid LFM 2.5-8B-A1B：它处在什么位置">
+  <meta property="og:description" content="Liquid AI 的 8B/1.5B 激活端侧 MoE 进入我们的浏览器智能体基准 —— 以及它暴露出的方法论 bug。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/zh/liquid-lfm25-tool-calling">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="浏览器工具调用上的 Liquid LFM 2.5-8B-A1B：它处在什么位置">
+  <meta name="twitter:description" content="一个端侧 8B/1.5B 激活 MoE 对阵 Sonnet 4.6。另外：一个工具模式漂移 bug，它会追溯性地改变我们未来所有基准的评分方式。">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/zh/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/liquid-lfm25-tool-calling">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/liquid-lfm25-tool-calling">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "浏览器工具调用上的 Liquid LFM 2.5-8B-A1B：新的端侧 MoE 处在什么位置",
+  "description": "我们把 Liquid AI 的 LFM 2.5-8B-A1B（总 8.3B / 激活 1.5B 的 MoE）加入了浏览器智能体工具调用基准。面对 Claude Sonnet 4.6，它胜过两个小 Qwen，但输给 Gemma 4-E2B。另外：一个工具模式漂移 bug 改变了我们对所有结果的评分方式，以及为什么许可证的不对称（LFM 的 1000 万美元营收悬崖 vs Gemma 4 的朴素 Apache 2.0）让蒸馏决策倾向于 Gemma。",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-05-31",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/zh/liquid-lfm25-tool-calling"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/zh/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/zh/">首页</a>
+        <a href="/docs/zh/">文档</a>
+        <a href="/blog/zh" aria-current="page">博客</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="选择语言"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh" selected>中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="切换浅色 / 深色主题" title="切换浅色 / 深色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">2026年5月31日 &middot; 7 分钟阅读 &middot; <a href="/blog/zh">&larr; 全部文章</a></div>
+    <h1>浏览器工具调用上的 Liquid LFM 2.5-8B-A1B：新的端侧 MoE 处在什么位置</h1>
+    <p class="lede">我们把 Liquid AI 的 <strong>LFM 2.5-8B-A1B</strong> —— 他们刚发布的端侧稀疏 Mixture-of-Experts 模型 —— 加入了浏览器智能体工具调用基准。面对 Claude Sonnet 4.6，它胜过两个小 Qwen（0.8B 和 2B），并逼近 Gemma 4-E2B，尽管每个 token 只激活 1.5B 参数。同一次运行还暴露了一个方法论 bug，它会追溯性地改变我们未来所有基准的评分方式：当 WebBrain 的工具模式在多次运行之间漂移时，“对阵 Sonnet”的分数就不公平了。我们通过冻结模式修复了它。</p>
+    <ul class="post-tags post-tags--page" aria-label="标签">
+      <li><a class="tag-pill" data-shade="0" href="/blog/zh/tag/lfm-2-5" aria-label="标签为 LFM 2.5 的文章">LFM 2.5</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/zh/tag/lfm2-5-8b-a1b" aria-label="标签为 LFM2.5-8B-A1B 的文章">LFM2.5-8B-A1B</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/zh/tag/liquid-ai" aria-label="标签为 Liquid AI 的文章">Liquid AI</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/zh/tag/on-device-llm" aria-label="标签为 on-device LLM 的文章">on-device LLM</a></li>
+    </ul>
+<h2 id="lfm-2-58ba1b">什么是 LFM 2.5-8B-A1B？</h2>
+<p>Liquid AI 于 2026 年 5 月 28 日发布了 <a href="https://www.liquid.ai/blog/lfm2-5-8b-a1b" target="_blank" rel="noopener">LFM 2.5-8B-A1B</a> —— 就在这项基准测试的几天前。它是一个为端侧部署打造的混合稀疏 MoE：<strong>总 8.3B 参数，每 token 激活 1.5B</strong>（名字里的 “A1B” 表示大约 1B 激活参数）。架构把 Liquid 的 LFM2 主干（24 层：18 个门控短卷积 “LIV” 模块和 6 个分组查询注意力模块）与从第 3 层开始的逐层稀疏 MoE FFN 配对 —— 每层 32 个专家，通过归一化 sigmoid 门控做 top-4 路由。上下文窗口为 131,072 个 token。预训练：38T token，外加大规模 RL 后训练，明确以指令遵循、工具使用、数学和知识推理为目标。</p>
+<p>这家实验室脱胎于 MIT 的液态神经网络研究，整个 LFM 系列围绕端侧效率构建 —— 手机、笔记本、NPU —— 而不是追逐前沿规模的精度。8B-A1B 变体也明确是一个<em>推理</em>模型：在给出最终答案之前会产出显式的思维链。这个细节对模型在浏览器任务上的行为很关键。开放权重在 <a href="https://huggingface.co/LiquidAI" target="_blank" rel="noopener">Hugging Face</a> 上。我们通过 Ollama 包 <code>maternion/lfm2.5</code> 在 <code>localhost:11434</code> 上测试 —— 与我们其余基准相同的测试框架。</p>
+<p>引起我们注意的一点：Liquid AI 声称 2.5 系列在 IFEval 和 IFBench 上领先同级小模型，并把工具使用作为首要的 RL 训练目标加以强调。浏览器工具调用是更严苛的考验 —— 模型必须从庞大的模式里选对工具并传入合法参数。我们想看看，当模式换成真实的 WebBrain 工具时，这个工具使用训练的说法还站不站得住。</p>
+<h2 id="bug">我们抓到的 bug（以及我们改了什么）</h2>
+<p>第一次 LFM 2.5 运行看起来糟透了 —— 与 Sonnet 的匹配率 34%，在 14 个模型里垫底。我们正准备这样写下来，却发现了一件可疑的事：LFM 2.5 看到的系统提示词和工具列表，并不是一周前 Sonnet 看到的那一套。</p>
+<p>WebBrain 的工具模式位于 <code>src/chrome/src/agent/tools.js</code>，并在版本之间不断演化。在 5 月 23 日的基线运行（由 Sonnet 定义）和 5 月 30 日的 LFM 运行之间，有两个工具被移除（<code>execute_js</code>、<code>download_file</code>），三个被新增（<code>drag_drop</code>、<code>hover</code>、<code>wait_for_stable</code>）。系统提示词也变了。于是 Sonnet 的 100 次选择里有 8 次用的是 LFM 2.5 根本没有权限访问的工具。拿不同的模式去评“与 Sonnet 的匹配度”是无效的。</p>
+<p>我们通过给基准运行器加入<strong>冻结基线</strong>模式修复了这个问题：把 Sonnet 那次运行的系统提示词和工具数组快照下来，在每次对比中原样重放。运行器现在接受 <code>--freeze freeze/baseline-2026-05-23.json</code> 并锁定模式。在冻结基线下重跑 LFM 2.5：</p>
+<pre><code>node test/llm/run-llamacpp.mjs \
+  --freeze freeze/baseline-2026-05-23.json \
+  --base http://localhost:11434/v1 \
+  --model maternion/lfm2.5</code></pre>
+<div class="callout">
+<strong>冻结不是表面功夫。</strong>加入它把 LFM 2.5 与 Sonnet 的匹配率从 <strong>34% → 40%</strong> 提了上来。仅仅是给模型和参照相同的工具列表与系统提示词，就找回了六个百分点。这正是我们此前所犯方法论误差的量级，而且它同样会被固化进未来的每一次对比。从此以后我们发布的每一项基准都使用冻结基线。
+</div>
+<h2 id="lfm-2-5">LFM 2.5 的对比表现</h2>
+<p>在冻结基线下，LFM 2.5 与 Sonnet 的匹配率为 40%，在更严格的“Sonnet 选择了工具时的匹配”指标上为 38%（该指标排除了 Sonnet 未返回工具的 8 个案例），工具调用率为 83%。它在排行榜上的位置如下：</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>模型</th><th>对阵 Sonnet 匹配率</th><th>匹配（仅工具）</th><th>工具调用率</th><th>类别</th></tr></thead><tbody><tr><td>—</td><td><strong>Claude Sonnet 4.6</strong> <span class="badge badge-good">参照</span></td><td>100%</td><td>100%</td><td>92%</td><td>API</td></tr><tr><td>1</td><td>Qwen 3.6-27B</td><td>77.0%</td><td>77.2%</td><td>92%</td><td>27B 稠密</td></tr><tr><td>2</td><td>MiniMax M2.7</td><td>77.0%</td><td>76.1%</td><td>88%</td><td>API</td></tr><tr><td>3</td><td>Intel Gemma 4-31B-it-int4</td><td>74.0%</td><td>72.8%</td><td>88%</td><td>31B int4</td></tr><tr><td>4</td><td>Qwen 3.5-4B</td><td>73.0%</td><td>71.7%</td><td>82%</td><td>4B 稠密</td></tr><tr><td>5</td><td>Gemma 4-26B-A4B</td><td>71.0%</td><td>70.7%</td><td>87%</td><td>26B / 4B-激活</td></tr><tr><td>6</td><td>Qwen 3.6-35B-A3B</td><td>70.0%</td><td>70.7%</td><td>90%</td><td>35B / 3B-激活</td></tr><tr><td>7</td><td>Qwen 3.5-9B</td><td>70.0%</td><td>69.6%</td><td>90%</td><td>9B 稠密</td></tr><tr><td>8</td><td>Gemma 4-E4B</td><td>68.0%</td><td>68.5%</td><td>87%</td><td>4.5B 有效</td></tr><tr><td>9</td><td>Nemotron Omni 30B</td><td>67.0%</td><td>68.5%</td><td>93%</td><td>30B</td></tr><tr><td>10</td><td>Gemma 4-E2B</td><td>63.0%</td><td>60.9%</td><td>76%</td><td>2.3B 有效</td></tr><tr><td>11</td><td>Browser-Use 30B-A3B</td><td>43.0%</td><td>45.7%</td><td>93%</td><td>30B / 3B-激活</td></tr><tr><td>12</td><td><strong>Liquid LFM 2.5-8B-A1B</strong> <span class="badge badge-new">新</span></td><td>40.0%</td><td>38.0%</td><td>83%</td><td><strong>8.3B / 1.5B-激活</strong></td></tr><tr><td>13</td><td>Qwen 3.5-0.8B</td><td>37.0%</td><td>34.8%</td><td>90%</td><td>0.8B 稠密</td></tr><tr><td>14</td><td>Qwen 3.5-2B</td><td>36.0%</td><td>34.8%</td><td>89%</td><td>2B 稠密</td></tr></tbody></table></div>
+<h2 id="post">正确的对比方式：按激活 / 有效算力</h2>
+<p>原始排名（14 个中的第 12）具有误导性，因为“总参数量”这一列在这些模型之间含义差别很大。LFM 2.5-8B-A1B 存有 8.3B 权重，但每 token 只有 1.5B 被激活。Gemma 4 E 系列使用 MatFormer + 逐层嵌入，因此尽管存储规模更大，“2.3B 有效”确实就是运行时成本。Qwen 3.5 的小模型是纯粹的稠密模型。诚实的比较应按<em>推理时的激活或有效参数量</em>：</p>
+<div class="table-wrap"><table><thead><tr><th>模型</th><th>激活 / 有效</th><th>存储</th><th>对阵 Sonnet 匹配率</th><th>工具调用率</th></tr></thead><tbody><tr><td>Gemma 4-E2B</td><td>2.3B 有效</td><td>~5.1B</td><td>63.0%</td><td>76%</td></tr><tr><td>Qwen 3.5-2B（稠密）</td><td>2.0B</td><td>2.0B</td><td>36.0%</td><td>89%</td></tr><tr><td><strong>Liquid LFM 2.5-8B-A1B</strong></td><td>1.5B 激活</td><td>8.3B</td><td>40.0%</td><td>83%</td></tr><tr><td>Qwen 3.5-0.8B（稠密）</td><td>0.8B</td><td>0.8B</td><td>37.0%</td><td>90%</td></tr></tbody></table></div>
+<p>在 1–2.5B 激活参数这一档里，Gemma 4-E2B 以 63% 依然是毫无争议的浏览器智能体冠军 —— 这个重量级里没有任何模型接近它。LFM 2.5 在其中排名第二，为 40%，用相当的激活算力把两个小 Qwen 甩开 3–4 个百分点。值得注意：LFM 2.5 在这一组里<em>存储</em>占用最大（fp16 下 8.3 GB 权重，int4 下约 4.6 GB），所以它运行时小，但磁盘上不小 —— 这就是 MoE 的取舍。</p>
+<p>Liquid AI 关于 2.5 系列针对工具使用做了调优的说法，数据部分支持。83% 的工具调用率介于“自信调用工具但选错”的小 Qwen（89–90%）与 Sonnet 更克制的 92% 之间。模型学会了以合适的频率<em>伸手去用</em>工具。它的短板在工具<em>选择</em> —— 为具体的驱动 DOM 的任务挑对工具。我们怀疑这部分源于纯推理训练：一个思维链优先的模型会在行动前反复斟酌而消耗 token，在单轮基准上这可能看起来像“没有调用工具”，哪怕在第二轮里它原本的决策会是正确的。</p>
+<h2 id="lfm-2-5-sonnet">LFM 2.5 在哪些地方与 Sonnet 不一致</h2>
+<p>看逐任务的拆解，分歧是系统性的，不是随机的。相比 Sonnet，LFM 2.5 有清晰的工具偏好偏差：</p>
+<ul><li><strong>少用 <code>get_accessibility_tree</code>：</strong> 选择 18 次，而 Sonnet 是 32 次。无障碍树是“行动前先看页面结构”的标准工具，Sonnet 对它的使用多于其他任何工具。</li><li><strong>少用 <code>navigate</code>：</strong> 14 次对 Sonnet 的 23 次。LFM 2.5 有时会走 <code>new_tab</code> 或 <code>research_url</code>，而 Sonnet 只是直接在当前标签页导航。</li><li><strong>多用 <code>read_page</code> 和 <code>research_url</code>：</strong> 13 + 9 对 Sonnet 的 5 + 0。在这 100 个案例里 Sonnet 从不选 <code>research_url</code>。LFM 2.5 把内容读取工具当作默认响应。</li><li><strong>更多返回无工具：</strong> LFM 2.5 只输出文本的情况有 17 例，Sonnet 为 8 例。其中十三例与 Sonnet 选择了真实工具的情况重叠。</li></ul>
+<p>这读起来不像“模型无法就浏览器动作进行推理”，更像“模型对先做什么有一套不同的理论”。它的直觉是先读取内容再对其行动；Sonnet 的直觉是先检查页面结构。两者都是自洽的策略，只是不同。</p>
+<h2 id="lfm-2-5-webbrain">LFM 2.5 在 WebBrain 中的位置</h2>
+<p>每 token 激活 1.5B 参数，让 LFM 2.5-8B-A1B 在端侧推理中占据一个有用的生态位：运行时成本与 Gemma 4-E2B（2.3B 有效）相当，开放权重，从第一天起就为笔记本和 NPU 设计，并针对工具使用调优。我们<a href="/blog/llm-tool-calling-benchmark">此前写过</a>，希望在接下来的 WebBrain 版本里通过 WebGPU 提供浏览器内推理，而这条路径上的模型选择问题，与“在强力 GPU 上最好的模型”这个问题有本质不同。你要的是<em>每 token 算力</em>保持低位、能装进浏览器可用内存预算、并在用户机器负载很高时优雅降级的东西。从这个视角看，一次只激活 1.5B 的 MoE 正是你想要的架构 —— 支付一次性的权重加载成本，然后以低成本运行。</p>
+<p>就今天浏览器任务上的纯工具路由而言，Gemma 4-E2B 以 63% 仍是小模型首选。LFM 2.5 在其算力类别中以 40% 位居次席，而且模型非常新 —— 这是我们对它的首次 WebBrain 测量。Liquid AI 对端侧部署的专注也意味着推理这条线（量化、移动 NPU 路径、确定性延迟）在他们那里比在面向云端规模服务的实验室那里更被认真对待。这对我们的用例很重要。</p>
+<p>接下来我们会尝试两件具体的事：(1) 调整 WebBrain 的系统提示词，把工具选择推向“先检查”而不是“先读取” —— 仅此一项改动就可能在不重新训练任何东西的情况下找回几分；(2) 用多轮智能体循环代替单轮评分重跑，因为一个 CoT 推理模型很可能被“首次工具调用”的评估低估了。</p>
+<h2 id="gemma-4e2b">结论：蒸馏仍然选 Gemma 4-E2B</h2>
+<p>对任何要选一个小模型来<em>在其之上构建</em>的人 —— 蒸馏、微调、放进扩展或应用里发布 —— 眼下的选择并不接近。Gemma 4-E2B 是更好的选择，而且不只是因为浏览器工具调用上 23 个百分点的差距（对阵 Sonnet 的 63% 对 40%）。</p>
+<p>许可证同样重要。Gemma 4 以<a href="https://ai.google.dev/gemma/terms" target="_blank" rel="noopener">朴素的 Apache 2.0</a> 发布 —— 相比此前各代 Gemma 携带的自定义受限许可证，这是真正的改变。没有营收门槛，没有使用附加条件，没有义务回头重新谈判。你可以微调 Gemma 4，商业性地再分发派生模型，甚至无需询问任何人就能与 Google 自己的产品竞争。</p>
+<p>LFM 2.5 以 <a href="https://www.liquid.ai/lfm-license" target="_blank" rel="noopener">LFM Open License v1.0</a> 发布，它源自 Apache-2.0 但增加了一条后果重大的条款：商业使用免费 <em>仅当你的年营收低于 1000 万美元</em>。越过门槛，商业授权即终止 —— 你必须联系 <code>sales@liquid.ai</code> 获取付费许可。从 Liquid 的角度这完全合理。他们没有 Google 那种把研究当作亏损引流品的预算，而 1000 万美元这条底线经过了校准：让爱好者、研究者和尚无营收的初创公司免费使用模型，同时把企业端长尾变现。对一家年轻实验室来说这是合理的商业模式。</p>
+<p>但如果你是一家初创公司或一个开源项目，正在决定要把哪个模型蒸馏到自己的硬件目标上，那道 1000 万美元的悬崖是一个值得提前考虑的“未来的自己”的问题。如果你的项目成功了，并在三年后越过门槛，你就会处于要么中途重新谈判、要么把整个技术栈重写到另一个基座上的境地。Gemma 4 完全没有这类风险 —— 你开始时的许可证就是你一直保有的许可证。</p>
+<p>所以：LFM 2.5 是一家值得关注的实验室做出的有意思的端侧架构，随着这条产品线演进我们会重新测试。至于 WebBrain 今天的小模型位置，我们继续用 Gemma 4-E2B。</p>
+<h2 id="post-2">可复现性</h2>
+<p>冻结基线（来自 Sonnet 5 月 23 日运行的系统提示词 + 工具数组，41 个工具，系统哈希 <code>5c4fac1387025050</code>）以及运行器补丁都在仓库里。要在你自己的 Ollama 实例上复现这个 LFM 2.5 结果：</p>
+<pre><code>ollama pull maternion/lfm2.5
+export WB_FREEZE_BASELINE=test/llm/freeze/baseline-2026-05-23.json
+node test/llm/run-llamacpp.mjs \
+  --base http://localhost:11434/v1 \
+  --model maternion/lfm2.5</code></pre>
+<p>你应该看到类似这样的横幅：</p>
+<pre><code>▸ FROZEN baseline loaded: test/llm/freeze/baseline-2026-05-23.json
+  source: anthropic/claude-sonnet-4.6 @ 2026-05-23T18-47-31-246Z
+  tools=41, systemBytes=35242, systemHash=5c4fac1387025050…</code></pre>
+<p>如果没看到那条横幅，说明这次运行用的是实时的（会漂移的）模式，数字就不可比。</p>
+<p>全部数据与交互式浏览器：</p>
+<ul><li><a href="https://github.com/webbrain-one/webbrain/tree/main/test/llm/analysis" target="_blank" rel="noopener">github.com/webbrain-one/webbrain/tree/main/test/llm/analysis</a> — 电子表格与逐任务的 HTML 矩阵</li><li><a href="https://github.com/webbrain-one/webbrain/blob/main/test/llm/freeze/baseline-2026-05-23.json" target="_blank" rel="noopener">freeze/baseline-2026-05-23.json</a> — 运行器所锁定的快照</li></ul>
+<p>标签：#LFM2.5 #LiquidAI #SmallLanguageModel #ToolCalling #BrowserAgent #OnDeviceAI</p>
+
+    <div class="author-box">
+      作者：<a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>。WebBrain 采用 GPL-3.0-or-later 许可，源码开放于 <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>。
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">我们的使命：让网络更智能。</p>
+      <p class="wb-footer-copy">© 2026 WebBrain。由 <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> 与<a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">贡献者</a>共同构建。</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/zh/">浏览器扩展</a>
+      <details class="wb-footer-usecases">
+        <summary>使用场景<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/zh/" lang="zh" dir="auto">按客服邮件里的说明操作</a>
+          <a href="/ai-coupon-finder/zh/" lang="zh" dir="auto">一键查找优惠码</a>
+          <a href="/ai-grocery-shopping/zh/" lang="zh" dir="auto">想好吃什么，食材放进购物车</a>
+          <a href="/use-cases/summarize-python-packages/zh/" lang="zh" dir="auto">在 PyPI 上汇总一个 Python 软件包</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/zh/" lang="zh" dir="auto">从 Wikipedia 文章制作闪卡</a>
+          <a href="/use-cases/summarize-court-opinions/zh/" lang="zh" dir="auto">在 Justia 上汇总一份法院意见</a>
+          <a href="/use-cases/read-sec-filings/zh/" lang="zh" dir="auto">核对 SEC EDGAR 上 10-K 文件的净销售额</a>
+          <a href="/use-cases/summarize-pubchem-compounds/zh/" lang="zh" dir="auto">汇总一个 PubChem 化合物</a>
+          <a href="/use-cases/read-patent-claims/zh/" lang="zh" dir="auto">用通俗语言读懂专利权利要求</a>
+          <a href="/use-cases/extract-job-requirements/zh/" lang="zh" dir="auto">提取薪资和职位要求</a>
+          <a href="/use-cases/summarize-property-listings/zh/" lang="zh" dir="auto">汇总一份房源信息</a>
+          <a href="/use-cases/trace-news-sources/zh/" lang="zh" dir="auto">追溯一条新闻到它的来源</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/zh/" lang="zh" dir="auto">核对酒店取消规则</a>
+        </div>
+      </details>
+        <a href="/websites/zh/">面向网站</a>
+        <a href="/desktop/zh/">桌面版</a>
+        <a href="/research/">研究</a>
+        <a href="/docs/zh/">文档</a>
+        <a href="/docs/zh/faq/">常见问题</a>
+        <a href="/blog/">博客</a>
+        <a href="/ambassadors/">大使</a>
+        <a href="/privacy">隐私政策</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">报告 Bug</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 许可</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">媒体</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass 订阅</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon 上的 WebBrain" title="Mastodon 上的 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky 上的 WebBrain" title="Bluesky 上的 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord 上的 WebBrain" title="Discord 上的 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face 上的 WebBrain" title="Hugging Face 上的 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>选择语言</span>
+      <a href="/blog/liquid-lfm25-tool-calling" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/liquid-lfm25-tool-calling" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/liquid-lfm25-tool-calling" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/liquid-lfm25-tool-calling" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/liquid-lfm25-tool-calling" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/liquid-lfm25-tool-calling" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/liquid-lfm25-tool-calling" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/liquid-lfm25-tool-calling" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/liquid-lfm25-tool-calling" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/liquid-lfm25-tool-calling" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/liquid-lfm25-tool-calling" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/liquid-lfm25-tool-calling" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/liquid-lfm25-tool-calling" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/liquid-lfm25-tool-calling" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/liquid-lfm25-tool-calling" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/liquid-lfm25-tool-calling" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/liquid-lfm25-tool-calling" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/liquid-lfm25-tool-calling" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/liquid-lfm25-tool-calling" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/liquid-lfm25-tool-calling" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/liquid-lfm25-tool-calling" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/liquid-lfm25-tool-calling" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/liquid-lfm25-tool-calling","hi":"/blog/hi/liquid-lfm25-tool-calling","es":"/blog/es/liquid-lfm25-tool-calling","fr":"/blog/fr/liquid-lfm25-tool-calling","tr":"/blog/tr/liquid-lfm25-tool-calling","zh":"/blog/zh/liquid-lfm25-tool-calling","ru":"/blog/ru/liquid-lfm25-tool-calling","uk":"/blog/uk/liquid-lfm25-tool-calling","ar":"/blog/ar/liquid-lfm25-tool-calling","ja":"/blog/ja/liquid-lfm25-tool-calling","ko":"/blog/ko/liquid-lfm25-tool-calling","id":"/blog/id/liquid-lfm25-tool-calling","th":"/blog/th/liquid-lfm25-tool-calling","ms":"/blog/ms/liquid-lfm25-tool-calling","tl":"/blog/tl/liquid-lfm25-tool-calling","he":"/blog/he/liquid-lfm25-tool-calling","pt":"/blog/pt/liquid-lfm25-tool-calling","vi":"/blog/vi/liquid-lfm25-tool-calling","bn":"/blog/bn/liquid-lfm25-tool-calling","fa":"/blog/fa/liquid-lfm25-tool-calling","nl":"/blog/nl/liquid-lfm25-tool-calling","de":"/blog/de/liquid-lfm25-tool-calling","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -22,23 +22,29 @@
   <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="canonical" href="https://webbrain.one/blog/tag/nvidia">
-  <!-- Blog is English-only; alternates point to locale homepages. -->
-  <link rel="alternate" hreflang="en" href="https://webbrain.one/">
-  <link rel="alternate" hreflang="es" href="https://webbrain.one/es/">
-  <link rel="alternate" hreflang="fr" href="https://webbrain.one/fr/">
-  <link rel="alternate" hreflang="tr" href="https://webbrain.one/tr/">
-  <link rel="alternate" hreflang="zh" href="https://webbrain.one/zh/">
-  <link rel="alternate" hreflang="ru" href="https://webbrain.one/ru/">
-  <link rel="alternate" hreflang="uk" href="https://webbrain.one/uk/">
-  <link rel="alternate" hreflang="ar" href="https://webbrain.one/ar/">
-  <link rel="alternate" hreflang="ja" href="https://webbrain.one/ja/">
-  <link rel="alternate" hreflang="ko" href="https://webbrain.one/ko/">
-  <link rel="alternate" hreflang="id" href="https://webbrain.one/id/">
-  <link rel="alternate" hreflang="th" href="https://webbrain.one/th/">
-  <link rel="alternate" hreflang="ms" href="https://webbrain.one/ms/">
-  <link rel="alternate" hreflang="tl" href="https://webbrain.one/tl/">
-  <link rel="alternate" hreflang="he" href="https://webbrain.one/he/">
-  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/tag/nvidia">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/tag/nvidia">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/tag/nvidia">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/tag/nvidia">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/tag/nvidia">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/tag/nvidia">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/tag/nvidia">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/tag/nvidia">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/tag/nvidia">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/tag/nvidia">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/tag/nvidia">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/tag/nvidia">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/tag/nvidia">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/tag/nvidia">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/tag/nvidia">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/tag/nvidia">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/tag/nvidia">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/tag/nvidia">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/tag/nvidia">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/tag/nvidia">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/tag/nvidia">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/tag/nvidia">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/tag/nvidia">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
@@ -202,6 +208,14 @@
     }
     .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
     .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
     .theme-toggle {
       appearance: none;
       -webkit-appearance: none;
@@ -475,7 +489,7 @@
       body { font-size: 16px; }
       .nav-inner { padding: 14px 20px; align-items: flex-start; }
       .nav-links { gap: 12px; flex-wrap: wrap; }
-      .lang-dropdown { display: none; }
+      .lang-dropdown { max-width: 104px; }
       h1 { font-size: 28px; }
       .lede { font-size: 16px; }
       main, article { padding: 48px 20px 64px; }
@@ -871,10 +885,47 @@
   "@context": "https://schema.org",
   "@type": "Blog",
   "name": "WebBrain Blog - NVIDIA",
+  "inLanguage": "en-US",
   "description": "WebBrain blog posts tagged NVIDIA.",
   "url": "https://webbrain.one/blog/tag/nvidia",
   "image": "https://webbrain.one/og-image.png",
   "blogPost": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Nemotron-Labs Dory2.0-4B: NVIDIA's looped 4B model buys accuracy with inference-time compute",
+      "url": "https://webbrain.one/blog/nemotron-dory2-0-4b",
+      "datePublished": "2026-12-24",
+      "description": "NVIDIA released Dory2.0-4B on December 22, 2026: a 4B looped hybrid language model that runs a shared 24-layer block one to four times per request, trading inference compute for accuracy. AIME25 rises 74.8 to 94.6 and SWE-bench Verified 47.1 to 65.5 from one to four loops (vendor-reported). Official BF16 GGUF is ~7.7 GiB and fits a single 16 GB card.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Nemotron-Labs Cascade-3 30B-A3B: NVIDIA's open agentic-coding MoE finally has GGUF quants",
+      "url": "https://webbrain.one/blog/nemotron-cascade-3-30b-a3b",
+      "datePublished": "2026-12-23",
+      "description": "NVIDIA released Nemotron-Labs Cascade-3 30B-A3B on December 18, 2026: a 30B Mamba-hybrid MoE with 3B active parameters, post-trained for agentic coding with Cascade RL, and now available as GGUF quants from ~16.7 GiB. SWE-bench Verified 75.7 and Terminal-Bench 2.1 85.3, all vendor-reported for now.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Nemotron 3.5 Decision 8B: NVIDIA's open decision model for agent gating",
+      "url": "https://webbrain.one/blog/nemotron-3-5-decision-8b-architecture",
+      "datePublished": "2026-12-20",
+      "description": "NVIDIA released Nemotron 3.5 Decision 8B on December 15, 2026: an 8.49B dense decision model with bidirectional attention that returns JSON choices, probabilities, and scores instead of text. Official ggml-org GGUFs start at 5.77 GB, and independent Decision Index scores put it in the running for local agent routing.",
+      "author": {
+        "@type": "Person",
+        "name": "Emre Sokullu",
+        "url": "https://emresokullu.com"
+      }
+    },
     {
       "@type": "BlogPosting",
       "headline": "GLM-5.2 is not WebBrain's new planner reference yet",
@@ -924,7 +975,7 @@
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>
         <a href="/blog" aria-current="page">Blog</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language" data-current="en"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light / dark theme" title="Toggle light / dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -942,10 +993,44 @@
   <main>
     <p class="tag-back"><a href="/blog">&larr; All posts</a></p>
     <h1 class="tag-title">Posts tagged NVIDIA</h1>
-    <p class="tag-count">3 notes</p>
+    <p class="tag-count">6 notes</p>
 
     <div class="post-list">
-      <article class="post-card" data-search="GLM-5.2 is not WebBrain&#39;s new planner reference yet GLM-5.2 is not WebBrain&#39;s new planner reference yet GLM-5.2 completed four 100-case WebBrain planner suites with zero transport errors after resumed runs. The frozen row lands at 69% Sonnet alignment, 21 exact first calls, and 36 ideal tool-name matches. We ran z-ai/glm-5.2 through WebBrain&#39;s frozen, full, mid, and compact browser-agent first-tool planner suites on NVIDIA. It should be a stronger frontier open-model candidate than the old Sonnet reference, but this narrow planner result is more cautious. July 14, 2026 2026-07-14 WebBrain GLM-5.2 z-ai NVIDIA browser agent planner benchmark tool calling frontier model GLM-5.2 NVIDIA z-ai" data-tags="glm-5-2 nvidia z-ai">
+      <article class="post-card" data-search="Nemotron-Labs Dory2.0-4B: NVIDIA&#39;s looped 4B model buys accuracy with inference-time compute Nemotron-Labs Dory2.0-4B: NVIDIA&#39;s looped 4B model buys accuracy with inference-time compute Dory2.0-4B is NVIDIA&#39;s elastic-recurrence play: one checkpoint whose shared block repeats 1-4 times per request, so you pick the compute budget at inference. At four loops NVIDIA reports AIME25 94.6, SWE-bench Verified 65.5 and tau3-Banking 20.0 - all vendor-reported, no independent results yet. The official GGUF is a single 8.2 GB BF16 file, llama.cpp and vLLM support is still in open PRs, and it is English-only. NVIDIA released Dory2.0-4B on December 22, 2026: a 4B looped hybrid language model that runs a shared 24-layer block one to four times per request, trading inference compute for accuracy. AIME25 rises 74.8 to 94.6 and SWE-bench Verified 47.1 to 65.5 from one to four loops (vendor-reported). Official BF16 GGUF is ~7.7 GiB and fits a single 16 GB card. December 24, 2026 2026-12-24 Nemotron-Labs Dory2.0 NVIDIA Nemotron looped language model elastic latent recurrence Gated DeltaProduct inference compute GGUF local LLM NVIDIA Nemotron" data-tags="nvidia nemotron">
+      <a href="/blog/nemotron-dory2-0-4b" class="post-card-link">
+        <div class="post-meta">December 24, 2026 &middot; 8 min read</div>
+        <div class="post-title">Nemotron-Labs Dory2.0-4B: NVIDIA&#39;s looped 4B model buys accuracy with inference-time compute</div>
+        <div class="post-excerpt">Dory2.0-4B is NVIDIA&#39;s elastic-recurrence play: one checkpoint whose shared block repeats 1-4 times per request, so you pick the compute budget at inference. At four loops NVIDIA reports AIME25 94.6, SWE-bench Verified 65.5 and tau3-Banking 20.0 - all vendor-reported, no independent results yet. The official GGUF is a single 8.2 GB BF16 file, llama.cpp and vLLM support is still in open PRs, and it is English-only.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/nvidia" aria-label="Posts tagged NVIDIA"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/nemotron" aria-label="Posts tagged Nemotron">Nemotron</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Nemotron-Labs Cascade-3 30B-A3B: NVIDIA&#39;s open agentic-coding MoE finally has GGUF quants Nemotron-Labs Cascade-3 30B-A3B: NVIDIA&#39;s open agentic-coding MoE finally has GGUF quants Cascade-3 is NVIDIA&#39;s third-generation open agentic-coding model: a 31.6B Nemotron-H hybrid (23 Mamba, 23 MoE, 6 attention layers) with 3B active parameters, trained on nearly 1M coding and terminal environments. It matches Qwen4-35B-A3B on Terminal-Bench 2.1 at 3B active, posts 75.7 on SWE-bench Verified, and 97 quantization repos mean it finally runs locally — Q4_K_M at ~24.7 GB fits a 32 GB card or a 2x16 GB stack. NVIDIA released Nemotron-Labs Cascade-3 30B-A3B on December 18, 2026: a 30B Mamba-hybrid MoE with 3B active parameters, post-trained for agentic coding with Cascade RL, and now available as GGUF quants from ~16.7 GiB. SWE-bench Verified 75.7 and Terminal-Bench 2.1 85.3, all vendor-reported for now. December 23, 2026 2026-12-23 Nemotron-Labs Cascade-3 NVIDIA Nemotron 30B-A3B MoE Mamba Nemotron-H agentic coding SWE-bench Terminal-Bench GGUF local LLM NVIDIA Nemotron MoE" data-tags="nvidia nemotron moe">
+      <a href="/blog/nemotron-cascade-3-30b-a3b" class="post-card-link">
+        <div class="post-meta">December 23, 2026 &middot; 8 min read</div>
+        <div class="post-title">Nemotron-Labs Cascade-3 30B-A3B: NVIDIA&#39;s open agentic-coding MoE finally has GGUF quants</div>
+        <div class="post-excerpt">Cascade-3 is NVIDIA&#39;s third-generation open agentic-coding model: a 31.6B Nemotron-H hybrid (23 Mamba, 23 MoE, 6 attention layers) with 3B active parameters, trained on nearly 1M coding and terminal environments. It matches Qwen4-35B-A3B on Terminal-Bench 2.1 at 3B active, posts 75.7 on SWE-bench Verified, and 97 quantization repos mean it finally runs locally — Q4_K_M at ~24.7 GB fits a 32 GB card or a 2x16 GB stack.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/nvidia" aria-label="Posts tagged NVIDIA"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/nemotron" aria-label="Posts tagged Nemotron">Nemotron</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/moe" aria-label="Posts tagged MoE">MoE</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="Nemotron 3.5 Decision 8B: NVIDIA&#39;s open decision model for agent gating Nemotron 3.5 Decision 8B: NVIDIA&#39;s open decision model for agent gating Nemotron 3.5 Decision 8B is not a chat model. It reads state plus questions and returns structured JSON decisions in one forward pass — choice, boolean, and score outputs with probability vectors. Built on Ministral 3 with bidirectional attention, it ships under OpenMDW-1.1 with official GGUF quantizations from 5.77 GB, making it a candidate local gate for WebBrain-style tool routing and action review. NVIDIA released Nemotron 3.5 Decision 8B on December 15, 2026: an 8.49B dense decision model with bidirectional attention that returns JSON choices, probabilities, and scores instead of text. Official ggml-org GGUFs start at 5.77 GB, and independent Decision Index scores put it in the running for local agent routing. December 20, 2026 2026-12-20 Nemotron 3.5 Decision NVIDIA decision model agent gating model routing tool selection bidirectional attention Ministral 3 GGUF local LLM NVIDIA Nemotron" data-tags="nvidia nemotron">
+      <a href="/blog/nemotron-3-5-decision-8b-architecture" class="post-card-link">
+        <div class="post-meta">December 20, 2026 &middot; 8 min read</div>
+        <div class="post-title">Nemotron 3.5 Decision 8B: NVIDIA&#39;s open decision model for agent gating</div>
+        <div class="post-excerpt">Nemotron 3.5 Decision 8B is not a chat model. It reads state plus questions and returns structured JSON decisions in one forward pass — choice, boolean, and score outputs with probability vectors. Built on Ministral 3 with bidirectional attention, it ships under OpenMDW-1.1 with official GGUF quantizations from 5.77 GB, making it a candidate local gate for WebBrain-style tool routing and action review.</div>
+      </a>
+    <ul class="post-tags" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/nvidia" aria-label="Posts tagged NVIDIA"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/nemotron" aria-label="Posts tagged Nemotron">Nemotron</a></li>
+    </ul>
+    </article>
+<article class="post-card" data-search="GLM-5.2 is not WebBrain&#39;s new planner reference yet GLM-5.2 is not WebBrain&#39;s new planner reference yet GLM-5.2 completed four 100-case WebBrain planner suites with zero transport errors after resumed runs. The frozen row lands at 69% Sonnet alignment, 21 exact first calls, and 36 ideal tool-name matches. We ran z-ai/glm-5.2 through WebBrain&#39;s frozen, full, mid, and compact browser-agent first-tool planner suites on NVIDIA. It should be a stronger frontier open-model candidate than the old Sonnet reference, but this narrow planner result is more cautious. July 14, 2026 2026-07-14 WebBrain GLM-5.2 z-ai NVIDIA browser agent planner benchmark tool calling frontier model GLM-5.2 NVIDIA z-ai" data-tags="glm-5-2 nvidia z-ai">
       <a href="/blog/glm52-nvidia-webbrain-planner-benchmark" class="post-card-link">
         <div class="post-meta">July 14, 2026 &middot; 6 min read</div>
         <div class="post-title">GLM-5.2 is not WebBrain&#39;s new planner reference yet</div>
@@ -999,6 +1084,9 @@
       <details class="wb-footer-usecases">
         <summary>Use cases<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
+          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
+          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
           <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
           <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
           <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
@@ -1031,9 +1119,41 @@
         <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain on Hugging Face" title="WebBrain on Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
       </div>
     </div>
+    <div class="wb-footer-languages">
+      <span>Select language</span>
+      <a href="/blog/tag/nvidia" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/tag/nvidia" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/tag/nvidia" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/tag/nvidia" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/tag/nvidia" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/tag/nvidia" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/tag/nvidia" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/tag/nvidia" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/tag/nvidia" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/tag/nvidia" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/tag/nvidia" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/tag/nvidia" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/tag/nvidia" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/tag/nvidia" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/tag/nvidia" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/tag/nvidia" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/tag/nvidia" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/tag/nvidia" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/tag/nvidia" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/tag/nvidia" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/tag/nvidia" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/tag/nvidia" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
   </div>
 </footer>
 <!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
   <script>
     (function () {
       const btn = document.getElementById('theme-toggle');
@@ -1065,14 +1185,12 @@
   </script>
   <script>
     (function () {
-      const LOCALES = ["en","es","fr","tr","zh","ru","uk","ar","ja","ko","id","th","ms","tl","he"];
+      const ROUTES = {"en":"/blog/tag/nvidia","hi":"/blog/hi/tag/nvidia","es":"/blog/es/tag/nvidia","fr":"/blog/fr/tag/nvidia","tr":"/blog/tr/tag/nvidia","zh":"/blog/zh/tag/nvidia","ru":"/blog/ru/tag/nvidia","uk":"/blog/uk/tag/nvidia","ar":"/blog/ar/tag/nvidia","ja":"/blog/ja/tag/nvidia","ko":"/blog/ko/tag/nvidia","id":"/blog/id/tag/nvidia","th":"/blog/th/tag/nvidia","ms":"/blog/ms/tag/nvidia","tl":"/blog/tl/tag/nvidia","he":"/blog/he/tag/nvidia","pt":"/blog/pt/tag/nvidia","vi":"/blog/vi/tag/nvidia","bn":"/blog/bn/tag/nvidia","fa":"/blog/fa/tag/nvidia","nl":"/blog/nl/tag/nvidia","de":"/blog/de/tag/nvidia","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
-      sel.value = sel.dataset.current || 'en';
       sel.addEventListener('change', function () {
-        const target = sel.value;
-        if (!LOCALES.includes(target)) return;
-        window.location.href = target === 'en' ? '/' : '/' + target + '/';
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
       });
     })();
   </script>

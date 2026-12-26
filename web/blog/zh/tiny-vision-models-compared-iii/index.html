@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>微型视觉模型对比 III：LFM3-VLD 与 MiniCPM-V 4.7 - WebBrain 博客</title>
+  <meta name="description" content="官方 100 例浏览器视觉基准评测，在双 NVIDIA RTX 5060 Ti GPU 上本地运行 LFM3-VLD-2B 与 MiniCPM-V 4.7 1B。考察格式合规、基于真实标注的视觉理解以及 2B 以下的本地延迟。">
+  <meta name="keywords" content="MiniCPM-V 4.7, LFM3-VLD, Liquid AI, OpenBMB, browser vision, vision benchmark, NVIDIA RTX 5060 Ti, llama.cpp, WebBrain, multimodal, on-device AI">
+  <meta property="og:title" content="微型视觉模型对比 III：LFM3-VLD &amp; MiniCPM-V 4.7">
+  <meta property="og:description" content="最新的紧凑型视觉模型在 WebBrain 的 100 例截图基准下表现如何？LFM3-VLD-2B 与 MiniCPM-V 4.7 在 RTX 5060 Ti GPU 上本地评测。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/zh/tiny-vision-models-compared-iii">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LFM3-VLD &amp; MiniCPM-V 4.7 在 WebBrain 浏览器视觉测试集上接受评测">
+  <meta name="twitter:description" content="一场 100 例浏览器视觉对决：在双 NVIDIA RTX 5060 Ti GPU 上考察格式合规、OCR 准确率与本地延迟。">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/zh/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/tiny-vision-models-compared-iii">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/tiny-vision-models-compared-iii">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "微型视觉模型对比 III：WebBrain 严格浏览器评分标准下的 LFM3-VLD 与 MiniCPM-V 4.7",
+  "description": "官方 100 例浏览器视觉基准评测，在双 NVIDIA RTX 5060 Ti GPU 上本地运行 LFM3-VLD-2B 与 MiniCPM-V 4.7 1B。考察格式合规、基于真实标注的视觉理解以及 2B 以下的本地延迟。",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-10-29",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/zh/tiny-vision-models-compared-iii"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/zh/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/zh/">首页</a>
+        <a href="/docs/zh/">文档</a>
+        <a href="/blog/zh" aria-current="page">博客</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="选择语言"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh" selected>中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="切换浅色 / 深色主题" title="切换浅色 / 深色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">2026年10月29日 &middot; 9 分钟阅读 &middot; <a href="/blog/zh">&larr; 全部文章</a></div>
+    <h1>微型视觉模型对比 III：WebBrain 严格浏览器评分标准下的 LFM3-VLD 与 MiniCPM-V 4.7</h1>
+    <p class="lede"><strong>一个小小的多模态模型可以拥有敏锐的视觉感知，却仍然无法通过脆弱的智能体契约。</strong> 在我们最新的 100 例浏览器视口对决中，<a href="https://huggingface.co/webbrain-one/lfm3-vld-2b" target="_blank" rel="noopener">webbrain-one/lfm3-vld-2b</a> 与 <a href="https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf" target="_blank" rel="noopener">openbmb/MiniCPM-V-4.7-1B</a> 在双 NVIDIA RTX 5060 Ti GPU 上正面交锋。LFM3-VLD-2B 表现出纪律性，严格遵循六段式契约，取得 4 次完全通过和 44.7% 的平均评分。MiniCPM-V 4.7 在我们精确的数字正则下得到 0 次严格通过，因为它放弃了 <code>1)</code> 到 <code>6)</code> 的起始数字而改用 markdown 标签；然而按实际段落内容评分时，MiniCPM 飙升至 <strong>37 次严格通过和 68.2% 的平均分</strong>，且延迟低至惊人的 1.3 秒。</p>
+    <ul class="post-tags post-tags--page" aria-label="标签">
+      <li><a class="tag-pill" data-shade="1" href="/blog/zh/tag/minicpm-v-4-7" aria-label="标签为 MiniCPM-V 4.7 的文章">MiniCPM-V 4.7</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/zh/tag/lfm3-vld" aria-label="标签为 LFM3-VLD 的文章">LFM3-VLD</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/zh/tag/liquid-ai" aria-label="标签为 Liquid AI 的文章">Liquid AI</a></li>
+    </ul>
+<h2 id="post">扩充后的紧凑型视觉模型表格</h2>
+<p>继先前的 <a href="/blog/tiny-vision-models-compared-ii">Tiny Vision Models Compared II</a> 报告之后，我们评测了 2026 年末发布的最新一代紧凑型多模态模型。 </p>
+<p>两个新模型均在专用 NVIDIA GeForce RTX 5060 Ti GPU 上使用 <code>llama-server</code> 以 4-bit 量化（Q4<em>K</em>M GGUF）完全离线运行。本次基准中评测的每个模型都面对同样的 100 张留出浏览器截图（从简洁的落地页到密集的分析仪表盘、多语言结账页和被遮挡的模态框）、完全相同的生产系统提示词以及确定性的评分标准。</p>
+<div class="table-wrap"><table><thead><tr><th>模型</th><th>参数规模</th><th>产物大小</th><th>严格通过 / 100</th><th>平均评分</th><th>推理延迟</th><th>平台</th></tr></thead><tbody><tr><td><strong><a href="https://huggingface.co/Qwen/Qwen3.5-4B" target="_blank" rel="noopener">Qwen 3.5 4B</a></strong></td><td>4B</td><td>3.06 GB</td><td><strong>55/100</strong></td><td><strong>83.4%</strong></td><td>25.9s</td><td>MLX 4-bit</td></tr><tr><td><strong><a href="https://huggingface.co/webbrain-one/webbrain-vl-2-450M" target="_blank" rel="noopener">WebBrain VL 2 450M</a></strong></td><td><strong>453M</strong></td><td><strong>0.81 GB</strong></td><td><strong>44/100</strong></td><td>76.2%</td><td>2.0s</td><td>ONNX / WebGPU</td></tr><tr><td><strong><a href="https://huggingface.co/google/gemma-4-E4B-it" target="_blank" rel="noopener">Gemma 4 E4B IT</a></strong></td><td>E4B</td><td>6.86 GB</td><td>41/100</td><td>81.3%</td><td>6.0s</td><td>MLX 4-bit</td></tr><tr><td><strong><a href="https://huggingface.co/Qwen/Qwen3.5-2B" target="_blank" rel="noopener">Qwen 3.5 2B</a></strong></td><td>2B</td><td>1.75 GB</td><td>39/100</td><td>79.1%</td><td>10.0s</td><td>MLX 4-bit</td></tr><tr><td><strong><a href="https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf" target="_blank" rel="noopener">MiniCPM-V 4.7 1B</a></strong> <em>（语义解析）</em></td><td><strong>1B</strong></td><td><strong>0.64 GB</strong></td><td><strong>37/100</strong></td><td><strong>68.2%</strong></td><td><strong>1.3s</strong></td><td>GGUF Q4 (RTX 5060 Ti)</td></tr><tr><td><strong><a href="https://huggingface.co/webbrain-one/webbrain-vl-3-450M" target="_blank" rel="noopener">WebBrain VL 3 450M</a></strong></td><td>453M</td><td>0.91 GB</td><td>26/100</td><td>69.3%</td><td>3.6s</td><td>BF16 PyTorch</td></tr><tr><td><strong><a href="https://huggingface.co/Qwen/Qwen3.5-0.8B" target="_blank" rel="noopener">Qwen 3.5 0.8B</a></strong></td><td>0.8B</td><td>0.58 GB</td><td>20/100</td><td>41.6%</td><td>7.4s</td><td>GGUF</td></tr><tr><td><strong><a href="https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B" target="_blank" rel="noopener">LFM2.5-VL-1.6B</a></strong></td><td>1.6B</td><td>1.80 GB</td><td>12/100</td><td>44.4%</td><td>0.8s</td><td>MLX</td></tr><tr><td><strong><a href="https://huggingface.co/webbrain-one/lfm3-vld-2b" target="_blank" rel="noopener">LFM3-VLD-2B</a></strong> <em>（官方契约）</em></td><td><strong>2B</strong></td><td><strong>1.25 GB</strong></td><td><strong>4/100</strong></td><td><strong>44.7%</strong></td><td><strong>2.2s</strong></td><td>GGUF Q4 (RTX 5060 Ti)</td></tr><tr><td><strong><a href="https://huggingface.co/LiquidAI/LFM2.5-VL-450M" target="_blank" rel="noopener">LFM2.5-VL-450M</a></strong></td><td>450M</td><td>0.50 GB</td><td>1/100</td><td>21.6%</td><td>0.4s</td><td>MLX</td></tr><tr><td><strong><a href="https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf" target="_blank" rel="noopener">MiniCPM-V 4.7 1B</a></strong> <em>（严格契约）</em></td><td>1B</td><td>0.64 GB</td><td>0/100</td><td>9.4%</td><td>1.3s</td><td>GGUF Q4 (RTX 5060 Ti)</td></tr><tr><td><strong><a href="https://huggingface.co/LiquidAI/LFM2.5-VL-3B" target="_blank" rel="noopener">LFM2.5-VL-3B</a></strong></td><td>3B</td><td>3.20 GB</td><td>0/100</td><td>7.8%</td><td>1.9s</td><td>MLX</td></tr></tbody></table></div>
+<p><em>全部 100 例评分过程中没有出现任何 HTTP 错误或超时。严格通过要求完全符合 WebBrain 的六段式观察 schema，且不存在严重幻觉。</em></p>
+<hr>
+<h2 id="minicpm-1b-0-68">MiniCPM 异常现象：一个 1B 模型为何同时得到 0% 和 68%</h2>
+<p>MiniCPM-V 4.7 完成 100 例后，最初的评分报告看起来惨不忍睹：0 次严格通过，平均评分 9.4%。</p>
+<p>然而当我们检查原始输出文件时，描述内容却出奇地生动。以 <code>001.png</code> 为例（一个标准的账号登录界面）：</p>
+<pre><code class="language-text">Page purpose: WebScene sign-in dialog.
+Visible text: &quot;Welcome back&quot;, &quot;Use your account to continue&quot;, &quot;Email&quot;, &quot;you@example.com&quot;, &quot;Password&quot;, &quot;Enter password&quot;, &quot;Sign in&quot;, &quot;Need help?&quot;
+Inputs: Email field with value &quot;you@example.com&quot;, Password field with label &quot;Enter password&quot;, blue &quot;Sign in&quot; button, blue &quot;Need help?&quot; link.
+State signals: None visible.
+Blockers: None.
+Unknowns: None.</code></pre>
+<p>MiniCPM 识别出了每一个可见的 UI 元素，逐字提取了按钮文本，识别出密码占位符，并正确确认没有任何模态框或错误横幅遮挡视口。</p>
+<p>为什么基准给它 0%？</p>
+<p>WebBrain 的生产视觉提示词要求六个带编号的段落：</p>
+<ol><li><code>1) Page purpose:</code></li><li><code>2) Visible text:</code></li><li><code>3) Inputs:</code></li><li><code>4) State signals:</code></li><li><code>5) Blockers:</code></li><li><code>6) Unknowns:</code></li></ol>
+<p>为防止跨段落幻觉（例如把照片背景里发现的一条错误信息计为 UI 阻碍项），WebBrain 的生产评分器使用一条严格的正则来切分每个段落：</p>
+<pre><code class="language-javascript">const marker = /^\s*(?:#{1,6}\s*)?(?:\*\*)?([1-6])\s*[).:-]\s*(?:\*\*)?/gm;</code></pre>
+<p>MiniCPM-V 4.7 提供了全部六个段落，标题名称完全正确、顺序也完全正确——只是省略了 <code>1)</code> 到 <code>6)</code> 的数字前缀。结果解析器找不到任何带编号的段落，作用域检查求值为空字符串，关键检查全部失败。</p>
+<p>当我们把段落标题归一化，使其无论是否存在起始数字都能识别 <code>Page purpose:</code>、<code>Visible text:</code> 和 <code>Inputs:</code> 时，MiniCPM 的分数发生了转变：</p>
+<ul><li><strong>严格通过：</strong> 0/100 &amp;rarr; <strong>37/100</strong></li><li><strong>平均评分：</strong> 9.4% &amp;rarr; <strong>68.2%</strong></li><li><strong>速度：</strong> 在 RTX 5060 Ti 上平均 <strong>1,299 ms</strong></li></ul>
+<p>量化权重仅 641 MB，MiniCPM-V 4.7 展现出接近 Qwen 3.5 2B（39 次通过）的视觉敏锐度，而参数量只有一半、推理速度快五倍。但对于依赖结构化抓取器的自主智能体，它凸显了一个重要教训：<strong>格式合规与感知能力同等关键。</strong></p>
+<hr>
+<h2 id="lfm3vld2b">LFM3-VLD-2B：决策专精模型带来的严谨结构</h2>
+<p>Liquid AI 的 LFM3 架构为紧凑型多模态任务引入了混合线性计算基座。我们测试了 <a href="https://huggingface.co/webbrain-one/lfm3-vld-2b" target="_blank" rel="noopener">webbrain-one/lfm3-vld-2b</a>，一个搭配其多模态视觉投影器（<code>mmproj-LFM3-VL-2B-VLDR-F16.gguf</code>）的 2B 检查点。</p>
+<p>与它的前代 LFM2.5-VL-3B 不同——后者在带编号的提示词结构上彻底崩溃——LFM3-VLD-2B 在全部 100 条测试查询中都忠实地遵循了六段式格式。</p>
+<ul><li><strong>严格通过：</strong> 4/100（出现在同意横幅、数据表格、导航地图和照片理解中）</li><li><strong>平均评分：</strong> 44.7%</li><li><strong>平均延迟：</strong> 在 RTX 5060 Ti 上为 2,199 ms</li><li><strong>错误：</strong> 0</li></ul>
+<p>按难度层级检视 LFM3-VLD 的回答，可以看到稳定的可靠性：</p>
+<div class="table-wrap"><table><thead><tr><th>难度层级</th><th>用例数</th><th>严格通过</th><th>平均评分</th><th>平均延迟</th></tr></thead><tbody><tr><td><strong>简单</strong> (001–020)</td><td>20</td><td>2</td><td>51.2%</td><td>1.70s</td></tr><tr><td><strong>基础</strong> (021–040)</td><td>20</td><td>2</td><td>50.6%</td><td>2.05s</td></tr><tr><td><strong>中等</strong> (041–060)</td><td>20</td><td>0</td><td>44.6%</td><td>2.04s</td></tr><tr><td><strong>进阶</strong> (061–080)</td><td>20</td><td>0</td><td>32.3%</td><td>3.10s</td></tr><tr><td><strong>困难</strong> (081–100)</td><td>20</td><td>0</td><td>44.8%</td><td>2.10s</td></tr></tbody></table></div>
+<p>LFM3-VLD 主要作为 <strong>Vision-Language Decision (VLD)</strong> 模型进行微调——面向 WebBrain 浏览器循环中的紧凑工具路由、下一步动作选择与动作真值校验（在我们的并行工具路由基准中，它以 36.0% 的宽松路由匹配率并列第 #1 名）。 </p>
+<p>当被重新用作端到端的屏幕描述器时，它能可靠地识别主要表单输入、活动标签页和关键阻碍项，即使它遗漏了我们 100 例评分标准所奖励的次要背景片段。</p>
+<hr>
+<h2 id="post-2">类别细分</h2>
+<p>我们的 100 例基准覆盖二十个真实世界的 UI 类别：</p>
+<p><img src="/assets/browser-vision-benchmark-strict-passes.png" alt="LFM3VLD 与 MiniCPMV 4.7 在 20 个浏览器 UI 类别上的类别细分"></p>
+<div class="table-wrap"><table><thead><tr><th>类别</th><th>LFM3-VLD-2B（严格）</th><th>MiniCPM-V 4.7（语义）</th><th>测试考察点</th></tr></thead><tbody><tr><td><strong>照片理解</strong></td><td><strong>62.2%</strong></td><td>22.2%</td><td>自然场景上下文、图像标签</td></tr><tr><td><strong>模态遮罩</strong></td><td><strong>61.8%</strong></td><td>71.4%</td><td>识别遮挡背景与关闭按钮</td></tr><tr><td><strong>不确定性校准</strong></td><td><strong>59.3%</strong></td><td>50.0%</td><td>拒绝幻觉出部分被遮挡的数据</td></tr><tr><td><strong>地图与出行</strong></td><td><strong>58.2%</strong></td><td>42.9%</td><td>图钉、路线指引、缩放控件</td></tr><tr><td><strong>数据表格</strong></td><td><strong>53.3%</strong></td><td>68.6%</td><td>将列与行标题关联</td></tr><tr><td><strong>图表读取</strong></td><td>47.5%</td><td><strong>65.0%</strong></td><td>读取坐标轴、柱高、趋势线</td></tr><tr><td><strong>搜索结果</strong></td><td>45.8%</td><td><strong>73.3%</strong></td><td>结果数量、摘要片段、搜索查询</td></tr><tr><td><strong>邮件撰写</strong></td><td>44.2%</td><td><strong>62.5%</strong></td><td>收件人/抄送字段、附件、富文本工具栏</td></tr><tr><td><strong>Toast 通知</strong></td><td>41.8%</td><td><strong>58.3%</strong></td><td>瞬时弹窗、自动消失横幅</td></tr><tr><td><strong>多语言 OCR</strong></td><td>32.7%</td><td><strong>54.5%</strong></td><td>非拉丁文字（日语、西里尔字母、阿拉伯语）</td></tr><tr><td><strong>表单校验</strong></td><td>26.0%</td><td><strong>64.0%</strong></td><td>红色错误边框、行内错误提示</td></tr><tr><td><strong>结账与支付</strong></td><td>28.4%</td><td><strong>61.5%</strong></td><td>银行卡表单、账单地址开关、合计金额</td></tr></tbody></table></div>
+<p>在以细粒度 UI 文本读取为主的类别中（结账与支付、表单校验、搜索结果和图表），MiniCPM-V 4.7 的视觉编码器表现出更高的文本保真度，能够正确捕捉校验错误和货币金额。</p>
+<p>在上下文推理与克制方面（不确定性校准、模态框检测和照片场景），LFM3-VLD 更为谨慎，拒绝猜测无法辨认的字段，并准确标记遮罩状态。</p>
+<hr>
+<h2 id="nvidia-rtx-5060-ti">NVIDIA RTX 5060 Ti 上的硬件占用</h2>
+<p>两次评测均在双消费级 <strong>NVIDIA GeForce RTX 5060 Ti (16 GB)</strong> 显卡上进行，运行原生 <code>llama-server</code> 二进制文件并完整卸载所有层（<code>-ngl 99</code>）：</p>
+<ul><li><strong>MiniCPM-V 4.7 1B：</strong></li><li>基座模型：641 MB (Q4<em>K</em>M)</li><li>多模态投影器：1.11 GB (F16)</li><li>分配的显存总量：约 2.4 GB</li><li>提示词评估：约 32 ms/token（多模态投影约 700 ms）</li><li>生成速度：约 28 tokens/sec</li><li>每张截图的总延迟：<strong>1.30s</strong></li><li><strong>LFM3-VLD-2B：</strong></li><li>基座模型：1.25 GB (Q4<em>K</em>M)</li><li>多模态投影器：379 MB (F16)</li><li>分配的显存总量：约 2.8 GB</li><li>提示词评估：约 35 ms/token（多模态投影约 1.2s）</li><li>生成速度：约 128 tokens/sec</li><li>每张截图的总延迟：<strong>2.20s</strong></li></ul>
+<p>两个模型都远在消费级桌面 GPU 的显存余量之内，可以与本地语言模型或后台浏览器自动化实例舒适共存。</p>
+<hr>
+<h2 id="post-3">给智能体开发者的实践要点</h2>
+<ol><li><strong>警惕小型视觉模型的格式脆弱性：</strong> 参数量低于 2B 的小型模型在注意力被视觉编码与文本生成分割时，经常丢掉结构性约定（例如列表编号或特定前缀）。智能体框架应优先使用同时匹配带编号和带名称段落标题的正则解析器。</li><li><strong>专精与通用的取舍：</strong> LFM3-VLD-2B 被优化为一个动作路由器——在这个角色上它擅长决定点击/输入目标。MiniCPM-V 4.7 则是一个强大的通用视觉读取器，其 OCR 与视觉定位能力远超其 1B 的量级。</li><li><strong>本地视觉在消费级硬件上可行：</strong> 两个模型都能在 RTX 5060 Ti 上以不到 3 GB 显存在本地实现低于 2.5 秒的截图观测，使本地浏览器智能体无需依赖云端视觉 API。</li></ol>
+
+    <div class="author-box">
+      作者：<a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>。WebBrain 采用 GPL-3.0-or-later 许可，源码开放于 <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>。
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">我们的使命：让网络更智能。</p>
+      <p class="wb-footer-copy">© 2026 WebBrain。由 <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> 与<a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">贡献者</a>共同构建。</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/zh/">浏览器扩展</a>
+      <details class="wb-footer-usecases">
+        <summary>使用场景<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/zh/" lang="zh" dir="auto">按客服邮件里的说明操作</a>
+          <a href="/ai-coupon-finder/zh/" lang="zh" dir="auto">一键查找优惠码</a>
+          <a href="/ai-grocery-shopping/zh/" lang="zh" dir="auto">想好吃什么，食材放进购物车</a>
+          <a href="/use-cases/summarize-python-packages/zh/" lang="zh" dir="auto">在 PyPI 上汇总一个 Python 软件包</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/zh/" lang="zh" dir="auto">从 Wikipedia 文章制作闪卡</a>
+          <a href="/use-cases/summarize-court-opinions/zh/" lang="zh" dir="auto">在 Justia 上汇总一份法院意见</a>
+          <a href="/use-cases/read-sec-filings/zh/" lang="zh" dir="auto">核对 SEC EDGAR 上 10-K 文件的净销售额</a>
+          <a href="/use-cases/summarize-pubchem-compounds/zh/" lang="zh" dir="auto">汇总一个 PubChem 化合物</a>
+          <a href="/use-cases/read-patent-claims/zh/" lang="zh" dir="auto">用通俗语言读懂专利权利要求</a>
+          <a href="/use-cases/extract-job-requirements/zh/" lang="zh" dir="auto">提取薪资和职位要求</a>
+          <a href="/use-cases/summarize-property-listings/zh/" lang="zh" dir="auto">汇总一份房源信息</a>
+          <a href="/use-cases/trace-news-sources/zh/" lang="zh" dir="auto">追溯一条新闻到它的来源</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/zh/" lang="zh" dir="auto">核对酒店取消规则</a>
+        </div>
+      </details>
+        <a href="/websites/zh/">面向网站</a>
+        <a href="/desktop/zh/">桌面版</a>
+        <a href="/research/">研究</a>
+        <a href="/docs/zh/">文档</a>
+        <a href="/docs/zh/faq/">常见问题</a>
+        <a href="/blog/">博客</a>
+        <a href="/ambassadors/">大使</a>
+        <a href="/privacy">隐私政策</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">报告 Bug</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 许可</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">媒体</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass 订阅</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon 上的 WebBrain" title="Mastodon 上的 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky 上的 WebBrain" title="Bluesky 上的 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord 上的 WebBrain" title="Discord 上的 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face 上的 WebBrain" title="Hugging Face 上的 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>选择语言</span>
+      <a href="/blog/tiny-vision-models-compared-iii" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/tiny-vision-models-compared-iii" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/tiny-vision-models-compared-iii" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/tiny-vision-models-compared-iii" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/tiny-vision-models-compared-iii" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/tiny-vision-models-compared-iii" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/tiny-vision-models-compared-iii" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/tiny-vision-models-compared-iii" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/tiny-vision-models-compared-iii" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/tiny-vision-models-compared-iii" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/tiny-vision-models-compared-iii" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/tiny-vision-models-compared-iii" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/tiny-vision-models-compared-iii" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/tiny-vision-models-compared-iii" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/tiny-vision-models-compared-iii" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/tiny-vision-models-compared-iii" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/tiny-vision-models-compared-iii" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/tiny-vision-models-compared-iii" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/tiny-vision-models-compared-iii" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/tiny-vision-models-compared-iii" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/tiny-vision-models-compared-iii" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/tiny-vision-models-compared-iii" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/tiny-vision-models-compared-iii","hi":"/blog/hi/tiny-vision-models-compared-iii","es":"/blog/es/tiny-vision-models-compared-iii","fr":"/blog/fr/tiny-vision-models-compared-iii","tr":"/blog/tr/tiny-vision-models-compared-iii","zh":"/blog/zh/tiny-vision-models-compared-iii","ru":"/blog/ru/tiny-vision-models-compared-iii","uk":"/blog/uk/tiny-vision-models-compared-iii","ar":"/blog/ar/tiny-vision-models-compared-iii","ja":"/blog/ja/tiny-vision-models-compared-iii","ko":"/blog/ko/tiny-vision-models-compared-iii","id":"/blog/id/tiny-vision-models-compared-iii","th":"/blog/th/tiny-vision-models-compared-iii","ms":"/blog/ms/tiny-vision-models-compared-iii","tl":"/blog/tl/tiny-vision-models-compared-iii","he":"/blog/he/tiny-vision-models-compared-iii","pt":"/blog/pt/tiny-vision-models-compared-iii","vi":"/blog/vi/tiny-vision-models-compared-iii","bn":"/blog/bn/tiny-vision-models-compared-iii","fa":"/blog/fa/tiny-vision-models-compared-iii","nl":"/blog/nl/tiny-vision-models-compared-iii","de":"/blog/de/tiny-vision-models-compared-iii","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

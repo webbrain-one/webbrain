@@ -23,23 +23,29 @@
   <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="canonical" href="https://webbrain.one/blog/scientific-paper-suggested-actions">
-  <!-- Blog is English-only; alternates point to locale homepages. -->
-  <link rel="alternate" hreflang="en" href="https://webbrain.one/">
-  <link rel="alternate" hreflang="es" href="https://webbrain.one/es/">
-  <link rel="alternate" hreflang="fr" href="https://webbrain.one/fr/">
-  <link rel="alternate" hreflang="tr" href="https://webbrain.one/tr/">
-  <link rel="alternate" hreflang="zh" href="https://webbrain.one/zh/">
-  <link rel="alternate" hreflang="ru" href="https://webbrain.one/ru/">
-  <link rel="alternate" hreflang="uk" href="https://webbrain.one/uk/">
-  <link rel="alternate" hreflang="ar" href="https://webbrain.one/ar/">
-  <link rel="alternate" hreflang="ja" href="https://webbrain.one/ja/">
-  <link rel="alternate" hreflang="ko" href="https://webbrain.one/ko/">
-  <link rel="alternate" hreflang="id" href="https://webbrain.one/id/">
-  <link rel="alternate" hreflang="th" href="https://webbrain.one/th/">
-  <link rel="alternate" hreflang="ms" href="https://webbrain.one/ms/">
-  <link rel="alternate" hreflang="tl" href="https://webbrain.one/tl/">
-  <link rel="alternate" hreflang="he" href="https://webbrain.one/he/">
-  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/scientific-paper-suggested-actions">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/scientific-paper-suggested-actions">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
@@ -203,6 +209,14 @@
     }
     .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
     .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
     .theme-toggle {
       appearance: none;
       -webkit-appearance: none;
@@ -476,7 +490,7 @@
       body { font-size: 16px; }
       .nav-inner { padding: 14px 20px; align-items: flex-start; }
       .nav-links { gap: 12px; flex-wrap: wrap; }
-      .lang-dropdown { display: none; }
+      .lang-dropdown { max-width: 104px; }
       h1 { font-size: 28px; }
       .lede { font-size: 16px; }
       main, article { padding: 48px 20px 64px; }
@@ -611,6 +625,7 @@
   "@type": "BlogPosting",
   "headline": "WebBrain now reads papers with you: suggested actions for arXiv, PubMed, and PDFs",
   "description": "Open an arXiv preprint, a PubMed abstract, or a paper PDF and WebBrain's side panel now offers one-click actions: summarize the paper, research its authors with h-indexes and social profiles, check whether it has been retracted, grab the BibTeX, find related work, and locate the code. It works on open PDFs too.",
+  "inLanguage": "en-US",
   "author": {
     "@type": "Person",
     "name": "Emre Sokullu",
@@ -642,7 +657,7 @@
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>
         <a href="/blog" aria-current="page">Blog</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language" data-current="en"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option></select>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light / dark theme" title="Toggle light / dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -680,15 +695,21 @@
       <li><a class="tag-pill" data-shade="0" href="/blog/tag/openalex" aria-label="Posts tagged OpenAlex">OpenAlex</a></li>
     </ul>
 <h2 id="suggested-actions-are-context-not-clutter">Suggested actions are context, not clutter</h2>
-<p>When the WebBrain side panel opens on a fresh conversation, it reads the current tab and offers suggested actions as pills — up to four, or six on a paper or PDF tab so nothing useful gets dropped. A Google Meet call gets <em>Record this meeting</em>. A GitHub pull request gets <em>Review this pull request</em>. A product page on a known merchant gets <em>Find coupon codes</em>. A LinkedIn profile gets <em>Research this person</em>.</p>
+<p>When you start a chat, WebBrain uses the current tab to suggest actions. Recognized papers show six shortcuts and a collapsed <strong>More paper actions</strong> menu with four additional questions. During a conversation, open <strong>Page actions</strong> to find them again.</p>
 <p>That context-awareness is the subject of <a href="https://github.com/webbrain-one/webbrain/issues/335" target="_blank" rel="noopener">issue #335</a>, and the scientific slice of it is now in the tree. A paper page is one of the most common places where "what would I do with this page?" has a rich answer, and the browser is already sitting on the only copy of the document.</p>
 <h2 id="what-counts-as-a-paper">What counts as a paper</h2>
-<p>The detection is URL-shaped, so it works before anything is scraped:</p>
-<ul><li><strong>arXiv</strong>: <code>/abs/</code>, <code>/pdf/</code> (with or without the <code>.pdf</code> suffix, versioned ids included) and the HTML renderings under <code>/html/</code>.</li><li><strong>Preprints and indexes</strong>: bioRxiv and medRxiv, PubMed in both its canonical <code>pubmed.ncbi.nlm.nih.gov/&lt;pmid&gt;/</code> form and the legacy <code>/pubmed/&lt;pmid&gt;</code> path, Europe PMC, Semantic Scholar paper pages, DOIs resolved through <code>doi.org</code>.</li><li><strong>Publishers</strong>: Nature, Science, ScienceDirect, Springer, PLOS, MDPI, Frontiers, the ACM Digital Library, IEEE Xplore, OpenReview, ResearchGate, Cell, The Lancet, NEJM, BMJ, Oxford and Cambridge University Press, Hindawi, Copernicus, SAGE, Taylor & Francis, Wiley, Academia.edu, eLife, ACS, PNAS, Karger, SPIE, BioMed Central, SciELO, APA PsycNet and Lens. Plus ClinicalTrials.gov study records and Connected Papers graphs.</li><li><strong>People</strong>: Google Scholar profiles (<code>citations?user=…</code>), ORCID records, Semantic Scholar author pages, ResearchGate profiles.</li></ul>
-<p>Lookalike hosts (<code>arxiv.org.evil.test</code>) and non-paper routes (an arXiv <code>/list/</code> index, a bare publisher root) are deliberately rejected, and every paper action is verified by regression tests that run identically against the Chrome and Firefox copies of the module.</p>
-<h2 id="the-six-actions-on-a-paper-page">The six actions on a paper page</h2>
+<p>WebBrain checks the tab URL before it reads the paper. The domain and the path both matter. A search page and a paper on the same site can have different menus.</p>
+<ul><li><strong>alphaXiv</strong> supports individual paper pages, including localized views, versioned arXiv papers and native alphaXiv preprints. The prompts ask the model to distinguish the original paper from reader comments and AI summaries.</li><li><strong>arXiv</strong> supports abstract, PDF and HTML views under <code>/abs/</code>, <code>/pdf/</code> and <code>/html/</code>, including version numbers.</li><li><strong>PubMed and PubMed Central</strong> both work. Open a <a href="https://pubmed.ncbi.nlm.nih.gov/9500320/" target="_blank" rel="noopener">PubMed record</a> for the abstract or a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8692462/" target="_blank" rel="noopener">PMC article</a> for the full text. WebBrain also recognizes PMC article PDFs, older NCBI links under <code>/pmc/articles/</code> and <code>/pubmed/</code>, and Europe PMC records.</li><li><strong>Preprints</strong> include bioRxiv and medRxiv papers with either DOI prefix (<code>10.1101</code> or <code>10.64898</code>), eLife reviewed preprints, Copernicus preprints, Research Square and Preprints.org.</li><li><strong>Research platforms</strong> include OpenReview forums and paper PDFs, Semantic Scholar papers, ResearchGate publications, Academia.edu papers, Connected Papers graphs, APA PsycNet records and DOI links on <code>doi.org</code>.</li><li><strong>Conference proceedings</strong> include <a href="https://aclanthology.org/N19-1423/" target="_blank" rel="noopener">ACL Anthology</a>, <a href="https://proceedings.mlr.press/v119/chen20j.html" target="_blank" rel="noopener">PMLR</a>, NeurIPS and CVF Open Access. Open the paper or its main PDF. Conference programs and supplementary files have different menus.</li><li><strong>Working papers</strong> include <a href="https://www.nber.org/papers/w25719" target="_blank" rel="noopener">NBER papers</a> and SSRN records. On SSRN, keep the numeric <code>abstract_id</code> in the link.</li><li><strong>Medical journals</strong> include JAMA Network full articles, The Lancet, NEJM, BMJ and BioMed Central.</li><li><strong>Other publishers and repositories</strong> include Nature, Science, ScienceDirect, Springer, PLOS, MDPI, Frontiers, ACM Digital Library, IEEE Xplore, Physical Review (APS), Cell, Oxford and Cambridge University Press, Hindawi, Copernicus, SAGE, Taylor & Francis, Wiley, eLife, ACS, PNAS, Karger, SPIE, SciELO and Lens. WebBrain recognizes specific article, full-text, DOI and PDF paths on these sites.</li></ul>
+<p>On <strong>PLOS</strong>, open the article or its printable PDF. Keep the <code>?id=10.1371/…</code> part of the address when sharing a link. It tells WebBrain which paper you mean. The menu also recognizes Oxford Academic abstract pages, MDPI articles with an X in the journal identifier, and both classic and Brazilian SciELO article links.</p>
+<p>If you opened a single figure on PMC or a supplementary file on PLOS, go back to the main article for all ten actions. A publisher may show only an abstract. WebBrain can work with the text you can access.</p>
+<p>Google Scholar search results and author profiles have separate suggestions. ClinicalTrials.gov study records retain the six original shortcuts. PubChem compound records and PDFs from unrelated sites have their own actions.</p>
+<h2 id="the-six-main-actions-on-a-paper-page">The six main actions on a paper page</h2>
 <div class="table-wrap"><table><thead><tr><th>Pill</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Summarize this paper</strong></td><td>Reads the page or PDF and returns the research question, the method, headline results with concrete numbers, and the authors' stated limitations — and leads with a retraction or editorial notice when one exists. On arXiv the prompt already knows the PDF and export-API endpoints, so it skips the wandering.</td></tr><tr><td><strong>Research the authors</strong></td><td>The one we kept asking for. It extracts the author list, then for each author pulls h-index, citation totals, ORCID and affiliations from the public <a href="https://api.openalex.org/authors" target="_blank" rel="noopener">OpenAlex author API</a> first and <a href="https://api.semanticscholar.org/graph/v1/author/search" target="_blank" rel="noopener">Semantic Scholar</a> second, and searches each author's public social and profile pages so it can list their Google Scholar, <strong>X/Twitter</strong>, LinkedIn, homepage and ORCID links. A name that could belong to two different researchers is labeled a possible match rather than presented as fact.</td></tr><tr><td><strong>Check retraction & status</strong></td><td>Modeled on the Asta/Scite retraction badges: resolves the paper in OpenAlex (<code>is_retracted</code>, <code>pull_notice_works</code>) and cross-checks Crossref's <code>updates</code>/<code>update-type</code> notices, then reports retractions, corrections, errata and expressions of concern with links. If a source has no record it says so instead of guessing.</td></tr><tr><td><strong>Get citation & BibTeX</strong></td><td>On arXiv it fetches the official BibTeX from <code>arxiv.org/bibtex/&lt;id&gt;</code>. On a DOI landing it uses <code>doi.org</code> content negotiation. Elsewhere it builds the entry from visible metadata and says it was derived rather than fetched.</td></tr><tr><td><strong>Find related & citing papers</strong></td><td>Semantic Scholar's citations and references endpoints, grouped with links and one line each on how the work relates.</td></tr><tr><td><strong>Find code & datasets</strong></td><td>On-page links first — GitHub, Papers with Code, Hugging Face, supplementary archives — then the Papers with Code API by arXiv id. Every link is checked against the paper before it is reported.</td></tr></tbody></table></div>
 <p>Researcher profile pages get <strong>Summarize this researcher</strong>: affiliation, areas, h-index and citation totals as shown, the most-cited papers, and the same OpenAlex/Scholar/X/LinkedIn profile links. A Google Scholar search page gets <strong>Rank these search results</strong>, which folds preprint/journal duplicates together and recommends what to read first.</p>
+<h2 id="four-more-ways-to-check-a-paper">Four more ways to check a paper</h2>
+<p>Expand <strong>More paper actions</strong> under the six shortcuts. Each option starts a read-only question.</p>
+<ul><li><strong>Chart results against top baselines</strong> asks for a compact text chart using the strongest comparable result for each benchmark. Check that the methods used the same dataset, split and metric. A table can show values that would make a misleading bar chart.</li><li><strong>Make a reproduction checklist</strong> identifies the data, code, settings, controls and expected results. It flags details the authors left out. It does not run the experiment.</li><li><strong>Build a five-paper reading path</strong> asks for five other papers in a useful order, with a reason to read each. You may get fewer if the model cannot verify enough distinct sources.</li><li><strong>Who tested or challenged the main claim?</strong> looks for later work that examined the claim directly. A citation alone tells you very little about whether the result held up.</li></ul>
+<p>The last two questions can use a public identifier or published title to query research indexes. Check the linked evidence yourself, especially when only abstracts are available. See <a href="/ai-research-assistant/#webbrain-vs-alphaxiv">WebBrain and alphaXiv compared for research reading</a>.</p>
 <h2 id="why-openalex-first-not-just-semantic-scholar">Why OpenAlex first, not just Semantic Scholar</h2>
 <p>The first version of the author action leaned entirely on Semantic Scholar. A real trace of it on an arXiv PDF told the story: the agent fired four author searches at once, two came back <strong>HTTP 429</strong> from the shared unauthenticated pool, the agent improvised a malformed OpenAlex call that returned <strong>400</strong>, repeated it, and the run's loop guard stopped it before it ever reached Google or social profiles. So the metrics now come from OpenAlex first — it is reliable and returns h-index, citations, ORCID and affiliation where Semantic Scholar 429s — with Semantic Scholar kept as a secondary source and an explicit rule: on a 429, keep what OpenAlex gave you and move on, and never retry the same failing endpoint. The same honesty rule shapes the retraction check: a paper is never declared clean from a single source.</p>
 <h2 id="pdfs-are-the-tricky-part">PDFs are the tricky part</h2>
@@ -718,6 +739,9 @@
       <details class="wb-footer-usecases">
         <summary>Use cases<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
+          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
+          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
           <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
           <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
           <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
@@ -750,9 +774,41 @@
         <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain on Hugging Face" title="WebBrain on Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
       </div>
     </div>
+    <div class="wb-footer-languages">
+      <span>Select language</span>
+      <a href="/blog/scientific-paper-suggested-actions" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/scientific-paper-suggested-actions" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/scientific-paper-suggested-actions" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/scientific-paper-suggested-actions" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/scientific-paper-suggested-actions" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/scientific-paper-suggested-actions" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/scientific-paper-suggested-actions" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/scientific-paper-suggested-actions" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/scientific-paper-suggested-actions" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/scientific-paper-suggested-actions" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/scientific-paper-suggested-actions" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/scientific-paper-suggested-actions" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/scientific-paper-suggested-actions" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/scientific-paper-suggested-actions" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/scientific-paper-suggested-actions" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/scientific-paper-suggested-actions" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/scientific-paper-suggested-actions" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/scientific-paper-suggested-actions" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/scientific-paper-suggested-actions" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/scientific-paper-suggested-actions" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/scientific-paper-suggested-actions" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/scientific-paper-suggested-actions" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
   </div>
 </footer>
 <!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
   <script>
     (function () {
       const btn = document.getElementById('theme-toggle');
@@ -784,14 +840,12 @@
   </script>
   <script>
     (function () {
-      const LOCALES = ["en","es","fr","tr","zh","ru","uk","ar","ja","ko","id","th","ms","tl","he"];
+      const ROUTES = {"en":"/blog/scientific-paper-suggested-actions","hi":"/blog/hi/scientific-paper-suggested-actions","es":"/blog/es/scientific-paper-suggested-actions","fr":"/blog/fr/scientific-paper-suggested-actions","tr":"/blog/tr/scientific-paper-suggested-actions","zh":"/blog/zh/scientific-paper-suggested-actions","ru":"/blog/ru/scientific-paper-suggested-actions","uk":"/blog/uk/scientific-paper-suggested-actions","ar":"/blog/ar/scientific-paper-suggested-actions","ja":"/blog/ja/scientific-paper-suggested-actions","ko":"/blog/ko/scientific-paper-suggested-actions","id":"/blog/id/scientific-paper-suggested-actions","th":"/blog/th/scientific-paper-suggested-actions","ms":"/blog/ms/scientific-paper-suggested-actions","tl":"/blog/tl/scientific-paper-suggested-actions","he":"/blog/he/scientific-paper-suggested-actions","pt":"/blog/pt/scientific-paper-suggested-actions","vi":"/blog/vi/scientific-paper-suggested-actions","bn":"/blog/bn/scientific-paper-suggested-actions","fa":"/blog/fa/scientific-paper-suggested-actions","nl":"/blog/nl/scientific-paper-suggested-actions","de":"/blog/de/scientific-paper-suggested-actions","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
-      sel.value = sel.dataset.current || 'en';
       sel.addEventListener('change', function () {
-        const target = sel.value;
-        if (!LOCALES.includes(target)) return;
-        window.location.href = target === 'en' ? '/' : '/' + target + '/';
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
       });
     })();
   </script>

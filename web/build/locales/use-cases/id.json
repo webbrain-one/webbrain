@@ -1,0 +1,382 @@
+[
+  {
+    "pr": 733,
+    "slug": "summarize-python-packages",
+    "title": "Ringkas paket Python di PyPI",
+    "description": "Commit GitHub mana yang menghasilkan Requests 2.34.2? Lihat cara menelusuri paket Python hingga ke sumbernya dari halaman PyPI sebelum memasangnya.",
+    "category": "Pemrograman",
+    "demoTitle": "Tinjau Requests di PyPI sebelum memasangnya",
+    "steps": [
+      {
+        "title": "Buka Requests di PyPI",
+        "body": "Periksa versi di bagian atas halaman proyek. Contoh ini memakai Requests 2.34.2. Buka panel samping WebBrain di sebelahnya."
+      },
+      {
+        "title": "Pilih “Ringkas pustaka ini”",
+        "body": "Buka panel samping WebBrain. Ringkasannya mengidentifikasi repositori, kedua berkas rilis, dan commit yang dipakai penerbitnya."
+      },
+      {
+        "title": "Cocokkan rilis dengan sumbernya",
+        "body": "Pada contoh ini, ringkasan menunjuk ke commit 6e83187 di psf/requests. Buka berkas rilis di PyPI dan bandingkan hash commit lengkap pada detail provenance tiap berkas."
+      }
+    ],
+    "transcript": "Commit mana yang melahirkan Requests 2.34.2?\nPilih “Ringkas pustaka ini” di halaman PyPI.\nWebBrain menemukan repositori dan commit di balik kedua berkas rilis.\nCocokkan ke-40 karakter dengan commit penerbitan di PyPI. Semuanya cocok.",
+    "sourceUrl": "https://pypi.org/project/requests/2.34.2/",
+    "sourceLabel": "Buka Requests 2.34.2 di PyPI",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Apakah WebBrain memasang paketnya?",
+        "answer": "Tidak. Aksi ini membaca halaman proyek dan data registri publik. Ia tidak menyentuh lingkungan Python maupun berkas proyek Anda."
+      },
+      {
+        "question": "Bisakah saya meringkas paket di luar PyPI?",
+        "answer": "Bisa. Aksi yang sama muncul di halaman paket yang didukung di npm, crates.io, RubyGems, dan Packagist, antara lain."
+      }
+    ]
+  },
+  {
+    "pr": 734,
+    "slug": "make-flashcards-from-wikipedia",
+    "title": "Buat kartu flash dari artikel Wikipedia",
+    "description": "Bisakah Anda menjelaskan fotosintesis dari ingatan? Ubah artikel Wikipedia menjadi soal latihan, lalu periksa jawaban Anda berdampingan dengan sumbernya.",
+    "category": "Belajar",
+    "demoTitle": "Ubah artikel fotosintesis menjadi kartu belajar",
+    "previewNote": "Kartu interaktif masih dalam pratinjau. Versi sebelumnya menampilkan pertanyaan dan jawaban dalam sebuah tabel.",
+    "productionNote": "Pratinjau menampilkan set kartu contoh dalam antarmuka kartu flash WebBrain.",
+    "steps": [
+      {
+        "title": "Buka artikelnya",
+        "body": "Mulailah dari artikel Wikipedia tentang fotosintesis. Buka panel samping WebBrain untuk melihat aksi belajar untuk halaman itu."
+      },
+      {
+        "title": "Pilih “Buat kartu flash”",
+        "body": "Pilih “Buat kartu flash” dan baca pertanyaan pertama. Coba jawab dengan lantang sebelum Anda memilih “Tampilkan jawaban”."
+      },
+      {
+        "title": "Tinjau kartu satu per satu atau seluruh set",
+        "body": "Gunakan Berikutnya dan Sebelumnya untuk mengerjakan seluruh set. Pilih Tabel untuk melihat semua pertanyaan dan jawaban sekaligus, lalu Kartu untuk kembali berlatih."
+      }
+    ],
+    "transcript": "Ubah artikel Wikipedia tentang fotosintesis menjadi kartu flash.\nMengapa tumbuhan tampak hijau? Pikirkan dulu, lalu munculkan jawabannya.\nKlorofil memantulkan cahaya hijau. Lanjut ke kartu berikutnya untuk mencoba soal lain.\nBeralih ke tabel untuk meninjau kedua sisi setiap kartu.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Photosynthesis",
+    "sourceLabel": "Baca Photosynthesis di Wikipedia",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Bisakah saya menyembunyikan jawabannya?",
+        "answer": "Bisa. Dalam tampilan Kartu, setiap pertanyaan dimulai dengan jawabannya tersembunyi. Pilih “Tampilkan jawaban” saat Anda siap memeriksanya."
+      },
+      {
+        "question": "Bisakah saya membuat kartu flash dari pelajaran sebuah kursus?",
+        "answer": "Bisa. Cari “Buat kartu flash” di halaman pelajaran yang didukung dari Khan Academy, Coursera, edX, dan MIT OpenCourseWare."
+      }
+    ]
+  },
+  {
+    "pr": 735,
+    "slug": "summarize-court-opinions",
+    "title": "Ringkas putusan pengadilan di Justia",
+    "description": "Apa yang diputuskan pengadilan, dan mengapa? Pakai Brown v. Board of Education untuk memisahkan putusan dari alasannya selagi Anda membaca opininya.",
+    "category": "Riset hukum",
+    "demoTitle": "Baca Brown v. Board of Education bersama WebBrain",
+    "steps": [
+      {
+        "title": "Buka putusan 1954 itu",
+        "body": "Temukan Brown v. Board of Education di Justia. Periksa sitasinya, 347 U.S. 483, untuk memastikan Anda punya putusan yang tepat."
+      },
+      {
+        "title": "Pilih “Ringkas perkara ini”",
+        "body": "Di panel samping WebBrain, cari pertanyaan hukumnya, jawaban pengadilan, dan alasan di baliknya. Ringkasannya juga mencakup bagaimana perkara ini sampai ke pengadilan."
+      },
+      {
+        "title": "Telusuri putusan hingga ke opininya",
+        "body": "Cari frasa “inherently unequal” dalam opini itu dengan Command+F di Mac atau Ctrl+F di Windows. Baca paragraf lengkap di halaman 495 sebelum mengutipnya dalam ringkasan perkara."
+      }
+    ],
+    "transcript": "Mengapa Mahkamah memutus demikian dalam Brown versus Board of Education?\nGunakan WebBrain untuk mengidentifikasi para pihak dan putusannya.\nTemukan bagian tentang sekolah terpisah di halaman 495.\nSebelum mengutip Mahkamah, baca seluruh paragraf dalam opini aslinya.",
+    "sourceUrl": "https://supreme.justia.com/cases/federal/us/347/483/",
+    "sourceLabel": "Baca Brown v. Board of Education di Justia",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Pakai ringkasannya sebagai alat bantu baca. Periksa opini dan putusan-putusan berikutnya sebelum mengandalkan sebuah dalil hukum.",
+    "faq": [
+      {
+        "question": "Bisakah saya melihat perkara-perkara yang dikutip pengadilan?",
+        "answer": "Pilih “Ekstrak kutipan kunci” untuk otoritas yang dibahas dalam opini dan poin yang didukung masing-masing. Cocokkan kutipannya dengan teks aslinya."
+      },
+      {
+        "question": "Apakah ringkasannya memberi tahu apakah perkara ini masih berlaku?",
+        "answer": "Tidak. WebBrain meringkas dokumen yang Anda buka. Pakai citator hukum untuk memeriksa bagaimana pengadilan berikutnya memperlakukan putusan itu."
+      }
+    ]
+  },
+  {
+    "pr": 736,
+    "slug": "read-sec-filings",
+    "title": "Periksa penjualan bersih dalam laporan 10-K di SEC EDGAR",
+    "description": "Berapa penjualan bersih Apple pada tahun fiskal 2024? Ringkas Form 10-K-nya dengan WebBrain, lalu periksa periode pelaporan, satuan, dan totalnya di SEC EDGAR.",
+    "category": "Riset keuangan",
+    "demoTitle": "Verifikasi penjualan bersih Apple tahun fiskal 2024 dalam Form 10-K",
+    "steps": [
+      {
+        "title": "Buka Form 10-K Apple",
+        "body": "Buka laporan tahunan Apple di SEC EDGAR. Periksa halaman sampul untuk tahun fiskal yang berakhir 28 September 2024."
+      },
+      {
+        "title": "Pilih “Ringkas laporan ini”",
+        "body": "Buka WebBrain di samping laporan itu. Di bawah “Key financial figures,” ringkasannya mencantumkan penjualan bersih $391,035 miliar dan menunjuk ke Item 8, halaman 29."
+      },
+      {
+        "title": "Verifikasi total di halaman 29",
+        "body": "Temukan “Total net sales” dalam Consolidated Statements of Operations. Kolom 2024 menunjukkan 391.035. Judul tabel berbunyi “In millions,” jadi bagi 1.000 untuk mendapat $391,035 miliar."
+      }
+    ],
+    "transcript": "Berapa penjualan bersih Apple pada tahun fiskal 2024?\nMinta WebBrain meringkas laporan tahunan itu. Periksa tahunnya.\nHalaman 29 menyajikan angka dalam jutaan dolar.\nLihat totalnya. Itu berarti sedikit di atas 391 miliar dolar.",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "sourceLabel": "Buka Form 10-K Apple 2024 di SEC EDGAR",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "WebBrain hanya membaca sebagian laporan panjang ini. Periksa setiap angka dalam laporan keuangan aslinya. Walkthrough ini bukan nasihat investasi.",
+    "faq": [
+      {
+        "question": "Bisakah saya fokus pada laporan keuangan dan risikonya?",
+        "answer": "Pilih “Key financials & risk factors” untuk berfokus pada angka seperti pendapatan, laba bersih, kas, dan utang, beserta risiko yang diuraikan perusahaan."
+      },
+      {
+        "question": "Bisakah saya membandingkan laporan ini dengan laporan sebelumnya?",
+        "answer": "Cari “Compare with prior filing” ketika URL laporan SEC menyertakan Central Index Key (CIK) perusahaan. WebBrain memakai identitas itu untuk mencari laporan sebelumnya dengan jenis yang sama."
+      }
+    ]
+  },
+  {
+    "pr": 737,
+    "slug": "summarize-pubchem-compounds",
+    "title": "Ringkas senyawa PubChem",
+    "description": "Dari rekaman mana rumus itu berasal? Lihat cara WebBrain menyatukan ID PubChem, rumus molekul, dan bobot kafeina di panel samping.",
+    "category": "Kimia",
+    "demoTitle": "Cari kafeina di PubChem",
+    "steps": [
+      {
+        "title": "Buka rekaman senyawanya",
+        "body": "Cari kafeina di PubChem dan buka hasil dengan ID senyawa 2519. Angka itu mengidentifikasi rekaman persis yang sedang Anda baca."
+      },
+      {
+        "title": "Pilih “Ringkas senyawa ini”",
+        "body": "Pilih aksi yang disarankan atau buka lagi di Tindakan halaman saat obrolan. Cocokkan ID PubChem dalam jawaban dengan angka pada rekaman."
+      },
+      {
+        "title": "Periksa nilainya terhadap sumbernya",
+        "body": "Cari C₈H₁₀N₄O₂ dan 194,19 g/mol di halaman kafeina. Pilih sebuah nilai beserta satuannya, lalu pilih Lainnya… → Salin dan simpan → Salin dengan sumber untuk menyimpan tautan rekaman."
+      }
+    ],
+    "transcript": "Berapa bobot molekul kafeina? Buka rekamannya di PubChem.\nPilih “Ringkas senyawa ini” dan pastikan nomor rekamannya cocok.\nWebBrain mencantumkan rumusnya dan bobot 194,19 gram per mol.\nBandingkan kedua nilai dengan rekaman aslinya. Sertakan satuannya bersama angkanya.",
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/2519",
+    "sourceLabel": "Buka kafeina di PubChem",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Mengapa saya tidak melihat aksinya di beranda PubChem?",
+        "answer": "WebBrain mencari rekaman senyawa individual. Buka hasil yang alamatnya memuat /compound/, lalu periksa panel samping."
+      },
+      {
+        "question": "Apakah WebBrain menghubungi PubChem secara langsung?",
+        "answer": "Ya. Aksi ini meminta sifat terhitung dari layanan PUG REST PubChem memakai nama senyawanya."
+      }
+    ]
+  },
+  {
+    "pr": 738,
+    "slug": "read-patent-claims",
+    "title": "Baca klaim paten dengan bahasa sederhana",
+    "description": "Bagaimana dua balok mainan saling mengunci? Ikuti penjelasan WebBrain atas paten tahun 1961 hingga ke klaim bernomor dan gambar teknisnya.",
+    "category": "Riset paten",
+    "demoTitle": "Baca paten balok mainan susun",
+    "steps": [
+      {
+        "title": "Buka paten di Google Patents",
+        "body": "Cari US3005282A, “Toy building brick.” Biarkan gambar-gambarnya terlihat agar Anda bisa membandingkan kata-kata dalam klaim dengan bagian yang digambarkan."
+      },
+      {
+        "title": "Pilih “Ringkas paten ini”",
+        "body": "WebBrain membaca dokumen dan menjelaskan masalah yang ingin dipecahkan si penemu. Cari nomor-nomor klaim independen dalam ringkasannya."
+      },
+      {
+        "title": "Temukan kaitannya di klaim 1",
+        "body": "Bandingkan rumusan klaim 1 dengan gambar 2. Perhatikan empat tonjolan yang mengelilingi tiap tabung dan lihat di mana tonjolan itu menyentuh dinding samping."
+      }
+    ],
+    "transcript": "Bagaimana dua balok mainan saling terkunci? Buka paten aslinya.\nMinta ringkasannya dari WebBrain. Temukan uraian klaim pertama.\nKlaim itu menggambarkan tonjolan yang terjepit di antara tabung dan dinding samping.\nLihat gambar dua. Setiap kelompok empat tonjolan menjepit sebuah tabung di tengah.",
+    "sourceUrl": "https://patents.google.com/patent/US3005282A/en",
+    "sourceLabel": "Buka US3005282A di Google Patents",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Kutipan ini berfokus pada klaim 1. Ringkasannya hanya mencakup sebagian halaman. Baca paten lengkap beserta disclaimer-nya sebelum menarik kesimpulan soal ruang lingkup hukumnya.",
+    "faq": [
+      {
+        "question": "Bisakah saya melihat rumusan persis klaimnya?",
+        "answer": "Pilih “Extract claims & legal status” untuk meminta teks asli klaim-klaim independen dan ringkasan klaim-klaim turunan. Periksa rumusannya dalam dokumen publikasi."
+      },
+      {
+        "question": "Bagaimana jika saya ingin membandingkan penemuan serupa?",
+        "answer": "Pilih “Find prior art & similar patents” untuk mencari di Google Patents dan Espacenet. Pakai nomor publikasi untuk membuka kandidat yang menjanjikan."
+      }
+    ]
+  },
+  {
+    "pr": 739,
+    "slug": "extract-job-requirements",
+    "title": "Ekstrak gaji dan persyaratan kerja",
+    "description": "Berapa gaji posisi engineering hybrid ini di San Francisco? Temukan rentang gaji, jadwal kantor, dan benefit dalam iklan di Greenhouse.",
+    "category": "Cari kerja",
+    "demoTitle": "Periksa rentang gaji di iklan Greenhouse",
+    "steps": [
+      {
+        "title": "Buka satu lowongan",
+        "body": "Contohnya adalah posisi engineering Next.js di Vercel. Iklannya menyebut San Francisco dan New York City, jadi lokasi yang melekat pada gaji itu penting."
+      },
+      {
+        "title": "Pilih “Extract salary, requirements & benefits”",
+        "body": "WebBrain membaca lowongan di tab saat ini. Ia menarik rentang gaji, pengalaman yang dibutuhkan, dan benefit, lengkap dengan diksi pemberi kerja soal gaji dan kualifikasi."
+      },
+      {
+        "title": "Periksa kota mana yang dicakup rentangnya",
+        "body": "Bandingkan kutipan gaji dengan bagian kompensasi. Vercel mencantumkan gaji pokok $196.000–$294.000 untuk San Francisco dan menyebut gaji di tempat lain bisa berbeda. Tanyakan rentang untuk New York City kepada rekruiternya."
+      }
+    ],
+    "transcript": "Berapa gaji posisi software engineering ini di San Francisco?\nMinta WebBrain menarik rentang gaji, persyaratan, dan benefit.\nPosisinya hybrid, tiga hari seminggu di kantor.\nIklannya memastikan gaji pokok $196.000 hingga $294.000 di San Francisco.",
+    "sourceUrl": "https://job-boards.greenhouse.io/vercel/jobs/6137958004",
+    "sourceLabel": "Buka iklan Vercel di Greenhouse",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Iklan kerja bisa berubah atau ditutup. Jika yang ini sudah kedaluwarsa, coba posisi terbuka lain di Greenhouse atau Lever.",
+    "faq": [
+      {
+        "question": "Apa yang terjadi jika pemberi kerja tidak mencantumkan gaji?",
+        "answer": "Aksi ini meminta WebBrain menandai gaji sebagai tidak disebutkan. Ia tidak meminta estimasi pasar."
+      },
+      {
+        "question": "Apakah ini mengirim lamaran?",
+        "answer": "Tidak. Aksi ini membaca iklan. Anda bisa meninjau persyaratannya dan memutuskan sendiri apakah akan melamar."
+      }
+    ]
+  },
+  {
+    "pr": 740,
+    "slug": "summarize-property-listings",
+    "title": "Ringkas iklan properti",
+    "description": "Harga tanya mudah terlihat. Bagaimana dengan biaya berulang? Pakai WebBrain untuk menemukan biaya yang tercantum berdampingan dengan harga, luas lantai, dan fitur sebuah rumah.",
+    "category": "Properti",
+    "demoTitle": "Temukan biaya berulang dalam iklan properti",
+    "steps": [
+      {
+        "title": "Buka satu properti",
+        "body": "Buka iklan lengkap agar WebBrain bisa membaca deskripsi dan detail properti secara bersamaan. Contoh Rightmove ini menampilkan flat dua kamar tidur di London."
+      },
+      {
+        "title": "Pilih “Ringkas iklan ini”",
+        "body": "Di panel samping WebBrain, mulai dari harga tanya £1.095.000. Gulir ke “Costs shown” untuk melihat biaya layanan dan periode penagihannya."
+      },
+      {
+        "title": "Periksa seberapa sering tiap biaya berlaku",
+        "body": "Bandingkan ringkasannya dengan “Key features” di iklan itu. Agennya mengutip sekitar £3.500 per tahun. Sertakan estimasi dan periode tahunan bersama angkanya."
+      }
+    ],
+    "transcript": "Di luar harga tanya, berapa biaya layanan tahunannya?\nGunakan WebBrain untuk memeriksa iklan Rightmove flat ini.\nRingkasannya menempatkan biaya itu sekitar 3.500 pound.\nPeriksa rumusan di iklannya. Angka itu adalah estimasi untuk satu tahun.",
+    "sourceUrl": "https://www.rightmove.co.uk/properties/96295503",
+    "sourceLabel": "Buka iklan Rightmove itu",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Iklan bisa berubah. Jika contohnya sudah dihapus, buka properti lain di Rightmove, Zoopla, atau Redfin.",
+    "faq": [
+      {
+        "question": "Bisakah saya melihat harga tanya sebelumnya?",
+        "answer": "WebBrain mencari perubahan harga di halaman yang Anda buka. Iklan tanpa riwayat harga mungkin hanya menampilkan harga tanya saat ini."
+      },
+      {
+        "question": "Apakah ringkasannya menghubungi agen?",
+        "answer": "Tidak. Aksinya membaca iklan tanpa mengirim pesan atau memesan tur."
+      }
+    ]
+  },
+  {
+    "pr": 741,
+    "slug": "trace-news-sources",
+    "title": "Telusuri berita hingga ke sumbernya",
+    "description": "Berapa tahun sebenarnya “decades”? Ikuti klaim tentang cincin Neptunus dari The Guardian hingga pengumuman asli teleskop Webb dan bandingkan rumusannya.",
+    "category": "Riset berita",
+    "demoTitle": "Periksa klaim tentang cincin Neptunus terhadap rilis Webb",
+    "steps": [
+      {
+        "title": "Mulai dari satu klaim",
+        "body": "Pada September 2022, The Guardian melaporkan bahwa teleskop Webb menangkap cincin Neptunus “dalam detail yang tak terlihat selama puluhan tahun”. Sudah berapa lama sejak para astronom punya pandangan sejelas itu?"
+      },
+      {
+        "title": "Pilih “Telusuri berita ini ke sumbernya”",
+        "body": "Buka panel samping WebBrain dan pilih “Telusuri berita ini ke sumbernya”. Ikuti tautan ke sumber utamanya, rilis Webb 2022-046."
+      },
+      {
+        "title": "Baca rilis itu berdampingan dengan beritanya",
+        "body": "Space Telescope Science Institute menerbitkan rilis 2022-046 untuk NASA pada 21 September 2022. Pengumuman itu menggambarkan pandangan paling jelas atas cincin Neptunus dalam lebih dari 30 tahun. Itu mendukung rumusan artikel tentang cincin tersebut."
+      }
+    ],
+    "transcript": "Kapan terakhir kali kita melihat cincin Neptunus sejelas ini?\nMinta WebBrain menelusuri berita ini ke sumbernya.\nBuka pengumuman asli NASA dan bandingkan tanggal-tanggalnya.\nLebih dari 30 tahun. Itu mendukung klaim koran soal puluhan tahun.",
+    "sourceUrl": "https://www.theguardian.com/science/2022/sep/21/neptune-and-its-rings-shown-in-striking-new-light-by-webb-telescope",
+    "sourceLabel": "Buka beritanya di The Guardian",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Rekaman melewati waktu tunggu dan permintaan izin. Tinjau setiap permintaan untuk mengakses situs lain.",
+    "faq": [
+      {
+        "question": "Bagaimana saya tahu ini rilis yang tepat?",
+        "answer": "Cocokkan nomor rilis, tanggal publikasi, dan subjeknya. Pada contoh ini, pengumuman 21 September menggambarkan citra cincin Neptunus oleh Webb. Periksa kalimat tentang cincin itu untuk melihat sudah berapa lama pandangan sejelas ini tidak terjadi."
+      },
+      {
+        "question": "Apakah itu memverifikasi seluruh artikel?",
+        "answer": "Tidak. Perbandingan ini mendukung klaim tentang kejelasan cincin. Detail lain, termasuk kutipan yang diatribusikan kepada para ilmuwan, butuh sumbernya masing-masing."
+      }
+    ]
+  },
+  {
+    "pr": 742,
+    "slug": "check-hotel-cancellation-rules",
+    "title": "Periksa aturan pembatalan hotel",
+    "description": "Sebuah hotel di London menawarkan tarif sepenuhnya refundable. Jika Anda membatalkan tepat waktu, apakah uang untuk sarapan dan Wi-Fi yang sudah dibayar juga kembali?",
+    "category": "Perjalanan",
+    "demoTitle": "Periksa tambahan hotel mana saja yang bisa dicairkan",
+    "productionNote": "Walkthrough yang telah diedit ini memakai sesi WebBrain terpandu di situs publik Travelodge. Sebuah model lokal memilih tautan ketentuan dan menjawab dari klausul yang diambil.",
+    "steps": [
+      {
+        "title": "Mulai dari kamar dan tarifnya",
+        "body": "Di Travelodge London Covent Garden, Standard Room untuk 15–16 April 2027 punya Flexible Rate bertanda “fully refundable”. Halaman kamar tidak menyebutkan tambahan mana yang memenuhi syarat."
+      },
+      {
+        "title": "Tanyakan soal tambahannya",
+        "body": "Tanyakan kepada WebBrain: “Apakah Flexible Rate mengembalikan sarapan dan WiFi berbayar? Temukan klausul pengembalian dana di Booking T&Cs.” Tinjau permintaan untuk membaca ketentuan hotelnya."
+      },
+      {
+        "title": "Periksa dua klausulnya",
+        "body": "Bagian C mengatur kamar serta makanan-minuman prabayar jika Anda membatalkan sebelum tengah hari pada hari kedatangan, sebelum check-in. Bagian F mengecualikan Wi-Fi berbayar."
+      }
+    ],
+    "transcript": "Travelodge bilang “fully refundable.” Apakah itu termasuk sarapan dan Wi-Fi?\nMinta WebBrain menemukan klausul pengembalian dana di ketentuan pemesanan.\nBatal sebelum tengah hari pada hari kedatangan dan kamar serta sarapan prabayar Anda kembali.\nWi-Fi berbayar dikecualikan. Pengecualian itu ada di bagian tentang tambahan.",
+    "sourceUrl": "https://www.travelodge.co.uk/about/booking-terms-conditions/",
+    "sourceLabel": "Baca ketentuan pemesanan Travelodge",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Contoh ini memakai ketentuan yang tampil pada 16 Desember 2026. Rekaman melewati waktu muat dan permintaan izin. Periksa ketentuan untuk tarif dan tanggal pemesanan Anda sendiri.",
+    "faq": [
+      {
+        "question": "Apakah ini juga berlaku untuk tarif Semi-Flex?",
+        "answer": "Tidak. Ketentuan Travelodge yang tampil di video mengecualikan pengembalian dana untuk pemesanan Semi-Flex. Periksa nama tarif Anda sebelum mengandalkan tenggat pembatalan."
+      },
+      {
+        "question": "Apakah aksi ini mereservasi atau membatalkan kamar?",
+        "answer": "Tidak. WebBrain membaca halaman terbuka dan menjelaskan ketentuannya. Ia membiarkan reservasi dan pembayaran apa adanya."
+      }
+    ]
+  }
+]

@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ling 3.1 Flash বনাম DeepSeek, HY3, GLM-5.2 এবং Laguna XS: বিনামূল্যে ইনফারেন্স, ব্যয়বহুল রিট্রাই - WebBrain ব্লগ</title>
+  <meta name="description" content="Ling 3.1 Flash পিন করা 100টি প্ল্যানার কেস সম্পন্ন করে 80.7% টুল-ফ্যামিলি সম্মতি, 32.8% সুনির্দিষ্ট সম্মতি, 92টি বৈধ কল এবং শূন্য রিপোর্ট করা খরচের সাথে, বিস্তৃত Novita রেট-লিমিট পুনরুদ্ধারের পরে।">
+  <meta name="keywords" content="Ling 3.1 Flash, inclusionAI, DeepSeek V4 Flash, Tencent HY3, GLM-5.2, Poolside Laguna XS 2.1, Ling 3.0 Flash VL, Nex-N2.5-Pro, Nex-N2.5-mini, MiniMax M3, OpenRouter, browser agent benchmark, tool calling">
+  <meta property="og:title" content="WebBrain-এর শুধু-টেক্সট প্ল্যানার বেঞ্চমার্কে Ling 3.1 Flash">
+  <meta property="og:description" content="DeepSeek V4 Flash, Tencent HY3, GLM-5.2 এবং Laguna XS 2.1-এর বিরুদ্ধে একটি পিন করা ফুল-টিয়ার টুল-কলিং পরীক্ষা, পরিমাপকৃত কভারেজ, লেটেন্সি এবং খরচ সহ।">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/bn/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="চারটি শুধু-টেক্সট ব্রাউজার প্ল্যানারের বিরুদ্ধে Ling 3.1 Flash">
+  <meta name="twitter:description" content="একই পিন করা প্ল্যানার ইনপুট, ঐতিহাসিক পিয়ার এবং কাঁচা OpenRouter প্রমাণ। প্রথম-অ্যাকশন মিল এবং আর্গুমেন্ট বৈধতা আলাদাভাবে পরিমাপ করা হয়।">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/bn/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Ling 3.1 Flash বনাম DeepSeek, HY3, GLM-5.2 এবং Laguna XS: বিনামূল্যে ইনফারেন্স, ব্যয়বহুল রিট্রাই",
+  "description": "Ling 3.1 Flash পিন করা 100টি প্ল্যানার কেস সম্পন্ন করে 80.7% টুল-ফ্যামিলি সম্মতি, 32.8% সুনির্দিষ্ট সম্মতি, 92টি বৈধ কল এবং শূন্য রিপোর্ট করা খরচের সাথে, বিস্তৃত Novita রেট-লিমিট পুনরুদ্ধারের পরে।",
+  "inLanguage": "bn-BD",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-10-06",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/bn/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/bn/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/bn/">হোম</a>
+        <a href="/docs/">ডকুমেন্টেশন</a>
+        <a href="/blog/bn" aria-current="page">ব্লগ</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="ভাষা নির্বাচন করুন"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn" selected>বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="লাইট / ডার্ক থিম টগল করুন" title="লাইট / ডার্ক থিম টগল করুন">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">৬ অক্টোবর, ২০২৬ &middot; 8 মিনিট পড়া &middot; <a href="/blog/bn">&larr; সব পোস্ট</a></div>
+    <h1>Ling 3.1 Flash বনাম DeepSeek, HY3, GLM-5.2 এবং Laguna XS: বিনামূল্যে ইনফারেন্স, ব্যয়বহুল রিট্রাই</h1>
+    <p class="lede"><strong>Ling 3.1 Flash শূন্য রিপোর্ট করা ইনফারেন্স খরচে সকল 100টি প্ল্যানার কেস সম্পন্ন করেছে, কিন্তু সেই রেসপন্সগুলো পাওয়া কঠিন ছিল।</strong> এটি <strong>80.7% টুল-ফ্যামিলি সম্মতিতে</strong> সম্প্রসারিত চোদ্দ-মডেল পুলে এগিয়ে থাকে, <strong>92টি স্কিমা-বৈধ কল</strong> তৈরি করে, এবং <strong>42টি আদর্শ টুল</strong> বেছে নেয়। এর <strong>32.8% সুনির্দিষ্ট-অ্যাকশন সম্মতি</strong> চারটি শুধু-টেক্সট রেফারেন্সের সবকিছুকে পিছনে ফেলে, এবং এর সফল রিকোয়েস্টগুলোর <strong>3.19 সেকেন্ডের মিডিয়ান</strong> রয়েছে। প্রথম পাস মাত্র 15টি রেসপন্স ফেরত দিয়েছিল; শেষ করতে বিস্তৃত রিট্রাই প্রয়োজন হয়েছিল। এটি পরীক্ষিত বিনামূল্যের রুটে একটি গুরুতর সার্ভিং সীমাবদ্ধতার সাথে একটি দরকারী টেক্সট প্ল্যানার ফলাফল।</p>
+    <ul class="post-tags post-tags--page" aria-label="ট্যাগ">
+      <li><a class="tag-pill" data-shade="5" href="/blog/bn/tag/ling-3-1-flash" aria-label="Ling 3.1 Flash ট্যাগযুক্ত পোস্ট">Ling 3.1 Flash</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/bn/tag/inclusionai" aria-label="inclusionAI ট্যাগযুক্ত পোস্ট">inclusionAI</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/bn/tag/deepseek-v4-flash" aria-label="DeepSeek V4 Flash ট্যাগযুক্ত পোস্ট"><img class="tag-pill-icon" src="/assets/providers/deepseek.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">DeepSeek V4 Flash</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/bn/tag/tencent-hy3" aria-label="Tencent HY3 ট্যাগযুক্ত পোস্ট">Tencent HY3</a></li>
+    </ul>
+<h2 id="post">একটি নতুন শুধু-টেক্সট রুট</h2>
+<p><a href="https://openrouter.ai/inclusionai/ling-3.1-flash" target="_blank" rel="noopener">OpenRouter Ling 3.1 Flash-কে তালিকাভুক্ত করে</a> inclusionAI-এর <strong>560B-মোট / 25B-অ্যাক্টিভ হাইব্রিড রিজনিং MoE</strong> হিসেবে, 2 অক্টোবর প্রকাশিত। রুট টেক্সট গ্রহণ করে এবং টেক্সট ফেরত দেয়, <strong>262,144 টোকেনের কনটেক্সট</strong> এবং নেটিভ ফাংশন কলিং সহ। এর ক্যাপচার করা 6 অক্টোবরের Novita এন্ডপয়েন্ট <strong>শূন্য ইনপুট ও আউটপুট টোকেন মূল্য</strong> তালিকাভুক্ত করে। এটি <code>tools</code> এবং <code>tool_choice</code> সমর্থন করে, কিন্তু <code>response_format</code> নয়।</p>
+<p>এটি অ্যাক্সেসিবিলিটি ট্রি এবং নিষ্কাশিত টেক্সট থেকে কাজ করা একটি ব্রাউজার প্ল্যানারের জন্য একটি আকর্ষণীয় প্রার্থী করে তোলে। এই রুট স্ক্রিনশট গ্রহণ করতে পারে না। 25B অ্যাক্টিভ সংখ্যাটি প্রতি-টোকেন কম্পিউট বর্ণনা করে; সম্পূর্ণ 560B মডেলের এখনও উল্লেখযোগ্য স্টোরেজ ও মেমরি প্রয়োজন।</p>
+<p>আমাদের তুলনা <a href="/blog/american-chinese-open-model-frontier-gap-benchmark">আমেরিকান ও চীনা ওপেন-মডেল বেঞ্চমার্ক</a>-এর চারটি শুধু-টেক্সট রুটের উপর কেন্দ্রীভূত: <strong>DeepSeek V4 Flash 0731, Tencent HY3, GLM-5.2 এবং Poolside Laguna XS 2.1</strong>। MiniMax M3 একটি ব্রডার এজেন্টের জন্য একটি দরকারী অতিরিক্ত রেফারেন্স হিসেবে থাকে, যদিও এর পরীক্ষিত রুটও ভিজ্যুয়াল ইনপুট গ্রহণ করে। এই প্ল্যানার সুইটের প্রতিটি রিকোয়েস্টে টেক্সট থাকে; কোনো মডেল স্ক্রিনশট বা ভিডিও পায় না।</p>
+<h2 id="post-2">মিলিত পরীক্ষাটি পুনর্গঠন করা</h2>
+<p>প্রধান র‍্যাঙ্কিং <strong>আগস্টের ফুল-টিয়ার চেকআউট <code>7182c21f</code></strong> ব্যবহার করে। আমরা নিচে আলাদা একটি ঐতিহাসিক টেবিলে আমাদের <a href="/blog/ling30-flash-vl-vs-nex-n25-minimax-m3">Ling 3.0 Flash VL তুলনা</a>-এর মডেলগুলোও অন্তর্ভুক্ত করি। সেই পরীক্ষা মে-এর ফ্রোজেন ইন্টারফেস ব্যবহার করে, তাই এর শতাংশগুলো আগস্ট র‍্যাঙ্কিং বা চোদ্দ-মডেল সম্মতি পুলে প্রবেশ করে না।</p>
+<p>আগস্টের রানগুলো রিকোয়েস্ট বডি বাদ দিয়েছিল। আমরা সঠিক পিন করা পেলোড বিল্ডার, সাইট অ্যাডাপ্টার, টুল সংজ্ঞা এবং প্রশ্নগুলো থেকে সকল 100টি বার্তা এবং তাদের টুল স্কিমা পুনর্গঠন করেছি, তারপর একটি রিপ্লে স্ন্যাপশট সংরক্ষণ করেছি। আমরা সেই চেকআউট থেকে আদর্শ-অ্যাকশন রুব্রিকও আর্কাইভ করেছি। Ling-এর নতুন কাঁচা কেস ফাইলগুলো তার রিকোয়েস্ট এবং API রেসপন্স—উভয়ই সংরক্ষণ করে। ঐতিহাসিক রিকোয়েস্টগুলোর সম্পূর্ণ বাইট-সাম্য প্রমাণ করা যায় না কারণ সেই বডিগুলো কখনও সংরক্ষিত হয়নি।</p>
+<p><strong>শুধু Ling একটি নতুন 6 অক্টোবরের রান।</strong> তুলনামূলক মডেলগুলো তাদের 2 আগস্টের ফলাফল বজায় রাখে। এগুলো ভিন্ন সার্ভিং তারিখে মিলিত পুনর্গঠিত ইনপুট, সম্ভাব্য ভিন্ন অবকাঠামো, ক্যাশে অবস্থা এবং মূল্যের সাথে।</p>
+<p>সোর্স অডিট <strong>48টি Act টুল</strong> খুঁজে পেয়েছে, পুরনো নিবন্ধের 41 সংখ্যাটি সংশোধন করে। সকল 100টি প্রশ্ন Act-মোড কেস, তাই প্রতিটি নতুন রিকোয়েস্ট <strong>temperature 0.15</strong> এবং একটি <strong>4,096-টোকেনের আউটপুট বাজেট</strong> ব্যবহার করে। আমরা OpenRouter Chat Completions-এর মাধ্যমে নেটিভ স্ট্রাকচার্ড টুল পাঠাই, কোনো reasoning-effort ওভাররাইড বা সামঞ্জস্যপূর্ণ প্রম্পট ছাড়া। প্রতি-রিকোয়েস্ট টাইমআউট 180 সেকেন্ড।</p>
+<p>পরীক্ষা একটি রেসপন্স ক্যাপচার করে এবং কোনো টুল চালানো হয় না। একটি মডেল কাজ করার আগে একটি যুক্তিসঙ্গত পর্যবেক্ষণ বেছে নিতে পারে এবং তবুও রুব্রিকের প্রামাণিক প্রথম ধাপ মিস করতে পারে। এটি একটি প্রথম-অ্যাকশন প্ল্যানার তুলনা, সম্পন্ন ব্রাউজার টাস্ক, ভিজ্যুয়াল রিজনিং বা দীর্ঘ সেশনে পুনরুদ্ধারের পরিমাপ নয়।</p>
+<h2 id="post-3">প্রতিটি স্কোর কী বোঝায়</h2>
+<p><strong>সুনির্দিষ্ট-অ্যাকশন সম্মতি</strong> একই কেসে অন্য মডেলগুলোর সাথে প্রথম টুলের নাম এবং আর্গুমেন্ট তুলনা করে। নরমালাইজেশন অবজেক্ট কীগুলো রিকার্সিভলি সাজায়; এটি আর্গুমেন্টের মান, অ্যারে ক্রম, অতিরিক্ত আর্গুমেন্ট এবং স্পষ্ট ডিফল্ট সংরক্ষণ করে। দুটি নো-টুল রেসপন্স পরস্পরের সাথে মিলে যায়। একটি রিকোয়েস্ট ব্যর্থতা কোনো মডেল অ্যাকশন সরবরাহ করে না।</p>
+<p><strong>টুল-নাম সম্মতি</strong> আর্গুমেন্ট বাদ দেয় এবং শুধু উন্মোচক টুল ফ্যামিলি তুলনা করে। <strong>আদর্শ টুল</strong> এবং <strong>সুনির্দিষ্ট আদর্শ</strong> আর্কাইভ করা ডিটারমিনিস্টিক রুব্রিক ব্যবহার করে, পিয়ার পুল থেকে স্বাধীনভাবে। গদ্য রেসপন্স কোনো আদর্শ-টুল ক্রেডিট পায় না। <strong>স্কিমা-বৈধ / নির্গত</strong> পরীক্ষা করে টুলটি বিদ্যমান কিনা এবং তার আর্গুমেন্টগুলো আর্কাইভ করা JSON Schema পূরণ করে কিনা; কেবল একটি কল ডিসপ্যাচ করা বৈধতা প্রতিষ্ঠা করে না।</p>
+<p>Ling পরিচয় করিয়ে দেওয়ার আগে, আমরা 1,300টি সংরক্ষিত কেস ফাইল থেকে সকল তেরোটি মূল মডেলের সুনির্দিষ্ট-অ্যাকশন ও টুল-নাম সম্মতির শতাংশ এবং তাদের নির্গত, বৈধ, আদর্শ-নাম এবং সুনির্দিষ্ট-আদর্শ সংখ্যা পুনরুৎপাদন করেছি। সম্মতি সঠিকতার পরিবর্তে মিল পরিমাপ করে: একটি ব্যাপকভাবে ভাগ করা অভ্যাস এখনও দুর্বল প্রথম ধাপ হতে পারে।</p>
+<h2 id="post-4">তুলনা: শক্তিশালী টুল নির্বাচন, দুর্বল সুনির্দিষ্ট মিল</h2>
+<p>আমরা Ling-কে মূল তেরো-মডেল পিয়ার পুলে যোগ করেছি এবং প্রতিটি সারি পুনর্গণনা করেছি। এখন প্রতিটি মডেলের <strong>অন্য তেরোটি পিয়ার এবং 1,300টি তুলনা</strong> রয়েছে, মূল বারোটি পিয়ার ও 1,200টির পরিবর্তে। সকল চোদ্দটি মডেল পিয়ার হিসেবে থাকে, শুধু-টেক্সট টেবিলের বাইরেরগুলোও। তাই এই হালনাগাদ সম্মতির শতাংশগুলো পুরনো পোস্ট থেকে ভিন্ন। মিডিয়ানগুলোও সামঞ্জস্যপূর্ণভাবে দুটি মাঝের পর্যবেক্ষণের গড় হিসেবে পুনর্গণনা করা হয়; p95 নিকেস্ট-র‍্যাঙ্ক পদ্ধতি ব্যবহার করে।</p>
+<div class="table-wrap"><table><thead><tr><th>মডেল</th><th>সুনির্দিষ্ট সম্মতি</th><th>টুল সম্মতি</th><th>বৈধ / নির্গত</th><th>আদর্শ টুল</th><th>সুনির্দিষ্ট আদর্শ</th><th>মিডিয়ান</th><th>p95</th><th>রিপোর্ট করা খরচ</th></tr></thead><tbody><tr><td><strong>Ling 3.1 Flash, নতুন</strong></td><td>32.8%</td><td><strong>80.7%</strong></td><td><strong>92 / 93</strong></td><td><strong>42</strong></td><td>15</td><td>3.19s</td><td>10.18s</td><td><strong>$0.000</strong></td></tr><tr><td>DeepSeek V4 Flash 0731</td><td><strong>50.9%</strong></td><td>80.5%</td><td>90 / 90</td><td>39</td><td>18</td><td>1.58s</td><td>5.24s</td><td>$0.050</td></tr><tr><td>Tencent HY3</td><td>47.2%</td><td>78.7%</td><td>90 / 90</td><td>41</td><td>18</td><td>5.12s</td><td>8.98s</td><td>$0.246</td></tr><tr><td>GLM-5.2</td><td>43.2%</td><td>77.0%</td><td>86 / 89</td><td>39</td><td><strong>20</strong></td><td>1.73s</td><td>4.44s</td><td>$0.545</td></tr><tr><td>Poolside Laguna XS 2.1</td><td>40.6%</td><td>74.0%</td><td>88 / 89</td><td>31</td><td>5</td><td><strong>1.15s</strong></td><td><strong>2.15s</strong></td><td>$0.073</td></tr><tr><td>MiniMax M3, মাল্টিমোডাল রেফারেন্স</td><td>40.9%</td><td>75.2%</td><td>86 / 89</td><td>33</td><td>17</td><td>2.86s</td><td>7.34s</td><td>$0.504</td></tr></tbody></table></div>
+<p>প্রতিটি সারিতে 100টি ইনফারেন্স রেসপন্স রয়েছে। Ling-এর 93টি নির্গত কল সবই নেটিভ; সাতটি রেসপন্সে কোনো পার্স করা টুল কল নেই। কোনোটি আউটপুট-টোকেনের সীমায় পৌঁছায় না। খরচ সংরক্ষিত রেসপন্স-লেভেল <code>usage.cost</code> ফিল্ডগুলোর যোগফল; Ling-এর প্রতিটি রেসপন্সের জন্য একটি খরচের রেকর্ড আছে। MiniMax একটি অতিরিক্ত রেফারেন্স হিসেবে দেখানো হয়েছে, চারটি শুধু-টেক্সট রুটের একটি হিসেবে নয়।</p>
+<p><strong>সুনির্দিষ্ট সম্মতিতে Ling চোদ্দের মধ্যে বারোতম স্থানে, অথচ টুল-ফ্যামিলি সম্মতিতে এগিয়ে।</strong> সেই ফলাফলগুলো একসাথে থাকতে পারে। এটি সাধারণত সেই অ্যাকশন ফ্যামিলি বেছে নেয় যা তার পিয়ারগুলো বেছে নেয়, তারপর ভিন্ন আর্গুমেন্ট সরবরাহ করে। এর মধ্যে এই পাঁচটি শুধু-টেক্সট রুটের মধ্যে সর্বোচ্চ আদর্শ-টুল সংখ্যাও রয়েছে, যদিও HY3-এর উপর এক-কেসের এগিয়ে থাকা একটি বিস্তৃত ক্ষমতার দাবিকে সমর্থন করার জন্য যথেষ্ট ছোট। GLM 20 বনাম Ling-এর 15-এ শক্তিশালী সুনির্দিষ্ট-আদর্শ ফলাফল বজায় রাখে।</p>
+<p>জোড়বদ্ধ ফলাফল পার্থক্যটি দেখা সহজ করে:</p>
+<div class="table-wrap"><table><thead><tr><th>যার সাথে Ling তুলনা</th><th>একই টুল ফ্যামিলি, /100</th><th>একই সুনির্দিষ্ট অ্যাকশন, /100</th></tr></thead><tbody><tr><td>DeepSeek V4 Flash</td><td><strong>88</strong></td><td>41</td></tr><tr><td>Tencent HY3</td><td>83</td><td>33</td></tr><tr><td>GLM-5.2</td><td>86</td><td>41</td></tr><tr><td>Poolside Laguna XS 2.1</td><td>80</td><td>33</td></tr><tr><td>MiniMax M3</td><td>80</td><td>33</td></tr></tbody></table></div>
+<p>অমিলের একটি গুরুত্বপূর্ণ উৎস হলো অ্যাক্সেসিবিলিটি-ট্রির গভীরতা। Ling 43টি কেসে <code>get_accessibility_tree</code> দিয়ে শুরু করে। সেই কলগুলোর মধ্যে আটটিতে এটি কেবল <code>filter: &quot;visible&quot;</code> ব্যবহার করে, যেখানে উনিশটি additionally <code>maxDepth: 10</code> নির্দিষ্ট করে এবং অন্যরা ভিন্ন গভীরতা বা ফিল্টার বেছে নেয়। অতিরিক্ত বৈধ আর্গুমেন্ট সুনির্দিষ্ট মিল কমাতে পারে একটি কলকে অনিরাপদ না করে। স্কোর প্রস্তাবিত সম্পূর্ণ অ্যাকশন পরিমাপ করে, এই পছন্দগুলোসহ।</p>
+<p>একটি প্রকৃত স্কিমা ত্রুটি রয়েছে: <strong>কেস 092 <code>press_keys({key: &quot;m&quot;})</code> নির্গত করে</strong>, কিন্তু <code>m</code> পাঠানো টুল সংজ্ঞায় কী enum-এর বাইরে। আমরা কাঁচা রেসপন্স ধরে রাখি এবং সেই কলটি অবৈধ হিসেবে চিহ্নিত করি। বাকি 92টি নির্গত কল আর্কাইভ করা স্কিমা পূরণ করে। নেটিভ ডিসপ্যাচ কভারেজ উচ্চ হলেও এটি একটি এজেন্টে আর্গুমেন্ট যাচাইকরণকে সমর্থন করে।</p>
+<h2 id="100-398">উপলব্ধতা: 100টি রেসপন্সের জন্য 398টি রেকর্ডকৃত রিকোয়েস্ট লেগেছে</h2>
+<p>নতুন কী সফলভাবে প্রমাণীকরণ করেছিল। OpenRouter-এর ত্রুটিগুলো Novita-এর <strong>আপস্ট্রিম শেয়ার্ড পুল</strong>-কে সাময়িকভাবে রেট-লিমিটেড হিসেবে শনাক্ত করেছে। একটি ন্যূনতম টেক্সট প্রোব এবং একটি ফ্রেশ-কানেকশন চেকও HTTP 429 ফেরত দিয়েছিল, তাই সমস্যাটি একটি নির্দিষ্ট ব্রাউজার প্রশ্নের বাইরে বিস্তৃত ছিল।</p>
+<p>প্রথম সুইট পাস তিনটি কনকারেন্সি এবং রানারের নামমাত্র 10-সেকেন্ডের পোস্ট-কেস বিলম্ব অপশন ব্যবহার করেছিল। আমরা সকল 100টি ফলাফল আর্কাইভ করেছি, তারপর ব্যর্থ কেসগুলো <strong>30-সেকেন্ডের ব্যাকঅফ এবং প্রতি কেসে সর্বোচ্চ দশটি রিট্রাই</strong> দিয়ে পুনরায় শুরু করেছি। প্রথম পুনরুদ্ধার রাউন্ড কভারেজ 91টি কেসে নিয়ে এসেছে। একটি চূড়ান্ত পাস বাকি নয়টি পুনরুদ্ধার করেছে। প্রতিটি কেস তার প্রথম সফল ইনফারেন্স ধরে রাখে; রিট্রাই প্রত্যাখ্যাত রিকোয়েস্টকে লক্ষ্য করে।</p>
+<div class="table-wrap"><table><thead><tr><th>ক্যাম্পেইন পর্যায়</th><th>HTTP রিকোয়েস্ট</th><th>ইনফারেন্স রেসপন্স</th><th>HTTP 429 রেসপন্স</th></tr></thead><tbody><tr><td>প্রথম সুইট পাস</td><td>100</td><td><strong>15</strong></td><td><strong>85</strong></td></tr><tr><td>সম্পূর্ণ বেঞ্চমার্ক প্লাস উপলব্ধতা ডায়াগনস্টিকস</td><td><strong>398</strong></td><td><strong>100</strong></td><td><strong>298</strong></td></tr></tbody></table></div>
+<p>398টি রেকর্ডকৃত রিকোয়েস্টের মধ্যে, <strong>390টি বেঞ্চমার্ক পাসের এবং আটটি উপলব্ধতা ডায়াগনস্টিকসের</strong>। তিনটি সময়মাপক বেঞ্চমার্ক পাস মোট <strong>41.2 মিনিট</strong>, রানার বিলম্ব ও রিট্রাই ব্যাকঅফসহ, তবে সেটআপ, ডায়াগনস্টিকস এবং প্রসেসগুলোর মধ্যে ফাঁকা সময় বাদ দিয়ে। টেবিলের 3.19-সেকেন্ডের মিডিয়ান কেবল সফল চূড়ান্ত HTTP প্রচেষ্টা পরিমাপ করে, নেটওয়ার্ক ও জেনারেশন সময়সহ। এটি বারবার ব্যর্থতার মধ্য দিয়ে একজন কলার কতক্ষণ অপেক্ষা করে তা বর্ণনা করে না।</p>
+<p>এটি ফলাফলে সবচেয়ে বড় ব্যবহারিক সীমাবদ্ধতা। একটি বিনামূল্যের টোকেন মূল্য একটি ব্যাচ পরীক্ষায় সাহায্য করে, কিন্তু একটি ব্রাউজার এজেন্টের এখনও সময়োপযোগী রেসপন্স প্রয়োজন। ঐতিহাসিক তুলনা রানগুলো তাদের পরীক্ষার তারিখে কোনো API ত্রুটি বা রিট্রাই ছাড়া সম্পন্ন হয়েছিল। এটি ভিন্ন তারিখ ও অবকাঠামো জুড়ে একটি পর্যবেক্ষণ, মডেলগুলোর স্থায়ী নির্ভরযোগ্যতার র‍্যাঙ্কিং নয়।</p>
+<h2 id="post-5">শূন্য খরচেরও সার্ভিং ও ক্যাশে প্রেক্ষাপট প্রয়োজন</h2>
+<p>Ling-এর 100টি রেসপন্স <strong>2,444,290 প্রম্পট টোকেন</strong>, <strong>19,095 কমপ্লিশন টোকেন</strong>, এবং কমপ্লিশন usage-এর মধ্যে <strong>14,888 রিজনিং টোকেন</strong> রিপোর্ট করে। API <strong>2,308,288 ক্যাশেড প্রম্পট টোকেন</strong> রিপোর্ট করে, অর্থাৎ প্রম্পট মোটের <strong>94.4%</strong>। সকল রেসপন্স প্রদানকারী হিসেবে Novita-কে শনাক্ত করে, এবং তাদের যোগফল <code>usage.cost</code> হলো <strong>$0</strong>।</p>
+<p>ক্যাপচার করা রুট 6 অক্টোবর শূন্য প্রম্পট ও কমপ্লিশন হার তালিকাভুক্ত করে। তাই বিনামূল্যের-মূল্যের ফলাফল অফার করা এন্ডপয়েন্টের হার থেকে আসে, যেখানে রিপোর্ট করা বড় ক্যাশে অংশ লেটেন্সির সাথে প্রাসঙ্গিক থাকে। এটি আনক্যাশেড গতির পরিমাপ বা একটি ভবিষ্যৎ মূল্যের গ্যারান্টি প্রতিষ্ঠা করে না। তুলনায় ঐতিহাসিক বিলগুলোও তাদের নিজস্ব ক্যাশে পরিস্থিতি ও আগস্টের মূল্য প্রতিফলিত করে।</p>
+<p>রেফারেন্সগুলোর মধ্যে, DeepSeek এর সংরক্ষিত 100-রেসপন্স রিপ্লেতে পাঁচ সেন্টে সাশ্রয়ী থাকে এবং নিম্নতর মিডিয়ানের সাথে শক্তিশালী সুনির্দিষ্ট সম্মতি রাখে। Laguna XS 1.15 সেকেন্ডে দ্রুততম এবং এর সংরক্ষিত রানে সাত সেন্ট খরচ। Ling দুটির চেয়ে বেশি আদর্শ টুল বেছে নেয় এবং বেশি স্কিমা-বৈধ কল নির্গত করে, কিন্তু এর সুনির্দিষ্ট-অ্যাকশন মিল নিম্নতর এবং এর পরীক্ষিত রুট উল্লেখযোগ্য রিট্রাই পুনরুদ্ধার দাবি করে। HY3 মিডিয়ানে ধীর, যেখানে GLM বেশি সুনির্দিষ্ট আদর্শ অ্যাকশন তৈরি করে।</p>
+<p>ফলাফল Ling-এর আরও পরীক্ষার জন্য একটি স্পষ্ট কারণ দেয়: <strong>শূন্য পর্যবেক্ষিত টোকেন বিলে ভালো টুল-ফ্যামিলি নির্বাচন এবং ব্যাপক নেটিভ ডিসপ্যাচ</strong>। এটি একটি স্পষ্ট ডিপ্লয়মেন্ট প্রশ্নও দেয়: আরও স্থিতিশীল ক্যাপাসিটির একটি রুট সেই আচরণ বজায় রাখে কিনা। এই বিনামূল্যের শেয়ার্ড-পুল রান উৎসাহজনক প্ল্যানার প্রমাণ সরবরাহ করে, কিন্তু এর প্রথম-পাসের উপলব্ধতা একটিমাত্র সিঙ্ক্রোনাস ব্রাউজার-এজেন্ট এন্ডপয়েন্ট হিসেবে সুপারিশ করার জন্য যথেষ্ট দুর্বল।</p>
+<h2 id="ling-3-0-flash-vl-nex-minimax">Ling 3.0 Flash VL, Nex, এবং পূর্ববর্তী MiniMax রান</h2>
+<p><strong>7 অক্টোবর হালনাগাদ:</strong> এগুলো পূর্ববর্তী Ling/Nex তুলনার সংরক্ষিত ফলাফল, উভয় প্রজন্ম মূল্যায়নকারী পাঠকদের জন্য এখানে যোগ করা হয়েছে। এগুলো <strong>100টি শুধু-টেক্সট প্ল্যানার কেস, 23 মে-এর ফ্রোজেন প্রম্পট, 41টি টুল এবং আর্কাইভ করা মে আদর্শ-অ্যাকশন রুব্রিক</strong> ব্যবহার করে। কোনো স্ক্রিনশট পাঠানো হয়নি, Ling 3.0 Flash VL-এর কাছেও। তাদের রেফারেন্স-মিল কলামটি নাম তুলনা করে <strong>একটি মডেল, Claude Sonnet 4.6</strong>-এর সাথে, উপরের চোদ্দ-মডেল জোড়বদ্ধ সম্মতির পরিবর্তে।</p>
+<div class="table-wrap"><table><thead><tr><th>মডেল</th><th>রান তারিখ</th><th>নেটিভ কল / 100</th><th>সুনির্দিষ্ট আদর্শ / 100</th><th>আদর্শ টুল / 100</th><th>Sonnet টুল-নাম অ্যালাইনমেন্ট</th><th>মিডিয়ান</th><th>রিপোর্ট করা খরচ / 100</th></tr></thead><tbody><tr><td>Ling 3.0 Flash VL</td><td>5 অক্টোবর</td><td>90</td><td><strong>22</strong></td><td><strong>35</strong></td><td>72%</td><td><strong>1.73s</strong></td><td><strong>$0.0098</strong></td></tr><tr><td>Nex-N2.5-Pro</td><td>3 অক্টোবর</td><td><strong>95</strong></td><td>11</td><td>27</td><td>67%</td><td>7.23s</td><td>$0.1500</td></tr><tr><td>Nex-N2.5-mini</td><td>3 অক্টোবর</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td></tr><tr><td>MiniMax M3, মে-ফ্রোজেন রান</td><td>21 জুন</td><td>85</td><td>17</td><td>32</td><td><strong>75%</strong></td><td>3.10s</td><td>$1.0562</td></tr></tbody></table></div>
+<p>এই মে প্রোটোকলের মধ্যে, Ling 3.0 VL Nex Pro বা MiniMax-এর চেয়ে বেশি সুনির্দিষ্ট আদর্শ অ্যাকশন ও আদর্শ টুল নাম দেয়, সর্বনিম্ন পর্যবেক্ষিত মিডিয়ান ও বিলসহ। Nex Pro বেশি নেটিভ কল নির্গত করে, যেখানে MiniMax Sonnet-এর টুল নির্বাচনের সাথে বেশি ঘন ঘন মেলে। Ling-এর বিলে উল্লেখযোগ্য প্রম্পট ক্যাশিং এবং Novita-এর প্রচারমূলক হার অন্তর্ভুক্ত; এটি একটি আনক্যাশেড মূল্য তুলনা নয়।</p>
+<p>Nex mini-এর রুট <strong>ইনফারেন্সের আগে সকল 100টি রিকোয়েস্ট HTTP 404 দিয়ে প্রত্যাখ্যান করেছিল</strong> কারণ এটি স্ট্রাকচার্ড টুল গ্রহণ করতে পারেনি। 5 অক্টোবরের একটি প্রমাণীকৃত চেক প্রত্যাখ্যানটি পুনরুৎপাদন করেছে। এর মান, ইনফারেন্স লেটেন্সি এবং বিল <strong>অস্কোরড</strong> থাকে, সেই রাউটিং ত্রুটিগুলোকে ভুল মডেল উত্তর হিসেবে গণনা করার পরিবর্তে।</p>
+<p>এই পুরনো টেবিলে নেটিভ-কল সংখ্যাগুলো ডিসপ্যাচ কভারেজ, আগস্ট টেবিলের স্কিমা-বৈধ সংখ্যা নয়: Ling 3.0-এর 90টি নেটিভ কলের মধ্যে একটি ভুল গঠিত আর্গুমেন্ট JSON সংরক্ষিত আছে। দুটি MiniMax সারি ভিন্ন তারিখের রান এবং ভিন্ন ইন্টারফেস প্রতিনিধিত্ব করে। তাই Ling 3.1-এর 15টি সুনির্দিষ্ট আদর্শ অ্যাকশনকে সরাসরি Ling 3.0-এর 22-এর সাথে তুলনা করলে মডেল প্রজন্মগুলোর মধ্যে একটি রিগ্রেশন প্রতিষ্ঠা হবে না।</p>
+<p><a href="https://github.com/webbrain-one/webbrain/blob/main/test/llm/analysis/2026-10-05-ling30-flash-vl/comparison.json" target="_blank" rel="noopener">মে তুলনা রিপোর্ট ও কাঁচা-রান প্রোভেন্যান্স</a> এই টেবিলটি পুনরুৎপাদন করে। পূর্ণ প্রোটোকল আলোচনা <a href="/blog/ling30-flash-vl-vs-nex-n25-minimax-m3">Ling 3.0, Nex ও MiniMax নিবন্ধে</a> থাকে।</p>
+<h2 id="post-6">প্রমাণ ও পুনরুৎপাদন</h2>
+<p><a href="https://github.com/webbrain-one/webbrain/tree/main/test/llm/results/2026-10-06-openrouter-ling31-flash-full-7182_chrome_inclusionai_ling-3.1-flash" target="_blank" rel="noopener">কাঁচা Ling কেস</a> এবং <a href="https://github.com/webbrain-one/webbrain/tree/main/test/llm/analysis/2026-10-06-ling31-flash" target="_blank" rel="noopener">বিশ্লেষণ আর্টিফ্যাক্ট</a> এই পোস্টের সাথে থাকে। সম্পূর্ণ ইনপুটগুলো <code>test/llm/freeze/full-replay-7182c21f.json</code>-এ সংরক্ষিত আছে। প্রস্তুতি স্ক্রিপ্ট সেগুলোকে পিন করা Git revision থেকে পুনর্গঠন করে এবং সোর্স ফাইল, প্রশ্ন ও রুব্রিকের জন্য SHA-256 হ্যাশ রেকর্ড করে।</p>
+<pre><code class="language-powershell">node test/llm/prepare-frontier-replay.mjs
+node test/llm/report-ling31-comparison.mjs --historical-only</code></pre>
+<p>প্রসেস এনভায়রনমেন্টে <code>OPENROUTER_API_KEY</code> সেট করার পর, রানার সেই ইনপুটগুলো রিপ্লে করতে পারে। বিশ্লেষণ README লাইভ রানের পেয়িং ও রিট্রাই কনফিগারেশন রেকর্ড করে। সংরক্ষিত রিকোয়েস্ট ও রিপোর্টে API শংসাপত্র অনুপস্থিত।</p>
+<pre><code class="language-text">Raw Ling cases and summary:
+test/llm/results/2026-10-06-openrouter-ling31-flash-full-7182_chrome_inclusionai_ling-3.1-flash/
+
+Comparison, provenance, rubrics, endpoint metadata, and availability evidence:
+test/llm/analysis/2026-10-06-ling31-flash/
+
+Offline report generator:
+test/llm/report-ling31-comparison.mjs</code></pre>
+<pre><code class="language-powershell">node test/llm/report-ling31-comparison.mjs
+node scripts/build-blog.mjs</code></pre>
+<p>ট্যাগ: #Ling31Flash #Ling30FlashVL #NexN25 #inclusionAI #DeepSeekV4 #TencentHY3 #GLM52 #Poolside #LagunaXS #MiniMaxM3 #OpenRouter #ToolCalling #BrowserAgent #WebBrain</p>
+
+    <div class="author-box">
+      লিখেছেন <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>। WebBrain GPL-3.0-or-later লাইসেন্সের অধীনে <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>-এ উন্মুক্ত।
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">আমাদের মিশন: ওয়েবকে আরও স্মার্ট করে তোলা।</p>
+      <p class="wb-footer-copy">© 2026 WebBrain। <a href="https://emresokullu.com" target="_blank">এমরে সোকুল্লু</a> ও <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">অবদানকারীদের</a> দ্বারা নির্মিত.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/bn/">ব্রাউজার এক্সটেনশন</a>
+      <details class="wb-footer-usecases">
+        <summary>ব্যবহারের উদাহরণ<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/bn/" lang="bn" dir="auto">সহায়তা দলের ইমেলে দেওয়া নির্দেশনা মেনে কাজ করুন</a>
+          <a href="/ai-coupon-finder/bn/" lang="bn" dir="auto">এক ক্লিকে কুপন কোড খুঁজুন</a>
+          <a href="/ai-grocery-shopping/bn/" lang="bn" dir="auto">রান্নার ভাবনা থেকে বাজারের ঝুড়ি</a>
+          <a href="/use-cases/summarize-python-packages/bn/" lang="bn" dir="auto">PyPI-তে একটি Python প্যাকেজের সারাংশ নিন</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/bn/" lang="bn" dir="auto">Wikipedia নিবন্ধ থেকে ফ্ল্যাশকার্ড বানান</a>
+          <a href="/use-cases/summarize-court-opinions/bn/" lang="bn" dir="auto">Justia-তে আদালতের রায়ের সারাংশ নিন</a>
+          <a href="/use-cases/read-sec-filings/bn/" lang="bn" dir="auto">SEC EDGAR-তে 10-K ফাইলিং-এ নিট বিক্রয় যাচাই করুন</a>
+          <a href="/use-cases/summarize-pubchem-compounds/bn/" lang="bn" dir="auto">PubChem যৌগের সারাংশ নিন</a>
+          <a href="/use-cases/read-patent-claims/bn/" lang="bn" dir="auto">সহজ ভাষায় পেটেন্ট ক্লেইম পড়ুন</a>
+          <a href="/use-cases/extract-job-requirements/bn/" lang="bn" dir="auto">বেতন ও চাকরির প্রয়োজনীয়তা বের করুন</a>
+          <a href="/use-cases/summarize-property-listings/bn/" lang="bn" dir="auto">প্রপার্টি লিস্টিং-এর সারাংশ নিন</a>
+          <a href="/use-cases/trace-news-sources/bn/" lang="bn" dir="auto">একটি সংবাদকে তার সূত্র পর্যন্ত ধরে যান</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/bn/" lang="bn" dir="auto">হোটেলের বাতিলের নিয়ম দেখে নিন</a>
+        </div>
+      </details>
+        <a href="/websites/">ওয়েবসাইটের জন্য</a>
+        <a href="/desktop/bn/">ডেস্কটপ</a>
+        <a href="/research/">গবেষণা</a>
+        <a href="/docs/">ডক্স</a>
+        <a href="/docs/bn/faq/">FAQ</a>
+        <a href="/blog/">ব্লগ</a>
+        <a href="/ambassadors/">রাষ্ট্রদূত</a>
+        <a href="/privacy">গোপনীয়তা নীতি</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">বাগ রিপোর্ট করুন</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 লাইসেন্স</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">সংবাদ</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass সাবস্ক্রিপশন</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon-এ WebBrain" title="Mastodon-এ WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky-এ WebBrain" title="Bluesky-এ WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord-এ WebBrain" title="Discord-এ WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face-এ WebBrain" title="Hugging Face-এ WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>ভাষা নির্বাচন করুন</span>
+      <a href="/blog/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","hi":"/blog/hi/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","es":"/blog/es/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","fr":"/blog/fr/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","tr":"/blog/tr/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","zh":"/blog/zh/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","ru":"/blog/ru/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","uk":"/blog/uk/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","ar":"/blog/ar/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","ja":"/blog/ja/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","ko":"/blog/ko/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","id":"/blog/id/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","th":"/blog/th/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","ms":"/blog/ms/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","tl":"/blog/tl/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","he":"/blog/he/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","pt":"/blog/pt/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","vi":"/blog/vi/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","bn":"/blog/bn/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","fa":"/blog/fa/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","nl":"/blog/nl/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","de":"/blog/de/ling31-flash-vs-deepseek-hy3-glm52-laguna-xs","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

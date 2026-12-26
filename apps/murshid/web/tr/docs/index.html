@@ -1,0 +1,251 @@
+<!doctype html>
+<!-- Written by scripts/i18n/build.mjs from web/docs/index.html and scripts/i18n/tr.json: edit those, then run npm run web:i18n. -->
+<html lang="tr" data-hero="yellow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murshid Belgeleri — Düzenler, ⌘T WebBrain, Reklam Engelleyici ve Yerel MCP</title>
+<meta name="description" content="Murshid kapsamlı kılavuzu: Klasik Chrome ve Arc Kenar Çubuğu geçişi, ⌘T'de WebBrain, Sekme Uyutma, Yalnızca HTTPS, Reklam Engelleme modları ve Yerel MCP (--mcp) kurulumu.">
+<meta name="theme-color" content="#e2aa3a">
+<script>
+  try {
+    if (localStorage.getItem('murshid-hero') === 'red') {
+      document.documentElement.dataset.hero = 'red';
+      document.querySelector('meta[name="theme-color"]').content = '#9e1b2b';
+    }
+  } catch {}
+</script>
+<meta property="og:title" content="Murshid Belgeleri ve Ajan Kılavuzu">
+<meta property="og:description" content="Klasik Chrome veya Arc Kenar Çubuğu, ⌘T içinde WebBrain, Katı Reklam Engelleyici, Yalnızca HTTPS ve yerel Unix soketi MCP kontrolü.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Murshid">
+<meta property="og:url" content="https://murshid.one/tr/docs/">
+<meta property="og:image" content="https://murshid.one/art/murshid-social.png">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://murshid.one/tr/docs/">
+<link rel="alternate" hreflang="en" href="https://murshid.one/docs/">
+<link rel="alternate" hreflang="tr" href="https://murshid.one/tr/docs/">
+<link rel="alternate" hreflang="ar" href="https://murshid.one/ar/docs/">
+<link rel="alternate" hreflang="fa" href="https://murshid.one/fa/docs/">
+<link rel="alternate" hreflang="hi" href="https://murshid.one/hi/docs/">
+<link rel="alternate" hreflang="az" href="https://murshid.one/az/docs/">
+<link rel="alternate" hreflang="he" href="https://murshid.one/he/docs/">
+<link rel="alternate" hreflang="el" href="https://murshid.one/el/docs/">
+<link rel="alternate" hreflang="ru" href="https://murshid.one/ru/docs/">
+<link rel="alternate" hreflang="uk" href="https://murshid.one/uk/docs/">
+<link rel="alternate" hreflang="ku" href="https://murshid.one/ku/docs/">
+<link rel="alternate" hreflang="bg" href="https://murshid.one/bg/docs/">
+<link rel="alternate" hreflang="ro" href="https://murshid.one/ro/docs/">
+<link rel="alternate" hreflang="ka" href="https://murshid.one/ka/docs/">
+<link rel="alternate" hreflang="x-default" href="https://murshid.one/docs/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .55 0"/>
+    </filter>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">İçeriğe geç</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="../" aria-label="Murshid ana sayfa">
+    <img src="../../art/murshid-icon.svg" alt="" width="34" height="34">
+    <span lang="en">Murshid</span>
+    <span class="badge" title="Murshid bir geliştirme önizlemesidir">Önizleme</span>
+  </a>
+  <div class="nav-end">
+    <a class="nav-link" href="../arc/">Arc kullanıcıları için</a>
+    <a class="nav-link" href="./" aria-current="page">Belgeler</a>
+    <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="GitHub'da Murshid"><svg><use href="#i-github"/></svg></a>
+    <a class="button small" href="../#get"><span><span lang="en">Murshid</span>'i indirin</span></a>
+    <details class="lang" data-lang>
+      <summary aria-label="Dil: Türkçe"><svg><use href="#i-globe"/></svg><span lang="en" data-lang-code>TR</span></summary>
+      <ul>
+        <li><a href="../../docs/" hreflang="en" lang="en" data-lang-link="en">English</a></li>
+        <li><a href="./" hreflang="tr" lang="tr" data-lang-link="tr" aria-current="page">Türkçe</a></li>
+        <li><a href="../../ar/docs/" hreflang="ar" lang="ar" dir="rtl" data-lang-link="ar">العربية</a></li>
+        <li><a href="../../fa/docs/" hreflang="fa" lang="fa" dir="rtl" data-lang-link="fa">فارسی</a></li>
+        <li><a href="../../hi/docs/" hreflang="hi" lang="hi" data-lang-link="hi">हिन्दी</a></li>
+        <li><a href="../../az/docs/" hreflang="az" lang="az" data-lang-link="az">Azərbaycanca</a></li>
+        <li><a href="../../he/docs/" hreflang="he" lang="he" dir="rtl" data-lang-link="he">עברית</a></li>
+        <li><a href="../../el/docs/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
+        <li><a href="../../ru/docs/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
+        <li><a href="../../uk/docs/" hreflang="uk" lang="uk" data-lang-link="uk">Українська</a></li>
+        <li><a href="../../ku/docs/" hreflang="ku" lang="ku" data-lang-link="ku">Kurdî</a></li>
+        <li><a href="../../bg/docs/" hreflang="bg" lang="bg" data-lang-link="bg">Български</a></li>
+        <li><a href="../../ro/docs/" hreflang="ro" lang="ro" data-lang-link="ro">Română</a></li>
+        <li><a href="../../ka/docs/" hreflang="ka" lang="ka" data-lang-link="ka">ქართული</a></li>
+      </ul>
+    </details>
+    <button class="hue" type="button" data-hue aria-pressed="false" aria-label="Üst kısmı kırmızı göster" title="Üst kısmı kırmızı yap" data-to-red="Üst kısmı kırmızı yap" data-to-yellow="Üst kısmı sarı yap"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="subhero" aria-labelledby="docs-hero-title">
+  <div class="hero-grain" aria-hidden="true"><svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
+  <div class="hero-rays" aria-hidden="true"></div>
+  <div class="subhero-inner">
+    <p class="eyebrow">Başvuru ve Ajanlar</p>
+    <h1 id="docs-hero-title">Murshid'in <em>içi.</em></h1>
+    <p class="lede">Murshid'in alışıldık Chromium gezintisini, isteğe bağlı Arc çalışma alanlarını, <code>⌘T</code> WebBrain entegrasyonunu, yerleşik korumayı ve dış ajanlar için yerel MCP kontrolünü nasıl birleştirdiğini görün.</p>
+    <div class="cta">
+      <a class="button" href="#mcp"><span>Yerel <span lang="en">MCP</span> kurulumu</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
+      <a class="button ghost" href="../arc/"><span lang="en">Arc</span>'tan mı geçiyorsunuz?</a>
+    </div>
+  </div>
+</section>
+
+<div class="border-band" aria-hidden="true"></div>
+
+<div class="docs-shell">
+  <aside class="docs-toc" aria-label="Documentation sections">
+    <h2>İçindekiler</h2>
+    <ul>
+      <li><a href="#layouts">Chrome ve Arc düzenleri</a></li>
+      <li><a href="#command-bar">Komut çubuğu ve WebBrain</a></li>
+      <li><a href="#tabs">Sekmeler, Uyutma, Peek ve Boost</a></li>
+      <li><a href="#privacy">Reklam Engelleme, HTTPS ve Gizlilik</a></li>
+      <li><a href="#mcp">Dış Ajanlar (Yerel MCP)</a></li>
+      <li><a href="#shortcuts">Klavye kısayolları</a></li>
+    </ul>
+  </aside>
+
+  <div class="docs-main">
+    <section class="doc-card" id="layouts">
+      <p class="num">01 · Düzen</p>
+      <h2>Klasik Chrome veya Arc Kenar Çubuğu</h2>
+      <p>İlk açılışta Murshid size hangi düzenin uyduğunu sorar ve açık sekmeleri kapatmadan <code>murshid://settings</code>, Görünüm menüsü veya <code>&gt;</code> komut çubuğundan tek tıkla değiştirmenize izin verir.</p>
+      <ul>
+        <li><strong>Klasik Chrome:</strong> yatay sekme şeridi, renkli sekme grupları ve sabitlenmiş WebBrain yan paneli.</li>
+        <li><strong>Arc Kenar Çubuğu:</strong> Alanlar, Favoriler, Sabit URL'ler ve daraltılabilir Klasörler, Bugün sekmeleri ve <strong>24 saatlik Otomatik Arşiv</strong> (etkin, sesli, kayıt yapan, form dolu veya ajan sekmeleri hariç) içeren boyutlandırılabilir dikey şerit.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="command-bar">
+      <p class="num">02 · ⌘T + Adres Çubuğu</p>
+      <h2>Tek çubukta arama, komutlar ve WebBrain</h2>
+      <p>Her yerden <code>Cmd/Ctrl+L</code> veya <code>Cmd/Ctrl+K</code> tuşlarına basın — Arc Kenar Çubuğu modunda <code>Cmd/Ctrl+T</code> de doğrudan komut çubuğunu açar.</p>
+      <ul>
+        <li><strong>WebBrain Ask ve Act:</strong> istemleri doğrudan sayfanızın yanındaki WebBrain paneline iletmek için <code>@</code>, <code>?</code>, <code>/ask</code> veya <code>/act</code> ile başlayın (veya çok kelimeli sorgularda <strong>WebBrain'e Sor</strong>'u seçin).</li>
+        <li><strong>Tab ile Site Araması:</strong> <code>yt</code>, <code>gh</code>, <code>wiki</code>, <code>mdn</code>, <code>npm</code>, <code>reddit</code>, <code>g</code> veya <code>ddg</code> yazıp <kbd>Tab</kbd> tuşuna basın.</li>
+        <li><strong>Hızlı modlar:</strong> tarayıcı eylemleri (Düzeni değiştir, Boost yap, Yeni şövale, Sekmeyi uyut) için <code>&gt;</code> veya açık sekmeleri süzmek için <code>%</code> önekini kullanın. Sık seçimler tamamen yerel sıralamayla yükselir.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="tabs">
+      <p class="num">03 · Sekmeler ve Tuval</p>
+      <h2>Uyuyan Sekmeler, Peek, Boost ve Şövaleler</h2>
+      <ul>
+        <li><strong>Sekme Uyutma ve Bırakma:</strong> boşta kalan arka plan sekmeleri 30 dakikada donar ve 4 saatte bellekten bırakılır; tıklandığında otomatik uyanır (sabit, favori, medya, form dolu ve ajan sekmeleri uyanık kalır).</li>
+        <li><strong>Oturum Kurtarma:</strong> biriktirilmiş atomik anlık görüntüler yeniden başlatma sonrasında pencereleri, konumları, sekme gruplarını ve Alanları geri yükler (Gizli ve uygulama pencereleri hariç).</li>
+        <li><strong>Peek (<code>Shift+Tıklama</code>):</strong> bağlantıları yüzer bir önizleme sayfasında açar; kapatmak için <kbd>Esc</kbd>, tam sekmeye çevirmek için <kbd>Cmd/Ctrl+O</kbd> tuşuna basın.</li>
+        <li><strong>Boost ve Şövaleler:</strong> <code>murshid://boost</code> içinde CSS/JS ve kapalı Shadow-DOM Öğe Silgisi ile siteleri yeniden biçimlendirin; <code>murshid://easel</code> içinde yerel yapışkan notlar, bağlantılar ve çizimler saklayın.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="privacy">
+      <p class="num">04 · Koruma</p>
+      <h2>Reklam Engelleme Modları, Yalnızca HTTPS ve Gizli</h2>
+      <ul>
+        <li><strong>Reklam Engelleme:</strong> site başına araç çubuğu kalkanı, <strong>Katı</strong> telemetri engelleme modu, özel filtre satırları ve dış filtre listesi URL'leri ile paket EasyList, EasyPrivacy ve uBlock Unbreak.</li>
+        <li><strong>Yalnızca HTTPS Modu:</strong> üst düzey HTTP isteklerini otomatik yükseltir (<code>localhost</code> ve yerel ağları atlar), düşürme döngülerini yakalar ve tek tıkla <em>HTTP sitesine devam et</em> seçeneğiyle uyarır.</li>
+        <li><strong>Engellemeyen İzinler ve Gizli Pencere:</strong> izin istemleri ince üst çubukta görünür ve kökene göre kaydedilir; Gizli pencereler (<kbd>Cmd/Ctrl+Shift+N</kbd>) geçmiş yazmadan izole oturum kullanır.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="mcp">
+      <p class="num">05 · Ajanlar</p>
+      <h2>Dış Ajanlar için Yerel MCP</h2>
+      <p>Murshid, Claude Code, Claude Desktop, Cursor veya Codex gibi araçların hiçbir TCP portu açmadan sayfaları okuması, ekran görüntüsü alması ve sizinle birlikte güvenilir girdi olayları göndermesi için yerel bir MCP sunucusu (varsayılan olarak kapalı) olarak çalışabilir.</p>
+
+      <h3>stdio köprüsüyle bağlanın</h3>
+      <p><code>murshid://settings</code> içinde <strong>Dış Ajanlar (MCP)</strong> ayarını açın ve oluşturulan JSON parçasını MCP istemci yapılandırmanıza yapıştırın:</p>
+      <pre class="code-block"><code>{
+  "mcpServers": {
+    "murshid": {
+      "command": "/path/to/Murshid",
+      "args": ["--mcp"]
+    }
+  }
+}</code></pre>
+      <p><code>--mcp</code>, stdin/stdout üzerinden JSON-RPC 2.0 trafiğini macOS/Linux'ta özel bir Unix alan soketi (<code>&lt;profile&gt;/mcp.sock</code>, kip <code>0600</code>) veya Windows'ta yerel adlandırılmış kanal yoluyla çalışan Murshid örneğine köprüler.</p>
+
+      <h3>Yerleşik güvenlik korumaları</h3>
+      <ul>
+        <li><strong>İstemci bazlı onay:</strong> yeni ajan istemcileri herhangi bir aracı çalıştırmadan önce satır içi onay gerektirir; Ayarlar'dan iptal edilebilir.</li>
+        <li><strong>Özel ve dahili yalıtım:</strong> Gizli pencereler, geçici oturumlar ve dahili URL'ler (<code>murshid://</code>, <code>file://</code>, <code>chrome://</code>, <code>chrome-extension://</code>) tamamen engellenir.</li>
+        <li><strong>Kimlik gizleme ve anahtarlama:</strong> parola alanları DOM özetlerinde gizlenir ve ekran görüntülerinde bulanıklaştırılır, ağ günlüklerinden yetki/çerez başlıkları çıkarılır; <code>page_eval</code> ve <code>history_search</code> açık onay anahtarları gerektirir.</li>
+        <li><strong>Görünür Durdur denetimi:</strong> değişiklik yapan eylemler anında <strong>Durdur</strong> düğmeli yüzer <em>“&lt;Agent&gt; is using Murshid”</em> rozeti gösterir.</li>
+      </ul>
+
+      <h3>Sunulan MCP araçları (19)</h3>
+      <ul class="tool-pills">
+        <li>tabs_list</li><li>tab_open</li><li>tab_focus</li><li>tab_close</li><li>tab_move</li><li>group_create</li>
+        <li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
+        <li>page_screenshot</li><li>page_console</li><li>page_network</li><li>page_batch</li><li>permissions_pending</li>
+        <li>page_eval</li><li>history_search</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="shortcuts">
+      <p class="num">06 · Başvuru</p>
+      <h2>Klavye kısayolları</h2>
+      <p>Bul (<kbd>Mod+F</kbd>), Komut Paleti (<kbd>Mod+K</kbd>) ve Kaydet/Kenar Çubuğu (<kbd>Mod+S</kbd>) önce web uygulamasına izin verir, sayfa kullanmazsa Murshid'de çalışır.</p>
+      <table class="kv-table">
+        <thead>
+          <tr>
+            <th>Tuşlar</th>
+            <th>Eylem</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>T</kbd></td><td>Komut Çubuğu (Arc) veya Yeni Sekme (Klasik Chrome)</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>L</kbd> / <kbd>K</kbd></td><td>Adres / komut çubuğuna odaklan (<code>@</code>, <code>/act</code>, <code>&gt;</code>, <code>%</code>)</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>S</kbd> / <kbd>\</kbd></td><td>Arc kenar çubuğunu aç/kapat (Arc düzeni etkinken)</td></tr>
+          <tr><td><kbd>Shift</kbd> + Click</td><td>Bağlantıyı Peek önizlemesinde aç (<kbd>Esc</kbd> kapatır, <kbd>Cmd/Ctrl+O</kbd> sekmeye taşır)</td></tr>
+          <tr><td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd></td><td>WebBrain yan panelini aç/kapat</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd></td><td>Gizli pencere aç</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd></td><td>Son kapatılan sekmeyi yeniden aç</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-mark" aria-hidden="true"><span class="arabic" lang="ar">مرشد</span></div>
+  <div class="footer-row">
+    <a class="brand" href="../"><img src="../../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
+    <nav aria-label="Alt bilgi">
+      <a href="../">Ana Sayfa</a>
+      <a href="../arc/"><span lang="en">Arc</span> kullanıcıları için</a>
+      <a href="https://webbrain.one" lang="en">WebBrain</a>
+      <a href="https://webbrain.one/companion/" lang="en">Companion</a>
+      <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
+      <a href="https://webbrain.one/privacy">Gizlilik</a>
+    </nav>
+    <p>GPL-3.0-or-later · WebBrain yerleşik açık kaynaklı Chromium tarayıcısı.</p>
+  </div>
+</footer>
+
+<script src="../../site.js" defer></script>
+</body>
+</html>

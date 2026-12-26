@@ -23,7 +23,7 @@ Behalte die Kontrolle
 
 Nutze Ask für Fragen mit reinem Lesezugriff und Act für Aktionen im Browser. Prüfe mit Plan before Act vorab den Ablauf, verwalte Website-Berechtigungen und stoppe Aufgaben jederzeit. Dev bietet zusätzlich Werkzeuge zur Seiteninspektion und Fehlersuche.
 
-Der gewählte KI-Dienst verarbeitet den für deine Anfrage nötigen Kontext. Bei lokalen Modellen kann die Inferenz auf deinem Computer bleiben. Verbundene Lese- und CAPTCHA-Werkzeuge nutzen Onlinedienste. Help Improve WebBrain ist beim integrierten Modell standardmäßig aktiviert und lässt sich ausschalten. Einzelheiten zur Datennutzung findest du in der Datenschutzerklärung.
+Der gewählte KI-Dienst verarbeitet den für deine Anfrage nötigen Kontext. Bei lokalen Modellen kann die Inferenz auf deinem Computer bleiben. Verbundene Lese- und CAPTCHA-Werkzeuge nutzen Onlinedienste. Help Improve WebBrain ist standardmäßig deaktiviert. Sie können die Option in den Einstellungen aktivieren. Einzelheiten zur Datennutzung findest du in der Datenschutzerklärung.
 
 Auch offline lesen
 

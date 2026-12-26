@@ -44,6 +44,10 @@
 <link rel="alternate" hreflang="el" href="https://murshid.one/el/">
 <link rel="alternate" hreflang="ru" href="https://murshid.one/ru/">
 <link rel="alternate" hreflang="uk" href="https://murshid.one/uk/">
+<link rel="alternate" hreflang="ku" href="https://murshid.one/ku/">
+<link rel="alternate" hreflang="bg" href="https://murshid.one/bg/">
+<link rel="alternate" hreflang="ro" href="https://murshid.one/ro/">
+<link rel="alternate" hreflang="ka" href="https://murshid.one/ka/">
 <link rel="alternate" hreflang="x-default" href="https://murshid.one/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
@@ -85,6 +89,8 @@
     <span class="badge" title="Murshid is a development preview" data-i18n-title="nav.badge.title" data-i18n="nav.badge">Dev Preview</span>
   </a>
   <div class="nav-end">
+    <a class="nav-link" href="arc/" data-i18n="nav.arc">For Arc users</a>
+    <a class="nav-link" href="docs/" data-i18n="nav.docs">Docs</a>
     <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="Murshid on GitHub" data-i18n-aria-label="nav.github"><svg><use href="#i-github"/></svg></a>
     <a class="button small" href="#get"><span data-i18n="nav.get">Get Murshid</span></a>
     <details class="lang" data-lang>
@@ -100,6 +106,10 @@
         <li><a href="el/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
         <li><a href="ru/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
         <li><a href="uk/" hreflang="uk" lang="uk" data-lang-link="uk">Українська</a></li>
+        <li><a href="ku/" hreflang="ku" lang="ku" data-lang-link="ku">Kurdî</a></li>
+        <li><a href="bg/" hreflang="bg" lang="bg" data-lang-link="bg">Български</a></li>
+        <li><a href="ro/" hreflang="ro" lang="ro" data-lang-link="ro">Română</a></li>
+        <li><a href="ka/" hreflang="ka" lang="ka" data-lang-link="ka">ქართული</a></li>
       </ul>
     </details>
     <button class="hue" type="button" data-hue aria-pressed="false" aria-label="Show the top in red" data-i18n-aria-label="hue.label" title="Make the top red" data-i18n-title="hue.to-red" data-to-red="Make the top red" data-i18n-data-to-red="hue.to-red" data-to-yellow="Make the top yellow" data-i18n-data-to-yellow="hue.to-yellow"><span></span></button>
@@ -120,6 +130,9 @@
       <a class="button" href="#get" data-get data-win="Download for Windows" data-i18n-data-win="hero.get.win" data-mac="Download for macOS" data-i18n-data-mac="hero.get.mac" data-linux="Download for Linux" data-i18n-data-linux="hero.get.linux"><span data-i18n="hero.get">Get Murshid</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="https://webbrain.one" data-i18n="hero.meet">Meet WebBrain</a>
     </div>
+    <p class="hero-note">
+      <a href="arc/" data-i18n="hero.arcLink">Switching from Arc?</a> · <a href="docs/#mcp" data-i18n="hero.mcpLink">Local MCP for agents</a>
+    </p>
   </div>
 
   <figure class="hero-art">
@@ -156,7 +169,7 @@
   <header class="section-head">
     <p class="eyebrow" data-i18n="carries.eyebrow">What the guide carries</p>
     <h2 id="carries-title" data-i18n="carries.title">A whole browser,<br><em>and a mind for it.</em></h2>
-    <p data-i18n="carries.lede">Everything you expect from Chrome, with the WebBrain agent woven in instead of bolted on.</p>
+    <p data-i18n="carries.lede">Organize your tabs and ask WebBrain for help without leaving the page.</p>
   </header>
 
   <div class="cards">
@@ -165,8 +178,8 @@
         <img class="photo" src="art/halftone/card-browse.webp" width="800" height="500" loading="lazy" alt="">
       </div>
       <p class="num" data-i18n="card1.num">#1 Browse</p>
-      <h3 data-i18n="card1.title">Chromium, with tabs</h3>
-      <p data-i18n="card1.text">Tabs you can drag and reopen, an address bar that searches, downloads, find in page, zoom, devtools, the shortcuts your hands already know.</p>
+      <h3 data-i18n="card1.title">Tabs your way</h3>
+      <p data-i18n="card1.text">Keep tabs across the top or move them to the side. Group related pages and pick up where you left off.</p>
     </article>
 
     <article class="card">
@@ -174,44 +187,73 @@
         <img class="photo" src="art/halftone/card-ask.webp" width="800" height="500" loading="lazy" alt="">
       </div>
       <p class="num" data-i18n="card2.num">#2 Ask &amp; act</p>
-      <h3 data-i18n="card2.title">WebBrain in the side panel</h3>
-      <p data-i18n="card2.text">Ask about any page, PDF or selection. Or tell it what you want done, and it fills the forms, clicks through the steps and compares the tabs for you.</p>
+      <h3 data-i18n="card2.title">Get help on any page</h3>
+      <p data-i18n="card2.text">Ask WebBrain to summarize a PDF or fill out a form. Watch it work and stop it with one click.</p>
     </article>
 
     <article class="card">
       <div class="plate" aria-hidden="true">
         <img class="photo" src="art/halftone/card-tray.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num" data-i18n="card3.num">#3 Tray</p>
-      <h3 data-i18n="card3.title">Your AI plans, from the tray</h3>
-      <p data-i18n="card3.text">WebBrain Companion sits in the system tray and serves your Claude, ChatGPT, Gemini, Grok, Kimi, Muse and Devin subscriptions to WebBrain on 127.0.0.1. No API keys.</p>
+      <p class="num" data-i18n="card3.num">#3 Subscriptions</p>
+      <h3 data-i18n="card3.title">Use your existing AI plan</h3>
+      <p data-i18n="card3.text">Sign in to ChatGPT, Claude or Gemini through WebBrain Companion. The toolbar shows how much of your plan is left.</p>
     </article>
 
     <article class="card">
       <div class="plate" aria-hidden="true">
         <img class="photo" src="art/halftone/card-newtab.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num" data-i18n="card4.num">#4 New tab</p>
-      <h3 data-i18n="card4.title">A new tab that listens</h3>
-      <p data-i18n="card4.text">Every new tab opens on WebBrain's page: type a question, a task or a search, and it goes straight to the panel. Preinstalled and on.</p>
+      <p class="num" data-i18n="card4.num">#4 Command bar</p>
+      <h3 data-i18n="card4.title">Find that tab again</h3>
+      <p data-i18n="card4.text">Type a few words to find an open tab, search the web or ask WebBrain a question.</p>
     </article>
 
     <article class="card">
       <div class="plate" aria-hidden="true">
         <img class="photo" src="art/halftone/card-local.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num" data-i18n="card5.num">#5 Local</p>
-      <h3 data-i18n="card5.title">Models on your own machine</h3>
-      <p data-i18n="card5.text">The Companion can run PrismML's Bonsai 2 27B and WebBrain's d1 decision model locally, sized to your GPU, checked by SHA-256.</p>
+      <p class="num" data-i18n="card5.num">#5 Local AI</p>
+      <h3 data-i18n="card5.title">Run AI on your computer</h3>
+      <p data-i18n="card5.text">WebBrain Companion checks your computer’s memory and helps you install a model that fits.</p>
     </article>
 
     <article class="card">
       <div class="plate" aria-hidden="true">
         <img class="photo" src="art/halftone/card-open.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num" data-i18n="card6.num">#6 Open</p>
-      <h3 data-i18n="card6.title">Open, all the way down</h3>
-      <p data-i18n="card6.text">GPL-3.0, built in the open with WebBrain. No telemetry in the browser. Read every line that touches your pages.</p>
+      <p class="num" data-i18n="card6.num">#6 Open source</p>
+      <h3 data-i18n="card6.title">See how Murshid works</h3>
+      <p data-i18n="card6.text">Read the code to see how Murshid handles your data. It sends no usage reports.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="art/halftone/card-arc.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num" data-i18n="card7.num">#7 Arc mode</p>
+      <h3 data-i18n="card7.title">A space for each project</h3>
+      <p class="card-text" data-i18n="card7.text">Give each project its own color and tabs. Collect notes, links and sketches on one board.</p>
+      <a class="card-link" href="arc/" data-i18n="card7.link">Welcome, Arc users →</a>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="art/halftone/card-protection.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num" data-i18n="card8.num">#8 Protection</p>
+      <h3 data-i18n="card8.title">A quieter web</h3>
+      <p class="card-text" data-i18n="card8.text">Murshid blocks ads and trackers. It can also pause tabs you’re not using to free up memory.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="art/halftone/card-mcp.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num" data-i18n="card9.num">#9 For developers</p>
+      <h3 data-i18n="card9.title">Connect your coding tools</h3>
+      <p class="card-text" data-i18n="card9.text">You decide whether tools like Claude Code or Cursor can read and click through your pages. Private tabs stay off limits.</p>
+      <a class="card-link" href="docs/#mcp" data-i18n="card9.link">Set up MCP →</a>
     </article>
   </div>
 </section>
@@ -277,29 +319,29 @@
       <h3>Windows</h3>
       <p data-i18n="get.win.req">10 and 11, x64. Arm64 runs from source.</p>
       <div class="downloads">
-        <a class="button crimson download" href="download/Murshid-0.1.9-windows-x64-setup.exe" download data-i18n="get.download">Download installer</a>
+        <a class="button crimson download" href="download/Murshid-0.1.12-windows-x64-setup.exe" download data-i18n="get.download">Download installer</a>
       </div>
-      <span class="status" data-i18n="get.win.status">0.1.9 · x64 · 160 MB</span>
+      <span class="status" data-i18n="get.win.status">0.1.12 · x64 · 161 MB</span>
       <p class="fine" data-i18n="get.win.fine">Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.</p>
     </article>
     <article class="platform" data-platform="mac" data-you="Your system" data-i18n-data-you="get.yours">
       <h3>macOS</h3>
       <p data-i18n="get.mac.req">12 Monterey and later, Apple Silicon and Intel.</p>
       <div class="downloads">
-        <a class="button crimson download" href="download/Murshid-0.1.8-macos-universal.dmg" download data-i18n="get.download">Download installer</a>
+        <a class="button crimson download" href="download/Murshid-0.1.12-macos-universal.dmg" download data-i18n="get.download">Download installer</a>
       </div>
-      <span class="status" data-i18n="get.mac.status">0.1.8 · Apple Silicon and Intel · 298 MB</span>
-      <p class="fine" data-i18n="get.mac.fine">Not notarized by Apple: right-click the app and choose <b>Open</b>, or use <b>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</b>.</p>
+      <span class="status" data-i18n="get.mac.status">0.1.12 · Apple Silicon and Intel · 298 MB</span>
+      <p class="fine" data-i18n="get.mac.fine">Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.</p>
     </article>
     <article class="platform" data-platform="linux" data-you="Your system" data-i18n-data-you="get.yours">
       <h3>Linux</h3>
       <p data-i18n="get.linux.req">x64. Arm64 runs from source.</p>
       <div class="downloads">
-        <a class="button crimson download" href="download/Murshid-0.1.9-linux-x86_64.AppImage" download lang="en">AppImage</a>
-        <a class="button crimson" href="download/Murshid-0.1.9-linux-amd64.deb" download>.deb</a>
+        <a class="button crimson download" href="download/Murshid-0.1.12-linux-x86_64.AppImage" download lang="en">AppImage</a>
+        <a class="button crimson" href="download/Murshid-0.1.12-linux-amd64.deb" download>.deb</a>
       </div>
-      <span class="status" data-i18n="get.linux.status">0.1.9 · x64 · 183 MB · 144 MB</span>
-      <p class="fine" data-i18n="get.linux.fine">AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.9-linux-amd64.deb</code></p>
+      <span class="status" data-i18n="get.linux.status">0.1.12 · x64 · 183 MB · 145 MB</span>
+      <p class="fine" data-i18n="get.linux.fine">AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.12-linux-amd64.deb</code></p>
     </article>
   </div>
   <p class="checksums"><a href="download/SHA256SUMS.txt" data-i18n="get.checksums">SHA-256 checksums</a></p>
@@ -334,7 +376,7 @@ cd apps/murshid; npm install; npm start</code></pre>
     <div class="section-head privacy-copy">
       <p class="eyebrow gold" data-i18n="privacy.eyebrow">Privacy, thoughtfully</p>
       <h2 id="privacy-title" data-i18n="privacy.title">Private<br><em>where it matters.</em></h2>
-      <p data-i18n="privacy.text">Murshid doesn’t save a browsing-history list. Cookies, sign-ins and site storage persist by default, so your sessions are ready when you return.</p>
+      <p data-i18n="privacy.text">Murshid keeps your history, Spaces, Boosts and permissions in your local profile. Incognito pages stay out of your history. Files you download stay on your device. WebBrain is off in Incognito.</p>
     </div>
     <div class="privacy-art" aria-hidden="true">
       <img src="art/halftone/privacy-dame-turque.webp" width="1402" height="1122" loading="lazy" alt="">
@@ -349,6 +391,8 @@ cd apps/murshid; npm install; npm start</code></pre>
   <div class="footer-row">
     <a class="brand" href="#top"><img src="art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
     <nav aria-label="Footer" data-i18n-aria-label="footer.nav">
+      <a href="arc/" data-i18n="footer.arc">For Arc users</a>
+      <a href="docs/" data-i18n="footer.docs">Docs &amp; MCP</a>
       <a href="https://webbrain.one" lang="en">WebBrain</a>
       <a href="https://webbrain.one/companion/" lang="en">Companion</a>
       <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>

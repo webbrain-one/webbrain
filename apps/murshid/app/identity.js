@@ -129,10 +129,14 @@ const secureHintUrl = (url) => /^(https:|wss:|http:\/\/(?:localhost|127\.0\.0\.1
  * events to WebBrain (ctx.crx) and ask the ad blocker (ctx.adblock,
  * app/adblock) what to cancel and which Content-Security-Policy to add.
  */
+let identityIpcInstalled = false;
+let readCurrentIdentity = () => identity(false);
+
 function install(ses, settings, ctx) {
   readPlatformVersion();
   const current = () => identity(Boolean(settings.get('identifyAsChrome')));
   let id = current();
+  readCurrentIdentity = () => id;
   settings.on('changed', (key) => {
     if (key === 'identifyAsChrome') id = current();
   });
@@ -141,13 +145,31 @@ function install(ses, settings, ctx) {
   const asked = new Map();
 
   ses.webRequest.onBeforeRequest((details, callback) => {
+    // HTTPS-Only mode may upgrade top-level http:// requests before anything goes out.
+    const upgrade = ctx.httpsOnly?.onBeforeRequest(details);
+    if (upgrade) {
+      Promise.resolve(ctx.crx?.forwardWebRequest('onBeforeRequest', details)).catch(() => {}).finally(() => callback(upgrade));
+      return;
+    }
     // WebBrain still sees a blocked request, then its onErrorOccurred
     // (net::ERR_BLOCKED_BY_CLIENT), as Chrome extensions do.
     const response = ctx.adblock?.blockRequest(details) || {};
     Promise.resolve(ctx.crx?.forwardWebRequest('onBeforeRequest', details)).catch(() => {}).finally(() => callback(response));
   });
   ses.webRequest.onBeforeRedirect((details) => { Promise.resolve(ctx.crx?.forwardWebRequest('onBeforeRedirect', details)).catch(() => {}); });
-  ses.webRequest.onResponseStarted((details) => { Promise.resolve(ctx.crx?.forwardWebRequest('onResponseStarted', details)).catch(() => {}); });
+  ses.webRequest.onResponseStarted((details) => {
+    Promise.resolve(ctx.crx?.forwardWebRequest('onResponseStarted', details)).catch(() => {});
+    if (typeof details.webContentsId === 'number' && !/^chrome-extension:|^murshid:/i.test(details.url || '')) {
+      ctx.mcp?.recordNetwork?.(details.webContentsId, {
+        url: details.url,
+        method: details.method,
+        statusCode: details.statusCode,
+        type: details.resourceType,
+        headers: details.responseHeaders,
+        at: Date.now(),
+      });
+    }
+  });
   ses.webRequest.onErrorOccurred((details) => {
     Promise.resolve(ctx.crx?.forwardWebRequest('onErrorOccurred', details)).catch(() => {});
     ctx.crx?.discardOffscreenRequest(details.id);
@@ -177,9 +199,12 @@ function install(ses, settings, ctx) {
       .catch(() => {}).finally(() => callback({ requestHeaders }));
   });
 
-  ipcMain.on('murshid-identity', (event) => {
-    event.returnValue = id;
-  });
+  if (!identityIpcInstalled) {
+    identityIpcInstalled = true;
+    ipcMain.on('murshid-identity', (event) => {
+      event.returnValue = readCurrentIdentity();
+    });
+  }
   ses.registerPreloadScript({ id: 'murshid-identity', type: 'frame', filePath: path.join(__dirname, 'identity-preload.js') });
 }
 

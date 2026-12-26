@@ -22,6 +22,27 @@ import { existsSync, readFileSync } from 'node:fs';
 const catalog = new URL('./use-cases.json', import.meta.url);
 export const USE_CASES = existsSync(catalog) ? JSON.parse(readFileSync(catalog, 'utf8')) : [];
 
+// The docs and blog build independently of the homepage. Keep their menus on
+// the same localized routes, including interactive guides without recordings.
+const menus = new Map();
+export function useCaseLinks(lang = 'en') {
+  if (menus.has(lang)) return menus.get(lang);
+  if (!USE_CASES.length) return [];
+  const read = file => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'));
+  const local = lang !== 'en';
+  const suffix = local ? `${lang}/` : '';
+  const demos = local ? read(`./locales/use-cases/${lang}.json`) : USE_CASES;
+  const { pages } = read(local ? `./locales/landing/${lang}.json` : './landing.json');
+  const links = [
+    ...pages.filter(page => page.example).map(({ slug, title, example }) => ({
+      title, href: `/${slug}/${suffix}`, lang, sites: example.sites,
+    })),
+    ...demos.map(({ slug, title }) => ({ title, href: `/use-cases/${slug}/${suffix}`, lang })),
+  ];
+  menus.set(lang, links);
+  return links;
+}
+
 // Whether the site shows WebBrain for websites: the homepage's "On your
 // website" block, the For websites links, and the /websites/ actions that lead
 // to the dashboard at sites.webbrain.one. Set it to false (or build with
@@ -148,6 +169,7 @@ export function siteFooter(dict, {
   ambassadorsPath = '/ambassadors/',
   privacyPath = '/privacy',
   languages = [],
+  locale = 'en',
 } = {}) {
   const t = (key) => {
     if (!(key in dict)) throw new Error(`Site footer: missing locale key ${key}`);
@@ -162,12 +184,13 @@ export function siteFooter(dict, {
 ${languages.map((l) => `      <a href="${esc(l.href)}" hreflang="${esc(l.code)}" lang="${esc(l.code)}">${esc(l.label)}</a>`).join('\n')}
     </div>`
     : '';
-  const useCasesDropup = USE_CASES.length
+  const links = useCaseLinks(locale);
+  const useCasesDropup = links.length
     ? `
       <details class="wb-footer-usecases">
         <summary>${t('footer.link_use_cases')}<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-${USE_CASES.map((u) => `          <a href="/use-cases/${esc(u.slug)}/" lang="en" dir="ltr">${esc(u.title)}</a>`).join('\n')}
+${links.map((u) => `          <a href="${esc(u.href)}" lang="${esc(u.lang)}" dir="${u.lang === 'en' ? 'ltr' : 'auto'}">${esc(u.title)}</a>`).join('\n')}
         </div>
       </details>`
     : '';

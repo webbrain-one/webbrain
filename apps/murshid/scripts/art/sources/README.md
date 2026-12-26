@@ -4,10 +4,10 @@
 homepage. Every one is in the public domain. Only public-domain pictures may be
 added here.
 
-Each file is the part of the picture the homepage uses, cut from Wikimedia
-Commons' 1920-pixel-wide rendering of the original (downloaded 2026-11-06). The
-crop is given as left, top, right, bottom in that rendering's pixels, so the
-full picture can be fetched again from the link.
+The original files are crops of Wikimedia Commons' 1920-pixel-wide renderings
+(downloaded 2026-11-06). Coordinates below are left, top, right, bottom in
+those renderings. For the last three cards, `../halftone.py` crops the full
+images listed below (downloaded 2026-12-18).
 
 ## theologian-with-koran-osman-hamdi-1902.jpg
 
@@ -45,8 +45,8 @@ full picture can be fetched again from the link.
 ## dervishes-with-instruments-rijksmuseum-rp-f-00-6419.jpg
 
 - **What:** from *Dervishes with instruments, Constantinople*: a dervish
-  playing the kanun and another with a ney. Albumen print. The "Tray" and "New
-  tab" cards.
+  playing the kanun and another with a ney. Albumen print. The "Tray" and
+  "Command bar" cards.
 - **Photographer:** anonymous. **Date:** about 1870–1900.
 - **Held by:** Rijksmuseum, Amsterdam, RP-F-00-6419.
 - **From:** <https://commons.wikimedia.org/wiki/File:Derwisjen_met_instrumenten,_Constantinopel_(huidige_Istanboel),_Ottomaanse_Rijk_(huidige_Turkije),_RP-F-00-6419.jpg>
@@ -63,6 +63,9 @@ full picture can be fetched again from the link.
   (original 9492 × 17758, from Google Arts & Culture). Crop 60, 2830, 1260, 3580.
 - **Licence:** public domain. Commons tags: `PD-Art`, `PD-old-100-expired`.
 
+The "Protection" card shows the trainer watching over the tortoises. It uses
+the 960-pixel-wide rendering, `tortoise-trainer-osman-hamdi-1906-960px.jpg`.
+
 ## dancing-dervishes-istanbul-rijksmuseum-rp-f-f01141-ch.jpg
 
 - **What:** from *Group of dancing dervishes in Istanbul*: whirling dervishes
@@ -73,3 +76,17 @@ full picture can be fetched again from the link.
 - **From:** <https://commons.wikimedia.org/wiki/File:Groep_dansende_derwisjen_in_Istanbul,_RP-F-F01141-CH.jpg>
   (original 3160 × 2542). Crop 20, 330, 1000, 942.
 - **Licence:** CC0 (the Rijksmuseum's dedication), and public domain by age.
+
+The "Local MCP" card shows the seated musicians accompanying the dancers.
+It uses the 1920-pixel-wide rendering,
+`dancing-dervishes-istanbul-rijksmuseum-rp-f-f01141-ch-1920px.jpg`.
+
+## osman-hamdi-painting-1907.jpg
+
+- **What:** Osman Hamdi Bey with his palette in front of his canvas. His
+  brush echoes the angle of the ney on the "Command bar" card above
+  "Arc mode".
+- **Photographer:** unknown. **Date:** 1907.
+- **From:** <https://commons.wikimedia.org/wiki/File:Osman_Hamdi_Bey_resim_yaparken.jpg>
+  (original 693 × 926).
+- **Licence:** public domain. Commons tags: `PD-Art`, `PD-old-100-expired`.

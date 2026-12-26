@@ -6,8 +6,160 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Added
+- New provider card in Settings → Models → LLM: **Flatkey** (`https://router.flatkey.ai/v1`), an OpenAI-compatible gateway for DeepSeek, Qwen, GLM, Kimi, MiniMax and Gemini. It defaults to `deepseek-v4-1-flash-1214` with 1,000,000 tokens of context. The card's vision switch is on for models such as `qwen3.8-max` and `qwen3.8-flash`; WebBrain automatically skips images for the default model, which misreads the vision connection test, and for `deepseek-v4-flash`, `deepseek-v4-pro` and `glm-5.3`, which are text-only. Settings → Models → LLM now lists 166 built-in providers on Chromium and 165 on Firefox. Chrome and Firefox.
+- New provider card in Settings → Models → LLM: **GMI Cloud** (`https://api.gmi-serving.com/v1`), a GPU cloud with OpenAI-compatible model serving. It defaults to `zai-org/GLM-5.3-Flash` with 1,048,576 tokens of context, vision on (automatically skipping images for `deepseek-ai/DeepSeek-V4-Flash` and `zai-org/GLM-5.3`, which GMI's catalog lists as text-only), and the default model's token rates for cost tracking. Settings → Models → LLM now lists 165 built-in providers on Chromium and 164 on Firefox. Chrome and Firefox.
+- Generate images and videos with **Studio Router** under Settings → Models → Generative in Chrome and Firefox (`muse-image-2` for images and `muse-video-2` for video by default). WebBrain checks clip length, aspect ratio and resolution against the model's public catalog entry before generating, and submits each clip with one idempotency key so a lost response does not create a second job.
+- The Scrokroad card now suggests `glm-5.4-uncensored` in Chrome and Firefox. The default model is unchanged.
+
 ### Changed
-- The **NotHoly** provider card now defaults to `notholy-vector` (NotHoly Vector Flash 1214; the older `notholy-vector-1214` ID still works as an alias). `notholy-wisp` is deprecated in NotHoly's model list and is no longer suggested. A saved model selection is not changed. Chrome and Firefox.
+- The **NotHoly** provider card now defaults to `notholy-vector` (NotHoly Vector Flash 1214). `notholy-wisp` is deprecated in NotHoly's model list and is no longer suggested. Cached input costs $0.027 per million tokens. Existing model selections are preserved. Chrome and Firefox.
+
+## [57.0.9] - 2026-12-24
+
+### Fixed
+- The in-page overlay now shows why a task stopped. You can inspect technical details, retry from the current state or give up without opening the side panel. Retry explains any one-time change to page monitoring or the publication audit.
+- Follow-up answers stream in the same conversation. Clearing the conversation also removes its on-page copy. Stopping a run during startup cancels the pending request.
+- Opening the side panel preserves the overlay draft. When Firefox needs a toolbar click to open its sidebar, WebBrain shows the shortcut and keeps the draft editable.
+
+## [57.0.8] - 2026-12-24
+
+### Added
+- **Prismatic Liquid Glass overlay aesthetic**: harmonized luminous prismatic rim and frosted glass styling across all three in-page stages (Floating Command Bar, Thinking Capsule, and Editorial Answer Overlay) in both Warm Cream Light and Dark Indigo Dark themes, with pointer-reactive shimmer and `prefers-reduced-motion` support.
+- **Toolbar icon right-click Side Panel shortcut**: added an **Open Side Panel** / **Open Sidebar** context-menu action directly on the WebBrain toolbar button in Chrome and Firefox (excluded on Safari).
+- **Smart `Auto` mode & inline multi-turn Answer Overlay**: defaulted the in-page overlay to WebBrain's `Auto` router with synchronized `[Auto | Ask | Act]` (Command Bar) and upward `Auto ▾` (Answer Overlay) mode selectors; `Auto`/`Ask` follow-ups stay inline inside the open dialog with live Markdown streaming, hairline-separated multi-turn history, and an inline **Stop** button, while explicit `Act`/`Dev` runs or `Auto` escalations automatically retract to the Thinking Capsule so the live page stays unobstructed and re-open the overlay on completion.
+- **Voice dictation & attachments in the Answer Overlay**: added attachment picker, drag-and-drop, clipboard paste, and microphone controls to the Answer Overlay follow-up bar so `Ctrl+Shift+Space` and mic clicks dictate directly into the follow-up composer without closing the answer card.
+- **Hybrid slash commands, upward autocomplete, and Side Panel draft handoff**: added an upward-opening `/` autocomplete menu (`↑`/`↓`/`Tab`/`Enter`/`Esc`) in both the Command Bar and Answer Overlay; `/ask`, `/act`, `/dev`, `/plan`, and `/reset` run directly inside the overlay, while rich commands (`/help`, `/prompts`, `/schedule`, `/watch`, `/workflow`, `/teach`, `/screenshot`, `/export`, `/memory`, `/scratchpad`, `/btw`, `/print`, `/verbose`, `/vision`, `/profile`, `/progress`, `/compact`, etc.) hydrate `overlayTurns` and auto-execute in the Side Panel with single-consumption deduplication (`consumedOverlayHandoffIds`). Gesture-gated commands (`/record`, `/import --file`, `/workflow --import --file`) pre-fill the Side Panel composer ready for one Enter, and unsent drafts carry over when clicking **Side panel ↗** (opening Side Panel slash autocomplete when starting with `/`).
+
+### Fixed
+- **Cross-navigation mode & turn preservation**: `WB_OVERLAY_GET_STATE` now restores the user's selected `uiMode` (`auto` / `ask` / `act`) and `turns` after multi-page `Act` navigations instead of silently resetting follow-ups to `Ask`.
+- **Overlay UI polish**: stacked `.wb-turn-inline-status` cleanly on its own line below the user turn pill, fixed active `.is-on` highlighting on the Command Bar `[Auto | Ask | Act]` segmented control, prevented upward slash/mode menus from clipping on short Answer Overlay cards, and scoped closed Shadow DOM slash-menu keyboard navigation and outside-click dismissal.
+
+## [57.0.4] - 2026-12-24
+
+### Added
+- **Unified `Ctrl+Shift+Space` voice shortcut across webpages and Companion**: pressing `Ctrl+Shift+Space` on any webpage opens the in-page floating overlay and starts WebBrain's microphone (tap to toggle, or hold for ≥350 ms and release to transcribe like push-to-talk). On macOS, WebBrain Companion automatically yields `Control+Shift+Space` when a supported WebBrain extension browser (Chrome, Chromium, Firefox, Murshid, Brave, Arc, Edge, Vivaldi, Opera, Zen, Helium, or Dia) is frontmost and reclaims it immediately outside the browser without interrupting active recordings; Safari retains Companion's shortcut.
+- **Browser-level `overlay-voice` command & Firefox `Alt+Shift+W` overlay parity**: Firefox maps `Alt+Shift+W` to `_execute_browser_action` (opening the in-page floating overlay on webpages and falling back to the sidebar on restricted pages or when disabled) and binds `overlay-voice` to `Ctrl+Shift+Space` (`MacCtrl+Shift+Space` on macOS); Chrome exposes `overlay-voice` in `chrome://extensions/shortcuts` without exceeding the 4-default-shortcut limit.
+- **Onboarding & shortcut documentation**: documented `Alt+Shift+W` and the unified `Ctrl+Shift+Space` voice workflow across Chrome/Firefox install onboarding pages, Settings → Speech, Companion panel hints, `README.md`, `apps/webbrain-systray/README.md`, `docs/privacy-and-data-flow.md`, and all 11 localized `/docs/*/shortcuts/` pages.
+
+### Changed
+- **Wider floating Command Bar**: expanded `.wb-command-dock` from `696px` to `min(860px, calc(100% - 28px))` so 4 contextual suggested action pills fit cleanly on one row on desktop viewports.
+
+### Fixed
+- **Tab-scoped offscreen dictation ownership**: Chrome's background and offscreen dictation host now scope `stop` / `cancel` strictly to the owning tab, notify a previously recording tab with `cancelled` when another tab starts dictation, clean up pending dictation on tab removal, and handle cancellation silently without error toasts.
+- **Firefox root-absolute overlay injection**: updated Firefox `tabs.executeScript` / `scripting.executeScript` calls to use `/src/content/overlay-ui.js` so already-open tabs inject cleanly from `src/background.html`.
+- **Portable Playwright overlay tests**: removed the hardcoded macOS Chrome executable path from `test/overlay-ui.mjs`.
+
+## [57.0.3] - 2026-12-24
+
+### Added
+- **In-page floating Overlay UI (Chrome and Firefox)**: clicking the WebBrain toolbar icon on normal webpages now opens a compact floating Command Bar at the bottom of the page (instead of opening the Side Panel first), retracts into a minimal Thinking Capsule while WebBrain works, and presents the answer in a centered page-top Editorial Overlay card with safe Markdown rendering, Copy, New, inline follow-up, and Side Panel handoff. Restricted browser, store, extension, and PDF tabs continue to open the native Side Panel synchronously.
+- **Active host-page theme adaptation**: the in-page overlay samples the active webpage's canvas luminance (Warm Cream Light Glass on light pages, Dark Indigo Glass on dark pages), observes live page theme changes, and provides an icon toggle (`Auto` / `Dark` / `Cream`) on the Command Bar.
+- **Full Side Panel parity in the Command Bar**: renders all contextual Side Panel suggested actions (`buildRecommendedActions` with `recommendedActionLimit`), including upward-opening menus for `Download this video` format options, `Share this…` outlets, and `More paper actions`, plus file/image attachments (picker, drag-and-drop, clipboard paste).
+- **Shared Whisper and Cloud dictation in the Overlay Bar**: Chrome runs WebBrain's shared `dictation-audio.js` engine (Companion Whisper with live previews, WebBrain Cloud live streaming, or custom transcription endpoints) inside the extension's offscreen host so host sites never receive microphone access; Firefox hands off dictation cleanly to the Sidebar's native Whisper/Cloud dictation controller, and Web Speech API is used only when `dictationEngine` is explicitly set to `browser`.
+- **Inline Share sheet in the Editorial Overlay**: a **Share** button next to **Copy** opens an opt-in share sheet (`Include original question`, `Include source page URL`, `Include page screenshot`) backed by `https://api.webbrain.one/v1/shares` with link-only destination buttons and link deletion.
+- **Dynamic Island Thinking Capsule → Side Panel handoff**: clicking anywhere on the running status pill or **Steer / Follow up ↗** (or clicking the toolbar icon mid-run) opens the native Side Panel, hydrates the original overlay prompt(s) into the tab's conversation, focuses the composer textbox immediately, and hands off the live run cleanly without duplicate overlays.
+- **Settings opt-out**: added **Settings → General → In-page floating overlay** (`inPageOverlayEnabled`, enabled by default and included in config export/import) so users can revert the toolbar icon to always open the Side Panel directly.
+
+### Changed
+- **Scroll and viewport stability**: promoted the closed Shadow DOM overlay host into the browser Top Layer (`popover="manual"` with `!important` viewport lock), kept the Command Bar open across page scrolls and clicks, contained keyboard typing so host-page shortcuts cannot hijack keys, and hid the overlay cleanly during vision screenshot captures.
+
+## [56.1.0] - 2026-12-23
+
+### Changed
+- In Vision mode, WebBrain can check a distinctive part of a subject line or message in the intended field. It still checks recipients and amounts exactly, investigates visible errors and honors requests to review the full text.
+- A fresh confirmation tied to the action, such as “Message sent”, can confirm a submission on screen.
+
+### Fixed
+- Chrome and Firefox now tell the model how much text went to the editor and how much appears in a clipped preview. A short preview alone no longer calls for retyping the message. Existing verification warnings remain visible.
+
+## [56.0.1] - 2026-12-23
+
+### Fixed
+- Parallel tool calls from Chat Completions streams that omit the tool-call index, or reuse it, are no longer merged into one call in Chrome and Firefox, and OpenRouter reasoning is replayed after them.
+
+## [56.0.0] - 2026-12-22
+
+### Added
+- **Near-live offline Whisper previews**: Chrome and Firefox show a provisional transcript centered above the composer while you speak to offline Whisper in Companion. Unconfirmed audio stays in order, only the final transcript is appended to the draft, and Stop cancels a pending preview and prioritizes the full recording. (#808, #821)
+- **Faster Companion Whisper on Windows**: Companion adds optional CUDA support for Windows x64 with an NVIDIA driver supporting CUDA 12.4 or newer (736 MB bundle, Install CUDA support under Models → Offline dictation; removing it keeps the CPU runtime), an isolated worker that keeps the model loaded across previews and finals and unloads after two idle minutes, adaptive CPU threads and shorter processing windows with a full-window retry on empty or looping output, a Settings → Speech language choice for Companion dictation (Auto by default), early Auto language detection shared within one recording at 85% confidence or better, and a first preview after 1.3 seconds when CUDA is confirmed instead of the usual 2.5 seconds on CPU. (#820, #821)
+- **Natural macOS voice commands and reviewed app switching**: exact shortcuts still run locally, while unrecognized multilingual commands go to the selected language model and explicit Ask, Act, and Desktop requests go straight to their review flows. Companion can switch between reviewed macOS apps and windows, rechecks ambiguous switches, gives each running app its own discovery timeout, and distinguishes browser delivery in the HUD; scrolling a verified scroll bar and focusing a uniquely matched open window can run automatically, while button presses, selections, text changes, and notes carried between windows need approval. (#811, #812)
+- **Voice tray, cursor HUD, and saved command models**: enable the macOS shortcut from the Companion menu bar, follow microphone levels, progress, and reviews in a small indicator beside the pointer that stops the current command with × or Escape without disabling the shortcut, and save language and vision model choices (including Off) under Offline dictation so they persist across restarts; setup now leads with the active provider and sharing notice. (#809, #813)
+- **Faster Compass voice commands**: enabling the shortcut or holding push-to-talk preloads the verified Whisper worker, brief Mac commands use a shorter audio context with a full-window retry, and Companion starts the Compass TLS connection while Whisper transcribes (no audio, transcript, or device ID is sent; exact shortcuts discard it and unused connections expire after two seconds). The benchmark and method are published in `docs/companion-voice-latency.md`. (#814, #815)
+- **Resume a guard-blocked run from the side panel**: when a pre-dispatch action guard first blocks a step in an interactive run, the panel pauses with **Turn off guards and continue this run** for that run only or **Keep guards on**, keeping completed work and resuming with a fresh decision from the blocked step. The choice binds to the current request and tab, Stop, a correction, or clearing the conversation dismisses it, saved messages cannot grant it, and the next run reads the saved preference again; site permissions, explicit refusals, and page errors never offer it, and scheduled and cloud runs never wait for it. Chrome and Firefox. (#816)
+- **Language menus and Murshid hero**: the homepage and both side panels list languages in two columns without flag images, and the Murshid site hero background gains a subtle 3D tensor hover effect. (#806, #3546)
+
+### Changed
+- **Compass is the default voice model**: metered WebBrain Compass voice commands are now the default for language and vision and use the weekly allowance, including on Free, while the dedicated voice endpoint cannot serve arbitrary chat and does not enable the paid **Serve WebBrain Compass** option for other apps. (#812)
+- **Companion 0.5.0 and Murshid 0.1.12**: released for macOS voice support. (#807)
+
+### Fixed
+- **X and Bluesky action checks and list progress**: Follow and Unfollow now count as consequential profile actions separate from publishing, profile menus and conversation openers stay preparatory, and a planned private Send click or Enter is classified only after the recipient, native editor, and draft are verified and rechecked before dispatch, with a delivery receipt still required. Repeated actions preserve list progress: untouched accounts stay pending on a partial outcome instead of failing in a blanket update, pasted whole-list follow counts are reconciled to the rows in the task, and refused vision clicks are matched to the same nearby mark across incidental updates such as Tab focus. Chrome and Firefox. (#816)
+- **Offline transcripts from stdin**: restored Companion transcripts when `whisper-cli` reads audio from stdin. (#818)
+- **Saved pairing key display**: a saved Companion voice pairing key now shows masked in Settings. Chrome and Firefox. (#810)
+
+## [55.0.0] - 2026-12-20
+
+### Added
+- **Voice dictation & live Compass streaming**: Chrome and Firefox now support dictation using configured speech services or Compass, streaming live transcripts while speaking, and preconnecting consented live dictation sessions to reduce startup latency. (#795, #796, #805)
+- **Offline Whisper dictation in Companion**: WebBrain Companion can install and run offline Whisper locally, offered as an offline dictation option in Chrome, Firefox, and Murshid. (#797, #798)
+- **macOS voice commands & desktop control**: added macOS push-to-talk and authenticated Companion voice commands, reviewed Companion voice requests with tab control in Chrome and Firefox, reviewed single-window desktop control for macOS voice commands, and bundled the voice-enabled Companion with microphone entitlements in Murshid for Mac. (#799, #800, #801, #802)
+- **Murshid languages**: added Kurdish, Bulgarian, Romanian, and Georgian to Murshid. (#804)
+- **Blog**: added Nemotron 3.5 Decision 8B architecture coverage. (#803)
+
+### Fixed
+- Aligned the assistant-message **Copy** and **Share** buttons, with **Show on page**, on a single footer row in Chrome and Firefox. Share floated while Copy was a block, so the two could land on different lines.
+- Response sharing is now opt-in in Chrome and Firefox: the share dialog's page, prompt, trace, and screenshot options start unchecked, and the screenshot preview stays hidden until you include it.
+
+### Changed
+- Enabled image input on the Scrokroad card in Chrome and Firefox for the models that read WebBrain's vision connection test. The other listed models, including the default, keep vision off.
+- Lowered the Scrokroad card's default output limit from 131,072 to 32,768 tokens in Chrome and Firefox, so each request reserves less prepaid credit. Very long answers can be cut at that limit; it can be changed in Settings.
+
+## [54.0.0] - 2026-12-20
+
+### Added
+- Added an opt-in NiceAI card under Settings → Models → LLM in Chrome and Firefox. It uses OpenAI-compatible Chat Completions at `https://api.niceai.dev/v1` and defaults to `gpt-6.2-sol`.
+- Xindu users can load models for their key's group and use text chat through the Responses API in Chrome and Firefox.
+- New provider card in Settings → Models → LLM: **bf16.ai** (`https://api.bf16.ai/v1`), an OpenAI-compatible gateway for uncensored open-weight models, listed under **Private** and **Uncensored**. It defaults to `deepseek/deepseek-v4.1-flash-uncensored` with 1,048,576 tokens of context, a 131,072 output cap, vision on (automatically skipping images for text-only `zai-org/glm-5.3-uncensored`), and the default model's token rates for cost tracking. Settings → Models → LLM now lists 164 built-in providers on Chromium and 163 on Firefox. Chrome and Firefox.
+
+## [53.0.0] - 2026-12-19
+
+### Added
+- **Page actions & source-aware reading tools**: added a **Page actions** menu beside History in the Chrome and Firefox side panel with **Walk me through this page** (stepping through headings or PDF pages), **Explain an area** (cropping a visible-tab region into a draft for image-capable models), **Show on page** / **Check these claims** (locating exact unique passages on the current document), **Preview a link** with local **Saved links** collection (up to 100 public links, Markdown export), **Saved selections** cross-page comparison (2–6 passages in a selection-only chat) and citation drafts (**Copy references** in APA, MLA, BibTeX, and Markdown plus **In-text citation**), and PDF **Back to page** navigation with figure/table/bracketed-reference lookup in PDFs up to 100 pages. Chrome and Firefox.
+- **Screenshot markup editor**: added **Mark up** on screenshot previews with **Arrow**, **Highlight**, and **Cover** tools, keyboard arrow-key drawing and `Ctrl+Z` / `Cmd+Z` undo, and **Save PNG copy** (capped at 16 million pixels and 16,384 pixels per side) while leaving chat attachments and original screenshots unchanged. Chrome and Firefox.
+- **Selection card language tools**: inline selection cards now offer **Alternatives** and **Dictionary** views for translations, writing-style rewrites (**Standard**, **Formal**, **Casual**, **Clearer**, **Shorter**, **Friendly**) with per-card cached reuse and **Copy result**, and selection support inside ordinary non-private text inputs and textareas (excluding credential, sign-in, payment, autocomplete, and masked fields). Chrome and Firefox.
+- **Local prompt library**: added `/prompts [search]` to the slash menu to store, search, edit, and insert up to 50 local plain prompts (names up to 80 characters, prompts up to 8,000 characters; unavailable in private windows). Chrome and Firefox.
+- **Video download options**: supported public video pages now offer a download options menu (**Video up to 360p**, **Video up to 720p**, and **Audio only**) alongside the FreeSkillz `download_public_media` suggestion. Chrome and Firefox.
+- **Website comparison guides & docs**: added localized comparison sections across all 22 landing locales for Moonlight, Citeasy, DeepL, CocoCut, Mendeley, Google Scholar, Scribbr, Scrnli, and Monica on a shared landing renderer, updated the reading and PubChem guides, and refreshed Byteful and Swiftproxy sponsor banners in the READMEs.
+
+### Changed
+- **Help Improve WebBrain is now opt-in**: disabled **Help Improve WebBrain** by default across Chrome, Firefox, and Murshid, requiring explicit `true` consent during onboarding or in Settings → Advanced. Restoring a settings backup cannot grant consent, disabling sharing discards pending outbox records locally without uploading, and the privacy policy and localized website and store disclosures were updated to match.
+- **Unmasked visual training & whole-page sensitive exclusion**: eligible visual-training captures are now stored unmasked (`masked: false`, 1 MiB WebP frame budget) instead of repainting controls, while skipping captures whole whenever a password, PIN, authentication code, payment detail, or private conversation is detected anywhere in the light DOM, reachable closed shadow roots (including inside readable iframes across realms), readable same-origin/`srcdoc` embedded documents, `contenteditable` labels, `aria-labelledby`, or `autocomplete` attributes.
+- **Murshid 0.1.11 published**: published Murshid 0.1.11 (bundled with WebBrain 52.0.0 and Companion 0.4.0) for Windows, Linux, and macOS Universal on `murshid.one` and the stable update feed, with updated feature illustrations and localized download pages.
+
+### Fixed
+- **Chrome Dev-mode `execute_js` syntax error**: terminated trailing single-line comments (such as `//# sourceURL=webbrain-dev-execute.js`) with a newline in `_executeDevJavaScript`, `CDPClient.evaluateFunction`, and `callFunctionOn` so `Runtime.callFunctionOn`'s closing parenthesis is no longer commented out (`SyntaxError: Unexpected end of input`, issue #3528).
+- **Visual training pixel-freshness guards**: tracked attribute and `characterData` mutations across all inspected trees and `pointermove` events in a paint counter, prevented stale canvas borrowing on live self-painting surfaces (canvas, video, embed, running animations, animated GIF/WebP/APNG, SVG SMIL) and writable-field DOM steps, and marked the Wikipedia suggestion-dropdown live case advisory.
+- **Murshid 0.1.11 fixes**: fixed private browsing isolation, prompt handling, workspace tab pinning/auto-archive data loss (preserving folder assignments on existing pins and skipping dirty-input or saved pinned/favorite tabs), Windows MCP behavior, dropped characters during native MCP typing, mobile download routing, and page layout.
+
+## [52.0.0] - 2026-12-17
+
+### Added
+- Generate images and videos with **Yir** under Settings → Models → Generative in Chrome and Firefox (`alibaba/z-image-turbo` for images and `google/veo-3.1-lite-generate-001` for video by default). WebBrain requests a quote from `gateway.yir.ai` before generation, caps spending at the quoted amount, plans 1080p Veo Lite scenes in 8-second clips before quoting, and checks duration and resolution for the default video model.
+- **Murshid 0.1.10** desktop browser adds an optional Arc Sidebar workspace mode (Spaces, Favorites, Pinned URLs & Folders, 24-hour Auto-Archive, Boosts & Shadow-DOM Zapper, and Easels), WebBrain agent invocation from the `⌘T` / Command Bar (`@`, `?`, `/ask`, `/act`) alongside Site Search and tab/action filtering, Tab Sleeping/Discarding with atomic session restoration, Shift+Click Peek preview, HTTPS-Only main-frame upgrades with downgrade-loop guards, Adblock Strict mode, an inline persistent per-origin permission bar, and an opt-in local Unix-socket / named-pipe MCP server (`--mcp` stdio bridge) with per-client approval, password redaction, and private-tab isolation.
+- Localized all search-intent landing pages (including `/apocalypse-mode/`) and video use-case walkthroughs across all 22 website languages with a header language switcher, `hreflang` alternates, sitemap entries, and middleware routing.
+- Added the V51 Vision-Mode benchmark suite (`test/bench/`) across 32 Turn-1 routing cases, 24 multi-turn visual recovery scenarios, and 12 live Playwright episodes, and published the V51 Vision-Mode benchmark blog post and RTX 5090 telemetry archive.
+
+### Changed
+- **Help Improve WebBrain** masked training captures now redraw standard canonical interface labels on masked screenshots, render masked form fields with focus rings and fixed-dimension write indicators for verified edits without exposing input values or text lengths, and clarify the sharing notice across all 23 extension locales.
+- Removed the preview build disclaimer from landing and use-case pages, and updated `llms.txt` to be general-purpose while preserving the MCP section.
+- Updated `vite` from 7.3.7 to 7.3.8 in `newtab/`.
+
+### Fixed
+- **Ask mode** now recognizes `done({ summary, outcome: 'partial' | 'failed' })` replies and keeps read-only Ask answers through passive child-frame DOM churn while keeping navigations, unknown-source updates, style/base/link edits, and Act mode strict. Answer dependencies are revalidated against bounded background read receipts, detached `fetch_url` / `research_url` receipts are no longer misclassified as live-tab claims, redirect destinations are verified, and active-task turns, planner clarifications, and recent drafts are preserved during context compaction and emergency trimming. Chrome and Firefox.
+- Visual training frame scans now skip captions for clipped, transparent, or occluded labels (accounting for paint order, stacking wrappers, flex/grid `z-index`, clipping, and pseudo-element bounds) and detach the idle selection-shortcut host so stale surfaces do not block capture. Chrome and Firefox.
+- Fixed Arc navigation, tab discard, and session restoration in Murshid 0.1.10.
+- Fixed localized website routing and metadata: preserved URL fragments on unlocalized links, kept English `VideoObject` `inLanguage` on localized use-case pages, and replaced spread syntax in `web/middleware.js` `config.matcher` with static literals.
 
 ## [51.2.0] - 2026-12-16
 

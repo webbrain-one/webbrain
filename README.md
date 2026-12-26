@@ -70,6 +70,12 @@ Click the WebBrain icon to open the side panel, then type something like:
 - "Fill in the search box with 'AI agents' and click Search"
 - "Navigate to github.com and find trending repositories"
 
+On supported public video pages, open the arrow beside the download
+suggestion to request **Audio only** or video up to **360p** or **720p**.
+The menu appears when the built-in FreeSkillz downloader is available. These
+choices use the existing remote download service and permission checks. The
+source determines which formats and resolutions are available.
+
 Three modes control what the agent is allowed to do:
 
 | Mode    | What it can do                                                         |
@@ -81,6 +87,47 @@ Three modes control what the agent is allowed to do:
 WebBrain picks the mode for each message: it stays in Ask unless your message
 asks it to do something in the browser. Start a message with `/ask`, `/act` or
 `/dev` to choose the mode yourself.
+
+### Read and compare sources
+
+Open **Page actions** beside History to revisit suggestions during a chat.
+The menu adapts to the page. Try **Walk me through this page** to step through
+headings or PDF pages, or **Preview a link** to inspect the address and nearby
+text before asking WebBrain to read it.
+
+- **Show on page** under an answer looks for exact, unique passages in the
+  current document. Use **Check these claims** to ask for supporting quotes.
+  A matching quote tells you where the words appear. Read the context before
+  relying on the conclusion.
+- On research papers, including arXiv, alphaXiv and PubMed, expand **More
+  paper actions** in Suggested actions or **Page actions**. Compare results
+  against the strongest reported baselines, make a reproduction checklist,
+  build a five-paper reading path or look for later studies that tested the
+  main claim. These read-only prompts use the available text. Literature
+  searches can send a published title or identifier to public research indexes.
+- **Explain an area** lets you crop a screenshot of the visible tab. Review
+  the crop, edit the question and send it to a model that accepts images.
+- Select text and choose **More… → Copy & save**. You can copy the passage
+  with its source, copy Markdown, or save it locally. Pages with bibliographic
+  metadata also offer APA, MLA and BibTeX drafts. Review names and dates.
+- Open **Page actions → Saved selections** to compare two to six passages
+  from different pages. Only the selections you choose and their source
+  details go into the comparison. You can remove them individually or clear
+  the list.
+- In **Preview a link**, check the links you want to keep, then choose
+  **Save selected links**. WebBrain saves up to 100 distinct public links on
+  this device. It reads the links already on the page without fetching the
+  targets. Open **Saved links** to copy the list as Markdown or remove entries.
+- **Saved selections → Copy references** builds a source list from saved
+  passages. APA, MLA and BibTeX drafts use sources with titles, authors and
+  years. Markdown includes sources with incomplete details. Choose **In-text
+  citation** on an eligible passage for an APA or MLA draft. Check the metadata
+  and page numbers before citing, especially when PDF and printed pages differ.
+- In WebBrain's PDF viewer, follow internal links and use **Back to page** to
+  resume reading. In PDFs up to 100 pages, WebBrain can also look for a unique
+  numbered figure, table or bracketed reference when you click its label.
+  This fallback needs readable text and recognizes English figure and table
+  labels. It leaves ambiguous matches alone.
 
 ## Pick a model
 
@@ -137,7 +184,7 @@ preview `ollama launch webbrain --model <model>` handoff. Details:
 **Cloud APIs** — OpenAI, Anthropic Claude, Google Gemini, Azure OpenAI, AWS
 Bedrock, Mistral, DeepSeek, xAI Grok, MiniMax, Kimi, Qwen, z.ai GLM, Groq,
 Together, Cloudflare, Nvidia NIM, Hugging Face, Fireworks, OpenRouter, and more.
-Settings → Models → LLM ships **159 built-in provider cards on Chromium** (158 on Firefox),
+Settings → Models → LLM ships **166 built-in provider cards on Chromium** (165 on Firefox),
 including an endpoint-free local WebGPU option with the tested LFM2.5 2.6B
 preset and an experimental custom Hugging Face ONNX repository option —
 see the [full catalog](docs/providers-and-models.md#extended-provider-catalog).
@@ -156,6 +203,11 @@ required; turning the existing switch off also purges queued diagnostics.
 
 ## Features
 
+- **Translate and revise a selection** — choose alternatives, a short phrase
+  dictionary entry, or a different tone inside the selection card. Results come
+  from your chosen model. Switching back to a completed style within the card
+  reuses its answer. In supported text fields, WebBrain sends only the text you
+  choose and leaves the draft untouched. Copy the result to use it.
 - **Reads any page** — text, links, forms, tables, PDFs, and interactive
   elements, via the accessibility tree rather than brittle selectors
 - **Acts on it** — click, type, scroll, navigate, upload, download, and verify
@@ -198,6 +250,10 @@ per-provider setting controlling how many tools a model sees — Compact suits
 small local models, Full unlocks hover, drag-drop, frames, and shadow DOM. Mode
 (`ask`, `act`, `dev`) controls what the user is allowing.
 
+In Ask mode, the model decides when it has enough evidence to answer.
+It can [search or continue reading long pages](docs/agent-tools.md#background-research)
+without loading the entire document into the conversation.
+
 The full tool-by-tier matrix, WebMCP notes, and Dev-mode diagnostics are in
 [agent tools](docs/agent-tools.md).
 
@@ -208,6 +264,7 @@ Type `/help` in the panel for full signatures and flags. The most useful ones:
 | Command                                                                                | What it does                                                                |
 | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | `/ask` · `/act` · `/dev` · `/plan`                                                     | Switch mode before sending                                                  |
+| `/prompts [search]`                                                                    | Search and insert a saved prompt for review before sending                   |
 | `/schedule [prompt]`                                                                   | Create a scheduled task                                                     |
 | `/watch [--keep] [--secs <30-120>] [--long \| --short] <condition and action> [/beep]` | Poll the current page and act when a condition is met                       |
 | `/workflow` · `/workflow --save <name>`                                                | Manage saved workflows or compile the last successful run                   |
@@ -227,18 +284,25 @@ suppresses repeated alerts for the same stable event key.
 Full reference, including `/dangerously-skip-permissions` and the run-capture
 suffixes: [slash commands](docs/slash-commands.md).
 
+Choose **Mark up** on a screenshot to add arrows, highlights or opaque boxes
+and save a [separate PNG copy](docs/slash-commands.md#mark-up-a-screenshot).
+The original and any queued chat attachment stay unchanged.
+
 ## Keyboard Shortcuts
 
-Chrome side panel shortcuts work when the WebBrain side panel has focus.
+Page-wide shortcuts work on any webpage in Chrome and Firefox. Side panel shortcuts work when the WebBrain side panel has focus (Firefox also exposes them in `about:addons` → Manage Extension Shortcuts).
 
-| Shortcut                        | What it does                                                                 |
-| ------------------------------- | ---------------------------------------------------------------------------- |
-| `Ctrl+/` or `Cmd+/`             | Focus the input                                                              |
-| `Ctrl+Shift+A` or `Cmd+Shift+A` | Start the message with `/ask`                                                |
-| `Ctrl+Shift+X` or `Cmd+Shift+X` | Start the message with `/act`                                                |
-| `Ctrl+Shift+D` or `Cmd+Shift+D` | Start the message with `/dev`                                                |
-| `Escape`                        | Stop the active run, unless it is only dismissing slash-command autocomplete |
-| `Escape` twice                  | Stop an active recording from WebBrain or browser pages                      |
+| Shortcut                        | What it does                                                                                                                                      |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Alt+Shift+W`                   | Toggle the in-page floating overlay on any webpage (falls back to the side panel / sidebar on restricted pages or when In-Page Overlay is off)    |
+| `Ctrl+Shift+Space`              | Unified voice input: opens the in-page overlay and starts WebBrain’s microphone on any webpage (tap to toggle or hold to talk). On macOS with Companion enabled, the same shortcut triggers Companion outside the browser and automatically yields to WebBrain when a supported browser is frontmost |
+| `Alt+Shift+,` / `Alt+Shift+.` / `Alt+Shift+0` | Zoom WebBrain UI out / in / reset                                                                                                   |
+| `Ctrl+/` or `Cmd+/`             | Focus the side panel input                                                                                                                        |
+| `Ctrl+Shift+A` or `Cmd+Shift+A` | Start the message with `/ask`                                                                                                                     |
+| `Ctrl+Shift+X` or `Cmd+Shift+X` | Start the message with `/act`                                                                                                                     |
+| `Ctrl+Shift+D` or `Cmd+Shift+D` | Start the message with `/dev`                                                                                                                     |
+| `Escape`                        | Stop the active run, unless it is only dismissing slash-command autocomplete (or close the in-page overlay/dictation)                             |
+| `Escape` twice                  | Stop an active recording from WebBrain or browser pages                                                                                           |
 
 ## Documentation
 
@@ -296,7 +360,7 @@ they diverge.
 
 The Firefox build matches Chrome for the agent itself; the differences are at
 the browser-transport layer (no CDP). Trusted input is available via the
-optional [Firefox BiDi companion](firefox-companion/README.md). Full, current
+optional [Firefox BiDi companion](src/firefox-companion/README.md). Full, current
 comparison: **[Firefox parity](docs/firefox-parity.md)**.
 
 ## Contributing
@@ -419,6 +483,9 @@ real signed-in browser; the HTTP tools keep working on Firefox. Source:
 <p align="center">
   <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank" title="Ethically sourced residential proxy infrastructure powering web scraping and AI agents">
     <img src="assets/sponsors/byteful.png" alt="Byteful" width="224">
+  </a>
+  <a href="https://www.swiftproxy.net/?ref=webbrain" target="_blank">
+    <img src="assets/sponsors/swiftproxy.png" alt="Swiftproxy" width="224">
   </a>
 </p>
 

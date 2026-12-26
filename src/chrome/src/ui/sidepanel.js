@@ -1,4 +1,9 @@
+import { installVoiceReview } from './voice-review.js';
+import { installDictation } from './dictation.js';
+import { appendRecommendations, installPageActions } from './page-actions.js';
+import { installResponseShare } from './response-share.js';
 import { DECISION_SETTINGS_KEYS, browserDecisionBackboneRequested, decisionFeatureEnabled, resolveDecisionConfig } from '../agent/decision-config.js';
+import { openPromptLibrary } from './prompt-library.js';
 import { historyRecoveryMetadata } from '../chat-history-recovery.js';
 import { filenameInConfiguredDownloadDirectory } from '../download-directory.js';
 import { renderPageFeedbackNote } from './page-feedback-ui.js';
@@ -15,6 +20,7 @@ import { mountActivityBrain } from './activity-brain.js';
 import { createComposerModePins } from './composer-mode-pin.js';
 import { reportSidePanelPresence } from '../sidepanel-presence.js';
 import { t, getLocale, setLocale, LANGUAGES, applyDOMTranslations, translationsForKey } from './i18n.js';
+import { bindScreenshotMarkup } from './screenshot-markup.js';
 import { CAPABILITY_LABEL, PERMISSION_GATE_SESSION_OFF_KEY, uploadApprovalCard } from '../agent/permission-gate.js';
 import { sanitizeMarkdownLinks, linkifyPlainUrls } from './markdown-link.js';
 import { installChatLinkIcons } from './chat-link-icons.js';
@@ -30,7 +36,7 @@ import {
   saveUiScale,
   uiScaleShortcutAction,
 } from './ui-scale.js';
-import { buildRecommendedActions, isDocumentTabUrl, shouldShowRecommendedActions } from './recommended-actions.js';
+import { buildRecommendedActions, isDocumentTabUrl, recommendedActionLimit, shouldShowRecommendedActions } from './recommended-actions.js';
 import { createContextMenuPromptHandler } from './context-menu-prompts.js';
 import { createNewtabHandoff, NEWTAB_HANDOFF_TARGET_PANEL, NEWTAB_HANDOFF_TARGET_TAB_CHAT } from './newtab-handoff.js';
 import { isEdgeBrowser } from './install.js';
@@ -302,7 +308,7 @@ const pinCoachmarkDismissed = (async function initPinCoachmark() {
   let localModelChoices = [];
   let selectedLocalModelIndex = 0;
   let cloudReady = false;
-  let persistedHelpImprove = stored.helpImproveWebBrain !== false;
+  let persistedHelpImprove = stored.helpImproveWebBrain === true;
   let helpImproveSavePromise = Promise.resolve(true);
 
   if (helpImproveCheckbox) {
@@ -892,7 +898,6 @@ const storeReviewFeedbackEl = document.getElementById('store-review-feedback');
 const scheduledJobsEl = document.getElementById('scheduled-jobs');
 const stopBtn = document.getElementById('btn-stop');
 const RECOMMENDED_ACTIONS_COLLAPSED_KEY = 'recommendedActionsCollapsed';
-const WEBBRAIN_PROMOTION_ACTION_IDS = new Set(['tweet-webbrain', 'post-webbrain-linkedin']);
 const PLACEHOLDER_ROTATION_INTERVAL_MS = 10_000;
 const ASK_PLACEHOLDER_KEYS = [
   'sp.input.ask_placeholder',
@@ -903,12 +908,14 @@ const ASK_PLACEHOLDER_KEYS = [
 const AUTO_PLACEHOLDER_KEYS = [ASK_PLACEHOLDER_KEYS[0], 'sp.input.act_placeholder', ...ASK_PLACEHOLDER_KEYS.slice(1)];
 const PERMISSION_REMINDER_PLACEHOLDER_KEY = 'sp.input.placeholder_tip.skip_permissions';
 let pendingAnswerSelection = null;
+let responseShareController = null;
 let selectionAskActionRefreshFrame = null;
 let selectionAskActionRefreshTimer = null;
 let selectionAskActionLocale = '';
 let selectionAskActionLabel = '';
 const SLASH_COMMANDS = [
   { value: '/help', usage: '/help', descriptionKey: 'sp.slash.help', action: 'show', outOfBand: true },
+  { value: '/prompts', usage: '/prompts [search]', descriptionKey: 'sp.slash.prompts', action: 'show', acceptsPayload: true },
   {
     value: '/schedule',
     usage: '/schedule [prompt] | /schedule --list',
@@ -1366,7 +1373,6 @@ const standaloneRagReadiness = isStandaloneWindow && standaloneRagReadinessRoot
   : null;
 standaloneRagReadinessRoot?.classList.add('hidden');
 let recommendedActionsCollapsed = false;
-let webbrainPromotionHasAnimated = false;
 let slashCommandMatches = [];
 let slashCommandSelectedIndex = 0;
 let busySlashNoticeLastShownAt = 0;
@@ -1408,6 +1414,9 @@ function setTabProcessing(tabId, processing) {
     if (!effectiveProcessing && composerModePinCheckPending) void revalidateComposerModePin();
     syncSelectionScopeRestoreAvailability();
     if (typeof syncFailureRecoveryButtons === 'function') syncFailureRecoveryButtons();
+    if (!effectiveProcessing && typeof expireGuardSupervisionChoices === 'function') {
+      expireGuardSupervisionChoices(numericTabId);
+    }
     if (typeof updateActWarning === 'function') updateActWarning();
   }
 }
@@ -3283,9 +3292,16 @@ function enqueueQueuedComposerMessage(tabId, text, mode = null) {
 }
 
 function editQueuedComposerMessage(tabId, queueId) {
-  if (!sameTabId(currentTabId, tabId)) return;
-  const item = removeQueuedComposerMessage(tabId, queueId);
+  if (!sameTabId(currentTabId, tabId) || !sameTabId(renderedTabId, tabId)) return;
+  const item = getQueuedComposerMessages(tabId).find(queued => queued.id === queueId);
   if (!item) return;
+  // A queued turn can already be in the composer while its send is pending.
+  if (inputEl.value && inputEl.value !== item.text) {
+    showComposerToast(t('sp.perm.skip_hint_draft'), { duration: 5000 });
+    inputEl.focus();
+    return;
+  }
+  removeQueuedComposerMessage(tabId, queueId);
   resetComposerHistoryNavigation(tabId);
   inputEl.value = item.text;
   saveInputDraftForTab(tabId, item.text);
@@ -3630,7 +3646,7 @@ function nodeHasAssistantRenderableContent(node) {
   if (node.nodeType !== 1) return false;
   // Copy controls accompany output; their invisible labels must not reveal
   // an empty reply after its text is cleared or its progress log is hidden.
-  if (node.matches?.('.msg-copy-btn, .code-copy-btn')) return false;
+  if (node.matches?.('.msg-copy-btn, .msg-share-btn, .code-copy-btn, .pa-evidence')) return false;
   if (!progressContentNodeIsVisible(node)) return false;
   if (node.matches?.(ASSISTANT_RENDERABLE_ELEMENT_SELECTOR)) return true;
   for (const child of node.childNodes || []) {
@@ -3755,7 +3771,7 @@ function extractChatHistoryMessages(root = messagesEl) {
     msgEl.querySelector('.message-text')?.dataset.responseIncomplete !== 'true'
   )).map((msgEl, index) => {
     const clone = msgEl.cloneNode(true);
-    clone.querySelectorAll('button, input, textarea, select, .msg-copy-btn, .code-copy-btn, .error-retry-btn')
+    clone.querySelectorAll('button, input, textarea, select, .msg-copy-btn, .msg-share-btn, .code-copy-btn, .error-retry-btn')
       .forEach((el) => el.remove());
     const textEl = clone.querySelector('.message-text') || clone.querySelector('.slash-command-text')
       || clone.querySelector('.message-content') || clone;
@@ -5978,6 +5994,7 @@ async function waitForHistoryRecovery(tabId) {
 }
 
 async function switchToTab(newTabId) {
+  if (newTabId !== currentTabId) dictation?.cancel();
   // Reserve the user's latest tab intent before any lookup can yield. Returning
   // to the already-rendered tab must also invalidate an older pending switch.
   const switchGeneration = ++tabSwitchGeneration;
@@ -6044,6 +6061,7 @@ async function switchToTab(newTabId) {
       captureInputDraftForTab(outgoingTabId);
     }
 
+    document.querySelector('dialog.prompt-library[open]')?.close();
     currentTabId = newTabId;
     currentAssistantEl = null;
     resetChatNavigation();
@@ -6179,12 +6197,12 @@ function requestVisibleSidePanelStateRefresh() {
   return refreshPromise;
 }
 
-async function refreshConversationScopeState(tabId = currentTabId, { apply = true } = {}) {
+async function refreshConversationScopeState(tabId = currentTabId, { apply = true, restoreOverlayHandoff = false } = {}) {
   const numericTabId = normalizePlanReviewTabId(tabId);
   if (numericTabId == null) return null;
   let state = null;
   try {
-    state = await sendToBackground('agent_run_state', { tabId: numericTabId });
+    state = await sendToBackground('agent_run_state', { tabId: numericTabId, restoreOverlayHandoff });
   } catch {
     return null;
   }
@@ -6325,7 +6343,7 @@ async function restoreActiveRunState(tabId = currentTabId) {
     await recoverActiveRunAfterFailedConversationClear(numericTabId);
     return;
   }
-  const state = await refreshConversationScopeState(numericTabId);
+  const state = await refreshConversationScopeState(numericTabId, { restoreOverlayHandoff: true });
   if (!state) return;
   const snapshotStillActive = await applyActiveRunState(numericTabId, state);
   if (!snapshotStillActive) return;
@@ -6514,6 +6532,36 @@ async function restorePendingCurrentClarification(tabId, state, assistantEl, sho
   return !!assistantEl.querySelector(`.clarify-card[data-clarify-id="${CSS.escape(pending.clarifyId)}"]`);
 }
 
+function hydrateOverlayTurnsIntoPanel(overlayTurns, { skipAssistantForRequestId = '' } = {}) {
+  if (!Array.isArray(overlayTurns) || !overlayTurns.length || !messagesEl) return false;
+  let hydrated = false;
+  for (const turn of overlayTurns) {
+    const turnId = String(turn?.requestId || '');
+    const question = String(turn?.question || '').trim();
+    if (!turnId || !question || clearedConversationRunRequestIds.has(turnId)) continue;
+    const existingUser = messagesEl.querySelector(`.message.user[data-overlay-turn-id="${CSS.escape(turnId)}"]`);
+    const existingAssistant = messagesEl.querySelector(`.message.assistant[data-run-request-id="${CSS.escape(turnId)}"]`);
+    if (!existingUser) {
+      const userEl = addMessage('user', question, { createdAt: turn.createdAt });
+      userEl.dataset.overlayTurnId = turnId;
+      if (existingAssistant?.parentNode === messagesEl) {
+        messagesEl.insertBefore(userEl, existingAssistant);
+      }
+      hydrated = true;
+    }
+    if (turnId !== skipAssistantForRequestId && !existingAssistant && typeof turn.answer === 'string' && turn.answer.trim()) {
+      const ansEl = addMessage('assistant', turn.answer, { createdAt: turn.createdAt });
+      ansEl.dataset.runRequestId = turnId;
+      hydrated = true;
+    }
+  }
+  if (hydrated) {
+    hideRecommendedActions();
+    schedulePersist();
+  }
+  return hydrated;
+}
+
 async function applyActiveRunState(numericTabId, state, { shouldContinue = () => true } = {}) {
   const runUi = state?.runUi && typeof state.runUi === 'object' ? state.runUi : null;
   const requestId = String(runUi?.requestId || '');
@@ -6525,6 +6573,17 @@ async function applyActiveRunState(numericTabId, state, { shouldContinue = () =>
     && sameTabId(currentTabId, numericTabId)
     && sameTabId(renderedTabId, numericTabId);
   if (!shouldApplyState()) return false;
+  if (state?.overlayTurns?.length) hydrateOverlayTurnsIntoPanel(state.overlayTurns, { skipAssistantForRequestId: requestId });
+  if (state?.overlayHandoff) {
+    applyOverlaySidePanelHandoff(state.overlayHandoff, numericTabId);
+  } else if (state?.focusComposer === true) {
+    focusComposerFromHandoff();
+  }
+  if (state?.startDictation === true) {
+    setTimeout(() => {
+      if (document.visibilityState !== 'hidden') dictation?.toggle?.();
+    }, 160);
+  }
   if (runUi?.requestId) {
     const lastAssistantEl = messagesEl.querySelector('.message.assistant:last-of-type');
     const runAssistantEl = messagesEl.querySelector(`.message.assistant[data-run-request-id="${CSS.escape(String(runUi.requestId))}"]`)
@@ -6658,6 +6717,15 @@ async function applyActiveRunState(numericTabId, state, { shouldContinue = () =>
       if (!shouldApplyState()) return false;
     }
   }
+  // The journal may have dropped an acknowledged notice. Restore controls
+  // only from the live choice, never from saved HTML or a replayed offer.
+  if ((state?.guardChoiceId || messagesEl.querySelector?.('.guard-supervision-notice[data-guard-choice-id]:not([data-guard-resolution])')?.dataset?.guardChoiceId)
+      && (!runUi || Number(runUi.seq || 0) >= Number(currentAssistantEl?.dataset.lastRenderedSeq || 0))) {
+    const choiceId = (state.running || state.starting) && requestId && !isTerminalRunUiStatus(runUi.status)
+      && !cancelledRunRecoveryRequestIds.has(requestId) ? state.guardChoiceId : '';
+    expireGuardSupervisionChoices(numericTabId, currentAssistantEl, choiceId);
+    if (choiceId) renderGuardSupervisionNotice(currentAssistantEl, { choiceId }, { tabId: numericTabId, requestId });
+  }
   const pendingPlan = state?.pendingPlan;
   const lastPlanLifecycleEvent = [...(Array.isArray(runUi?.events) ? runUi.events : [])]
     .reverse()
@@ -6758,29 +6826,6 @@ function hideRecommendedActions() {
   recommendedActionsEl.classList.add('hidden');
 }
 
-function createWebbrainPromotionIcon(actionId) {
-  const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  icon.classList.add('recommended-action-icon');
-  icon.setAttribute('viewBox', '0 0 24 24');
-  icon.setAttribute('aria-hidden', 'true');
-  icon.setAttribute('focusable', 'false');
-
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('d', actionId === 'post-webbrain-linkedin'
-    ? 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9H7.12v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z'
-    : 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z');
-  icon.appendChild(path);
-  return icon;
-}
-
-function animateWebbrainPromotionOnce() {
-  if (webbrainPromotionHasAnimated || recommendedActionsCollapsed) return;
-  const promotionAction = recommendedActionsListEl?.querySelector('.recommended-action-chip-promotion');
-  if (!promotionAction) return;
-  promotionAction.classList.add('recommended-action-chip-promotion-enter');
-  webbrainPromotionHasAnimated = true;
-}
-
 function updateRecommendedActionsCollapsedState() {
   if (!recommendedActionsEl) return;
   recommendedActionsEl.classList.toggle('collapsed', recommendedActionsCollapsed);
@@ -6798,7 +6843,6 @@ function updateRecommendedActionsCollapsedState() {
 function setRecommendedActionsCollapsed(collapsed, { persist = true } = {}) {
   recommendedActionsCollapsed = Boolean(collapsed);
   updateRecommendedActionsCollapsedState();
-  animateWebbrainPromotionOnce();
   if (persist) {
     void chrome.storage.local.set({ [RECOMMENDED_ACTIONS_COLLAPSED_KEY]: recommendedActionsCollapsed }).catch(() => {});
   }
@@ -6828,6 +6872,54 @@ document.addEventListener('wb-locale-changed', () => {
   void refreshRecommendedActions();
 });
 
+function videoDownloadControl(button, options) {
+  const group = document.createElement('div');
+  group.className = 'recommended-video-download';
+  const select = document.createElement('select');
+  const label = t('sp.recommended.download_options');
+  select.title = label;
+  select.setAttribute('aria-label', label);
+  const placeholder = new Option(label, '');
+  placeholder.hidden = true;
+  select.appendChild(placeholder);
+  options.forEach((option, index) => select.add(new Option(option.label, String(index))));
+  select.addEventListener('change', () => {
+    const action = options[select.value];
+    select.value = '';
+    if (action && select.isConnected) void runRecommendedAction(action);
+  });
+  group.append(button, select);
+  return group;
+}
+
+function sharePageControl(button, options, sourceUrl = '') {
+  const group = document.createElement('div');
+  group.className = 'recommended-share-page';
+  const select = document.createElement('select');
+  const label = t('sp.recommended.share.options');
+  select.title = label;
+  select.setAttribute('aria-label', label);
+  const placeholder = new Option(label, '');
+  placeholder.hidden = true;
+  select.appendChild(placeholder);
+  const resolved = options.map((option) => (sourceUrl && !option.sourceUrl ? { ...option, sourceUrl } : option));
+  resolved.forEach((option, index) => select.add(new Option(option.optionLabel || option.label, String(index))));
+  select.addEventListener('change', () => {
+    const action = resolved[select.value];
+    select.value = '';
+    if (action && select.isConnected) void runRecommendedAction(action);
+  });
+  button.setAttribute('aria-haspopup', 'listbox');
+  button.addEventListener('click', () => {
+    select.focus();
+    try {
+      if (typeof select.showPicker === 'function') select.showPicker();
+    } catch { /* focus stays on the outlet picker when showPicker is unavailable */ }
+  });
+  group.append(button, select);
+  return group;
+}
+
 async function refreshRecommendedActions() {
   const requestId = ++recommendationsRequestId;
   if (!recommendedActionsEl || !recommendedActionsListEl || !shouldShowRecommendedActions({
@@ -6856,29 +6948,28 @@ async function refreshRecommendedActions() {
     }
     if (requestId !== recommendationsRequestId || currentTabId !== tabId || isProcessing) return;
     const sourceUrl = typeof pageInfo?.url === 'string' ? pageInfo.url : '';
-    const webbrainPromotionVariant = Math.random() < 0.5 ? 'linkedin' : 'x';
-    // Paper and PDF contexts carry up to six useful actions; give a document
-    // tab the extra pill slots instead of silently dropping one.
-    const maxActions = isDocumentTabUrl(sourceUrl) ? 6 : 4;
-    const actions = buildRecommendedActions(pageInfo, { max: maxActions, webbrainPromotionVariant });
+    const maxActions = recommendedActionLimit(sourceUrl);
+    const actions = buildRecommendedActions(pageInfo, { max: maxActions });
+    const videoOptionsAvailable = actions.some(action => action.videoOptions)
+      && await sendToBackground('video_download_options_available', { tabId }).catch(() => false);
+    if (requestId !== recommendationsRequestId || currentTabId !== tabId || isProcessing) return;
     recommendedActionsListEl.replaceChildren();
-    actions.forEach((action) => {
+    appendRecommendations(recommendedActionsListEl, actions, (action) => {
       const actionForClick = sourceUrl ? { ...action, sourceUrl } : action;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'recommended-action-chip';
       btn.textContent = action.label;
       btn.dataset.actionId = action.id;
-      if (WEBBRAIN_PROMOTION_ACTION_IDS.has(action.id)) {
-        btn.classList.add('recommended-action-chip-promotion');
-        btn.prepend(createWebbrainPromotionIcon(action.id));
+      if (action.shareOptions?.length) {
+        return sharePageControl(btn, action.shareOptions, sourceUrl);
       }
       btn.dataset.prompt = action.prompt;
       btn.addEventListener('click', () => runRecommendedAction(actionForClick));
-      recommendedActionsListEl.appendChild(btn);
+      return videoOptionsAvailable === true && action.videoOptions
+        ? videoDownloadControl(btn, action.videoOptions) : btn;
     });
     recommendedActionsEl.classList.toggle('hidden', actions.length === 0);
-    animateWebbrainPromotionOnce();
   } catch {
     if (requestId === recommendationsRequestId) hideRecommendedActions();
   }
@@ -8571,7 +8662,9 @@ function reconcileFailureRecoveryCards(tabId, pending, assistantEl = currentAssi
     if (!sameTabId(card.dataset.tabId, tabId) || card.dataset.recoveryChosen === 'true') continue;
     card.dataset.recoveryCurrent = card.dataset.recoveryId === currentId ? 'true' : 'false';
     if (card.dataset.recoveryCurrent === 'false') {
-      card.querySelector('.failure-recovery-status').textContent = 'This recovery option is no longer available.';
+      // Billing notices contain diagnostics only and have no retry status.
+      const status = card.querySelector('.failure-recovery-status');
+      if (status) status.textContent = 'This recovery option is no longer available.';
     }
   }
   if (currentId) renderFailureRecoveryCard(assistantEl, pending, { tabId, requestId });
@@ -8591,6 +8684,8 @@ function rebindFailureRecoveryCards() {
 }
 
 function rebindRestoredMessageControls() {
+  // Saved controls carry no authority. applyActiveRunState rebuilds them.
+  messagesEl.querySelectorAll('.guard-supervision-actions').forEach(actions => actions.remove());
   enhanceFlashcards(messagesEl);
   void restoreGeneratedMedia(messagesEl, t);
   restoreStagedScreenshotAttachments();
@@ -8908,10 +9003,6 @@ function focusLanguagePickerByPrefix(key) {
   return !!match;
 }
 
-function languageFlagSrc(flagCode) {
-  return `../../icons/flags/${flagCode}.svg`;
-}
-
 function syncLanguagePicker() {
   if (!languageSelect) return;
   const code = languageSelect.value || getLocale();
@@ -8946,13 +9037,6 @@ function appendLanguagePickerOption(language) {
     .filter(Boolean)
     .map((part) => String(part).toLocaleLowerCase())
     .join('\n');
-
-  const flag = document.createElement('img');
-  flag.className = 'language-picker-option-flag';
-  flag.src = languageFlagSrc(language.flagCode);
-  flag.alt = '';
-  flag.setAttribute('aria-hidden', 'true');
-  btn.appendChild(flag);
 
   const copy = document.createElement('span');
   copy.className = 'language-picker-option-copy';
@@ -9825,6 +9909,7 @@ function bindScreenshotSaveButton(btn) {
 
 function rebindScreenshotSaveButtons(root = document) {
   root.querySelectorAll?.('.screenshot-save-btn').forEach(bindScreenshotSaveButton);
+  bindScreenshotMarkup(root);
 }
 
 function addScreenshotResultMessage(dataUrl, options = {}) {
@@ -10003,6 +10088,30 @@ async function parseSlashCommands(text, tabId = currentTabId, options = {}) {
 
   if (action === 'help') {
     addPersistentSlashMessage(systemHtml(buildSlashCommandDetailHtml(command)));
+    return '';
+  }
+
+  if (command.value === '/prompts') {
+    const active = () => tabSwitchTransitionId == null && sameTabId(tabId, currentTabId) && sameTabId(tabId, renderedTabId);
+    const tab = await chrome.tabs.get(tabId).catch(() => null);
+    if (!active()) return '';
+    if (!tab || tab.incognito !== false) {
+      showComposerToast(t('sp.prompts.private'));
+      return '';
+    }
+    await openPromptLibrary({
+      active, query: payload, toast: message => showComposerToast(message),
+      isCommand: value => value.trimStart().startsWith('/') || !!parseTrailingRunCaptureDirective(value),
+      insert(value) {
+        if (!active() || inputEl.value || isProcessing) return false;
+        resetComposerHistoryNavigation(tabId);
+        inputEl.value = value;
+        inputEl.setSelectionRange(value.length, value.length);
+        inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+        inputEl.focus();
+        return true;
+      },
+    });
     return '';
   }
 
@@ -11302,6 +11411,108 @@ chrome.runtime.onMessage.addListener((msg) => {
 let lastRecordingResult = null;
 let lastTranscript = null;
 
+function focusComposerFromHandoff() {
+  if (!inputEl) return;
+  const focusNow = () => {
+    if (!inputEl || inputEl.disabled || document.visibilityState === 'hidden') return;
+    try { window.focus(); } catch { /* ignore */ }
+    inputEl.focus();
+    const end = inputEl.value.length;
+    try { inputEl.setSelectionRange(end, end); } catch { /* ignore */ }
+  };
+  focusNow();
+  requestAnimationFrame(focusNow);
+  setTimeout(focusNow, 120);
+}
+
+const consumedOverlayHandoffIds = new Set();
+
+function applyOverlaySidePanelHandoff(handoff, tabId = currentTabId) {
+  if (!handoff || typeof handoff !== 'object' || !inputEl) return false;
+  const handoffId = String(handoff.id || '');
+  if (handoffId && consumedOverlayHandoffIds.has(handoffId)) return false;
+  if (handoffId) {
+    consumedOverlayHandoffIds.add(handoffId);
+    if (consumedOverlayHandoffIds.size > 60) {
+      const first = consumedOverlayHandoffIds.values().next().value;
+      if (first !== undefined) consumedOverlayHandoffIds.delete(first);
+    }
+  }
+  if (tabId != null && !sameTabId(currentTabId, tabId)) return false;
+
+  const commandText = typeof handoff.commandText === 'string' ? handoff.commandText.trim() : '';
+  const draftText = typeof handoff.draftText === 'string' ? handoff.draftText : '';
+
+  if (commandText && handoff.autoSubmit === true) {
+    resetComposerHistoryNavigation(currentTabId);
+    inputEl.value = commandText;
+    autoResizeInput();
+    syncSendButtonState();
+    hideSlashCommandAutocomplete();
+    const runCommand = async () => {
+      if ((tabId != null && !sameTabId(currentTabId, tabId)) || !inputEl || inputEl.disabled) return;
+      try {
+        await sendMessage();
+      } finally {
+        const ae = document.activeElement;
+        const insideOtherField = ae
+          && ae !== inputEl
+          && ae !== document.body
+          && ['INPUT', 'TEXTAREA', 'SELECT'].includes(ae.tagName);
+        if (!insideOtherField) focusComposerFromHandoff();
+      }
+    };
+    setTimeout(() => { void runCommand(); }, 40);
+    return true;
+  }
+
+  if (commandText) {
+    resetComposerHistoryNavigation(currentTabId);
+    inputEl.value = commandText;
+    autoResizeInput();
+    syncSendButtonState();
+    hideSlashCommandAutocomplete();
+    focusComposerFromHandoff();
+    return true;
+  }
+
+  if (draftText) {
+    resetComposerHistoryNavigation(currentTabId);
+    inputEl.value = draftText;
+    autoResizeInput();
+    syncSendButtonState();
+    focusComposerFromHandoff();
+    if (draftText.trimStart().startsWith('/')) {
+      updateSlashCommandAutocomplete();
+      setTimeout(() => {
+        if (inputEl && inputEl.value.trimStart().startsWith('/')) {
+          updateSlashCommandAutocomplete();
+        }
+      }, 130);
+    }
+    return true;
+  }
+
+  focusComposerFromHandoff();
+  return true;
+}
+
+chrome.runtime.onMessage.addListener((msg) => {
+  if (msg?.target !== 'sidepanel' || !['focus_composer', 'start_dictation', 'overlay_handoff'].includes(msg.action)) return;
+  if (msg.tabId != null && !sameTabId(currentTabId, msg.tabId)) return;
+  if (Array.isArray(msg.overlayTurns) && msg.overlayTurns.length) {
+    hydrateOverlayTurnsIntoPanel(msg.overlayTurns);
+  }
+  if (msg.action === 'overlay_handoff' && msg.handoff) {
+    applyOverlaySidePanelHandoff(msg.handoff, msg.tabId);
+    return;
+  }
+  focusComposerFromHandoff();
+  if (msg.action === 'start_dictation' && document.visibilityState !== 'hidden') {
+    setTimeout(() => { dictation?.toggle?.(); }, 120);
+  }
+});
+
 chrome.runtime.onMessage.addListener((msg) => {
   if (msg?.target !== 'sidepanel' || msg.action !== 'context_menu_prompt') return;
   acceptContextMenuPrompt(msg.prompt || msg);
@@ -11570,6 +11781,9 @@ function expirePlanReviewCards({
       if (isPlanReviewTimeoutTerminal(textEl.textContent)) {
         textEl.replaceChildren(historyNote);
         assistantEl.querySelector('.msg-copy-btn')?.remove();
+        assistantEl.querySelector('.msg-share-btn')?.remove();
+        assistantEl.querySelector('.pa-evidence')?.remove();
+        assistantEl.querySelector('.message-actions')?.remove();
       } else {
         // Anything already streamed before the plan card is real output; keep it.
         textEl.appendChild(historyNote);
@@ -11823,7 +12037,12 @@ function handleAgentUpdateMessage(msg) {
       break;
 
     case 'guard_supervision_notice':
-      renderGuardSupervisionNotice(eventAssistantEl || currentAssistantEl);
+      renderGuardSupervisionNotice(eventAssistantEl || currentAssistantEl, data, msg);
+      break;
+
+    case 'guard_supervision_resolved':
+      resolveGuardSupervisionChoice((eventAssistantEl || currentAssistantEl)?.querySelector('.guard-supervision-notice'),
+        data?.choiceId, data?.decision);
       break;
 
     case 'run_capture_warning':
@@ -11981,6 +12200,8 @@ function handleAgentUpdateMessage(msg) {
       // permission card on screen when Stop was pressed, say) closes with it.
       // A scheduled task's cards belong to that task.
       invalidateUnresolvedClarifyCards(eventAssistantEl || currentAssistantEl, '', { keepScheduled: true });
+      const guardNotice = (eventAssistantEl || currentAssistantEl)?.querySelector('.guard-supervision-notice');
+      if (guardNotice?.dataset?.guardChoiceId) resolveGuardSupervisionChoice(guardNotice, guardNotice.dataset.guardChoiceId, 'expired');
       const suppressTimedOutPlanTerminal = !!(eventAssistantEl || currentAssistantEl)
         ?.querySelector('.plan-review-expired')
         && isPlanReviewTimeoutTerminal(data?.finalContent);
@@ -14497,7 +14718,7 @@ function selectedAssistantAnswer() {
   const endTextElement = assistantAnswerElementForSelectionNode(range.endContainer);
   const text = selectionTextFromRange(range) || String(range.toString?.() || '').trim();
   if (!selectionIsQuoteable({ startTextElement, endTextElement, text })) return null;
-  return { range, text };
+  return { range, text, assistantEl: startTextElement };
 }
 
 function ensureSelectionAskActionEl() {
@@ -14527,6 +14748,7 @@ function dismissSelectionAskAction() {
   }
   pendingAnswerSelection = null;
   selectionAskActionEl?.classList.add('hidden');
+  responseShareController?.hideSelection();
 }
 
 function positionSelectionAskAction(range) {
@@ -14584,6 +14806,7 @@ function showSelectionAskAction(selected) {
   if (!selected?.text || !ensureSelectionAskActionEl()) return;
   pendingAnswerSelection = {
     text: selected.text,
+    assistantEl: selected.assistantEl || null,
     range: typeof selected.range?.cloneRange === 'function'
       ? selected.range.cloneRange()
       : selected.range,
@@ -14591,6 +14814,7 @@ function showSelectionAskAction(selected) {
   applySelectionAskActionLabel();
   selectionAskActionEl.classList.remove('hidden');
   positionSelectionAskAction(pendingAnswerSelection.range);
+  responseShareController?.syncSelection(pendingAnswerSelection, selectionAskActionEl);
 }
 
 function scheduleSelectionAskActionRefresh() {
@@ -14607,6 +14831,7 @@ function scheduleSelectionAskActionRefresh() {
 
 function handleSelectionAskPointerDown(event) {
   if (selectionAskActionEl?.contains(event.target)) return;
+  if (event.target?.closest?.('#selection-share-action')) return;
   dismissSelectionAskAction();
 }
 
@@ -14922,7 +15147,7 @@ async function continueAgent(options = {}) {
       requestId,
       mode: modeForSend,
       foreground: foregroundForSend,
-      ...(options.failureRecoveryId ? { recoveryId: options.failureRecoveryId, choice: 'retry' } : {}),
+      ...(options.failureRecoveryId ? { recoveryId: options.failureRecoveryId, choice: 'retry' } : { manualContinue: true }),
       ...(isStandaloneWindow ? { standaloneChat: true } : {}),
       ...(isTabChat ? { standaloneWebTools: true } : {}),
       ...standaloneWebgpuRunPayload(),
@@ -15577,6 +15802,29 @@ function addMessageCopyButton(msgEl) {
   if (!content) return;
   const existing = content.querySelector('.msg-copy-btn:not(.scratchpad-copy-btn)');
   if (existing) {
+    let actions = existing.closest('.message-actions');
+    if (!actions || actions.parentNode !== content) {
+      // Legacy/restored markup kept the footer buttons as direct children
+      // of .message-content (a floated Share beside a block Copy, which did
+      // not share a line); move them into the flex row so they align.
+      actions = content.querySelector(':scope > .message-actions');
+      if (!actions) {
+        actions = document.createElement('div');
+        actions.className = 'message-actions';
+        content.appendChild(actions);
+      }
+      const evidence = content.querySelector(':scope > .pa-evidence');
+      if (evidence) actions.prepend(evidence);
+      actions.appendChild(existing);
+    }
+    if (document.getElementById('response-share') && msgEl.matches('.message.assistant') && !content.querySelector('.msg-share-btn')) {
+      const share = document.createElement('button');
+      share.type = 'button';
+      share.className = 'msg-share-btn';
+      share.textContent = t('sp.share.btn');
+      share.title = t('sp.share.message.title');
+      existing.after(share);
+    }
     bindMessageCopyButton(existing);
     return existing;
   }
@@ -15584,8 +15832,27 @@ function addMessageCopyButton(msgEl) {
   btn.className = 'msg-copy-btn';
   btn.textContent = t('sp.copy');
   btn.title = t('sp.copy.message.title');
+  const actions = document.createElement('div');
+  actions.className = 'message-actions';
+  if (document.getElementById('page-actions') && msgEl.matches('.message.assistant') && !content.querySelector('.pa-evidence')) {
+    // The answer is matched only when the user asks. Restored buttons use delegation.
+    const evidence = document.createElement('button');
+    evidence.type = 'button';
+    evidence.className = 'pa-evidence';
+    evidence.textContent = t('sp.page.evidence');
+    actions.append(evidence);
+  }
+  actions.appendChild(btn);
+  if (document.getElementById('response-share') && msgEl.matches('.message.assistant') && !content.querySelector('.msg-share-btn')) {
+    const share = document.createElement('button');
+    share.type = 'button';
+    share.className = 'msg-share-btn';
+    share.textContent = t('sp.share.btn');
+    share.title = t('sp.share.message.title');
+    actions.append(share);
+  }
   bindMessageCopyButton(btn);
-  content.appendChild(btn);
+  content.appendChild(actions);
   return btn;
 }
 
@@ -15833,8 +16100,11 @@ function handleRecordingEscapeKey(e) {
 }
 
 async function handleGlobalKeydown(e) {
+  if (e.target?.closest?.('dialog[open].explain-area, #page-actions[open], #response-share[open]')) return;
   if (e.defaultPrevented) return;
+  if (e.target?.closest?.('dialog.screenshot-markup[open]')) return;
 
+  if (e.target?.closest?.('dialog.prompt-library[open]')) return;
   const scaleAction = uiScaleShortcutAction(e);
   if (scaleAction) {
     e.preventDefault();
@@ -16201,13 +16471,29 @@ async function abortRunForConversationClear(tabId, requestId = localRunRequestId
 
 stopBtn.addEventListener('click', () => abortRun());
 
-// --- Voice input (mic dictation, issue #210) ---
-// Web Speech API: well-supported in Chrome, absent in stock Firefox (which
-// lacks window.SpeechRecognition entirely). The mic button stays visible
-// either way — a hidden button gives the user no signal as to WHY voice
-// input doesn't work. Instead it's shown grayed out with a tooltip and an
-// in-chat message on click explaining the reason: unsupported browser, or
-// disabled via the "Voice input" toggle in Settings.
+// --- Voice input (mic dictation) ---
+// SpeechRecognition is available as an explicit legacy browser preference.
+let browserSpeech = false;
+const dictation = micBtn && inputEl && installDictation({
+  api: chrome, mic: micBtn, input: inputEl, tabId: () => currentTabId,
+  onInput: handleInput, t, report: message => addMessage('system', message),
+  device: async () => webbrainCloudDeviceGuid
+    || (await sendToBackground('get_providers'))?.providers?.webbrain_cloud?.deviceGuid,
+  askPermission: openMicPermissionPopup,
+});
+const voiceComposerFree = () => !isProcessing && !isConversationClearInProgress()
+  && !isListening && !micBtn?.classList.contains('listening') && !inputEl.value.trim()
+  && currentTabId === renderedTabId && !getPendingAttachmentsForTab(undefined, { create: false }).length;
+if (!isStandaloneWindow && !isTabChat) installVoiceReview({
+  api: chrome, t, tabId: () => currentTabId, available: voiceComposerFree,
+  approve: async (tabId, mode, text) => {
+    if (mode === 'act' && !await ensureActMode({ switchMode: false })) return;
+    if (document.hidden || tabId !== currentTabId || !voiceComposerFree()) return;
+    inputEl.value = text;
+    handleInput();
+    await sendMessage({ __mode: mode });
+  },
+});
 const SpeechRecognitionImpl = window.SpeechRecognition || window.webkitSpeechRecognition;
 let speechRecognition = null;
 let isListening = false;
@@ -16224,7 +16510,7 @@ function setMicIdleIcon() {
 
 function updateMicButtonState() {
   if (!micBtn) return;
-  micDisabledReason = !SpeechRecognitionImpl ? 'unsupported'
+  micDisabledReason = (browserSpeech ? !SpeechRecognitionImpl : !navigator.mediaDevices?.getUserMedia) ? 'unsupported'
     : !voiceInputSettingEnabled ? 'settings'
     : micPermissionDenied ? 'permission_denied'
     : null;
@@ -16236,6 +16522,7 @@ function updateMicButtonState() {
 }
 
 function stopListening() {
+  dictation?.cancel();
   if (!isListening) return;
   isListening = false;
   if (micBtn) {
@@ -16395,11 +16682,17 @@ async function requestMicAndStart() {
 }
 
 if (micBtn) {
-  chrome.storage.local.get('voiceInputEnabled').then((stored) => {
+  chrome.storage.local.get(['voiceInputEnabled', 'dictationEngine']).then((stored) => {
+    browserSpeech = stored?.dictationEngine === 'browser';
     voiceInputSettingEnabled = stored?.voiceInputEnabled ?? true;
     updateMicButtonState();
   }).catch(() => {});
   chrome.storage.onChanged.addListener((changes) => {
+    if (changes.dictationEngine) {
+      stopListening();
+      browserSpeech = changes.dictationEngine.newValue === 'browser';
+      updateMicButtonState();
+    }
     if (changes.voiceInputEnabled) {
       voiceInputSettingEnabled = changes.voiceInputEnabled.newValue ?? true;
       if (!voiceInputSettingEnabled) stopListening();
@@ -16416,6 +16709,7 @@ if (micBtn) {
       return;
     }
     if (micDisabledReason === 'permission_denied') return; // tooltip already explains; no spam
+    if (!browserSpeech) return dictation.toggle();
     if (isListening) stopListening();
     else await requestMicAndStart();
   });
@@ -17087,6 +17381,7 @@ document.addEventListener('wb-locale-changed', () => {
 });
 
 async function startNewConversationForTab(tabId) {
+  dictation?.cancel();
   if (isConversationClearInProgress(tabId) || newConversationConfirmationState) return false;
   if (!await requestNewConversationConfirmation(tabId)) return false;
   if (!sameTabId(currentTabId, tabId)) return false;
@@ -17698,25 +17993,180 @@ document.addEventListener('keydown', (event) => {
 document.addEventListener('wb-locale-changed', () => standaloneRagReadiness?.render());
 globalThis.addEventListener('pagehide', () => standaloneRagReadiness?.close(), { once: true });
 startInputPlaceholderRotation();
+if (!isStandaloneWindow) {
+  installPageActions({
+    tab: () => currentTabId,
+    busy: () => isProcessing || isConversationClearInProgress(currentTabId),
+    hasDraft: () => !!inputEl.value.trim() || isAttachmentReadPendingForTab(currentTabId)
+      || getPendingAttachmentsForTab(currentTabId, { create: false }).length > 0,
+    scoped: () => isSelectionGroundedForTab(),
+    toast: showComposerToast,
+    readInfo: tabId => sendToBackground('get_page_info', { tabId }),
+    run: runRecommendedAction,
+    compare: (tabId, label, prompt) => {
+      inputEl.value = label;
+      autoResizeInput();
+      return sendMessage({
+        __mode: 'ask', __agentTabId: tabId, __agentDisplayText: label, __agentPrompt: prompt,
+        sourceGrounding: SELECTION_ONLY_SOURCE_GROUNDING, selectionAction: 'custom',
+      });
+    },
+    stage: async (file, tabId) => {
+      const count = getPendingAttachmentsForTab(tabId).length;
+      await handleAttachedFiles([file], tabId);
+      if (tabId !== currentTabId || getPendingAttachmentsForTab(tabId).length <= count) return;
+      if (!inputEl.value.trim()) {
+        inputEl.value = '/ask ' + t('sp.page.explainDraft');
+        inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      inputEl.focus();
+    },
+  });
+  responseShareController = installResponseShare({
+    tab: () => currentTabId,
+    toast: showComposerToast,
+    uiScaleZoom,
+    model: (assistantEl) => String(assistantEl?.dataset?.model || '').trim(),
+    mode: (assistantEl) => {
+      const runMode = String(assistantEl?.dataset?.runMode || '').trim().toLowerCase();
+      return ['ask', 'act', 'dev'].includes(runMode) ? runMode : '';
+    },
+    dismissSelection: dismissSelectionAskAction,
+    selectedTextForAssistant: (assistantEl) => {
+      const sel = selectedAssistantAnswer();
+      return sel && sel.assistantEl === assistantEl ? sel.text : '';
+    },
+    getMessageText: (assistantEl) => {
+      const textEl = assistantEl?.querySelector('.message-text');
+      if (!textEl) return '';
+      if (textEl.querySelector('.flashcard-deck')) return historyTextFromElement(textEl).trim();
+      return textEl.innerText || textEl.textContent || '';
+    },
+    getTab: (tabId) => chrome.tabs.get(tabId),
+    deviceId: async () => {
+      if (webbrainCloudDeviceGuid) return webbrainCloudDeviceGuid;
+      const result = await sendToBackground('get_providers').catch(() => null);
+      return result?.providers?.webbrain_cloud?.deviceGuid || '';
+    },
+    readTrace: async (tabId, runId) => {
+      if (!runId) return null;
+      try {
+        if (tabId != null) {
+          await sendToBackground('export_traces', { tabId, full: true }).catch(() => null);
+        }
+        const store = await import('../trace/recorder.js');
+        const run = await store.getRun(runId);
+        if (!run?.runId) return null;
+        const events = await store.getRunEvents(run.runId);
+        return { run, events };
+      } catch {
+        return null;
+      }
+    },
+    captureScreenshot: async (tabId) => {
+      if (tabId == null) return null;
+      try {
+        const res = await sendToBackground('capture_viewport_screenshot', { tabId });
+        if (!res?.ok) return null;
+        return res.modelDataUrl || res.dataUrl || null;
+      } catch {
+        return null;
+      }
+    },
+  });
+}
 init();
 
 
-// Runtime-only notice: no page text or model prose determines whether it appears.
-function renderGuardSupervisionNotice(assistantEl) {
+// The notice is a sibling of .message-text so streaming and final Markdown
+// renders cannot remove it. Only a live runtime offer can add controls.
+function renderGuardSupervisionNotice(assistantEl, { choiceId } = {}, { tabId, requestId, restored } = {}) {
   const content = assistantEl?.querySelector('.message-content');
-  if (!content || content.querySelector('.guard-supervision-notice')) return;
-  const notice = document.createElement('div');
-  notice.className = 'guard-supervision-notice';
-  notice.setAttribute('role', 'note');
-  const text = document.createElement('p');
-  text.textContent = t('sp.guard_supervision.notice');
-  const link = document.createElement('a');
-  link.href = chrome.runtime.getURL('src/ui/settings.html#supervision');
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  link.textContent = t('sp.guard_supervision.settings');
-  notice.append(text, link);
-  content.appendChild(notice);
+  if (!content) return;
+  let notice = content.querySelector('.guard-supervision-notice');
+  if (!notice) {
+    notice = document.createElement('div');
+    notice.className = 'guard-supervision-notice';
+    notice.setAttribute('role', 'note');
+    const text = document.createElement('p');
+    text.setAttribute('aria-live', 'polite');
+    text.textContent = t(choiceId ? 'sp.guard_supervision.notice' : 'sp.guard_supervision.future');
+    const link = document.createElement('a');
+    link.href = chrome.runtime.getURL('src/ui/settings.html#action-guards');
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = t('sp.guard_supervision.settings');
+    link.title = t('st.tab.advanced') + ' › ' + t('st.display.action_guards.label');
+    notice.append(text, link);
+    content.appendChild(notice);
+    schedulePersist();
+    scrollToBottom();
+  }
+  if (!choiceId || typeof choiceId !== 'string' || !Number.isInteger(tabId) || tabId <= 0
+      || !requestId || requestId !== assistantEl.dataset.runRequestId
+      || notice.dataset.guardResolution || notice.querySelector('.guard-supervision-actions')
+      || (notice.dataset.guardChoiceId && notice.dataset.guardChoiceId !== choiceId)) return;
+  notice.dataset.guardChoiceId = choiceId;
+  notice.dataset.tabId = String(tabId);
+  if (restored) return;
+  expireGuardSupervisionChoices(tabId, assistantEl, choiceId);
+  const actions = document.createElement('div');
+  actions.className = 'guard-supervision-actions';
+  for (const decision of ['disable', 'keep']) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.decision = decision;
+    button.textContent = t(decision === 'disable' ? 'sp.guard_supervision.continue' : 'sp.guard_supervision.keep');
+    button.addEventListener('click', async event => {
+      if (!event.isTrusted || button.disabled || !button.isConnected || notice.dataset.guardResolution) return;
+      if (currentAssistantEl !== assistantEl || assistantEl.dataset.runRequestId !== requestId
+          || !sameTabId(currentTabId, tabId) || !sameTabId(renderedTabId, tabId)
+          || localRunRequestIdForTab(tabId) !== requestId || isTabAbortRequested(tabId)
+          || clearedConversationRunRequestIds.has(requestId) || cancelledRunRecoveryRequestIds.has(requestId)) {
+        resolveGuardSupervisionChoice(notice, choiceId, 'expired');
+        return;
+      }
+      for (const option of actions.children) option.disabled = true;
+      let response;
+      try {
+        response = await sendToBackground('guard_supervision_response', { tabId, requestId, choiceId, decision });
+      } catch {
+        // The run may still be awaiting a choice. Reconcile with the
+        // background without sending or assuming either decision again.
+        if (notice.isConnected && !notice.dataset.guardResolution && sameTabId(currentTabId, tabId)) {
+          await restoreActiveRunState(tabId).catch(() => {});
+          if (actions.isConnected && !notice.dataset.guardResolution) {
+            for (const option of actions.children) option.disabled = false;
+          }
+        }
+        return;
+      }
+      if (!notice.isConnected) return;
+      const accepted = response?.accepted === true && (decision === 'keep' || response.disabled === true);
+      resolveGuardSupervisionChoice(notice, choiceId, accepted ? decision : 'expired');
+    });
+    actions.appendChild(button);
+  }
+  notice.querySelector('a').before(actions);
   schedulePersist();
   scrollToBottom();
+}
+
+function resolveGuardSupervisionChoice(notice, choiceId, decision) {
+  if (!choiceId || notice?.dataset.guardChoiceId !== choiceId
+      || !['disable', 'keep', 'expired'].includes(decision)
+      || (notice.dataset.guardResolution && notice.dataset.guardResolution !== 'expired')) return;
+  notice.dataset.guardResolution = decision;
+  notice.querySelector('.guard-supervision-actions')?.remove();
+  notice.querySelector('p').textContent = decision === 'disable' ? t('sp.guard_supervision.off')
+    : decision === 'keep' ? '✓ ' + t('sp.guard_supervision.keep') : t('sp.guard_supervision.expired');
+  schedulePersist();
+}
+
+function expireGuardSupervisionChoices(tabId, activeAssistant = null, activeChoiceId = '') {
+  for (const notice of messagesEl.querySelectorAll('.guard-supervision-notice[data-guard-choice-id]:not([data-guard-resolution])')) {
+    if (!sameTabId(notice.dataset.tabId, tabId)) continue;
+    if (activeAssistant?.contains(notice) && notice.dataset.guardChoiceId === activeChoiceId) continue;
+    resolveGuardSupervisionChoice(notice, notice.dataset.guardChoiceId, 'expired');
+  }
 }

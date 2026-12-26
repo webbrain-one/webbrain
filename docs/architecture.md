@@ -1029,12 +1029,24 @@ and whether an unclear deletion proceeds are answered on WebBrain's own cards
 with fixed choices, and a question the model asks, and whatever the user
 answers to it, approves neither.
 
-Plans and progress intents are the models' own reading of the request. No
-rule rewrites a plan from the request's words, an edited plan's expected items
-come only from its own expected-items line, and the items a repeated-action
-task leaves out ("everyone except alice") come from the intent model's
+Plans and progress intents are the models' own reading of the request. When
+the planner specifies following every account in a pasted list, the full and
+compact planners count distinct handle rows from the current user request
+before review. A first handle on the introductory line counts if marked with
+an @ or written as a domain. Ambiguous lists keep the planner's estimate.
+An edited plan's expected items come only from its own expected-items line.
+The items a repeated-action task leaves out ("everyone except alice") come from the intent model's
 `excludedTargets`. Ledger rows written before rows were stamped belong to the
 current task only when its classified intent allows the action they record.
+Long lists keep a digest of the full task alongside the bounded session
+preview so that lists with the same first accounts stay separate.
+For account actions, a batch of failures keeps untouched targets pending.
+A visit to a matching X or Bluesky profile can explain an unavailable
+account, but never proves that a follow or message was sent. An individual
+failure can also be recorded from a list page. A partial or failed result
+can leave accounts pending for a later run. An action already sent still
+needs its result checked.
+
 A click is recorded on the ledger when it lands on a row's own control, or
 when a model reads its label, in any language, as doing one of the run's
 allowed actions to an item (`progress_action`: it does the action, undoes it,
@@ -1578,6 +1590,20 @@ bypass detection. Chrome and Firefox share the same parsers and behavior.
 See `docs/providers-and-models.md`.
 
 ### Loop Detection (`agent.js`)
+
+The delivery checkpoint is separate from loop detection and the configured
+agent step limit. It counts individual observations, including parallel reads.
+After every four counted observations it asks the model to deliver an answer
+if possible. Interactive runs with terminal enforcement stop at 24 counted
+observations in Ask and eight in Act or Dev. The dispatcher uses the same
+limit to split parallel batches before dispatch. Managed and Compass runs
+retain advisory checkpoints.
+
+Ask tracks up to eight useful background reads per run in
+`collection-read-progress.js`. A new source or an unseen passage can spare
+one observation without clearing the accumulated count. The loop detector
+still checks each call. Both network readers use the same
+[search and continuation controls](agent-tools.md#background-research).
 
 Three independent detectors run after every tool call:
 
