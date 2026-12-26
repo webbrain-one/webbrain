@@ -137704,6 +137704,30 @@ function expectedMessageInfoRelativeTime() {
     .format(-1, 'minute');
 }
 
+test('message info, foreground and side chats, and sensitive trace notices are translated in both builds', async () => {
+  const { LANGUAGES } = await import('../src/chrome/src/ui/i18n.js');
+  const { default: english } = await import('../src/chrome/src/ui/locales/en.js');
+  const keys = [
+    'sp.message_info.sent', 'sp.message_info.speed', 'sp.message_info.tokens', 'sp.message_info.duration',
+    'sp.message_info.finish', 'sp.message_info.hint', 'sp.slash.btw', 'sp.slash.btw_disabled',
+    'sp.slash.foreground', 'tr.lossless.badge', 'tr.lossless.warning',
+  ];
+  for (const { code } of LANGUAGES) {
+    const { default: chromeCopy } = await import(`../src/chrome/src/ui/locales/${code}.js`);
+    const { default: firefoxCopy } = await import(`../src/firefox/src/ui/locales/${code}.js`);
+    for (const key of keys) {
+      const text = chromeCopy[key];
+      assert.ok(text?.trim(), `${code}: missing ${key}`);
+      assert.equal(firefoxCopy[key], text, `${code}: ${key} differs across browsers`);
+      assert.deepEqual(text.match(/\{\w+\}/g), english[key].match(/\{\w+\}/g), `${code}: ${key} parameters`);
+      if (code !== 'en' && !['sp.message_info.speed', 'sp.message_info.tokens', 'sp.message_info.duration'].includes(key)) {
+        assert.notEqual(text, english[key], `${code}: ${key} still in English`);
+      }
+    }
+    assert.match(chromeCopy['sp.slash.btw_disabled'], /\/btw/);
+  }
+});
+
 test('message info shows a click-time relative timestamp with an exact hover title', async () => {
   await withProcessTimeZone(MESSAGE_INFO_TEST_TIME_ZONE, async () => {
     for (const [label, rel] of [
