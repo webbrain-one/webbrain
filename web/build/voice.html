@@ -1,0 +1,68 @@
+<section class="voice-showcase" aria-labelledby="voice-title" data-chrome-only>
+  <header class="voice-intro">
+    <h1 id="voice-title">{{t:voice.title}}</h1>
+    <p>{{t:voice.intro}}</p>
+    <div class="voice-keys" dir="ltr">
+      <svg aria-hidden="true" viewBox="0 0 146 44" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path id="sound-wave" d="M3 21v2m8-4v6m8-8v10m8-7v4m8-9v14m8-18v22m8-26v30m8-24v18m8-14v10m8-8v6m8-12v18m8-27v36m8-30v24m8-19v14m8-11v8m8-12v16m8-13v10m8-6v2"/></svg>
+      <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd>
+      <svg aria-hidden="true" viewBox="0 0 146 44" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><use href="#sound-wave"/></svg>
+    </div>
+  </header>
+  <div class="voice-demos">
+    <div class="voice-choices">
+      <button type="button" aria-controls="chrome-video" aria-pressed="true">
+        <span class="voice-label">{{t:voice.chrome}} <span dir="ltr">0:14</span></span>
+        <q>{{t:voice.question}}</q>
+        <span class="voice-result">{{t:voice.answer}}</span>
+      </button>
+      <button type="button" aria-controls="companion-video" aria-pressed="false">
+        <span class="voice-label">{{t:voice.companion}} <span dir="ltr">0:08</span></span>
+        <q>{{t:voice.command}}</q>
+        <span class="voice-result">{{t:voice.result}}</span>
+      </button>
+    </div>
+    <div class="voice-stage">
+      <video id="chrome-video" data-release="4.87" aria-label="{{t:voice.chrome}} — {{t:voice.question}}" width="1600" height="900" controls playsinline preload="none" poster="/assets/voice/chrome.jpg" src="/assets/voice/chrome.mp4">
+        <track kind="captions" label="English" srclang="en" src="/assets/voice/chrome.vtt">
+        <a href="/assets/voice/chrome.mp4">{{t:voice.chrome}}</a>
+      </video>
+      <video id="companion-video" data-release="3.97" aria-label="{{t:voice.companion}} — {{t:voice.command}}" width="1600" height="900" controls playsinline preload="none" poster="/assets/voice/companion.jpg" src="/assets/voice/companion.mp4">
+        <track kind="captions" label="English" srclang="en" src="/assets/voice/companion.vtt">
+        <a href="/assets/voice/companion.mp4">{{t:voice.companion}}</a>
+      </video>
+      <button class="voice-play" type="button" aria-label="{{t:voice.play}}" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6a1.25 1.25 0 0 1 1.9-1.1l12 7.4a1.3 1.3 0 0 1 0 2.2l-12 7.4A1.25 1.25 0 0 1 7 19.4Z"/></svg>
+      </button>
+    </div>
+  </div>
+  <p class="voice-note">{{t:voice.note}}</p>
+</section>
+<section class="voice-setup" aria-labelledby="setup-title">
+  <h2 id="setup-title">{{t:voice.setup}}</h2>
+  <div class="voice-guides">
+    <div>
+      <h3>{{t:voice.browserTitle}}</h3>
+      <p>{{t:voice.browser}}</p>
+      <p>{{t:voice.draft}}</p>
+      <p>{{t:voice.compatibility}}</p>
+      <a class="voice-download" href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb"><img src="/assets/browser-chrome.svg" width="21" height="21" alt="">{{t:hero.cta.install}}</a>
+    </div>
+    <div>
+      <h3>{{t:voice.macTitle}}</h3>
+      <p>{{t:voice.mac}}</p>
+      <p>{{t:voice.finder}}</p>
+      <a class="voice-download" href="{{companion_path}}#download"><img src="/companion/assets/img/logo-128.png" width="22" height="22" alt="">{{t:desktop.companion.download}}</a>
+    </div>
+  </div>
+  <details id="windows">
+    <summary>{{t:voice.windowsTitle}}</summary>
+    <p>{{t:voice.windows}}</p>
+    <p>{{t:voice.windowsKeys}}</p>
+  </details>
+  <details>
+    <summary>{{t:voice.privacy}}</summary>
+    <p>{{t:voice.audio}}</p>
+    <p>{{t:voice.models}}</p>
+  </details>
+</section>
+<script src="/assets/voice/player.js"></script>

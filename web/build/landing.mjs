@@ -433,6 +433,26 @@ export function fillChrome(text, chrome, localeCode) {
     });
 }
 
+// Dedicated feature pages share the navigation, themes and metadata with the guides.
+export function renderLandingShell(template, {
+  chrome, localeCode, title, description, ogImage, twitterImage = ogImage,
+  width, height, structuredData, styles, extension = false, url, main,
+}) {
+  return fillChrome(template, chrome, localeCode)
+    .replace(/\{\{landing_title\}\}/g, () => esc(title))
+    .replace(/\{\{landing_description\}\}/g, () => esc(description))
+    .replace('{{landing_og_image}}', ogImage)
+    .replace('{{landing_twitter_image}}', twitterImage)
+    .replace('{{landing_image_size}}', `
+  <meta property="og:image:width" content="${width}">
+  <meta property="og:image:height" content="${height}">`)
+    .replace(/\{\{landing_jsonld\}\}/g, () => structuredData)
+    .replace(/\{\{landing_styles\}\}/g, () => styles)
+    .replace(/\{\{landing_nav_current\}\}/g, () => extension ? ' aria-current="page"' : '')
+    .replace(/\{\{page_url\}\}/g, () => url)
+    .replace(/\{\{landing_main\}\}/g, () => main);
+}
+
 /**
  * Every landing page for one locale, ready for applyTemplate():
  * [{ slug, path, html }]. `origin` is the site origin used for canonical URLs.
@@ -483,19 +503,14 @@ export function renderLandingPages(template, data, styles, {
       closing,
       renderRelated(page, data.pages, data.relatedTitle, pathCode),
     ]).filter(Boolean).join('\n\n');
-    const html = fillChrome(template, chrome, localeCode)
-      .replace(/\{\{landing_title\}\}/g, () => esc(page.metaTitle))
-      .replace(/\{\{landing_description\}\}/g, () => esc(page.metaDescription))
-      .replace('{{landing_og_image}}', ogImage)
-      .replace('{{landing_twitter_image}}', offline ? ogImage : origin + '/twitter-image.png')
-      .replace('{{landing_image_size}}', `
-  <meta property="og:image:width" content="${offline ? 1942 : 1200}">
-  <meta property="og:image:height" content="${offline ? 809 : 630}">`)
-      .replace(/\{\{landing_jsonld\}\}/g, () => renderJsonLd(page, url, ogImage, localeBcp47))
-      .replace(/\{\{landing_styles\}\}/g, () => [pageStyles, productComparisons && comparisonStyles].filter(Boolean).join('\n'))
-      .replace(/\{\{landing_nav_current\}\}/g, () => offline ? '' : ' aria-current="page"')
-      .replace(/\{\{page_url\}\}/g, () => url)
-      .replace(/\{\{landing_main\}\}/g, () => main);
+    const html = renderLandingShell(template, {
+      chrome, localeCode, title: page.metaTitle, description: page.metaDescription,
+      ogImage, twitterImage: offline ? ogImage : origin + '/twitter-image.png',
+      width: offline ? 1942 : 1200, height: offline ? 809 : 630,
+      structuredData: renderJsonLd(page, url, ogImage, localeBcp47),
+      styles: [pageStyles, productComparisons && comparisonStyles].filter(Boolean).join('\n'),
+      extension: !offline, url, main,
+    });
     return { slug: page.slug, path: landingPathFor(page.slug, pathCode), html };
   });
 }

@@ -16,6 +16,7 @@ Three modes control what the agent may do in the browser. Ask is read-only: it r
 
 ## Use WebBrain
 
+- [Voice input in Chrome and voice commands on Mac with WebBrain Companion](https://webbrain.one/voice/)
 - [Pick the mode before the prompt: Ask, Act, or Dev](https://webbrain.one/docs/#modes)
 - [Settings, explained section by section](https://webbrain.one/docs/settings/)
 - [Keyboard shortcuts, including starting a message with /ask, /act, or /dev](https://webbrain.one/docs/shortcuts/)

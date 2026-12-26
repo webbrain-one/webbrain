@@ -80,7 +80,7 @@ import {
   withSiteFooter,
 } from './site-footer.mjs';
 import { renderResearchPages, researchPathFor } from './research.mjs';
-import { renderLandingPages, landingPathFor, ENGLISH_CHROME, LANDING_CHROME_KEYS } from './landing.mjs';
+import { renderLandingShell, renderLandingPages, landingPathFor, ENGLISH_CHROME, LANDING_CHROME_KEYS } from './landing.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');           // web/
@@ -1148,6 +1148,8 @@ async function main() {
     indexStyles: researchIndexStyles,
   });
   const landingTemplate = await readFile(LANDING_TEMPLATE_PATH, 'utf8');
+  const voiceTemplate = await readFile(path.join(BUILD_DIR, 'voice.html'), 'utf8');
+  const voiceStyles = await readFile(path.join(BUILD_DIR, 'voice.css'), 'utf8');
   const landingData = JSON.parse(await readFile(LANDING_DATA_PATH, 'utf8'));
   const landingStyles = await readFile(LANDING_STYLES_PATH, 'utf8');
   const comparisonStyles = await readFile(path.join(BUILD_DIR, 'comparisons.css'), 'utf8');
@@ -1205,6 +1207,8 @@ async function main() {
     const raw = locale.isDefault
       ? en
       : JSON.parse(await readFile(path.join(LOCALES_DIR, `${locale.code}.json`), 'utf8'));
+    const voice = JSON.parse(await readFile(path.join(LOCALES_DIR, 'voice', locale.code + '.json'), 'utf8'));
+    for (const [key, value] of Object.entries(voice)) raw['voice.' + key] = value;
     validateFaqLocale(raw, locale.code);
     const missingDesktopKeys = desktopKeys.filter((key) => typeof raw[key] !== 'string' || !raw[key].trim());
     if (missingDesktopKeys.length) {
@@ -1249,6 +1253,21 @@ async function main() {
     }
     // Search-intent landing pages and video walkthroughs, in this locale.
     const localeChrome = chromeByLocale[locale.code];
+    const voicePath = landingPathFor('voice', locale.code);
+    const voiceUrl = SITE_ORIGIN + voicePath;
+    pages.push({
+      page: 'landing', slug: 'voice', outPath: path.join(ROOT, voicePath, 'index.html'),
+      source: renderLandingShell(landingTemplate, {
+        chrome: localeChrome, localeCode: locale.code, url: voiceUrl,
+        title: `${voice.title} | Chrome & WebBrain Companion`, description: voice.intro,
+        ogImage: SITE_ORIGIN + '/assets/voice/chrome.jpg', width: 1600, height: 900,
+        structuredData: serializeScriptJson({
+          '@context': 'https://schema.org', '@type': 'WebPage',
+          name: voice.title, description: voice.intro, inLanguage: locale.bcp47, url: voiceUrl,
+        }),
+        styles: voiceStyles, main: voiceTemplate,
+      }),
+    });
     const localizedUseCasePages = await renderUseCasesForLocale(
       landingTemplate, useCasesByLocale[locale.code], useCasesStyles, localeChrome, locale,
     );
@@ -1342,7 +1361,7 @@ async function main() {
     ...(WEBSITES_LAUNCHED
       ? LOCALES.filter((l) => l.isDefault || WEBSITES_LANGS.includes(l.code)).map((l) => ({ loc: websitesUrlFor(l), alternates: 'websites' }))
       : []),
-    ...landingData.pages.flatMap(({ slug }) => LOCALES.map((l) => ({
+    ...[...landingData.pages, { slug: 'voice' }].flatMap(({ slug }) => LOCALES.map((l) => ({
       loc: `${SITE_ORIGIN}${landingPathFor(slug, l.isDefault ? null : l.code)}`,
       alternates: 'landing',
       slug,
