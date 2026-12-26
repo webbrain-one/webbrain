@@ -244,4 +244,25 @@ export const permissionSkipTranslations = Object.freeze({
     'sp.perm.skip_dialog.close': 'Schließen und zurück',
     'sp.permissions.disabled_session_html': '⚠️ <strong>Berechtigungsabfragen sind DEAKTIVIERT, bis Sie den Browser beenden.</strong> WebBrain wird klicken, tippen, navigieren, JavaScript ausführen, hochladen, herunterladen, aufnehmen und zukünftige Aufgaben planen, ohne vorher zu fragen. Schalten Sie diese Option über die ⚠-Schaltfläche neben dem Mikrofon wieder ein.',
   },
+  // The remaining messages for these languages come from the base dictionaries.
+  az: {
+    'sp.perm.skip_dialog.body': 'WebBrain bu sorğuya icazə verəcək. Sonra bütün saytlarda, hətta məzmununu hücumçunun idarə edə biləcəyi səhifələrdə belə, soruşmadan klikləyəcək, mətn yazacaq, səhifələr arasında keçəcək, JavaScript işlədəcək, fayllar yükləyəcək və endirəcək, qeyd aparacaq və gələcək işləri planlaşdıracaq. Adını çəkmədiyiniz şəxsə nəsə göndərməzdən, nəyisə silməzdən, pul xərcləməzdən, giriş məlumatlarından istifadə etməzdən və ya seçmədiyiniz faylı əlavə etməzdən əvvəl təhlükəsizlik yoxlamaları yenə də bu əməliyyatı dayandıracaq və ya sizdən soruşacaq.',
+    'sp.permissions.disabled_session_html': '⚠️ <strong>Brauzerdən tam çıxana qədər icazə sorğuları SÖNDÜRÜLÜB.</strong> WebBrain əvvəlcədən soruşmadan klikləyəcək, mətn yazacaq, səhifələr arasında keçəcək, JavaScript işlədəcək, fayllar yükləyəcək və endirəcək, qeyd aparacaq və gələcək işləri planlaşdıracaq. Sorğuları mikrofonun yanındakı ⚠ düyməsi ilə yenidən aktivləşdirin.',
+  },
+  bg: {
+    'sp.perm.skip_dialog.body': 'WebBrain ще разреши тази заявка и след това ще щраква, въвежда текст, отваря страници, изпълнява JavaScript, качва и изтегля файлове, записва и насрочва бъдещи задачи без запитване на всеки сайт, дори на страници, чието съдържание може да се контролира от нападател. Защитите ще продължат да спират действието или да питат, преди програмата да изпрати нещо до непосочен получател, да изтрие нещо, да похарчи пари, да използва данни за вход или да прикачи файл, който не сте избрали.',
+    'sp.permissions.disabled_session_html': '⚠️ <strong>Запитванията за разрешения са ИЗКЛЮЧЕНИ, докато не излезете напълно от браузъра.</strong> WebBrain ще щраква, въвежда текст, отваря страници, изпълнява JavaScript, качва и изтегля файлове, записва и насрочва бъдещи задачи, без да пита. Включете запитванията отново от бутона ⚠ до микрофона.',
+  },
+  el: {
+    'sp.perm.skip_dialog.body': 'Το WebBrain θα εγκρίνει αυτό το αίτημα και στη συνέχεια θα κάνει κλικ, θα πληκτρολογεί, θα πλοηγείται, θα εκτελεί JavaScript, θα ανεβάζει και θα κατεβάζει αρχεία, θα κάνει εγγραφές και θα προγραμματίζει μελλοντικές εργασίες χωρίς να ρωτά σε κανέναν ιστότοπο, ακόμη και σε σελίδες των οποίων το περιεχόμενο μπορεί να ελέγχει κάποιος εισβολέας. Οι έλεγχοι ασφαλείας θα εξακολουθούν να σταματούν την ενέργεια ή να ζητούν επιβεβαίωση πριν η εφαρμογή στείλει κάτι σε άτομο που δεν κατονομάσατε, διαγράψει κάτι, ξοδέψει χρήματα, χρησιμοποιήσει διαπιστευτήρια ή επισυνάψει αρχείο που δεν επιλέξατε.',
+    'sp.permissions.disabled_session_html': '⚠️ <strong>Οι προτροπές για άδεια είναι ΑΠΕΝΕΡΓΟΠΟΙΗΜΕΝΕΣ μέχρι να κλείσετε εντελώς το πρόγραμμα περιήγησης.</strong> Το WebBrain θα κάνει κλικ, θα πληκτρολογεί, θα πλοηγείται, θα εκτελεί JavaScript, θα ανεβάζει και θα κατεβάζει αρχεία, θα κάνει εγγραφές και θα προγραμματίζει μελλοντικές εργασίες χωρίς να ρωτά. Ενεργοποιήστε ξανά τις προτροπές με το κουμπί ⚠ δίπλα στο μικρόφωνο.',
+  },
+  ka: {
+    'sp.perm.skip_dialog.body': 'WebBrain დააკმაყოფილებს ამ მოთხოვნას. შემდეგ ყველა საიტზე, მათ შორის გვერდებზე, რომელთა შინაარსსაც შესაძლოა თავდამსხმელი აკონტროლებდეს, უკითხავად დააწკაპუნებს, აკრეფს ტექსტს, გადავა სხვა გვერდებზე, გაუშვებს JavaScript-ს, ატვირთავს და ჩამოტვირთავს ფაილებს, გააკეთებს ჩანაწერებს და დაგეგმავს სამომავლო დავალებებს. უსაფრთხოების შემოწმებები კვლავ შეაჩერებს მოქმედებას ან დადასტურებას მოგთხოვთ, სანამ რამეს გაუგზავნის თქვენ მიერ დაუსახელებელ პირს, რამეს წაშლის, ფულს დახარჯავს, შესვლის მონაცემებს გამოიყენებს ან მიამაგრებს ფაილს, რომელიც თქვენ არ აგირჩევიათ.',
+    'sp.permissions.disabled_session_html': '⚠️ <strong>ნებართვის მოთხოვნები გამორთულია ბრაუზერიდან სრულად გასვლამდე.</strong> WebBrain უკითხავად დააწკაპუნებს, აკრეფს ტექსტს, გადავა სხვა გვერდებზე, გაუშვებს JavaScript-ს, ატვირთავს და ჩამოტვირთავს ფაილებს, გააკეთებს ჩანაწერებს და დაგეგმავს სამომავლო დავალებებს. მოთხოვნების ხელახლა ჩასართავად დააჭირეთ მიკროფონის გვერდით მდებარე ⚠ ღილაკს.',
+  },
+  ro: {
+    'sp.perm.skip_all': 'Omite toate cererile de permisiune (periculos)',
+    'sp.perm.skip_dialog.body': 'WebBrain va permite această cerere, apoi va da clic, va tasta, va naviga, va rula JavaScript, va încărca și descărca fișiere, va înregistra și va programa sarcini viitoare pe orice site fără să întrebe, inclusiv pe pagini al căror conținut poate fi controlat de un atacator. Verificările de siguranță vor opri în continuare acțiunea sau vor cere confirmare înainte de a trimite ceva unei persoane pe care nu ai numit-o, de a șterge ceva, de a cheltui bani, de a folosi date de autentificare sau de a atașa un fișier pe care nu l-ai ales.',
+  },
 });
