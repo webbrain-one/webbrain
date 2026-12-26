@@ -79,7 +79,7 @@ export default {
   "st.display.action_guards.desc": "Vérifie le destinataire et les actions importantes avant leur exécution. Si cette option est désactivée, le modèle décide quand envoyer, réessayer, supprimer ou publier. Les autorisations du site restent en vigueur. Prend effet à la prochaine exécution.",
   'st.providers.title': 'Nom du fournisseur',
   ...getGenerativeMediaCopy('fr'),
-  ...bidiCopy,
+  ...bidiCopy('fr'),
   ...cloudBridgeCopy,
   'sp.ui_scale.label': 'Zoom de l’interface de l’extension',
   'sp.ui_scale.decrease': 'Réduire le zoom de l’interface',

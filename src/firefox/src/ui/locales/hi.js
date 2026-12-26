@@ -77,7 +77,7 @@ export default {
   "st.display.action_guards.desc": "कार्रवाई से पहले प्राप्तकर्ता और महत्वपूर्ण कदमों की जाँच करता है। बंद करने पर मॉडल तय करता है कि भेजना, फिर से प्रयास करना, हटाना या प्रकाशित करना है। साइट की अनुमतियाँ लागू रहती हैं। अगली बार चलाने से प्रभावी होगा।",
   'st.providers.title': 'प्रदाता का नाम',
   ...getGenerativeMediaCopy('hi'),
-  ...bidiCopy,
+  ...bidiCopy('hi'),
   ...cloudBridgeCopy,
   'sp.ui_scale.label': 'एक्सटेंशन UI ज़ूम',
   'sp.ui_scale.decrease': 'एक्सटेंशन UI को छोटा करें',

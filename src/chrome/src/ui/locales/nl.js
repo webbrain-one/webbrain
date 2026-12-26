@@ -79,7 +79,7 @@ export default {
   "st.display.action_guards.desc": "Controleert de ontvanger en ingrijpende acties vooraf. Als dit uitstaat, beslist het model over verzenden, opnieuw proberen, verwijderen en publiceren. Sitemachtigingen blijven gelden. Geldt vanaf de volgende taak.",
   'st.providers.title': 'Providernaam',
   ...getGenerativeMediaCopy('nl'),
-  ...bidiCopy,
+  ...bidiCopy('nl'),
   ...cloudBridgeCopy,
   'sp.ui_scale.label': 'Zoom van extensie-interface',
   'sp.ui_scale.decrease': 'Extensie-interface uitzoomen',

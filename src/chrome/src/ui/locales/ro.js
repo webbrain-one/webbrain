@@ -7,7 +7,7 @@ import emergencyCopy from './emergency-copy.mjs';
 // Romanian (ro) — Limba română
 export default {
   ...getGenerativeMediaCopy('ro'),
-  ...bidiCopy,
+  ...bidiCopy('ro'),
   ...cloudBridgeCopy,
   ...apocalypseModeCopy,
   ...emergencyCopy,

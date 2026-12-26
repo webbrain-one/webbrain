@@ -77,7 +77,7 @@ export default {
   "st.display.action_guards.desc": "Kiểm tra người nhận và các hành động quan trọng trước khi thực hiện. Khi tắt, mô hình quyết định việc gửi, thử lại, xóa hoặc đăng. Quyền của trang web vẫn được áp dụng. Có hiệu lực từ lần chạy tiếp theo.",
   'st.providers.title': 'Tên nhà cung cấp',
   ...getGenerativeMediaCopy('vi'),
-  ...bidiCopy,
+  ...bidiCopy('vi'),
   ...cloudBridgeCopy,
   'sp.ui_scale.label': 'Thu phóng giao diện tiện ích',
   'sp.ui_scale.decrease': 'Thu nhỏ giao diện tiện ích',

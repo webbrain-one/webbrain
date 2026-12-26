@@ -77,7 +77,7 @@ export default {
   "st.display.action_guards.desc": "گیرنده و اقدام‌های مهم را پیش از اجرا بررسی می‌کند. با خاموش کردن این گزینه، مدل دربارهٔ ارسال، تلاش دوباره، حذف یا انتشار تصمیم می‌گیرد. مجوزهای سایت همچنان برقرارند. از اجرای بعدی اعمال می‌شود.",
   'st.providers.title': 'نام ارائه‌دهنده',
   ...getGenerativeMediaCopy('fa'),
-  ...bidiCopy,
+  ...bidiCopy('fa'),
   ...cloudBridgeCopy,
   'sp.ui_scale.label': 'بزرگ‌نمایی رابط کاربری افزونه',
   'sp.ui_scale.decrease': 'کاهش بزرگ‌نمایی رابط افزونه',

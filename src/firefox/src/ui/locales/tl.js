@@ -79,7 +79,7 @@ export default {
   "st.display.action_guards.desc": "Sinusuri ang tatanggap at mahahalagang aksyon bago isagawa. Kapag naka-off, ang modelo ang magpapasya kung magpapadala, susubok muli, magtatanggal, o maglalathala. May bisa pa rin ang mga pahintulot ng site. Magsisimula sa susunod na gawain.",
   'st.providers.title': 'Pangalan ng provider',
   ...getGenerativeMediaCopy('tl'),
-  ...bidiCopy,
+  ...bidiCopy('tl'),
   ...cloudBridgeCopy,
   'sp.ui_scale.label': 'Pag-zoom ng UI ng extension',
   'sp.ui_scale.decrease': 'Bawasan ang zoom ng UI ng extension',

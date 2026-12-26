@@ -76,7 +76,7 @@ export default {
   "st.imagegen.unavailable_output": "Τα αποθηκευμένα πολυμέσα δεν είναι διαθέσιμα.",
   "st.bidi.title": "Αξιόπιστος αυτοματισμός Firefox (πειραματικό)",
   "st.bidi.desc": "Χρησιμοποιήστε ένα τοπικό Companion για διαλόγους προγράμματος περιήγησης, αξιόπιστα κλικ, πληκτρολόγηση και μεταφορτώσεις αρχείων. Απαιτεί Node.js 22+ και Firefox με ενεργοποιημένο απομακρυσμένο αυτοματισμό.",
-  "st.bidi.setup_html": "Εγκαταστήστε το Companion με <code>node src/firefox-companion/install.mjs</code>. Επανεκκινήστε το Firefox με <code>--remote-debugging-port 9222</code>.",
+  "st.bidi.setup_html": "Για να εγκαταστήσετε το Companion, εκτελέστε την εντολή <code>node src/firefox-companion/install.mjs</code> από τον φάκελο του πηγαίου κώδικα του WebBrain. Επανεκκινήστε το Firefox με την επιλογή <code>--remote-debugging-port 9222</code>. Περιορίστε τη σύνδεση σε αυτόν τον υπολογιστή.",
   "st.bidi.enable": "Χρήση αξιόπιστου αυτοματισμού Firefox",
   "st.bidi.port": "Τοπική θύρα Firefox",
   "st.bidi.test": "Δοκιμή σύνδεσης",

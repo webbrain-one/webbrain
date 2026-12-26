@@ -75,7 +75,7 @@ export default {
   "st.display.action_guards.desc": "İşlemden önce alıcıyı ve önemli eylemleri denetler. Kapatırsanız gönderme, yeniden deneme, silme ve yayımlama kararını model verir. Site izinleri geçerlidir. Sonraki görevde uygulanır.",
   'st.providers.title': 'Sağlayıcı adı',
   ...getGenerativeMediaCopy('tr'),
-  ...bidiCopy,
+  ...bidiCopy('tr'),
   ...cloudBridgeCopy,
   'sp.ui_scale.label': 'Uzantı arayüzü yakınlaştırması',
   'sp.ui_scale.decrease': 'Uzantı arayüzünü uzaklaştır',

@@ -79,7 +79,7 @@ export default {
   "st.display.action_guards.desc": "执行前检查收件人和其他重要操作。关闭后，由模型决定是否发送、重试、删除或发布。网站权限仍然有效。下次运行时生效。",
   'st.providers.title': '服务商名称',
   ...getGenerativeMediaCopy('zh'),
-  ...bidiCopy,
+  ...bidiCopy('zh'),
   ...cloudBridgeCopy,
   'sp.ui_scale.label': '插件界面缩放',
   'sp.ui_scale.decrease': '缩小插件界面',
