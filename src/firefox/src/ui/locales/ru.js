@@ -973,7 +973,7 @@ export default {
   'sp.slash.clear_scratchpad': 'Очистить текущий блокнот',
   'sp.slash.allow_api': 'Разрешить изменения API для этого разговора',
   'sp.slash.foreground': 'Run this task in the foreground for visual compatibility',
-  'sp.slash.dangerously_skip_permissions': 'Disable permission prompts globally',
+  'sp.slash.dangerously_skip_permissions': 'Отключить запросы разрешений глобально',
   'sp.slash.compact': 'Сжать контекст этого разговора',
   'sp.slash.verbose': 'Переключить подробный или компактный вид инструментов',
   'sp.slash.reset': 'Очистить этот разговор',
