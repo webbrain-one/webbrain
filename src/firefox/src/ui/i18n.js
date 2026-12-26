@@ -205,10 +205,11 @@ export async function setLocale(code) {
   if (!DICTS[code] || code === currentLocale) return;
   currentLocale = code;
   try { localStorage.setItem(LS_KEY, code); } catch { /* ignore */ }
-  // Mirror to browser storage so other extension pages pick it up.
-  await writeLocale(code);
+  // Render and announce the same choice even if a later selection beats the storage write.
+  const mirrored = writeLocale(code);
   applyDOMTranslations(document);
   document.dispatchEvent(new CustomEvent('wb-locale-changed', { detail: { code } }));
+  return mirrored;
 }
 
 export function t(key, params) {

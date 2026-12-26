@@ -21,7 +21,14 @@ for (const build of ['chrome', 'firefox']) {
       partial, read, write, timeout = false }) {
       const writes = [];
       const root = {};
-      install('document', { documentElement: root, querySelectorAll: () => [], dispatchEvent() {} });
+      const changes = [];
+      install('document', {
+        documentElement: root,
+        querySelectorAll: () => [],
+        dispatchEvent(event) {
+          if (event.type === 'wb-locale-changed') changes.push([event.detail.code, root.lang]);
+        },
+      });
       install(apiName === 'chrome' ? 'browser' : 'chrome', partial);
       install('navigator', { language: nav[0], languages: nav });
       install('localStorage', {
@@ -52,7 +59,7 @@ for (const build of ['chrome', 'firefox']) {
       const mod = await import(`../src/${build}/src/ui/i18n.js?case=${++run}`);
       assert.equal(root.lang, mod.getLocale());
       assert.equal(cached, timeout ? '' : root.lang);
-      return { ...root, writes, t: mod.t, mod, listener, cache: () => cached };
+      return { ...root, writes, changes, t: mod.t, mod, listener, cache: () => cached };
     }
 
     const first = await load({ ui: 'tr-TR', preferred: ['de'], nav: ['en-US'] });
@@ -77,6 +84,21 @@ for (const build of ['chrome', 'firefox']) {
     const pendingWrite = await load({ ui: 'pt-BR', write: never });
     assert.equal(pendingWrite.lang, 'pt');
     assert.deepEqual(pendingWrite.writes, ['pt']);
+
+    // A slow storage mirror must not delay the picker or announce an obsolete choice.
+    let release;
+    const slow = new Promise(resolve => { release = resolve; });
+    const manual = await load({ saved: 'en', write: () => slow });
+    const firstChoice = manual.mod.setLocale('ar');
+    assert.equal(document.documentElement.dir, 'rtl');
+    assert.deepEqual(manual.changes, [['ar', 'ar']]);
+    const secondChoice = manual.mod.setLocale('tr');
+    assert.equal(document.documentElement.dir, 'ltr');
+    assert.equal(manual.cache(), 'tr');
+    release();
+    await Promise.all([firstChoice, secondChoice]);
+    assert.deepEqual(manual.writes, ['ar', 'tr']);
+    assert.deepEqual(manual.changes, [['ar', 'ar'], ['tr', 'tr']]);
 
     for (const operation of ['storage', 'languages']) {
       let finish;
