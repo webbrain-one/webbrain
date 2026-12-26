@@ -1491,9 +1491,9 @@ dory serve --allow-origin chrome-extension://ljhijonmfahplgbbacgcfnaihbjljhhb
 For an unpacked Chrome build, replace the ID with the one shown in
 `chrome://extensions`. For Firefox, use `--allow-origin moz-extension://<uuid>`
 with the extension's UUID from `about:debugging#/runtime/this-firefox`. Without
-the option, **Load Models** still works, because Chrome sends no `Origin` with
-it, but **Test Connection** and chat fail with a 403 that names the command to
-use.
+the option, **Test Connection** and chat fail with a 403 that names the command
+to use. **Load Models** still works in Chrome, which sends no `Origin` with it.
+Firefox can send one there too, so set the option before you load the models.
 
 Open **Settings → Models → LLM → dory2-metal (Local)**, click **Test
 Connection**, then **Select for chat**. The server URL, the model `dory2-4b` and
