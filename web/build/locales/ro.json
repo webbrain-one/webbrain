@@ -254,7 +254,7 @@
   "mcp.step1_title": "Cere-i agentului tău să îl configureze",
   "mcp.step1_body": "Lipește acest prompt în chatul agentului din terminal sau IDE. Funcționează cu Claude Code, Codex, Cursor, OpenCode și alți clienți stdio MCP.",
   "mcp.terminal": "Terminal",
-  "mcp.prompt": "Read https://webbrain.one/docs/mcp/ and set up the WebBrain MCP server for me.",
+  "mcp.prompt": "Citește https://webbrain.one/docs/mcp/ și configurează pentru mine serverul MCP WebBrain.",
   "mcp.copy": "Copiază",
   "mcp.copied": "Copiat",
   "mcp.step2_title": "Întreabă în același chat",
