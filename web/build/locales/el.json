@@ -254,7 +254,7 @@
   "mcp.step1_title": "Ζητήστε από τον πράκτορά σας να το ρυθμίσει",
   "mcp.step1_body": "Επικολλήστε αυτό το prompt στη συνομιλία του πράκτορά σας στο τερματικό ή στο IDE. Λειτουργεί με Claude Code, Codex, Cursor, OpenCode και άλλους stdio MCP πελάτες.",
   "mcp.terminal": "Τερματικό",
-  "mcp.prompt": "Read https://webbrain.one/docs/mcp/ and set up the WebBrain MCP server for me.",
+  "mcp.prompt": "Διάβασε το https://webbrain.one/docs/mcp/ και ρύθμισε για μένα τον διακομιστή MCP του WebBrain.",
   "mcp.copy": "Αντιγραφή",
   "mcp.copied": "Αντιγράφηκε",
   "mcp.step2_title": "Ρωτήστε στην ίδια συνομιλία",

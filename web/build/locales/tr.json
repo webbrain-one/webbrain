@@ -288,7 +288,7 @@
   "compare.cell.local_llm_yes": "llama.cpp, Ollama",
   "compare.cell.local_llm_no": "Hayır — yalnızca Claude",
   "compare.row.multi_provider": "Çoklu sağlayıcı",
-  "compare.cell.multi_provider_yes": "All OpenAI-compatible endpoints",
+  "compare.cell.multi_provider_yes": "OpenAI uyumlu tüm API uç noktaları",
   "compare.cell.multi_provider_no": "Yalnızca Claude",
   "compare.cell.yes": "Evet",
   "compare.cell.no": "Hayır",

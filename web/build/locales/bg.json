@@ -254,7 +254,7 @@
   "mcp.step1_title": "Помолете агента си да го настрои",
   "mcp.step1_body": "Поставете тази заявка в чата на агента си в терминала или IDE. Работи с Claude Code, Codex, Cursor, OpenCode и други stdio MCP клиенти.",
   "mcp.terminal": "Терминал",
-  "mcp.prompt": "Read https://webbrain.one/docs/mcp/ and set up the WebBrain MCP server for me.",
+  "mcp.prompt": "Прочети https://webbrain.one/docs/mcp/ и настрой MCP сървъра на WebBrain за мен.",
   "mcp.copy": "Копирай",
   "mcp.copied": "Копирано",
   "mcp.step2_title": "Попитайте в същия чат",
