@@ -510,6 +510,7 @@ class BaseLLMProvider {
 | `osaurus`            | `openai`       | local    | (required)                                                         | Off / manual toggle             |
 | `jan`                | `openai`       | local    | (loaded model)                                                     | Yes (default on)                |
 | `rapidmlx`           | `openai`       | local    | (required)                                                         | Off / manual toggle             |
+| `dory2metal`         | `openai`       | local    | `dory2-4b`                                                         | No                              |
 | `vllm`               | `openai`       | local    | (loaded model)                                                     | Yes (default on)                |
 | `sglang`             | `openai`       | local    | (loaded model)                                                     | Yes (default on)                |
 | `localai`            | `openai`       | local    | (loaded model)                                                     | Auto metadata / override        |
@@ -550,7 +551,7 @@ WebBrain also ships 131 disabled-by-default provider cards. Most are sourced
 from the OpenCode provider catalog snapshot at commit
 `62e4641235d7847dadc60da37cca8a023dd54fc1`; provider-specific additions use
 their official API documentation. Together with the original cards,
-Settings → Models → LLM lists **166 built-in providers on Chromium** and **165
+Settings → Models → LLM lists **167 built-in providers on Chromium** and **166
 on Firefox**. The difference is the Chromium-only in-browser WebGPU runtime.
 
 **Inception (`inception`):** The [direct Mercury API and dashboard](https://docs.inceptionlabs.ai/support/wind-down) remain available through December 28, 2026. After that, `https://api.inceptionlabs.ai/v1` will stop serving requests. Save any needed records from the dashboard before the shutdown. WebBrain does not change saved provider settings or custom endpoints automatically.
@@ -1192,8 +1193,8 @@ WebBrain classifies providers by primary topology (`local`, `cloud`, `router`)
 plus **Private** and **Uncensored** capability traits in Settings → Models → LLM:
 
 - **Private** covers pure on-device local runtimes (`llamacpp`, `ollama`, `ods`,
-  `lmstudio`, `osaurus`, `jan`, `rapidmlx`, `vllm`, `sglang`, `localai`,
-  `gpt4all`, `unsloth`, `webgpu`, `strata`) as well as hardware-attested TEE,
+  `lmstudio`, `osaurus`, `jan`, `rapidmlx`, `dory2metal`, `vllm`, `sglang`,
+  `localai`, `gpt4all`, `unsloth`, `webgpu`, `strata`) as well as hardware-attested TEE,
   encrypted proxy, and explicit zero-data-retention / no-logs endpoints
   (`privatemode-ai`, `maple`, `nearai`, `venice`, `phala`, `redpill`, `dagon`,
   `lebrel`, `unrestricted-sh`, `lutheos`, `lyber`, `silkcompute`,
@@ -1421,6 +1422,7 @@ require their configured client keys:
 - **Osaurus**: `http://127.0.0.1:1337/v1` — `osaurus serve --port 1337` on macOS
 - **Jan**: `http://localhost:1337/v1` — Jan's local OpenAI-compatible API server
 - **Rapid-MLX**: `http://127.0.0.1:8000/v1` — local inference on Apple Silicon Macs
+- **dory2-metal**: `http://127.0.0.1:8427/v1` — NVIDIA's Dory2.0-4B on Apple Silicon Macs
 - **vLLM**: `http://localhost:8000/v1` — vLLM's OpenAI-compatible server
 - **SGLang**: `http://localhost:30000/v1` — SGLang's OpenAI-compatible server
 - **LocalAI**: `http://localhost:8080/v1` — LocalAI's OpenAI-compatible server
@@ -1471,6 +1473,42 @@ Rapid-MLX shares its default port with other engines. Choose a different port
 with `--port` and update the server URL when needed. WebBrain does not identify
 unknown port-8000 servers as Rapid-MLX during automatic onboarding; configure
 its settings card explicitly.
+
+#### dory2-metal
+
+[dory2-metal](https://github.com/maralski/dory2-metal) runs NVIDIA's
+[Nemotron-Labs Dory2.0-4B](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16)
+on the GPU of Apple Silicon Macs. Install it, download the model once (8.2 GB,
+of which 4 GB stay on disk), and start the server with WebBrain's Chrome Web
+Store origin allowed:
+
+```bash
+brew install maralski/tap/dory2-metal
+dory pull
+dory serve --allow-origin chrome-extension://ljhijonmfahplgbbacgcfnaihbjljhhb
+```
+
+For an unpacked Chrome build, replace the ID with the one shown in
+`chrome://extensions`. For Firefox, use `--allow-origin moz-extension://<uuid>`
+with the extension's UUID from `about:debugging#/runtime/this-firefox`. Without
+the option, **Load Models** still works, because Chrome sends no `Origin` with
+it, but **Test Connection** and chat fail with a 403 that names the command to
+use.
+
+Open **Settings → Models → LLM → dory2-metal (Local)**, click **Test
+Connection**, then **Select for chat**. The server URL, the model `dory2-4b` and
+its 65,536-token context window are already filled in, and no API key is needed
+unless you started the server with `--api-key`.
+
+`dory2-4b` runs the middle of the network four times per token. `dory2-4b-k1`,
+`-k2` and `-k3` run it fewer times: they are faster and make more mistakes. For
+a 4B model the card starts with the **Compact** prompt tier and **Low**
+reasoning effort (**Advanced Model Compatibility**). Both can be raised, which
+makes every step slower. The first request after a server start takes longest,
+because the model has to read about 12,000 tokens of WebBrain's instructions:
+between half a minute and a minute and a half on an M3 Max, longer on smaller
+Macs. The server then remembers them. The model reads text only, and English is
+the one language NVIDIA lists as supported.
 
 #### Osaurus
 
@@ -1598,7 +1636,7 @@ OLLAMA_ORIGINS="chrome-extension://*,moz-extension://*" ./ollama serve
 
 **Streaming.** Local streaming is primarily a runtime/server capability, not a
 property of the GGUF or other model weights. Interactive Ask streaming is
-enabled for llama.cpp, Ollama, LM Studio, Osaurus, Jan, vLLM, SGLang, current LocalAI,
+enabled for llama.cpp, Ollama, LM Studio, Osaurus, Jan, dory2-metal, vLLM, SGLang, current LocalAI,
 and Unsloth Studio
 through their OpenAI-compatible Chat Completions endpoints. Each parser requires
 `[DONE]`; safe network/read, malformed-frame, and premature-EOF failures
@@ -1609,7 +1647,7 @@ template/parser, and a current runtime version (LocalAI added tool streaming in
 
 **Context window.** Size the loaded context for the selected prompt tier, its tool schemas, the live page/history and the requested output. **16k is a local configuration fallback, not a reliable minimum for every tier.** Current Mid and Full agent prompts can exceed that window before useful history accumulates. Use a larger loaded window for these tiers; the quality audit verified a Full-tier 64K run with real compaction and restarts. A smaller Compact setup needs its own sizing check and offers fewer tools, including no native long-chat tool set. Automatically summarizing old history cannot shrink the fixed prompt or schemas, and the character-based estimate is not an exact model tokenizer.
 
-The agent reads `provider.contextWindow` (`providers/base.js`) to drive auto-compaction. When no value is configured, local providers default to **16k** (the Local OpenAI-compatible Proxy to **64k**); cloud/router defaults depend on the known model, with a category fallback of 128k. **Test connection** / **Load models** auto-detect for **llama.cpp**, **ODS**, **Ollama**, **LM Studio**, **vLLM**, **SGLang**, **LocalAI** and the **Local OpenAI-compatible Proxy** when reported (llama.cpp / ODS `GET /props` `n_ctx`, Ollama `GET /api/ps` live context then `/api/show` `num_ctx`, LM Studio `/api/v0/models` `loaded_context_length`, vLLM / SGLang `/v1/models` `max_model_len`, LocalAI model config `context_size`, the proxy as described in the [subscription proxy guide](#subscription-proxy-guide-easycliproxyapi--cliproxyapi)). Detection refreshes the local fallback; it shrinks a larger manual override only from live/runtime context (not from Ollama `/api/show` alone). Jan / GPT4All / Unsloth Studio do not auto-detect yet. Set `config.contextWindow` to match the server's actual loaded window; increasing the setting alone does not enlarge the model server's context.
+The agent reads `provider.contextWindow` (`providers/base.js`) to drive auto-compaction. When no value is configured, local providers default to **16k** (the Local OpenAI-compatible Proxy to **64k**); cloud/router defaults depend on the known model, with a category fallback of 128k. **Test connection** / **Load models** auto-detect for **llama.cpp**, **ODS**, **Ollama**, **LM Studio**, **vLLM**, **SGLang**, **dory2-metal**, **LocalAI** and the **Local OpenAI-compatible Proxy** when reported (llama.cpp / ODS `GET /props` `n_ctx`, Ollama `GET /api/ps` live context then `/api/show` `num_ctx`, LM Studio `/api/v0/models` `loaded_context_length`, vLLM / SGLang / dory2-metal `/v1/models` `max_model_len`, LocalAI model config `context_size`, the proxy as described in the [subscription proxy guide](#subscription-proxy-guide-easycliproxyapi--cliproxyapi)). Detection refreshes the local fallback; it shrinks a larger manual override only from live/runtime context (not from Ollama `/api/show` alone). Jan / GPT4All / Unsloth Studio do not auto-detect yet. Set `config.contextWindow` to match the server's actual loaded window; increasing the setting alone does not enlarge the model server's context.
 
 ### Prompt/tool tiers and modes
 
@@ -1618,7 +1656,7 @@ Provider tier and conversation mode are separate knobs:
 - **Tier** (`compact | mid | full`) is a provider setting. It controls which Act-system prompt and normal browser-agent tool subset the model receives.
 - **Mode** (`ask | act | dev`) is selected by the user per conversation/message. It controls whether the request is read-only, normal browser action, or developer/page-inspection work.
 
-`provider.promptTier` resolves the active tier (`providers/prompt-tier.js`, also read by the settings page's tier menu and Lean mode). Cloud providers are forced to Full. Local providers default to Mid. OpenRouter/router providers default to Full unless explicitly changed. Existing configs that still set the legacy `useCompactPrompt` boolean map to Compact. The two local relays to the cloud, WebBrain Companion and the Local OpenAI-compatible Proxy, default to Full: they serve cloud subscription models, not a model on this computer. Their stored tier counts only once the user picked it in the tier menu (`promptTierChosen`), because the settings page used to save the menu's Mid with every local provider.
+`provider.promptTier` resolves the active tier (`providers/prompt-tier.js`, also read by the settings page's tier menu and Lean mode). Cloud providers are forced to Full. Local providers default to Mid; the WebGPU and dory2-metal cards ship with Compact, because they run small models. OpenRouter/router providers default to Full unless explicitly changed. Existing configs that still set the legacy `useCompactPrompt` boolean map to Compact. The two local relays to the cloud, WebBrain Companion and the Local OpenAI-compatible Proxy, default to Full: they serve cloud subscription models, not a model on this computer. Their stored tier counts only once the user picked it in the tier menu (`promptTierChosen`), because the settings page used to save the menu's Mid with every local provider.
 
 | Tier      | Intended model class                 | Normal tool surface                                                                                                                                                                    |
 | --------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
