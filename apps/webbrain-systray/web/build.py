@@ -14,10 +14,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-LANGUAGES = json.loads((REPO / "web/build/languages.json").read_text(encoding="utf-8"))
+SITE_LANGUAGES = json.loads((REPO / "web/build/languages.json").read_text(encoding="utf-8"))
 
 SITE = "https://webbrain.one/companion"  # where the pages are published
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 RELEASES = "https://github.com/webbrain-one/webbrain/releases"
 SOURCE = "https://github.com/webbrain-one/webbrain/tree/main/apps/webbrain-systray"
 DL = f"{RELEASES}/download/systray-v{VERSION}/WebBrain-Companion-{VERSION}-"
@@ -252,6 +252,10 @@ T = {
         "foot_nav": "Bağlantılar",
     },
 }
+
+# Keep the main site's order and only link to translated Companion pages.
+COMPANION_LOCALES = set(T) | {path.stem for path in (HERE / "locales").glob("*.json")}
+LANGUAGES = [locale for locale in SITE_LANGUAGES if locale["code"] in COMPANION_LOCALES]
 
 D1_ASK = r"""curl http://127.0.0.1:8327/companion/v1/decide \
   -H "Content-Type: application/json" \
