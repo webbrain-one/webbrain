@@ -75,6 +75,7 @@ func AuthDir() string     { return filepath.Join(Config(), "auths") }
 func ProxyConfig() string { return filepath.Join(Config(), "proxy.yaml") }
 func Settings() string    { return filepath.Join(Config(), "companion.json") }
 func LockFile() string    { return filepath.Join(Config(), "companion.lock") }
+func Runtime() string     { return filepath.Join(Config(), "companion.runtime.json") }
 func Logs() string        { return filepath.Join(Data(), "logs") }
 func Models() string      { return filepath.Join(Data(), "models") }
 func Runtimes() string    { return filepath.Join(Data(), "runtimes") }

@@ -35,21 +35,11 @@ import (
 
 var version = "0.5.0-dev"
 
-type runtimeInfo struct {
-	PID  int `json:"pid"`
-	Port int `json:"port"`
-}
-
-func runtimeFile() string { return filepath.Join(paths.Config(), "companion.runtime.json") }
-
 // existingInstance finds a companion that is already running for this user.
 func existingInstance(s settings.Settings) (int, bool) {
 	ports := []int{s.Port}
-	if data, err := os.ReadFile(runtimeFile()); err == nil {
-		var ri runtimeInfo
-		if json.Unmarshal(data, &ri) == nil && ri.Port > 0 && ri.Port != ports[0] {
-			ports = append([]int{ri.Port}, ports...)
-		}
+	if ri, err := instance.ReadRuntime(); err == nil && ri.Port > 0 && ri.Port != ports[0] {
+		ports = append([]int{ri.Port}, ports...)
 	}
 	client := &http.Client{Timeout: 1500 * time.Millisecond}
 	for _, p := range ports {
@@ -96,11 +86,12 @@ func waitForInstance(timeout time.Duration) (int, settings.Settings, bool) {
 // that route get a browser app window, as before.
 func showRunningPanel(port int, s settings.Settings) {
 	pid := 0
-	if data, err := os.ReadFile(runtimeFile()); err == nil {
-		var ri runtimeInfo
-		if json.Unmarshal(data, &ri) == nil && ri.Port == port {
-			pid = ri.PID
+	if ri, err := instance.ReadRuntime(); err == nil && ri.Port == port {
+		if ri.CLIKey != "" {
+			fmt.Fprintln(os.Stderr, "WebBrain Companion is running in the terminal. Stop wbc before opening the desktop app.")
+			return
 		}
+		pid = ri.PID
 	}
 	panelwin.AllowForeground(pid)
 	req, err := http.NewRequest(http.MethodPost, fmt.Sprintf("http://127.0.0.1:%d/companion/api/panel", port), nil)
@@ -217,7 +208,7 @@ func main() {
 	instanceLock, err := acquireLock(paths.LockFile(), timeout)
 	if errors.Is(err, instance.ErrHeld) {
 		if port, s, ok := waitForInstance(15 * time.Second); ok {
-			if !*background {
+			if !*background && !*headless {
 				showRunningPanel(port, s)
 			}
 			return
@@ -251,8 +242,7 @@ func main() {
 		a.Quit = tray.Quit
 	}
 	writeRuntime := func(port int) {
-		data, _ := json.Marshal(runtimeInfo{PID: os.Getpid(), Port: port})
-		_ = os.WriteFile(runtimeFile(), data, 0o600)
+		_ = instance.WriteRuntime(port, "")
 	}
 	a.OnProxyStart = writeRuntime
 	startErr := a.Start()
@@ -280,7 +270,7 @@ func main() {
 		shutdownOnce.Do(func() {
 			panelwin.Close()
 			a.Shutdown()
-			_ = os.Remove(runtimeFile())
+			_ = os.Remove(paths.Runtime())
 			if a.RestartPending() {
 				// An installed update takes over this process (macOS, Linux).
 				// It runs here because the macOS tray ends the process right

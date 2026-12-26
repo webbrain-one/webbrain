@@ -36,9 +36,9 @@ go run github.com/tc-hib/go-winres@v0.3.3 simply \
   --copyright "Copyright 2026 Emre Sokullu" --original-filename "WebBrainCompanion.exe" \
   --arch amd64,arm64 --out rsrc
 
-build() { # goos goarch out [extra ldflags]
-  echo "==> $1/$2"
-  GOOS="$1" GOARCH="$2" go build -trimpath -ldflags "$LDFLAGS ${4:-}" -o "$3" .
+build() { # goos goarch out [extra ldflags] [package]
+  echo "==> $1/$2 ${5:-.}"
+  GOOS="$1" GOARCH="$2" go build -trimpath -ldflags "$LDFLAGS ${4:-}" -o "$3" "${5:-.}"
 }
 
 sign_windows() {
@@ -92,6 +92,28 @@ for arch in amd64 arm64; do
   cp assets/icons/app-256.png "$dir/webbrain-companion.png"
   cp README.md LICENSE "$dir/"
   tar -C "$STAGE/linux-$label" -czf "$DIST/$NAME-linux-$label.tar.gz" webbrain-companion
+done
+
+# Ship the CLI separately. Windows needs the console subsystem, and a
+# single-architecture Mac binary keeps each terminal download small.
+for arch in amd64 arm64; do
+  label=$([ "$arch" = amd64 ] && echo x64 || echo arm64)
+  dir="$STAGE/cli-$label"
+  mkdir -p "$dir"
+  cp CLI.md LICENSE THIRD_PARTY_NOTICES.md "$dir/"
+  build windows "$arch" "$dir/wbc.exe" "" ./cmd/wbc
+  sign_windows "$dir/wbc.exe"
+  archive="$DIST/$NAME-cli-windows-$label.zip"
+  (cd "$dir" && rm -f "$archive" && zip -q "$archive" wbc.exe CLI.md LICENSE THIRD_PARTY_NOTICES.md)
+  build darwin "$arch" "$dir/wbc" "" ./cmd/wbc
+  if command -v codesign >/dev/null 2>&1; then
+    codesign --force -s - "$dir/wbc"
+  elif [ -n "${RCODESIGN:-}" ]; then
+    "$RCODESIGN" sign "$dir/wbc" >/dev/null
+  fi
+  tar -C "$dir" -czf "$DIST/$NAME-cli-macos-$label.tar.gz" wbc CLI.md LICENSE THIRD_PARTY_NOTICES.md
+  build linux "$arch" "$dir/wbc" "" ./cmd/wbc
+  tar -C "$dir" -czf "$DIST/$NAME-cli-linux-$label.tar.gz" wbc CLI.md LICENSE THIRD_PARTY_NOTICES.md
 done
 
 rm -rf "$STAGE"

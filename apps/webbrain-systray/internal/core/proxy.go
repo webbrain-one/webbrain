@@ -48,6 +48,9 @@ type LocalUpstream struct {
 // Options configure one run of the proxy.
 type Options struct {
 	PreferredPort int
+	// LocalPassword lets the terminal server authenticate a second wbc
+	// process. Desktop builds leave it empty for an in-memory password.
+	LocalPassword string
 	// Host is the listen address: 127.0.0.1 (this computer only, the default)
 	// or 0.0.0.0 (other devices on the network too).
 	Host string
@@ -129,6 +132,13 @@ func (p *Proxy) Running() bool {
 	default:
 		return true
 	}
+}
+
+// Done closes when this run of the service exits.
+func (p *Proxy) Done() <-chan struct{} {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	return p.done
 }
 
 // LastError returns the error the service last exited with, if any.
@@ -222,8 +232,16 @@ func (p *Proxy) Start(opts Options) error {
 		return fmt.Errorf("load proxy config: %w", err)
 	}
 	gin.SetMode(gin.ReleaseMode)
-	pass := settings.RandomSecret()
+	pass := opts.LocalPassword
+	if pass == "" {
+		pass = settings.RandomSecret()
+	}
 	healthToken := settings.RandomSecret()
+	if opts.LocalPassword != "" {
+		// An attaching terminal checks the listener before sending its
+		// per-run password. A stale runtime file may name a reused port.
+		healthToken = settings.InstanceID(pass)
+	}
 	routes := opts.Routes
 	svc, err := cliproxy.NewBuilder().
 		WithConfig(cfg).

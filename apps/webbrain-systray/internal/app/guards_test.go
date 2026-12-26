@@ -8,6 +8,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"github.com/esokullu/webbrain-systray/internal/access"
 	"github.com/esokullu/webbrain-systray/internal/paths"
 	"github.com/esokullu/webbrain-systray/internal/settings"
 )
@@ -16,12 +17,12 @@ func TestLocalHost(t *testing.T) {
 	ok := []string{"127.0.0.1:8327", "localhost:8327", "[::1]:8327", "127.0.0.1", "localhost", "app.localhost:8327"}
 	bad := []string{"evil.example:8327", "127.0.0.1.evil.example", "localhost.evil.example:8327", "192.168.1.5:8327", ""}
 	for _, h := range ok {
-		if !localHost(h) {
+		if !access.LocalHost(h) {
 			t.Errorf("%q rejected", h)
 		}
 	}
 	for _, h := range bad {
-		if localHost(h) {
+		if access.LocalHost(h) {
 			t.Errorf("%q accepted", h)
 		}
 	}
@@ -129,7 +130,7 @@ func TestLocalClientAllowed(t *testing.T) {
 		if c.site != "" {
 			r.Header.Set("Sec-Fetch-Site", c.site)
 		}
-		if got := localClientAllowed(r); got != c.want {
+		if got := access.LocalClientAllowed(r); got != c.want {
 			t.Errorf("Origin %q Sec-Fetch-Site %q: allowed=%v, want %v", c.origin, c.site, got, c.want)
 		}
 	}
@@ -144,7 +145,7 @@ func TestAccessMiddleware(t *testing.T) {
 	}
 	a := &App{Store: store, internalKey: "internal"}
 	e := gin.New()
-	e.Use(a.access)
+	e.Use(a.modelAccess())
 	e.GET("/v1/models", func(c *gin.Context) { c.String(http.StatusOK, c.GetHeader("Authorization")) })
 	e.GET("/anthropic/callback", func(c *gin.Context) { c.String(http.StatusOK, "callback") })
 
