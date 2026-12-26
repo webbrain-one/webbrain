@@ -144,6 +144,7 @@
     "tldts": "7.4.10"
   },
   "overrides": {
+    "glob@^13": "^14.0.6",
     "draft-js": {
       "immutable": "$immutable"
     }
