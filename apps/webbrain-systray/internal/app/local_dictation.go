@@ -8,9 +8,9 @@ import (
 	"github.com/esokullu/webbrain-systray/internal/i18n"
 )
 
-// Literal dictation has no command interpreter, preconnection, browser,
+// LocalDictation has no command interpreter, preconnection, browser,
 // clipboard or provider fallback. Only an existing pinned target can insert.
-func localDictation(ctx context.Context, pcm []byte,
+func LocalDictation(ctx context.Context, pcm []byte,
 	transcribe func(context.Context, []byte, string) (string, error),
 	insert func(context.Context, string) error) error {
 	if err := ctx.Err(); err != nil {

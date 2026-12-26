@@ -13,7 +13,7 @@ import (
 func TestLocalDictationLiteralOnly(t *testing.T) {
 	for _, spoken := range []string{"Open Notes", "Ask, summarize this", "Desktop, type hello.", "Say  Merhaba, İstanbul!"} {
 		count := 0
-		err := localDictation(t.Context(), []byte(strings.Repeat("a", 9600)), func(_ context.Context, wav []byte, language string) (string, error) {
+		err := LocalDictation(t.Context(), []byte(strings.Repeat("a", 9600)), func(_ context.Context, wav []byte, language string) (string, error) {
 			if string(wav[:4]) != "RIFF" || language != "auto" {
 				t.Fatal("expected a WAV and local language detection")
 			}
@@ -32,12 +32,12 @@ func TestLocalDictationLiteralOnly(t *testing.T) {
 }
 
 func TestLocalDictationStopsWithoutInsertion(t *testing.T) {
-	if err := localDictation(t.Context(), make([]byte, 32000), nil, nil); err == nil {
+	if err := LocalDictation(t.Context(), make([]byte, 32000), nil, nil); err == nil {
 		t.Fatal("accepted silence")
 	}
 	pcm := []byte(strings.Repeat("a", 9600))
 	for _, bad := range []string{"", "...", "…", "[blank_audio]", "(SILENCE)", "[MUSIC]"} {
-		err := localDictation(t.Context(), pcm, func(context.Context, []byte, string) (string, error) {
+		err := LocalDictation(t.Context(), pcm, func(context.Context, []byte, string) (string, error) {
 			return bad, nil
 		}, nil)
 		if err == nil {
@@ -45,17 +45,17 @@ func TestLocalDictationStopsWithoutInsertion(t *testing.T) {
 		}
 	}
 	ctx, cancel := context.WithCancel(t.Context())
-	err := localDictation(ctx, pcm, func(context.Context, []byte, string) (string, error) {
+	err := LocalDictation(ctx, pcm, func(context.Context, []byte, string) (string, error) {
 		cancel()
 		return "late speech", nil
 	}, nil)
 	if !errors.Is(err, context.Canceled) {
 		t.Fatalf("ignored cancellation during transcription: %v", err)
 	}
-	if !errors.Is(localDictation(ctx, pcm, nil, nil), context.Canceled) {
+	if !errors.Is(LocalDictation(ctx, pcm, nil, nil), context.Canceled) {
 		t.Fatal("transcribed cancelled request")
 	}
-	err = localDictation(t.Context(), pcm, func(context.Context, []byte, string) (string, error) {
+	err = LocalDictation(t.Context(), pcm, func(context.Context, []byte, string) (string, error) {
 		return "private speech", errors.New("private process output")
 	}, nil)
 	if err == nil || strings.Contains(err.Error(), "private") {
@@ -66,7 +66,7 @@ func TestLocalDictationStopsWithoutInsertion(t *testing.T) {
 func TestLocalDictationNeverRetries(t *testing.T) {
 	attempts := 0
 	moved := errors.New("changed target")
-	err := localDictation(t.Context(), []byte(strings.Repeat("a", 9600)), func(context.Context, []byte, string) (string, error) {
+	err := LocalDictation(t.Context(), []byte(strings.Repeat("a", 9600)), func(context.Context, []byte, string) (string, error) {
 		return "hello", nil
 	}, func(context.Context, string) error {
 		attempts++

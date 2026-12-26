@@ -102,10 +102,11 @@ for arch in amd64 arm64; do
   dir="$STAGE/cli-$label"
   mkdir -p "$dir"
   cp CLI.md LICENSE THIRD_PARTY_NOTICES.md "$dir/"
+  cp packaging/windows/Enable-WebBrainDictation.ps1 "$dir/"
   build windows "$arch" "$dir/wbc.exe" "" ./cmd/wbc
   sign_windows "$dir/wbc.exe"
   archive="$DIST/$NAME-cli-windows-$label.zip"
-  (cd "$dir" && rm -f "$archive" && zip -q "$archive" wbc.exe CLI.md LICENSE THIRD_PARTY_NOTICES.md)
+  (cd "$dir" && rm -f "$archive" && zip -q "$archive" wbc.exe Enable-WebBrainDictation.ps1 CLI.md LICENSE THIRD_PARTY_NOTICES.md)
   build darwin "$arch" "$dir/wbc" "" ./cmd/wbc
   if command -v codesign >/dev/null 2>&1; then
     codesign --force -s - "$dir/wbc"

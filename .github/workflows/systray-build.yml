@@ -36,6 +36,10 @@ jobs:
         run: go test -v -count=1 ./internal/windictation
       - name: Check the Windows dictation shortcut and local transcription
         run: go test -count=1 ./internal/app ./internal/tray -run Dictation
+      - name: Test the local PowerShell console handoff without a microphone
+        run: go test -count=1 -v ./cmd/wbc -run TerminalDictation
+      - name: Check PSReadLine insertion and literal text validation
+        run: pwsh -NoProfile -File ./packaging/windows/Test-WebBrainDictation.ps1
 
   build:
     runs-on: ubuntu-latest

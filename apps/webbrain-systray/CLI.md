@@ -41,6 +41,31 @@ printed OpenAI base URL and load models. The usual address is
 The Anthropic and Gemini base URL omits `/v1`. Type `quit` or press Ctrl+C
 to stop the server. Saved sign-ins remain available next time.
 
+## Dictate at a Windows PowerShell prompt
+
+Install Whisper in the Companion desktop app under **Local models → Offline
+dictation**. In a local PowerShell console with PSReadLine, run this from
+the extracted Windows CLI folder.
+
+```powershell
+.\Enable-WebBrainDictation.ps1
+```
+
+Tap **Ctrl + Shift + F9**, release the keys, then hold **Ctrl** within
+seven seconds and speak. Release to insert one line at the cursor. **Esc**
+cancels. Keep this tab in front and leave the keyboard idle while Whisper
+transcribes. The shortcut requires a terminal that shows title changes
+and a PSReadLine version that exposes the pending input count. Pending
+input in either the console or the editor cancels insertion.
+
+Whisper runs locally. The shortcut inserts up to 500 printable characters
+without reading the command line or using the clipboard. Review all text,
+including shell operators, before you press Enter. A recording is discarded
+after 60 seconds and a result expires 15 seconds after release.
+
+The binding lasts for this session and leaves your profile unchanged.
+To remove it early, run `Remove-PSReadLineKeyHandler -Chord Ctrl+Shift+F9`.
+
 ## Foreground service
 
 For an SSH session, service manager or container, sign in once and then run

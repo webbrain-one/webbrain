@@ -115,7 +115,7 @@ func (t *Target) Insert(ctx context.Context, text string) error {
 	if t == nil || t.done.Swap(true) {
 		return ErrChanged
 	}
-	if !literal(text) {
+	if !Literal(text) {
 		return ErrText
 	}
 	buf, err := windows.UTF16FromString(text)

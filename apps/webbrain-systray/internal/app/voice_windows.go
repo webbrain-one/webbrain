@@ -36,7 +36,7 @@ func (a *App) startWindowsDictation(s *voiceSession) {
 				return err
 			}
 			a.voicePhase(s, "processing", nil)
-			return dictationError(localDictation(ctx, pcm, a.Speech.Transcribe, target.Insert))
+			return dictationError(LocalDictation(ctx, pcm, a.Speech.Transcribe, target.Insert))
 		}
 	}, func(err error) {
 		a.voicePhase(s, "ready", err)

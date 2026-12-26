@@ -47,7 +47,8 @@ func ordinaryWindow(app, title string) bool {
 	return true
 }
 
-func literal(text string) bool {
+// Literal validates a printable, non-sensitive line for Windows dictation.
+func Literal(text string) bool {
 	if len(text) > 2000 || !utf8.ValidString(text) || utf8.RuneCountInString(text) > 500 ||
 		strings.TrimSpace(text) == "" || sensitive.MatchString(text) {
 		return false

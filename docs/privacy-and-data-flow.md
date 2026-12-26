@@ -87,6 +87,16 @@ single line at the original caret. Escape cancels. Companion uses no
 clipboard, browser pairing, cloud transcription or command model for this
 shortcut. It does not press Enter.
 
+### Optional PowerShell dictation
+
+In a local Windows PowerShell or PowerShell 7 session, the optional
+PSReadLine shortcut starts a helper from the CLI package. The helper
+checks the active terminal using a temporary title and a per-use marker,
+then waits for a new Ctrl press to record locally. It returns one line
+of text through a private pipe to the calling shell. The shortcut does
+not read the draft, use the clipboard or submit the line. Review it
+before pressing Enter. Submitted lines can appear in shell history.
+
 ### Companion voice commands
 
 On macOS, enable the offline shortcut in Companion for the current session.

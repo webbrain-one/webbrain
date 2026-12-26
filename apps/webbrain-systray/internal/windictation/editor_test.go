@@ -44,12 +44,12 @@ func TestOnlyOrdinaryEditorWindows(t *testing.T) {
 
 func TestLiteralText(t *testing.T) {
 	for _, text := range []string{"", "   ", "insert\nsecond line", "\t", "x\x00y", "\xff", "\u2028", "hi\u202e", "one-time code", "password", "1234 5678 9012 3456", "sk-0000000000000000", strings.Repeat("★", 501)} {
-		if literal(text) {
+		if Literal(text) {
 			t.Errorf("accepted unsafe input %q", text)
 		}
 	}
 	for _, text := range []string{"Meet at the north gate.", "Kuzey kapısında buluşalım.", "Let’s meet at 8! 🌍", strings.Repeat("山", 500)} {
-		if !literal(text) {
+		if !Literal(text) {
 			t.Errorf("rejected normal dictation %q", text)
 		}
 	}
