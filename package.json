@@ -146,7 +146,8 @@
   "overrides": {
     "draft-js": {
       "immutable": "$immutable"
-    }
+    },
+    "minimatch@^10": "^11.0.8"
   },
   "repository": {
     "type": "git",
