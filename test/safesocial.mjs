@@ -2,6 +2,21 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFile } from 'node:fs/promises';
 
+test('SafeSocial settings have complete translations and matching placeholders for every language', async () => {
+  const { LANGUAGES } = await import('../src/chrome/src/ui/i18n.js');
+  const { safeSocialEnglish, safeSocialTranslations } = await import('../src/chrome/src/ui/locales/safesocial-copy.mjs');
+  const placeholders = value => (value.match(/\{\w+\}/g) || []).sort();
+  for (const { code } of LANGUAGES) {
+    if (code === 'en') continue;
+    const copy = safeSocialTranslations[code];
+    assert.ok(copy, `missing SafeSocial translations for ${code}`);
+    for (const [key, original] of Object.entries(safeSocialEnglish)) {
+      assert.ok(copy[key]?.trim(), `${code}: missing ${key}`);
+      assert.deepEqual(placeholders(copy[key]), placeholders(original), `${code}: ${key}`);
+    }
+  }
+});
+
 for (const build of ['chrome', 'firefox']) {
   const config = await import(`../src/${build}/src/safesocial/config.js`);
   const configTransfer = await import(`../src/${build}/src/config-transfer.js`);
