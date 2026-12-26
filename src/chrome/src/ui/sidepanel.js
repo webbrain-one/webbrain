@@ -6579,9 +6579,9 @@ async function applyActiveRunState(numericTabId, state, { shouldContinue = () =>
   } else if (state?.focusComposer === true) {
     focusComposerFromHandoff();
   }
-  if (state?.startDictation === true) {
+  if (state?.startDictation === true && canStartPanelDictation(numericTabId)) {
     setTimeout(() => {
-      if (document.visibilityState !== 'hidden') dictation?.toggle?.();
+      if (canStartPanelDictation(numericTabId)) dictation?.toggle?.();
     }, 160);
   }
   if (runUi?.requestId) {
@@ -11425,23 +11425,54 @@ function focusComposerFromHandoff() {
   setTimeout(focusNow, 120);
 }
 
-const consumedOverlayHandoffIds = new Set();
+const consumedOverlayHandoffIds = new Map();
+
+// The setup screens cover Stop. Keep the draft and require a fresh mic click
+// after setup rather than starting a recording behind either screen.
+function canStartPanelDictation(tabId) {
+  return sameTabId(currentTabId, tabId) && !document.hidden
+    && !document.querySelector('#pin-coachmark:not(.hidden), #onboarding:not(.hidden)');
+}
 
 function applyOverlaySidePanelHandoff(handoff, tabId = currentTabId) {
   if (!handoff || typeof handoff !== 'object' || !inputEl) return false;
+  if (handoff.reviewDictationAt && (isBtwWindow || isTabChat || document.hidden)) return false;
+  if (tabId != null && !sameTabId(currentTabId, tabId)) return false;
   const handoffId = String(handoff.id || '');
-  if (handoffId && consumedOverlayHandoffIds.has(handoffId)) return false;
+  const previous = consumedOverlayHandoffIds.get(handoffId);
+  const receipt = { revision: handoff.draftRevision || 0 };
+  if (previous && previous.revision >= receipt.revision) return false;
   if (handoffId) {
-    consumedOverlayHandoffIds.add(handoffId);
+    consumedOverlayHandoffIds.set(handoffId, receipt);
     if (consumedOverlayHandoffIds.size > 60) {
-      const first = consumedOverlayHandoffIds.values().next().value;
-      if (first !== undefined) consumedOverlayHandoffIds.delete(first);
+      consumedOverlayHandoffIds.delete(consumedOverlayHandoffIds.keys().next().value);
     }
   }
-  if (tabId != null && !sameTabId(currentTabId, tabId)) return false;
 
   const commandText = typeof handoff.commandText === 'string' ? handoff.commandText.trim() : '';
   const draftText = typeof handoff.draftText === 'string' ? handoff.draftText : '';
+
+  if (handoff.reviewDictationAt) {
+    // Only revise the exact span previously transferred by this overlay.
+    // Text typed in the panel before or after that span belongs to the user.
+    const value = inputEl.value;
+    const replace = previous?.text && value.startsWith(previous.text, previous.start);
+    const start = replace ? previous.start : value.length;
+    const prefix = value.slice(0, start);
+    const suffix = replace ? value.slice(start + previous.text.length) : '';
+    const text = (draftText && prefix && !/\s$/.test(prefix) ? ' ' : '') + draftText;
+    if (receipt.revision) Object.assign(receipt, { start, text });
+    if (text || replace) {
+      inputEl.value = prefix + text + suffix;
+      handleInput();
+    }
+    focusComposerFromHandoff();
+    // Keep a delayed draft, but never reopen a consent dialog on a later visit.
+    if (canStartPanelDictation(tabId) && Date.now() - handoff.reviewDictationAt < 10000) {
+      dictation?.reviewConsent();
+    }
+    return true;
+  }
 
   if (commandText && handoff.autoSubmit === true) {
     resetComposerHistoryNavigation(currentTabId);
@@ -11500,6 +11531,9 @@ function applyOverlaySidePanelHandoff(handoff, tabId = currentTabId) {
 chrome.runtime.onMessage.addListener((msg) => {
   if (msg?.target !== 'sidepanel' || !['focus_composer', 'start_dictation', 'overlay_handoff'].includes(msg.action)) return;
   if (msg.tabId != null && !sameTabId(currentTabId, msg.tabId)) return;
+  // During a tab switch the composer still belongs to the previous tab.
+  // restoreActiveRunState takes the pending handoff after the new draft is in place.
+  if (msg.handoff?.reviewDictationAt && !sameTabId(renderedTabId, msg.tabId)) return;
   if (Array.isArray(msg.overlayTurns) && msg.overlayTurns.length) {
     hydrateOverlayTurnsIntoPanel(msg.overlayTurns);
   }
@@ -11508,8 +11542,10 @@ chrome.runtime.onMessage.addListener((msg) => {
     return;
   }
   focusComposerFromHandoff();
-  if (msg.action === 'start_dictation' && document.visibilityState !== 'hidden') {
-    setTimeout(() => { dictation?.toggle?.(); }, 120);
+  if (msg.action === 'start_dictation' && canStartPanelDictation(msg.tabId)) {
+    setTimeout(() => {
+      if (canStartPanelDictation(msg.tabId)) dictation?.toggle?.();
+    }, 120);
   }
 });
 
