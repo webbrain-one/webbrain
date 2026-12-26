@@ -31,14 +31,17 @@ type voiceControl struct {
 	nonces   map[string]struct{}
 }
 
+const windowsDictation = runtime.GOOS == "windows" && (runtime.GOARCH == "amd64" || runtime.GOARCH == "arm64")
+
 type voiceStatus struct {
-	Model       string `json:"model"`
-	VisionModel string `json:"vision_model"`
-	Available   bool   `json:"available"`
-	Enabled     bool   `json:"enabled"`
-	Paired      bool   `json:"paired"`
-	Phase       string `json:"phase"`
-	Error       string `json:"error,omitempty"`
+	DictationOnly bool   `json:"dictation_only,omitempty"`
+	Model         string `json:"model"`
+	VisionModel   string `json:"vision_model"`
+	Available     bool   `json:"available"`
+	Enabled       bool   `json:"enabled"`
+	Paired        bool   `json:"paired"`
+	Phase         string `json:"phase"`
+	Error         string `json:"error,omitempty"`
 }
 
 func (a *App) voiceStatus() voiceStatus {
@@ -48,8 +51,9 @@ func (a *App) voiceStatus() voiceStatus {
 	settings := a.Store.Get()
 	return voiceStatus{
 		Model: settings.VoiceModel, VisionModel: settings.VoiceVisionModel,
-		Available: runtime.GOOS == "darwin" && !a.Headless,
-		Enabled:   v.active != nil, Paired: settings.VoiceKey != "",
+		Available:     (runtime.GOOS == "darwin" || windowsDictation) && !a.Headless,
+		DictationOnly: windowsDictation,
+		Enabled:       v.active != nil, Paired: settings.VoiceKey != "",
 		Phase: v.phase, Error: v.failure,
 	}
 }
@@ -68,8 +72,8 @@ func (a *App) disableVoice() {
 }
 
 func (a *App) enableVoice() error {
-	if a.Headless || runtime.GOOS != "darwin" {
-		return errors.New("use WebBrain Companion for macOS")
+	if a.Headless || (runtime.GOOS != "darwin" && !windowsDictation) {
+		return errors.New("use the desktop app on macOS or 64-bit Windows")
 	}
 	v := &a.voice
 	v.mu.Lock()
@@ -88,6 +92,10 @@ func (a *App) enableVoice() error {
 	v.failure = ""
 	v.mu.Unlock()
 	a.changed()
+	if windowsDictation {
+		go a.startWindowsDictation(s)
+		return nil
+	}
 	// Tray callbacks are serialized on the AppKit main thread. Each press
 	// owns a child context so Escape cancels one task, never the shortcut.
 	var task context.Context

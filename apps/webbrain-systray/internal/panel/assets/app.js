@@ -82,6 +82,12 @@
       starting: "Loading into memory…",
       stopping: "Stopping…",
       loading: "Loading…",
+      dictationTitle: "Windows dictation · Ctrl + Alt + Space",
+      dictationHint: "Place the cursor in a text editor such as Notepad. Hold Ctrl + Alt + Space to speak, then release to insert one line. Press Esc to cancel. Recordings stop after 60 seconds.",
+      dictationLocal: "Whisper runs on this PC. Your words go directly into the editor. Voice commands are off.",
+      dictationOff: "Shortcut off. Enable it here or from the tray each time Companion starts.",
+      dictationStarting: "Enabling shortcut…",
+      dictationStop: "Stop dictation",
       voiceModels: "Command models",
       voiceCompass: "WebBrain Compass (default)",
       voiceSharing: "Companion automatically sends unrecognized command text to {name}. Audio stays on your Mac.",
@@ -319,6 +325,12 @@
       starting: "Belleğe yükleniyor…",
       stopping: "Durduruluyor…",
       loading: "Yükleniyor…",
+      dictationTitle: "Windows’ta dikte · Ctrl + Alt + Boşluk",
+      dictationHint: "İmleci Not Defteri gibi bir metin düzenleyicisine yerleştirin. Konuşurken Ctrl + Alt + Boşluk tuşlarını basılı tutun. Tuşları bıraktığınızda metin tek satır olarak eklenir. Esc ile iptal edebilirsiniz. Kayıt 60 saniyede durur.",
+      dictationLocal: "Whisper bu bilgisayarda çalışır. Söyledikleriniz doğrudan düzenleyiciye yazılır. Sesli komutlar kapalıdır.",
+      dictationOff: "Kısayol kapalı. Companion her başladığında buradan veya sistem tepsisinden açabilirsiniz.",
+      dictationStarting: "Kısayol açılıyor…",
+      dictationStop: "Dikteyi durdur",
       voiceModels: "Komut modelleri",
       voiceCompass: "WebBrain Compass (varsayılan)",
       voiceSharing: "Companion, tanınmayan komutların metnini otomatik olarak {name} modeline gönderir. Sesiniz Mac’inizde kalır.",
@@ -930,6 +942,17 @@
   const voiceCompass = "compass";
   function voiceControls(V) {
     if (!V?.available) return "";
+    if (V.dictation_only) {
+      const status = !V.enabled ? "dictationOff" : V.phase === "starting" ? "dictationStarting" : "voice_" + V.phase;
+      return `<h4>${t("dictationTitle")}</h4>
+        <p class="sheet-note voice-sharing" id="voice-sharing">${t("dictationLocal")}</p>
+        <p class="sheet-note">${t("dictationHint")}</p>
+        <div role="status">${esc(t(status))}</div>
+        ${V.error ? `<div role="alert" class="error-box">${esc(goText(V.error))}</div>` : ""}
+        <div class="sheet-actions">${V.enabled
+          ? `<button class="btn small danger" data-act="voice-disable">${t("dictationStop")}</button>`
+          : `<button class="btn small primary" data-act="voice-enable" aria-describedby="voice-sharing" ${state.speech.ready ? "" : "disabled"}>${t("voiceEnable")}</button>`}</div>`;
+    }
     const secret = ui.sheet.voiceKey;
     const language = V.model ?? voiceCompass;
     const usesCompass = language === voiceCompass || (V.vision_model ?? voiceCompass) === voiceCompass;

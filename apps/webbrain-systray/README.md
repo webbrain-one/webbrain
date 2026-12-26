@@ -253,6 +253,33 @@ outstanding preview and consumes any detected language. The extension
 origin and recording ID must both match. Other requests receive HTTP 409
 while busy. Older extensions can omit the header for independent requests.
 
+### Dictate into a Windows editor
+
+On Windows x64 or ARM64, install Whisper under **Local models → Offline
+dictation**. Choose **Enable until quit** there or **Enable dictation** in
+the tray. Put the cursor in a text field or editor such as Notepad
+without selecting text. Hold **Ctrl + left Alt + Space** and speak. Release to
+insert the transcript. **Esc** cancels recording or transcription. A small
+status label leaves the editor focused.
+
+Companion runs Whisper locally. Dictated words become plain text, including
+phrases like “open Notes”. There is no command interpretation, browser
+pairing, clipboard copy, automatic submission or upload. Check the result
+in the editor. Use the editor’s Undo command to revert an insertion.
+
+- Supported controls are standard Windows Edit and RichEdit controls,
+  including single-line text fields. Custom editors, terminals, browsers,
+  password fields, dialog boxes and read-only controls are excluded.
+  Use the browser extension’s **Ctrl + Shift + Space** shortcut on websites.
+- Dictate a single line of up to 500 characters. Common secret patterns
+  are blocked. Avoid dictating private credentials.
+- A changed window, selection or cursor stops insertion. Recordings are
+  discarded after 60 seconds. The result expires 15 seconds after release.
+- While enabled, Windows reserves **Ctrl + Alt + Space** globally. Right
+  Alt (AltGr) cannot start recording, but the shortcut may still intercept
+  AltGr + Space on some layouts. Choose **Stop dictation** to release it.
+  The shortcut is off each time Companion starts.
+
 ### Global voice commands on macOS
 
 Install Whisper in **Local models → Offline dictation** in the packaged Mac app.

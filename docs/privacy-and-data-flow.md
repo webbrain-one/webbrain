@@ -75,6 +75,18 @@ Only the final text enters the editable draft. Review it before sending.
 No microphone data goes to chat, research or trace uploads through dictation.
 Submitted text follows the normal chat and history settings.
 
+### Companion dictation in Windows editors
+
+On 64-bit Windows, enable the shortcut for the current session. Pressing
+**Ctrl + left Alt + Space** checks the foreground app, window title and
+class, focused control and caret locally. Companion keeps this metadata in
+memory for the gesture. It checks character counts and selection offsets
+without reading the text. Only eligible native editors start recording.
+Release to transcribe with the installed Whisper model and insert a
+single line at the original caret. Escape cancels. Companion uses no
+clipboard, browser pairing, cloud transcription or command model for this
+shortcut. It does not press Enter.
+
 ### Companion voice commands
 
 On macOS, enable the offline shortcut in Companion for the current session.

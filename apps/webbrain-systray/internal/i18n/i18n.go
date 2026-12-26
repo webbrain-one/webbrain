@@ -10,6 +10,26 @@ import (
 
 var catalog = map[string]map[string]string{
 	"en": {
+		// Windows local dictation.
+		"dictation_start":       "Enable dictation · Ctrl+Alt+Space",
+		"dictation_stop":        "Stop dictation · Ctrl+Alt+Space",
+		"dictation_setup":       "Set up offline dictation…",
+		"dictation_settings":    "Dictation settings…",
+		"dictation_issue":       "Dictation issue · View details…",
+		"dictation_recording":   "WebBrain · Listening…   Esc to cancel",
+		"dictation_processing":  "WebBrain · Transcribing…   Esc to cancel",
+		"dictation_inserted":    "WebBrain · Text inserted",
+		"dictation_busy":        "Ctrl+Alt+Space is already in use.",
+		"dictation_quiet":       "No speech detected. Hold Ctrl+Alt+Space while speaking.",
+		"dictation_failed":      "Could not transcribe. Check Offline dictation and try again.",
+		"dictation_timeout":     "Dictation expired. Try again.",
+		"dictation_microphone":  "Check your microphone and allow desktop apps to use it in Windows Settings.",
+		"dictation_limit":       "Recording cancelled after 60 seconds.",
+		"dictation_target":      "Place the cursor in an editable text area with no selection, then try again.",
+		"dictation_changed":     "The window or cursor changed. Dictate again.",
+		"dictation_text":        "Use up to 500 characters of non-sensitive text on one line.",
+		"dictation_unconfirmed": "Could not verify the insertion. Check the text before trying again.",
+
 		"running":            "Running",
 		"stopped":            "Not running",
 		"copy":               "Copy",
@@ -51,6 +71,26 @@ var catalog = map[string]map[string]string{
 		"menu_close":      "Close",
 	},
 	"tr": {
+		// Windows local dictation.
+		"dictation_start":       "Dikteyi aç · Ctrl+Alt+Boşluk",
+		"dictation_stop":        "Dikteyi durdur · Ctrl+Alt+Boşluk",
+		"dictation_setup":       "Çevrimdışı dikteyi kur…",
+		"dictation_settings":    "Dikte ayarları…",
+		"dictation_issue":       "Dikte sorunu · Ayrıntıları göster…",
+		"dictation_recording":   "WebBrain · Dinliyorum…   İptal için Esc",
+		"dictation_processing":  "WebBrain · Yazıya döküyorum…   İptal için Esc",
+		"dictation_inserted":    "WebBrain · Metin eklendi",
+		"dictation_busy":        "Ctrl+Alt+Boşluk başka bir uygulama tarafından kullanılıyor.",
+		"dictation_quiet":       "Konuşma algılanmadı. Konuşurken Ctrl+Alt+Boşluk tuşlarını basılı tutun.",
+		"dictation_failed":      "Yazıya dökülemedi. Çevrimdışı dikteyi kontrol edip yeniden deneyin.",
+		"dictation_timeout":     "Dikte süresi doldu. Yeniden deneyin.",
+		"dictation_microphone":  "Mikrofonu kontrol edin ve Windows ayarlarından masaüstü uygulamalarına izin verin.",
+		"dictation_limit":       "Kayıt 60 saniye sonra iptal edildi.",
+		"dictation_target":      "Metin seçmeden imleci düzenlenebilir bir alana yerleştirip yeniden deneyin.",
+		"dictation_changed":     "Pencere veya imleç değişti. Yeniden dikte edin.",
+		"dictation_text":        "Tek satırda en fazla 500 karakter yazın. Hassas bilgi kullanmayın.",
+		"dictation_unconfirmed": "Metin eklenmiş olabilir. Yeniden denemeden önce kontrol edin.",
+
 		"running":            "Çalışıyor",
 		"stopped":            "Çalışmıyor",
 		"copy":               "Kopyala",
