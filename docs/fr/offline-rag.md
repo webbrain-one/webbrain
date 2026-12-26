@@ -212,14 +212,14 @@ licences permissives et n'imposent pas eux-mêmes de copyleft. WebBrain 33.0.0
 et les versions ultérieures sont néanmoins sous GPL-3.0-or-later, car
 l'extension distribuée intègre le runtime Xapian/libzim sous GPL.
 
-Le runtime Xapian/libzim pour la recherche full-text Wikipedia est vendored et
-GPL. Voir [offline-rag-licensing.md](offline-rag-licensing.md) pour la décision,
-le corresponding source, et la licence des artefacts de release.
+WebBrain intègre le moteur Xapian/libzim sous licence GPL pour la recherche en
+texte intégral dans Wikipédia. Le [guide des licences](../offline-rag-licensing.md)
+explique ce choix, indique où trouver le code source correspondant et décrit
+la distribution des versions publiées.
 
 ## Pour aller plus loin
 
-- [Mode Apocalypse](apocalypse-mode.md) — Gestion des archives Wikipedia
+- [Mode Apocalypse](../apocalypse-mode.md) — Gestion des archives Wikipedia
 - [Téléchargements distants et sources de données](remote-downloads.md) — Origines, ordre d'exécution et vérification
-- [Licence RAG hors ligne](offline-rag-licensing.md) — Registre de décision GPL
-- [Checklist de sortie](offline-rag-release-checklist.md) — Portes de
-  vérification et mesures
+- [Licence RAG hors ligne](../offline-rag-licensing.md) — Registre de décision GPL
+- [Liste de contrôle avant publication](../offline-rag-release-checklist.md) — Vérifications et mesures
