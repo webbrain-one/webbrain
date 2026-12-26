@@ -382,3 +382,43 @@ test("an unpaired socket receives no commands while no extension is connected", 
   rogue.close();
   await once(rogue, "close");
 });
+
+test("a restarted listener gives concurrent tools a full retry window and honors short deadlines", async (t) => {
+  const bridge = sharedBridge();
+  await bridge.stop();
+  await bridge.ensureStarted();
+  const waits = t.mock.method(bridge, "waitForExtension");
+
+  const status = browserStatus();
+  const task = browserTask({ task: "reconnect after idle" });
+  const shortTask = await browserTask({ task: "expired before pairing", timeout: 100 });
+  assert.equal(shortTask.ok, false);
+  assert.match(shortTask.hint, /idle period/);
+
+  // Inspect the actual timers so this test doesn't have to sleep for 30 seconds.
+  const longWaits = waits.mock.calls.filter(({ arguments: [ms] }) => ms > 30_000 && ms <= 35_000);
+  assert.equal(longWaits.length, 2);
+  const retry = new WebSocket(bridge.url);
+  answerPairing(retry);
+  const commands = [];
+  retry.on("message", (raw) => {
+    const message = JSON.parse(raw.toString());
+    if (!message.action) return;
+    commands.push(message.payload.task);
+    retry.send(JSON.stringify({
+      id: message.id,
+      ok: true,
+      result: { runId: message.payload.runId, status: "completed" },
+    }));
+  });
+  try {
+    await once(retry, "open");
+    retry.send(JSON.stringify({ type: "hello", client: "webbrain-extension" }));
+    assert.equal((await status).connected, true);
+    assert.equal((await task).ok, true);
+    assert.deepEqual(commands, ["reconnect after idle"]);
+  } finally {
+    retry.close();
+    await once(retry, "close");
+  }
+});
