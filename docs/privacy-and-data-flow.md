@@ -114,8 +114,8 @@ its own in-page overlay microphone directly (using the speech engine chosen in
 the extension). Switching away from the browser immediately restores
 Companion's shortcut without using keyboard monitoring or event taps.
 Exact tab and scroll shortcuts (when invoked via Companion) run in a focused,
-non-private browser window. Explicit Ask, Act and Desktop requests go
-straight to their respective review flows.
+non-private browser window. Explicit Ask, Act and Desktop requests skip the
+classifier. Their review steps are described below.
 
 WebBrain Compass is the default language and vision model. When the
 shortcut is enabled, Companion automatically sends unmatched command text
@@ -138,7 +138,13 @@ does not enable the microphone, install a model or authorize desktop control.
 
 For “Desktop, type hello” and “Masaüstü, merhaba yaz”, Companion uses
 Accessibility to check the focused native editor, document metadata and
-cursor position locally. **Insert** approves only the displayed line.
+cursor position locally. On shortcut press, Companion keeps that metadata
+in memory for the current command. In Notes this includes references to
+the notes list and selected row, without reading the row contents.
+Explicit dictation inserts one line into a writable native field if the
+original app, window, field and cursor still match within 10 seconds of
+key release. If Notes has no identifiable selected row, the user reviews
+the line before insertion. A model cannot request direct insertion.
 Companion takes no screenshot, reads no document text and sends no
 transcript or editor data to a command model. An unsupported or changed
 target stops the insertion. With Compass selected for language, Companion

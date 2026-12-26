@@ -7,17 +7,18 @@ import (
 	"runtime"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestDictationStopsBeforeOpeningReview(t *testing.T) {
 	for _, text := range []string{"", "two\nlines", "hidden\u202etext", "password", "şifre", "/run", strings.Repeat("ü", 281)} {
-		if err := Dictate(context.Background(), text); !errors.Is(err, errUnsafe) {
+		if err := Dictate(context.Background(), text, nil); !errors.Is(err, errUnsafe) {
 			t.Errorf("unsafe text: %v", err)
 		}
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
-	if err := Dictate(ctx, "hello"); !errors.Is(err, context.Canceled) {
+	if err := Dictate(ctx, "hello", nil); !errors.Is(err, context.Canceled) {
 		t.Errorf("ignored cancellation: %v", err)
 	}
 }
@@ -84,11 +85,123 @@ func TestDictationReviewBoundToEditor(t *testing.T) {
 		"selected":    func(e *editor) { e.state.selected[1]++ },
 		"scrolled":    func(e *editor) { e.state.visible[0]++ },
 		"edited":      func(e *editor) { e.state.length++ },
+		"role":        func(e *editor) { e.state.role = "AXTextField" },
+		"identifier":  func(e *editor) { e.state.identifier = "recipient" },
+		"placeholder": func(e *editor) { e.state.placeholder = "Subject" },
 	} {
 		after := before
 		change(&after)
 		if before.matches(after) {
 			t.Errorf("accepted changed %s", name)
 		}
+	}
+}
+
+func TestDirectDictationRequiresNativeTextControl(t *testing.T) {
+	for _, role := range []string{"AXTextField", "AXTextArea"} {
+		if !textEditorRole(role) {
+			t.Errorf("rejected %q", role)
+		}
+	}
+	for _, role := range []string{"AXSecureTextField", "AXStaticText", "AXButton", "AXWebArea", "AXComboBox", ""} {
+		if textEditorRole(role) {
+			t.Errorf("accepted %q", role)
+		}
+	}
+	for _, bundle := range []string{"com.apple.TextEdit", "com.apple.Stickies", "com.apple.Notes", "org.example.WritingApp", "com.apple.iChat"} {
+		e := editor{app: application{bundle: bundle, path: "/Applications/Example.app"}, state: editorState{role: "AXTextField"}}
+		target := &DictationTarget{editor: e}
+		target.EndRecording()
+		if err := target.check(); err != nil || e.needsReview() {
+			t.Errorf("unexpected app restriction for %q: %v", bundle, err)
+		}
+	}
+	for _, bundle := range []string{"com.apple.Terminal", "com.apple.keychainaccess", "com.apple.systempreferences", ""} {
+		target := &DictationTarget{editor: editor{app: application{bundle: bundle, path: "/Applications/Example.app"}}}
+		target.EndRecording()
+		if !errors.Is(target.check(), errUnsafe) {
+			t.Errorf("accepted protected app %q", bundle)
+		}
+	}
+}
+
+func TestDictationPinsNoteEvenIfTheEditorIsReused(t *testing.T) {
+	runtime.LockOSThread()
+	defer runtime.UnlockOSThread()
+	if err := setupPanels(); err != nil {
+		t.Fatal(err)
+	}
+	pool := cls("NSAutoreleasePool").Send(sel("new"))
+	defer pool.Send(sel("drain"))
+	info, err := os.Stat(".")
+	if err != nil {
+		t.Fatal(err)
+	}
+	e := editor{app: application{bundle: "com.apple.Notes", path: "/System/Applications/Notes.app", dir: info, plist: info, executable: info},
+		pid: 42, window: ns("Notes"), control: ns("editor"), state: editorState{role: "AXTextArea", length: 4, selected: [2]int64{4, 0}}}
+	if !e.needsReview() {
+		t.Fatal("automatic insertion without a note identity")
+	}
+	e.note = noteSelection{table: ns("notes"), row: ns("one")}
+	if e.needsReview() || !e.matches(e) {
+		t.Fatal("rejected same note")
+	}
+	for _, other := range []noteSelection{{}, {table: ns("notes"), row: ns("two")}, {table: ns("other"), row: ns("one")}} {
+		changed := e
+		changed.note = other
+		if e.matches(changed) {
+			t.Error("followed the editor across notes")
+		}
+	}
+}
+
+func TestDirectDictationBoundToOneRecording(t *testing.T) {
+	e := editor{app: application{bundle: "com.apple.TextEdit", path: "/System/Applications/TextEdit.app"}}
+	target := pinEditor(t.Context(), time.Second, func() (editor, error) { return e, nil })
+	if target.check() == nil {
+		t.Fatal("eligible before key release")
+	}
+	target.EndRecording()
+	if err := target.check(); err != nil {
+		t.Fatal(err)
+	}
+	target.expires = time.Now().Add(-time.Second)
+	target.EndRecording()
+	if target.check() == nil {
+		t.Fatal("an expired transcription was rearmed")
+	}
+	target.Close()
+	if !errors.Is(target.check(), errChanged) {
+		t.Fatal("closed target can be reused")
+	}
+
+	var reviewed *DictationTarget
+	reviewed.EndRecording()
+	reviewed.Close()
+}
+
+func TestDirectDictationSnapshotFailureCannotRetarget(t *testing.T) {
+	target := pinEditor(t.Context(), time.Second, func() (editor, error) { return editor{}, errUnsafe })
+	defer target.Close()
+	target.EndRecording()
+	if err := target.check(); !errors.Is(err, errUnsafe) {
+		t.Fatalf("lost capture failure: %v", err)
+	}
+
+	// A busy editor must not hold up microphone startup or become eligible
+	// for automatic typing after the user has already started speaking.
+	release := make(chan struct{})
+	done := make(chan struct{})
+	late := pinEditor(t.Context(), time.Millisecond, func() (editor, error) {
+		<-release
+		defer close(done)
+		return editor{app: application{bundle: "com.apple.TextEdit", path: "/System/Applications/TextEdit.app"}}, nil
+	})
+	defer late.Close()
+	close(release)
+	<-done
+	late.EndRecording()
+	if !errors.Is(late.check(), errChanged) {
+		t.Fatal("late snapshot revived a failed capture")
 	}
 }

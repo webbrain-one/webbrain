@@ -365,16 +365,21 @@ registered during a command and can be unavailable if another app uses it.
 
 ### Dictate into a Mac editor
 
-Place the cursor in a TextEdit document with no text selected. Hold
+Place the cursor in a note or another editable text field with no text selected. Hold
 **Control + Shift + Space** and say **Desktop, type meet at the north gate**
-or **Masaüstü, kuzey kapısında buluşalım yaz**. Check the app, document
-title and exact text, then choose **Insert** once. Choose **×** to cancel.
-Companion inserts a single line of up to 280 characters at the cursor.
-It never presses Return. A change of editor or cursor cancels the insertion.
+or **Masaüstü, kuzey kapısında buluşalım yaz**. Release the keys to insert
+the text at the cursor. Press Escape while speaking to cancel.
 
-This shortcut requires Accessibility permission and a supported native
-editor. It works with both command models off, takes no screenshots and
-does not need screen recording permission.
+Companion can insert one line of up to 280 characters in writable native
+text fields and text areas, including TextEdit and the Notes list view.
+If it cannot identify the selected note, it shows the line for review.
+The app, field and cursor must stay the same. Moving the cursor or
+selecting text stops insertion. Companion never presses Return.
+
+Allow Accessibility for Companion. Password fields, terminal windows,
+embedded web pages and controls without a verifiable insertion point
+are excluded. For a web page, use the extension. Direct dictation works
+with both command models off and needs no screen recording access.
 
 ### Desktop control on macOS 14 and later
 

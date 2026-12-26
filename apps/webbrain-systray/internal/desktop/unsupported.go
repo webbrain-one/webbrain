@@ -4,7 +4,12 @@ package desktop
 
 import "context"
 
-func Dictate(context.Context, string) error { return errUnavailable }
+type DictationTarget struct{}
+
+func PinDictationTarget(context.Context) *DictationTarget     { return nil }
+func (*DictationTarget) EndRecording()                        {}
+func (*DictationTarget) Close()                               {}
+func Dictate(context.Context, string, *DictationTarget) error { return errUnavailable }
 
 func newPilot() (pilot, error) { return nil, errUnavailable }
 

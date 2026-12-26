@@ -14,6 +14,7 @@ import (
 // contents or selected text in order to validate a dictation.
 type editorState struct {
 	title, document, label, description, subrole string
+	role, identifier, placeholder                string
 	windowBounds, fieldBounds                    rect
 	selected, visible                            [2]int64
 	length                                       int64
@@ -23,10 +24,12 @@ type editor struct {
 	app             application
 	pid             int32
 	window, control id
+	note            noteSelection
 	state           editorState
 }
 
 func (e editor) close() {
+	e.note.close()
 	if e.window != 0 {
 		release(e.window)
 	}
@@ -57,14 +60,21 @@ func focusedEditor() (editor, error) {
 	return e, nil
 }
 
+func textEditorRole(role string) bool {
+	return role == "AXTextArea" || role == "AXTextField"
+}
+
 func (e *editor) inspect() error {
 	field := e.control
 	var owner int32
-	if field == 0 || elementPID(field, &owner) != 0 || owner != e.pid || protected(field) ||
-		attr(field, "AXRole") != "AXTextArea" {
+	s := &e.state
+	if field == 0 || elementPID(field, &owner) != 0 || owner != e.pid || protected(field) {
 		return errUnsafe
 	}
-	s := &e.state
+	s.role = attr(field, "AXRole")
+	if !textEditorRole(s.role) {
+		return errUnsafe
+	}
 	var ok bool
 	s.title, ok = windowTitle(e.window, e.pid)
 	if !ok || !plain(s.title, 120) {
@@ -84,7 +94,8 @@ func (e *editor) inspect() error {
 	}
 	s.document = attr(e.window, "AXDocument")
 	s.label, s.description, s.subrole = attr(field, "AXTitle"), attr(field, "AXDescription"), attr(field, "AXSubrole")
-	for _, value := range []string{s.label, s.description, s.subrole} {
+	s.identifier, s.placeholder = attr(field, "AXIdentifier"), attr(field, "AXPlaceholderValue")
+	for _, value := range []string{s.label, s.description, s.subrole, s.identifier, s.placeholder} {
 		if value != "" && (!plain(value, 120) || sensitive.MatchString(value)) {
 			return errUnsafe
 		}
@@ -93,7 +104,7 @@ func (e *editor) inspect() error {
 	if s.windowBounds, err = windowBounds(e.window); err != nil {
 		return err
 	}
-	if s.fieldBounds, err = windowBounds(field); err != nil {
+	if s.fieldBounds, err = elementBounds(field, 1); err != nil {
 		return err
 	}
 	var count id
@@ -111,7 +122,31 @@ func (e *editor) inspect() error {
 	if s.selected, ok = selection(field); !ok || !s.hasCaret() || !singleSelection(field) {
 		return errors.New(tr("Place the cursor in the editor without selecting text.", "Metin seçmeden imleci düzenleyiciye yerleştir."))
 	}
+	if e.app.bundle == "com.apple.Notes" && s.role == "AXTextArea" {
+		e.note = selectedNote(field)
+	}
 	return nil
+}
+
+// Recheck the live focus after file and window verification. Components
+// in the same window may have identical caret positions and bounds.
+func (e editor) stillFocused() bool {
+	ax := createApp(e.pid)
+	if ax == 0 {
+		return false
+	}
+	defer release(ax)
+	field := element(ax, "AXFocusedUIElement")
+	if field == 0 {
+		return false
+	}
+	defer release(field)
+	return equal(field, e.control) && !protected(field)
+}
+
+func (e editor) needsReview() bool {
+	// Notes can reuse the very same text area for a different note.
+	return e.app.bundle == "com.apple.Notes" && e.state.role == "AXTextArea" && e.note.row == 0
 }
 
 func (s editorState) hasCaret() bool {
@@ -168,12 +203,12 @@ func (e editor) review(text string) card {
 
 func (e editor) matches(other editor) bool {
 	return e.pid == other.pid && e.app.same(other.app) && equal(e.window, other.window) &&
-		equal(e.control, other.control) && e.state == other.state
+		equal(e.control, other.control) && e.state == other.state && e.note.same(other.note)
 }
 
 // Dictate is called only from the native shortcut worker. It does not create
 // a vision pilot, request screen access, contact a model or dispatch keys.
-func Dictate(ctx context.Context, text string) error {
+func Dictate(ctx context.Context, text string, target *DictationTarget) error {
 	if err := ctx.Err(); err != nil {
 		return err
 	}
@@ -195,13 +230,23 @@ func Dictate(ctx context.Context, text string) error {
 	}
 	ctx, cancel := context.WithTimeout(ctx, 20*time.Second)
 	defer cancel()
-	before, err := focusedEditor()
-	if err != nil {
-		return err
+	var before editor
+	if target != nil {
+		if err := target.check(); err != nil {
+			return err
+		}
+		before = target.editor
+	} else {
+		before, err = focusedEditor()
+		if err != nil {
+			return err
+		}
+		defer before.close()
 	}
-	defer before.close()
-	if _, err := ask(ctx, before.review(text)); err != nil {
-		return err
+	if target == nil || before.needsReview() {
+		if _, err := ask(ctx, before.review(text)); err != nil {
+			return err
+		}
 	}
 	current, err := focusedEditor()
 	if err != nil {
@@ -213,6 +258,23 @@ func Dictate(ctx context.Context, text string) error {
 	}
 	if pid, bundle := front(); pid != before.pid || bundle != before.app.bundle || !trusted() || secureInput() {
 		return errChanged
+	}
+	// Checking the note and the focused control can block on the editor.
+	// Read the caret last so a new selection cannot pass on a stale range.
+	if !before.note.unchanged() || !before.stillFocused() || !singleSelection(before.control) {
+		return errChanged
+	}
+	if pos, ok := selection(before.control); !ok || pos != before.state.selected {
+		return errChanged
+	}
+	app := cls("NSWorkspace").Send(sel("sharedWorkspace")).Send(sel("frontmostApplication"))
+	if objc.Send[int32](app, sel("processIdentifier")) != before.pid || secureInput() {
+		return errChanged
+	}
+	if target != nil {
+		if err := target.check(); err != nil {
+			return err
+		}
 	}
 	if err := ctx.Err(); err != nil {
 		return err

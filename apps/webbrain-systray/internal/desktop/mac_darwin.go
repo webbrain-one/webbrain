@@ -220,6 +220,10 @@ func protected(e id) bool {
 }
 
 func windowBounds(win id) (rect, error) {
+	return elementBounds(win, 64)
+}
+
+func elementBounds(win id, minimum float64) (rect, error) {
 	var r rect
 	for i, key := range []string{"AXPosition", "AXSize"} {
 		var v id
@@ -235,7 +239,7 @@ func windowBounds(win id) (rect, error) {
 			return r, errChanged
 		}
 	}
-	if !(r.Size.X >= 64 && r.Size.Y >= 64 && r.Size.X <= 16384 && r.Size.Y <= 16384) {
+	if !(r.Size.X >= minimum && r.Size.Y >= minimum && r.Size.X <= 16384 && r.Size.Y <= 16384) {
 		return r, errChanged
 	}
 	return r, nil

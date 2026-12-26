@@ -101,6 +101,7 @@ func (a *App) enableVoice() error {
 	var task context.Context
 	var interrupt context.CancelFunc
 	var hud *desktop.VoiceHUD
+	var target *desktop.DictationTarget
 	tray.PushToTalk(ctx, func(err error) {
 		if err != nil {
 			s.stop()
@@ -121,6 +122,7 @@ func (a *App) enableVoice() error {
 		v.failure = ""
 		v.mu.Unlock()
 		task, interrupt = context.WithCancel(ctx)
+		target = desktop.PinDictationTarget(task)
 		hud = desktop.Listen(tray.VoiceLevel, func() { tray.CancelVoiceCommand(ctx) }, func() {
 			if a.OpenPanel != nil {
 				a.OpenPanel("voice-models")
@@ -131,6 +133,7 @@ func (a *App) enableVoice() error {
 	}, func(pcm []byte, err error) {
 		if ctx.Err() != nil || err != nil {
 			interrupt()
+			target.Close()
 			if ctx.Err() != nil {
 				err = ctx.Err()
 			}
@@ -139,10 +142,12 @@ func (a *App) enableVoice() error {
 			a.voicePhase(s, "ready", err)
 			return
 		}
+		target.EndRecording()
 		a.voicePhase(s, "processing", nil)
 		hud.Transcribing(interrupt)
-		go func(command context.Context, stop context.CancelFunc, display *desktop.VoiceHUD) {
-			sent, err := a.runVoice(command, s, pcm)
+		go func(command context.Context, stop context.CancelFunc, display *desktop.VoiceHUD, pinned *desktop.DictationTarget) {
+			defer pinned.Close()
+			sent, err := a.runVoice(command, s, pcm, pinned)
 			stop()
 			if sent {
 				display.SentToBrowser()
@@ -151,7 +156,7 @@ func (a *App) enableVoice() error {
 			}
 			tray.EndVoiceCommand(ctx)
 			a.voicePhase(s, "ready", err)
-		}(task, interrupt, hud)
+		}(task, interrupt, hud, target)
 	}, func() {
 		if interrupt != nil {
 			interrupt()
@@ -275,7 +280,7 @@ func parseVoice(text string) voiceCommand {
 	return voiceCommand{}
 }
 
-func (a *App) runVoice(ctx context.Context, s *voiceSession, pcm []byte) (sentToBrowser bool, err error) {
+func (a *App) runVoice(ctx context.Context, s *voiceSession, pcm []byte, target *desktop.DictationTarget) (sentToBrowser bool, err error) {
 	wav := voiceWAV(pcm)
 	if wav == nil {
 		return false, errors.New("no speech detected")
@@ -286,6 +291,8 @@ func (a *App) runVoice(ctx context.Context, s *voiceSession, pcm []byte) (sentTo
 		return false, err
 	}
 	switch command.Type {
+	case "dictate":
+		return false, desktop.Dictate(ctx, command.Text, target)
 	case "ask", "act", "next_tab", "prev_tab", "scroll_up", "scroll_down":
 		err = a.sendVoice(ctx, s, command)
 		return err == nil, err
@@ -321,8 +328,6 @@ func (a *App) runMacCommand(ctx context.Context, command voiceCommand, prefs set
 		// The native launcher already opened the verified app. Never pass
 		// a model-proposed display name to /usr/bin/open or the browser.
 		return nil
-	case "dictate":
-		return desktop.Dictate(ctx, command.Text)
 	case "desktop":
 		return desktop.Run(ctx, command.Text, a.Proxy.Port(), prefs.VoiceVisionModel, prefs.CompassGuid)
 	default:
