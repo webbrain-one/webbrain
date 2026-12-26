@@ -2,7 +2,6 @@ import { getGenerativeMediaCopy } from './generative-media-copy.mjs';
 import bidiCopy from './bidi-copy.mjs';
 import cloudBridgeCopy from './cloud-bridge-copy.mjs';
 // Arabic (ar).
-import chromeWebStoreLocale from './chrome-web-store.mjs';
 
 import { getApocalypseModeCopy } from './apocalypse-copy.mjs';
 import { getEmergencyBoxCopy } from './emergency-copy.mjs';
@@ -98,7 +97,29 @@ export default {
   'sp.message_info.hint': 'Click to show message info',
   'sp.slash.print': 'فتح مربع حوار الطباعة الأصلي للصفحة الحالية',
   'sp.print.error': 'تعذر فتح مربع حوار الطباعة: {msg}',
-  ...chromeWebStoreLocale,
+  'st.skills.cws.heading': 'إعداد إصدار Chrome Web Store',
+  'st.skills.cws.desc_html': 'تظهر هذه الإعدادات فقط عند تفعيل مهارة الإصدار المُحزم. أنشئ تطبيق ويب OAuth في Google Cloud، وفعّل Chrome Web Store API، وسجّل <code>http://localhost:1457/auth/callback</code> كعنوان إعادة توجيه مصرّح به. تبقى بيانات الاعتماد والرموز وملفات ZIP مخزّنة محليًا في الإضافة ولا تُضمن أبدًا في مطالبات النموذج أو التتبعات.',
+  'st.skills.cws.publisher_id': 'معرف الناشر',
+  'st.skills.cws.item_id': 'معرف العنصر (معرف الإضافة المكوّن من 32 حرفًا)',
+  'st.skills.cws.oauth_client_id': 'معرف عميل Google OAuth',
+  'st.skills.cws.oauth_client_secret': 'سر عميل Google OAuth',
+  'st.skills.cws.redirect_help': 'عنوان إعادة التوجيه المصرّح به: http://localhost:1457/auth/callback',
+  'st.skills.cws.save': 'حفظ الإعداد',
+  'st.skills.cws.connect': 'ربط Google',
+  'st.skills.cws.signout': 'قطع الاتصال',
+  'st.skills.cws.saved': 'تم حفظ إعداد Chrome Web Store محليًا.',
+  'st.skills.cws.connected': 'تم الاتصال بـ Google OAuth للوصول إلى Chrome Web Store.',
+  'st.skills.cws.disconnected': 'لم يتم الاتصال بـ Google OAuth.',
+  'st.skills.cws.signed_out': 'تمت إزالة رموز Google OAuth.',
+  'st.skills.cws.connect_failed': 'تعذّر الاتصال بـ Google OAuth.',
+  'st.skills.cws.package': 'حزمة الإصدار (.zip)',
+  'st.skills.cws.package_empty': 'لم يتم اختيار ملف ZIP للإصدار.',
+  'st.skills.cws.package_selected': '{name} · {size} كيلوبايت · مخزّن محليًا',
+  'st.skills.cws.package_ready': 'ملف ZIP للإصدار جاهز لأداة الرفع الموثوقة.',
+  'st.skills.cws.clear_package': 'مسح ملف ZIP المختار',
+  'st.skills.cws.package_cleared': 'تمت إزالة ملف ZIP للإصدار من التخزين المحلي.',
+  'st.skills.cws.package_zip_only': 'اختر ملف إصدار بصيغة .zip.',
+  'st.skills.cws.package_too_large': 'يجب أن يكون حجم الملف بين 1 بايت و100 ميجابايت.',
   'sp.streaming.fallback': 'انقطع بث الاستجابة؛ تتم إعادة محاولة دور Ask هذا بدون بث.',
   'sp.providers.no_setup_group': 'لا يتطلب إعدادًا',
   'sp.providers.no_setup': 'بلا إعداد',

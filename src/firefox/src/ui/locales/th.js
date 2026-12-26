@@ -2,7 +2,6 @@ import { getGenerativeMediaCopy } from './generative-media-copy.mjs';
 import bidiCopy from './bidi-copy.mjs';
 import cloudBridgeCopy from './cloud-bridge-copy.mjs';
 // Thai (th).
-import chromeWebStoreLocale from './chrome-web-store.mjs';
 
 import { getApocalypseModeCopy } from './apocalypse-copy.mjs';
 import { getEmergencyBoxCopy } from './emergency-copy.mjs';
@@ -98,7 +97,29 @@ export default {
   'sp.message_info.hint': 'Click to show message info',
   'sp.slash.print': 'เปิดกล่องโต้ตอบการพิมพ์ดั้งเดิมของหน้าปัจจุบัน',
   'sp.print.error': 'ไม่สามารถเปิดกล่องโต้ตอบการพิมพ์ได้: {msg}',
-  ...chromeWebStoreLocale,
+  'st.skills.cws.heading': 'การตั้งค่าการเผยแพร่ Chrome Web Store',
+  'st.skills.cws.desc_html': 'การตั้งค่าเหล่านี้จะปรากฏเฉพาะเมื่อเปิดใช้งานทักษะการเผยแพร่แบบแพ็คเกจ สร้างเว็บแอปพลิเคชัน OAuth ใน Google Cloud เปิดใช้งาน Chrome Web Store API และลงทะเบียน <code>http://localhost:1457/auth/callback</code> เป็น URI การเปลี่ยนเส้นทางที่ได้รับอนุญาต ข้อมูลรับรอง โทเค็น และไบต์ ZIP จะถูกเก็บไว้ในที่จัดเก็บข้อมูลในเครื่องของส่วนขยายและไม่เคยรวมอยู่ในการแจ้งโมเดลหรือการติดตาม',
+  'st.skills.cws.publisher_id': 'รหัสผู้จัดพิมพ์',
+  'st.skills.cws.item_id': 'รหัสรายการ (รหัสส่วนขยาย 32 ตัวอักษร)',
+  'st.skills.cws.oauth_client_id': 'รหัสลูกค้า OAuth ของ Google',
+  'st.skills.cws.oauth_client_secret': 'ความลับลูกค้า OAuth ของ Google',
+  'st.skills.cws.redirect_help': 'URI การเปลี่ยนเส้นทางที่ได้รับอนุญาต: http://localhost:1457/auth/callback',
+  'st.skills.cws.save': 'บันทึกการตั้งค่า',
+  'st.skills.cws.connect': 'เชื่อมต่อ Google',
+  'st.skills.cws.signout': 'ตัดการเชื่อมต่อ',
+  'st.skills.cws.saved': 'บันทึกการตั้งค่า Chrome Web Store แล้วในเครื่อง',
+  'st.skills.cws.connected': 'Google OAuth เชื่อมต่อแล้วสำหรับการเข้าถึง Chrome Web Store',
+  'st.skills.cws.disconnected': 'Google OAuth ยังไม่ได้เชื่อมต่อ',
+  'st.skills.cws.signed_out': 'ลบโทเค็น Google OAuth แล้ว',
+  'st.skills.cws.connect_failed': 'ไม่สามารถเชื่อมต่อ Google OAuth ได้',
+  'st.skills.cws.package': 'แพ็คเกจการเผยแพร่ (.zip)',
+  'st.skills.cws.package_empty': 'ยังไม่ได้เลือก ZIP การเผยแพร่',
+  'st.skills.cws.package_selected': '{name} · {size} KB · เก็บไว้ในเครื่อง',
+  'st.skills.cws.package_ready': 'ZIP การเผยแพร่พร้อมสำหรับเครื่องมืออัปโหลดที่เชื่อถือได้',
+  'st.skills.cws.clear_package': 'ล้าง ZIP ที่เลือก',
+  'st.skills.cws.package_cleared': 'ลบ ZIP การเผยแพร่ที่เลือกออกจากที่จัดเก็บในเครื่องแล้ว',
+  'st.skills.cws.package_zip_only': 'เลือกแพ็คเกจการเผยแพร่รูปแบบ .zip',
+  'st.skills.cws.package_too_large': 'ZIP ต้องมีขนาดระหว่าง 1 ไบต์ถึง 100 MB',
   'sp.streaming.fallback': 'การสตรีมคำตอบถูกขัดจังหวะ กำลังลอง Ask รอบนี้อีกครั้งโดยไม่ใช้สตรีม',
   'sp.providers.no_setup_group': 'ไม่ต้องตั้งค่า',
   'sp.providers.no_setup': 'ไม่ต้องตั้งค่า',

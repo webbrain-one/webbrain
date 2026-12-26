@@ -2,7 +2,6 @@ import { getGenerativeMediaCopy } from './generative-media-copy.mjs';
 import bidiCopy from './bidi-copy.mjs';
 import cloudBridgeCopy from './cloud-bridge-copy.mjs';
 // Turkish (tr).
-import chromeWebStoreLocale from './chrome-web-store.mjs';
 
 import { getApocalypseModeCopy } from './apocalypse-copy.mjs';
 import { getEmergencyBoxCopy } from './emergency-copy.mjs';
@@ -94,7 +93,29 @@ export default {
   'sp.message_info.hint': 'Click to show message info',
   'sp.slash.print': 'Geçerli sayfanın yerel yazdırma iletişim kutusunu aç',
   'sp.print.error': 'Yazdırma iletişim kutusu açılamadı: {msg}',
-  ...chromeWebStoreLocale,
+  'st.skills.cws.heading': 'Chrome Web Store sürüm ayarı',
+  'st.skills.cws.desc_html': 'Bu ayarlar yalnızca paketlenmiş sürüm becerisi etkin olduğunda görünür. Google Cloud\'da bir OAuth Web uygulaması oluşturun, Chrome Web Store API\'yi etkinleştirin ve <code>http://localhost:1457/auth/callback</code> yetkilendirilmiş yönlendirme URI\'si olarak kaydedin. Kimlik bilgileri, belirteçler ve ZIP baytları uzantı yerel deposunda kalır ve asla model isteklerine veya izlemelere dahil edilmez.',
+  'st.skills.cws.publisher_id': 'Yayıncı ID',
+  'st.skills.cws.item_id': 'Öğe ID (32 karakterlik uzantı ID)',
+  'st.skills.cws.oauth_client_id': 'Google OAuth istemci ID',
+  'st.skills.cws.oauth_client_secret': 'Google OAuth istemci sırrı',
+  'st.skills.cws.redirect_help': 'Yetkilendirilmiş yönlendirme URI: http://localhost:1457/auth/callback',
+  'st.skills.cws.save': 'Ayarı kaydet',
+  'st.skills.cws.connect': 'Google\'ı bağla',
+  'st.skills.cws.signout': 'Bağlantıyı kes',
+  'st.skills.cws.saved': 'Chrome Web Store ayarı yerel olarak kaydedildi.',
+  'st.skills.cws.connected': 'Google OAuth, Chrome Web Store erişimi için bağlı.',
+  'st.skills.cws.disconnected': 'Google OAuth bağlı değil.',
+  'st.skills.cws.signed_out': 'Google OAuth belirteçleri kaldırıldı.',
+  'st.skills.cws.connect_failed': 'Google OAuth\'a bağlanılamadı.',
+  'st.skills.cws.package': 'Sürüm paketi (.zip)',
+  'st.skills.cws.package_empty': 'Sürüm ZIP\'i seçilmedi.',
+  'st.skills.cws.package_selected': '{name} · {size} KB · yerel olarak saklanıyor',
+  'st.skills.cws.package_ready': 'Sürüm ZIP\'i güvenilir yükleme aracı için hazır.',
+  'st.skills.cws.clear_package': 'Seçili ZIP\'i temizle',
+  'st.skills.cws.package_cleared': 'Seçili sürüm ZIP\'i yerel depodan kaldırıldı.',
+  'st.skills.cws.package_zip_only': '.zip biçiminde bir sürüm paketi seçin.',
+  'st.skills.cws.package_too_large': 'ZIP 1 bayt ile 100 MB arasında olmalıdır.',
   'sp.streaming.fallback': 'Yanıt akışı kesildi; bu Ask turu akış olmadan yeniden deneniyor.',
   'sp.providers.no_setup_group': 'Kurulum gerektirmez',
   'sp.providers.no_setup': 'Kurulum yok',

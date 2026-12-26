@@ -2,7 +2,6 @@ import { getGenerativeMediaCopy } from './generative-media-copy.mjs';
 import bidiCopy from './bidi-copy.mjs';
 import cloudBridgeCopy from './cloud-bridge-copy.mjs';
 // Hebrew (he).
-import chromeWebStoreLocale from './chrome-web-store.mjs';
 
 import { getApocalypseModeCopy } from './apocalypse-copy.mjs';
 import { getEmergencyBoxCopy } from './emergency-copy.mjs';
@@ -98,7 +97,29 @@ export default {
   'sp.message_info.hint': 'Click to show message info',
   'sp.slash.print': 'פתיחת תיבת הדו־שיח המקורית להדפסת הדף הנוכחי',
   'sp.print.error': 'לא ניתן לפתוח את תיבת הדו־שיח להדפסה: {msg}',
-  ...chromeWebStoreLocale,
+  'st.skills.cws.heading': 'הגדרת פרסום ב-Chrome Web Store',
+  'st.skills.cws.desc_html': 'הגדרות אלו מופיעות רק כאשר מיומנות הפרסום המאורגנת מופעלת. צור יישום אינטרנט OAuth ב-Google Cloud, הפעל את Chrome Web Store API, ו רשום <code>http://localhost:1457/auth/callback</code> ככתובת הפניה מאושרת. אישורים, אסימונים וקובצי ZIP נשארים מאוחסנים מקומית בתוספת ולעולם לא כלולים בבקשות מודל או מעקב.',
+  'st.skills.cws.publisher_id': 'מזהה מפרסם',
+  'st.skills.cws.item_id': 'מזהה פריט (מזהה תוספת באורך 32 תווים)',
+  'st.skills.cws.oauth_client_id': 'מזהה לקוח OAuth של Google',
+  'st.skills.cws.oauth_client_secret': 'סוד לקוח OAuth של Google',
+  'st.skills.cws.redirect_help': 'כתובת הפניה מאושרת: http://localhost:1457/auth/callback',
+  'st.skills.cws.save': 'שמור הגדרה',
+  'st.skills.cws.connect': 'חבר Google',
+  'st.skills.cws.signout': 'נתק',
+  'st.skills.cws.saved': 'הגדרת Chrome Web Store נשמרה מקומית.',
+  'st.skills.cws.connected': 'Google OAuth מחובר לגישה ל-Chrome Web Store.',
+  'st.skills.cws.disconnected': 'Google OAuth אינו מחובר.',
+  'st.skills.cws.signed_out': 'אסימוני Google OAuth הוסרו.',
+  'st.skills.cws.connect_failed': 'לא ניתן להתחבר ל-Google OAuth.',
+  'st.skills.cws.package': 'חבילת פרסום (.zip)',
+  'st.skills.cws.package_empty': 'לא נבחר קובץ ZIP לפרסום.',
+  'st.skills.cws.package_selected': '{name} · {size} ק\"ב · מאוחסן מקומית',
+  'st.skills.cws.package_ready': 'קובץ ZIP לפרסום מוכן לכלי ההעלאה המאומת.',
+  'st.skills.cws.clear_package': 'נקה קובץ ZIP נבחר',
+  'st.skills.cws.package_cleared': 'קובץ ZIP ל פרסום נבחר הוסר מהאחסון המקומי.',
+  'st.skills.cws.package_zip_only': 'בחר חבילת פרסום בפורמט .zip.',
+  'st.skills.cws.package_too_large': 'קובץ ZIP חייב להיות בין 1 bait ל-100 MB.',
   'sp.streaming.fallback': 'הזרמת התשובה נקטעה; מתבצע ניסיון חוזר לתור Ask הזה ללא הזרמה.',
   'sp.providers.no_setup_group': 'ללא הגדרה',
   'sp.providers.no_setup': 'אין צורך בהגדרה',

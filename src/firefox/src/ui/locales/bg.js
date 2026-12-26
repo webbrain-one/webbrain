@@ -1485,7 +1485,7 @@ export default {
   "st.skills.remove": "Премахни",
   "st.skills.edit": "Редактирай",
   "st.skills.cws.heading": "Настройка за публикуване в Chrome Web Store",
-  "st.skills.cws.desc_html": "Тези настройки се показват само докато е включено умението за публикуване. Регистрирайте <code>http://localhost:1457/auth/callback</code> като оторизиран redirect URI.",
+  "st.skills.cws.desc_html": "Тези настройки се показват само когато вграденото умение за публикуване е включено. Създайте OAuth <strong>уеб приложение</strong> в Google Cloud, активирайте Chrome Web Store API и регистрирайте <code>http://localhost:1457/auth/callback</code> като разрешен URI за пренасочване. Данните за достъп, токените и съдържанието на ZIP файла остават в локалното хранилище на разширението и никога не се включват в заявките към модела или записите за проследяване.",
   "st.skills.cws.publisher_id": "Publisher ID",
   "st.skills.cws.item_id": "Item ID (32-символно ID на разширението)",
   "st.skills.cws.oauth_client_id": "Google OAuth client ID",

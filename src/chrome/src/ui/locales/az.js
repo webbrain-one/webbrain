@@ -1487,7 +1487,7 @@ export default {
   "st.skills.remove": "Sil",
   "st.skills.edit": "Redaktə et",
   "st.skills.cws.heading": "Chrome Web Store buraxılış quraşdırması",
-  "st.skills.cws.desc_html": "Bu ayarlar yalnız paketlənmiş buraxılış bacarığı aktiv ikən görünür. Yönləndirmə URI: <code>http://localhost:1457/auth/callback</code>.",
+  "st.skills.cws.desc_html": "Bu ayarlar yalnız daxili buraxılış bacarığı aktiv olduqda görünür. Google Cloud-da OAuth <strong>veb tətbiqi</strong> yaradın, Chrome Web Store API-ni aktivləşdirin və <code>http://localhost:1457/auth/callback</code> ünvanını icazə verilmiş yönləndirmə URI-si kimi qeydiyyatdan keçirin. Giriş məlumatları, tokenlər və ZIP faylının məzmunu genişləndirmənin yerli yaddaşında qalır və heç vaxt modelə göndərilən sorğulara və ya izləmə qeydlərinə daxil edilmir.",
   "st.skills.cws.publisher_id": "Naşir ID-si",
   "st.skills.cws.item_id": "Element ID-si (32 simvollu uzantı ID-si)",
   "st.skills.cws.oauth_client_id": "Google OAuth müştəri ID-si",

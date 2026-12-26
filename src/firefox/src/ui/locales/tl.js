@@ -2,7 +2,6 @@ import { getGenerativeMediaCopy } from './generative-media-copy.mjs';
 import bidiCopy from './bidi-copy.mjs';
 import cloudBridgeCopy from './cloud-bridge-copy.mjs';
 // Filipino / Tagalog (tl).
-import chromeWebStoreLocale from './chrome-web-store.mjs';
 
 import { getApocalypseModeCopy } from './apocalypse-copy.mjs';
 import { getEmergencyBoxCopy } from './emergency-copy.mjs';
@@ -98,7 +97,29 @@ export default {
   'sp.message_info.hint': 'Click to show message info',
   'sp.slash.print': 'Buksan ang native na dialog ng pag-print ng kasalukuyang pahina',
   'sp.print.error': 'Hindi mabuksan ang dialog ng pag-print: {msg}',
-  ...chromeWebStoreLocale,
+  'st.skills.cws.heading': 'Pag-set up ng paglalabas sa Chrome Web Store',
+  'st.skills.cws.desc_html': 'Ang mga setting na ito ay lalabas lamang habang naka-enable ang packaged release skill. Gumawa ng Google Cloud OAuth Web application, i-enable ang Chrome Web Store API, at mag-register ng <code>http://localhost:1457/auth/callback</code> bilang authorized redirect URI. Ang mga kredensyal, token, at ZIP bytes ay nananatili sa extension-local storage at hindi kailanman isasama sa mga kahilingan ng modelo o trace.',
+  'st.skills.cws.publisher_id': 'Publisher ID',
+  'st.skills.cws.item_id': 'ID ng item (32 character na ID ng extension)',
+  'st.skills.cws.oauth_client_id': 'ID ng client ng Google OAuth',
+  'st.skills.cws.oauth_client_secret': 'Sikreto ng client ng Google OAuth',
+  'st.skills.cws.redirect_help': 'Pinapayagang redirect URI: http://localhost:1457/auth/callback',
+  'st.skills.cws.save': 'I-save ang setup',
+  'st.skills.cws.connect': 'I-connect ang Google',
+  'st.skills.cws.signout': 'I-disconnect',
+  'st.skills.cws.saved': 'Na-save sa device na ito ang mga setting ng Chrome Web Store.',
+  'st.skills.cws.connected': 'Naka-connect ang Google OAuth para sa Chrome Web Store access.',
+  'st.skills.cws.disconnected': 'Hindi naka-connect ang Google OAuth.',
+  'st.skills.cws.signed_out': 'Na-remove ang mga Google OAuth token.',
+  'st.skills.cws.connect_failed': 'Hindi ma-connect ang Google OAuth.',
+  'st.skills.cws.package': 'Pakete ng release (.zip)',
+  'st.skills.cws.package_empty': 'Walang napiling release ZIP.',
+  'st.skills.cws.package_selected': '{name} · {size} KB · naka-store locally',
+  'st.skills.cws.package_ready': 'Handa na ang release ZIP para sa trusted upload tool.',
+  'st.skills.cws.clear_package': 'I-clear ang napiling ZIP',
+  'st.skills.cws.package_cleared': 'Na-remove ang napiling release ZIP mula sa local storage.',
+  'st.skills.cws.package_zip_only': 'Pumili ng .zip release package.',
+  'st.skills.cws.package_too_large': 'Ang ZIP ay dapat nasa pagitan ng 1 byte hanggang 100 MB.',
   'sp.streaming.fallback': 'Naputol ang pag-stream ng tugon; sinusubukang muli ang Ask turn na ito nang walang streaming.',
   'sp.providers.no_setup_group': 'Walang setup',
   'sp.providers.no_setup': 'Hindi kailangan ng setup',

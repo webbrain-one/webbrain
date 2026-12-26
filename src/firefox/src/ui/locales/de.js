@@ -1259,7 +1259,7 @@ export default {
   'st.skills.error.limit': 'Sie können bis zu {count} Skills hinzufügen.',
   'st.skills.error.add_failed': 'Skill konnte nicht hinzugefügt werden.',
   'st.skills.cws.heading': 'Chrome Web Store Veröffentlichungseinrichtung',
-  'st.skills.cws.desc_html': 'Diese Einstellungen erscheinen nur, wenn der paketierte Veröffentlichungs-Skill aktiviert ist...',
+  'st.skills.cws.desc_html': 'Diese Einstellungen werden nur angezeigt, wenn der mitgelieferte Skill für die Veröffentlichung aktiviert ist. Erstellen Sie in Google Cloud eine OAuth-<strong>Webanwendung</strong>, aktivieren Sie die Chrome Web Store API und registrieren Sie <code>http://localhost:1457/auth/callback</code> als autorisierten Weiterleitungs-URI. Zugangsdaten, Tokens und ZIP-Daten bleiben im lokalen Speicher der Erweiterung und werden nie in Modellanfragen oder Ablaufprotokolle aufgenommen.',
   'st.skills.cws.publisher_id': 'Herausgeber-ID',
   'st.skills.cws.item_id': 'Element-ID (32-Zeichen-Erweiterungs-ID)',
   'st.skills.cws.oauth_client_id': 'Google OAuth-Client-ID',

@@ -1342,7 +1342,7 @@ export default {
   "st.providers.inception_wind_down.body": "De directe Mercury-API van Inception en het dashboard zijn beschikbaar tot en met 28 december 2026. Daarna verwerkt dit eindpunt geen verzoeken meer.",
   "st.providers.inception_wind_down.link": "Lees de kennisgeving over de sluiting van Inception",
   'st.skills.cws.heading': 'Chrome Web Store releaseconfiguratie',
-  'st.skills.cws.desc_html': 'Deze instellingen verschijnen alleen terwijl de verpakte releaseskill is ingeschakeld...',
+  'st.skills.cws.desc_html': 'Deze instellingen zijn alleen zichtbaar als de meegeleverde vaardigheid voor publicatie is ingeschakeld. Maak in Google Cloud een OAuth-<strong>webapplicatie</strong> aan, schakel de Chrome Web Store API in en registreer <code>http://localhost:1457/auth/callback</code> als geautoriseerde omleidings-URI. Inloggegevens, tokens en ZIP-gegevens blijven in de lokale opslag van de extensie en worden nooit opgenomen in modelprompts of traces.',
   'st.skills.cws.publisher_id': 'Uitgever-ID',
   'st.skills.cws.item_id': 'Item-ID (32-tekens extensie-ID)',
   'st.skills.cws.oauth_client_id': 'Google OAuth-client-ID',

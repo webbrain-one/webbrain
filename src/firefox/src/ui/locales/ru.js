@@ -2,7 +2,6 @@ import { getGenerativeMediaCopy } from './generative-media-copy.mjs';
 import bidiCopy from './bidi-copy.mjs';
 import cloudBridgeCopy from './cloud-bridge-copy.mjs';
 // Russian (ru).
-import chromeWebStoreLocale from './chrome-web-store.mjs';
 
 import { getApocalypseModeCopy } from './apocalypse-copy.mjs';
 import { getEmergencyBoxCopy } from './emergency-copy.mjs';
@@ -98,7 +97,29 @@ export default {
   'sp.message_info.hint': 'Click to show message info',
   'sp.slash.print': 'Открыть системное диалоговое окно печати текущей страницы',
   'sp.print.error': 'Не удалось открыть диалоговое окно печати: {msg}',
-  ...chromeWebStoreLocale,
+  'st.skills.cws.heading': 'Настройка публикации в Chrome Web Store',
+  'st.skills.cws.desc_html': 'Эти настройки появляются только при включённом навыке публикации. Создайте веб-приложение OAuth в Google Cloud, включите Chrome Web Store API и зарегистрируйте <code>http://localhost:1457/auth/callback</code> в качестве авторизованного URI перенаправления. Учётные данные, токены и байты ZIP хранятся локально в расширении и никогда не включаются в запросы модели или трассировки.',
+  'st.skills.cws.publisher_id': 'ID издателя',
+  'st.skills.cws.item_id': 'ID элемента (ID расширения из 32 символов)',
+  'st.skills.cws.oauth_client_id': 'ID клиента OAuth Google',
+  'st.skills.cws.oauth_client_secret': 'Секрет клиента OAuth Google',
+  'st.skills.cws.redirect_help': 'Авторизованный URI перенаправления: http://localhost:1457/auth/callback',
+  'st.skills.cws.save': 'Сохранить настройки',
+  'st.skills.cws.connect': 'Подключить Google',
+  'st.skills.cws.signout': 'Отключить',
+  'st.skills.cws.saved': 'Настройки Chrome Web Store сохранены локально.',
+  'st.skills.cws.connected': 'Google OAuth подключён для доступа к Chrome Web Store.',
+  'st.skills.cws.disconnected': 'Google OAuth не подключён.',
+  'st.skills.cws.signed_out': 'Токены Google OAuth удалены.',
+  'st.skills.cws.connect_failed': 'Не удалось подключиться к Google OAuth.',
+  'st.skills.cws.package': 'Пакет публикации (.zip)',
+  'st.skills.cws.package_empty': 'ZIP-файл публикации не выбран.',
+  'st.skills.cws.package_selected': '{name} · {size} КБ · хранится локально',
+  'st.skills.cws.package_ready': 'ZIP-файл публикации готов к загрузке.',
+  'st.skills.cws.clear_package': 'Очистить выбранный ZIP',
+  'st.skills.cws.package_cleared': 'Выбранный ZIP-файл публикации удалён из локального хранилища.',
+  'st.skills.cws.package_zip_only': 'Выберите пакет публикации в формате .zip.',
+  'st.skills.cws.package_too_large': 'ZIP-файл должен быть от 1 байта до 100 МБ.',
   'sp.streaming.fallback': 'Поток ответа был прерван; этот запрос Ask повторяется без потоковой передачи.',
   'sp.providers.no_setup_group': 'Без настройки',
   'sp.providers.no_setup': 'Настройка не требуется',
