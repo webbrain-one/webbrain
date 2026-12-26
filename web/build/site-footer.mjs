@@ -52,6 +52,8 @@ export const WEBSITES_LAUNCHED = process.env.WEBBRAIN_WEBSITES_LAUNCHED
   ? process.env.WEBBRAIN_WEBSITES_LAUNCHED === '1'
   : true;
 
+// Update the profile and enable this to restore the footer, sharing and organization metadata.
+export const SHOW_MASTODON = false;
 export const MASTODON_PROFILE_URL = 'https://mastoturk.org/@webbrain';
 export const BLUESKY_PROFILE_URL = 'https://bsky.app/profile/webbrain-one.bsky.social';
 export const DISCORD_INVITE_URL = 'https://discord.gg/cgC325ssfw';
@@ -218,8 +220,8 @@ ${websitesPath ? `        <a href="${esc(websitesPath)}">${t('nav.for_websites')
         <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">${t('footer.link_compass_subscription')}</a>
       </div>
       <div class="wb-footer-social">
-        ${socialLink(MASTODON_PROFILE_URL, t('social.mastodon_label'), ICONS.mastodon)}
-        ${socialLink(BLUESKY_PROFILE_URL, t('social.bluesky_label'), ICONS.bluesky)}
+${SHOW_MASTODON ? `        ${socialLink(MASTODON_PROFILE_URL, t('social.mastodon_label'), ICONS.mastodon)}
+` : ''}        ${socialLink(BLUESKY_PROFILE_URL, t('social.bluesky_label'), ICONS.bluesky)}
         ${socialLink(DISCORD_INVITE_URL, t('social.discord_label'), ICONS.discord, 'noopener')}
         ${socialLink(HUGGINGFACE_PROFILE_URL, t('social.huggingface_label'), ICONS.huggingface)}
       </div>
