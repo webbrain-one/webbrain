@@ -1,8 +1,8 @@
 # WebBrain Companion site
 
-A one-page site in the same 22 languages as the main website. The globe menu
-and both site builders share `../../web/build/languages.json`. Every page is
-generated from one template so it keeps the same structure:
+The Companion site supports 22 languages. The generator follows the order in
+`../../../web/build/languages.json` and includes only languages with Companion
+copy. Run these commands from `apps/webbrain-systray/` to preview the pages.
 
 ```bash
 python3 web/build.py        # writes web/index.html and web/<language>/index.html
@@ -37,7 +37,7 @@ The site never shows a real desktop.
 
 - `SITE` in `build.py` is the public address used for canonical and social
   links (`https://webbrain.one/companion` by default).
-- Download links point directly at the public GitHub release `systray-v0.4.0`
-  of `webbrain-one/webbrain`. The CI workflow drafts a release when its tag is
-  pushed; publish that draft before linking a new version. Update `VERSION`
-  and the file sizes in `build.py` for new releases.
+- Download links point to the `systray-v<VERSION>` release in
+  `webbrain-one/webbrain`. Pushing the tag triggers the release workflow.
+  Publish the draft and verify the assets before updating `VERSION` and the
+  file sizes in `build.py`.
