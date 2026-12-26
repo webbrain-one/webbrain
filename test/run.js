@@ -69541,13 +69541,15 @@ test('MCP bridge settings live under Bridge and keep setup guidance in sync acro
   assert.match(chromeBridgeCopy.default['st.cb.preset_mcp_hint'], /17374/, 'MCP hint should explain the local listener');
   assert.doesNotMatch(chromeBridgeCopy.default['st.cb.preset_mcp_hint'], /Compass/, 'MCP hint should not mention Compass');
   const bridgePlaceholders = (value) => [...String(value).matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
-  const expectedBridgeLocales = ['ar', 'bn', 'de', 'es', 'fa', 'fr', 'he', 'hi', 'id', 'ja', 'ko', 'ms', 'nl', 'pl', 'pt', 'ru', 'th', 'tl', 'tr', 'uk', 'vi', 'zh'];
+  const expectedBridgeLocales = LanguagesCh.map(({ code }) => code).filter(code => code !== 'en');
   for (const [copyLabel, copy] of [['chrome', chromeBridgeCopy], ['firefox', firefoxBridgeCopy]]) {
-    assert.deepEqual(Object.keys(copy.cloudBridgeTranslations).sort(), expectedBridgeLocales, `${copyLabel}: Bridge translations should cover every locale`);
     for (const code of expectedBridgeLocales) {
-      const table = copy.cloudBridgeTranslations[code];
+      const base = (await import(`../src/${copyLabel}/src/ui/locales/${code}.js`)).default;
+      const table = copy.cloudBridgeTranslations[code] ?? Object.fromEntries(bridgeDefaultKeys.map(key => [key, base[key]]));
       assert.deepEqual(Object.keys(table).sort(), bridgeDefaultKeys, `${copyLabel}: Bridge translations for ${code} should define every key`);
+      assert.notEqual(table['st.cb.desc'], copy.default['st.cb.desc'], `${copyLabel}: untranslated Bridge description in ${code}`);
       for (const key of bridgeDefaultKeys) {
+        assert.ok(table[key]?.trim(), `${copyLabel}: missing Bridge ${code}:${key}`);
         assert.deepEqual(bridgePlaceholders(table[key]), bridgePlaceholders(chromeBridgeCopy.default[key]), `${copyLabel}: Bridge ${code}:${key} must preserve interpolation placeholders`);
       }
       assert.equal(table['st.cb.preset_mcp'], 'MCP', `${copyLabel}: ${code} MCP pill label should stay language-neutral`);
