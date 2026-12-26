@@ -45,8 +45,7 @@ func TestWaitForStartingInstance(t *testing.T) {
 	}
 	go func() {
 		time.Sleep(100 * time.Millisecond)
-		data, _ := json.Marshal(runtimeInfo{Port: port})
-		_ = os.WriteFile(runtimeFile(), data, 0o600)
+		_ = instance.WriteRuntime(port, "")
 	}()
 	gotPort, gotSettings, ok := waitForInstance(2 * time.Second)
 	if !ok || gotPort != port || gotSettings.PanelToken != s.PanelToken {

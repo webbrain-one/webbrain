@@ -14,6 +14,7 @@ following components, each under its own license.
 | [regexp2](https://github.com/dlclark/regexp2) | MIT | Tokenizer pre-split pattern |
 | [golang.org/x/image](https://pkg.go.dev/golang.org/x/image), [golang.org/x/sys](https://pkg.go.dev/golang.org/x/sys) | BSD-3-Clause | WebP decoding, OS calls |
 | [atotto/clipboard](https://github.com/atotto/clipboard) | BSD-3-Clause | Copy from the tray menu |
+| [go-isatty](https://github.com/mattn/go-isatty) | MIT | Detect an interactive terminal in `wbc` |
 | [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) | SIL OFL 1.1 | Panel typeface (`internal/panel/assets/fonts/OFL-BricolageGrotesque.txt`) |
 | WebBrain d1 runtime adapter (`d1-runtime.js`, `d1-preprocess.js`) | GPL-3.0-or-later | Ported to Go in `internal/d1` |
 | WebBrain Compass VLD v6 runtime (`compass-vld-v6-runtime.js`, `compass-vld-runtime.js`, `webgpu-decisions.js`, `compass-vld-decision-probe.js`) | GPL-3.0-or-later | Ported to Go in `internal/d1` (`compass*.go`) |

@@ -10,6 +10,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/esokullu/webbrain-systray/internal/access"
 	"github.com/esokullu/webbrain-systray/internal/settings"
 	"github.com/esokullu/webbrain-systray/internal/speech"
 	"github.com/gin-gonic/gin"
@@ -26,7 +27,7 @@ func speechTestApp(t *testing.T) (*App, *gin.Engine) {
 	t.Cleanup(a.cancel)
 	gin.SetMode(gin.TestMode)
 	e := gin.New()
-	e.Use(noCORS, a.access)
+	e.Use(access.NoCORS, a.modelAccess())
 	a.routes(e)
 	return a, e
 }
@@ -115,8 +116,8 @@ func TestSpeechPrepareIsLocalAndOptional(t *testing.T) {
 func TestSpeechPreviewHintThroughGuards(t *testing.T) {
 	a, _ := speechTestApp(t)
 	e := gin.New()
-	e.Use(noCORS, a.access)
-	e.POST("/v1/audio/prepare", a.guardLocal, guardExtension, func(c *gin.Context) {
+	e.Use(access.NoCORS, a.modelAccess())
+	e.POST("/v1/audio/prepare", access.Local, guardExtension, func(c *gin.Context) {
 		// Simulate a CUDA worker behind the same middleware as the real route.
 		c.Header("Access-Control-Allow-Origin", "*")
 		writePreviewHint(c, true)

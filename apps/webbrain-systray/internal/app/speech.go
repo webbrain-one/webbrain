@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"regexp"
 
+	"github.com/esokullu/webbrain-systray/internal/access"
 	"github.com/esokullu/webbrain-systray/internal/speech"
 	"github.com/gin-gonic/gin"
 )
@@ -17,9 +18,9 @@ import (
 func guardExtension(c *gin.Context) {
 	r := c.Request
 	origin := r.Header.Get("Origin")
-	absentGET := origin == "" && r.Method == http.MethodGet && !crossSite(r)
-	if r.Header.Get("X-WebBrain-Client") != "extension" || !(extensionOrigin(origin) || absentGET) {
-		deny(c, msgWebPage)
+	absentGET := origin == "" && r.Method == http.MethodGet && !access.CrossSite(r)
+	if r.Header.Get("X-WebBrain-Client") != "extension" || !(access.ExtensionOrigin(origin) || absentGET) {
+		access.Deny(c, access.MsgWebPage)
 		return
 	}
 	c.Header("Cache-Control", "no-store")
@@ -27,7 +28,7 @@ func guardExtension(c *gin.Context) {
 }
 
 func (a *App) speechRoutes(e *gin.Engine, panel *gin.RouterGroup) {
-	speechAPI := e.Group("/v1/audio", a.guardLocal, guardExtension)
+	speechAPI := e.Group("/v1/audio", access.Local, guardExtension)
 	speechAPI.GET("/status", func(c *gin.Context) {
 		s := a.Speech.Status()
 		status := gin.H{"ready": s.Ready, "model": s.Model, "prepare": speech.CanPrepare}

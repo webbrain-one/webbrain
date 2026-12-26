@@ -12,6 +12,7 @@ import (
 	"slices"
 	"time"
 
+	"github.com/esokullu/webbrain-systray/internal/access"
 	"github.com/esokullu/webbrain-systray/internal/compass"
 	"github.com/esokullu/webbrain-systray/internal/desktop"
 	"github.com/esokullu/webbrain-systray/internal/settings"
@@ -31,7 +32,7 @@ type voiceReceiver struct {
 }
 
 func (a *App) voiceRoutes(e *gin.Engine, panel *gin.RouterGroup) {
-	e.GET("/v1/voice/commands", a.guardLocal, guardExtension, a.pollVoice)
+	e.GET("/v1/voice/commands", access.Local, guardExtension, a.pollVoice)
 	panel.PATCH("/voice/models", a.updateVoiceModels)
 	panel.POST("/voice/enable", func(c *gin.Context) {
 		if err := a.enableVoice(); err != nil {

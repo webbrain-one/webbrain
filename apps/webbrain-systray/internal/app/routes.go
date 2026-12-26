@@ -15,6 +15,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"github.com/esokullu/webbrain-systray/internal/access"
 	"github.com/esokullu/webbrain-systray/internal/compass"
 	"github.com/esokullu/webbrain-systray/internal/d1"
 	"github.com/esokullu/webbrain-systray/internal/localmodel"
@@ -24,67 +25,13 @@ import (
 	"github.com/esokullu/webbrain-systray/internal/settings"
 )
 
-// noCORS keeps the proxy's permissive CORS headers off the companion's own
-// routes: web pages must not read the panel, the discovery document (it
-// carries the API key) or the decision API. Browser extensions with host
-// permissions do not need CORS.
-func noCORS(c *gin.Context) {
-	if !strings.HasPrefix(c.Request.URL.Path, "/companion") && !strings.HasPrefix(c.Request.URL.Path, "/v1/audio/") {
-		c.Next()
-		return
-	}
-	if c.Request.Method == http.MethodOptions {
-		c.AbortWithStatus(http.StatusForbidden)
-		return
-	}
-	c.Writer = &stripCORS{ResponseWriter: c.Writer}
-	c.Next()
-}
-
-type stripCORS struct {
-	gin.ResponseWriter
-	done bool
-}
-
-func (w *stripCORS) strip() {
-	if w.done {
-		return
-	}
-	w.done = true
-	h := w.ResponseWriter.Header()
-	for k := range h {
-		if strings.HasPrefix(strings.ToLower(k), "access-control-") {
-			h.Del(k)
-		}
-	}
-}
-
-func (w *stripCORS) WriteHeader(code int)        { w.strip(); w.ResponseWriter.WriteHeader(code) }
-func (w *stripCORS) WriteHeaderNow()             { w.strip(); w.ResponseWriter.WriteHeaderNow() }
-func (w *stripCORS) Write(b []byte) (int, error) { w.strip(); return w.ResponseWriter.Write(b) }
-func (w *stripCORS) WriteString(s string) (int, error) {
-	w.strip()
-	return w.ResponseWriter.WriteString(s)
-}
-func (w *stripCORS) Flush() { w.strip(); w.ResponseWriter.Flush() }
-
-// guardLocal admits only requests from this computer addressed to a loopback
-// name (DNS rebinding cannot reach the companion's own routes).
-func (a *App) guardLocal(c *gin.Context) {
-	if !loopbackAddr(c.Request.RemoteAddr) || !localHost(c.Request.Host) {
-		deny(c, msgRebinding)
-		return
-	}
-	c.Next()
-}
-
 // guardPanel requires the per-install panel key and a request from a page on
 // this computer. The origin's port is not compared: some extensions rewrite
 // the Origin of every request to 127.0.0.1 to http://127.0.0.1.
 func (a *App) guardPanel(c *gin.Context) {
 	r := c.Request
 	origin := r.Header.Get("Origin")
-	if !loopbackAddr(r.RemoteAddr) || !localHost(r.Host) || crossSite(r) || (origin != "" && !loopbackOrigin(origin)) {
+	if !access.LoopbackAddr(r.RemoteAddr) || !access.LocalHost(r.Host) || access.CrossSite(r) || (origin != "" && !access.LoopbackOrigin(origin)) {
 		logx.Printf("panel request refused: host=%q origin=%q site=%q", r.Host, origin, r.Header.Get("Sec-Fetch-Site"))
 		c.AbortWithStatusJSON(http.StatusForbidden, gin.H{"error": "forbidden"})
 		return
@@ -107,17 +54,17 @@ func (a *App) guardPanel(c *gin.Context) {
 // devices.
 func (a *App) guardClient(c *gin.Context) {
 	r := c.Request
-	if loopbackAddr(r.RemoteAddr) {
-		if !localHost(r.Host) {
-			deny(c, msgRebinding)
+	if access.LoopbackAddr(r.RemoteAddr) {
+		if !access.LocalHost(r.Host) {
+			access.Deny(c, access.MsgRebinding)
 			return
 		}
-		if localClientAllowed(r) {
+		if access.LocalClientAllowed(r) {
 			c.Next()
 			return
 		}
 	} else if !a.Store.Get().Network {
-		deny(c, msgNetwork)
+		access.Deny(c, access.MsgNetwork)
 		return
 	}
 	key := clientAPIKey(r)
@@ -165,7 +112,7 @@ func (a *App) routes(e *gin.Engine) {
 	static := http.FileServer(http.FS(assets))
 
 	e.GET("/companion", func(c *gin.Context) { c.Redirect(http.StatusFound, "/companion/") })
-	e.GET("/companion/", a.guardLocal, func(c *gin.Context) {
+	e.GET("/companion/", access.Local, func(c *gin.Context) {
 		data, err := fs.ReadFile(assets, "index.html")
 		if err != nil {
 			c.String(http.StatusInternalServerError, "panel missing")
@@ -176,14 +123,14 @@ func (a *App) routes(e *gin.Engine) {
 		c.Header("X-Frame-Options", "DENY")
 		c.Data(http.StatusOK, "text/html; charset=utf-8", data)
 	})
-	e.GET("/companion/static/*path", a.guardLocal, func(c *gin.Context) {
+	e.GET("/companion/static/*path", access.Local, func(c *gin.Context) {
 		c.Request.URL.Path = c.Param("path")
 		c.Header("Cache-Control", "no-cache")
 		static.ServeHTTP(c.Writer, c.Request)
 	})
 
 	// Discovery for the WebBrain extension (no CORS: web pages cannot read it).
-	e.GET("/companion/v1/info", a.guardLocal, func(c *gin.Context) {
+	e.GET("/companion/v1/info", access.Local, func(c *gin.Context) {
 		s := a.Snapshot()
 		var local []gin.H
 		if s.Local.Phase == localmodel.PhaseRunning {
