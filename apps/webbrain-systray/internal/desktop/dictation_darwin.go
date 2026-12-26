@@ -259,8 +259,16 @@ func Dictate(ctx context.Context, text string, target *DictationTarget) error {
 	if pid, bundle := front(); pid != before.pid || bundle != before.app.bundle || !trusted() || secureInput() {
 		return errChanged
 	}
-	// front() rechecks app files. Verify the insertion point again after it.
-	if pos, ok := selection(before.control); !ok || pos != before.state.selected || !singleSelection(before.control) || !before.note.unchanged() || !before.stillFocused() || secureInput() {
+	// Checking the note and the focused control can block on the editor.
+	// Read the caret last so a new selection cannot pass on a stale range.
+	if !before.note.unchanged() || !before.stillFocused() || !singleSelection(before.control) {
+		return errChanged
+	}
+	if pos, ok := selection(before.control); !ok || pos != before.state.selected {
+		return errChanged
+	}
+	app := cls("NSWorkspace").Send(sel("sharedWorkspace")).Send(sel("frontmostApplication"))
+	if objc.Send[int32](app, sel("processIdentifier")) != before.pid || secureInput() {
 		return errChanged
 	}
 	if target != nil {
