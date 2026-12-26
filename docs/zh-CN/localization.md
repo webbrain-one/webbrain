@@ -12,10 +12,13 @@ UI（侧面板、设置、追踪页面）通过 `src/chrome/src/ui/i18n.js` 中�
 src/chrome/src/ui/
 ├── i18n.js                # 核心：t()、setLocale()、applyDOMTranslations()
 └── locales/
-    ├── en.js              # 英语 — 标准版本，始终完整
+    ├── en.js              # 英语基础文本
     ├── ar.js              # 阿拉伯语
+    ├── az.js              # 阿塞拜疆语
+    ├── bg.js              # 保加利亚语
     ├── bn.js              # 孟加拉语
     ├── de.js              # 德语
+    ├── el.js              # 希腊语
     ├── es.js              # 西班牙语
     ├── fa.js              # 波斯语
     ├── fr.js              # 法语
@@ -23,11 +26,14 @@ src/chrome/src/ui/
     ├── hi.js              # 印地语
     ├── id.js              # 印尼语
     ├── ja.js              # 日语
+    ├── ka.js              # 格鲁吉亚语
     ├── ko.js              # 韩语
+    ├── ku.js              # 库尔德语（库尔曼吉语）
     ├── ms.js              # 马来语
     ├── nl.js              # 荷兰语
     ├── pl.js              # 波兰语
     ├── pt.js              # 葡萄牙语
+    ├── ro.js              # 罗马尼亚语
     ├── ru.js              # 俄语
     ├── th.js              # 泰语
     ├── tl.js              # 菲律宾语
@@ -37,8 +43,8 @@ src/chrome/src/ui/
     └── zh.js              # 中文
 ```
 
-侧边栏的语言菜单会列出 `i18n.js` 中 `LANGUAGES` 的全部 **23** 种语言（英语和中文置顶；
-其余按英文名排序）。
+侧边栏的语言菜单列出 `i18n.js` 中 `LANGUAGES` 的全部 **29** 种语言。英语和中文置顶，其余语言按英文名排序。设置页面通过监听 `wb-locale-changed` 事件同步语言。
+
 ### 关键函数
 
 ```js
@@ -49,16 +55,15 @@ t('sp.btn.send')              // → "发送"
 t('sp.status.connected', { model: 'gpt-5' })  // → "已连接 (gpt-5)"
 
 // 切换语言
-setLocale('tr');
-applyDOMTranslations(document);  // 重新翻译当前页面
+await setLocale('tr');
 
 // 可用语言
-LANGUAGES  // → [{ code: 'en', label: 'English' }, { code: 'tr', label: 'Türkçe' }, ...]
+LANGUAGES.map(({ code }) => code)  // → ['en', 'zh', 'ar', 'az', ...]
 ```
 
 ### 英语回退
 
-如果活动语言中缺少某个键，`t()` 函数会回退到 `en.js`：
+如果当前词典缺少某个键，`t()` 会查找合并后的英语词典（`DICTS.en`）。
 
 ```js
 export function t(key, params) {
@@ -73,7 +78,7 @@ export function t(key, params) {
 }
 ```
 
-这意味着部分翻译也可以安全发布——缺失的键只会显示英语。
+空字符串也会被视为译文。要使用默认的英语文本，请省略尚未翻译的键。
 
 ### DOM 翻译
 
@@ -81,7 +86,7 @@ HTML 元素使用 `data-i18n` 属性：
 
 ```html
 <button data-i18n="sp.btn.send">发送</button>
-<span data-i18n-title="sp.tooltip.help">?</span>
+<button data-i18n-title="sp.btn.settings" data-i18n-aria-label="sp.btn.settings">⚙</button>
 <input data-i18n-placeholder="sp.input.ask_placeholder">
 ```
 
@@ -107,30 +112,20 @@ export default {
 
 ### 步骤 2：在 i18n.js 中注册
 
-添加到导入、字典和 `LANGUAGES` 数组中：
-
-```js
-import de from './locales/de.js';
-
-const DICTS = { en, es, fr, tr, zh, ru, uk, ar, ja, ko, id, th, ms, tl, de };
-
-export const LANGUAGES = [
-  // ... 现有条目 ...
-  { code: 'de', label: 'Deutsch' },
-];
-```
+1. 导入新文件，在构建 `DICTS` 时将语言代码加入传给 `Object.entries` 的对象中。保留各功能模块的词典合并逻辑。
+2. 按现有顺序在 `LANGUAGES` 中添加完整的语言条目。以德语为例，条目为 `{ code: 'de', label: 'Deutsch', englishLabel: 'German', flagCode: 'de' }`。
+3. 在 `locales/compass-quota-copy.mjs` 中添加一行，按键的顺序填写对应的译文，用 `|` 分隔。启动时 `i18n.js` 会直接读取 `quotaTranslations[code]['quota.used']`，缺少这一行会导致模块加载失败。
+4. 检查语言文件及 `i18n.js` 导入的其他功能模块。将新代码传入 `getGenerativeMediaCopy` 等函数并翻译相应条目。如果文字从右向左书写，请将语言代码加入已包含 `ar`、`fa` 和 `he` 的 `RTL_LOCALES`。
 
 ### 步骤 3：同步到 Firefox
 
-将语言文件复制到 `src/firefox/src/ui/locales/<code>.js`，并同样更新 `src/firefox/src/ui/i18n.js`。
+在 `src/firefox/src/ui/` 下同步词典、注册信息和共用功能的译文。保留各浏览器特有的导入项，例如内置 PDF 阅读器的译文仅适用于 Chrome。
 
 ### 步骤 4：测试
 
-1. 打开侧边栏
-2. 在左上角的语言菜单中选择新语言
-3. 验证侧面板、设置和追踪页面是否正确渲染
-4. 检查缺失的键是否优雅地回退到英语
-5. 如果添加阿拉伯语或希伯来语，测试 RTL 布局
+1. 运行 `node --test test/onboarding-locale.mjs`，检查两种浏览器的语言检测和保存功能。
+2. 在侧边栏中选择新语言，检查侧边栏、设置和追踪页面的显示效果，包括占位符替换、英语回退，以及适用时的从右向左布局。
+3. 运行 `npm test` 执行完整的回归测试。
 
 ---
 
@@ -156,6 +151,6 @@ export const LANGUAGES = [
 
 ## 维护
 
-- `en.js` 是标准真实来源。添加新键时，始终先添加到 `en.js` 中。
-- 向 `en.js` 添加键后，同时添加到所有其他语言文件中。对于初始提交，使用英语值作为占位符是可以接受的。
-- `en.js` 中更新的字符串应标记给翻译人员——目前没有自动同步机制。
+- 对于基础界面文本，先在 `locales/en.js` 中添加键，然后在每个 `locales/<code>.js` 文件中添加译文。
+- 对于特定功能的文本，请检查 `i18n.js` 中的合并顺序。后加入的值会覆盖先前的值。例如，修改决策设置的译文时，应编辑 `locales/decision-copy.mjs` 中的 `decisionEnglish` 和 `decisionTranslations`。基础文件中的同名键可能会被覆盖。
+- 在两个浏览器版本中同步共用的修改。更新英语文本后请通知翻译人员，当前没有自动同步机制。
