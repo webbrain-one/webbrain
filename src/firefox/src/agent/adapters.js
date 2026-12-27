@@ -17449,6 +17449,17 @@ const ADAPTERS = [
     `,
   },
   {
+    name: 'xueqiu',
+    category: 'finance',
+    regions: ['CN'],
+    matches: url => /^https?:\/\/(?:www\.|xq\.)?xueqiu\.com(?:[/?#]|$)/i.test(url),
+    notes: `
+- On /S/<symbol> match the exact exchange prefix and ticker. Confirm name, market and currency before comparing instruments.
+- Record the displayed quote timestamp, session and delay label. Keep previous close, latest trade and after-hours quotes separate. Never infer a live quote from a post.
+- Separate 讨论 (community posts), 公告 (announcements) and 新闻 (news). Retain post links and attribution, and do not treat popularity as verification.
+- Report unavailable quotes and login challenges explicitly. Leave 自选, follows and trading controls untouched during research.`,
+  },
+  {
     name: 'xianyu', category: 'general',
     matches: (url) => /^https?:\/\/(?:(?:www|m|h5)\.)?goofish\.com\//.test(url),
     notes: `
