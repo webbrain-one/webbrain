@@ -96,3 +96,25 @@ test('MemCode rejects a token with write scope or the wrong resource', async () 
     assert.equal(requests.some(request => request.url.endsWith('/v2/memory/search')), false);
   }
 });
+
+test('MemCode settings translate every message and preserve placeholders in both browsers', async () => {
+  const placeholders = (text) => (text.match(/\{\w+\}/g) || []).sort();
+  const chrome = await import('../src/chrome/src/ui/locales/memcode-copy.mjs');
+  const firefox = await import('../src/firefox/src/ui/locales/memcode-copy.mjs');
+  assert.deepEqual(firefox.memcodeEnglish, chrome.memcodeEnglish);
+  assert.deepEqual(firefox.memcodeTranslations, chrome.memcodeTranslations);
+  for (const browser of ['chrome', 'firefox']) {
+    const { LANGUAGES, translationsForKey } = await import(`../src/${browser}/src/ui/i18n.js`);
+    for (const [key, english] of Object.entries(chrome.memcodeEnglish)) {
+      const values = translationsForKey(key);
+      for (const { code } of LANGUAGES) {
+        if (code === 'en') continue;
+        const value = chrome.memcodeTranslations[code]?.[key];
+        const label = `${browser}/${code}: ${key}`;
+        assert.ok(value?.trim() && value !== english, label);
+        assert.deepEqual(placeholders(value), placeholders(english), label);
+        assert.ok(values.includes(value), label);
+      }
+    }
+  }
+});

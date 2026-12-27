@@ -1160,6 +1160,24 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
   }
 });
 
+test('overlay settings and onboarding shortcuts are localized in both builds', async () => {
+  const { LANGUAGES } = await import('../src/chrome/src/ui/i18n.js');
+  const { inPageOverlayEnglish, inPageOverlayTranslations } = await import('../src/chrome/src/ui/locales/in-page-overlay-copy.mjs');
+  const firefox = await import('../src/firefox/src/ui/locales/in-page-overlay-copy.mjs');
+  assert.deepEqual(inPageOverlayEnglish, firefox.inPageOverlayEnglish);
+  assert.deepEqual(inPageOverlayTranslations, firefox.inPageOverlayTranslations);
+  const keycaps = html => [...html.matchAll(/<kbd>([^<]+)<\/kbd>/g)].map(match => match[1]);
+  for (const { code } of LANGUAGES) {
+    const copy = code === 'en' ? inPageOverlayEnglish : inPageOverlayTranslations[code];
+    for (const [key, value] of Object.entries(inPageOverlayEnglish)) {
+      assert.ok(copy?.[key]?.trim(), `${code} is missing ${key}`);
+      if (code !== 'en') assert.notEqual(copy[key], value, `${code} still uses English for ${key}`);
+    }
+    assert.deepEqual(keycaps(copy['overlay.onboarding.voice_hint_html']), ['Ctrl', 'Shift', 'Space']);
+    assert.deepEqual(keycaps(copy['overlay.onboarding.firefox_shortcuts_html']), ['Alt', 'Shift', 'W', 'Ctrl', 'Shift', 'Space']);
+  }
+});
+
 test('in-page overlay setting defaults to enabled and sidepanel hydrates overlay turns on handoff', () => {
   for (const browserName of ['chrome', 'firefox']) {
     const html = readFileSync(path.join(root, `src/${browserName}/src/ui/settings.html`), 'utf8');

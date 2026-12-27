@@ -799,6 +799,18 @@ export function uploadApprovalCard(upload = {}) {
   };
 }
 
+// Use the gate's normalized page host, never a model-supplied provider or
+// skill id. VERT can remember an earlier choice to suppress server warnings.
+export function converterUploadNotice(host) {
+  if (/(^|\.)vert\.sh\.?$/i.test(host)) {
+    return 'VERT usually converts locally but may upload this file to a conversion server without another warning. Allow this file to be uploaded if needed?';
+  }
+  if (/(^|\.)cloudconvert\.com\.?$/i.test(host)) {
+    return 'CloudConvert processes files on its servers. Allow this file to be uploaded for conversion?';
+  }
+  return '';
+}
+
 /** English wording of the upload card, also kept by scheduled pending cards. */
 export function uploadApprovalQuestion(host, upload = {}) {
   const card = uploadApprovalCard(upload);
@@ -810,7 +822,8 @@ export function uploadApprovalQuestion(host, upload = {}) {
         ? `the downloaded file ${card.path || card.name}${card.sourceUrl ? ` (from ${card.sourceUrl})` : ''}`
         : `the local file ${card.path}`;
   const origin = card.runOwned ? '' : ' You did not attach this file and this task did not download it.';
-  return `WebBrain wants to attach ${file} to a page on ${normalizeHost(host) || 'this site'}. The page can read the file as soon as it is attached.${origin} Allow it?`;
+  const notice = converterUploadNotice(normalizeHost(host));
+  return `WebBrain wants to attach ${file} to a page on ${normalizeHost(host) || 'this site'}. The page can read the file as soon as it is attached.${origin} ${notice || 'Allow it?'}`;
 }
 
 /**
@@ -998,8 +1011,10 @@ export class PermissionManager {
    * them, so one tab's Allow-once can't silently authorize another tab.
    */
   check(host, capability, tabId) {
-    if (this._skipAll()) return { allowed: true, needsPrompt: false };
     const h = normalizeHost(host);
+    if (this._skipAll() && !(capability === Capability.UPLOAD && converterUploadNotice(h))) {
+      return { allowed: true, needsPrompt: false };
+    }
     const g = this.permissions.find(p =>
       p.capability === capability && p.host === h &&
       (p.duration === 'always' || p.tabId === tabId));

@@ -3379,6 +3379,15 @@ function renderProviders() {
         PROMPT_TIER_FIELD,
       ],
     },
+    dory2metal: {
+      fields: [
+        { key: 'baseUrl', labelKey: 'st.provider.field.server_url', type: 'text', placeholder: 'http://127.0.0.1:8427/v1' },
+        OPTIONAL_LOCAL_API_KEY_FIELD,
+        { key: 'model', labelKey: 'st.provider.field.model', type: 'text', placeholder: 'dory2-4b' },
+        CONTEXT_WINDOW_FIELD,
+        PROMPT_TIER_FIELD,
+      ],
+    },
     vllm: {
       fields: [
         { key: 'baseUrl', labelKey: 'st.provider.field.server_url', type: 'text', placeholder: 'http://localhost:8000/v1' },
@@ -3746,7 +3755,7 @@ function renderProviders() {
     .filter(([, def]) => def.keyScopedModels)
     .map(([providerId]) => providerId);
   const modelLoadingProviders = [
-    'llamacpp', 'ollama', 'ods', 'lmstudio', 'osaurus', 'jan', 'rapidmlx', 'vllm',
+    'llamacpp', 'ollama', 'ods', 'lmstudio', 'osaurus', 'jan', 'rapidmlx', 'dory2metal', 'vllm',
     'sglang', 'localai', 'gpt4all', 'webbrain_companion', 'local_openai_proxy',
     'unsloth', 'maple', 'strata', ...keyScopedModelProviders,
   ];

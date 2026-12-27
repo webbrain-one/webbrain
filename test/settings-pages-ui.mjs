@@ -219,6 +219,7 @@ async function testCompanionDictationLanguage(browser, build) {
   await page.waitForFunction(() => document.documentElement.dataset.settingsReady === 'true');
   assert.equal(await language.isVisible(), false);
   await engine.selectOption('companion');
+  assert.equal(await engine.locator('option:checked').textContent(), 'WebBrain Companion · Whisper (çevrimdışı)');
   await language.waitFor();
   assert.equal(await language.inputValue(), 'auto', 'the interface language is not a speech preference');
   assert.equal(await language.locator('option:checked').textContent(), 'Otomatik');

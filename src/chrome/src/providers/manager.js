@@ -108,7 +108,7 @@ const WEBBRAIN_CLOUD_PROVIDER_IDS = new Set([
 ]);
 const WEBBRAIN_CLOUD_PROVIDER_LABEL = 'WebBrain Compass';
 const DUPLICATE_PROVIDER_SUFFIX = '__duplicate';
-const LOCAL_MODEL_LIST_PROVIDER_IDS = ['llamacpp', 'ollama', 'ods', 'lmstudio', 'osaurus', 'jan', 'rapidmlx', 'vllm', 'sglang', 'localai', 'gpt4all', 'webbrain_companion', 'local_openai_proxy', 'unsloth', 'freebuff2api', 'maple', 'strata'];
+const LOCAL_MODEL_LIST_PROVIDER_IDS = ['llamacpp', 'ollama', 'ods', 'lmstudio', 'osaurus', 'jan', 'rapidmlx', 'dory2metal', 'vllm', 'sglang', 'localai', 'gpt4all', 'webbrain_companion', 'local_openai_proxy', 'unsloth', 'freebuff2api', 'maple', 'strata'];
 const WEBBRAIN_CLOUD_CONTEXT_WINDOW = 1000000;
 const WEBBRAIN_CLOUD_LEGACY_CONTEXT_WINDOW = 256000;
 const WEBBRAIN_DEVICE_GUID_KEY = 'webbrainDeviceGuid';
@@ -678,6 +678,24 @@ export class ProviderManager {
         baseUrl: 'http://127.0.0.1:8000/v1',
         model: '',
         contextWindow: 16384,
+        apiKey: '',
+        supportsAskStreaming: true,
+        supportsVision: false,
+        enabled: true,
+      },
+      dory2metal: {
+        type: 'openai',
+        category: 'local',
+        label: 'dory2-metal (Local)',
+        providerName: 'dory2metal',
+        requiresModel: true,
+        baseUrl: 'http://127.0.0.1:8427/v1',
+        model: 'dory2-4b',
+        contextWindow: 65536,
+        // The server runs one 4B model: short instructions and brief reasoning
+        // keep every step of a task quick.
+        promptTier: 'compact',
+        compat: { reasoningEffort: 'low' },
         apiKey: '',
         supportsAskStreaming: true,
         supportsVision: false,
@@ -2693,7 +2711,7 @@ export class ProviderManager {
 
   /**
    * Fetch selectable models for local providers or an explicit key-scoped catalog request. Ollama uses its native
-   * /api/tags endpoint; ODS, llama.cpp, LM Studio, Osaurus, Jan, Rapid-MLX, vLLM, SGLang, LocalAI,
+   * /api/tags endpoint; ODS, llama.cpp, LM Studio, Osaurus, Jan, Rapid-MLX, dory2-metal, vLLM, SGLang, LocalAI,
    * GPT4All, Unsloth Studio, Strata, Maple Proxy, and generic local proxies use
    * OpenAI-compatible /v1/models.
    */
@@ -3166,7 +3184,7 @@ export class ProviderManager {
         return { contextWindow, shrinkOverride: false };
       }
 
-      if (definitionId === 'vllm' || definitionId === 'sglang') {
+      if (definitionId === 'vllm' || definitionId === 'sglang' || definitionId === 'dory2metal') {
         let data = options.modelListData || null;
         if (!data) {
           const openAiBase = /\/v1$/i.test(rawBaseUrl) ? rawBaseUrl : `${root}/v1`;
