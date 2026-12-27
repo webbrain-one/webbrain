@@ -295,3 +295,13 @@ actually sends without Chrome in the loop.
 ## License
 
 This independently published package remains MIT-licensed. See [`LICENSE`](LICENSE).
+
+## Optional WebBrain Cloud research client
+
+Use this separate stdio entry point with a ready browser you control. From this package directory run `npm ci` and launch `node dist/cloud.js` through your MCP client. Supply `WEBBRAIN_API_KEY` and `WEBBRAIN_SESSION_ID` through its private environment. Use an absolute path to cloud.js when launching elsewhere. The API key carries account privileges. Keep it out of chat and source control. The default local bridge remains independent.
+
+- `webbrain_cloud_read` takes an HTTPS URL and optional `include_comments`.
+- `webbrain_cloud_search` takes e.g. `{"query":"browser automation","focus":"feedback","days":14,"limit":5}`. Trends searches Reddit, Hacker News and X. Feedback searches Reddit, Hacker News and GitHub issues. Hiring searches LinkedIn and Indeed. The sites receive your query.
+- `webbrain_research_status` takes the returned `run_id`. Poll until completion and check coverage and limitations. The configured browser model extracts the findings, so verify decisive claims against the cited sources. For user input or an uncertain start check the Cloud dashboard. The client remembers the last 100 IDs for this process only.
+
+Each start uses a Cloud Ask run and may incur charges. The client does not provision a browser, start monitoring, or change the hosted MCP catalog.
