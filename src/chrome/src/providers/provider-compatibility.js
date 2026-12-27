@@ -1,4 +1,6 @@
 import {
+  DEEPSEEK_DEFAULT_MODEL,
+  DEEPSEEK_LEGACY_DEFAULT_MODEL,
   deepSeekPlannerExtras,
   deepSeekThinkingExtras,
   deepSeekVisionExtras,
@@ -251,6 +253,9 @@ const TEXT_ONLY_ROUTER_MODELS = new Map([
   // vision connection test. The others are text-only models.
   ['flatkey', new Set(['deepseek-v4-1-flash-1214', 'deepseek-v4-flash', 'deepseek-v4-pro', 'glm-5.3'])],
   ['gmicloud', new Set(['deepseek-ai/deepseek-v4-flash', 'zai-org/glm-5.3'])],
+  // HaryAI routes all three Flash IDs to the same model. Apply the same
+  // screenshot policy as Flatkey and Scrokroad. V4 Pro is text-only.
+  ['haryai', new Set(['deepseek-v4.1-flash-1214', DEEPSEEK_DEFAULT_MODEL, DEEPSEEK_LEGACY_DEFAULT_MODEL, 'deepseek-v4-pro'])],
   ['morse', new Set(['z-ai/glm-5.3', 'z-ai/glm-5.3-uncensored'])],
   ['voight', new Set(['z-ai/glm-4.7', 'openai/gpt-oss-20b', 'ornith/ornith-9b', 'mistralai/mistral-5-nano'])],
   ['worldrouter', new Set(['deepseek-v4-flash', 'deepseek-v4-pro', 'glm-5.3'])],

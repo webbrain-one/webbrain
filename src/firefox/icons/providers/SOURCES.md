@@ -66,6 +66,7 @@ Most brand marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons)
 | gmicloud | GMI Cloud official logo mark (the pixel mark from `gmi-cloud-logo.svg` on the GMI Cloud docs site, docs.gmicloud.ai; same mark as the gmicloud.ai favicon; black, white in dark mode) |
 | flatkey | Flatkey official logo mark (flatkey.ai/flatkey-mark.svg) |
 | voight | [Voight official mark](https://voight.xyz/assets/voight-mark.svg) (black, white in dark mode) |
+| haryai | HaryAI official logo mark (haryai.com/brand/mark.svg) |
 | bitcoin-com-ai, dagon, lutheos, refuseless, routerhub | WebBrain-authored geometric brand marks |
 | morse | [Morse official icon](https://trymorse.ai/brand/favicon.svg) |
 
