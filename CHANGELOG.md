@@ -6,6 +6,9 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Added
+- New provider card in Settings → Models → LLM: **HaryAI** (`https://api.haryai.com/v1`), an OpenAI-compatible gateway for DeepSeek, OpenAI, Anthropic, MiniMax and Moonshot AI models. It defaults to `deepseek-v4.1-flash-1214` with 1,048,576 tokens of context. WebBrain skips images for `deepseek-v4.1-flash-1214` and for the text-only `deepseek-v4-pro`; the other suggested models receive them. Settings → Models → LLM now lists 167 built-in providers on Chromium and 166 on Firefox. Chrome and Firefox.
+
 ## [57.0.10] - 2026-12-26
 
 ### Fixed

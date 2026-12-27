@@ -546,11 +546,11 @@ times the standard rate.
 
 ### Extended provider catalog
 
-WebBrain also ships 131 disabled-by-default provider cards. Most are sourced
+WebBrain also ships 132 disabled-by-default provider cards. Most are sourced
 from the OpenCode provider catalog snapshot at commit
 `62e4641235d7847dadc60da37cca8a023dd54fc1`; provider-specific additions use
 their official API documentation. Together with the original cards,
-Settings → Models → LLM lists **166 built-in providers on Chromium** and **165
+Settings → Models → LLM lists **167 built-in providers on Chromium** and **166
 on Firefox**. The difference is the Chromium-only in-browser WebGPU runtime.
 
 **Inception (`inception`):** The [direct Mercury API and dashboard](https://docs.inceptionlabs.ai/support/wind-down) remain available through December 28, 2026. After that, `https://api.inceptionlabs.ai/v1` will stop serving requests. Save any needed records from the dashboard before the shutdown. WebBrain does not change saved provider settings or custom endpoints automatically.
@@ -564,7 +564,7 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 | IDs                                                                                                                                                                                                                                                                                                                        |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `api-route`, `302ai`, `abacus`, `abliteration`, `aihubmix`, `alibaba-coding-plan`, `alibaba-coding-plan-cn`, `atlara`, `atlascloud`, `azure-cognitive-services`, `bailing`, `baseten`, `berget`, `cerebras`, `cheaperinference`, `chutes`, `clarifai`, `cloudferro-sherlock`, `cohere`, `cortecs`, `deepinfra`, `digitalocean`, `dinference`, `drun`, `evroc`, `fastrouter`, `flatkey`, `friendli` |
-| `freebuff2api`, `gmicloud`, `google-vertex`, `google-vertex-anthropic`, `helicone`, `hopscotch`, `iflowcn`, `impact-relay`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `kunavo`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`       |
+| `freebuff2api`, `gmicloud`, `google-vertex`, `google-vertex-anthropic`, `haryai`, `helicone`, `hopscotch`, `iflowcn`, `impact-relay`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `kunavo`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`       |
 | `nano-gpt`, `nearai`, `nebius`, `niceai`, `nova`, `novita-ai`, `ollama-cloud`, `opencode`, `opencode-go`, `opper`, `orcarouter`, `ovhcloud`, `perplexity`, `perplexity-agent`, `poe`, `pollinations`, `privatemode-ai`, `qihang-ai`, `qiniu-ai`, `requesty`, `runcrate`, `scaleway`, `siliconflow`, `siliconflow-cn`, `stackit`        |
 | `stepfun`, `straitly`, `submodel`, `synthetic`, `tencent-coding-plan`, `upstage`, `v0`, `venice`, `vercel`, `vivgrid`, `vultr`, `wandb`, `worldrouter`, `xiaomi`, `xindu`, `zai-coding-plan`, `zenmux`, `zhipuai`, `zhipuai-coding-plan`                                                                                                        |
 | `cloudgpu`                                                                                                                                                                                                                                                                                                                     |
@@ -1185,6 +1185,37 @@ This is an **opt-in cloud provider**, not local inference. Prompts, page
 context and, when enabled, screenshots leave the browser and are sent to
 Flatkey and the model services it uses. See the
 [privacy policy](https://flatkey.ai/privacy).
+
+#### HaryAI
+
+[HaryAI](https://haryai.com/en) is a third-party OpenAI-compatible gateway for
+DeepSeek, OpenAI, Anthropic, MiniMax and Moonshot AI models behind one endpoint,
+`https://api.haryai.com/v1`, with a Bearer key from the
+[dashboard](https://haryai.com/en/dashboard). Model IDs have no vendor prefix
+(`deepseek-v4.1-flash-1214`, `claude-haiku-5-5`, `claude-sonnet-5-6`,
+`MiniMax-M4`, `kimi-k3.1-pro` and others); `GET https://api.haryai.com/v1/models` with a key
+returns the live list, and the [pricing page](https://haryai.com/en/pricing)
+shows prices. Usage is billed per token from a prepaid balance.
+
+In WebBrain, open **Settings → Models → LLM → HaryAI**, paste your API key,
+keep the default `deepseek-v4.1-flash-1214` model (1,048,576 tokens of
+context), then click **Test Connection**. Ask streaming and tool calls use
+the existing OpenAI-compatible path.
+
+The card's vision switch is on, and the other suggested models receive
+screenshots; pick one of them when a task depends on what the page looks like,
+or use one as the dedicated vision model. WebBrain skips screenshots for
+`deepseek-v4.1-flash-1214`, as it does for the same model on the Flatkey and
+Scrokroad cards, and for `deepseek-v4-pro`, which is text-only.
+
+The default model reasons before it answers, so the card probes with 48 output
+tokens instead of 5. DeepSeek prices change with DeepSeek's peak hours, so the
+card ships without a cost estimate.
+
+This is an **opt-in cloud provider**, not local inference. Prompts, page
+context and, when enabled, screenshots leave the browser and are sent to
+HaryAI and the upstream model provider. See the
+[privacy policy](https://haryai.com/en/legal/privacy).
 
 #### Private and Uncensored providers
 

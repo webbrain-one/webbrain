@@ -251,6 +251,9 @@ const TEXT_ONLY_ROUTER_MODELS = new Map([
   // vision connection test. The others are text-only models.
   ['flatkey', new Set(['deepseek-v4-1-flash-1214', 'deepseek-v4-flash', 'deepseek-v4-pro', 'glm-5.3'])],
   ['gmicloud', new Set(['deepseek-ai/deepseek-v4-flash', 'zai-org/glm-5.3'])],
+  // deepseek-v4.1-flash-1214 is listed for the same reason as on flatkey and
+  // scrokroad. deepseek-v4-pro is text-only.
+  ['haryai', new Set(['deepseek-v4.1-flash-1214', 'deepseek-v4-pro'])],
   ['morse', new Set(['z-ai/glm-5.3', 'z-ai/glm-5.3-uncensored'])],
   ['worldrouter', new Set(['deepseek-v4-flash', 'deepseek-v4-pro', 'glm-5.3'])],
   ['impact-relay', new Set([

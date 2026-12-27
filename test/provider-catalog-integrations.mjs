@@ -206,6 +206,25 @@ for (const browser of ['chrome', 'firefox']) {
   );
   assert.ok(providerIconUrl('flatkey').endsWith('/flatkey.svg'));
 
+  const haryai = ADDITIONAL_PROVIDER_DEFAULTS.haryai;
+  assert.equal(haryai.type, 'openai', `${browser}: HaryAI must use the OpenAI-compatible adapter`);
+  assert.equal(haryai.category, 'router');
+  assert.equal(haryai.baseUrl, 'https://api.haryai.com/v1', `${browser}: HaryAI endpoint changed`);
+  assert.equal(haryai.model, 'deepseek-v4.1-flash-1214');
+  assert.equal(haryai.contextWindow, 1048576);
+  assert.equal(haryai.enabled, false);
+  assert.equal(haryai.apiKey, '');
+  assert.equal(haryai.supportsVision, true);
+  assert.equal(haryai.supportsTools, true);
+  assert.equal(haryai.supportsAskStreaming, true);
+  assert.equal(haryai.supportsStreamUsageOptions, false);
+  assert.equal(haryai.apiKeyUrl, 'https://haryai.com/en/dashboard');
+  assert.deepEqual(
+    ADDITIONAL_PROVIDER_UI.haryai.suggestions,
+    ['deepseek-v4.1-flash-1214', 'claude-haiku-5-5', 'claude-sonnet-5-6', 'MiniMax-M4', 'kimi-k3.1-pro'],
+  );
+  assert.ok(providerIconUrl('haryai').endsWith('/haryai.svg'));
+
   const atlara = ADDITIONAL_PROVIDER_DEFAULTS.atlara;
   assert.equal(atlara.type, 'openai', `${browser}: Atlara must use the OpenAI-compatible adapter`);
   assert.equal(atlara.baseUrl, 'https://api.atlara.ai/v1', `${browser}: Atlara endpoint changed`);
@@ -543,6 +562,20 @@ for (const browser of ['chrome', 'firefox']) {
       assert.equal(providers.providers.get('flatkey').supportsVision, vision, `${browser}: resolve Flatkey vision for ${model}`);
     }
     await providers.updateProvider('flatkey', { model: flatkeyCard.model });
+    const haryaiCard = providers.providers.get('haryai');
+    assert.equal(haryaiCard.supportsVision, false, `${browser}: HaryAI's default model keeps vision off`);
+    for (const [model, vision] of [
+      [haryaiCard.model, false],
+      ['deepseek-v4-pro', false],
+      ['claude-haiku-5-5', true],
+      ['claude-sonnet-5-6', true],
+      ['MiniMax-M4', true],
+      ['kimi-k3.1-pro', true],
+    ]) {
+      await providers.updateProvider('haryai', { apiKey: 'synthetic-haryai-key', model });
+      assert.equal(providers.providers.get('haryai').supportsVision, vision, `${browser}: resolve HaryAI vision for ${model}`);
+    }
+    await providers.updateProvider('haryai', { model: haryaiCard.model });
     const scrokroadCard = providers.providers.get('scrokroad');
     assert.equal(scrokroadCard.supportsVision, false, `${browser}: Scrokroad's default model keeps vision off`);
     for (const [model, vision] of [
@@ -821,6 +854,26 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(flatkeyRequests.at(-1).tool_choice, 'auto');
     assert.deepEqual(flatkeyRequests.at(-1).tools, [morseTool]);
     assert.deepEqual(flatkeyResult.toolCalls, [morseToolCall]);
+
+    await providers.updateProvider('haryai', { apiKey: 'synthetic-haryai-key' });
+    const haryaiProvider = providers.providers.get('haryai');
+    const haryaiRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://api.haryai.com/v1/chat/completions');
+      assert.equal(new Headers(options.headers).get('Authorization'), 'Bearer synthetic-haryai-key');
+      const body = JSON.parse(options.body);
+      haryaiRequests.push(body);
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    const haryaiProbe = await providers.testProvider('haryai');
+    assert.equal(haryaiProbe.ok, true, `${browser}: HaryAI connection probe must succeed`);
+    assert.equal(haryaiRequests.at(-1).model, 'deepseek-v4.1-flash-1214');
+    assert.equal(haryaiRequests.at(-1).max_tokens, 48);
+    const haryaiResult = await haryaiProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(haryaiRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(haryaiRequests.at(-1).tools, [morseTool]);
+    assert.deepEqual(haryaiResult.toolCalls, [morseToolCall]);
 
     await providers.updateProvider('atlara', { apiKey: 'synthetic-atlara-key' });
     const atlaraProvider = providers.providers.get('atlara');
