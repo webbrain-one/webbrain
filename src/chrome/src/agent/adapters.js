@@ -16449,6 +16449,17 @@ const ADAPTERS = [
 - The subscribe button has a bell icon next to it for notification preferences; they're separate clicks.`,
   },
   {
+    name: 'v2ex',
+    category: 'general',
+    regions: ['CN'],
+    matches: url => /^https?:\/\/(?:www\.|edge\.|global\.)?v2ex\.com(?:[/?#]|$)/i.test(url),
+    notes: `
+- Separate /go/<node> lists from /t/<id> topics. Follow actual topic links and deduplicate by topic id across hot and recent lists.
+- On /t/ read the post and any numbered appendices (附言) before replies. Keep the original author distinct from reply authors and @mentions.
+- Preserve page ?p= and reply anchors. Compare visible reply numbers with the reported reply count, flag gaps and do not count sidebar topics as replies.
+- A sign-in or restricted node is unavailable, not an empty discussion. Leave replies, thanks and favorites untouched during research.`,
+  },
+  {
     name: 'zhihu',
     category: 'general',
     matches: (url) => /^https?:\/\/(?:(?:www|zhuanlan|link)\.)?zhihu\.com\//.test(url),
