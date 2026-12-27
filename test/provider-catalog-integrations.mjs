@@ -45,6 +45,17 @@ for (const browser of ['chrome', 'firefox']) {
   assert.equal(cloudgpu.supportsAskStreaming, true);
   assert.ok(providerIconUrl('cloudgpu').endsWith('/cloudgpu.svg'));
 
+  const greenpt = ADDITIONAL_PROVIDER_DEFAULTS.greenpt;
+  assert.equal(greenpt.type, 'openai');
+  assert.equal(greenpt.baseUrl, 'https://api.greenpt.ai/v1');
+  assert.equal(greenpt.model, 'deepseek-v4.1-flash-1214');
+  assert.equal(greenpt.contextWindow, 1000000);
+  assert.equal(greenpt.enabled, false);
+  assert.equal(greenpt.apiKey, '');
+  assert.equal(greenpt.apiKeyUrl, 'https://account.greenpt.ai/api/keys');
+  assert.deepEqual(ADDITIONAL_PROVIDER_UI.greenpt.suggestions, ['deepseek-v4.1-flash-1214', 'glm-5.4']);
+  assert.ok(providerIconUrl('greenpt').endsWith('/greenpt.svg'));
+
   const standardcompute = ADDITIONAL_PROVIDER_DEFAULTS.standardcompute;
   assert.equal(standardcompute.type, 'openai', `${browser}: Standard Compute must use the OpenAI-compatible adapter`);
   assert.equal(standardcompute.baseUrl, 'https://api.stdcmpt.com/v1', `${browser}: Standard Compute endpoint changed`);
@@ -224,6 +235,25 @@ for (const browser of ['chrome', 'firefox']) {
     ['qwen/qwen3.8-27b', 'qwen/qwen4-35b-a3b', 'z-ai/glm-5.4', 'google/gemini-3.8-flash'],
   );
   assert.ok(providerIconUrl('voight').endsWith('/voight.svg'));
+
+  const haryai = ADDITIONAL_PROVIDER_DEFAULTS.haryai;
+  assert.equal(haryai.type, 'openai', `${browser}: HaryAI must use the OpenAI-compatible adapter`);
+  assert.equal(haryai.category, 'router');
+  assert.equal(haryai.baseUrl, 'https://api.haryai.com/v1', `${browser}: HaryAI endpoint changed`);
+  assert.equal(haryai.model, 'deepseek-v4.1-flash-1214');
+  assert.equal(haryai.contextWindow, 1048576);
+  assert.equal(haryai.enabled, false);
+  assert.equal(haryai.apiKey, '');
+  assert.equal(haryai.supportsVision, true);
+  assert.equal(haryai.supportsTools, true);
+  assert.equal(haryai.supportsAskStreaming, true);
+  assert.equal(haryai.supportsStreamUsageOptions, false);
+  assert.equal(haryai.apiKeyUrl, 'https://haryai.com/en/dashboard');
+  assert.deepEqual(
+    ADDITIONAL_PROVIDER_UI.haryai.suggestions,
+    ['deepseek-v4.1-flash-1214', 'claude-haiku-5-5', 'claude-sonnet-5-6', 'MiniMax-M4', 'kimi-k3.1-pro'],
+  );
+  assert.ok(providerIconUrl('haryai').endsWith('/haryai.svg'));
 
   const atlara = ADDITIONAL_PROVIDER_DEFAULTS.atlara;
   assert.equal(atlara.type, 'openai', `${browser}: Atlara must use the OpenAI-compatible adapter`);
@@ -578,6 +608,23 @@ for (const browser of ['chrome', 'firefox']) {
       assert.equal(providers.providers.get('voight').supportsVision, vision, `${browser}: resolve Voight vision for ${model}`);
     }
     await providers.updateProvider('voight', { model: voightCard.model });
+
+    const haryaiCard = providers.providers.get('haryai');
+    assert.equal(haryaiCard.supportsVision, false, `${browser}: HaryAI's default model keeps vision off`);
+    for (const [model, vision] of [
+      [haryaiCard.model, false],
+      ['deepseek-flash', false],
+      ['deepseek-v4-flash', false],
+      ['deepseek-v4-pro', false],
+      ['claude-haiku-5-5', true],
+      ['claude-sonnet-5-6', true],
+      ['MiniMax-M4', true],
+      ['kimi-k3.1-pro', true],
+    ]) {
+      await providers.updateProvider('haryai', { apiKey: 'synthetic-haryai-key', model });
+      assert.equal(providers.providers.get('haryai').supportsVision, vision, `${browser}: resolve HaryAI vision for ${model}`);
+    }
+    await providers.updateProvider('haryai', { model: haryaiCard.model });
     const scrokroadCard = providers.providers.get('scrokroad');
     assert.equal(scrokroadCard.supportsVision, false, `${browser}: Scrokroad's default model keeps vision off`);
     for (const [model, vision] of [
@@ -684,6 +731,17 @@ for (const browser of ['chrome', 'firefox']) {
       `${browser}: a custom endpoint must not inherit Morse reasoning replay`);
     agent._expireCurrentToolReasoning([replayable]);
     assert.deepEqual(replayable, assistant, `${browser}: expire Morse reasoning on the next user turn`);
+
+    for (const model of ADDITIONAL_PROVIDER_UI.greenpt.suggestions) {
+      await providers.updateProvider('greenpt', { apiKey: 'fixture-greenpt', model });
+      globalThis.fetch = async (url, options) => {
+        assert.equal(String(url), 'https://api.greenpt.ai/v1/chat/completions');
+        assert.equal(new Headers(options.headers).get('Authorization'), 'Bearer fixture-greenpt');
+        assert.equal(JSON.parse(options.body).model, model);
+        return Response.json({ choices: [{ message: { content: 'Ready' }, finish_reason: 'stop' }] });
+      };
+      assert.equal((await providers.providers.get('greenpt').chat(morseMessages)).content, 'Ready');
+    }
 
     await providers.updateProvider('llmtr', { apiKey: 'synthetic-llmtr-key' });
     const llmtrProvider = providers.providers.get('llmtr');
@@ -876,6 +934,26 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(voightRequests.at(-1).tool_choice, 'auto');
     assert.deepEqual(voightRequests.at(-1).tools, [morseTool]);
     assert.deepEqual(voightResult.toolCalls, [morseToolCall]);
+
+    await providers.updateProvider('haryai', { apiKey: 'synthetic-haryai-key' });
+    const haryaiProvider = providers.providers.get('haryai');
+    const haryaiRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://api.haryai.com/v1/chat/completions');
+      assert.equal(new Headers(options.headers).get('Authorization'), 'Bearer synthetic-haryai-key');
+      const body = JSON.parse(options.body);
+      haryaiRequests.push(body);
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    const haryaiProbe = await providers.testProvider('haryai');
+    assert.equal(haryaiProbe.ok, true, `${browser}: HaryAI connection probe must succeed`);
+    assert.equal(haryaiRequests.at(-1).model, 'deepseek-v4.1-flash-1214');
+    assert.equal(haryaiRequests.at(-1).max_tokens, 48);
+    const haryaiResult = await haryaiProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(haryaiRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(haryaiRequests.at(-1).tools, [morseTool]);
+    assert.deepEqual(haryaiResult.toolCalls, [morseToolCall]);
 
     await providers.updateProvider('atlara', { apiKey: 'synthetic-atlara-key' });
     const atlaraProvider = providers.providers.get('atlara');
