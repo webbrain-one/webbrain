@@ -21,6 +21,7 @@
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { sourceHealth, checkSite } from "./source-health.js";
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { z } from "zod";
@@ -412,6 +413,20 @@ server.registerTool(
         "Do not ask the user to paste the key into this chat. WebBrain versions without a " +
         "Pairing key field must be updated first. The extension connects to one local bridge destination at a time.",
     );
+  },
+);
+
+const health = sourceHealth(bridge);
+server.registerTool(
+  "webbrain_capabilities",
+  {
+    title: "Inspect the paired browser and recent site checks",
+    description: "Without arguments, report capabilities and cached observations without network or model work. Only set check_site when the user wants a live read-only landing page check. It contacts the site and uses the browser model. Readability does not prove authentication or feature support.",
+    inputSchema: { check_site: checkSite.optional() },
+  },
+  async ({ check_site }) => {
+    try { return await health(check_site); }
+    catch (error) { return toolError(error); }
   },
 );
 
