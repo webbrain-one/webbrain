@@ -39,6 +39,7 @@ test("MCP catalog exposes structured extraction alongside run controls", async (
       [
         "webbrain_run",
         "webbrain_extract",
+        "webbrain_read",
         "webbrain_status",
         "webbrain_respond",
         "webbrain_abort",
@@ -63,4 +64,22 @@ test("MCP catalog exposes structured extraction alongside run controls", async (
   } finally {
     await client.close().catch(() => {});
   }
+});
+
+test("read routes exact hosts and constrains URL, coverage, and comment counts", async () => {
+  const { z } = await import("zod");
+  const { readInput, readRequest } = await import("../dist/read-url.js");
+  const input = z.object(readInput);
+  for (const url of ["file:///tmp/a", "https://user:pass@host/", "javascript:alert(1)", "bad url"]) {
+    assert.equal(input.safeParse({ url }).success, false);
+  }
+  const url = "https://www.youtube.com/watch?v=123";
+  assert.equal(input.parse({ url }).include_comments, false);
+  assert.match(readRequest(url, false).task, /read_youtube_transcript/);
+  assert.doesNotMatch(readRequest("https://youtube.com.invalid/watch?v=123", false).task, /read_youtube_transcript/);
+  assert.equal(readRequest(url, false).output_schema.properties.comments.maxItems, 0);
+  const { output_schema } = readRequest(url, true);
+  assert.equal(output_schema.properties.url.const, url);
+  assert.equal(output_schema.properties.comments.maxItems, 20);
+  assert.ok(output_schema.required.includes("coverage"));
 });
