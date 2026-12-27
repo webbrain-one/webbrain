@@ -9,6 +9,35 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 
 const packageDir = fileURLToPath(new URL("..", import.meta.url));
 
+test("search encodes query data and isolates site results in one Ask run", async () => {
+  const { z } = await import("zod");
+  const { searchInput, search } = await import("../dist/platform-search.js");
+  const schema = z.object(searchInput);
+  const query = "牛奶&sort=top#fragment";
+  for (const platforms of [[], ["github", "github"], ["arbitrary"]]) {
+    assert.equal(schema.safeParse({ query, platforms }).success, false);
+  }
+  const input = schema.parse({ query, platforms: ["reddit", "github"], sort: "recent", limit: 3 });
+  const calls = [];
+  const result = { reddit: { status: "blocked", limitation: "challenge", items: [] },
+    github: { status: "ok", limitation: "", items: [] } };
+  const bridge = { request: async (action, payload) => {
+    calls.push({ action, payload });
+    return { runId: payload.runId, status: action === "cloud_run" ? "running" : "completed", result };
+  } };
+  const output = await search(bridge, input);
+  assert.deepEqual(output.structuredContent, result);
+  assert.deepEqual(calls.map(c => c.action), ["cloud_run", "cloud_status"]);
+  const { mode, task, outputSchema } = calls[0].payload;
+  assert.equal(mode, "ask");
+  assert.ok(task.includes(encodeURIComponent(query) + "&sort=new"));
+  assert.ok(!task.includes(query));
+  assert.deepEqual(outputSchema.required, input.platforms);
+  const { items } = outputSchema.properties.github.properties;
+  assert.equal(items.maxItems, 3);
+  assert.doesNotMatch("https://github.com.invalid/repo", new RegExp(items.items.properties.url.pattern));
+});
+
 async function freePort() {
   const server = createServer();
   server.listen(0, "127.0.0.1");
@@ -37,6 +66,7 @@ test("MCP catalog exposes structured extraction alongside run controls", async (
     assert.deepEqual(
       tools.map((tool) => tool.name),
       [
+        "webbrain_search",
         "webbrain_run",
         "webbrain_extract",
         "webbrain_read",

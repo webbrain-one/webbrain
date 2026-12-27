@@ -8,6 +8,12 @@ That session is the whole point. A headless automation framework starts logged o
 Claude Code ──stdio──▶ webbrain-mcp ──ws://127.0.0.1:17374──▶ WebBrain extension ──▶ your tabs
 ```
 
+## Search specific platforms
+
+Use `webbrain_search` with `{"query":"browser automation","platforms":["reddit","github","bilibili"],"limit":3,"sort":"recent"}`. One Ask run uses the paired browser and its model to read up to five selected search pages. Each site receives the query. Results group direct links, excerpts and access limits by source. Review the status before treating zero matches as evidence. Ordering depends on the site and may only cover the visible sample.
+
+Available sources are Reddit, X, YouTube, GitHub repositories, LinkedIn jobs, Bilibili, Xiaohongshu and Zhihu.
+
 ## Install
 
 ```bash
