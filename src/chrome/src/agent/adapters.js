@@ -17453,7 +17453,6 @@ const ADAPTERS = [
   {
     name: 'xueqiu',
     category: 'finance',
-    regions: ['CN'],
     matches: url => /^https?:\/\/(?:www\.|xq\.)?xueqiu\.com(?:[/?#]|$)/i.test(url),
     notes: `
 - On /S/<symbol> match the exact exchange prefix and ticker. Confirm name, market and currency before comparing instruments.
