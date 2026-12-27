@@ -16450,7 +16450,6 @@ const ADAPTERS = [
   {
     name: 'v2ex',
     category: 'general',
-    regions: ['CN'],
     matches: url => /^https?:\/\/(?:www\.|edge\.|global\.)?v2ex\.com(?:[/?#]|$)/i.test(url),
     notes: `
 - Separate /go/<node> lists from /t/<id> topics. Follow actual topic links and deduplicate by topic id across hot and recent lists.
