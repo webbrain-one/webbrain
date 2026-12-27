@@ -49,6 +49,11 @@
     "electron": "45.2.3",
     "electron-builder": "26.18.0"
   },
+  "overrides": {
+    "app-builder-lib": {
+      "semver@7": "7.8.6"
+    }
+  },
   "build": {
     "appId": "one.webbrain.murshid",
     "beforePack": "./scripts/before-pack.cjs",
