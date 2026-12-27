@@ -605,3 +605,32 @@ test("health checks keep no content and reset on reconnect", async () => {
   assert.equal((await health()).structuredContent.sites.reddit.status, "unchecked");
   assert.equal(calls, 4);
 });
+
+test("discovery reads current browser metadata only and discards stale or malformed snapshots", async () => {
+  const { sourceHealth } = await import("../dist/source-health.js");
+  let generation = 1;
+  const snapshot = {
+    modes: ["ask"], current_mode: "ask", tools: { ask: ["read_pdf"] },
+    skills: { ask: { built_in: [], custom_count: 1, prompt: "never-share" } },
+    features: { pdf_reading: true }, permissions: { prompt_for_actions: true },
+    platforms: { reddit: ["read-thread"] }, page: "never-share",
+  };
+  const bridge = {
+    connectionGeneration: () => generation, isConnected: () => true,
+    capabilities: () => ["browser_capabilities_v1"],
+    request: async (action, payload) => {
+      assert.equal(action, "cloud_capabilities");
+      assert.deepEqual(payload, {});
+      return snapshot;
+    },
+  };
+  const inspect = sourceHealth(bridge);
+  const result = await inspect();
+  assert.equal(result.structuredContent.discovery, "live");
+  assert.deepEqual(result.structuredContent.platforms.reddit, ["read-thread"]);
+  assert.doesNotMatch(JSON.stringify(result), /never-share/);
+  snapshot.tools.ask.push("https://private.example/");
+  assert.equal((await inspect()).structuredContent.discovery, "unavailable");
+  bridge.request = async () => { generation++; return snapshot; };
+  await assert.rejects(inspect(), /Connection changed/);
+});

@@ -41,6 +41,7 @@ import { BOT_MEMORY_CAPABILITY, validateTaskMemory, taskMemoryPrivateValues, red
 export type BridgeAction =
   | "cloud_run"
   | "cloud_status"
+  | "cloud_capabilities"
   | "cloud_respond"
   | "cloud_abort";
 

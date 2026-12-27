@@ -89,7 +89,7 @@ test('hello carries a challenge and browser info but never the token or identity
   assert.deepEqual({ ...hello.browser }, { name: 'Chrome', version: '126.0.1' });
   assert.equal(hello.extensionVersion, '1.2.3');
   assert.equal(hello.platform, 'Linux x86_64');
-  assert.deepEqual([...hello.capabilities], ['saved_workflows_v1', 'run_modes_v1', 'scheduled_jobs_v1', 'run_provider_v1', 'private_results_v1', 'bot_memory_v1', 'run_handoff_v1']);
+  assert.deepEqual([...hello.capabilities], ['saved_workflows_v1', 'run_modes_v1', 'scheduled_jobs_v1', 'run_provider_v1', 'private_results_v1', 'bot_memory_v1', 'run_handoff_v1', 'browser_capabilities_v1']);
   assert.equal(JSON.stringify(h.status()).includes('secret-token'), false);
 });
 
@@ -166,6 +166,9 @@ test('approved connection runs commands with the unchanged payload format', asyn
   s.receive(cmd);
   await tick();
   assert.deepEqual({ ...h.runtimeCalls[0] }, { runId: 'r1', target: 'background', action: 'cloud_status' });
+  s.receive({ id: 'discover', action: 'cloud_capabilities', payload: {} });
+  await tick();
+  assert.deepEqual({ ...h.runtimeCalls[1] }, { target: 'background', action: 'cloud_capabilities' });
   const reply = s.sent.find(m => m.id === 'c1');
   assert.equal(reply.ok, true);
   assert.equal(reply.result.status, 'running');
@@ -482,6 +485,9 @@ test('firefox: hello, pending refusal, approval, rejection', async () => {
   await tick();
   assert.equal(s.sent.find(m => m.id === 'c2').ok, true);
   assert.deepEqual({ ...h.calls[0] }, { runId: 'r1', target: 'background', action: 'cloud_status' });
+  s.receive({ id: 'discover', action: 'cloud_capabilities', payload: {} });
+  await tick();
+  assert.deepEqual({ ...h.calls[1] }, { target: 'background', action: 'cloud_capabilities' });
 
   s.receive({ id: 'bad', action: 'get_providers', payload: {} });
   await tick();
