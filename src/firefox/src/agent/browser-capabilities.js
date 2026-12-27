@@ -1,4 +1,5 @@
 import { listAdapters, listAdapterWorkflowProfiles } from './adapters.js';
+import { OTP_EMAIL_SKILL_ID } from './otp-email-tool.js';
 import { buildSkillToolDefinitions } from './skills.js';
 import { getToolsForMode } from './tools.js';
 
@@ -44,6 +45,7 @@ export async function browserCapabilities(agent, { api, tabRecording }) {
       buildSkillToolDefinitions(eligible, { mode, tier, siteAdapter }));
     const definitions = getToolsForMode(mode, {
       tier, skillTools, skillLoaderTool: agent._skillLoaderDefinition(mode, tier),
+      otpEmailSkillActive: eligible.some(skill => skill.id === OTP_EMAIL_SKILL_ID),
       browserBatchEnabled: agent.browserBatchEnabled,
       strictSecretMode: agent.strictSecretMode,
       imageGenConfigured: agent.imageGenConfigured,

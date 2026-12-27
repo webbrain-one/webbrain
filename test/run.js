@@ -3430,8 +3430,17 @@ test('browser capability discovery follows current provider, skills, permissions
       assert.equal(changed.features.scheduled_tasks, false);
       assert.equal(changed.features.youtube_transcript, false);
       assert.equal(changed.features.video_download, false);
-      provider.promptTier = 'compact';
-      assert.deepEqual((await inspect()).modes, ['ask', 'act']);
+      const otp = 'read_email_verification_message';
+      assert.ok(Object.values(changed.tools).every(names => !names.includes(otp)));
+      agent.setCustomSkills([packagedOtpHelperRecord('src/' + build)]);
+      for (const tier of ['full', 'mid', 'compact']) {
+        provider.promptTier = tier;
+        const report = await inspect();
+        assert.deepEqual(report.modes, tier === 'compact' ? ['ask', 'act'] : ['ask', 'act', 'dev']);
+        for (const mode of report.modes) {
+          assert.equal(report.tools[mode].includes(otp), tier !== 'compact', `${build} ${tier} ${mode}`);
+        }
+      }
       agent.providerManager.getActive = () => { throw new Error('never-share'); };
       assert.deepEqual((await inspect()).modes, []);
     }
