@@ -17475,6 +17475,16 @@ const ADAPTERS = [
     `,
   },
   {
+    name: 'xiaoyuzhou',
+    category: 'general',
+    matches: url => /^https?:\/\/(?:www\.)?xiaoyuzhoufm\.com(?:[/?#]|$)/i.test(url),
+    notes: `
+- Distinguish /podcast/<id> show listings from /episode/<id> episodes. Verify the episode title and podcast before attributing a quote.
+- Separate show notes (Shownotes), timestamped chapter links and listener comments from actual spoken content. Only quote speech from a verified transcript.
+- Keep chapter timestamps and episode URLs. Do not infer that the final chapter marks the duration or that a preview covers the whole episode.
+- If audio or a transcript is app-only, report the accessible material and the missing coverage. Do not launch an app or start a recording during a read.`,
+  },
+  {
     name: 'bilibili',
     category: 'general',
     matches: isBilibiliUrl,
