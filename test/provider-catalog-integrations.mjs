@@ -45,6 +45,17 @@ for (const browser of ['chrome', 'firefox']) {
   assert.equal(cloudgpu.supportsAskStreaming, true);
   assert.ok(providerIconUrl('cloudgpu').endsWith('/cloudgpu.svg'));
 
+  const greenpt = ADDITIONAL_PROVIDER_DEFAULTS.greenpt;
+  assert.equal(greenpt.type, 'openai');
+  assert.equal(greenpt.baseUrl, 'https://api.greenpt.ai/v1');
+  assert.equal(greenpt.model, 'deepseek-v4.1-flash-1214');
+  assert.equal(greenpt.contextWindow, 1000000);
+  assert.equal(greenpt.enabled, false);
+  assert.equal(greenpt.apiKey, '');
+  assert.equal(greenpt.apiKeyUrl, 'https://account.greenpt.ai/api/keys');
+  assert.deepEqual(ADDITIONAL_PROVIDER_UI.greenpt.suggestions, ['deepseek-v4.1-flash-1214', 'glm-5.4']);
+  assert.ok(providerIconUrl('greenpt').endsWith('/greenpt.svg'));
+
   const standardcompute = ADDITIONAL_PROVIDER_DEFAULTS.standardcompute;
   assert.equal(standardcompute.type, 'openai', `${browser}: Standard Compute must use the OpenAI-compatible adapter`);
   assert.equal(standardcompute.baseUrl, 'https://api.stdcmpt.com/v1', `${browser}: Standard Compute endpoint changed`);
@@ -684,6 +695,17 @@ for (const browser of ['chrome', 'firefox']) {
       `${browser}: a custom endpoint must not inherit Morse reasoning replay`);
     agent._expireCurrentToolReasoning([replayable]);
     assert.deepEqual(replayable, assistant, `${browser}: expire Morse reasoning on the next user turn`);
+
+    for (const model of ADDITIONAL_PROVIDER_UI.greenpt.suggestions) {
+      await providers.updateProvider('greenpt', { apiKey: 'fixture-greenpt', model });
+      globalThis.fetch = async (url, options) => {
+        assert.equal(String(url), 'https://api.greenpt.ai/v1/chat/completions');
+        assert.equal(new Headers(options.headers).get('Authorization'), 'Bearer fixture-greenpt');
+        assert.equal(JSON.parse(options.body).model, model);
+        return Response.json({ choices: [{ message: { content: 'Ready' }, finish_reason: 'stop' }] });
+      };
+      assert.equal((await providers.providers.get('greenpt').chat(morseMessages)).content, 'Ready');
+    }
 
     await providers.updateProvider('llmtr', { apiKey: 'synthetic-llmtr-key' });
     const llmtrProvider = providers.providers.get('llmtr');
