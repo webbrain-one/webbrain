@@ -16464,7 +16464,6 @@ const ADAPTERS = [
   {
     name: 'douban',
     category: 'general',
-    regions: ['CN'],
     matches: url => /^https?:\/\/(?:www\.|movie\.|book\.|music\.|m\.)?douban\.com(?:[/?#]|$)/i.test(url),
     notes: `
 - Match the subject host and /subject/<id> together. Confirm year, edition or artist to distinguish similar titles and adaptations.
