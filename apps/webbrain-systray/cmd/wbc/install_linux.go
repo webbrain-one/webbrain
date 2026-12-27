@@ -184,20 +184,41 @@ func binaryMarker(path string) (string, error) {
 	return fmt.Sprintf("# wbc sha256=%x\n", h.Sum(nil)), nil
 }
 
-func installSystemd(ctx context.Context, home, exe string, env func(string) string, in io.Reader, out io.Writer, run installRunner) error {
-	config := env("XDG_CONFIG_HOME")
-	if config == "" {
-		config = filepath.Join(home, ".config")
+// The running user manager may have started with a different XDG_CONFIG_HOME
+// than this shell. UnitPath is space-separated, so match whole candidate paths
+// (including spaces) instead of splitting it into words.
+func userUnitDir(home, config, unitPath string) (string, error) {
+	paths := strings.TrimSpace(unitPath)
+	// systemd puts its per-user persistent control directory first. Its
+	// sibling is usable only if the manager also searches it for units.
+	roots := []string{filepath.Join(home, ".config"), config}
+	if root, _, ok := strings.Cut(paths, "/systemd/user.control "); ok {
+		roots = append([]string{root}, roots...)
 	}
+	for _, root := range roots {
+		dir := filepath.Join(root, "systemd", "user")
+		if filepath.IsAbs(root) && strings.Contains(" "+paths+" ", " "+dir+" ") {
+			return dir, nil
+		}
+	}
+	return "", errors.New("no user configuration directory found in the systemd manager's UnitPath")
+}
+
+func installSystemd(ctx context.Context, home, exe string, env func(string) string, in io.Reader, out io.Writer, run installRunner) error {
 	bin := filepath.Join(home, ".local", "bin", "wbc")
-	unitPath := filepath.Join(config, "systemd", "user", "wbc.service")
 	unit, err := serviceUnit(home, bin, env)
 	if err != nil {
 		return err
 	}
-	if err := run(ctx, in, io.Discard, "systemctl", "--user", "show-environment"); err != nil {
-		return errors.New("cannot connect to systemd user services; check your user session")
+	var paths bytes.Buffer
+	if err := run(ctx, in, &paths, "systemctl", "--user", "show", "--property=UnitPath", "--value"); err != nil {
+		return fmt.Errorf("cannot read the systemd user manager's UnitPath: %w", err)
 	}
+	dir, err := userUnitDir(home, env("XDG_CONFIG_HOME"), paths.String())
+	if err != nil {
+		return err
+	}
+	unitPath := filepath.Join(dir, "wbc.service")
 	if err := os.MkdirAll(filepath.Dir(bin), 0o755); err != nil {
 		return err
 	}

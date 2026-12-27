@@ -82,6 +82,9 @@ The installer copies the executable to `~/.local/bin/wbc` and starts
 `wbc serve` as a systemd user service. It waits for the proxy to respond
 before enabling the service. Keep the same `WBC_HOME`, `XDG_CONFIG_HOME`
 and `XDG_DATA_HOME` when running CLI commands. Use absolute paths.
+The installer puts the unit in the running systemd user manager's
+configuration directory. Setting `XDG_CONFIG_HOME` just for the CLI
+changes the Companion profile without moving the systemd unit.
 
 To upgrade, run `./wbc install` from the new archive. The installer
 refuses to overwrite an unrelated executable or service. If startup
@@ -93,8 +96,9 @@ boot and run after logout. If this requires administrator approval, the
 service stays running and the installer prints the command to finish setup.
 
 To stop the proxy, run `systemctl --user stop wbc.service`. To uninstall,
-run `systemctl --user disable --now wbc.service`, remove
-`~/.config/systemd/user/wbc.service` (under `XDG_CONFIG_HOME` if set)
+find the unit file with
+`systemctl --user show wbc.service --property=FragmentPath --value`.
+Run `systemctl --user disable --now wbc.service`, remove the unit file
 and `~/.local/bin/wbc`, then run `systemctl --user daemon-reload`.
 Lingering applies to your whole account. Only run `loginctl disable-linger`
 if you enabled it for this installation and no other services need it.

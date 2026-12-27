@@ -15,13 +15,24 @@ import (
 	"time"
 )
 
+func withManagerPath(root string, run installRunner) installRunner {
+	return func(ctx context.Context, in io.Reader, out io.Writer, name string, args ...string) error {
+		if name == "systemctl" && strings.Join(args, " ") == "--user show --property=UnitPath --value" {
+			dir := filepath.Join(root, "systemd/user")
+			_, err := io.WriteString(out, dir+".control /run/user/1000/systemd/user.control "+dir+" /etc/systemd/user\n")
+			return err
+		}
+		return run(ctx, in, out, name, args...)
+	}
+}
+
 func TestInstallSystemd(t *testing.T) {
 	home := t.TempDir()
 	source := filepath.Join(home, "source")
 	if err := os.WriteFile(source, []byte("binary"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	environment := map[string]string{"WBC_HOME": filepath.Join(home, "profile with spaces"), "XDG_CONFIG_HOME": filepath.Join(home, "config")}
+	environment := map[string]string{"WBC_HOME": filepath.Join(home, "profile with spaces"), "XDG_CONFIG_HOME": filepath.Join(home, "shell config"), "XDG_DATA_HOME": filepath.Join(home, "shell data")}
 	var calls []string
 	runner := func(_ context.Context, _ io.Reader, _ io.Writer, name string, args ...string) error {
 		calls = append(calls, name+" "+strings.Join(args, " "))
@@ -29,17 +40,25 @@ func TestInstallSystemd(t *testing.T) {
 	}
 	var out bytes.Buffer
 	invoke := func() error {
-		return installSystemd(t.Context(), home, source, func(k string) string { return environment[k] }, strings.NewReader(""), &out, runner)
+		return installSystemd(t.Context(), home, source, func(k string) string { return environment[k] }, strings.NewReader(""), &out, withManagerPath(filepath.Join(home, ".config"), runner))
 	}
 	if err := invoke(); err != nil {
 		t.Fatal(err)
 	}
-	unitPath := filepath.Join(environment["XDG_CONFIG_HOME"], "systemd/user/wbc.service")
+	unitPath := filepath.Join(home, ".config/systemd/user/wbc.service")
+	if _, err := os.Lstat(filepath.Join(environment["XDG_CONFIG_HOME"], "systemd/user/wbc.service")); !os.IsNotExist(err) {
+		t.Fatal("unit installed in the shell-only configuration directory")
+	}
 	unit, err := os.ReadFile(unitPath)
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{serviceMarker, "Type=notify", "ExecStart=", " serve", "Environment=\"WBC_HOME=" + environment["WBC_HOME"] + "\"", "WantedBy=default.target"} {
+	for key, value := range environment {
+		if !strings.Contains(string(unit), "Environment=\""+key+"="+value+"\"") {
+			t.Errorf("unit missing %s", key)
+		}
+	}
+	for _, want := range []string{serviceMarker, "Type=notify", "ExecStart=", " serve", "WantedBy=default.target"} {
 		if !strings.Contains(string(unit), want) {
 			t.Errorf("unit missing %q", want)
 		}
@@ -76,7 +95,7 @@ func TestInstallReportsLingerFailure(t *testing.T) {
 		}
 		return nil
 	}
-	err := installSystemd(t.Context(), home, source, func(string) string { return "" }, strings.NewReader(""), io.Discard, runner)
+	err := installSystemd(t.Context(), home, source, func(string) string { return "" }, strings.NewReader(""), io.Discard, withManagerPath(filepath.Join(home, ".config"), runner))
 	if err == nil || !strings.Contains(err.Error(), "sudo loginctl enable-linger") {
 		t.Fatalf("unexpected error %v", err)
 	}
@@ -105,7 +124,7 @@ func TestInstallRefusesUnmanagedFiles(t *testing.T) {
 			writeFile(t, source, "new")
 			install := func() error {
 				return installSystemd(t.Context(), home, source, func(string) string { return "" }, nil, io.Discard,
-					func(context.Context, io.Reader, io.Writer, string, ...string) error { return nil })
+					withManagerPath(filepath.Join(home, ".config"), func(context.Context, io.Reader, io.Writer, string, ...string) error { return nil }))
 			}
 			if kind == "changed" {
 				if err := install(); err != nil {
@@ -174,7 +193,7 @@ func TestInstallRollback(t *testing.T) {
 			failing := false
 			invoke := func() error {
 				return installSystemd(t.Context(), home, source, func(string) string { return "" }, nil, &out,
-					func(_ context.Context, _ io.Reader, w io.Writer, name string, args ...string) error {
+					withManagerPath(filepath.Join(home, ".config"), func(_ context.Context, _ io.Reader, w io.Writer, name string, args ...string) error {
 						if name == "loginctl" {
 							calls = append(calls, name)
 							return nil
@@ -189,7 +208,7 @@ func TestInstallRollback(t *testing.T) {
 							return errors.New("failed")
 						}
 						return nil
-					})
+					}))
 			}
 			var old []byte
 			if tc.upgrade {
@@ -259,5 +278,24 @@ func TestNotifyReady(t *testing.T) {
 	b := make([]byte, 32)
 	if n, err := conn.Read(b); err != nil || string(b[:n]) != "READY=1" {
 		t.Fatalf("notification %q: %v", b[:n], err)
+	}
+}
+
+func TestUserUnitDir(t *testing.T) {
+	const home = "/home/cli user"
+	const def = home + "/.config/systemd/user"
+	const manager = "/custom/persistent config/systemd/user"
+	for _, tc := range []struct{ paths, want string }{
+		{def + ".control " + def + " /etc/systemd/user", def},
+		{manager + ".control /run/user/1000/systemd/user.control " + manager + " /etc/systemd/user", manager},
+		{"/shell/systemd/user /etc/systemd/user", "/shell/systemd/user"},
+		{def + ".control /run/user/1000/systemd/user /etc/systemd/user", ""},
+		{"/other/shell/systemd/user /shell/systemd/user.control", ""},
+		{"", ""},
+	} {
+		got, err := userUnitDir(home, "/shell", tc.paths)
+		if got != tc.want || (err != nil) != (tc.want == "") {
+			t.Errorf("UnitPath %q: got %q, %v; want %q", tc.paths, got, err, tc.want)
+		}
 	}
 }
