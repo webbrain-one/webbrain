@@ -5194,7 +5194,10 @@ test('matches twitter.com and x.com', () => {
     assert.match(notes, /verified:false/);
     assert.match(notes, /keep the composer open/i);
     const workflow = getAdapter('https://x.com/compose/post')?.workflow;
-    assert.deepEqual(getAdapter('https://x.com/compose/post')?.jobs, ['publish-post', 'send-message']);
+    assert.deepEqual(getAdapter('https://x.com/compose/post')?.jobs, ['publish-post', 'send-message', 'read-thread', 'search-posts']);
+    for (const routing of [getAdapterWorkflowRouting, getAdapterWorkflowRoutingFx]) {
+      assert.deepEqual(routing('https://x.com/compose/post').jobs.map(job => job.id), ['publish-post', 'send-message']);
+    }
     assert.deepEqual(validateAdapterWorkflowProfile(getAdapter('https://x.com/compose/post')), { ok: true });
     assert.equal(workflow?.jobs?.['publish-post']?.template, 'publish');
     assert.equal(workflow?.jobs?.['publish-post']?.requiresSubmission, true);
