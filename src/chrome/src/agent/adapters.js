@@ -17467,7 +17467,6 @@ const ADAPTERS = [
   {
     name: 'xiaoyuzhou',
     category: 'general',
-    regions: ['CN'],
     matches: url => /^https?:\/\/(?:www\.)?xiaoyuzhoufm\.com(?:[/?#]|$)/i.test(url),
     notes: `
 - Distinguish /podcast/<id> show listings from /episode/<id> episodes. Verify the episode title and podcast before attributing a quote.
