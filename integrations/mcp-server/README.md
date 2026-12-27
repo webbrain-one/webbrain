@@ -81,6 +81,16 @@ Deleting `~/.webbrain/bridge-key` and restarting the server rotates the key; pas
 
 `webbrain_capabilities({})` reports paired capabilities and cached site checks without contacting sites. For an explicit live check use `webbrain_capabilities({"check_site":"reddit"})`. This runs Ask on a known landing page and can use model credits. A public page can be readable even when signed out. Only inline completed checks update this in-memory report. A new pairing clears it. For pending checks use `webbrain_status`.
 
+Both MCP servers return the same version 1 structure.
+
+- `connected` and `capabilities` describe the bridge. Use the live inventory only when `discovery` is `live`. A disconnected browser, an older extension and an unavailable or malformed reply yield `disconnected`, `legacy` and `unavailable` respectively, with empty inventory fields.
+- `mcp_tools` lists tools exposed to the caller under its current grants. Individual calls still check inputs, account ownership and browser readiness.
+- `modes`, `tools` and `skills` describe the configured browser agent by mode. `current_mode` is the active tab’s known conversation mode or null. The inventory includes loadable skill tools and built-in skill IDs. Custom skills are counted. Page, run and permission requirements can narrow what is usable during a task.
+- `features` reflects settings and available tools, including Act vision, scheduled tasks, transcripts, downloads and workflow tracing. `permissions` reports action prompts and strict secret mode without revealing site-specific grants.
+- `platforms` maps enabled adapter IDs to registered workflow job IDs. An empty list indicates guidance only. Jobs can change state and require the right mode, page and approvals. Adapter support does not establish site access or sign-in.
+- `sites` holds the latest explicit checks for this pairing. Cloud discovery leaves these entries unchecked.
+
+
 ## Register with a client
 
 **DeepSeek Harness**

@@ -90,6 +90,8 @@ test("MCP catalog exposes structured extraction alongside run controls", async (
 
     const report = await client.callTool({ name: "webbrain_capabilities", arguments: {} });
     assert.equal(report.structuredContent.connected, false);
+    assert.equal(report.structuredContent.discovery, "disconnected");
+    assert.deepEqual(report.structuredContent.mcp_tools, tools.map(tool => tool.name));
     assert.equal(report.structuredContent.sites.x.status, "unchecked");
 
     const respond = tools.find((tool) => tool.name === "webbrain_respond");

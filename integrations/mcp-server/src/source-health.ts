@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { BridgeError, type WebBrainBridge } from "./bridge.js";
 import { awaitSettled, describeSnapshot, startRun } from "./runs.js";
+import { capabilityReport } from "./capabilities.js";
 import { config } from "./config.js";
 
 const targets = {
@@ -26,7 +27,7 @@ const state = z.enum(["readable", "login_required", "verification", "rate_limite
 type Entry = { status: z.infer<typeof state>; checked_at: string; last_readable?: string; regressed: boolean };
 
 // Only keep the verdict and time, scoped to the current paired connection.
-export function sourceHealth(bridge: WebBrainBridge) {
+export function sourceHealth(bridge: WebBrainBridge, names: string[] = []) {
   let generation = -1;
   const history = new Map<Site, Entry>();
   return async (site?: Site) => {
@@ -67,8 +68,14 @@ export function sourceHealth(bridge: WebBrainBridge) {
       const last_readable = status === "readable" ? checked_at : history.get(site)?.last_readable;
       history.set(site, { status, checked_at, last_readable, regressed: !!last_readable && !["readable", "unknown"].includes(status) });
     }
+    const flags = connected ? bridge.capabilities() : [];
+    const raw = flags.includes("browser_capabilities_v1")
+      ? await bridge.request("cloud_capabilities", {}, 4000).catch(() => null) : null;
+    if (current !== bridge.connectionGeneration() || connected !== bridge.isConnected()) {
+      throw new Error("Connection changed during discovery.");
+    }
     const report = {
-      connected, capabilities: connected ? bridge.capabilities() : [],
+      ...capabilityReport(connected, flags, raw, names),
       sites: Object.fromEntries(sites.map(key => [key, history.get(key) ?? { status: "unchecked" }])),
     };
     return { structuredContent: report, content: [{ type: "text" as const, text: JSON.stringify(report) }] };

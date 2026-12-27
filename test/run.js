@@ -3391,6 +3391,67 @@ test('research escalation setting strings are localized in every catalog', async
   }
 });
 
+test('browser capability discovery follows current provider, skills, permissions and platform settings', async () => {
+  const original = globalThis.chrome;
+  const originalBrowser = globalThis.browser;
+  try {
+    for (const [build, AgentClass] of [['chrome', AgentCh], ['firefox', AgentFx]]) {
+      const { browserCapabilities } = await import(`../src/${build}/src/agent/browser-capabilities.js`);
+      const settings = { tracingEnabled: true };
+      globalThis.chrome = globalThis.browser = {
+        tabs: { query: async () => [{ id: 42, url: 'https://never-share.example/' }] },
+        storage: { local: { get: async () => settings } },
+      };
+      const provider = { promptTier: 'full' };
+      const agent = new AgentClass({ getActive: () => provider });
+      agent.conversationModes.set(42, 'ask');
+      agent.setCustomSkills([packagedFreeSkillzRecord('src/' + build),
+        { id: 'never-share', content: 'private instructions' }]);
+      const inspect = () => browserCapabilities(agent, { api: globalThis.chrome, tabRecording: build === 'chrome' });
+      const live = await inspect();
+      assert.deepEqual(live.modes, ['ask', 'act', 'dev']);
+      assert.equal(live.current_mode, 'ask');
+      assert.equal(live.features.tab_recording, build === 'chrome');
+      assert.equal(live.features.workflow_recording, true);
+      assert.equal(live.features.youtube_transcript, true);
+      assert.equal(live.features.video_download, true);
+      assert.equal(live.features.scheduled_tasks, true);
+      assert.ok(live.tools.ask.includes('read_pdf'));
+      assert.ok(!live.tools.ask.includes('download_public_media'));
+      assert.ok(live.platforms.douyin.includes('collect-comments'));
+      assert.ok(Array.isArray(live.platforms.github));
+      assert.equal(live.skills.act.custom_count, 1);
+      assert.doesNotMatch(JSON.stringify(live), /never-share|private instructions|https:/);
+      settings.useSiteAdapters = settings.scheduledTasksEnabled = settings.askBeforeConsequentialActions = false;
+      agent.setCustomSkills([]);
+      const changed = await inspect();
+      assert.deepEqual(changed.platforms, {});
+      assert.equal(changed.permissions.prompt_for_actions, false);
+      assert.equal(changed.features.scheduled_tasks, false);
+      assert.equal(changed.features.youtube_transcript, false);
+      assert.equal(changed.features.video_download, false);
+      const otp = 'read_email_verification_message';
+      assert.ok(Object.values(changed.tools).every(names => !names.includes(otp)));
+      agent.setCustomSkills([packagedOtpHelperRecord('src/' + build)]);
+      for (const tier of ['full', 'mid', 'compact']) {
+        provider.promptTier = tier;
+        const report = await inspect();
+        assert.deepEqual(report.modes, tier === 'compact' ? ['ask', 'act'] : ['ask', 'act', 'dev']);
+        for (const mode of report.modes) {
+          assert.equal(report.tools[mode].includes(otp), tier !== 'compact', `${build} ${tier} ${mode}`);
+        }
+      }
+      agent.providerManager.getActive = () => { throw new Error('never-share'); };
+      assert.deepEqual((await inspect()).modes, []);
+    }
+  } finally {
+    if (original === undefined) delete globalThis.chrome;
+    else globalThis.chrome = original;
+    if (originalBrowser === undefined) delete globalThis.browser;
+    else globalThis.browser = originalBrowser;
+  }
+});
+
 test('research escalation authorization is exact, one-use, and conversation-scoped', () => {
   for (const [label, AgentClass] of [['chrome', AgentCh], ['firefox', AgentFx]]) {
     const agent = new AgentClass({});
@@ -29242,7 +29303,7 @@ test('offscreen cloud bridge reconnects with backoff and rejects remote control 
   assert.deepEqual(
     JSON.parse(JSON.stringify(sockets[0].sent[0].capabilities)),
     // run_handoff_v1: Cloud runs pause and resume for a browser handoff (docs/cloud-browser-handoff.md).
-    ['saved_workflows_v1', 'run_modes_v1', 'scheduled_jobs_v1', 'run_provider_v1', 'private_results_v1', 'bot_memory_v1', 'run_handoff_v1'],
+    ['saved_workflows_v1', 'run_modes_v1', 'scheduled_jobs_v1', 'run_provider_v1', 'private_results_v1', 'bot_memory_v1', 'run_handoff_v1', 'browser_capabilities_v1'],
   );
   sockets[0].close();
   assert.equal(timers[0].delay, 500);

@@ -43,7 +43,16 @@ const SERVER_VERSION = typeof packageJson.version === "string" && packageJson.ve
 
 const bridge = new WebBrainBridge();
 
-const server = new McpServer({
+class BrowserServer extends McpServer {
+  readonly toolNames: string[] = [];
+  override registerTool: McpServer["registerTool"] = (name, config, callback) => {
+    const tool = super.registerTool(name, config, callback);
+    this.toolNames.push(name);
+    return tool;
+  };
+}
+
+const server = new BrowserServer({
   name: "webbrain",
   version: SERVER_VERSION,
 });
@@ -453,12 +462,12 @@ server.registerTool(
   },
 );
 
-const health = sourceHealth(bridge);
+const health = sourceHealth(bridge, server.toolNames);
 server.registerTool(
   "webbrain_capabilities",
   {
     title: "Inspect the paired browser and recent site checks",
-    description: "Without arguments, report capabilities and cached observations without network or model work. Only set check_site when the user wants a live read-only landing page check. It contacts the site and uses the browser model. Readability does not prove authentication or feature support.",
+    description: "Without arguments, list live browser modes, tools, skills, features, adapter jobs, permission settings, MCP tools and cached observations without visiting sites or running a model. Browser capabilities remain subject to page and action permissions. Only set check_site when the user wants a live read-only landing page check. It contacts the site and uses the browser model. Readability does not prove authentication or feature support.",
     inputSchema: { check_site: checkSite.optional() },
   },
   async ({ check_site }) => {

@@ -54,6 +54,7 @@ import {
   isShippedWebgpuPreset,
   webgpuModelDisplayName,
 } from './providers/webgpu.js';
+import { browserCapabilities } from './agent/browser-capabilities.js';
 import { Agent } from './agent/agent.js';
 import { cdpClient } from './cdp/cdp-client.js';
 import { normalizeLeanModeSetting } from './agent/lean-mode.js';
@@ -4460,6 +4461,8 @@ async function handleMessage(msg, sender) {
       return await cloudRunController.compileWorkflow(msg);
     case 'cloud_workflow_run':
       return await cloudRunController.startWorkflowRun(msg);
+    case 'cloud_capabilities':
+      return await browserCapabilities(agent, { api: chrome, tabRecording: true });
     case 'cloud_status':
       return await cloudRunController.status(msg);
     case 'cloud_scheduled_jobs': {
