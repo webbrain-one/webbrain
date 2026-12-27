@@ -547,11 +547,11 @@ times the standard rate.
 
 ### Extended provider catalog
 
-WebBrain also ships 131 disabled-by-default provider cards. Most are sourced
+WebBrain also ships 132 disabled-by-default provider cards. Most are sourced
 from the OpenCode provider catalog snapshot at commit
 `62e4641235d7847dadc60da37cca8a023dd54fc1`; provider-specific additions use
 their official API documentation. Together with the original cards,
-Settings → Models → LLM lists **167 built-in providers on Chromium** and **166
+Settings → Models → LLM lists **168 built-in providers on Chromium** and **167
 on Firefox**. The difference is the Chromium-only in-browser WebGPU runtime.
 
 **Inception (`inception`):** The [direct Mercury API and dashboard](https://docs.inceptionlabs.ai/support/wind-down) remain available through December 28, 2026. After that, `https://api.inceptionlabs.ai/v1` will stop serving requests. Save any needed records from the dashboard before the shutdown. WebBrain does not change saved provider settings or custom endpoints automatically.
@@ -567,7 +567,7 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 | `api-route`, `302ai`, `abacus`, `abliteration`, `aihubmix`, `alibaba-coding-plan`, `alibaba-coding-plan-cn`, `atlara`, `atlascloud`, `azure-cognitive-services`, `bailing`, `baseten`, `berget`, `cerebras`, `cheaperinference`, `chutes`, `clarifai`, `cloudferro-sherlock`, `cohere`, `cortecs`, `deepinfra`, `digitalocean`, `dinference`, `drun`, `evroc`, `fastrouter`, `flatkey`, `friendli` |
 | `freebuff2api`, `gmicloud`, `google-vertex`, `google-vertex-anthropic`, `helicone`, `hopscotch`, `iflowcn`, `impact-relay`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `kunavo`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`       |
 | `nano-gpt`, `nearai`, `nebius`, `niceai`, `nova`, `novita-ai`, `ollama-cloud`, `opencode`, `opencode-go`, `opper`, `orcarouter`, `ovhcloud`, `perplexity`, `perplexity-agent`, `poe`, `pollinations`, `privatemode-ai`, `qihang-ai`, `qiniu-ai`, `requesty`, `runcrate`, `scaleway`, `siliconflow`, `siliconflow-cn`, `stackit`        |
-| `stepfun`, `straitly`, `submodel`, `synthetic`, `tencent-coding-plan`, `upstage`, `v0`, `venice`, `vercel`, `vivgrid`, `vultr`, `wandb`, `worldrouter`, `xiaomi`, `xindu`, `zai-coding-plan`, `zenmux`, `zhipuai`, `zhipuai-coding-plan`                                                                                                        |
+| `stepfun`, `straitly`, `submodel`, `synthetic`, `tencent-coding-plan`, `upstage`, `v0`, `venice`, `vercel`, `vivgrid`, `voight`, `vultr`, `wandb`, `worldrouter`, `xiaomi`, `xindu`, `zai-coding-plan`, `zenmux`, `zhipuai`, `zhipuai-coding-plan`                                                                                                        |
 | `cloudgpu`                                                                                                                                                                                                                                                                                                                     |
 | `standardcompute`                                                                                                                                                                                                                                                                                                              |
 | `openllm`                                                                                                                                                                                                                                                                                                                      |
@@ -1186,6 +1186,35 @@ This is an **opt-in cloud provider**, not local inference. Prompts, page
 context and, when enabled, screenshots leave the browser and are sent to
 Flatkey and the model services it uses. See the
 [privacy policy](https://flatkey.ai/privacy).
+
+#### Voight
+
+[Voight](https://voight.xyz) is an OpenAI-compatible gateway for open and
+commercial models from Qwen, Z.ai, Google, Mistral, Meta and others behind one
+endpoint, `https://gateway.voight.xyz/v1`, with a Bearer key from the
+[API keys page](https://dashboard.voight.xyz/keys). Model IDs carry a maker
+prefix (`qwen/qwen3.8-27b`, `qwen/qwen4-35b-a3b`, `z-ai/glm-5.4`,
+`google/gemini-3.8-flash` and others);
+`GET https://gateway.voight.xyz/v1/models` returns the live list without a key,
+and the [models page](https://voight.xyz/models) shows prices. Usage is billed
+per token from a prepaid balance.
+
+In WebBrain, open **Settings → Models → LLM → Voight**, paste your API key,
+keep the default `qwen/qwen3.8-27b` model, then click **Test Connection**.
+Interactive Ask streaming and tool calls work through the existing
+OpenAI-compatible path. The default model has a 131,072-token context window and
+accepts images.
+
+The card's vision switch is on. WebBrain skips screenshots for `z-ai/glm-4.7`,
+`openai/gpt-oss-20b`, `ornith/ornith-9b` and `mistralai/mistral-5-nano`, which
+are text-only. The default model reasons before it answers, so the card probes
+with 256 output tokens instead of 5. Prices change per model, so the card ships
+without a cost estimate; enter the rates from the models page if you want one.
+
+This is an **opt-in cloud provider**, not local inference. Prompts, page
+context and, when enabled, screenshots leave the browser and are sent to
+Voight and the service that runs the model. See the
+[privacy policy](https://docs.voight.xyz/legal/privacy).
 
 #### Private and Uncensored providers
 

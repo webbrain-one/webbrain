@@ -206,6 +206,25 @@ for (const browser of ['chrome', 'firefox']) {
   );
   assert.ok(providerIconUrl('flatkey').endsWith('/flatkey.svg'));
 
+  const voight = ADDITIONAL_PROVIDER_DEFAULTS.voight;
+  assert.equal(voight.type, 'openai', `${browser}: Voight must use the OpenAI-compatible adapter`);
+  assert.equal(voight.category, 'router');
+  assert.equal(voight.baseUrl, 'https://gateway.voight.xyz/v1', `${browser}: Voight endpoint changed`);
+  assert.equal(voight.model, 'qwen/qwen3.8-27b');
+  assert.equal(voight.contextWindow, 131072);
+  assert.equal(voight.enabled, false);
+  assert.equal(voight.apiKey, '');
+  assert.equal(voight.supportsVision, true);
+  assert.equal(voight.supportsTools, true);
+  assert.equal(voight.supportsAskStreaming, true);
+  assert.equal(voight.supportsStreamUsageOptions, false);
+  assert.equal(voight.apiKeyUrl, 'https://dashboard.voight.xyz/keys');
+  assert.deepEqual(
+    ADDITIONAL_PROVIDER_UI.voight.suggestions,
+    ['qwen/qwen3.8-27b', 'qwen/qwen4-35b-a3b', 'z-ai/glm-5.4', 'google/gemini-3.8-flash'],
+  );
+  assert.ok(providerIconUrl('voight').endsWith('/voight.svg'));
+
   const atlara = ADDITIONAL_PROVIDER_DEFAULTS.atlara;
   assert.equal(atlara.type, 'openai', `${browser}: Atlara must use the OpenAI-compatible adapter`);
   assert.equal(atlara.baseUrl, 'https://api.atlara.ai/v1', `${browser}: Atlara endpoint changed`);
@@ -543,6 +562,22 @@ for (const browser of ['chrome', 'firefox']) {
       assert.equal(providers.providers.get('flatkey').supportsVision, vision, `${browser}: resolve Flatkey vision for ${model}`);
     }
     await providers.updateProvider('flatkey', { model: flatkeyCard.model });
+    const voightCard = providers.providers.get('voight');
+    assert.equal(voightCard.supportsVision, true, `${browser}: Voight's default model supports images`);
+    for (const [model, vision] of [
+      [voightCard.model, true],
+      ['qwen/qwen4-35b-a3b', true],
+      ['z-ai/glm-5.4', true],
+      ['google/gemini-3.8-flash', true],
+      ['z-ai/glm-4.7', false],
+      ['openai/gpt-oss-20b', false],
+      ['ornith/ornith-9b', false],
+      ['mistralai/mistral-5-nano', false],
+    ]) {
+      await providers.updateProvider('voight', { apiKey: 'synthetic-voight-key', model });
+      assert.equal(providers.providers.get('voight').supportsVision, vision, `${browser}: resolve Voight vision for ${model}`);
+    }
+    await providers.updateProvider('voight', { model: voightCard.model });
     const scrokroadCard = providers.providers.get('scrokroad');
     assert.equal(scrokroadCard.supportsVision, false, `${browser}: Scrokroad's default model keeps vision off`);
     for (const [model, vision] of [
@@ -821,6 +856,26 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(flatkeyRequests.at(-1).tool_choice, 'auto');
     assert.deepEqual(flatkeyRequests.at(-1).tools, [morseTool]);
     assert.deepEqual(flatkeyResult.toolCalls, [morseToolCall]);
+
+    await providers.updateProvider('voight', { apiKey: 'synthetic-voight-key' });
+    const voightProvider = providers.providers.get('voight');
+    const voightRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://gateway.voight.xyz/v1/chat/completions');
+      assert.equal(new Headers(options.headers).get('Authorization'), 'Bearer synthetic-voight-key');
+      const body = JSON.parse(options.body);
+      voightRequests.push(body);
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    const voightProbe = await providers.testProvider('voight');
+    assert.equal(voightProbe.ok, true, `${browser}: Voight connection probe must succeed`);
+    assert.equal(voightRequests.at(-1).model, 'qwen/qwen3.8-27b');
+    assert.equal(voightRequests.at(-1).max_tokens, 256);
+    const voightResult = await voightProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(voightRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(voightRequests.at(-1).tools, [morseTool]);
+    assert.deepEqual(voightResult.toolCalls, [morseToolCall]);
 
     await providers.updateProvider('atlara', { apiKey: 'synthetic-atlara-key' });
     const atlaraProvider = providers.providers.get('atlara');
