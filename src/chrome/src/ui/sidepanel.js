@@ -21,7 +21,7 @@ import { createComposerModePins } from './composer-mode-pin.js';
 import { reportSidePanelPresence } from '../sidepanel-presence.js';
 import { t, getLocale, setLocale, LANGUAGES, applyDOMTranslations, translationsForKey } from './i18n.js';
 import { bindScreenshotMarkup } from './screenshot-markup.js';
-import { CAPABILITY_LABEL, PERMISSION_GATE_SESSION_OFF_KEY, uploadApprovalCard } from '../agent/permission-gate.js';
+import { CAPABILITY_LABEL, PERMISSION_GATE_SESSION_OFF_KEY, converterUploadNotice, uploadApprovalCard } from '../agent/permission-gate.js';
 import { sanitizeMarkdownLinks, linkifyPlainUrls } from './markdown-link.js';
 import { installChatLinkIcons } from './chat-link-icons.js';
 import { codeFenceLanguage, createMarkdownPlaceholders, highlightCode, renderMarkdownBlockquotes, renderMarkdownHeadings, renderMarkdownListsAndRules, renderMarkdownTables, replaceInlineDollarMath, replaceMarkdownCodeFences } from './markdown-render.js';
@@ -9924,8 +9924,7 @@ function resolvePendingPermissionPromptForContext(context) {
   if (targetTabId == null || !targetClarifyId) return false;
   for (const card of document.querySelectorAll('.clarify-card[data-permission="1"]')) {
     if (card.classList.contains('clarify-answered')) continue;
-    // A card for a local file from outside the run is answered only by a
-    // click on it: turning prompts off does not approve that file.
+    // Turning prompts off cannot authorize an outside file or a converter upload.
     if (card.dataset.uploadExactFile === '1') continue;
     if (String(card.dataset.tabId || '') !== String(targetTabId)) continue;
     if (String(card.dataset.clarifyId || '') !== targetClarifyId) continue;
@@ -12896,11 +12895,12 @@ function renderClarifyCard(data) {
     const upload = !grouped && data.permission.upload && typeof data.permission.upload === 'object'
       ? uploadApprovalCard(data.permission.upload)
       : null;
-    if (upload && !upload.runOwned) card.dataset.uploadExactFile = '1';
+    const serverNotice = upload && converterUploadNotice(host);
+    if (upload && (!upload.runOwned || serverNotice)) card.dataset.uploadExactFile = '1';
     qEl.textContent = grouped
       ? String(data.question || `WebBrain wants to run a task-scoped low-risk search on ${host}.`).slice(0, 600)
       : upload
-        ? `WebBrain wants to attach a local file to a page on ${host}. The page can read the file as soon as it is attached. Allow it?`
+        ? (serverNotice ? `${host} — ${serverNotice}` : `WebBrain wants to attach a local file to a page on ${host}. The page can read the file as soon as it is attached. Allow it?`)
         : t('sp.perm.question', { verb: resolvedVerb, host });
 
     const fileLines = !upload ? []
@@ -12925,9 +12925,11 @@ function renderClarifyCard(data) {
       : upload
         ? (!upload.runOwned
           ? 'You did not attach this file and this task did not download it. WebBrain asks each time it attaches such a file, even with permission prompts off. Allow only if you asked for this exact file.'
-          : upload.kind === 'picker'
-            ? `Allowing covers only files you choose for ${host} until the task ends.`
-            : `You attached this file, or this task downloaded it. Allowing covers only this file on ${host} until the task ends.`)
+          : serverNotice
+            ? `This approval covers one attachment to ${host}. The page can read the file immediately.`
+            : upload.kind === 'picker'
+              ? `Allowing covers only files you choose for ${host} until the task ends.`
+              : `You attached this file, or this task downloaded it. Allowing covers only this file on ${host} until the task ends.`)
         : t('sp.perm.reason');
     card.appendChild(reasonEl);
 

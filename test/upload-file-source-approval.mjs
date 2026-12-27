@@ -99,6 +99,53 @@ for (const build of ['chrome', 'firefox']) {
     assert.deepEqual(h.dispatched.map(item => item.uploadSourceKey), ['download:41', 'download:41']);
   });
 
+  test(`${build}: converters require fresh permission before every attachment even with prompts off`, async () => {
+    const h = harness({ gateOff: true });
+    let page = 'https://vert.sh/convert';
+    h.agent._currentUrl = async () => page;
+    await h.agent.permissions.record('vert.sh', Capability.UPLOAD, 'allow', 'always', TAB);
+    await h.upload({ downloadId: 7 });
+    await h.upload({ downloadId: 7 });
+    page = 'https://www.cloudconvert.com/docx-to-pdf';
+    h.answer = 'deny';
+    await h.upload({ downloadId: 7 });
+    await h.upload({ downloadId: 7 });
+    assert.deepEqual(h.prompts.map(p => p.host), ['vert.sh', 'vert.sh', 'cloudconvert.com']);
+    assert.equal(h.dispatched.length, 2);
+    assert.equal(h.lastResult().noDispatch, true);
+    assert.match(h.lastResult().error, /do not retry or switch/i);
+    page = 'https://notvert.sh/';
+    await h.upload({ downloadId: 7 });
+    assert.equal(h.prompts.length, 3);
+    assert.equal(h.dispatched.length, 3);
+  });
+
+  test(`${build}: converter permissions fail closed when unattended, denied or navigated away`, async () => {
+    const unattended = harness({ unattended: true });
+    unattended.agent._currentUrl = async () => 'https://vert.sh/';
+    await unattended.upload({ downloadId: 7 });
+    assert.equal(unattended.dispatched.length, 0);
+    assert.equal(unattended.prompts.length, 0);
+    assert.match(unattended.lastResult().error, /interactive approval/);
+
+    const h = harness({ gateOff: true });
+    const [file] = h.agent._registerUserAttachments(TAB, [{ name: 'image.png', mimeType: 'image/png', dataUrl: 'data:image/png;base64,AA==' }]);
+    h.agent._currentUrl = async () => 'https://cloudconvert.com/';
+    await h.agent.permissions.record('cloudconvert.com', Capability.UPLOAD, 'deny', 'always', TAB);
+    await h.upload({ attachmentId: file.attachmentId });
+    assert.equal(h.prompts.length, 0);
+    assert.equal(h.dispatched.length, 0);
+
+    h.agent._currentUrl = async () => 'https://vert.sh/';
+    h.agent._promptPermission = async () => {
+      h.agent._currentUrl = async () => 'https://cloudconvert.com/';
+      return 'once';
+    };
+    await h.upload({ attachmentId: file.attachmentId });
+    assert.equal(h.dispatched.length, 0);
+    assert.match(h.lastResult().error, /destination changed/);
+  });
+
   test(`${build}: the run's own downloads keep the ordinary gate`, async () => {
     const off = harness({ gateOff: true });
     await off.upload({ downloadId: 7 });
@@ -148,6 +195,18 @@ for (const build of ['chrome', 'firefox']) {
     assert.deepEqual(h.dispatched.map(item => item.uploadSourceKey), [`attachment:${attachment.attachmentId}`]);
   });
 
+  test(`${build}: a converter card needs an explicit user answer, never automation or skip-all`, async () => {
+    const agent = new Agent({ getVisionProvider: async () => null });
+    for (const source of ['auto', 'timeout', 'slash-command', 'option', 'user']) {
+      let card;
+      const choice = agent._promptPermission(TAB, Capability.UPLOAD, 'cloudconvert.com', (_type, data) => { card = data; },
+        { kind: 'attachment', name: 'book.docx', runOwned: true });
+      assert.match(card.question, /book.docx.*CloudConvert.*servers/);
+      agent.submitClarifyResponse(TAB, card.clarifyId, 'once', source);
+      assert.equal(await choice, ['option', 'user'].includes(source) ? 'once' : 'deny');
+    }
+  });
+
   test(`${build}: the upload card names the file and offers no "always"`, async () => {
     const agent = new Agent({ getVisionProvider: async () => null });
     const updates = [];
@@ -165,6 +224,22 @@ for (const build of ['chrome', 'firefox']) {
     const staged = uploadApprovalCard({ kind: 'download', path: '/d/a.png', sourceUrl: 'blob:chrome-extension://id/1', runOwned: true });
     assert.equal(staged.sourceUrl, '', 'a staged blob address tells the user nothing and is not shown');
     assert.equal(staged.name, 'a.png');
+  });
+
+  test(`${build}: an approved VERT attachment cannot reach CloudConvert after navigation`, async () => {
+    const agent = new Agent({ getActive: () => ({ promptTier: 'full', supportsVision: false }) });
+    agent._currentUrl = async () => 'https://vert.sh/';
+    agent._promptPermission = async () => 'once';
+    const [file] = agent._registerUserAttachments(TAB, [{ name: 'image.png', mimeType: 'image/png', dataUrl: 'data:image/png;base64,AA==' }]);
+    const args = { selector: '#file', attachmentId: file.attachmentId };
+    const approval = await agent._authorizeUploadFileSource(TAB, args, () => {});
+    assert.equal(approval.host, 'vert.sh');
+    agent._currentUrl = async () => 'https://cloudconvert.com/';
+    const result = await agent.executeTool(TAB, 'upload_file', args, null, {
+      uploadSourceKey: approval.sourceKey, uploadHost: approval.host,
+    });
+    assert.equal(result.noDispatch, true);
+    assert.match(result.error, /destination changed after approval/);
   });
 
   test(`${build}: the handler attaches nothing when the approved source no longer matches`, async () => {
@@ -235,6 +310,7 @@ async function panel(build, engine) {
     const CAPABILITY_LABEL = {};
     async function sendToBackground(action, payload) { sent.push([action, payload]); return { matched: true }; }
     ${extract(read(build, 'src/agent/permission-gate.js'), 'uploadApprovalCard')}
+    ${extract(read(build, 'src/agent/permission-gate.js'), 'converterUploadNotice')}
     ${extract(source, 'renderClarifyCard')}
     ${extract(source, 'submitClarify')}
     ${extract(source, 'resolvePendingPermissionPromptsForTab')}
@@ -284,6 +360,19 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       assert.deepEqual(own.lines.slice(0, 2), ['File: report.pdf', 'Local path: /home/user/Downloads/report.pdf']);
       assert.match(own.lines[2], /this task downloaded it/);
       assert.equal(own.exactFile, '');
+
+      for (const host of ['vert.sh', 'cloudconvert.com']) {
+        const data = uploadCard('converter_' + host, { kind: 'attachment', runOwned: true, name: 'photo.png' });
+        data.permission.host = host;
+        await page.evaluate(value => window.panel.render(value), data);
+        const converter = await view(page, data.clarifyId);
+        assert.ok(converter.question.includes(host));
+        assert.match(converter.question, host === 'vert.sh' ? /may upload.*server/i : /processes files on its servers/i);
+        assert.match(converter.lines[0], /photo.png/);
+        assert.match(converter.lines[1], /one attachment/);
+        assert.equal(converter.exactFile, '1');
+        assert.deepEqual(converter.buttons.map(([value]) => value), ['once', 'deny']);
+      }
 
       // /dangerously-skip-permissions answers the run's own file, never the other one.
       assert.equal(await page.evaluate(() => window.panel.skipAll(9)), 1);
