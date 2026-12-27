@@ -165,7 +165,7 @@ import {
   cloudflareManagedChallengeStorageKey,
   normalizeCloudflareManagedChallengeState,
 } from './cloudflare-managed-challenge.js';
-import { Capability, CAPABILITY_LABEL, PERMISSION_GATE_SESSION_OFF_KEY, SubmitRisk, capabilitiesFor, classifySearchNavigation, classifySubmitRisk, requiredHosts, inputReachesReceivingFrame, frameHostMatches, urlFilterHostHint, isNetworkMutation, normalizeHost, registrableHost, PermissionManager, submitActionKey, uploadApprovalCard, uploadApprovalKey, uploadApprovalQuestion, UNTRUSTED_CONTENT_TOOLS } from './permission-gate.js';
+import { Capability, CAPABILITY_LABEL, PERMISSION_GATE_SESSION_OFF_KEY, SubmitRisk, capabilitiesFor, classifySearchNavigation, classifySubmitRisk, requiredHosts, inputReachesReceivingFrame, frameHostMatches, urlFilterHostHint, isNetworkMutation, normalizeHost, registrableHost, PermissionManager, submitActionKey, converterUploadNotice, uploadApprovalCard, uploadApprovalKey, uploadApprovalQuestion, UNTRUSTED_CONTENT_TOOLS } from './permission-gate.js';
 import {
   buildPlannerMessages,
   buildPlannerAlignmentMessages,
@@ -18027,6 +18027,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       // and a download from outside this run is asked about even with prompts
       // off (_authorizeUploadFileSource). The handler re-checks the source.
       let uploadSourceKey = null;
+      let uploadHost = null;
       if (fnName === 'upload_file' && capabilities.includes(Capability.UPLOAD)) {
         capabilities = capabilities.filter(capability => capability !== Capability.UPLOAD);
         const uploadGate = await this._authorizeUploadFileSource(tabId, fnArgs, onUpdate, {
@@ -18052,6 +18053,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
           continue;
         }
         uploadSourceKey = uploadGate.sourceKey;
+        uploadHost = uploadGate.host;
       }
       if (capabilities.length && !this._skipPermissionGate && !scheduledBypassesGate) {
         await this.permissions.hydrate();
@@ -18620,7 +18622,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
                 : (Number.isInteger(pipelineToolbarPreflight.probe?.dispatchBinding?.frameId)
                   ? pipelineToolbarPreflight.probe.dispatchBinding.frameId : null),
               ...messageRecipientExecutionContext,
-              ...(uploadSourceKey != null ? { uploadSourceKey } : {}),
+              ...(uploadSourceKey != null ? { uploadSourceKey, uploadHost } : {}),
               duplicateSubmitApproved: !!callState.duplicateSubmitApproval,
               iframeTargetUnresolved: pipelineToolbarPreflight.iframeTargetUnresolved === true,
               richTextToolbarWrongTargetAdvised: pipelineToolbarPreflight.wrongTargetAdvised === true,
@@ -30950,6 +30952,8 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     if (tabPending.size === 0) this._pendingClarifications.delete(tabId);
 
     if (response && response.cancelled) return null;
+    if (uploadCard && converterUploadNotice(host)
+      && !['option', 'manual', 'user', 'cloud_api'].includes(response?.source)) return 'deny';
     const v = String(response?.answer || '').trim().toLowerCase();
     if (v === 'always') return uploadCard ? 'deny' : 'always';
     if (v === 'once') return 'once';
@@ -45711,6 +45715,8 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
   }
 
   /**
+   * Converter sites require a fresh server-upload decision for every file,
+   * even when prompts are off. For other sites the ordinary rules follow.
    * The permission gate for upload_file. A page can read a File the moment it
    * lands in its input, so the approval names the exact file and the page
    * host: a host-wide upload grant no longer approves a file, though a
@@ -45724,30 +45730,42 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
   async _authorizeUploadFileSource(tabId, args, onUpdate, { promptTier, gateBypassed = false, unattended = false } = {}) {
     const source = await this._uploadFileSource(tabId, args, promptTier);
     const allowed = { allowed: true, sourceKey: source.key };
-    if (source.kind === 'none' || (gateBypassed && source.runOwned)) return allowed;
+    if (source.kind === 'none') return allowed;
     const refused = error => ({ allowed: false,
       result: { success: false, denied: true, dispatched: false, noDispatch: true, permissionRequired: true, error } });
     const host = requiredHosts(Capability.UPLOAD, args, await this._currentUrl(tabId), 'upload_file')[0] || '';
     if (!host) return refused('Cannot run upload_file: the page host could not be identified, so the file cannot be approved for it.');
+    allowed.host = host;
+    const converter = !!converterUploadNotice(host);
+    if (gateBypassed && source.runOwned && !converter) return allowed;
+    if (converter && (unattended || typeof onUpdate !== 'function')) {
+      return refused('Nothing was attached. File conversion requires interactive approval for possible server upload. Stop without switching services.');
+    }
     const file = source.kind === 'download' ? `downloadId ${source.downloadId}`
       : source.kind === 'picker' ? 'a file the user chooses' : 'this file';
     if (!source.runOwned && (unattended || typeof onUpdate !== 'function')) {
       return refused(`Nothing was attached: ${file} is neither a file the user attached nor one this run downloaded, so the user must approve this exact file, and this run cannot ask. Use a file the user attached or one this run downloaded, or report that the upload needs the user.`);
     }
-    const denied = refused(`The user did not allow attaching ${file} to a page on ${host}. Do NOT retry it. If the task needs a file, ask the user to attach it in the chat.`);
+    const denied = converter
+      ? refused(`The user did not allow this file to be uploaded for conversion on ${host}. Stop. Do not retry or switch services.`)
+      : refused(`The user did not allow attaching ${file} to a page on ${host}. Do NOT retry it. If the task needs a file, ask the user to attach it in the chat.`);
     await this.permissions.hydrate();
     const standing = this.permissions.check(host, Capability.UPLOAD, tabId);
     if (!standing.needsPrompt && !standing.allowed) return denied;
     const key = uploadApprovalKey(host, source.key);
     const prior = this.permissions.checkIntent(key, tabId, Capability.UPLOAD);
-    if (!prior.needsPrompt) return prior.allowed ? allowed : denied;
+    if (!prior.needsPrompt && !prior.allowed) return denied;
+    if (prior.allowed && !converter) return allowed;
     const choice = await this._promptPermission(tabId, Capability.UPLOAD, host, onUpdate, source);
     if (choice === null) return { allowed: false, aborted: true };
     if (choice !== 'once') {
       this.permissions.recordIntent(key, [Capability.UPLOAD], 'deny', tabId);
       return { ...denied, prompted: true };
     }
-    if (source.runOwned) this.permissions.recordIntent(key, [Capability.UPLOAD], 'allow', tabId);
+    if (normalizeHost(await this._currentUrl(tabId)) !== host) {
+      return refused('Nothing was attached. The destination changed during approval. Check the page before requesting permission again.');
+    }
+    if (source.runOwned && !converter) this.permissions.recordIntent(key, [Capability.UPLOAD], 'allow', tabId);
     return { ...allowed, prompted: true };
   }
 
@@ -49447,6 +49465,11 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
           return { success: false, error: 'No file data available to attach' };
         }
 
+        // The tab may have navigated while resolving the download or file picker.
+        if (dispatchContext.uploadHost && normalizeHost(await this._currentUrl(tabId)) !== dispatchContext.uploadHost) {
+          return { success: false, dispatched: false, noDispatch: true, denied: true,
+            error: 'Nothing was attached. The destination changed after approval. Check the page and request a new approval.' };
+        }
         if (recipientUpload.protected) {
           return await this._dispatchRecipientBoundUpload(tabId, args, { base64, filename, mimeType }, recipientUpload);
         }

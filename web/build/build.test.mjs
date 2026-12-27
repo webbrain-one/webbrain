@@ -165,6 +165,12 @@ test('route-map placeholders remain parseable with their existing locale paths',
   assert.equal(parsed.flags.tr, 'tr');
 });
 
+test('Mastodon launch blocks keep surrounding markup in both states', () => {
+  const source = 'before\n  <!-- if mastodon -->\n  {{t:share.mastodon}}\n  <!-- end mastodon -->\nafter';
+  assert.equal(builder.applyLaunchBlocks(source, true, true), 'before\n  {{t:share.mastodon}}\nafter');
+  assert.equal(builder.applyLaunchBlocks(source, true, false), 'before\nafter');
+});
+
 test('websites launch blocks keep one side of the switch', () => {
   const source = 'a<!-- if websites -->ON<!-- else websites -->OFF<!-- end websites -->b<!-- if websites -->X<!-- end websites -->c';
   assert.equal(builder.applyLaunchBlocks(source, true), 'aONbXc');

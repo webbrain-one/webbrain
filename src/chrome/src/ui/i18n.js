@@ -7,7 +7,7 @@ import { decisionEnglish, decisionTranslations } from './locales/decision-copy.m
 import en from './locales/en.js';
 import { feedbackTranslations } from './feedback-copy.js';
 import { quotaTranslations } from './locales/compass-quota-copy.mjs';
-import { memcodeEnglish } from './locales/memcode-copy.mjs';
+import { memcodeEnglish, memcodeTranslations } from './locales/memcode-copy.mjs';
 import { captchaEnglish, captchaTranslations } from './locales/captcha-copy.mjs';
 import { composerDeliveryTranslations } from './locales/composer-delivery-copy.mjs';
 import { settingsPresetsEnglish, settingsPresetsTranslations } from './locales/settings-presets-copy.mjs';
@@ -62,6 +62,7 @@ const DICTS = Object.fromEntries(Object.entries({ en, es, fr, tr, zh, ru, uk, ar
     ...quotaTranslations[code],
     'sp.subscribe.allowance_used': quotaTranslations[code]['quota.used'],
     ...memcodeEnglish,
+    ...(memcodeTranslations[code] || {}),
     ...providerGuideEnglish,
     ...pdfViewerEnglish,
     ...inPageOverlayEnglish,

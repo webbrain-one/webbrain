@@ -55,6 +55,34 @@ async function openPanel(t, language = 'en') {
   };
 }
 
+test('Turkish panel translates speech setup, shortcut and command errors and escapes unknown messages', async t => {
+  const { page, sheet, update, button } = await openPanel(t, 'tr');
+  await update({ error: 'Whisper model download or verification failed. Check your connection and storage' });
+  const status = sheet.locator('.status-text');
+  const row = page.locator('#row-speech .sub');
+  assert.match(await status.innerText(), /Whisper modeli indirilemedi veya doğrulanamadı/);
+  assert.equal(await row.innerText(), await status.innerText());
+  await page.evaluate(() => { window.failure = 'speech engine is busy'; });
+  await button('Tekrar dene').click();
+  await page.locator('#toast').waitFor();
+  assert.equal(await page.locator('#toast').innerText(), 'Konuşma motoru meşgul.');
+
+  await page.evaluate(() => {
+    snapshot.os = 'darwin';
+    snapshot.voice = { available: true, error: 'desktop step limit (16) reached' };
+    updateSpeech({ ready: true, error: '', cuda_available: false });
+  });
+  assert.match(await sheet.getByRole('alert').innerText(), /16 adım/);
+  await page.evaluate(() => {
+    snapshot.voice.error = 'browser disconnected';
+    updateSpeech({});
+  });
+  assert.equal(await sheet.getByRole('alert').innerText(), 'Tarayıcı bağlantısı kesildi.');
+  await update({ ready: false, error: '<img src=x> unknown error' });
+  assert.equal(await status.innerText(), '<img src=x> unknown error');
+  assert.equal(await page.locator('img[src=x]').count(), 0);
+});
+
 test('Companion installs CUDA only on request and keeps CPU dictation after cancellation or failure', async t => {
   const { page, sheet, update, button, posts } = await openPanel(t);
   assert.equal(await sheet.getByText(/CUDA/).count(), 0);

@@ -60,7 +60,7 @@ export default {
   "st.display.action_guards.desc": "Check recipients and other consequential actions before acting. Turning this off lets the model decide whether to send, retry, delete or publish. Site permissions still apply. Takes effect on the next run.",
   'st.providers.title': 'Provider title',
   ...getGenerativeMediaCopy('en'),
-  ...bidiCopy,
+  ...bidiCopy('en'),
   ...cloudBridgeCopy,
   'sp.ui_scale.label': 'Extension UI zoom',
   'sp.ui_scale.decrease': 'Zoom extension UI out',

@@ -86,6 +86,21 @@ are sent to FreeSkillz for server-side HLS assembly into one MP4 with audio.
 Mastodon status permalinks work across public instances. On feeds/profiles,
 first identify the visible target and obtain its exact post/status link.
 
+#### File Converter
+
+On Mid and Full, ask WebBrain to convert one file, for example “Convert this
+PNG to WebP.” Act and Dev can load the instructions. WebBrain uses the
+[VERT](https://vert.sh/) interface first. If a format pair is unavailable
+or conversion fails, it can try [CloudConvert](https://cloudconvert.com/).
+It checks the browser download before reporting a saved result.
+
+VERT usually processes files locally but may use a server for video.
+CloudConvert processes files on its servers. WebBrain asks before **each**
+attachment to either site, including retries and fallback, even with normal
+permission prompts off. A site can read the file immediately. Decline if
+the file must stay on your device. The skill adds no HTTP tools or API keys.
+Firefox's upload tool accepts files up to 25 MiB.
+
 #### OTP / verification-code helper
 
 Loads only for relevant requests and declares no external network tool. On Mid
@@ -258,7 +273,7 @@ workflows retain their own rules; the WordPress exception does not change them.
 
 ## See also
 
-- [Opt-in external memory proposal](memcode-memory-proposal.md) — why hosted MemCode needs an extension-owned OAuth flow before it can be packaged as a skill
+- [Optional MemCode recall](memcode-recall.md) — connect via OAuth, enable read-only recall and review what data is shared
 - [Agent tools](agent-tools.md) — tiers, modes, and the full tool matrix
 - [Privacy and data flow](privacy-and-data-flow.md#bundled-skills)
 - [Architecture](architecture.md) — skills and dynamic tool exposure in the turn

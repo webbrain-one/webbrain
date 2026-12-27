@@ -862,8 +862,10 @@ function buildSubscribeHtml() {
 // The else part is optional. See WEBSITES_LAUNCHED in site-footer.mjs.
 const WEBSITES_BLOCK_RE = /<!-- if websites -->([\s\S]*?)(?:<!-- else websites -->([\s\S]*?))?<!-- end websites -->/g;
 
-function applyLaunchBlocks(html, launched = WEBSITES_LAUNCHED) {
-  return html.replace(WEBSITES_BLOCK_RE, (_, on, off = '') => (launched ? on : off));
+function applyLaunchBlocks(html, launched = WEBSITES_LAUNCHED, showMastodon = SHOW_MASTODON) {
+  return html
+    .replace(WEBSITES_BLOCK_RE, (_, on, off = '') => (launched ? on : off))
+    .replace(/^[ \t]*<!-- if mastodon -->\n([\s\S]*?)[ \t]*<!-- end mastodon -->\n/gm, showMastodon ? '$1' : '');
 }
 
 // The footer lists every guide. Only these demos have localized homepage
@@ -975,7 +977,6 @@ function applyTemplate(template, dict, locale, page = 'home', pageSlug = null) {
 
   // Build-time placeholders first (they're fixed per locale, not per key).
   let out = withSocialProof(applyLaunchBlocks(template))
-    .replace(/^[ \t]*<!-- if mastodon -->\n([\s\S]*?)[ \t]*<!-- end mastodon -->\n/gm, SHOW_MASTODON ? '$1' : '')
     .replace(/\{\{desktop_path\}\}/g, desktopPathFor(locale))
     .replace(/\{\{standalone_browser_url\}\}/g, standaloneBrowserUrlFor(locale))
     .replace(/\{\{companion_screenshot_locale\}\}/g, locale.code === 'tr' ? 'tr' : 'en')
@@ -1132,6 +1133,7 @@ function sitemapVideo(video) {
 }
 
 async function main() {
+  const { version } = JSON.parse(await readFile(path.join(ROOT, '..', 'package.json'), 'utf8'));
   const template = await readFile(TEMPLATE_PATH, 'utf8');
   const websitesTemplate = await readFile(WEBSITES_TEMPLATE_PATH, 'utf8');
   const desktopTemplate = await readFile(DESKTOP_TEMPLATE_PATH, 'utf8');
@@ -1236,6 +1238,7 @@ async function main() {
     const shareTextWithUrl = `${shareText} ${shareUrl}`.trim();
     dict = {
       ...dict,
+      'meta.software_version': version,
       'share.x_intent_url': `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`,
       'share.linkedin_intent_url': `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`,
       'share.mastodon_intent_url': `${new URL(MASTODON_PROFILE_URL).origin}/share?text=${encodeURIComponent(shareTextWithUrl)}`,
