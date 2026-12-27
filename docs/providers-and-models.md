@@ -567,6 +567,7 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 | `freebuff2api`, `gmicloud`, `google-vertex`, `google-vertex-anthropic`, `helicone`, `hopscotch`, `iflowcn`, `impact-relay`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `kunavo`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`       |
 | `nano-gpt`, `nearai`, `nebius`, `niceai`, `nova`, `novita-ai`, `ollama-cloud`, `opencode`, `opencode-go`, `opper`, `orcarouter`, `ovhcloud`, `perplexity`, `perplexity-agent`, `poe`, `pollinations`, `privatemode-ai`, `qihang-ai`, `qiniu-ai`, `requesty`, `runcrate`, `scaleway`, `siliconflow`, `siliconflow-cn`, `stackit`        |
 | `stepfun`, `straitly`, `submodel`, `synthetic`, `tencent-coding-plan`, `upstage`, `v0`, `venice`, `vercel`, `vivgrid`, `vultr`, `wandb`, `worldrouter`, `xiaomi`, `xindu`, `zai-coding-plan`, `zenmux`, `zhipuai`, `zhipuai-coding-plan`                                                                                                        |
+| `greenpt`                                                                                                                                                                                                                                                                                                                      |
 | `cloudgpu`                                                                                                                                                                                                                                                                                                                     |
 | `standardcompute`                                                                                                                                                                                                                                                                                                              |
 | `openllm`                                                                                                                                                                                                                                                                                                                      |
@@ -741,6 +742,13 @@ then click **Test Connection**. Interactive Ask streaming and tool calls work
 through the existing OpenAI-compatible path. The card starts with vision off
 because the default model is text-only; enable it for a vision model such as
 `moonshotai/Kimi-K3`.
+
+#### GreenPT
+
+In **Settings → Models → LLM → GreenPT**, paste a [GreenPT API key](https://account.greenpt.ai/api/keys).
+The preset uses the [EU endpoint](https://docs.greenpt.ai/regions) at
+`https://api.greenpt.ai/v1`. Keep `deepseek-v4.1-flash-1214` or select
+`glm-5.4` from the [model list](https://docs.greenpt.ai/model-cards).
 
 #### CloudGPU
 
