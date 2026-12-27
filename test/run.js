@@ -34608,6 +34608,7 @@ test('every bundled skill declares its canonical semantic intents', () => {
     'wikipedia': ['wikipedia_search', 'encyclopedia_lookup', 'topic_summary', 'definition_lookup'],
     'frankfurter-fx': ['currency_conversion', 'exchange_rate', 'fx_lookup', 'currency_list'],
     'turkish-deasciifier': ['turkish_deasciify', 'restore_turkish_diacritics', 'fix_turkish_characters', 'ascii_turkish_conversion'],
+    'file-converter': ['file_conversion', 'image_conversion', 'audio_conversion', 'video_conversion', 'document_conversion', 'spreadsheet_conversion'],
     'temporary-file-share-litterbox': ['temporary_file_share', 'public_upload_link', 'expiring_file_upload'],
     'humanizer': ['email_reply', 'draft_message', 'compose_prose', 'rewrite_text', 'humanize_writing', 'reply_to_thread'],
     'phonr-calls': ['outbound_phone_call', 'phone_inquiry', 'phone_call_status', 'phone_call_result', 'phone_call_recording', 'stop_phone_call'],
@@ -34724,6 +34725,37 @@ test('Video scenes skill is a default that loads only when a video needs it', ()
       assert.equal(agent._loadSkillForRun(tabId, { skill_id: source.id }).success, mode === 'act', `${label}: ${mode} load`);
       assert.equal(agent.conversations.get(tabId)[0].content.includes('cast and set sheet'), mode === 'act', `${label}: ${mode} body after load`);
       assert.deepEqual(agent._skillToolDefinitions(tabId, mode, 'full'), [], 'instruction-only skill added tools');
+    }
+  }
+  assert.equal(contents[0], contents[1]);
+});
+
+test('File Converter loads on demand in Act/Dev Mid/Full, with no network tools', () => {
+  const contents = [];
+  for (const [build, AgentClass, defaults] of [
+    ['chrome', AgentCh, DEFAULT_SKILL_SOURCES_CH],
+    ['firefox', AgentFx, DEFAULT_SKILL_SOURCES_FX],
+  ]) {
+    const source = defaults.find(s => s.id === 'file-converter');
+    assert.ok(source, build);
+    const content = fs.readFileSync(path.join(ROOT, 'src', build, source.path), 'utf8');
+    contents.push(content);
+    for (const [mode, tier, eligible] of [
+      ['act', 'mid', true], ['act', 'full', true], ['act', 'compact', false],
+      ['ask', 'full', false], ['dev', 'full', true],
+    ]) {
+      const agent = new AgentClass({ getActive: () => ({ promptTier: tier }) });
+      const tabId = 5273;
+      agent.setCustomSkills([{ ...source, content, sourceType: 'built-in', sourceUrl: source.path }]);
+      agent.conversationModes.set(tabId, mode);
+      agent.conversations.set(tabId, [{ role: 'system', content: agent._buildSystemPrompt(mode, tabId) }]);
+      const system = () => agent.conversations.get(tabId)[0].content;
+      assert.ok(!system().includes('https://vert.sh/'));
+      assert.equal(!!agent._skillLoaderDefinition(mode, tier), eligible, build + ' ' + mode + ' ' + tier);
+      assert.equal(agent._loadSkillForRun(tabId, { skill_id: source.id }).success, eligible);
+      assert.equal(system().includes('https://vert.sh/'), eligible);
+      assert.equal(system().includes('https://cloudconvert.com/'), eligible);
+      assert.deepEqual(agent._skillToolDefinitions(tabId, mode, tier), []);
     }
   }
   assert.equal(contents[0], contents[1]);
@@ -121770,6 +121802,7 @@ test('settings exposes custom skills tab and packaged skills resource directory'
     'disposable-email-mailtm',
     'otp-verification-code-helper',
     'temporary-file-share-litterbox',
+    'file-converter',
     'open-meteo-weather',
     'open-library-books',
     'wikipedia',
@@ -121795,6 +121828,7 @@ test('settings exposes custom skills tab and packaged skills resource directory'
     'disposable-email-mailtm',
     'otp-verification-code-helper',
     'temporary-file-share-litterbox',
+    'file-converter',
     'open-meteo-weather',
     'open-library-books',
     'wikipedia',
@@ -121818,6 +121852,7 @@ test('settings exposes custom skills tab and packaged skills resource directory'
   assert.deepEqual(DEFAULT_SKILL_SOURCES_CH.map((skill) => skill.id), [
     'freeskillz-xyz',
     'otp-verification-code-helper',
+    'file-converter',
     'humanizer',
     'wordpress-rest-api',
     'cms-ghost',
@@ -121835,6 +121870,7 @@ test('settings exposes custom skills tab and packaged skills resource directory'
   assert.deepEqual(DEFAULT_SKILL_SOURCES_FX.map((skill) => skill.id), [
     'freeskillz-xyz',
     'otp-verification-code-helper',
+    'file-converter',
     'humanizer',
     'wordpress-rest-api',
     'cms-ghost',

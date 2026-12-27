@@ -6,6 +6,9 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Added
+- Chrome and Firefox include File Converter by default. It tries VERT first and offers CloudConvert when needed. WebBrain asks before each file goes to either site, even with permission prompts off.
+
 ## [57.0.10] - 2026-12-26
 
 ### Fixed

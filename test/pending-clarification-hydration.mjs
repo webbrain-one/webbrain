@@ -9,6 +9,7 @@ globalThis.chrome = globalThis.browser = { storage: { local: area, session: area
 const builds = await Promise.all(['chrome', 'firefox'].map(async build => ({
   build, Agent: (await import(`../src/${build}/src/agent/agent.js`)).Agent,
   journalModule: await import(`../src/${build}/src/run-ui-journal.js`),
+  converterUploadNotice: (await import(`../src/${build}/src/agent/permission-gate.js`)).converterUploadNotice,
   uploadApprovalCard: (await import(`../src/${build}/src/agent/permission-gate.js`)).uploadApprovalCard,
   source: await fs.readFile(new URL(`../src/${build}/src/ui/sidepanel.js`, import.meta.url), 'utf8'),
   background: await fs.readFile(new URL(`../src/${build}/src/background.js`, import.meta.url), 'utf8'),
@@ -112,6 +113,7 @@ async function panel(f, options = {}) {
     f.journalModule.runUiDiscardedBeforeSeq.toString(),
     f.journalModule.runUiUnavailableBeforeSeq.toString(),
     f.uploadApprovalCard.toString(),
+    f.converterUploadNotice.toString(),
     f.recoveryUi.replaceAll('export function ', 'function '),
   ].join('\n');
   await page.evaluate(({ functions, helpers, tab, options }) => {
