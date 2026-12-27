@@ -144,9 +144,11 @@
     "tldts": "7.4.10"
   },
   "overrides": {
+    "glob@13 || 14": "^14.0.6",
     "draft-js": {
       "immutable": "$immutable"
-    }
+    },
+    "minimatch@10 || 11": "^11.0.8"
   },
   "repository": {
     "type": "git",
