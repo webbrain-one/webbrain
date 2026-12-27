@@ -566,6 +566,8 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(haryaiCard.supportsVision, false, `${browser}: HaryAI's default model keeps vision off`);
     for (const [model, vision] of [
       [haryaiCard.model, false],
+      ['deepseek-flash', false],
+      ['deepseek-v4-flash', false],
       ['deepseek-v4-pro', false],
       ['claude-haiku-5-5', true],
       ['claude-sonnet-5-6', true],

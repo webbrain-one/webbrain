@@ -1202,11 +1202,13 @@ keep the default `deepseek-v4.1-flash-1214` model (1,048,576 tokens of
 context), then click **Test Connection**. Ask streaming and tool calls use
 the existing OpenAI-compatible path.
 
-The card's vision switch is on, and the other suggested models receive
-screenshots; pick one of them when a task depends on what the page looks like,
-or use one as the dedicated vision model. WebBrain skips screenshots for
-`deepseek-v4.1-flash-1214`, as it does for the same model on the Flatkey and
-Scrokroad cards, and for `deepseek-v4-pro`, which is text-only.
+[HaryAI's API guide](https://haryai.com/docs/api.md) lists the default model
+as `deepseek-flash`. The preset uses its versioned alias
+`deepseek-v4.1-flash-1214`. The older name `deepseek-v4-flash` also routes
+to this model. WebBrain skips screenshots for all three names, consistent
+with its Flash settings on Flatkey and Scrokroad. It also skips screenshots
+for the text-only `deepseek-v4-pro`. For tasks that need screenshots, choose
+one of the other suggested models or set a dedicated vision model.
 
 The default model reasons before it answers, so the card probes with 48 output
 tokens instead of 5. DeepSeek prices change with DeepSeek's peak hours, so the
