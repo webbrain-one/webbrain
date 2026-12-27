@@ -10,6 +10,7 @@ Most brand marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons)
 | jan | Jan official app icon |
 | osaurus | [Osaurus official logo](https://github.com/osaurus-ai/osaurus/blob/main/App/osaurus/Assets.xcassets/osaurus-logo.imageset/osaurus-logo-black.svg) (`osaurus-ai/osaurus`, MIT) |
 | rapidmlx | [Rapid-MLX official logo mark](https://rapidmlx.com/rapid-mlx-logo-mark.svg) (`raullenchai/Rapid-MLX`, Apache 2.0) |
+| dory2metal | Simple loop mark drawn for this card ([dory2-metal](https://github.com/maralski/dory2-metal) has no logo) |
 | strata | Official Strata marks for [light](https://github.com/Niko1221/Strata/blob/main/app/host/public/brand/strata-mark-light.svg) and [dark](https://github.com/Niko1221/Strata/blob/main/app/host/public/brand/strata-mark-dark.svg) backgrounds combined into one SVG |
 | maple | [Maple official small icon](https://maple.ai/brand/maple-icon.svg) from the [Maple brand guidelines](https://maple.ai/brand) |
 | localai | LocalAI official logo (`mudler/LocalAI`) |
@@ -30,6 +31,7 @@ Most brand marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons)
 | standardcompute | Standard Compute logo mark (standardcompute.com) |
 | xindu.png | [Xindu 64px brand mark](https://xindu.xyz/brand/xindu-mark-64.png) |
 | worldrouter | WorldRouter logo mark (router.worldclaw.ai/logos/worldclaw-black.svg; black on the light provider chip in both themes) |
+| greenpt | [GreenPT official logo mark](https://www.greenpt.com/assets/logo/mark.svg) |
 | teamorouter | TeamoRouter logo mark (teamorouter.com/teamo-mark.svg) |
 | llmtr | LLMTR logo mark (llmtr.com/favicon.svg) |
 | hopscotch | Hopscotch logo mark (hopscotchlabs.ai) |
@@ -63,6 +65,8 @@ Most brand marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons)
 | bf16 | [bf16.ai official icon](https://bf16.ai/favicon.svg) |
 | gmicloud | GMI Cloud official logo mark (the pixel mark from `gmi-cloud-logo.svg` on the GMI Cloud docs site, docs.gmicloud.ai; same mark as the gmicloud.ai favicon; black, white in dark mode) |
 | flatkey | Flatkey official logo mark (flatkey.ai/flatkey-mark.svg) |
+| voight | [Voight official mark](https://voight.xyz/assets/voight-mark.svg) (black, white in dark mode) |
+| haryai | HaryAI official logo mark (haryai.com/brand/mark.svg) |
 | bitcoin-com-ai, dagon, lutheos, refuseless, routerhub | WebBrain-authored geometric brand marks |
 | morse | [Morse official icon](https://trymorse.ai/brand/favicon.svg) |
 

@@ -34608,6 +34608,7 @@ test('every bundled skill declares its canonical semantic intents', () => {
     'wikipedia': ['wikipedia_search', 'encyclopedia_lookup', 'topic_summary', 'definition_lookup'],
     'frankfurter-fx': ['currency_conversion', 'exchange_rate', 'fx_lookup', 'currency_list'],
     'turkish-deasciifier': ['turkish_deasciify', 'restore_turkish_diacritics', 'fix_turkish_characters', 'ascii_turkish_conversion'],
+    'file-converter': ['file_conversion', 'image_conversion', 'audio_conversion', 'video_conversion', 'document_conversion', 'spreadsheet_conversion'],
     'temporary-file-share-litterbox': ['temporary_file_share', 'public_upload_link', 'expiring_file_upload'],
     'humanizer': ['email_reply', 'draft_message', 'compose_prose', 'rewrite_text', 'humanize_writing', 'reply_to_thread'],
     'phonr-calls': ['outbound_phone_call', 'phone_inquiry', 'phone_call_status', 'phone_call_result', 'phone_call_recording', 'stop_phone_call'],
@@ -34724,6 +34725,37 @@ test('Video scenes skill is a default that loads only when a video needs it', ()
       assert.equal(agent._loadSkillForRun(tabId, { skill_id: source.id }).success, mode === 'act', `${label}: ${mode} load`);
       assert.equal(agent.conversations.get(tabId)[0].content.includes('cast and set sheet'), mode === 'act', `${label}: ${mode} body after load`);
       assert.deepEqual(agent._skillToolDefinitions(tabId, mode, 'full'), [], 'instruction-only skill added tools');
+    }
+  }
+  assert.equal(contents[0], contents[1]);
+});
+
+test('File Converter loads on demand in Act/Dev Mid/Full, with no network tools', () => {
+  const contents = [];
+  for (const [build, AgentClass, defaults] of [
+    ['chrome', AgentCh, DEFAULT_SKILL_SOURCES_CH],
+    ['firefox', AgentFx, DEFAULT_SKILL_SOURCES_FX],
+  ]) {
+    const source = defaults.find(s => s.id === 'file-converter');
+    assert.ok(source, build);
+    const content = fs.readFileSync(path.join(ROOT, 'src', build, source.path), 'utf8');
+    contents.push(content);
+    for (const [mode, tier, eligible] of [
+      ['act', 'mid', true], ['act', 'full', true], ['act', 'compact', false],
+      ['ask', 'full', false], ['dev', 'full', true],
+    ]) {
+      const agent = new AgentClass({ getActive: () => ({ promptTier: tier }) });
+      const tabId = 5273;
+      agent.setCustomSkills([{ ...source, content, sourceType: 'built-in', sourceUrl: source.path }]);
+      agent.conversationModes.set(tabId, mode);
+      agent.conversations.set(tabId, [{ role: 'system', content: agent._buildSystemPrompt(mode, tabId) }]);
+      const system = () => agent.conversations.get(tabId)[0].content;
+      assert.ok(!system().includes('https://vert.sh/'));
+      assert.equal(!!agent._skillLoaderDefinition(mode, tier), eligible, build + ' ' + mode + ' ' + tier);
+      assert.equal(agent._loadSkillForRun(tabId, { skill_id: source.id }).success, eligible);
+      assert.equal(system().includes('https://vert.sh/'), eligible);
+      assert.equal(system().includes('https://cloudconvert.com/'), eligible);
+      assert.deepEqual(agent._skillToolDefinitions(tabId, mode, tier), []);
     }
   }
   assert.equal(contents[0], contents[1]);
@@ -37197,35 +37229,33 @@ test('Apocalypse communication slot renders only a bounded fetched bulletin', as
   }
 });
 
-test('Emergency Box localization resolves every canonical key with matching placeholders in all 22 locales', async () => {
+test('Emergency Box translation tables cover all keys and every locale preserves placeholders', async () => {
   const emergencyCopy = (await import(
     pathToFileURL(path.join(ROOT, 'src/chrome/src/ui/locales/emergency-copy.mjs')).href
   )).default;
   const emergencyTranslations = (await import(
     pathToFileURL(path.join(ROOT, 'src/chrome/src/ui/locales/emergency-translations.mjs')).href
   )).default;
-  const localeCodes = ['es', 'fr', 'tr', 'zh', 'ru', 'uk', 'ar', 'ja', 'ko', 'id', 'th', 'ms', 'tl', 'pl', 'he', 'hi', 'pt', 'vi', 'bn', 'fa', 'nl', 'de'];
+  const firefoxTranslations = (await import('../src/firefox/src/ui/locales/emergency-translations.mjs')).default;
+  assert.deepEqual(firefoxTranslations, emergencyTranslations, 'Emergency Box dictionaries must match across browsers');
+  assert.ok(Object.keys(emergencyTranslations).length >= 22, 'Missing Emergency Box translation table');
+  const localeCodes = LanguagesCh.map(({ code }) => code).filter(code => code !== 'en');
   const canonicalKeys = Object.keys(emergencyCopy);
-  assert.ok(canonicalKeys.length >= 145, 'English emergency copy lost its established canonical surface');
+  assert.ok(canonicalKeys.length >= 211, 'English emergency copy lost its established canonical surface');
   const placeholdersIn = (value) => [...new Set(String(value).match(/\{[a-z]+\}/g) || [])].sort();
 
   for (const locale of localeCodes) {
+    // Some newer locales define these strings directly in their base dictionary.
+    const base = (await import(`../src/chrome/src/ui/locales/${locale}.js`)).default;
     const block = emergencyTranslations[locale];
-    assert.ok(block, `${locale}: emergency translation block is missing`);
-    const blockKeys = Object.keys(block);
-    assert.equal(blockKeys.length, 145, `${locale}: established translated Emergency copy drifted`);
-    assert.ok(blockKeys.every(key => canonicalKeys.includes(key)), `${locale}: translation contains a non-canonical key`);
-    const resolved = { ...emergencyCopy, ...block };
-    assert.deepEqual(Object.keys(resolved).sort(), [...canonicalKeys].sort(),
-      `${locale}: resolved emergency key set diverged (${canonicalKeys.length} canonical, ${Object.keys(resolved).length} present)`);
+    if (block) {
+      assert.deepEqual(Object.keys(block).sort(), [...canonicalKeys].sort(), `${locale}: incomplete Emergency Box translations`);
+    }
     for (const key of canonicalKeys) {
-      const translated = resolved[key];
+      const translated = base[key];
       assert.equal(typeof translated, 'string', `${locale}: ${key} is not a string`);
       assert.ok(translated.trim(), `${locale}: ${key} is empty`);
-      const dropped = placeholdersIn(emergencyCopy[key]).filter(
-        (placeholder) => !placeholdersIn(translated).includes(placeholder),
-      );
-      assert.deepEqual(dropped, [], `${locale}: ${key} dropped placeholder(s): ${dropped.join(', ')}`);
+      assert.deepEqual(placeholdersIn(translated), placeholdersIn(emergencyCopy[key]), `${locale}: ${key} changed placeholders`);
     }
   }
 });
@@ -54121,7 +54151,7 @@ test('settings waits for immediate preference writes and theme persistence', () 
     const i18n = fs.readFileSync(path.join(ROOT, label === 'chrome' ? 'src/chrome/src/ui/i18n.js' : 'src/firefox/src/ui/i18n.js'), 'utf8');
     assert.match(
       i18n,
-      /export async function setLocale\(code\) \{[\s\S]*?await writeLocale\(code\);[\s\S]*?applyDOMTranslations\(document\);/,
+      /export async function setLocale\(code\) \{[\s\S]*?await writeLocale\(code\);[\s\S]*?document\.dispatchEvent\(new CustomEvent\('wb-locale-changed'/,
       `${label}: locale helper should await storage persistence before broadcasting`,
     );
     // The language is picked in the side panel; Settings follows the change.
@@ -69537,13 +69567,15 @@ test('MCP bridge settings live under Bridge and keep setup guidance in sync acro
   assert.match(chromeBridgeCopy.default['st.cb.preset_mcp_hint'], /17374/, 'MCP hint should explain the local listener');
   assert.doesNotMatch(chromeBridgeCopy.default['st.cb.preset_mcp_hint'], /Compass/, 'MCP hint should not mention Compass');
   const bridgePlaceholders = (value) => [...String(value).matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
-  const expectedBridgeLocales = ['ar', 'bn', 'de', 'es', 'fa', 'fr', 'he', 'hi', 'id', 'ja', 'ko', 'ms', 'nl', 'pl', 'pt', 'ru', 'th', 'tl', 'tr', 'uk', 'vi', 'zh'];
+  const expectedBridgeLocales = LanguagesCh.map(({ code }) => code).filter(code => code !== 'en');
   for (const [copyLabel, copy] of [['chrome', chromeBridgeCopy], ['firefox', firefoxBridgeCopy]]) {
-    assert.deepEqual(Object.keys(copy.cloudBridgeTranslations).sort(), expectedBridgeLocales, `${copyLabel}: Bridge translations should cover every locale`);
     for (const code of expectedBridgeLocales) {
-      const table = copy.cloudBridgeTranslations[code];
+      const base = (await import(`../src/${copyLabel}/src/ui/locales/${code}.js`)).default;
+      const table = copy.cloudBridgeTranslations[code] ?? Object.fromEntries(bridgeDefaultKeys.map(key => [key, base[key]]));
       assert.deepEqual(Object.keys(table).sort(), bridgeDefaultKeys, `${copyLabel}: Bridge translations for ${code} should define every key`);
+      assert.notEqual(table['st.cb.desc'], copy.default['st.cb.desc'], `${copyLabel}: untranslated Bridge description in ${code}`);
       for (const key of bridgeDefaultKeys) {
+        assert.ok(table[key]?.trim(), `${copyLabel}: missing Bridge ${code}:${key}`);
         assert.deepEqual(bridgePlaceholders(table[key]), bridgePlaceholders(chromeBridgeCopy.default[key]), `${copyLabel}: Bridge ${code}:${key} must preserve interpolation placeholders`);
       }
       assert.equal(table['st.cb.preset_mcp'], 'MCP', `${copyLabel}: ${code} MCP pill label should stay language-neutral`);
@@ -78864,7 +78896,7 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
     atlara atlascloud azure-cognitive-services bailing baseten berget bf16 bitcoin-com-ai cerebras cheaperinference chutes clarifai
     cloudgpu
     cloudferro-sherlock cohere cortecs dagon deepinfra digitalocean dinference drun
-    evroc experientiallabs fastrouter flatkey freebuff2api friendli gmicloud google-vertex google-vertex-anthropic heabsy helicone hopscotch
+    evroc experientiallabs fastrouter flatkey freebuff2api friendli gmicloud google-vertex google-vertex-anthropic greenpt haryai heabsy helicone hopscotch
     iflowcn impact-relay inception inference io-net jiekou kilo kimi-for-coding
     kuae-cloud-coding-plan kunavo lebrel llama llmtr lucidquery lutheos lyber maple martllm meganova minimax-cn-coding-plan
     minimax-coding-plan moark modelscope morph morse nano-gpt nearai nebius niceai nodecode notholy nova novita-ai
@@ -78872,12 +78904,12 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
     perplexity-agent phala poe pollinations privatemode-ai qihang-ai qiniu-ai redpill refuseless requesty routerhub runcrate scaleway scrokroad silkcompute siliconflow
     siliconflow-cn stackit standardcompute stepfun straitly strata submodel synthetic teamorouter tencent-coding-plan
     uncensoredai uncensoredlabs uncensoredllm unlid unquant unrestrictable unrestricted-sh
-    upstage v0 venice vercel vivgrid vultr wandb worldrouter xiaomi xindu zai-coding-plan zenmux
+    upstage v0 venice vercel vivgrid voight vultr wandb worldrouter xiaomi xindu zai-coding-plan zenmux
     zhipuai zhipuai-coding-plan
   `.trim().split(/\s+/);
   const excluded = ['github-models', 'github-copilot', 'gitlab', 'sap-ai-core'];
 
-  assert.equal(expectedIds.length, 131);
+  assert.equal(expectedIds.length, 134);
   assert.deepEqual(ProviderCatalogCh.ADDITIONAL_PROVIDER_IDS, expectedIds);
   assert.deepEqual(ProviderCatalogFx.ADDITIONAL_PROVIDER_IDS, expectedIds);
   assert.deepEqual(
@@ -78892,8 +78924,8 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
   ]) {
     const defaults = new PM()._defaultConfigs();
     // Includes the sidepanel-only WebBrain Compass XL runtime profile, which is
-    // deliberately omitted from the 166/165 Settings provider cards.
-    const expectedDefaultCount = label === 'chrome' ? 167 : 166;
+    // deliberately omitted from the 170/169 Settings provider cards.
+    const expectedDefaultCount = label === 'chrome' ? 171 : 170;
     assert.equal(
       Object.keys(defaults).length,
       expectedDefaultCount,
@@ -80425,6 +80457,81 @@ test('Rapid-MLX discovers models and chats with optional authentication', async 
         fs.existsSync(path.join(ROOT, `src/${browser}/icons/providers/rapidmlx.svg`)),
         `${browser}: Rapid-MLX icon asset is missing`,
       );
+    }
+  } finally {
+    globalThis.fetch = originalFetch;
+    globalThis.chrome = originalChrome;
+    globalThis.browser = originalBrowser;
+  }
+});
+
+test('dory2-metal card is preset, discoverable and keeps planner calls short', async () => {
+  const originalFetch = globalThis.fetch;
+  const originalChrome = globalThis.chrome;
+  const originalBrowser = globalThis.browser;
+  try {
+    globalThis.chrome = globalThis.browser = { storage: { local: { async set() {} } } };
+    for (const [browser, PM, compat] of [
+      ['chrome', ProviderManagerCh, ProviderCompatibilityCh],
+      ['firefox', ProviderManagerFx, ProviderCompatibilityFx],
+    ]) {
+      const manager = new PM();
+      const defaults = manager._defaultConfigs().dory2metal;
+      assert.deepEqual(defaults, {
+        type: 'openai',
+        category: 'local',
+        label: 'dory2-metal (Local)',
+        providerName: 'dory2metal',
+        requiresModel: true,
+        baseUrl: 'http://127.0.0.1:8427/v1',
+        model: 'dory2-4b',
+        contextWindow: 65536,
+        promptTier: 'compact',
+        compat: { reasoningEffort: 'low' },
+        apiKey: '',
+        supportsAskStreaming: true,
+        supportsVision: false,
+        enabled: true,
+      }, `${browser}: dory2-metal defaults`);
+      assert.deepEqual(PM.categoriesFor('dory2metal', defaults), ['local', 'private']);
+
+      const provider = manager._createProvider('dory2metal', defaults);
+      manager.providers.set('dory2metal', provider);
+      assert.equal(provider.promptTier, 'compact', `${browser}: a 4B model starts at the Compact tier`);
+      const requests = [];
+      globalThis.fetch = async (url, init = {}) => {
+        requests.push({ url: String(url), headers: init.headers || {}, body: init.body && JSON.parse(init.body) });
+        return new Response(JSON.stringify(String(url).endsWith('/models')
+          ? { data: [{ id: 'dory2-4b', max_model_len: 32768 }, { id: 'dory2-4b-k1', max_model_len: 32768 }] }
+          : { choices: [{ message: { content: 'local answer' }, finish_reason: 'stop' }] }),
+          { headers: { 'Content-Type': 'application/json' } });
+      };
+
+      // The port belongs to this server alone, so the first-run scan may offer it.
+      const scanned = await manager.listProviderModels('dory2metal', { detectServerIdentity: true });
+      assert.deepEqual(scanned.models, ['dory2-4b', 'dory2-4b-k1'], `${browser}: automatic discovery`);
+      assert.equal(manager.providers.get('dory2metal').config.contextWindow, 32768,
+        `${browser}: a server started with a smaller context must shrink the preset`);
+
+      assert.equal((await provider.chat([{ role: 'user', content: 'hello' }])).content, 'local answer');
+      const chat = requests.at(-1);
+      assert.equal(chat.url, 'http://127.0.0.1:8427/v1/chat/completions');
+      assert.equal(chat.headers.Authorization, undefined, `${browser}: no key means no header`);
+      assert.equal(chat.body.reasoning_effort, 'low', `${browser}: the card's reasoning setting must be sent`);
+      for (const [setting, sent] of [['auto', undefined], ['off', 'none'], ['high', 'high']]) {
+        assert.equal(compat.compatibilityRequestBody({ ...defaults, compat: { reasoningEffort: setting } }).reasoning_effort,
+          sent, `${browser}: reasoning effort ${setting}`);
+      }
+
+      const schema = { type: 'object', properties: { ok: { type: 'boolean' } }, required: ['ok'] };
+      const planner = compat.plannerRequestBody(defaults, { schema, schemaName: 'plan' });
+      assert.deepEqual(planner.chat_template_kwargs, { enable_thinking: false }, `${browser}: planner calls must not reason`);
+      assert.equal(planner.response_format.type, 'json_schema', `${browser}: the server enforces the planner's schema`);
+      assert.equal(compat.plannerRequestBody(defaults, { schema, includeResponseFormat: false }).response_format, undefined);
+
+      const keyed = manager._createProvider('dory2metal', { ...defaults, apiKey: 'local-secret' });
+      await keyed.chat([{ role: 'user', content: 'hello' }]);
+      assert.equal(requests.at(-1).headers.Authorization, 'Bearer local-secret');
     }
   } finally {
     globalThis.fetch = originalFetch;
@@ -121770,6 +121877,7 @@ test('settings exposes custom skills tab and packaged skills resource directory'
     'disposable-email-mailtm',
     'otp-verification-code-helper',
     'temporary-file-share-litterbox',
+    'file-converter',
     'open-meteo-weather',
     'open-library-books',
     'wikipedia',
@@ -121795,6 +121903,7 @@ test('settings exposes custom skills tab and packaged skills resource directory'
     'disposable-email-mailtm',
     'otp-verification-code-helper',
     'temporary-file-share-litterbox',
+    'file-converter',
     'open-meteo-weather',
     'open-library-books',
     'wikipedia',
@@ -121818,6 +121927,7 @@ test('settings exposes custom skills tab and packaged skills resource directory'
   assert.deepEqual(DEFAULT_SKILL_SOURCES_CH.map((skill) => skill.id), [
     'freeskillz-xyz',
     'otp-verification-code-helper',
+    'file-converter',
     'humanizer',
     'wordpress-rest-api',
     'cms-ghost',
@@ -121835,6 +121945,7 @@ test('settings exposes custom skills tab and packaged skills resource directory'
   assert.deepEqual(DEFAULT_SKILL_SOURCES_FX.map((skill) => skill.id), [
     'freeskillz-xyz',
     'otp-verification-code-helper',
+    'file-converter',
     'humanizer',
     'wordpress-rest-api',
     'cms-ghost',
@@ -137700,6 +137811,30 @@ function expectedMessageInfoRelativeTime() {
     .format(-1, 'minute');
 }
 
+test('message info, foreground and side chats, and sensitive trace notices are translated in both builds', async () => {
+  const { LANGUAGES } = await import('../src/chrome/src/ui/i18n.js');
+  const { default: english } = await import('../src/chrome/src/ui/locales/en.js');
+  const keys = [
+    'sp.message_info.sent', 'sp.message_info.speed', 'sp.message_info.tokens', 'sp.message_info.duration',
+    'sp.message_info.finish', 'sp.message_info.hint', 'sp.slash.btw', 'sp.slash.btw_disabled',
+    'sp.slash.foreground', 'tr.lossless.badge', 'tr.lossless.warning',
+  ];
+  for (const { code } of LANGUAGES) {
+    const { default: chromeCopy } = await import(`../src/chrome/src/ui/locales/${code}.js`);
+    const { default: firefoxCopy } = await import(`../src/firefox/src/ui/locales/${code}.js`);
+    for (const key of keys) {
+      const text = chromeCopy[key];
+      assert.ok(text?.trim(), `${code}: missing ${key}`);
+      assert.equal(firefoxCopy[key], text, `${code}: ${key} differs across browsers`);
+      assert.deepEqual(text.match(/\{\w+\}/g), english[key].match(/\{\w+\}/g), `${code}: ${key} parameters`);
+      if (code !== 'en' && !['sp.message_info.speed', 'sp.message_info.tokens', 'sp.message_info.duration'].includes(key)) {
+        assert.notEqual(text, english[key], `${code}: ${key} still in English`);
+      }
+    }
+    assert.match(chromeCopy['sp.slash.btw_disabled'], /\/btw/);
+  }
+});
+
 test('message info shows a click-time relative timestamp with an exact hover title', async () => {
   await withProcessTimeZone(MESSAGE_INFO_TEST_TIME_ZONE, async () => {
     for (const [label, rel] of [
@@ -138225,7 +138360,7 @@ test('Settings promotes Companion on relevant cards and preserves the legacy pro
       `subscription-guide copy should not retain removed page-level key ${removedKey}`);
   }
 
-  const localeCodes = ['es', 'fr', 'tr', 'zh', 'ru', 'uk', 'ar', 'ja', 'ko', 'id', 'th', 'ms', 'tl', 'pl', 'he', 'hi', 'pt', 'vi', 'bn', 'fa', 'nl', 'de'];
+  const localeCodes = LanguagesCh.map(({ code }) => code).filter((code) => code !== 'en');
   const englishKeys = Object.keys(chromeCopy.providerGuideEnglish).sort();
   for (const code of localeCodes) {
     const translated = chromeCopy.providerGuideTranslations[code];
@@ -138233,6 +138368,10 @@ test('Settings promotes Companion on relevant cards and preserves the legacy pro
     assert.deepEqual(Object.keys(translated).sort(), englishKeys, `${code}: subscription-guide keys diverged`);
     for (const key of englishKeys) {
       assert.ok(translated[key]?.trim(), `${code}: ${key} is empty`);
+      // Dutch and German also use the label 'Details'.
+      if (key !== 'st.providers.companion_guide.details') {
+        assert.notEqual(translated[key], chromeCopy.providerGuideEnglish[key], `${code}: ${key} fell back to English`);
+      }
       const expectedPlaceholders = [...String(chromeCopy.providerGuideEnglish[key]).matchAll(/\{\w+\}/g)].map((match) => match[0]);
       const actualPlaceholders = [...String(translated[key]).matchAll(/\{\w+\}/g)].map((match) => match[0]);
       assert.deepEqual(actualPlaceholders, expectedPlaceholders, `${code}: ${key} changed interpolation placeholders`);

@@ -2,7 +2,7 @@ b55ddfc0944aeb25ee075278ae1f5e7f44392c4dc9a787828f6cc79423e83e13  ./ARTIFACTS.js
 96980b41679129d10dd46c06ffd76037682064529d3f8c9cbe9de6819e982bc9  ./README.md
 b49d63a9af2756302570a5dd414f745d3485f011d20405579e72929d6e85c9fc  ./SOURCE_SNAPSHOT.json
 c090d73861ba343228541d26f3b3c24e978a3a998ea2949e6e7c5123ac3402de  ./deepseek-v4-flash/LICENSE
-4f34e7603712615c0d429d68f34cc0a4b611aa50bec9add79deed46ae474758e  ./deepseek-v4-flash/README.md
+8db27c999957e591eb66d729df78c03641984c680b0a8ba629910396e5221ed4  ./deepseek-v4-flash/README.md
 4969bdfd461144b04248c0b46827ce4ba20af4020d5df3334886dfd91cd5e737  ./deepseek-v4-flash/THIRD_PARTY_NOTICES.md
 4cd1dbcefad75c61f34198af9c012a4f01f6e947c4f1866b4e9d421e015ac3ed  ./deepseek-v4-flash/configs/data/pilot100k.example.json
 9299d4080e2162a1219d73ce629d0052b1207060add28d22aeaf3f20ab1fe97c  ./deepseek-v4-flash/configs/model/moonvit.json
@@ -15,7 +15,7 @@ ee7226eb464803c1d25e4273f4bd3eaf5bed617e4e1c0fd53e4a05cd30f1c0fe  ./deepseek-v4-
 6efe8cd1503f6893146b5a7732869b5e71b64ae22e996c7ae5804c892d8ccb55  ./deepseek-v4-flash/docs/BRINGUP-2026-08-02.md
 b426a0075a3596636ee0beb2b818dc4e069539b46812e4375f1da25c00e108aa  ./deepseek-v4-flash/docs/SGLANG_DEPLOYMENT.md
 e6f2a6b45c27963422dfe390dad411eccc0684a43b533e0947b939f95fdcb169  ./deepseek-v4-flash/docs/TRAINING.md
-93cf9769fd3bcdcb628cf25ef32c6e263cfb8721e2e96d570f57a95b350ecbe7  ./deepseek-v4-flash/pyproject.toml
+4e54f8343ef24f16e88bdba02f58cabd7fef1feaf1bf9f92032ae92a738047d7  ./deepseek-v4-flash/pyproject.toml
 fd6fac67f95c427219923dccdb6c724a79b9cd691dd873de0265b6efc6e41648  ./deepseek-v4-flash/scripts/arm_local_runpod_guard.sh
 1cd656343dc9f3101fae1d79c0c4ccca9e0189f4e9f9194ee8604a5a778804b4  ./deepseek-v4-flash/scripts/arm_runpod_watchdog.sh
 46aa9eb556197a0e57dcee952556c6b3212410b1a19e2b21f4f19c8488c9574f  ./deepseek-v4-flash/scripts/bootstrap_cloud.sh
@@ -76,7 +76,7 @@ bdf0f1aac46b0c6e7d8fe4bdae27fa2839074962da1795e22a1359ff5d354b35  ./deepseek-v4-
 8b844c41487389e3b9f85b19a73caae51cf2aa7b9a2c0f8ce7faf15c96000722  ./deepseek-v4-flash/tests/test_sglang_routing.py
 6a2edd26d0820dfc812f77e82ba0284592a983614027b1c1d102bf8259f148ae  ./deepseek-v4-flash/tests/test_towers.py
 74f58856e3f16c9cc37d23853ef83465caad69f104e8a9e1b5ce50b22785728e  ./deepseek-v4-flash/tests/test_training.py
-ab0c070deb562c7ec1096d78905b623fa757756a70168264b09ccd39cc8bae04  ./deepseek-v4-flash/uv.lock
+bca6347ea163bf9dc0c94d38fa5f4629f8b54ff1fe5bd857dcda17936d6a1e0d  ./deepseek-v4-flash/uv.lock
 7325f09c9e472e900c2aa1fc7c39df782bb69e171b110b9516f676694ca437e6  ./laguna-xs-2.1/private-training-archive/README.md
 c48ca9a167dffd922291595a559bbca24efefe95e5bcd52a6e2aa3349f1877e2  ./laguna-xs-2.1/private-training-archive/code/cache_moonvit_features.py
 0a2b444f4e3dbba8eccec8a0c8fab5a8e4836602f19bf3ef3ee7b6615c3d0a10  ./laguna-xs-2.1/private-training-archive/code/train_projector_ddp.py

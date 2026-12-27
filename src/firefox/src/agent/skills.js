@@ -39,6 +39,11 @@ export const PACKAGED_SKILL_SOURCES = Object.freeze([
     path: 'skills/temporary-file-share-litterbox.md',
   }),
   Object.freeze({
+    id: 'file-converter',
+    name: 'File Converter',
+    path: 'skills/file-converter.md',
+  }),
+  Object.freeze({
     id: 'open-meteo-weather',
     name: 'Open-Meteo weather',
     path: 'skills/open-meteo-weather.md',
@@ -140,6 +145,7 @@ export const DEFAULT_SKILL_SOURCES = Object.freeze(
   PACKAGED_SKILL_SOURCES.filter((source) => [
     'freeskillz-xyz',
     'otp-verification-code-helper',
+    'file-converter',
     'humanizer',
     'wordpress-rest-api',
     'cms-ghost',
