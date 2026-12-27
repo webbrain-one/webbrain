@@ -66,6 +66,39 @@ after 60 seconds and a result expires 15 seconds after release.
 The binding lasts for this session and leaves your profile unchanged.
 To remove it early, run `Remove-PSReadLineKeyHandler -Chord Ctrl+Shift+F9`.
 
+## Run automatically on Linux
+
+On Linux with systemd, quit any foreground or desktop Companion using the
+same profile. Run these commands as your regular user from the extracted
+archive.
+
+```sh
+./wbc install
+~/.local/bin/wbc status
+~/.local/bin/wbc login
+```
+
+The installer copies the executable to `~/.local/bin/wbc` and starts
+`wbc serve` as a systemd user service. It waits for the proxy to respond
+before enabling the service. Keep the same `WBC_HOME`, `XDG_CONFIG_HOME`
+and `XDG_DATA_HOME` when running CLI commands. Use absolute paths.
+
+To upgrade, run `./wbc install` from the new archive. The installer
+refuses to overwrite an unrelated executable or service. If startup
+fails, it rolls back the files and restarts a previously running service.
+Check `journalctl --user -u wbc.service` for details.
+
+The installer also requests lingering so your user services can start at
+boot and run after logout. If this requires administrator approval, the
+service stays running and the installer prints the command to finish setup.
+
+To stop the proxy, run `systemctl --user stop wbc.service`. To uninstall,
+run `systemctl --user disable --now wbc.service`, remove
+`~/.config/systemd/user/wbc.service` (under `XDG_CONFIG_HOME` if set)
+and `~/.local/bin/wbc`, then run `systemctl --user daemon-reload`.
+Lingering applies to your whole account. Only run `loginctl disable-linger`
+if you enabled it for this installation and no other services need it.
+
 ## Foreground service
 
 For an SSH session, service manager or container, sign in once and then run
@@ -91,6 +124,7 @@ prompt, omit the leading `wbc`.
 | Command | What it does |
 |---|---|
 | `wbc providers` | Show all provider IDs, products and menu numbers. |
+| `wbc install` | Install and start a systemd user service on Linux (terminal only). |
 | `wbc login [provider]` | Add a subscription via your browser. |
 | `wbc status` | Check whether the proxy is running and find its actual port. |
 | `wbc accounts` | Show providers, account IDs, emails and availability. |
