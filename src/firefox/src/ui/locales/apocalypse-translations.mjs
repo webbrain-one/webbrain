@@ -2296,7 +2296,7 @@ const apocalypseModeTranslations = {
     "st.display.apocalypse_mode.status.off": "বন্ধ · কোনো অফলাইন আর্কাইভ ব্যবহার হবে না।",
     "st.display.apocalypse_mode.status.summary": "চালু · {count}টি ইন্সটল · {size} · {policy} আপডেট",
     "st.display.apocalypse_mode.status.unavailable": "আর্কাইভ অবস্থা সাময়িকভাবে অপ্রাপ্ত।",
-    "ap.page_title": "WebBrain — Apocalypse Mode",
+    "ap.page_title": "WebBrain — অপক্যালিপস মোড",
     "ap.title": "অপক্যালিপস মোড",
     "ap.subtitle": "ইন্টারনেট না থাকলেও WebBrain প্রস্তুত।",
     "ap.hero.title": "আপনার নিয়ন্ত্রণে অফলাইন জ্ঞান",
