@@ -15834,6 +15834,22 @@ function applicationWorkflowJobs() {
   };
 }
 
+// Read-only samples use the scoped page-read check. They have no app-owned
+// inventory, so a visible sample cannot establish complete thread coverage.
+function socialRead(routes, description, evidence) {
+  return {
+    routes,
+    description,
+    template: 'reading',
+    stateChange: false,
+    requiresSubmission: false,
+    requiresLedger: false,
+    stages: ['access_gate', 'scope', 'collect', 'verify', 'deliver'],
+    successEvidence: [evidence, 'Report the number actually read, the visible order and the source links.'],
+    partialEvidence: ['Report the sample size and any missing pages, collapsed replies, login or verification barrier. Never infer an empty list from unloaded content or claim full coverage from a counter.'],
+  };
+}
+
 const ADAPTERS = [
   // ─── Code & Dev Tools ─────────────────────────────────────────────────
   {
@@ -15848,12 +15864,26 @@ const ADAPTERS = [
   {
     name: 'github',
     category: 'general',
-    revision: 4,
+    revision: 5,
     regions: ['global'],
-    jobs: ['edit-file-and-commit', 'publish-release', 'upload-release-assets', 'review-pull-request', 'resolve-review-threads'],
+    jobs: ['edit-file-and-commit', 'publish-release', 'upload-release-assets', 'review-pull-request', 'resolve-review-threads', 'read-discussion', 'search-repositories'],
     workflow: {
       schema: ADAPTER_WORKFLOW_SCHEMA,
       jobs: {
+        'read-discussion': socialRead(
+          [
+            'https://github.com/*/*/discussions/*', 'https://github.com/*/*/issues/*', 'https://github.com/*/*/pull/*',
+          ],
+          'Read a GitHub discussion, issue or pull request conversation.',
+          'Verify repository and number. Separate opening text, replies, reviews and events. Preserve comment anchors and distinguish accepted answers from reactions.',
+        ),
+        'search-repositories': socialRead(
+          [
+            'https://github.com/search',
+          ],
+          'Read repository results in GitHub search.',
+          'Verify the Repositories filter. Retain owner/name, repository URL, description and visible metadata. Omit code and issue results.',
+        ),
         'edit-file-and-commit': {
           description: 'Edit one repository file, commit it, and verify the committed blob exactly.',
           template: 'publish',
@@ -16253,12 +16283,28 @@ const ADAPTERS = [
   {
     name: 'twitter',
     category: 'general',
-    revision: 2,
+    revision: 3,
     regions: ['global'],
-    jobs: ['publish-post', 'send-message'],
+    jobs: ['publish-post', 'send-message', 'read-thread', 'search-posts'],
     workflow: {
       schema: ADAPTER_WORKFLOW_SCHEMA,
       jobs: {
+        'read-thread': socialRead(
+          [
+            'https://x.com/*/status/*',
+            'https://twitter.com/*/status/*',
+          ],
+          'Read an X thread and distinguish the author chain from replies.',
+          'Anchor the root by status ID. Keep each status permalink, author and text. Separate quoted posts, author continuations and third-party replies.',
+        ),
+        'search-posts': socialRead(
+          [
+            'https://x.com/search',
+            'https://twitter.com/search',
+          ],
+          'Read matching posts in X search.',
+          'Confirm the query and Top or Latest tab. Keep status links, authors and dates. Exclude promoted posts and deduplicate reposts.',
+        ),
         'send-message': {
           description: 'Send and verify a direct message in the active X conversation.',
           template: 'message',
@@ -16317,12 +16363,28 @@ const ADAPTERS = [
   {
     name: 'linkedin',
     category: 'general',
-    revision: 3,
+    revision: 4,
     regions: ['global'],
-    jobs: ['publish-post', 'send-message'],
+    jobs: ['publish-post', 'send-message', 'search-jobs', 'read-job'],
     workflow: {
       schema: ADAPTER_WORKFLOW_SCHEMA,
       jobs: {
+        'search-jobs': socialRead(
+          [
+            'https://www.linkedin.com/jobs', 'https://www.linkedin.com/jobs/search', 'https://www.linkedin.com/jobs/collections/*',
+            'https://linkedin.com/jobs', 'https://linkedin.com/jobs/search', 'https://linkedin.com/jobs/collections/*',
+          ],
+          'Read LinkedIn job listings for the active filters.',
+          'Verify keywords, location and filters. Keep job ID, URL, role, company and location. Separate promoted roles and deduplicate by ID.',
+        ),
+        'read-job': socialRead(
+          [
+            'https://www.linkedin.com/jobs/view/*',
+            'https://linkedin.com/jobs/view/*',
+          ],
+          'Read one LinkedIn vacancy and its requirements.',
+          'Verify the job ID, company and title. Distinguish required and preferred skills and quoted pay from estimates. Exclude other recommended roles.',
+        ),
         'publish-post': {
           description: 'Prepare, publish, and verify a LinkedIn post.',
           template: 'publish',
@@ -16394,6 +16456,32 @@ const ADAPTERS = [
   {
     name: 'reddit',
     category: 'general',
+    revision: 1,
+    regions: ['global'],
+    jobs: ['read-thread', 'search-posts'],
+    workflow: {
+      schema: ADAPTER_WORKFLOW_SCHEMA,
+      jobs: {
+        'read-thread': socialRead(
+          [
+            'https://www.reddit.com/r/*/comments/*/*', 'https://www.reddit.com/r/*/comments/*', 'https://www.reddit.com/comments/*/*', 'https://www.reddit.com/comments/*',
+            'https://old.reddit.com/r/*/comments/*/*', 'https://old.reddit.com/r/*/comments/*', 'https://old.reddit.com/comments/*/*', 'https://old.reddit.com/comments/*',
+            'https://reddit.com/r/*/comments/*/*', 'https://reddit.com/r/*/comments/*', 'https://reddit.com/comments/*/*', 'https://reddit.com/comments/*',
+          ],
+          'Read a Reddit post with nested replies and report missing branches.',
+          'Separate the original post from replies. Keep author, text, parent and permalink per reply. Repeated authors may post multiple times. Distinguish deleted items and collapsed trees.',
+        ),
+        'search-posts': socialRead(
+          [
+            'https://www.reddit.com/search', 'https://www.reddit.com/r/*/search',
+            'https://old.reddit.com/search', 'https://old.reddit.com/r/*/search',
+            'https://reddit.com/search', 'https://reddit.com/r/*/search',
+          ],
+          'Inspect Reddit search results and their subreddit and sort filters.',
+          'Verify the active query and subreddit. Report distinct post links, titles and visible dates, excluding ads.',
+        ),
+      },
+    },
     matches: (url) => /^https?:\/\/(www\.|old\.|new\.)?reddit\.com\//.test(url),
     fullPageCapture: { infiniteScroll: isRedditInfiniteScrollUrl },
     notes: `
@@ -16409,12 +16497,30 @@ const ADAPTERS = [
   {
     name: 'youtube',
     category: 'general',
-    revision: 3,
+    revision: 4,
     regions: ['global'],
-    jobs: ['read-transcript', 'update-metadata'],
+    jobs: ['read-transcript', 'update-metadata', 'collect-comments', 'search-videos'],
     workflow: {
       schema: ADAPTER_WORKFLOW_SCHEMA,
       jobs: {
+        'collect-comments': socialRead(
+          [
+            'https://www.youtube.com/watch', 'https://www.youtube.com/shorts/*',
+            'https://youtube.com/watch', 'https://youtube.com/shorts/*',
+            'https://m.youtube.com/watch', 'https://m.youtube.com/shorts/*',
+          ],
+          'Read a sample of YouTube comments on the selected video.',
+          'Confirm the video ID and sort. Separate pinned comments and nested replies from chat and transcript. Keep author, text and comment link when visible.',
+        ),
+        'search-videos': socialRead(
+          [
+            'https://www.youtube.com/results',
+            'https://youtube.com/results',
+            'https://m.youtube.com/results',
+          ],
+          'Read video search results, excluding sponsored and unrelated cards.',
+          'Verify query and order. Keep video URLs, titles, channels and visible dates. Distinguish playlists and Shorts.',
+        ),
         'read-transcript': {
           description: 'Collect enough transcript evidence to answer a video-content request.',
           template: 'reading',
@@ -17495,6 +17601,30 @@ const ADAPTERS = [
   {
     name: 'instagram',
     category: 'general',
+    revision: 1,
+    regions: ['global'],
+    jobs: ['collect-comments', 'read-profile'],
+    workflow: {
+      schema: ADAPTER_WORKFLOW_SCHEMA,
+      jobs: {
+        'collect-comments': socialRead(
+          [
+            'https://www.instagram.com/p/*', 'https://www.instagram.com/reel/*',
+            'https://instagram.com/p/*', 'https://instagram.com/reel/*',
+          ],
+          'Read a sample of comments for one Instagram post or reel.',
+          'Confirm the post shortcode. Separate the caption, comments and nested replies. Keep author, text and link if shown. Ignore suggested posts.',
+        ),
+        'read-profile': socialRead(
+          [
+            'https://www.instagram.com/*',
+            'https://instagram.com/*',
+          ],
+          'Read an Instagram profile header and its visible posts.',
+          'Verify the profile handle and header before attributing counts or post URLs. Separate pinned posts. A private grid does not indicate zero posts.',
+        ),
+      },
+    },
     matches: (url) => /^https?:\/\/(www\.)?instagram\.com\//.test(url),
     fullPageCapture: { infiniteScroll: isInstagramInfiniteScrollUrl },
     carousel: {

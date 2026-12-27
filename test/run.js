@@ -10307,9 +10307,11 @@ test('12306 exposes a validated regional workflow profile with browser parity', 
     'twitter',
     'linkedin',
     'bluesky',
+    'reddit',
     'youtube',
     'railway-12306',
     'douyin',
+    'instagram',
     'naukrigulf',
     'greenhouse',
     'workday',
@@ -10384,6 +10386,32 @@ test('workflow profile enumeration rejects partial entries and returns detached 
   }
 
   assert.deepEqual(listAdapterWorkflowProfilesFx(), listAdapterWorkflowProfiles());
+});
+
+test('social reading jobs are bounded to their routes and never submit', () => {
+  for (const [url, site, job] of [
+    ['https://www.reddit.com/r/example/comments/example/example', 'reddit', 'read-thread'],
+    ['https://www.reddit.com/search', 'reddit', 'search-posts'],
+    ['https://x.com/example/status/example', 'twitter', 'read-thread'],
+    ['https://x.com/search', 'twitter', 'search-posts'],
+    ['https://www.youtube.com/watch', 'youtube', 'collect-comments'],
+    ['https://www.youtube.com/results', 'youtube', 'search-videos'],
+    ['https://www.instagram.com/p/example', 'instagram', 'collect-comments'],
+    ['https://www.instagram.com/example', 'instagram', 'read-profile'],
+    ['https://www.linkedin.com/jobs', 'linkedin', 'search-jobs'],
+    ['https://www.linkedin.com/jobs/view/example', 'linkedin', 'read-job'],
+    ['https://github.com/example/example/discussions/example', 'github', 'read-discussion'],
+    ['https://github.com/search', 'github', 'search-repositories'],
+  ]) {
+    const binding = resolveAdapterWorkflowJob(url, job);
+    assert.equal(binding?.adapterName, site, url);
+    assert.deepEqual(resolveAdapterWorkflowJobFx(url, job), binding);
+    assert.equal(binding.job.template, 'reading');
+    assert.equal(binding.job.stateChange, false);
+    assert.equal(binding.job.requiresSubmission, false);
+    assert.equal(resolveAdapterWorkflowJob(new URL('/unrelated/path/extra/nested', url).href, job), null);
+    assert.equal(resolveAdapterWorkflowJob(url.replace('https://', 'https://fake.'), job), null);
+  }
 });
 
 test('report-driven workflow adapters route exact app-owned jobs with browser parity', () => {
