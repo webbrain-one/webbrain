@@ -134,10 +134,10 @@ BM25 评分权重：`body` 7、`search_terms` 1、`locator` 0.6、`collection` 2
 
 紧急语料库、SQLite、fflate 和 Transformers.js 均采用宽松许可证，本身不会引入 copyleft 条款。尽管如此，WebBrain 33.0.0 及更高版本仍采用 GPL-3.0-or-later，因为发布的扩展集成了采用 GPL 许可证的 Xapian/libzim 运行时。
 
-Xapian/libzim Wikipedia 全文运行时已 vendored，许可证为 GPL。详见 [offline-rag-licensing.md](offline-rag-licensing.md)。
+WebBrain 内置了采用 GPL 许可证的 Xapian/libzim 引擎，用于维基百科全文检索。有关选用该许可证的原因、对应的源代码和发布方式，请参阅[许可说明](../offline-rag-licensing.md)。
 
 ## 延伸阅读
 
-- [末日模式](apocalypse-mode.md) — Wikipedia 存档管理
-- [离线 RAG 许可证](offline-rag-licensing.md) — GPL 决策记录
-- [发布检查清单](offline-rag-release-checklist.md) — 验证关卡和测量
+- [末日模式](../apocalypse-mode.md) — Wikipedia 存档管理
+- [离线 RAG 许可证](../offline-rag-licensing.md) — GPL 决策记录
+- [发布检查清单](../offline-rag-release-checklist.md) — 验证关卡和测量

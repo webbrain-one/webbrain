@@ -8,6 +8,7 @@ import {
   buildShareTraceSummary,
   sanitizeHttpUrl,
 } from '../src/chrome/src/ui/response-share.js';
+import { LANGUAGES } from '../src/chrome/src/ui/i18n.js';
 import { responseShareEnglish, responseShareTranslations } from '../src/chrome/src/ui/locales/response-share-copy.mjs';
 
 const read = (build, file) => readFile(new URL('../src/' + build + '/' + file, import.meta.url), 'utf8');
@@ -24,16 +25,17 @@ test('response share modules, styles, and locale copy stay byte-identical across
     assert.equal(await read('chrome', rel), await read('firefox', rel), `${rel} should match across builds`);
   }
 
-  const localeCodes = ['ar', 'bn', 'de', 'en', 'es', 'fa', 'fr', 'he', 'hi', 'id', 'ja', 'ko', 'ms', 'nl', 'pl', 'pt', 'ru', 'th', 'tl', 'tr', 'uk', 'vi', 'zh'];
   const keys = Object.keys(responseShareEnglish);
-  for (const code of localeCodes) {
+  for (const { code } of LANGUAGES) {
     const dict = responseShareTranslations[code];
     assert.ok(dict, `missing translations for ${code}`);
     for (const key of keys) {
       assert.equal(typeof dict[key], 'string', `${code}: missing ${key}`);
       assert.ok(dict[key].trim().length > 0, `${code}: empty ${key}`);
     }
-    assert.ok(dict['sp.share.trace_steps'].includes('{count}'), `${code}: trace_steps must preserve {count}`);
+    assert.deepEqual(dict['sp.share.trace_steps'].match(/\{\w+\}/g), ['{count}'], `${code}: preserve the step count`);
+    assert.match(dict['sp.share.privacy_note'], /WebBrain Cloud/, `${code}: disclose the link host`);
+    if (code !== 'en') assert.notEqual(dict['sp.share.privacy_note'], responseShareEnglish['sp.share.privacy_note']);
   }
 
   for (const build of ['chrome', 'firefox']) {

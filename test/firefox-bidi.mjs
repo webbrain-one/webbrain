@@ -7,6 +7,24 @@ import { installPageFeedback, pageFeedbackMethods, validateNativePageDispatch } 
 
 const id = () => crypto.randomUUID();
 
+test('Firefox automation settings are translated in every locale and preserve setup commands', async () => {
+  const { LANGUAGES } = await import('../src/firefox/src/ui/i18n.js');
+  const { default: english } = await import('../src/firefox/src/ui/locales/en.js');
+  const keys = Object.keys(english).filter(key => key.startsWith('st.bidi.'));
+  const commands = english['st.bidi.setup_html'].match(/<code>.*?<\/code>/g);
+  for (const { code } of LANGUAGES) {
+    const { default: firefox } = await import(`../src/firefox/src/ui/locales/${code}.js`);
+    const { default: chrome } = await import(`../src/chrome/src/ui/locales/${code}.js`);
+    for (const key of keys) {
+      assert.ok(firefox[key]?.trim(), `${code}: missing ${key}`);
+      assert.equal(firefox[key], chrome[key], `${code}: browser mismatch for ${key}`);
+      if (code !== 'en') assert.notEqual(firefox[key], english[key], `${code}: untranslated ${key}`);
+    }
+    assert.deepEqual(firefox['st.bidi.setup_html'].match(/<code>.*?<\/code>/g), commands, code);
+    assert.match(firefox['st.bidi.invalid_port'], /1024.*65535/, code);
+  }
+});
+
 test('uploads register input dispatches with the extension monitor', async () => {
   const tab = 955, owner = { ...pageFeedbackMethods, isRunning: () => true, _checkAbort: () => false };
   const guard = { documentToken: 'file-document', revision: 0, operationId: 'upload' };

@@ -181,12 +181,11 @@ the loop ended. A screenshot or "it didn't work" message tells us nothing.
 
 ### Translations
 
-The plugin UI ships in 23 locales: ar, bn, de, en, es, fa, fr, he, hi, id, ja, ko, ms, nl, pl, pt, ru, th, tl, tr, uk, vi, zh
-([`src/chrome/src/ui/locales/`](../src/chrome/src/ui/locales/)). Adding a new
-locale is mechanical — copy `en.js`, translate the values, run the build,
-mirror to firefox.
-If you do RTL, add a brief CSS audit pass for the side-panel layout — most
-flexbox in the UI works, but call out anything that breaks.
+The extension supports 29 interface languages. Follow the
+[localization guide](localization.md) to update the
+[base dictionaries and feature modules](../src/chrome/src/ui/locales/),
+register a language and mirror the changes in Firefox. For right-to-left
+scripts, check the side panel layout in both browsers.
 
 The marketing site has a parallel locale system in
 [`web/build/locales/`](../web/build/locales/) — `npm run build:web` after edits.

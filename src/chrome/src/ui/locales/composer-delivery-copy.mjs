@@ -126,4 +126,8 @@ export const composerDeliveryTranslations = Object.freeze({
     'st.display.composer_delivery.queue': '加入队列',
     'st.display.composer_delivery.steer': '引导',
   },
+  // The other Georgian labels already come from ka.js.
+  ka: {
+    'st.display.composer_delivery.desc': 'აირჩიეთ, რა მოხდება ამოცანის შესრულებისას Enter-ზე ან „გაგზავნაზე“ დაჭერისას. „რიგში“ შეტყობინებას შემდეგი სვლისთვის ინახავს, ხოლო „მართვა“ მას მიმდინარე ამოცანას უგზავნის. Alt+Enter ყოველთვის მიმდინარე ამოცანას უგზავნის შეტყობინებას.',
+  },
 });
