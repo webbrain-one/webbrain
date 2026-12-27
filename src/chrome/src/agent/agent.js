@@ -26925,7 +26925,12 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     // An adapter matches a whole host, so resolving the job is not enough: a
     // search page on github.com resolves the same job as the pull request.
     // The resource identity is what separates them.
-    return this._workflowJobScopeIdentity(url) === scopeIdentity
+    // The Reddit notes direct reads to old.reddit.com. Keep the original
+    // resource and query checks, and never alias hosts for submissions.
+    const redditRead = state.siteWorkflow?.adapterName === 'reddit'
+      && ['read-thread', 'search-posts'].includes(state.siteWorkflow.job?.id);
+    const identity = value => redditRead ? value.replace(/^old\.reddit\.com\//, 'reddit.com/') : value;
+    return identity(this._workflowJobScopeIdentity(url)) === identity(scopeIdentity)
       && this._sameAdapterWorkflowBinding(
         state.siteWorkflow,
         resolveAdapterWorkflowJob(url, state.siteWorkflow.job.id),

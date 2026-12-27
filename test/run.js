@@ -10391,6 +10391,26 @@ test('workflow profile enumeration rejects partial entries and returns detached 
   assert.deepEqual(listAdapterWorkflowProfilesFx(), listAdapterWorkflowProfiles());
 });
 
+test('Reddit reading keeps scope across old and www only for the same resource', () => {
+  for (const Agent of [AgentCh, AgentFx]) {
+    const agent = new Agent({});
+    for (const [job, path, other] of [
+      ['read-thread', '/r/test/comments/abc/title', '/r/test/comments/xyz/title'],
+      ['search-posts', '/search?q=one', '/search?q=two'],
+    ]) {
+      for (const [source, destination] of [['www.', 'old.'], ['old.', '']]) {
+        const url = 'https://' + source + 'reddit.com' + path;
+        const state = { siteWorkflow: resolveAdapterWorkflowJob(url, job),
+          workflowJobScopeIdentity: agent._workflowJobScopeIdentity(url) };
+        const accepts = pageUrl => agent._workflowObservationStaysInJobScope(1, state, { pageUrl });
+        assert.ok(accepts('https://' + destination + 'reddit.com' + path));
+        assert.ok(!accepts('https://' + destination + 'reddit.com' + other));
+        assert.ok(!accepts('https://old.reddit.com.example.org' + path));
+      }
+    }
+  }
+});
+
 test('social reading jobs are bounded to their routes and never submit', () => {
   for (const [url, site, job] of [
     ['https://www.reddit.com/r/example/comments/example/example', 'reddit', 'read-thread'],
