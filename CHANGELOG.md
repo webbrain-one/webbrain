@@ -7,6 +7,7 @@ This changelog was generated from the repository Git history and release tags. V
 ## [Unreleased]
 
 ### Added
+- New provider card in Settings → Models → LLM: **dory2-metal (Local)** (`http://127.0.0.1:8427/v1`), a native server for NVIDIA's Nemotron-Labs Dory2.0-4B on Apple Silicon Macs, listed under **Local** and **Private**. It defaults to `dory2-4b` with 65,536 tokens of context, the Compact prompt tier and low reasoning effort, reads the server's actual context window, and needs no API key. The server must be started with WebBrain's extension origin allowed. Settings → Models → LLM now lists 167 built-in providers on Chromium and 166 on Firefox.
 - Chrome and Firefox include File Converter by default. It tries VERT first and offers CloudConvert when needed. WebBrain asks before each file goes to either site, even with permission prompts off.
 
 ## [57.0.10] - 2026-12-26

@@ -163,6 +163,10 @@ streaming, and tool calls; see the [Osaurus setup](docs/providers-and-models.md#
 model discovery, and Ask streaming. See the [Rapid-MLX setup](docs/providers-and-models.md#rapid-mlx)
 for the required extension CORS origin and settings.
 
+**dory2-metal** runs NVIDIA's Nemotron-Labs Dory2.0-4B on Apple Silicon Macs,
+without Python and, once the model is downloaded, without a connection. See the
+[dory2-metal setup](docs/providers-and-models.md#dory2-metal).
+
 <details>
 <summary><b>Model sizing, the full provider catalog, and research sharing</b></summary>
 
@@ -184,7 +188,7 @@ preview `ollama launch webbrain --model <model>` handoff. Details:
 **Cloud APIs** — OpenAI, Anthropic Claude, Google Gemini, Azure OpenAI, AWS
 Bedrock, Mistral, DeepSeek, xAI Grok, MiniMax, Kimi, Qwen, z.ai GLM, Groq,
 Together, Cloudflare, Nvidia NIM, Hugging Face, Fireworks, OpenRouter, and more.
-Settings → Models → LLM ships **166 built-in provider cards on Chromium** (165 on Firefox),
+Settings → Models → LLM ships **167 built-in provider cards on Chromium** (166 on Firefox),
 including an endpoint-free local WebGPU option with the tested LFM2.5 2.6B
 preset and an experimental custom Hugging Face ONNX repository option —
 see the [full catalog](docs/providers-and-models.md#extended-provider-catalog).

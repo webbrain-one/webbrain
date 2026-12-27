@@ -78924,8 +78924,8 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
   ]) {
     const defaults = new PM()._defaultConfigs();
     // Includes the sidepanel-only WebBrain Compass XL runtime profile, which is
-    // deliberately omitted from the 166/165 Settings provider cards.
-    const expectedDefaultCount = label === 'chrome' ? 167 : 166;
+    // deliberately omitted from the 167/166 Settings provider cards.
+    const expectedDefaultCount = label === 'chrome' ? 168 : 167;
     assert.equal(
       Object.keys(defaults).length,
       expectedDefaultCount,
@@ -80457,6 +80457,81 @@ test('Rapid-MLX discovers models and chats with optional authentication', async 
         fs.existsSync(path.join(ROOT, `src/${browser}/icons/providers/rapidmlx.svg`)),
         `${browser}: Rapid-MLX icon asset is missing`,
       );
+    }
+  } finally {
+    globalThis.fetch = originalFetch;
+    globalThis.chrome = originalChrome;
+    globalThis.browser = originalBrowser;
+  }
+});
+
+test('dory2-metal card is preset, discoverable and keeps planner calls short', async () => {
+  const originalFetch = globalThis.fetch;
+  const originalChrome = globalThis.chrome;
+  const originalBrowser = globalThis.browser;
+  try {
+    globalThis.chrome = globalThis.browser = { storage: { local: { async set() {} } } };
+    for (const [browser, PM, compat] of [
+      ['chrome', ProviderManagerCh, ProviderCompatibilityCh],
+      ['firefox', ProviderManagerFx, ProviderCompatibilityFx],
+    ]) {
+      const manager = new PM();
+      const defaults = manager._defaultConfigs().dory2metal;
+      assert.deepEqual(defaults, {
+        type: 'openai',
+        category: 'local',
+        label: 'dory2-metal (Local)',
+        providerName: 'dory2metal',
+        requiresModel: true,
+        baseUrl: 'http://127.0.0.1:8427/v1',
+        model: 'dory2-4b',
+        contextWindow: 65536,
+        promptTier: 'compact',
+        compat: { reasoningEffort: 'low' },
+        apiKey: '',
+        supportsAskStreaming: true,
+        supportsVision: false,
+        enabled: true,
+      }, `${browser}: dory2-metal defaults`);
+      assert.deepEqual(PM.categoriesFor('dory2metal', defaults), ['local', 'private']);
+
+      const provider = manager._createProvider('dory2metal', defaults);
+      manager.providers.set('dory2metal', provider);
+      assert.equal(provider.promptTier, 'compact', `${browser}: a 4B model starts at the Compact tier`);
+      const requests = [];
+      globalThis.fetch = async (url, init = {}) => {
+        requests.push({ url: String(url), headers: init.headers || {}, body: init.body && JSON.parse(init.body) });
+        return new Response(JSON.stringify(String(url).endsWith('/models')
+          ? { data: [{ id: 'dory2-4b', max_model_len: 32768 }, { id: 'dory2-4b-k1', max_model_len: 32768 }] }
+          : { choices: [{ message: { content: 'local answer' }, finish_reason: 'stop' }] }),
+          { headers: { 'Content-Type': 'application/json' } });
+      };
+
+      // The port belongs to this server alone, so the first-run scan may offer it.
+      const scanned = await manager.listProviderModels('dory2metal', { detectServerIdentity: true });
+      assert.deepEqual(scanned.models, ['dory2-4b', 'dory2-4b-k1'], `${browser}: automatic discovery`);
+      assert.equal(manager.providers.get('dory2metal').config.contextWindow, 32768,
+        `${browser}: a server started with a smaller context must shrink the preset`);
+
+      assert.equal((await provider.chat([{ role: 'user', content: 'hello' }])).content, 'local answer');
+      const chat = requests.at(-1);
+      assert.equal(chat.url, 'http://127.0.0.1:8427/v1/chat/completions');
+      assert.equal(chat.headers.Authorization, undefined, `${browser}: no key means no header`);
+      assert.equal(chat.body.reasoning_effort, 'low', `${browser}: the card's reasoning setting must be sent`);
+      for (const [setting, sent] of [['auto', undefined], ['off', 'none'], ['high', 'high']]) {
+        assert.equal(compat.compatibilityRequestBody({ ...defaults, compat: { reasoningEffort: setting } }).reasoning_effort,
+          sent, `${browser}: reasoning effort ${setting}`);
+      }
+
+      const schema = { type: 'object', properties: { ok: { type: 'boolean' } }, required: ['ok'] };
+      const planner = compat.plannerRequestBody(defaults, { schema, schemaName: 'plan' });
+      assert.deepEqual(planner.chat_template_kwargs, { enable_thinking: false }, `${browser}: planner calls must not reason`);
+      assert.equal(planner.response_format.type, 'json_schema', `${browser}: the server enforces the planner's schema`);
+      assert.equal(compat.plannerRequestBody(defaults, { schema, includeResponseFormat: false }).response_format, undefined);
+
+      const keyed = manager._createProvider('dory2metal', { ...defaults, apiKey: 'local-secret' });
+      await keyed.chat([{ role: 'user', content: 'hello' }]);
+      assert.equal(requests.at(-1).headers.Authorization, 'Bearer local-secret');
     }
   } finally {
     globalThis.fetch = originalFetch;
