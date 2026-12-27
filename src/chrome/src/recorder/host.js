@@ -28,6 +28,7 @@ import { filenameInConfiguredDownloadDirectory } from '../download-directory.js'
  */
 
 import { ensureOffscreen } from '../offscreen/ensure.js';
+import { transcriptDownloadText } from './transcript-text.js';
 import { transcribeAudio } from '../agent/transcribe.js';
 import {
   RECORDING_DOWNLOAD_TIMEOUT_MS,
@@ -627,7 +628,7 @@ async function runTranscription({ dataUrl, mimeType, baseFilename }) {
   }
 
   const txtFilename = `${baseFilename}.txt`;
-  const txtDataUrl = 'data:text/plain;charset=utf-8,' + encodeURIComponent(result.text);
+  const txtDataUrl = 'data:text/plain;charset=utf-8,' + encodeURIComponent(transcriptDownloadText(result));
   let downloadId = null;
   let savedDownload = null;
   try {
