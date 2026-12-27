@@ -6,6 +6,13 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Added
+- New provider card in Settings → Models → LLM: **HaryAI** (`https://api.haryai.com/v1`), an OpenAI-compatible gateway for DeepSeek, OpenAI, Anthropic, MiniMax and Moonshot AI models. It defaults to `deepseek-v4.1-flash-1214` with 1,048,576 tokens of context. WebBrain skips images for `deepseek-v4.1-flash-1214` and its aliases and for the text-only `deepseek-v4-pro`. The other suggested models receive them. Settings → Models → LLM now lists 170 built-in providers on Chromium and 169 on Firefox.
+- Chrome and Firefox now offer an opt-in **GreenPT** card in Settings → Models → LLM. It uses the EU endpoint (`https://api.greenpt.ai/v1`) and defaults to `deepseek-v4.1-flash-1214`. You can also select `glm-5.4`. Both models support a 1,000,000-token context window.
+- New provider card in Settings → Models → LLM: **Voight** (`https://gateway.voight.xyz/v1`), an OpenAI-compatible gateway for models from Qwen, Z.ai, Google, Mistral and Meta. It defaults to `qwen/qwen3.8-27b` with 131,072 tokens of context, vision on; WebBrain automatically skips images for the text-only models `z-ai/glm-4.7`, `openai/gpt-oss-20b`, `ornith/ornith-9b` and `mistralai/mistral-5-nano`.
+- New provider card in Settings → Models → LLM: **dory2-metal (Local)** (`http://127.0.0.1:8427/v1`), a native server for NVIDIA's Nemotron-Labs Dory2.0-4B on Apple Silicon Macs, listed under **Local** and **Private**. It defaults to `dory2-4b` with 65,536 tokens of context, the Compact prompt tier and low reasoning effort, reads the server's actual context window, and needs no API key. The server must be started with WebBrain's extension origin allowed.
+- Chrome and Firefox include File Converter by default. It tries VERT first and offers CloudConvert when needed. WebBrain asks before each file goes to either site, even with permission prompts off.
+
 ## [57.0.10] - 2026-12-26
 
 ### Fixed

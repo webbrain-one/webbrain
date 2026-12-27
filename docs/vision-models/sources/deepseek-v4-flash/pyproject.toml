@@ -16,11 +16,11 @@ train = [
   "accelerate>=1.8",
   "datasets>=3.6",
   "huggingface-hub>=0.33",
-  "kernels>=0.16.0,<0.17.0",
+  "kernels>=0.19.1,<0.20",
   "pillow>=11",
   "safetensors>=0.5",
   "torch>=2.11,<2.14",
-  "transformers @ git+https://github.com/huggingface/transformers.git@b3a36037d3feb22e3f0174b3dd4248fcc0f0f722",
+  "transformers==5.25.1",
 ]
 dev = ["pytest>=8.4", "ruff>=0.12"]
 

@@ -1097,7 +1097,7 @@ export const decisionTranslations = {
     "st.system_one.need_key": "Maglagay ng API key para sa napiling provider.",
     "st.system_one.security_html": "Ang mga cloud decision model (Naka-on, o Compass sa Auto) ay tumatanggap ng limitadong ebidensya ng gawain at page; pinapanatili ito ng Compass VLD at D1 sa device na ito. Lokal na naka-imbak ang mga key. Maaaring may bayad ang paggamit ng cloud. Pinapatay ng Strict Secret Mode ang mga decision model.",
     "st.decision.provider": "Provider",
-    "st.decision.model": "Decision model",
+    "st.decision.model": "Modelo ng pagpapasya",
     "st.decision.local": "Lokal / custom na System One endpoint",
     "st.decision.endpoint": "Base URL ng server",
     "st.decision.refresh": "I-load ang mga available na model",

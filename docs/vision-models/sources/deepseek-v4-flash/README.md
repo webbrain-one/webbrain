@@ -75,10 +75,17 @@ mkdir -p artifacts
 ./scripts/bootstrap_moonvit_env.sh
 ```
 
-Two Python environments are intentional. `.venv-moonvit` pins Transformers 4.57.x for
-Kimi K2.6's remote MoonViT code; `.venv` uses the pinned Transformers 5 development commit
-needed by DeepSeek V4 and Qwen3.6, plus PyTorch 2.11/Triton 3.6 from the CUDA 12.8 channel.
-The towers meet at cached pre-merger 1152-d features.
+Two Python environments are intentional. `.venv-moonvit` uses Transformers 4.57.x for
+Kimi K2.6's remote MoonViT code. For new DeepSeek V4 and Qwen3.6 installs, the `train`
+extra pins Transformers 5.25.1. The cloud bootstrap selects PyTorch 2.11 from the CUDA
+12.8 channel. The towers meet at cached pre-merger 1152-d features.
+
+The original snapshot pinned Transformers development commit
+`b3a36037d3feb22e3f0174b3dd4248fcc0f0f722`. For historical comparisons, the original
+`pyproject.toml` and `uv.lock` are preserved in WebBrain commit
+`19468e42f05290ff975503c0481c8d7972158de1`. The maintained training dependencies
+incorporate later security updates.
+
 The pinned Kimi tower dispatches through its own attention registry, which supports
 FlashAttention 2 but not generic PyTorch SDPA. The MoonViT bootstrap therefore builds the
 validated `flash-attn==2.8.3.post1` package and the loader uses it by default.
