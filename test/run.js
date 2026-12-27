@@ -12,6 +12,7 @@ import { fixtureControlEffectReading, fixtureFollowStateReading, fixtureHomeInst
 import { strict as assert } from 'node:assert';
 // The site's WebBrain for websites switch: the web tests check whichever side the build keeps.
 import { WEBSITES_LAUNCHED } from '../web/build/site-footer.mjs';
+import { applyLaunchBlocks } from '../web/build/build.mjs';
 import { withSocialProof } from '../web/build/social-proof.mjs';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -37196,35 +37197,33 @@ test('Apocalypse communication slot renders only a bounded fetched bulletin', as
   }
 });
 
-test('Emergency Box localization resolves every canonical key with matching placeholders in all 22 locales', async () => {
+test('Emergency Box translation tables cover all keys and every locale preserves placeholders', async () => {
   const emergencyCopy = (await import(
     pathToFileURL(path.join(ROOT, 'src/chrome/src/ui/locales/emergency-copy.mjs')).href
   )).default;
   const emergencyTranslations = (await import(
     pathToFileURL(path.join(ROOT, 'src/chrome/src/ui/locales/emergency-translations.mjs')).href
   )).default;
-  const localeCodes = ['es', 'fr', 'tr', 'zh', 'ru', 'uk', 'ar', 'ja', 'ko', 'id', 'th', 'ms', 'tl', 'pl', 'he', 'hi', 'pt', 'vi', 'bn', 'fa', 'nl', 'de'];
+  const firefoxTranslations = (await import('../src/firefox/src/ui/locales/emergency-translations.mjs')).default;
+  assert.deepEqual(firefoxTranslations, emergencyTranslations, 'Emergency Box dictionaries must match across browsers');
+  assert.ok(Object.keys(emergencyTranslations).length >= 22, 'Missing Emergency Box translation table');
+  const localeCodes = LanguagesCh.map(({ code }) => code).filter(code => code !== 'en');
   const canonicalKeys = Object.keys(emergencyCopy);
-  assert.ok(canonicalKeys.length >= 145, 'English emergency copy lost its established canonical surface');
+  assert.ok(canonicalKeys.length >= 211, 'English emergency copy lost its established canonical surface');
   const placeholdersIn = (value) => [...new Set(String(value).match(/\{[a-z]+\}/g) || [])].sort();
 
   for (const locale of localeCodes) {
+    // Some newer locales define these strings directly in their base dictionary.
+    const base = (await import(`../src/chrome/src/ui/locales/${locale}.js`)).default;
     const block = emergencyTranslations[locale];
-    assert.ok(block, `${locale}: emergency translation block is missing`);
-    const blockKeys = Object.keys(block);
-    assert.equal(blockKeys.length, 145, `${locale}: established translated Emergency copy drifted`);
-    assert.ok(blockKeys.every(key => canonicalKeys.includes(key)), `${locale}: translation contains a non-canonical key`);
-    const resolved = { ...emergencyCopy, ...block };
-    assert.deepEqual(Object.keys(resolved).sort(), [...canonicalKeys].sort(),
-      `${locale}: resolved emergency key set diverged (${canonicalKeys.length} canonical, ${Object.keys(resolved).length} present)`);
+    if (block) {
+      assert.deepEqual(Object.keys(block).sort(), [...canonicalKeys].sort(), `${locale}: incomplete Emergency Box translations`);
+    }
     for (const key of canonicalKeys) {
-      const translated = resolved[key];
+      const translated = base[key];
       assert.equal(typeof translated, 'string', `${locale}: ${key} is not a string`);
       assert.ok(translated.trim(), `${locale}: ${key} is empty`);
-      const dropped = placeholdersIn(emergencyCopy[key]).filter(
-        (placeholder) => !placeholdersIn(translated).includes(placeholder),
-      );
-      assert.deepEqual(dropped, [], `${locale}: ${key} dropped placeholder(s): ${dropped.join(', ')}`);
+      assert.deepEqual(placeholdersIn(translated), placeholdersIn(emergencyCopy[key]), `${locale}: ${key} changed placeholders`);
     }
   }
 });
@@ -46514,13 +46513,8 @@ test('generated landing pages stay in sync with the web build template', () => {
     ['web/build/websites-template.html', ['web/websites/index.html'], 10],
     ['web/build/landing-template.html', landingPages, 10],
   ]) {
-    // Keep the side of each <!-- if websites --> block the build keeps
-    // (WEBSITES_LAUNCHED in web/build/site-footer.mjs).
-    const launched = WEBSITES_LAUNCHED;
-    const template = fs.readFileSync(path.join(ROOT, templateRel), 'utf8').replace(
-      /<!-- if websites -->([\s\S]*?)(?:<!-- else websites -->([\s\S]*?))?<!-- end websites -->/g,
-      (_, on, off = '') => (launched ? on : off),
-    );
+    const source = fs.readFileSync(path.join(ROOT, templateRel), 'utf8');
+    const template = withSocialProof(applyLaunchBlocks(source));
     const literals = template.split(/\{\{[^}]*\}\}/).filter((chunk) => chunk.trim().length > 0);
     assert.ok(literals.length > minimumChunks, `${templateRel}: template should split into literal chunks around placeholders`);
 
@@ -69541,13 +69535,15 @@ test('MCP bridge settings live under Bridge and keep setup guidance in sync acro
   assert.match(chromeBridgeCopy.default['st.cb.preset_mcp_hint'], /17374/, 'MCP hint should explain the local listener');
   assert.doesNotMatch(chromeBridgeCopy.default['st.cb.preset_mcp_hint'], /Compass/, 'MCP hint should not mention Compass');
   const bridgePlaceholders = (value) => [...String(value).matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
-  const expectedBridgeLocales = ['ar', 'bn', 'de', 'es', 'fa', 'fr', 'he', 'hi', 'id', 'ja', 'ko', 'ms', 'nl', 'pl', 'pt', 'ru', 'th', 'tl', 'tr', 'uk', 'vi', 'zh'];
+  const expectedBridgeLocales = LanguagesCh.map(({ code }) => code).filter(code => code !== 'en');
   for (const [copyLabel, copy] of [['chrome', chromeBridgeCopy], ['firefox', firefoxBridgeCopy]]) {
-    assert.deepEqual(Object.keys(copy.cloudBridgeTranslations).sort(), expectedBridgeLocales, `${copyLabel}: Bridge translations should cover every locale`);
     for (const code of expectedBridgeLocales) {
-      const table = copy.cloudBridgeTranslations[code];
+      const base = (await import(`../src/${copyLabel}/src/ui/locales/${code}.js`)).default;
+      const table = copy.cloudBridgeTranslations[code] ?? Object.fromEntries(bridgeDefaultKeys.map(key => [key, base[key]]));
       assert.deepEqual(Object.keys(table).sort(), bridgeDefaultKeys, `${copyLabel}: Bridge translations for ${code} should define every key`);
+      assert.notEqual(table['st.cb.desc'], copy.default['st.cb.desc'], `${copyLabel}: untranslated Bridge description in ${code}`);
       for (const key of bridgeDefaultKeys) {
+        assert.ok(table[key]?.trim(), `${copyLabel}: missing Bridge ${code}:${key}`);
         assert.deepEqual(bridgePlaceholders(table[key]), bridgePlaceholders(chromeBridgeCopy.default[key]), `${copyLabel}: Bridge ${code}:${key} must preserve interpolation placeholders`);
       }
       assert.equal(table['st.cb.preset_mcp'], 'MCP', `${copyLabel}: ${code} MCP pill label should stay language-neutral`);
@@ -137704,6 +137700,30 @@ function expectedMessageInfoRelativeTime() {
     .format(-1, 'minute');
 }
 
+test('message info, foreground and side chats, and sensitive trace notices are translated in both builds', async () => {
+  const { LANGUAGES } = await import('../src/chrome/src/ui/i18n.js');
+  const { default: english } = await import('../src/chrome/src/ui/locales/en.js');
+  const keys = [
+    'sp.message_info.sent', 'sp.message_info.speed', 'sp.message_info.tokens', 'sp.message_info.duration',
+    'sp.message_info.finish', 'sp.message_info.hint', 'sp.slash.btw', 'sp.slash.btw_disabled',
+    'sp.slash.foreground', 'tr.lossless.badge', 'tr.lossless.warning',
+  ];
+  for (const { code } of LANGUAGES) {
+    const { default: chromeCopy } = await import(`../src/chrome/src/ui/locales/${code}.js`);
+    const { default: firefoxCopy } = await import(`../src/firefox/src/ui/locales/${code}.js`);
+    for (const key of keys) {
+      const text = chromeCopy[key];
+      assert.ok(text?.trim(), `${code}: missing ${key}`);
+      assert.equal(firefoxCopy[key], text, `${code}: ${key} differs across browsers`);
+      assert.deepEqual(text.match(/\{\w+\}/g), english[key].match(/\{\w+\}/g), `${code}: ${key} parameters`);
+      if (code !== 'en' && !['sp.message_info.speed', 'sp.message_info.tokens', 'sp.message_info.duration'].includes(key)) {
+        assert.notEqual(text, english[key], `${code}: ${key} still in English`);
+      }
+    }
+    assert.match(chromeCopy['sp.slash.btw_disabled'], /\/btw/);
+  }
+});
+
 test('message info shows a click-time relative timestamp with an exact hover title', async () => {
   await withProcessTimeZone(MESSAGE_INFO_TEST_TIME_ZONE, async () => {
     for (const [label, rel] of [
@@ -138229,7 +138249,7 @@ test('Settings promotes Companion on relevant cards and preserves the legacy pro
       `subscription-guide copy should not retain removed page-level key ${removedKey}`);
   }
 
-  const localeCodes = ['es', 'fr', 'tr', 'zh', 'ru', 'uk', 'ar', 'ja', 'ko', 'id', 'th', 'ms', 'tl', 'pl', 'he', 'hi', 'pt', 'vi', 'bn', 'fa', 'nl', 'de'];
+  const localeCodes = LanguagesCh.map(({ code }) => code).filter((code) => code !== 'en');
   const englishKeys = Object.keys(chromeCopy.providerGuideEnglish).sort();
   for (const code of localeCodes) {
     const translated = chromeCopy.providerGuideTranslations[code];
@@ -138237,6 +138257,10 @@ test('Settings promotes Companion on relevant cards and preserves the legacy pro
     assert.deepEqual(Object.keys(translated).sort(), englishKeys, `${code}: subscription-guide keys diverged`);
     for (const key of englishKeys) {
       assert.ok(translated[key]?.trim(), `${code}: ${key} is empty`);
+      // Dutch and German also use the label 'Details'.
+      if (key !== 'st.providers.companion_guide.details') {
+        assert.notEqual(translated[key], chromeCopy.providerGuideEnglish[key], `${code}: ${key} fell back to English`);
+      }
       const expectedPlaceholders = [...String(chromeCopy.providerGuideEnglish[key]).matchAll(/\{\w+\}/g)].map((match) => match[0]);
       const actualPlaceholders = [...String(translated[key]).matchAll(/\{\w+\}/g)].map((match) => match[0]);
       assert.deepEqual(actualPlaceholders, expectedPlaceholders, `${code}: ${key} changed interpolation placeholders`);

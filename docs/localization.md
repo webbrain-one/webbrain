@@ -12,10 +12,13 @@ The UI (side panel, settings, traces page) is translated via a simple key-based 
 src/chrome/src/ui/
 ├── i18n.js                # Core: t(), setLocale(), applyDOMTranslations()
 └── locales/
-    ├── en.js              # English — canonical, always complete
+    ├── en.js              # English base strings
     ├── ar.js              # Arabic
+    ├── az.js              # Azerbaijani
+    ├── bg.js              # Bulgarian
     ├── bn.js              # Bengali
     ├── de.js              # German
+    ├── el.js              # Greek
     ├── es.js              # Spanish
     ├── fa.js              # Persian
     ├── fr.js              # French
@@ -23,11 +26,14 @@ src/chrome/src/ui/
     ├── hi.js              # Hindi
     ├── id.js              # Indonesian
     ├── ja.js              # Japanese
+    ├── ka.js              # Georgian
     ├── ko.js              # Korean
+    ├── ku.js              # Kurdish (Kurmanji)
     ├── ms.js              # Malay
     ├── nl.js              # Dutch
     ├── pl.js              # Polish
     ├── pt.js              # Portuguese
+    ├── ro.js              # Romanian
     ├── ru.js              # Russian
     ├── th.js              # Thai
     ├── tl.js              # Filipino
@@ -37,9 +43,10 @@ src/chrome/src/ui/
     └── zh.js              # Chinese
 ```
 
-The side panel's language picker lists all **23** locales from `LANGUAGES` in
-`i18n.js` (English and Chinese pinned first; the rest sorted by English name).
-The settings pages follow the chosen language through `wb-locale-changed`.
+The side panel's language picker lists all **29** locales from `LANGUAGES` in
+`i18n.js`. English and Chinese come first, followed by the other languages in
+English alphabetical order. Settings pages listen for `wb-locale-changed`.
+
 ### Key Functions
 
 ```js
@@ -50,16 +57,15 @@ t('sp.btn.send')              // → "Send"
 t('sp.status.connected', { model: 'gpt-5' })  // → "Connected (gpt-5)"
 
 // Change locale
-setLocale('tr');
-applyDOMTranslations(document);  // Re-translate the current page
+await setLocale('tr');
 
 // Available languages
-LANGUAGES  // → [{ code: 'en', label: 'English' }, { code: 'tr', label: 'Türkçe' }, ...]
+LANGUAGES.map(({ code }) => code)  // → ['en', 'zh', 'ar', 'az', ...]
 ```
 
 ### English Fallback
 
-If a key is missing from the active locale, the `t()` function falls back to `en.js`:
+If the active dictionary lacks a key, `t()` checks the assembled English dictionary (`DICTS.en`).
 
 ```js
 export function t(key, params) {
@@ -74,7 +80,7 @@ export function t(key, params) {
 }
 ```
 
-This means a partial translation is safe to ship — missing keys just show English.
+An empty string counts as a translation. For an optional key, omitting it allows the English fallback.
 
 ### Agent response language
 
@@ -104,7 +110,7 @@ HTML elements use `data-i18n` attributes:
 
 ```html
 <button data-i18n="sp.btn.send">Send</button>
-<span data-i18n-title="sp.tooltip.help">?</span>
+<button data-i18n-title="sp.btn.settings" data-i18n-aria-label="sp.btn.settings">⚙</button>
 <input data-i18n-placeholder="sp.input.ask_placeholder">
 ```
 
@@ -130,30 +136,31 @@ export default {
 
 ### Step 2: Register in i18n.js
 
-Add to the import, dictionary, and `LANGUAGES` array:
-
-```js
-import de from './locales/de.js';
-
-const DICTS = { en, es, fr, tr, zh, ru, uk, ar, ja, ko, id, th, ms, tl, de };
-
-export const LANGUAGES = [
-  // ... existing entries ...
-  { code: 'de', label: 'Deutsch' },
-];
-```
+1. Import the new file and add its code to the object passed to `Object.entries`
+   when building `DICTS`. Keep the feature modules in the merge.
+2. Add a complete entry to `LANGUAGES`, following the existing order. For example,
+   German uses `{ code: 'de', label: 'Deutsch', englishLabel: 'German', flagCode: 'de' }`.
+3. Add a row in `locales/compass-quota-copy.mjs` with one value per key in order,
+   separated by `|`. During startup, `i18n.js` reads `quotaTranslations[code]['quota.used']`
+   directly. A missing row prevents the module from loading.
+4. Check the other feature modules imported by the locale file and `i18n.js`.
+   Pass the new code to helpers such as `getGenerativeMediaCopy` and translate
+   the corresponding entries. For right-to-left scripts, add the code to
+   `RTL_LOCALES` alongside `ar`, `fa` and `he`.
 
 ### Step 3: Mirror to Firefox
 
-Copy the locale file to `src/firefox/src/ui/locales/<code>.js` and update `src/firefox/src/ui/i18n.js` identically.
+Mirror the dictionary, registration and shared feature translations under
+`src/firefox/src/ui/`. Preserve browser-specific imports. For example, the
+built-in PDF viewer translations are specific to Chrome.
 
 ### Step 4: Test
 
-1. Open the side panel
-2. Pick the new language from its language menu (top left)
-3. Verify the side panel, settings, and traces pages render correctly
-4. Check that missing keys fall back to English gracefully
-5. Test RTL layouts for Arabic and Hebrew; `RTL_LOCALES` in `i18n.js` controls document direction
+1. Run `node --test test/onboarding-locale.mjs` to check language detection and
+   persistence in both browsers.
+2. Choose the language in the side panel. Check the panel, settings and traces,
+   including placeholders, English fallback and right-to-left layout where relevant.
+3. Run `npm test` for the full regression suite.
 
 ---
 
@@ -179,9 +186,14 @@ Copy the locale file to `src/firefox/src/ui/locales/<code>.js` and update `src/f
 
 ## Maintenance
 
-- `en.js` is the canonical source of truth. When adding a new key, always add it to `en.js` first.
-- After adding a key to `en.js`, add it to every other locale file. English values as placeholders are acceptable for initial commits.
-- Updated strings in `en.js` should be flagged for translators — there is no automated sync.
+- For a base string, add the key to `locales/en.js` and translate it in each
+  `locales/<code>.js` file.
+- For a feature string, check the merge order in `i18n.js`. Values added later
+  override earlier ones. For example, edit `decisionEnglish` and
+  `decisionTranslations` in `locales/decision-copy.mjs` for the decision settings.
+  A duplicate key in the base file can be overwritten.
+- Mirror shared changes in both browsers. Flag updated English strings for
+  translators. There is no automated sync.
 
 ### Agent-emitted copy
 
@@ -193,7 +205,7 @@ instead.
 `src/chrome/src/agent/offline-answer-copy.js` holds the copy for the standalone
 Apocalypse Mode chat's unverified-answer caveat: the label, the two cautions
 (general and health), and the reason each offline source came up empty. It ships
-English plus the same 22 locales as the interface, and follows the same shape as
+all 29 interface languages and follows the same structure as
 `apocalypse-copy.mjs`: a canonical English map, a per-locale override map, and an
 accessor with English fallback.
 

@@ -406,13 +406,18 @@ test('Settings asks one Auto / On / Off question and shows provider fields and s
     'st.decision.mode.auto_desc', 'st.decision.mode.auto_desc_firefox', 'st.decision.mode.on_desc', 'st.decision.mode.off_desc',
     'st.decision.status.local', 'st.decision.status.compass', 'st.decision.status.none', 'st.decision.status.none_firefox', 'st.decision.status.strict',
     'st.decision.features', 'st.decision.features_desc', 'st.decision.reset', 'st.decision.reset_done'];
-  assert.equal(Object.keys(decisionTranslations).length, 22, 'every interface locale');
+  const { LANGUAGES } = await import('../src/chrome/src/ui/i18n.js');
+  const locales = LANGUAGES.map(({ code }) => code).filter(code => code !== 'en');
+  assert.deepEqual(Object.keys(decisionTranslations).sort(), locales.sort(), 'every interface locale');
   for (const key of keys) assert.ok(decisionEnglish[key], key);
   // Every string on the card is translated, with its placeholders kept.
   for (const [key, english] of Object.entries(decisionEnglish)) {
     for (const [code, dict] of Object.entries(decisionTranslations)) {
-      assert.ok(dict[key], `${code} ${key}`);
-      for (const placeholder of english.match(/\{\w+\}/g) || []) assert.ok(dict[key].includes(placeholder), `${code} ${key} ${placeholder}`);
+      assert.ok(dict[key]?.trim(), `${code} ${key}`);
+      assert.deepEqual(dict[key].match(/\{\w+\}/g), english.match(/\{\w+\}/g), `${code} ${key} placeholders`);
+      for (const name of ['Compass VLD', 'Compass', 'D1', 'WebBrain Cloud', 'Hugging Face', 'WebGPU', 'AX']) {
+        if (english.includes(name)) assert.ok(dict[key].includes(name), `${code} ${key} missing ${name}`);
+      }
     }
   }
   assert.doesNotMatch(decisionEnglish['st.system_one.security_html'], /outsourcing/, 'the security note speaks of decision models');

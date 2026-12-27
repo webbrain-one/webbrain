@@ -24,7 +24,7 @@
       show: "Show",
       hide: "Hide",
       noKey: "No API key needed on this computer. If an app asks for one, type anything.",
-      firstRun: "In WebBrain, open Providers, choose Local OpenAI-compatible Proxy and paste this address. When it asks for an API key, type anything.",
+      firstRun: "In WebBrain, open Providers and choose WebBrain Companion. If the address differs, paste the one shown here. No API key is needed on this computer.",
       gotIt: "Got it",
       networkNote: "Other devices connect with the API key. Anyone on this network who has it can use your subscriptions.",
       noNetworkAddr: "No network address found. Is this computer on a network?",
@@ -267,7 +267,7 @@
       show: "Göster",
       hide: "Gizle",
       noKey: "Bu bilgisayarda API anahtarı gerekmez. Bir uygulama isterse herhangi bir şey yaz.",
-      firstRun: "WebBrain'de Sağlayıcılar sayfasını aç, Local OpenAI-compatible Proxy'yi seç ve bu adresi yapıştır. API anahtarı isterse herhangi bir şey yaz.",
+      firstRun: "WebBrain’de Sağlayıcılar sayfasını aç ve WebBrain Companion’ı seç. Adres farklıysa burada gösterilen adresi yapıştır. Bu bilgisayarda API anahtarı gerekmez.",
       gotIt: "Tamam",
       networkNote: "Diğer cihazlar API anahtarıyla bağlanır. Bu ağda anahtara sahip olan herkes aboneliklerini kullanabilir.",
       noNetworkAddr: "Ağ adresi bulunamadı. Bu bilgisayar bir ağa bağlı mı?",
@@ -520,6 +520,15 @@
     [/^Control Shift Space is unavailable$/, () => "Control + Shift + Boşluk kullanılamıyor."],
     [/^recording cancelled at 60 seconds$/, () => "60 saniye dolduğu için kayıt iptal edildi."],
     [/^no speech detected$/, () => "Konuşma algılanmadı."],
+    [/^speech engine is busy$/, () => "Konuşma motoru meşgul."],
+    [/^install offline (?:dictation first|speech in WebBrain Companion)$/, () => "Önce WebBrain Companion’da çevrimdışı dikteyi kurun."],
+    [/^Intel Mac: install whisper-cpp with Homebrew first \(\/usr\/local\/bin\/whisper-cli\)$/, () => "Intel işlemcili Mac’lerde önce Homebrew ile whisper-cpp kurun (/usr/local/bin/whisper-cli)."],
+    [/^whisper\.cpp runtime did not verify$/, () => "whisper.cpp çalışma ortamı doğrulanamadı."],
+    [/^whisper\.cpp download failed\. Check your connection and available storage$/, () => "whisper.cpp indirilemedi. Bağlantınızı ve boş disk alanını kontrol edin."],
+    [/^Whisper model download or verification failed\. Check your connection and storage$/, () => "Whisper modeli indirilemedi veya doğrulanamadı. Bağlantınızı ve boş disk alanını kontrol edin."],
+    [/^could not start the local Whisper worker$/, () => "Yerel Whisper işlemi başlatılamadı."],
+    [/^local Whisper worker failed\. Check the runtime and available memory$/, () => "Yerel Whisper işlemi başarısız oldu. Çalışma ortamını ve kullanılabilir belleği kontrol edin."],
+    [/^local Whisper inference failed$/, () => "Whisper konuşmayı bu bilgisayarda yazıya dökemedi."],
     [/^Whisper CUDA installation failed\. Check your connection and available storage$/, () => "Whisper için CUDA desteği kurulamadı. Bağlantınızı ve boş disk alanını kontrol edin."],
     [/^Whisper CUDA preparation failed\. Dictation will use the CPU$/, () => "Whisper için CUDA hazırlığı başarısız oldu. Dikte işlemcide (CPU) çalışacak."],
     [/^Whisper CUDA requires Windows x64 and an NVIDIA driver supporting CUDA 12\.4 or newer$/, () => "Whisper için CUDA desteği, Windows x64 ve CUDA 12.4 veya üstünü destekleyen bir NVIDIA sürücüsü gerektirir."],
@@ -529,7 +538,29 @@
     [/^choose an available vision model in Offline dictation settings$/, () => "Çevrimdışı dikte ayarlarında kullanılabilen bir görüntü modeli seçin."],
     [/^finish the current voice command first$/, () => "Önce geçerli sesli komutun tamamlanmasını bekleyin."],
     [/^no paired browser listening$/, () => "Eşleştirilmiş bir tarayıcı beklemiyor."],
-    [/^command not recognized/, () => "Komut tanınmadı. “Sonraki sekme” ya da “Notları aç” diyebilirsiniz."],
+    [/^browser disconnected$/, () => "Tarayıcı bağlantısı kesildi."],
+    [/^browser unpaired$/, () => "Tarayıcı eşleştirmesi kaldırıldı."],
+    [/^command not recognized/, () => "Komut tanınmadı. “Sonraki sekme” veya “Notları aç” diyebilirsiniz. Görevlere “Masaüstü”, “Sor” veya “Yap” diyerek başlayın."],
+    [/^install the packaged Companion app for global voice commands$/, () => "Sistem genelinde sesli komutları kullanmak için Companion uygulama paketini kurun."],
+    [/^invalid dictation command$/, () => "Dikte komutu geçersiz."],
+    [/^dictate a single line of text$/, () => "Tek satırlık bir metin dikte edin."],
+    [/^unsupported voice command$/, () => "Bu sesli komut desteklenmiyor."],
+    [/^no voice action selected$/, () => "Sesli komut için bir işlem seçilmedi."],
+    [/^another command is already active$/, () => "Başka bir komut çalışıyor."],
+    [/^a desktop task is already active$/, () => "Başka bir masaüstü görevi çalışıyor."],
+    [/^desktop control requires macOS 14 or newer$/, () => "Masaüstü denetimi için macOS 14 veya daha yeni bir sürüm gerekiyor."],
+    [/^allow Accessibility and Screen & System Audio Recording for WebBrain Companion in System Settings, then restart Companion$/, () => "Sistem Ayarları’nda WebBrain Companion’a Erişilebilirlik ve Ekran ve Sistem Sesi Kaydı izinlerini verin. Ardından Companion’ı yeniden başlatın."],
+    [/^choose another application or window$/, () => "Başka bir uygulama veya pencere seçin."],
+    [/^desktop target changed, stopped without retry$/, () => "Masaüstündeki hedef değişti. İşlem durduruldu ve yeniden denenmedi."],
+    [/^desktop target is protected or unsupported$/, () => "Masaüstündeki hedef korunuyor veya desteklenmiyor."],
+    [/^desktop step limit \((\d+)\) reached$/, (m) => `Masaüstü görevi ${m[1]} adımlık sınıra ulaştı.`],
+    [/^vision model did not return a supported desktop action$/, () => "Görüntü modeli desteklenen bir masaüstü işlemi önermedi."],
+    [/^vision model could not continue safely$/, () => "Görüntü modeli güvenli bir şekilde devam edemedi."],
+    [/^connect a model to Companion first$/, () => "Önce Companion’a bir model bağlayın."],
+    [/^Companion is not running$/, () => "Companion çalışmıyor."],
+    [/^Companion model connection failed$/, () => "Companion modeline bağlanılamadı."],
+    [/^Companion returned HTTP (\d+)$/, (m) => `Companion HTTP ${m[1]} hatası döndürdü.`],
+    [/^WebBrain Compass device ID is unavailable$/, () => "WebBrain Compass cihaz kimliğine ulaşılamıyor."],
     [/^could not open this application$/, () => "Uygulama açılamadı."],
     [/^Model files$/, () => "Model dosyaları"],
     [/^uv \(Python manager\)$/, () => "uv (Python yöneticisi)"],
@@ -934,7 +965,7 @@
       return { dot: "busy", text, act: ["speech-cancel", t("cancel")], prog: progressOf(S.progress) };
     }
     if (S.ready) return { dot: S.running ? "busy" : "on", text: t(S.running ? "running" : "ready") };
-    if (S.error) return { dot: "warn", tone: "warn", text: S.error, act: ["speech-install", t("retry")] };
+    if (S.error) return { dot: "warn", tone: "warn", text: goText(S.error), act: ["speech-install", t("retry")] };
     return { text: t("downloadSize", { size: gb(S.download_bytes) }), act: ["speech-install", t("install")] };
   }
 
@@ -1490,7 +1521,7 @@
   }
 
   // --- actions ------------------------------------------------------------------
-  const run = (p) => p.catch((e) => toast(e.message));
+  const run = (p) => p.catch((e) => toast(goText(e.message)));
   const reRender = () => { render(); };
 
   document.addEventListener("click", async (ev) => {

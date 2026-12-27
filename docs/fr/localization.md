@@ -12,10 +12,13 @@ L'interface utilisateur (panneau latéral, paramètres, page des traces) est tra
 src/chrome/src/ui/
 ├── i18n.js                # Cœur : t(), setLocale(), applyDOMTranslations()
 └── locales/
-    ├── en.js              # Anglais — canonique, toujours complète
+    ├── en.js              # Textes de base en anglais
     ├── ar.js              # Arabe
+    ├── az.js              # Azéri
+    ├── bg.js              # Bulgare
     ├── bn.js              # Bengali
     ├── de.js              # Allemand
+    ├── el.js              # Grec
     ├── es.js              # Espagnol
     ├── fa.js              # Persan
     ├── fr.js              # Français
@@ -23,11 +26,14 @@ src/chrome/src/ui/
     ├── hi.js              # Hindi
     ├── id.js              # Indonésien
     ├── ja.js              # Japonais
+    ├── ka.js              # Géorgien
     ├── ko.js              # Coréen
+    ├── ku.js              # Kurde (kurmandji)
     ├── ms.js              # Malais
     ├── nl.js              # Néerlandais
     ├── pl.js              # Polonais
     ├── pt.js              # Portugais
+    ├── ro.js              # Roumain
     ├── ru.js              # Russe
     ├── th.js              # Thaï
     ├── tl.js              # Philippin
@@ -37,8 +43,11 @@ src/chrome/src/ui/
     └── zh.js              # Chinois
 ```
 
-Paramètres → Langue liste les **23** locales de `LANGUAGES` dans `i18n.js`
-(anglais et chinois épinglés en premier ; le reste trié par nom anglais).
+Le sélecteur de langue du panneau latéral propose les **29** langues de
+`LANGUAGES` dans `i18n.js`. L’anglais et le chinois sont en tête, puis les
+autres langues sont classées selon leur nom anglais. Les pages de paramètres
+écoutent l’événement `wb-locale-changed`.
+
 ### Fonctions clés
 
 ```js
@@ -49,16 +58,15 @@ t('sp.btn.send')              // → "Envoyer"
 t('sp.status.connected', { model: 'gpt-5' })  // → "Connecté (gpt-5)"
 
 // Changer la locale
-setLocale('tr');
-applyDOMTranslations(document);  // Retraduire la page courante
+await setLocale('tr');
 
 // Langues disponibles
-LANGUAGES  // → [{ code: 'en', label: 'English' }, { code: 'tr', label: 'Türkçe' }, ...]
+LANGUAGES.map(({ code }) => code)  // → ['en', 'zh', 'ar', 'az', ...]
 ```
 
 ### Repli vers l'anglais
 
-Si une clé est manquante dans la locale active, la fonction `t()` se replie sur `en.js` :
+Si une clé manque dans le dictionnaire actif, `t()` consulte le dictionnaire anglais assemblé (`DICTS.en`).
 
 ```js
 export function t(key, params) {
@@ -73,8 +81,7 @@ export function t(key, params) {
 }
 ```
 
-Cela signifie qu'une traduction partielle peut être déployée sans risque — les
-clés manquantes affichent simplement l'anglais.
+Une chaîne vide compte comme une traduction. Pour afficher le texte anglais par défaut, omettez la clé manquante.
 
 ### Traduction du DOM
 
@@ -82,7 +89,7 @@ Les éléments HTML utilisent des attributs `data-i18n` :
 
 ```html
 <button data-i18n="sp.btn.send">Envoyer</button>
-<span data-i18n-title="sp.tooltip.help">?</span>
+<button data-i18n-title="sp.btn.settings" data-i18n-aria-label="sp.btn.settings">⚙</button>
 <input data-i18n-placeholder="sp.input.ask_placeholder">
 ```
 
@@ -110,32 +117,34 @@ export default {
 
 ### Étape 2 : Enregistrer dans i18n.js
 
-Ajoutez à l'import, au dictionnaire et au tableau `LANGUAGES` :
-
-```js
-import de from './locales/de.js';
-
-const DICTS = { en, es, fr, tr, zh, ru, uk, ar, ja, ko, id, th, ms, tl, de };
-
-export const LANGUAGES = [
-  // ... entrées existantes ...
-  { code: 'de', label: 'Deutsch' },
-];
-```
+1. Importez le nouveau fichier et ajoutez son code à l’objet passé à
+   `Object.entries` lors de la création de `DICTS`. Conservez la fusion des
+   dictionnaires propres à chaque fonctionnalité.
+2. Ajoutez une entrée complète à `LANGUAGES` en respectant l’ordre existant.
+   Pour l’allemand, c’est `{ code: 'de', label: 'Deutsch', englishLabel: 'German', flagCode: 'de' }`.
+3. Dans `locales/compass-quota-copy.mjs`, ajoutez une ligne avec une valeur par
+   clé, dans le même ordre, en utilisant `|` comme séparateur. Au démarrage,
+   `i18n.js` lit directement `quotaTranslations[code]['quota.used']`. Sans cette
+   ligne, le module ne se charge pas.
+4. Vérifiez les autres modules importés par le fichier de langue et `i18n.js`.
+   Passez le nouveau code aux fonctions comme `getGenerativeMediaCopy` et traduisez
+   les entrées correspondantes. Pour les écritures de droite à gauche, ajoutez le
+   code à `RTL_LOCALES` aux côtés de `ar`, `fa` et `he`.
 
 ### Étape 3 : Miroir vers Firefox
 
-Copiez le fichier de locale vers `src/firefox/src/ui/locales/<code>.js` et
-mettez à jour `src/firefox/src/ui/i18n.js` à l'identique.
+Reportez le dictionnaire, son enregistrement et les traductions partagées
+dans `src/firefox/src/ui/`. Conservez les imports propres à chaque navigateur.
+Par exemple, les traductions du lecteur PDF intégré sont propres à Chrome.
 
 ### Étape 4 : Tester
 
-1. Ouvrez les paramètres de l'extension
-2. Basculez vers la nouvelle langue dans le menu déroulant Langue
-3. Vérifiez que le panneau latéral, les paramètres et la page des traces
-   s'affichent correctement
-4. Vérifiez que les clés manquantes se replient gracieusement vers l'anglais
-5. Testez les dispositions RTL si vous ajoutez l'arabe ou l'hébreu
+1. Lancez `node --test test/onboarding-locale.mjs` pour vérifier la détection
+   et la mémorisation de la langue dans les deux navigateurs.
+2. Sélectionnez la langue dans le panneau latéral. Vérifiez le panneau, les
+   paramètres et les traces, y compris les paramètres de substitution, le repli
+   vers l’anglais et, le cas échéant, l’affichage de droite à gauche.
+3. Lancez la suite complète avec `npm test`.
 
 ---
 
@@ -169,10 +178,12 @@ mettez à jour `src/firefox/src/ui/i18n.js` à l'identique.
 
 ## Maintenance
 
-- `en.js` est la source de vérité canonique. Lors de l'ajout d'une nouvelle clé,
-  ajoutez-la toujours d'abord à `en.js`.
-- Après avoir ajouté une clé à `en.js`, ajoutez-la à chaque autre fichier de
-  locale. Les valeurs anglaises comme espaces réservés sont acceptables pour les
-  commits initiaux.
-- Les chaînes mises à jour dans `en.js` doivent être signalées aux traducteurs
-  — il n'y a pas de synchronisation automatisée.
+- Pour une chaîne de base, ajoutez la clé dans `locales/en.js` puis traduisez-la
+  dans chaque fichier `locales/<code>.js`.
+- Pour une fonctionnalité, vérifiez l’ordre de fusion dans `i18n.js`. Les dernières
+  valeurs écrasent les précédentes. Pour les paramètres de décision, par exemple,
+  modifiez `decisionEnglish` et `decisionTranslations` dans
+  `locales/decision-copy.mjs`. Une clé dupliquée dans le fichier de base risque
+  d’être écrasée.
+- Reportez les changements communs dans les deux navigateurs. Signalez les
+  modifications de l’anglais aux traducteurs. La synchronisation est manuelle.
