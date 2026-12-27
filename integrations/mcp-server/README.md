@@ -77,6 +77,10 @@ Deleting `~/.webbrain/bridge-key` and restarting the server rotates the key; pas
 
 > **One bridge at a time.** The extension holds exactly one outbound bridge socket. Pointing it here means it is *not* pointed at WebBrain Cloud (`17373`) or the LM Studio plugin (`17375`). Switch it under **Settings → Bridge**.
 
+## Site diagnostics
+
+`webbrain_capabilities({})` reports paired capabilities and cached site checks without contacting sites. For an explicit live check use `webbrain_capabilities({"check_site":"reddit"})`. This runs Ask on a known landing page and can use model credits. A public page can be readable even when signed out. Only inline completed checks update this in-memory report. A new pairing clears it. For pending checks use `webbrain_status`.
+
 ## Register with a client
 
 **DeepSeek Harness**

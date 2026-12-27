@@ -331,6 +331,7 @@ export class WebBrainBridge {
     }
 
     this.socket = socket;
+    this.generation++;
     this.extensionProtocol = typeof hello.protocolVersion === "number" ? hello.protocolVersion : null;
     this.extensionCapabilities = Array.isArray(hello.capabilities)
       ? (hello.capabilities as string[])
@@ -464,6 +465,10 @@ export class WebBrainBridge {
       /* the caller reports capacity */
     }
   }
+
+  private generation = 0;
+
+  connectionGeneration(): number { return this.generation; }
 
   isConnected(): boolean {
     return this.socket !== null && this.socket.readyState === 1;

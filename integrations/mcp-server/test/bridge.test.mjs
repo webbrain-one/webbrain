@@ -581,3 +581,27 @@ test("describeSnapshot gives clarify options exactly and says when WebBrain answ
   });
   assert.match(explicit, /require_explicit_answer: true/);
 });
+
+test("health checks keep no content and reset on reconnect", async () => {
+  const { sourceHealth } = await import("../dist/source-health.js");
+  let generation = 1, calls = 0, status = "readable";
+  const health = sourceHealth({
+    connectionGeneration: () => generation, isConnected: () => true, capabilities: () => ["run_modes_v1"],
+    request: async (action, payload) => {
+      calls++;
+      if (action === "cloud_run") assert.equal(payload.mode, "ask");
+      return { runId: payload.runId, status: "completed", result: { status, secret: "private content" } };
+    },
+  });
+  assert.equal((await health()).structuredContent.sites.reddit.status, "unchecked");
+  assert.equal(calls, 0);
+  await health("reddit");
+  status = "login_required";
+  const result = await health("reddit");
+  assert.doesNotMatch(JSON.stringify(result), /private content/);
+  assert.equal(result.structuredContent.sites.reddit.regressed, true);
+  assert.ok(result.structuredContent.sites.reddit.last_readable);
+  generation++;
+  assert.equal((await health()).structuredContent.sites.reddit.status, "unchecked");
+  assert.equal(calls, 4);
+});
