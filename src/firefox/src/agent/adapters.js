@@ -16578,6 +16578,16 @@ const ADAPTERS = [
 - If a direct question page is blank or returns HTTP 403 while /explore remains readable, treat it as an access or anti-automation restriction, not proof that the "问题不存在". Do not retry rapidly; use the visible search/explore route or ask the user to complete login/verification.`,
   },
   {
+    name: 'douban',
+    category: 'general',
+    matches: url => /^https?:\/\/(?:www\.|movie\.|book\.|music\.|m\.)?douban\.com(?:[/?#]|$)/i.test(url),
+    notes: `
+- Match the subject host and /subject/<id> together. Confirm year, edition or artist to distinguish similar titles and adaptations.
+- Keep 豆瓣评分 and the rating count separate from short comments (短评), long reviews (影评 or 书评) and individual star ratings.
+- For /group/topic/ keep the original post separate from replies and quoted text. Preserve actual permalinks and report pagination or sign-in gaps.
+- State the visible sort order when sampling reviews. Do not count recommendations as reviews or activate 想看, 看过, ratings or favorites during research.`,
+  },
+  {
     name: 'medium',
     category: 'general',
     matches: (url) => /^https?:\/\/(?:[a-z0-9-]+\.)*medium\.com\//i.test(url),
