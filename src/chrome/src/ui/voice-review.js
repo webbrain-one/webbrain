@@ -28,12 +28,18 @@ export function installVoiceReview({ api, t, tabId, available, approve }) {
     cancel.onclick = dismiss;
     const send = document.createElement('button');
     send.textContent = t('sp.btn.send') + ' · ' + t('sp.mode.' + message.mode);
-    draft.oninput = () => { send.disabled = !validVoiceCommand({ type: message.mode, text: draft.value }); };
+    let revision = 0;
+    draft.oninput = () => {
+      revision++;
+      send.disabled = !validVoiceCommand({ type: message.mode, text: draft.value });
+    };
     send.onclick = async () => {
       send.disabled = true;
+      const submittedRevision = revision;
       const text = draft.value.trim();
       const [active] = await api.tabs.query({ active: true, lastFocusedWindow: true }).catch(() => []);
-      if (dialog !== review || !review.open) return;
+      // An edit during the tab check needs a fresh click on Send.
+      if (dialog !== review || !review.open || submittedRevision !== revision) return;
       review.close();
       if (active?.id !== message.tabId || active.incognito || !eligible()
           || !validVoiceCommand({ type: message.mode, text })) return;

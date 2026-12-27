@@ -152,3 +152,35 @@ test('Turkish panel distinguishes installed CUDA from active GPU use and confirm
   assert.equal(await sheet.locator('.status-text').innerText(), 'Hazır');
   assert.deepEqual(await posts(), [['POST', '/companion/api/speech/cuda/install'], ['POST', '/companion/api/speech/cuda/remove']]);
 });
+
+test('a failed voice model save keeps both draft choices for retry and shows the active sharing policy', async t => {
+  const { page, sheet, button, posts } = await openPanel(t);
+  await page.evaluate(() => {
+    snapshot.os = 'darwin';
+    snapshot.models = ['local/vision'];
+    snapshot.voice = { available: true, model: 'compass', vision_model: 'compass' };
+    window.failure = 'finish the current voice command first';
+    updateSpeech({ ready: true, cuda_available: false });
+  });
+  const language = sheet.getByRole('combobox', { name: 'Language model' });
+  const vision = sheet.getByRole('combobox', { name: 'Vision model' });
+  const sharing = sheet.locator('#voice-sharing');
+  const save = button('Save choices');
+  await language.selectOption('');
+  await vision.selectOption('local/vision');
+  await save.click();
+  assert.equal(await sheet.getByRole('alert').innerText(), 'finish the current voice command first');
+  assert.match(await sharing.innerText(), /sends .* to WebBrain Compass/);
+  assert.equal(await language.inputValue(), '');
+  assert.equal(await vision.inputValue(), 'local/vision');
+  assert.ok(await save.isEnabled());
+
+  await page.evaluate(() => { window.failure = ''; });
+  await save.click();
+  await page.getByText('Model choices saved').waitFor();
+  assert.equal(await sheet.getByRole('alert').count(), 0);
+  assert.match(await sharing.innerText(), /^No language model/);
+  assert.equal(await vision.inputValue(), 'local/vision');
+  assert.ok(await save.isDisabled());
+  assert.deepEqual(await posts(), [['PATCH', '/companion/api/voice/models'], ['PATCH', '/companion/api/voice/models']]);
+});

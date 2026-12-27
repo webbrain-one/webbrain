@@ -29,6 +29,7 @@ const help = `WebBrain Companion CLI
 
   wbc                     Start the proxy with an interactive prompt
   wbc serve [--port N]    Run in the foreground without reading stdin
+  wbc install             Install and start a Linux user service
   wbc login [provider]    Choose a subscription or sign in directly
   wbc providers           Show the supported subscriptions
   wbc status              Check the running server and its address
@@ -93,6 +94,11 @@ func run(ctx context.Context, args []string, in *os.File, out io.Writer) error {
 	case "providers":
 		printProviders(out)
 		return nil
+	case "install":
+		if len(args) != 1 {
+			return errors.New("use wbc install")
+		}
+		return installService(ctx, in, out)
 	case "serve":
 		flags := flag.NewFlagSet("serve", flag.ContinueOnError)
 		flags.SetOutput(out)
@@ -163,6 +169,12 @@ func (c *console) execute(ctx context.Context, in io.Reader, args []string, port
 		c.port, c.mgmt = proxy.Port(), proxy.Mgmt()
 		if serving {
 			defer os.Remove(paths.Runtime())
+			// startProxy has verified the HTTP listener and published the runtime.
+			if cmd == "serve" {
+				if err := notifyReady(); err != nil {
+					return fmt.Errorf("notify systemd: %w", err)
+				}
+			}
 			return c.serve(ctx, proxy, in, cmd == "shell")
 		}
 	}
