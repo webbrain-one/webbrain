@@ -93,7 +93,17 @@ async function probe({ address, sample, secret }) {
     receive(msg, { id: 'fixture' });
     const draft = dialog().querySelector('textarea');
     if (draft.value !== 'Özetle') throw Error('wrong review text');
+    const send = dialog().querySelector('button:last-child');
+    const query = api.tabs.query;
+    let finishQuery;
+    api.tabs.query = () => new Promise(resolve => { finishQuery = resolve; });
+    const original = send.onclick();
     draft.value += ' lütfen';
+    draft.dispatchEvent(new Event('input'));
+    finishQuery([{ id: 42 }]);
+    await original;
+    if (approved || !dialog()?.open || send.disabled) throw Error('sent superseded voice request');
+    api.tabs.query = query;
     await dialog().querySelector('button:last-child').onclick();
     if (approved !== '42 ask Özetle lütfen') throw Error('wrong approved request');
   }
