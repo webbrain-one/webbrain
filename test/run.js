@@ -5194,7 +5194,10 @@ test('matches twitter.com and x.com', () => {
     assert.match(notes, /verified:false/);
     assert.match(notes, /keep the composer open/i);
     const workflow = getAdapter('https://x.com/compose/post')?.workflow;
-    assert.deepEqual(getAdapter('https://x.com/compose/post')?.jobs, ['publish-post', 'send-message']);
+    assert.deepEqual(getAdapter('https://x.com/compose/post')?.jobs, ['publish-post', 'send-message', 'read-thread', 'search-posts']);
+    for (const routing of [getAdapterWorkflowRouting, getAdapterWorkflowRoutingFx]) {
+      assert.deepEqual(routing('https://x.com/compose/post').jobs.map(job => job.id), ['publish-post', 'send-message']);
+    }
     assert.deepEqual(validateAdapterWorkflowProfile(getAdapter('https://x.com/compose/post')), { ok: true });
     assert.equal(workflow?.jobs?.['publish-post']?.template, 'publish');
     assert.equal(workflow?.jobs?.['publish-post']?.requiresSubmission, true);
@@ -10307,9 +10310,11 @@ test('12306 exposes a validated regional workflow profile with browser parity', 
     'twitter',
     'linkedin',
     'bluesky',
+    'reddit',
     'youtube',
     'railway-12306',
     'douyin',
+    'instagram',
     'naukrigulf',
     'greenhouse',
     'workday',
@@ -10384,6 +10389,52 @@ test('workflow profile enumeration rejects partial entries and returns detached 
   }
 
   assert.deepEqual(listAdapterWorkflowProfilesFx(), listAdapterWorkflowProfiles());
+});
+
+test('Reddit reading keeps scope across old and www only for the same resource', () => {
+  for (const Agent of [AgentCh, AgentFx]) {
+    const agent = new Agent({});
+    for (const [job, path, other] of [
+      ['read-thread', '/r/test/comments/abc/title', '/r/test/comments/xyz/title'],
+      ['search-posts', '/search?q=one', '/search?q=two'],
+    ]) {
+      for (const [source, destination] of [['www.', 'old.'], ['old.', '']]) {
+        const url = 'https://' + source + 'reddit.com' + path;
+        const state = { siteWorkflow: resolveAdapterWorkflowJob(url, job),
+          workflowJobScopeIdentity: agent._workflowJobScopeIdentity(url) };
+        const accepts = pageUrl => agent._workflowObservationStaysInJobScope(1, state, { pageUrl });
+        assert.ok(accepts('https://' + destination + 'reddit.com' + path));
+        assert.ok(!accepts('https://' + destination + 'reddit.com' + other));
+        assert.ok(!accepts('https://old.reddit.com.example.org' + path));
+      }
+    }
+  }
+});
+
+test('social reading jobs are bounded to their routes and never submit', () => {
+  for (const [url, site, job] of [
+    ['https://www.reddit.com/r/example/comments/example/example', 'reddit', 'read-thread'],
+    ['https://www.reddit.com/search', 'reddit', 'search-posts'],
+    ['https://x.com/example/status/example', 'twitter', 'read-thread'],
+    ['https://x.com/search', 'twitter', 'search-posts'],
+    ['https://www.youtube.com/watch', 'youtube', 'collect-comments'],
+    ['https://www.youtube.com/results', 'youtube', 'search-videos'],
+    ['https://www.instagram.com/p/example', 'instagram', 'collect-comments'],
+    ['https://www.instagram.com/example', 'instagram', 'read-profile'],
+    ['https://www.linkedin.com/jobs', 'linkedin', 'search-jobs'],
+    ['https://www.linkedin.com/jobs/view/example', 'linkedin', 'read-job'],
+    ['https://github.com/example/example/discussions/example', 'github', 'read-discussion'],
+    ['https://github.com/search', 'github', 'search-repositories'],
+  ]) {
+    const binding = resolveAdapterWorkflowJob(url, job);
+    assert.equal(binding?.adapterName, site, url);
+    assert.deepEqual(resolveAdapterWorkflowJobFx(url, job), binding);
+    assert.equal(binding.job.template, 'reading');
+    assert.equal(binding.job.stateChange, false);
+    assert.equal(binding.job.requiresSubmission, false);
+    assert.equal(resolveAdapterWorkflowJob(new URL('/unrelated/path/extra/nested', url).href, job), null);
+    assert.equal(resolveAdapterWorkflowJob(url.replace('https://', 'https://fake.'), job), null);
+  }
 });
 
 test('report-driven workflow adapters route exact app-owned jobs with browser parity', () => {
