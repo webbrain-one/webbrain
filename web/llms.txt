@@ -33,6 +33,12 @@ Three modes control what the agent may do in the browser. Ask is read-only: it r
 
 For example, an agent can ask WebBrain to read an open CI dashboard, then compare the failing jobs with a local code change.
 
+### Connect WebBrain Cloud
+
+For a hosted browser, ask your agent to “Connect WebBrain Cloud using https://webbrain.one/cloud-mcp/llms.txt and verify the connection without starting a run.” The guide uses browser OAuth and one read-only browser listing.
+
+- [Cloud MCP connection and verification](https://webbrain.one/cloud-mcp/llms.txt)
+
 ### Connect an MCP client
 
 Run the client and browser on the same computer with Node.js 20 or newer. The client launches `npx -y @webbrain/mcp-server` over stdio. The extension connects to `ws://127.0.0.1:17374/extension`. Keep the port local and the pairing key private.
