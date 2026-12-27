@@ -1081,7 +1081,7 @@ export default {
   "st.skills.remove": "Elimină",
   "st.skills.edit": "Editează",
   "st.skills.cws.heading": "Configurare lansare Chrome Web Store",
-  "st.skills.cws.desc_html": "Aceste setări apar doar cât timp aptitudinea de lansare inclusă este activată. Creează o <strong>aplicație web</strong> OAuth Google Cloud, activează Chrome Web Store API și înregistrează <code>http://localhost:1457/auth/callback</code> ca URI de redirecționare autorizat.",
+  "st.skills.cws.desc_html": "Aceste setări apar doar când este activată funcția integrată de publicare. Creează o <strong>aplicație web</strong> OAuth în Google Cloud, activează Chrome Web Store API și înregistrează <code>http://localhost:1457/auth/callback</code> ca URI de redirecționare autorizat. Datele de autentificare, tokenurile și conținutul fișierului ZIP rămân în spațiul de stocare local al extensiei și nu sunt incluse niciodată în solicitările către model sau în jurnalele de execuție.",
   "st.skills.cws.publisher_id": "ID editor (Publisher ID)",
   "st.skills.cws.item_id": "ID element (ID extensie de 32 de caractere)",
   "st.skills.cws.oauth_client_id": "ID client Google OAuth",

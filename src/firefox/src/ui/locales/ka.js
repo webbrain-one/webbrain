@@ -1485,7 +1485,7 @@ export default {
   "st.skills.remove": "წაშლა",
   "st.skills.edit": "რედაქტირება",
   "st.skills.cws.heading": "Chrome Web Store რელიზის დაყენება",
-  "st.skills.cws.desc_html": "დააკონფიგურირეთ Google Cloud OAuth და მიუთითეთ <code>http://localhost:1457/auth/callback</code>.",
+  "st.skills.cws.desc_html": "ეს პარამეტრები ჩანს მხოლოდ მაშინ, როცა ჩართულია გამოქვეყნების ჩაშენებული უნარი. Google Cloud-ში შექმენით OAuth-ის <strong>ვებაპლიკაცია</strong>, ჩართეთ Chrome Web Store API და დაარეგისტრირეთ <code>http://localhost:1457/auth/callback</code> გადამისამართების ნებადართულ URI-დ. ავტორიზაციის მონაცემები, ტოკენები და ZIP ფაილის შიგთავსი გაფართოების ლოკალურ საცავში რჩება და არასოდეს ხვდება მოდელის მოთხოვნებში ან შესრულების ჩანაწერებში.",
   "st.skills.cws.publisher_id": "Publisher ID",
   "st.skills.cws.item_id": "Item ID (32-სიმბოლოიანი გაფართოების ID)",
   "st.skills.cws.oauth_client_id": "Google OAuth კლიენტის ID",

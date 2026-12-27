@@ -2,7 +2,6 @@ import { getGenerativeMediaCopy } from './generative-media-copy.mjs';
 import bidiCopy from './bidi-copy.mjs';
 import cloudBridgeCopy from './cloud-bridge-copy.mjs';
 // Ukrainian (uk).
-import chromeWebStoreLocale from './chrome-web-store.mjs';
 
 import { getApocalypseModeCopy } from './apocalypse-copy.mjs';
 import { getEmergencyBoxCopy } from './emergency-copy.mjs';
@@ -98,7 +97,29 @@ export default {
   'sp.message_info.hint': 'Натисніть, щоб переглянути відомості про повідомлення',
   'sp.slash.print': 'Відкрити системне діалогове вікно друку поточної сторінки',
   'sp.print.error': 'Не вдалося відкрити діалогове вікно друку: {msg}',
-  ...chromeWebStoreLocale,
+  'st.skills.cws.heading': 'Налаштування публікації в Chrome Web Store',
+  'st.skills.cws.desc_html': 'Ці налаштування з\'являються лише при увімкненій навичці публікації. Створіть веб-додаток OAuth у Google Cloud, увімкніть Chrome Web Store API та зареєструйте <code>http://localhost:1457/auth/callback</code> як авторизований URI перенаправлення. Облікові дані, токени та байти ZIP зберігаються локально в розширенні і ніколи не включаються в запити моделі або трасування.',
+  'st.skills.cws.publisher_id': 'ID видавця',
+  'st.skills.cws.item_id': 'ID елемента (ID розширення з 32 символів)',
+  'st.skills.cws.oauth_client_id': 'ID клієнта OAuth Google',
+  'st.skills.cws.oauth_client_secret': 'Секрет клієнта OAuth Google',
+  'st.skills.cws.redirect_help': 'Авторизований URI перенаправлення: http://localhost:1457/auth/callback',
+  'st.skills.cws.save': 'Зберегти налаштування',
+  'st.skills.cws.connect': 'Підключити Google',
+  'st.skills.cws.signout': 'Відключити',
+  'st.skills.cws.saved': 'Налаштування Chrome Web Store збережено локально.',
+  'st.skills.cws.connected': 'Google OAuth підключено для доступу до Chrome Web Store.',
+  'st.skills.cws.disconnected': 'Google OAuth не підключено.',
+  'st.skills.cws.signed_out': 'Токени Google OAuth видалено.',
+  'st.skills.cws.connect_failed': 'Не вдалося підключитися до Google OAuth.',
+  'st.skills.cws.package': 'Пакет публікації (.zip)',
+  'st.skills.cws.package_empty': 'ZIP-файл публікації не вибрано.',
+  'st.skills.cws.package_selected': '{name} · {size} КБ · зберігається локально',
+  'st.skills.cws.package_ready': 'ZIP-файл публікації готовий до завантаження.',
+  'st.skills.cws.clear_package': 'Очистити вибраний ZIP',
+  'st.skills.cws.package_cleared': 'Вибраний ZIP-файл публікації видалено з локального сховища.',
+  'st.skills.cws.package_zip_only': 'Виберіть пакет публікації у форматі .zip.',
+  'st.skills.cws.package_too_large': 'ZIP-файл повинен бути від 1 байта до 100 МБ.',
   'sp.streaming.fallback': 'Потік відповіді перервано; цей запит Ask повторюється без потокової передачі.',
   'sp.providers.no_setup_group': 'Без налаштування',
   'sp.providers.no_setup': 'Налаштування не потрібне',

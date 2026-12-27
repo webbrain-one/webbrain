@@ -2,7 +2,6 @@ import { getGenerativeMediaCopy } from './generative-media-copy.mjs';
 import bidiCopy from './bidi-copy.mjs';
 import cloudBridgeCopy from './cloud-bridge-copy.mjs';
 // Polski — translated from en.js. Keys mirror the English canonical file.
-import chromeWebStoreLocale from './chrome-web-store.mjs';
 
 import { getApocalypseModeCopy } from './apocalypse-copy.mjs';
 import { getEmergencyBoxCopy } from './emergency-copy.mjs';
@@ -98,7 +97,29 @@ export default {
   'sp.message_info.hint': 'Kliknij, aby wyświetlić informacje o wiadomości',
   'sp.slash.print': 'Otwórz natywne okno drukowania bieżącej strony',
   'sp.print.error': 'Nie udało się otworzyć okna drukowania: {msg}',
-  ...chromeWebStoreLocale,
+  'st.skills.cws.heading': 'Konfiguracja publikacji w Chrome Web Store',
+  'st.skills.cws.desc_html': 'Te ustawienia pojawiają się tylko wtedy, gdy włączona jest umiejętność publikowania pakietów. Utwórz aplikację web OAuth w Google Cloud, włącz Chrome Web Store API i zarejestruj <code>http://localhost:1457/auth/callback</code> jako autoryzowany URI przekierowania. Poświadczenia, tokeny i bajty ZIP pozają przechowywane lokalnie w rozszerzeniu i nigdy nie są uwzględniane w zapytaniach do modelu ani śladach.',
+  'st.skills.cws.publisher_id': 'ID wydawcy',
+  'st.skills.cws.item_id': 'ID elementu (ID rozszerzenia składające się z 32 znaków)',
+  'st.skills.cws.oauth_client_id': 'ID klienta OAuth Google',
+  'st.skills.cws.oauth_client_secret': 'Sekret klienta OAuth Google',
+  'st.skills.cws.redirect_help': 'Autoryzowany URI przekierowania: http://localhost:1457/auth/callback',
+  'st.skills.cws.save': 'Zapisz konfigurację',
+  'st.skills.cws.connect': 'Połącz Google',
+  'st.skills.cws.signout': 'Odłącz',
+  'st.skills.cws.saved': 'Konfiguracja Chrome Web Store zapisana lokalnie.',
+  'st.skills.cws.connected': 'Google OAuth jest połączony dla dostępu do Chrome Web Store.',
+  'st.skills.cws.disconnected': 'Google OAuth nie jest połączony.',
+  'st.skills.cws.signed_out': 'Tokeny Google OAuth usunięte.',
+  'st.skills.cws.connect_failed': 'Nie udało się połączyć z Google OAuth.',
+  'st.skills.cws.package': 'Pakiet publikacji (.zip)',
+  'st.skills.cws.package_empty': 'Nie wybrano ZIP-a publikacji.',
+  'st.skills.cws.package_selected': '{name} · {size} KB · przechowywane lokalnie',
+  'st.skills.cws.package_ready': 'ZIP publikacji jest gotowy do zaufanego narzędzia przesyłania.',
+  'st.skills.cws.clear_package': 'Wyczyść wybrany ZIP',
+  'st.skills.cws.package_cleared': 'Wybrany ZIP publikacji usunięty z pamięci lokalnej.',
+  'st.skills.cws.package_zip_only': 'Wybierz pakiet publikacji w formacie .zip.',
+  'st.skills.cws.package_too_large': 'ZIP musi mieć rozmiar od 1 bajta do 100 MB.',
   'sp.streaming.fallback': 'Strumieniowanie odpowiedzi zostało przerwane; ponawiam tę turę Ask bez strumieniowania.',
   'sp.providers.no_setup_group': 'Bez konfiguracji',
   'sp.providers.no_setup': 'Konfiguracja nie jest wymagana',

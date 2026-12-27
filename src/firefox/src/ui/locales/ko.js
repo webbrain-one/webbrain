@@ -2,7 +2,6 @@ import { getGenerativeMediaCopy } from './generative-media-copy.mjs';
 import bidiCopy from './bidi-copy.mjs';
 import cloudBridgeCopy from './cloud-bridge-copy.mjs';
 // Korean (ko).
-import chromeWebStoreLocale from './chrome-web-store.mjs';
 
 import { getApocalypseModeCopy } from './apocalypse-copy.mjs';
 import { getEmergencyBoxCopy } from './emergency-copy.mjs';
@@ -98,7 +97,29 @@ export default {
   'sp.message_info.hint': '클릭하여 메시지 정보 보기',
   'sp.slash.print': '현재 페이지의 기본 인쇄 대화상자 열기',
   'sp.print.error': '인쇄 대화상자를 열 수 없습니다: {msg}',
-  ...chromeWebStoreLocale,
+  'st.skills.cws.heading': 'Chrome Web Store 릴리스 설정',
+  'st.skills.cws.desc_html': '이 설정은 패키징된 릴리스 스킬이 활성화된 경우에만 표시됩니다. Google Cloud에서 OAuth 웹 애플리케이션을 생성하고, Chrome Web Store API를 활성화하며, <code>http://localhost:1457/auth/callback</code>을 승인된 리디렉트 URI로 등록하세요. 자격 증명, 토큰 및 ZIP 바이트는 확장 프로그램 로컬 스토리지에 저장되며 모델 프롬프트나 추적에 포함되지 않습니다.',
+  'st.skills.cws.publisher_id': '게시자 ID',
+  'st.skills.cws.item_id': '항목 ID (32자 확장 프로그램 ID)',
+  'st.skills.cws.oauth_client_id': 'Google OAuth 클라이언트 ID',
+  'st.skills.cws.oauth_client_secret': 'Google OAuth 클라이언트 시크릿',
+  'st.skills.cws.redirect_help': '승인된 리디렉트 URI: http://localhost:1457/auth/callback',
+  'st.skills.cws.save': '설정 저장',
+  'st.skills.cws.connect': 'Google 연결',
+  'st.skills.cws.signout': '연결 해제',
+  'st.skills.cws.saved': 'Chrome Web Store 설정이 로컬에 저장되었습니다.',
+  'st.skills.cws.connected': 'Chrome Web Store 접근을 위해 Google OAuth가 연결되어 있습니다.',
+  'st.skills.cws.disconnected': 'Google OAuth가 연결되어 있지 않습니다.',
+  'st.skills.cws.signed_out': 'Google OAuth 토큰이 제거되었습니다.',
+  'st.skills.cws.connect_failed': 'Google OAuth에 연결할 수 없었습니다.',
+  'st.skills.cws.package': '릴리스 패키지 (.zip)',
+  'st.skills.cws.package_empty': '릴리스 ZIP이 선택되지 않았습니다.',
+  'st.skills.cws.package_selected': '{name} · {size} KB · 로컬 저장',
+  'st.skills.cws.package_ready': '릴리스 ZIP이 신뢰할 수 있는 업로드 도구에 준비되었습니다.',
+  'st.skills.cws.clear_package': '선택된 ZIP 지우기',
+  'st.skills.cws.package_cleared': '선택된 릴리스 ZIP이 로컬 스토리지에서 제거되었습니다.',
+  'st.skills.cws.package_zip_only': '.zip 릴리스 패키지를 선택하세요.',
+  'st.skills.cws.package_too_large': 'ZIP은 1바이트에서 100MB 사이여야 합니다.',
   'sp.streaming.fallback': '응답 스트리밍이 중단되었습니다. 이 Ask 요청을 스트리밍 없이 다시 시도합니다.',
   'sp.providers.no_setup_group': '설정 필요 없음',
   'sp.providers.no_setup': '설정 없음',

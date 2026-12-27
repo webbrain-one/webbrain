@@ -1487,7 +1487,7 @@ export default {
   "st.skills.remove": "Αφαίρεση",
   "st.skills.edit": "Επεξεργασία",
   "st.skills.cws.heading": "Ρύθμιση έκδοσης Chrome Web Store",
-  "st.skills.cws.desc_html": "Δημιουργήστε μια εφαρμογή Google Cloud OAuth και καταχωρίστε το <code>http://localhost:1457/auth/callback</code>.",
+  "st.skills.cws.desc_html": "Αυτές οι ρυθμίσεις εμφανίζονται μόνο όταν είναι ενεργοποιημένη η ενσωματωμένη δεξιότητα δημοσίευσης. Δημιουργήστε μια <strong>εφαρμογή ιστού</strong> OAuth στο Google Cloud, ενεργοποιήστε το Chrome Web Store API και καταχωρίστε το <code>http://localhost:1457/auth/callback</code> ως εξουσιοδοτημένο URI ανακατεύθυνσης. Τα διαπιστευτήρια, τα διακριτικά και το περιεχόμενο του αρχείου ZIP παραμένουν στον τοπικό χώρο αποθήκευσης της επέκτασης και δεν περιλαμβάνονται ποτέ στα αιτήματα προς το μοντέλο ή στα ίχνη εκτέλεσης.",
   "st.skills.cws.publisher_id": "Publisher ID",
   "st.skills.cws.item_id": "Item ID (32 χαρακτήρες)",
   "st.skills.cws.oauth_client_id": "Αναγνωριστικό πελάτη Google OAuth",

@@ -2,7 +2,6 @@ import { getGenerativeMediaCopy } from './generative-media-copy.mjs';
 import bidiCopy from './bidi-copy.mjs';
 import cloudBridgeCopy from './cloud-bridge-copy.mjs';
 // Spanish (es).
-import chromeWebStoreLocale from './chrome-web-store.mjs';
 
 import { getApocalypseModeCopy } from './apocalypse-copy.mjs';
 import { getEmergencyBoxCopy } from './emergency-copy.mjs';
@@ -98,7 +97,29 @@ export default {
   'sp.message_info.hint': 'Haz clic para ver la información del mensaje',
   'sp.slash.print': 'Abrir el diálogo de impresión nativo de la página actual',
   'sp.print.error': 'No se pudo abrir el diálogo de impresión: {msg}',
-  ...chromeWebStoreLocale,
+  'st.skills.cws.heading': 'Configuración de publicación en Chrome Web Store',
+  'st.skills.cws.desc_html': 'Estos ajustes aparecen solo mientras la habilidad de publicación empaquetada está habilitada. Crea una aplicación web OAuth en Google Cloud, habilita la Chrome Web Store API y registra <code>http://localhost:1457/auth/callback</code> como URI de redirección autorizada. Las credenciales, tokens y archivos ZIP se almacenan localmente en la extensión y nunca se incluyen en las solicitudes al modelo ni en las trazas.',
+  'st.skills.cws.publisher_id': 'ID de editor',
+  'st.skills.cws.item_id': 'ID del elemento (ID de extensión de 32 caracteres)',
+  'st.skills.cws.oauth_client_id': 'ID de cliente OAuth de Google',
+  'st.skills.cws.oauth_client_secret': 'Secreto de cliente OAuth de Google',
+  'st.skills.cws.redirect_help': 'URI de redirección autorizado: http://localhost:1457/auth/callback',
+  'st.skills.cws.save': 'Guardar configuración',
+  'st.skills.cws.connect': 'Conectar Google',
+  'st.skills.cws.signout': 'Desconectar',
+  'st.skills.cws.saved': 'Configuración de Chrome Web Store guardada localmente.',
+  'st.skills.cws.connected': 'Google OAuth está conectado para acceder a Chrome Web Store.',
+  'st.skills.cws.disconnected': 'Google OAuth no está conectado.',
+  'st.skills.cws.signed_out': 'Tokens de Google OAuth eliminados.',
+  'st.skills.cws.connect_failed': 'No se pudo conectar con Google OAuth.',
+  'st.skills.cws.package': 'Paquete de publicación (.zip)',
+  'st.skills.cws.package_empty': 'No se seleccionó ningún archivo ZIP de publicación.',
+  'st.skills.cws.package_selected': '{name} · {size} KB · almacenado localmente',
+  'st.skills.cws.package_ready': 'El archivo ZIP de publicación está listo para la herramienta de subida confiable.',
+  'st.skills.cws.clear_package': 'Borrar ZIP seleccionado',
+  'st.skills.cws.package_cleared': 'ZIP de publicación seleccionado eliminado del almacenamiento local.',
+  'st.skills.cws.package_zip_only': 'Elige un paquete de publicación en formato .zip.',
+  'st.skills.cws.package_too_large': 'El archivo ZIP debe tener entre 1 byte y 100 MB.',
   'sp.streaming.fallback': 'Se interrumpió la transmisión de la respuesta; reintentando este turno de Ask sin transmisión.',
   'sp.providers.no_setup_group': 'Sin configuración',
   'sp.providers.no_setup': 'No requiere configuración',

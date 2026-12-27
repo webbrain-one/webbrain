@@ -2,7 +2,6 @@ import { getGenerativeMediaCopy } from './generative-media-copy.mjs';
 import bidiCopy from './bidi-copy.mjs';
 import cloudBridgeCopy from './cloud-bridge-copy.mjs';
 // French (fr).
-import chromeWebStoreLocale from './chrome-web-store.mjs';
 
 import { getApocalypseModeCopy } from './apocalypse-copy.mjs';
 import { getEmergencyBoxCopy } from './emergency-copy.mjs';
@@ -98,7 +97,29 @@ export default {
   'sp.message_info.hint': 'Cliquer pour afficher les informations du message',
   'sp.slash.print': 'Ouvrir la boîte de dialogue d’impression native de la page actuelle',
   'sp.print.error': 'Impossible d’ouvrir la boîte de dialogue d’impression : {msg}',
-  ...chromeWebStoreLocale,
+  'st.skills.cws.heading': "Configuration de publication Chrome Web Store",
+  'st.skills.cws.desc_html': "Ces paramètres n'apparaissent que lorsque la compétence de publication packagée est activée. Créez une application web OAuth dans Google Cloud, activez l'API Chrome Web Store et enregistrez <code>http://localhost:1457/auth/callback</code> comme URI de redirection autorisée. Les identifiants, jetons et octets ZIP restent stockés localement dans l'extension et ne sont jamais inclus dans les requêtes au modèle ni les traces.",
+  'st.skills.cws.publisher_id': "ID de l'éditeur",
+  'st.skills.cws.item_id': "ID de l'élément (ID d'extension de 32 caractères)",
+  'st.skills.cws.oauth_client_id': "ID client OAuth Google",
+  'st.skills.cws.oauth_client_secret': "Secret client OAuth Google",
+  'st.skills.cws.redirect_help': "URI de redirection autorisée : http://localhost:1457/auth/callback",
+  'st.skills.cws.save': "Enregistrer la configuration",
+  'st.skills.cws.connect': "Connecter Google",
+  'st.skills.cws.signout': "Déconnecter",
+  'st.skills.cws.saved': "Configuration Chrome Web Store enregistrée localement.",
+  'st.skills.cws.connected': "Google OAuth est connecté pour l'accès à Chrome Web Store.",
+  'st.skills.cws.disconnected': "Google OAuth n'est pas connecté.",
+  'st.skills.cws.signed_out': "Jetons Google OAuth supprimés.",
+  'st.skills.cws.connect_failed': "Impossible de se connecter à Google OAuth.",
+  'st.skills.cws.package': "Package de publication (.zip)",
+  'st.skills.cws.package_empty': "Aucun fichier ZIP de publication sélectionné.",
+  'st.skills.cws.package_selected': "{name} · {size} Ko · stocké localement",
+  'st.skills.cws.package_ready': "Le fichier ZIP de publication est prêt pour l'outil de téléchargement fiable.",
+  'st.skills.cws.clear_package': "Effacer le ZIP sélectionné",
+  'st.skills.cws.package_cleared': "ZIP de publication sélectionné supprimé du stockage local.",
+  'st.skills.cws.package_zip_only': "Choisissez un package de publication au format .zip.",
+  'st.skills.cws.package_too_large': "Le fichier ZIP doit faire entre 1 octet et 100 Mo.",
   'sp.streaming.fallback': 'Le flux de réponse a été interrompu ; nouvelle tentative de ce tour Ask sans streaming.',
   'sp.providers.no_setup_group': 'Sans configuration',
   'sp.providers.no_setup': 'Aucune configuration requise',
