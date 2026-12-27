@@ -6,6 +6,9 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Added
+- Chrome and Firefox now offer an opt-in **GreenPT** card in Settings → Models → LLM. It uses the EU endpoint (`https://api.greenpt.ai/v1`) and defaults to `deepseek-v4.1-flash-1214`. You can also select `glm-5.4`. Both models support a 1,000,000-token context window.
+
 ## [57.0.10] - 2026-12-26
 
 ### Fixed
