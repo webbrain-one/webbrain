@@ -31,6 +31,7 @@ export const DEFAULT_CONFIG_SETTINGS = Object.freeze({
   composerDeliveryMode: 'queue',
   agentIndicatorStyle: 'random',
   inPageOverlayEnabled: true,
+  inPageOverlayBlur: 'medium',
   selectionShortcutEnabled: !isSafariWebExtension(),
   [AUTO_GROUP_TABS_KEY]: true,
   screenshotFallback: true,
@@ -224,6 +225,7 @@ const NUMBER_KEYS = new Set([
 const STRING_KEYS = new Set([
   'composerDeliveryMode',
   'agentIndicatorStyle',
+  'inPageOverlayBlur',
   'completionEffect',
   'clarifyTimeoutPolicy',
   'leanMode',
@@ -294,6 +296,7 @@ function validSettingValue(key, value) {
   if (key === 'visionQuality') return ['economy', 'balanced', 'sharp'].includes(value);
   if (key === 'imageDetail') return ['high', 'low', 'auto'].includes(value);
   if (key === 'cookieBanners') return CONFIG_COOKIE_BANNER_MODES.includes(value);
+  if (key === 'inPageOverlayBlur') return ['off', 'light', 'medium'].includes(value);
   if (key === 'completionEffect') return ['random', 'paper', 'stars', 'fireworks', 'aurora'].includes(value);
   if (key === 'agentIndicatorStyle') return ['random', 'circuit', 'aurora', 'scan', 'gears', 'classic', 'off'].includes(value);
   if (key === 'decisionBaseUrl') {

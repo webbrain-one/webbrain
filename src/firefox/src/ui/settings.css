@@ -1550,10 +1550,12 @@ body.settings-searching .settings-group-heading { display: none; }
 .preset-fine-tune:hover { text-decoration: underline; }
 .setting-dependent-off { opacity: 0.58; }
 @media (max-width: 600px) {
+  .setting-row[data-depends-on="toggle-in-page-overlay"],
   .setting-row[data-depends-on="toggle-completion-confetti"] {
     flex-direction: column;
     align-items: stretch;
   }
+  #select-in-page-overlay-blur,
   #select-completion-effect {
     flex: none;
     max-width: 100%;

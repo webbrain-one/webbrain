@@ -91,7 +91,87 @@ test('background canUseInPageOverlayUrl filters restricted browser and store URL
 });
 
 for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
-  test(`${build}: completion effects share the closed overlay without taking focus or dismissing an answer`, async t => {
+  test(`${build}: floating bar blur defaults to medium and round-trips in config`, async () => {
+    const { createConfigExport, parseConfigImport } = await import(`../src/${build}/src/config-transfer.js`);
+    const config = createConfigExport();
+    const read = () => parseConfigImport(JSON.stringify(config)).settings.inPageOverlayBlur;
+    assert.equal(config.settings.inPageOverlayBlur, 'medium');
+    delete config.settings.inPageOverlayBlur;
+    assert.equal(read(), 'medium', 'Old profiles get the default');
+    for (const level of ['off', 'light', 'medium']) {
+      config.settings = createConfigExport({ inPageOverlayBlur: level }).settings;
+      assert.equal(read(), level);
+    }
+    config.settings.inPageOverlayBlur = 'invalid';
+    assert.throws(read, /inPageOverlayBlur/);
+  });
+
+  test(`${build}: the bottom fade changes live and leaves the floating controls and page usable`, async t => {
+    const browser = await engine.launch(engine === chromium && process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
+      ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {});
+    t.after(() => browser.close());
+    const page = await browser.newPage({ viewport: { width: 1200, height: 700 }, reducedMotion: 'reduce' });
+    await page.setContent('<button style="position:fixed;bottom:0;left:0" id="pageButton">Page</button>');
+    await page.evaluate(build => {
+      const attach = Element.prototype.attachShadow;
+      Element.prototype.attachShadow = function (options) {
+        const root = attach.call(this, options);
+        if (this.id === 'webbrain-overlay-host') window.overlayRoot = root;
+        return root;
+      };
+      const prefs = { inPageOverlayBlur: 'light' };
+      const get = (keys, cb) => {
+        const result = keys.includes('inPageOverlayBlur') ? prefs : {};
+        return cb ? cb(result) : Promise.resolve(result);
+      };
+      window[build === 'chrome' ? 'chrome' : 'browser'] = {
+        storage: { local: { get }, onChanged: { addListener(fn) { window.changePrefs = fn; } } },
+        runtime: {
+          onMessage: { addListener(fn) { window.send = type => fn({ type }, {}, () => {}); } },
+          sendMessage: (_, cb) => cb ? cb({}) : Promise.resolve({}),
+        },
+      };
+    }, build);
+    await page.addScriptTag({ path: path.join(root, 'src', build, 'src/content/overlay-ui.js') });
+    await page.evaluate(() => window.send('WB_OVERLAY_TOGGLE'));
+    const change = (newValue, area = 'local') => page.evaluate(({ newValue, area }) => {
+      window.changePrefs({ inPageOverlayBlur: { newValue } }, area);
+    }, { newValue, area });
+    const read = () => page.evaluate(() => {
+      const root = window.overlayRoot.querySelector('.wb-root');
+      const layers = ['::before', '::after'].map(pseudo => getComputedStyle(root, pseudo));
+      const bar = root.querySelector('.wb-bar-prism');
+      return {
+        level: root.dataset.barBlur,
+        filters: layers.filter(layer => layer.content !== 'none').map(layer => layer.backdropFilter),
+        fades: layers.every(layer => layer.maskImage.includes('linear-gradient') && layer.width === innerWidth + 'px'),
+        bar: [bar.offsetWidth, bar.offsetHeight, getComputedStyle(bar).backgroundImage, getComputedStyle(bar).borderRadius],
+        hit: document.elementFromPoint(5, innerHeight - 5).id,
+      };
+    });
+    const light = await read();
+    assert.equal(light.level, 'light');
+    assert.equal(light.fades, true);
+    assert.equal(light.hit, 'pageButton');
+    await change('off', 'sync');
+    assert.equal((await read()).level, 'light');
+    await change('off');
+    assert.deepEqual((await read()).filters, []);
+    await change(undefined);
+    const medium = await read();
+    assert.equal(medium.level, 'medium');
+    assert.equal(medium.fades, true);
+    assert.equal(medium.filters.length, 2);
+    assert.equal(light.filters.length, 2);
+    assert.notDeepEqual(medium.filters, light.filters);
+    assert.deepEqual(medium.bar, light.bar);
+    await change('invalid');
+    assert.equal((await read()).level, 'medium');
+    await page.evaluate(() => window.send('WB_OVERLAY_DISMISS'));
+    await page.waitForFunction(() => getComputedStyle(window.overlayRoot.querySelector('.wb-root'), '::after').opacity === '0');
+  });
+
+  async function createOverlayPage(t, inPageOverlayEnabled) {
     const content = path.join(root, 'src', build, 'src/content');
     const browser = await engine.launch(engine === chromium && process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
       ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {});
@@ -102,7 +182,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await page.clock.install();
     await page.setContent('<body style="background:white"><input id="draft" value="Page draft"></body>');
     await page.focus('#draft');
-    await page.evaluate(() => {
+    await page.evaluate(enabled => {
       const attach = Element.prototype.attachShadow;
       Element.prototype.attachShadow = function (options) {
         const root = attach.call(this, options);
@@ -110,13 +190,13 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         return root;
       };
       window.browser = {
-        storage: { local: { get: async () => ({ inPageOverlayEnabled: false }) } },
+        storage: { local: { get: async () => ({ inPageOverlayEnabled: enabled }) } },
         runtime: {
           onMessage: { addListener(fn) { window.onOverlayMessage = fn; } },
           sendMessage: async () => ({ ok: true, openOverlay: true, lastAnswer: 'Previous answer' }),
         },
       };
-    });
+    }, inPageOverlayEnabled);
     await page.addScriptTag({ path: path.join(content, 'completion-effects.js') });
     await page.addScriptTag({ path: path.join(content, 'overlay-ui.js') });
     const send = (type, data) => page.evaluate(msg => {
@@ -124,6 +204,81 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       window.onOverlayMessage(msg, {}, value => { response = value; });
       return response;
     }, { type, ...data });
+    return { page, send, errors };
+  }
+
+  test(`${build}: the floating bar has one mode stop between the prompt and Send`, async t => {
+    const { page, send, errors } = await createOverlayPage(t, true);
+    await send('WB_OVERLAY_DISMISS');
+    await send('WB_OVERLAY_TOGGLE');
+    await page.clock.runFor(50);
+    const press = key => page.keyboard.press(key);
+    const focused = () => page.evaluate(() => {
+      const el = window.overlayRoot.activeElement;
+      return el?.getAttribute('aria-label') || el?.textContent || el?.className;
+    });
+    const checkMode = async label => {
+      assert.equal(await focused(), label);
+      assert.deepEqual(await page.evaluate(() => {
+        const options = [...window.overlayRoot.querySelectorAll('[role="radiogroup"] [role="radio"]')];
+        return {
+          checked: options.filter(el => el.getAttribute('aria-checked') === 'true').map(el => el.textContent),
+          tabbable: options.filter(el => el.tabIndex === 0).map(el => el.textContent),
+          mode: window.__webbrainOverlayUi.getMode(),
+          followup: window.__webbrainOverlayUi.getFollowupModeLabel(),
+        };
+      }), { checked: [label], tabbable: [label], mode: label.toLowerCase(), followup: label });
+    };
+
+    await page.keyboard.insertText('Keep this draft');
+    await press('Tab');
+    await checkMode('Auto');
+    await press('ArrowRight');
+    await checkMode('Ask');
+    await press('Tab');
+    assert.equal(await focused(), 'Send');
+    await press('Tab');
+    assert.equal(await focused(), 'Attach file or image');
+    await press('Tab');
+    assert.match(await focused(), /^Voice input/);
+    await press('Shift+Tab');
+    await press('Shift+Tab');
+    await press('Shift+Tab');
+    await checkMode('Ask');
+    await press('ArrowUp');
+    await press('ArrowLeft');
+    await checkMode('Act');
+    await press('ArrowDown');
+    await checkMode('Auto');
+    await press('End');
+    await checkMode('Act');
+    await press('Home');
+    await checkMode('Auto');
+    await press('Enter');
+    await press('Shift+Tab');
+    assert.equal(await focused(), 'wb-bar-input');
+    assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getBarInputValue()), 'Keep this draft');
+    await press('Shift+Tab');
+    assert.equal(await focused(), 'Last answer');
+    assert.deepEqual(await page.evaluate(() => {
+      const root = window.overlayRoot;
+      const resume = root.activeElement;
+      return {
+        decorativeIcon: resume.querySelector('svg')?.getAttribute('aria-hidden'),
+        matchesSuggestions: resume.offsetHeight === root.querySelector('.wb-chip:not(.is-resume)').offsetHeight,
+        matchesMode: getComputedStyle(resume).borderRadius === getComputedStyle(root.querySelector('.wb-mode-pill')).borderRadius,
+        aligned: resume.offsetWidth === root.querySelector('.wb-bar-utilities').offsetWidth,
+        formMargin: getComputedStyle(root.querySelector('.wb-bar-shell')).marginBottom,
+      };
+    }), { decorativeIcon: 'true', matchesSuggestions: true, matchesMode: true, aligned: true, formMargin: '0px' });
+    await press('Enter');
+    assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getStage()), 'overlay');
+    assert.match(await page.evaluate(() => window.__webbrainOverlayUi.getOverlayBodyText()), /Previous answer/);
+    assert.deepEqual(errors, []);
+  });
+
+  test(`${build}: completion effects share the closed overlay without taking focus or dismissing an answer`, async t => {
+    const { page, send, errors } = await createOverlayPage(t, false);
     const play = effect => send('WB_COMPLETION_EFFECT', { effect });
     const host = page.locator('#webbrain-overlay-host');
     const effects = () => page.evaluate(() => Array.from(
