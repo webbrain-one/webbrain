@@ -99,7 +99,9 @@ function openView(ctx, tab) {
           },
         });
         live = page;
-        ready = page.start(size);
+        // A different tab at the same URL has its own sessionStorage.
+        // Recheck the original document after asynchronous startup, too.
+        ready = page.start(size, () => attached() ? source : null);
       }
       current = live;
       await ready;

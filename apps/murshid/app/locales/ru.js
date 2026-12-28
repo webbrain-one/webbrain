@@ -172,6 +172,7 @@ module.exports = {
   'ui.reloadTip': 'Обновить ({key})',
   'ui.stop': 'Остановить',
   'blood.view': 'Посмотреть в Blood',
+  'blood.viewTip': 'Открыть в Blood с сеансом Chromium и сохранёнными данными этого сайта',
   'blood.tab': 'Эта вкладка',
   'blood.guest': 'Гость',
   'blood.image': 'Снимок',

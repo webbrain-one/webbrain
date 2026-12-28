@@ -172,6 +172,7 @@ module.exports = {
   'ui.reloadTip': 'Επαναφόρτωση ({key})',
   'ui.stop': 'Διακοπή',
   'blood.view': 'Προβολή με Blood',
+  'blood.viewTip': 'Προβολή με το Blood με τη συνεδρία του Chromium και τα αποθηκευμένα δεδομένα αυτού του ιστότοπου',
   'blood.tab': 'Τρέχουσα καρτέλα',
   'blood.guest': 'Επισκέπτης',
   'blood.image': 'Στιγμιότυπο',

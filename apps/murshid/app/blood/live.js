@@ -4,6 +4,7 @@ const { lookup } = require('node:dns/promises');
 const { publicUrl, publicAddress } = require('./index');
 const { BloodPipe } = require('./pipe');
 const { LiveStorage } = require('./live-storage');
+const { startSiteStorage, storageDocument } = require('./site-storage');
 const { resolveInput, looksLikeHost } = require('../url');
 const HISTORY_LIMIT = 100;
 
@@ -117,7 +118,7 @@ class LivePage {
 
   call(method, data) { return this.pipe.send(method, data, this.session); }
 
-  async start(size) {
+  async start(size, source) {
     this.target = (await this.pipe.send('Target.createTarget', { url: 'about:blank' })).targetId;
     this.frame = this.target;
     this.session = (await this.pipe.send('Target.attachToTarget', { targetId: this.target, flatten: true })).sessionId;
@@ -138,6 +139,7 @@ class LivePage {
       this.storage = new LiveStorage(this.profile.origin,
         (method, data) => this.pipe.send(method, data, this.storageSession), () => this.close());
       await this.storage.start(this.profile.session);
+      await startSiteStorage(this, source);
     }
     await this.call('Fetch.enable', { patterns });
     await this.resize(size);
@@ -158,7 +160,7 @@ class LivePage {
     if (method === 'Target.targetInfoChanged' || method === 'Target.targetCreated') {
       const t = params.targetInfo;
       if (t.targetId === this.storageTarget) {
-        if (t.url && t.url !== 'about:blank') this.close();
+        if (t.url && t.url !== 'about:blank' && t.url !== this.storageURL) this.close();
       } else if (t.targetId === this.target) {
         const title = typeof t.title === 'string' ? t.title.slice(0, 256) : '';
         if (title !== this.state.title) this.update({ title });
@@ -172,6 +174,10 @@ class LivePage {
           await this.navigate(t.url);
         }
       }
+      return;
+    }
+    if (this.storageSession && session === this.storageSession) {
+      if (method === 'Fetch.requestPaused') await storageDocument(this, params);
       return;
     }
     if (session !== this.session) return;

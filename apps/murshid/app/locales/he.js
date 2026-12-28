@@ -183,6 +183,7 @@ module.exports = {
   'ui.reloadTip': 'טען מחדש ({key})',
   'ui.stop': 'עצור',
   'blood.view': 'הצגה באמצעות Blood',
+  'blood.viewTip': 'הצגה באמצעות Blood עם החיבור ל־Chromium והנתונים השמורים של האתר הזה',
   'blood.tab': 'הלשונית הנוכחית',
   'blood.guest': 'אורח',
   'blood.image': 'תמונה',

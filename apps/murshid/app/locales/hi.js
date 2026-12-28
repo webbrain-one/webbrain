@@ -172,6 +172,7 @@ module.exports = {
   'ui.reloadTip': 'फिर से लोड करें ({key})',
   'ui.stop': 'रोकें',
   'blood.view': 'Blood में देखें',
+  'blood.viewTip': 'इस साइट के Chromium सत्र और सहेजे गए डेटा के साथ Blood में देखें',
   'blood.tab': 'मौजूदा टैब',
   'blood.guest': 'अतिथि',
   'blood.image': 'स्नैपशॉट',

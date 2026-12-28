@@ -25,8 +25,10 @@ also start from **New Blood window** in the browser menu. No model is needed.
 
 **View with Blood** uses your Chromium session on the site you opened.
 Chromium handles cookies and syncs that site's `localStorage` with Blood.
-You can usually keep browsing without signing in again. Signing out in
-either engine can sign you out of both. Click **Chromium** beside the
+When the window opens, Blood also starts with a copy of the original tab's
+`sessionStorage` and [compatible IndexedDB databases](docs/engines.md#what-the-shared-session-covers).
+Changes to these two copies stay in Blood. The site may still require sign-in.
+Signing out in either engine can sign you out of both. Click **Chromium** beside the
 address to reload as a **Guest**.
 New Blood windows and other sites use guest mode. **Tab snapshot** shows
 a read-only local copy of the original Chromium page.

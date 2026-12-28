@@ -177,6 +177,7 @@ module.exports = {
   'ui.reloadTip': 'ხელახლა ჩატვირთვა ({key})',
   'ui.stop': 'შეჩერება',
   'blood.view': 'Blood-ით ნახვა',
+  'blood.viewTip': 'ნახვა Blood-ით ამ საიტის Chromium-ის სესიისა და შენახული მონაცემების გამოყენებით',
   'blood.tab': 'მიმდინარე ჩანართი',
   'blood.guest': 'სტუმარი',
   'blood.image': 'სურათი',
