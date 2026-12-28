@@ -30,35 +30,41 @@
   const isMacPlatform = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
   const VOICE_SHORTCUT_HINT = isMacPlatform ? '⌃⇧Space' : 'Ctrl+Shift+Space';
   const VOICE_PUSH_TO_TALK_HOLD_MS = 350;
+  let host = null;
+  let shadow = null;
+  let rootEl = null;
   let inPageOverlayEnabledPref = true;
+  let inPageOverlayBlur = 'medium';
   let voiceInputEnabledPref = true;
   let voiceShortcutHeld = false;
   let voiceShortcutDownAt = 0;
 
   try {
-    const syncOverlayShortcutPrefs = (stored) => {
+    const syncOverlayPrefs = (stored) => {
       if (!stored || typeof stored !== 'object') return;
       if (Object.prototype.hasOwnProperty.call(stored, 'inPageOverlayEnabled')) {
         inPageOverlayEnabledPref = stored.inPageOverlayEnabled !== false;
+      }
+      if (Object.prototype.hasOwnProperty.call(stored, 'inPageOverlayBlur')) {
+        const level = stored.inPageOverlayBlur;
+        inPageOverlayBlur = level === 'off' || level === 'light' ? level : 'medium';
+        rootEl?.setAttribute('data-bar-blur', inPageOverlayBlur);
       }
       if (Object.prototype.hasOwnProperty.call(stored, 'voiceInputEnabled')) {
         voiceInputEnabledPref = stored.voiceInputEnabled !== false;
       }
     };
-    const prefs = ['inPageOverlayEnabled', 'voiceInputEnabled'];
+    const prefs = ['inPageOverlayEnabled', 'inPageOverlayBlur', 'voiceInputEnabled'];
     const maybePromise = globalThis.browser
       ? api.storage?.local?.get?.(prefs)
-      : api.storage?.local?.get?.(prefs, syncOverlayShortcutPrefs);
+      : api.storage?.local?.get?.(prefs, syncOverlayPrefs);
     if (maybePromise && typeof maybePromise.then === 'function') {
-      maybePromise.then(syncOverlayShortcutPrefs).catch(() => {});
+      maybePromise.then(syncOverlayPrefs).catch(() => {});
     }
     api.storage?.onChanged?.addListener?.((changes, areaName) => {
       if (areaName && areaName !== 'local') return;
-      if (Object.prototype.hasOwnProperty.call(changes, 'inPageOverlayEnabled')) {
-        inPageOverlayEnabledPref = changes.inPageOverlayEnabled?.newValue !== false;
-      }
-      if (Object.prototype.hasOwnProperty.call(changes, 'voiceInputEnabled')) {
-        voiceInputEnabledPref = changes.voiceInputEnabled?.newValue !== false;
+      for (const key of prefs) {
+        if (changes[key]) syncOverlayPrefs({ [key]: changes[key].newValue });
       }
     });
   } catch { /* ignore in mocked environments without storage */ }
@@ -141,9 +147,6 @@
     return `Running ${String(name).replace(/_/g, ' ')}…`;
   }
 
-  let host = null;
-  let shadow = null;
-  let rootEl = null;
   let stage = 'idle'; // 'idle' | 'bar' | 'thinking' | 'overlay'
   let themePreference = 'auto'; // 'auto' | 'dark' | 'light'
   let resolvedTheme = 'dark';
@@ -999,6 +1002,46 @@
       }
 
       /* ── State 1: Floating Prismatic Liquid Glass Command Bar ── */
+      /* Two feathered layers soften the page progressively without filtering the controls. */
+      .wb-root[data-bar-blur="medium"] {
+        --wb-blur-soft: 3px;
+        --wb-blur-base: 14px;
+        --wb-blur-shade: rgba(12, 16, 32, 0.30);
+      }
+      .wb-root[data-bar-blur="light"] {
+        --wb-blur-soft: 1.5px;
+        --wb-blur-base: 5px;
+        --wb-blur-shade: rgba(12, 16, 32, 0.14);
+      }
+      .wb-root::before, .wb-root::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        height: min(236px, 75%);
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.22s ease;
+      }
+      .wb-root[data-bar-blur="off"]::before,
+      .wb-root[data-bar-blur="off"]::after { content: none; }
+      .wb-root[data-stage="bar"]::before,
+      .wb-root[data-stage="bar"]::after { opacity: 1; }
+      .wb-root::before {
+        background: linear-gradient(to top, var(--wb-blur-shade), transparent);
+        backdrop-filter: blur(var(--wb-blur-soft));
+        mask-image: linear-gradient(transparent, black min(120px, 52%));
+      }
+      .wb-root::after {
+        backdrop-filter: blur(var(--wb-blur-base));
+        mask-image: linear-gradient(transparent 28%, black 84%);
+      }
+      @media (max-width: 740px) {
+        .wb-root::before, .wb-root::after { height: min(320px, 85%); }
+      }
+      @media (max-width: 490px) {
+        .wb-root::before, .wb-root::after { height: min(390px, 90%); }
+      }
       .wb-command-dock {
         --wb-control-radius: 10px;
         --wb-utilities-width: 140px;
@@ -3548,6 +3591,7 @@
     rootEl.className = 'wb-root';
     rootEl.setAttribute('data-stage', 'idle');
     rootEl.setAttribute('data-wb-theme', resolvedTheme);
+    rootEl.setAttribute('data-bar-blur', inPageOverlayBlur);
     rootEl.setAttribute('data-thinking-edge', 'bottom');
     shadow.appendChild(rootEl);
     (document.documentElement || document.body)?.appendChild(host);

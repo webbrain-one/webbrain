@@ -401,6 +401,14 @@ try {
         const { page, errors } = await open(browser, build, 'settings.html', { lang });
         await page.waitForFunction(() => document.getElementById('select-auto-screenshot')?.value === 'navigation');
         assert.equal(await page.locator('#select-agent-indicator-style').inputValue(), 'random', `${build} ${lang}: activity effect defaults to random`);
+        const barBlur = page.locator('[data-panel="advanced"] #select-in-page-overlay-blur');
+        assert.equal(await barBlur.inputValue(), 'medium');
+        assert.equal(await store(page, 'inPageOverlayBlur'), undefined, 'Opening settings must not write the default');
+        assert.deepEqual(await barBlur.locator('option').allTextContents(), {
+          en: ['Off', 'Light', 'Medium (default)'],
+          tr: ['Kapalı', 'Hafif', 'Orta (varsayılan)'],
+          ar: ['متوقف', 'خفيف', 'متوسط (افتراضي)'],
+        }[lang]);
         assert.equal(await page.locator('#select-completion-effect').inputValue(), 'random', `${build} ${lang}: completion effect defaults to random`);
         assert.equal(await store(page, 'completionEffect'), undefined, `${build} ${lang}: opening settings leaves the effect unset`);
         assert.deepEqual(await tabsOf(page), SETTINGS_TABS, `${build} ${lang}: settings tabs`);
@@ -450,6 +458,11 @@ try {
       if (build === 'firefox') assert.equal(await page.locator('[data-panel="cloudbridge"] #firefox-bidi-card').count(), 1, 'firefox: the BiDi card is with Bridge');
 
       await page.locator('[data-tab="advanced"]').click();
+      const barBlur = page.getByRole('combobox', { name: 'Blur behind the floating bar' });
+      for (const level of ['off', 'medium', 'light']) {
+        await barBlur.selectOption(level);
+        assert.equal(await store(page, 'inPageOverlayBlur'), level);
+      }
       // Choosing a style is independent of the on/off switch and alert preset.
       const completionEffect = page.locator('#select-completion-effect');
       const animations = page.locator('#toggle-completion-confetti');
@@ -484,6 +497,9 @@ try {
       await page.locator('[data-tab="advanced"]').click();
       assert.equal(await helpImprove.isChecked(), true, `${build}: an explicit opt-in survives reload`);
       assert.equal(await completionEffect.inputValue(), 'aurora', `${build}: the animation survives reload`);
+      assert.equal(await barBlur.inputValue(), 'light', 'Blur level survives reload');
+      await page.evaluate(() => chrome.storage.local.set({ inPageOverlayBlur: 'invalid' }));
+      assert.equal(await barBlur.inputValue(), 'medium', 'Unknown values fall back to medium');
       await helpImprove.locator('..').click();
       await page.waitForFunction(() => window.testStore.helpImproveWebBrain === false);
       await actionGuards.locator('..').click();
