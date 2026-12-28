@@ -1,7 +1,7 @@
 {
   "name": "murshid",
   "productName": "Murshid",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Murshid — a dual-engine, AI-native browser with Chromium, Blood Browser and WebBrain.",
   "private": true,
   "main": "app/main.js",
