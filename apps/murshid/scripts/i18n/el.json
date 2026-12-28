@@ -4,20 +4,20 @@
   "locale": "el_GR",
   "strings": {
     "meta.title": {
-      "en": "Murshid (Development Preview) — the browser that knows the way",
-      "el": "Murshid (Αναπτυξιακή Προεπισκόπηση) — ο φυλλομετρητής που γνωρίζει τον δρόμο"
+      "en": "Murshid — A dual-engine, AI-native browser",
+      "el": "Murshid — Πρόγραμμα περιήγησης με δύο μηχανές, σχεδιασμένο για τεχνητή νοημοσύνη"
     },
     "meta.description": {
-      "en": "Development preview. Murshid is a Chromium browser with the WebBrain agent built in: ask about any page, hand it a task, and let your own AI plans run it from the system tray. Open source.",
-      "el": "Αναπτυξιακή προεπισκόπηση. Το Murshid είναι ένας φυλλομετρητής Chromium με ενσωματωμένο τον πράκτορα WebBrain: ρωτήστε για οποιαδήποτε σελίδα, αναθέστε του μια εργασία και αφήστε τα δικά σας πακέτα τεχνητής νοημοσύνης να τον εκτελούν από το εικονογείο του συστήματος. Ανοιχτός κώδικας."
+      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
+      "el": "Συνεχίστε την ανάγνωση στο Chromium ενώ το WebBrain ελέγχει άλλες πηγές στο Blood Browser. Διαβάζει τους δημόσιους ιστοτόπους που εγκρίνετε χωρίς να ανοίγει νέες καρτέλες ή να μοιράζεται τα cookie του Chromium."
     },
     "meta.og.title": {
-      "en": "Murshid — the browser that knows the way",
-      "el": "Murshid — ο φυλλομετρητής που γνωρίζει τον δρόμο"
+      "en": "Murshid — A dual-engine, AI-native browser",
+      "el": "Murshid — Πρόγραμμα περιήγησης με δύο μηχανές, σχεδιασμένο για τεχνητή νοημοσύνη"
     },
     "meta.og.description": {
-      "en": "A Chromium browser with WebBrain built in. Ask, plan, act — in your own tabs.",
-      "el": "Φυλλομετρητής Chromium με ενσωματωμένο το WebBrain. Ρωτήστε, σχεδιάστε, δράστε — στις δικές σας καρτέλες."
+      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
+      "el": "Συνεχίστε την ανάγνωση στο Chromium ενώ το WebBrain ελέγχει άλλες πηγές στο Blood Browser. Διαβάζει τους δημόσιους ιστοτόπους που εγκρίνετε χωρίς να ανοίγει νέες καρτέλες ή να μοιράζεται τα cookie του Chromium."
     },
     "nav.skip": {
       "en": "Skip to content",
@@ -68,12 +68,12 @@
       "el": "Κίτρινο το πάνω μέρος"
     },
     "hero.title": {
-      "en": "The browser<br>that knows<br><em>the way.</em>",
-      "el": "Ο φυλλομετρητής<br>που γνωρίζει<br><em>τον δρόμο.</em>"
+      "en": "A dual-engine,<br>AI-native<br>browser.",
+      "el": "Δύο μηχανές,<br>ένα πρόγραμμα<br>περιήγησης με ΤΝ."
     },
     "hero.lede": {
-      "en": "Murshid is a Chromium browser with <strong>WebBrain</strong> inside. Ask about the page in front of you, or hand it a task. It reads, clicks and types in your own tabs while you watch, and runs on the AI plans you already pay for.",
-      "el": "Το Murshid είναι ένας φυλλομετρητής Chromium με μέσα το <strong>WebBrain</strong>. Ρωτήστε για τη σελίδα που έχετε μπροστά σας ή αναθέστε του μια εργασία. Διαβάζει, κάνει κλικ και πληκτρολογεί στις δικές σας καρτέλες ενώ εσείς παρακολουθείτε, και λειτουργεί με τα πακέτα τεχνητής νοημοσύνης για τα οποία ήδη πληρώνετε."
+      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
+      "el": "Συνεχίστε την ανάγνωση στο <strong>Chromium</strong> ενώ το WebBrain ελέγχει άλλες πηγές στο <strong>Blood Browser</strong>. Διαβάζει τους δημόσιους ιστοτόπους που εγκρίνετε χωρίς να ανοίγει νέες καρτέλες ή να μοιράζεται τα cookie του Chromium."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -92,8 +92,12 @@
       "el": "Αποκτήστε το Murshid"
     },
     "hero.meet": {
-      "en": "Meet WebBrain",
-      "el": "Γνωρίστε το WebBrain"
+      "en": "How the engines work",
+      "el": "Πώς λειτουργούν οι δύο μηχανές"
+    },
+    "engines.preview": {
+      "en": "Blood Browser is available from source. The current installers use Chromium only.",
+      "el": "Το Blood Browser διατίθεται μέσω του πηγαίου κώδικα. Τα τρέχοντα πακέτα εγκατάστασης χρησιμοποιούν μόνο το Chromium."
     },
     "hero.arcLink": {
       "en": "Switching from Arc?",
@@ -128,12 +132,12 @@
       "el": "Όσα κουβαλά ο οδηγός"
     },
     "carries.title": {
-      "en": "A whole browser,<br><em>and a mind for it.</em>",
-      "el": "Ένας πλήρης φυλλομετρητής,<br><em>με μυαλό μέσα του.</em>"
+      "en": "Check the source.<br><em>Keep your place.</em>",
+      "el": "Ελέγξτε την πηγή.<br><em>Συνεχίστε την ανάγνωση.</em>"
     },
     "carries.lede": {
-      "en": "Organize your tabs and ask WebBrain for help without leaving the page.",
-      "el": "Οργανώστε τις καρτέλες σας και ζητήστε βοήθεια από το WebBrain απευθείας στη σελίδα."
+      "en": "Reading a news story in Chromium? Ask WebBrain to check a figure against the original report. Blood Browser can read it on a public site you approve while you stay on the article.",
+      "el": "Διαβάζετε μια είδηση στο Chromium; Ζητήστε από το WebBrain να συγκρίνει έναν αριθμό με την αρχική έκθεση. Το Blood Browser μπορεί να διαβάσει την έκθεση σε δημόσιο ιστότοπο που εγκρίνατε όσο εσείς συνεχίζετε το άρθρο."
     },
     "card1.num": {
       "en": "#1 Browse",
@@ -744,24 +748,24 @@
       "el": "Αρχική"
     },
     "footer.short": {
-      "en": "GPL-3.0-or-later · Open source Chromium browser with WebBrain built in.",
-      "el": "GPL-3.0-or-later · Φυλλομετρητής Chromium ανοιχτού κώδικα με ενσωματωμένο WebBrain."
+      "en": "GPL-3.0-or-later · A dual-engine, AI-native browser",
+      "el": "GPL-3.0-or-later · Πρόγραμμα περιήγησης με δύο μηχανές, σχεδιασμένο για τεχνητή νοημοσύνη"
     },
     "docs.meta.title": {
-      "en": "Murshid Docs — Layouts, ⌘T WebBrain, Adblock &amp; Local MCP",
-      "el": "Τεκμηρίωση Murshid — Διατάξεις, ⌘T WebBrain, Adblock &amp; Τοπικό MCP"
+      "en": "Murshid Docs — Chromium, Blood Browser, WebBrain &amp; MCP",
+      "el": "Τεκμηρίωση Murshid — Chromium, Blood Browser, WebBrain &amp; MCP"
     },
     "docs.meta.description": {
-      "en": "Complete guide to Murshid: switching between Classic Chrome and Arc Sidebar, WebBrain in ⌘T, Tab Sleeping, HTTPS-Only, Adblock modes, and connecting external agents via Local MCP (--mcp).",
-      "el": "Πλήρης οδηγός Murshid: εναλλαγή Chrome και Arc, WebBrain στο ⌘T, Ύπνος Καρτελών, HTTPS-Only, Adblock και Τοπικό MCP (--mcp)."
+      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
+      "el": "Συνεχίστε την ανάγνωση στο Chromium ενώ το WebBrain ελέγχει άλλες πηγές στο Blood Browser. Διαβάζει τους δημόσιους ιστοτόπους που εγκρίνετε χωρίς να ανοίγει νέες καρτέλες ή να μοιράζεται τα cookie του Chromium."
     },
     "docs.meta.og.title": {
       "en": "Murshid Docs &amp; Agent Guide",
       "el": "Τεκμηρίωση Murshid &amp; Οδηγός Agents"
     },
     "docs.meta.og.description": {
-      "en": "Classic Chrome or Arc Sidebar, WebBrain inside ⌘T, Strict Adblock, HTTPS-Only, and local Unix-socket MCP control.",
-      "el": "Κλασικός Chrome ή Arc, WebBrain στο ⌘T, Αυστηρό Adblock, HTTPS-Only και τοπικός έλεγχος MCP."
+      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
+      "el": "Συνεχίστε την ανάγνωση στο Chromium ενώ το WebBrain ελέγχει άλλες πηγές στο Blood Browser. Διαβάζει τους δημόσιους ιστοτόπους που εγκρίνετε χωρίς να ανοίγει νέες καρτέλες ή να μοιράζεται τα cookie του Chromium."
     },
     "docs.hero.eyebrow": {
       "en": "Reference &amp; Agents",
@@ -772,8 +776,8 @@
       "el": "Μέσα στον <em>Murshid.</em>"
     },
     "docs.hero.lede": {
-      "en": "How Murshid combines familiar Chromium browsing, optional Arc workspaces, <code>⌘T</code> WebBrain integration, built-in protection, and opt-in Local MCP control for external agents.",
-      "el": "Πώς ο Murshid συνδυάζει οικεία περιήγηση Chromium, προαιρετικούς χώρους Arc, ενσωμάτωση WebBrain στο <code>⌘T</code>, προστασία και τοπικό MCP."
+      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
+      "el": "Συνεχίστε την ανάγνωση στο <strong>Chromium</strong> ενώ το WebBrain ελέγχει άλλες πηγές στο <strong>Blood Browser</strong>. Διαβάζει τους δημόσιους ιστοτόπους που εγκρίνετε χωρίς να ανοίγει νέες καρτέλες ή να μοιράζεται τα cookie του Chromium."
     },
     "docs.hero.ctaMcp": {
       "en": "Local MCP setup",
@@ -810,6 +814,34 @@
     "docs.toc.shortcuts": {
       "en": "Keyboard shortcuts",
       "el": "Συντομεύσεις πληκτρολογίου"
+    },
+    "engines.chromium": {
+      "en": "Your tabs, signed-in sessions and actions stay in Chromium. Open a source there to check it yourself or take over a task.",
+      "el": "Οι καρτέλες, οι συνδέσεις και οι ενέργειές σας παραμένουν στο Chromium. Ανοίξτε εκεί μια πηγή για να την ελέγξετε ή να αναλάβετε την εργασία."
+    },
+    "engines.platforms": {
+      "en": "This experimental engine has not had a security audit. Use only trusted public sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
+      "el": "Η πειραματική μηχανή δεν έχει περάσει έλεγχο ασφαλείας. Χρησιμοποιήστε μόνο έμπιστους δημόσιους ιστοτόπους. Απαιτείται macOS 15 ή νεότερο σε Apple silicon ή Linux x64 ή arm64 με Bubblewrap."
+    },
+    "engines.add": {
+      "en": "In <code>murshid://settings</code>, add <code>https://example.com</code> under Background research. Select Test to see the title and character count.",
+      "el": "Στη σελίδα <code>murshid://settings</code> προσθέστε το <code>https://example.com</code> στην ενότητα «Έρευνα στο παρασκήνιο». Επιλέξτε «Δοκιμή» για τον τίτλο και τον αριθμό χαρακτήρων."
+    },
+    "engines.ask": {
+      "en": "From a different tab, try <code>/ask Use research_url to read https://example.com/ and tell me which engine you used.</code>",
+      "el": "Δοκιμάστε σε άλλη καρτέλα. <code>/ask Διάβασε το https://example.com/ με το research_url και πες μου ποια μηχανή χρησιμοποίησες.</code>"
+    },
+    "engines.stop": {
+      "en": "Select the stop button next to <strong>Blood</strong> in the address bar to cancel all current Blood reads.",
+      "el": "Πατήστε το κουμπί διακοπής δίπλα στο <strong>Blood</strong> στη γραμμή διευθύνσεων για να ακυρώσετε όλες τις τρέχουσες αναγνώσεις."
+    },
+    "engines.route": {
+      "en": "WebBrain can use Blood for <code>research_url</code> on that exact HTTPS site. Approved local MCP clients can use <code>research_read</code>. Leave out query strings and fragments. Remove the site to stop reads and revoke access.",
+      "el": "Το WebBrain μπορεί να χρησιμοποιεί το Blood για το <code>research_url</code> στον συγκεκριμένο ιστότοπο HTTPS. Οι εγκεκριμένοι τοπικοί πελάτες MCP μπορούν να καλούν το <code>research_read</code>. Παραλείψτε το ερώτημα και το τμήμα της διεύθυνσης. Αφαιρέστε τον ιστότοπο για να σταματήσουν οι αναγνώσεις και να ανακληθεί η πρόσβαση."
+    },
+    "engines.failure": {
+      "en": "Other WebBrain research uses Chromium. If a Blood read fails, Murshid reports the failure without retrying with your session.",
+      "el": "Για τις υπόλοιπες αναζητήσεις το WebBrain χρησιμοποιεί το Chromium. Αν η ανάγνωση μέσω Blood αποτύχει, το Murshid αναφέρει το σφάλμα χωρίς να δοκιμάσει ξανά με τη συνεδρία σας."
     },
     "docs.layouts.num": {
       "en": "01 · Arrangement",
@@ -944,8 +976,8 @@
       "el": "<strong>Ορατό κουμπί Διακοπής:</strong> ενέργειες τροποποίησης εμφανίζουν το <em>“&lt;Agent&gt; is using Murshid”</em> με άμεσο κουμπί <strong>Διακοπή</strong>."
     },
     "docs.mcp.toolsTitle": {
-      "en": "Exposed MCP tools (19)",
-      "el": "Διαθέσιμα εργαλεία MCP (19)"
+      "en": "Exposed MCP tools (20)",
+      "el": "Διαθέσιμα εργαλεία MCP (20)"
     },
     "docs.keys.num": {
       "en": "06 · Reference",

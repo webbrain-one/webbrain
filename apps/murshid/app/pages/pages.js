@@ -242,7 +242,67 @@
       $('layout-arc').classList.toggle('selected', mode === 'arc');
     };
 
-    api.settings().then(({ values, searchEngines, languages, historyCount, mcpSocketPath }) => {
+    const showResearch = (blood) => {
+      if (!blood) return;
+      $('research').hidden = false;
+      $('blood-version').textContent = blood.version || t('page.settings.bloodUnavailable');
+      const form = $('blood-form');
+      form.hidden = !blood.version;
+      const input = $('blood-origin');
+      const renderSites = sites => {
+        $('blood-sites').replaceChildren(...sites.map(origin => {
+          const row = document.createElement('div');
+          row.className = 'sub-item';
+          const site = document.createElement('span');
+          site.dir = 'ltr';
+          site.textContent = origin;
+          const receipt = document.createElement('small');
+          receipt.setAttribute('role', 'status');
+          receipt.dir = 'auto';
+          site.append(receipt);
+          const preview = document.createElement('button');
+          preview.className = 'button';
+          preview.textContent = t('page.settings.bloodTest');
+          preview.addEventListener('click', async () => {
+            preview.disabled = true;
+            receipt.textContent = '…';
+            const page = await api.bloodPreview(origin).catch(() => null);
+            receipt.textContent = page
+              ? [page.title, t('page.settings.bloodRead', { count: count.format(page.length) })].filter(Boolean).join(' · ')
+              : t('page.settings.bloodFailed');
+            preview.disabled = false;
+          });
+          const remove = document.createElement('button');
+          remove.className = 'button';
+          remove.textContent = t('page.settings.mcpForget');
+          remove.addEventListener('click', async () => {
+            const updated = await api.bloodSite(origin, false);
+            if (updated) renderSites(updated);
+          });
+          row.append(site);
+          if (blood.version) row.append(preview);
+          row.append(remove);
+          return row;
+        }));
+      };
+      renderSites(blood.sites);
+      if (!blood.version) return;
+      input.addEventListener('input', () => input.setCustomValidity(''));
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const sites = await api.bloodSite(input.value.trim(), true);
+        if (!sites) {
+          input.setCustomValidity(t('page.settings.bloodInvalid'));
+          input.reportValidity();
+          return;
+        }
+        renderSites(sites);
+        form.reset();
+      });
+    };
+
+    api.settings().then(({ values, searchEngines, languages, historyCount, mcpSocketPath, blood }) => {
+      showResearch(blood);
       updateLayoutButtons(values.layoutMode);
       $('layout-chrome').addEventListener('click', () => {
         api.setSetting('layoutMode', 'chrome');
@@ -387,6 +447,7 @@
       };
       set('version', info.version);
       set('chrome', info.chrome);
+      set('blood', info.blood || t('page.settings.bloodUnavailable'));
       set('electron', info.electron);
       set('platform', info.platform);
       set('profile', info.profile);

@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Документация Murshid — Раскладки, ⌘T WebBrain, Блокировщик и Локальный MCP</title>
-<meta name="description" content="Полное руководство по Murshid: переключение Chrome и Arc, WebBrain в ⌘T, сон вкладок, HTTPS-Only, блокировка рекламы и локальный MCP (--mcp).">
+<title>Документация Murshid — Chromium, Blood Browser, WebBrain &amp; MCP</title>
+<meta name="description" content="Читайте в Chromium, пока WebBrain проверяет другие источники в Blood Browser. Он читает разрешённые вами общедоступные сайты, не открывая новых вкладок и не передавая файлы cookie Chromium.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   try {
@@ -16,7 +16,7 @@
   } catch {}
 </script>
 <meta property="og:title" content="Документация Murshid и руководство по агентам">
-<meta property="og:description" content="Классический Chrome или панель Arc, WebBrain в ⌘T, Строгий режим, HTTPS-Only и локальный сокет MCP.">
+<meta property="og:description" content="Читайте в Chromium, пока WebBrain проверяет другие источники в Blood Browser. Он читает разрешённые вами общедоступные сайты, не открывая новых вкладок и не передавая файлы cookie Chromium.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/ru/docs/">
@@ -103,7 +103,7 @@
   <div class="subhero-inner">
     <p class="eyebrow">Справочник и Агенты</p>
     <h1 id="docs-hero-title">Внутри <em>Murshid.</em></h1>
-    <p class="lede">Как Murshid объединяет привычный Chromium, опциональные пространства Arc, интеграцию WebBrain в <code>⌘T</code>, защиту и локальный MCP для агентов.</p>
+    <p class="lede">Читайте в <strong>Chromium</strong>, пока WebBrain проверяет другие источники в <strong>Blood Browser</strong>. Он читает разрешённые вами общедоступные сайты, не открывая новых вкладок и не передавая файлы cookie Chromium.</p>
     <div class="cta">
       <a class="button" href="#mcp"><span>Настройка локального MCP</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="../arc/">Переходите с Arc?</a>
@@ -117,6 +117,7 @@
   <aside class="docs-toc" aria-label="Documentation sections">
     <h2>Содержание</h2>
     <ul>
+      <li><a href="#engines">Как работают два движка</a></li>
       <li><a href="#layouts">Раскладки Chrome и Arc</a></li>
       <li><a href="#command-bar">Командная строка и WebBrain</a></li>
       <li><a href="#tabs">Вкладки, Сон, Peek и Boost</a></li>
@@ -127,6 +128,22 @@
   </aside>
 
   <div class="docs-main">
+    <section class="doc-card" id="engines">
+      <h2>Как работают два движка</h2>
+      <p><a href="../#source">Blood Browser доступен при запуске из исходного кода. В текущих установщиках есть только Chromium.</a></p>
+      <h3 lang="en">Chromium</h3>
+      <p>Ваши вкладки, сеансы и действия остаются в Chromium. Откройте источник там, чтобы проверить его или продолжить работу самостоятельно.</p>
+      <h3 lang="en">Blood Browser</h3>
+      <p>Этот экспериментальный движок не проходил аудит безопасности. Используйте только проверенные общедоступные сайты. Требуется macOS 15 или новее на Apple silicon либо Linux x64 или arm64 с Bubblewrap.</p>
+      <ol>
+        <li>В разделе «Фоновое исследование» на странице <code>murshid://settings</code> добавьте <code>https://example.com</code>. Нажмите «Проверить», чтобы увидеть заголовок и количество символов.</li>
+        <li>Попробуйте в другой вкладке. <code>/ask Прочитай https://example.com/ с помощью research_url и скажи, какой движок ты использовал.</code></li>
+        <li>Чтобы остановить все текущие чтения, нажмите кнопку остановки рядом с <strong>Blood</strong> в адресной строке.</li>
+        <li>На этом конкретном HTTPS-сайте WebBrain может использовать Blood для <code>research_url</code>. Одобренным локальным клиентам MCP доступен <code>research_read</code>. Указывайте адрес без параметров запроса и фрагмента. Удалите сайт из списка, чтобы остановить чтение и отозвать разрешение.</li>
+      </ol>
+      <p>Для остальных исследований WebBrain использует Chromium. Если Blood не сможет прочитать страницу, Murshid сообщит об ошибке без повторной попытки в вашем сеансе.</p>
+    </section>
+
     <section class="doc-card" id="layouts">
       <p class="num">01 · Раскладка</p>
       <h2>Классический Chrome или Панель Arc</h2>
@@ -194,10 +211,10 @@
         <li><strong>Кнопка Стоп на виду:</strong> изменяющие действия показывают плавающую плашку <em>«&lt;Agent&gt; is using Murshid»</em> с мгновенной кнопкой <strong>Остановить</strong>.</li>
       </ul>
 
-      <h3>Доступные MCP-инструменты (19)</h3>
+      <h3>Доступные MCP-инструменты (20)</h3>
       <ul class="tool-pills">
         <li>tabs_list</li><li>tab_open</li><li>tab_focus</li><li>tab_close</li><li>tab_move</li><li>group_create</li>
-        <li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
+        <li>research_read</li><li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
         <li>page_screenshot</li><li>page_console</li><li>page_network</li><li>page_batch</li><li>permissions_pending</li>
         <li>page_eval</li><li>history_search</li>
       </ul>
@@ -242,7 +259,7 @@
       <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
       <a href="https://webbrain.one/privacy">Конфиденциальность</a>
     </nav>
-    <p>GPL-3.0-or-later · Браузер Chromium с открытым кодом и встроенным WebBrain.</p>
+    <p>GPL-3.0-or-later · Браузер с двумя движками и встроенным ИИ</p>
   </div>
 </footer>
 

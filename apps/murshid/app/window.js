@@ -644,6 +644,7 @@ class MurshidWindow {
       }),
       panel: this.panelGeometry ? { ...this.panelGeometry, title: /^chrome-extension:/.test(panelTitle) ? 'WebBrain' : panelTitle } : null,
       webBrain: this.incognito ? { loaded: false, version: null, icon: null } : this.ctx.webBrainInfo(),
+      researchCount: this.incognito ? 0 : (this.ctx.blood?.jobs.size || 0),
       downloads: this.ctx.downloads?.summary() || null,
       updates: this.ctx.updates?.snapshot() || null,
       adblock: this.ctx.adblockSite?.(this.activeTab) || null,

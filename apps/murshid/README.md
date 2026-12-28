@@ -6,18 +6,35 @@
 
 <p align="center">
   <em>Mürşid</em> (Ottoman Turkish, from Arabic مرشد): one who shows the way.<br>
-  An open-source Chromium browser, built on Electron, with WebBrain built in.
+  A dual-engine, AI-native browser built around WebBrain.
 </p>
 
 <p align="center">
   <a href="https://murshid.one">Website</a> ·
   <a href="https://murshid.one/arc/">For Arc users</a> ·
+  <a href="docs/engines.md">Chromium &amp; Blood Browser</a> ·
   <a href="docs/agents.md">Agents &amp; Local MCP</a> ·
   <a href="https://webbrain.one">WebBrain</a> ·
   <a href="../../LICENSE">GPL-3.0-or-later</a>
 </p>
 
-Murshid is a Chromium browser, built on Electron, with WebBrain built in:
+Keep reading in your current tab while WebBrain checks another source.
+Electron's **Chromium** runs your tabs, signed-in sessions, extensions and
+interactive tasks. **Blood Browser** renders approved public pages in the
+background without opening tabs or sharing your Chromium cookies.
+
+**Source preview.** The 0.1.12 installers use Chromium only. On Apple Silicon
+with macOS 15+ or Linux x64/arm64 with Bubblewrap, [run from source](#run-it)
+and add a trusted HTTPS site in **Settings → Background research**. The list
+starts empty. See [how the engines work](docs/engines.md) for a one-minute
+test, routing rules, limitations and the security model.
+
+The address bar shows **Blood** during a read. Select its stop button to
+end active Blood reads without changing site permissions. Address bar
+prompts open the docked panel beside your page. The WebBrain button
+respects your preference for the in-page overlay.
+
+## Browser features
 
 - **Classic Chrome or Arc Sidebar, your choice.** Pick **Classical Chrome** or
   **Arc Sidebar** on first launch, or flip anytime with one click in
@@ -32,8 +49,8 @@ Murshid is a Chromium browser, built on Electron, with WebBrain built in:
   `Shift+Click` Peek previews (`app/peek.js`), isolated Incognito windows
   (`Cmd/Ctrl+Shift+N`), and standalone app windows.
 - **WebBrain preinstalled.** The extension in `../../src/chrome` is loaded into
-  every non-incognito profile. The toolbar's WebBrain button opens its docked,
-  resizable side panel, or you can invoke WebBrain right from `⌘T` / `⌘L` using
+  every non-incognito profile. The toolbar's WebBrain button opens its overlay
+  or side panel. You can also invoke WebBrain right from `⌘T` / `⌘L` using
   `@`, `?`, `/ask`, or `/act` (and see a floating Agent Toast with one-click
   **Stop** whenever an agent mutates a page).
 - **WebBrain's new tab page preinstalled**, and switched on for new profiles.
@@ -316,6 +333,7 @@ adds `tabs`, `windows`, `action`, `contextMenus`, `cookies`, `notifications`,
 | `chrome.tabGroups`, `chrome.tabs.group` | Full group state, colors, titles, collapse state, and chrome UI chips in both the horizontal strip and Arc sidebar. |
 | `chrome.identity.launchWebAuthFlow` | A sign-in window that stops at `https://<id>.chromiumapp.org/`. |
 | `chrome.search.query` | Murshid's search engine setting. |
+| `chrome.murshidResearch` | Murshid-specific bridge for WebBrain's service worker. The main process checks the source tab, session and site before running Blood. |
 | `chrome.runtime.getContexts`, `runtime.lastError` | Answers for side panels and offscreen documents; `lastError` set for Murshid's own callback APIs. |
 
 `preload-pre.js` runs in extension workers and pages before
@@ -336,6 +354,7 @@ server (`--mcp`), see [External Agents & Local MCP](docs/agents.md).
 ```
 app/
   main.js             startup, sessions, incognito/app windows, IPC, MCP wiring
+  blood/              site grants, public page extraction and process isolation
   window.js           browser window: horizontal strip / Arc sidebar, tabs, panel
   tab.js              one tab (WebContentsView), sleep/discard, Boost injection
   tab-sleep.js        30m freeze / 4h discard policy and keep-awake guards
@@ -571,6 +590,10 @@ endpoint. The counts appear on the Murshid tab of `api.webbrain.one/stats`.
 ## Licence
 
 GPL-3.0-or-later, like WebBrain. electron-chrome-extensions is MIT.
+
+[Blood Browser](https://github.com/context-dot-dev/blood-browser) is MIT.
+Builds that include the native executable also ship its `LICENSE` and
+`NOTICES.txt` under `resources/blood/`.
 
 Ghostery's adblocker packages (`@ghostery/adblocker`,
 `@ghostery/adblocker-electron-preload` and the `@ghostery/*` and `@remusao/*`

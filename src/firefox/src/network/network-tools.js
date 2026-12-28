@@ -2407,7 +2407,10 @@ export function fitResearchResult(result, opts = {}) {
   const links = Array.isArray(result.links) ? result.links : [];
   const page = {
     success: true,
-    ...BACKGROUND_TAB_RETRIEVAL,
+    ...(result.retrieval === 'headless' ? {
+      retrieval: 'headless', engine: 'Blood Browser', activeTabChanged: false,
+      visibleTabOpened: false, backgroundTabOpened: false, browserCookiesShared: false,
+    } : BACKGROUND_TAB_RETRIEVAL),
     // A giant URL must not crowd out the read or become a different URL.
     ...(url.length <= 2048 && JSON.stringify(url).length <= 2048 ? { url } : { urlOmitted: true }),
     title: title.slice(0, 256),
@@ -2455,6 +2458,8 @@ export function recordBackgroundRead(reads, name, args, result) {
   const directGet = String(args?.method || 'GET').trim().toUpperCase() === 'GET'
     && !(args?.replayRequestId || args?.apiReplayRequestId || result.replayContext);
   const retrieval = name === 'fetch_url' && directGet && result.retrieval === 'background_fetch' && result.visibleTabOpened === false ? 'background_fetch'
+    : name === 'research_url' && result.retrieval === 'headless' && result.engine === 'Blood Browser'
+      && result.backgroundTabOpened === false && result.browserCookiesShared === false ? 'headless'
     : name === 'research_url' && result.retrieval === 'background_tab' && result.backgroundTabActivated === false ? 'background_tab' : '';
   let host = '';
   try {
@@ -2482,11 +2487,15 @@ export function backgroundReadNote(reads, { activeTabUnchanged = false } = {}) {
     return shown.length > 1 ? `${shown.slice(0, -1).join(', ')} and ${shown[shown.length - 1]}` : shown[0];
   };
   const fetched = list.filter(read => read?.retrieval === 'background_fetch').map(read => read.host);
+  const headless = list.filter(read => read?.retrieval === 'headless').map(read => read.host);
   const tabbed = list.filter(read => read?.retrieval === 'background_tab');
   const tabs = tabbed.reduce((sum, read) => sum + (Number(read.count) || 1), 0);
   const lines = [];
   if (fetched.length) {
     lines.push(`Read in the background from ${sites(fetched)}: fetched directly, without opening a tab${activeTabUnchanged === true ? ' or changing your active tab' : ''}.`);
+  }
+  if (headless.length) {
+    lines.push(`Read ${sites(headless)} with Blood Browser in the background, without opening a tab or sharing Chromium cookies.`);
   }
   if (tabbed.length) {
     lines.push(tabs === 1

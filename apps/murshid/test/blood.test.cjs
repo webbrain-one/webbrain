@@ -1,0 +1,190 @@
+'use strict';
+
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { BloodBrowser, publicAddress, siteOrigin, publicUrl, installation } = require('../app/blood');
+const { McpServer } = require('../app/mcp/server');
+const network = import('../../../src/chrome/src/network/network-tools.js');
+const origin = 'https://example.com';
+const target = origin + '/guide';
+const sample = {
+  title: 'Public guide', text: 'Chapter 1\n' + 'a'.repeat(18000) + ' End.',
+  url: target, links: [{ text: 'About', href: '/about' }, { text: 'Danger', href: 'javascript:alert(1)' }],
+};
+function fixture(options = {}) {
+  const data = { bloodSites: [], mcpEnabled: true, mcpApprovedClients: { Test: { decision: 'allow' } } };
+  const settings = { get: k => data[k], set: (k, v) => { data[k] = v; }, flush() {} };
+  const engine = new BloodBrowser({
+    settings, engine: {}, resolve: async () => [{ address: '93.184.216.34' }], run: async () => sample, ...options,
+  });
+  return engine;
+}
+
+test('site grants require an exact public HTTPS origin and never include paths or subdomains', async () => {
+  const engine = fixture();
+  for (const input of [null, 'http://example.com', origin + '/private', origin + '/?secret=1',
+    origin + '/private/..', origin + '/%2e', 'https:///example.com',
+    'https://user@example.com', 'https://127.1', 'https://[::1]', 'https://foo.internal',
+    'https://192.168.0.1', 'https://example.com:8443', 'https://localhost', 'file:///etc/hosts',
+    'https://metadata.google.internal', 'https://test.local', 'https://*.example.com', 'https://metadata.azure.com']) {
+    assert.equal(siteOrigin(input), null, String(input));
+    assert.equal(engine.setSite(input, true), null);
+  }
+  assert.equal(await engine.read(target), null);
+  assert.deepEqual(engine.setSite('https://EXAMPLE.com/', true), [origin]);
+  assert.equal(await engine.read('https://docs.example.com/'), null);
+  assert.equal(await engine.read(target + '#token'), null);
+  assert.equal(await engine.read(target + '?key=123'), null);
+  const page = await engine.read(target);
+  assert.deepEqual(page.links, [{ text: 'About', href: origin + '/about' }]);
+  assert.equal(page.title, 'Public guide');
+  assert.equal(publicUrl('https://example.com/a"quote').pathname, '/a%22quote');
+  assert.deepEqual(engine.setSite(origin, false), []);
+  assert.equal(await engine.read(target), null);
+  engine.setSite(origin, true);
+  engine.engine = null;
+  assert.deepEqual(engine.setSite(origin, false), [], 'revocation survives a missing installation');
+  assert.equal(engine.setSite(origin, true), null);
+  assert.equal(installation(null, 'win32', 'x64'), null);
+  assert.equal(installation(null, 'darwin', 'x64'), null);
+});
+
+test('mixed private DNS, engine errors, malformed pages and changed origins fail without data', async () => {
+  for (const address of ['0.0.0.0', '127.1.2.3', '192.168.1.1', '10.1.2.3', '172.16.0.1', '100.64.0.2',
+    '169.254.169.254', '::1', '::ffff:127.0.0.1', 'fc00::1', 'fe80::1', '224.0.0.1', 'bogus',
+    '2::1', '2001:0db8::1', '2002:7f00:1::', '2001::1', '3fff::123']) {
+    assert.equal(publicAddress(address), false, address);
+  }
+  assert.equal(publicAddress('2606:4700:4700::1111'), true);
+  let calls = 0;
+  const engine = fixture({ resolve: async () => [{ address: '8.8.8.8' }, { address: '::1' }], run() { calls++; } });
+  engine.setSite(origin, true);
+  assert.deepEqual(await engine.read(target), { failed: true });
+  assert.equal(calls, 0);
+  for (const value of [null, { ...sample, url: 'https://other.org/x' }, { ...sample, url: target + '?token=1' },
+    { ...sample, text: '' }, { ...sample, text: 'x'.repeat(256001) }, { ...sample, links: 'bad' }]) {
+    const browser = fixture({ run: async () => value });
+    browser.setSite(origin, true);
+    assert.deepEqual(await browser.read(target), { failed: true });
+  }
+});
+
+test('the four read slots, deadlines and revocation apply across clients', async () => {
+  const engine = fixture({ run: (_, __, signal) => new Promise(resolve => signal.addEventListener('abort', resolve)) });
+  engine.setSite(origin, true);
+  const reads = Array.from({ length: 4 }, () => engine.read(target));
+  assert.deepEqual(await engine.read(target), { failed: true });
+  await new Promise(resolve => setImmediate(resolve));
+  engine.setSite(origin, false);
+  for (const read of reads) assert.deepEqual(await read, { cancelled: true });
+  assert.equal(engine.jobs.size, 0);
+  engine.setSite(origin, true);
+  assert.deepEqual(await engine.read(target, { timeoutMs: 5 }), { failed: true });
+  assert.equal(engine.jobs.size, 0);
+});
+
+test('WebBrain uses the existing research gate, pagination, links, and accurate headless receipts', async t => {
+  const net = await network;
+  const engine = fixture();
+  engine.setSite(origin, true);
+  let reads = 0;
+  const old = global.chrome;
+  t.after(() => { global.chrome = old; });
+  global.chrome = { murshidResearch: { read: args => { reads++; return engine.read(args.url); } } };
+  const opts = { sourceTabId: 7, maxChars: 1000 };
+  const page = await net.researchUrl(target, opts);
+  assert.equal(page.success, true, page.error);
+  assert.equal(page.retrieval, 'headless');
+  assert.equal(page.engine, 'Blood Browser');
+  assert.equal(page.backgroundTabOpened, false);
+  assert.equal(page.activeTabChanged, false);
+  assert.equal(page.browserCookiesShared, false);
+  assert.equal(page.nextOffset, 1000);
+  assert.equal(page.originalLength, sample.text.length);
+  assert.equal(page.text, sample.text.slice(0, 1000));
+  assert.equal((await net.researchUrl(target, { ...opts, offset: page.nextOffset })).text, sample.text.slice(1000, 2000));
+  const matches = await net.researchUrl(target, { ...opts, find: 'End.' });
+  assert.ok(matches.matches.length);
+  const note = net.backgroundReadNote(net.recordBackgroundRead([], 'research_url', {}, page));
+  assert.match(note, /Blood Browser/);
+  assert.doesNotMatch(note, /guide|asked the browser to close/);
+  const blocked = await net.researchUrl('https://169.254.169.254/', opts);
+  assert.equal(blocked.success, false);
+  assert.equal(reads, 3);
+});
+
+test('failed and stopped Blood reads do not reopen with Chromium cookies, unapproved sites use Chromium', async t => {
+  const net = await network;
+  const old = global.chrome;
+  t.after(() => { global.chrome = old; });
+  let created = 0;
+  const opts = { sourceTabId: 7 };
+  const api = { read: async () => ({ failed: true }) };
+  global.chrome = { murshidResearch: api, tabs: {
+    get: async () => ({ id: 7 }), create: async () => { created++; throw Error('Chromium route'); },
+  } };
+  assert.match((await net.researchUrl(target, opts)).error, /Blood Browser/);
+  const controller = new AbortController();
+  let dispatched;
+  let cancelled;
+  api.read = ({ id }) => { dispatched = id; return new Promise(() => {}); };
+  api.cancel = async id => { cancelled = id; };
+  const read = net.researchUrl(target, { ...opts, abortSignal: controller.signal });
+  await new Promise(resolve => setImmediate(resolve));
+  controller.abort();
+  assert.equal((await read).cancelled, true);
+  assert.ok(dispatched);
+  assert.equal(dispatched, cancelled);
+  assert.equal(created, 0);
+  api.read = async () => undefined;
+  assert.match((await net.researchUrl(target, opts)).error, /Chromium route/);
+  assert.equal(created, 1);
+});
+
+test('Local MCP checks client consent and site approval, paginates, and never opens a tab', async () => {
+  const blood = fixture();
+  const server = new McpServer({ blood, settings: blood.settings, ses: { isPersistent: () => true } },
+    { requestApproval: async () => false });
+  const call = (clientName, offset = 0) => server.handleRpc({ method: 'tools/call', id: 1,
+    params: { name: 'research_read', arguments: { url: target, offset } } }, { clientName, initialized: true });
+  assert.equal((await call('Other')).error.code, -32001);
+  assert.equal((await call('Test')).result.isError, true);
+  blood.setSite(origin, true);
+  const first = JSON.parse((await call('Test')).result.content[0].text);
+  assert.equal(first.untrusted, true);
+  assert.equal(first.nextOffset, 12000);
+  const second = JSON.parse((await call('Test', first.nextOffset)).result.content[0].text);
+  assert.equal(first.text + second.text, sample.text);
+  assert.equal(second.nextOffset, null);
+});
+
+test('closing or revoking one MCP client cancels only its own reads', async () => {
+  const { EventEmitter } = require('node:events');
+  const blood = fixture({ run: (_, __, signal) => new Promise(resolve => signal.addEventListener('abort', resolve)) });
+  const server = new McpServer({ blood, settings: blood.settings, ses: { isPersistent: () => true } });
+  blood.setSite(origin, true);
+  blood.settings.get('mcpApprovedClients').Second = { decision: 'allow' };
+  const socket = new EventEmitter();
+  server.handleConnection(socket);
+  const start = (clientName, socket) => server.callTool('research_read', { url: target }, clientName, socket);
+  const first = assert.rejects(start('Test', socket), /could not finish/);
+  const second = assert.rejects(start('Second', new EventEmitter()), /could not finish/);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(blood.jobs.size, 2);
+  socket.emit('close');
+  await first;
+  assert.equal(blood.jobs.size, 1);
+  server.cancelResearch('Second');
+  await second;
+  assert.equal(blood.jobs.size, 0);
+  await assert.rejects(start('Test', { destroyed: true }), /unavailable/);
+});
+
+test('live native read returns Example Domain and a resolved link', { skip: process.env.MURSHID_TEST_BLOOD !== '1' }, async () => {
+  const engine = fixture({ engine: installation(), resolve: undefined, run: undefined });
+  assert.ok(engine.engine);
+  engine.setSite(origin, true);
+  const page = await engine.read(origin);
+  assert.equal(page.title, 'Example Domain');
+  assert.ok(page.links.some(link => link.href.includes('iana.org')));
+});

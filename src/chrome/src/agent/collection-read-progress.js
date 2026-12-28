@@ -25,7 +25,7 @@ function successfulRead(args, result, rendered = false) {
       || result.blocked || result.denied || result.skipped || result.cancelled
       || result.outcomeUnknown || result.inconclusive || result.verified === false
       || result.contentRange || result.status === 206) return false;
-  return rendered && result.status == null ? result.retrieval === 'background_tab'
+  return rendered && result.status == null ? ['background_tab', 'headless'].includes(result.retrieval)
     : result.status >= 200 && result.status < 300;
 }
 

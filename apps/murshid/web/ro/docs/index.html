@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Documentația Murshid — Aspecte, ⌘T WebBrain, Adblock &amp; MCP local</title>
-<meta name="description" content="Ghid complet Murshid: comutare între Chrome clasic și bara laterală Arc, WebBrain în ⌘T, file în repaus, Doar HTTPS, moduri Adblock și conectarea agenților externi prin MCP local (--mcp).">
+<title>Documentația Murshid — Chromium, Blood Browser, WebBrain &amp; MCP</title>
+<meta name="description" content="Continuați să citiți în Chromium în timp ce WebBrain verifică alte surse în Blood Browser. Citește site-urile publice aprobate fără a deschide alte file sau a partaja cookie-urile Chromium.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   try {
@@ -16,7 +16,7 @@
   } catch {}
 </script>
 <meta property="og:title" content="Documentația Murshid &amp; ghid pentru agenți">
-<meta property="og:description" content="Chrome clasic sau bara laterală Arc, WebBrain în ⌘T, Adblock strict, Doar HTTPS și control MCP prin socket Unix local.">
+<meta property="og:description" content="Continuați să citiți în Chromium în timp ce WebBrain verifică alte surse în Blood Browser. Citește site-urile publice aprobate fără a deschide alte file sau a partaja cookie-urile Chromium.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/ro/docs/">
@@ -103,7 +103,7 @@
   <div class="subhero-inner">
     <p class="eyebrow">Referință &amp; agenți</p>
     <h1 id="docs-hero-title">Interiorul <em>Murshid.</em></h1>
-    <p class="lede">Cum combină Murshid navigarea Chromium familiară, spațiile de lucru Arc opționale, integrarea WebBrain în <code>⌘T</code>, protecția inclusă și controlul MCP local opt-in pentru agenți externi.</p>
+    <p class="lede">Continuați să citiți în <strong>Chromium</strong> în timp ce WebBrain verifică alte surse în <strong>Blood Browser</strong>. Citește site-urile publice aprobate fără a deschide alte file sau a partaja cookie-urile Chromium.</p>
     <div class="cta">
       <a class="button" href="#mcp"><span>Configurare MCP locală</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="../arc/">Vii de la Arc?</a>
@@ -117,6 +117,7 @@
   <aside class="docs-toc" aria-label="Documentation sections">
     <h2>Cuprins</h2>
     <ul>
+      <li><a href="#engines">Cum funcționează motoarele</a></li>
       <li><a href="#layouts">Aspectele Chrome &amp; Arc</a></li>
       <li><a href="#command-bar">Bara de comenzi &amp; WebBrain</a></li>
       <li><a href="#tabs">File, repaus, Peek &amp; Boosts</a></li>
@@ -127,6 +128,22 @@
   </aside>
 
   <div class="docs-main">
+    <section class="doc-card" id="engines">
+      <h2>Cum funcționează motoarele</h2>
+      <p><a href="../#source">Blood Browser este disponibil prin rularea din codul sursă. Instalatoarele actuale folosesc doar Chromium.</a></p>
+      <h3 lang="en">Chromium</h3>
+      <p>Filele, sesiunile și acțiunile rămân în Chromium. Deschideți o sursă acolo pentru a o verifica sau a prelua sarcina.</p>
+      <h3 lang="en">Blood Browser</h3>
+      <p>Acest motor experimental nu a trecut printr-un audit de securitate. Folosiți doar site-uri publice de încredere. Necesită macOS 15 sau mai nou pe Apple silicon ori Linux x64 sau arm64 cu Bubblewrap.</p>
+      <ol>
+        <li>În <code>murshid://settings</code> adăugați <code>https://example.com</code> la Cercetare în fundal. Selectați Testează pentru a vedea titlul și numărul de caractere.</li>
+        <li>Încercați într-o altă filă. <code>/ask Citește https://example.com/ cu research_url și spune-mi ce motor ai folosit.</code></li>
+        <li>Apasă butonul de oprire de lângă <strong>Blood</strong> din bara de adrese pentru a anula toate citirile în curs.</li>
+        <li>WebBrain poate folosi Blood pentru <code>research_url</code> pe acest site HTTPS. Clienții MCP locali aprobați pot apela <code>research_read</code>. Omiteți parametrii de interogare și fragmentul din adresă. Eliminați site-ul pentru a opri citirile și a revoca accesul.</li>
+      </ol>
+      <p>Pentru alte cercetări, WebBrain folosește Chromium. Dacă citirea cu Blood eșuează, Murshid raportează eroarea fără să reîncerce prin sesiunea dvs.</p>
+    </section>
+
     <section class="doc-card" id="layouts">
       <p class="num">01 · Aranjament</p>
       <h2>Chrome clasic sau bara laterală Arc</h2>
@@ -194,10 +211,10 @@
         <li><strong>Control Stop vizibil:</strong> acțiunile care modifică ceva ridică o pastilă flotantă <em>“&lt;Agent&gt; is using Murshid”</em> cu un buton <strong>Stop</strong> imediat.</li>
       </ul>
 
-      <h3>Instrumente MCP expuse (19)</h3>
+      <h3>Instrumente MCP expuse (20)</h3>
       <ul class="tool-pills">
         <li>tabs_list</li><li>tab_open</li><li>tab_focus</li><li>tab_close</li><li>tab_move</li><li>group_create</li>
-        <li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
+        <li>research_read</li><li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
         <li>page_screenshot</li><li>page_console</li><li>page_network</li><li>page_batch</li><li>permissions_pending</li>
         <li>page_eval</li><li>history_search</li>
       </ul>
@@ -242,7 +259,7 @@
       <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
       <a href="https://webbrain.one/privacy">Confidențialitate</a>
     </nav>
-    <p>GPL-3.0-or-later · Browser Chromium open source cu WebBrain inclus.</p>
+    <p>GPL-3.0-or-later · Un browser cu două motoare, conceput pentru inteligența artificială</p>
   </div>
 </footer>
 

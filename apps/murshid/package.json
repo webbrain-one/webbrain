@@ -2,14 +2,14 @@
   "name": "murshid",
   "productName": "Murshid",
   "version": "0.1.12",
-  "description": "Murshid — a Chromium browser with the WebBrain agent built in.",
+  "description": "Murshid — a dual-engine, AI-native browser with Chromium, Blood Browser and WebBrain.",
   "private": true,
   "main": "app/main.js",
   "license": "GPL-3.0-or-later",
   "author": "Emre Sokullu",
   "homepage": "https://github.com/webbrain-one/webbrain/tree/main/apps/murshid",
   "scripts": {
-    "test": "node --test test/review-fixes.test.cjs test/tab-navigation.test.cjs test/i18n.test.cjs test/history.test.cjs test/tab-strip.test.cjs test/adblock.test.cjs test/updates.test.cjs test/window-bounds.test.cjs test/crx-webrequest.test.cjs test/companion-quota.test.cjs test/bundled-companion.test.cjs test/workspace-features.test.cjs test/profiles.test.cjs test/profile-mcp.test.cjs",
+    "test": "node --test test/review-fixes.test.cjs test/tab-navigation.test.cjs test/i18n.test.cjs test/history.test.cjs test/tab-strip.test.cjs test/adblock.test.cjs test/updates.test.cjs test/window-bounds.test.cjs test/crx-webrequest.test.cjs test/companion-quota.test.cjs test/bundled-companion.test.cjs test/workspace-features.test.cjs test/profiles.test.cjs test/profile-mcp.test.cjs test/blood.test.cjs",
     "test:profiles": "node test/run-profiles-smoke.cjs",
     "test:integration": "node test/run-smoke.cjs",
     "test:session": "node test/run-session-smoke.cjs",
@@ -71,7 +71,8 @@
       "app/**/*",
       "assets/icons/**/*",
       "package.json",
-      "!**/*.map"
+      "!**/*.map",
+      "!node_modules/@context-dot-dev/blood-browser-*/**/*"
     ],
     "extraResources": [
       {
@@ -162,8 +163,19 @@
           "filter": [
             "**/*"
           ]
+        },
+        {
+          "from": "node_modules/@context-dot-dev/blood-browser-darwin-arm64",
+          "to": "blood",
+          "filter": [
+            "bin/blood-browser",
+            "LICENSE",
+            "NOTICES.txt",
+            "package.json"
+          ]
         }
-      ]
+      ],
+      "x64ArchFiles": "Contents/Resources/blood/bin/blood-browser"
     },
     "linux": {
       "icon": "assets/icons/murshid-512.png",
@@ -186,8 +198,23 @@
           "filter": [
             "**/*"
           ]
+        },
+        {
+          "from": "node_modules/@context-dot-dev/blood-browser-linux-${arch}",
+          "to": "blood",
+          "filter": [
+            "bin/blood-browser",
+            "LICENSE",
+            "NOTICES.txt",
+            "package.json"
+          ]
         }
       ]
     }
+  },
+  "optionalDependencies": {
+    "@context-dot-dev/blood-browser-darwin-arm64": "0.1.10",
+    "@context-dot-dev/blood-browser-linux-arm64": "0.1.10",
+    "@context-dot-dev/blood-browser-linux-x64": "0.1.10"
   }
 }

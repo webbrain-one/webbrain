@@ -4,20 +4,20 @@
   "locale": "he_IL",
   "strings": {
     "meta.title": {
-      "en": "Murshid (Development Preview) — the browser that knows the way",
-      "he": "הדפדפן שיודע את הדרך — Murshid (תצוגה מקדימה לפיתוח)"
+      "en": "Murshid — A dual-engine, AI-native browser",
+      "he": "Murshid — דפדפן עם שני מנועים שתוכנן לבינה מלאכותית"
     },
     "meta.description": {
-      "en": "Development preview. Murshid is a Chromium browser with the WebBrain agent built in: ask about any page, hand it a task, and let your own AI plans run it from the system tray. Open source.",
-      "he": "תצוגה מקדימה לפיתוח. Murshid הוא דפדפן מבוסס Chromium עם סוכן WebBrain מובנה בו: שאל על כל דף, הטל עליו משימה, ותן לתוכניות הבינה המלאכותית שלך להריץ אותה ממגש המערכת. בקוד פתוח."
+      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
+      "he": "אפשר להמשיך לקרוא ב־Chromium בזמן ש־WebBrain בודק מקורות נוספים ב־Blood Browser. הוא קורא אתרים ציבוריים באישורך, בלי לפתוח כרטיסיות נוספות ובלי לשתף קובצי Cookie של Chromium."
     },
     "meta.og.title": {
-      "en": "Murshid — the browser that knows the way",
-      "he": "הדפדפן שיודע את הדרך — Murshid"
+      "en": "Murshid — A dual-engine, AI-native browser",
+      "he": "Murshid — דפדפן עם שני מנועים שתוכנן לבינה מלאכותית"
     },
     "meta.og.description": {
-      "en": "A Chromium browser with WebBrain built in. Ask, plan, act — in your own tabs.",
-      "he": "דפדפן Chromium עם WebBrain מובנה בו. שאל, תכנן, פעל — בלשוניות שלך."
+      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
+      "he": "אפשר להמשיך לקרוא ב־Chromium בזמן ש־WebBrain בודק מקורות נוספים ב־Blood Browser. הוא קורא אתרים ציבוריים באישורך, בלי לפתוח כרטיסיות נוספות ובלי לשתף קובצי Cookie של Chromium."
     },
     "nav.skip": {
       "en": "Skip to content",
@@ -68,12 +68,12 @@
       "he": "צבע את החלק העליון בצהוב"
     },
     "hero.title": {
-      "en": "The browser<br>that knows<br><em>the way.</em>",
-      "he": "הדפדפן<br>שיודע<br><em>את הדרך.</em>"
+      "en": "A dual-engine,<br>AI-native<br>browser.",
+      "he": "דפדפן עם שני מנועים<br>שתוכנן לבינה<br>מלאכותית"
     },
     "hero.lede": {
-      "en": "Murshid is a Chromium browser with <strong>WebBrain</strong> inside. Ask about the page in front of you, or hand it a task. It reads, clicks and types in your own tabs while you watch, and runs on the AI plans you already pay for.",
-      "he": "Murshid הוא דפדפן מבוסס Chromium ובתוכו <strong>WebBrain</strong>. שאל על הדף שלפניך, או הטל עליו משימה. הוא קורא, לוחץ ומקליד בלשוניות שלך בזמן שאתה צופה, ופועל על תוכניות הבינה המלאכותית שכבר שילמת עליהן."
+      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
+      "he": "אפשר להמשיך לקרוא ב־<strong>Chromium</strong> בזמן ש־WebBrain בודק מקורות נוספים ב־<strong>Blood Browser</strong>. הוא קורא אתרים ציבוריים באישורך, בלי לפתוח כרטיסיות נוספות ובלי לשתף קובצי Cookie של Chromium."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -92,8 +92,12 @@
       "he": "הורד את Murshid"
     },
     "hero.meet": {
-      "en": "Meet WebBrain",
-      "he": "הכר את WebBrain"
+      "en": "How the engines work",
+      "he": "איך שני המנועים עובדים?"
+    },
+    "engines.preview": {
+      "en": "Blood Browser is available from source. The current installers use Chromium only.",
+      "he": "אפשר להריץ את Blood Browser מקוד המקור. חבילות ההתקנה הנוכחיות כוללות רק את Chromium."
     },
     "hero.arcLink": {
       "en": "Switching from Arc?",
@@ -128,12 +132,12 @@
       "he": "מה המדריך נושא עמו"
     },
     "carries.title": {
-      "en": "A whole browser,<br><em>and a mind for it.</em>",
-      "he": "דפדפן שלם,<br><em>ובתוכו מחשבה.</em>"
+      "en": "Check the source.<br><em>Keep your place.</em>",
+      "he": "בדקו את המקור.<br><em>המשיכו לקרוא.</em>"
     },
     "carries.lede": {
-      "en": "Organize your tabs and ask WebBrain for help without leaving the page.",
-      "he": "שמור על הסדר בלשוניות וקבל עזרה מ־<bdi>WebBrain</bdi> ישירות בדף."
+      "en": "Reading a news story in Chromium? Ask WebBrain to check a figure against the original report. Blood Browser can read it on a public site you approve while you stay on the article.",
+      "he": "קוראים כתבה ב־Chromium? בקשו מ־WebBrain להשוות נתון לדוח המקורי. בזמן שאתם ממשיכים לקרוא את הכתבה, Blood Browser יכול לקרוא את הדוח באתר ציבורי שאישרתם."
     },
     "card1.num": {
       "en": "#1 Browse",
@@ -744,24 +748,24 @@
       "he": "דף הבית"
     },
     "footer.short": {
-      "en": "GPL-3.0-or-later · Open source Chromium browser with WebBrain built in.",
-      "he": "<bdi>GPL-3.0-or-later</bdi> · דפדפן <bdi>Chromium</bdi> בקוד פתוח עם <bdi>WebBrain</bdi> מובנה."
+      "en": "GPL-3.0-or-later · A dual-engine, AI-native browser",
+      "he": "<bdi>GPL-3.0-or-later</bdi> · דפדפן עם שני מנועים שתוכנן לבינה מלאכותית"
     },
     "docs.meta.title": {
-      "en": "Murshid Docs — Layouts, ⌘T WebBrain, Adblock &amp; Local MCP",
-      "he": "תיעוד Murshid — פריסות, ⌘T WebBrain, חסימת פרסומות ו-MCP מקומי"
+      "en": "Murshid Docs — Chromium, Blood Browser, WebBrain &amp; MCP",
+      "he": "תיעוד Murshid — Chromium, Blood Browser, WebBrain &amp; MCP"
     },
     "docs.meta.description": {
-      "en": "Complete guide to Murshid: switching between Classic Chrome and Arc Sidebar, WebBrain in ⌘T, Tab Sleeping, HTTPS-Only, Adblock modes, and connecting external agents via Local MCP (--mcp).",
-      "he": "מדריך Murshid המלא: מעבר בין Chrome קלאסי לסרגל Arc, WebBrain ב-⌘T, הרדמת לשוניות, HTTPS-Only, חסימה ו-MCP מקומי (--mcp)."
+      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
+      "he": "אפשר להמשיך לקרוא ב־Chromium בזמן ש־WebBrain בודק מקורות נוספים ב־Blood Browser. הוא קורא אתרים ציבוריים באישורך, בלי לפתוח כרטיסיות נוספות ובלי לשתף קובצי Cookie של Chromium."
     },
     "docs.meta.og.title": {
       "en": "Murshid Docs &amp; Agent Guide",
       "he": "תיעוד Murshid ומדריך סוכנים"
     },
     "docs.meta.og.description": {
-      "en": "Classic Chrome or Arc Sidebar, WebBrain inside ⌘T, Strict Adblock, HTTPS-Only, and local Unix-socket MCP control.",
-      "he": "Chrome או Arc, WebBrain בתוך ⌘T, חסימה מחמירה, HTTPS-Only ושליטת MCP מקומית."
+      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
+      "he": "אפשר להמשיך לקרוא ב־Chromium בזמן ש־WebBrain בודק מקורות נוספים ב־Blood Browser. הוא קורא אתרים ציבוריים באישורך, בלי לפתוח כרטיסיות נוספות ובלי לשתף קובצי Cookie של Chromium."
     },
     "docs.hero.eyebrow": {
       "en": "Reference &amp; Agents",
@@ -772,8 +776,8 @@
       "he": "בתוך <em>Murshid.</em>"
     },
     "docs.hero.lede": {
-      "en": "How Murshid combines familiar Chromium browsing, optional Arc workspaces, <code>⌘T</code> WebBrain integration, built-in protection, and opt-in Local MCP control for external agents.",
-      "he": "כיצד Murshid משלב גלישת Chromium מוכרת, מרחבי Arc אופציונליים, שילוב WebBrain ב-<code>⌘T</code>, הגנה מובנית ושליטת MCP מקומית."
+      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
+      "he": "אפשר להמשיך לקרוא ב־<strong>Chromium</strong> בזמן ש־WebBrain בודק מקורות נוספים ב־<strong>Blood Browser</strong>. הוא קורא אתרים ציבוריים באישורך, בלי לפתוח כרטיסיות נוספות ובלי לשתף קובצי Cookie של Chromium."
     },
     "docs.hero.ctaMcp": {
       "en": "Local MCP setup",
@@ -810,6 +814,34 @@
     "docs.toc.shortcuts": {
       "en": "Keyboard shortcuts",
       "he": "קיצורי מקלדת"
+    },
+    "engines.chromium": {
+      "en": "Your tabs, signed-in sessions and actions stay in Chromium. Open a source there to check it yourself or take over a task.",
+      "he": "הכרטיסיות, החיבורים לחשבונות והפעולות שלך נשארים ב־Chromium. אפשר לפתוח בו מקור לבדיקה עצמאית או כדי לקחת לידיך את המשימה."
+    },
+    "engines.platforms": {
+      "en": "This experimental engine has not had a security audit. Use only trusted public sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
+      "he": "זהו מנוע ניסיוני שטרם עבר ביקורת אבטחה. יש להשתמש רק באתרים ציבוריים מהימנים. נדרשים macOS 15 ומעלה על Apple silicon או Linux בגרסת x64 או arm64 עם Bubblewrap."
+    },
+    "engines.add": {
+      "en": "In <code>murshid://settings</code>, add <code>https://example.com</code> under Background research. Select Test to see the title and character count.",
+      "he": "ב־<code>murshid://settings</code> יש להוסיף את <code>https://example.com</code> תחת מחקר ברקע. לחיצה על בדיקה תציג את הכותרת ומספר התווים."
+    },
+    "engines.ask": {
+      "en": "From a different tab, try <code>/ask Use research_url to read https://example.com/ and tell me which engine you used.</code>",
+      "he": "כדאי לנסות בכרטיסייה אחרת. <code>/ask קרא את https://example.com/ באמצעות research_url וספר לי באיזה מנוע השתמשת.</code>"
+    },
+    "engines.stop": {
+      "en": "Select the stop button next to <strong>Blood</strong> in the address bar to cancel all current Blood reads.",
+      "he": "כדי לבטל את כל הקריאות הפעילות, לחצו על כפתור העצירה לצד <strong>Blood</strong> בשורת הכתובת."
+    },
+    "engines.route": {
+      "en": "WebBrain can use Blood for <code>research_url</code> on that exact HTTPS site. Approved local MCP clients can use <code>research_read</code>. Leave out query strings and fragments. Remove the site to stop reads and revoke access.",
+      "he": "WebBrain יכול להשתמש ב־Blood עבור <code>research_url</code> באתר ה־HTTPS המדויק הזה. לקוחות MCP מקומיים מאושרים יכולים להפעיל <code>research_read</code>. יש להסיר מחרוזות שאילתה ומזהי מקטע. הסרת האתר עוצרת את הקריאות ומבטלת את ההרשאה."
+    },
+    "engines.failure": {
+      "en": "Other WebBrain research uses Chromium. If a Blood read fails, Murshid reports the failure without retrying with your session.",
+      "he": "למחקר אחר WebBrain משתמש ב־Chromium. אם הקריאה באמצעות Blood נכשלת, Murshid מדווח על כך בלי לנסות שוב דרך החשבון שלך."
     },
     "docs.layouts.num": {
       "en": "01 · Arrangement",
@@ -944,8 +976,8 @@
       "he": "<strong>כפתור עצירה גלוי:</strong> פעולות משנות מציגות קפסולה צפה <em>“&lt;Agent&gt; is using Murshid”</em> עם כפתור <strong>עצור</strong> מיידי."
     },
     "docs.mcp.toolsTitle": {
-      "en": "Exposed MCP tools (19)",
-      "he": "כלי MCP זמינים (19)"
+      "en": "Exposed MCP tools (20)",
+      "he": "כלי MCP זמינים (20)"
     },
     "docs.keys.num": {
       "en": "06 · Reference",

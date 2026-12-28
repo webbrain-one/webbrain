@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Murshid დოკუმენტაცია — განლაგებები, ⌘T WebBrain, Adblock &amp; ლოკალური MCP</title>
-<meta name="description" content="სრული გზამკვლევი Murshid-ზე: Classic Chrome-სა და Arc Sidebar- შორის გადართვა, WebBrain ⌘T-ში, ძინების რეჟიმში ჩანართები, მხოლოდ HTTPS, Adblock-ის რეჟიმები და გარე აგენტების დაკავშირება ლოკალური MCP-ით (--mcp).">
+<title>Murshid დოკუმენტაცია — Chromium, Blood Browser, WebBrain &amp; MCP</title>
+<meta name="description" content="იკითხეთ Chromium-ში, სანამ WebBrain სხვა წყაროებს Blood Browser-ით ამოწმებს. ის თქვენ მიერ დაშვებულ საჯარო საიტებს ახალი ჩანართების გახსნისა და Chromium-ის ფაილ-ჩანაწერების გაზიარების გარეშე კითხულობს.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   try {
@@ -16,7 +16,7 @@
   } catch {}
 </script>
 <meta property="og:title" content="Murshid დოკუმენტაცია &amp; აგენტების გზამკვლევი">
-<meta property="og:description" content="Classic Chrome ან Arc Sidebar, WebBrain ⌘T-ის შიგნით, მკაცრი Adblock, მხოლოდ HTTPS და ლოკალური Unix-socket MCP კონტროლი.">
+<meta property="og:description" content="იკითხეთ Chromium-ში, სანამ WebBrain სხვა წყაროებს Blood Browser-ით ამოწმებს. ის თქვენ მიერ დაშვებულ საჯარო საიტებს ახალი ჩანართების გახსნისა და Chromium-ის ფაილ-ჩანაწერების გაზიარების გარეშე კითხულობს.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/ka/docs/">
@@ -103,7 +103,7 @@
   <div class="subhero-inner">
     <p class="eyebrow">საცნობარი &amp; აგენტები</p>
     <h1 id="docs-hero-title"><em>Murshid-ის</em> შიგნით.</h1>
-    <p class="lede">როგორ აერთიანებს Murshid ნაცნობ Chromium ბრაუზინგს, არჩევითი Arc workspaces, <code>⌘T</code> WebBrain ინტეგრაციას, ჩაშენებულ დაცვას და გარე აგენტებისთვის სურვილის მიხედვით ჩართულ ლოკალური MCP კონტროლს.</p>
+    <p class="lede">იკითხეთ <strong>Chromium</strong>-ში, სანამ WebBrain სხვა წყაროებს <strong>Blood Browser</strong>-ით ამოწმებს. ის თქვენ მიერ დაშვებულ საჯარო საიტებს ახალი ჩანართების გახსნისა და Chromium-ის ფაილ-ჩანაწერების გაზიარების გარეშე კითხულობს.</p>
     <div class="cta">
       <a class="button" href="#mcp"><span>ლოკალური MCP-ის დაყენება</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="../arc/">Arc-დან გადახვალ?</a>
@@ -117,6 +117,7 @@
   <aside class="docs-toc" aria-label="Documentation sections">
     <h2>შინაარსი</h2>
     <ul>
+      <li><a href="#engines">როგორ მუშაობს ორი ძრავა</a></li>
       <li><a href="#layouts">Chrome &amp; Arc განლაგებები</a></li>
       <li><a href="#command-bar">Command Bar &amp; WebBrain</a></li>
       <li><a href="#tabs">ჩანართები, ძინება, Peek &amp; Boosts</a></li>
@@ -127,6 +128,22 @@
   </aside>
 
   <div class="docs-main">
+    <section class="doc-card" id="engines">
+      <h2>როგორ მუშაობს ორი ძრავა</h2>
+      <p><a href="../#source">Blood Browser ხელმისაწვდომია საწყისი კოდიდან გაშვებისას. მიმდინარე საინსტალაციო პაკეტები მხოლოდ Chromium-ს იყენებს.</a></p>
+      <h3 lang="en">Chromium</h3>
+      <p>ჩანართები, სესიები და მოქმედებები Chromium-ში რჩება. გასამოწმებლად ან საქმის გასაგრძელებლად წყარო იქ გახსენით.</p>
+      <h3 lang="en">Blood Browser</h3>
+      <p>ამ ექსპერიმენტულ ძრავას უსაფრთხოების აუდიტი ჯერ არ გაუვლია. გამოიყენეთ მხოლოდ სანდო საჯარო საიტები. საჭიროა macOS 15 ან უფრო ახალი ვერსია Apple silicon-ზე ან Linux x64 ან arm64 Bubblewrap-ით.</p>
+      <ol>
+        <li>გვერდზე <code>murshid://settings</code> განყოფილებაში „კვლევა ფონურ რეჟიმში“ დაამატეთ <code>https://example.com</code>. სათაურისა და სიმბოლოების რაოდენობის სანახავად აირჩიეთ „შემოწმება“.</li>
+        <li>სხვა ჩანართში სცადეთ ეს ბრძანება. <code>/ask წაიკითხე https://example.com/ research_url-ის მეშვეობით და მითხარი, რომელი ძრავა გამოიყენე.</code></li>
+        <li>ყველა მიმდინარე წაკითხვის გასაუქმებლად მისამართის ზოლში დააჭირეთ შეჩერების ღილაკს <strong>Blood</strong>-ის გვერდით.</li>
+        <li>WebBrain-ს ამ კონკრეტულ HTTPS საიტზე <code>research_url</code>-ისთვის Blood-ის გამოყენება შეუძლია. დამტკიცებულ ადგილობრივ MCP კლიენტებს შეუძლიათ გამოიძახონ <code>research_read</code>. მისამართში გამოტოვეთ მოთხოვნა და ფრაგმენტი. საიტის ამოშლით კითხვა შეწყდება და წვდომა გაუქმდება.</li>
+      </ol>
+      <p>სხვა კვლევებისთვის WebBrain იყენებს Chromium-ს. თუ Blood გვერდს ვერ წაიკითხავს, Murshid შეცდომას გაცნობებთ და თქვენი სესიით აღარ ცდის.</p>
+    </section>
+
     <section class="doc-card" id="layouts">
       <p class="num">01 · განლაგება</p>
       <h2>Classic Chrome ან Arc Sidebar</h2>
@@ -194,10 +211,10 @@
         <li><strong>ხილული Stop კონტროლი:</strong> ქმედებები, რომლებიც ცვლიან მონაცემებს, აჩენენ ამომხტარ <em>"&lt;Agent&gt; იყენებს Murshid-ს"</em> ფორმას მაშინვე <strong>Stop</strong> ღილაკით.</li>
       </ul>
 
-      <h3>MCP ინსტრუმენტები (19)</h3>
+      <h3>MCP ინსტრუმენტები (20)</h3>
       <ul class="tool-pills">
         <li>tabs_list</li><li>tab_open</li><li>tab_focus</li><li>tab_close</li><li>tab_move</li><li>group_create</li>
-        <li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
+        <li>research_read</li><li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
         <li>page_screenshot</li><li>page_console</li><li>page_network</li><li>page_batch</li><li>permissions_pending</li>
         <li>page_eval</li><li>history_search</li>
       </ul>
@@ -242,7 +259,7 @@
       <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
       <a href="https://webbrain.one/privacy">კონფიდენციალურობა</a>
     </nav>
-    <p>GPL-3.0-or-later · ღია კოდის Chromium ბრაუზერი ჩაშენებული WebBrain-ით.</p>
+    <p>GPL-3.0-or-later · ხელოვნური ინტელექტისთვის შექმნილი ორძრავიანი ბრაუზერი</p>
   </div>
 </footer>
 

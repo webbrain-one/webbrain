@@ -949,7 +949,9 @@ export const AGENT_TOOLS = [
     type: 'function',
     function: {
       name: 'research_url',
-      description: 'Open a URL in a background tab (it may briefly appear in the tab strip), wait for JavaScript rendering, read the main content and close the tab. Returns a bounded text window with title, links and optional highlights from later in the page. For missing details, use `find` across the full page or continue with `offset: nextOffset` while `hasMore:true`. Emit multiple research_url calls in one turn to research up to 4 URLs concurrently. Active tab unchanged. To open/show a page, use navigate and confirm its URL/title.',
+      description: (globalThis.chrome?.murshidResearch
+        ? 'Read a rendered URL in the background. Murshid can use Blood Browser without Chromium cookies or tabs for approved public sites. Otherwise a Chromium tab may briefly appear and close. Check retrieval and engine in the result.'
+        : 'Open a URL in a background tab (it may briefly appear in the tab strip), wait for JavaScript rendering, read the main content and close the tab.') + ' Returns a bounded text window with title, links and optional highlights from later in the page. For missing details, use `find` across the full page or continue with `offset: nextOffset` while `hasMore:true`. Emit multiple research_url calls in one turn to research up to 4 URLs concurrently. Active tab unchanged. To open/show a page, use navigate and confirm its URL/title.',
       parameters: {
         type: 'object',
         properties: {

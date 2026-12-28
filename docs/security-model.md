@@ -516,9 +516,15 @@ resolved-address check has these limits:
 - If the browser reports no address within 1.5 seconds of the response (for
   example because the user withdrew the extension's site access for that
   host), the response is kept.
-- `research_url` checks only its hidden tab's top-level document. Frames and
+- When `research_url` uses a hidden tab, it checks only the top-level document. Frames and
   subresources that page loads follow the browser's own private-network
   rules; the tool does not return their content.
+- [Murshid's optional Blood Browser route](../apps/murshid/docs/engines.md)
+  runs outside Chromium's `webRequest` hooks. Murshid requires an approved
+  HTTPS origin, checks public DNS answers in the main process and limits the
+  native reader to that origin. DNS checks do not pin the address. Blood runs
+  page code and is experimental. Approve only trusted public sites. A failed
+  native read returns an error without retrying in the signed-in profile.
 - Other model-callable requests, such as skill HTTP tools and the download
   tools, still check only the URL text.
 

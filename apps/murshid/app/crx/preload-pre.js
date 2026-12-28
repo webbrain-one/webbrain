@@ -202,6 +202,10 @@ function murshidPre() {
   // First-run defaults Murshid wants for this extension (WebBrain: the new tab
   // page on). Only keys the extension has never written are set.
   if (typeof ServiceWorkerGlobalScope !== 'undefined' && globalThis instanceof ServiceWorkerGlobalScope) {
+    define('murshidResearch', () => ({
+      read: call('murshid.research'),
+      cancel: call('murshid.cancelResearch'),
+    }));
     const applied = call('murshid.defaultsApplied');
     call('murshid.defaults')().then(async (defaults) => {
       const keys = defaults && typeof defaults === 'object' ? Object.keys(defaults) : [];

@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Murshid (previzualizare de dezvoltare) — browserul care știe drumul</title>
-<meta name="description" content="Previzualizare de dezvoltare. Murshid este un browser Chromium cu agentul WebBrain inclus: întreabă despre orice pagină, dă-i o sarcină și lasă-ți planurile tale de AI să o execute din tray-ul sistemului. Open source.">
+<title>Murshid — Un browser cu două motoare, conceput pentru inteligența artificială</title>
+<meta name="description" content="Continuați să citiți în Chromium în timp ce WebBrain verifică alte surse în Blood Browser. Citește site-urile publice aprobate fără a deschide alte file sau a partaja cookie-urile Chromium.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   // The top of the page is yellow unless this visitor chose red with the
@@ -17,8 +17,8 @@
     }
   } catch {}
 </script>
-<meta property="og:title" content="Murshid — browserul care știe drumul">
-<meta property="og:description" content="Un browser Chromium cu WebBrain inclus. Întreabă, planifică, acționează — în filele tale.">
+<meta property="og:title" content="Murshid — Un browser cu două motoare, conceput pentru inteligența artificială">
+<meta property="og:description" content="Continuați să citiți în Chromium în timp ce WebBrain verifică alte surse în Blood Browser. Citește site-urile publice aprobate fără a deschide alte file sau a partaja cookie-urile Chromium.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/ro/">
@@ -29,8 +29,8 @@
 <meta property="og:image:alt" content="Murshid">
 <meta property="og:locale" content="ro_RO">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Murshid — browserul care știe drumul">
-<meta name="twitter:description" content="Un browser Chromium cu WebBrain inclus. Întreabă, planifică, acționează — în filele tale.">
+<meta name="twitter:title" content="Murshid — Un browser cu două motoare, conceput pentru inteligența artificială">
+<meta name="twitter:description" content="Continuați să citiți în Chromium în timp ce WebBrain verifică alte surse în Blood Browser. Citește site-urile publice aprobate fără a deschide alte file sau a partaja cookie-urile Chromium.">
 <meta name="twitter:image" content="https://murshid.one/art/murshid-social.png">
 <meta name="twitter:image:alt" content="Murshid">
 <link rel="canonical" href="https://murshid.one/ro/">
@@ -125,12 +125,13 @@
   <div class="hero-rays" aria-hidden="true"></div>
 
   <div class="hero-copy">
-    <h1 id="hero-title">Browserul<br>care știe<br><em>drumul.</em></h1>
-    <p class="lede">Murshid este un browser Chromium cu <strong>WebBrain</strong> în el. Întreabă despre pagina din fața ta sau încredințează-i o sarcină. Citește, dă click și tastează în filele tale în timp ce privești, și rulează pe planurile de AI pe care le ai deja.</p>
+    <h1 id="hero-title">Un browser cu<br>două motoare<br>și AI integrat.</h1>
+    <p class="lede">Continuați să citiți în <strong>Chromium</strong> în timp ce WebBrain verifică alte surse în <strong>Blood Browser</strong>. Citește site-urile publice aprobate fără a deschide alte file sau a partaja cookie-urile Chromium.</p>
     <div class="cta">
       <a class="button" href="#get" data-get data-win="Descarcă pentru Windows" data-mac="Descarcă pentru macOS" data-linux="Descarcă pentru Linux"><span>Obține Murshid</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
-      <a class="button ghost" href="https://webbrain.one">Descoperă WebBrain</a>
+      <a class="button ghost" href="docs/#engines">Cum funcționează motoarele</a>
     </div>
+    <p class="preview-note"><a href="#source">Blood Browser este disponibil prin rularea din codul sursă. Instalatoarele actuale folosesc doar Chromium.</a></p>
     <p class="hero-note">
       <a href="arc/">Vii de la Arc?</a> · <a href="docs/#mcp">MCP local pentru agenți</a>
     </p>
@@ -169,8 +170,8 @@
 <section class="carries" id="carries" aria-labelledby="carries-title">
   <header class="section-head">
     <p class="eyebrow">Ce poartă călăuzul</p>
-    <h2 id="carries-title">Un browser complet,<br><em>și o minte pentru el.</em></h2>
-    <p>Îți organizezi filele și ceri ajutor de la WebBrain fără să părăsești pagina.</p>
+    <h2 id="carries-title">Verifică sursa.<br><em>Continuă să citești.</em></h2>
+    <p>Citești o știre în Chromium? Cere-i lui WebBrain să compare o cifră cu raportul original. Cât timp citești articolul, Blood Browser poate consulta raportul pe un site public aprobat de tine.</p>
   </header>
 
   <div class="cards">
@@ -346,7 +347,8 @@
     </article>
   </div>
   <p class="checksums"><a href="../download/SHA256SUMS.txt">Sume de control SHA-256</a></p>
-  <div class="get-source">
+  <div class="get-source" id="source">
+    <p class="source-note"><a href="docs/#engines">Blood Browser este disponibil prin rularea din codul sursă. Instalatoarele actuale folosesc doar Chromium.</a></p>
     <div class="get-cta">
       <a class="button crimson" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid"><svg><use href="#i-github"/></svg> <span>Sursa pe GitHub</span></a>
     </div>

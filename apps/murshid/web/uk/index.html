@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Murshid (експериментальна версія) — браузер, що знає шлях</title>
-<meta name="description" content="Експериментальна версія. Murshid — це браузер на Chromium із вбудованим агентом WebBrain: запитуйте про будь-яку сторінку, доручайте їй задачу — і ваші підписки на ШІ виконуватимуть її прямо з системного трея. Відкритий код.">
+<title>Murshid — Браузер із двома рушіями та вбудованим ШІ</title>
+<meta name="description" content="Читайте у Chromium, поки WebBrain перевіряє інші джерела в Blood Browser. Він читає дозволені вами загальнодоступні сайти без відкриття нових вкладок і передавання файлів cookie Chromium.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   // The top of the page is yellow unless this visitor chose red with the
@@ -17,8 +17,8 @@
     }
   } catch {}
 </script>
-<meta property="og:title" content="Murshid — браузер, що знає шлях">
-<meta property="og:description" content="Браузер на Chromium із вбудованим WebBrain. Ставте запитання, плануйте, дійте — у власних вкладках.">
+<meta property="og:title" content="Murshid — Браузер із двома рушіями та вбудованим ШІ">
+<meta property="og:description" content="Читайте у Chromium, поки WebBrain перевіряє інші джерела в Blood Browser. Він читає дозволені вами загальнодоступні сайти без відкриття нових вкладок і передавання файлів cookie Chromium.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/uk/">
@@ -29,8 +29,8 @@
 <meta property="og:image:alt" content="Murshid">
 <meta property="og:locale" content="uk_UA">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Murshid — браузер, що знає шлях">
-<meta name="twitter:description" content="Браузер на Chromium із вбудованим WebBrain. Ставте запитання, плануйте, дійте — у власних вкладках.">
+<meta name="twitter:title" content="Murshid — Браузер із двома рушіями та вбудованим ШІ">
+<meta name="twitter:description" content="Читайте у Chromium, поки WebBrain перевіряє інші джерела в Blood Browser. Він читає дозволені вами загальнодоступні сайти без відкриття нових вкладок і передавання файлів cookie Chromium.">
 <meta name="twitter:image" content="https://murshid.one/art/murshid-social.png">
 <meta name="twitter:image:alt" content="Murshid">
 <link rel="canonical" href="https://murshid.one/uk/">
@@ -125,12 +125,13 @@
   <div class="hero-rays" aria-hidden="true"></div>
 
   <div class="hero-copy">
-    <h1 id="hero-title">Браузер,<br>що знає<br><em>шлях.</em></h1>
-    <p class="lede">Murshid — це браузер на Chromium, усередині якого живе <strong>WebBrain</strong>. Запитайте про сторінку перед вами або доручіть їй задачу. Він читає, клацає й друкує у ваших вкладках, поки ви спостерігаєте, і працює на підписках ШІ, за які ви вже платите.</p>
+    <h1 id="hero-title">Браузер із ШІ<br>та двома<br>рушіями.</h1>
+    <p class="lede">Читайте у <strong>Chromium</strong>, поки WebBrain перевіряє інші джерела в <strong>Blood Browser</strong>. Він читає дозволені вами загальнодоступні сайти без відкриття нових вкладок і передавання файлів cookie Chromium.</p>
     <div class="cta">
       <a class="button" href="#get" data-get data-win="Завантажити для Windows" data-mac="Завантажити для macOS" data-linux="Завантажити для Linux"><span>Завантажити Murshid</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
-      <a class="button ghost" href="https://webbrain.one">Познайомтеся з WebBrain</a>
+      <a class="button ghost" href="docs/#engines">Як працюють два рушії</a>
     </div>
+    <p class="preview-note"><a href="#source">Blood Browser доступний під час запуску з вихідного коду. Поточні інсталятори містять лише Chromium.</a></p>
     <p class="hero-note">
       <a href="arc/">Переходите з Arc?</a> · <a href="docs/#mcp">Локальний MCP для агентів</a>
     </p>
@@ -169,8 +170,8 @@
 <section class="carries" id="carries" aria-labelledby="carries-title">
   <header class="section-head">
     <p class="eyebrow">Що несе з собою наставник</p>
-    <h2 id="carries-title">Повноцінний браузер,<br><em>і розум для нього.</em></h2>
-    <p>Тримайте вкладки в порядку й звертайтеся по допомогу до WebBrain прямо на сторінці.</p>
+    <h2 id="carries-title">Перевірте джерело.<br><em>Читайте далі.</em></h2>
+    <p>Читаєте новину в Chromium? Попросіть WebBrain звірити цифру з оригіналом звіту. Поки ви читаєте статтю, Blood Browser може прочитати звіт на схваленому вами загальнодоступному сайті.</p>
   </header>
 
   <div class="cards">
@@ -346,7 +347,8 @@
     </article>
   </div>
   <p class="checksums"><a href="../download/SHA256SUMS.txt">Контрольні суми SHA-256</a></p>
-  <div class="get-source">
+  <div class="get-source" id="source">
+    <p class="source-note"><a href="docs/#engines">Blood Browser доступний під час запуску з вихідного коду. Поточні інсталятори містять лише Chromium.</a></p>
     <div class="get-cta">
       <a class="button crimson" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid"><svg><use href="#i-github"/></svg> <span>Джерельний код на GitHub</span></a>
     </div>

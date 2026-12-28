@@ -11,6 +11,31 @@ module.exports = async function checkPages({ ctx, w, base, waitFor }) {
   const loaded = (url) => waitFor(() => settings.wc.getURL().startsWith(url) && !settings.wc.isLoading(), url);
   await loaded('murshid://settings/');
   await waitFor(() => run("document.getElementById('language').options.length > 0"), 'settings loaded');
+  if (ctx.blood.engine) {
+    await run("document.getElementById('blood-origin').value = 'https://example.com'");
+    await run("document.querySelector('#blood-form button').click()");
+    await waitFor(() => run("!!document.querySelector('#blood-sites button')"), 'trusted research site');
+    assert.deepEqual(ctx.blood.sites, ['https://example.com']);
+    // Hold a lookup open so even a fast machine can click the toolbar stop.
+    const lookup = ctx.blood.resolve;
+    const indicator = "document.getElementById('research-stop')";
+    try {
+      ctx.blood.resolve = () => new Promise(() => {});
+      const pending = ctx.blood.read('https://example.com/');
+      await waitFor(() => w.ui.executeJavaScript(`${indicator}.offsetWidth > 0`), 'Blood read indicator');
+      await w.ui.executeJavaScript(`${indicator}.click()`);
+      assert.deepEqual(await pending, { cancelled: true });
+      await waitFor(() => w.ui.executeJavaScript(`${indicator}.offsetWidth === 0`), 'Blood read stopped');
+    } finally {
+      ctx.blood.resolve = lookup;
+    }
+    if (process.env.MURSHID_TEST_BLOOD === '1') {
+      await run("document.querySelector('#blood-sites button').click()");
+      await waitFor(() => run("document.querySelector('#blood-sites small').textContent.includes('Example Domain')"), 'live Blood preview');
+    }
+    await run("document.querySelector('#blood-sites button:last-child').click()");
+    await waitFor(() => ctx.blood.sites.length === 0, 'revoked research site');
+  }
   await run("document.getElementById('custom-list-url').value = 'ftp://example.com/'");
   await click('custom-list-add');
   assert.equal(await run("document.activeElement.id"), 'custom-list-url');

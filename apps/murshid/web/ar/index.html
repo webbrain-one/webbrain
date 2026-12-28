@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>المتصفح الذي يعرف الطريق — Murshid (معاينة تطويرية)</title>
-<meta name="description" content="معاينة تطويرية. Murshid متصفح مبني على Chromium ومدمج فيه وكيل WebBrain: اسأل عن أي صفحة، وكلّفه بمهمة، ودَع اشتراكاتك في الذكاء الاصطناعي تنفّذها من علبة النظام. مفتوح المصدر.">
+<title>Murshid — متصفح بمحركين مصمم للذكاء الاصطناعي</title>
+<meta name="description" content="تابع القراءة في Chromium بينما يتحقق WebBrain من مصادر أخرى عبر Blood Browser. يقرأ المواقع العامة التي توافق عليها دون فتح علامات تبويب جديدة أو مشاركة ملفات تعريف ارتباط Chromium.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   // The top of the page is yellow unless this visitor chose red with the
@@ -17,8 +17,8 @@
     }
   } catch {}
 </script>
-<meta property="og:title" content="المتصفح الذي يعرف الطريق — Murshid">
-<meta property="og:description" content="متصفح Chromium مدمج فيه WebBrain. اسأل، وخطّط، ونفّذ — في علامات تبويبك أنت.">
+<meta property="og:title" content="Murshid — متصفح بمحركين مصمم للذكاء الاصطناعي">
+<meta property="og:description" content="تابع القراءة في Chromium بينما يتحقق WebBrain من مصادر أخرى عبر Blood Browser. يقرأ المواقع العامة التي توافق عليها دون فتح علامات تبويب جديدة أو مشاركة ملفات تعريف ارتباط Chromium.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/ar/">
@@ -29,8 +29,8 @@
 <meta property="og:image:alt" content="Murshid">
 <meta property="og:locale" content="ar_AR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="المتصفح الذي يعرف الطريق — Murshid">
-<meta name="twitter:description" content="متصفح Chromium مدمج فيه WebBrain. اسأل، وخطّط، ونفّذ — في علامات تبويبك أنت.">
+<meta name="twitter:title" content="Murshid — متصفح بمحركين مصمم للذكاء الاصطناعي">
+<meta name="twitter:description" content="تابع القراءة في Chromium بينما يتحقق WebBrain من مصادر أخرى عبر Blood Browser. يقرأ المواقع العامة التي توافق عليها دون فتح علامات تبويب جديدة أو مشاركة ملفات تعريف ارتباط Chromium.">
 <meta name="twitter:image" content="https://murshid.one/art/murshid-social.png">
 <meta name="twitter:image:alt" content="Murshid">
 <link rel="canonical" href="https://murshid.one/ar/">
@@ -125,12 +125,13 @@
   <div class="hero-rays" aria-hidden="true"></div>
 
   <div class="hero-copy">
-    <h1 id="hero-title">المتصفح<br>الذي يعرف<br><em>الطريق.</em></h1>
-    <p class="lede">Murshid متصفح مبني على Chromium وفي داخله <strong>WebBrain</strong>. اسأل عن الصفحة التي أمامك، أو كلّفه بمهمة. يقرأ وينقر ويكتب في علامات تبويبك أنت وأنت تراقب، ويعمل باشتراكات الذكاء الاصطناعي التي تدفع ثمنها أصلًا.</p>
+    <h1 id="hero-title">متصفح بمحركين<br>مصمم للذكاء<br>الاصطناعي</h1>
+    <p class="lede">تابع القراءة في <strong>Chromium</strong> بينما يتحقق WebBrain من مصادر أخرى عبر <strong>Blood Browser</strong>. يقرأ المواقع العامة التي توافق عليها دون فتح علامات تبويب جديدة أو مشاركة ملفات تعريف ارتباط Chromium.</p>
     <div class="cta">
       <a class="button" href="#get" data-get data-win="نزّل لنظام Windows" data-mac="نزّل لنظام macOS" data-linux="نزّل لنظام Linux"><span>نزّل Murshid</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
-      <a class="button ghost" href="https://webbrain.one">تعرّف على WebBrain</a>
+      <a class="button ghost" href="docs/#engines">كيف يعمل المحركان؟</a>
     </div>
+    <p class="preview-note"><a href="#source">يتوفر Blood Browser من الشفرة المصدرية. تتضمن حزم التثبيت الحالية Chromium فقط.</a></p>
     <p class="hero-note">
       <a href="arc/">هل تنتقل من <bdi lang="en">Arc</bdi>؟</a> · <a href="docs/#mcp"><bdi lang="en">MCP</bdi> محلي للوكلاء</a>
     </p>
@@ -169,8 +170,8 @@
 <section class="carries" id="carries" aria-labelledby="carries-title">
   <header class="section-head">
     <p class="eyebrow">في جعبة المرشد</p>
-    <h2 id="carries-title">متصفح كامل،<br><em>وعقلٌ يديره.</em></h2>
-    <p>رتّب تبويباتك واستعن بـ<bdi>WebBrain</bdi> من الصفحة نفسها.</p>
+    <h2 id="carries-title">تحقق من المصدر.<br><em>تابع من حيث توقفت.</em></h2>
+    <p>تقرأ خبراً في Chromium؟ اطلب من WebBrain مقارنة أحد الأرقام بالتقرير الأصلي. يمكن لـ Blood Browser قراءة التقرير على موقع عام توافق عليه بينما تواصل قراءة الخبر.</p>
   </header>
 
   <div class="cards">
@@ -346,7 +347,8 @@
     </article>
   </div>
   <p class="checksums"><a href="../download/SHA256SUMS.txt">مجاميع التحقق <bdi>SHA-256</bdi></a></p>
-  <div class="get-source">
+  <div class="get-source" id="source">
+    <p class="source-note"><a href="docs/#engines">يتوفر Blood Browser من الشفرة المصدرية. تتضمن حزم التثبيت الحالية Chromium فقط.</a></p>
     <div class="get-cta">
       <a class="button crimson" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid"><svg><use href="#i-github"/></svg> <span>المصدر على GitHub</span></a>
     </div>

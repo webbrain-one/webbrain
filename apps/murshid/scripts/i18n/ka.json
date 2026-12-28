@@ -4,20 +4,20 @@
   "locale": "ka_GE",
   "strings": {
     "meta.title": {
-      "en": "Murshid (Development Preview) — the browser that knows the way",
-      "ka": "Murshid (დეველოპმენტის წინასწარი ვერსია) — ბრაუზერი, რომელიც იცნობს გზას"
+      "en": "Murshid — A dual-engine, AI-native browser",
+      "ka": "Murshid — ხელოვნური ინტელექტისთვის შექმნილი ორძრავიანი ბრაუზერი"
     },
     "meta.description": {
-      "en": "Development preview. Murshid is a Chromium browser with the WebBrain agent built in: ask about any page, hand it a task, and let your own AI plans run it from the system tray. Open source.",
-      "ka": "დეველოპმენტის წინასწარი ვერსია. Murshid არის Chromium ბრაუზერი ჩაშენებული WebBrain აგენტით: ჰკითხეთ ნებისმიერ გვერდზე, გადასცეთ მას ამოცანა და საკუთარი AI გეგმებით გაუშვით ის სისტემის ტრეიდან. ღია კოდი."
+      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
+      "ka": "იკითხეთ Chromium-ში, სანამ WebBrain სხვა წყაროებს Blood Browser-ით ამოწმებს. ის თქვენ მიერ დაშვებულ საჯარო საიტებს ახალი ჩანართების გახსნისა და Chromium-ის ფაილ-ჩანაწერების გაზიარების გარეშე კითხულობს."
     },
     "meta.og.title": {
-      "en": "Murshid — the browser that knows the way",
-      "ka": "Murshid — ბრაუზერი, რომელიც იცნობს გზას"
+      "en": "Murshid — A dual-engine, AI-native browser",
+      "ka": "Murshid — ხელოვნური ინტელექტისთვის შექმნილი ორძრავიანი ბრაუზერი"
     },
     "meta.og.description": {
-      "en": "A Chromium browser with WebBrain built in. Ask, plan, act — in your own tabs.",
-      "ka": "Chromium ბრაუზერი, რომელშიც ჩაშენებულია WebBrain. ჰკითხეთ, დაგეგმეთ, იმოქმედეთ — საკუთარ ჩანართებში."
+      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
+      "ka": "იკითხეთ Chromium-ში, სანამ WebBrain სხვა წყაროებს Blood Browser-ით ამოწმებს. ის თქვენ მიერ დაშვებულ საჯარო საიტებს ახალი ჩანართების გახსნისა და Chromium-ის ფაილ-ჩანაწერების გაზიარების გარეშე კითხულობს."
     },
     "nav.skip": {
       "en": "Skip to content",
@@ -68,12 +68,12 @@
       "ka": "გახადეთ ზედა ნაწილი ყვითელი"
     },
     "hero.title": {
-      "en": "The browser<br>that knows<br><em>the way.</em>",
-      "ka": "ბრაუზერი<br>რომელიც იცნობს<br><em>გზას.</em>"
+      "en": "A dual-engine,<br>AI-native<br>browser.",
+      "ka": "ორი ძრავა და<br>ხელოვნური ინტელექტი<br>ერთ ბრაუზერში."
     },
     "hero.lede": {
-      "en": "Murshid is a Chromium browser with <strong>WebBrain</strong> inside. Ask about the page in front of you, or hand it a task. It reads, clicks and types in your own tabs while you watch, and runs on the AI plans you already pay for.",
-      "ka": "Murshid არის Chromium ბრაუზერი <strong>WebBrain</strong> ჩაშენებული. ჰკითხეთ გვერდზე, რომელიც წინ გაქვთ, ან გადასცეთ მას ამოცანა. ის კითხულობს, აწკაპუნებს და წერს თქვენს ჩანართებში, სანამ თქვენ უყურებთ, და მუშაობს იმ AI გეგმებით, რომლებზეც უკვე იხდით."
+      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
+      "ka": "იკითხეთ <strong>Chromium</strong>-ში, სანამ WebBrain სხვა წყაროებს <strong>Blood Browser</strong>-ით ამოწმებს. ის თქვენ მიერ დაშვებულ საჯარო საიტებს ახალი ჩანართების გახსნისა და Chromium-ის ფაილ-ჩანაწერების გაზიარების გარეშე კითხულობს."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -92,8 +92,12 @@
       "ka": "Murshid-ის ჩამოტვირთვა"
     },
     "hero.meet": {
-      "en": "Meet WebBrain",
-      "ka": "გაცანით WebBrain"
+      "en": "How the engines work",
+      "ka": "როგორ მუშაობს ორი ძრავა"
+    },
+    "engines.preview": {
+      "en": "Blood Browser is available from source. The current installers use Chromium only.",
+      "ka": "Blood Browser ხელმისაწვდომია საწყისი კოდიდან გაშვებისას. მიმდინარე საინსტალაციო პაკეტები მხოლოდ Chromium-ს იყენებს."
     },
     "hero.arcLink": {
       "en": "Switching from Arc?",
@@ -128,12 +132,12 @@
       "ka": "რას ატარებს გზამკვლევი"
     },
     "carries.title": {
-      "en": "A whole browser,<br><em>and a mind for it.</em>",
-      "ka": "მთელი ბრაუზერი,<br><em>და გონება მისი.</em>"
+      "en": "Check the source.<br><em>Keep your place.</em>",
+      "ka": "შეამოწმეთ წყარო.<br><em>განაგრძეთ კითხვა.</em>"
     },
     "carries.lede": {
-      "en": "Organize your tabs and ask WebBrain for help without leaving the page.",
-      "ka": "დაალაგეთ ჩანართები და სთხოვეთ WebBrain-ს დახმარება, გვერდი არ დატოვოთ."
+      "en": "Reading a news story in Chromium? Ask WebBrain to check a figure against the original report. Blood Browser can read it on a public site you approve while you stay on the article.",
+      "ka": "კითხულობთ ახალ ამბავს Chromium-ში? სთხოვეთ WebBrain-ს, შეადაროს ციფრი თავდაპირველ ანგარიშს. სანამ სტატიას კითხულობთ, Blood Browser-ს შეუძლია ანგარიშის წაკითხვა თქვენ მიერ დაშვებულ საჯარო საიტზე."
     },
     "card1.num": {
       "en": "#1 Browse",
@@ -744,24 +748,24 @@
       "ka": "მთავარი"
     },
     "footer.short": {
-      "en": "GPL-3.0-or-later · Open source Chromium browser with WebBrain built in.",
-      "ka": "GPL-3.0-or-later · ღია კოდის Chromium ბრაუზერი ჩაშენებული WebBrain-ით."
+      "en": "GPL-3.0-or-later · A dual-engine, AI-native browser",
+      "ka": "GPL-3.0-or-later · ხელოვნური ინტელექტისთვის შექმნილი ორძრავიანი ბრაუზერი"
     },
     "docs.meta.title": {
-      "en": "Murshid Docs — Layouts, ⌘T WebBrain, Adblock &amp; Local MCP",
-      "ka": "Murshid დოკუმენტაცია — განლაგებები, ⌘T WebBrain, Adblock &amp; ლოკალური MCP"
+      "en": "Murshid Docs — Chromium, Blood Browser, WebBrain &amp; MCP",
+      "ka": "Murshid დოკუმენტაცია — Chromium, Blood Browser, WebBrain &amp; MCP"
     },
     "docs.meta.description": {
-      "en": "Complete guide to Murshid: switching between Classic Chrome and Arc Sidebar, WebBrain in ⌘T, Tab Sleeping, HTTPS-Only, Adblock modes, and connecting external agents via Local MCP (--mcp).",
-      "ka": "სრული გზამკვლევი Murshid-ზე: Classic Chrome-სა და Arc Sidebar- შორის გადართვა, WebBrain ⌘T-ში, ძინების რეჟიმში ჩანართები, მხოლოდ HTTPS, Adblock-ის რეჟიმები და გარე აგენტების დაკავშირება ლოკალური MCP-ით (--mcp)."
+      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
+      "ka": "იკითხეთ Chromium-ში, სანამ WebBrain სხვა წყაროებს Blood Browser-ით ამოწმებს. ის თქვენ მიერ დაშვებულ საჯარო საიტებს ახალი ჩანართების გახსნისა და Chromium-ის ფაილ-ჩანაწერების გაზიარების გარეშე კითხულობს."
     },
     "docs.meta.og.title": {
       "en": "Murshid Docs &amp; Agent Guide",
       "ka": "Murshid დოკუმენტაცია &amp; აგენტების გზამკვლევი"
     },
     "docs.meta.og.description": {
-      "en": "Classic Chrome or Arc Sidebar, WebBrain inside ⌘T, Strict Adblock, HTTPS-Only, and local Unix-socket MCP control.",
-      "ka": "Classic Chrome ან Arc Sidebar, WebBrain ⌘T-ის შიგნით, მკაცრი Adblock, მხოლოდ HTTPS და ლოკალური Unix-socket MCP კონტროლი."
+      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
+      "ka": "იკითხეთ Chromium-ში, სანამ WebBrain სხვა წყაროებს Blood Browser-ით ამოწმებს. ის თქვენ მიერ დაშვებულ საჯარო საიტებს ახალი ჩანართების გახსნისა და Chromium-ის ფაილ-ჩანაწერების გაზიარების გარეშე კითხულობს."
     },
     "docs.hero.eyebrow": {
       "en": "Reference &amp; Agents",
@@ -772,8 +776,8 @@
       "ka": "<em>Murshid-ის</em> შიგნით."
     },
     "docs.hero.lede": {
-      "en": "How Murshid combines familiar Chromium browsing, optional Arc workspaces, <code>⌘T</code> WebBrain integration, built-in protection, and opt-in Local MCP control for external agents.",
-      "ka": "როგორ აერთიანებს Murshid ნაცნობ Chromium ბრაუზინგს, არჩევითი Arc workspaces, <code>⌘T</code> WebBrain ინტეგრაციას, ჩაშენებულ დაცვას და გარე აგენტებისთვის სურვილის მიხედვით ჩართულ ლოკალური MCP კონტროლს."
+      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
+      "ka": "იკითხეთ <strong>Chromium</strong>-ში, სანამ WebBrain სხვა წყაროებს <strong>Blood Browser</strong>-ით ამოწმებს. ის თქვენ მიერ დაშვებულ საჯარო საიტებს ახალი ჩანართების გახსნისა და Chromium-ის ფაილ-ჩანაწერების გაზიარების გარეშე კითხულობს."
     },
     "docs.hero.ctaMcp": {
       "en": "Local MCP setup",
@@ -810,6 +814,34 @@
     "docs.toc.shortcuts": {
       "en": "Keyboard shortcuts",
       "ka": "მალსახოვები"
+    },
+    "engines.chromium": {
+      "en": "Your tabs, signed-in sessions and actions stay in Chromium. Open a source there to check it yourself or take over a task.",
+      "ka": "ჩანართები, სესიები და მოქმედებები Chromium-ში რჩება. გასამოწმებლად ან საქმის გასაგრძელებლად წყარო იქ გახსენით."
+    },
+    "engines.platforms": {
+      "en": "This experimental engine has not had a security audit. Use only trusted public sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
+      "ka": "ამ ექსპერიმენტულ ძრავას უსაფრთხოების აუდიტი ჯერ არ გაუვლია. გამოიყენეთ მხოლოდ სანდო საჯარო საიტები. საჭიროა macOS 15 ან უფრო ახალი ვერსია Apple silicon-ზე ან Linux x64 ან arm64 Bubblewrap-ით."
+    },
+    "engines.add": {
+      "en": "In <code>murshid://settings</code>, add <code>https://example.com</code> under Background research. Select Test to see the title and character count.",
+      "ka": "გვერდზე <code>murshid://settings</code> განყოფილებაში „კვლევა ფონურ რეჟიმში“ დაამატეთ <code>https://example.com</code>. სათაურისა და სიმბოლოების რაოდენობის სანახავად აირჩიეთ „შემოწმება“."
+    },
+    "engines.ask": {
+      "en": "From a different tab, try <code>/ask Use research_url to read https://example.com/ and tell me which engine you used.</code>",
+      "ka": "სხვა ჩანართში სცადეთ ეს ბრძანება. <code>/ask წაიკითხე https://example.com/ research_url-ის მეშვეობით და მითხარი, რომელი ძრავა გამოიყენე.</code>"
+    },
+    "engines.stop": {
+      "en": "Select the stop button next to <strong>Blood</strong> in the address bar to cancel all current Blood reads.",
+      "ka": "ყველა მიმდინარე წაკითხვის გასაუქმებლად მისამართის ზოლში დააჭირეთ შეჩერების ღილაკს <strong>Blood</strong>-ის გვერდით."
+    },
+    "engines.route": {
+      "en": "WebBrain can use Blood for <code>research_url</code> on that exact HTTPS site. Approved local MCP clients can use <code>research_read</code>. Leave out query strings and fragments. Remove the site to stop reads and revoke access.",
+      "ka": "WebBrain-ს ამ კონკრეტულ HTTPS საიტზე <code>research_url</code>-ისთვის Blood-ის გამოყენება შეუძლია. დამტკიცებულ ადგილობრივ MCP კლიენტებს შეუძლიათ გამოიძახონ <code>research_read</code>. მისამართში გამოტოვეთ მოთხოვნა და ფრაგმენტი. საიტის ამოშლით კითხვა შეწყდება და წვდომა გაუქმდება."
+    },
+    "engines.failure": {
+      "en": "Other WebBrain research uses Chromium. If a Blood read fails, Murshid reports the failure without retrying with your session.",
+      "ka": "სხვა კვლევებისთვის WebBrain იყენებს Chromium-ს. თუ Blood გვერდს ვერ წაიკითხავს, Murshid შეცდომას გაცნობებთ და თქვენი სესიით აღარ ცდის."
     },
     "docs.layouts.num": {
       "en": "01 · Arrangement",
@@ -944,8 +976,8 @@
       "ka": "<strong>ხილული Stop კონტროლი:</strong> ქმედებები, რომლებიც ცვლიან მონაცემებს, აჩენენ ამომხტარ <em>\"&lt;Agent&gt; იყენებს Murshid-ს\"</em> ფორმას მაშინვე <strong>Stop</strong> ღილაკით."
     },
     "docs.mcp.toolsTitle": {
-      "en": "Exposed MCP tools (19)",
-      "ka": "MCP ინსტრუმენტები (19)"
+      "en": "Exposed MCP tools (20)",
+      "ka": "MCP ინსტრუმენტები (20)"
     },
     "docs.keys.num": {
       "en": "06 · Reference",
