@@ -44,6 +44,22 @@ test('Default keeps the original folder and its contents untouched', t => {
   assert.equal(fs.existsSync(path.join(root, 'profiles')), false);
 });
 
+test('ordinary launches and viewing settings leave the single-profile layout alone', async t => {
+  const { root } = fixture(t);
+  const ctx = { refreshAllWindows() {} };
+  const controller = new ProfileController(root, []);
+  assert.equal(await controller.start(false), true);
+  const state = await controller.handle(ctx, 'list');
+  assert.deepEqual(state.profiles, [{ ...DEFAULT_PROFILE, archived: false, running: true }]);
+  assert.throws(() => new ProfileController(root, ['--profile-id=0123456789ab']), /Unknown/);
+  assert.deepEqual(fs.readdirSync(root), []);
+  const result = await controller.handle(ctx, 'edit', { id: 'default', name: 'Personal' });
+  assert.equal(result.profiles[0].name, 'Personal');
+  assert.equal(controller.store.get('default').running, true);
+  controller.finish(true);
+  assert.equal(ProfileStore.exists(root), true);
+});
+
 test('an unreadable profile index leaves the original account accessible and the file intact', async t => {
   const { root } = fixture(t);
   const index = path.join(root, 'murshid-profiles.sqlite');
@@ -64,7 +80,106 @@ test('a failure while claiming Default also leaves the original profile accessib
   assert.equal(await controller.start(false), true);
   assert.equal(controller.store, null);
   assert.equal(controller.current.id, 'default');
-  assert.equal(store.get('default').name, 'Default');
+  assert.equal(store.db.prepare("SELECT name FROM profiles WHERE id='default'").get().name, 'Default');
+});
+
+test('unrelated databases and symlinks at the index path stay untouched', async t => {
+  const { root } = fixture(t);
+  const index = path.join(root, 'murshid-profiles.sqlite');
+  const { DatabaseSync } = require('node:sqlite');
+  const other = new DatabaseSync(index);
+  other.exec('CREATE TABLE unrelated (data TEXT)');
+  other.close();
+  const before = fs.readFileSync(index);
+  const controller = new ProfileController(root, []);
+  assert.equal(await controller.start(false), true);
+  assert.equal(controller.disabled, true);
+  assert.deepEqual(fs.readFileSync(index), before);
+  if (process.platform !== 'win32') {
+    const moved = path.join(root, 'other.sqlite');
+    fs.renameSync(index, moved);
+    fs.symlinkSync(moved, index);
+    assert.throws(() => new ProfileStore(root), /Invalid profile index path/);
+    assert.deepEqual(fs.readFileSync(moved), before);
+  }
+});
+
+test('a malformed saved name cannot break startup or the profile menu', async t => {
+  const { root, open } = fixture(t);
+  const store = open();
+  const work = store.create({ name: 'Work' });
+  store.db.prepare("UPDATE profiles SET name='' WHERE id=?").run(work.id);
+  const controller = new ProfileController(root, []);
+  assert.equal(await controller.start(false), true);
+  const errors = [];
+  controller.showError = error => errors.push(error.message);
+  controller.menu();
+  assert.match(errors[0], /profile name/);
+  assert.match((await controller.handle({}, 'list')).error, /profile name/);
+  controller.finish(false);
+  store.setStartup('picker');
+  const picker = new ProfileController(root, []);
+  assert.equal(await picker.start(false), true);
+  assert.equal(picker.disabled, true);
+  assert.equal(picker.current.id, 'default');
+});
+
+test('restore can recover a missing only profile without silently opening Default or recreating files', async t => {
+  const { root, open } = fixture(t);
+  const store = open();
+  const work = store.create({ name: 'Work' });
+  store.setStartup('restore');
+  store.claim(work.id);
+  store.release(work.id, true);
+  const directory = store.directory(work.id);
+  fs.rmdirSync(directory);
+  for (const choice of [null, 'default']) {
+    const controller = new ProfileController(root, []);
+    const errors = [];
+    controller.showError = error => errors.push(error.code);
+    const offered = [];
+    controller.choose = async profiles => { offered.push(profiles.map(p => p.id)); return choice; };
+    await assert.rejects(controller.launch(work.id), { code: 'ENOENT' });
+    assert.equal(await controller.start(false), choice === 'default');
+    assert.deepEqual(offered, [['default']]);
+    assert.deepEqual(errors, ['ENOENT']);
+    assert.equal(store.get('default').running, choice === 'default');
+    assert.equal(fs.existsSync(directory), false);
+    controller.finish(false);
+  }
+});
+
+test('a stale picker entry can be retried without losing a queued link', async t => {
+  const { root, open } = fixture(t);
+  const store = open();
+  const stale = store.create({ name: 'Old' });
+  const work = store.create({ name: 'Work' });
+  store.setStartup('picker');
+  const controller = new ProfileController(root, []);
+  const urls = [];
+  const choices = [];
+  controller.choose = async profiles => {
+    choices.push(profiles.map(p => p.id));
+    if (choices.length === 1) {
+      urls.push('https://example.org/queued');
+      store.archive(stale.id, true);
+      return stale.id;
+    }
+    return work.id;
+  };
+  const realLaunch = controller.launch.bind(controller);
+  const launches = [];
+  controller.launch = async (id, destinations) => {
+    if (id === stale.id) return realLaunch(id, destinations);
+    launches.push([id, ...destinations]);
+  };
+  const errors = [];
+  controller.showError = error => errors.push(error.message);
+  assert.equal(await controller.start(false, urls), false);
+  assert.deepEqual(errors, ['Unavailable profile']);
+  assert.deepEqual(choices, [['default', stale.id, work.id], ['default', work.id]]);
+  assert.deepEqual(launches, [[work.id, 'https://example.org/queued']]);
+  controller.finish(false);
 });
 
 test('an explicit profile or an external destination bypasses the automatic startup picker', async t => {

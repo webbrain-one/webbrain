@@ -24,13 +24,19 @@ const shortDir = process.platform === 'win32' ? null : `/tmp/murshid-mcp-${proce
 
 function defaultSocketPath(userData) {
   if (!userData) return '';
-  const hash = crypto.createHash('sha256').update(path.resolve(userData)).digest('hex');
+  const hash = dir => crypto.createHash('sha256').update(path.resolve(dir)).digest('hex');
   if (process.platform === 'win32') {
-    return `\\\\.\\pipe\\murshid-mcp-${hash.slice(0, 12)}`;
+    return `\\\\.\\pipe\\murshid-mcp-${hash(userData).slice(0, 12)}`;
   }
   const file = path.join(userData, 'mcp.sock');
   const limit = process.platform === 'linux' ? 107 : 103;
-  return Buffer.byteLength(file) <= limit ? file : path.join(shortDir, `${hash.slice(0, 32)}.sock`);
+  // /tmp and /private/tmp (or other aliases) must hash to the same socket.
+  // A long alias can also point to a profile with a normal local socket.
+  let directory = userData;
+  try { directory = fs.realpathSync.native(userData); } catch {}
+  const realFile = path.join(directory, 'mcp.sock');
+  if (Buffer.byteLength(realFile) > limit) return path.join(shortDir, `${hash(directory).slice(0, 32)}.sock`);
+  return Buffer.byteLength(file) <= limit ? file : realFile;
 }
 
 function checkSocketDir(socketPath) {
@@ -42,15 +48,31 @@ function checkSocketDir(socketPath) {
 }
 
 function resolveSocketPath(argv = process.argv.slice(2)) {
-  const idx = argv.indexOf('--mcp');
-  if (idx !== -1 && argv[idx + 1] && !argv[idx + 1].startsWith('-')) return argv[idx + 1];
-  const profIdx = argv.indexOf('--profile');
-  const userData = profIdx !== -1 && argv[profIdx + 1] ? path.resolve(argv[profIdx + 1]) : defaultUserData();
-  return defaultSocketPath(userData);
+  // Never silently connect an agent to Default when its profile selector
+  // is incomplete or belongs to the browser's launch command.
+  if (argv.some(arg => arg === '--profile-id' || arg.startsWith('--profile-id='))) {
+    throw new Error('--profile-id selects a browser window. For MCP, use --profile <directory> or copy the profile configuration from Settings.');
+  }
+  const flags = argv.filter(arg => arg === '--profile' || arg.startsWith('--profile='));
+  const index = argv.indexOf('--mcp');
+  const next = index === -1 ? undefined : argv[index + 1];
+  if (next !== undefined && !next.trim()) throw new Error('Expected an MCP socket or profile directory.');
+  const socket = next && !next.startsWith('-') ? next : null;
+  if (flags.length > 1 || (socket && flags.length) || index !== argv.lastIndexOf('--mcp')) {
+    throw new Error('Specify only one MCP socket or profile directory.');
+  }
+  if (socket) return socket;
+  if (!flags.length) return defaultSocketPath(defaultUserData());
+  const dir = flags[0] === '--profile' ? argv[argv.indexOf('--profile') + 1] : flags[0].slice('--profile='.length);
+  if (!dir?.trim() || dir.startsWith('--')) throw new Error('--profile requires a profile directory.');
+  return defaultSocketPath(path.resolve(dir));
 }
 
-function bridgeStdio(socketPath = resolveSocketPath()) {
-  try { checkSocketDir(socketPath); } catch (err) {
+function bridgeStdio(socketPath) {
+  try {
+    socketPath ??= resolveSocketPath();
+    checkSocketDir(socketPath);
+  } catch (err) {
     process.stderr.write(`[murshid-mcp] ${err.message}\n`);
     process.exit(1);
   }

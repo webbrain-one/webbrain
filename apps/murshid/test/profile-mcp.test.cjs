@@ -1,7 +1,7 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const { spawn } = require('node:child_process');
+const { spawn, spawnSync } = require('node:child_process');
 const { once } = require('node:events');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -37,10 +37,46 @@ test('legacy MCP socket, stdio arguments and bridge key still select the default
   assert.equal(native.env.ELECTRON_RUN_AS_NODE, '1');
   assert.equal(resolveSocketPath(native.args), defaultSocketPath(ctx.userData));
   assert.equal(resolveSocketPath(['--mcp', '--profile', ctx.userData]), defaultSocketPath(ctx.userData));
+  assert.equal(resolveSocketPath(['--profile=' + ctx.userData, '--mcp']), defaultSocketPath(ctx.userData));
   assert.equal(resolveSocketPath(['--mcp', 'custom-socket']), 'custom-socket');
   if (process.platform !== 'win32') {
     assert.equal(defaultSocketPath('/short/path'), '/short/path/mcp.sock');
   }
+});
+
+test('invalid and ambiguous MCP selectors cannot direct an agent to Default', (t) => {
+  const [ctx] = profiles(t);
+  const id = '--profile-id=ce56a6be341d';
+  for (const args of [['--mcp', id], [id, '--mcp'], ['--profile-id', 'work'], ['--profile-id=bad']]) {
+    assert.throws(() => resolveSocketPath(args), /--profile-id.*--profile <directory>/);
+  }
+  for (const args of [
+    ['--mcp', '--profile'], ['--profile', '--mcp'], ['--profile', ''], ['--profile='],
+    ['--profile', 'work', '--profile=home'], ['--mcp', 'custom-socket', '--profile', 'work'],
+    ['--mcp', '--mcp', 'custom-socket'], ['--mcp', ''],
+  ]) assert.throws(() => resolveSocketPath(args), /profile directory/);
+  const rejected = spawnSync(process.execPath, [require.resolve('../app/mcp/stdio'), id], {
+    encoding: 'utf8', timeout: 5000, env: { ...process.env, MURSHID_PROFILE: ctx.userData },
+  });
+  assert.equal(rejected.status, 1);
+  assert.equal(rejected.stdout, '');
+  assert.match(rejected.stderr, /^\[murshid-mcp\] --profile-id/);
+});
+
+test('long aliases resolve to the same MCP socket as the underlying profile', { skip: process.platform === 'win32' }, (t) => {
+  const root = fs.mkdtempSync('/tmp/murshid-alias-');
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const directory = path.join(root, 'p'.repeat(110));
+  const alias = path.join(root, 'a'.repeat(110));
+  const short = path.join(root, 'short');
+  fs.mkdirSync(directory);
+  fs.symlinkSync(directory, alias);
+  fs.symlinkSync(directory, short);
+  assert.equal(resolveSocketPath(['--profile', alias]), defaultSocketPath(directory));
+  assert.equal(resolveSocketPath(['--profile', short]), defaultSocketPath(directory));
+  fs.unlinkSync(alias);
+  fs.symlinkSync(root, alias);
+  assert.equal(defaultSocketPath(alias), path.join(fs.realpathSync.native(root), 'mcp.sock'));
 });
 
 test('MCP names, ports and credentials are stable across rename and distinct between profiles', (t) => {

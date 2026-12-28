@@ -56,6 +56,8 @@ Check the profile name next to the heading before copying a configuration.
 - **Direct browser control.** Enable the local server and copy its JSON or CLI
   configuration. The generated command passes the profile directory using
   `--profile`. Leave that profile running and approve each client there.
+  The browser launch flag `--profile-id` is invalid for MCP. Incomplete or
+  conflicting selectors stop the connection before any profile is contacted.
 - **WebBrain tasks.** Under **WebBrain MCP bridge**, choose **Copy WebBrain JSON**.
   Add that entry to your MCP client, then start the server from the client.
   In the same profile, open **WebBrain → Settings → Bridge**, enter the

@@ -42,9 +42,16 @@ class ProfileController {
   constructor(root = app.getPath('userData'), argv = process.argv) {
     this.explicit = profileArgument(argv);
     this.id = this.explicit || 'default';
-    this.current = DEFAULT_PROFILE;
+    this.current = { ...DEFAULT_PROFILE, running: true, archived: false };
     this.root = root;
+    this.store = null;
+    this.disabled = false;
     try {
+      // Preserve the legacy disk layout until the first profile change.
+      if (!ProfileStore.exists(root)) {
+        if (this.id !== 'default') throw new Error('Unknown profile');
+        return;
+      }
       this.store = new ProfileStore(this.root);
       if (this.id !== 'default') {
         const dir = this.store.directory(this.id);
@@ -61,33 +68,50 @@ class ProfileController {
     // A named launch must never silently open another account.
     this.store?.close();
     this.store = null;
+    this.disabled = true;
     if (this.id !== 'default') throw error;
     console.warn('[murshid] profile management unavailable:', error.message);
+  }
+
+  choose(profiles) {
+    return pickProfile(profiles);
   }
 
   async start(hasDestinations, pendingUrls = []) {
     if (!this.store) return true;
     try {
       const mode = !this.explicit && !hasDestinations ? this.store.startup : 'default';
-      if (mode === 'picker') {
-        const id = await pickProfile(this.store.list().filter(p => !p.archived));
-        if (id !== 'default') {
-          // An OS link may have arrived while the picker was visible.
-          if (id) {
-            try { await this.launch(id, pendingUrls); } catch (err) { this.showError(err); }
-          }
-          return false;
-        }
-      } else if (mode === 'restore') {
+      const failed = new Set();
+      let choose = mode === 'picker';
+      if (mode === 'restore') {
         const ids = this.store.reopenIds();
         for (const id of ids) {
           if (id !== 'default') {
-            try { await this.launch(id); } catch (err) { this.showError(err); }
+            try { await this.launch(id); } catch (err) {
+              failed.add(id);
+              this.showError(err);
+            }
           }
         }
-        // The launcher holds the original profile lock, but that profile
-        // might have been closed deliberately during the previous session.
-        if (ids.length && !ids.includes('default')) return false;
+        // If all requested profiles are missing, offer recovery without
+        // opening an unrequested account or exiting on every restart.
+        if (ids.length && !ids.includes('default')) {
+          if (failed.size < ids.length) return false;
+          choose = true;
+        }
+      }
+      while (choose) {
+        const id = await this.choose(this.store.list().filter(p => !p.archived && !failed.has(p.id)));
+        if (!id) return false;
+        if (id === 'default') break;
+        try {
+          // An OS link may have arrived while the picker was visible.
+          await this.launch(id, pendingUrls);
+          return false;
+        } catch (err) {
+          failed.add(id);
+          this.showError(err);
+        }
       }
       this.current = this.store.claim(this.id);
     } catch (err) {
@@ -108,7 +132,8 @@ class ProfileController {
     }
   }
 
-  launch(id, destinations = []) {
+  async launch(id, destinations = []) {
+    if (!this.store) throw new Error('Unknown profile');
     this.store.directory(id);
     const args = process.defaultApp ? [path.resolve(__dirname, '..')] : [];
     // Forward only the destinations queued during the picker. Never inherit
@@ -128,7 +153,14 @@ class ProfileController {
   }
 
   menu(ctx, w) {
-    const items = (this.store?.list() || []).filter(p => !p.archived).map(p => ({
+    let profiles;
+    try {
+      profiles = this.store?.list() || [this.current];
+    } catch (error) {
+      this.showError(error);
+      return;
+    }
+    const items = profiles.filter(p => !p.archived).map(p => ({
       label: (p.icon ? p.icon + ' ' : '') + p.name.replaceAll('&', '&&'),
       type: 'radio', checked: p.id === this.id,
       click: () => {
@@ -142,16 +174,23 @@ class ProfileController {
   }
 
   async handle(ctx, action, payload = {}) {
-    const store = this.store;
-    if (!store) return { error: 'Profile management is unavailable.', profiles: [], currentId: this.id };
+    if (this.disabled) return { error: 'Profile management is unavailable.', profiles: [], currentId: this.id };
     let error;
     try {
+      if (!this.store && ['create', 'edit', 'startup'].includes(action)) {
+        this.store = new ProfileStore(this.root);
+        this.current = this.store.claim(this.id);
+      }
+      const store = this.store;
       switch (action) {
         case 'list': break;
         case 'create': store.create(payload); break;
         case 'edit': store.edit(payload); break;
-        case 'archive': store.archive(payload.id, true); break;
-        case 'restore': store.archive(payload.id, false); break;
+        case 'archive':
+        case 'restore':
+          if (!store) throw new Error('Unknown profile');
+          store.archive(payload.id, action === 'archive');
+          break;
         case 'startup': store.setStartup(payload.mode); break;
         case 'open':
           if (payload.id === this.id) focusProfile(ctx);
@@ -164,10 +203,16 @@ class ProfileController {
     } catch (err) {
       error = err.message;
     }
-    const profiles = store.list();
-    ctx.profile = this.current = profiles.find(p => p.id === this.id);
-    ctx.refreshAllWindows();
-    return { profiles, currentId: this.id, startup: store.startup, error };
+    try {
+      const profiles = this.store?.list() || [this.current];
+      const current = profiles.find(p => p.id === this.id);
+      if (!current) throw new Error('Current profile is missing');
+      ctx.profile = this.current = current;
+      ctx.refreshAllWindows();
+      return { profiles, currentId: this.id, startup: this.store?.startup || 'default', error };
+    } catch (err) {
+      return { profiles: [], currentId: this.id, error: err.message };
+    }
   }
 }
 

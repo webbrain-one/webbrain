@@ -2,7 +2,9 @@
 
 // Electron side of run-profiles-smoke.cjs. Never run against a real profile.
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const { app, BrowserWindow, session } = require('electron');
 const { once } = require('node:events');
 const { setTimeout: sleep } = require('node:timers/promises');
@@ -89,6 +91,10 @@ async function exercise() {
   const restart = process.argv.includes('--restart');
   const name = work ? 'work' : 'default';
   const url = base + '/' + name;
+  const index = path.join(root, 'murshid-profiles.sqlite');
+  const external = base + '/os-link';
+  const file = path.join(root, 'OS file #1.html');
+  const destinations = [external, pathToFileURL(file).href];
   if (restart && !work) {
     // Explicit --profile-id launches bypass this picker. An ordinary startup
     // should let the user select the original profile with its existing tabs.
@@ -108,10 +114,13 @@ async function exercise() {
   assert.equal(ctx.history.entries.has(base + '/legacy'), !work);
   assert.equal(ctx.permissions.listForOrigin(base)[0]?.allowed, work ? (restart ? false : undefined) : true);
   assert.equal(Boolean(ctx.settings.get('mcpApprovedClients').legacy), !work);
+  if (!work && !restart) assert.equal(fs.existsSync(index), false, 'legacy startup needs no profile index');
 
   const loaded = tab => tab?.wc.getURL() === tab.url && !tab.wc.isLoading();
-  const site = restart ? w.tabs.find(t => t.url === url) : w.addTab({ url });
-  assert.ok(site, 'saved tab was restored');
+  // Work receives an explicit argv URL. It must stay in the selected profile.
+  if (!restart && !work) w.addTab({ url });
+  await waitFor(() => w.tabs.some(t => t.url === url), restart ? 'restored tab' : 'profile URL');
+  const site = w.tabs.find(t => t.url === url);
   await waitFor(() => site.wc.getURL() === url && loaded(site), 'fixture');
   const newWork = work && !restart;
   assert.deepEqual(await siteStorage(site.wc), newWork ? ['', null, null] : ['account=' + name, name, name]);
@@ -141,6 +150,15 @@ async function exercise() {
     ctx.settings.set('mcpApprovedClients', { work: { decision: 'allow' } });
     ctx.settings.set('mcpEnabled', true);
     await waitFor(() => ctx.mcp.server?.listening, 'work MCP');
+    // macOS can deliver external links directly to a named browser process.
+    // Exercise the handoff to the already running Default instance.
+    fs.writeFileSync(file, '<title>Local file fixture</title>');
+    for (const [event, target] of [['open-url', external], ['open-file', file]]) {
+      let prevented = false;
+      app.emit(event, { preventDefault() { prevented = true; } }, target);
+      assert.ok(prevented);
+    }
+    assert.ok(!w.tabs.some(t => destinations.includes(t.url)), 'OS links must not open in Work');
     const { nativeConfig } = require('../app/profile-mcp');
     const { mcpServers } = JSON.parse(nativeConfig({ profile, userData: ctx.userData }));
     process.send({ config: mcpServers['murshid-' + id] });
@@ -148,12 +166,12 @@ async function exercise() {
     assert.equal(current.profiles.length, 1, 'legacy root only has Default');
     assert.equal(current.startup, 'default');
     assert.equal(current.profiles[0].port, 17374);
-    assert.ok((await profiles('archive', { id: 'default' })).error, 'cannot archive Default');
     const incog = ctx.createWindow({ incognito: true, url: 'murshid://settings/' });
     await waitFor(() => incog.uiReady && loaded(incog.activeTab), 'private settings');
     assert.equal(await incog.activeTab.wc.executeJavaScript('window.murshid.profiles()'), null);
     assert.equal(await incog.ui.executeJavaScript("document.getElementById('profile-menu').hidden"), true);
     incog.win.close();
+    assert.equal(fs.existsSync(index), false, 'viewing Settings must not initialize the profile index');
     await settings.wc.executeJavaScript(`(() => {
       document.getElementById('profile-add').click();
       const name = document.getElementById('profile-name');
@@ -162,12 +180,19 @@ async function exercise() {
       document.getElementById('profile-save').click();
     })()`, true);
     await waitFor(() => settings.wc.executeJavaScript("document.querySelectorAll('.profile-item').length === 2"), 'create profile');
+    assert.ok(fs.existsSync(index), 'creating Work initializes the index');
+    assert.ok((await profiles('archive', { id: 'default' })).error, 'cannot archive Default');
     const state = await profiles('list');
     const other = state.profiles.find(p => p.name === 'Work');
     assert.ok(other, state.error || 'created profile');
     const target = { id: other.id };
     process.send(target);
     assert.equal((await once(process, 'message'))[0], 'check-running');
+    for (const destination of destinations) {
+      const match = t => t.url === destination && loaded(t);
+      await waitFor(() => w.tabs.some(match), 'OS destination in Default: ' + destination);
+      await w.closeTab(w.tabs.find(match));
+    }
     assert.deepEqual(await siteStorage(site.wc), ['account=default', 'default', 'default']);
     assert.equal(await readExtension(), 'default');
     assert.ok((await profiles('archive', target)).error, 'cannot archive a running profile');

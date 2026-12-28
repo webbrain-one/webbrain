@@ -95,7 +95,7 @@ async function main() {
   assert.match(id, /^[0-9a-f]{12}$/);
   const folder = path.join(root, 'profiles', id);
   settings(folder);
-  const work = start('--profile-id=' + id);
+  const work = start('--profile-id=' + id, base + '/work');
   const { config } = await ready(work);
   await ready(original, 'check-running');
   assert.deepEqual(await Promise.all([listTabs('legacy'), listTabs('work', config)]),

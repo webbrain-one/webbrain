@@ -81,11 +81,15 @@ WebBrain Companion. Only Default updates Companion's shared billing identity.
 Anyone with access to this Murshid installation can open the other profiles.
 See [connecting agents to individual profiles](docs/agents.md#using-multiple-profiles).
 
-The original user data directory (or `MURSHID_PROFILE` override) holds
-`murshid-profiles.sqlite` for profile metadata. Each additional profile lives
-under `profiles/<id>/`. Back up the whole directory with Murshid closed.
+The first change to a profile or startup preference creates
+`murshid-profiles.sqlite` in the original user data directory (or
+`MURSHID_PROFILE` override). Ordinary startup and viewing Settings leave
+the single-profile layout unchanged. Each additional profile lives under
+`profiles/<id>/`. Back up the whole directory with Murshid closed.
 If the index is unreadable, Default can still start with management disabled.
 An explicit `--profile-id=<id>` launch fails if that profile is unavailable.
+If none of the profiles selected for restoration can be opened, Murshid
+offers the picker. Missing folders stay untouched.
 
 ## The address bar & Command Bar
 

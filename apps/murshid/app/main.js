@@ -12,7 +12,13 @@ const { ElectronChromeExtensions } = require('electron-chrome-extensions');
 
 if (process.argv.includes('--mcp')) {
   const { bridgeStdio, resolveSocketPath } = require('./mcp/stdio');
-  bridgeStdio(resolveSocketPath(process.argv.slice(process.defaultApp ? 2 : 1)));
+  try {
+    bridgeStdio(resolveSocketPath(process.argv.slice(process.defaultApp ? 2 : 1)));
+  } catch (error) {
+    console.error('[murshid-mcp]', error.message);
+    app.exit(1);
+    return;
+  }
 }
 
 const paths = require('./paths');
@@ -90,13 +96,23 @@ function openDestinations(urls) {
   w.win.focus();
   urls.forEach((url) => w.addTab({ url }));
 }
+// macOS can deliver a system link to any running copy of the app. Keep
+// external links with Default even if only a named profile is running.
+// Explicit --profile-id launches still handle their own command-line URLs.
+function openExternalDestination(url) {
+  if (profiles && profiles.id !== 'default') {
+    profiles.launch('default', [url]).catch(error => profiles.showError(error));
+  } else {
+    openDestinations([url]);
+  }
+}
 app.on('open-url', (event, url) => {
   event.preventDefault();
-  if (/^https?:/i.test(url)) openDestinations([url]);
+  if (/^https?:/i.test(url)) openExternalDestination(url);
 });
 app.on('open-file', (event, file) => {
   event.preventDefault();
-  if (/\.html?$/i.test(file)) openDestinations([pathToFileURL(path.resolve(file)).href]);
+  if (/\.html?$/i.test(file)) openExternalDestination(pathToFileURL(path.resolve(file)).href);
 });
 
 if (!process.argv.includes('--mcp')) {

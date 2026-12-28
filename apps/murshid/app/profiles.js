@@ -8,6 +8,7 @@ const path = require('node:path');
 
 const DEFAULT_PROFILE = { id: 'default', name: 'Default', color: '#3666a8', icon: '', port: 17374 };
 const VALID_ID = /^[a-f0-9]{12}$/;
+const INDEX_FILE = 'murshid-profiles.sqlite';
 
 function profileArgument(argv) {
   const args = argv.filter(arg => arg === '--profile-id' || arg.startsWith('--profile-id='));
@@ -35,21 +36,42 @@ function details({ name, color = DEFAULT_PROFILE.color, icon = '' }) {
 }
 
 function publicProfile({ id, name, color, icon, port, archived, pid }) {
+  // Check persisted data before it can reach a menu, a process or a pairing URL.
+  details({ name, color, icon });
+  if (typeof id !== 'string' || (id !== 'default' && !VALID_ID.test(id))
+    || !Number.isInteger(port) || port > 65535 || (id === 'default' ? port !== DEFAULT_PROFILE.port || archived : port < 17376)
+    || !Number.isInteger(pid) || pid < 0 || pid > 0x7fffffff || ![0, 1].includes(archived)) {
+    throw new Error('Invalid profile metadata');
+  }
   return { id, name, color, icon, port, archived: Boolean(archived), running: isRunning(pid) };
 }
 
 class ProfileStore {
+  static exists(root) {
+    const stat = fs.lstatSync(path.join(root, INDEX_FILE), { throwIfNoEntry: false });
+    if (stat && !stat.isFile()) throw new Error('Invalid profile index path');
+    return Boolean(stat);
+  }
+
   constructor(root) {
     this.root = root;
     this.base = path.join(root, 'profiles');
+    const existing = ProfileStore.exists(root);
     fs.mkdirSync(root, { recursive: true, mode: 0o700 });
     // SQLite ships with Electron. Transactions serialize independent processes
     // creating profiles, allocating ports and archiving during startup.
     const { DatabaseSync } = require('node:sqlite');
-    this.db = new DatabaseSync(path.join(root, 'murshid-profiles.sqlite'));
+    this.db = new DatabaseSync(path.join(root, INDEX_FILE));
     try {
+      this.db.exec('PRAGMA busy_timeout = 1500');
+      // A second launch needs no schema writes. Leave damaged or unrelated
+      // files untouched rather than trying to repair them on startup.
+      if (existing) {
+        this.get('default');
+        return;
+      }
       this.db.exec(`
-        PRAGMA busy_timeout = 1500;
+        BEGIN IMMEDIATE;
         CREATE TABLE IF NOT EXISTS profiles (
           id TEXT PRIMARY KEY, name TEXT NOT NULL, color TEXT NOT NULL, icon TEXT NOT NULL,
           port INTEGER UNIQUE NOT NULL, archived INTEGER DEFAULT 0,
@@ -60,6 +82,7 @@ class ProfileStore {
       const { id, name, color, icon, port } = DEFAULT_PROFILE;
       this.db.prepare('INSERT OR IGNORE INTO profiles (id,name,color,icon,port) VALUES (?,?,?,?,?)')
         .run(id, name, color, icon, port);
+      this.db.exec('COMMIT');
     } catch (error) {
       this.db.close();
       throw error;
