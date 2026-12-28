@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>הדפדפן שיודע את הדרך — Murshid (תצוגה מקדימה לפיתוח)</title>
-<meta name="description" content="תצוגה מקדימה לפיתוח. Murshid הוא דפדפן מבוסס Chromium עם סוכן WebBrain מובנה בו: שאל על כל דף, הטל עליו משימה, ותן לתוכניות הבינה המלאכותית שלך להריץ אותה ממגש המערכת. בקוד פתוח.">
+<title>Murshid — דפדפן עם שני מנועים שתוכנן לבינה מלאכותית</title>
+<meta name="description" content="גלשו עם Chromium או Blood Browser. בחרו באילו אתרים יוכל WebBrain להשתמש בחיבור שלכם ל־Chromium.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   // The top of the page is yellow unless this visitor chose red with the
@@ -17,8 +17,8 @@
     }
   } catch {}
 </script>
-<meta property="og:title" content="הדפדפן שיודע את הדרך — Murshid">
-<meta property="og:description" content="דפדפן Chromium עם WebBrain מובנה בו. שאל, תכנן, פעל — בלשוניות שלך.">
+<meta property="og:title" content="Murshid — דפדפן עם שני מנועים שתוכנן לבינה מלאכותית">
+<meta property="og:description" content="גלשו עם Chromium או Blood Browser. בחרו באילו אתרים יוכל WebBrain להשתמש בחיבור שלכם ל־Chromium.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/he/">
@@ -29,8 +29,8 @@
 <meta property="og:image:alt" content="Murshid">
 <meta property="og:locale" content="he_IL">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="הדפדפן שיודע את הדרך — Murshid">
-<meta name="twitter:description" content="דפדפן Chromium עם WebBrain מובנה בו. שאל, תכנן, פעל — בלשוניות שלך.">
+<meta name="twitter:title" content="Murshid — דפדפן עם שני מנועים שתוכנן לבינה מלאכותית">
+<meta name="twitter:description" content="גלשו עם Chromium או Blood Browser. בחרו באילו אתרים יוכל WebBrain להשתמש בחיבור שלכם ל־Chromium.">
 <meta name="twitter:image" content="https://murshid.one/art/murshid-social.png">
 <meta name="twitter:image:alt" content="Murshid">
 <link rel="canonical" href="https://murshid.one/he/">
@@ -125,12 +125,22 @@
   <div class="hero-rays" aria-hidden="true"></div>
 
   <div class="hero-copy">
-    <h1 id="hero-title">הדפדפן<br>שיודע<br><em>את הדרך.</em></h1>
-    <p class="lede">Murshid הוא דפדפן מבוסס Chromium ובתוכו <strong>WebBrain</strong>. שאל על הדף שלפניך, או הטל עליו משימה. הוא קורא, לוחץ ומקליד בלשוניות שלך בזמן שאתה צופה, ופועל על תוכניות הבינה המלאכותית שכבר שילמת עליהן.</p>
+    <h1 id="hero-title">דפדפן עם שני מנועים<br>שתוכנן לבינה<br>מלאכותית</h1>
+    <div class="engine-features">
+      <a href="docs/#session-sharing">
+        <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg><span>שיתוף החיבור</span></h2>
+        <p>באתרים שתבחרו, WebBrain יכול לקרוא דפים הדורשים כניסה באמצעות החיבור שלכם ב־Chromium.</p>
+      </a>
+      <a href="docs/#view-with-blood">
+        <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C10 6 4 10 4 14a8 8 0 0 0 16 0C20 10 14 6 12 2ZM8 14q0 3 4 4"/></svg><span>הצגה באמצעות Blood</span></h2>
+        <p>המשיכו לגלוש באותו אתר ב־Blood Browser עם החיבור ל־Chromium. אפשר לעבור למצב אורח בכל עת.</p>
+      </a>
+    </div>
     <div class="cta">
       <a class="button" href="#get" data-get data-win="הורד עבור Windows" data-mac="הורד עבור macOS" data-linux="הורד עבור Linux"><span>הורד את Murshid</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
-      <a class="button ghost" href="https://webbrain.one">הכר את WebBrain</a>
+      <a class="button ghost" href="docs/#engines">איך שני המנועים עובדים?</a>
     </div>
+    <p class="preview-note"><a href="#source">אפשר להריץ את Blood Browser מקוד המקור. חבילות ההתקנה הנוכחיות כוללות רק את Chromium.</a></p>
     <p class="hero-note">
       <a href="arc/">עוברים מ-<span lang="en">Arc</span>?</a> · <a href="docs/#mcp"><span lang="en">MCP</span> מקומי לסוכנים</a>
     </p>
@@ -169,8 +179,8 @@
 <section class="carries" id="carries" aria-labelledby="carries-title">
   <header class="section-head">
     <p class="eyebrow">מה המדריך נושא עמו</p>
-    <h2 id="carries-title">דפדפן שלם,<br><em>ובתוכו מחשבה.</em></h2>
-    <p>שמור על הסדר בלשוניות וקבל עזרה מ־<bdi>WebBrain</bdi> ישירות בדף.</p>
+    <h2 id="carries-title">בדקו את המקור.<br><em>המשיכו לקרוא.</em></h2>
+    <p>קוראים כתבה ב־Chromium? בקשו מ־WebBrain להשוות נתון לדוח המקורי. בזמן שאתם ממשיכים לקרוא את הכתבה, Blood Browser יכול לקרוא את הדוח באתר ציבורי שאישרתם.</p>
   </header>
 
   <div class="cards">
@@ -346,7 +356,8 @@
     </article>
   </div>
   <p class="checksums"><a href="../download/SHA256SUMS.txt">סיכומי בדיקה <bdi>SHA-256</bdi></a></p>
-  <div class="get-source">
+  <div class="get-source" id="source">
+    <p class="source-note"><a href="docs/#engines">אפשר להריץ את Blood Browser מקוד המקור. חבילות ההתקנה הנוכחיות כוללות רק את Chromium.</a></p>
     <div class="get-cta">
       <a class="button crimson" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid"><svg><use href="#i-github"/></svg> <span>הקוד המקורי ב־GitHub</span></a>
     </div>

@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Τεκμηρίωση Murshid — Διατάξεις, ⌘T WebBrain, Adblock &amp; Τοπικό MCP</title>
-<meta name="description" content="Πλήρης οδηγός Murshid: εναλλαγή Chrome και Arc, WebBrain στο ⌘T, Ύπνος Καρτελών, HTTPS-Only, Adblock και Τοπικό MCP (--mcp).">
+<title>Τεκμηρίωση Murshid — Chromium, Blood Browser, WebBrain &amp; MCP</title>
+<meta name="description" content="Περιηγηθείτε με Chromium ή Blood Browser. Επιλέξτε τους ιστοτόπους που μπορεί να διαβάζει το WebBrain με τη συνεδρία σας στο Chromium.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   try {
@@ -16,7 +16,7 @@
   } catch {}
 </script>
 <meta property="og:title" content="Τεκμηρίωση Murshid &amp; Οδηγός Agents">
-<meta property="og:description" content="Κλασικός Chrome ή Arc, WebBrain στο ⌘T, Αυστηρό Adblock, HTTPS-Only και τοπικός έλεγχος MCP.">
+<meta property="og:description" content="Περιηγηθείτε με Chromium ή Blood Browser. Επιλέξτε τους ιστοτόπους που μπορεί να διαβάζει το WebBrain με τη συνεδρία σας στο Chromium.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/el/docs/">
@@ -103,7 +103,7 @@
   <div class="subhero-inner">
     <p class="eyebrow">Αναφορά &amp; Agents</p>
     <h1 id="docs-hero-title">Μέσα στον <em>Murshid.</em></h1>
-    <p class="lede">Πώς ο Murshid συνδυάζει οικεία περιήγηση Chromium, προαιρετικούς χώρους Arc, ενσωμάτωση WebBrain στο <code>⌘T</code>, προστασία και τοπικό MCP.</p>
+    <p class="lede">Περιηγηθείτε με <strong>Chromium</strong> ή <strong>Blood Browser</strong>. Επιλέξτε τους ιστοτόπους που μπορεί να διαβάζει το WebBrain με τη συνεδρία σας στο Chromium.</p>
     <div class="cta">
       <a class="button" href="#mcp"><span>Ρύθμιση τοπικού MCP</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="../arc/">Μετάβαση από Arc;</a>
@@ -117,6 +117,7 @@
   <aside class="docs-toc" aria-label="Documentation sections">
     <h2>Περιεχόμενα</h2>
     <ul>
+      <li><a href="#engines">Πώς λειτουργούν οι δύο μηχανές</a></li>
       <li><a href="#layouts">Διατάξεις Chrome &amp; Arc</a></li>
       <li><a href="#command-bar">Γραμμή εντολών &amp; WebBrain</a></li>
       <li><a href="#tabs">Καρτέλες, Ύπνος, Peek &amp; Boosts</a></li>
@@ -127,6 +128,24 @@
   </aside>
 
   <div class="docs-main">
+    <section class="doc-card" id="engines">
+      <h2>Πώς λειτουργούν οι δύο μηχανές</h2>
+      <p><a href="../#source">Το Blood Browser διατίθεται μέσω του πηγαίου κώδικα. Τα τρέχοντα πακέτα εγκατάστασης χρησιμοποιούν μόνο το Chromium.</a></p>
+      <h3 lang="en">Chromium</h3>
+      <p>Συνδεθείτε σε έναν ιστότοπο που εμπιστεύεστε σε μια κανονική καρτέλα Chromium.</p>
+      <h3 lang="en">Blood Browser</h3>
+      <p id="view-with-blood">Πατήστε <strong>Blood</strong> για να συνεχίσετε την περιήγηση με τα cookie και τα δεδομένα <code>localStorage</code> του ιστότοπου από το Chromium. Οι αλλαγές συγχρονίζονται και προς τις δύο κατευθύνσεις. Η αποσύνδεση από τη μία μηχανή μπορεί να σας αποσυνδέσει και από την άλλη. Ορισμένοι ιστότοποι ίσως ζητήσουν νέα σύνδεση. Πατήστε <strong>Chromium</strong> για μετάβαση σε λειτουργία <strong>Επισκέπτης</strong>. Οι άλλοι ιστότοποι και τα νέα παράθυρα Blood ανοίγουν ως επισκέπτης. Το <strong>Στιγμιότυπο καρτέλας</strong> δείχνει τοπικό αντίγραφο της αρχικής σελίδας.</p>
+      <p>Η πειραματική μηχανή δεν έχει περάσει έλεγχο ασφαλείας. Χρησιμοποιήστε μόνο έμπιστους ιστοτόπους. Απαιτείται macOS 15 ή νεότερο σε Apple silicon ή Linux x64 ή arm64 με Bubblewrap.</p>
+      <ol>
+        <li>Στη σελίδα <code>murshid://settings</code> προσθέστε το <code>https://example.com</code> στην ενότητα «Έρευνα στο παρασκήνιο». Επιλέξτε «Δοκιμή» για τον τίτλο και τον αριθμό χαρακτήρων.</li>
+        <li id="session-sharing">Προαιρετικά ενεργοποιήστε τη <strong>Χρήση συνεδρίας Chromium</strong> για τον ιστότοπο. Το Chromium στέλνει τα cookie σας με το αίτημα και το Blood διαβάζει το HTML εκτός σύνδεσης. Ιδιωτικό περιεχόμενο μπορεί να σταλεί στον πάροχο ΤΝ. Το τοπικό MCP διαβάζει χωρίς σύνδεση.</li>
+        <li>Δοκιμάστε σε άλλη καρτέλα. <code>/ask Διάβασε το https://example.com/ με το research_url και πες μου ποια μηχανή χρησιμοποίησες.</code></li>
+        <li>Πατήστε το κουμπί διακοπής δίπλα στο <strong>Blood</strong> στη γραμμή διευθύνσεων για να ακυρώσετε όλες τις τρέχουσες αναγνώσεις.</li>
+        <li>Το WebBrain μπορεί να χρησιμοποιεί το Blood για το <code>research_url</code> στον συγκεκριμένο ιστότοπο HTTPS. Οι εγκεκριμένοι τοπικοί πελάτες MCP μπορούν να καλούν το <code>research_read</code>. Παραλείψτε το ερώτημα και το τμήμα της διεύθυνσης. Αφαιρέστε τον ιστότοπο για να σταματήσουν οι αναγνώσεις και να ανακληθεί η πρόσβαση.</li>
+      </ol>
+      <p>Για τις υπόλοιπες αναζητήσεις το WebBrain χρησιμοποιεί το Chromium. Αν η ανάγνωση μέσω Blood αποτύχει, το Murshid αναφέρει το σφάλμα χωρίς να δοκιμάσει ξανά με τη συνεδρία σας.</p>
+    </section>
+
     <section class="doc-card" id="layouts">
       <p class="num">01 · Διάταξη</p>
       <h2>Κλασικός Chrome ή Πλαϊνή μπάρα Arc</h2>
@@ -194,10 +213,10 @@
         <li><strong>Ορατό κουμπί Διακοπής:</strong> ενέργειες τροποποίησης εμφανίζουν το <em>“&lt;Agent&gt; is using Murshid”</em> με άμεσο κουμπί <strong>Διακοπή</strong>.</li>
       </ul>
 
-      <h3>Διαθέσιμα εργαλεία MCP (19)</h3>
+      <h3>Διαθέσιμα εργαλεία MCP (20)</h3>
       <ul class="tool-pills">
         <li>tabs_list</li><li>tab_open</li><li>tab_focus</li><li>tab_close</li><li>tab_move</li><li>group_create</li>
-        <li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
+        <li>research_read</li><li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
         <li>page_screenshot</li><li>page_console</li><li>page_network</li><li>page_batch</li><li>permissions_pending</li>
         <li>page_eval</li><li>history_search</li>
       </ul>
@@ -242,7 +261,7 @@
       <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
       <a href="https://webbrain.one/privacy">Απόρρητο</a>
     </nav>
-    <p>GPL-3.0-or-later · Φυλλομετρητής Chromium ανοιχτού κώδικα με ενσωματωμένο WebBrain.</p>
+    <p>GPL-3.0-or-later · Πρόγραμμα περιήγησης με δύο μηχανές, σχεδιασμένο για τεχνητή νοημοσύνη</p>
   </div>
 </footer>
 

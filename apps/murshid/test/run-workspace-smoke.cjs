@@ -12,7 +12,8 @@ try {
   fs.writeFileSync(path.join(profile, 'murshid-settings.json'), JSON.stringify({ startCompanion: false }));
   const env = { ...process.env, MURSHID_PROFILE: profile };
   delete env.MURSHID_COMPANION;
-  const suite = process.argv.includes('--quota') ? 'quota-pill-smoke.cjs' : 'workspace-smoke.cjs';
+  const suite = process.argv.includes('--blood') ? 'blood-session-smoke.cjs'
+    : process.argv.includes('--quota') ? 'quota-pill-smoke.cjs' : 'workspace-smoke.cjs';
   const result = spawnSync(require('electron'), [path.join(__dirname, suite)], {
     env, stdio: 'inherit', timeout: 70000,
   });

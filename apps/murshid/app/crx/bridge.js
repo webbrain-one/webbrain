@@ -374,6 +374,7 @@ class CrxBridge {
   }
 
   onTabRemoved(tabId) {
+    this.ctx.blood?.stop(job => job.sourceTabId === tabId);
     this.panelTab.delete(tabId);
     this.panelOpenTabs.delete(tabId);
     for (const [gid, group] of this.groups) {
@@ -449,12 +450,14 @@ class CrxBridge {
     if (!clean || !extId || !win || win.incognito) return false;
     const tab = win.activeTab || win.addTab({});
     if (!tab) return false;
-    if (!win.visiblePanelKey) this.clickAction(win, extId);
-    let panelWc = win.panelContents();
-    for (let i = 0; i < 40 && !panelWc; i += 1) {
-      await new Promise((r) => setTimeout(r, 50));
-      panelWc = win.panelContents();
+    // A toolbar click can toggle the in-page overlay. Omnibox handoffs
+    // explicitly target the docked panel, so open it on the originating tab.
+    if (!win.visiblePanelKey) {
+      this.panelTab.set(tab.id, { extId, path: 'src/ui/sidepanel.html', enabled: true });
+      this.panelOpenTabs.set(tab.id, extId);
+      win.syncPanel();
     }
+    const panelWc = win.panelContents();
     if (!panelWc || panelWc.isDestroyed()) return false;
     if (panelWc.isLoading()) {
       await new Promise((resolve) => {
@@ -463,6 +466,8 @@ class CrxBridge {
         setTimeout(done, 4000);
       });
     }
+    if (win.activeTab !== tab || panelWc !== win.panelContents() || panelWc.isDestroyed()
+        || extIdFromUrl(panelWc.getURL()) !== extId) return false;
     const record = {
       id: `omni-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       tabId: tab.id,
@@ -582,6 +587,18 @@ class CrxBridge {
 // ---------------------------------------------------------------- handlers
 
 CrxBridge.prototype.handlers = {
+  'murshid.research'({ extId, worker }, { id, url, sourceTabId, timeoutMs } = {}) {
+    // Never expose a native engine to extension pages, frames or other workers.
+    if (!worker || extId !== this.ctx.webBrainId || !this.ses.isPersistent()
+        || typeof id !== 'string' || !/^[0-9a-f-]{36}$/.test(id)) return null;
+    const win = this.ctx.windowForTab(sourceTabId);
+    if (!win || win.incognito || win.session() !== this.ses) return null;
+    return this.ctx.blood.read(url, { id, owner: worker, sourceTabId, timeoutMs, useSiteSession: true });
+  },
+  'murshid.cancelResearch'({ extId, worker }, id) {
+    if (!worker || extId !== this.ctx.webBrainId) return;
+    this.ctx.blood.stop(job => job.owner === worker && job.id === id);
+  },
   'murshid.ackWebRequest'({ extId, worker }, ticket) {
     const pending = this.requestEventAcks.get(ticket);
     if (!worker || !pending || pending.extId !== extId) return;

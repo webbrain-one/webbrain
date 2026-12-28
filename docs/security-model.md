@@ -516,9 +516,30 @@ resolved-address check has these limits:
 - If the browser reports no address within 1.5 seconds of the response (for
   example because the user withdrew the extension's site access for that
   host), the response is kept.
-- `research_url` checks only its hidden tab's top-level document. Frames and
+- When `research_url` uses a hidden tab, it checks only the top-level document. Frames and
   subresources that page loads follow the browser's own private-network
   rules; the tool does not return their content.
+- [Murshid's optional Blood Browser route](../apps/murshid/docs/engines.md)
+  requires an approved HTTPS site. Murshid checks public DNS answers before
+  dispatch. This does not pin the address. Guest reads run outside Chromium's
+  `webRequest` hooks, can execute page code and restrict Blood to one origin.
+  An additional site grant lets WebBrain request HTML through Chromium with
+  applicable session cookies. Chromium rejects redirects. Only the document
+  goes to the offline Blood process. Local MCP `research_read` stays in guest mode. Failed
+  reads do not retry with another engine. Manual Blood windows run a separate
+  sandboxed engine with temporary storage, outside WebBrain and MCP.
+  **View with Blood** grants the window first-party Chromium session use
+  on the exact source origin. Chromium owns the cookie jar, processes
+  Set-Cookie and can perform authenticated writes. The site's complete
+  localStorage, including any tokens and drafts, is available to its scripts
+  in live Blood and syncs both ways. The link checks the exact origin and
+  storage partition. Same-origin Fetch and XHR may use the site's own
+  Authorization header. These calls reject cross-origin redirects. The
+  shared process ends on a switch to guest, cross-origin navigation or
+  window close. Standalone
+  windows start as guests. A private pipe carries live
+  viewport frames and input. The local renderer cannot issue arbitrary
+  protocol commands. Blood remains experimental.
 - Other model-callable requests, such as skill HTTP tools and the download
   tools, still check only the URL text.
 

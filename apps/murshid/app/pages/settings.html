@@ -80,6 +80,22 @@
     </dialog>
   </section>
 
+  <section id="research" hidden>
+    <h2 class="section-heading">{{t:page.settings.research}}</h2>
+    <div class="panel">
+      <div class="row column">
+        <label for="blood-origin">Blood Browser <span id="blood-version"></span>
+          <small>{{t:page.settings.bloodHelp}}</small>
+        </label>
+        <form id="blood-form" class="inline-form">
+          <input id="blood-origin" type="url" dir="ltr" autocomplete="off" spellcheck="false" required maxlength="256" placeholder="https://example.com">
+          <button class="button" type="submit">{{t:arc.add}}</button>
+        </form>
+        <div class="sub-list" id="blood-sites"></div>
+      </div>
+    </div>
+  </section>
+
   <h2 class="section-heading">{{t:page.settings.generalHeading}}</h2>
   <div class="panel">
     <div class="row">

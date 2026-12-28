@@ -1080,9 +1080,13 @@ words "or changing your active tab" appear only when every other tool of the
 run only read its tab or used no page (`changedRunTab`): after a navigation,
 click, scroll or any tool not known to leave the tab alone, the line stops at
 "without opening a tab". The reads and whether the run changed its tab are
-kept across a steering revision. A `research_url` read says the browser was
-asked to close its background tab, since that close is requested, not
-confirmed. Without such a read the question is not sent. Where no judge runs,
+kept across a steering revision. For `research_url` with a background tab, the
+note says the browser was asked to close it. A [Murshid Blood Browser
+read](../apps/murshid/docs/engines.md) reports `retrieval: "headless"` and
+names the engine. The `chromiumSession` flag and the final note distinguish
+direct guest reads from HTML requested through the user's Chromium profile.
+Neither opens a tab or exports cookie values to Blood. Without a
+background read the question is not sent. Where no judge runs,
 a model reads the
 summary with the `done_summary` question: a short Ask answer with no structure
 of its own (a colon, line breaks or a list mean it carries content), and an Act

@@ -44909,8 +44909,8 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
 
     // An optional parallel triage verdict can push an already fitted read
     // past the cap. Preserve pagination metadata and complete search hits.
-    if (safeResult.success && ['background_tab', 'background_fetch'].includes(safeResult.retrieval)) {
-      if (safeResult.retrieval === 'background_tab' && typeof safeResult.text === 'string'
+    if (safeResult.success && ['background_tab', 'headless', 'background_fetch'].includes(safeResult.retrieval)) {
+      if (safeResult.retrieval !== 'background_fetch' && typeof safeResult.text === 'string'
           && safeResult.offset == null && !safeResult.matches) {
         return JSON.stringify(fitResearchResult(safeResult, args || {}));
       }

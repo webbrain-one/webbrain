@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Murshid दस्तावेज़ — लेआउट, ⌘T WebBrain, एडब्लॉक और स्थानीय MCP</title>
-<meta name="description" content="Murshid की पूरी गाइड: Classic Chrome और Arc साइडबार, ⌘T में WebBrain, टैब स्लीपिंग, HTTPS-Only, विज्ञापन अवरोध और स्थानीय MCP (--mcp)।">
+<title>Murshid दस्तावेज़ — Chromium, Blood Browser, WebBrain &amp; MCP</title>
+<meta name="description" content="Chromium या Blood Browser में ब्राउज़ करें। चुनें कि WebBrain आपके Chromium सत्र के साथ कौन सी साइटें पढ़ सकता है।">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   try {
@@ -16,7 +16,7 @@
   } catch {}
 </script>
 <meta property="og:title" content="Murshid दस्तावेज़ और एजेंट गाइड">
-<meta property="og:description" content="Classic Chrome या Arc साइडबार, ⌘T में WebBrain, Strict एडब्लॉक, HTTPS-Only और स्थानीय MCP नियंत्रण।">
+<meta property="og:description" content="Chromium या Blood Browser में ब्राउज़ करें। चुनें कि WebBrain आपके Chromium सत्र के साथ कौन सी साइटें पढ़ सकता है।">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/hi/docs/">
@@ -103,7 +103,7 @@
   <div class="subhero-inner">
     <p class="eyebrow">संदर्भ और एजेंट्स</p>
     <h1 id="docs-hero-title"><em>Murshid</em> के भीतर।</h1>
-    <p class="lede">कैसे Murshid परिचित Chromium ब्राउज़िंग, वैकल्पिक Arc कार्यक्षेत्र, <code>⌘T</code> WebBrain एकीकरण, सुरक्षा और स्थानीय MCP नियंत्रण को जोड़ता है।</p>
+    <p class="lede"><strong>Chromium</strong> या <strong>Blood Browser</strong> में ब्राउज़ करें। चुनें कि WebBrain आपके Chromium सत्र के साथ कौन सी साइटें पढ़ सकता है।</p>
     <div class="cta">
       <a class="button" href="#mcp"><span>स्थानीय MCP सेटअप</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="../arc/">Arc से आ रहे हैं?</a>
@@ -117,6 +117,7 @@
   <aside class="docs-toc" aria-label="Documentation sections">
     <h2>विषय-सूची</h2>
     <ul>
+      <li><a href="#engines">दोनों इंजन कैसे काम करते हैं</a></li>
       <li><a href="#layouts">Chrome और Arc लेआउट</a></li>
       <li><a href="#command-bar">कमांड बार और WebBrain</a></li>
       <li><a href="#tabs">टैब, स्लीप, Peek और Boosts</a></li>
@@ -127,6 +128,24 @@
   </aside>
 
   <div class="docs-main">
+    <section class="doc-card" id="engines">
+      <h2>दोनों इंजन कैसे काम करते हैं</h2>
+      <p><a href="../#source">Blood Browser को सोर्स कोड से चलाएँ। मौजूदा इंस्टॉलर में केवल Chromium है।</a></p>
+      <h3 lang="en">Chromium</h3>
+      <p>Chromium के सामान्य टैब में किसी भरोसेमंद साइट पर साइन इन करें।</p>
+      <h3 lang="en">Blood Browser</h3>
+      <p id="view-with-blood">उसी साइट की Chromium कुकी और <code>localStorage</code> डेटा के साथ ब्राउज़िंग जारी रखने के लिए <strong>Blood</strong> पर क्लिक करें। बदलाव दोनों तरफ़ सिंक होते हैं। एक इंजन में साइन आउट करने पर आप दूसरे में भी साइन आउट हो सकते हैं। कुछ साइटें दोबारा साइन इन करने को कह सकती हैं। <strong>अतिथि</strong> मोड के लिए <strong>Chromium</strong> पर क्लिक करें। अन्य साइटें और नई Blood विंडो अतिथि मोड में खुलती हैं। <strong>टैब की झलक</strong> मूल पेज की स्थानीय कॉपी दिखाता है।</p>
+      <p>यह इंजन प्रयोगात्मक है और इसका सुरक्षा ऑडिट नहीं हुआ है। केवल भरोसेमंद साइटों का उपयोग करें। Apple silicon पर macOS 15 या नया संस्करण, या Bubblewrap वाला x64 या arm64 Linux चाहिए।</p>
+      <ol>
+        <li><code>murshid://settings</code> में बैकग्राउंड में रिसर्च के तहत <code>https://example.com</code> जोड़ें। शीर्षक और अक्षरों की संख्या देखने के लिए जाँचें चुनें।</li>
+        <li id="session-sharing">चाहें तो साइट के लिए <strong>Chromium सत्र इस्तेमाल करें</strong> चालू करें। Chromium अनुरोध के साथ आपकी कुकी भेजता है और Blood लौटे हुए HTML को ऑफ़लाइन पढ़ता है। निजी सामग्री आपके एआई प्रदाता तक पहुँच सकती है। स्थानीय MCP बिना लॉग इन किए पढ़ता है।</li>
+        <li>किसी दूसरे टैब में यह आज़माएँ। <code>/ask research_url से https://example.com/ पढ़ो और बताओ कि तुमने किस इंजन का इस्तेमाल किया।</code></li>
+        <li>सभी चालू रीडिंग रद्द करने के लिए पता बार में <strong>Blood</strong> के पास रोकने वाला बटन दबाएँ।</li>
+        <li>WebBrain इसी HTTPS साइट पर <code>research_url</code> के लिए Blood का उपयोग कर सकता है। स्वीकृत स्थानीय MCP क्लाइंट <code>research_read</code> चला सकते हैं। पते से क्वेरी और फ़्रैगमेंट हटाएँ। साइट हटाने से पढ़ना बंद हो जाता है और अनुमति वापस ले ली जाती है।</li>
+      </ol>
+      <p>दूसरी रिसर्च के लिए WebBrain Chromium इस्तेमाल करता है। Blood से पढ़ने में विफलता पर Murshid इसकी सूचना देता है और आपके सत्र से दोबारा कोशिश नहीं करता।</p>
+    </section>
+
     <section class="doc-card" id="layouts">
       <p class="num">01 · व्यवस्था</p>
       <h2>Classic Chrome या Arc साइडबार</h2>
@@ -194,10 +213,10 @@
         <li><strong>स्पष्ट Stop बटन:</strong> परिवर्तन करने वाले कार्य <em>“&lt;Agent&gt; is using Murshid”</em> फ़्लोटिंग पिल और तुरंत <strong>Stop</strong> बटन दिखाते हैं।</li>
       </ul>
 
-      <h3>उपलब्ध MCP टूल (19)</h3>
+      <h3>उपलब्ध MCP टूल (20)</h3>
       <ul class="tool-pills">
         <li>tabs_list</li><li>tab_open</li><li>tab_focus</li><li>tab_close</li><li>tab_move</li><li>group_create</li>
-        <li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
+        <li>research_read</li><li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
         <li>page_screenshot</li><li>page_console</li><li>page_network</li><li>page_batch</li><li>permissions_pending</li>
         <li>page_eval</li><li>history_search</li>
       </ul>
@@ -242,7 +261,7 @@
       <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
       <a href="https://webbrain.one/privacy">गोपनीयता</a>
     </nav>
-    <p>GPL-3.0-or-later · WebBrain अंतर्निहित ओपन-सोर्स Chromium ब्राउज़र।</p>
+    <p>GPL-3.0-or-later · एआई के लिए बना दो इंजन वाला ब्राउज़र</p>
   </div>
 </footer>
 

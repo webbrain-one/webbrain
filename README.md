@@ -353,8 +353,11 @@ web/            Landing site and docs site
 test/           Node test suite, LLM scenario benchmarks, security corpora
 ```
 
-For desktop setup, see [Run Murshid from source](apps/murshid/README.md#run-it)
-or [WebBrain Companion](apps/webbrain-systray/README.md).
+[Murshid](apps/murshid/README.md#run-it) is a dual-engine, AI-native desktop
+browser. Chromium runs interactive tabs. [Blood Browser](apps/murshid/docs/engines.md)
+renders snapshots on demand and reads approved sites in the background.
+You can let WebBrain use your Chromium session per site.
+See also [WebBrain Companion](apps/webbrain-systray/README.md).
 
 Nearly all agent code is shared between the two builds. See
 [architecture](docs/architecture.md#chrome-vs-firefox-key-differences) for where

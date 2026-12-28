@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Документація Murshid — Розклади, ⌘T WebBrain, Блокувальник і Локальний MCP</title>
-<meta name="description" content="Повний посібник Murshid: перемикання Chrome і Arc, WebBrain у ⌘T, сон вкладок, HTTPS-Only, блокування реклами та локальний MCP (--mcp).">
+<title>Документація Murshid — Chromium, Blood Browser, WebBrain &amp; MCP</title>
+<meta name="description" content="Переглядайте сайти в Chromium або Blood Browser. Виберіть, які сайти WebBrain може читати з вашим сеансом Chromium.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   try {
@@ -16,7 +16,7 @@
   } catch {}
 </script>
 <meta property="og:title" content="Документація Murshid та посібник з агентів">
-<meta property="og:description" content="Класичний Chrome чи панель Arc, WebBrain у ⌘T, Суворий режим, HTTPS-Only і локальний сокет MCP.">
+<meta property="og:description" content="Переглядайте сайти в Chromium або Blood Browser. Виберіть, які сайти WebBrain може читати з вашим сеансом Chromium.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/uk/docs/">
@@ -103,7 +103,7 @@
   <div class="subhero-inner">
     <p class="eyebrow">Довідник і Агенти</p>
     <h1 id="docs-hero-title">Всередині <em>Murshid.</em></h1>
-    <p class="lede">Як Murshid поєднує звичний Chromium, опціональні простори Arc, інтеграцію WebBrain у <code>⌘T</code>, захист та локальний MCP.</p>
+    <p class="lede">Переглядайте сайти в <strong>Chromium</strong> або <strong>Blood Browser</strong>. Виберіть, які сайти WebBrain може читати з вашим сеансом Chromium.</p>
     <div class="cta">
       <a class="button" href="#mcp"><span>Налаштування локального MCP</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="../arc/">Переходите з Arc?</a>
@@ -117,6 +117,7 @@
   <aside class="docs-toc" aria-label="Documentation sections">
     <h2>Зміст</h2>
     <ul>
+      <li><a href="#engines">Як працюють два рушії</a></li>
       <li><a href="#layouts">Розклади Chrome та Arc</a></li>
       <li><a href="#command-bar">Командний рядок і WebBrain</a></li>
       <li><a href="#tabs">Вкладки, Сон, Peek та Boost</a></li>
@@ -127,6 +128,24 @@
   </aside>
 
   <div class="docs-main">
+    <section class="doc-card" id="engines">
+      <h2>Як працюють два рушії</h2>
+      <p><a href="../#source">Blood Browser доступний під час запуску з вихідного коду. Поточні інсталятори містять лише Chromium.</a></p>
+      <h3 lang="en">Chromium</h3>
+      <p>Увійдіть на сайт, якому довіряєте, у звичайній вкладці Chromium.</p>
+      <h3 lang="en">Blood Browser</h3>
+      <p id="view-with-blood">Натисніть <strong>Blood</strong>, щоб продовжити з файлами cookie та даними <code>localStorage</code> цього сайту з Chromium. Зміни синхронізуються в обох напрямках. Якщо вийти з облікового запису в одному рушії, сеанс може завершитися й в іншому. Деякі сайти можуть попросити ввійти знову. Натисніть <strong>Chromium</strong> для переходу в режим <strong>Гість</strong>. Інші сайти й нові вікна Blood відкриваються в гостьовому режимі. <strong>Знімок вкладки</strong> показує локальну копію початкової сторінки.</p>
+      <p>Цей експериментальний рушій ще не проходив аудит безпеки. Використовуйте лише надійні сайти. Потрібна macOS 15 або новіша на Apple silicon чи Linux x64 або arm64 з Bubblewrap.</p>
+      <ol>
+        <li>На сторінці <code>murshid://settings</code> додайте <code>https://example.com</code> у розділі «Дослідження у фоновому режимі». Натисніть «Перевірити», щоб побачити заголовок і кількість символів.</li>
+        <li id="session-sharing">За бажання ввімкніть <strong>Використовувати сеанс Chromium</strong> для сайту. Chromium надсилає запит із вашими cookie, а Blood читає отриманий HTML без доступу до мережі. Приватні дані можуть потрапити до постачальника ШІ. Локальний MCP читає без входу.</li>
+        <li>Спробуйте в іншій вкладці. <code>/ask Прочитай https://example.com/ за допомогою research_url і скажи, який рушій було використано.</code></li>
+        <li>Щоб скасувати всі поточні читання, натисніть кнопку зупинки поруч із <strong>Blood</strong> в адресному рядку.</li>
+        <li>Саме на цьому HTTPS-сайті WebBrain може використовувати Blood для <code>research_url</code>. Схвалені локальні клієнти MCP можуть викликати <code>research_read</code>. Вводьте адресу без рядка запиту й фрагмента. Видаліть сайт зі списку, щоб зупинити читання й відкликати дозвіл.</li>
+      </ol>
+      <p>Для інших досліджень WebBrain використовує Chromium. Якщо Blood не зможе прочитати сторінку, Murshid повідомить про помилку без повторної спроби у вашому сеансі.</p>
+    </section>
+
     <section class="doc-card" id="layouts">
       <p class="num">01 · Розклад</p>
       <h2>Класичний Chrome або Панель Arc</h2>
@@ -194,10 +213,10 @@
         <li><strong>Помітна кнопка Стоп:</strong> дії зі зміною сторінки показують спливаючу плашку <em>«&lt;Agent&gt; is using Murshid»</em> із миттєвою кнопкою <strong>Зупинити</strong>.</li>
       </ul>
 
-      <h3>Доступні MCP-інструменти (19)</h3>
+      <h3>Доступні MCP-інструменти (20)</h3>
       <ul class="tool-pills">
         <li>tabs_list</li><li>tab_open</li><li>tab_focus</li><li>tab_close</li><li>tab_move</li><li>group_create</li>
-        <li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
+        <li>research_read</li><li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
         <li>page_screenshot</li><li>page_console</li><li>page_network</li><li>page_batch</li><li>permissions_pending</li>
         <li>page_eval</li><li>history_search</li>
       </ul>
@@ -242,7 +261,7 @@
       <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
       <a href="https://webbrain.one/privacy">Конфіденційність</a>
     </nav>
-    <p>GPL-3.0-or-later · Браузер Chromium із відкритим кодом і вбудованим WebBrain.</p>
+    <p>GPL-3.0-or-later · Браузер із двома рушіями та вбудованим ШІ</p>
   </div>
 </footer>
 

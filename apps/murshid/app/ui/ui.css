@@ -292,6 +292,25 @@ html[dir="rtl"] .tab .title { mask-image: linear-gradient(270deg, #000 calc(100%
 #site { display: grid; place-items: center; color: var(--muted); }
 #site svg { width: 15px; height: 15px; }
 #site.secure { color: var(--gold); }
+#blood-view, #research-stop {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  padding: 4px 7px;
+  margin-inline-end: -6px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--gold-soft);
+  color: var(--text);
+}
+#blood-view { background: transparent; gap: 5px; }
+#blood-view:hover, #blood-view:focus-visible { background: var(--hover); }
+#blood-view svg { width: 13px; height: 15px; color: var(--crimson); }
+@media (max-width: 800px) { #blood-view span { display: none; } }
+#research-stop svg { width: 13px; height: 13px; color: var(--crimson); }
+#research-stop:is(:hover, :focus-visible) { outline: 1px solid var(--crimson); }
 #address {
   flex: 1 1 auto;
   min-width: 0;

@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>توثيق Murshid — الترتيبات، WebBrain في ⌘T، الحظر و MCP المحلي</title>
-<meta name="description" content="دليل Murshid الكامل: التبديل بين Chrome و Arc، و WebBrain في ⌘T، وإسبات التبويبات، و HTTPS-Only، وربط الوكلاء الخارجيين عبر MCP (--mcp).">
+<title>توثيق Murshid — Chromium, Blood Browser, WebBrain &amp; MCP</title>
+<meta name="description" content="تصفّح باستخدام Chromium أو Blood Browser. اختر المواقع التي يُسمح لـ WebBrain بقراءتها بجلسة Chromium.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   try {
@@ -16,7 +16,7 @@
   } catch {}
 </script>
 <meta property="og:title" content="توثيق Murshid ودليل الوكلاء">
-<meta property="og:description" content="ترتيب Chrome أو Arc، WebBrain داخل ⌘T، الحظر الصارم، HTTPS-Only، وتحكم MCP محلي عبر مقبس Unix.">
+<meta property="og:description" content="تصفّح باستخدام Chromium أو Blood Browser. اختر المواقع التي يُسمح لـ WebBrain بقراءتها بجلسة Chromium.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/ar/docs/">
@@ -103,7 +103,7 @@
   <div class="subhero-inner">
     <p class="eyebrow">المرجع والوكلاء</p>
     <h1 id="docs-hero-title">في داخل <em><span lang="en">Murshid</span>.</em></h1>
-    <p class="lede">كيف يجمع Murshid بين تصفح Chromium المألوف، ومساحات Arc الاختيارية، وتكامل WebBrain في <code>⌘T</code>، والحماية المدمجة، وتحكّم MCP المحلي.</p>
+    <p class="lede">تصفّح باستخدام <strong>Chromium</strong> أو <strong>Blood Browser</strong>. اختر المواقع التي يُسمح لـ WebBrain بقراءتها بجلسة Chromium.</p>
     <div class="cta">
       <a class="button" href="#mcp"><span>إعداد <span lang="en">MCP</span> المحلي</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="../arc/">هل تنتقل من <span lang="en">Arc</span>؟</a>
@@ -117,6 +117,7 @@
   <aside class="docs-toc" aria-label="Documentation sections">
     <h2>المحتويات</h2>
     <ul>
+      <li><a href="#engines">كيف يعمل المحركان؟</a></li>
       <li><a href="#layouts">ترتيب Chrome و Arc</a></li>
       <li><a href="#command-bar">شريط الأوامر و WebBrain</a></li>
       <li><a href="#tabs">التبويبات والإسبات و Peek و Boost</a></li>
@@ -127,6 +128,24 @@
   </aside>
 
   <div class="docs-main">
+    <section class="doc-card" id="engines">
+      <h2>كيف يعمل المحركان؟</h2>
+      <p><a href="../#source">يتوفر Blood Browser من الشفرة المصدرية. تتضمن حزم التثبيت الحالية Chromium فقط.</a></p>
+      <h3 lang="en">Chromium</h3>
+      <p>سجّل الدخول إلى موقع تثق به في علامة تبويب Chromium عادية.</p>
+      <h3 lang="en">Blood Browser</h3>
+      <p id="view-with-blood">انقر على <strong>Blood</strong> لمتابعة التصفح باستخدام ملفات تعريف الارتباط وبيانات <code>localStorage</code> الخاصة بهذا الموقع في Chromium. تتزامن التغييرات في الاتجاهين. قد يؤدي تسجيل الخروج من أحد المحركين إلى تسجيل الخروج من الآخر أيضًا. قد تطلب بعض المواقع تسجيل الدخول مجددًا. انقر على <strong>Chromium</strong> للتبديل إلى وضع <strong>ضيف</strong>. تبدأ المواقع الأخرى ونوافذ Blood الجديدة بوضع الضيف. تعرض <strong>لقطة التبويب</strong> نسخة محلية من الصفحة الأصلية.</p>
+      <p>هذا المحرك تجريبي ولم يخضع لتدقيق أمني. استخدم مواقع موثوقة فقط. يتطلب macOS 15 أو أحدث على معالجات Apple silicon أو Linux بمعمارية x64 أو arm64 مع Bubblewrap.</p>
+      <ol>
+        <li>في <code>murshid://settings</code> أضف <code>https://example.com</code> ضمن «البحث في الخلفية». اختر «اختبار» لعرض العنوان وعدد الأحرف.</li>
+        <li id="session-sharing">يمكنك تفعيل <strong>استخدام جلسة Chromium</strong> للموقع. يرسل Chromium ملفات تعريف الارتباط مع الطلب ويقرأ Blood مستند HTML دون اتصال. قد يصل محتوى خاص إلى مزود الذكاء الاصطناعي. تبقى قراءات MCP المحلية دون تسجيل دخول.</li>
+        <li>جرب هذا الأمر في علامة تبويب أخرى. <code>/ask اقرأ https://example.com/ باستخدام research_url وأخبرني أي محرك استخدمت.</code></li>
+        <li>لإلغاء جميع القراءات الجارية اضغط زر الإيقاف بجانب <strong>Blood</strong> في شريط العناوين.</li>
+        <li>يمكن لـ WebBrain استخدام Blood مع <code>research_url</code> على موقع HTTPS المحدد. يمكن لعملاء MCP المحليين المعتمدين استخدام <code>research_read</code>. احذف الاستعلام ومعرّف الجزء من العنوان. أزل الموقع لإيقاف القراءات وسحب الإذن.</li>
+      </ol>
+      <p>يستخدم WebBrain محرك Chromium للأبحاث الأخرى. إذا فشلت القراءة عبر Blood، يعرض Murshid الخطأ دون إعادة المحاولة بجلستك.</p>
+    </section>
+
     <section class="doc-card" id="layouts">
       <p class="num">01 · الترتيب</p>
       <h2>ترتيب Chrome الكلاسيكي أو شريط Arc</h2>
@@ -194,10 +213,10 @@
         <li><strong>زر إيقاف مرئي:</strong> تُظهر أي عملية تعديل شارة عائمة <em>“&lt;Agent&gt; is using Murshid”</em> مع زر <strong>إيقاف</strong> فوري.</li>
       </ul>
 
-      <h3>أدوات MCP المتاحة (19)</h3>
+      <h3>أدوات MCP المتاحة (20)</h3>
       <ul class="tool-pills">
         <li>tabs_list</li><li>tab_open</li><li>tab_focus</li><li>tab_close</li><li>tab_move</li><li>group_create</li>
-        <li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
+        <li>research_read</li><li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
         <li>page_screenshot</li><li>page_console</li><li>page_network</li><li>page_batch</li><li>permissions_pending</li>
         <li>page_eval</li><li>history_search</li>
       </ul>
@@ -242,7 +261,7 @@
       <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
       <a href="https://webbrain.one/privacy">الخصوصية</a>
     </nav>
-    <p><bdi>GPL-3.0-or-later</bdi> · متصفح <bdi>Chromium</bdi> مفتوح المصدر مع <bdi>WebBrain</bdi> مدمج.</p>
+    <p><bdi>GPL-3.0-or-later</bdi> · متصفح بمحركين مصمم للذكاء الاصطناعي</p>
   </div>
 </footer>
 

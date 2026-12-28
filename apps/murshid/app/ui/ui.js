@@ -73,6 +73,9 @@ const els = {
   boostBtn: $('boost-btn'),
   webbrain: $('webbrain'),
   webbrainIcon: $('webbrain-icon'),
+  bloodView: $('blood-view'),
+  researchStop: $('research-stop'),
+  researchCount: $('research-count'),
   quota: $('quota'),
   quotaValue: $('quota-value'),
   downloads: $('downloads'),
@@ -393,6 +396,9 @@ function renderToolbar() {
     els.panelHeader.querySelector('img').src = state.webBrain.icon;
   }
   els.webbrain.classList.toggle('open', Boolean(state.panel));
+  els.bloodView.hidden = !state.bloodView || Boolean(state.researchCount);
+  els.researchStop.hidden = !state.researchCount;
+  els.researchCount.textContent = state.researchCount > 1 ? state.researchCount : '';
 
   // The quota pill: the least remaining window across the subscriptions
   // the Companion serves (its value is computed in the main process).
@@ -692,6 +698,8 @@ els.forward.addEventListener('click', () => api.invoke('forward'));
 els.reload.addEventListener('click', () => api.invoke(activeTab()?.loading ? 'stop' : 'reload'));
 els.updates.addEventListener('click', () => api.invoke('updates'));
 els.webbrain.addEventListener('click', () => api.invoke('webBrain'));
+els.bloodView.addEventListener('click', () => api.invoke('bloodView', state.activeId));
+els.researchStop.addEventListener('click', () => api.invoke('stopResearch'));
 els.boostBtn.addEventListener('click', () => api.invoke('boostSite'));
 els.site.addEventListener('click', () => {
   const r = els.site.getBoundingClientRect();

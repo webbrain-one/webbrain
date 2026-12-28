@@ -89,8 +89,7 @@
   --arabic: "Ruqaa", "Aref Ruqaa", "Noto Naskh Arabic", serif;
   --gutter: clamp(16px, 4vw, 56px);
   --max: 1280px;
-  /* the hero headline fills its column: "The browser" is about 4.6 em wide */
-  --h1-fit: 20.5cqi;
+  --h1-fit: 15cqi;
   /* where the glow behind the arch and the fades sit; mirrored for Arabic and Persian */
   --hero-x: 78%;
   --toward-end: 90deg;
@@ -273,18 +272,56 @@ bdi { white-space: nowrap; }
 }
 @keyframes turn { to { transform: rotate(360deg); } }
 
-.hero-copy { position: relative; max-width: 640px; container-type: inline-size; }
+.hero-copy { position: relative; min-width: 0; max-width: 640px; container-type: inline-size; }
+html:lang(en) { --h1-fit: 17cqi; }
+html:is(:lang(ka), :lang(az), :lang(el), :lang(ro)) { --h1-fit: 11.6cqi; }
 .hero h1 {
   margin: 0;
   font: 300 clamp(58px, 8.6vw, 120px)/.9 var(--display);
-  /* "The browser" is about 4.6 em wide: size it from the column it sits in,
-     so it stays on one line however wide the window gets */
-  font-size: clamp(58px, min(8.6vw, var(--h1-fit)), 132px);
+  font-size: clamp(34px, var(--h1-fit), 114px);
   letter-spacing: -.025em;
+  overflow-wrap: anywhere;
   text-wrap: balance;
 }
-.hero h1 em { color: var(--gold-hi); font-weight: 300; letter-spacing: -.02em; }
-html:lang(el) .hero h1 { font-size: clamp(50px, min(8.6vw, 18cqi), 132px); }
+html:is(:lang(ka), :lang(hi), :lang(el)) .hero h1 { line-height: 1.12; }
+.engine-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+  margin: 30px 0 28px;
+  max-width: 590px;
+}
+.engine-features a {
+  min-width: 0;
+  padding-top: 13px;
+  border-top: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.engine-features h2 {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font: 600 clamp(18px, 3.6cqi, 22px)/1.25 var(--sans);
+  margin: 0 0 8px;
+}
+.engine-features svg { flex: none; width: 1.05em; height: 1.05em; }
+.engine-features p { font-size: 16px; line-height: 1.5; margin: 0; }
+.engine-features a:is(:hover, :focus-visible) { border-color: currentColor; }
+.engine-features a:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: 4px; }
+@container (max-width: 465px) {
+  .engine-features { grid-template-columns: 1fr; gap: 16px; margin-block: 24px; }
+  .engine-features h2 { margin-bottom: 5px; }
+}
+#engines :is(#view-with-blood, #session-sharing) { scroll-margin-top: 120px; }
+#engines :target { background: rgba(217, 174, 85, .18); outline: 6px solid rgba(217, 174, 85, .18); }
+.preview-note { max-width: 56ch; margin: 16px 0 0; font-size: 14px; line-height: 1.5; }
+.source-note { margin: 0 auto 24px; text-align: center; color: var(--crimson); }
+.preview-note a, .source-note a, #engines a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#engines, #source { scroll-margin-top: 100px; }
+#engines ol { padding-inline-start: 20px; }
+#engines li { margin: 10px 0; }
+#engines code { overflow-wrap: anywhere; }
 .lede { max-width: 540px; margin: 30px 0 34px; font-size: clamp(16.5px, 1.35vw, 19px); line-height: 1.6; color: rgba(244, 234, 214, .9); }
 .lede strong { color: var(--parchment); font-weight: 600; }
 .cta { display: flex; flex-wrap: wrap; gap: 14px; }
@@ -427,7 +464,6 @@ html:lang(el) .hero h1 { font-size: clamp(50px, min(8.6vw, 18cqi), 132px); }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%234a0912' stroke-width='1'%3E%3Cpath d='M60 18 72 48 102 60 72 72 60 102 48 72 18 60 48 48Z'/%3E%3Cpath d='M30 30h60v60H30Z' transform='rotate(45 60 60)'/%3E%3Cpath d='M30 30h60v60H30Z'/%3E%3Cpath d='M0 0 30 30M120 0 90 30M0 120l30-30M120 120 90 90'/%3E%3C/g%3E%3C/svg%3E");
 }
 [data-hero="yellow"] .hero-rays { background: repeating-conic-gradient(from 0deg, rgba(255, 248, 226, .34) 0deg .35deg, transparent .35deg 3deg); }
-[data-hero="yellow"] .hero h1 em { color: #8c1626; }
 [data-hero="yellow"] .lede { color: rgba(74, 9, 18, .9); }
 [data-hero="yellow"] .lede strong { color: var(--crimson-ink); }
 /* the terminal stays dark on the yellow, in parchment type */
@@ -755,7 +791,7 @@ section { position: relative; }
 [dir="rtl"] body { line-height: 1.8; }
 [dir="rtl"] :is(.hero h1, .section-head h2, .way h2, .tray h2, .card h3, .steps h3, .platform h3) { letter-spacing: 0; font-weight: 400; }
 [dir="rtl"] em { font-style: normal; }
-[dir="rtl"] .hero h1 { font-size: clamp(52px, min(7vw, 17cqi), 104px); line-height: 1.25; }
+[dir="rtl"] .hero h1 { font-size: clamp(36px, 13.5cqi, 96px); line-height: 1.25; }
 [dir="rtl"] :is(.section-head h2, .way h2, .tray h2) { line-height: 1.4; font-size: clamp(34px, 4.4vw, 60px); }
 [dir="rtl"] .card h3 { line-height: 1.35; font-size: clamp(26px, 2.2vw, 31px); }
 [dir="rtl"] .steps h3 { line-height: 1.35; }

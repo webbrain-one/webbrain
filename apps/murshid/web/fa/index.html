@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مرورگری که راه را می‌داند — Murshid (پیش‌نمایش توسعه)</title>
-<meta name="description" content="پیش‌نمایش توسعه. Murshid مرورگری بر پایهٔ Chromium است که عامل WebBrain در آن تعبیه شده: دربارهٔ هر صفحه‌ای بپرسید، کاری به آن بسپارید و بگذارید اشتراک‌های هوش مصنوعی خودتان آن را از سینی سیستم انجام دهند. متن‌باز.">
+<title>Murshid — مرورگری با دو موتور، طراحی‌شده برای هوش مصنوعی</title>
+<meta name="description" content="با Chromium یا Blood Browser وب را مرور کنید. انتخاب کنید WebBrain کدام سایت‌ها را با نشست Chromium شما بخواند.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   // The top of the page is yellow unless this visitor chose red with the
@@ -17,8 +17,8 @@
     }
   } catch {}
 </script>
-<meta property="og:title" content="مرورگری که راه را می‌داند — Murshid">
-<meta property="og:description" content="مرورگری بر پایهٔ Chromium با WebBrain در درونش. بپرسید، برنامه بریزید، انجام دهید — در زبانه‌های خودتان.">
+<meta property="og:title" content="Murshid — مرورگری با دو موتور، طراحی‌شده برای هوش مصنوعی">
+<meta property="og:description" content="با Chromium یا Blood Browser وب را مرور کنید. انتخاب کنید WebBrain کدام سایت‌ها را با نشست Chromium شما بخواند.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/fa/">
@@ -29,8 +29,8 @@
 <meta property="og:image:alt" content="Murshid">
 <meta property="og:locale" content="fa_IR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="مرورگری که راه را می‌داند — Murshid">
-<meta name="twitter:description" content="مرورگری بر پایهٔ Chromium با WebBrain در درونش. بپرسید، برنامه بریزید، انجام دهید — در زبانه‌های خودتان.">
+<meta name="twitter:title" content="Murshid — مرورگری با دو موتور، طراحی‌شده برای هوش مصنوعی">
+<meta name="twitter:description" content="با Chromium یا Blood Browser وب را مرور کنید. انتخاب کنید WebBrain کدام سایت‌ها را با نشست Chromium شما بخواند.">
 <meta name="twitter:image" content="https://murshid.one/art/murshid-social.png">
 <meta name="twitter:image:alt" content="Murshid">
 <link rel="canonical" href="https://murshid.one/fa/">
@@ -125,12 +125,22 @@
   <div class="hero-rays" aria-hidden="true"></div>
 
   <div class="hero-copy">
-    <h1 id="hero-title">مرورگری که<br><em>راه را می‌داند.</em></h1>
-    <p class="lede">Murshid مرورگری بر پایهٔ Chromium است که <strong>WebBrain</strong> در درونش جا دارد. دربارهٔ صفحه‌ای که پیش رویتان است بپرسید، یا کاری به آن بسپارید. در زبانه‌های خودتان و پیش چشم شما می‌خواند، کلیک می‌کند و می‌نویسد، و با همان اشتراک‌های هوش مصنوعی کار می‌کند که هزینه‌شان را از قبل می‌پردازید.</p>
+    <h1 id="hero-title">مرورگری با دو موتور<br>طراحی‌شده برای<br>هوش مصنوعی</h1>
+    <div class="engine-features">
+      <a href="docs/#session-sharing">
+        <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg><span>اشتراک نشست</span></h2>
+        <p>در سایت‌های منتخب، WebBrain با نشست Chromium شما صفحاتی را می‌خواند که نیاز به ورود دارند.</p>
+      </a>
+      <a href="docs/#view-with-blood">
+        <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C10 6 4 10 4 14a8 8 0 0 0 16 0C20 10 14 6 12 2ZM8 14q0 3 4 4"/></svg><span>نمایش با Blood</span></h2>
+        <p>در Blood Browser با نشست Chromium به مرور همان سایت ادامه دهید. هر زمان خواستید به حالت مهمان بروید.</p>
+      </a>
+    </div>
     <div class="cta">
       <a class="button" href="#get" data-get data-win="دریافت برای Windows" data-mac="دریافت برای macOS" data-linux="دریافت برای Linux"><span>دریافت Murshid</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
-      <a class="button ghost" href="https://webbrain.one">آشنایی با WebBrain</a>
+      <a class="button ghost" href="docs/#engines">دو موتور چگونه کار می‌کنند؟</a>
     </div>
+    <p class="preview-note"><a href="#source">نسخهٔ دارای Blood Browser را از کد منبع اجرا کنید. بسته‌های نصب فعلی فقط Chromium دارند.</a></p>
     <p class="hero-note">
       <a href="arc/">از <bdi lang="en">Arc</bdi> مهاجرت می‌کنید؟</a> · <a href="docs/#mcp"><bdi lang="en">MCP</bdi> محلی برای عامل‌ها</a>
     </p>
@@ -169,8 +179,8 @@
 <section class="carries" id="carries" aria-labelledby="carries-title">
   <header class="section-head">
     <p class="eyebrow">در کشکول مرشد</p>
-    <h2 id="carries-title">مرورگری کامل،<br><em>و خردی که آن را می‌گرداند.</em></h2>
-    <p>زبانه‌هایتان را مرتب کنید و در همان صفحه از <bdi>WebBrain</bdi> کمک بگیرید.</p>
+    <h2 id="carries-title">منبع را بررسی کنید.<br><em>به خواندن ادامه دهید.</em></h2>
+    <p>در Chromium خبری می‌خوانید؟ از WebBrain بخواهید عددی را با گزارش اصلی مقایسه کند. در حالی که خواندن خبر را ادامه می‌دهید، Blood Browser می‌تواند گزارش را در سایتی عمومی که تأیید کرده‌اید بخواند.</p>
   </header>
 
   <div class="cards">
@@ -346,7 +356,8 @@
     </article>
   </div>
   <p class="checksums"><a href="../download/SHA256SUMS.txt">چکیده‌های <bdi>SHA-256</bdi></a></p>
-  <div class="get-source">
+  <div class="get-source" id="source">
+    <p class="source-note"><a href="docs/#engines">نسخهٔ دارای Blood Browser را از کد منبع اجرا کنید. بسته‌های نصب فعلی فقط Chromium دارند.</a></p>
     <div class="get-cta">
       <a class="button crimson" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid"><svg><use href="#i-github"/></svg> <span>کد منبع در GitHub</span></a>
     </div>

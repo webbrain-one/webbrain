@@ -67,7 +67,13 @@ class McpServer {
     this.server = server;
   }
 
+  cancelResearch(clientName) {
+    this.ctx.blood?.stop(({ owner }) => owner?.server === this &&
+      (clientName === undefined || owner.clientName === clientName));
+  }
+
   stop() {
+    this.cancelResearch();
     this.aborted = true;
     for (const socket of [...this.sockets]) {
       try { socket.destroy(); } catch {}
@@ -83,6 +89,7 @@ class McpServer {
   }
 
   abortActive() {
+    this.cancelResearch();
     this.aborted = true;
     for (const socket of [...this.sockets]) {
       try { socket.destroy(); } catch {}
@@ -125,7 +132,7 @@ class McpServer {
 
   handleConnection(socket) {
     this.sockets.add(socket);
-    const session = { clientName: 'Local Agent', initialized: false, buffer: '' };
+    const session = { clientName: 'Local Agent', initialized: false, buffer: '', socket };
     const send = (msg) => {
       if (socket.destroyed) return;
       socket.write(`${JSON.stringify(msg)}\n`);
@@ -158,7 +165,10 @@ class McpServer {
       }
     });
 
-    socket.on('close', () => this.sockets.delete(socket));
+    socket.on('close', () => {
+      this.ctx.blood?.stop(job => job.owner?.socket === socket);
+      this.sockets.delete(socket);
+    });
     socket.on('error', () => this.sockets.delete(socket));
   }
 
@@ -258,7 +268,7 @@ class McpServer {
       const name = String(params?.name || '');
       const args = params?.arguments || {};
       try {
-        const data = await this.callTool(name, args, session.clientName);
+        const data = await this.callTool(name, args, session.clientName, session.socket);
         return {
           jsonrpc: '2.0',
           id,
@@ -294,7 +304,7 @@ class McpServer {
     return { win, tab };
   }
 
-  async callTool(name, args = {}, clientName = 'Local Agent') {
+  async callTool(name, args = {}, clientName = 'Local Agent', socket) {
     const isMutating = MUTATING_TOOLS.has(name);
     let targetWin = null;
     let targetTab = null;
@@ -308,6 +318,25 @@ class McpServer {
 
     try {
       switch (name) {
+        case 'research_read': {
+          // A batch or approval prompt may have outlived this connection or grant.
+          const client = String(clientName).trim() || 'Local Agent';
+          if (!this.enabled || socket?.destroyed || !this.ctx.ses?.isPersistent()
+              || this.ctx.settings.get('mcpApprovedClients')?.[client]?.decision !== 'allow') {
+            throw new Error('Research unavailable.');
+          }
+          const offset = args.offset ?? 0;
+          if (!Number.isSafeInteger(offset) || offset < 0) throw new Error('Invalid offset.');
+          const page = await this.ctx.blood?.read(args.url, { owner: { server: this, clientName: client, socket } });
+          if (!page) throw new Error('Use a public HTTPS URL without query or fragment on a site approved for Blood Browser in Murshid Settings.');
+          if (!page.text) throw new Error('Blood Browser could not finish this read.');
+          const text = page.text.slice(offset, offset + 12000);
+          return {
+            engine: 'Blood Browser', untrusted: true, url: page.url, title: page.title, text,
+            links: page.links.slice(0, 20), originalLength: page.text.length,
+            nextOffset: offset + text.length < page.text.length ? offset + text.length : null,
+          };
+        }
         case 'tabs_list': {
           const tabs = [];
           for (const w of this.ctx.windows || []) {
@@ -573,7 +602,7 @@ class McpServer {
           const results = [];
           for (const call of calls) {
             if (call.name === 'page_batch') throw new Error('Nested page_batch is not allowed.');
-            results.push({ name: call.name, result: await this.callTool(call.name, call.arguments || {}, clientName) });
+            results.push({ name: call.name, result: await this.callTool(call.name, call.arguments || {}, clientName, socket) });
           }
           return { results };
         }
