@@ -17,7 +17,8 @@ profile. Private windows and temporary profiles have no Blood access.
    address and press Enter.
 2. **Chromium** beside the Blood address means this window can use that
    site's Chromium session. Follow links, type, scroll and submit forms.
-   Sign-ins that rely on cookies or `localStorage` usually carry over.
+   Blood can also use the original tab’s `sessionStorage` and compatible
+   IndexedDB data when the window opens.
    The label indicates access to the session. The site decides whether
    you are signed in.
 3. Click **Chromium** to reload as a **Guest**. On the original site, click
@@ -53,10 +54,30 @@ and clearing site storage. A switch to Guest or a change of origin discards
 the shared Blood process. Back can reopen a previous address as a guest.
 Reconnecting loads the current Chromium values.
 
-Murshid does not export Chromium's cookie jar, saved passwords, extensions,
-`sessionStorage` or IndexedDB. Iframes and other origins use Blood's own
-network. Sites that need JavaScript access to cookies, tab-specific data,
-cross-site authentication or device-bound credentials may still request
+When the original tab is still on the same document, **View with Blood**
+also initializes two independent copies before loading the site.
+
+- **`sessionStorage`** comes from that specific tab, even if another tab
+  at the same address has a different account. Tabs with more than 4,096
+  entries are skipped.
+- **IndexedDB** comes from the same origin in the same persistent profile.
+  Blood recreates small databases with JSON-compatible keys and values,
+  including their versions, stores, indexes and next auto-increment keys.
+  If the next key cannot be verified, Murshid skips the database to avoid
+  reusing deleted identifiers. Databases with unsupported
+  values such as files, binary data or device keys are skipped as a whole.
+  Murshid examines up to 16 databases with a combined budget of 1,024
+  records and 2 MiB. Large schemas and slow or blocked reads can be skipped.
+
+Both copies can include personal data such as drafts and sign-in state.
+The site's scripts can read and change them. Changes to these two stores
+stay in their respective windows. Reloading Blood keeps the Blood copies.
+Switching to Guest or leaving the origin discards them. To pick up changes
+from Chromium, reconnect while the source document is still open.
+
+Murshid does not export Chromium's cookie jar, saved passwords or extensions.
+Iframes and other origins use Blood's own network. Sites that need JavaScript
+access to cookies, cross-site authentication or device-bound credentials may still request
 sign-in. File uploads and attachments are unsupported through
 the shared session. The limits are 2 MiB per request body and 8 MiB per
 response. Use your Chromium tab for unsupported actions.
@@ -170,9 +191,19 @@ native DOMStorage protocols. A script-disabled Chromium document with no
 network requests observes the exact origin in the source profile. A blank
 Blood target applies changes so the live document gets native storage
 events. The viewer, background readers and model receive no storage data
-through this link. Interactive navigation allows queries and fragments on
-public HTTPS sites. A DNS
-check for document requests supplements Blood’s own network restrictions.
+through this link.
+
+The [window startup code](../app/blood/site-storage.js) checks the source
+document and profile before reading tab storage in an isolated world.
+For IndexedDB it uses read-only transactions in the inert Chromium document.
+The Blood storage target briefly opens an empty document at the same
+origin. Murshid supplies that document locally, blocks all other requests
+from this target and returns it to a blank page before browsing. Database
+contents travel as private protocol arguments and never become script
+source, browser UI messages or agent results.
+
+Interactive navigation allows queries and fragments on public HTTPS sites.
+A DNS check for document requests supplements Blood’s own network restrictions.
 
 Up to four background reads or snapshot jobs can run at once. The default deadline is eight seconds and
 the maximum is fifteen. Text reads require a nonempty result of at most
@@ -187,7 +218,8 @@ original tab in place. The final check requires OpenSSL and creates an
 isolated, local HTTPS login fixture. It checks authenticated navigation,
 data requests, form submission and logout without using a personal account.
 It also covers a separate localStorage-only app, authenticated API calls,
-two-way changes, guest switching and history after leaving the site.
+two-way changes, two tabs with different session data, IndexedDB indexes
+and size limits, guest switching and history after leaving the site.
 
 ```sh
 npm test

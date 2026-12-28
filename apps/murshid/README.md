@@ -25,8 +25,10 @@ also start from **New Blood window** in the browser menu. No model is needed.
 
 **View with Blood** uses your Chromium session on the site you opened.
 Chromium handles cookies and syncs that site's `localStorage` with Blood.
-You can usually keep browsing without signing in again. Signing out in
-either engine can sign you out of both. Click **Chromium** beside the
+When the window opens, Blood also starts with a copy of the original tab's
+`sessionStorage` and [compatible IndexedDB databases](docs/engines.md#what-the-shared-session-covers).
+Changes to these two copies stay in Blood. The site may still require sign-in.
+Signing out in either engine can sign you out of both. Click **Chromium** beside the
 address to reload as a **Guest**.
 New Blood windows and other sites use guest mode. **Tab snapshot** shows
 a read-only local copy of the original Chromium page.
@@ -118,6 +120,16 @@ If the index is unreadable, Default can still start with management disabled.
 An explicit `--profile-id=<id>` launch fails if that profile is unavailable.
 If none of the profiles selected for restoration can be opened, Murshid
 offers the picker. Missing folders stay untouched.
+
+## Continue from Chrome
+
+1. In a regular Chrome window, right-click the updated WebBrain extension icon and choose **Murshid**. Select the sites you want to open and leave Chrome open.
+2. Choose **Continue from Chrome** during Murshid setup or in Settings. Drag the selection onto the page or save the list in Chrome and choose the file in Murshid.
+3. Check the addresses. Open up to ten sites at a time in the current regular Murshid profile. For [Roblox Quick Login](https://en.help.roblox.com/hc/en-us/articles/360056582012-Quick-Login) and [Jellyfin Quick Connect](https://jellyfin.org/docs/general/server/quick-connect/), follow the site's instructions and use **Open approval page** in Chrome. Only approve a request you started yourself. Jellyfin requires a server with Quick Connect enabled and the standard HTTPS web client path.
+
+WhatsApp Web, Telegram Web, Discord and Steam offer sign-in shortcuts using their mobile apps. Other sites open at their home page and may ask you to sign in. Each service controls its own sign-in requirements.
+
+The list contains only selected HTTPS site addresses and a standard web client path for recognized Jellyfin servers. Keep saved lists private. Private tabs, browsing history, deep links, passwords, sign-in codes, cookies and browser storage stay in Chrome.
 
 ## The address bar & Command Bar
 

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>WebBrain · Murshid</title>
+  <link href="murshid.css" rel="stylesheet">
+  <script type="module" src="murshid.js"></script>
+</head>
+<body>
+<main hidden>
+  <header dir="ltr"><img src="../../icons/icon48.png" width="27" height="27" alt=""> WebBrain
+    <svg width="40" height="16" viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h36m-7-6 7 6-7 6"/></svg>
+    Murshid
+  </header>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+  <section id="drop" hidden>
+    <svg width="76" height="52" viewBox="0 0 76 52" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+      <rect x="3" y="3" width="44" height="32" rx="5"/><path d="M3 12h44M9 8h3m3 0h3"/>
+      <rect x="29" y="17" width="44" height="32" rx="5" fill="var(--paper)"/><path d="M29 26h44m-27 11 5 5 5-5m-5 5V30"/>
+    </svg>
+    <strong id="drop-label"></strong>
+    <button id="choose" type="button"></button>
+    <input type="file" id="file" accept=".json" hidden>
+  </section>
+  <p id="status" role="status" hidden></p>
+  <section id="review" hidden>
+    <div class="controls">
+      <label><input type="checkbox" id="all"><span id="select-label"></span></label>
+      <output id="count" aria-live="polite"></output>
+    </div>
+    <ul id="sites"></ul>
+    <footer>
+      <span id="drag" draggable="true" hidden><span aria-hidden="true">⠿</span> <span id="drag-label"></span></span>
+      <button id="save" type="button" hidden></button>
+      <button id="open" type="button" hidden></button>
+      <button id="another" type="button" hidden></button>
+    </footer>
+  </section>
+  <p id="privacy"></p>
+</main>
+</body>
+</html>

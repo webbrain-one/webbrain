@@ -518,3 +518,116 @@ test('the localStorage link filters origin, partition, frame session and storage
     ['DOMStorage.clear', { storageId: storage.storageId }],
   ]);
 });
+
+const { startSiteStorage, storageDocument } = require('../app/blood/site-storage');
+
+test('new-window site storage follows the original tab, profile, and document only', async () => {
+  const session = { isPersistent: () => true };
+  const writes = [], reads = [];
+  const page = {
+    pipe: {}, profile: { session, origin },
+    call: async (method, data) => writes.push([method, data]),
+    storage: {
+      origin,
+      chromium: { call: async method => {
+        reads.push(method);
+        return { frameTree: { frame: { securityOrigin: 'https://other.example.com' } } };
+      } },
+    },
+  };
+  const wc = {
+    isDestroyed: () => false, mainFrame: { origin }, session,
+    executeJavaScriptInIsolatedWorld: async world => {
+      reads.push(world);
+      return [['workspace', 'First']];
+    },
+  };
+  for (const tab of [null, { ...wc, session: {} }, { ...wc, isDestroyed: () => true },
+    { ...wc, mainFrame: { origin: 'https://other.example.com' } }]) {
+    await startSiteStorage(page, () => tab);
+  }
+  assert.deepEqual(reads, []);
+  let attached = wc;
+  const pending = startSiteStorage(page, () => attached);
+  attached = null;
+  await pending;
+  assert.deepEqual(writes, []);
+  await startSiteStorage(page, () => wc);
+  assert.deepEqual(writes, [['DOMStorage.setDOMStorageItem', {
+    storageId: { securityOrigin: origin, isLocalStorage: false }, key: 'workspace', value: 'First',
+  }]]);
+  assert.deepEqual(reads, [983, 'Page.getFrameTree', 983, 'Page.getFrameTree']);
+  await assert.rejects(startSiteStorage({ ...page, profile: {
+    origin, session: { isPersistent: () => false },
+  } }, () => wc));
+  await assert.rejects(startSiteStorage({ ...page, storage: { origin: 'https://wrong.example' } }, () => wc));
+});
+
+test('the storage sibling can load only one local, inert document and never forwards a request', async () => {
+  const calls = [];
+  const page = {
+    storageTarget: 'sibling', storageURL: origin + '/', openingStorage: true,
+    storage: { blood: { call: async (method, data) => calls.push([method, data]) } },
+  };
+  const request = { method: 'GET', url: page.storageURL };
+  const expected = { requestId: 'A', request, resourceType: 'Document', frameId: 'sibling' };
+  for (const invalid of [{ frameId: 'other' }, { resourceType: 'Script' },
+    { request: { ...request, method: 'POST' } }, { request: { ...request, url: origin + '/other' } },
+    { request: { ...request, url: 'https://other.example.com/' } }]) {
+    await storageDocument(page, { ...expected, ...invalid });
+    assert.equal(calls.pop()[0], 'Fetch.failRequest');
+  }
+  await storageDocument(page, expected);
+  const [method, data] = calls.pop();
+  assert.equal(method, 'Fetch.fulfillRequest');
+  assert.ok(data.responseHeaders.some(h => h.name === 'Content-Security-Policy' && h.value === "default-src 'none'"));
+  assert.doesNotMatch(Buffer.from(data.body, 'base64').toString(), /script|iframe|href|src/i);
+  await storageDocument(page, expected);
+  assert.equal(calls.pop()[0], 'Fetch.failRequest');
+});
+
+test('an unverifiable key generator excludes the entire database and leaves other databases available', async () => {
+  const session = { isPersistent: () => true };
+  const wc = { isDestroyed: () => false, mainFrame: { origin }, session, executeJavaScriptInIsolatedWorld: async () => [] };
+  const generated = [{ name: 'notes', count: 1, highest: 12 }, { name: 'empty', count: 0, highest: 0 }];
+  const metadata = {
+    valid: { entriesCount: 0, keyGeneratorValue: 101 },
+    missing: {},
+    changed: { entriesCount: 1, keyGeneratorValue: 101 },
+    exhausted: { entriesCount: 0, keyGeneratorValue: 2 ** 53 },
+    invalid: { entriesCount: 0, keyGeneratorValue: 0 },
+  };
+  const databases = [...Object.keys(metadata), 'unavailable', 'behind'].map(name => ({ name, data: name, generated }));
+  databases.push({ name: 'plain', data: 'plain', generated: [] });
+  const lookups = [];
+  let received;
+  async function chromium(method, params) {
+    if (method === 'Page.getFrameTree') return { frameTree: { frame: { id: 'root', securityOrigin: origin } } };
+    if (method === 'Page.createIsolatedWorld') return { executionContextId: 2 };
+    if (method === 'Runtime.callFunctionOn') return { result: { value: databases } };
+    const { databaseName, objectStoreName, securityOrigin } = params;
+    lookups.push([method, securityOrigin, databaseName, objectStoreName]);
+    if (objectStoreName === 'notes') return { entriesCount: 1, keyGeneratorValue: databaseName === 'behind' ? 12 : 13 };
+    if (databaseName === 'unavailable') throw Error('Metadata unavailable');
+    return metadata[databaseName] || metadata.valid;
+  }
+  async function blood(method, params) {
+    if (method === 'Page.navigate') { page.openingStorage = false; return { frameId: 'sibling' }; }
+    if (method === 'Page.createIsolatedWorld') return { executionContextId: 3 };
+    if (method === 'Runtime.callFunctionOn') {
+      received = params.arguments[1].value;
+      return { result: { value: true } };
+    }
+  }
+  const page = {
+    pipe: {}, profile: { origin, session }, storageTarget: 'sibling',
+    storage: { origin, chromium: { call: chromium }, blood: { call: blood } },
+  };
+  await startSiteStorage(page, () => wc);
+  assert.deepEqual(lookups, databases.flatMap(db => db.generated.map(store =>
+    ['IndexedDB.getMetadata', origin, db.name, store.name])));
+  assert.deepEqual(received, [
+    { data: 'valid', generators: [['notes', 13], ['empty', 101]] },
+    { data: 'plain', generators: [] },
+  ]);
+});

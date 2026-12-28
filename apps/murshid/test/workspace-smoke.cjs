@@ -47,6 +47,25 @@ server.listen(0, '127.0.0.1', () => {
       const chromeX = await w.ui.executeJavaScript("document.getElementById('sidebar').hidden");
       assert.equal(chromeX, true, 'sidebar should start hidden in classic mode');
 
+      const beforeImport = w.activeTab;
+      await w.ui.executeJavaScript("document.getElementById('from-chrome').click()");
+      await waitFor(() => w.activeTab !== beforeImport && !w.activeTab.wc.isLoading()
+        && w.activeTab.wc.getURL().startsWith(`chrome-extension://${ctx.webBrainId}/src/ui/murshid.html?receive=`),
+      'first-run WebBrain site import');
+      const importer = w.activeTab;
+      const inspect = code => importer.wc.executeJavaScript(code);
+      await waitFor(() => inspect('!!document.querySelector("main:not([hidden]) #drop:not([hidden])")'), 'import ready');
+      const countBefore = w.tabs.length;
+      await inspect(`(() => {
+        const dataTransfer = new DataTransfer();
+        dataTransfer.setData('text/plain', JSON.stringify({ format: 'webbrain-sites/1', sites: ['https://public.example/'] }));
+        document.querySelector('#drop').dispatchEvent(new DragEvent('drop', { bubbles: true, dataTransfer }));
+      })()`);
+      await waitFor(() => inspect('document.querySelector("#sites bdi")?.textContent === "public.example"'), 'site preview');
+      assert.equal(w.tabs.length, countBefore, 'a drop cannot open sites without confirmation');
+      await w.closeTab(importer);
+      assert.equal(ctx.settings.get('layoutChosen'), false);
+
       await w.ui.executeJavaScript("document.getElementById('choose-arc').click()");
       await waitFor(
         () => w.ui.executeJavaScript("document.getElementById('layout-banner').hidden && !document.getElementById('sidebar').hidden"),

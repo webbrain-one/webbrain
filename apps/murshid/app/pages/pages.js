@@ -28,6 +28,10 @@
         for (const link of document.querySelectorAll('a[href="murshid://boost"], a[href="murshid://easel"]')) link.hidden = true;
       } else if (page === 'settings') {
         $('mcp-heading').hidden = $('mcp-panel').hidden = false;
+        if (webBrain) {
+          $('from-chrome').onclick = () => api.fromChrome();
+          $('from-chrome-row').hidden = false;
+        }
         setupProfiles(webBrain);
       }
     });
