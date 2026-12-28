@@ -3,6 +3,8 @@
 const { Menu, clipboard, shell } = require('electron');
 const { t, number, percent } = require('./i18n');
 
+const { bloodMenu, handleBloodMenu } = require('./blood/view');
+
 const isMac = process.platform === 'darwin';
 
 const GROUP_COLORS = ['grey', 'blue', 'red', 'yellow', 'green', 'pink', 'purple', 'cyan', 'orange'];
@@ -15,7 +17,9 @@ function installAppMenu(ctx) {
   }
   const c = ctx.commands.run;
   const w = () => ctx.lastFocusedWindow();
-  const item = (key, accelerator, fn) => ({ label: t(key), accelerator, click: () => fn(w()) });
+  const item = (key, accelerator, fn) => ({
+    label: t(key), accelerator, click: () => { if (!handleBloodMenu(ctx, key)) fn(w()); },
+  });
   const role = (name, key) => ({ role: name, label: t(key) });
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     {
@@ -40,6 +44,7 @@ function installAppMenu(ctx) {
       submenu: [
         item('mac.newTab', 'Cmd+T', c.newTab),
         item('mac.newWindow', 'Cmd+N', c.newWindow),
+        ...bloodMenu(ctx),
         item('mac.newIncognito', 'Cmd+Shift+N', c.newIncognito),
         item('mac.reopenTab', 'Cmd+Shift+T', c.reopenTab),
         item('mac.openLocation', 'Cmd+L', c.focusOmnibox),
@@ -144,6 +149,7 @@ function popupMainMenu(ctx, w, { x, y }) {
   const menu = Menu.buildFromTemplate([
     { label: t('menu.newTab'), accelerator: `${mod}+T`, click: () => c.newTab(w) },
     { label: t('menu.newWindow'), accelerator: `${mod}+N`, click: () => c.newWindow() },
+    ...bloodMenu(ctx, w),
     { label: t('menu.newIncognito'), accelerator: `${mod}+Shift+N`, click: () => c.newIncognito() },
     { label: t('menu.reopenTab'), accelerator: `${mod}+Shift+T`, click: () => c.reopenTab(w) },
     { type: 'separator' },

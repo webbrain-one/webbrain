@@ -309,3 +309,93 @@ test('offline Blood renders a long authenticated HTML fixture with a PNG and no 
     assert.deepEqual(page.links, [{ href: target, text: 'About' }]);
     assert.ok(page.image.startsWith('iVBORw0KGgo'));
   });
+
+const { LivePage, address, allowedDocument, destination, inputCommand, bounds, frameBytes } = require('../app/blood/live');
+
+test('Blood navigation is HTTPS-only and allows interactive queries without widening research permissions', async () => {
+  const typed = 'example.com/path?name=one#test';
+  assert.equal(address(typed).href, 'https://' + typed);
+  assert.equal(publicUrl('https://' + typed), null);
+  assert.equal(address('an example', q => 'https://example.com/?q=' + encodeURIComponent(q)).search, '?q=an%20example');
+  for (const raw of ['http://example.com', 'file:///a', 'data:text/html,hi', 'javascript:alert(1)',
+    'https://example.com:8000', 'https://user:pass@example.com/', 'https://127.1/', 'https://local.test/', 'chrome://settings']) {
+    assert.equal(destination(raw), null);
+    assert.equal(address(raw, () => assert.fail('never submit rejected URLs as a search')), null);
+  }
+  const answers = (...values) => async () => values.map(address => ({ address }));
+  assert.equal(await allowedDocument(target, answers('8.8.8.8')), true);
+  assert.equal(await allowedDocument(target, answers('8.8.8.8', '::1')), false);
+  assert.equal(await allowedDocument(target, answers()), false);
+  assert.equal(await allowedDocument(target, async () => { throw Error('DNS failure'); }), false);
+});
+
+test('the live viewer accepts bounded pointer and key input, never a renderer-supplied protocol command', () => {
+  const viewport = bounds(1024, 680);
+  assert.deepEqual(bounds(4096, 2048), { width: 2048, height: 1024 });
+  assert.deepEqual(inputCommand({ type: 'mousePressed', x: 1, y: 0 }, viewport), [
+    'Input.dispatchMouseEvent', { type: 'mousePressed', button: 'left', buttons: 0, modifiers: 0, clickCount: 1, x: 1023, y: 0 },
+  ]);
+  for (const data of [{ type: 'mousePressed', x: -1, y: 2 }, { type: 'mouseMoved', x: NaN, y: 1 },
+    { type: 'Runtime.evaluate' }, { type: 'insert', text: 'x'.repeat(65537) }, { type: 'keyDown', key: {} }]) {
+    assert.equal(inputCommand(data, viewport), null);
+  }
+  assert.equal(frameBytes('not a frame'), null);
+  const huge = Buffer.alloc(40);
+  Buffer.from('89504e470d0a1a0a0000000d49484452','hex').copy(huge);
+  huge.writeUInt32BE(16384, 16);
+  huge.writeUInt32BE(720, 20);
+  assert.equal(frameBytes(huge.toString('base64')), null);
+});
+
+test('Blood itself handles clicks, typing, scripts, wheel events, resizing and page history in a persistent sandbox',
+  { skip: process.env.MURSHID_TEST_BLOOD !== '1', timeout: 30000 }, async () => {
+    const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+    async function until(condition) {
+      for (let n = 0; n < 100; n++) {
+        if (await condition()) return;
+        await wait(60);
+      }
+      assert.fail('Blood did not reach expected state');
+    }
+    let frames = 0;
+    const page = new LivePage(installation(), (type, bytes) => {
+      if (type === 'frame') {
+        frames++;
+        assert.ok(Buffer.isBuffer(bytes));
+        page.painted().catch(() => {});
+      }
+    });
+    // The test can evaluate a fixture through the main-process pipe. The
+    // local window has only the whitelisted user actions.
+    const inspect = async expression => (await page.call('Runtime.evaluate', { expression, returnByValue: true })).result.value;
+    const click = async y => {
+      for (const type of ['mousePressed', 'mouseReleased']) await page.input({ type, x: .05, y });
+    };
+    try {
+      await page.start({ width: 800, height: 500 });
+      await page.navigate(origin + '/');
+      await until(() => page.state.title === 'Example Domain' && !page.state.loading);
+      await inspect(`document.body.innerHTML = '<input style="position:fixed;top:0;left:0;width:180px;height:50px">' +
+        '<a href="#next" style="position:fixed;top:60px;left:0;width:160px;height:50px">Next</a>' +
+        '<div style="height:2500px"></div>'; document.querySelector("input").oninput = e => document.title = e.target.value; true`);
+      const before = frames;
+      await click(.05);
+      await page.input({ type: 'keyDown', code: 'KeyA', key: 'a', keyCode: 65 });
+      await page.input({ type: 'keyUp', code: 'KeyA', key: 'a', keyCode: 65 });
+      await page.input({ type: 'insert', text: 'ğ' });
+      await until(async () => await inspect('document.title') === 'ağ' && frames > before);
+      await click(.15);
+      await until(() => page.state.url.endsWith('#next') && page.state.back);
+      await page.action('back');
+      await until(() => !page.state.url.includes('#') && page.state.forward);
+      await page.action('forward');
+      await until(() => page.state.url.endsWith('#next'));
+      await page.input({ type: 'mouseWheel', x: .5, y: .5, deltaX: 0, deltaY: 320 });
+      await until(async () => await inspect('scrollY') > 0);
+      await page.resize({ width: 900, height: 640 });
+      assert.deepEqual(await inspect('[innerWidth,innerHeight]'), [900, 640]);
+    } finally {
+      page.close();
+    }
+    assert.equal(page.pipe.closed, true);
+  });

@@ -130,6 +130,10 @@ function launchArgs(binary, dir, origin, offline, visual) {
     '--allow-origin', origin, '--tools', (offline ? '' : 'goto,') + 'evaluate' + (visual ? ',screenshot' : ''),
     ...(visual ? ['--window-size', '1200x900'] : []),
   ];
+  return sandboxArgs(binary, dir, offline, args);
+}
+
+function sandboxArgs(binary, dir, offline, args) {
   if (process.platform === 'darwin') {
     const policy = fs.readFileSync(path.join(__dirname, 'macos.sb'), 'utf8');
     return ['-D', 'ENGINE=' + binary, '-D', 'JOB=' + dir, '-D', 'ONLINE=' + (offline ? '0' : '1'), '-p', policy, binary, ...args];
@@ -308,4 +312,4 @@ class BloodBrowser {
   }
 }
 
-module.exports = { BloodBrowser, installation, publicUrl, viewUrl, siteOrigin, publicAddress, render, cleanPage };
+module.exports = { BloodBrowser, installation, publicUrl, viewUrl, siteOrigin, publicAddress, render, cleanPage, sandboxArgs };

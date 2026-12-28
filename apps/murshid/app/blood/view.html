@@ -2,38 +2,67 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data: blob:; base-uri 'none'; form-action 'none'">
   <title>Murshid · Blood Browser</title>
   <link rel="stylesheet" href="view.css">
   <script src="viewer.js" defer></script>
 </head>
 <body>
   <header>
-    <div class="brand">
-      <svg viewBox="0 0 24 28" aria-hidden="true"><path fill="currentColor" d="M12 1C10 6 2 12 2 18a10 10 0 0020 0C22 12 14 6 12 1Z"/><path d="M7 18q0 4 5 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
-      <strong dir="ltr">Blood Browser</strong>
+    <div class="brand" dir="ltr">
+      <svg viewBox="0 0 24 28" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 1C10 6 2 12 2 18a10 10 0 0020 0C22 12 14 6 12 1Z"/><path d="M7 18q0 4 5 5" stroke="white"/></svg>
+      <strong>Blood</strong>
     </div>
-    <bdi dir="ltr" id="site"></bdi>
-    <div class="switch">
-      <button id="tab" aria-pressed="true" data-label="blood.tab"></button>
-      <button id="guest" aria-pressed="false" data-label="blood.guest" hidden></button>
+    <div id="nav">
+      <button id="back" data-tip="ui.back" disabled><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+      <button id="forward" data-tip="ui.forward" disabled><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <button id="reload" data-tip="ui.reload"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2 7M20 4v7h-7"/></svg></button>
+      <button id="stop" data-tip="ui.stopTip" hidden><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <div class="location">
+        <span id="guest" data-tip="blood.direct">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
+          <span data-label="blood.guest"></span>
+        </span>
+        <input id="address" dir="ltr" data-tip="ui.addressLabel" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="8192">
+        <button id="go" data-tip="page.newtab.go"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
     </div>
-    <button id="reload" data-tip="ui.reload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 10-2 7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <bdi dir="ltr" id="site" hidden></bdi>
+    <div class="switch" id="modes" hidden>
+      <button id="browse" aria-pressed="true" data-tip="blood.browse">
+        <svg viewBox="0 0 24 24"><path d="m4 3 16 9-7 1-3 7z"/></svg>
+        <span data-label="blood.browse"></span>
+      </button>
+      <button id="tab" aria-pressed="false" data-tip="blood.snapshot">
+        <svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span data-label="blood.snapshot"></span>
+      </button>
+    </div>
   </header>
-  <section>
-    <div class="copy">
-      <h1 id="title" dir="auto">…</h1>
-      <p id="detail"></p>
+  <div id="live">
+    <canvas id="page" tabindex="0" aria-label="Blood Browser"></canvas>
+    <div id="empty" role="status">
+      <strong>Blood Browser</strong>
+      <p id="message"></p>
     </div>
-    <div class="switch">
-      <button id="visual" aria-pressed="true" data-label="blood.image"></button>
-      <button id="reader" aria-pressed="false" data-label="blood.text"></button>
+    <bdi id="link" dir="ltr" hidden></bdi>
+  </div>
+  <section id="snapshot" hidden>
+    <div class="toolbar">
+      <div class="copy">
+        <h1 id="title" dir="auto">…</h1>
+        <p data-label="blood.local"></p>
+      </div>
+      <div class="switch">
+        <button id="visual" aria-pressed="true" data-label="blood.image"></button>
+        <button id="reader" aria-pressed="false" data-label="blood.text"></button>
+      </div>
     </div>
+    <main>
+      <p id="status" role="status">…</p>
+      <img id="image" hidden draggable="false">
+      <article id="text" hidden dir="auto"></article>
+    </main>
   </section>
-  <main>
-    <p id="status" role="status">…</p>
-    <img id="image" hidden draggable="false">
-    <article id="text" hidden dir="auto"></article>
-  </main>
 </body>
 </html>

@@ -22,7 +22,7 @@ if (process.argv.includes('--mcp')) {
 
 const paths = require('./paths');
 const { BloodBrowser, installation } = require('./blood');
-const { openView } = require('./blood/view');
+const { openView, closeViews } = require('./blood/view');
 const { Settings, SEARCH_ENGINES, LANGUAGES, searchQueryOf } = require('./settings');
 const i18n = require('./i18n');
 const { History } = require('./history');
@@ -1405,6 +1405,7 @@ app.on('window-all-closed', () => {
 app.on('will-quit', () => profiles?.finish(reopenProfile));
 
 app.on('before-quit', () => {
+  closeViews();
   ctx.blood?.stop();
   ctx.updates?.stop();
   ctx.tabSleep?.stop();
