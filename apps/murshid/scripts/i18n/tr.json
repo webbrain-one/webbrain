@@ -108,8 +108,8 @@
       "tr": "İki motor nasıl çalışır?"
     },
     "engines.preview": {
-      "en": "Blood Browser is available from source. The current installers use Chromium only.",
-      "tr": "Blood Browser’ı kaynak koddan deneyebilirsiniz. Mevcut kurulum paketlerinde yalnızca Chromium var."
+      "en": "Blood is included on Apple Silicon with macOS 15+ and on Linux x64 with Bubblewrap.",
+      "tr": "Blood, macOS 15 ve üzeri Apple Silicon Mac’lerde ve Bubblewrap yüklü Linux x64 sistemlerde pakete dahil."
     },
     "hero.arcLink": {
       "en": "Switching from Arc?",
@@ -364,20 +364,20 @@
       "tr": "Yükleyiciyi indirin"
     },
     "get.win.status": {
-      "en": "0.1.13 · x64 · 161 MB",
-      "tr": "0.1.13 · x64 · 161 MB"
+      "en": "0.2.0 · x64 · 161 MB",
+      "tr": "0.2.0 · x64 · 161 MB"
     },
     "get.win.fine": {
       "en": "Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.",
       "tr": "Henüz kod imzalı değil, bu yüzden Windows SmartScreen onu durdurabilir: önce <b>Ek bilgi</b>'yi, ardından <b>Yine de çalıştır</b>'ı seçin."
     },
     "get.mac.req": {
-      "en": "12 Monterey and later, Apple Silicon and Intel.",
-      "tr": "12 Monterey ve sonrası; Apple Silicon ve Intel."
+      "en": "13 Ventura and later, Apple Silicon and Intel.",
+      "tr": "13 Ventura ve sonrası; Apple Silicon ve Intel."
     },
     "get.mac.status": {
-      "en": "0.1.13 · Apple Silicon and Intel · 299 MB",
-      "tr": "0.1.13 · <span lang=\"en\">Apple Silicon</span> ve <span lang=\"en\">Intel</span> · 299 MB"
+      "en": "0.2.0 · Apple Silicon and Intel · 312 MB",
+      "tr": "0.2.0 · <span lang=\"en\">Apple Silicon</span> ve <span lang=\"en\">Intel</span> · 312 MB"
     },
     "get.mac.fine": {
       "en": "Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.",
@@ -388,12 +388,12 @@
       "tr": "x64. Arm64'te kaynaktan çalışır."
     },
     "get.linux.status": {
-      "en": "0.1.13 · x64 · 184 MB · 146 MB",
-      "tr": "0.1.13 · x64 · 184 MB · 146 MB"
+      "en": "0.2.0 · x64 · 198 MB · 157 MB",
+      "tr": "0.2.0 · x64 · 198 MB · 157 MB"
     },
     "get.linux.fine": {
-      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.13-linux-amd64.deb</code>",
-      "tr": "AppImage: çalıştırılabilir yapıp açın. Debian ya da Ubuntu'da: <code>sudo apt install ./Murshid-0.1.13-linux-amd64.deb</code>"
+      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.2.0-linux-amd64.deb</code>",
+      "tr": "AppImage: çalıştırılabilir yapıp açın. Debian ya da Ubuntu'da: <code>sudo apt install ./Murshid-0.2.0-linux-amd64.deb</code>"
     },
     "get.checksums": {
       "en": "SHA-256 checksums",
@@ -835,6 +835,10 @@
       "en": "Click <strong>Blood</strong> to keep browsing with that site's Chromium cookies and <code>localStorage</code>. Changes sync both ways. Signing out in one engine can sign you out of both. Some sites may still ask you to sign in. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
       "tr": "Aynı sitenin Chromium çerezleri ve <code>localStorage</code> verileriyle gezinmeye devam etmek için <strong>Blood</strong> düğmesine tıklayın. Değişiklikler iki yönlü eşitlenir. Bir motorda çıkış yaparsanız diğerinde de oturumunuz kapanabilir. Bazı siteler yeniden giriş isteyebilir. <strong>Chromium</strong> düğmesine tıklayarak <strong>Misafir</strong> moduna geçebilirsiniz. Diğer siteler ve yeni Blood pencereleri misafir olarak açılır. <strong>Sekme görüntüsü</strong>, ilk sayfanın yerel kopyasını gösterir."
     },
+    "engines.copies": {
+      "en": "When the window opens, Blood also copies the original tab’s <code>sessionStorage</code> and compatible <code>IndexedDB</code> databases. Changes to these copies stay in Blood.",
+      "tr": "Pencere açılırken Blood, kaynak sekmenin <code>sessionStorage</code> verilerini ve uyumlu <code>IndexedDB</code> veritabanlarını da kopyalar. Bu kopyalardaki değişiklikler Blood’da kalır."
+    },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
       "tr": "Bu deneysel motor henüz güvenlik denetiminden geçmedi. Yalnızca güvendiğiniz siteleri ekleyin. Apple Silicon üzerinde macOS 15 ve üzeri veya Bubblewrap yüklü x64 ya da arm64 Linux gerekir."
@@ -862,6 +866,22 @@
     "engines.failure": {
       "en": "Other WebBrain research uses Chromium. If a Blood read fails, Murshid reports the failure without retrying with your session.",
       "tr": "WebBrain diğer araştırmalarda Chromium’u kullanır. Blood sayfayı okuyamazsa Murshid hatayı bildirir. Açık oturumunuzla yeniden deneme yapmaz."
+    },
+    "docs.chrome.title": {
+      "en": "Continue from Chrome",
+      "tr": "Chrome’dan devam et"
+    },
+    "docs.chrome.start": {
+      "en": "In Chrome, right-click WebBrain and choose Murshid if available. Drag your selection into Murshid or save the list and open it there.",
+      "tr": "Chrome’da WebBrain simgesine sağ tıklayıp varsa Murshid’i seçin. Seçiminizi Murshid’e sürükleyin veya listeyi kaydedip Murshid’de açın."
+    },
+    "docs.chrome.sites": {
+      "en": "Choose the sites you want to open. In Murshid, choose “Continue from Chrome” on first launch or in Settings. Keep Chrome open for site approvals.",
+      "tr": "Açmak istediğiniz siteleri seçin. Murshid’de ilk açılışta veya Ayarlar’da “Chrome’dan devam et” düğmesine basın. Onay işlemleri için Chrome’u açık tutun."
+    },
+    "docs.chrome.privacy": {
+      "en": "Only the selected HTTPS site addresses travel between browsers. Private tabs, page paths, cookies and saved sign-ins stay in Chrome. Keep any saved list private.",
+      "tr": "Yalnızca seçtiğiniz HTTPS site adresleri aktarılır. Gizli sekmeler, sayfa yolları, çerezler ve kayıtlı oturumlar Chrome’da kalır. Kaydettiğiniz listeyi başkalarıyla paylaşmayın."
     },
     "docs.layouts.num": {
       "en": "01 · Arrangement",

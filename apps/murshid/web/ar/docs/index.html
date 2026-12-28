@@ -130,11 +130,12 @@
   <div class="docs-main">
     <section class="doc-card" id="engines">
       <h2>كيف يعمل المحركان؟</h2>
-      <p><a href="../#source">يتوفر Blood Browser من الشفرة المصدرية. تتضمن حزم التثبيت الحالية Chromium فقط.</a></p>
+      <p><a href="../#get">يتوفر Blood ضمن الحزمة على أجهزة Apple Silicon بنظام macOS 15 أو أحدث وعلى Linux x64 مع Bubblewrap.</a></p>
       <h3 lang="en">Chromium</h3>
       <p>سجّل الدخول إلى موقع تثق به في علامة تبويب Chromium عادية.</p>
       <h3 lang="en">Blood Browser</h3>
       <p id="view-with-blood">انقر على <strong>Blood</strong> لمتابعة التصفح باستخدام ملفات تعريف الارتباط وبيانات <code>localStorage</code> الخاصة بهذا الموقع في Chromium. تتزامن التغييرات في الاتجاهين. قد يؤدي تسجيل الخروج من أحد المحركين إلى تسجيل الخروج من الآخر أيضًا. قد تطلب بعض المواقع تسجيل الدخول مجددًا. انقر على <strong>Chromium</strong> للتبديل إلى وضع <strong>ضيف</strong>. تبدأ المواقع الأخرى ونوافذ Blood الجديدة بوضع الضيف. تعرض <strong>لقطة التبويب</strong> نسخة محلية من الصفحة الأصلية.</p>
+      <p>عند فتح النافذة ينسخ Blood أيضًا بيانات <code>sessionStorage</code> لعلامة التبويب الأصلية وقواعد بيانات <code>IndexedDB</code> المتوافقة. تبقى التغييرات على هذه النسخ في Blood.</p>
       <p>هذا المحرك تجريبي ولم يخضع لتدقيق أمني. استخدم مواقع موثوقة فقط. يتطلب macOS 15 أو أحدث على معالجات Apple silicon أو Linux بمعمارية x64 أو arm64 مع Bubblewrap.</p>
       <ol>
         <li>في <code>murshid://settings</code> أضف <code>https://example.com</code> ضمن «البحث في الخلفية». اختر «اختبار» لعرض العنوان وعدد الأحرف.</li>
@@ -144,6 +145,13 @@
         <li>يمكن لـ WebBrain استخدام Blood مع <code>research_url</code> على موقع HTTPS المحدد. يمكن لعملاء MCP المحليين المعتمدين استخدام <code>research_read</code>. احذف الاستعلام ومعرّف الجزء من العنوان. أزل الموقع لإيقاف القراءات وسحب الإذن.</li>
       </ol>
       <p>يستخدم WebBrain محرك Chromium للأبحاث الأخرى. إذا فشلت القراءة عبر Blood، يعرض Murshid الخطأ دون إعادة المحاولة بجلستك.</p>
+    </section>
+
+    <section class="doc-card" id="continue-from-chrome">
+      <h2>المتابعة من Chrome</h2>
+      <p>في Chrome، انقر بزر الفأرة الأيمن على WebBrain واختر Murshid إن توفر. اسحب اختيارك إلى Murshid أو احفظ القائمة وافتحها فيه.</p>
+      <p>اختر المواقع التي تريد فتحها. في Murshid، اختر «المتابعة من Chrome» عند التشغيل الأول أو من الإعدادات. أبقِ Chrome مفتوحًا للموافقة.</p>
+      <p>تُنقل عناوين مواقع HTTPS المحددة فقط. تبقى علامات التبويب الخاصة ومسارات الصفحات وملفات تعريف الارتباط والجلسات في Chrome. احتفظ بالقائمة لنفسك.</p>
     </section>
 
     <section class="doc-card" id="layouts">

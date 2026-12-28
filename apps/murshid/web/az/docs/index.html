@@ -130,11 +130,12 @@
   <div class="docs-main">
     <section class="doc-card" id="engines">
       <h2>İki mühərrik necə işləyir?</h2>
-      <p><a href="../#source">Blood Browser mənbə kodundan işləyir. Hazırkı quraşdırma paketlərində yalnız Chromium var.</a></p>
+      <p><a href="../#get">Blood macOS 15 və ya daha yeni versiyalı Apple Silicon Mac və Bubblewrap quraşdırılmış Linux x64 paketlərinə daxildir.</a></p>
       <h3 lang="en">Chromium</h3>
       <p>Adi Chromium vərəqində etibar etdiyiniz sayta daxil olun.</p>
       <h3 lang="en">Blood Browser</h3>
       <p id="view-with-blood">Həmin saytın Chromium kukiləri və <code>localStorage</code> məlumatları ilə gəzməyə davam etmək üçün <strong>Blood</strong> düyməsinə basın. Dəyişikliklər hər iki istiqamətdə sinxronlaşdırılır. Bir mühərrikdə hesabdan çıxsanız, digərində də sessiya bağlana bilər. Bəzi saytlar yenidən giriş tələb edə bilər. <strong>Chromium</strong> düyməsi ilə <strong>Qonaq</strong> rejiminə keçin. Digər saytlar və yeni Blood pəncərələri qonaq rejimində açılır. <strong>Vərəqin görüntüsü</strong> ilkin səhifənin yerli surətini göstərir.</p>
+      <p>Pəncərə açılanda Blood ilkin vərəqin <code>sessionStorage</code> məlumatlarını və uyğun <code>IndexedDB</code> verilənlər bazalarını da köçürür. Bu nüsxələrdə edilən dəyişikliklər Blood-da qalır.</p>
       <p>Bu eksperimental mühərrik təhlükəsizlik auditindən keçməyib. Yalnız etibarlı saytlardan istifadə edin. Apple silicon üzərində macOS 15 və ya daha yeni versiya, yaxud Bubblewrap quraşdırılmış x64 və ya arm64 Linux tələb olunur.</p>
       <ol>
         <li><code>murshid://settings</code> səhifəsində Arxa planda araşdırma bölməsinə <code>https://example.com</code> əlavə edin. Başlığı və simvol sayını görmək üçün Sına düyməsini basın.</li>
@@ -144,6 +145,13 @@
         <li>WebBrain həmin HTTPS saytında <code>research_url</code> üçün Blood istifadə edə bilər. Təsdiqlənmiş yerli MCP müştəriləri <code>research_read</code> çağıra bilər. Ünvana sorğu və fraqment əlavə etməyin. Saytı silməklə oxunuşları dayandırın və icazəni ləğv edin.</li>
       </ol>
       <p>Digər araşdırmalar üçün WebBrain Chromium-dan istifadə edir. Blood oxuya bilmədikdə Murshid xətanı bildirir və sessiyanızla yenidən cəhd etmir.</p>
+    </section>
+
+    <section class="doc-card" id="continue-from-chrome">
+      <h2>Chrome-dan davam et</h2>
+      <p>Chrome-da WebBrain üzərinə sağ klikləyin və varsa Murshid-i seçin. Seçiminizi Murshid-ə sürükləyin və ya siyahını saxlayıb orada açın.</p>
+      <p>Saytları seçin. Murshid-i ilk dəfə açdıqda və ya Ayarlarda “Chrome-dan davam et” seçin. Təsdiq üçün Chrome-u açıq saxlayın.</p>
+      <p>Yalnız seçilmiş HTTPS saytlarının ünvanları ötürülür. Məxfi vərəqlər, səhifə yolları, kukilər və sessiyalar Chrome-da qalır. Saxladığınız siyahını paylaşmayın.</p>
     </section>
 
     <section class="doc-card" id="layouts">

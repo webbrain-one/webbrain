@@ -109,8 +109,8 @@
       "fa": "دو موتور چگونه کار می‌کنند؟"
     },
     "engines.preview": {
-      "en": "Blood Browser is available from source. The current installers use Chromium only.",
-      "fa": "نسخهٔ دارای Blood Browser را از کد منبع اجرا کنید. بسته‌های نصب فعلی فقط Chromium دارند."
+      "en": "Blood is included on Apple Silicon with macOS 15+ and on Linux x64 with Bubblewrap.",
+      "fa": "Blood در بستهٔ مک‌های Apple Silicon با macOS 15 یا جدیدتر و Linux x64 با Bubblewrap گنجانده شده است."
     },
     "hero.arcLink": {
       "en": "Switching from Arc?",
@@ -365,20 +365,20 @@
       "fa": "دریافت نصب‌کننده"
     },
     "get.win.status": {
-      "en": "0.1.13 · x64 · 161 MB",
-      "fa": "0.1.13 · x64 · ‏۱۶۱ مگابایت"
+      "en": "0.2.0 · x64 · 161 MB",
+      "fa": "0.2.0 · x64 · ‏۱۶۱ مگابایت"
     },
     "get.win.fine": {
       "en": "Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.",
       "fa": "هنوز امضای دیجیتال ندارد، پس ممکن است Windows SmartScreen جلویش را بگیرد: <b>More info</b> و سپس <b>Run anyway</b> را بزنید."
     },
     "get.mac.req": {
-      "en": "12 Monterey and later, Apple Silicon and Intel.",
-      "fa": "نسخهٔ ۱۲ (Monterey) و بالاتر، Apple Silicon و Intel."
+      "en": "13 Ventura and later, Apple Silicon and Intel.",
+      "fa": "نسخهٔ ۱۳ (Ventura) و بالاتر، Apple Silicon و Intel."
     },
     "get.mac.status": {
-      "en": "0.1.13 · Apple Silicon and Intel · 299 MB",
-      "fa": "0.1.13 · Apple Silicon و Intel · ‏۲۹۹ مگابایت"
+      "en": "0.2.0 · Apple Silicon and Intel · 312 MB",
+      "fa": "0.2.0 · Apple Silicon و Intel · ‏۳۱۲ مگابایت"
     },
     "get.mac.fine": {
       "en": "Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.",
@@ -389,12 +389,12 @@
       "fa": "x64. روی Arm64 از کد منبع اجرا می‌شود."
     },
     "get.linux.status": {
-      "en": "0.1.13 · x64 · 184 MB · 146 MB",
-      "fa": "0.1.13 · x64 · ‏۱۸۴ مگابایت · ۱۴۶ مگابایت"
+      "en": "0.2.0 · x64 · 198 MB · 157 MB",
+      "fa": "0.2.0 · x64 · ‏۱۹۸ مگابایت · ۱۵۷ مگابایت"
     },
     "get.linux.fine": {
-      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.13-linux-amd64.deb</code>",
-      "fa": "AppImage: آن را قابل اجرا کنید و بازش کنید. در Debian یا Ubuntu: <code>sudo apt install ./Murshid-0.1.13-linux-amd64.deb</code>"
+      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.2.0-linux-amd64.deb</code>",
+      "fa": "AppImage: آن را قابل اجرا کنید و بازش کنید. در Debian یا Ubuntu: <code>sudo apt install ./Murshid-0.2.0-linux-amd64.deb</code>"
     },
     "get.checksums": {
       "en": "SHA-256 checksums",
@@ -836,6 +836,10 @@
       "en": "Click <strong>Blood</strong> to keep browsing with that site's Chromium cookies and <code>localStorage</code>. Changes sync both ways. Signing out in one engine can sign you out of both. Some sites may still ask you to sign in. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
       "fa": "روی <strong>Blood</strong> کلیک کنید تا با کوکی‌ها و داده‌های <code>localStorage</code> همان سایت در Chromium به مرور ادامه دهید. تغییرات در هر دو جهت همگام می‌شوند. خروج از حساب در یک موتور ممکن است شما را از موتور دیگر هم خارج کند. برخی سایت‌ها ممکن است دوباره از شما بخواهند وارد شوید. برای رفتن به حالت <strong>مهمان</strong> روی <strong>Chromium</strong> کلیک کنید. سایت‌های دیگر و پنجره‌های جدید Blood در حالت مهمان باز می‌شوند. <strong>تصویر زبانه</strong> نسخه‌ای محلی از صفحهٔ اولیه نشان می‌دهد."
     },
+    "engines.copies": {
+      "en": "When the window opens, Blood also copies the original tab’s <code>sessionStorage</code> and compatible <code>IndexedDB</code> databases. Changes to these copies stay in Blood.",
+      "fa": "هنگام باز شدن پنجره، Blood از داده‌های <code>sessionStorage</code> زبانهٔ اصلی و پایگاه‌های دادهٔ سازگار <code>IndexedDB</code> هم کپی می‌گیرد. تغییرات این نسخه‌ها در Blood می‌ماند."
+    },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
       "fa": "این موتور آزمایشی است و هنوز ممیزی امنیتی نشده است. تنها از سایت‌های مورد اعتماد استفاده کنید. به macOS ۱۵ به بالا روی Apple silicon یا Linux با معماری x64 یا arm64 و Bubblewrap نیاز دارید."
@@ -863,6 +867,22 @@
     "engines.failure": {
       "en": "Other WebBrain research uses Chromium. If a Blood read fails, Murshid reports the failure without retrying with your session.",
       "fa": "WebBrain برای پژوهش‌های دیگر از Chromium استفاده می‌کند. اگر Blood نتواند صفحه را بخواند، Murshid خطا را گزارش می‌کند و با نشست شما دوباره تلاش نمی‌کند."
+    },
+    "docs.chrome.title": {
+      "en": "Continue from Chrome",
+      "fa": "ادامه از Chrome"
+    },
+    "docs.chrome.start": {
+      "en": "In Chrome, right-click WebBrain and choose Murshid if available. Drag your selection into Murshid or save the list and open it there.",
+      "fa": "در Chrome روی WebBrain کلیک راست کنید و در صورت وجود، Murshid را انتخاب کنید. موارد انتخابی را به Murshid بکشید یا فهرست را ذخیره و در آن باز کنید."
+    },
+    "docs.chrome.sites": {
+      "en": "Choose the sites you want to open. In Murshid, choose “Continue from Chrome” on first launch or in Settings. Keep Chrome open for site approvals.",
+      "fa": "سایت‌های دلخواه را انتخاب کنید. در نخستین اجرای Murshid یا در تنظیمات، «ادامه از Chrome» را بزنید. برای تأیید، Chrome را باز نگه دارید."
+    },
+    "docs.chrome.privacy": {
+      "en": "Only the selected HTTPS site addresses travel between browsers. Private tabs, page paths, cookies and saved sign-ins stay in Chrome. Keep any saved list private.",
+      "fa": "فقط نشانی سایت‌های HTTPS انتخابی منتقل می‌شود. برگه‌های خصوصی، مسیر صفحه‌ها، کوکی‌ها و نشست‌ها در Chrome می‌مانند. فهرست ذخیره‌شده را خصوصی نگه دارید."
     },
     "docs.layouts.num": {
       "en": "01 · Arrangement",

@@ -108,8 +108,8 @@
       "ro": "Cum funcționează motoarele"
     },
     "engines.preview": {
-      "en": "Blood Browser is available from source. The current installers use Chromium only.",
-      "ro": "Blood Browser este disponibil prin rularea din codul sursă. Instalatoarele actuale folosesc doar Chromium."
+      "en": "Blood is included on Apple Silicon with macOS 15+ and on Linux x64 with Bubblewrap.",
+      "ro": "Blood este inclus pe Mac cu Apple Silicon și macOS 15 sau mai nou și pe Linux x64 cu Bubblewrap."
     },
     "hero.arcLink": {
       "en": "Switching from Arc?",
@@ -364,20 +364,20 @@
       "ro": "Descarcă instalatorul"
     },
     "get.win.status": {
-      "en": "0.1.13 · x64 · 161 MB",
-      "ro": "0.1.13 · x64 · 161 MB"
+      "en": "0.2.0 · x64 · 161 MB",
+      "ro": "0.2.0 · x64 · 161 MB"
     },
     "get.win.fine": {
       "en": "Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.",
       "ro": "Încă nu are semnătură de cod, așa că Windows SmartScreen l-ar putea opri: alege <b>More info</b>, apoi <b>Run anyway</b>."
     },
     "get.mac.req": {
-      "en": "12 Monterey and later, Apple Silicon and Intel.",
-      "ro": "12 Monterey și mai nou, Apple Silicon și Intel."
+      "en": "13 Ventura and later, Apple Silicon and Intel.",
+      "ro": "13 Ventura și mai nou, Apple Silicon și Intel."
     },
     "get.mac.status": {
-      "en": "0.1.13 · Apple Silicon and Intel · 299 MB",
-      "ro": "0.1.13 · Apple Silicon și Intel · 299 MB"
+      "en": "0.2.0 · Apple Silicon and Intel · 312 MB",
+      "ro": "0.2.0 · Apple Silicon și Intel · 312 MB"
     },
     "get.mac.fine": {
       "en": "Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.",
@@ -388,12 +388,12 @@
       "ro": "x64. Arm64 rulează din surse."
     },
     "get.linux.status": {
-      "en": "0.1.13 · x64 · 184 MB · 146 MB",
-      "ro": "0.1.13 · x64 · 184 MB · 146 MB"
+      "en": "0.2.0 · x64 · 198 MB · 157 MB",
+      "ro": "0.2.0 · x64 · 198 MB · 157 MB"
     },
     "get.linux.fine": {
-      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.13-linux-amd64.deb</code>",
-      "ro": "AppImage: fă-l executabil și rulează-l. Pe Debian sau Ubuntu: <code>sudo apt install ./Murshid-0.1.13-linux-amd64.deb</code>"
+      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.2.0-linux-amd64.deb</code>",
+      "ro": "AppImage: fă-l executabil și rulează-l. Pe Debian sau Ubuntu: <code>sudo apt install ./Murshid-0.2.0-linux-amd64.deb</code>"
     },
     "get.checksums": {
       "en": "SHA-256 checksums",
@@ -835,6 +835,10 @@
       "en": "Click <strong>Blood</strong> to keep browsing with that site's Chromium cookies and <code>localStorage</code>. Changes sync both ways. Signing out in one engine can sign you out of both. Some sites may still ask you to sign in. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
       "ro": "Apasă <strong>Blood</strong> ca să continui cu modulele cookie și datele <code>localStorage</code> ale site-ului din Chromium. Modificările se sincronizează în ambele sensuri. Deconectarea într-un motor te poate deconecta și în celălalt. Unele site-uri pot solicita din nou autentificarea. Apasă <strong>Chromium</strong> pentru a trece la modul <strong>Vizitator</strong>. Alte site-uri și ferestrele Blood noi pornesc în modul vizitator. <strong>Captura filei</strong> arată o copie locală a paginii originale."
     },
+    "engines.copies": {
+      "en": "When the window opens, Blood also copies the original tab’s <code>sessionStorage</code> and compatible <code>IndexedDB</code> databases. Changes to these copies stay in Blood.",
+      "ro": "Când se deschide fereastra, Blood copiază și datele <code>sessionStorage</code> ale filei inițiale și bazele de date <code>IndexedDB</code> compatibile. Modificările acestor copii rămân în Blood."
+    },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
       "ro": "Acest motor experimental nu a trecut printr-un audit de securitate. Folosiți doar site-uri de încredere. Necesită macOS 15 sau mai nou pe Apple silicon ori Linux x64 sau arm64 cu Bubblewrap."
@@ -862,6 +866,22 @@
     "engines.failure": {
       "en": "Other WebBrain research uses Chromium. If a Blood read fails, Murshid reports the failure without retrying with your session.",
       "ro": "Pentru alte cercetări, WebBrain folosește Chromium. Dacă citirea cu Blood eșuează, Murshid raportează eroarea fără să reîncerce prin sesiunea dvs."
+    },
+    "docs.chrome.title": {
+      "en": "Continue from Chrome",
+      "ro": "Continuă din Chrome"
+    },
+    "docs.chrome.start": {
+      "en": "In Chrome, right-click WebBrain and choose Murshid if available. Drag your selection into Murshid or save the list and open it there.",
+      "ro": "În Chrome, dă clic dreapta pe WebBrain și alege Murshid dacă opțiunea este disponibilă. Trage selecția în Murshid sau salvează lista și deschide-o acolo."
+    },
+    "docs.chrome.sites": {
+      "en": "Choose the sites you want to open. In Murshid, choose “Continue from Chrome” on first launch or in Settings. Keep Chrome open for site approvals.",
+      "ro": "Alege site-urile. La prima pornire a Murshid sau în Setări, alege „Continuă din Chrome”. Lasă Chrome deschis pentru confirmare."
+    },
+    "docs.chrome.privacy": {
+      "en": "Only the selected HTTPS site addresses travel between browsers. Private tabs, page paths, cookies and saved sign-ins stay in Chrome. Keep any saved list private.",
+      "ro": "Se transferă doar adresele site-urilor HTTPS selectate. Filele private, căile paginilor, cookie-urile și sesiunile rămân în Chrome. Păstrează lista salvată privată."
     },
     "docs.layouts.num": {
       "en": "01 · Arrangement",
