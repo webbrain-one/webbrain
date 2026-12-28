@@ -7,7 +7,7 @@
   <meta name="description" content="Ikonekta ang Codex, Claude Code, Cursor, OpenClaw, OpenCode, o iba pang stdio MCP client sa WebBrain sa iyong naka-sign in na Chromium browser, at ligtas na patakbuhin, i-extract, subaybayan, linawin, at ihinto ang mga browser task.">
   <link rel="canonical" href="https://webbrain.one/docs/tl/mcp/"><link rel="alternate" hreflang="en" href="https://webbrain.one/docs/mcp/"><link rel="alternate" hreflang="hi" href="https://webbrain.one/docs/hi/mcp/"><link rel="alternate" hreflang="zh" href="https://webbrain.one/docs/zh/mcp/"><link rel="alternate" hreflang="ar" href="https://webbrain.one/docs/ar/mcp/"><link rel="alternate" hreflang="nl" href="https://webbrain.one/docs/nl/mcp/"><link rel="alternate" hreflang="tl" href="https://webbrain.one/docs/tl/mcp/"><link rel="alternate" hreflang="fr" href="https://webbrain.one/docs/fr/mcp/"><link rel="alternate" hreflang="de" href="https://webbrain.one/docs/de/mcp/"><link rel="alternate" hreflang="id" href="https://webbrain.one/docs/id/mcp/"><link rel="alternate" hreflang="es" href="https://webbrain.one/docs/es/mcp/"><link rel="alternate" hreflang="tr" href="https://webbrain.one/docs/tr/mcp/"><link rel="alternate" hreflang="x-default" href="https://webbrain.one/docs/mcp/"><link rel="icon" href="/favicon.png">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('webbrain-theme')||'dark'}catch(_){}</script>
-  <link rel="stylesheet" href="/docs/assets/docs.css?v=20261213">
+  <link rel="stylesheet" href="/docs/assets/docs.css?v=20261228">
   <!-- Plausible analytics: start -->
   <!-- Privacy-friendly analytics by Plausible -->
   <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
@@ -137,7 +137,51 @@ tool_timeout_sec = 360</code></pre><p>I-restart ang app o IDE extension pagkatap
   mode: "ask"
 )</code></pre><p>Para sa mga task na nangangailangan ng pakikipag-ugnayan, sabihin nang malinaw na "gamitin ang Act mode ng WebBrain" at panatilihing nakikita ang browser. Ilalapat ng WebBrain ang normal nitong mga prompt ng aprubal ng kakayahan kada pinagmulan.</p></section>
 
-      <section class="doc-section" id="tools"><div class="eyebrow">Anim na tool, isang hangganan ng tiwala</div><h2>Mga tool na ginagamit ng iyong MCP client para sa iyo</h2><p>Kadalasan, pinipili mo ang resulta, hindi ang tool. Binabasa ng iyong MCP client ang mga paglalarawang ito, pinipili ang naaangkop na tool, pinupuno ang mga input nito ayon sa hiling mo, at hinahawakan ang mga susunod na tawag. Nandito ang reference na ito para maunawaan o i-debug mo ang gawing iyon.</p><div class="table-wrap"><table><thead><tr><th>Tool</th><th>Gamit</th><th>Mahahalagang input</th></tr></thead><tbody><tr><td><code>webbrain_run</code></td><td>Anumang target sa browser, read-only o interactive.</td><td><code>task</code>, <code>mode</code>, opsyonal na <code>tab_id</code>, <code>wait</code>, <code>timeout_seconds</code>, at Act-only na <code>allow_api_mutations</code>.</td></tr><tr><td><code>webbrain_extract</code></td><td>Nag-e-extract ng predictable na JSON mula sa naka-authenticate na data ng page. Palaging Ask mode.</td><td><code>task</code>, <code>output_schema</code>, opsyonal na <code>tab_id</code>, <code>wait</code>, at <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_status</code></td><td>Nagpo-poll ng isang background run o naglilista ng lahat ng kilalang run.</td><td>Opsyonal na <code>run_id</code>. Iwasan upang ilista ang mga run.</td></tr><tr><td><code>webbrain_respond</code></td><td>Ipinapasa ang sagot ng user pabalik sa naka-pause na run.</td><td><code>run_id</code>, <code>clarify_id</code>, <code>answer</code>, opsyonal na <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_abort</code></td><td>Inihinto ang run na mali o hindi na kailangan.</td><td><code>run_id</code>. Hindi nina-cancel ang mga aksyong nagawa na.</td></tr><tr><td><code>webbrain_connection</code></td><td>Sinusuri ang handshake ng extension at nakakakuha ng tuwirang pag-aayos kapag na-disconnect.</td><td>Walang input.</td></tr></tbody></table></div><div class="callout tip"><strong class="callout-title">Bakit walang MCP click o type tool</strong><p>Nasa agent loop ng extension ang mga pagsusuri ng permiso ng WebBrain. Ang direktang pagkalantad sa mga mababang primitibo sa MCP ay lalaktaw sa hangganan na iyon. Kung kailangan mo ng deterministic na mababang antas ng browser automation (tulad ng Playwright), isaalang-alang ang ibang MCP server. Pinoprotektahan ng WebBrain ang iyong naka-sign in na session sa pamamagitan ng pagpapanatili ng mga aksyon sa loob ng permission model ng extension.</p></div></section>
+      <section class="doc-section" id="compare">
+        <div class="eyebrow">MCP</div>
+        <h2>Lokal na MCP o Cloud MCP?</h2>
+        <div class="table-wrap"><table class="mcp-comparison">
+          <thead><tr><th scope="col">Gawain</th><th scope="col">Lokal na MCP</th><th scope="col">Cloud MCP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Koneksyon</th><td>Node.js 20+ · stdio</td><td>Streamable HTTP · OAuth</td></tr>
+            <tr><th scope="row">Tingnan ang mga tool</th><td><code dir="ltr">webbrain_<wbr>capabilities</code> <code dir="ltr">{}</code></td><td><code dir="ltr">webbrain_<wbr>capabilities</code> · <code dir="ltr">session_id</code></td></tr>
+            <tr><th scope="row">Basahin ang URL</th><td><code dir="ltr">webbrain_read</code> · HTTP(S)</td><td><code dir="ltr">read_url</code> · HTTPS</td></tr>
+            <tr><th scope="row">Maghanap sa mga site</th><td><code dir="ltr">webbrain_search</code> · 1–10 bawat site</td><td><code dir="ltr">search_sites</code> · 1–10 sa kabuuan</td></tr>
+            <tr><th scope="row">Ihambing ang mga ulat</th><td>Sa iyong client</td><td><code dir="ltr">market_scan</code> + <code dir="ltr">compare_<wbr>research</code></td></tr>
+            <tr><th scope="row">Gastos</th><td>Paggamit ng modelo</td><td>Oras ng browser at mga gawaing may bayad</td></tr>
+          </tbody>
+        </table></div>
+        <p><a href="https://webbrain.cloud/docs#mcp">Pag-setup at mga pahintulot sa Cloud →</a></p>
+      </section>
+
+      <section class="doc-section" id="research">
+        <div class="eyebrow">Lokal na MCP</div>
+        <h2>Mga halimbawa ng pananaliksik</h2>
+        <h3><code dir="ltr">webbrain_capabilities</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_capabilities"><code>{}</code></pre>
+        <p>Tingnan ang mga mode, skill at tool nang hindi bumibisita sa site. Nasa <code dir="ltr">mcp_tools</code> ang mga tawag sa MCP na magagamit ng client mo. Gamitin lang ang <code dir="ltr">check_site</code> kapag tahasang hiniling ang live na pagsusuri. Binibisita nito ang site at maaaring gumamit ng mga credit ng modelo.</p>
+        <h3><code dir="ltr">webbrain_read</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_read"><code>{
+  "url": "https://www.v2ex.com/t/123",
+  "include_comments": true
+}</code></pre>
+        <p>Basahin ang pahina sa Ask mode at magsama ng hanggang 20 nakikitang tugon kung kailangan.</p>
+        <p>Gumamit ng direktang URL para sa mga site na ito. May gabay para sa mga ito pero hindi sila mapipili bilang mga filter sa paghahanap. <bdi>V2EX · Xueqiu · Xiaoyuzhou · Douban</bdi></p>
+        <h3><code dir="ltr">webbrain_search</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_search"><code>{
+  "query": "browser automation",
+  "platforms": [
+    "zhihu",
+    "bilibili"
+  ],
+  "sort": "recent",
+  "limit": 3
+}</code></pre>
+        <p>Pumili ng 1–5 site. Matatanggap nila ang iyong query. Suriin ang mga limitasyon sa pag-access at kung kumpleto ang mga resulta ng bawat source.</p>
+        <p dir="ltr"><code>platforms</code> · reddit, x, youtube, github, linkedin, bilibili, xiaohongshu, zhihu</p>
+      </section>
+
+      <section class="doc-section" id="tools"><div class="eyebrow">Lokal na MCP</div><h2>Mga tool na ginagamit ng iyong MCP client para sa iyo</h2><p>Kadalasan, pinipili mo ang resulta, hindi ang tool. Binabasa ng iyong MCP client ang mga paglalarawang ito, pinipili ang naaangkop na tool, pinupuno ang mga input nito ayon sa hiling mo, at hinahawakan ang mga susunod na tawag. Nandito ang reference na ito para maunawaan o i-debug mo ang gawing iyon.</p><div class="table-wrap"><table><thead><tr><th>Tool</th><th>Gamit</th><th>Mahahalagang input</th></tr></thead><tbody><tr><td><code>webbrain_capabilities</code></td><td>Tingnan ang mga mode, skill at tool nang hindi bumibisita sa site. Nasa <code dir="ltr">mcp_tools</code> ang mga tawag sa MCP na magagamit ng client mo.</td><td><code dir="ltr">check_site?</code></td></tr><tr><td><code>webbrain_read</code></td><td>Basahin ang pahina sa Ask mode at magsama ng hanggang 20 nakikitang tugon kung kailangan.</td><td><code dir="ltr">url, include_comments?, tab_id?, wait?, timeout_seconds?</code></td></tr><tr><td><code>webbrain_search</code></td><td>Pumili ng 1–5 site. Matatanggap nila ang iyong query. Suriin ang mga limitasyon sa pag-access at kung kumpleto ang mga resulta ng bawat source.</td><td><code dir="ltr">query, platforms, limit?, sort?, tab_id?, timeout_seconds?</code></td></tr><tr><td><code>webbrain_run</code></td><td>Anumang target sa browser, read-only o interactive.</td><td><code>task</code>, <code>mode</code>, opsyonal na <code>tab_id</code>, <code>wait</code>, <code>timeout_seconds</code>, at Act-only na <code>allow_api_mutations</code>.</td></tr><tr><td><code>webbrain_extract</code></td><td>Nag-e-extract ng predictable na JSON mula sa naka-authenticate na data ng page. Palaging Ask mode.</td><td><code>task</code>, <code>output_schema</code>, opsyonal na <code>tab_id</code>, <code>wait</code>, at <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_status</code></td><td>Nagpo-poll ng isang background run o naglilista ng lahat ng kilalang run.</td><td>Opsyonal na <code>run_id</code>. Iwasan upang ilista ang mga run.</td></tr><tr><td><code>webbrain_respond</code></td><td>Ipinapasa ang sagot ng user pabalik sa naka-pause na run.</td><td><code>run_id</code>, <code>clarify_id</code>, <code>answer</code>, opsyonal na <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_abort</code></td><td>Inihinto ang run na mali o hindi na kailangan.</td><td><code>run_id</code>. Hindi nina-cancel ang mga aksyong nagawa na.</td></tr><tr><td><code>webbrain_connection</code></td><td>Sinusuri ang handshake ng extension at nakakakuha ng tuwirang pag-aayos kapag na-disconnect.</td><td>Walang input.</td></tr></tbody></table></div><div class="callout tip"><strong class="callout-title">Bakit walang MCP click o type tool</strong><p>Nasa agent loop ng extension ang mga pagsusuri ng permiso ng WebBrain. Ang direktang pagkalantad sa mga mababang primitibo sa MCP ay lalaktaw sa hangganan na iyon. Kung kailangan mo ng deterministic na mababang antas ng browser automation (tulad ng Playwright), isaalang-alang ang ibang MCP server. Pinoprotektahan ng WebBrain ang iyong naka-sign in na session sa pamamagitan ng pagpapanatili ng mga aksyon sa loob ng permission model ng extension.</p></div></section>
 
       <section class="doc-section" id="structured"><h2>Humiling ng structured na JSON</h2><p>Sa normal na paggamit, sabihin kung ano ang kukunin at pangalanan ang mga gustong field: "gamitin ang WebBrain para kunin ang lahat ng overdue na invoice mula sa bukas na dashboard at magbalik ng JSON na may customer, halaga, currency, due date, at invoice URL." Maaaring isalin ng mahusay na MCP client ang mga field na iyon sa kinakailangang schema at tatawagin ang <code>webbrain_extract</code> para sa iyo.</p><p>Ipinapakita ng halimbawang anyo-function sa ibaba ang katumbas na tool call para sa mga developer ng client at debugging. Ilarawan ang lohika ng pagpili sa <code>task</code>; ilarawan lamang ang hugis ng output sa <code>output_schema</code>.</p><pre class="code-block"><code>webbrain_extract(
   task: "extract every overdue invoice visible in this account; preserve the displayed currency and use ISO dates where the page provides a full date",
@@ -189,7 +233,7 @@ webbrain_status(run_id: "mcp_…")</code></pre><p>Ibinabalik ng timeout ng run n
       <nav class="next-links" aria-label="Mga susunod na gabay"><a href="/docs/tl/safety/"><span>Kaugnay</span>← Mga Mode, Kaligtasan at Privacy</a><a href="/docs/tl/lm-studio/"><span>Ibang lokal na integrasyon</span>LM Studio plugin guide →</a></nav>
     </main>
 
-    <aside class="on-this-page" aria-label="Sa pahinang ito"><h2>Sa pahinang ito</h2><a href="#architecture">Arkitektura</a><a href="#requirements">Mga requirement sa pag-install</a><a href="#register">Irehistro ang client</a><a href="#browser">Ikonekta ang browser</a><a href="#first-task">Unang task</a><a href="#tools">Reference ng tool</a><a href="#structured">Structured extraction</a><a href="#lifecycle">Lifecycle ng run</a><a href="#modes">Kontrol ng permiso</a><a href="#security">Seguridad</a><a href="#troubleshooting">Pag-troubleshoot</a><a href="#configuration">Configuration</a><a href="#lm-studio">LM Studio</a><a href="#limits">Mga sinasadyang limitasyon</a></aside>
+    <aside class="on-this-page" aria-label="Sa pahinang ito"><h2>Sa pahinang ito</h2><a href="#architecture">Arkitektura</a><a href="#requirements">Mga requirement sa pag-install</a><a href="#register">Irehistro ang client</a><a href="#browser">Ikonekta ang browser</a><a href="#first-task">Unang task</a><a href="#compare">Lokal na MCP o Cloud MCP?</a><a href="#research">Mga halimbawa ng pananaliksik</a><a href="#tools">Reference ng tool</a><a href="#structured">Structured extraction</a><a href="#lifecycle">Lifecycle ng run</a><a href="#modes">Kontrol ng permiso</a><a href="#security">Seguridad</a><a href="#troubleshooting">Pag-troubleshoot</a><a href="#configuration">Configuration</a><a href="#lm-studio">LM Studio</a><a href="#limits">Mga sinasadyang limitasyon</a></aside>
   </div>
 
   <!-- Site footer: start -->

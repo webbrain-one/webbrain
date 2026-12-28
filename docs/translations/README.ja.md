@@ -335,9 +335,7 @@ webbrain_run(task: "open the Stripe dashboard and list last week's failed
 ```
 
 呼び出し側が、散文の要約ではなく予測可能な構造化された出力を必要とする場合は、
-JSON Schema とともに `webbrain_extract` を使ってください。サーバーは、タスク単位の 6 つの
-ツールを公開しています：実行、構造化された抽出、状態、確認への応答、中止、
-接続の診断です。
+JSON Schema とともに `webbrain_extract` を使ってください。ページと返信を読むには `webbrain_read`、選んだサイトを検索するには `webbrain_search`、利用可能なツールを確認するには `webbrain_capabilities` を使います。[ローカル MCP と Cloud MCP の比較](https://webbrain.one/docs/mcp/#compare)
 
 `mode='ask'` は読み取り専用です。`mode='act'` ではクリックや入力ができ、人間に出るのと同じ
 ブラウザ内の承認のプロンプトで制御されます。サーバーが公開しているのはタスクの委任であり、
