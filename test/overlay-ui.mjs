@@ -91,7 +91,7 @@ test('background canUseInPageOverlayUrl filters restricted browser and store URL
 });
 
 for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
-  test(`${build}: completion effects share the closed overlay without taking focus or dismissing an answer`, async t => {
+  async function createOverlayPage(t, inPageOverlayEnabled) {
     const content = path.join(root, 'src', build, 'src/content');
     const browser = await engine.launch(engine === chromium && process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
       ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {});
@@ -102,7 +102,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await page.clock.install();
     await page.setContent('<body style="background:white"><input id="draft" value="Page draft"></body>');
     await page.focus('#draft');
-    await page.evaluate(() => {
+    await page.evaluate(enabled => {
       const attach = Element.prototype.attachShadow;
       Element.prototype.attachShadow = function (options) {
         const root = attach.call(this, options);
@@ -110,13 +110,13 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         return root;
       };
       window.browser = {
-        storage: { local: { get: async () => ({ inPageOverlayEnabled: false }) } },
+        storage: { local: { get: async () => ({ inPageOverlayEnabled: enabled }) } },
         runtime: {
           onMessage: { addListener(fn) { window.onOverlayMessage = fn; } },
           sendMessage: async () => ({ ok: true, openOverlay: true, lastAnswer: 'Previous answer' }),
         },
       };
-    });
+    }, inPageOverlayEnabled);
     await page.addScriptTag({ path: path.join(content, 'completion-effects.js') });
     await page.addScriptTag({ path: path.join(content, 'overlay-ui.js') });
     const send = (type, data) => page.evaluate(msg => {
@@ -124,6 +124,81 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       window.onOverlayMessage(msg, {}, value => { response = value; });
       return response;
     }, { type, ...data });
+    return { page, send, errors };
+  }
+
+  test(`${build}: the floating bar has one mode stop between the prompt and Send`, async t => {
+    const { page, send, errors } = await createOverlayPage(t, true);
+    await send('WB_OVERLAY_DISMISS');
+    await send('WB_OVERLAY_TOGGLE');
+    await page.clock.runFor(50);
+    const press = key => page.keyboard.press(key);
+    const focused = () => page.evaluate(() => {
+      const el = window.overlayRoot.activeElement;
+      return el?.getAttribute('aria-label') || el?.textContent || el?.className;
+    });
+    const checkMode = async label => {
+      assert.equal(await focused(), label);
+      assert.deepEqual(await page.evaluate(() => {
+        const options = [...window.overlayRoot.querySelectorAll('[role="radiogroup"] [role="radio"]')];
+        return {
+          checked: options.filter(el => el.getAttribute('aria-checked') === 'true').map(el => el.textContent),
+          tabbable: options.filter(el => el.tabIndex === 0).map(el => el.textContent),
+          mode: window.__webbrainOverlayUi.getMode(),
+          followup: window.__webbrainOverlayUi.getFollowupModeLabel(),
+        };
+      }), { checked: [label], tabbable: [label], mode: label.toLowerCase(), followup: label });
+    };
+
+    await page.keyboard.insertText('Keep this draft');
+    await press('Tab');
+    await checkMode('Auto');
+    await press('ArrowRight');
+    await checkMode('Ask');
+    await press('Tab');
+    assert.equal(await focused(), 'Send');
+    await press('Tab');
+    assert.equal(await focused(), 'Attach file or image');
+    await press('Tab');
+    assert.match(await focused(), /^Voice input/);
+    await press('Shift+Tab');
+    await press('Shift+Tab');
+    await press('Shift+Tab');
+    await checkMode('Ask');
+    await press('ArrowUp');
+    await press('ArrowLeft');
+    await checkMode('Act');
+    await press('ArrowDown');
+    await checkMode('Auto');
+    await press('End');
+    await checkMode('Act');
+    await press('Home');
+    await checkMode('Auto');
+    await press('Enter');
+    await press('Shift+Tab');
+    assert.equal(await focused(), 'wb-bar-input');
+    assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getBarInputValue()), 'Keep this draft');
+    await press('Shift+Tab');
+    assert.equal(await focused(), 'Last answer');
+    assert.deepEqual(await page.evaluate(() => {
+      const root = window.overlayRoot;
+      const resume = root.activeElement;
+      return {
+        decorativeIcon: resume.querySelector('svg')?.getAttribute('aria-hidden'),
+        matchesSuggestions: resume.offsetHeight === root.querySelector('.wb-chip:not(.is-resume)').offsetHeight,
+        matchesMode: getComputedStyle(resume).borderRadius === getComputedStyle(root.querySelector('.wb-mode-pill')).borderRadius,
+        aligned: resume.offsetWidth === root.querySelector('.wb-bar-utilities').offsetWidth,
+        formMargin: getComputedStyle(root.querySelector('.wb-bar-shell')).marginBottom,
+      };
+    }), { decorativeIcon: 'true', matchesSuggestions: true, matchesMode: true, aligned: true, formMargin: '0px' });
+    await press('Enter');
+    assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getStage()), 'overlay');
+    assert.match(await page.evaluate(() => window.__webbrainOverlayUi.getOverlayBodyText()), /Previous answer/);
+    assert.deepEqual(errors, []);
+  });
+
+  test(`${build}: completion effects share the closed overlay without taking focus or dismissing an answer`, async t => {
+    const { page, send, errors } = await createOverlayPage(t, false);
     const play = effect => send('WB_COMPLETION_EFFECT', { effect });
     const host = page.locator('#webbrain-overlay-host');
     const effects = () => page.evaluate(() => Array.from(
