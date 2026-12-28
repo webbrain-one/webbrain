@@ -339,6 +339,10 @@ function prettyUrl(url) {
   return url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
 }
 
+function addressSubmission(tab) {
+  return omni.submitting?.tabId === tab?.id ? omni.submitting : null;
+}
+
 function renderToolbar() {
   const tab = activeTab();
   els.sidebarToggle.hidden = state.layoutMode !== 'arc' || Boolean(state.appMode);
@@ -352,7 +356,7 @@ function renderToolbar() {
   // The input stays document.activeElement after focus moves to a tab view, so
   // also check that this page has focus before treating it as in use.
   const addressInUse = document.hasFocus() && document.activeElement === els.address;
-  const submitting = omni.submitting?.tabId === tab?.id ? omni.submitting : null;
+  const submitting = addressSubmission(tab);
   const address = submitting?.value ?? tab?.displayUrl;
   if (!editing && !addressInUse && !omni.siteSearch) {
     els.address.value = prettyUrl(address);
@@ -1024,8 +1028,11 @@ els.address.addEventListener('focus', () => {
   }
   api.invoke('omniboxFocus');
   const tab = activeTab();
-  if (tab && !editing && !omni.siteSearch) els.address.value = tab.displayUrl || '';
-  requestAnimationFrame(() => els.address.select());
+  if (tab && !editing && !omni.siteSearch) els.address.value = addressSubmission(tab)?.value ?? tab.displayUrl ?? '';
+  requestAnimationFrame(() => {
+    // select() can steal focus back if Enter already moved it to the page.
+    if (document.hasFocus() && document.activeElement === els.address && !editing) els.address.select();
+  });
 });
 els.address.addEventListener('compositionstart', () => { omni.composing = true; });
 els.address.addEventListener('compositionend', () => { omni.composing = false; });
@@ -1114,7 +1121,7 @@ els.address.addEventListener('keydown', (event) => {
       editing = false;
       omni.commandBar = false;
       const tab = activeTab();
-      els.address.value = tab?.displayUrl || '';
+      els.address.value = addressSubmission(tab)?.value ?? tab?.displayUrl ?? '';
       els.address.select();
       if (!tab?.isNewTab) api.invoke('focusContent');
       return;

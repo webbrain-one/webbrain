@@ -114,6 +114,10 @@ server.listen(0, '127.0.0.1', () => {
       w.pushState = pushState;
       assert.ok(delayed.length);
       assert.equal(await readAddress(), base + '/hold-next', 'destination before state arrives');
+      ctx.commands.run.focusOmnibox(w);
+      await waitFor(() => w.ui.executeJavaScript("document.hasFocus() && document.activeElement.id === 'address'"), 'refocus before state');
+      assert.equal(await readAddress(), base + '/hold-next', 'refocusing keeps the submitted address');
+      await w.ui.executeJavaScript("document.getElementById('address').blur()");
       for (const args of delayed) w.pushState(...args);
       assert.equal(opened.url, base + '/edit', 'the existing page is still committed');
       const writes = await w.ui.executeJavaScript(`(() => {
