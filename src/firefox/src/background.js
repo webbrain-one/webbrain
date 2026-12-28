@@ -39,6 +39,7 @@ const feedbackHandoff = createFeedbackHandoff(browser);
 import { createSafeSocialHost } from './safesocial/host.js';
 import { firefoxBidi } from './bidi/client.js';
 import { ProviderManager } from './providers/manager.js';
+import { browserCapabilities } from './agent/browser-capabilities.js';
 import { Agent } from './agent/agent.js';
 import { activeSafariRecipient, isSafariWebExtension, safariResearchEnabled, setSafariResearchEnabled } from './safari-ai-consent.js';
 import { normalizeLeanModeSetting } from './agent/lean-mode.js';
@@ -5021,6 +5022,8 @@ async function handleMessage(msg, sender) {
       return await cloudRunController.compileWorkflow(msg);
     case 'cloud_workflow_run':
       return await cloudRunController.startWorkflowRun(msg);
+    case 'cloud_capabilities':
+      return await browserCapabilities(agent, { api: browser, tabRecording: false });
     case 'cloud_status':
       return await cloudRunController.status(msg);
     case 'cloud_scheduled_jobs': {

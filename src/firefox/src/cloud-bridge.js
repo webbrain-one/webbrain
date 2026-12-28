@@ -9,11 +9,12 @@
  */
 
 export const BRIDGE_PROTOCOL_VERSION = 2;
-const BRIDGE_CAPABILITIES = ['saved_workflows_v1', 'run_modes_v1', 'scheduled_jobs_v1', 'run_provider_v1', 'private_results_v1', 'bot_memory_v1', 'run_handoff_v1'];
+const BRIDGE_CAPABILITIES = ['saved_workflows_v1', 'run_modes_v1', 'scheduled_jobs_v1', 'run_provider_v1', 'private_results_v1', 'bot_memory_v1', 'run_handoff_v1', 'browser_capabilities_v1'];
 const ALLOWED_BRIDGE_ACTIONS = new Set([
   'cloud_run',
   'cloud_workflow_compile',
   'cloud_workflow_run',
+  'cloud_capabilities',
   'cloud_status',
   'cloud_scheduled_jobs',
   'cloud_respond',

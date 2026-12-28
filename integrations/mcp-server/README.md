@@ -8,6 +8,12 @@ That session is the whole point. A headless automation framework starts logged o
 Claude Code ──stdio──▶ webbrain-mcp ──ws://127.0.0.1:17374──▶ WebBrain extension ──▶ your tabs
 ```
 
+## Search specific platforms
+
+Use `webbrain_search` with `{"query":"browser automation","platforms":["reddit","github","bilibili"],"limit":3,"sort":"recent"}`. One Ask run uses the paired browser and its model to read up to five selected search pages. Each site receives the query. Results group direct links, excerpts and access limits by source. Review the status before treating zero matches as evidence. Ordering depends on the site and may only cover the visible sample.
+
+Available sources are Reddit, X, YouTube, GitHub repositories, LinkedIn jobs, Bilibili, Xiaohongshu and Zhihu.
+
 ## Install
 
 ```bash
@@ -70,6 +76,20 @@ Earlier versions of this server accepted any socket that sent the right `hello`.
 Deleting `~/.webbrain/bridge-key` and restarting the server rotates the key; paste the new one into WebBrain.
 
 > **One bridge at a time.** The extension holds exactly one outbound bridge socket. Pointing it here means it is *not* pointed at WebBrain Cloud (`17373`) or the LM Studio plugin (`17375`). Switch it under **Settings → Bridge**.
+
+## Site diagnostics
+
+`webbrain_capabilities({})` reports paired capabilities and cached site checks without contacting sites. For an explicit live check use `webbrain_capabilities({"check_site":"reddit"})`. This runs Ask on a known landing page and can use model credits. A public page can be readable even when signed out. Only inline completed checks update this in-memory report. A new pairing clears it. For pending checks use `webbrain_status`.
+
+Both MCP servers return the same version 1 structure.
+
+- `connected` and `capabilities` describe the bridge. Use the live inventory only when `discovery` is `live`. A disconnected browser, an older extension and an unavailable or malformed reply yield `disconnected`, `legacy` and `unavailable` respectively, with empty inventory fields.
+- `mcp_tools` lists tools exposed to the caller under its current grants. Individual calls still check inputs, account ownership and browser readiness.
+- `modes`, `tools` and `skills` describe the configured browser agent by mode. `current_mode` is the active tab’s known conversation mode or null. The inventory includes loadable skill tools and built-in skill IDs. Custom skills are counted. Page, run and permission requirements can narrow what is usable during a task.
+- `features` reflects settings and available tools, including Act vision, scheduled tasks, transcripts, downloads and workflow tracing. `permissions` reports action prompts and strict secret mode without revealing site-specific grants.
+- `platforms` maps enabled adapter IDs to registered workflow job IDs. An empty list indicates guidance only. Jobs can change state and require the right mode, page and approvals. Adapter support does not establish site access or sign-in.
+- `sites` holds the latest explicit checks for this pairing. Cloud discovery leaves these entries unchecked.
+
 
 ## Register with a client
 
@@ -171,6 +191,7 @@ again with `npx -y @webbrain/mcp-server pairing-key`. If the server runs with
 | Tool | Purpose |
 |---|---|
 | `webbrain_run` | Delegate a task. `mode='ask'` is read-only; `mode='act'` can click and type, gated by in-browser approval. |
+| `webbrain_read` | Read a specific HTTP(S) URL in Ask mode. Example: `{"url":"https://www.v2ex.com/t/123","include_comments":true}`. Returns title, author, text, up to 20 visible replies, coverage and limitation. |
 | `webbrain_extract` | Read authenticated page data into a caller-supplied JSON Schema. Always runs in read-only Ask mode. |
 | `webbrain_status` | Poll a run, or list every run. |
 | `webbrain_respond` | Answer a run sitting at `needs_user_input`. |
@@ -295,3 +316,13 @@ actually sends without Chrome in the loop.
 ## License
 
 This independently published package remains MIT-licensed. See [`LICENSE`](LICENSE).
+
+## Optional WebBrain Cloud research client
+
+Use this separate stdio entry point with a ready browser you control. From this package directory run `npm ci` and launch `node dist/cloud.js` through your MCP client. Supply `WEBBRAIN_API_KEY` and `WEBBRAIN_SESSION_ID` through its private environment. Use an absolute path to cloud.js when launching elsewhere. The API key carries account privileges. Keep it out of chat and source control. The default local bridge remains independent.
+
+- `webbrain_cloud_read` takes an HTTPS URL and optional `include_comments`.
+- `webbrain_cloud_search` takes e.g. `{"query":"browser automation","focus":"feedback","days":14,"limit":5}`. Trends searches Reddit, Hacker News and X. Feedback searches Reddit, Hacker News and GitHub issues. Hiring searches LinkedIn and Indeed. The sites receive your query.
+- `webbrain_research_status` takes the returned `run_id`. Poll until completion and check coverage and limitations. The configured browser model extracts the findings, so verify decisive claims against the cited sources. For user input or an uncertain start check the Cloud dashboard. The client remembers the last 100 IDs for this process only.
+
+Each start uses a Cloud Ask run and may incur charges. The client does not provision a browser, start monitoring, or change the hosted MCP catalog.

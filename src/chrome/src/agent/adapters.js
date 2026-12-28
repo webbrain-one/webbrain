@@ -15834,6 +15834,22 @@ function applicationWorkflowJobs() {
   };
 }
 
+// Read-only samples use the scoped page-read check. They have no app-owned
+// inventory, so a visible sample cannot establish complete thread coverage.
+function socialRead(routes, description, evidence) {
+  return {
+    routes,
+    description,
+    template: 'reading',
+    stateChange: false,
+    requiresSubmission: false,
+    requiresLedger: false,
+    stages: ['access_gate', 'scope', 'collect', 'verify', 'deliver'],
+    successEvidence: [evidence, 'Report the number actually read, the visible order and the source links.'],
+    partialEvidence: ['Report the sample size and any missing pages, collapsed replies, login or verification barrier. Never infer an empty list from unloaded content or claim full coverage from a counter.'],
+  };
+}
+
 const ADAPTERS = [
   // ─── Code & Dev Tools ─────────────────────────────────────────────────
   {
@@ -15848,12 +15864,26 @@ const ADAPTERS = [
   {
     name: 'github',
     category: 'general',
-    revision: 4,
+    revision: 5,
     regions: ['global'],
-    jobs: ['edit-file-and-commit', 'publish-release', 'upload-release-assets', 'review-pull-request', 'resolve-review-threads'],
+    jobs: ['edit-file-and-commit', 'publish-release', 'upload-release-assets', 'review-pull-request', 'resolve-review-threads', 'read-discussion', 'search-repositories'],
     workflow: {
       schema: ADAPTER_WORKFLOW_SCHEMA,
       jobs: {
+        'read-discussion': socialRead(
+          [
+            'https://github.com/*/*/discussions/*', 'https://github.com/*/*/issues/*', 'https://github.com/*/*/pull/*',
+          ],
+          'Read a GitHub discussion, issue or pull request conversation.',
+          'Verify repository and number. Separate opening text, replies, reviews and events. Preserve comment anchors and distinguish accepted answers from reactions.',
+        ),
+        'search-repositories': socialRead(
+          [
+            'https://github.com/search',
+          ],
+          'Read repository results in GitHub search.',
+          'Verify the Repositories filter. Retain owner/name, repository URL, description and visible metadata. Omit code and issue results.',
+        ),
         'edit-file-and-commit': {
           description: 'Edit one repository file, commit it, and verify the committed blob exactly.',
           template: 'publish',
@@ -16253,12 +16283,28 @@ const ADAPTERS = [
   {
     name: 'twitter',
     category: 'general',
-    revision: 2,
+    revision: 3,
     regions: ['global'],
-    jobs: ['publish-post', 'send-message'],
+    jobs: ['publish-post', 'send-message', 'read-thread', 'search-posts'],
     workflow: {
       schema: ADAPTER_WORKFLOW_SCHEMA,
       jobs: {
+        'read-thread': socialRead(
+          [
+            'https://x.com/*/status/*',
+            'https://twitter.com/*/status/*',
+          ],
+          'Read an X thread and distinguish the author chain from replies.',
+          'Anchor the root by status ID. Keep each status permalink, author and text. Separate quoted posts, author continuations and third-party replies.',
+        ),
+        'search-posts': socialRead(
+          [
+            'https://x.com/search',
+            'https://twitter.com/search',
+          ],
+          'Read matching posts in X search.',
+          'Confirm the query and Top or Latest tab. Keep status links, authors and dates. Exclude promoted posts and deduplicate reposts.',
+        ),
         'send-message': {
           description: 'Send and verify a direct message in the active X conversation.',
           template: 'message',
@@ -16317,12 +16363,28 @@ const ADAPTERS = [
   {
     name: 'linkedin',
     category: 'general',
-    revision: 3,
+    revision: 4,
     regions: ['global'],
-    jobs: ['publish-post', 'send-message'],
+    jobs: ['publish-post', 'send-message', 'search-jobs', 'read-job'],
     workflow: {
       schema: ADAPTER_WORKFLOW_SCHEMA,
       jobs: {
+        'search-jobs': socialRead(
+          [
+            'https://www.linkedin.com/jobs', 'https://www.linkedin.com/jobs/search', 'https://www.linkedin.com/jobs/collections/*',
+            'https://linkedin.com/jobs', 'https://linkedin.com/jobs/search', 'https://linkedin.com/jobs/collections/*',
+          ],
+          'Read LinkedIn job listings for the active filters.',
+          'Verify keywords, location and filters. Keep job ID, URL, role, company and location. Separate promoted roles and deduplicate by ID.',
+        ),
+        'read-job': socialRead(
+          [
+            'https://www.linkedin.com/jobs/view/*',
+            'https://linkedin.com/jobs/view/*',
+          ],
+          'Read one LinkedIn vacancy and its requirements.',
+          'Verify the job ID, company and title. Distinguish required and preferred skills and quoted pay from estimates. Exclude other recommended roles.',
+        ),
         'publish-post': {
           description: 'Prepare, publish, and verify a LinkedIn post.',
           template: 'publish',
@@ -16394,6 +16456,32 @@ const ADAPTERS = [
   {
     name: 'reddit',
     category: 'general',
+    revision: 1,
+    regions: ['global'],
+    jobs: ['read-thread', 'search-posts'],
+    workflow: {
+      schema: ADAPTER_WORKFLOW_SCHEMA,
+      jobs: {
+        'read-thread': socialRead(
+          [
+            'https://www.reddit.com/r/*/comments/*/*', 'https://www.reddit.com/r/*/comments/*', 'https://www.reddit.com/comments/*/*', 'https://www.reddit.com/comments/*',
+            'https://old.reddit.com/r/*/comments/*/*', 'https://old.reddit.com/r/*/comments/*', 'https://old.reddit.com/comments/*/*', 'https://old.reddit.com/comments/*',
+            'https://reddit.com/r/*/comments/*/*', 'https://reddit.com/r/*/comments/*', 'https://reddit.com/comments/*/*', 'https://reddit.com/comments/*',
+          ],
+          'Read a Reddit post with nested replies and report missing branches.',
+          'Separate the original post from replies. Keep author, text, parent and permalink per reply. Repeated authors may post multiple times. Distinguish deleted items and collapsed trees.',
+        ),
+        'search-posts': socialRead(
+          [
+            'https://www.reddit.com/search', 'https://www.reddit.com/r/*/search',
+            'https://old.reddit.com/search', 'https://old.reddit.com/r/*/search',
+            'https://reddit.com/search', 'https://reddit.com/r/*/search',
+          ],
+          'Inspect Reddit search results and their subreddit and sort filters.',
+          'Verify the active query and subreddit. Report distinct post links, titles and visible dates, excluding ads.',
+        ),
+      },
+    },
     matches: (url) => /^https?:\/\/(www\.|old\.|new\.)?reddit\.com\//.test(url),
     fullPageCapture: { infiniteScroll: isRedditInfiniteScrollUrl },
     notes: `
@@ -16409,12 +16497,30 @@ const ADAPTERS = [
   {
     name: 'youtube',
     category: 'general',
-    revision: 3,
+    revision: 4,
     regions: ['global'],
-    jobs: ['read-transcript', 'update-metadata'],
+    jobs: ['read-transcript', 'update-metadata', 'collect-comments', 'search-videos'],
     workflow: {
       schema: ADAPTER_WORKFLOW_SCHEMA,
       jobs: {
+        'collect-comments': socialRead(
+          [
+            'https://www.youtube.com/watch', 'https://www.youtube.com/shorts/*',
+            'https://youtube.com/watch', 'https://youtube.com/shorts/*',
+            'https://m.youtube.com/watch', 'https://m.youtube.com/shorts/*',
+          ],
+          'Read a sample of YouTube comments on the selected video.',
+          'Confirm the video ID and sort. Separate pinned comments and nested replies from chat and transcript. Keep author, text and comment link when visible.',
+        ),
+        'search-videos': socialRead(
+          [
+            'https://www.youtube.com/results',
+            'https://youtube.com/results',
+            'https://m.youtube.com/results',
+          ],
+          'Read video search results, excluding sponsored and unrelated cards.',
+          'Verify query and order. Keep video URLs, titles, channels and visible dates. Distinguish playlists and Shorts.',
+        ),
         'read-transcript': {
           description: 'Collect enough transcript evidence to answer a video-content request.',
           template: 'reading',
@@ -16449,6 +16555,16 @@ const ADAPTERS = [
 - The subscribe button has a bell icon next to it for notification preferences; they're separate clicks.`,
   },
   {
+    name: 'v2ex',
+    category: 'general',
+    matches: url => /^https?:\/\/(?:www\.|edge\.|global\.)?v2ex\.com(?:[/?#]|$)/i.test(url),
+    notes: `
+- Separate /go/<node> lists from /t/<id> topics. Follow actual topic links and deduplicate by topic id across hot and recent lists.
+- On /t/ read the post and any numbered appendices (附言) before replies. Keep the original author distinct from reply authors and @mentions.
+- Preserve page ?p= and reply anchors. Compare visible reply numbers with the reported reply count, flag gaps and do not count sidebar topics as replies.
+- A sign-in or restricted node is unavailable, not an empty discussion. Leave replies, thanks and favorites untouched during research.`,
+  },
+  {
     name: 'zhihu',
     category: 'general',
     matches: (url) => /^https?:\/\/(?:(?:www|zhuanlan|link)\.)?zhihu\.com\//.test(url),
@@ -16461,6 +16577,16 @@ const ADAPTERS = [
 - For "写回答" and article creation, scope typing to the active title/body editor and re-read the draft. "保存草稿" is not "发布"; after an explicit publish request, report success only when matching text is visible at a stable answer URL / "回答链接" or zhuanlan.zhihu.com/p/... URL.
 - When link.zhihu.com redirects externally, follow its encoded target and record the final domain. Treat external pages as separate sources and never attribute their text to Zhihu merely because the redirect started there.
 - If a direct question page is blank or returns HTTP 403 while /explore remains readable, treat it as an access or anti-automation restriction, not proof that the "问题不存在". Do not retry rapidly; use the visible search/explore route or ask the user to complete login/verification.`,
+  },
+  {
+    name: 'douban',
+    category: 'general',
+    matches: url => /^https?:\/\/(?:www\.|movie\.|book\.|music\.|m\.)?douban\.com(?:[/?#]|$)/i.test(url),
+    notes: `
+- Match the subject host and /subject/<id> together. Confirm year, edition or artist to distinguish similar titles and adaptations.
+- Keep 豆瓣评分 and the rating count separate from short comments (短评), long reviews (影评 or 书评) and individual star ratings.
+- For /group/topic/ keep the original post separate from replies and quoted text. Preserve actual permalinks and report pagination or sign-in gaps.
+- State the visible sort order when sampling reviews. Do not count recommendations as reviews or activate 想看, 看过, ratings or favorites during research.`,
   },
   {
     name: 'medium',
@@ -17451,6 +17577,16 @@ const ADAPTERS = [
     `,
   },
   {
+    name: 'xueqiu',
+    category: 'finance',
+    matches: url => /^https?:\/\/(?:www\.|xq\.)?xueqiu\.com(?:[/?#]|$)/i.test(url),
+    notes: `
+- On /S/<symbol> match the exact exchange prefix and ticker. Confirm name, market and currency before comparing instruments.
+- Record the displayed quote timestamp, session and delay label. Keep previous close, latest trade and after-hours quotes separate. Never infer a live quote from a post.
+- Separate 讨论 (community posts), 公告 (announcements) and 新闻 (news). Retain post links and attribution, and do not treat popularity as verification.
+- Report unavailable quotes and login challenges explicitly. Leave 自选, follows and trading controls untouched during research.`,
+  },
+  {
     name: 'xianyu', category: 'general',
     matches: (url) => /^https?:\/\/(?:(?:www|m|h5)\.)?goofish\.com\//.test(url),
     notes: `
@@ -17463,6 +17599,16 @@ const ADAPTERS = [
 - "确认收货" can release funds and must never be used merely because tracking says delivered; require the user's explicit confirmation that the exact item was received and inspected. Preserve listing, chat, unboxing, tracking, and payment evidence for disputes.
 - Publishing a listing is separate from research: review title, category, description/defects, photos, price, shipping/pickup, location, quantity, and visibility before final confirmation. Report sale/purchase/publication only from the corresponding order or profile page with a stable ID and explicit status; draft, chat agreement, pending payment, or upload success is incomplete.
     `,
+  },
+  {
+    name: 'xiaoyuzhou',
+    category: 'general',
+    matches: url => /^https?:\/\/(?:www\.)?xiaoyuzhoufm\.com(?:[/?#]|$)/i.test(url),
+    notes: `
+- Distinguish /podcast/<id> show listings from /episode/<id> episodes. Verify the episode title and podcast before attributing a quote.
+- Separate show notes (Shownotes), timestamped chapter links and listener comments from actual spoken content. Only quote speech from a verified transcript.
+- Keep chapter timestamps and episode URLs. Do not infer that the final chapter marks the duration or that a preview covers the whole episode.
+- If audio or a transcript is app-only, report the accessible material and the missing coverage. Do not launch an app or start a recording during a read.`,
   },
   {
     name: 'bilibili',
@@ -17495,6 +17641,30 @@ const ADAPTERS = [
   {
     name: 'instagram',
     category: 'general',
+    revision: 1,
+    regions: ['global'],
+    jobs: ['collect-comments', 'read-profile'],
+    workflow: {
+      schema: ADAPTER_WORKFLOW_SCHEMA,
+      jobs: {
+        'collect-comments': socialRead(
+          [
+            'https://www.instagram.com/p/*', 'https://www.instagram.com/reel/*',
+            'https://instagram.com/p/*', 'https://instagram.com/reel/*',
+          ],
+          'Read a sample of comments for one Instagram post or reel.',
+          'Confirm the post shortcode. Separate the caption, comments and nested replies. Keep author, text and link if shown. Ignore suggested posts.',
+        ),
+        'read-profile': socialRead(
+          [
+            'https://www.instagram.com/*',
+            'https://instagram.com/*',
+          ],
+          'Read an Instagram profile header and its visible posts.',
+          'Verify the profile handle and header before attributing counts or post URLs. Separate pinned posts. A private grid does not indicate zero posts.',
+        ),
+      },
+    },
     matches: (url) => /^https?:\/\/(www\.)?instagram\.com\//.test(url),
     fullPageCapture: { infiniteScroll: isInstagramInfiniteScrollUrl },
     carousel: {
