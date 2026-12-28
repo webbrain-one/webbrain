@@ -7,7 +7,7 @@
   <meta name="description" content="Hubungkan Codex, Claude Code, Cursor, OpenClaw, OpenCode, atau klien stdio MCP lainnya ke WebBrain di browser Chromium Anda yang sudah login, lalu jalankan, ekstrak, pantau, klarifikasi, dan hentikan tugas browser dengan aman.">
   <link rel="canonical" href="https://webbrain.one/docs/id/mcp/"><link rel="alternate" hreflang="en" href="https://webbrain.one/docs/mcp/"><link rel="alternate" hreflang="hi" href="https://webbrain.one/docs/hi/mcp/"><link rel="alternate" hreflang="zh" href="https://webbrain.one/docs/zh/mcp/"><link rel="alternate" hreflang="ar" href="https://webbrain.one/docs/ar/mcp/"><link rel="alternate" hreflang="nl" href="https://webbrain.one/docs/nl/mcp/"><link rel="alternate" hreflang="tl" href="https://webbrain.one/docs/tl/mcp/"><link rel="alternate" hreflang="fr" href="https://webbrain.one/docs/fr/mcp/"><link rel="alternate" hreflang="de" href="https://webbrain.one/docs/de/mcp/"><link rel="alternate" hreflang="id" href="https://webbrain.one/docs/id/mcp/"><link rel="alternate" hreflang="es" href="https://webbrain.one/docs/es/mcp/"><link rel="alternate" hreflang="tr" href="https://webbrain.one/docs/tr/mcp/"><link rel="alternate" hreflang="x-default" href="https://webbrain.one/docs/mcp/"><link rel="icon" href="/favicon.png">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('webbrain-theme')||'dark'}catch(_){}</script>
-  <link rel="stylesheet" href="/docs/assets/docs.css?v=20261213">
+  <link rel="stylesheet" href="/docs/assets/docs.css?v=20261228">
   <!-- Plausible analytics: start -->
   <!-- Privacy-friendly analytics by Plausible -->
   <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
@@ -137,7 +137,51 @@ tool_timeout_sec = 360</code></pre><p>Mulai ulang aplikasi atau ekstensi IDE set
   mode: "ask"
 )</code></pre><p>Untuk tugas yang memerlukan interaksi, katakan dengan jelas "gunakan mode Act WebBrain" dan biarkan browser terlihat. WebBrain akan menerapkan prompt persetujuan kapabilitas per sumber yang normal.</p></section>
 
-      <section class="doc-section" id="tools"><div class="eyebrow">Enam alat, satu batas kepercayaan</div><h2>Alat yang digunakan klien MCP untuk Anda</h2><p>Biasanya Anda memilih hasil, bukan alat. Klien MCP Anda membaca deskripsi ini, memilih alat yang tepat, mengisi inputnya sesuai permintaan Anda, dan menangani panggilan lanjutan. Referensi ini ada agar Anda dapat memahami atau men-debug perilaku tersebut.</p><div class="table-wrap"><table><thead><tr><th>Alat</th><th>Kegunaan</th><th>Input penting</th></tr></thead><tbody><tr><td><code>webbrain_run</code></td><td>Target browser apa pun, hanya-baca atau interaktif.</td><td><code>task</code>, <code>mode</code>, opsional <code>tab_id</code>, <code>wait</code>, <code>timeout_seconds</code>, dan <code>allow_api_mutations</code> khusus Act.</td></tr><tr><td><code>webbrain_extract</code></td><td>Mengekstrak JSON terprediksi dari data halaman terautentikasi. Selalu mode Ask.</td><td><code>task</code>, <code>output_schema</code>, opsional <code>tab_id</code>, <code>wait</code>, dan <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_status</code></td><td>Memantau satu proses latar belakang atau mencantumkan semua proses yang diketahui.</td><td>Opsional <code>run_id</code>. Hilangkan untuk mencantumkan proses.</td></tr><tr><td><code>webbrain_respond</code></td><td>Meneruskan jawaban pengguna ke proses yang dijeda.</td><td><code>run_id</code>, <code>clarify_id</code>, <code>answer</code>, opsional <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_abort</code></td><td>Menghentikan proses yang salah atau tidak lagi diperlukan.</td><td><code>run_id</code>. Tidak membatalkan tindakan yang sudah dilakukan.</td></tr><tr><td><code>webbrain_connection</code></td><td>Memeriksa jabat tangan ekstensi dan memberikan perbaikan tepat sasaran saat terputus.</td><td>Tidak ada input.</td></tr></tbody></table></div><div class="callout tip"><strong class="callout-title">Mengapa tidak ada alat klik atau ketik MCP</strong><p>Pemeriksaan izin WebBrain berada di loop agen ekstensi. Memaparkan primitif tingkat rendah secara langsung melalui MCP akan melewati batas itu. Jika Anda memerlukan otomasi browser tingkat rendah yang deterministik (seperti Playwright), pertimbangkan server MCP lain. WebBrain melindungi sesi Anda yang sudah login dengan menjaga tindakan tetap di dalam model izin ekstensi.</p></div></section>
+      <section class="doc-section" id="compare">
+        <div class="eyebrow">MCP</div>
+        <h2>MCP lokal atau Cloud MCP?</h2>
+        <div class="table-wrap"><table class="mcp-comparison">
+          <thead><tr><th scope="col">Tugas</th><th scope="col">MCP lokal</th><th scope="col">Cloud MCP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Koneksi</th><td>Node.js 20+ · stdio</td><td>Streamable HTTP · OAuth</td></tr>
+            <tr><th scope="row">Lihat alat</th><td><code dir="ltr">webbrain_<wbr>capabilities</code> <code dir="ltr">{}</code></td><td><code dir="ltr">webbrain_<wbr>capabilities</code> · <code dir="ltr">session_id</code></td></tr>
+            <tr><th scope="row">Baca URL</th><td><code dir="ltr">webbrain_read</code> · HTTP(S)</td><td><code dir="ltr">read_url</code> · HTTPS</td></tr>
+            <tr><th scope="row">Cari di situs</th><td><code dir="ltr">webbrain_search</code> · 1–10 per situs</td><td><code dir="ltr">search_sites</code> · 1–10 total</td></tr>
+            <tr><th scope="row">Bandingkan laporan</th><td>Di aplikasi klien</td><td><code dir="ltr">market_scan</code> + <code dir="ltr">compare_<wbr>research</code></td></tr>
+            <tr><th scope="row">Biaya</th><td>Penggunaan model</td><td>Waktu peramban dan tugas berbayar</td></tr>
+          </tbody>
+        </table></div>
+        <p><a href="https://webbrain.cloud/docs#mcp">Pengaturan dan izin Cloud →</a></p>
+      </section>
+
+      <section class="doc-section" id="research">
+        <div class="eyebrow">MCP lokal</div>
+        <h2>Contoh riset</h2>
+        <h3><code dir="ltr">webbrain_capabilities</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_capabilities"><code>{}</code></pre>
+        <p>Lihat mode, keterampilan dan alat tanpa membuka situs. Kolom <code dir="ltr">mcp_tools</code> berisi panggilan MCP yang tersedia untuk klien Anda. Gunakan <code dir="ltr">check_site</code> hanya jika pengguna meminta pemeriksaan langsung. Alat ini mengakses situs dan dapat memakai kredit model.</p>
+        <h3><code dir="ltr">webbrain_read</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_read"><code>{
+  "url": "https://www.v2ex.com/t/123",
+  "include_comments": true
+}</code></pre>
+        <p>Baca halaman dalam mode Ask dan sertakan hingga 20 balasan yang terlihat jika perlu.</p>
+        <p>Gunakan URL langsung untuk situs berikut. Ada panduan khusus untuk situs ini, tetapi situs ini tidak tersedia sebagai filter pencarian. <bdi>V2EX · Xueqiu · Xiaoyuzhou · Douban</bdi></p>
+        <h3><code dir="ltr">webbrain_search</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_search"><code>{
+  "query": "browser automation",
+  "platforms": [
+    "zhihu",
+    "bilibili"
+  ],
+  "sort": "recent",
+  "limit": 3
+}</code></pre>
+        <p>Pilih 1–5 situs. Kueri Anda dikirim ke situs tersebut. Periksa batas akses dan kelengkapan hasil setiap sumber.</p>
+        <p dir="ltr"><code>platforms</code> · reddit, x, youtube, github, linkedin, bilibili, xiaohongshu, zhihu</p>
+      </section>
+
+      <section class="doc-section" id="tools"><div class="eyebrow">MCP lokal</div><h2>Alat yang digunakan klien MCP untuk Anda</h2><p>Biasanya Anda memilih hasil, bukan alat. Klien MCP Anda membaca deskripsi ini, memilih alat yang tepat, mengisi inputnya sesuai permintaan Anda, dan menangani panggilan lanjutan. Referensi ini ada agar Anda dapat memahami atau men-debug perilaku tersebut.</p><div class="table-wrap"><table><thead><tr><th>Alat</th><th>Kegunaan</th><th>Input penting</th></tr></thead><tbody><tr><td><code>webbrain_capabilities</code></td><td>Lihat mode, keterampilan dan alat tanpa membuka situs. Kolom <code dir="ltr">mcp_tools</code> berisi panggilan MCP yang tersedia untuk klien Anda.</td><td><code dir="ltr">check_site?</code></td></tr><tr><td><code>webbrain_read</code></td><td>Baca halaman dalam mode Ask dan sertakan hingga 20 balasan yang terlihat jika perlu.</td><td><code dir="ltr">url, include_comments?, tab_id?, wait?, timeout_seconds?</code></td></tr><tr><td><code>webbrain_search</code></td><td>Pilih 1–5 situs. Kueri Anda dikirim ke situs tersebut. Periksa batas akses dan kelengkapan hasil setiap sumber.</td><td><code dir="ltr">query, platforms, limit?, sort?, tab_id?, timeout_seconds?</code></td></tr><tr><td><code>webbrain_run</code></td><td>Target browser apa pun, hanya-baca atau interaktif.</td><td><code>task</code>, <code>mode</code>, opsional <code>tab_id</code>, <code>wait</code>, <code>timeout_seconds</code>, dan <code>allow_api_mutations</code> khusus Act.</td></tr><tr><td><code>webbrain_extract</code></td><td>Mengekstrak JSON terprediksi dari data halaman terautentikasi. Selalu mode Ask.</td><td><code>task</code>, <code>output_schema</code>, opsional <code>tab_id</code>, <code>wait</code>, dan <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_status</code></td><td>Memantau satu proses latar belakang atau mencantumkan semua proses yang diketahui.</td><td>Opsional <code>run_id</code>. Hilangkan untuk mencantumkan proses.</td></tr><tr><td><code>webbrain_respond</code></td><td>Meneruskan jawaban pengguna ke proses yang dijeda.</td><td><code>run_id</code>, <code>clarify_id</code>, <code>answer</code>, opsional <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_abort</code></td><td>Menghentikan proses yang salah atau tidak lagi diperlukan.</td><td><code>run_id</code>. Tidak membatalkan tindakan yang sudah dilakukan.</td></tr><tr><td><code>webbrain_connection</code></td><td>Memeriksa jabat tangan ekstensi dan memberikan perbaikan tepat sasaran saat terputus.</td><td>Tidak ada input.</td></tr></tbody></table></div><div class="callout tip"><strong class="callout-title">Mengapa tidak ada alat klik atau ketik MCP</strong><p>Pemeriksaan izin WebBrain berada di loop agen ekstensi. Memaparkan primitif tingkat rendah secara langsung melalui MCP akan melewati batas itu. Jika Anda memerlukan otomasi browser tingkat rendah yang deterministik (seperti Playwright), pertimbangkan server MCP lain. WebBrain melindungi sesi Anda yang sudah login dengan menjaga tindakan tetap di dalam model izin ekstensi.</p></div></section>
 
       <section class="doc-section" id="structured"><h2>Minta JSON terstruktur</h2><p>Dalam penggunaan normal, sebutkan apa yang perlu diekstrak dan beri nama kolom yang diinginkan: "Gunakan WebBrain untuk mengekstrak semua invoice jatuh tempo dari dasbor yang terbuka dan kembalikan JSON berisi pelanggan, jumlah, mata uang, tanggal jatuh tempo, dan URL invoice." Klien MCP yang mampu dapat menerjemahkan kolom-kolom itu ke schema yang diperlukan dan memanggil <code>webbrain_extract</code> untuk Anda.</p><p>Contoh berformat fungsi di bawah menunjukkan panggilan alat yang setara untuk pengembang klien dan debugging. Jelaskan logika pemilihan di <code>task</code>; jelaskan hanya bentuk keluaran di <code>output_schema</code>.</p><pre class="code-block"><code>webbrain_extract(
   task: "extract every overdue invoice visible in this account; preserve the displayed currency and use ISO dates where the page provides a full date",
@@ -189,7 +233,7 @@ webbrain_status(run_id: "mcp_…")</code></pre><p>Waktu tunggu proses WebBrain m
       <nav class="next-links" aria-label="Panduan berikutnya"><a href="/docs/id/safety/"><span>Terkait</span>← Mode, Keamanan, dan Privasi</a><a href="/docs/id/lm-studio/"><span>Integrasi lokal lainnya</span>Panduan Plugin LM Studio →</a></nav>
     </main>
 
-    <aside class="on-this-page" aria-label="Di halaman ini"><h2>Di halaman ini</h2><a href="#architecture">Arsitektur</a><a href="#requirements">Persyaratan pemasangan</a><a href="#register">Mendaftarkan klien</a><a href="#browser">Menghubungkan browser</a><a href="#first-task">Tugas pertama</a><a href="#tools">Referensi alat</a><a href="#structured">Ekstraksi terstruktur</a><a href="#lifecycle">Siklus hidup proses</a><a href="#modes">Kontrol izin</a><a href="#security">Keamanan</a><a href="#troubleshooting">Memecahkan masalah</a><a href="#configuration">Konfigurasi</a><a href="#lm-studio">LM Studio</a><a href="#limits">Batas yang disengaja</a></aside>
+    <aside class="on-this-page" aria-label="Di halaman ini"><h2>Di halaman ini</h2><a href="#architecture">Arsitektur</a><a href="#requirements">Persyaratan pemasangan</a><a href="#register">Mendaftarkan klien</a><a href="#browser">Menghubungkan browser</a><a href="#first-task">Tugas pertama</a><a href="#compare">MCP lokal atau Cloud MCP?</a><a href="#research">Contoh riset</a><a href="#tools">Referensi alat</a><a href="#structured">Ekstraksi terstruktur</a><a href="#lifecycle">Siklus hidup proses</a><a href="#modes">Kontrol izin</a><a href="#security">Keamanan</a><a href="#troubleshooting">Memecahkan masalah</a><a href="#configuration">Konfigurasi</a><a href="#lm-studio">LM Studio</a><a href="#limits">Batas yang disengaja</a></aside>
   </div>
 
   <!-- Site footer: start -->

@@ -7,7 +7,7 @@
   <meta name="description" content="Sluit Codex, Claude Code, Cursor, OpenClaw, OpenCode of andere stdio MCP-clients aan op WebBrain in je aangemelde Chromium-browser, en voer daarna veilig browsertaken uit, extraheer gegevens, monitor, verduidelijk en stop ze.">
   <link rel="canonical" href="https://webbrain.one/docs/nl/mcp/"><link rel="alternate" hreflang="en" href="https://webbrain.one/docs/mcp/"><link rel="alternate" hreflang="hi" href="https://webbrain.one/docs/hi/mcp/"><link rel="alternate" hreflang="zh" href="https://webbrain.one/docs/zh/mcp/"><link rel="alternate" hreflang="ar" href="https://webbrain.one/docs/ar/mcp/"><link rel="alternate" hreflang="nl" href="https://webbrain.one/docs/nl/mcp/"><link rel="alternate" hreflang="tl" href="https://webbrain.one/docs/tl/mcp/"><link rel="alternate" hreflang="fr" href="https://webbrain.one/docs/fr/mcp/"><link rel="alternate" hreflang="de" href="https://webbrain.one/docs/de/mcp/"><link rel="alternate" hreflang="id" href="https://webbrain.one/docs/id/mcp/"><link rel="alternate" hreflang="es" href="https://webbrain.one/docs/es/mcp/"><link rel="alternate" hreflang="tr" href="https://webbrain.one/docs/tr/mcp/"><link rel="alternate" hreflang="x-default" href="https://webbrain.one/docs/mcp/"><link rel="icon" href="/favicon.png">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('webbrain-theme')||'dark'}catch(_){}</script>
-  <link rel="stylesheet" href="/docs/assets/docs.css?v=20261213">
+  <link rel="stylesheet" href="/docs/assets/docs.css?v=20261228">
   <!-- Plausible analytics: start -->
   <!-- Privacy-friendly analytics by Plausible -->
   <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
@@ -137,7 +137,51 @@ tool_timeout_sec = 360</code></pre><p>Start de app of IDE-extensie opnieuw na he
   mode: "ask"
 )</code></pre><p>Zeg bij taken die interactie vereisen expliciet "gebruik WebBrain in de Act-modus" en houd de browser zichtbaar. WebBrain past zijn normale goedkeuringsprompten per origin toe.</p></section>
 
-      <section class="doc-section" id="tools"><div class="eyebrow">Zes tools, één vertrouwensgrens</div><h2>De tools die je MCP-client voor je gebruikt</h2><p>Jij kiest meestal een resultaat, niet een tool. Je MCP-client leest deze beschrijvingen, kiest de passende tool, vult de invoer ervan aan de hand van je verzoek en handelt vervolgaanroepen af. Deze referentie is er zodat je dit gedrag begrijpt of debugt.</p><div class="table-wrap"><table><thead><tr><th>Tool</th><th>Gebruik voor</th><th>Belangrijke invoer</th></tr></thead><tbody><tr><td><code>webbrain_run</code></td><td>Elk browserdoel, alleen-lezen of interactief.</td><td><code>task</code>, <code>mode</code>, optioneel <code>tab_id</code>, <code>wait</code>, <code>timeout_seconds</code>, en alleen-Act <code>allow_api_mutations</code>.</td></tr><tr><td><code>webbrain_extract</code></td><td>Voorspelbare JSON uit geverifieerde paginagegevens. Altijd Ask-modus.</td><td><code>task</code>, <code>output_schema</code>, optioneel <code>tab_id</code>, <code>wait</code>, en <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_status</code></td><td>Peilt één achtergrondrun op of somt alle bekende runs op.</td><td>Optionele <code>run_id</code>. Laat weg om runs te sommen.</td></tr><tr><td><code>webbrain_respond</code></td><td>Geeft het antwoord van de gebruiker door aan een gepauzeerde run.</td><td><code>run_id</code>, <code>clarify_id</code>, <code>answer</code>, optionele <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_abort</code></td><td>Stopt een run die fout is of niet langer nodig.</td><td><code>run_id</code>. Uitgevoerde acties worden niet ongedaan gemaakt.</td></tr><tr><td><code>webbrain_connection</code></td><td>Controleert de extensie-handshake en geeft bij verbreking een gerichte oplossing.</td><td>Geen invoer.</td></tr></tbody></table></div><div class="callout tip"><strong class="callout-title">Waarom er geen MCP-click of -type tool is</strong><p>WebBrains machtigingscontroles zitten in de agentloop van de extensie. De onderliggende primitieven direct via MCP blootstellen zou die grens omzeilen. Overweeg andere MCP-servers als je deterministische laag-niveau browserautomatisering (zoals Playwright) nodig hebt. WebBrain beschermt je aangemelde sessie door acties binnen het machtigingsmodel van de extensie te houden.</p></div></section>
+      <section class="doc-section" id="compare">
+        <div class="eyebrow">MCP</div>
+        <h2>Lokale MCP of Cloud MCP?</h2>
+        <div class="table-wrap"><table class="mcp-comparison">
+          <thead><tr><th scope="col">Taak</th><th scope="col">Lokale MCP</th><th scope="col">Cloud MCP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Verbinden</th><td>Node.js 20+ · stdio</td><td>Streamable HTTP · OAuth</td></tr>
+            <tr><th scope="row">Tools bekijken</th><td><code dir="ltr">webbrain_<wbr>capabilities</code> <code dir="ltr">{}</code></td><td><code dir="ltr">webbrain_<wbr>capabilities</code> · <code dir="ltr">session_id</code></td></tr>
+            <tr><th scope="row">URL lezen</th><td><code dir="ltr">webbrain_read</code> · HTTP(S)</td><td><code dir="ltr">read_url</code> · HTTPS</td></tr>
+            <tr><th scope="row">Sites doorzoeken</th><td><code dir="ltr">webbrain_search</code> · 1–10 per site</td><td><code dir="ltr">search_sites</code> · 1–10 totaal</td></tr>
+            <tr><th scope="row">Rapporten vergelijken</th><td>In je client</td><td><code dir="ltr">market_scan</code> + <code dir="ltr">compare_<wbr>research</code></td></tr>
+            <tr><th scope="row">Kosten</th><td>Modelgebruik</td><td>Browsertijd en betaalde taken</td></tr>
+          </tbody>
+        </table></div>
+        <p><a href="https://webbrain.cloud/docs#mcp">Cloud instellen en machtigingen beheren →</a></p>
+      </section>
+
+      <section class="doc-section" id="research">
+        <div class="eyebrow">Lokale MCP</div>
+        <h2>Onderzoeksvoorbeelden</h2>
+        <h3><code dir="ltr">webbrain_capabilities</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_capabilities"><code>{}</code></pre>
+        <p>Bekijk modi, vaardigheden en tools zonder een site te bezoeken. In <code dir="ltr">mcp_tools</code> staan de MCP-aanroepen die je client kan gebruiken. Gebruik <code dir="ltr">check_site</code> alleen als de gebruiker om een live controle vraagt. Dit bezoekt de site en kan modeltegoed kosten.</p>
+        <h3><code dir="ltr">webbrain_read</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_read"><code>{
+  "url": "https://www.v2ex.com/t/123",
+  "include_comments": true
+}</code></pre>
+        <p>Lees een pagina in de Ask-modus met desgewenst maximaal 20 zichtbare reacties.</p>
+        <p>Gebruik een directe URL voor deze sites. Er zijn specifieke instructies, maar ze zijn niet beschikbaar als zoekfilter. <bdi>V2EX · Xueqiu · Xiaoyuzhou · Douban</bdi></p>
+        <h3><code dir="ltr">webbrain_search</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_search"><code>{
+  "query": "browser automation",
+  "platforms": [
+    "zhihu",
+    "bilibili"
+  ],
+  "sort": "recent",
+  "limit": 3
+}</code></pre>
+        <p>Kies 1–5 sites. Ze ontvangen je zoekopdracht. Controleer per bron de toegangsbeperkingen en of de resultaten volledig zijn.</p>
+        <p dir="ltr"><code>platforms</code> · reddit, x, youtube, github, linkedin, bilibili, xiaohongshu, zhihu</p>
+      </section>
+
+      <section class="doc-section" id="tools"><div class="eyebrow">Lokale MCP</div><h2>De tools die je MCP-client voor je gebruikt</h2><p>Jij kiest meestal een resultaat, niet een tool. Je MCP-client leest deze beschrijvingen, kiest de passende tool, vult de invoer ervan aan de hand van je verzoek en handelt vervolgaanroepen af. Deze referentie is er zodat je dit gedrag begrijpt of debugt.</p><div class="table-wrap"><table><thead><tr><th>Tool</th><th>Gebruik voor</th><th>Belangrijke invoer</th></tr></thead><tbody><tr><td><code>webbrain_capabilities</code></td><td>Bekijk modi, vaardigheden en tools zonder een site te bezoeken. In <code dir="ltr">mcp_tools</code> staan de MCP-aanroepen die je client kan gebruiken.</td><td><code dir="ltr">check_site?</code></td></tr><tr><td><code>webbrain_read</code></td><td>Lees een pagina in de Ask-modus met desgewenst maximaal 20 zichtbare reacties.</td><td><code dir="ltr">url, include_comments?, tab_id?, wait?, timeout_seconds?</code></td></tr><tr><td><code>webbrain_search</code></td><td>Kies 1–5 sites. Ze ontvangen je zoekopdracht. Controleer per bron de toegangsbeperkingen en of de resultaten volledig zijn.</td><td><code dir="ltr">query, platforms, limit?, sort?, tab_id?, timeout_seconds?</code></td></tr><tr><td><code>webbrain_run</code></td><td>Elk browserdoel, alleen-lezen of interactief.</td><td><code>task</code>, <code>mode</code>, optioneel <code>tab_id</code>, <code>wait</code>, <code>timeout_seconds</code>, en alleen-Act <code>allow_api_mutations</code>.</td></tr><tr><td><code>webbrain_extract</code></td><td>Voorspelbare JSON uit geverifieerde paginagegevens. Altijd Ask-modus.</td><td><code>task</code>, <code>output_schema</code>, optioneel <code>tab_id</code>, <code>wait</code>, en <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_status</code></td><td>Peilt één achtergrondrun op of somt alle bekende runs op.</td><td>Optionele <code>run_id</code>. Laat weg om runs te sommen.</td></tr><tr><td><code>webbrain_respond</code></td><td>Geeft het antwoord van de gebruiker door aan een gepauzeerde run.</td><td><code>run_id</code>, <code>clarify_id</code>, <code>answer</code>, optionele <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_abort</code></td><td>Stopt een run die fout is of niet langer nodig.</td><td><code>run_id</code>. Uitgevoerde acties worden niet ongedaan gemaakt.</td></tr><tr><td><code>webbrain_connection</code></td><td>Controleert de extensie-handshake en geeft bij verbreking een gerichte oplossing.</td><td>Geen invoer.</td></tr></tbody></table></div><div class="callout tip"><strong class="callout-title">Waarom er geen MCP-click of -type tool is</strong><p>WebBrains machtigingscontroles zitten in de agentloop van de extensie. De onderliggende primitieven direct via MCP blootstellen zou die grens omzeilen. Overweeg andere MCP-servers als je deterministische laag-niveau browserautomatisering (zoals Playwright) nodig hebt. WebBrain beschermt je aangemelde sessie door acties binnen het machtigingsmodel van de extensie te houden.</p></div></section>
 
       <section class="doc-section" id="structured"><h2>Vraag gestructureerde JSON aan</h2><p>Zeg in normaal gebruik wat je wilt extraheren en noem de gewenste velden: "extraheer met WebBrain alle achterstallige facturen uit het geopende dashboard en geef JSON terug met klant, bedrag, valuta, vervaldatum en factuur-URL." Een capabele MCP-client kan die velden omzetten naar het vereiste schema en <code>webbrain_extract</code> voor je aanroepen.</p><p>Het onderstaande voorbeeld in functievorm toont de equivalente toolaanroep voor clientontwikkelaars en debugging. Beschrijf de selectielogica in <code>task</code>; beschrijf alleen de uitvoervorm in <code>output_schema</code>.</p><pre class="code-block"><code>webbrain_extract(
   task: "extract every overdue invoice visible in this account; preserve the displayed currency and use ISO dates where the page provides a full date",
@@ -189,7 +233,7 @@ webbrain_status(run_id: "mcp_…")</code></pre><p>Een time-out van een WebBrain-
       <nav class="next-links" aria-label="Verdere gidsen"><a href="/docs/nl/safety/"><span>Gerelateerd</span>← Modi, beveiliging en privacy</a><a href="/docs/nl/lm-studio/"><span>Nog een lokale integratie</span>LM Studio-plug-ingids →</a></nav>
     </main>
 
-    <aside class="on-this-page" aria-label="Op deze pagina"><h2>Op deze pagina</h2><a href="#architecture">Architectuur</a><a href="#requirements">Installatievereisten</a><a href="#register">Client registreren</a><a href="#browser">Browser verbinden</a><a href="#first-task">Eerste taak</a><a href="#tools">Toolreferentie</a><a href="#structured">Gestructureerd extraheren</a><a href="#lifecycle">Run-levenscyclus</a><a href="#modes">Machtigingscontrole</a><a href="#security">Beveiliging</a><a href="#troubleshooting">Problemen oplossen</a><a href="#configuration">Configuratie</a><a href="#lm-studio">LM Studio</a><a href="#limits">Bewuste grenzen</a></aside>
+    <aside class="on-this-page" aria-label="Op deze pagina"><h2>Op deze pagina</h2><a href="#architecture">Architectuur</a><a href="#requirements">Installatievereisten</a><a href="#register">Client registreren</a><a href="#browser">Browser verbinden</a><a href="#first-task">Eerste taak</a><a href="#compare">Lokale MCP of Cloud MCP?</a><a href="#research">Onderzoeksvoorbeelden</a><a href="#tools">Toolreferentie</a><a href="#structured">Gestructureerd extraheren</a><a href="#lifecycle">Run-levenscyclus</a><a href="#modes">Machtigingscontrole</a><a href="#security">Beveiliging</a><a href="#troubleshooting">Problemen oplossen</a><a href="#configuration">Configuratie</a><a href="#lm-studio">LM Studio</a><a href="#limits">Bewuste grenzen</a></aside>
   </div>
 
   <!-- Site footer: start -->

@@ -7,7 +7,7 @@
   <meta name="description" content="Codex, Claude Code, Cursor, OpenClaw, OpenCode या अन्य stdio MCP क्लाइंट को अपने साइन-इन किए Chromium ब्राउज़र में WebBrain से जोड़ें, और ब्राउज़र टास्क सुरक्षित रूप से चलाएँ, एक्सट्रैक्ट करें, मॉनिटर करें, स्पष्टीकरण माँगें और रोकें।">
   <link rel="canonical" href="https://webbrain.one/docs/hi/mcp/"><link rel="alternate" hreflang="en" href="https://webbrain.one/docs/mcp/"><link rel="alternate" hreflang="hi" href="https://webbrain.one/docs/hi/mcp/"><link rel="alternate" hreflang="zh" href="https://webbrain.one/docs/zh/mcp/"><link rel="alternate" hreflang="ar" href="https://webbrain.one/docs/ar/mcp/"><link rel="alternate" hreflang="nl" href="https://webbrain.one/docs/nl/mcp/"><link rel="alternate" hreflang="tl" href="https://webbrain.one/docs/tl/mcp/"><link rel="alternate" hreflang="fr" href="https://webbrain.one/docs/fr/mcp/"><link rel="alternate" hreflang="de" href="https://webbrain.one/docs/de/mcp/"><link rel="alternate" hreflang="id" href="https://webbrain.one/docs/id/mcp/"><link rel="alternate" hreflang="es" href="https://webbrain.one/docs/es/mcp/"><link rel="alternate" hreflang="tr" href="https://webbrain.one/docs/tr/mcp/"><link rel="alternate" hreflang="x-default" href="https://webbrain.one/docs/mcp/"><link rel="icon" href="/favicon.png">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('webbrain-theme')||'dark'}catch(_){}</script>
-  <link rel="stylesheet" href="/docs/assets/docs.css?v=20261213">
+  <link rel="stylesheet" href="/docs/assets/docs.css?v=20261228">
   <!-- Plausible analytics: start -->
   <!-- Privacy-friendly analytics by Plausible -->
   <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
@@ -137,7 +137,51 @@ tool_timeout_sec = 360</code></pre><p>फ़ाइल बदलने के ब
   mode: "ask"
 )</code></pre><p>जिन टास्क्स में इंटरैक्शन ज़रूरी है, साफ़ कहें "WebBrain का Act मोड उपयोग करें" और ब्राउज़र दृश्यमान रखें। WebBrain अपने सामान्य सोर्स-वार क्षमता अनुमोदन प्रॉम्प्ट लागू करेगा।</p></section>
 
-      <section class="doc-section" id="tools"><div class="eyebrow">छह टूल, एक भरोसे की सीमा</div><h2>वे टूल जो आपका MCP क्लाइंट आपके लिए इस्तेमाल करता है</h2><p>आप आम तौर पर परिणाम चुनते हैं, टूल नहीं। आपका MCP क्लाइंट ये विवरण पढ़ता है, उपयुक्त टूल चुनता है, आपके अनुरोध के अनुसार उसके इनपुट भरता है, और आगे की कॉल्स संभालता है। यह रेफरेंस आपको यह व्यवहार समझने या डीबग करने के लिए है।</p><div class="table-wrap"><table><thead><tr><th>टूल</th><th>किस काम के लिए</th><th>ज़रूरी इनपुट</th></tr></thead><tbody><tr><td><code>webbrain_run</code></td><td>कोई भी ब्राउज़र लक्ष्य, केवल-पढ़ने वाला या इंटरैक्टिव।</td><td><code>task</code>, <code>mode</code>, वैकल्पिक <code>tab_id</code>, <code>wait</code>, <code>timeout_seconds</code>, और केवल Act वाला <code>allow_api_mutations</code>।</td></tr><tr><td><code>webbrain_extract</code></td><td>प्रमाणित पेज डेटा से पूर्वानुमेय JSON निकालना। हमेशा Ask मोड।</td><td><code>task</code>, <code>output_schema</code>, वैकल्पिक <code>tab_id</code>, <code>wait</code> और <code>timeout_seconds</code>।</td></tr><tr><td><code>webbrain_status</code></td><td>एक बैकग्राउंड रन को पोल करना या सभी ज्ञात रन्स की सूची देना।</td><td>वैकल्पिक <code>run_id</code>। छोड़ देने पर रन्स की सूची मिलती है।</td></tr><tr><td><code>webbrain_respond</code></td><td>उपयोगकर्ता का जवाब रुके हुए रन तक पहुँचाना।</td><td><code>run_id</code>, <code>clarify_id</code>, <code>answer</code>, वैकल्पिक <code>timeout_seconds</code>।</td></tr><tr><td><code>webbrain_abort</code></td><td>गलत या अब ज़रूरी न रहे रन को रोकना।</td><td><code>run_id</code>। यह पहले हो चुके ऑपरेशन वापस नहीं करता।</td></tr><tr><td><code>webbrain_connection</code></td><td>एक्सटेंशन हैंडशेक जाँचना और टूटे कनेक्शन पर लक्षित समाधान पाना।</td><td>कोई इनपुट नहीं।</td></tr></tbody></table></div><div class="callout tip"><strong class="callout-title">MCP क्लिक या टाइप टूल क्यों नहीं है</strong><p>WebBrain की अनुमति जाँचें एक्सटेंशन के एजेंट लूप में होती हैं। निचले स्तर के प्राइमेटिव्स को सीधे MCP से सामने लाना उस सीमा को पार कर जाएगा। अगर आपको डिटर्मिनिस्टिक लो-लेवल ब्राउज़र ऑटोमेशन (जैसे Playwright) चाहिए, तो अन्य MCP सर्वर देखें। WebBrain ऑपरेशनों को एक्सटेंशन के अनुमति मॉडल के अंदर रखकर आपके साइन इन किए सेशन की रक्षा करता है।</p></div></section>
+      <section class="doc-section" id="compare">
+        <div class="eyebrow">MCP</div>
+        <h2>लोकल या क्लाउड MCP?</h2>
+        <div class="table-wrap"><table class="mcp-comparison">
+          <thead><tr><th scope="col">काम</th><th scope="col">लोकल MCP</th><th scope="col">Cloud MCP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">कनेक्शन</th><td>Node.js 20+ · stdio</td><td>Streamable HTTP · OAuth</td></tr>
+            <tr><th scope="row">टूल देखें</th><td><code dir="ltr">webbrain_<wbr>capabilities</code> <code dir="ltr">{}</code></td><td><code dir="ltr">webbrain_<wbr>capabilities</code> · <code dir="ltr">session_id</code></td></tr>
+            <tr><th scope="row">URL पढ़ें</th><td><code dir="ltr">webbrain_read</code> · HTTP(S)</td><td><code dir="ltr">read_url</code> · HTTPS</td></tr>
+            <tr><th scope="row">साइटों पर खोजें</th><td><code dir="ltr">webbrain_search</code> · 1–10 प्रति साइट</td><td><code dir="ltr">search_sites</code> · 1–10 कुल</td></tr>
+            <tr><th scope="row">रिपोर्ट की तुलना</th><td>अपने क्लाइंट में</td><td><code dir="ltr">market_scan</code> + <code dir="ltr">compare_<wbr>research</code></td></tr>
+            <tr><th scope="row">लागत</th><td>मॉडल का उपयोग</td><td>ब्राउज़र का समय और सशुल्क काम</td></tr>
+          </tbody>
+        </table></div>
+        <p><a href="https://webbrain.cloud/docs#mcp">क्लाउड सेटअप और अनुमतियाँ →</a></p>
+      </section>
+
+      <section class="doc-section" id="research">
+        <div class="eyebrow">लोकल MCP</div>
+        <h2>शोध के उदाहरण</h2>
+        <h3><code dir="ltr">webbrain_capabilities</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_capabilities"><code>{}</code></pre>
+        <p>साइट खोले बिना मोड, स्किल और टूल देखें। क्लाइंट को उपलब्ध MCP कॉल <code dir="ltr">mcp_tools</code> में मिलते हैं। लाइव जाँच का स्पष्ट अनुरोध मिलने पर ही <code dir="ltr">check_site</code> इस्तेमाल करें। यह साइट से जुड़ता है और मॉडल क्रेडिट खर्च कर सकता है।</p>
+        <h3><code dir="ltr">webbrain_read</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_read"><code>{
+  "url": "https://www.v2ex.com/t/123",
+  "include_comments": true
+}</code></pre>
+        <p>Ask मोड में पेज पढ़ें और चाहें तो उस पर दिख रहे 20 जवाब तक शामिल करें।</p>
+        <p>इन साइटों के लिए सीधा URL दें। इनके लिए निर्देश हैं, लेकिन इन्हें खोज फ़िल्टर की तरह नहीं चुन सकते। <bdi>V2EX · Xueqiu · Xiaoyuzhou · Douban</bdi></p>
+        <h3><code dir="ltr">webbrain_search</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_search"><code>{
+  "query": "browser automation",
+  "platforms": [
+    "zhihu",
+    "bilibili"
+  ],
+  "sort": "recent",
+  "limit": 3
+}</code></pre>
+        <p>1 से 5 साइटें चुनें। आपकी क्वेरी इन साइटों पर भेजी जाएगी। हर स्रोत के लिए पहुँच की सीमाएँ और अधूरे परिणाम जाँचें।</p>
+        <p dir="ltr"><code>platforms</code> · reddit, x, youtube, github, linkedin, bilibili, xiaohongshu, zhihu</p>
+      </section>
+
+      <section class="doc-section" id="tools"><div class="eyebrow">लोकल MCP</div><h2>वे टूल जो आपका MCP क्लाइंट आपके लिए इस्तेमाल करता है</h2><p>आप आम तौर पर परिणाम चुनते हैं, टूल नहीं। आपका MCP क्लाइंट ये विवरण पढ़ता है, उपयुक्त टूल चुनता है, आपके अनुरोध के अनुसार उसके इनपुट भरता है, और आगे की कॉल्स संभालता है। यह रेफरेंस आपको यह व्यवहार समझने या डीबग करने के लिए है।</p><div class="table-wrap"><table><thead><tr><th>टूल</th><th>किस काम के लिए</th><th>ज़रूरी इनपुट</th></tr></thead><tbody><tr><td><code>webbrain_capabilities</code></td><td>साइट खोले बिना मोड, स्किल और टूल देखें। क्लाइंट को उपलब्ध MCP कॉल <code dir="ltr">mcp_tools</code> में मिलते हैं।</td><td><code dir="ltr">check_site?</code></td></tr><tr><td><code>webbrain_read</code></td><td>Ask मोड में पेज पढ़ें और चाहें तो उस पर दिख रहे 20 जवाब तक शामिल करें।</td><td><code dir="ltr">url, include_comments?, tab_id?, wait?, timeout_seconds?</code></td></tr><tr><td><code>webbrain_search</code></td><td>1 से 5 साइटें चुनें। आपकी क्वेरी इन साइटों पर भेजी जाएगी। हर स्रोत के लिए पहुँच की सीमाएँ और अधूरे परिणाम जाँचें।</td><td><code dir="ltr">query, platforms, limit?, sort?, tab_id?, timeout_seconds?</code></td></tr><tr><td><code>webbrain_run</code></td><td>कोई भी ब्राउज़र लक्ष्य, केवल-पढ़ने वाला या इंटरैक्टिव।</td><td><code>task</code>, <code>mode</code>, वैकल्पिक <code>tab_id</code>, <code>wait</code>, <code>timeout_seconds</code>, और केवल Act वाला <code>allow_api_mutations</code>।</td></tr><tr><td><code>webbrain_extract</code></td><td>प्रमाणित पेज डेटा से पूर्वानुमेय JSON निकालना। हमेशा Ask मोड।</td><td><code>task</code>, <code>output_schema</code>, वैकल्पिक <code>tab_id</code>, <code>wait</code> और <code>timeout_seconds</code>।</td></tr><tr><td><code>webbrain_status</code></td><td>एक बैकग्राउंड रन को पोल करना या सभी ज्ञात रन्स की सूची देना।</td><td>वैकल्पिक <code>run_id</code>। छोड़ देने पर रन्स की सूची मिलती है।</td></tr><tr><td><code>webbrain_respond</code></td><td>उपयोगकर्ता का जवाब रुके हुए रन तक पहुँचाना।</td><td><code>run_id</code>, <code>clarify_id</code>, <code>answer</code>, वैकल्पिक <code>timeout_seconds</code>।</td></tr><tr><td><code>webbrain_abort</code></td><td>गलत या अब ज़रूरी न रहे रन को रोकना।</td><td><code>run_id</code>। यह पहले हो चुके ऑपरेशन वापस नहीं करता।</td></tr><tr><td><code>webbrain_connection</code></td><td>एक्सटेंशन हैंडशेक जाँचना और टूटे कनेक्शन पर लक्षित समाधान पाना।</td><td>कोई इनपुट नहीं।</td></tr></tbody></table></div><div class="callout tip"><strong class="callout-title">MCP क्लिक या टाइप टूल क्यों नहीं है</strong><p>WebBrain की अनुमति जाँचें एक्सटेंशन के एजेंट लूप में होती हैं। निचले स्तर के प्राइमेटिव्स को सीधे MCP से सामने लाना उस सीमा को पार कर जाएगा। अगर आपको डिटर्मिनिस्टिक लो-लेवल ब्राउज़र ऑटोमेशन (जैसे Playwright) चाहिए, तो अन्य MCP सर्वर देखें। WebBrain ऑपरेशनों को एक्सटेंशन के अनुमति मॉडल के अंदर रखकर आपके साइन इन किए सेशन की रक्षा करता है।</p></div></section>
 
       <section class="doc-section" id="structured"><h2>संरचित JSON माँगें</h2><p>आम उपयोग में, बताएँ क्या निकालना है और चाहिए वाले फ़ील्डों के नाम लें: "WebBrain से खुले डैशबोर्ड से सभी बकाया इनवॉइस निकालो और ग्राहक, राशि, मुद्रा, देय तिथि और इनवॉइस URL वाला JSON लौटाओ।" सक्षम MCP क्लाइंट इन फ़ील्डों को ज़रूरी schema में बदलकर आपके लिए <code>webbrain_extract</code> कॉल कर सकता है।</p><p>नीचे दिया गया फ़ंक्शन-रूप उदाहरण क्लाइंट डेवलपर्स और डीबगिंग के लिए बराबर टूल कॉल दिखाता है। <code>task</code> में चयन तर्क बताएँ; सिर्फ़ आउटपुट का रूप <code>output_schema</code> में बताएँ।</p><pre class="code-block"><code>webbrain_extract(
   task: "extract every overdue invoice visible in this account; preserve the displayed currency and use ISO dates where the page provides a full date",
@@ -189,7 +233,7 @@ webbrain_status(run_id: "mcp_…")</code></pre><p>WebBrain रन का टा�
       <nav class="next-links" aria-label="आगे की गाइड"><a href="/docs/hi/safety/"><span>संबंधित</span>← मोड, सुरक्षा और गोपनीयता</a><a href="/docs/hi/lm-studio/"><span>एक अन्य लोकल इंटीग्रेशन</span>LM Studio प्लगइन गाइड →</a></nav>
     </main>
 
-    <aside class="on-this-page" aria-label="इस पेज पर"><h2>इस पेज पर</h2><a href="#architecture">आर्किटेक्चर</a><a href="#requirements">इंस्टॉलेशन आवश्यकताएँ</a><a href="#register">क्लाइंट रजिस्टर करें</a><a href="#browser">ब्राउज़र कनेक्ट करें</a><a href="#first-task">पहला टास्क</a><a href="#tools">टूल रेफरेंस</a><a href="#structured">संरचित एक्सट्रैक्शन</a><a href="#lifecycle">रन लाइफसाइकल</a><a href="#modes">अनुमति नियंत्रण</a><a href="#security">सुरक्षा</a><a href="#troubleshooting">समस्या निवारण</a><a href="#configuration">कॉन्फ़िगरेशन</a><a href="#lm-studio">LM Studio</a><a href="#limits">जानबूझकर सीमाएँ</a></aside>
+    <aside class="on-this-page" aria-label="इस पेज पर"><h2>इस पेज पर</h2><a href="#architecture">आर्किटेक्चर</a><a href="#requirements">इंस्टॉलेशन आवश्यकताएँ</a><a href="#register">क्लाइंट रजिस्टर करें</a><a href="#browser">ब्राउज़र कनेक्ट करें</a><a href="#first-task">पहला टास्क</a><a href="#compare">लोकल या क्लाउड MCP?</a><a href="#research">शोध के उदाहरण</a><a href="#tools">टूल रेफरेंस</a><a href="#structured">संरचित एक्सट्रैक्शन</a><a href="#lifecycle">रन लाइफसाइकल</a><a href="#modes">अनुमति नियंत्रण</a><a href="#security">सुरक्षा</a><a href="#troubleshooting">समस्या निवारण</a><a href="#configuration">कॉन्फ़िगरेशन</a><a href="#lm-studio">LM Studio</a><a href="#limits">जानबूझकर सीमाएँ</a></aside>
   </div>
 
   <!-- Site footer: start -->

@@ -7,7 +7,7 @@
   <meta name="description" content="Connect Codex, Claude Code, Hermes Agent, OpenClaw, Cursor, OpenCode, or another local stdio MCP client to WebBrain in your real signed-in Chromium browser, with verified setup commands and practical use cases.">
   <link rel="canonical" href="https://webbrain.one/docs/mcp/"><link rel="alternate" hreflang="en" href="https://webbrain.one/docs/mcp/"><link rel="alternate" hreflang="hi" href="https://webbrain.one/docs/hi/mcp/"><link rel="alternate" hreflang="zh" href="https://webbrain.one/docs/zh/mcp/"><link rel="alternate" hreflang="ar" href="https://webbrain.one/docs/ar/mcp/"><link rel="alternate" hreflang="nl" href="https://webbrain.one/docs/nl/mcp/"><link rel="alternate" hreflang="tl" href="https://webbrain.one/docs/tl/mcp/"><link rel="alternate" hreflang="fr" href="https://webbrain.one/docs/fr/mcp/"><link rel="alternate" hreflang="de" href="https://webbrain.one/docs/de/mcp/"><link rel="alternate" hreflang="id" href="https://webbrain.one/docs/id/mcp/"><link rel="alternate" hreflang="es" href="https://webbrain.one/docs/es/mcp/"><link rel="alternate" hreflang="tr" href="https://webbrain.one/docs/tr/mcp/"><link rel="alternate" hreflang="x-default" href="https://webbrain.one/docs/mcp/"><link rel="icon" href="/favicon.png">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('webbrain-theme')||'dark'}catch(_){}</script>
-  <link rel="stylesheet" href="/docs/assets/docs.css?v=20261213">
+  <link rel="stylesheet" href="/docs/assets/docs.css?v=20261228">
   <!-- Plausible analytics: start -->
   <!-- Privacy-friendly analytics by Plausible -->
   <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
@@ -187,7 +187,60 @@ openclaw mcp doctor webbrain --probe</code></pre><p><code>mcp add</code> probes 
   mode: "ask"
 )</code></pre><p>For a task that must interact, explicitly say “use WebBrain in Act mode” and keep the browser visible. WebBrain will apply its normal capability-by-origin approval prompts.</p></section>
 
-      <section class="doc-section" id="tools"><div class="eyebrow">Six tools, one trust boundary</div><h2>What your MCP client uses for you</h2><p>You normally choose an outcome, not a tool. Your MCP client reads these descriptions, selects the appropriate tool, fills its inputs from your request, and handles follow-up calls. This reference is here so you can understand or debug that behavior.</p><div class="table-wrap"><table><thead><tr><th>Tool</th><th>Use it for</th><th>Important inputs</th></tr></thead><tbody><tr><td><code>webbrain_run</code></td><td>Any browser goal, read-only or interactive.</td><td><code>task</code>, <code>mode</code>, optional <code>tab_id</code>, <code>wait</code>, <code>timeout_seconds</code>, and Act-only <code>allow_api_mutations</code>.</td></tr><tr><td><code>webbrain_extract</code></td><td>Predictable JSON from authenticated page data. Always Ask mode.</td><td><code>task</code>, <code>output_schema</code>, optional <code>tab_id</code>, <code>wait</code>, and <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_status</code></td><td>Poll one background run or list all known runs.</td><td>Optional <code>run_id</code>. Omit it to list runs.</td></tr><tr><td><code>webbrain_respond</code></td><td>Pass the human’s answer back to a paused run.</td><td><code>run_id</code>, <code>clarify_id</code>, <code>answer</code>, optional <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_abort</code></td><td>Stop a run that is wrong or no longer needed.</td><td><code>run_id</code>. It does not undo actions already taken.</td></tr><tr><td><code>webbrain_connection</code></td><td>Check the extension handshake and get a targeted fix when disconnected.</td><td>No inputs.</td></tr></tbody></table></div><div class="callout tip"><strong class="callout-title">Why there is no MCP click or type tool</strong><p>WebBrain’s permission checks live in the extension agent loop. Exposing low-level primitives directly over MCP would sit below that boundary. These tools delegate a goal through the normal loop, preserving in-browser review while using fewer round trips and tokens.</p></div></section>
+      <section class="doc-section" id="compare">
+        <div class="eyebrow">MCP</div>
+        <h2>Local or Cloud MCP?</h2>
+        <p>Choose local MCP to use your open tabs and existing sign-ins. Choose Cloud for a persistent hosted browser you can return to from another computer. A connected browser can still encounter a login or a rate limit.</p>
+        <div class="table-wrap"><table class="mcp-comparison">
+          <thead><tr><th scope="col">Task</th><th scope="col">Local MCP</th><th scope="col">Cloud MCP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Connect</th><td>Node.js 20+ · stdio</td><td>Streamable HTTP · OAuth</td></tr>
+            <tr><th scope="row">Inspect tools</th><td><code dir="ltr">webbrain_<wbr>capabilities</code> <code dir="ltr">{}</code></td><td><code dir="ltr">webbrain_<wbr>capabilities</code> · <code dir="ltr">session_id</code></td></tr>
+            <tr><th scope="row">Read a URL</th><td><code dir="ltr">webbrain_read</code> · HTTP(S)</td><td><code dir="ltr">read_url</code> · HTTPS</td></tr>
+            <tr><th scope="row">Search sites</th><td><code dir="ltr">webbrain_search</code> · 1–10 per site</td><td><code dir="ltr">search_sites</code> · 1–10 total</td></tr>
+            <tr><th scope="row">Compare reports</th><td>In your client</td><td><code dir="ltr">market_scan</code> + <code dir="ltr">compare_<wbr>research</code></td></tr>
+            <tr><th scope="row">Cost</th><td>Model usage</td><td>Browser time and metered runs</td></tr>
+          </tbody>
+        </table></div>
+        <p><a href="https://webbrain.cloud/docs#mcp">Cloud setup and permissions →</a></p>
+      </section>
+
+      <section class="doc-section" id="research">
+        <div class="eyebrow">Local MCP</div>
+        <h2>Research examples</h2>
+        <h3><code dir="ltr">webbrain_capabilities</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_capabilities"><code>{}</code></pre>
+        <p>List modes, skills and tools without visiting a site. Only <code dir="ltr">mcp_tools</code> lists MCP calls available to this client. Only use <code dir="ltr">check_site</code> for an explicit live check. It contacts the site and can use model credits.</p>
+        <p>In a <code>live</code> report, check <code>features</code>, <code>skills</code> and the mode-specific <code>tools</code>. An empty job list under <code>platforms</code> means the adapter provides guidance only. For <code>legacy</code>, update the extension. For <code>disconnected</code>, check pairing. For <code>unavailable</code>, check browser readiness and retry discovery.</p>
+        <p>If a tool is missing, check your client's tool list and the installed server version. When testing from a checkout with these changes, run <code>npm ci</code> in <code>integrations/mcp-server</code> and configure the client to launch <code>node</code> with the absolute path to <code>dist/index.js</code>.</p>
+        <h3><code dir="ltr">webbrain_read</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_read"><code>{
+  "url": "https://www.v2ex.com/t/123",
+  "include_comments": true
+}</code></pre>
+        <p>Read a page in Ask mode and optionally include up to 20 visible replies.</p>
+        <p>Use a direct URL for these sites. Their adapters provide guidance, but they are not search filters. <bdi>V2EX · Xueqiu · Xiaoyuzhou · Douban</bdi></p>
+        <h3><code dir="ltr">webbrain_search</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_search"><code>{
+  "query": "browser automation",
+  "platforms": [
+    "zhihu",
+    "bilibili"
+  ],
+  "sort": "recent",
+  "limit": 3
+}</code></pre>
+        <p>Choose 1–5 sites. They receive your query. Check each source for access limits or incomplete results.</p>
+        <p dir="ltr"><code>platforms</code> · reddit, x, youtube, github, linkedin, bilibili, xiaohongshu, zhihu</p>
+        <p>Ask your agent to find recent discussions of browser automation on Zhihu and Bilibili and return three links per site. The selected sites receive your query. Use <code>sort</code> with <code>recent</code> or <code>relevance</code>. Recent sorting depends on the site. Keep private data and signed URLs out of queries and links.</p>
+        <p>For a YouTube link, WebBrain can use the transcript skill when available. Check <code>coverage</code> and <code>limitation</code> before quoting a result. If the call returns a running task, use <a href="#lifecycle">webbrain_status</a> with its run ID.</p>
+        <h3>Research from a hosted browser</h3>
+        <p>Connect to <code>https://webbrain.cloud/mcp</code> using browser OAuth. Verify with <code>list_browsers</code> and select a ready browser. URL reads, searches and scans require <code>webbrain.read</code>, <code>webbrain.run</code> and <code>webbrain.research</code>. Each starts a metered run. Poll <code>get_run</code> with its <code>run_id</code>.</p>
+        <p>For recurring research, ask your scheduler to repeat <code>market_scan</code> only after you approve the cadence and cost. Compare completed reports from the same browser using <code>compare_research</code>. The <code>china</code> preset includes Weibo alongside Bilibili, Zhihu and Xiaohongshu.</p>
+        <p>The optional <a href="https://github.com/webbrain-one/webbrain/tree/main/integrations/mcp-server">Cloud research client</a> runs separately over stdio with a private API key and a configured browser ID. Its tools are <code>webbrain_cloud_read</code>, <code>webbrain_cloud_search</code> and <code>webbrain_research_status</code>.</p>
+      </section>
+
+      <section class="doc-section" id="tools"><div class="eyebrow">Local MCP</div><h2>What your MCP client uses for you</h2><p>You normally choose an outcome, not a tool. Your MCP client reads these descriptions, selects the appropriate tool, fills its inputs from your request, and handles follow-up calls. This reference is here so you can understand or debug that behavior.</p><div class="table-wrap"><table><thead><tr><th>Tool</th><th>Use it for</th><th>Important inputs</th></tr></thead><tbody><tr><td><code>webbrain_capabilities</code></td><td>List modes, skills and tools without visiting a site. Only <code dir="ltr">mcp_tools</code> lists MCP calls available to this client.</td><td><code dir="ltr">check_site?</code></td></tr><tr><td><code>webbrain_read</code></td><td>Read a page in Ask mode and optionally include up to 20 visible replies.</td><td><code dir="ltr">url, include_comments?, tab_id?, wait?, timeout_seconds?</code></td></tr><tr><td><code>webbrain_search</code></td><td>Choose 1–5 sites. They receive your query. Check each source for access limits or incomplete results.</td><td><code dir="ltr">query, platforms, limit?, sort?, tab_id?, timeout_seconds?</code></td></tr><tr><td><code>webbrain_run</code></td><td>Any browser goal, read-only or interactive.</td><td><code>task</code>, <code>mode</code>, optional <code>tab_id</code>, <code>wait</code>, <code>timeout_seconds</code>, and Act-only <code>allow_api_mutations</code>.</td></tr><tr><td><code>webbrain_extract</code></td><td>Predictable JSON from authenticated page data. Always Ask mode.</td><td><code>task</code>, <code>output_schema</code>, optional <code>tab_id</code>, <code>wait</code>, and <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_status</code></td><td>Poll one background run or list all known runs.</td><td>Optional <code>run_id</code>. Omit it to list runs.</td></tr><tr><td><code>webbrain_respond</code></td><td>Pass the human’s answer back to a paused run.</td><td><code>run_id</code>, <code>clarify_id</code>, <code>answer</code>, optional <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_abort</code></td><td>Stop a run that is wrong or no longer needed.</td><td><code>run_id</code>. It does not undo actions already taken.</td></tr><tr><td><code>webbrain_connection</code></td><td>Check the extension handshake and get a targeted fix when disconnected.</td><td>No inputs.</td></tr></tbody></table></div><div class="callout tip"><strong class="callout-title">Why there is no MCP click or type tool</strong><p>WebBrain’s permission checks live in the extension agent loop. Exposing low-level primitives directly over MCP would sit below that boundary. These tools delegate a goal through the normal loop, preserving in-browser review while using fewer round trips and tokens.</p></div></section>
 
       <section class="doc-section" id="structured"><h2>Ask for structured JSON</h2><p>In normal use, say what to extract and name the fields you want: “Use WebBrain to extract every overdue invoice from the open dashboard as JSON with customer, amount, currency, due date, and invoice URL.” A capable MCP client can translate those fields into the required schema and call <code>webbrain_extract</code> for you.</p><p>The function-shaped example below shows the equivalent tool call for client builders and debugging. Describe the selection logic in <code>task</code>; describe only the output shape in <code>output_schema</code>.</p><pre class="code-block"><code>webbrain_extract(
   task: "extract every overdue invoice visible in this account; preserve the displayed currency and use ISO dates where the page provides a full date",
@@ -239,7 +292,7 @@ webbrain_status(run_id: "mcp_…")</code></pre><p>A WebBrain run timeout returns
       <nav class="next-links" aria-label="Next guides"><a href="/docs/safety/"><span>Related</span>← Modes, safety & privacy</a><a href="/docs/lm-studio/"><span>Another local integration</span>LM Studio plugin guide →</a></nav>
     </main>
 
-    <aside class="on-this-page" aria-label="On this page"><h2>On this page</h2><a href="#architecture">Architecture</a><a href="#requirements">Requirements</a><a href="#register">Client integrations</a><a href="#browser">Connect the browser</a><a href="#first-task">Use cases</a><a href="#tools">Tool reference</a><a href="#structured">Structured extraction</a><a href="#lifecycle">Run lifecycle</a><a href="#modes">Authority</a><a href="#security">Security</a><a href="#troubleshooting">Troubleshooting</a><a href="#configuration">Configuration</a><a href="#lm-studio">LM Studio</a><a href="#limits">Deliberate limits</a></aside>
+    <aside class="on-this-page" aria-label="On this page"><h2>On this page</h2><a href="#architecture">Architecture</a><a href="#requirements">Requirements</a><a href="#register">Client integrations</a><a href="#browser">Connect the browser</a><a href="#first-task">Use cases</a><a href="#compare">Local or Cloud MCP?</a><a href="#research">Research examples</a><a href="#tools">Tool reference</a><a href="#structured">Structured extraction</a><a href="#lifecycle">Run lifecycle</a><a href="#modes">Authority</a><a href="#security">Security</a><a href="#troubleshooting">Troubleshooting</a><a href="#configuration">Configuration</a><a href="#lm-studio">LM Studio</a><a href="#limits">Deliberate limits</a></aside>
   </div>
 
   <!-- Site footer: start -->

@@ -337,9 +337,7 @@ webbrain_run(task: "open the Stripe dashboard and list last week's failed
 ```
 
 जब कॉलर को गद्य सारांश के बजाय पूर्वानुमानित संरचित आउटपुट चाहिए, तब JSON Schema
-के साथ `webbrain_extract` उपयोग करें। सर्वर छह टास्क-स्तर के टूल्स देता है: run,
-संरचित निष्कर्षण (extraction), status, clarification response, abort और
-connection diagnostics.
+के साथ `webbrain_extract` उपयोग करें। पेज और उसके जवाब पढ़ने के लिए `webbrain_read`, चुनी हुई साइटों पर खोजने के लिए `webbrain_search` और उपलब्ध टूल देखने के लिए `webbrain_capabilities` इस्तेमाल करें। [लोकल और क्लाउड MCP की तुलना करें](https://webbrain.one/docs/hi/mcp/#compare)।
 
 `mode='ask'` रीड-ओनली है। `mode='act'` क्लिक और टाइप कर सकता है, वही इन-ब्राउज़र
 अनुमोदन प्रॉम्प्ट्स के साथ जो एक इंसान को मिलते हैं। सर्वर लगभग 50 निम्न-स्तरीय

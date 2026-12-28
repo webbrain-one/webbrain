@@ -441,9 +441,9 @@ webbrain_run(task: "open the Stripe dashboard and list last week's failed
 ```
 
 Use `webbrain_extract` with a JSON Schema when the caller needs predictable
-structured output instead of a prose summary. The server exposes six task-level
-tools: run, structured extraction, status, clarification response, abort, and
-connection diagnostics.
+structured output instead of a prose summary. Use `webbrain_read` for a URL and optional replies,
+`webbrain_search` to search selected sites, and `webbrain_capabilities` to inspect
+the paired browser. [Compare local and Cloud MCP](https://webbrain.one/docs/mcp/#compare).
 
 `mode='ask'` is read-only. `mode='act'` can click and type, gated by the same
 in-browser approval prompts a human gets. The server exposes task delegation

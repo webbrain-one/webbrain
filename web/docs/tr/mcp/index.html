@@ -7,7 +7,7 @@
   <meta name="description" content="Codex, Claude Code, Cursor, OpenClaw, OpenCode veya diğer stdio MCP istemcilerini, zaten oturum açtığınız Chromium tarayıcısındaki WebBrain'e bağlayın; ardından tarayıcı görevlerini güvenle çalıştırın, veri çıkarın, izleyin, netleştirin ve durdurun.">
   <link rel="canonical" href="https://webbrain.one/docs/tr/mcp/"><link rel="alternate" hreflang="en" href="https://webbrain.one/docs/mcp/"><link rel="alternate" hreflang="hi" href="https://webbrain.one/docs/hi/mcp/"><link rel="alternate" hreflang="zh" href="https://webbrain.one/docs/zh/mcp/"><link rel="alternate" hreflang="ar" href="https://webbrain.one/docs/ar/mcp/"><link rel="alternate" hreflang="nl" href="https://webbrain.one/docs/nl/mcp/"><link rel="alternate" hreflang="tl" href="https://webbrain.one/docs/tl/mcp/"><link rel="alternate" hreflang="fr" href="https://webbrain.one/docs/fr/mcp/"><link rel="alternate" hreflang="de" href="https://webbrain.one/docs/de/mcp/"><link rel="alternate" hreflang="id" href="https://webbrain.one/docs/id/mcp/"><link rel="alternate" hreflang="es" href="https://webbrain.one/docs/es/mcp/"><link rel="alternate" hreflang="tr" href="https://webbrain.one/docs/tr/mcp/"><link rel="alternate" hreflang="x-default" href="https://webbrain.one/docs/mcp/"><link rel="icon" href="/favicon.png">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('webbrain-theme')||'dark'}catch(_){}</script>
-  <link rel="stylesheet" href="/docs/assets/docs.css?v=20261213">
+  <link rel="stylesheet" href="/docs/assets/docs.css?v=20261228">
   <!-- Plausible analytics: start -->
   <!-- Privacy-friendly analytics by Plausible -->
   <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
@@ -150,7 +150,51 @@ opencode mcp list</code></pre>
   mode: "ask"
 )</code></pre><p>Etkileşim gerektiren görevler için açıkça "WebBrain'in Act modunu kullan" deyin ve tarayıcıyı görünür tutun. WebBrain, kaynak bazlı normal yetenek onay istemlerini uygulayacaktır.</p></section>
 
-      <section class="doc-section" id="tools"><div class="eyebrow">Altı araç, tek güven sınırı</div><h2>MCP istemcinizin sizin adınıza kullandığı araçlar</h2><p>Siz genellikle aracı değil, sonucu seçersiniz. MCP istemciniz bu açıklamaları okur, uygun aracı seçer, girdilerini isteğinize göre doldurur ve sonraki çağrıları yönetir. Bu referans, bu davranışı anlamanız veya hata ayıklamanız içindir.</p><div class="table-wrap"><table><thead><tr><th>Araç</th><th>Amacı</th><th>Önemli girdiler</th></tr></thead><tbody><tr><td><code>webbrain_run</code></td><td>Herhangi bir tarayıcı hedefi; salt okunur veya etkileşimli.</td><td><code>task</code>, <code>mode</code>, isteğe bağlı <code>tab_id</code>, <code>wait</code>, <code>timeout_seconds</code> ve yalnızca Act'e açık <code>allow_api_mutations</code>.</td></tr><tr><td><code>webbrain_extract</code></td><td>Kimliği doğrulanmış sayfa verilerinden öngörülebilir JSON çıkarır. Her zaman Ask modundadır.</td><td><code>task</code>, <code>output_schema</code>, isteğe bağlı <code>tab_id</code>, <code>wait</code> ve <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_status</code></td><td>Arka plandaki bir çalışmayı yoklar veya bilinen tüm çalışmaları listeler.</td><td>İsteğe bağlı <code>run_id</code>. Listelemek için atlayın.</td></tr><tr><td><code>webbrain_respond</code></td><td>Kullanıcının yanıtını duraklatılmış bir çalışmaya iletir.</td><td><code>run_id</code>, <code>clarify_id</code>, <code>answer</code>, isteğe bağlı <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_abort</code></td><td>Yanlış olan veya artık gerekmeyen bir çalışmayı durdurur.</td><td><code>run_id</code>. Yapılmış işlemleri geri almaz.</td></tr><tr><td><code>webbrain_connection</code></td><td>Genişletme el sıkışmasını denetler ve bağlantı koptuğunda hedefli bir çözüm sunar.</td><td>Girdi yok.</td></tr></tbody></table></div><div class="callout tip"><strong class="callout-title">Neden MCP tıklama veya yazma aracı yok</strong><p>WebBrain'in izin denetimleri genişletmenin ajan döngüsündedir. Alt katman primitiflerini doğrudan MCP üzerinden ifşa etmek bu sınırı aşardı. Deterministik alt seviye tarayıcı otomasyonu (Playwright gibi) gerekiyorsa başka MCP sunucularını değerlendirin. WebBrain, işlemleri genişletmenin izin modeli içinde tutarak oturum açmış durumunuzu korur.</p></div></section>
+      <section class="doc-section" id="compare">
+        <div class="eyebrow">MCP</div>
+        <h2>Yerel MCP mi, Cloud MCP mi?</h2>
+        <div class="table-wrap"><table class="mcp-comparison">
+          <thead><tr><th scope="col">İşlem</th><th scope="col">Yerel MCP</th><th scope="col">Cloud MCP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Bağlantı</th><td>Node.js 20+ · stdio</td><td>Streamable HTTP · OAuth</td></tr>
+            <tr><th scope="row">Araçları gör</th><td><code dir="ltr">webbrain_<wbr>capabilities</code> <code dir="ltr">{}</code></td><td><code dir="ltr">webbrain_<wbr>capabilities</code> · <code dir="ltr">session_id</code></td></tr>
+            <tr><th scope="row">URL oku</th><td><code dir="ltr">webbrain_read</code> · HTTP(S)</td><td><code dir="ltr">read_url</code> · HTTPS</td></tr>
+            <tr><th scope="row">Sitelerde ara</th><td><code dir="ltr">webbrain_search</code> · 1–10 site başına</td><td><code dir="ltr">search_sites</code> · 1–10 toplam</td></tr>
+            <tr><th scope="row">Raporları karşılaştır</th><td>İstemcinizde</td><td><code dir="ltr">market_scan</code> + <code dir="ltr">compare_<wbr>research</code></td></tr>
+            <tr><th scope="row">Maliyet</th><td>Model kullanımı</td><td>Tarayıcı süresi ve ücretli görevler</td></tr>
+          </tbody>
+        </table></div>
+        <p><a href="https://webbrain.cloud/docs#mcp">Cloud kurulumu ve izinleri →</a></p>
+      </section>
+
+      <section class="doc-section" id="research">
+        <div class="eyebrow">Yerel MCP</div>
+        <h2>Araştırma örnekleri</h2>
+        <h3><code dir="ltr">webbrain_capabilities</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_capabilities"><code>{}</code></pre>
+        <p>Bir siteye gitmeden modları, becerileri ve araçları listeleyin. İstemcinin çağırabileceği MCP araçları <code dir="ltr">mcp_tools</code> alanındadır. <code dir="ltr">check_site</code> yalnızca kullanıcı canlı kontrol istediğinde kullanılmalı. Siteye bağlanır ve model kredisi harcayabilir.</p>
+        <h3><code dir="ltr">webbrain_read</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_read"><code>{
+  "url": "https://www.v2ex.com/t/123",
+  "include_comments": true
+}</code></pre>
+        <p>Ask modunda sayfayı okuyun. İsterseniz görünen ilk 20 yanıtı da alın.</p>
+        <p>Bu siteler için doğrudan bağlantı verin. Site yönergeleri mevcut ama bunları arama filtresi olarak seçemezsiniz. <bdi>V2EX · Xueqiu · Xiaoyuzhou · Douban</bdi></p>
+        <h3><code dir="ltr">webbrain_search</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_search"><code>{
+  "query": "browser automation",
+  "platforms": [
+    "zhihu",
+    "bilibili"
+  ],
+  "sort": "recent",
+  "limit": 3
+}</code></pre>
+        <p>1–5 site seçin. Sorgunuz bu sitelere gönderilir. Her kaynak için erişim kısıtlarını ve eksik sonuçları kontrol edin.</p>
+        <p dir="ltr"><code>platforms</code> · reddit, x, youtube, github, linkedin, bilibili, xiaohongshu, zhihu</p>
+      </section>
+
+      <section class="doc-section" id="tools"><div class="eyebrow">Yerel MCP</div><h2>MCP istemcinizin sizin adınıza kullandığı araçlar</h2><p>Siz genellikle aracı değil, sonucu seçersiniz. MCP istemciniz bu açıklamaları okur, uygun aracı seçer, girdilerini isteğinize göre doldurur ve sonraki çağrıları yönetir. Bu referans, bu davranışı anlamanız veya hata ayıklamanız içindir.</p><div class="table-wrap"><table><thead><tr><th>Araç</th><th>Amacı</th><th>Önemli girdiler</th></tr></thead><tbody><tr><td><code>webbrain_capabilities</code></td><td>Bir siteye gitmeden modları, becerileri ve araçları listeleyin. İstemcinin çağırabileceği MCP araçları <code dir="ltr">mcp_tools</code> alanındadır.</td><td><code dir="ltr">check_site?</code></td></tr><tr><td><code>webbrain_read</code></td><td>Ask modunda sayfayı okuyun. İsterseniz görünen ilk 20 yanıtı da alın.</td><td><code dir="ltr">url, include_comments?, tab_id?, wait?, timeout_seconds?</code></td></tr><tr><td><code>webbrain_search</code></td><td>1–5 site seçin. Sorgunuz bu sitelere gönderilir. Her kaynak için erişim kısıtlarını ve eksik sonuçları kontrol edin.</td><td><code dir="ltr">query, platforms, limit?, sort?, tab_id?, timeout_seconds?</code></td></tr><tr><td><code>webbrain_run</code></td><td>Herhangi bir tarayıcı hedefi; salt okunur veya etkileşimli.</td><td><code>task</code>, <code>mode</code>, isteğe bağlı <code>tab_id</code>, <code>wait</code>, <code>timeout_seconds</code> ve yalnızca Act'e açık <code>allow_api_mutations</code>.</td></tr><tr><td><code>webbrain_extract</code></td><td>Kimliği doğrulanmış sayfa verilerinden öngörülebilir JSON çıkarır. Her zaman Ask modundadır.</td><td><code>task</code>, <code>output_schema</code>, isteğe bağlı <code>tab_id</code>, <code>wait</code> ve <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_status</code></td><td>Arka plandaki bir çalışmayı yoklar veya bilinen tüm çalışmaları listeler.</td><td>İsteğe bağlı <code>run_id</code>. Listelemek için atlayın.</td></tr><tr><td><code>webbrain_respond</code></td><td>Kullanıcının yanıtını duraklatılmış bir çalışmaya iletir.</td><td><code>run_id</code>, <code>clarify_id</code>, <code>answer</code>, isteğe bağlı <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_abort</code></td><td>Yanlış olan veya artık gerekmeyen bir çalışmayı durdurur.</td><td><code>run_id</code>. Yapılmış işlemleri geri almaz.</td></tr><tr><td><code>webbrain_connection</code></td><td>Genişletme el sıkışmasını denetler ve bağlantı koptuğunda hedefli bir çözüm sunar.</td><td>Girdi yok.</td></tr></tbody></table></div><div class="callout tip"><strong class="callout-title">Neden MCP tıklama veya yazma aracı yok</strong><p>WebBrain'in izin denetimleri genişletmenin ajan döngüsündedir. Alt katman primitiflerini doğrudan MCP üzerinden ifşa etmek bu sınırı aşardı. Deterministik alt seviye tarayıcı otomasyonu (Playwright gibi) gerekiyorsa başka MCP sunucularını değerlendirin. WebBrain, işlemleri genişletmenin izin modeli içinde tutarak oturum açmış durumunuzu korur.</p></div></section>
 
       <section class="doc-section" id="structured"><h2>Yapılandırılmış JSON isteyin</h2><p>Normal kullanımda neyin çıkarılacağını söyleyin ve istediğiniz alanları adlandırın: "WebBrain ile açık panodaki tüm gecikmiş faturaları çıkarıp müşteri, tutar, para birimi, son ödeme tarihi ve fatura URL'si içeren JSON döndürün." Yetkin bir MCP istemcisi bu alanları gerekli şemaya çevirip sizin için <code>webbrain_extract</code> çağrısını yapabilir.</p><p>Aşağıdaki fonksiyon biçimli örnek, istemci geliştiricileri ve hata ayıklama için eşdeğer araç çağrısını gösterir. Seçim mantığını <code>task</code> içinde anlatın; yalnızca çıktı biçimini <code>output_schema</code> içinde tanımlayın.</p><pre class="code-block"><code>webbrain_extract(
   task: "extract every overdue invoice visible in this account; preserve the displayed currency and use ISO dates where the page provides a full date",
@@ -202,7 +246,7 @@ webbrain_status(run_id: "mcp_…")</code></pre><p>WebBrain çalışma zaman aş�
       <nav class="next-links" aria-label="Sonraki rehberler"><a href="/docs/tr/safety/"><span>İlgili</span>← Modlar, Güvenlik ve Gizlilik</a><a href="/docs/tr/lm-studio/"><span>Başka bir yerel bütünleştirme</span>LM Studio Eklenti Rehberi →</a></nav>
     </main>
 
-    <aside class="on-this-page" aria-label="Bu sayfada"><h2>Bu sayfada</h2><a href="#architecture">Mimari</a><a href="#requirements">Kurulum gereksinimleri</a><a href="#register">İstemciyi kaydetme</a><a href="#deepseek-harness">DeepSeek Harness</a><a href="#opencode">OpenCode</a><a href="#browser">Tarayıcıyı bağlama</a><a href="#first-task">İlk görev</a><a href="#tools">Araç referansı</a><a href="#structured">Yapılandırılmış çıkarma</a><a href="#lifecycle">Çalışma yaşam döngüsü</a><a href="#modes">İzin denetimi</a><a href="#security">Güvenlik</a><a href="#troubleshooting">Sorun giderme</a><a href="#configuration">Yapılandırma</a><a href="#lm-studio">LM Studio</a><a href="#limits">Kasıtlı sınırlar</a></aside>
+    <aside class="on-this-page" aria-label="Bu sayfada"><h2>Bu sayfada</h2><a href="#architecture">Mimari</a><a href="#requirements">Kurulum gereksinimleri</a><a href="#register">İstemciyi kaydetme</a><a href="#deepseek-harness">DeepSeek Harness</a><a href="#opencode">OpenCode</a><a href="#browser">Tarayıcıyı bağlama</a><a href="#first-task">İlk görev</a><a href="#compare">Yerel MCP mi, Cloud MCP mi?</a><a href="#research">Araştırma örnekleri</a><a href="#tools">Araç referansı</a><a href="#structured">Yapılandırılmış çıkarma</a><a href="#lifecycle">Çalışma yaşam döngüsü</a><a href="#modes">İzin denetimi</a><a href="#security">Güvenlik</a><a href="#troubleshooting">Sorun giderme</a><a href="#configuration">Yapılandırma</a><a href="#lm-studio">LM Studio</a><a href="#limits">Kasıtlı sınırlar</a></aside>
   </div>
 
   <!-- Site footer: start -->
