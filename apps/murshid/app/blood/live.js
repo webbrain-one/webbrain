@@ -85,16 +85,21 @@ function inputCommand(event, viewport) {
 }
 
 class LivePage {
-  constructor(engine, notify) {
+  constructor(engine, notify, { profile, resolve = lookup } = {}) {
+    this.profile = profile;
+    this.resolve = resolve;
     this.pipe = new BloodPipe(engine);
     this.notify = notify;
     this.popups = new Set();
-    this.state = { url: '', title: '', loading: false, back: false, forward: false };
+    this.state = { shared: !!profile, url: '', title: '', loading: false, back: false, forward: false };
     this.viewport = bounds(1024, 720);
     this.pipe.on('event', (method, params, session) => {
       this.event(method, params, session).catch(() => this.close());
     });
-    this.pipe.on('close', () => notify('closed'));
+    this.pipe.on('close', () => {
+      this.profile?.close();
+      notify('closed');
+    });
   }
 
   update(change) {
@@ -110,7 +115,9 @@ class LivePage {
     this.session = (await this.pipe.send('Target.attachToTarget', { targetId: this.target, flatten: true })).sessionId;
     await this.pipe.send('Target.setDiscoverTargets', { discover: true });
     await this.call('Page.enable');
-    await this.call('Fetch.enable', { patterns: [{ urlPattern: '*', resourceType: 'Document' }] });
+    const patterns = [{ urlPattern: '*', resourceType: 'Document' }];
+    if (this.profile) patterns.push({ urlPattern: this.profile.origin + '/*' });
+    await this.call('Fetch.enable', { patterns });
     await this.resize(size);
     await this.call('Page.startScreencast', { format: 'png', everyNthFrame: 1 });
   }
@@ -145,13 +152,7 @@ class LivePage {
     }
     if (session !== this.session) return;
     if (method === 'Fetch.requestPaused') {
-      const { requestId, frameId, request } = params;
-      if (await allowedDocument(request.url)) {
-        await this.call('Fetch.continueRequest', { requestId });
-      } else {
-        await this.call('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
-        if (frameId === this.target) this.update({ loading: false, error: true });
-      }
+      await this.intercept(params);
     } else if (method === 'Page.screencastFrame') {
       // Keep only the latest update while the previous frame is being
       // painted. Dropping the final update can leave the viewport blank.
@@ -183,6 +184,40 @@ class LivePage {
     }
   }
 
+  // The first navigation away from the source origin ends the grant.
+  // A page on another site cannot re-enable it by navigating back.
+  disconnect() {
+    if (!this.profile) return;
+    this.profile.close();
+    this.profile = null;
+    this.update({ shared: false });
+  }
+
+  async intercept({ requestId, frameId, request, resourceType }) {
+    const document = resourceType === 'Document';
+    const top = frameId === this.frame;
+    const url = destination(request.url);
+    if (document && top && this.profile && url?.origin !== this.profile.origin) this.disconnect();
+    const profile = this.profile;
+    try {
+      if (document && !await allowedDocument(request.url, this.resolve)) throw Error('Not a public document');
+      // Only the main frame and its first-party resources may use the
+      // profile. Iframes and external assets keep Blood's own credentials.
+      if (profile && top && url?.origin === profile.origin
+          && (document || destination(this.state.url)?.origin === profile.origin)) {
+        const response = await profile.request(request);
+        if (profile !== this.profile) throw Error('Session ended');
+        await this.call('Fetch.fulfillRequest', { requestId, ...response });
+      } else {
+        await this.call('Fetch.continueRequest', { requestId });
+      }
+    } catch {
+      // No silent guest retry of an authenticated request, especially POST.
+      await this.call('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' }).catch(() => {});
+      if (document && top && this.profile === profile) this.update({ loading: false, error: true });
+    }
+  }
+
   async painted() {
     if (this.pendingFrame == null) return;
     const sessionId = this.pendingFrame;
@@ -198,6 +233,7 @@ class LivePage {
     if (value === 'about:blank' && !this.state.url) return;
     const url = destination(value);
     if (!url) return this.close();
+    if (this.profile && url.origin !== this.profile.origin) this.disconnect();
     this.update({ url: url.href, pending: '', error: false });
     await this.history();
   }
@@ -213,6 +249,7 @@ class LivePage {
   async navigate(raw) {
     const url = destination(raw);
     if (!url) return this.update({ error: true, loading: false });
+    if (this.profile && url.origin !== this.profile.origin) this.disconnect();
     this.update({ pending: url.href, loading: true, error: false });
     const result = await this.call('Page.navigate', { url: url.href });
     if (result?.errorText && this.state.pending === url.href) this.update({ loading: false, error: true });
@@ -220,6 +257,7 @@ class LivePage {
 
   async action(name) {
     if (name === 'stop') {
+      this.profile?.stop();
       await this.call('Page.stopLoading');
       this.update({ pending: '', loading: false, error: false });
     } else if (name === 'reload') {

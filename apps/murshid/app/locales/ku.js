@@ -177,6 +177,7 @@ module.exports = {
   'blood.failed': 'Rûpel bar nebû. Navnîşaneke HTTPS ya giştî biceribîne.',
   'blood.direct': 'Blood heta girtina paceyê danişîneke cuda bi kar tîne.',
   'blood.cancelled': 'Xwendin hat rawestandin.',
+  'blood.switchGuest': 'Li vê malperê danişîna Chromium tê bikaranîn. Wek mêvan ji nû ve veke.',
   'blood.session': 'Danişîna Chromium bi kar bîne',
   'ui.stopResearch': 'Hemû xwendinên Blood Browser bisekinîne',
   'ui.stopTip': 'Bar kirinê rawestîne',

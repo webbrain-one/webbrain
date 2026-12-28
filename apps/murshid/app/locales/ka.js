@@ -189,6 +189,7 @@ module.exports = {
   'blood.failed': 'გვერდი ვერ ჩაიტვირთა. სცადეთ საჯარო HTTPS მისამართი.',
   'blood.direct': 'ფანჯრის დახურვამდე Blood ცალკე სესიას იყენებს.',
   'blood.cancelled': 'კითხვა შეჩერდა.',
+  'blood.switchGuest': 'ამ საიტზე გამოიყენება Chromium-ის სესია. ხელახლა გახსენით სტუმრის სტატუსით.',
   'blood.session': 'Chromium-ის სესიის გამოყენება',
   'ui.stopResearch': 'Blood Browser-ში ყველა წაკითხვის შეჩერება',
   'ui.stopTip': 'ჩატვირთვის შეჩერება',

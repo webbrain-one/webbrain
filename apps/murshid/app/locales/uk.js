@@ -185,6 +185,7 @@ module.exports = {
   'blood.failed': 'Не вдалося завантажити сторінку. Спробуйте загальнодоступну HTTPS-адресу.',
   'blood.direct': 'Blood використовує окремий сеанс до закриття вікна.',
   'blood.cancelled': 'Читання зупинено.',
+  'blood.switchGuest': 'Для цього сайту використовується сеанс Chromium. Відкрити знову як гість.',
   'blood.session': 'Використовувати сеанс Chromium',
   'ui.stopResearch': 'Зупинити читання всіх сторінок у Blood Browser',
   'ui.stopTip': 'Зупинити завантаження',

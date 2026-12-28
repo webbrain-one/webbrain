@@ -6,7 +6,8 @@ const { BrowserWindow } = require('electron');
 const path = require('node:path');
 const { publicUrl, viewUrl } = require('./index');
 const { tabDocument } = require('./session');
-const { LivePage, address } = require('./live');
+const { LivePage, address, destination } = require('./live');
+const { LiveSession } = require('./live-session');
 const { t } = require('../i18n');
 
 const viewers = new WeakMap();
@@ -21,6 +22,10 @@ function openView(ctx, tab) {
   if (!ctx.blood?.engine || (tab && (!canView(ctx, tab) || tab.owner.activeTab !== tab))) return;
   const source = tab?.wc;
   const url = source?.getURL() || '';
+  // A user opening this tab grants the window access to this exact site.
+  // Never accept a session or site from the renderer or research settings.
+  const origin = source ? new URL(url).origin : null;
+  let share = !!origin;
   const existing = viewers.get(source);
   if (existing) return existing.focus();
   const win = new BrowserWindow({
@@ -77,7 +82,7 @@ function openView(ctx, tab) {
 
   wc.ipc.handle('blood-view', async (event, command, data) => {
     if (event.senderFrame !== wc.mainFrame) return null;
-    if (command === 'info') return { url, automatic: Boolean(publicUrl(url)), snapshot: !!attached() };
+    if (command === 'info') return { url, automatic: Boolean(publicUrl(url)), snapshot: !!attached(), shared: share };
     if (command === 'snapshot') {
       if (!attached()) return null;
       const ticket = ++serial;
@@ -89,17 +94,31 @@ function openView(ctx, tab) {
       return page && { title: page.title, text: page.text, image: page.image, cancelled: page.cancelled };
     }
     if (command === 'cancel') { serial++; cancel(); return; }
-    if (command === 'go') {
-      const target = address(data?.value, text => ctx.settings.searchUrl(text));
+    if (command === 'go' || command === 'switch') {
+      const switching = command === 'switch';
+      const target = switching ? destination(live?.state.url)
+        : address(data?.value, text => ctx.settings.searchUrl(text));
       if (!target) return false;
+      if (switching) {
+        if (!live || live.state.pending || target.origin !== origin) return false;
+        share = !live.state.shared;
+        // Separate engines prevent cached member pages, cookies or history
+        // from bleeding into the guest comparison, and vice versa.
+        const previous = live;
+        live = null;
+        previous.close();
+        send('reset', { shared: share, pending: target.href, loading: true });
+      }
       let current;
       try {
         if (!live) {
+          const profile = share && target.origin === origin ? new LiveSession(ctx.ses, origin) : null;
           const page = new LivePage(ctx.blood.engine, (type, value) => {
             if (live !== page) return;
             if (type === 'closed') live = null;
+            if (type === 'state') share = value.shared;
             send(type, value);
-          });
+          }, { profile, resolve: ctx.blood.resolve });
           live = page;
           ready = page.start(data.size);
         }

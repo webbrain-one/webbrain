@@ -19,10 +19,10 @@
       <button id="reload" data-tip="ui.reload"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2 7M20 4v7h-7"/></svg></button>
       <button id="stop" data-tip="ui.stopTip" hidden><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       <div class="location">
-        <span id="guest" data-tip="blood.direct">
+        <button id="session-mode" aria-pressed="false" disabled>
           <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
-          <span data-label="blood.guest"></span>
-        </span>
+          <span id="session-label"></span>
+        </button>
         <input id="address" dir="ltr" data-tip="ui.addressLabel" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="8192">
         <button id="go" data-tip="page.newtab.go"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
       </div>

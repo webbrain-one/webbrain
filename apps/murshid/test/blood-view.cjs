@@ -53,6 +53,14 @@ module.exports = async function checkViewer({ ctx, w, waitFor }) {
   assert.equal(await ui('document.querySelector("#address").value'), url);
   assert.equal(await ui('document.querySelector("#live").hidden'), false);
   assert.equal(await ui('document.querySelector("#image").hasAttribute("src")'), false);
+  const mode = 'document.querySelector("#session-mode")';
+  assert.equal(await ui(mode + '.getAttribute("aria-pressed")'), 'true');
+  await ui(mode + '.click()');
+  await waitFor(() => ui(mode + '.getAttribute("aria-pressed") === "false" && !' + mode
+    + '.disabled && document.title.includes("Example Domain")'), 'fresh guest window');
+  await ui(mode + '.click()');
+  await waitFor(() => ui(mode + '.getAttribute("aria-pressed") === "true" && !' + mode
+    + '.disabled && document.title.includes("Example Domain")'), 'reconnect Chromium session');
   await ui('document.querySelector("#tab").click()');
   await waitFor(() => ui('document.querySelector("#image")?.naturalWidth === 1200'), 'Blood snapshot');
   assert.equal(await ui('typeof window.murshid'), 'undefined');

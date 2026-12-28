@@ -187,6 +187,7 @@ module.exports = {
   'blood.failed': 'تعذّر تحميل الصفحة. جرّب عنوان HTTPS عامًا.',
   'blood.direct': 'يستخدم Blood جلسة منفصلة حتى تغلق النافذة.',
   'blood.cancelled': 'توقفت القراءة.',
+  'blood.switchGuest': 'تُستخدم جلسة Chromium لهذا الموقع. أعد فتحه كضيف.',
   'blood.session': 'استخدام جلسة Chromium',
   'ui.stopResearch': 'إيقاف جميع عمليات القراءة في Blood Browser',
   'ui.stopTip': 'إيقاف التحميل',

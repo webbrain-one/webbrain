@@ -197,6 +197,7 @@ module.exports = {
   'blood.failed': 'This page could not load. Try a public HTTPS address.',
   'blood.direct': 'Blood uses a separate session until this window closes.',
   'blood.cancelled': 'Read stopped.',
+  'blood.switchGuest': 'Using this site’s Chromium session. Reopen as a guest.',
   'blood.session': 'Use Chromium session',
   'ui.stopResearch': 'Stop all Blood Browser reads',
   'ui.stopTip': 'Stop loading',

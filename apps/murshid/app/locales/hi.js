@@ -184,6 +184,7 @@ module.exports = {
   'blood.failed': 'पेज लोड नहीं हुआ। कोई सार्वजनिक HTTPS पता आज़माएँ।',
   'blood.direct': 'विंडो बंद होने तक Blood एक अलग सत्र का इस्तेमाल करता है।',
   'blood.cancelled': 'पढ़ना रोका गया।',
+  'blood.switchGuest': 'इस साइट पर Chromium सत्र चालू है। अतिथि के रूप में दोबारा खोलें।',
   'blood.session': 'Chromium सत्र इस्तेमाल करें',
   'ui.stopResearch': 'Blood Browser में सभी पेज पढ़ना रोकें',
   'ui.stopTip': 'लोडिंग रोकें',

@@ -399,3 +399,63 @@ test('Blood itself handles clicks, typing, scripts, wheel events, resizing and p
     }
     assert.equal(page.pipe.closed, true);
   });
+
+const { LiveSession, profileRequest, responseHeaders } = require('../app/blood/live-session');
+
+test('live authentication leaves cookies, auth headers and decompression to Chromium', () => {
+  const req = profileRequest(origin, {
+    url: target + '?scope=site#local', method: 'POST', postData: 'name=test',
+    headers: { Cookie: 'example=guest', Authorization: 'removed', Origin: origin, 'Content-Type': 'text/plain',
+      'X-CSRF-Token': 'form-value', 'Sec-Fetch-Site': 'none', Host: 'other.example' },
+  });
+  assert.deepEqual(req, { url: target + '?scope=site', method: 'POST', body: 'name=test',
+    headers: { origin, 'content-type': 'text/plain', 'x-csrf-token': 'form-value' } });
+  assert.deepEqual(responseHeaders({
+    'Set-Cookie': ['a=1'], 'set-cookie2': ['b=2'], 'content-encoding': ['gzip'],
+    'Content-Length': ['123'], 'Content-Type': ['text/html'], 'cache-control': ['public'],
+    'content-security-policy': ["default-src 'self'"],
+  }), [
+    { name: 'Content-Type', value: 'text/html' },
+    { name: 'content-security-policy', value: "default-src 'self'" },
+    { name: 'Cache-Control', value: 'no-store' },
+  ]);
+  for (const override of [
+    { url: 'https://other.example/' }, { url: 'https://guest@example.com/' },
+    { headers: { Referer: 'https://other.example/' } }, { headers: { Origin: 'null' } },
+    { method: 'CONNECT' }, { hasPostData: true }, { headers: { 'Content-Type': 'multipart/form-data' } },
+  ]) assert.throws(() => profileRequest(origin, { method: 'POST', url: target, ...override }));
+  assert.throws(() => new LiveSession({ isPersistent: () => false }, origin));
+  assert.throws(() => new LiveSession({ isPersistent: () => true }, 'http://example.com'));
+});
+
+test('only first-party requests share the session and leaving the origin revokes it', async () => {
+  const commands = [];
+  const profile = {
+    origin, close() { this.closed = true; },
+    async request(request) {
+      assert.equal(request.url, target);
+      if (request.method === 'POST') throw Error('failed once');
+      return { responseCode: 200, body: 'b2s=' };
+    },
+  };
+  const page = Object.assign(Object.create(LivePage.prototype), {
+    frame: 'top', state: { url: target, shared: true }, profile, notify() {},
+    resolve: async () => [{ address: '8.8.8.8' }],
+    async call(name) { commands.push(name); },
+  });
+  const run = async (url, resourceType, frameId = 'top', method = 'GET') => {
+    await page.intercept({ requestId: 'fixture', request: { url, method }, resourceType, frameId });
+    assert.equal(commands.length, 1);
+    return commands.shift();
+  };
+  assert.equal(await run(target, 'Document'), 'Fetch.fulfillRequest');
+  assert.equal(await run(target, 'Fetch'), 'Fetch.fulfillRequest');
+  assert.equal(await run(target, 'Fetch', 'top', 'POST'), 'Fetch.failRequest');
+  assert.equal(await run(target, 'Fetch', 'subframe'), 'Fetch.continueRequest');
+  assert.equal(await run('https://cdn.example.com/a', 'Script'), 'Fetch.continueRequest');
+  assert.equal(page.state.shared, true);
+  assert.equal(await run('https://other.example.com/', 'Document'), 'Fetch.continueRequest');
+  assert.equal(profile.closed, true);
+  assert.equal(page.state.shared, false);
+  assert.equal(await run(target, 'Document'), 'Fetch.continueRequest');
+});

@@ -10,7 +10,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 14px system-ui, sans-serif; height: 100vh; display: flex; flex-direction: column; }
-header, .toolbar, .brand, #nav, .switch, .location, #guest, button { display: flex; align-items: center; gap: 8px; }
+header, .toolbar, .brand, #nav, .switch, .location, #session-mode, button { display: flex; align-items: center; gap: 8px; }
 header, .toolbar { border-bottom: 1px solid var(--line); padding: 9px 14px; }
 header { position: relative; user-select: none; }
 header.loading::after { position: absolute; inset: auto 0 -1px; height: 2px; content: ''; background: linear-gradient(90deg, transparent, var(--accent), transparent) 0 0 / 40% 100% no-repeat; animation: travel 1.4s ease-in-out infinite; }
@@ -24,8 +24,11 @@ strong { font: 600 19px Georgia, serif; }
 #nav { flex: 1; gap: 1px; min-width: 0; }
 .location { min-width: 0; flex: 1; gap: 3px; border: 1px solid var(--line); background: light-dark(white, var(--wash)); border-radius: 19px; margin-inline-start: 8px; padding: 2px 3px; }
 .location:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; }
-#guest { gap: 4px; font-size: 12px; padding: 5px 9px; border-radius: 16px; background: var(--wash); color: var(--muted); }
-#guest svg, .switch svg { width: 16px; height: 16px; }
+#nav #session-mode { gap: 4px; font-size: 12px; padding: 5px 9px; border-radius: 16px; background: var(--wash); color: var(--muted); }
+#nav #session-mode[aria-pressed="true"] { background: light-dark(#f8e5e5, #4a272b); color: var(--accent); box-shadow: none; }
+#session-mode:disabled { opacity: 1; }
+#session-mode:enabled:hover { outline: 1px solid var(--accent); }
+#session-mode svg, .switch svg { width: 16px; height: 16px; }
 input { color: inherit; background: transparent; border: none; outline: none; font: 14px system-ui, sans-serif; min-width: 0; flex: 1; padding: 4px 6px; }
 .switch { gap: 2px; padding: 3px; background: var(--wash); border-radius: 10px; }
 button { gap: 5px; white-space: nowrap; font: 550 13px system-ui, sans-serif; color: var(--muted); background: transparent; border: 0; border-radius: 7px; padding: 7px 10px; cursor: pointer; }
@@ -57,6 +60,7 @@ article { font: 19px/1.7 Georgia, serif; max-width: 760px; white-space: pre-wrap
 @media (max-width: 670px) {
   header { padding: 8px; gap: 5px; }
   .location { margin-inline-start: 3px; }
-  #guest span, .brand { display: none; }
+  #session-mode span, .brand { display: none; }
+  #nav #session-mode { padding-inline: 6px; }
   #modes button { padding: 7px; }
 }

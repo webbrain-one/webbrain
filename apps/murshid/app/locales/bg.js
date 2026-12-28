@@ -192,6 +192,7 @@ module.exports = {
   'blood.failed': 'Страницата не се зареди. Опитайте публичен HTTPS адрес.',
   'blood.direct': 'Blood използва отделна сесия до затварянето на прозореца.',
   'blood.cancelled': 'Четенето спря.',
+  'blood.switchGuest': 'Този сайт използва сесията в Chromium. Отваряне отново като гост.',
   'blood.session': 'Използване на сесията на Chromium',
   'ui.stopResearch': 'Спиране на всички четения с Blood Browser',
   'ui.stopTip': 'Спри зареждането',

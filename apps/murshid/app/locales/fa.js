@@ -186,6 +186,7 @@ module.exports = {
   'blood.failed': 'صفحه بارگیری نشد. یک نشانی عمومی HTTPS را امتحان کنید.',
   'blood.direct': 'تا زمان بستن پنجره، Blood از یک نشست جداگانه استفاده می‌کند.',
   'blood.cancelled': 'خواندن متوقف شد.',
+  'blood.switchGuest': 'نشست Chromium برای این سایت فعال است. باز کردن دوباره به‌عنوان مهمان.',
   'blood.session': 'استفاده از نشست Chromium',
   'ui.stopResearch': 'توقف همهٔ خواندن‌ها در Blood Browser',
   'ui.stopTip': 'توقف بارگذاری',

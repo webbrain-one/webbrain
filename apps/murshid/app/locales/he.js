@@ -195,6 +195,7 @@ module.exports = {
   'blood.failed': 'טעינת הדף נכשלה. נסו כתובת HTTPS ציבורית.',
   'blood.direct': 'Blood משתמש בהפעלה נפרדת עד לסגירת החלון.',
   'blood.cancelled': 'הקריאה הופסקה.',
+  'blood.switchGuest': 'באתר זה נעשה שימוש בחיבור ל־Chromium. פתיחה מחדש כאורח.',
   'blood.session': 'שימוש בחיבור של Chromium',
   'ui.stopResearch': 'עצירת כל הקריאות של Blood Browser',
   'ui.stopTip': 'עצור טעינה',

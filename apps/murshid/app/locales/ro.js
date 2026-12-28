@@ -196,6 +196,7 @@ module.exports = {
   'blood.failed': 'Pagina nu s-a încărcat. Încearcă o adresă HTTPS publică.',
   'blood.direct': 'Blood folosește o sesiune separată până la închiderea ferestrei.',
   'blood.cancelled': 'Citirea a fost oprită.',
+  'blood.switchGuest': 'Acest site folosește sesiunea Chromium. Redeschide ca vizitator.',
   'blood.session': 'Folosește sesiunea Chromium',
   'ui.stopResearch': 'Oprește toate citirile din Blood Browser',
   'ui.stopTip': 'Oprește încărcarea',

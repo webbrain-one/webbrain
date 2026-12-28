@@ -184,6 +184,7 @@ module.exports = {
   'blood.failed': 'Η σελίδα δεν φορτώθηκε. Δοκιμάστε μια δημόσια διεύθυνση HTTPS.',
   'blood.direct': 'Το Blood χρησιμοποιεί ξεχωριστή συνεδρία μέχρι να κλείσει το παράθυρο.',
   'blood.cancelled': 'Η ανάγνωση σταμάτησε.',
+  'blood.switchGuest': 'Χρήση της συνεδρίας Chromium για αυτόν τον ιστότοπο. Άνοιγμα ως επισκέπτης.',
   'blood.session': 'Χρήση συνεδρίας Chromium',
   'ui.stopResearch': 'Διακοπή όλων των αναγνώσεων στο Blood Browser',
   'ui.stopTip': 'Διακοπή φόρτωσης',

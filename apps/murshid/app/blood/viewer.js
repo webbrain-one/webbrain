@@ -18,12 +18,20 @@ const size = () => ({ width: page.clientWidth, height: page.clientHeight });
 const send = (command, data) => api.request(command, data).catch(() => false);
 const focusAddress = () => { address.focus(); address.select(); };
 let state = {}, initial = '', snapshot = false, reader = false, serial = 0;
-let version = 0;
+let version = 0, generation = 0, origin = '';
 const locationText = () => state.pending || state.url || initial;
 
 function update(next) {
   state = next;
   if (document.activeElement !== address) address.value = locationText();
+  const toggle = $('session-mode');
+  const canSwitch = origin && state.url && new URL(state.url).origin === origin && !state.pending;
+  toggle.disabled = !canSwitch;
+  toggle.setAttribute('aria-pressed', String(!!state.shared));
+  $('session-label').textContent = state.shared ? 'Chromium' : strings['blood.guest'];
+  toggle.title = state.shared ? strings['blood.switchGuest']
+    : canSwitch ? strings['blood.session'] : strings['blood.direct'];
+  toggle.setAttribute('aria-label', $('session-label').textContent + ' · ' + toggle.title);
   $('back').disabled = !state.back;
   $('forward').disabled = !state.forward;
   $('reload').hidden = !!state.loading;
@@ -63,6 +71,14 @@ function action(command) {
 
 for (const name of ['back', 'forward', 'stop', 'reload']) $(name).onclick = () => action(name);
 $('go').onclick = go;
+$('session-mode').onclick = async () => {
+  const ticket = ++version;
+  page.focus();
+  $('session-mode').disabled = true;
+  if (!await send('switch', { size: size() }) && ticket === version) {
+    update({ ...state, loading: false, error: true });
+  }
+};
 address.addEventListener('keydown', e => {
   if (e.isComposing) return;
   if (e.key === 'Enter') go();
@@ -78,19 +94,27 @@ new ResizeObserver(() => {
 // Blood continuously paints its own viewport. Acknowledge a frame only
 // after decoding so slow drawing cannot build an unbounded frame queue.
 async function paint(bytes) {
+  const token = generation;
   try {
     const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+    if (token !== generation) return bitmap.close();
     if (page.width !== bitmap.width) page.width = bitmap.width;
     if (page.height !== bitmap.height) page.height = bitmap.height;
     canvas.drawImage(bitmap, 0, 0);
     bitmap.close();
   } finally {
-    send('painted');
+    if (token === generation) send('painted');
   }
 }
 
 api.onUpdate((type, data) => {
   if (type === 'frame') paint(data).catch(() => update({ ...state, error: true }));
+  if (type === 'reset') {
+    generation++;
+    canvas.clearRect(0, 0, page.width, page.height);
+    $('link').hidden = true;
+    update(data);
+  }
   if (type === 'state') update(data);
   if (type === 'closed' || type === 'failed') {
     update({ pending: locationText(), error: true });
@@ -240,9 +264,10 @@ document.addEventListener('keydown', e => {
 send('info').then(info => {
   if (!info) return window.close();
   initial = info.url;
-  $('site').textContent = initial ? new URL(initial).origin : '';
+  origin = initial ? new URL(initial).origin : '';
+  $('site').textContent = origin;
   $('modes').hidden = !info.snapshot;
-  update({});
+  update({ shared: info.shared });
   if (info.automatic) go();
   else focusAddress();
 });

@@ -184,6 +184,7 @@ module.exports = {
   'blood.failed': 'Səhifə yüklənmədi. Açıq HTTPS ünvanını sınayın.',
   'blood.direct': 'Pəncərə bağlanana qədər Blood ayrıca sessiyadan istifadə edir.',
   'blood.cancelled': 'Oxuma dayandırıldı.',
+  'blood.switchGuest': 'Bu saytda Chromium sessiyası istifadə olunur. Qonaq kimi yenidən açın.',
   'blood.session': 'Chromium sessiyasından istifadə et',
   'ui.stopResearch': 'Blood Browser ilə bütün oxumaları dayandır',
   'ui.stopTip': 'Yükləməni dayandır',
