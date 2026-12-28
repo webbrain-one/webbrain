@@ -6,8 +6,24 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+## [58.1.0] - 2026-12-28
+
 ### Added
 - New provider card in Settings → Models → LLM: **Colibri (Local)** (`http://127.0.0.1:8000/v1`), an OpenAI-compatible server for the colibri mixture-of-experts engine, listed under **Local**. Colibri runs very large GGUF models on ordinary computers by keeping each model's active expert in memory and reading the rest from disk on demand. It serves whichever model you launch, so you type the served model name into WebBrain; local use needs no API key. Settings → Models → LLM now lists 171 built-in providers on Chromium and 170 on Firefox.
+- **Murshid 0.2.0 published.** The Murshid site, engine availability notes and stable updater feed are updated for 0.2.0. Blood Browser is included for Apple Silicon on macOS 15 or later and for Linux x64 with Bubblewrap. Windows, Intel Macs and older macOS versions use Chromium. Linux arm64 runs from source.
+- **Murshid privacy levels.** Each profile can choose Standard, Enhanced or Strict in **Settings → Privacy and Security** (`murshid://settings/#privacy`). Enhanced and Strict limit cross-site HTTP cookies and extra UA hints, and Strict also denies location, notifications and hardware access requests that reach the policy. A single site can use Standard for this session or Standard in this profile with an exact-origin exception, without changing other profiles. Changing the level leaves cookies, stored data, tabs, bookmarks and MCP settings in place, and the controls apply to the Chromium session only. Blood Browser keeps its own permissions and networking. Measurements and compatibility notes are published under `apps/murshid/docs/privacy/`.
+- **View with Blood starts from the open tab's storage.** When the original Chromium tab is still on the same document, Blood opens with a copy of that tab's `sessionStorage` and compatible first-party IndexedDB data, including database versions, stores, indexes and next auto-increment keys. Murshid examines up to 16 databases within a combined budget of 1,024 records and 2 MiB, and skips a database whole when its next key cannot be verified or its values are unsupported. Changes to these copies stay in Blood, and reconnecting picks up current Chromium values. Murshid setup also adds a reviewed Chrome site list and site-approved sign-in shortcuts.
+- The floating command bar has an adjustable background blur. **Settings → Advanced → Blur behind the floating bar** offers Off, Light and Medium, with Medium as the default. The bottom of the page is blurred and dimmed while the bar is open, and the bar controls stay unfiltered. Chrome and Firefox.
+- The floating bar stays in one panel on narrow screens. At 640px width and below, suggestions, Last answer and utility controls move inside the composer, suggestions hide while drafting, and at 400px and below the mode selector uses a native control. Mode, focus and draft state survive resizes. Chrome and Firefox.
+- Task success effects are configurable in Settings → Advanced. The **Completion animation** toggle now has an **Animation style** choice of Random (default), Confetti, Star trail, Fireworks or Aurora, shown in the sidebar or on the active page. Chrome and Firefox.
+- **Blog:** added SenseNova-Decision-4B architecture coverage.
+
+### Changed
+- The floating bar mode picker is a single Tab stop. Auto, Ask and Act sit in one radio group immediately after the prompt, arrow keys select a mode, and Tab moves to Send. Last answer aligns with the utility controls and uses an upward arrow. Chrome and Firefox.
+- The floating bar separates prompt and send controls from utilities, and the overlay conversation dialog and New Tab page are refreshed. Chrome and Firefox.
+
+### Fixed
+- Murshid keeps the submitted address visible in the address bar while a tab is navigating. A delayed omnibox selection no longer restores the previous URL, and the submitted value is held until its matching toolbar state arrives.
 
 ## [58.0.0] - 2026-12-28
 
