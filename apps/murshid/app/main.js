@@ -675,7 +675,9 @@ function installUiIpc() {
           return null;
         }
         tab.typedPending = true; // the visit this starts counts as typed in history
-        tab.load(url);
+        tab.load(url, { fromAddressBar: true });
+        // Acknowledge this submission in the state that carries its destination.
+        w.pushState({ addressSubmissionId: options?.submissionId });
         tab.wc.focus();
         return null;
       }

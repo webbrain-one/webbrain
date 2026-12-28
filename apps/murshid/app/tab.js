@@ -177,7 +177,7 @@ class Tab {
     return this.owner.incognito ? 'murshid://newtab/' : this.ctx.newTabUrl();
   }
 
-  load(url) {
+  load(url, { fromAddressBar = false } = {}) {
     if (this.discarded) {
       this.savedUrl = url;
       this.wake({ loadUrl: url });
@@ -186,9 +186,20 @@ class Tab {
     this.errorFor = null;
     this.crashed = false;
     this.lastActiveAt = Date.now();
-    this.wc.loadURL(this.resolveUrl(url)).catch(() => {
-      // Navigation errors surface through did-fail-load.
-    });
+    const target = this.resolveUrl(url);
+    // Keep the page identity (url, history, permissions) on the committed
+    // document. Only an explicit address-bar action gets a provisional URL.
+    const pending = fromAddressBar ? { url: target } : null;
+    this.pendingAddress = pending;
+    const settled = () => {
+      // A cancelled load can settle after another submission, even to the
+      // same URL. Never clear a newer destination.
+      if (!pending || this.pendingAddress !== pending) return;
+      this.pendingAddress = null;
+      this.typedPending = false;
+      this.changed();
+    };
+    this.wc.loadURL(target).then(settled, settled);
   }
 
   /** Reloads the page; on the load-error page, tries the failed address again. */
@@ -296,6 +307,7 @@ class Tab {
       id: this.id,
       title: this.title || (isNewTab ? t('tab.newTab') : this.url || t('tab.newTab')),
       url: this.url,
+      pendingUrl: this.pendingAddress?.url,
       isNewTab,
       favicon: isNewTab ? 'murshid' : this.favicon,
       loading: this.loading,
@@ -354,6 +366,7 @@ class Tab {
       }
     });
     wc.on('did-navigate', (_event, url, httpResponseCode) => {
+      this.pendingAddress = null;
       // Electron focuses the new renderer at commit, after selectTab has
       // already focused the address bar. Keep typing in the same field.
       if (this === this.owner.activeTab && this.isNewTabPage() && wc.isFocused()) {
@@ -434,6 +447,7 @@ class Tab {
     });
     wc.on('render-process-gone', (_event, details) => {
       if (details.reason === 'clean-exit') return;
+      this.pendingAddress = null;
       this.crashed = true;
       this.loading = false;
       this.changed();
