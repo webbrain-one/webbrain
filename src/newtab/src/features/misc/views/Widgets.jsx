@@ -8,6 +8,7 @@ import Bulletin from '../../bulletin/Bulletin.jsx';
 import QuickLinks from '../../quicklinks/QuickLinks';
 import Date from '../../time/Date';
 import Message from '../../message/Message';
+import Modals from '../modals/Modals';
 import { WidgetsLayout } from 'components/Layout';
 
 import EventBus from 'utils/eventbus';
@@ -56,7 +57,10 @@ const Widgets = () => {
       {order.map((element, key) => (
         <Fragment key={key}>{Object.hasOwn(widgets, element) ? widgets[element] : null}</Fragment>
       ))}
-      {enabled('taskBox') && <TaskBox />}
+      <div className="taskBoxRow">
+        {enabled('taskBox') && <TaskBox />}
+        <Modals />
+      </div>
       {/* Under the task box: a bulletin from webbrain.one, else the Companion invitation. */}
       <Bulletin />
       {enabled('recentChats') && <RecentChats />}

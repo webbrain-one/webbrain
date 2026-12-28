@@ -54,20 +54,17 @@
   top: 0;
   right: 0;
   height: 50px;
-  width: 500px;
+  width: min(500px, 100vw);
 
   .navbar {
     opacity: 0;
-    transition:
-      visibility 0.2s linear,
-      opacity 0.2s linear;
-    visibility: hidden;
+    transition: opacity 0.2s linear;
   }
 
-  &:hover {
+  &:hover,
+  &:focus-within {
     .navbar {
       opacity: 1;
-      visibility: visible;
     }
   }
 }

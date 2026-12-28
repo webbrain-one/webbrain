@@ -2,7 +2,7 @@ import variables from 'config/variables';
 import { memo, useState, useCallback, useEffect, useRef } from 'react';
 import { useT } from 'contexts';
 
-import { MdCropFree } from 'react-icons/md';
+import { LuMaximize, LuMinimize } from 'react-icons/lu';
 
 import { Tooltip } from 'components/Elements';
 import {
@@ -45,25 +45,18 @@ const Maximise = memo(({ fontSize }) => {
   useEffect(
     () => () => {
       if (!hiddenRef.current) return;
-      const widgets = document.getElementById('widgets');
-      if (widgets) widgets.style.display = 'flex';
       setEffects(true);
     },
     [setEffects],
   );
 
   const maximise = useCallback(() => {
-    // hide widgets
-    const widgets = document.getElementById('widgets');
-
     if (!hidden) {
-      if (widgets) widgets.style.display = 'none';
       setHidden(true);
       hiddenRef.current = true;
       setEffects(false);
       variables.stats.postEvent('feature', 'Background maximise');
     } else {
-      if (widgets) widgets.style.display = 'flex';
       setHidden(false);
       hiddenRef.current = false;
       setEffects(true);
@@ -79,9 +72,10 @@ const Maximise = memo(({ fontSize }) => {
         className="navbarButton"
         style={{ fontSize }}
         onClick={maximise}
+        aria-pressed={hidden}
         aria-label={t('modals.main.settings.sections.background.buttons.view')}
       >
-        <MdCropFree className="topicons" />
+        {hidden ? <LuMinimize className="topicons" /> : <LuMaximize className="topicons" />}
       </button>
     </Tooltip>
   );

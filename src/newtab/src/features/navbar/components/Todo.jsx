@@ -13,7 +13,7 @@ import {
 } from 'react-icons/md';
 import { Tooltip } from 'components/Elements';
 import { Textarea } from 'components/Form/Settings';
-import { shift, useFloating } from '@floating-ui/react-dom';
+import { useNavbarPopup } from './useNavbarPopup';
 import {
   DndContext,
   closestCenter,
@@ -274,17 +274,11 @@ function Todo({ todoRef, floatRef, position, xPosition, yPosition }) {
 }
 
 function TodoWrapper() {
-  const [reference, setReference] = useState(null);
-
-  const { x, y, refs, strategy } = useFloating({
-    placement: 'bottom',
-    middleware: [shift()],
-    elements: { reference },
-  });
+  const { x, y, refs, strategy } = useNavbarPopup();
 
   return (
     <Todo
-      todoRef={setReference}
+      todoRef={refs.setReference}
       floatRef={refs.setFloating}
       position={strategy}
       xPosition={x}

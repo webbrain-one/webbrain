@@ -818,7 +818,14 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     //    and in-overlay mic + attach controls
     const inlinePage = await createLongRunPage();
     await inlinePage.evaluate(() => {
+      const attach = Element.prototype.attachShadow;
+      Element.prototype.attachShadow = function (options) {
+        const root = attach.call(this, options);
+        if (this.id === 'webbrain-overlay-host') window.overlayRoot = root;
+        return root;
+      };
       for (const fn of window.__wbListeners) fn({ type: 'WB_OVERLAY_TOGGLE' }, {}, () => {});
+      Element.prototype.attachShadow = attach;
     });
     const initialModeState = await inlinePage.evaluate(() => ({
       mode: window.__webbrainOverlayUi.getMode(),
@@ -828,8 +835,16 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     }));
     assert.equal(initialModeState.mode, 'auto', 'Overlay should default to smart Auto mode');
     assert.equal(initialModeState.followupMode, 'Auto');
-    assert.equal(initialModeState.followupSend, 'Send ↵');
+    assert.equal(initialModeState.followupSend, 'Send follow-up');
     assert.equal(initialModeState.hasFollowupControls, true, 'Answer overlay footer must include attach, mic, and mode selector');
+    assert.deepEqual(await inlinePage.evaluate(() => {
+      const row = window.overlayRoot.querySelector('.wb-bar-row');
+      return {
+        sendAfterMode: !!row.querySelector('form .wb-mode-pill + .wb-send-btn'),
+        utilities: [...row.querySelectorAll('.wb-bar-prism + .wb-bar-utilities button')]
+          .map(button => button.getAttribute('aria-label').split(':')[0]),
+      };
+    }), { sendAfterMode: true, utilities: ['Theme', 'Open full Side Panel', 'Close WebBrain bar'] });
 
     // Initial prompt runs Bar -> Thinking -> Overlay with mode: 'auto'
     await inlinePage.keyboard.type('Summarize the announcement');
@@ -846,6 +861,23 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     assert.equal(firstRunPayload.uiMode, 'auto');
     await inlinePage.waitForTimeout(40);
     assert.equal(await inlinePage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'overlay');
+    assert.deepEqual(await inlinePage.evaluate(() => {
+      const dialog = window.overlayRoot.querySelector('.wb-overlay-card');
+      return {
+        actions: [...dialog.querySelectorAll('.wb-header-actions button')].map(button =>
+          button.querySelector('svg') && button.getAttribute('aria-label')),
+        question: dialog.querySelector('.wb-turn-question')?.textContent,
+        answer: dialog.querySelector('.wb-turn-answer')?.textContent,
+        sendIcon: !!dialog.querySelector('.wb-followup-send svg'),
+        hints: !!dialog.querySelector('.wb-followup-hints'),
+      };
+    }), {
+      actions: ['Copy', 'Share', 'New chat', 'Side panel', 'Close'],
+      question: 'Summarize the announcement',
+      answer: 'First answer: WordPress plugin launched.',
+      sendIcon: true,
+      hints: false,
+    });
 
     // Voice input (Ctrl+Shift+Space) while in Answer Overlay stays in overlay and transcribes into followupInput
     await inlinePage.evaluate(() => {
@@ -871,7 +903,7 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     }));
     assert.equal(duringInline.stage, 'overlay', 'Auto/Ask follow-up must stay inside the open Answer Overlay');
     assert.equal(duringInline.inlineRunning, true);
-    assert.equal(duringInline.sendLabel, 'Stop');
+    assert.equal(duringInline.sendLabel, 'Stop generating');
     assert.equal(duringInline.turns, 2);
 
     // Use the agent's actual streaming protocol. The terminal callback must
@@ -900,7 +932,12 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     await inlinePage.evaluate(() => {
       const [reqId, entry] = [...window.__wbPendingRuns.entries()][0];
       window.__wbPendingRuns.delete(reqId);
-      entry.cb({ ok: true, content: 'Second answer: all benchmarks passed.' });
+      entry.cb({ ok: true, content: [
+        'Second answer: all benchmarks passed.',
+        'https://example.com/results',
+        '`https://example.com/code`',
+        'javascript:alert(1)',
+      ].join('\n\n') });
     });
     await inlinePage.waitForTimeout(40);
     const afterInline = await inlinePage.evaluate(() => ({
@@ -912,10 +949,13 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     }));
     assert.equal(afterInline.stage, 'overlay');
     assert.equal(afterInline.inlineRunning, false);
-    assert.equal(afterInline.sendLabel, 'Send ↵');
+    assert.equal(afterInline.sendLabel, 'Send follow-up');
     assert.equal(afterInline.turns, 2);
     assert.match(afterInline.body, /First answer: WordPress plugin launched\./);
     assert.match(afterInline.body, /Second answer: all benchmarks passed\./);
+    assert.deepEqual(await inlinePage.evaluate(() =>
+      [...window.overlayRoot.querySelectorAll('.wb-turn-answer a')].map(a => [a.href, a.target, a.rel])),
+    [['https://example.com/results', '_blank', 'noopener noreferrer']]);
 
     // Auto follow-up that escalates to Act (run_mode: 'act') auto-retracts to Thinking capsule, then re-opens Overlay
     await inlinePage.keyboard.type('Now post a similar update on LinkedIn');
@@ -946,7 +986,7 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     // Explicit Act mode selected in follow-up menu immediately retracts on submit
     await inlinePage.evaluate(() => window.__webbrainOverlayUi.setMode('act'));
     assert.equal(await inlinePage.evaluate(() => window.__webbrainOverlayUi.getFollowupModeLabel()), 'Act');
-    assert.equal(await inlinePage.evaluate(() => window.__webbrainOverlayUi.getFollowupSendLabel()), 'Act ↵');
+    assert.equal(await inlinePage.evaluate(() => window.__webbrainOverlayUi.getFollowupSendLabel()), 'Act');
     await inlinePage.keyboard.type('Click the share button');
     await inlinePage.keyboard.press('Enter');
     await inlinePage.waitForTimeout(30);
@@ -994,7 +1034,7 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     assert.equal(restored.stage, 'overlay');
     assert.equal(restored.mode, 'auto', 'Restoring after cross-page Act run must preserve Auto selector instead of silently resetting to Ask');
     assert.equal(restored.followupMode, 'Auto');
-    assert.equal(restored.followupSend, 'Send ↵');
+    assert.equal(restored.followupSend, 'Send follow-up');
     await navPage.close();
 
     // 7. Hybrid slash commands, upward slash autocomplete, and unsent draft handoff to Side Panel

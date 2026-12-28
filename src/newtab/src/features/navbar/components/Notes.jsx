@@ -3,7 +3,8 @@ import { memo, useState, useEffect } from 'react';
 import { useT } from 'contexts';
 
 import { MdContentCopy, MdAssignment, MdPushPin, MdDownload } from 'react-icons/md';
-import { useFloating, shift } from '@floating-ui/react-dom';
+import { LuClipboardList } from 'react-icons/lu';
+import { useNavbarPopup } from './useNavbarPopup';
 import { toast } from 'react-toastify';
 import { Tooltip } from 'components/Elements';
 import { Textarea } from 'components/Form/Settings';
@@ -85,7 +86,7 @@ const Notes = ({ notesRef, floatRef, position, xPosition, yPosition }) => {
         style={{ fontSize: zoomFontSize }}
         aria-label={t('widgets.navbar.notes.title')}
       >
-        <MdAssignment className="topicons" />
+        <LuClipboardList className="topicons" />
       </button>
       {showNotes && (
         <span
@@ -133,17 +134,11 @@ const Notes = ({ notesRef, floatRef, position, xPosition, yPosition }) => {
 };
 
 function NotesWrapper() {
-  const [reference, setReference] = useState(null);
-
-  const { x, y, refs, strategy } = useFloating({
-    placement: 'bottom',
-    middleware: [shift()],
-    elements: { reference },
-  });
+  const { x, y, refs, strategy } = useNavbarPopup();
 
   return (
     <Notes
-      notesRef={setReference}
+      notesRef={refs.setReference}
       floatRef={refs.setFloating}
       position={strategy}
       xPosition={x}
