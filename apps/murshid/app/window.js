@@ -640,7 +640,7 @@ class MurshidWindow {
       permissionPrompt: curPerm,
       tabs: this.tabs.map((tab) => {
         const s = tab.state();
-        return { ...s, displayUrl: displayUrl(s.url, newTabUrls) };
+        return { ...s, displayUrl: displayUrl(s.pendingUrl || s.url, newTabUrls) };
       }),
       panel: this.panelGeometry ? { ...this.panelGeometry, title: /^chrome-extension:/.test(panelTitle) ? 'WebBrain' : panelTitle } : null,
       webBrain: this.incognito ? { loaded: false, version: null, icon: null } : this.ctx.webBrainInfo(),

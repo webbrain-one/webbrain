@@ -675,7 +675,9 @@ function installUiIpc() {
           return null;
         }
         tab.typedPending = true; // the visit this starts counts as typed in history
-        tab.load(url);
+        tab.load(url, { fromAddressBar: true });
+        // Hand the submitted address to the toolbar before blur can repaint it.
+        w.pushState();
         tab.wc.focus();
         return null;
       }

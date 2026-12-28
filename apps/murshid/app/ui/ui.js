@@ -352,12 +352,15 @@ function renderToolbar() {
   // The input stays document.activeElement after focus moves to a tab view, so
   // also check that this page has focus before treating it as in use.
   const addressInUse = document.hasFocus() && document.activeElement === els.address;
+  const submitting = omni.submitting?.tabId === tab?.id ? omni.submitting : null;
+  const address = submitting?.value ?? tab?.displayUrl;
   if (!editing && !addressInUse && !omni.siteSearch) {
-    els.address.value = tab ? prettyUrl(tab.displayUrl) : '';
+    els.address.value = prettyUrl(address);
   }
-  const isWeb = tab && tab.displayUrl;
-  els.site.className = tab?.secure && isWeb ? 'secure' : '';
-  els.site.querySelector('use')?.setAttribute('href', !isWeb ? '#i-search' : tab.secure ? '#i-lock' : '#i-globe');
+  // A pending destination has no verified connection yet.
+  const secure = tab?.secure && !tab.pendingUrl && !submitting;
+  els.site.className = secure && address ? 'secure' : '';
+  els.site.querySelector('use')?.setAttribute('href', !address ? '#i-search' : secure ? '#i-lock' : '#i-globe');
   if (!els.site.querySelector('use')) els.site.innerHTML = '<svg><use href="#i-search"/></svg>';
   els.zoom.hidden = !tab || tab.zoom === 100;
   if (tab) els.zoom.textContent = percentFormat.format(tab.zoom / 100);
@@ -781,6 +784,7 @@ const omni = {
   open: false,
   seq: 0,
   pending: null,
+  submitting: null,
   composing: false,
   popupFocused: false, // a click in the list took focus for a moment
 };
@@ -927,6 +931,22 @@ function endEditing() {
   renderToolbar();
 }
 
+async function submitAddress(value, kind, newTab) {
+  // endEditing and blur both render the toolbar before the main process
+  // receives navigate. Keep the chosen value through that IPC round trip.
+  const submission = newTab ? null : { tabId: state.activeId, value };
+  omni.submitting = submission;
+  endEditing();
+  try {
+    await api.invoke('navigate', value, { kind, newTab });
+  } finally {
+    if (submission && omni.submitting === submission) {
+      omni.submitting = null;
+      renderToolbar();
+    }
+  }
+}
+
 /** Enter, or a click in the list: do what the highlighted row (or the text) says. */
 function accept({ index = omni.selected, newTab = false, wwwCom = false } = {}) {
   // Enter can arrive in the same tick as a paste or the final keystroke.
@@ -949,8 +969,7 @@ function accept({ index = omni.selected, newTab = false, wwwCom = false } = {}) 
     // Ctrl+Enter: "example" → www.example.com
     const word = (omni.userText || value).trim();
     if (/^[\p{L}\p{N}-]+$/u.test(word)) {
-      endEditing();
-      api.invoke('navigate', `www.${word}.com`, { kind: 'input', newTab });
+      submitAddress(`www.${word}.com`, 'input', newTab);
       return;
     }
   }
@@ -972,24 +991,17 @@ function accept({ index = omni.selected, newTab = false, wwwCom = false } = {}) 
     api.invoke('restoreArchived', usable.archiveId);
     return;
   }
-  if (usable?.type === 'site-search') {
-    endEditing();
-    api.invoke('navigate', usable.url, { kind: 'url', newTab });
-    return;
-  }
   if (usable?.type === 'tab') {
     endEditing();
     api.invoke('switchToTab', usable.tabId);
     return;
   }
-  if (usable?.type === 'url') {
-    endEditing();
-    api.invoke('navigate', usable.url, { kind: 'url', newTab });
+  if (usable?.type === 'url' || usable?.type === 'site-search') {
+    submitAddress(usable.url, 'url', newTab);
     return;
   }
   if (usable && usable.query !== undefined) {
-    endEditing();
-    api.invoke('navigate', usable.query, { kind: 'search', newTab });
+    submitAddress(usable.query, 'search', newTab);
     return;
   }
   if (!value) return;
@@ -999,8 +1011,7 @@ function accept({ index = omni.selected, newTab = false, wwwCom = false } = {}) 
     requestSuggestions(false);
     return;
   }
-  endEditing();
-  api.invoke('navigate', value, { kind: 'input', newTab });
+  submitAddress(value, 'input', newTab);
 }
 
 els.address.addEventListener('focus', () => {
@@ -1214,6 +1225,7 @@ api.on('murshid:state', (next) => {
   const sidebarWasHidden = els.sidebar.hidden;
   state = next;
   if (switched) {
+    omni.submitting = null;
     editing = false;
     omni.commandBar = false;
     exitSiteSearch();

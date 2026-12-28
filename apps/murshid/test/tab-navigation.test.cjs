@@ -135,6 +135,30 @@ const forward = async (tab, wc) => { createCommands({}).run.forward({ activeTab:
 // Error pages show as error:<address>; parsed here, not with tab.js, so this also runs against old code.
 const historyUrls = (wc) => wc.navigationHistory.entries.map((url) => (url.startsWith('murshid://error') ? `error:${new URL(url).searchParams.get('url')}` : url));
 
+test('only the latest address submission can settle the provisional display URL', async () => {
+  const { tab, wc } = makeTab();
+  tab.load(A);
+  await wc.idle();
+  const loads = [];
+  wc.loadURL = () => new Promise((resolve, reject) => loads.push({ resolve, reject }));
+  const target = 'https://other.example/';
+  tab.load(target, { fromAddressBar: true });
+  tab.load(target, { fromAddressBar: true });
+  loads[0].reject(new Error('ERR_ABORTED'));
+  await Promise.resolve();
+  assert.equal(tab.state().url, A, 'site actions still belong to the committed page');
+  assert.equal(tab.state().pendingUrl, target);
+  wc.emit('did-navigate-in-page', {}, A + '#changed', true);
+  assert.equal(tab.state().pendingUrl, target, 'the old page cannot replace the submission with a hash change');
+  wc.commit(target + 'redirected');
+  assert.equal(tab.state().url, target + 'redirected');
+  assert.equal(tab.state().pendingUrl, undefined);
+  loads[1].resolve();
+  tab.load(A);
+  assert.equal(tab.state().pendingUrl, undefined, 'other navigation sources never replace the address early');
+  loads[2].resolve();
+});
+
 test('the load-error page replaces the failed entry, so Back leaves it', async () => {
   const { tab, wc, titles } = await failedTab();
   assert.equal(tab.url, MISSING);
