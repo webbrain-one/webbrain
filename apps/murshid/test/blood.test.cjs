@@ -585,3 +585,49 @@ test('the storage sibling can load only one local, inert document and never forw
   await storageDocument(page, expected);
   assert.equal(calls.pop()[0], 'Fetch.failRequest');
 });
+
+test('an unverifiable key generator excludes the entire database and leaves other databases available', async () => {
+  const session = { isPersistent: () => true };
+  const wc = { isDestroyed: () => false, mainFrame: { origin }, session, executeJavaScriptInIsolatedWorld: async () => [] };
+  const generated = [{ name: 'notes', count: 1, highest: 12 }, { name: 'empty', count: 0, highest: 0 }];
+  const metadata = {
+    valid: { entriesCount: 0, keyGeneratorValue: 101 },
+    missing: {},
+    changed: { entriesCount: 1, keyGeneratorValue: 101 },
+    exhausted: { entriesCount: 0, keyGeneratorValue: 2 ** 53 },
+    invalid: { entriesCount: 0, keyGeneratorValue: 0 },
+  };
+  const databases = [...Object.keys(metadata), 'unavailable', 'behind'].map(name => ({ name, data: name, generated }));
+  databases.push({ name: 'plain', data: 'plain', generated: [] });
+  const lookups = [];
+  let received;
+  async function chromium(method, params) {
+    if (method === 'Page.getFrameTree') return { frameTree: { frame: { id: 'root', securityOrigin: origin } } };
+    if (method === 'Page.createIsolatedWorld') return { executionContextId: 2 };
+    if (method === 'Runtime.callFunctionOn') return { result: { value: databases } };
+    const { databaseName, objectStoreName, securityOrigin } = params;
+    lookups.push([method, securityOrigin, databaseName, objectStoreName]);
+    if (objectStoreName === 'notes') return { entriesCount: 1, keyGeneratorValue: databaseName === 'behind' ? 12 : 13 };
+    if (databaseName === 'unavailable') throw Error('Metadata unavailable');
+    return metadata[databaseName] || metadata.valid;
+  }
+  async function blood(method, params) {
+    if (method === 'Page.navigate') { page.openingStorage = false; return { frameId: 'sibling' }; }
+    if (method === 'Page.createIsolatedWorld') return { executionContextId: 3 };
+    if (method === 'Runtime.callFunctionOn') {
+      received = params.arguments[1].value;
+      return { result: { value: true } };
+    }
+  }
+  const page = {
+    pipe: {}, profile: { origin, session }, storageTarget: 'sibling',
+    storage: { origin, chromium: { call: chromium }, blood: { call: blood } },
+  };
+  await startSiteStorage(page, () => wc);
+  assert.deepEqual(lookups, databases.flatMap(db => db.generated.map(store =>
+    ['IndexedDB.getMetadata', origin, db.name, store.name])));
+  assert.deepEqual(received, [
+    { data: 'valid', generators: [['notes', 13], ['empty', 101]] },
+    { data: 'plain', generators: [] },
+  ]);
+});

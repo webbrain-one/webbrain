@@ -88,13 +88,18 @@ const server = https.createServer({ key: fs.readFileSync(key), cert: pem }, asyn
       request.onerror = () => { document.title = 'No workspace' };
       request.onsuccess = () => {
         const db = request.result;
-        const tx = db.transaction(['notes', 'options'], 'readonly');
+        const tx = db.transaction(['notes', 'options', 'empty', 'nested'], 'readwrite');
         const note = tx.objectStore('notes').index('slug').get('welcome');
         const option = tx.objectStore('options').get('current');
+        const keys = ['notes', 'empty', 'nested'].map(name => {
+          const store = tx.objectStore(name);
+          return [store.count(), store.add({})];
+        });
         tx.oncomplete = async () => {
           db.close();
           const names = (await indexedDB.databases()).map(db => db.name);
-          document.title = [tab, db.version, note.result?.body, option.result, names.sort().join(',')].join(' ');
+          const generated = keys.map(([count, next]) => count.result + '/' + next.result);
+          document.title = [tab, db.version, note.result?.body, option.result, names.sort().join(','), ...generated].join(' ');
         };
       };
     </script>`);
@@ -261,6 +266,19 @@ async function run() {
           const body = name === 'binary' ? new Uint8Array([3,4]) :
             name === 'oversize' ? 'a'.repeat(2 * 1024 * 1024) : 'İstanbul 🌍';
           notes.put({ id: 12, slug: 'welcome', body });
+          if (name === 'workspace') {
+            // Keep key 12 but delete all later records. Clearing the second
+            // store must also preserve its next ID. Test a nested key path too.
+            for (let i = 13; i <= 100; i++) notes.add({});
+            notes.delete(IDBKeyRange.lowerBound(13));
+            const empty = db.createObjectStore('empty', { autoIncrement: true });
+            for (let i = 0; i < 100; i++) empty.add({});
+            empty.clear();
+            // The highest key is still present here. Restoring it must not
+            // collide with the temporary record used to set the generator.
+            const nested = db.createObjectStore('nested', { keyPath: 'meta.id', autoIncrement: true });
+            nested.put({ meta: { id: 42 } });
+          }
         };
         request.onsuccess = () => { request.result.close(); resolve() };
         request.onerror = () => reject(request.error);
@@ -270,9 +288,9 @@ async function run() {
   await w.ui.executeJavaScript("document.querySelector('#blood-view').click()");
   await until(find, 'site storage window');
   win = find();
-  await title('Original 3 İstanbul 🌍 First workspace');
+  await title('Original 3 İstanbul 🌍 First workspace 1/101 0/101 1/43');
   await ui('document.querySelector("#reload").click()');
-  await title('Original 3 İstanbul 🌍 First workspace');
+  await title('Original 3 İstanbul 🌍 First workspace 2/102 1/102 2/44');
   assert.equal(await sibling.wc.executeJavaScript('sessionStorage.workspace'), 'Other');
   await toggle();
   await title('Guest');
@@ -287,7 +305,7 @@ async function run() {
       };
     })`);
   await toggle();
-  await title('Updated 3 İstanbul 🌍 Second workspace');
+  await title('Updated 3 İstanbul 🌍 Second workspace 1/101 0/101 1/43');
   await ui(`document.querySelector('#address').value = '${other}'; document.querySelector('#go').click()`);
   await title('Other');
   await until(() => ui('!document.querySelector("#back").disabled'), 'back after storage handoff');

@@ -88,7 +88,11 @@ async function readSite(origin) {
               if (size > remaining) return resolve(null);
               remaining -= size;
               records -= count;
-              resolve(data);
+              const generated = stores.filter(store => store.autoIncrement).map(({ name, rows }) => ({
+                name, count: rows.length,
+                highest: rows.reduce((max, [key]) => typeof key === 'number' ? Math.max(max, key) : max, 0),
+              }));
+              resolve({ name, data, generated });
             } catch { resolve(null); }
           };
           for (const storeName of names) {
@@ -142,13 +146,36 @@ async function readSite(origin) {
   return result;
 }
 
+// Clearing records does not reset IndexedDB's key generator. Read its
+// actual next value from Chromium without writing to the source. Reject a
+// database as a unit if metadata is unavailable or inconsistent with its rows.
+async function withGenerators(call, origin, databases, current) {
+  const ready = [];
+  for (const { name, data, generated } of databases) {
+    if (!current()) return [];
+    try {
+      const generators = await Promise.all(generated.map(async store => {
+        const { entriesCount, keyGeneratorValue } = await call('IndexedDB.getMetadata', {
+          securityOrigin: origin, databaseName: name, objectStoreName: store.name,
+        });
+        if (entriesCount !== store.count || !Number.isSafeInteger(keyGeneratorValue) ||
+            keyGeneratorValue <= store.highest) return null;
+        return [store.name, keyGeneratorValue];
+      }));
+      if (!generators.includes(null)) ready.push({ data, generators });
+    } catch { /* Leave this database out and continue with the others. */ }
+  }
+  return ready;
+}
+
 // Runs in Blood's storage sibling. Each new database and all of its rows
 // commit in a single native version-change transaction. Never change an
 // existing database, even if a target is accidentally reused.
 async function initializeSite(origin, databases) {
   if (self !== top || self.origin !== origin || (await indexedDB.databases()).length) return false;
-  for (const data of databases) {
+  for (const { data, generators } of databases) {
     const { name, version, stores } = JSON.parse(data);
+    const nextKeys = new Map(generators);
     await new Promise(resolve => {
       const request = indexedDB.open(name, version);
       request.onupgradeneeded = event => {
@@ -157,6 +184,18 @@ async function initializeSite(origin, databases) {
         try {
           for (const { name, keyPath, autoIncrement, indexes, rows } of stores) {
             const store = request.result.createObjectStore(name, { keyPath, autoIncrement });
+            if (autoIncrement) {
+              const next = nextKeys.get(name);
+              if (!Number.isSafeInteger(next) || next < 1) return tx.abort();
+              // Advance the empty store before creating indexes or adding
+              // real records. The temporary key never leaves this transaction.
+              if (next > 1) {
+                const key = next - 1;
+                if (keyPath === null) store.add({}, key);
+                else store.add(keyPath.split('.').reduceRight((value, part) => ({ [part]: value }), key));
+                store.delete(key);
+              }
+            }
             for (const index of indexes) store.createIndex(index.name, index.keyPath, index);
             for (const [key, value] of rows) {
               if (keyPath === null) store.add(value, key);
@@ -207,7 +246,8 @@ async function startDatabases(page, current) {
   const data = await optionalRead(async () => {
     const { frameTree } = await chromium.call('Page.getFrameTree');
     if (frameTree.frame.securityOrigin !== origin || !current()) return;
-    return isolated(chromium.call, frameTree.frame.id, readSite, [origin]);
+    const databases = await isolated(chromium.call, frameTree.frame.id, readSite, [origin]);
+    if (databases?.length) return withGenerators(chromium.call, origin, databases, current);
   });
   if (!Array.isArray(data) || !data.length || !current()) return;
   await blood.call('Page.enable');

@@ -62,7 +62,9 @@ also initializes two independent copies before loading the site.
   entries are skipped.
 - **IndexedDB** comes from the same origin in the same persistent profile.
   Blood recreates small databases with JSON-compatible keys and values,
-  including their versions, stores and indexes. Databases with unsupported
+  including their versions, stores, indexes and next auto-increment keys.
+  If the next key cannot be verified, Murshid skips the database to avoid
+  reusing deleted identifiers. Databases with unsupported
   values such as files, binary data or device keys are skipped as a whole.
   Murshid examines up to 16 databases with a combined budget of 1,024
   records and 2 MiB. Large schemas and slow or blocked reads can be skipped.
