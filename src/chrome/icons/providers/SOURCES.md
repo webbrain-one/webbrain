@@ -69,6 +69,7 @@ Most brand marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons)
 | haryai | HaryAI official logo mark (haryai.com/brand/mark.svg) |
 | bitcoin-com-ai, dagon, lutheos, refuseless, routerhub | WebBrain-authored geometric brand marks |
 | morse | [Morse official icon](https://trymorse.ai/brand/favicon.svg) |
+| colibri | [Colibri official app icon](https://github.com/JustVugg/colibri/raw/main/assets/colibri-icon.svg) (JustVugg/colibri, Apache 2.0; dark background tile removed for a transparent mark) |
 
 Brand trademarks remain property of their owners; used only for provider identification in the settings UI.
 
