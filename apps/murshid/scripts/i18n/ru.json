@@ -71,21 +71,9 @@
       "en": "A dual-engine,<br>AI-native<br>browser.",
       "ru": "Браузер с ИИ<br>и двумя<br>движками."
     },
-    "hero.session.title": {
-      "en": "Session sharing",
-      "ru": "Общий сеанс"
-    },
-    "hero.session.text": {
-      "en": "Let WebBrain use your Chromium session to read signed-in pages on sites you choose.",
-      "ru": "На выбранных сайтах WebBrain может читать страницы с авторизацией через ваш сеанс Chromium."
-    },
-    "hero.view.title": {
-      "en": "View with Blood",
-      "ru": "Посмотреть в Blood"
-    },
-    "hero.view.text": {
-      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
-      "ru": "Продолжайте работу на том же сайте в Blood Browser с сеансом Chromium. В любой момент можно перейти в гостевой режим."
+    "hero.lede": {
+      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>.",
+      "ru": "Читайте в <strong>Chromium</strong>, пока WebBrain проверяет другие источники в <strong>Blood Browser</strong>."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -132,8 +120,8 @@
       "ru": "Murshid в работе"
     },
     "shot.bloodDetail": {
-      "en": "Open this page in Blood with your Chromium session, or browse as a guest.",
-      "ru": "Откройте страницу в Blood с сеансом Chromium или в гостевом режиме."
+      "en": "With session sharing, WebBrain can use your Chromium sign-in on sites you choose. You can also browse as a guest.",
+      "ru": "Общий сеанс позволяет WebBrain читать страницы, требующие входа, на выбранных вами сайтах. Можно также открыть сайт как гость."
     },
     "shot.blood": {
       "en": "Blood",

@@ -71,21 +71,9 @@
       "en": "A dual-engine,<br>AI-native<br>browser.",
       "ku": "Gerokek bi<br>du motoran û<br>hişê çêkirî."
     },
-    "hero.session.title": {
-      "en": "Session sharing",
-      "ku": "Parvekirina danişînê"
-    },
-    "hero.session.text": {
-      "en": "Let WebBrain use your Chromium session to read signed-in pages on sites you choose.",
-      "ku": "Li malperên hilbijartî WebBrain dikare bi danişîna te ya Chromium rûpelên ku têketin dixwazin bixwîne."
-    },
-    "hero.view.title": {
-      "en": "View with Blood",
-      "ku": "Bi Blood bibîne"
-    },
-    "hero.view.text": {
-      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
-      "ku": "Bi danişîna Chromium di Blood Browser de li heman malperê bigere. Her dem dikarî bibî mêvan."
+    "hero.lede": {
+      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>.",
+      "ku": "Tu di <strong>Chromium</strong> de xwendinê bidomîne dema ku WebBrain di <strong>Blood Browser</strong> de çavkaniyên din kontrol dike."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -132,8 +120,8 @@
       "ku": "Murshid kar dike"
     },
     "shot.bloodDetail": {
-      "en": "Open this page in Blood with your Chromium session, or browse as a guest.",
-      "ku": "Vê rûpelê di Blood de bi danişîna xwe ya Chromium an wek mêvan veke."
+      "en": "With session sharing, WebBrain can use your Chromium sign-in on sites you choose. You can also browse as a guest.",
+      "ku": "Bi parvekirina danişînê, WebBrain dikare li malperên ku hûn hilbijêrin rûpelên ku têketin dixwazin bixwîne. Hûn dikarin wek mêvan jî bigerin."
     },
     "shot.blood": {
       "en": "Blood",

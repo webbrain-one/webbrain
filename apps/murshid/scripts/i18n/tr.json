@@ -71,21 +71,9 @@
       "en": "A dual-engine,<br>AI-native<br>browser.",
       "tr": "Çift motorlu<br>yapay zekâ<br>tarayıcısı."
     },
-    "hero.session.title": {
-      "en": "Session sharing",
-      "tr": "Oturum paylaşımı"
-    },
-    "hero.session.text": {
-      "en": "Let WebBrain use your Chromium session to read signed-in pages on sites you choose.",
-      "tr": "WebBrain, izin verdiğiniz sitelerde Chromium oturumunuzla arka planda araştırma yapabilir."
-    },
-    "hero.view.title": {
-      "en": "View with Blood",
-      "tr": "Blood’la gör"
-    },
-    "hero.view.text": {
-      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
-      "tr": "Chromium’da giriş yaptığınız sitede Blood Browser ile gezinmeye devam edin. Dilediğinizde Misafir’e geçin."
+    "hero.lede": {
+      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>.",
+      "tr": "Siz <strong>Chromium</strong> sekmenizde okumaya devam ederken WebBrain diğer kaynakları <strong>Blood Browser</strong> ile inceler."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -132,8 +120,8 @@
       "tr": "Murshid iş başında"
     },
     "shot.bloodDetail": {
-      "en": "Open this page in Blood with your Chromium session, or browse as a guest.",
-      "tr": "Bu sayfayı Blood’da Chromium oturumunuzla veya misafir olarak açın."
+      "en": "With session sharing, WebBrain can use your Chromium sign-in on sites you choose. You can also browse as a guest.",
+      "tr": "Oturum paylaşımıyla WebBrain, izin verdiğiniz sitelerde giriş gerektiren sayfaları okuyabilir. Misafir olarak da gezinebilirsiniz."
     },
     "shot.blood": {
       "en": "Blood",

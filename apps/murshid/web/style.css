@@ -284,35 +284,6 @@ html:is(:lang(ka), :lang(az), :lang(el), :lang(ro)) { --h1-fit: 11.6cqi; }
   text-wrap: balance;
 }
 html:is(:lang(ka), :lang(hi), :lang(el)) .hero h1 { line-height: 1.12; }
-.engine-features {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 26px;
-  margin: 30px 0 28px;
-  max-width: 590px;
-}
-.engine-features a {
-  min-width: 0;
-  padding-top: 13px;
-  border-top: 1px solid color-mix(in srgb, currentColor 40%, transparent);
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-.engine-features h2 {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  font: 600 clamp(18px, 3.6cqi, 22px)/1.25 var(--sans);
-  margin: 0 0 8px;
-}
-.engine-features svg { flex: none; width: 1.05em; height: 1.05em; }
-.engine-features p { font-size: 16px; line-height: 1.5; margin: 0; }
-.engine-features a:is(:hover, :focus-visible) { border-color: currentColor; }
-.engine-features a:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: 4px; }
-@container (max-width: 465px) {
-  .engine-features { grid-template-columns: 1fr; gap: 16px; margin-block: 24px; }
-  .engine-features h2 { margin-bottom: 5px; }
-}
 #engines :is(#view-with-blood, #session-sharing) { scroll-margin-top: 120px; }
 #engines :target { background: rgba(217, 174, 85, .18); outline: 6px solid rgba(217, 174, 85, .18); }
 .preview-note { max-width: 56ch; margin: 16px 0 0; font-size: 14px; line-height: 1.5; }

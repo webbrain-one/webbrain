@@ -71,21 +71,9 @@
       "en": "A dual-engine,<br>AI-native<br>browser.",
       "hi": "दो इंजन वाला<br>एआई के लिए<br>बना ब्राउज़र"
     },
-    "hero.session.title": {
-      "en": "Session sharing",
-      "hi": "सत्र साझा करें"
-    },
-    "hero.session.text": {
-      "en": "Let WebBrain use your Chromium session to read signed-in pages on sites you choose.",
-      "hi": "चुनी हुई साइटों पर WebBrain आपके Chromium सत्र से वे पेज पढ़ सकता है जिनके लिए लॉगिन ज़रूरी है।"
-    },
-    "hero.view.title": {
-      "en": "View with Blood",
-      "hi": "Blood में देखें"
-    },
-    "hero.view.text": {
-      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
-      "hi": "अपने Chromium सत्र के साथ Blood Browser में उसी साइट पर ब्राउज़ करना जारी रखें। कभी भी अतिथि मोड चुनें।"
+    "hero.lede": {
+      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>.",
+      "hi": "आप <strong>Chromium</strong> में पढ़ते रहें और WebBrain को <strong>Blood Browser</strong> में दूसरे स्रोत जाँचने दें।"
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -132,8 +120,8 @@
       "hi": "काम करते Murshid"
     },
     "shot.bloodDetail": {
-      "en": "Open this page in Blood with your Chromium session, or browse as a guest.",
-      "hi": "इस पेज को Blood में अपने Chromium सत्र के साथ खोलें या अतिथि के रूप में ब्राउज़ करें।"
+      "en": "With session sharing, WebBrain can use your Chromium sign-in on sites you choose. You can also browse as a guest.",
+      "hi": "सत्र साझा करने पर WebBrain आपकी चुनी हुई साइटों पर वे पेज पढ़ सकता है जिनके लिए साइन इन ज़रूरी है। आप अतिथि के रूप में भी ब्राउज़ कर सकते हैं।"
     },
     "shot.blood": {
       "en": "Blood",

@@ -71,21 +71,9 @@
       "en": "A dual-engine,<br>AI-native<br>browser.",
       "ka": "ორი ძრავა და<br>ხელოვნური ინტელექტი<br>ერთ ბრაუზერში."
     },
-    "hero.session.title": {
-      "en": "Session sharing",
-      "ka": "სესიის გაზიარება"
-    },
-    "hero.session.text": {
-      "en": "Let WebBrain use your Chromium session to read signed-in pages on sites you choose.",
-      "ka": "არჩეულ საიტებზე WebBrain თქვენი Chromium სესიით წაიკითხავს გვერდებს, რომლებიც შესვლას მოითხოვს."
-    },
-    "hero.view.title": {
-      "en": "View with Blood",
-      "ka": "Blood-ით ნახვა"
-    },
-    "hero.view.text": {
-      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
-      "ka": "განაგრძეთ იმავე საიტის დათვალიერება Blood Browser-ში Chromium-ის სესიით. სურვილის შემთხვევაში გადადით სტუმრის რეჟიმში."
+    "hero.lede": {
+      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>.",
+      "ka": "იკითხეთ <strong>Chromium</strong>-ში, სანამ WebBrain სხვა წყაროებს <strong>Blood Browser</strong>-ით ამოწმებს."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -132,8 +120,8 @@
       "ka": "Murshid მუშაობაში"
     },
     "shot.bloodDetail": {
-      "en": "Open this page in Blood with your Chromium session, or browse as a guest.",
-      "ka": "გახსენით ეს გვერდი Blood-ში Chromium-ის სესიით ან სტუმრის რეჟიმში."
+      "en": "With session sharing, WebBrain can use your Chromium sign-in on sites you choose. You can also browse as a guest.",
+      "ka": "გაუზიარეთ WebBrain-ს Chromium-ის სესია არჩეულ საიტებზე ან გამოიყენეთ სტუმრის რეჟიმი."
     },
     "shot.blood": {
       "en": "Blood",

@@ -71,21 +71,9 @@
       "en": "A dual-engine,<br>AI-native<br>browser.",
       "he": "דפדפן עם שני מנועים<br>שתוכנן לבינה<br>מלאכותית"
     },
-    "hero.session.title": {
-      "en": "Session sharing",
-      "he": "שיתוף החיבור"
-    },
-    "hero.session.text": {
-      "en": "Let WebBrain use your Chromium session to read signed-in pages on sites you choose.",
-      "he": "באתרים שתבחרו, WebBrain יכול לקרוא דפים הדורשים כניסה באמצעות החיבור שלכם ב־Chromium."
-    },
-    "hero.view.title": {
-      "en": "View with Blood",
-      "he": "הצגה באמצעות Blood"
-    },
-    "hero.view.text": {
-      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
-      "he": "המשיכו לגלוש באותו אתר ב־Blood Browser עם החיבור ל־Chromium. אפשר לעבור למצב אורח בכל עת."
+    "hero.lede": {
+      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>.",
+      "he": "אפשר להמשיך לקרוא ב־<strong>Chromium</strong> בזמן ש־WebBrain בודק מקורות נוספים ב־<strong>Blood Browser</strong>."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -132,8 +120,8 @@
       "he": "Murshid בעבודה"
     },
     "shot.bloodDetail": {
-      "en": "Open this page in Blood with your Chromium session, or browse as a guest.",
-      "he": "פתחו את הדף ב־Blood עם החיבור שלכם ל־Chromium או גלשו כאורחים."
+      "en": "With session sharing, WebBrain can use your Chromium sign-in on sites you choose. You can also browse as a guest.",
+      "he": "שיתוף החיבור מאפשר ל־WebBrain לקרוא דפים שדורשים כניסה לחשבון באתרים שתבחרו. אפשר גם לגלוש כאורחים."
     },
     "shot.blood": {
       "en": "Blood",

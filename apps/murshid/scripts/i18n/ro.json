@@ -71,21 +71,9 @@
       "en": "A dual-engine,<br>AI-native<br>browser.",
       "ro": "Un browser cu<br>două motoare<br>și AI integrat."
     },
-    "hero.session.title": {
-      "en": "Session sharing",
-      "ro": "Sesiune partajată"
-    },
-    "hero.session.text": {
-      "en": "Let WebBrain use your Chromium session to read signed-in pages on sites you choose.",
-      "ro": "WebBrain poate folosi sesiunea ta Chromium pentru a citi pagini care cer autentificare pe site-urile alese."
-    },
-    "hero.view.title": {
-      "en": "View with Blood",
-      "ro": "Vezi cu Blood"
-    },
-    "hero.view.text": {
-      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
-      "ro": "Continuă să navighezi pe același site în Blood Browser cu sesiunea din Chromium. Poți trece oricând la modul vizitator."
+    "hero.lede": {
+      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>.",
+      "ro": "Continuați să citiți în <strong>Chromium</strong> în timp ce WebBrain verifică alte surse în <strong>Blood Browser</strong>."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -132,8 +120,8 @@
       "ro": "Murshid în acțiune"
     },
     "shot.bloodDetail": {
-      "en": "Open this page in Blood with your Chromium session, or browse as a guest.",
-      "ro": "Deschide pagina în Blood cu sesiunea din Chromium sau navighează ca vizitator."
+      "en": "With session sharing, WebBrain can use your Chromium sign-in on sites you choose. You can also browse as a guest.",
+      "ro": "Cu o sesiune partajată, WebBrain poate citi pagini care cer autentificare pe site-urile alese de dvs. Puteți naviga și ca vizitator."
     },
     "shot.blood": {
       "en": "Blood",

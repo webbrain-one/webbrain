@@ -72,21 +72,9 @@
       "en": "A dual-engine,<br>AI-native<br>browser.",
       "fa": "مرورگری با دو موتور<br>طراحی‌شده برای<br>هوش مصنوعی"
     },
-    "hero.session.title": {
-      "en": "Session sharing",
-      "fa": "اشتراک نشست"
-    },
-    "hero.session.text": {
-      "en": "Let WebBrain use your Chromium session to read signed-in pages on sites you choose.",
-      "fa": "در سایت‌های منتخب، WebBrain با نشست Chromium شما صفحاتی را می‌خواند که نیاز به ورود دارند."
-    },
-    "hero.view.title": {
-      "en": "View with Blood",
-      "fa": "نمایش با Blood"
-    },
-    "hero.view.text": {
-      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
-      "fa": "در Blood Browser با نشست Chromium به مرور همان سایت ادامه دهید. هر زمان خواستید به حالت مهمان بروید."
+    "hero.lede": {
+      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>.",
+      "fa": "در <strong>Chromium</strong> به خواندن ادامه دهید تا WebBrain منابع دیگر را با <strong>Blood Browser</strong> بررسی کند."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -133,8 +121,8 @@
       "fa": "Murshid در حال کار"
     },
     "shot.bloodDetail": {
-      "en": "Open this page in Blood with your Chromium session, or browse as a guest.",
-      "fa": "این صفحه را در Blood با نشست Chromium باز کنید یا به‌عنوان مهمان مرور کنید."
+      "en": "With session sharing, WebBrain can use your Chromium sign-in on sites you choose. You can also browse as a guest.",
+      "fa": "با اشتراک نشست، WebBrain می‌تواند در سایت‌های انتخابی شما صفحه‌هایی را بخواند که نیاز به ورود دارند. می‌توانید به‌عنوان مهمان هم مرور کنید."
     },
     "shot.blood": {
       "en": "Blood",
