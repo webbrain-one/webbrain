@@ -16,15 +16,6 @@ server.listen(0, '127.0.0.1', () => {
       fs.writeFileSync(path.join(profile, 'murshid-settings.json'), JSON.stringify({ startCompanion: false }));
       const env = { ...process.env, MURSHID_PROFILE: profile, MURSHID_TEST_CDP_PORT: String(port) };
       delete env.MURSHID_COMPANION;
-      if (env.MURSHID_TEST_BLOOD === '1') {
-        // MV3 workers cannot dynamically import modules. Exercise the actual
-        // extension module through a test-only binding in a disposable copy.
-        env.MURSHID_WEBBRAIN_DIR = path.join(profile, 'test-extension');
-        fs.cpSync(path.resolve(__dirname, '../../../src/chrome'), env.MURSHID_WEBBRAIN_DIR,
-          { recursive: true, mode: fs.constants.COPYFILE_FICLONE });
-        fs.appendFileSync(path.join(env.MURSHID_WEBBRAIN_DIR, 'src/background.js'),
-          "\nimport { researchUrl as smokeRead } from './network/network-tools.js';\nglobalThis.testResearchUrl = smokeRead;\n");
-      }
       const result = spawnSync(require('electron'), [`--remote-debugging-port=${port}`, path.join(__dirname, 'open-events-smoke.cjs')], {
         env, stdio: 'inherit', timeout: 70000,
       });

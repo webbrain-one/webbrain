@@ -106,20 +106,6 @@ const waitFor = async (condition) => {
         id: crypto.randomUUID(), sourceTabId: ${ordinaryTab.id}, url: 'https://example.com/'
       })`);
       assert.equal(await readPublic(), undefined, 'no Blood sites by default');
-      if (process.env.MURSHID_TEST_BLOOD === '1') {
-        const before = urls();
-        ctx.blood.setSite('https://example.com', true);
-        const page = await evaluate(`testResearchUrl('https://example.com/', { sourceTabId: ${ordinaryTab.id} })`);
-        assert.equal(page?.success, true, page?.error);
-        assert.equal(page.title, 'Example Domain');
-        assert.equal(page.retrieval, 'headless');
-        assert.equal(page.engine, 'Blood Browser');
-        assert.equal(page.browserCookiesShared, false);
-        assert.equal(page.backgroundTabOpened, false);
-        assert.deepEqual(urls(), before, 'the worker read must not open or navigate a Chromium tab');
-        ctx.blood.setSite('https://example.com', false);
-        console.log('Blood Browser read through the WebBrain service worker passed');
-      }
       const stagingSource = fs.readFileSync(path.join(__dirname, '../../../src/chrome/src/network/download-staging.js'), 'utf8').replace(/^export /gm, '');
       await evaluate(`(() => {
         globalThis.addressEvents = [];
@@ -388,6 +374,17 @@ const waitFor = async (condition) => {
       await waitFor(() => other.win.isDestroyed());
       console.log('Window close honors beforeunload');
     } finally { dialog.showMessageBoxSync = originalDialog; }
+    // Run the live Ask scenario last. Provider setup replaces worker
+    // state used by the offscreen identity tests above.
+    if (process.env.MURSHID_TEST_BLOOD === '1') {
+      const before = urls();
+      ctx.blood.setSite('https://example.com', true);
+      await require('./blood-ask.cjs')({ ctx, tab: ordinaryTab, waitFor });
+      assert.deepEqual(urls(), before, 'the worker read must not open or navigate a Chromium tab');
+      ctx.blood.setSite('https://example.com', false);
+      console.log('Blood Browser read through the WebBrain service worker passed');
+    }
+
     // Exercise the last-window decision with an offscreen window still alive.
     const { BrowserWindow } = require('electron');
     const offscreen = new BrowserWindow({ show: false });

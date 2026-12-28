@@ -9,7 +9,9 @@ continue a task. The two engines do not transfer live page state.
 The 0.1.12 installers use Chromium only. For this preview, [run the current
 source](../README.md#run-it) with npm's optional dependencies installed.
 Check **About Murshid** for a Blood Browser version. Use a regular, persistent
-profile. The list of approved sites starts empty.
+profile. Each profile has its own list of approved sites, initially empty.
+Local clients also need approval in that profile. Incognito windows have
+no access to the reader or site list.
 
 1. Open `murshid://settings` and find **Background research**.
 2. Add `https://example.com`. This approves the exact HTTPS origin, including
@@ -18,11 +20,12 @@ profile. The list of approved sites starts empty.
    of characters read. This checks the native engine without using a model.
 4. With WebBrain configured, focus the address bar in another tab and try
    `/ask Use research_url to read https://example.com/ and tell me which engine you used.`
+   If WebBrain asks for network access, review the destination before approving.
    When WebBrain uses that tool and Blood succeeds, the read reports
    **Blood Browser**. The current tab stays in place.
 5. While a read is active, the address bar shows **Blood** and a stop
-   button. Select it to cancel current Blood reads across regular windows
-   and local clients. Your site approvals stay in place.
+   button. Select it to cancel current Blood reads across this profile's
+   regular windows and local clients. Your site approvals stay in place.
 6. Remove the site in Settings to stop its active Blood reads and revoke
    access. Removing the last site turns off background research with Blood.
 
@@ -93,10 +96,14 @@ It takes text from the main article or body. Results can differ from a
 signed-in Chromium view. Each continuation reads the page again.
 
 Run the following checks in `apps/murshid`. The live checks contact
-`https://example.com/` and require a supported machine.
+`https://example.com/` and require a supported machine. The integration
+check uses a local simulated model in a disposable profile. It verifies
+that Ask sends the result back as untrusted content and leaves the
+original tab in place.
 
 ```sh
 npm test
+npm run test:profiles
 MURSHID_TEST_BLOOD=1 node --test test/blood.test.cjs
 MURSHID_TEST_BLOOD=1 npm run test:integration
 MURSHID_TEST_BLOOD=1 npm run test:workspace

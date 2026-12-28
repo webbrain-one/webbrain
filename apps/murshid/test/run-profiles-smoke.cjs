@@ -83,7 +83,8 @@ async function main() {
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const base = env.MURSHID_TEST_URL = 'http://127.0.0.1:' + server.address().port;
-  settings(root, { searchEngine: 'kagi', mcpEnabled: true, mcpApprovedClients: { legacy: { decision: 'allow' } } });
+  settings(root, { searchEngine: 'kagi', mcpEnabled: true, mcpApprovedClients: { legacy: { decision: 'allow' } },
+    bloodSites: ['https://example.com'] });
   fs.writeFileSync(path.join(root, 'murshid-permissions.json'),
     JSON.stringify({ version: 1, entries: { [base + ' notifications']: true } }));
   fs.writeFileSync(path.join(root, 'murshid-history.json'),

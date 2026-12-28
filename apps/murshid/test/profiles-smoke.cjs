@@ -114,6 +114,7 @@ async function exercise() {
   assert.equal(ctx.history.entries.has(base + '/legacy'), !work);
   assert.equal(ctx.permissions.listForOrigin(base)[0]?.allowed, work ? (restart ? false : undefined) : true);
   assert.equal(Boolean(ctx.settings.get('mcpApprovedClients').legacy), !work);
+  assert.deepEqual(ctx.blood.sites, work ? [] : ['https://example.com'], 'research grants belong to one profile');
   if (!work && !restart) assert.equal(fs.existsSync(index), false, 'legacy startup needs no profile index');
 
   const loaded = tab => tab?.wc.getURL() === tab.url && !tab.wc.isLoading();
@@ -124,8 +125,11 @@ async function exercise() {
   await waitFor(() => site.wc.getURL() === url && loaded(site), 'fixture');
   const newWork = work && !restart;
   assert.deepEqual(await siteStorage(site.wc), newWork ? ['', null, null] : ['account=' + name, name, name]);
-  const ext = w.addTab({ url: ctx.newTabUrl() });
-  await waitFor(() => ext.wc.getURL() === ctx.newTabUrl() && loaded(ext), 'WebBrain tab');
+  // Use a stable extension document for the storage check. The new tab
+  // can replace itself during startup, destroying the test's script context.
+  const extensionUrl = `chrome-extension://${ctx.webBrainId}/src/ui/settings.html`;
+  const ext = w.addTab({ url: extensionUrl });
+  await waitFor(() => ext.wc.getURL() === extensionUrl && loaded(ext), 'WebBrain tab');
   const readExtension = () => ext.wc.executeJavaScript("chrome.storage.local.get('profileSmoke').then(v => v.profileSmoke)");
   assert.equal(await readExtension(), restart ? name : undefined, 'isolated extension storage');
   if (restart) return ctx.quit();
