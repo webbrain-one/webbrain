@@ -84,8 +84,8 @@
       "ka": "Blood-ით ნახვა"
     },
     "hero.view.text": {
-      "en": "Open the page in Blood Browser. Follow links, type and scroll without an AI assistant.",
-      "ka": "გახსენით გვერდი Blood Browser-ში. გადადით ბმულებზე, აკრიფეთ ტექსტი და გადაახვიეთ გვერდი AI-ის გარეშე."
+      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
+      "ka": "განაგრძეთ იმავე საიტის დათვალიერება Blood Browser-ში Chromium-ის სესიით. სურვილის შემთხვევაში გადადით სტუმრის რეჟიმში."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -832,8 +832,8 @@
       "ka": "ჩანართები, სესიები და მოქმედებები Chromium-ში რჩება. გასამოწმებლად ან საქმის გასაგრძელებლად წყარო იქ გახსენით."
     },
     "engines.view": {
-      "en": "Click <strong>Blood</strong> in the address bar or choose <strong>New Blood window</strong> from the menu. Browse public HTTPS sites in a separate session that ends when you close the window. <strong>Tab snapshot</strong> shows a local copy of the original Chromium page. Select <strong>Browse</strong> to return to the live page.",
-      "ka": "მისამართის ზოლში დააჭირეთ <strong>Blood</strong> ან მენიუში აირჩიეთ <strong>Blood-ის ახალი ფანჯარა</strong>. დაათვალიერეთ საჯარო HTTPS საიტები ცალკე სესიაში, რომელიც ფანჯრის დახურვისას დასრულდება. <strong>ჩანართის სურათი</strong> აჩვენებს Chromium-ის საწყისი გვერდის ლოკალურ ასლს. ცოცხალ გვერდზე დასაბრუნებლად აირჩიეთ <strong>დათვალიერება</strong>."
+      "en": "Click <strong>Blood</strong> on a signed-in tab. Blood uses your Chromium session on that site for cookie-based logins. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "ka": "ჩანართში, სადაც შესული ხართ, დააჭირეთ <strong>Blood</strong>. ქუქიებით შესვლისას Blood იმავე საიტზე Chromium-ის სესიას იყენებს. დააჭირეთ <strong>Chromium</strong> და აირჩიეთ <strong>სტუმარი</strong> რეჟიმი. სხვა საიტები და Blood-ის ახალი ფანჯრები სტუმრის რეჟიმში იხსნება. <strong>ჩანართის სურათი</strong> აჩვენებს საწყისი გვერდის ადგილობრივ ასლს."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

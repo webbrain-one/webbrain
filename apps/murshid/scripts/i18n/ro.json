@@ -84,8 +84,8 @@
       "ro": "Vezi cu Blood"
     },
     "hero.view.text": {
-      "en": "Open the page in Blood Browser. Follow links, type and scroll without an AI assistant.",
-      "ro": "Deschide pagina în Blood Browser. Urmează linkuri, scrie și derulează fără un asistent AI."
+      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
+      "ro": "Continuă să navighezi pe același site în Blood Browser cu sesiunea din Chromium. Poți trece oricând la modul vizitator."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -832,8 +832,8 @@
       "ro": "Filele, sesiunile și acțiunile rămân în Chromium. Deschideți o sursă acolo pentru a o verifica sau a prelua sarcina."
     },
     "engines.view": {
-      "en": "Click <strong>Blood</strong> in the address bar or choose <strong>New Blood window</strong> from the menu. Browse public HTTPS sites in a separate session that ends when you close the window. <strong>Tab snapshot</strong> shows a local copy of the original Chromium page. Select <strong>Browse</strong> to return to the live page.",
-      "ro": "Apasă pe <strong>Blood</strong> în bara de adrese sau alege <strong>Fereastră Blood nouă</strong> din meniu. Navighează pe site-uri HTTPS publice într-o sesiune separată care se încheie când închizi fereastra. <strong>Captura filei</strong> arată o copie locală a paginii originale din Chromium. Alege <strong>Navigare</strong> pentru a reveni la pagina activă."
+      "en": "Click <strong>Blood</strong> on a signed-in tab. Blood uses your Chromium session on that site for cookie-based logins. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "ro": "Apasă <strong>Blood</strong> în fila în care te-ai autentificat. Dacă autentificarea folosește cookie-uri, Blood utilizează sesiunea Chromium pe acel site. Apasă <strong>Chromium</strong> pentru a trece la modul <strong>Vizitator</strong>. Alte site-uri și ferestrele Blood noi pornesc în modul vizitator. <strong>Captura filei</strong> arată o copie locală a paginii originale."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

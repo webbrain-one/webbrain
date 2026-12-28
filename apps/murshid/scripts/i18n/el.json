@@ -84,8 +84,8 @@
       "el": "Προβολή με Blood"
     },
     "hero.view.text": {
-      "en": "Open the page in Blood Browser. Follow links, type and scroll without an AI assistant.",
-      "el": "Ανοίξτε τη σελίδα στο Blood Browser. Ακολουθήστε συνδέσμους, γράψτε και κάντε κύλιση χωρίς βοήθεια από AI."
+      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
+      "el": "Συνεχίστε στον ίδιο ιστότοπο με το Blood Browser και τη συνεδρία Chromium. Επιλέξτε τη λειτουργία επισκέπτη όποτε θέλετε."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -832,8 +832,8 @@
       "el": "Οι καρτέλες, οι συνδέσεις και οι ενέργειές σας παραμένουν στο Chromium. Ανοίξτε εκεί μια πηγή για να την ελέγξετε ή να αναλάβετε την εργασία."
     },
     "engines.view": {
-      "en": "Click <strong>Blood</strong> in the address bar or choose <strong>New Blood window</strong> from the menu. Browse public HTTPS sites in a separate session that ends when you close the window. <strong>Tab snapshot</strong> shows a local copy of the original Chromium page. Select <strong>Browse</strong> to return to the live page.",
-      "el": "Πατήστε <strong>Blood</strong> στη γραμμή διευθύνσεων ή επιλέξτε <strong>Νέο παράθυρο Blood</strong> από το μενού. Περιηγηθείτε σε δημόσιους ιστοτόπους HTTPS σε ξεχωριστή συνεδρία που λήγει με το κλείσιμο του παραθύρου. Το <strong>Στιγμιότυπο καρτέλας</strong> δείχνει τοπικό αντίγραφο της αρχικής σελίδας του Chromium. Επιλέξτε <strong>Περιήγηση</strong> για επιστροφή στη ζωντανή σελίδα."
+      "en": "Click <strong>Blood</strong> on a signed-in tab. Blood uses your Chromium session on that site for cookie-based logins. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "el": "Πατήστε <strong>Blood</strong> στην καρτέλα όπου συνδεθήκατε. Για συνδέσεις μέσω cookie το Blood χρησιμοποιεί τη συνεδρία Chromium στον ίδιο ιστότοπο. Πατήστε <strong>Chromium</strong> για μετάβαση σε λειτουργία <strong>Επισκέπτης</strong>. Οι άλλοι ιστότοποι και τα νέα παράθυρα Blood ανοίγουν ως επισκέπτης. Το <strong>Στιγμιότυπο καρτέλας</strong> δείχνει τοπικό αντίγραφο της αρχικής σελίδας."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

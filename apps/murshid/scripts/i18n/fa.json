@@ -85,8 +85,8 @@
       "fa": "نمایش با Blood"
     },
     "hero.view.text": {
-      "en": "Open the page in Blood Browser. Follow links, type and scroll without an AI assistant.",
-      "fa": "صفحه را در Blood Browser باز کنید. بدون نیاز به هوش مصنوعی روی پیوندها کلیک کنید، بنویسید و صفحه را پیمایش کنید."
+      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
+      "fa": "در Blood Browser با نشست Chromium به مرور همان سایت ادامه دهید. هر زمان خواستید به حالت مهمان بروید."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -833,8 +833,8 @@
       "fa": "زبانه‌ها، نشست‌های کاربری و کارهای شما در Chromium می‌مانند. برای بررسی منبع یا ادامهٔ کار، آن را در Chromium باز کنید."
     },
     "engines.view": {
-      "en": "Click <strong>Blood</strong> in the address bar or choose <strong>New Blood window</strong> from the menu. Browse public HTTPS sites in a separate session that ends when you close the window. <strong>Tab snapshot</strong> shows a local copy of the original Chromium page. Select <strong>Browse</strong> to return to the live page.",
-      "fa": "در نوار نشانی روی <strong>Blood</strong> کلیک کنید یا از منو <strong>پنجرهٔ جدید Blood</strong> را انتخاب کنید. سایت‌های عمومی HTTPS را در نشستی جداگانه مرور کنید که با بستن پنجره پایان می‌یابد. <strong>تصویر زبانه</strong> نسخه‌ای محلی از صفحهٔ اصلی Chromium نشان می‌دهد. برای بازگشت به صفحهٔ زنده <strong>مرور</strong> را بزنید."
+      "en": "Click <strong>Blood</strong> on a signed-in tab. Blood uses your Chromium session on that site for cookie-based logins. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "fa": "در زبانه‌ای که وارد حساب شده‌اید، روی <strong>Blood</strong> کلیک کنید. اگر ورود با کوکی انجام شده باشد، Blood از نشست Chromium برای همان سایت استفاده می‌کند. برای رفتن به حالت <strong>مهمان</strong> روی <strong>Chromium</strong> کلیک کنید. سایت‌های دیگر و پنجره‌های جدید Blood در حالت مهمان باز می‌شوند. <strong>تصویر زبانه</strong> نسخه‌ای محلی از صفحهٔ اولیه نشان می‌دهد."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

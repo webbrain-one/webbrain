@@ -84,8 +84,8 @@
       "hi": "Blood में देखें"
     },
     "hero.view.text": {
-      "en": "Open the page in Blood Browser. Follow links, type and scroll without an AI assistant.",
-      "hi": "पेज को Blood Browser में खोलें। AI की मदद के बिना लिंक पर क्लिक करें, टाइप करें और स्क्रॉल करें।"
+      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
+      "hi": "अपने Chromium सत्र के साथ Blood Browser में उसी साइट पर ब्राउज़ करना जारी रखें। कभी भी अतिथि मोड चुनें।"
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -832,8 +832,8 @@
       "hi": "आपके टैब, साइन इन किए हुए सत्र और कार्रवाइयाँ Chromium में रहते हैं। खुद जाँचने या काम अपने हाथ में लेने के लिए स्रोत वहीं खोलें।"
     },
     "engines.view": {
-      "en": "Click <strong>Blood</strong> in the address bar or choose <strong>New Blood window</strong> from the menu. Browse public HTTPS sites in a separate session that ends when you close the window. <strong>Tab snapshot</strong> shows a local copy of the original Chromium page. Select <strong>Browse</strong> to return to the live page.",
-      "hi": "पता बार में <strong>Blood</strong> पर क्लिक करें या मेन्यू में <strong>नई Blood विंडो</strong> चुनें। सार्वजनिक HTTPS साइटों को एक अलग सत्र में ब्राउज़ करें। विंडो बंद होने पर सत्र समाप्त हो जाता है। <strong>टैब की झलक</strong> मूल Chromium पेज की स्थानीय कॉपी दिखाता है। लाइव पेज पर लौटने के लिए <strong>ब्राउज़ करें</strong> चुनें।"
+      "en": "Click <strong>Blood</strong> on a signed-in tab. Blood uses your Chromium session on that site for cookie-based logins. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "hi": "जिस टैब में आपने साइन इन किया है उसमें <strong>Blood</strong> पर क्लिक करें। कुकी से लॉगिन करने पर Blood उसी साइट के लिए आपका Chromium सत्र इस्तेमाल करता है। <strong>अतिथि</strong> मोड के लिए <strong>Chromium</strong> पर क्लिक करें। अन्य साइटें और नई Blood विंडो अतिथि मोड में खुलती हैं। <strong>टैब की झलक</strong> मूल पेज की स्थानीय कॉपी दिखाता है।"
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

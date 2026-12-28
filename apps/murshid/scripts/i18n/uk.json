@@ -84,8 +84,8 @@
       "uk": "Переглянути в Blood"
     },
     "hero.view.text": {
-      "en": "Open the page in Blood Browser. Follow links, type and scroll without an AI assistant.",
-      "uk": "Відкрийте сторінку в Blood Browser. Переходьте за посиланнями, вводьте текст і прокручуйте сторінку без допомоги ШІ."
+      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
+      "uk": "Продовжуйте перегляд того самого сайту в Blood Browser із сеансом Chromium. Щомиті можна перейти в гостьовий режим."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -832,8 +832,8 @@
       "uk": "Вкладки, сеанси й дії залишаються у Chromium. Відкрийте джерело там, щоб перевірити його або продовжити роботу самостійно."
     },
     "engines.view": {
-      "en": "Click <strong>Blood</strong> in the address bar or choose <strong>New Blood window</strong> from the menu. Browse public HTTPS sites in a separate session that ends when you close the window. <strong>Tab snapshot</strong> shows a local copy of the original Chromium page. Select <strong>Browse</strong> to return to the live page.",
-      "uk": "Натисніть <strong>Blood</strong> в адресному рядку або виберіть <strong>Нове вікно Blood</strong> у меню. Переглядайте відкриті HTTPS-сайти в окремому сеансі, який завершується із закриттям вікна. <strong>Знімок вкладки</strong> показує локальну копію початкової сторінки Chromium. Виберіть <strong>Перегляд</strong>, щоб повернутися до активної сторінки."
+      "en": "Click <strong>Blood</strong> on a signed-in tab. Blood uses your Chromium session on that site for cookie-based logins. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "uk": "Натисніть <strong>Blood</strong> на вкладці, де ви ввійшли в обліковий запис. Якщо вхід використовує файли cookie, Blood використовує сеанс Chromium для цього сайту. Натисніть <strong>Chromium</strong> для переходу в режим <strong>Гість</strong>. Інші сайти й нові вікна Blood відкриваються в гостьовому режимі. <strong>Знімок вкладки</strong> показує локальну копію початкової сторінки."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

@@ -527,8 +527,12 @@ resolved-address check has these limits:
   applicable session cookies. Chromium rejects redirects. Only the document
   goes to the offline Blood process. Local MCP `research_read` stays in guest mode. Failed
   reads do not retry with another engine. Manual Blood windows run a separate
-  sandboxed engine with temporary storage, outside WebBrain and MCP. User
-  navigation can cross public HTTPS origins. A private pipe carries live
+  sandboxed engine with temporary storage, outside WebBrain and MCP.
+  **View with Blood** grants the window first-party Chromium session use
+  on the exact source origin. Chromium owns the cookie jar, processes
+  Set-Cookie and can perform authenticated writes. The grant ends on
+  a switch to guest, cross-origin navigation or window close. Standalone
+  windows start as guests. A private pipe carries live
   viewport frames and input. The local renderer cannot issue arbitrary
   protocol commands. Blood remains experimental.
 - Other model-callable requests, such as skill HTTP tools and the download

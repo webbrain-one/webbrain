@@ -84,8 +84,8 @@
       "tr": "Blood’la gör"
     },
     "hero.view.text": {
-      "en": "Open the page in Blood Browser. Follow links, type and scroll without an AI assistant.",
-      "tr": "Sayfayı Blood Browser’da açın. Bağlantılara tıklayın, arama yapın ve gezin. Yapay zekâya gerek yok."
+      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
+      "tr": "Chromium’da giriş yaptığınız sitede Blood Browser ile gezinmeye devam edin. Dilediğinizde Misafir’e geçin."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -832,8 +832,8 @@
       "tr": "Sekmeleriniz, açık oturumlarınız ve işlemleriniz Chromium’da kalır. Bir kaynağı kendiniz kontrol etmek veya işi devralmak için Chromium’da açın."
     },
     "engines.view": {
-      "en": "Click <strong>Blood</strong> in the address bar or choose <strong>New Blood window</strong> from the menu. Browse public HTTPS sites in a separate session that ends when you close the window. <strong>Tab snapshot</strong> shows a local copy of the original Chromium page. Select <strong>Browse</strong> to return to the live page.",
-      "tr": "Adres çubuğundaki <strong>Blood</strong> düğmesine tıklayın veya menüden <strong>Yeni Blood penceresi</strong> seçeneğini açın. Herkese açık HTTPS sitelerinde ayrı bir oturumda gezinin. Pencereyi kapattığınızda oturum sona erer. <strong>Sekme görüntüsü</strong> ile ilk Chromium sayfasının yerel kopyasını görebilirsiniz. Canlı sayfaya dönmek için <strong>Gezin</strong>’i seçin."
+      "en": "Click <strong>Blood</strong> on a signed-in tab. Blood uses your Chromium session on that site for cookie-based logins. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "tr": "Giriş yaptığınız sekmede <strong>Blood</strong> düğmesine tıklayın. Çerezle giriş yapılan sitelerde Blood aynı site için Chromium oturumunuzu kullanır. <strong>Chromium</strong> düğmesine tıklayarak <strong>Misafir</strong> moduna geçebilirsiniz. Diğer siteler ve yeni Blood pencereleri misafir olarak açılır. <strong>Sekme görüntüsü</strong>, ilk sayfanın yerel kopyasını gösterir."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

@@ -23,9 +23,11 @@ address bar or choose **View with Blood** from a page’s context menu.
 Follow links, type, scroll and navigate in a separate Blood window. You can
 also start from **New Blood window** in the browser menu. No model is needed.
 
-Each live window has its own temporary session. **Tab snapshot** shows
-a local copy of the Chromium page, including content visible after sign-in.
-Return to **Browse** to pick up where you left off in Blood.
+**View with Blood** uses your Chromium session on the site you opened.
+For cookie-based logins you can usually keep browsing without signing in
+again. Click **Chromium** beside the address to reload as a **Guest**.
+New Blood windows and other sites use guest mode. **Tab snapshot** shows
+a read-only local copy of the original Chromium page.
 
 For background research add a trusted HTTPS site in **Settings → Background
 research**. Enable **Use Chromium session** separately for each site where

@@ -84,8 +84,8 @@
       "bg": "Преглед с Blood"
     },
     "hero.view.text": {
-      "en": "Open the page in Blood Browser. Follow links, type and scroll without an AI assistant.",
-      "bg": "Отворете страницата в Blood Browser. Следвайте връзки, пишете и превъртайте без помощта на ИИ."
+      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
+      "bg": "Продължете да разглеждате сайта в Blood Browser със сесията си от Chromium. Можете да преминете в режим на гост."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -832,8 +832,8 @@
       "bg": "Разделите, сесиите и действията ви остават в Chromium. Отворете източник там, за да го проверите или да поемете задачата."
     },
     "engines.view": {
-      "en": "Click <strong>Blood</strong> in the address bar or choose <strong>New Blood window</strong> from the menu. Browse public HTTPS sites in a separate session that ends when you close the window. <strong>Tab snapshot</strong> shows a local copy of the original Chromium page. Select <strong>Browse</strong> to return to the live page.",
-      "bg": "Натиснете <strong>Blood</strong> в адресната лента или изберете <strong>Нов прозорец на Blood</strong> от менюто. Разглеждайте публични HTTPS сайтове в отделна сесия, която приключва при затваряне на прозореца. <strong>Снимка на раздела</strong> показва локално копие на страницата от Chromium. Изберете <strong>Сърфиране</strong> за връщане към активната страница."
+      "en": "Click <strong>Blood</strong> on a signed-in tab. Blood uses your Chromium session on that site for cookie-based logins. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "bg": "Натиснете <strong>Blood</strong> в раздела, в който сте влезли. При вход с бисквитки Blood използва сесията ви от Chromium за този сайт. Натиснете <strong>Chromium</strong> за режим <strong>Гост</strong>. Другите сайтове и новите прозорци на Blood се отварят като гост. <strong>Снимка на раздела</strong> показва локално копие на оригиналната страница."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

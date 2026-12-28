@@ -84,8 +84,8 @@
       "he": "הצגה באמצעות Blood"
     },
     "hero.view.text": {
-      "en": "Open the page in Blood Browser. Follow links, type and scroll without an AI assistant.",
-      "he": "פתחו את הדף ב־Blood Browser. אפשר לעבור בין קישורים, להקליד ולגלול בלי עוזר בינה מלאכותית."
+      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
+      "he": "המשיכו לגלוש באותו אתר ב־Blood Browser עם החיבור ל־Chromium. אפשר לעבור למצב אורח בכל עת."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -832,8 +832,8 @@
       "he": "הכרטיסיות, החיבורים לחשבונות והפעולות שלך נשארים ב־Chromium. אפשר לפתוח בו מקור לבדיקה עצמאית או כדי לקחת לידיך את המשימה."
     },
     "engines.view": {
-      "en": "Click <strong>Blood</strong> in the address bar or choose <strong>New Blood window</strong> from the menu. Browse public HTTPS sites in a separate session that ends when you close the window. <strong>Tab snapshot</strong> shows a local copy of the original Chromium page. Select <strong>Browse</strong> to return to the live page.",
-      "he": "לחצו על <strong>Blood</strong> בשורת הכתובת או בחרו <strong>חלון Blood חדש</strong> בתפריט. גלשו באתרי HTTPS ציבוריים בהפעלה נפרדת שמסתיימת עם סגירת החלון. <strong>צילום הכרטיסייה</strong> מציג עותק מקומי של הדף המקורי ב־Chromium. בחרו <strong>גלישה</strong> כדי לחזור לדף הפעיל."
+      "en": "Click <strong>Blood</strong> on a signed-in tab. Blood uses your Chromium session on that site for cookie-based logins. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "he": "לחצו על <strong>Blood</strong> בכרטיסייה שבה התחברתם. בהתחברות באמצעות עוגיות Blood משתמש בחיבור ל־Chromium באותו אתר. לחצו על <strong>Chromium</strong> למעבר למצב <strong>אורח</strong>. אתרים אחרים וחלונות Blood חדשים נפתחים במצב אורח. <strong>צילום הכרטיסייה</strong> מציג עותק מקומי של הדף המקורי."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

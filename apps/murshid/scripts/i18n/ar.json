@@ -85,8 +85,8 @@
       "ar": "العرض عبر Blood"
     },
     "hero.view.text": {
-      "en": "Open the page in Blood Browser. Follow links, type and scroll without an AI assistant.",
-      "ar": "افتح الصفحة في Blood Browser وتصفّح الروابط واكتب ومرّر من دون مساعد ذكي."
+      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
+      "ar": "تابع تصفح الموقع نفسه في Blood Browser بجلسة Chromium. يمكنك التبديل إلى وضع الضيف متى شئت."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -833,8 +833,8 @@
       "ar": "تبقى علامات التبويب وجلسات تسجيل الدخول والإجراءات في Chromium. افتح المصدر هناك للتحقق منه بنفسك أو لتولي المهمة."
     },
     "engines.view": {
-      "en": "Click <strong>Blood</strong> in the address bar or choose <strong>New Blood window</strong> from the menu. Browse public HTTPS sites in a separate session that ends when you close the window. <strong>Tab snapshot</strong> shows a local copy of the original Chromium page. Select <strong>Browse</strong> to return to the live page.",
-      "ar": "انقر على <strong>Blood</strong> في شريط العناوين أو اختر <strong>نافذة Blood جديدة</strong> من القائمة. تصفّح مواقع HTTPS العامة في جلسة منفصلة تنتهي عند إغلاق النافذة. تعرض <strong>لقطة التبويب</strong> نسخة محلية من صفحة Chromium الأصلية. اختر <strong>تصفّح</strong> للعودة إلى الصفحة المباشرة."
+      "en": "Click <strong>Blood</strong> on a signed-in tab. Blood uses your Chromium session on that site for cookie-based logins. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "ar": "انقر على <strong>Blood</strong> في علامة التبويب التي سجلت الدخول فيها. يستخدم Blood جلسة Chromium لهذا الموقع إذا كان تسجيل الدخول يعتمد على ملفات تعريف الارتباط. انقر على <strong>Chromium</strong> للتبديل إلى وضع <strong>ضيف</strong>. تبدأ المواقع الأخرى ونوافذ Blood الجديدة بوضع الضيف. تعرض <strong>لقطة التبويب</strong> نسخة محلية من الصفحة الأصلية."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

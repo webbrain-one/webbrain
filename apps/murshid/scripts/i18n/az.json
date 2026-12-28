@@ -84,8 +84,8 @@
       "az": "Blood ilə bax"
     },
     "hero.view.text": {
-      "en": "Open the page in Blood Browser. Follow links, type and scroll without an AI assistant.",
-      "az": "Səhifəni Blood Browser ilə açın. Süni intellekt olmadan keçidlərə klikləyin, yazın və səhifəni sürüşdürün."
+      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
+      "az": "Chromium sessiyanızla eyni saytda Blood Browser ilə gəzməyə davam edin. İstədiyiniz vaxt qonaq rejiminə keçin."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -832,8 +832,8 @@
       "az": "Vərəqləriniz, açıq sessiyalarınız və əməliyyatlarınız Chromium-da qalır. Mənbəni özünüz yoxlamaq və ya işi davam etdirmək üçün orada açın."
     },
     "engines.view": {
-      "en": "Click <strong>Blood</strong> in the address bar or choose <strong>New Blood window</strong> from the menu. Browse public HTTPS sites in a separate session that ends when you close the window. <strong>Tab snapshot</strong> shows a local copy of the original Chromium page. Select <strong>Browse</strong> to return to the live page.",
-      "az": "Ünvan sətrində <strong>Blood</strong> düyməsinə basın və ya menyudan <strong>Yeni Blood pəncərəsi</strong> seçin. Açıq HTTPS saytlarında ayrıca sessiyada gəzin. Pəncərə bağlananda sessiya bitir. <strong>Vərəqin görüntüsü</strong> ilkin Chromium səhifəsinin yerli surətini göstərir. Canlı səhifəyə qayıtmaq üçün <strong>Gəzin</strong> seçin."
+      "en": "Click <strong>Blood</strong> on a signed-in tab. Blood uses your Chromium session on that site for cookie-based logins. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "az": "Hesabınıza daxil olduğunuz vərəqdə <strong>Blood</strong> düyməsinə basın. Kukilərlə giriş edilən saytda Blood Chromium sessiyanızdan istifadə edir. <strong>Chromium</strong> düyməsi ilə <strong>Qonaq</strong> rejiminə keçin. Digər saytlar və yeni Blood pəncərələri qonaq rejimində açılır. <strong>Vərəqin görüntüsü</strong> ilkin səhifənin yerli surətini göstərir."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

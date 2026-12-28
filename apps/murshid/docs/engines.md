@@ -11,26 +11,50 @@ profile. Private windows and temporary profiles have no Blood access.
 
 ## Browse with Blood
 
-1. Choose **New Blood window** in the browser menu or the macOS File menu.
-   Type a public HTTPS address or a search and press Enter. Search uses
-   your configured search provider. You can browse without setting up AI.
-2. To start from a Chromium page, click **Blood** in its address bar or
-   right-click the page and choose **View with Blood**. Blood loads that
-   address in a separate guest session. If the original address includes
-   a query or fragment, review it and press Enter to send the full address.
-3. Follow a link, type in a field or scroll. Use Back, Forward, Reload and
-   Stop in the Blood toolbar. Press Cmd/Ctrl+L for another address.
-   A link that requests a new window may open in the same window.
-4. **Tab snapshot** lets you compare the original Chromium page, including
-   signed-in content, with the live page. Select **Text** to read or copy
-   the snapshot. **Browse** returns to the live session. Navigating or
-   closing the source tab removes the snapshot option.
+1. Sign in to a trusted public HTTPS site in a regular Murshid tab. Click
+   **Blood** in the address bar or right-click the page and choose **View
+   with Blood**. If the address has a query or fragment, review the full
+   address and press Enter.
+2. **Chromium** beside the Blood address means this window can use that
+   site's Chromium session. Follow links, type, scroll and submit forms.
+   A cookie-based login usually carries over. The label indicates access
+   to the session. The site decides whether you are signed in.
+3. Click **Chromium** to reload as a **Guest**. On the original site, click
+   **Guest** to reconnect. Each switch starts a fresh Blood process and
+   clears the window's previous page history.
+4. Use Back, Forward, Reload and Stop or press Cmd/Ctrl+L to type an
+   address or search. Going to another origin, including a different
+   subdomain, ends Chromium access. Returning to the first site leaves
+   you in guest mode until you reconnect. A link that requests a new
+   window may open in the same window.
+5. **New Blood window** in the browser menu or macOS File menu starts
+   as a guest. Search uses your configured search provider.
+6. **Tab snapshot** compares the original Chromium document with the live
+   page. Choose **Text** to read or copy the snapshot. **Browse** returns
+   to the live page. Navigating or closing the original Chromium tab
+   removes the snapshot option. The live window remains independent.
 
-Each live window starts with an empty cookie jar. Blood handles network
-requests, layout, scripts, input and history. Closing the window discards
-its session. This window does not inherit Chromium sign-ins, extensions or
-background research permissions. Browsing does not grant WebBrain or MCP
-access to the site. A page you visit can still receive what you enter.
+### What the shared session covers
+
+The toolbar and context menu grant access to this window for the original
+HTTPS origin only. For the main document and first-party resources, Chromium
+makes requests with applicable profile cookies, including HttpOnly cookies.
+It also processes cookies sent by the site. Blood renders the responses
+and handles scripts, input and navigation. **Submitting a form, changing
+account settings or signing out can affect your Chromium account too.**
+Closing the Blood window ends its access and discards Blood's own session.
+
+Murshid does not export the cookie jar or copy local storage, passwords,
+browser extensions or login tokens to Blood. Iframes and other origins use
+Blood's own network. Sites that depend on JavaScript reading cookies,
+local storage, cross-site authentication or device-bound credentials may
+still request sign-in. File uploads and attachments are unsupported through
+the shared session. The limits are 2 MiB per request body and 8 MiB per
+response. Use your Chromium tab for unsupported actions.
+
+Opening a page in Blood grants no permission to WebBrain or MCP and does
+not require a model. The per-site **Use Chromium session** setting below
+controls background research independently.
 
 Blood is experimental. Use trusted public HTTPS pages. Some sites, video,
 downloads, pop-ups and browser dialogs may not work as they do in Chromium.
@@ -94,8 +118,8 @@ to the Blood worker.
   Sites that build their pages with JavaScript or keep sign-in tokens in
   local storage may show an incomplete page. Use **Tab snapshot** to
   compare with the page already open in Chromium.
-- Public Blood loads contact the website directly. Chromium extensions,
-  content blockers and proxy settings do not govern them. Blood enforces its
+- Guest requests contact the website directly. Chromium extensions,
+  content blockers and proxy settings do not govern these requests. Blood enforces its
   own origin and private-network checks. [Blood's security policy](https://github.com/context-dot-dev/blood-browser/blob/main/SECURITY.md)
   describes an experimental browser that has not had a security audit.
   Use trusted sites only.
@@ -126,7 +150,11 @@ Blood's stdio protocol in a sandbox without outbound network access.
 per window. The main process communicates over inherited pipes without
 opening a debugging port. The local window displays Blood’s live viewport
 and forwards pointer and keyboard input. Remote page code runs in Blood.
-The window has no general protocol or script execution API. Interactive
+The window has no general protocol or script execution API. A
+[site session](../app/blood/live-session.js) uses Chromium's network stack
+for eligible first-party requests. It checks each redirect separately,
+strips cookie headers from responses and aborts pending work on disconnect.
+Interactive
 navigation allows queries and fragments on public HTTPS sites. A DNS
 check for document requests supplements Blood’s own network restrictions.
 
@@ -139,7 +167,9 @@ Run the following checks in `apps/murshid`. The live checks contact
 `https://example.com/` and require a supported machine. The integration
 check uses a local simulated model in a disposable profile. It verifies
 that Ask sends the result back as untrusted content and leaves the
-original tab in place.
+original tab in place. The final check requires OpenSSL and creates an
+isolated, local HTTPS login fixture. It checks authenticated navigation,
+data requests, form submission and logout without using a personal account.
 
 ```sh
 npm test
@@ -147,4 +177,5 @@ npm run test:profiles
 MURSHID_TEST_BLOOD=1 node --test test/blood.test.cjs
 MURSHID_TEST_BLOOD=1 npm run test:integration
 MURSHID_TEST_BLOOD=1 npm run test:workspace
+node test/run-workspace-smoke.cjs --blood
 ```
