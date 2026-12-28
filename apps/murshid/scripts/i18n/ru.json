@@ -131,13 +131,49 @@
       "en": "Murshid at work",
       "ru": "Murshid в работе"
     },
+    "shot.bloodDetail": {
+      "en": "Open this page in Blood with your Chromium session, or browse as a guest.",
+      "ru": "Откройте страницу в Blood с сеансом Chromium или в гостевом режиме."
+    },
+    "shot.blood": {
+      "en": "Blood",
+      "ru": "Blood"
+    },
+    "shot.usageDetail": {
+      "en": "Open the gauge to see how much of each AI plan is left and when its limits reset.",
+      "ru": "Нажмите на индикатор, чтобы узнать остаток по каждому тарифу ИИ и время обновления лимитов."
+    },
+    "shot.usage": {
+      "en": "Subscriptions",
+      "ru": "Подписки"
+    },
+    "shot.profilesDetail": {
+      "en": "Keep work and personal tabs, history and sign-ins separate.",
+      "ru": "Храните рабочие и личные вкладки, историю и сеансы входа отдельно."
+    },
+    "shot.profiles": {
+      "en": "Profiles",
+      "ru": "Профили"
+    },
+    "shot.play": {
+      "en": "Play tour",
+      "ru": "Начать обзор"
+    },
+    "shot.pause": {
+      "en": "Pause tour",
+      "ru": "Приостановить обзор"
+    },
     "shot.alt": {
-      "en": "The Murshid browser on Windows. The Wikipedia article on the Mevlevi Order is open in a tab, and the WebBrain side panel beside it has read the whole page and is answering &quot;Summarize this page&quot; with a bulleted summary.",
-      "ru": "Браузер Murshid в Windows. Во вкладке открыта статья Википедии об ордене мевлеви, а боковая панель WebBrain рядом прочитала всю страницу и отвечает на «Summarize this page» («перескажи эту страницу») списком пунктов."
+      "en": "Murshid shows Wikipedia’s Mevlevi Order article beside a WebBrain summary. The toolbar shows Blood, 72% remaining and the Research profile.",
+      "ru": "В Murshid открыта статья Википедии об ордене Мевлеви, рядом — её краткое содержание от WebBrain. На панели видны Blood, остаток 72% и профиль Research."
+    },
+    "shot.close": {
+      "en": "Show full screenshot",
+      "ru": "Показать снимок целиком"
     },
     "shot.caption": {
-      "en": "A real capture of Murshid on Windows, asked to summarise the page it is on. Development preview build, on a fresh profile with no accounts.",
-      "ru": "Подлинный снимок экрана Murshid в Windows: его попросили пересказать открытую страницу. Сборка предварительной версии, на свежем профиле без аккаунтов."
+      "en": "Murshid on macOS with a sample profile, usage data and WebBrain summary.",
+      "ru": "Murshid на macOS. Профиль, данные об использовании и сводка WebBrain приведены для примера."
     },
     "carries.eyebrow": {
       "en": "What the guide carries",

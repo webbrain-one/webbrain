@@ -253,6 +253,55 @@
     }
   }
 
+  // The screenshot stays available without JS. Only an explicit Play starts
+  // the timer, and choosing a single feature holds it open for reading.
+  const tour = document.querySelector('#tour');
+  if (tour) {
+    const steps = [...tour.querySelectorAll('button[data-feature]')];
+    const overlay = tour.querySelector('.tour-overlay');
+    const play = tour.querySelector('.tour-play');
+    const close = tour.querySelector('.tour-close');
+    const copy = tour.querySelector('.tour-copy');
+    let current = -1;
+    let timer;
+
+    function show(index, playing = false) {
+      clearTimeout(timer);
+      const step = steps[index];
+      tour.classList.toggle('playing', playing && !!step);
+      steps.forEach((button) => button.setAttribute('aria-pressed', String(button === step)));
+      if (!step) {
+        if (document.activeElement === close) play.focus({ preventScroll: true });
+        tour.classList.remove('touring');
+        current = -1;
+        return;
+      }
+      if (current !== index) {
+        current = index;
+        overlay.dataset.feature = step.dataset.feature;
+        tour.classList.add('touring');
+        const title = document.createElement('h3');
+        title.textContent = step.textContent.trim();
+        const detail = document.createElement('p');
+        detail.textContent = step.dataset.detail;
+        copy.replaceChildren(title, detail);
+      }
+      if (playing) timer = setTimeout(() => show(index + 1, true), 5000);
+    }
+
+    play.addEventListener('click', () => show(Math.max(current, 0), !tour.classList.contains('playing')));
+    steps.forEach((button, i) => button.addEventListener('click', () => show(current === i ? -1 : i)));
+    close.addEventListener('click', () => show(-1));
+    tour.querySelector('.zoom-btn')?.addEventListener('click', () => show(-1));
+    tour.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') show(-1);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) show(current);
+    });
+    tour.querySelector('.tour-controls').hidden = false;
+  }
+
   // Hovering the red/yellow hero reveals a localized 3D tensor lattice with
   // random digits suspended inside each voxel cell, anchored to the background.
   const hero = document.querySelector('.hero, .subhero');

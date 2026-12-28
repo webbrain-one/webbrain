@@ -162,15 +162,45 @@
 <div class="border-band" aria-hidden="true"></div>
 
 <!-- ========================================================== SCREENSHOT -->
-<section class="shot" aria-labelledby="shot-title">
-  <h2 class="visually-hidden" id="shot-title" data-i18n="shot.title">Murshid at work</h2>
+<section class="shot" id="tour" aria-labelledby="shot-title">
+  <header class="shot-head">
+    <h2 id="shot-title" data-i18n="shot.title">Murshid at work</h2>
+    <div class="tour-controls" hidden>
+      <button type="button" data-feature="blood" aria-pressed="false" data-i18n-data-detail="shot.bloodDetail" data-detail="Open this page in Blood with your Chromium session, or browse as a guest.">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C10 6 4 10 4 14a8 8 0 0 0 16 0C20 10 14 6 12 2ZM8 14q0 3 4 4"/></svg>
+        <span data-i18n="shot.blood">Blood</span>
+      </button>
+      <button type="button" data-feature="usage" aria-pressed="false" data-i18n-data-detail="shot.usageDetail" data-detail="Open the gauge to see how much of each AI plan is left and when its limits reset.">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19a10 10 0 1 1 16 0M12 13l5-6"/><circle cx="12" cy="13" r="1.5"/></svg>
+        <span data-i18n="shot.usage">Subscriptions</span>
+      </button>
+      <button type="button" data-feature="profiles" aria-pressed="false" data-i18n-data-detail="shot.profilesDetail" data-detail="Keep work and personal tabs, history and sign-ins separate.">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>
+        <span data-i18n="shot.profiles">Profiles</span>
+      </button>
+      <button type="button" class="tour-play">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/><path d="M5 4h4v16H5zM15 4h4v16h-4z"/></svg>
+        <span data-i18n="shot.play">Play tour</span>
+        <span data-i18n="shot.pause">Pause tour</span>
+      </button>
+    </div>
+  </header>
   <figure>
-    <picture>
-      <source type="image/avif" srcset="art/screenshot/murshid-webbrain-1x.avif 1280w, art/screenshot/murshid-webbrain-2x.avif 2560w" sizes="(max-width: 1240px) calc(100vw - 32px), 1180px">
-      <source type="image/webp" srcset="art/screenshot/murshid-webbrain-1x.webp 1280w, art/screenshot/murshid-webbrain-2x.webp 2560w" sizes="(max-width: 1240px) calc(100vw - 32px), 1180px">
-      <img src="art/screenshot/murshid-webbrain.jpg" width="2560" height="1599" loading="lazy" decoding="async" data-i18n-alt="shot.alt" alt="The Murshid browser on Windows. The Wikipedia article on the Mevlevi Order is open in a tab, and the WebBrain side panel beside it has read the whole page and is answering &quot;Summarize this page&quot; with a bulleted summary.">
-    </picture>
-    <figcaption data-i18n="shot.caption">A real capture of Murshid on Windows, asked to summarise the page it is on. Development preview build, on a fresh profile with no accounts.</figcaption>
+    <div class="shot-frame">
+      <picture>
+        <source type="image/avif" srcset="art/screenshot/murshid-webbrain-1x.avif 1280w, art/screenshot/murshid-webbrain-2x.avif 2560w" sizes="(max-width: 1240px) calc(100vw - 32px), 1180px">
+        <source type="image/webp" srcset="art/screenshot/murshid-webbrain-1x.webp 1280w, art/screenshot/murshid-webbrain-2x.webp 2560w" sizes="(max-width: 1240px) calc(100vw - 32px), 1180px">
+        <img src="art/screenshot/murshid-webbrain.jpg" width="2560" height="1600" loading="lazy" decoding="async" data-i18n-alt="shot.alt" alt="Murshid shows Wikipedia’s Mevlevi Order article beside a WebBrain summary. The toolbar shows Blood, 72% remaining and the Research profile.">
+      </picture>
+      <div class="tour-overlay">
+        <div class="tour-lens" aria-hidden="true"><div class="tour-strip"></div></div>
+        <div class="tour-copy" role="status" aria-atomic="true"></div>
+        <button class="tour-close" type="button" aria-label="Show full screenshot" data-i18n-aria-label="shot.close">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+    </div>
+    <figcaption><span data-i18n="shot.caption">Murshid on macOS with a sample profile, usage data and WebBrain summary.</span> <a href="https://en.wikipedia.org/wiki/Mevlevi_Order" dir="ltr">Wikipedia&nbsp;↗</a></figcaption>
   </figure>
 </section>
 

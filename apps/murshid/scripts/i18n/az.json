@@ -131,13 +131,49 @@
       "en": "Murshid at work",
       "az": "Murshid iş başında"
     },
+    "shot.bloodDetail": {
+      "en": "Open this page in Blood with your Chromium session, or browse as a guest.",
+      "az": "Bu səhifəni Blood-da Chromium sessiyanızla və ya qonaq kimi açın."
+    },
+    "shot.blood": {
+      "en": "Blood",
+      "az": "Blood"
+    },
+    "shot.usageDetail": {
+      "en": "Open the gauge to see how much of each AI plan is left and when its limits reset.",
+      "az": "Hər süni intellekt planında nə qədər limit qaldığını və nə vaxt yenilənəcəyini görmək üçün göstəricini açın."
+    },
+    "shot.usage": {
+      "en": "Subscriptions",
+      "az": "Abunəliklər"
+    },
+    "shot.profilesDetail": {
+      "en": "Keep work and personal tabs, history and sign-ins separate.",
+      "az": "İş və şəxsi vərəqlərinizi, tarixçənizi və hesab girişlərinizi ayrı saxlayın."
+    },
+    "shot.profiles": {
+      "en": "Profiles",
+      "az": "Profillər"
+    },
+    "shot.play": {
+      "en": "Play tour",
+      "az": "Tura başlayın"
+    },
+    "shot.pause": {
+      "en": "Pause tour",
+      "az": "Tura fasilə verin"
+    },
     "shot.alt": {
-      "en": "The Murshid browser on Windows. The Wikipedia article on the Mevlevi Order is open in a tab, and the WebBrain side panel beside it has read the whole page and is answering &quot;Summarize this page&quot; with a bulleted summary.",
-      "az": "Windows-da Murshid brauzeri. Bir sekmədə Mevlevi təriqəti haqqında ingilis dilində Vikipediya məqaləsi açıqdır; yanındakı WebBrain yan paneli səhifənin bütününü oxuyub və &quot;Summarize this page&quot; (bu səhifəni xülasə et) sorğusunu maddələr şəklində bir xülasə ilə cavablandırır."
+      "en": "Murshid shows Wikipedia’s Mevlevi Order article beside a WebBrain summary. The toolbar shows Blood, 72% remaining and the Research profile.",
+      "az": "Murshid-də Vikipediyanın Mövləvilik məqaləsi və yanında WebBrain xülasəsi açıqdır. Alətlər panelində Blood, qalan 72% limit və Research profili görünür."
+    },
+    "shot.close": {
+      "en": "Show full screenshot",
+      "az": "Ekran görüntüsünü tam göstər"
     },
     "shot.caption": {
-      "en": "A real capture of Murshid on Windows, asked to summarise the page it is on. Development preview build, on a fresh profile with no accounts.",
-      "az": "Murshid-in Windows-da çəkilmiş real ekran görüntüsü; olduğu səhifəni xülasə etməsi tapşırılıb. Tərtibat önizləmə qurulumu, heç bir hesab açılmamış təzə profildə."
+      "en": "Murshid on macOS with a sample profile, usage data and WebBrain summary.",
+      "az": "macOS-da Murshid. Profil, istifadə məlumatları və WebBrain xülasəsi nümunədir."
     },
     "carries.eyebrow": {
       "en": "What the guide carries",
