@@ -2379,6 +2379,15 @@ function canUseInPageOverlayUrl(url) {
   }
 }
 
+async function injectInPageOverlay(tabId) {
+  const files = ['/src/content/completion-effects.js', '/src/content/overlay-ui.js'];
+  if (browser.tabs?.executeScript) {
+    for (const file of files) await browser.tabs.executeScript(tabId, { file });
+  } else if (browser.scripting?.executeScript) {
+    await browser.scripting.executeScript({ target: { tabId }, files });
+  }
+}
+
 async function toggleInPageOverlay(tab) {
   if (!tab?.id) return;
   try {
@@ -2388,11 +2397,7 @@ async function toggleInPageOverlay(tab) {
     // Content script not yet injected on an already-open tab.
   }
   try {
-    if (browser.tabs?.executeScript) {
-      await browser.tabs.executeScript(tab.id, { file: '/src/content/overlay-ui.js' });
-    } else if (browser.scripting?.executeScript) {
-      await browser.scripting.executeScript({ target: { tabId: tab.id }, files: ['/src/content/overlay-ui.js'] });
-    }
+    await injectInPageOverlay(tab.id);
     await browser.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_TOGGLE' });
   } catch (err) {
     console.warn('[WebBrain] Could not toggle in-page overlay on tab:', err?.message || err);
@@ -2408,11 +2413,7 @@ async function triggerInPageOverlayVoice(tab) {
     // Content script not yet injected on an already-open tab.
   }
   try {
-    if (browser.tabs?.executeScript) {
-      await browser.tabs.executeScript(tab.id, { file: '/src/content/overlay-ui.js' });
-    } else if (browser.scripting?.executeScript) {
-      await browser.scripting.executeScript({ target: { tabId: tab.id }, files: ['/src/content/overlay-ui.js'] });
-    }
+    await injectInPageOverlay(tab.id);
     await browser.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_VOICE_TRIGGER' });
   } catch (err) {
     console.warn('[WebBrain] Could not start overlay voice input on tab:', err?.message || err);
@@ -2948,10 +2949,9 @@ async function maybeFlashScheduledTerminalEvent(_tabId, type, data) {
     const jobTabId = Number(job.tabId ?? job.target?.tabId ?? _tabId);
     // lastOutcome is an explicit verdict: the scheduler classifies Ask runs
     // at the source, so no null-outcome guessing happens here.
-    await flashTabAttention({
-      tabId: jobTabId,
-      success: event === 'completed' && job?.lastOutcome === 'success',
-    });
+    const success = event === 'completed' && job?.lastOutcome === 'success';
+    if (success) void showCompletionEffect(jobTabId);
+    await flashTabAttention({ tabId: jobTabId, success });
   } catch { /* best-effort */ }
 }
 
@@ -3399,6 +3399,10 @@ function sendScheduledAgentUpdate(tabId, type, data, owner) {
       : terminalRunUiStatus(finalContent, snapshot.events || []);
   const finished = finishRunUiSnapshot(tabId, requestId, status, finalContent,
     owner.mode === 'ask' && job?.lastOutcome === 'success', job?.lastOutcome === 'success');
+  if (finished?.status === 'completed' && event === 'completed'
+      && job?.source !== 'watch' && job?.lastOutcome === 'success') {
+    void showCompletionEffect(tabId, () => runUiJournal.get(tabId) === finished);
+  }
   if (finished) void sendAgentRunComplete(tabId, finished).catch(() => {});
 }
 
@@ -3641,6 +3645,12 @@ async function sendAgentRunComplete(tabId, snapshot = null) {
     await flushRunUiSnapshot(tabId, snapshot.requestId);
     if (!isCurrent()) return;
   }
+  // Ordinary Ask replies can earn a success badge. Only a successful done
+  // celebrates a live task. The scheduler supplies its own explicit verdict.
+  if (liveStatus === 'completed' && !snapshot.scheduledJobId && snapshot.runSucceeded === true
+      && snapshot.successfulDone === true && !snapshot.quota && attachmentDeliveryState !== 'not-sent') {
+    void showCompletionEffect(tabId, isCurrent);
+  }
   browser.runtime.sendMessage({
     target: 'sidepanel',
     action: 'agent_update',
@@ -3659,6 +3669,24 @@ async function sendAgentRunComplete(tabId, snapshot = null) {
       attachmentDeliveryState,
     },
   }).catch(() => {});
+}
+
+// Decide once at completion so opening or closing a panel during a run
+// cannot start an animation in both the page and the panel.
+async function showCompletionEffect(tabId, isCurrent = () => true) {
+  try {
+    const [tab, settings] = await Promise.all([
+      browser.tabs.get(tabId),
+      browser.storage.local.get(['completionConfetti', 'completionEffect']),
+    ]);
+    if (!tab?.active || !Number.isInteger(tab.windowId) || settings.completionConfetti === false || !isCurrent()) return;
+    const effect = settings.completionEffect || 'random';
+    if (visibleSidebarWindows.has(tab.windowId)) {
+      await browser.runtime.sendMessage({ target: 'sidepanel', action: 'completion_effect', tabId, effect });
+    } else {
+      await browser.tabs.sendMessage(tabId, { type: 'WB_COMPLETION_EFFECT', effect }, { frameId: 0 });
+    }
+  } catch { /* The tab closed, navigated, or cannot host content scripts. */ }
 }
 
 // Stop button on the page → abort the agent run for that tab. Mirrors

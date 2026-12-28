@@ -48,7 +48,7 @@ const PRESET_SWITCHES = ['select-preset-supervision', 'select-preset-image', 'se
 const FINE_TUNE_CONTROLS = [
   'toggle-enforce-action-guards', 'toggle-strict-guards', 'select-lean-mode', 'select-plan-before-act-mode', 'select-plan-review-mode',
   'range-plan-review-confidence', 'select-vision-quality', 'select-auto-screenshot', 'select-image-detail', 'select-max-screenshots',
-  'select-max-image-dimension', 'toggle-notify-sound', 'toggle-completion-confetti', 'toggle-completion-flash-tab',
+  'select-max-image-dimension', 'toggle-notify-sound', 'toggle-completion-confetti', 'select-completion-effect', 'toggle-completion-flash-tab',
 ];
 
 function stub({ build, lang, seed }) {
@@ -401,6 +401,8 @@ try {
         const { page, errors } = await open(browser, build, 'settings.html', { lang });
         await page.waitForFunction(() => document.getElementById('select-auto-screenshot')?.value === 'navigation');
         assert.equal(await page.locator('#select-agent-indicator-style').inputValue(), 'random', `${build} ${lang}: activity effect defaults to random`);
+        assert.equal(await page.locator('#select-completion-effect').inputValue(), 'random', `${build} ${lang}: completion effect defaults to random`);
+        assert.equal(await store(page, 'completionEffect'), undefined, `${build} ${lang}: opening settings leaves the effect unset`);
         assert.deepEqual(await tabsOf(page), SETTINGS_TABS, `${build} ${lang}: settings tabs`);
         assert.equal(await activeTab(page), 'display', `${build} ${lang}: Settings opens on General`);
         for (const label of await page.locator('.tab-btn').allTextContents()) {
@@ -447,8 +449,25 @@ try {
       assert.equal(await page.locator('details.advanced-settings > summary[data-i18n="st.display.advanced"]').count(), 0, `${build}: General has no Advanced drawer`);
       if (build === 'firefox') assert.equal(await page.locator('[data-panel="cloudbridge"] #firefox-bidi-card').count(), 1, 'firefox: the BiDi card is with Bridge');
 
-      // One switch records traces with full request details, or neither.
       await page.locator('[data-tab="advanced"]').click();
+      // Choosing a style is independent of the on/off switch and alert preset.
+      const completionEffect = page.locator('#select-completion-effect');
+      const animations = page.locator('#toggle-completion-confetti');
+      assert.equal(await animations.isChecked(), true);
+      assert.deepEqual(await completionEffect.locator('option').allTextContents(),
+        ['Random (default)', 'Confetti', 'Star trail', 'Fireworks', 'Aurora']);
+      for (const effect of ['paper', 'stars', 'fireworks', 'random', 'aurora']) {
+        await completionEffect.selectOption(effect);
+        assert.equal(await store(page, 'completionEffect'), effect, `${build}: stores ${effect}`);
+      }
+      await animations.locator('..').click();
+      assert.equal(await completionEffect.isDisabled(), true);
+      assert.equal(await store(page, 'completionConfetti'), false);
+      await animations.locator('..').click();
+      assert.equal(await completionEffect.inputValue(), 'aurora', `${build}: the switch remembers the animation`);
+      assert.equal(await completionEffect.isEnabled(), true);
+
+      // One switch records traces with full request details, or neither.
       const helpImprove = page.locator('#toggle-help-improve');
       assert.equal(await helpImprove.isChecked(), false, `${build}: sharing starts unchecked`);
       assert.equal(await store(page, 'helpImproveWebBrain'), undefined);
@@ -464,6 +483,7 @@ try {
       assert.equal(await page.locator('#select-lean-mode').inputValue(), leanBefore);
       await page.locator('[data-tab="advanced"]').click();
       assert.equal(await helpImprove.isChecked(), true, `${build}: an explicit opt-in survives reload`);
+      assert.equal(await completionEffect.inputValue(), 'aurora', `${build}: the animation survives reload`);
       await helpImprove.locator('..').click();
       await page.waitForFunction(() => window.testStore.helpImproveWebBrain === false);
       await actionGuards.locator('..').click();
@@ -538,7 +558,14 @@ try {
       assert.deepEqual([await store(page, 'notifySound'), await store(page, 'completionConfetti'), await store(page, 'completionFlashTab')],
         [false, false, true], `${build}: Quiet only flashes the tab`);
       assert.equal(await page.locator('#toggle-notify-sound').isChecked(), false);
+      assert.equal(await completionEffect.isDisabled(), true, `${build}: Quiet disables animation selection`);
       await page.locator('#select-preset-alerts').selectOption('all');
+      assert.equal(await completionEffect.isEnabled(), true);
+      assert.equal(await completionEffect.inputValue(), 'aurora', `${build}: presets do not overwrite the animation choice`);
+      await page.evaluate(() => chrome.storage.local.set({ completionEffect: 'invalid' }));
+      assert.equal(await completionEffect.inputValue(), 'random', `${build}: an unknown effect uses random`);
+      await page.evaluate(() => chrome.storage.local.set({ completionEffect: 'stars' }));
+      assert.equal(await completionEffect.inputValue(), 'stars', `${build}: an external effect change updates Settings`);
       // A row that only matters while its parent switch is on is greyed out with it.
       await page.locator('[data-tab="advanced"]').click();
       assert.equal(await page.locator('#toggle-scheduled-confirm').isDisabled(), false);
@@ -584,6 +611,9 @@ try {
       // The language is picked in the side panel; an open Settings page follows it.
       await page.evaluate(() => chrome.storage.local.set({ wbLocale: 'tr' }));
       await page.waitForFunction(() => document.querySelector('[data-tab="budgets"]').textContent === 'Bütçeler');
+      assert.deepEqual(await completionEffect.locator('option').allTextContents(),
+        ['Rastgele (varsayılan)', 'Konfeti', 'Yıldız izi', 'Havai fişek', 'Aurora']);
+      assert.equal(await completionEffect.inputValue(), 'stars', `${build}: changing languages keeps the selected animation`);
       assert.match(await page.locator('#subtitle').textContent(), /WebBrain/, `${build}: subtitle re-rendered`);
       assert.deepEqual(await untranslated(page), [], `${build}: every string resolves after a language change`);
       await page.evaluate(() => chrome.storage.local.set({ wbLocale: 'en' }));
@@ -599,6 +629,9 @@ try {
       await upgraded.waitForFunction(() => document.documentElement.dataset.settingsReady === 'true');
       assert.equal(await upgraded.locator('#select-preset-supervision').inputValue(), 'custom', `${build}: settings no preset matches read as Custom`);
       assert.equal(await upgraded.locator('#select-preset-alerts').inputValue(), 'quiet', `${build}: settings that add up to a preset show it`);
+      assert.equal(await upgraded.locator('#select-completion-effect').isDisabled(), true, `${build}: old opt-outs remain disabled`);
+      assert.equal(await store(upgraded, 'completionConfetti'), false);
+      assert.equal(await store(upgraded, 'completionEffect'), undefined);
       assert.equal(await upgraded.locator('#select-preset-image').inputValue(), 'balanced');
       assert.equal(await upgraded.locator('#select-plan-before-act-mode').inputValue(), 'off', `${build}: the planner's legacy key still reads as Off`);
       for (const key of ['planBeforeActMode', 'planReviewMode', 'strictGuards', 'enforceActionGuards', 'completionFlashTab', 'visionQuality', 'imageDetail']) {

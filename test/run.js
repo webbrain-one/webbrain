@@ -61332,37 +61332,40 @@ test('max agent steps locale copy mentions unlimited in every locale', async () 
   }
 });
 
-test('completion confetti is default-on and success-only in sidepanel completion flow', async () => {
-  for (const [label, settingsRel, settingsHtmlRel, panelRel, cssRel] of [
-    ['chrome', 'src/chrome/src/ui/settings.js', 'src/chrome/src/ui/settings.html', 'src/chrome/src/ui/sidepanel.js', 'src/chrome/styles/sidepanel.css'],
-    ['firefox', 'src/firefox/src/ui/settings.js', 'src/firefox/src/ui/settings.html', 'src/firefox/src/ui/sidepanel.js', 'src/firefox/styles/sidepanel.css'],
-  ]) {
-    const settings = fs.readFileSync(path.join(ROOT, settingsRel), 'utf8');
-    const settingsHtml = fs.readFileSync(path.join(ROOT, settingsHtmlRel), 'utf8');
-    const panel = fs.readFileSync(path.join(ROOT, panelRel), 'utf8');
-    const css = fs.readFileSync(path.join(ROOT, cssRel), 'utf8');
+test('completion effects are shared by both surfaces and portable through Settings', async () => {
+  for (const [label, config] of [['chrome', ConfigTransferCh], ['firefox', ConfigTransferFx]]) {
+    const read = rel => fs.readFileSync(path.join(ROOT, 'src', label, rel), 'utf8');
+    const settings = read('src/ui/settings.js');
+    const settingsHtml = read('src/ui/settings.html');
+    const panel = read('src/ui/sidepanel.js');
+    const panelHtml = read('src/ui/sidepanel.html');
+    const effects = read('src/content/completion-effects.js');
+    const scripts = JSON.parse(read('manifest.json')).content_scripts.find(entry => entry.js?.includes('src/content/overlay-ui.js')).js;
+    assert.ok(scripts.includes('src/content/completion-effects.js'));
+    assert.ok(scripts.indexOf('src/content/completion-effects.js') < scripts.indexOf('src/content/overlay-ui.js'));
+    assert.match(panelHtml, /src="\.\.\/content\/completion-effects\.js"[\s\S]*?src="sidepanel\.js"/);
+    assert.match(effects, /prefers-reduced-motion:\s*reduce/);
+    assert.equal(config.DEFAULT_CONFIG_SETTINGS.completionEffect, 'random');
+    for (const effect of ['random', 'paper', 'stars', 'fireworks', 'aurora']) {
+      const exported = config.createConfigExport({ completionEffect: effect, completionConfetti: false });
+      const restored = config.parseConfigImport(JSON.stringify(exported)).settings;
+      assert.equal(restored.completionEffect, effect);
+      assert.equal(restored.completionConfetti, false);
+    }
+    const unknown = config.createConfigExport({});
+    unknown.settings.completionEffect = 'invalid';
+    assert.throws(() => config.parseConfigImport(JSON.stringify(unknown)), /completionEffect/);
 
     assert.match(settingsHtml, /id="toggle-completion-confetti" checked/, `${label}: confetti toggle should be checked by default in General settings`);
     assert.match(settingsHtml, /st\.display\.completion_confetti\.label/, `${label}: confetti setting should be localized in the settings UI`);
     assert.match(settings, /completionConfettiToggle\.checked = stored\.completionConfetti \?\? true/, `${label}: settings should default completion confetti on`);
     assert.match(settings, /completionConfetti:\s*completionConfettiToggle\.checked/, `${label}: settings should persist completion confetti changes`);
 
-    assert.match(panel, /let completionConfettiEnabled = true;/, `${label}: sidepanel should default completion confetti on`);
-    assert.match(panel, /completionConfettiEnabled = changes\.completionConfetti\.newValue !== false/, `${label}: sidepanel should live-sync completion confetti setting`);
-    assert.match(panel, /function triggerCompletionConfetti\(\)/, `${label}: sidepanel should define the confetti animation trigger`);
     assert.match(panel, /function updatesContainSuccessfulDone\(updates\)/, `${label}: live completion success should be derived from done tool updates`);
     assert.match(panel, /function updatesContainStoreReviewFailure\(updates\)/, `${label}: review prompt should ignore failed Ask completions`);
     assert.match(panel, /function isSuccessfulAskCompletion\(mode, response\)/, `${label}: sidepanel should classify successful Ask replies separately`);
-    assert.match(panel, /if \(success\) triggerCompletionConfetti\(\);/, `${label}: confetti should only fire for successful completions`);
     assert.match(panel, /result\?\.outcome === 'success'/, `${label}: live done success should require explicit success outcome`);
-    assert.match(panel, /notifyCompletion\(\{\s*success:\s*(?:event === 'completed' && )?job\?\.lastOutcome === 'success'\s*[},]/, `${label}: scheduled completed jobs should celebrate only explicit success outcomes`);
     assert.match(panel, /\(event === 'completed' \|\| event === 'failed'\) && job\?\.source !== 'watch'/, `${label}: failed scheduled runs should also reach the completion notification path with a failure badge`);
-    assert.match(panel, /success:\s*currentTabId === tabId && completedSuccessfully/, `${label}: live confetti should be gated to the tab that completed`);
-    assert.doesNotMatch(panel, /completedSuccessfully = !\(res\?\./, `${label}: live confetti should not treat every normal chat response as successful completion`);
-
-    assert.match(css, /\.completion-confetti/, `${label}: sidepanel CSS should include the confetti overlay`);
-    assert.match(css, /@keyframes completion-confetti-fall/, `${label}: sidepanel CSS should define the confetti fall animation`);
-    assert.match(css, /prefers-reduced-motion:\s*reduce/, `${label}: confetti animation should respect reduced-motion preference`);
   }
 
   for (const dirRel of ['src/chrome/src/ui/locales', 'src/firefox/src/ui/locales']) {

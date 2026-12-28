@@ -26,19 +26,25 @@ function section(source, from, to) {
 
 function backgroundHarness({ Journal, source, runUiUpdatesForCurrentTask }, options = {}) {
   const stored = new Map(), messages = [], attention = [];
+  const pageMessages = [], visibleSidebarWindows = new Set();
   const journal = new Journal({ onChange: (tabId, snapshot) => stored.set(tabId, structuredClone(snapshot)) });
   const agent = {
     currentRunId: new Map([[77, 'current-runtime-run']]),
     hasDurableSubmittedTurn: options.hasDurableSubmittedTurn || (async () => true),
   };
   const context = vm.createContext({
+    visibleSidebarWindows, sidePanelPresence: { isVisibleInWindow: id => visibleSidebarWindows.has(id) },
     runUiJournal: journal, agent, runUiPersistenceFailures: new Map(),
     runUiUpdatesForCurrentTask,
     runUiSnapshotReads: new Map(), runUiPersistenceQueues: new Map(), RUN_UI_PREFIX: 'runUi:',
     runUiSnapshotPersistence: { cancel() {} },
     chrome: {
       runtime: { sendMessage: async message => { messages.push(structuredClone(message)); } },
-      storage: { session: {
+      tabs: {
+        get: async id => ({ id, windowId: 9, active: true }),
+        sendMessage: async (...args) => { pageMessages.push(structuredClone(args)); },
+      },
+      storage: { local: { get: async () => ({}) }, session: {
         get: async key => ({ [key]: structuredClone(stored.get(Number(key.split(':')[1]))) }),
         remove: async key => { stored.delete(Number(key.split(':')[1])); },
       } },
@@ -57,9 +63,10 @@ function backgroundHarness({ Journal, source, runUiUpdatesForCurrentTask }, opti
     section(source, 'async function getRunUiSnapshot(', 'function sendAgentUpdate('),
     section(source, 'function sendAgentUpdate(', 'function assertNoActiveTabRun('),
     section(source, 'async function sendAgentRunComplete(', '// Stop button on the page'),
+    section(source, 'async function maybeFlashScheduledTerminalEvent(', 'async function flashTabAttention('),
   ];
   vm.runInContext(functions.join('\n'), context);
-  return { journal, stored, messages, attention, context, agent };
+  return { journal, stored, messages, attention, context, agent, pageMessages, visibleSidebarWindows };
 }
 
 function functionSource(source, name) {
@@ -114,6 +121,91 @@ function scheduledUiHarness(item, processMessage, options = {}) {
 }
 
 for (const item of builds) {
+  test(`${item.build}: a completed task plays the current effect on exactly one surface in its window`, async () => {
+    for (const panelOpen of [true, false]) {
+      const h = backgroundHarness(item);
+      h.visibleSidebarWindows.add(12); // An unrelated window always has a panel.
+      if (!panelOpen) h.visibleSidebarWindows.add(9);
+      h.context.beginRunUiSnapshot(77, 'task', { mode: 'act' });
+      h.context.recordRunUiEvent(77, 'task', 'tool_result', done);
+      const terminal = h.context.finishRunUiSnapshot(77, 'task', 'completed', 'Saved.');
+      const delivering = h.context.sendAgentRunComplete(77, terminal);
+      if (panelOpen) h.visibleSidebarWindows.add(9);
+      else h.visibleSidebarWindows.delete(9);
+      h.context.chrome.storage.local.get = async () => ({ completionEffect: 'stars', completionFlashTab: false });
+      await delivering;
+      await flushMicrotasks();
+      assert.deepEqual(h.messages.filter(m => m.action === 'completion_effect'), panelOpen
+        ? [{ target: 'sidepanel', action: 'completion_effect', tabId: 77, effect: 'stars' }] : []);
+      assert.deepEqual(h.pageMessages, panelOpen ? [] : [[77, { type: 'WB_COMPLETION_EFFECT', effect: 'stars' }, { frameId: 0 }]]);
+    }
+  });
+
+  test(`${item.build}: only the visible sidebar showing the finished tab accepts its effect`, () => {
+    const message = { target: 'sidepanel', action: 'completion_effect', tabId: 77, effect: 'fireworks' };
+    const calls = [], body = {};
+    const panel = vm.createContext({
+      isBtwWindow: false, isTabChat: false, currentTabId: 77, document: { body, hidden: false },
+      __wbShowCompletionEffect: (...args) => calls.push(args),
+    });
+    vm.runInContext(functionSource(item.panelSource, 'handleCompletionEffect'), panel);
+    panel.handleCompletionEffect({ ...message, tabId: 12 });
+    for (const flag of ['isBtwWindow', 'isTabChat', 'hidden']) {
+      const target = flag === 'hidden' ? panel.document : panel;
+      target[flag] = true;
+      panel.handleCompletionEffect(message);
+      target[flag] = false;
+    }
+    panel.handleCompletionEffect(message);
+    assert.deepEqual(calls, [[body, 'fireworks']]);
+  });
+
+  test(`${item.build}: no effect for ordinary replies, incomplete, disabled, stale or hidden tasks`, async () => {
+    const incomplete = ['partial', 'failed', 'stopped', 'cancelled', 'clarification_required'];
+    for (const reason of [...incomplete, 'ask', 'disabled', 'stale', 'inactive', 'no-verdict', 'quota', 'unavailable']) {
+      const h = backgroundHarness(item);
+      const ask = reason === 'ask';
+      h.context.beginRunUiSnapshot(77, 'task', { mode: ask ? 'ask' : 'act' });
+      if (!ask && reason !== 'no-verdict') h.context.recordRunUiEvent(77, 'task', 'tool_result', done);
+      const status = incomplete.includes(reason) ? reason : 'completed';
+      const terminal = h.context.finishRunUiSnapshot(77, 'task', status, 'Saved.', ask);
+      if (reason === 'quota') terminal.quota = { limit: true };
+      if (reason === 'inactive') h.context.chrome.tabs.get = async () => ({ windowId: 9, active: false });
+      if (reason === 'unavailable') h.context.chrome.tabs.get = async () => { throw new Error('Tab closed'); };
+      h.context.chrome.storage.local.get = async () => {
+        if (reason === 'stale') h.context.beginRunUiSnapshot(77, 'next', { mode: 'act' });
+        return { completionConfetti: reason !== 'disabled' };
+      };
+      await h.context.sendAgentRunComplete(77, terminal);
+      await flushMicrotasks();
+      assert.equal(h.pageMessages.length, 0, reason);
+      assert.ok(!h.messages.some(m => m.action === 'completion_effect'), reason);
+      assert.ok(h.messages.some(m => m.type === 'run_complete'), reason);
+    }
+  });
+
+  test(`${item.build}: only successful scheduled tasks celebrate, once, defaulting to random`, async () => {
+    for (const owned of [true, false]) {
+      for (const [event, extra, celebrate] of [
+        ['completed', {}, true], ['completed', { source: 'watch' }, false],
+        ['completed', { lastOutcome: 'partial' }, false], ['polled', {}, false], ['failed', {}, false],
+      ]) {
+        const h = backgroundHarness(item), owner = scope();
+        const data = jobEvent(event, owner, extra);
+        if (owned) {
+          h.context.sendScheduledAgentUpdate(77, 'scheduled_job', jobEvent('running', owner), owner);
+          h.context.sendScheduledAgentUpdate(77, 'tool_result', done, owner);
+          h.context.sendScheduledAgentUpdate(77, 'scheduled_job', data, owner);
+          h.context.sendScheduledAgentUpdate(77, 'scheduled_job', data, owner);
+        } else {
+          await h.context.maybeFlashScheduledTerminalEvent(77, 'scheduled_job', data);
+        }
+        await flushMicrotasks();
+        assert.deepEqual(h.pageMessages, celebrate ? [[77, { type: 'WB_COMPLETION_EFFECT', effect: 'random' }, { frameId: 0 }]] : []);
+      }
+    }
+  });
+
   test(`${item.build}: terminal status distinguishes quoted stop notices from operator cancellation`, () => {
     const { context } = backgroundHarness(item);
     const ask = (status, message) => ({ type: 'run_status', data: { status, reason: 'ask_done', message } });

@@ -1690,6 +1690,16 @@ body.settings-searching .settings-group-heading { display: none; }
 }
 .preset-fine-tune:hover { text-decoration: underline; }
 .setting-dependent-off { opacity: 0.58; }
+@media (max-width: 600px) {
+  .setting-row[data-depends-on="toggle-completion-confetti"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #select-completion-effect {
+    flex: none;
+    max-width: 100%;
+  }
+}
 
 /* One Settings page: a sidebar with the search box and the sections, the
    selected section beside it. Below 880px they stack and the sections become
