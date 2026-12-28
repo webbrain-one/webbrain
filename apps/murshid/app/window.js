@@ -622,6 +622,7 @@ class MurshidWindow {
     this.ui.send('murshid:state', {
       platform: process.platform,
       incognito: this.incognito,
+      profile: this.incognito ? null : this.ctx.profile,
       appMode: this.appMode,
       maximized: this.win.isMaximized(),
       fullscreen: this.win.isFullScreen(),

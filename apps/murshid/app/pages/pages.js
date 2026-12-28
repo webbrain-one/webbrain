@@ -26,12 +26,168 @@
       if ($('private-hint')) $('private-hint').hidden = !incognito;
       if (incognito) {
         for (const link of document.querySelectorAll('a[href="murshid://boost"], a[href="murshid://easel"]')) link.hidden = true;
+      } else if (page === 'settings') {
+        $('mcp-heading').hidden = $('mcp-panel').hidden = false;
+        setupProfiles(webBrain);
       }
     });
     $('webbrain').addEventListener('click', () => api.openWebBrain());
   }
 
   // Settings ----------------------------------------------------------------------
+  function message(id, text = '') {
+    const box = $(id);
+    box.textContent = text;
+    box.hidden = !text;
+  }
+
+  async function copyMcp(copy) {
+    message('mcp-result');
+    try {
+      const result = await copy();
+      message('mcp-result', result?.error || t(result ? 'profiles.copied' : 'profiles.error'));
+    } catch {
+      message('mcp-result', t('profiles.error'));
+    }
+  }
+
+  function setupProfiles(webBrain) {
+    const dialog = $('profile-editor');
+    const name = $('profile-name');
+    const color = $('profile-color');
+    const icon = $('profile-icon');
+    let editingId;
+    let lastState;
+    let request = 0;
+
+    function avatar(node, profile) {
+      node.style.backgroundColor = profile.color;
+      node.textContent = profile.icon || Array.from(profile.name.trim())[0]?.toLocaleUpperCase(api.i18n.locale) || 'M';
+    }
+
+    function preview() {
+      avatar($('profile-preview'), { name: name.value, color: color.value, icon: icon.value });
+      $('profile-save').disabled = !name.value.trim();
+    }
+
+    function edit(profile) {
+      editingId = profile?.id;
+      $('profile-title').textContent = t(profile ? 'profiles.edit' : 'profiles.add');
+      message('profile-form-error');
+      name.value = profile?.name || '';
+      color.value = profile?.color || '#9e1b2b';
+      if (profile?.icon && !Array.from(icon.options).some(option => option.value === profile.icon)) {
+        icon.add(new Option(profile.icon));
+      }
+      icon.value = profile?.icon || '';
+      preview();
+      dialog.showModal();
+      name.select();
+    }
+
+    function profileRow(profile, currentId) {
+      const row = document.createElement('div');
+      row.className = 'row profile-item';
+      row.dataset.profileId = profile.id;
+      const badge = document.createElement('span');
+      badge.className = 'profile-avatar';
+      badge.ariaHidden = 'true';
+      avatar(badge, profile);
+      const label = document.createElement('div');
+      label.className = 'k';
+      const title = document.createElement('bdi');
+      title.textContent = profile.name;
+      label.append(title);
+      const current = profile.id === currentId;
+      const status = profile.archived ? 'archived' : current ? 'current' : profile.running ? 'running' : '';
+      if (status) {
+        const small = document.createElement('small');
+        small.textContent = t(`profiles.${status}`);
+        label.append(small);
+      }
+      row.append(badge, label);
+      const actions = document.createElement('div');
+      actions.className = 'actions compact';
+      const add = (action, caption, onClick) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'button';
+        btn.dataset.action = action;
+        btn.textContent = t(caption);
+        btn.setAttribute('aria-label', btn.textContent + ' · ' + profile.name);
+        btn.addEventListener('click', async () => {
+          if (onClick) return onClick();
+          if (action === 'archive' && !window.confirm(t('profiles.archiveConfirm', { name: profile.name }))) return;
+          btn.disabled = true;
+          await update(action, { id: profile.id });
+          btn.disabled = false;
+        });
+        actions.append(btn);
+        return btn;
+      };
+      if (profile.archived) {
+        add('restore', 'profiles.restore');
+      } else {
+        if (!current) add('open', profile.running ? 'profiles.switch' : 'profiles.open');
+        add('edit', 'profiles.edit', () => edit(profile));
+        if (profile.id !== 'default' && !current) {
+          const archive = add('archive', 'profiles.archive');
+          archive.disabled = profile.running;
+          if (profile.running) archive.title = t('profiles.closeFirst');
+        }
+      }
+      row.append(actions);
+      return row;
+    }
+
+    async function update(action = 'list', data) {
+      const serial = ++request;
+      const state = await api.profiles(action, data).catch(() => ({ error: t('profiles.error') }));
+      if (!state || serial !== request) return false;
+      const errorBox = dialog.open ? 'profile-form-error' : 'profile-error';
+      message(errorBox, state.error);
+      const current = state.profiles?.find(p => p.id === state.currentId);
+      $('profile-add').disabled = $('profile-startup').disabled = !current;
+      if (!current) {
+        $('profiles').hidden = false;
+        return false;
+      }
+      const { profiles, currentId, startup } = state;
+      $('profile-startup').value = startup;
+      if (lastState !== JSON.stringify(profiles)) {
+        lastState = JSON.stringify(profiles);
+        $('profile-list').replaceChildren(...profiles.map(p => profileRow(p, currentId)));
+        $('mcp-profile').textContent = current.name;
+        $('profile-bridge').hidden = !webBrain || !current.port;
+        if (current.port) $('profile-bridge-url').textContent = `ws://127.0.0.1:${current.port}/extension`;
+      }
+      if ($('profiles').hidden) {
+        $('profiles').hidden = false;
+        if (location.hash === '#profiles') $('profiles').scrollIntoView();
+      }
+      return !state.error;
+    }
+
+    $('profile-add').addEventListener('click', () => edit());
+    $('profile-cancel').addEventListener('click', () => dialog.close());
+    $('profile-form').addEventListener('input', preview);
+    $('profile-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!name.value.trim()) return;
+      $('profile-save').disabled = true;
+      const data = { name: name.value.trim(), color: color.value, icon: icon.value };
+      if (editingId) data.id = editingId;
+      if (await update(editingId ? 'edit' : 'create', data)) dialog.close();
+      preview();
+    });
+    $('profile-startup').addEventListener('change', (event) => update('startup', { mode: event.target.value }));
+    $('profile-mcp-copy').addEventListener('click', () => copyMcp(() => api.profiles('copyWebBrainConfig')));
+    $('profile-key-copy').addEventListener('click', () => copyMcp(() => api.profiles('copyWebBrainKey')));
+    // Another profile can rename a profile or close while this tab is in the background.
+    window.addEventListener('focus', () => { if (!dialog.open) update(); });
+    update();
+  }
+
   if (page === 'settings' && api) {
     const count = new Intl.NumberFormat(api.i18n?.locale || 'en');
     const showHistoryCount = (n) => {
@@ -189,8 +345,8 @@
       $('mcp-history').addEventListener('change', () => api.setSetting('mcpAllowHistory', $('mcp-history').checked));
       $('mcp-socket').textContent = mcpSocketPath || '';
       renderMcpClients(values.mcpApprovedClients);
-      $('mcp-copy-cli').addEventListener('click', () => api.mcpCopyConfig('cli'));
-      $('mcp-copy-json').addEventListener('click', () => api.mcpCopyConfig('json'));
+      $('mcp-copy-cli').addEventListener('click', () => copyMcp(() => api.mcpCopyConfig('cli')));
+      $('mcp-copy-json').addEventListener('click', () => copyMcp(() => api.mcpCopyConfig('json')));
       $('mcp-clear-clients').addEventListener('click', () => api.mcpClearClients().then(renderMcpClients));
     });
     $('open-companion').addEventListener('click', () => api.companion());

@@ -26,7 +26,7 @@ The MCP server is **off by default**. Enable it in `murshid://settings` under **
 
 ### Transport (Local-Only)
 
-- **macOS & Linux:** Unix domain socket at `<userData>/mcp.sock` with mode `0600` (no TCP listener or LAN exposure).
+- **macOS & Linux:** Unix domain socket at `<userData>/mcp.sock` with mode `0600`. If the path exceeds the system limit, both ends use a hashed socket name under the private directory `/tmp/murshid-mcp-<uid>/`.
 - **Windows:** Per-profile named pipe `\\.\pipe\murshid-mcp-<12-hex-hash>`.
 - **Stdio Bridge:** Launch Murshid with `--mcp` (`app/mcp/stdio.js`) before single-instance startup to bridge `stdin`/`stdout` JSON-RPC 2.0 (`Content-Length` or newline-delimited frames) to the running Murshid instance.
 
@@ -46,6 +46,37 @@ You can copy a ready-made JSON snippet straight from `murshid://settings` (using
 ```
 
 (From a source checkout inside `apps/murshid`, point `"command"` at `./node_modules/.bin/electron` and `"args": [".", "--mcp"]`.)
+
+### Using multiple profiles
+
+Keep your existing single-profile configuration for Default. For parallel
+work, open each profile and go to **Settings → External Agents (MCP)**.
+Check the profile name next to the heading before copying a configuration.
+
+- **Direct browser control.** Enable the local server and copy its JSON or CLI
+  configuration. The generated command passes the profile directory using
+  `--profile`. Leave that profile running and approve each client there.
+  The browser launch flag `--profile-id` is invalid for MCP. Incomplete or
+  conflicting selectors stop the connection before any profile is contacted.
+- **WebBrain tasks.** Under **WebBrain MCP bridge**, choose **Copy WebBrain JSON**.
+  Add that entry to your MCP client, then start the server from the client.
+  In the same profile, open **WebBrain → Settings → Bridge**, enter the
+  displayed WebSocket URL and paste the key from **Copy pairing key**.
+  Keep the key private. The JSON contains only its file path. This bridge
+  works independently of Murshid's local server toggle.
+
+For a client with access to several profiles, merge the entries under one
+`mcpServers` object. For independent agents, give each client only its intended
+profile's entry. Additional names such as `webbrain-0123456789ab` use a stable ID
+so renaming a profile leaves client configuration valid.
+
+Each WebBrain server accepts one paired extension at a time. Default uses
+`127.0.0.1:17374` and `~/.webbrain/bridge-key` in the generated configuration.
+Additional profiles use separate ports starting at 17376 and a private
+`webbrain-bridge-key` file in each profile directory. If a port is already
+occupied, choose another unused local port in both the client's
+`WEBBRAIN_BRIDGE_PORT` and the extension URL. Existing custom connections stay
+as configured unless you change them.
 
 ---
 

@@ -37,6 +37,49 @@
     </div>
   </div>
 
+  <section id="profiles" hidden>
+    <h2 class="section-heading">{{t:profiles.title}}</h2>
+    <div class="panel">
+      <div class="row profile-intro">
+        <small>{{t:profiles.help}}</small>
+        <button class="button primary" type="button" id="profile-add">{{t:profiles.add}}</button>
+      </div>
+      <div id="profile-list"></div>
+      <div class="row profile-intro">
+        <label for="profile-startup">{{t:profiles.startup}}</label>
+        <select id="profile-startup">
+          <option value="default">{{t:profiles.startDefault}}</option>
+          <option value="picker">{{t:profiles.choose}}</option>
+          <option value="restore">{{t:profiles.reopen}}</option>
+        </select>
+      </div>
+      <p id="profile-error" role="alert" hidden></p>
+    </div>
+    <dialog id="profile-editor" aria-labelledby="profile-title">
+      <form id="profile-form">
+        <h2 id="profile-title" class="section-heading"></h2>
+        <label for="profile-name">{{t:profiles.name}}</label>
+        <input type="text" id="profile-name" maxlength="40" autocomplete="off" required autofocus dir="auto">
+        <div class="row">
+          <span id="profile-preview" class="profile-avatar" aria-hidden="true"></span>
+          <label for="profile-color">{{t:profiles.color}}</label>
+          <input type="color" id="profile-color">
+          <label for="profile-icon">{{t:profiles.icon}}</label>
+          <select id="profile-icon">
+            <option value="">{{t:profiles.initial}}</option>
+            <option>💼</option><option>🏠</option><option>🌿</option><option>🌙</option>
+            <option>🎨</option><option>🎓</option><option>🔬</option><option>🧭</option>
+          </select>
+        </div>
+        <p id="profile-form-error" role="alert" hidden></p>
+        <div class="actions">
+          <button class="button" type="button" id="profile-cancel">{{t:profiles.cancel}}</button>
+          <button class="button primary" type="submit" id="profile-save">{{t:profiles.save}}</button>
+        </div>
+      </form>
+    </dialog>
+  </section>
+
   <h2 class="section-heading">{{t:page.settings.generalHeading}}</h2>
   <div class="panel">
     <div class="row">
@@ -100,8 +143,8 @@
     </div>
   </div>
 
-  <h2 class="section-heading">{{t:page.settings.mcpHeading}}</h2>
-  <div class="panel">
+  <h2 class="section-heading" id="mcp-heading" hidden>{{t:page.settings.mcpHeading}}<bdi id="mcp-profile"></bdi></h2>
+  <div class="panel" id="mcp-panel" hidden>
     <div class="row">
       <label for="mcp-enabled">{{t:page.settings.mcpEnabled}}<small>{{t:page.settings.mcpEnabledHelp}}</small></label>
       <input id="mcp-enabled" type="checkbox">
@@ -123,6 +166,15 @@
       </div>
       <div id="mcp-clients-list" class="sub-list"></div>
     </div>
+    <div class="row column" id="profile-bridge" hidden>
+      <div class="k">{{t:profiles.bridge}}<small>{{t:profiles.bridgeHelp}}</small></div>
+      <code id="profile-bridge-url" dir="ltr"></code>
+      <div class="actions compact">
+        <button class="button" type="button" id="profile-mcp-copy">{{t:profiles.copyJson}}</button>
+        <button class="button" type="button" id="profile-key-copy">{{t:profiles.copyKey}}</button>
+      </div>
+    </div>
+    <p role="status" id="mcp-result" hidden></p>
   </div>
 
   <div class="panel">
