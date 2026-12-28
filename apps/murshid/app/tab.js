@@ -72,6 +72,7 @@ function confirmLeave(parent) {
 function guardPopup(ctx, win) {
   const wc = win?.webContents;
   if (!wc) return;
+  ctx.privacy?.attach(wc);
   wc.on('will-prevent-unload', (event) => {
     if (confirmLeave(win)) event.preventDefault();
     else ctx.quitting = false;
@@ -334,6 +335,7 @@ class Tab {
 
   wire() {
     const wc = this.wc;
+    this.ctx.privacy?.attach(wc);
     wc.on('page-title-updated', (_event, title) => {
       // The load-error page keeps the failed site's name as its title, and its
       // own title must not land in that site's history entry.

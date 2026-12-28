@@ -175,6 +175,15 @@ textarea { width: 100%; font-family: ui-monospace, "Cascadia Code", Consolas, mo
 .choice-card.selected { border-color: var(--crimson); background: var(--gold-soft); }
 .choice-card strong { font-size: 14px; }
 .choice-card small { color: var(--muted); font-size: 12.5px; }
+#privacy-levels { grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); }
+#privacy-levels input { accent-color: var(--crimson); margin: 0; vertical-align: middle; }
+#privacy-levels label:has(:checked) { border-color: var(--crimson); background: var(--gold-soft); }
+#privacy-levels label:has(:disabled) { cursor: default; }
+#privacy-form, #privacy-sites .sub-item { flex-wrap: wrap; }
+#privacy-form input { flex: 1 1 185px; }
+#privacy-duration { max-width: 100%; }
+#privacy-sites bdi { flex: 1 1 185px; overflow-wrap: anywhere; }
+#privacy-unavailable { color: var(--crimson); }
 
 .sub-list { display: flex; flex-direction: column; gap: 6px; }
 .sub-item {

@@ -18,6 +18,7 @@ if (typeof location !== 'undefined' && location.protocol === 'murshid:' && windo
     installUpdate: () => ipcRenderer.invoke('murshid-page', 'installUpdate'),
     info: () => ipcRenderer.invoke('murshid-page', 'info'),
     settings: () => ipcRenderer.invoke('murshid-page', 'settings'),
+    privacy: (action = 'read', value) => ipcRenderer.invoke('murshid-page', 'privacy', action, value),
     fromChrome: () => ipcRenderer.invoke('murshid-page', 'fromChrome'),
     profiles: (action = 'list', payload = {}) => ipcRenderer.invoke('murshid-page', 'profiles', action, payload),
     bloodSite: (origin, enabled) => ipcRenderer.invoke('murshid-page', 'bloodSite', origin, enabled),

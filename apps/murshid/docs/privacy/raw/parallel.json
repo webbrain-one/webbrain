@@ -1,0 +1,32 @@
+{
+  "simultaneous": true,
+  "mcp": true,
+  "trustedTyping": true,
+  "isolation": true,
+  "tasks": [
+    {
+      "taskMs": 5688,
+      "checks": {
+        "read": true,
+        "navigate": true,
+        "type": true,
+        "click": true,
+        "scroll": true,
+        "screenshot": true
+      },
+      "approvals": 3
+    },
+    {
+      "taskMs": 5709,
+      "checks": {
+        "read": true,
+        "navigate": true,
+        "type": true,
+        "click": true,
+        "scroll": true,
+        "screenshot": true
+      },
+      "approvals": 3
+    }
+  ]
+}

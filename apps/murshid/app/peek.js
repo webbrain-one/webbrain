@@ -67,6 +67,7 @@ class PeekOverlay {
     });
     page.setBackgroundColor('#ffffff');
     const wc = page.webContents;
+    this.w.ctx.privacy?.attach(wc);
     wc.on('did-navigate', (_e, nextUrl) => {
       this.url = nextUrl;
       this.pushState();
