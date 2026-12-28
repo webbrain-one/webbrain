@@ -47,6 +47,12 @@ module.exports = async function checkPages({ ctx, w, base, waitFor }) {
     await waitFor(() => ctx.blood.sites.length === 0, 'revoked research site');
     assert.deepEqual(ctx.settings.get('bloodSessionSites'), []);
   }
+  await waitFor(() => run("!document.getElementById('from-chrome-row').hidden"), 'Chrome entry in settings');
+  await click('from-chrome');
+  await waitFor(() => w.activeTab !== settings && w.activeTab.wc.getURL().startsWith(
+    `chrome-extension://${ctx.webBrainId}/src/ui/murshid.html?receive=`), 'settings opened the private importer');
+  await w.closeTab(w.activeTab);
+  assert.equal(w.activeTab, settings);
   await run("document.getElementById('custom-list-url').value = 'ftp://example.com/'");
   await click('custom-list-add');
   assert.equal(await run("document.activeElement.id"), 'custom-list-url');

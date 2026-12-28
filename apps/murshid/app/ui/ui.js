@@ -125,6 +125,7 @@ const els = {
 // Populate static localized text nodes.
 $('layout-banner-title').textContent = t('welcome.title');
 $('layout-banner-desc').textContent = t('welcome.desc');
+$('from-chrome').textContent = t('welcome.fromChrome');
 $('choose-chrome-title').textContent = t('welcome.chromeTitle');
 $('choose-chrome-desc').textContent = t('welcome.chromeDesc');
 $('choose-arc-title').textContent = t('welcome.arcTitle');
@@ -443,6 +444,7 @@ function renderToolbar() {
 
 function renderBanners() {
   els.layoutBanner.hidden = Boolean(state.layoutChosen || state.incognito || state.appMode);
+  $('from-chrome').hidden = !state.webBrain?.loaded || state.incognito || state.appMode;
   const perm = state.permissionPrompt;
   els.permBar.hidden = !perm;
   if (!perm) return;
@@ -721,6 +723,7 @@ els.downloads.addEventListener('click', () => {
 });
 $('panel-close').addEventListener('click', () => api.invoke('panelClose'));
 $('choose-chrome').addEventListener('click', () => api.invoke('chooseLayout', 'chrome'));
+$('from-chrome').addEventListener('click', () => api.invoke('fromChrome'));
 $('choose-arc').addEventListener('click', () => api.invoke('chooseLayout', 'arc'));
 
 els.permAllow.addEventListener('click', () => {

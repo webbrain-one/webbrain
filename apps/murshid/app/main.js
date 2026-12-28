@@ -625,6 +625,16 @@ function installLogging(ses) {
 
 // ------------------------------------------------------------------- chrome UI IPC
 
+// Internal pages cannot navigate to a private extension resource themselves.
+// Resolve the bundled page here, never accept a target URL from the caller.
+function continueFromChrome(w) {
+  if (w.incognito || w.appMode || !ctx.webBrainId) return;
+  const url = `chrome-extension://${ctx.webBrainId}/src/ui/murshid.html?receive=${i18n.locale()}`;
+  const existing = w.tabs.find(t => t.spaceId === w.activeSpaceId && t.url === url);
+  if (existing) w.selectTab(existing);
+  else w.addTab({ url });
+}
+
 function installUiIpc() {
   const windowOf = (sender) => ctx.windows.find((w) => w.ui === sender
     || w.shield?.webContents === sender
@@ -728,6 +738,9 @@ function installUiIpc() {
         w.omniPopup.hide();
         return ctx.crx.askWebBrainPrompt(w, prompt, { mode });
       }
+      case 'fromChrome':
+        if (event.sender === w.ui && event.senderFrame === w.ui.mainFrame) continueFromChrome(w);
+        return null;
       case 'chooseLayout': {
         const mode = args[0] === 'arc' ? 'arc' : 'chrome';
         ctx.settings.set('layoutMode', mode);
@@ -1184,6 +1197,10 @@ function installPageIpc() {
       return ctx.updates.install();
     }
     switch (command) {
+      case 'fromChrome':
+        if (tab && w.activeTab === tab && event.senderFrame === event.sender.mainFrame &&
+            new URL(url).hostname === 'settings') continueFromChrome(w);
+        return null;
       case 'profiles':
         if (!tab || w.incognito || event.senderFrame !== event.sender.mainFrame || new URL(url).hostname !== 'settings') return null;
         return profiles.handle(ctx, ...args);

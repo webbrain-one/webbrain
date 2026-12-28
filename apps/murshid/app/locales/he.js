@@ -400,6 +400,7 @@ module.exports = {
   'agent.stop': 'עצור',
   'welcome.title': 'בחר את פריסת הדפדפן שלך',
   'welcome.desc': 'ניתן להחליף בין האפשרויות בכל עת בהגדרות.',
+  'welcome.fromChrome': 'המשך מ־Chrome',
   'welcome.chromeTitle': 'Chrome קלאסי',
   'welcome.chromeDesc': 'שורת לשוניות עליונה מוכרת ושורת כתובת, עם WebBrain לצד הדף.',
   'welcome.arcTitle': 'סרגל צד Arc',

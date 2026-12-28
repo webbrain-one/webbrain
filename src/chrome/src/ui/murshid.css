@@ -1,0 +1,44 @@
+:root {
+  color-scheme: light dark;
+  --ink: #2a1d16; --muted: #6e5a4b; --accent: #961a2a;
+  --bg: #f4ead6; --paper: #fbf7ef; --line: #d7c5a6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f1e6d0; --muted: #c7b7a7; --accent: #ffabb6;
+    --bg: #140f0d; --paper: #211815; --line: #59453b;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 15px/1.55 system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+main { width: min(94%, 706px); margin: clamp(24px, 8vh, 90px) auto; padding: 0 10px; }
+header, label, .controls, footer, li { display: flex; align-items: center; gap: 12px; }
+header { font: 600 17px Georgia, serif; }
+header svg, #status, #drop svg { color: var(--accent); }
+h1 { font: 400 clamp(34px, 5vw, 48px)/1.14 'Iowan Old Style', Georgia, serif; margin: 28px 0 12px; text-wrap: balance; }
+p { margin: 0 0 22px; }
+#intro, #privacy, small, output { color: var(--muted); }
+#privacy { margin-top: 22px; font-size: 13px; }
+section { background: var(--paper); border-radius: 14px; border: 1px solid var(--line); }
+#drop { display: grid; justify-items: center; gap: 16px; padding: 44px 16px; border: 1.5px dashed var(--muted); text-align: center; }
+#drop.over { border-color: var(--accent); outline: 3px solid var(--accent); }
+button, #drag { font: 600 14px/1.3 system-ui; cursor: pointer; border: 1px solid var(--line); border-radius: 24px; padding: 11px 18px; background: transparent; color: var(--ink); }
+button:hover:not(:disabled) { border-color: var(--accent); }
+#open, #choose, #drag { background: #961a2a; color: white; border-color: transparent; }
+#open:hover, #choose:hover { background: #73121f; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+button:disabled, #drag[draggable="false"] { opacity: .48; cursor: default; }
+#drag { cursor: grab; user-select: none; }
+#drag span:first-child { margin-inline-end: 6px; }
+.controls, li, footer { padding: 14px 20px; flex-wrap: wrap; justify-content: space-between; }
+ul { padding: 0; margin: 0; max-height: 44vh; overflow: auto; overscroll-behavior: contain; }
+li, footer { border-top: 1px solid var(--line); }
+label { flex: 1; cursor: pointer; min-width: 0; }
+bdi { overflow-wrap: anywhere; font-weight: 600; }
+input { accent-color: #961a2a; flex: none; width: 18px; height: 18px; margin: 0; }
+li button { padding: 7px 12px; font-size: 13px; }
+small { display: block; flex-basis: 100%; padding-inline-start: 30px; }
+small strong { color: var(--accent); }
+#status { margin: 14px 0; }
+@media(max-width: 500px) { li button { flex-basis: 100%; } footer > * { text-align: center; width: 100%; } }

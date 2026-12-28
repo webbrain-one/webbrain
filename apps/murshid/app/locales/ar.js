@@ -388,6 +388,7 @@ module.exports = {
   'agent.stop': 'إيقاف',
   'welcome.title': 'اختر تخطيط المتصفح',
   'welcome.desc': 'يمكنك التبديل بينهما في أي وقت من الإعدادات.',
+  'welcome.fromChrome': 'المتابعة من Chrome',
   'welcome.chromeTitle': 'Chrome الكلاسيكي',
   'welcome.chromeDesc': 'شريط التبويبات العلوي المعتاد وشريط العنوان، مع لوحة WebBrain بجانبك.',
   'welcome.arcTitle': 'شريط Arc الجانبي',

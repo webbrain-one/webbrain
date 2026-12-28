@@ -390,6 +390,7 @@ module.exports = {
   'agent.stop': 'შეჩერება',
   'welcome.title': 'აირჩიეთ ბრაუზერის განლაგება',
   'welcome.desc': 'ამის შეცვლა ნებისმიერ დროს შეგიძლიათ პარამეტრებში.',
+  'welcome.fromChrome': 'Chrome-იდან გაგრძელება',
   'welcome.chromeTitle': 'კლასიკური Chrome',
   'welcome.chromeDesc': 'ნაცვლადი ზედა ჩანართების ზოლი და მისამართის ველი, WebBrain კი თქვენს გვერდზეა დოკებული.',
   'welcome.arcTitle': 'Arc Sidebar',

@@ -434,6 +434,7 @@ const CONTEXT_MENU_ASK_SELECTION_ID = 'webbrain-ask-selection';
 const CONTEXT_MENU_OPEN_CHAT_ID = 'webbrain-selection-open-chat';
 const CONTEXT_MENU_OPEN_PDF_VIEWER_ID = 'webbrain-open-pdf-viewer';
 const CONTEXT_MENU_ACTION_OPEN_SIDEPANEL_ID = 'webbrain-action-open-sidepanel';
+const CONTEXT_MENU_MURSHID_ID = 'webbrain-murshid';
 const CONTEXT_MENU_ACTION_PREFIX = 'webbrain-selection-action-';
 const CONTEXT_MENU_TRANSLATE_ID = 'webbrain-selection-translate';
 const CONTEXT_MENU_TRANSLATE_PREFIX = 'webbrain-selection-translate-';
@@ -635,6 +636,7 @@ async function createContextMenus() {
       title: localization.locale === 'tr' ? 'Yan Paneli Aç' : 'Open Side Panel',
       contexts: ['action'],
     });
+    create({ id: CONTEXT_MENU_MURSHID_ID, title: 'Murshid', contexts: ['action'] });
   });
 }
 
@@ -1947,6 +1949,10 @@ function openSidePanelForContextMenu(tab, { open = true } = {}) {
 async function handleContextMenuAsk(info, tab) {
   if (!tab?.id) return;
   const menuItemId = String(info?.menuItemId || '');
+  if (menuItemId === CONTEXT_MENU_MURSHID_ID) {
+    if (!tab.incognito) await chrome.tabs.create({ windowId: tab.windowId, url: chrome.runtime.getURL('src/ui/murshid.html') });
+    return;
+  }
   if (menuItemId === CONTEXT_MENU_OPEN_PDF_VIEWER_ID) {
     const pdfUrl = safeOnlinePdfUrl(tab.url);
     if (!pdfUrl || (!pdfResponseTabs.has(tab.id) && !isPdfUrl(pdfUrl))) return;

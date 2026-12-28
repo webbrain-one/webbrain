@@ -386,6 +386,7 @@ module.exports = {
   'agent.stop': 'Зупинити',
   'welcome.title': 'Оберіть розкладку браузера',
   'welcome.desc': 'Ви можете змінити вибір будь-коли в Налаштуваннях.',
+  'welcome.fromChrome': 'Продовжити з Chrome',
   'welcome.chromeTitle': 'Класичний Chrome',
   'welcome.chromeDesc': 'Звична верхня панель вкладок та адресний рядок із WebBrain поруч.',
   'welcome.arcTitle': 'Бічна панель Arc',

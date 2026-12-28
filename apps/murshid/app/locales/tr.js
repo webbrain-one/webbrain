@@ -385,6 +385,7 @@ module.exports = {
   'agent.stop': 'Durdur',
   'welcome.title': 'Tarayıcı düzeninizi seçin',
   'welcome.desc': 'İstediğiniz zaman Ayarlar’dan değiştirebilirsiniz.',
+  'welcome.fromChrome': 'Chrome’dan devam et',
   'welcome.chromeTitle': 'Klasik Chrome',
   'welcome.chromeDesc': 'Alışıldık üst sekme çubuğu ve adres çubuğu, sayfanın yanında WebBrain ile.',
   'welcome.arcTitle': 'Arc Kenar Çubuğu',

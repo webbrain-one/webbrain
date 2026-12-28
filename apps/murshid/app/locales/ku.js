@@ -371,6 +371,7 @@ module.exports = {
   'agent.stop': 'Rawestîne',
   'welcome.title': 'Arrangement-a xwe ya gerokê hilbijêre',
   'welcome.desc': 'Tu dikî her gav di Mîhengan de biguherînî.',
+  'welcome.fromChrome': 'Ji Chrome bidomîne',
   'welcome.chromeTitle': 'Classic Chrome',
   'welcome.chromeDesc': 'Rêza tab-ên jorîn û rêza navnîşanê ya aso, bi WebBrain li kêleka rûpelê xwe.',
   'welcome.arcTitle': 'Arc Sidebar',

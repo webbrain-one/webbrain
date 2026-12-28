@@ -385,6 +385,7 @@ module.exports = {
   'agent.stop': 'Dayandır',
   'welcome.title': 'Brauzer düzənini seçin',
   'welcome.desc': 'İstənilən vaxt Parametrlərdən dəyişə bilərsiniz.',
+  'welcome.fromChrome': 'Chrome-dan davam et',
   'welcome.chromeTitle': 'Klassik Chrome',
   'welcome.chromeDesc': 'Tanış üst vərəq zolağı və ünvan sətri, yanında WebBrain paneli ilə.',
   'welcome.arcTitle': 'Arc Yan Paneli',
