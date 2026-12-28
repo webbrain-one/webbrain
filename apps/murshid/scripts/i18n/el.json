@@ -8,16 +8,16 @@
       "el": "Murshid — Πρόγραμμα περιήγησης με δύο μηχανές, σχεδιασμένο για τεχνητή νοημοσύνη"
     },
     "meta.description": {
-      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "el": "Συνεχίστε την ανάγνωση στο Chromium ενώ το WebBrain ελέγχει άλλες πηγές στο Blood Browser. Διαβάζει τους δημόσιους ιστοτόπους που εγκρίνετε χωρίς να ανοίγει νέες καρτέλες ή να μοιράζεται τα cookie του Chromium."
+      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
+      "el": "Συνδεθείτε στο Chromium. Δείτε την ίδια σελίδα με το Blood Browser ή αφήστε το WebBrain να ελέγξει άλλες σελίδες με τη συνεδρία σας στους ιστοτόπους που επιλέγετε."
     },
     "meta.og.title": {
       "en": "Murshid — A dual-engine, AI-native browser",
       "el": "Murshid — Πρόγραμμα περιήγησης με δύο μηχανές, σχεδιασμένο για τεχνητή νοημοσύνη"
     },
     "meta.og.description": {
-      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "el": "Συνεχίστε την ανάγνωση στο Chromium ενώ το WebBrain ελέγχει άλλες πηγές στο Blood Browser. Διαβάζει τους δημόσιους ιστοτόπους που εγκρίνετε χωρίς να ανοίγει νέες καρτέλες ή να μοιράζεται τα cookie του Chromium."
+      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
+      "el": "Συνδεθείτε στο Chromium. Δείτε την ίδια σελίδα με το Blood Browser ή αφήστε το WebBrain να ελέγξει άλλες σελίδες με τη συνεδρία σας στους ιστοτόπους που επιλέγετε."
     },
     "nav.skip": {
       "en": "Skip to content",
@@ -72,8 +72,8 @@
       "el": "Δύο μηχανές,<br>ένα πρόγραμμα<br>περιήγησης με ΤΝ."
     },
     "hero.lede": {
-      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "el": "Συνεχίστε την ανάγνωση στο <strong>Chromium</strong> ενώ το WebBrain ελέγχει άλλες πηγές στο <strong>Blood Browser</strong>. Διαβάζει τους δημόσιους ιστοτόπους που εγκρίνετε χωρίς να ανοίγει νέες καρτέλες ή να μοιράζεται τα cookie του Chromium."
+      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
+      "el": "Συνδεθείτε στο <strong>Chromium</strong>. Δείτε την ίδια σελίδα με το <strong>Blood Browser</strong> ή αφήστε το WebBrain να ελέγξει άλλες σελίδες με τη συνεδρία σας στους ιστοτόπους που επιλέγετε."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -756,16 +756,16 @@
       "el": "Τεκμηρίωση Murshid — Chromium, Blood Browser, WebBrain &amp; MCP"
     },
     "docs.meta.description": {
-      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "el": "Συνεχίστε την ανάγνωση στο Chromium ενώ το WebBrain ελέγχει άλλες πηγές στο Blood Browser. Διαβάζει τους δημόσιους ιστοτόπους που εγκρίνετε χωρίς να ανοίγει νέες καρτέλες ή να μοιράζεται τα cookie του Chromium."
+      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
+      "el": "Συνδεθείτε στο Chromium. Δείτε την ίδια σελίδα με το Blood Browser ή αφήστε το WebBrain να ελέγξει άλλες σελίδες με τη συνεδρία σας στους ιστοτόπους που επιλέγετε."
     },
     "docs.meta.og.title": {
       "en": "Murshid Docs &amp; Agent Guide",
       "el": "Τεκμηρίωση Murshid &amp; Οδηγός Agents"
     },
     "docs.meta.og.description": {
-      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "el": "Συνεχίστε την ανάγνωση στο Chromium ενώ το WebBrain ελέγχει άλλες πηγές στο Blood Browser. Διαβάζει τους δημόσιους ιστοτόπους που εγκρίνετε χωρίς να ανοίγει νέες καρτέλες ή να μοιράζεται τα cookie του Chromium."
+      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
+      "el": "Συνδεθείτε στο Chromium. Δείτε την ίδια σελίδα με το Blood Browser ή αφήστε το WebBrain να ελέγξει άλλες σελίδες με τη συνεδρία σας στους ιστοτόπους που επιλέγετε."
     },
     "docs.hero.eyebrow": {
       "en": "Reference &amp; Agents",
@@ -776,8 +776,8 @@
       "el": "Μέσα στον <em>Murshid.</em>"
     },
     "docs.hero.lede": {
-      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "el": "Συνεχίστε την ανάγνωση στο <strong>Chromium</strong> ενώ το WebBrain ελέγχει άλλες πηγές στο <strong>Blood Browser</strong>. Διαβάζει τους δημόσιους ιστοτόπους που εγκρίνετε χωρίς να ανοίγει νέες καρτέλες ή να μοιράζεται τα cookie του Chromium."
+      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
+      "el": "Συνδεθείτε στο <strong>Chromium</strong>. Δείτε την ίδια σελίδα με το <strong>Blood Browser</strong> ή αφήστε το WebBrain να ελέγξει άλλες σελίδες με τη συνεδρία σας στους ιστοτόπους που επιλέγετε."
     },
     "docs.hero.ctaMcp": {
       "en": "Local MCP setup",
@@ -819,13 +819,21 @@
       "en": "Your tabs, signed-in sessions and actions stay in Chromium. Open a source there to check it yourself or take over a task.",
       "el": "Οι καρτέλες, οι συνδέσεις και οι ενέργειές σας παραμένουν στο Chromium. Ανοίξτε εκεί μια πηγή για να την ελέγξετε ή να αναλάβετε την εργασία."
     },
+    "engines.view": {
+      "en": "Select <strong>Blood</strong> in the address bar or right-click and choose <strong>View with Blood</strong>. Compare a local snapshot of the current tab with a fresh <strong>Guest</strong> load on eligible URLs. Switch to <strong>Text</strong> to read or copy. No model is involved.",
+      "el": "Επιλέξτε <strong>Blood</strong> στη γραμμή διευθύνσεων ή κάντε δεξί κλικ και επιλέξτε <strong>Προβολή με Blood</strong>. Συγκρίνετε το τοπικό στιγμιότυπο με νέα φόρτωση ως <strong>Επισκέπτης</strong> στις υποστηριζόμενες διευθύνσεις. Επιλέξτε <strong>Κείμενο</strong> για ανάγνωση και αντιγραφή χωρίς μοντέλο ΤΝ."
+    },
     "engines.platforms": {
-      "en": "This experimental engine has not had a security audit. Use only trusted public sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
-      "el": "Η πειραματική μηχανή δεν έχει περάσει έλεγχο ασφαλείας. Χρησιμοποιήστε μόνο έμπιστους δημόσιους ιστοτόπους. Απαιτείται macOS 15 ή νεότερο σε Apple silicon ή Linux x64 ή arm64 με Bubblewrap."
+      "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
+      "el": "Η πειραματική μηχανή δεν έχει περάσει έλεγχο ασφαλείας. Χρησιμοποιήστε μόνο έμπιστους ιστοτόπους. Απαιτείται macOS 15 ή νεότερο σε Apple silicon ή Linux x64 ή arm64 με Bubblewrap."
     },
     "engines.add": {
       "en": "In <code>murshid://settings</code>, add <code>https://example.com</code> under Background research. Select Test to see the title and character count.",
       "el": "Στη σελίδα <code>murshid://settings</code> προσθέστε το <code>https://example.com</code> στην ενότητα «Έρευνα στο παρασκήνιο». Επιλέξτε «Δοκιμή» για τον τίτλο και τον αριθμό χαρακτήρων."
+    },
+    "engines.session": {
+      "en": "Optionally turn on <strong>Use Chromium session</strong> for a site. Chromium sends its cookies with the request and Blood reads the returned HTML offline. Private content may reach your AI provider. Local MCP reads stay signed out.",
+      "el": "Προαιρετικά ενεργοποιήστε τη <strong>Χρήση συνεδρίας Chromium</strong> για τον ιστότοπο. Το Chromium στέλνει τα cookie σας με το αίτημα και το Blood διαβάζει το HTML εκτός σύνδεσης. Ιδιωτικό περιεχόμενο μπορεί να σταλεί στον πάροχο ΤΝ. Το τοπικό MCP διαβάζει χωρίς σύνδεση."
     },
     "engines.ask": {
       "en": "From a different tab, try <code>/ask Use research_url to read https://example.com/ and tell me which engine you used.</code>",

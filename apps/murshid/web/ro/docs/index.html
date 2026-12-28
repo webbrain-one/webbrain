@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Documentația Murshid — Chromium, Blood Browser, WebBrain &amp; MCP</title>
-<meta name="description" content="Continuați să citiți în Chromium în timp ce WebBrain verifică alte surse în Blood Browser. Citește site-urile publice aprobate fără a deschide alte file sau a partaja cookie-urile Chromium.">
+<meta name="description" content="Autentifică-te în Chromium. Vezi aceeași pagină în Blood Browser sau permite WebBrain să verifice alte pagini cu sesiunea ta pe site-urile alese.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   try {
@@ -16,7 +16,7 @@
   } catch {}
 </script>
 <meta property="og:title" content="Documentația Murshid &amp; ghid pentru agenți">
-<meta property="og:description" content="Continuați să citiți în Chromium în timp ce WebBrain verifică alte surse în Blood Browser. Citește site-urile publice aprobate fără a deschide alte file sau a partaja cookie-urile Chromium.">
+<meta property="og:description" content="Autentifică-te în Chromium. Vezi aceeași pagină în Blood Browser sau permite WebBrain să verifice alte pagini cu sesiunea ta pe site-urile alese.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/ro/docs/">
@@ -103,7 +103,7 @@
   <div class="subhero-inner">
     <p class="eyebrow">Referință &amp; agenți</p>
     <h1 id="docs-hero-title">Interiorul <em>Murshid.</em></h1>
-    <p class="lede">Continuați să citiți în <strong>Chromium</strong> în timp ce WebBrain verifică alte surse în <strong>Blood Browser</strong>. Citește site-urile publice aprobate fără a deschide alte file sau a partaja cookie-urile Chromium.</p>
+    <p class="lede">Autentifică-te în <strong>Chromium</strong>. Vezi aceeași pagină în <strong>Blood Browser</strong> sau permite WebBrain să verifice alte pagini cu sesiunea ta pe site-urile alese.</p>
     <div class="cta">
       <a class="button" href="#mcp"><span>Configurare MCP locală</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="../arc/">Vii de la Arc?</a>
@@ -134,9 +134,11 @@
       <h3 lang="en">Chromium</h3>
       <p>Filele, sesiunile și acțiunile rămân în Chromium. Deschideți o sursă acolo pentru a o verifica sau a prelua sarcina.</p>
       <h3 lang="en">Blood Browser</h3>
-      <p>Acest motor experimental nu a trecut printr-un audit de securitate. Folosiți doar site-uri publice de încredere. Necesită macOS 15 sau mai nou pe Apple silicon ori Linux x64 sau arm64 cu Bubblewrap.</p>
+      <p>Alege <strong>Blood</strong> în bara de adrese sau fă clic dreapta și alege <strong>Vezi cu Blood</strong>. Pentru adrese compatibile compară captura locală a filei cu o încărcare nouă ca <strong>Vizitator</strong>. Alege <strong>Text</strong> pentru a citi și copia fără un model de IA.</p>
+      <p>Acest motor experimental nu a trecut printr-un audit de securitate. Folosiți doar site-uri de încredere. Necesită macOS 15 sau mai nou pe Apple silicon ori Linux x64 sau arm64 cu Bubblewrap.</p>
       <ol>
         <li>În <code>murshid://settings</code> adăugați <code>https://example.com</code> la Cercetare în fundal. Selectați Testează pentru a vedea titlul și numărul de caractere.</li>
+        <li>Poți activa <strong>Folosește sesiunea Chromium</strong> pentru un site. Chromium trimite modulele cookie cu cererea, iar Blood citește offline documentul HTML primit. Conținutul privat poate ajunge la furnizorul de IA. MCP local citește fără autentificare.</li>
         <li>Încercați într-o altă filă. <code>/ask Citește https://example.com/ cu research_url și spune-mi ce motor ai folosit.</code></li>
         <li>Apasă butonul de oprire de lângă <strong>Blood</strong> din bara de adrese pentru a anula toate citirile în curs.</li>
         <li>WebBrain poate folosi Blood pentru <code>research_url</code> pe acest site HTTPS. Clienții MCP locali aprobați pot apela <code>research_read</code>. Omiteți parametrii de interogare și fragmentul din adresă. Eliminați site-ul pentru a opri citirile și a revoca accesul.</li>

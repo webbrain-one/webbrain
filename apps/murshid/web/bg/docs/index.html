@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Murshid Docs — Chromium, Blood Browser, WebBrain &amp; MCP</title>
-<meta name="description" content="Продължете да четете в Chromium, докато WebBrain проверява други източници с Blood Browser. Той чете одобрените от вас публични сайтове, без да отваря нови раздели и без да споделя бисквитките на Chromium.">
+<meta name="description" content="Влезте в профила си в Chromium. Вижте същата страница в Blood Browser или позволете на WebBrain да проверява други страници чрез сесията ви в избрани сайтове.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   try {
@@ -16,7 +16,7 @@
   } catch {}
 </script>
 <meta property="og:title" content="Murshid Документация &amp; Наставник за агенти">
-<meta property="og:description" content="Продължете да четете в Chromium, докато WebBrain проверява други източници с Blood Browser. Той чете одобрените от вас публични сайтове, без да отваря нови раздели и без да споделя бисквитките на Chromium.">
+<meta property="og:description" content="Влезте в профила си в Chromium. Вижте същата страница в Blood Browser или позволете на WebBrain да проверява други страници чрез сесията ви в избрани сайтове.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/bg/docs/">
@@ -103,7 +103,7 @@
   <div class="subhero-inner">
     <p class="eyebrow">Справочник &amp; Агенти</p>
     <h1 id="docs-hero-title">Отвътре в <em>Murshid.</em></h1>
-    <p class="lede">Продължете да четете в <strong>Chromium</strong>, докато WebBrain проверява други източници с <strong>Blood Browser</strong>. Той чете одобрените от вас публични сайтове, без да отваря нови раздели и без да споделя бисквитките на Chromium.</p>
+    <p class="lede">Влезте в профила си в <strong>Chromium</strong>. Вижте същата страница в <strong>Blood Browser</strong> или позволете на WebBrain да проверява други страници чрез сесията ви в избрани сайтове.</p>
     <div class="cta">
       <a class="button" href="#mcp"><span>Настройка на Local MCP</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="../arc/">Преминаваш от Arc?</a>
@@ -134,9 +134,11 @@
       <h3 lang="en">Chromium</h3>
       <p>Разделите, сесиите и действията ви остават в Chromium. Отворете източник там, за да го проверите или да поемете задачата.</p>
       <h3 lang="en">Blood Browser</h3>
-      <p>Този експериментален двигател не е преминал одит за сигурност. Използвайте само надеждни публични сайтове. Изисква macOS 15 или по-нова версия на Apple silicon или Linux x64 или arm64 с Bubblewrap.</p>
+      <p>Изберете <strong>Blood</strong> в адресната лента или щракнете с десния бутон и изберете <strong>Преглед с Blood</strong>. За поддържаните адреси сравнете локалната снимка на раздела с ново зареждане като <strong>Гост</strong>. Изберете <strong>Текст</strong> за четене и копиране без модел с ИИ.</p>
+      <p>Този експериментален двигател не е преминал одит за сигурност. Използвайте само надеждни сайтове. Изисква macOS 15 или по-нова версия на Apple silicon или Linux x64 или arm64 с Bubblewrap.</p>
       <ol>
         <li>В <code>murshid://settings</code> добавете <code>https://example.com</code> под „Проучване във фонов режим“. Изберете „Проба“, за да видите заглавието и броя знаци.</li>
+        <li>По желание включете <strong>Използване на сесията на Chromium</strong> за сайта. Chromium изпраща заявката с вашите бисквитки, а Blood чете получения HTML офлайн. Лично съдържание може да стигне до доставчика на ИИ. Локалният MCP чете без вход.</li>
         <li>Опитайте в друг раздел. <code>/ask Прочети https://example.com/ чрез research_url и ми кажи кой двигател използва.</code></li>
         <li>За да прекратите всички текущи четения, натиснете бутона за спиране до <strong>Blood</strong> в адресната лента.</li>
         <li>WebBrain може да използва Blood за <code>research_url</code> на точно този HTTPS сайт. Одобрените локални MCP клиенти могат да извикват <code>research_read</code>. Пропуснете заявката и фрагмента в адреса. Премахнете сайта, за да спрете четенето и да отнемете достъпа.</li>

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Murshid Sənədləri — Chromium, Blood Browser, WebBrain &amp; MCP</title>
-<meta name="description" content="Siz Chromium ilə oxumağa davam edərkən WebBrain digər mənbələri Blood Browser ilə yoxlayır. İcazə verdiyiniz ictimai saytları yeni vərəq açmadan və Chromium kukilərinizi paylaşmadan oxuyur.">
+<meta name="description" content="Chromium ilə daxil olun. Eyni səhifəyə Blood Browser ilə baxın və ya seçdiyiniz saytlarda başqa səhifələri yoxlamaq üçün WebBrain-ə sessiyanızdan istifadə etməyə icazə verin.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   try {
@@ -16,7 +16,7 @@
   } catch {}
 </script>
 <meta property="og:title" content="Murshid Sənədləri və Agent Bələdçisi">
-<meta property="og:description" content="Siz Chromium ilə oxumağa davam edərkən WebBrain digər mənbələri Blood Browser ilə yoxlayır. İcazə verdiyiniz ictimai saytları yeni vərəq açmadan və Chromium kukilərinizi paylaşmadan oxuyur.">
+<meta property="og:description" content="Chromium ilə daxil olun. Eyni səhifəyə Blood Browser ilə baxın və ya seçdiyiniz saytlarda başqa səhifələri yoxlamaq üçün WebBrain-ə sessiyanızdan istifadə etməyə icazə verin.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/az/docs/">
@@ -103,7 +103,7 @@
   <div class="subhero-inner">
     <p class="eyebrow">İstinad və Agentlər</p>
     <h1 id="docs-hero-title">Murshid-in <em>daxili.</em></h1>
-    <p class="lede">Siz <strong>Chromium</strong> ilə oxumağa davam edərkən WebBrain digər mənbələri <strong>Blood Browser</strong> ilə yoxlayır. İcazə verdiyiniz ictimai saytları yeni vərəq açmadan və Chromium kukilərinizi paylaşmadan oxuyur.</p>
+    <p class="lede"><strong>Chromium</strong> ilə daxil olun. Eyni səhifəyə <strong>Blood Browser</strong> ilə baxın və ya seçdiyiniz saytlarda başqa səhifələri yoxlamaq üçün WebBrain-ə sessiyanızdan istifadə etməyə icazə verin.</p>
     <div class="cta">
       <a class="button" href="#mcp"><span>Yerli MCP quraşdırması</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="../arc/">Arc-dan keçirsiniz?</a>
@@ -134,9 +134,11 @@
       <h3 lang="en">Chromium</h3>
       <p>Vərəqləriniz, açıq sessiyalarınız və əməliyyatlarınız Chromium-da qalır. Mənbəni özünüz yoxlamaq və ya işi davam etdirmək üçün orada açın.</p>
       <h3 lang="en">Blood Browser</h3>
-      <p>Bu eksperimental mühərrik təhlükəsizlik auditindən keçməyib. Yalnız etibarlı ictimai saytlardan istifadə edin. Apple silicon üzərində macOS 15 və ya daha yeni versiya, yaxud Bubblewrap quraşdırılmış x64 və ya arm64 Linux tələb olunur.</p>
+      <p>Ünvan sətrində <strong>Blood</strong> düyməsini və ya sağ kliklə <strong>Blood ilə bax</strong> seçin. Dəstəklənən ünvanlarda vərəqin yerli görüntüsünü <strong>Qonaq</strong> kimi yenidən yüklənən səhifə ilə müqayisə edin. Süni intellektsiz oxumaq və köçürmək üçün <strong>Mətn</strong> seçin.</p>
+      <p>Bu eksperimental mühərrik təhlükəsizlik auditindən keçməyib. Yalnız etibarlı saytlardan istifadə edin. Apple silicon üzərində macOS 15 və ya daha yeni versiya, yaxud Bubblewrap quraşdırılmış x64 və ya arm64 Linux tələb olunur.</p>
       <ol>
         <li><code>murshid://settings</code> səhifəsində Arxa planda araşdırma bölməsinə <code>https://example.com</code> əlavə edin. Başlığı və simvol sayını görmək üçün Sına düyməsini basın.</li>
+        <li>İstəsəniz sayt üçün <strong>Chromium sessiyasından istifadə et</strong> seçimini açın. Chromium sorğunu kukilərinizlə göndərir, Blood isə HTML-i oflayn oxuyur. Şəxsi məzmun süni intellekt provayderinə çata bilər. Yerli MCP sessiyasız oxuyur.</li>
         <li>Başqa vərəqdə bunu sınayın. <code>/ask https://example.com/ səhifəsini research_url ilə oxu və hansı mühərrikdən istifadə etdiyini söylə.</code></li>
         <li>Bütün cari oxumaları dayandırmaq üçün ünvan sətrində <strong>Blood</strong> yazısının yanındakı dayandır düyməsinə basın.</li>
         <li>WebBrain həmin HTTPS saytında <code>research_url</code> üçün Blood istifadə edə bilər. Təsdiqlənmiş yerli MCP müştəriləri <code>research_read</code> çağıra bilər. Ünvana sorğu və fraqment əlavə etməyin. Saytı silməklə oxunuşları dayandırın və icazəni ləğv edin.</li>

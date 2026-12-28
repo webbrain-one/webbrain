@@ -8,16 +8,16 @@
       "hi": "Murshid — एआई के लिए बना दो इंजन वाला ब्राउज़र"
     },
     "meta.description": {
-      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "hi": "आप Chromium में पढ़ते रहें और WebBrain को Blood Browser में दूसरे स्रोत जाँचने दें। यह आपकी अनुमति वाली सार्वजनिक साइटें बिना नए टैब खोले और Chromium की कुकी साझा किए बिना पढ़ता है।"
+      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
+      "hi": "Chromium में साइन इन करें। उसी पेज को Blood Browser में देखें या अपनी चुनी हुई साइटों पर WebBrain को आपके सत्र से दूसरे पेज जाँचने दें।"
     },
     "meta.og.title": {
       "en": "Murshid — A dual-engine, AI-native browser",
       "hi": "Murshid — एआई के लिए बना दो इंजन वाला ब्राउज़र"
     },
     "meta.og.description": {
-      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "hi": "आप Chromium में पढ़ते रहें और WebBrain को Blood Browser में दूसरे स्रोत जाँचने दें। यह आपकी अनुमति वाली सार्वजनिक साइटें बिना नए टैब खोले और Chromium की कुकी साझा किए बिना पढ़ता है।"
+      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
+      "hi": "Chromium में साइन इन करें। उसी पेज को Blood Browser में देखें या अपनी चुनी हुई साइटों पर WebBrain को आपके सत्र से दूसरे पेज जाँचने दें।"
     },
     "nav.skip": {
       "en": "Skip to content",
@@ -72,8 +72,8 @@
       "hi": "दो इंजन वाला<br>एआई के लिए<br>बना ब्राउज़र"
     },
     "hero.lede": {
-      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "hi": "आप <strong>Chromium</strong> में पढ़ते रहें और WebBrain को <strong>Blood Browser</strong> में दूसरे स्रोत जाँचने दें। यह आपकी अनुमति वाली सार्वजनिक साइटें बिना नए टैब खोले और Chromium की कुकी साझा किए बिना पढ़ता है।"
+      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
+      "hi": "<strong>Chromium</strong> में साइन इन करें। उसी पेज को <strong>Blood Browser</strong> में देखें या अपनी चुनी हुई साइटों पर WebBrain को आपके सत्र से दूसरे पेज जाँचने दें।"
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -756,16 +756,16 @@
       "hi": "Murshid दस्तावेज़ — Chromium, Blood Browser, WebBrain &amp; MCP"
     },
     "docs.meta.description": {
-      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "hi": "आप Chromium में पढ़ते रहें और WebBrain को Blood Browser में दूसरे स्रोत जाँचने दें। यह आपकी अनुमति वाली सार्वजनिक साइटें बिना नए टैब खोले और Chromium की कुकी साझा किए बिना पढ़ता है।"
+      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
+      "hi": "Chromium में साइन इन करें। उसी पेज को Blood Browser में देखें या अपनी चुनी हुई साइटों पर WebBrain को आपके सत्र से दूसरे पेज जाँचने दें।"
     },
     "docs.meta.og.title": {
       "en": "Murshid Docs &amp; Agent Guide",
       "hi": "Murshid दस्तावेज़ और एजेंट गाइड"
     },
     "docs.meta.og.description": {
-      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "hi": "आप Chromium में पढ़ते रहें और WebBrain को Blood Browser में दूसरे स्रोत जाँचने दें। यह आपकी अनुमति वाली सार्वजनिक साइटें बिना नए टैब खोले और Chromium की कुकी साझा किए बिना पढ़ता है।"
+      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
+      "hi": "Chromium में साइन इन करें। उसी पेज को Blood Browser में देखें या अपनी चुनी हुई साइटों पर WebBrain को आपके सत्र से दूसरे पेज जाँचने दें।"
     },
     "docs.hero.eyebrow": {
       "en": "Reference &amp; Agents",
@@ -776,8 +776,8 @@
       "hi": "<em>Murshid</em> के भीतर।"
     },
     "docs.hero.lede": {
-      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "hi": "आप <strong>Chromium</strong> में पढ़ते रहें और WebBrain को <strong>Blood Browser</strong> में दूसरे स्रोत जाँचने दें। यह आपकी अनुमति वाली सार्वजनिक साइटें बिना नए टैब खोले और Chromium की कुकी साझा किए बिना पढ़ता है।"
+      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
+      "hi": "<strong>Chromium</strong> में साइन इन करें। उसी पेज को <strong>Blood Browser</strong> में देखें या अपनी चुनी हुई साइटों पर WebBrain को आपके सत्र से दूसरे पेज जाँचने दें।"
     },
     "docs.hero.ctaMcp": {
       "en": "Local MCP setup",
@@ -819,13 +819,21 @@
       "en": "Your tabs, signed-in sessions and actions stay in Chromium. Open a source there to check it yourself or take over a task.",
       "hi": "आपके टैब, साइन इन किए हुए सत्र और कार्रवाइयाँ Chromium में रहते हैं। खुद जाँचने या काम अपने हाथ में लेने के लिए स्रोत वहीं खोलें।"
     },
+    "engines.view": {
+      "en": "Select <strong>Blood</strong> in the address bar or right-click and choose <strong>View with Blood</strong>. Compare a local snapshot of the current tab with a fresh <strong>Guest</strong> load on eligible URLs. Switch to <strong>Text</strong> to read or copy. No model is involved.",
+      "hi": "पता बार में <strong>Blood</strong> चुनें या राइट क्लिक करके <strong>Blood में देखें</strong> चुनें। समर्थित पतों पर मौजूदा टैब के स्थानीय स्नैपशॉट की तुलना <strong>अतिथि</strong> के तौर पर दोबारा लोड किए गए पेज से करें। बिना एआई मॉडल के पढ़ने या कॉपी करने के लिए <strong>टेक्स्ट</strong> चुनें।"
+    },
     "engines.platforms": {
-      "en": "This experimental engine has not had a security audit. Use only trusted public sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
-      "hi": "यह इंजन प्रयोगात्मक है और इसका सुरक्षा ऑडिट नहीं हुआ है। केवल भरोसेमंद सार्वजनिक साइटों का उपयोग करें। Apple silicon पर macOS 15 या नया संस्करण, या Bubblewrap वाला x64 या arm64 Linux चाहिए।"
+      "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
+      "hi": "यह इंजन प्रयोगात्मक है और इसका सुरक्षा ऑडिट नहीं हुआ है। केवल भरोसेमंद साइटों का उपयोग करें। Apple silicon पर macOS 15 या नया संस्करण, या Bubblewrap वाला x64 या arm64 Linux चाहिए।"
     },
     "engines.add": {
       "en": "In <code>murshid://settings</code>, add <code>https://example.com</code> under Background research. Select Test to see the title and character count.",
       "hi": "<code>murshid://settings</code> में बैकग्राउंड में रिसर्च के तहत <code>https://example.com</code> जोड़ें। शीर्षक और अक्षरों की संख्या देखने के लिए जाँचें चुनें।"
+    },
+    "engines.session": {
+      "en": "Optionally turn on <strong>Use Chromium session</strong> for a site. Chromium sends its cookies with the request and Blood reads the returned HTML offline. Private content may reach your AI provider. Local MCP reads stay signed out.",
+      "hi": "चाहें तो साइट के लिए <strong>Chromium सत्र इस्तेमाल करें</strong> चालू करें। Chromium अनुरोध के साथ आपकी कुकी भेजता है और Blood लौटे हुए HTML को ऑफ़लाइन पढ़ता है। निजी सामग्री आपके एआई प्रदाता तक पहुँच सकती है। स्थानीय MCP बिना लॉग इन किए पढ़ता है।"
     },
     "engines.ask": {
       "en": "From a different tab, try <code>/ask Use research_url to read https://example.com/ and tell me which engine you used.</code>",

@@ -9,16 +9,16 @@
       "fa": "Murshid — مرورگری با دو موتور، طراحی‌شده برای هوش مصنوعی"
     },
     "meta.description": {
-      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "fa": "در Chromium به خواندن ادامه دهید تا WebBrain منابع دیگر را با Blood Browser بررسی کند. سایت‌های عمومی مورد تأیید شما بدون باز شدن زبانهٔ تازه و بدون اشتراک کوکی‌های Chromium خوانده می‌شوند."
+      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
+      "fa": "در Chromium وارد حساب خود شوید. همان صفحه را در Blood Browser ببینید یا به WebBrain اجازه دهید با نشست شما صفحات دیگر سایت‌های منتخب را بررسی کند."
     },
     "meta.og.title": {
       "en": "Murshid — A dual-engine, AI-native browser",
       "fa": "Murshid — مرورگری با دو موتور، طراحی‌شده برای هوش مصنوعی"
     },
     "meta.og.description": {
-      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "fa": "در Chromium به خواندن ادامه دهید تا WebBrain منابع دیگر را با Blood Browser بررسی کند. سایت‌های عمومی مورد تأیید شما بدون باز شدن زبانهٔ تازه و بدون اشتراک کوکی‌های Chromium خوانده می‌شوند."
+      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
+      "fa": "در Chromium وارد حساب خود شوید. همان صفحه را در Blood Browser ببینید یا به WebBrain اجازه دهید با نشست شما صفحات دیگر سایت‌های منتخب را بررسی کند."
     },
     "nav.skip": {
       "en": "Skip to content",
@@ -73,8 +73,8 @@
       "fa": "مرورگری با دو موتور<br>طراحی‌شده برای<br>هوش مصنوعی"
     },
     "hero.lede": {
-      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "fa": "در <strong>Chromium</strong> به خواندن ادامه دهید تا WebBrain منابع دیگر را با <strong>Blood Browser</strong> بررسی کند. سایت‌های عمومی مورد تأیید شما بدون باز شدن زبانهٔ تازه و بدون اشتراک کوکی‌های Chromium خوانده می‌شوند."
+      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
+      "fa": "در <strong>Chromium</strong> وارد حساب خود شوید. همان صفحه را در <strong>Blood Browser</strong> ببینید یا به WebBrain اجازه دهید با نشست شما صفحات دیگر سایت‌های منتخب را بررسی کند."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -757,16 +757,16 @@
       "fa": "مستندات Murshid — Chromium, Blood Browser, WebBrain &amp; MCP"
     },
     "docs.meta.description": {
-      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "fa": "در Chromium به خواندن ادامه دهید تا WebBrain منابع دیگر را با Blood Browser بررسی کند. سایت‌های عمومی مورد تأیید شما بدون باز شدن زبانهٔ تازه و بدون اشتراک کوکی‌های Chromium خوانده می‌شوند."
+      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
+      "fa": "در Chromium وارد حساب خود شوید. همان صفحه را در Blood Browser ببینید یا به WebBrain اجازه دهید با نشست شما صفحات دیگر سایت‌های منتخب را بررسی کند."
     },
     "docs.meta.og.title": {
       "en": "Murshid Docs &amp; Agent Guide",
       "fa": "مستندات Murshid و راهنمای عامل‌ها"
     },
     "docs.meta.og.description": {
-      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "fa": "در Chromium به خواندن ادامه دهید تا WebBrain منابع دیگر را با Blood Browser بررسی کند. سایت‌های عمومی مورد تأیید شما بدون باز شدن زبانهٔ تازه و بدون اشتراک کوکی‌های Chromium خوانده می‌شوند."
+      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
+      "fa": "در Chromium وارد حساب خود شوید. همان صفحه را در Blood Browser ببینید یا به WebBrain اجازه دهید با نشست شما صفحات دیگر سایت‌های منتخب را بررسی کند."
     },
     "docs.hero.eyebrow": {
       "en": "Reference &amp; Agents",
@@ -777,8 +777,8 @@
       "fa": "درون <em><span lang=\"en\">Murshid</span>.</em>"
     },
     "docs.hero.lede": {
-      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "fa": "در <strong>Chromium</strong> به خواندن ادامه دهید تا WebBrain منابع دیگر را با <strong>Blood Browser</strong> بررسی کند. سایت‌های عمومی مورد تأیید شما بدون باز شدن زبانهٔ تازه و بدون اشتراک کوکی‌های Chromium خوانده می‌شوند."
+      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
+      "fa": "در <strong>Chromium</strong> وارد حساب خود شوید. همان صفحه را در <strong>Blood Browser</strong> ببینید یا به WebBrain اجازه دهید با نشست شما صفحات دیگر سایت‌های منتخب را بررسی کند."
     },
     "docs.hero.ctaMcp": {
       "en": "Local MCP setup",
@@ -820,13 +820,21 @@
       "en": "Your tabs, signed-in sessions and actions stay in Chromium. Open a source there to check it yourself or take over a task.",
       "fa": "زبانه‌ها، نشست‌های کاربری و کارهای شما در Chromium می‌مانند. برای بررسی منبع یا ادامهٔ کار، آن را در Chromium باز کنید."
     },
+    "engines.view": {
+      "en": "Select <strong>Blood</strong> in the address bar or right-click and choose <strong>View with Blood</strong>. Compare a local snapshot of the current tab with a fresh <strong>Guest</strong> load on eligible URLs. Switch to <strong>Text</strong> to read or copy. No model is involved.",
+      "fa": "در نوار نشانی <strong>Blood</strong> را بزنید یا راست‌کلیک کنید و <strong>نمایش با Blood</strong> را برگزینید. تصویر محلی برگه را در نشانی‌های پشتیبانی‌شده با بارگیری تازه در حالت <strong>مهمان</strong> مقایسه کنید. برای خواندن و کپی بدون مدل هوش مصنوعی <strong>متن</strong> را بزنید."
+    },
     "engines.platforms": {
-      "en": "This experimental engine has not had a security audit. Use only trusted public sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
-      "fa": "این موتور آزمایشی است و هنوز ممیزی امنیتی نشده است. تنها از سایت‌های عمومی مورد اعتماد استفاده کنید. به macOS ۱۵ به بالا روی Apple silicon یا Linux با معماری x64 یا arm64 و Bubblewrap نیاز دارید."
+      "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
+      "fa": "این موتور آزمایشی است و هنوز ممیزی امنیتی نشده است. تنها از سایت‌های مورد اعتماد استفاده کنید. به macOS ۱۵ به بالا روی Apple silicon یا Linux با معماری x64 یا arm64 و Bubblewrap نیاز دارید."
     },
     "engines.add": {
       "en": "In <code>murshid://settings</code>, add <code>https://example.com</code> under Background research. Select Test to see the title and character count.",
       "fa": "در <code>murshid://settings</code> نشانی <code>https://example.com</code> را به بخش «پژوهش در پس‌زمینه» اضافه کنید. برای دیدن عنوان و تعداد نویسه‌ها «آزمایش» را بزنید."
+    },
+    "engines.session": {
+      "en": "Optionally turn on <strong>Use Chromium session</strong> for a site. Chromium sends its cookies with the request and Blood reads the returned HTML offline. Private content may reach your AI provider. Local MCP reads stay signed out.",
+      "fa": "در صورت تمایل <strong>استفاده از نشست Chromium</strong> را برای سایت فعال کنید. Chromium درخواست را با کوکی‌های شما می‌فرستد و Blood سند HTML را آفلاین می‌خواند. ممکن است محتوای خصوصی به ارائه‌دهندهٔ هوش مصنوعی برسد. خواندن محلی MCP بدون ورود است."
     },
     "engines.ask": {
       "en": "From a different tab, try <code>/ask Use research_url to read https://example.com/ and tell me which engine you used.</code>",

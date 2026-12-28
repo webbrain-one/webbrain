@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Murshid Belgeleri — Chromium, Blood Browser, WebBrain &amp; MCP</title>
-<meta name="description" content="Siz Chromium sekmenizde okumaya devam ederken WebBrain diğer kaynakları Blood Browser ile inceler. İzin verdiğiniz herkese açık siteleri yeni sekme açmadan ve Chromium çerezlerinizi paylaşmadan okur.">
+<meta name="description" content="Chromium’da giriş yapın. Aynı sayfayı Blood Browser ile görüntüleyin. İzin verdiğiniz sitelerde WebBrain de oturumunuzu kullanarak diğer sayfaları inceleyebilir.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   try {
@@ -16,7 +16,7 @@
   } catch {}
 </script>
 <meta property="og:title" content="Murshid Belgeleri ve Ajan Kılavuzu">
-<meta property="og:description" content="Siz Chromium sekmenizde okumaya devam ederken WebBrain diğer kaynakları Blood Browser ile inceler. İzin verdiğiniz herkese açık siteleri yeni sekme açmadan ve Chromium çerezlerinizi paylaşmadan okur.">
+<meta property="og:description" content="Chromium’da giriş yapın. Aynı sayfayı Blood Browser ile görüntüleyin. İzin verdiğiniz sitelerde WebBrain de oturumunuzu kullanarak diğer sayfaları inceleyebilir.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/tr/docs/">
@@ -103,7 +103,7 @@
   <div class="subhero-inner">
     <p class="eyebrow">Başvuru ve Ajanlar</p>
     <h1 id="docs-hero-title">Murshid'in <em>içi.</em></h1>
-    <p class="lede">Siz <strong>Chromium</strong> sekmenizde okumaya devam ederken WebBrain diğer kaynakları <strong>Blood Browser</strong> ile inceler. İzin verdiğiniz herkese açık siteleri yeni sekme açmadan ve Chromium çerezlerinizi paylaşmadan okur.</p>
+    <p class="lede"><strong>Chromium</strong>’da giriş yapın. Aynı sayfayı <strong>Blood Browser</strong> ile görüntüleyin. İzin verdiğiniz sitelerde WebBrain de oturumunuzu kullanarak diğer sayfaları inceleyebilir.</p>
     <div class="cta">
       <a class="button" href="#mcp"><span>Yerel <span lang="en">MCP</span> kurulumu</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="../arc/"><span lang="en">Arc</span>'tan mı geçiyorsunuz?</a>
@@ -134,9 +134,11 @@
       <h3 lang="en">Chromium</h3>
       <p>Sekmeleriniz, açık oturumlarınız ve işlemleriniz Chromium’da kalır. Bir kaynağı kendiniz kontrol etmek veya işi devralmak için Chromium’da açın.</p>
       <h3 lang="en">Blood Browser</h3>
-      <p>Bu deneysel motor henüz güvenlik denetiminden geçmedi. Yalnızca güvendiğiniz herkese açık siteleri ekleyin. Apple Silicon üzerinde macOS 15 ve üzeri veya Bubblewrap yüklü x64 ya da arm64 Linux gerekir.</p>
+      <p>Adres çubuğundaki <strong>Blood</strong> düğmesine tıklayın veya sayfaya sağ tıklayıp <strong>Blood’la gör</strong> seçeneğini kullanın. Açık sekmenin yerel görüntüsünü, uygun adreslerde <strong>Misafir</strong> olarak yüklenen sayfayla karşılaştırın. Okumak veya kopyalamak için <strong>Metin</strong>’i seçin. Bu işlem yapay zekâ modeli kullanmaz.</p>
+      <p>Bu deneysel motor henüz güvenlik denetiminden geçmedi. Yalnızca güvendiğiniz siteleri ekleyin. Apple Silicon üzerinde macOS 15 ve üzeri veya Bubblewrap yüklü x64 ya da arm64 Linux gerekir.</p>
       <ol>
         <li><code>murshid://settings</code> sayfasında Arka planda araştırma bölümüne <code>https://example.com</code> adresini ekleyin. Başlığı ve karakter sayısını görmek için Dene’ye basın.</li>
+        <li>Dilerseniz site için <strong>Chromium oturumunu kullan</strong> seçeneğini açın. Chromium isteği çerezlerinizle gönderir. Blood dönen HTML’i çevrimdışı okur. Özel içerik yapay zekâ sağlayıcınıza gönderilebilir. Yerel MCP okumaları oturum kullanmaz.</li>
         <li>Başka bir sekmede adres çubuğuna <code>/ask https://example.com/ sayfasını research_url ile oku ve hangi motoru kullandığını söyle.</code> yazın.</li>
         <li>Devam eden tüm <strong>Blood</strong> okumalarını iptal etmek için adres çubuğunda Blood yazısının yanındaki durdur düğmesine basın.</li>
         <li>WebBrain bu HTTPS sitesinde <code>research_url</code> için Blood kullanabilir. Onaylı yerel MCP istemcileri <code>research_read</code> çağırabilir. Adrese sorgu veya sayfa içi bağlantı eklemeyin. Siteyi listeden kaldırmak okumaları durdurur ve izni iptal eder.</li>

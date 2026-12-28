@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Документация Murshid — Chromium, Blood Browser, WebBrain &amp; MCP</title>
-<meta name="description" content="Читайте в Chromium, пока WebBrain проверяет другие источники в Blood Browser. Он читает разрешённые вами общедоступные сайты, не открывая новых вкладок и не передавая файлы cookie Chromium.">
+<meta name="description" content="Войдите в аккаунт в Chromium. Посмотрите ту же страницу в Blood Browser или разрешите WebBrain проверять другие страницы с вашим сеансом на выбранных сайтах.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   try {
@@ -16,7 +16,7 @@
   } catch {}
 </script>
 <meta property="og:title" content="Документация Murshid и руководство по агентам">
-<meta property="og:description" content="Читайте в Chromium, пока WebBrain проверяет другие источники в Blood Browser. Он читает разрешённые вами общедоступные сайты, не открывая новых вкладок и не передавая файлы cookie Chromium.">
+<meta property="og:description" content="Войдите в аккаунт в Chromium. Посмотрите ту же страницу в Blood Browser или разрешите WebBrain проверять другие страницы с вашим сеансом на выбранных сайтах.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/ru/docs/">
@@ -103,7 +103,7 @@
   <div class="subhero-inner">
     <p class="eyebrow">Справочник и Агенты</p>
     <h1 id="docs-hero-title">Внутри <em>Murshid.</em></h1>
-    <p class="lede">Читайте в <strong>Chromium</strong>, пока WebBrain проверяет другие источники в <strong>Blood Browser</strong>. Он читает разрешённые вами общедоступные сайты, не открывая новых вкладок и не передавая файлы cookie Chromium.</p>
+    <p class="lede">Войдите в аккаунт в <strong>Chromium</strong>. Посмотрите ту же страницу в <strong>Blood Browser</strong> или разрешите WebBrain проверять другие страницы с вашим сеансом на выбранных сайтах.</p>
     <div class="cta">
       <a class="button" href="#mcp"><span>Настройка локального MCP</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="../arc/">Переходите с Arc?</a>
@@ -134,9 +134,11 @@
       <h3 lang="en">Chromium</h3>
       <p>Ваши вкладки, сеансы и действия остаются в Chromium. Откройте источник там, чтобы проверить его или продолжить работу самостоятельно.</p>
       <h3 lang="en">Blood Browser</h3>
-      <p>Этот экспериментальный движок не проходил аудит безопасности. Используйте только проверенные общедоступные сайты. Требуется macOS 15 или новее на Apple silicon либо Linux x64 или arm64 с Bubblewrap.</p>
+      <p>Нажмите <strong>Blood</strong> в адресной строке или выберите <strong>Посмотреть в Blood</strong> в контекстном меню. Для подходящих адресов можно сравнить локальный снимок вкладки с новой загрузкой в режиме <strong>Гость</strong>. Выберите <strong>Текст</strong> для чтения и копирования без модели ИИ.</p>
+      <p>Этот экспериментальный движок не проходил аудит безопасности. Используйте только проверенные сайты. Требуется macOS 15 или новее на Apple silicon либо Linux x64 или arm64 с Bubblewrap.</p>
       <ol>
         <li>В разделе «Фоновое исследование» на странице <code>murshid://settings</code> добавьте <code>https://example.com</code>. Нажмите «Проверить», чтобы увидеть заголовок и количество символов.</li>
+        <li>При желании включите <strong>Использовать сеанс Chromium</strong> для сайта. Chromium отправит запрос с вашими cookie, а Blood прочитает полученный HTML без доступа к сети. Личные данные могут попасть к поставщику ИИ. Локальный MCP читает без входа в аккаунт.</li>
         <li>Попробуйте в другой вкладке. <code>/ask Прочитай https://example.com/ с помощью research_url и скажи, какой движок ты использовал.</code></li>
         <li>Чтобы остановить все текущие чтения, нажмите кнопку остановки рядом с <strong>Blood</strong> в адресной строке.</li>
         <li>На этом конкретном HTTPS-сайте WebBrain может использовать Blood для <code>research_url</code>. Одобренным локальным клиентам MCP доступен <code>research_read</code>. Указывайте адрес без параметров запроса и фрагмента. Удалите сайт из списка, чтобы остановить чтение и отозвать разрешение.</li>

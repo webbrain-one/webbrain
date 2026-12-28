@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مستندات Murshid — Chromium, Blood Browser, WebBrain &amp; MCP</title>
-<meta name="description" content="در Chromium به خواندن ادامه دهید تا WebBrain منابع دیگر را با Blood Browser بررسی کند. سایت‌های عمومی مورد تأیید شما بدون باز شدن زبانهٔ تازه و بدون اشتراک کوکی‌های Chromium خوانده می‌شوند.">
+<meta name="description" content="در Chromium وارد حساب خود شوید. همان صفحه را در Blood Browser ببینید یا به WebBrain اجازه دهید با نشست شما صفحات دیگر سایت‌های منتخب را بررسی کند.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   try {
@@ -16,7 +16,7 @@
   } catch {}
 </script>
 <meta property="og:title" content="مستندات Murshid و راهنمای عامل‌ها">
-<meta property="og:description" content="در Chromium به خواندن ادامه دهید تا WebBrain منابع دیگر را با Blood Browser بررسی کند. سایت‌های عمومی مورد تأیید شما بدون باز شدن زبانهٔ تازه و بدون اشتراک کوکی‌های Chromium خوانده می‌شوند.">
+<meta property="og:description" content="در Chromium وارد حساب خود شوید. همان صفحه را در Blood Browser ببینید یا به WebBrain اجازه دهید با نشست شما صفحات دیگر سایت‌های منتخب را بررسی کند.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/fa/docs/">
@@ -103,7 +103,7 @@
   <div class="subhero-inner">
     <p class="eyebrow">مرجع و عامل‌ها</p>
     <h1 id="docs-hero-title">درون <em><span lang="en">Murshid</span>.</em></h1>
-    <p class="lede">در <strong>Chromium</strong> به خواندن ادامه دهید تا WebBrain منابع دیگر را با <strong>Blood Browser</strong> بررسی کند. سایت‌های عمومی مورد تأیید شما بدون باز شدن زبانهٔ تازه و بدون اشتراک کوکی‌های Chromium خوانده می‌شوند.</p>
+    <p class="lede">در <strong>Chromium</strong> وارد حساب خود شوید. همان صفحه را در <strong>Blood Browser</strong> ببینید یا به WebBrain اجازه دهید با نشست شما صفحات دیگر سایت‌های منتخب را بررسی کند.</p>
     <div class="cta">
       <a class="button" href="#mcp"><span>راه‌اندازی <span lang="en">MCP</span> محلی</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="../arc/">از <span lang="en">Arc</span> مهاجرت می‌کنید؟</a>
@@ -134,9 +134,11 @@
       <h3 lang="en">Chromium</h3>
       <p>زبانه‌ها، نشست‌های کاربری و کارهای شما در Chromium می‌مانند. برای بررسی منبع یا ادامهٔ کار، آن را در Chromium باز کنید.</p>
       <h3 lang="en">Blood Browser</h3>
-      <p>این موتور آزمایشی است و هنوز ممیزی امنیتی نشده است. تنها از سایت‌های عمومی مورد اعتماد استفاده کنید. به macOS ۱۵ به بالا روی Apple silicon یا Linux با معماری x64 یا arm64 و Bubblewrap نیاز دارید.</p>
+      <p>در نوار نشانی <strong>Blood</strong> را بزنید یا راست‌کلیک کنید و <strong>نمایش با Blood</strong> را برگزینید. تصویر محلی برگه را در نشانی‌های پشتیبانی‌شده با بارگیری تازه در حالت <strong>مهمان</strong> مقایسه کنید. برای خواندن و کپی بدون مدل هوش مصنوعی <strong>متن</strong> را بزنید.</p>
+      <p>این موتور آزمایشی است و هنوز ممیزی امنیتی نشده است. تنها از سایت‌های مورد اعتماد استفاده کنید. به macOS ۱۵ به بالا روی Apple silicon یا Linux با معماری x64 یا arm64 و Bubblewrap نیاز دارید.</p>
       <ol>
         <li>در <code>murshid://settings</code> نشانی <code>https://example.com</code> را به بخش «پژوهش در پس‌زمینه» اضافه کنید. برای دیدن عنوان و تعداد نویسه‌ها «آزمایش» را بزنید.</li>
+        <li>در صورت تمایل <strong>استفاده از نشست Chromium</strong> را برای سایت فعال کنید. Chromium درخواست را با کوکی‌های شما می‌فرستد و Blood سند HTML را آفلاین می‌خواند. ممکن است محتوای خصوصی به ارائه‌دهندهٔ هوش مصنوعی برسد. خواندن محلی MCP بدون ورود است.</li>
         <li>در زبانه‌ای دیگر امتحان کنید. <code>/ask صفحهٔ https://example.com/ را با research_url بخوان و بگو از کدام موتور استفاده کردی.</code></li>
         <li>برای لغو تمام خواندن‌های جاری، دکمهٔ توقف کنار <strong>Blood</strong> را در نوار نشانی بزنید.</li>
         <li>WebBrain می‌تواند در همان سایت HTTPS برای <code>research_url</code> از Blood استفاده کند. کارخواه‌های محلی تأییدشدهٔ MCP می‌توانند <code>research_read</code> را فراخوانی کنند. پرس‌وجو و شناسهٔ بخش را از نشانی بردارید. با حذف سایت، خواندن متوقف و مجوز لغو می‌شود.</li>

@@ -8,16 +8,16 @@
       "ka": "Murshid — ხელოვნური ინტელექტისთვის შექმნილი ორძრავიანი ბრაუზერი"
     },
     "meta.description": {
-      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "ka": "იკითხეთ Chromium-ში, სანამ WebBrain სხვა წყაროებს Blood Browser-ით ამოწმებს. ის თქვენ მიერ დაშვებულ საჯარო საიტებს ახალი ჩანართების გახსნისა და Chromium-ის ფაილ-ჩანაწერების გაზიარების გარეშე კითხულობს."
+      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
+      "ka": "შედით ანგარიშში Chromium-ით. ნახეთ იმავე გვერდის ვერსია Blood Browser-ში ან მიეცით WebBrain-ს უფლება თქვენი სესიით შეამოწმოს სხვა გვერდები არჩეულ საიტებზე."
     },
     "meta.og.title": {
       "en": "Murshid — A dual-engine, AI-native browser",
       "ka": "Murshid — ხელოვნური ინტელექტისთვის შექმნილი ორძრავიანი ბრაუზერი"
     },
     "meta.og.description": {
-      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "ka": "იკითხეთ Chromium-ში, სანამ WebBrain სხვა წყაროებს Blood Browser-ით ამოწმებს. ის თქვენ მიერ დაშვებულ საჯარო საიტებს ახალი ჩანართების გახსნისა და Chromium-ის ფაილ-ჩანაწერების გაზიარების გარეშე კითხულობს."
+      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
+      "ka": "შედით ანგარიშში Chromium-ით. ნახეთ იმავე გვერდის ვერსია Blood Browser-ში ან მიეცით WebBrain-ს უფლება თქვენი სესიით შეამოწმოს სხვა გვერდები არჩეულ საიტებზე."
     },
     "nav.skip": {
       "en": "Skip to content",
@@ -72,8 +72,8 @@
       "ka": "ორი ძრავა და<br>ხელოვნური ინტელექტი<br>ერთ ბრაუზერში."
     },
     "hero.lede": {
-      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "ka": "იკითხეთ <strong>Chromium</strong>-ში, სანამ WebBrain სხვა წყაროებს <strong>Blood Browser</strong>-ით ამოწმებს. ის თქვენ მიერ დაშვებულ საჯარო საიტებს ახალი ჩანართების გახსნისა და Chromium-ის ფაილ-ჩანაწერების გაზიარების გარეშე კითხულობს."
+      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
+      "ka": "შედით ანგარიშში <strong>Chromium</strong>-ით. ნახეთ იმავე გვერდის ვერსია <strong>Blood Browser</strong>-ში ან მიეცით WebBrain-ს უფლება თქვენი სესიით შეამოწმოს სხვა გვერდები არჩეულ საიტებზე."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -756,16 +756,16 @@
       "ka": "Murshid დოკუმენტაცია — Chromium, Blood Browser, WebBrain &amp; MCP"
     },
     "docs.meta.description": {
-      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "ka": "იკითხეთ Chromium-ში, სანამ WebBrain სხვა წყაროებს Blood Browser-ით ამოწმებს. ის თქვენ მიერ დაშვებულ საჯარო საიტებს ახალი ჩანართების გახსნისა და Chromium-ის ფაილ-ჩანაწერების გაზიარების გარეშე კითხულობს."
+      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
+      "ka": "შედით ანგარიშში Chromium-ით. ნახეთ იმავე გვერდის ვერსია Blood Browser-ში ან მიეცით WebBrain-ს უფლება თქვენი სესიით შეამოწმოს სხვა გვერდები არჩეულ საიტებზე."
     },
     "docs.meta.og.title": {
       "en": "Murshid Docs &amp; Agent Guide",
       "ka": "Murshid დოკუმენტაცია &amp; აგენტების გზამკვლევი"
     },
     "docs.meta.og.description": {
-      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "ka": "იკითხეთ Chromium-ში, სანამ WebBrain სხვა წყაროებს Blood Browser-ით ამოწმებს. ის თქვენ მიერ დაშვებულ საჯარო საიტებს ახალი ჩანართების გახსნისა და Chromium-ის ფაილ-ჩანაწერების გაზიარების გარეშე კითხულობს."
+      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
+      "ka": "შედით ანგარიშში Chromium-ით. ნახეთ იმავე გვერდის ვერსია Blood Browser-ში ან მიეცით WebBrain-ს უფლება თქვენი სესიით შეამოწმოს სხვა გვერდები არჩეულ საიტებზე."
     },
     "docs.hero.eyebrow": {
       "en": "Reference &amp; Agents",
@@ -776,8 +776,8 @@
       "ka": "<em>Murshid-ის</em> შიგნით."
     },
     "docs.hero.lede": {
-      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "ka": "იკითხეთ <strong>Chromium</strong>-ში, სანამ WebBrain სხვა წყაროებს <strong>Blood Browser</strong>-ით ამოწმებს. ის თქვენ მიერ დაშვებულ საჯარო საიტებს ახალი ჩანართების გახსნისა და Chromium-ის ფაილ-ჩანაწერების გაზიარების გარეშე კითხულობს."
+      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
+      "ka": "შედით ანგარიშში <strong>Chromium</strong>-ით. ნახეთ იმავე გვერდის ვერსია <strong>Blood Browser</strong>-ში ან მიეცით WebBrain-ს უფლება თქვენი სესიით შეამოწმოს სხვა გვერდები არჩეულ საიტებზე."
     },
     "docs.hero.ctaMcp": {
       "en": "Local MCP setup",
@@ -819,13 +819,21 @@
       "en": "Your tabs, signed-in sessions and actions stay in Chromium. Open a source there to check it yourself or take over a task.",
       "ka": "ჩანართები, სესიები და მოქმედებები Chromium-ში რჩება. გასამოწმებლად ან საქმის გასაგრძელებლად წყარო იქ გახსენით."
     },
+    "engines.view": {
+      "en": "Select <strong>Blood</strong> in the address bar or right-click and choose <strong>View with Blood</strong>. Compare a local snapshot of the current tab with a fresh <strong>Guest</strong> load on eligible URLs. Switch to <strong>Text</strong> to read or copy. No model is involved.",
+      "ka": "მისამართის ზოლში აირჩიეთ <strong>Blood</strong> ან მარჯვენა ღილაკით გახსენით მენიუ და აირჩიეთ <strong>Blood-ით ნახვა</strong>. მხარდაჭერილ მისამართებზე შეადარეთ ჩანართის ადგილობრივი სურათი <strong>სტუმარი</strong> რეჟიმში ხელახლა ჩატვირთულ გვერდს. წასაკითხად და დასაკოპირებლად აირჩიეთ <strong>ტექსტი</strong>. ხელოვნური ინტელექტის მოდელი არ გამოიყენება."
+    },
     "engines.platforms": {
-      "en": "This experimental engine has not had a security audit. Use only trusted public sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
-      "ka": "ამ ექსპერიმენტულ ძრავას უსაფრთხოების აუდიტი ჯერ არ გაუვლია. გამოიყენეთ მხოლოდ სანდო საჯარო საიტები. საჭიროა macOS 15 ან უფრო ახალი ვერსია Apple silicon-ზე ან Linux x64 ან arm64 Bubblewrap-ით."
+      "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
+      "ka": "ამ ექსპერიმენტულ ძრავას უსაფრთხოების აუდიტი ჯერ არ გაუვლია. გამოიყენეთ მხოლოდ სანდო საიტები. საჭიროა macOS 15 ან უფრო ახალი ვერსია Apple silicon-ზე ან Linux x64 ან arm64 Bubblewrap-ით."
     },
     "engines.add": {
       "en": "In <code>murshid://settings</code>, add <code>https://example.com</code> under Background research. Select Test to see the title and character count.",
       "ka": "გვერდზე <code>murshid://settings</code> განყოფილებაში „კვლევა ფონურ რეჟიმში“ დაამატეთ <code>https://example.com</code>. სათაურისა და სიმბოლოების რაოდენობის სანახავად აირჩიეთ „შემოწმება“."
+    },
+    "engines.session": {
+      "en": "Optionally turn on <strong>Use Chromium session</strong> for a site. Chromium sends its cookies with the request and Blood reads the returned HTML offline. Private content may reach your AI provider. Local MCP reads stay signed out.",
+      "ka": "სურვილისამებრ ჩართეთ <strong>Chromium-ის სესიის გამოყენება</strong> კონკრეტული საიტისთვის. Chromium მოთხოვნას თქვენი ფუნთუშებით აგზავნის, Blood მიღებულ HTML-ს ქსელის გარეშე კითხულობს. პირადი მასალა შეიძლება ხელოვნური ინტელექტის მომწოდებელს გადაეცეს. ადგილობრივი MCP სისტემაში შესვლის გარეშე კითხულობს."
     },
     "engines.ask": {
       "en": "From a different tab, try <code>/ask Use research_url to read https://example.com/ and tell me which engine you used.</code>",

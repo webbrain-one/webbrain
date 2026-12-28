@@ -8,16 +8,16 @@
       "uk": "Murshid — Браузер із двома рушіями та вбудованим ШІ"
     },
     "meta.description": {
-      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "uk": "Читайте у Chromium, поки WebBrain перевіряє інші джерела в Blood Browser. Він читає дозволені вами загальнодоступні сайти без відкриття нових вкладок і передавання файлів cookie Chromium."
+      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
+      "uk": "Увійдіть до облікового запису в Chromium. Перегляньте ту саму сторінку в Blood Browser або дозвольте WebBrain перевіряти інші сторінки з вашим сеансом на вибраних сайтах."
     },
     "meta.og.title": {
       "en": "Murshid — A dual-engine, AI-native browser",
       "uk": "Murshid — Браузер із двома рушіями та вбудованим ШІ"
     },
     "meta.og.description": {
-      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "uk": "Читайте у Chromium, поки WebBrain перевіряє інші джерела в Blood Browser. Він читає дозволені вами загальнодоступні сайти без відкриття нових вкладок і передавання файлів cookie Chromium."
+      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
+      "uk": "Увійдіть до облікового запису в Chromium. Перегляньте ту саму сторінку в Blood Browser або дозвольте WebBrain перевіряти інші сторінки з вашим сеансом на вибраних сайтах."
     },
     "nav.skip": {
       "en": "Skip to content",
@@ -72,8 +72,8 @@
       "uk": "Браузер із ШІ<br>та двома<br>рушіями."
     },
     "hero.lede": {
-      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "uk": "Читайте у <strong>Chromium</strong>, поки WebBrain перевіряє інші джерела в <strong>Blood Browser</strong>. Він читає дозволені вами загальнодоступні сайти без відкриття нових вкладок і передавання файлів cookie Chromium."
+      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
+      "uk": "Увійдіть до облікового запису в <strong>Chromium</strong>. Перегляньте ту саму сторінку в <strong>Blood Browser</strong> або дозвольте WebBrain перевіряти інші сторінки з вашим сеансом на вибраних сайтах."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -756,16 +756,16 @@
       "uk": "Документація Murshid — Chromium, Blood Browser, WebBrain &amp; MCP"
     },
     "docs.meta.description": {
-      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "uk": "Читайте у Chromium, поки WebBrain перевіряє інші джерела в Blood Browser. Він читає дозволені вами загальнодоступні сайти без відкриття нових вкладок і передавання файлів cookie Chromium."
+      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
+      "uk": "Увійдіть до облікового запису в Chromium. Перегляньте ту саму сторінку в Blood Browser або дозвольте WebBrain перевіряти інші сторінки з вашим сеансом на вибраних сайтах."
     },
     "docs.meta.og.title": {
       "en": "Murshid Docs &amp; Agent Guide",
       "uk": "Документація Murshid та посібник з агентів"
     },
     "docs.meta.og.description": {
-      "en": "Keep reading in Chromium while WebBrain checks other sources in Blood Browser. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "uk": "Читайте у Chromium, поки WebBrain перевіряє інші джерела в Blood Browser. Він читає дозволені вами загальнодоступні сайти без відкриття нових вкладок і передавання файлів cookie Chromium."
+      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
+      "uk": "Увійдіть до облікового запису в Chromium. Перегляньте ту саму сторінку в Blood Browser або дозвольте WebBrain перевіряти інші сторінки з вашим сеансом на вибраних сайтах."
     },
     "docs.hero.eyebrow": {
       "en": "Reference &amp; Agents",
@@ -776,8 +776,8 @@
       "uk": "Всередині <em>Murshid.</em>"
     },
     "docs.hero.lede": {
-      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>. It reads public sites you approve without opening extra tabs or sharing your Chromium cookies.",
-      "uk": "Читайте у <strong>Chromium</strong>, поки WebBrain перевіряє інші джерела в <strong>Blood Browser</strong>. Він читає дозволені вами загальнодоступні сайти без відкриття нових вкладок і передавання файлів cookie Chromium."
+      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
+      "uk": "Увійдіть до облікового запису в <strong>Chromium</strong>. Перегляньте ту саму сторінку в <strong>Blood Browser</strong> або дозвольте WebBrain перевіряти інші сторінки з вашим сеансом на вибраних сайтах."
     },
     "docs.hero.ctaMcp": {
       "en": "Local MCP setup",
@@ -819,13 +819,21 @@
       "en": "Your tabs, signed-in sessions and actions stay in Chromium. Open a source there to check it yourself or take over a task.",
       "uk": "Вкладки, сеанси й дії залишаються у Chromium. Відкрийте джерело там, щоб перевірити його або продовжити роботу самостійно."
     },
+    "engines.view": {
+      "en": "Select <strong>Blood</strong> in the address bar or right-click and choose <strong>View with Blood</strong>. Compare a local snapshot of the current tab with a fresh <strong>Guest</strong> load on eligible URLs. Switch to <strong>Text</strong> to read or copy. No model is involved.",
+      "uk": "Натисніть <strong>Blood</strong> в адресному рядку або виберіть <strong>Переглянути в Blood</strong> у контекстному меню. Для підтримуваних адрес порівняйте локальний знімок вкладки з новим завантаженням у режимі <strong>Гість</strong>. Виберіть <strong>Текст</strong> для читання й копіювання без моделі ШІ."
+    },
     "engines.platforms": {
-      "en": "This experimental engine has not had a security audit. Use only trusted public sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
-      "uk": "Цей експериментальний рушій ще не проходив аудит безпеки. Використовуйте лише надійні загальнодоступні сайти. Потрібна macOS 15 або новіша на Apple silicon чи Linux x64 або arm64 з Bubblewrap."
+      "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
+      "uk": "Цей експериментальний рушій ще не проходив аудит безпеки. Використовуйте лише надійні сайти. Потрібна macOS 15 або новіша на Apple silicon чи Linux x64 або arm64 з Bubblewrap."
     },
     "engines.add": {
       "en": "In <code>murshid://settings</code>, add <code>https://example.com</code> under Background research. Select Test to see the title and character count.",
       "uk": "На сторінці <code>murshid://settings</code> додайте <code>https://example.com</code> у розділі «Дослідження у фоновому режимі». Натисніть «Перевірити», щоб побачити заголовок і кількість символів."
+    },
+    "engines.session": {
+      "en": "Optionally turn on <strong>Use Chromium session</strong> for a site. Chromium sends its cookies with the request and Blood reads the returned HTML offline. Private content may reach your AI provider. Local MCP reads stay signed out.",
+      "uk": "За бажання ввімкніть <strong>Використовувати сеанс Chromium</strong> для сайту. Chromium надсилає запит із вашими cookie, а Blood читає отриманий HTML без доступу до мережі. Приватні дані можуть потрапити до постачальника ШІ. Локальний MCP читає без входу."
     },
     "engines.ask": {
       "en": "From a different tab, try <code>/ask Use research_url to read https://example.com/ and tell me which engine you used.</code>",
