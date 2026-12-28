@@ -9,16 +9,16 @@
       "fa": "Murshid — مرورگری با دو موتور، طراحی‌شده برای هوش مصنوعی"
     },
     "meta.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "fa": "در Chromium وارد حساب خود شوید. همان صفحه را در Blood Browser ببینید یا به WebBrain اجازه دهید با نشست شما صفحات دیگر سایت‌های منتخب را بررسی کند."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "fa": "با Chromium یا Blood Browser وب را مرور کنید. انتخاب کنید WebBrain کدام سایت‌ها را با نشست Chromium شما بخواند."
     },
     "meta.og.title": {
       "en": "Murshid — A dual-engine, AI-native browser",
       "fa": "Murshid — مرورگری با دو موتور، طراحی‌شده برای هوش مصنوعی"
     },
     "meta.og.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "fa": "در Chromium وارد حساب خود شوید. همان صفحه را در Blood Browser ببینید یا به WebBrain اجازه دهید با نشست شما صفحات دیگر سایت‌های منتخب را بررسی کند."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "fa": "با Chromium یا Blood Browser وب را مرور کنید. انتخاب کنید WebBrain کدام سایت‌ها را با نشست Chromium شما بخواند."
     },
     "nav.skip": {
       "en": "Skip to content",
@@ -85,8 +85,8 @@
       "fa": "نمایش با Blood"
     },
     "hero.view.text": {
-      "en": "Compare your open tab with what a guest sees in Blood Browser. No AI needed.",
-      "fa": "برگهٔ فعلی را در Blood Browser ببینید و بدون نیاز به هوش مصنوعی آن را با نمای مهمان مقایسه کنید."
+      "en": "Open the page in Blood Browser. Follow links, type and scroll without an AI assistant.",
+      "fa": "صفحه را در Blood Browser باز کنید. بدون نیاز به هوش مصنوعی روی پیوندها کلیک کنید، بنویسید و صفحه را پیمایش کنید."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -769,16 +769,16 @@
       "fa": "مستندات Murshid — Chromium, Blood Browser, WebBrain &amp; MCP"
     },
     "docs.meta.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "fa": "در Chromium وارد حساب خود شوید. همان صفحه را در Blood Browser ببینید یا به WebBrain اجازه دهید با نشست شما صفحات دیگر سایت‌های منتخب را بررسی کند."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "fa": "با Chromium یا Blood Browser وب را مرور کنید. انتخاب کنید WebBrain کدام سایت‌ها را با نشست Chromium شما بخواند."
     },
     "docs.meta.og.title": {
       "en": "Murshid Docs &amp; Agent Guide",
       "fa": "مستندات Murshid و راهنمای عامل‌ها"
     },
     "docs.meta.og.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "fa": "در Chromium وارد حساب خود شوید. همان صفحه را در Blood Browser ببینید یا به WebBrain اجازه دهید با نشست شما صفحات دیگر سایت‌های منتخب را بررسی کند."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "fa": "با Chromium یا Blood Browser وب را مرور کنید. انتخاب کنید WebBrain کدام سایت‌ها را با نشست Chromium شما بخواند."
     },
     "docs.hero.eyebrow": {
       "en": "Reference &amp; Agents",
@@ -789,8 +789,8 @@
       "fa": "درون <em><span lang=\"en\">Murshid</span>.</em>"
     },
     "docs.hero.lede": {
-      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
-      "fa": "در <strong>Chromium</strong> وارد حساب خود شوید. همان صفحه را در <strong>Blood Browser</strong> ببینید یا به WebBrain اجازه دهید با نشست شما صفحات دیگر سایت‌های منتخب را بررسی کند."
+      "en": "Browse in <strong>Chromium</strong> or <strong>Blood Browser</strong>. Choose which sites WebBrain can read with your Chromium session.",
+      "fa": "با <strong>Chromium</strong> یا <strong>Blood Browser</strong> وب را مرور کنید. انتخاب کنید WebBrain کدام سایت‌ها را با نشست Chromium شما بخواند."
     },
     "docs.hero.ctaMcp": {
       "en": "Local MCP setup",
@@ -833,8 +833,8 @@
       "fa": "زبانه‌ها، نشست‌های کاربری و کارهای شما در Chromium می‌مانند. برای بررسی منبع یا ادامهٔ کار، آن را در Chromium باز کنید."
     },
     "engines.view": {
-      "en": "Select <strong>Blood</strong> in the address bar or right-click and choose <strong>View with Blood</strong>. Compare a local snapshot of the current tab with a fresh <strong>Guest</strong> load on eligible URLs. Switch to <strong>Text</strong> to read or copy. No model is involved.",
-      "fa": "در نوار نشانی <strong>Blood</strong> را بزنید یا راست‌کلیک کنید و <strong>نمایش با Blood</strong> را برگزینید. تصویر محلی برگه را در نشانی‌های پشتیبانی‌شده با بارگیری تازه در حالت <strong>مهمان</strong> مقایسه کنید. برای خواندن و کپی بدون مدل هوش مصنوعی <strong>متن</strong> را بزنید."
+      "en": "Click <strong>Blood</strong> in the address bar or choose <strong>New Blood window</strong> from the menu. Browse public HTTPS sites in a separate session that ends when you close the window. <strong>Tab snapshot</strong> shows a local copy of the original Chromium page. Select <strong>Browse</strong> to return to the live page.",
+      "fa": "در نوار نشانی روی <strong>Blood</strong> کلیک کنید یا از منو <strong>پنجرهٔ جدید Blood</strong> را انتخاب کنید. سایت‌های عمومی HTTPS را در نشستی جداگانه مرور کنید که با بستن پنجره پایان می‌یابد. <strong>تصویر زبانه</strong> نسخه‌ای محلی از صفحهٔ اصلی Chromium نشان می‌دهد. برای بازگشت به صفحهٔ زنده <strong>مرور</strong> را بزنید."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

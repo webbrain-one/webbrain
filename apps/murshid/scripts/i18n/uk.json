@@ -8,16 +8,16 @@
       "uk": "Murshid — Браузер із двома рушіями та вбудованим ШІ"
     },
     "meta.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "uk": "Увійдіть до облікового запису в Chromium. Перегляньте ту саму сторінку в Blood Browser або дозвольте WebBrain перевіряти інші сторінки з вашим сеансом на вибраних сайтах."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "uk": "Переглядайте сайти в Chromium або Blood Browser. Виберіть, які сайти WebBrain може читати з вашим сеансом Chromium."
     },
     "meta.og.title": {
       "en": "Murshid — A dual-engine, AI-native browser",
       "uk": "Murshid — Браузер із двома рушіями та вбудованим ШІ"
     },
     "meta.og.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "uk": "Увійдіть до облікового запису в Chromium. Перегляньте ту саму сторінку в Blood Browser або дозвольте WebBrain перевіряти інші сторінки з вашим сеансом на вибраних сайтах."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "uk": "Переглядайте сайти в Chromium або Blood Browser. Виберіть, які сайти WebBrain може читати з вашим сеансом Chromium."
     },
     "nav.skip": {
       "en": "Skip to content",
@@ -84,8 +84,8 @@
       "uk": "Переглянути в Blood"
     },
     "hero.view.text": {
-      "en": "Compare your open tab with what a guest sees in Blood Browser. No AI needed.",
-      "uk": "Перегляньте вкладку в Blood Browser і порівняйте її з тим, що бачить гість. ШІ для цього не потрібен."
+      "en": "Open the page in Blood Browser. Follow links, type and scroll without an AI assistant.",
+      "uk": "Відкрийте сторінку в Blood Browser. Переходьте за посиланнями, вводьте текст і прокручуйте сторінку без допомоги ШІ."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -768,16 +768,16 @@
       "uk": "Документація Murshid — Chromium, Blood Browser, WebBrain &amp; MCP"
     },
     "docs.meta.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "uk": "Увійдіть до облікового запису в Chromium. Перегляньте ту саму сторінку в Blood Browser або дозвольте WebBrain перевіряти інші сторінки з вашим сеансом на вибраних сайтах."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "uk": "Переглядайте сайти в Chromium або Blood Browser. Виберіть, які сайти WebBrain може читати з вашим сеансом Chromium."
     },
     "docs.meta.og.title": {
       "en": "Murshid Docs &amp; Agent Guide",
       "uk": "Документація Murshid та посібник з агентів"
     },
     "docs.meta.og.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "uk": "Увійдіть до облікового запису в Chromium. Перегляньте ту саму сторінку в Blood Browser або дозвольте WebBrain перевіряти інші сторінки з вашим сеансом на вибраних сайтах."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "uk": "Переглядайте сайти в Chromium або Blood Browser. Виберіть, які сайти WebBrain може читати з вашим сеансом Chromium."
     },
     "docs.hero.eyebrow": {
       "en": "Reference &amp; Agents",
@@ -788,8 +788,8 @@
       "uk": "Всередині <em>Murshid.</em>"
     },
     "docs.hero.lede": {
-      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
-      "uk": "Увійдіть до облікового запису в <strong>Chromium</strong>. Перегляньте ту саму сторінку в <strong>Blood Browser</strong> або дозвольте WebBrain перевіряти інші сторінки з вашим сеансом на вибраних сайтах."
+      "en": "Browse in <strong>Chromium</strong> or <strong>Blood Browser</strong>. Choose which sites WebBrain can read with your Chromium session.",
+      "uk": "Переглядайте сайти в <strong>Chromium</strong> або <strong>Blood Browser</strong>. Виберіть, які сайти WebBrain може читати з вашим сеансом Chromium."
     },
     "docs.hero.ctaMcp": {
       "en": "Local MCP setup",
@@ -832,8 +832,8 @@
       "uk": "Вкладки, сеанси й дії залишаються у Chromium. Відкрийте джерело там, щоб перевірити його або продовжити роботу самостійно."
     },
     "engines.view": {
-      "en": "Select <strong>Blood</strong> in the address bar or right-click and choose <strong>View with Blood</strong>. Compare a local snapshot of the current tab with a fresh <strong>Guest</strong> load on eligible URLs. Switch to <strong>Text</strong> to read or copy. No model is involved.",
-      "uk": "Натисніть <strong>Blood</strong> в адресному рядку або виберіть <strong>Переглянути в Blood</strong> у контекстному меню. Для підтримуваних адрес порівняйте локальний знімок вкладки з новим завантаженням у режимі <strong>Гість</strong>. Виберіть <strong>Текст</strong> для читання й копіювання без моделі ШІ."
+      "en": "Click <strong>Blood</strong> in the address bar or choose <strong>New Blood window</strong> from the menu. Browse public HTTPS sites in a separate session that ends when you close the window. <strong>Tab snapshot</strong> shows a local copy of the original Chromium page. Select <strong>Browse</strong> to return to the live page.",
+      "uk": "Натисніть <strong>Blood</strong> в адресному рядку або виберіть <strong>Нове вікно Blood</strong> у меню. Переглядайте відкриті HTTPS-сайти в окремому сеансі, який завершується із закриттям вікна. <strong>Знімок вкладки</strong> показує локальну копію початкової сторінки Chromium. Виберіть <strong>Перегляд</strong>, щоб повернутися до активної сторінки."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

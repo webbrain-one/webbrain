@@ -18,10 +18,14 @@
   <a href="../../LICENSE">GPL-3.0-or-later</a>
 </p>
 
-Sign in through **Chromium**. Choose **View with Blood** from the page
-context menu or click **Blood** in the address bar for a local snapshot
-and selectable text. On eligible URLs, **Guest** lets you compare the same
-page with a fresh load in **Blood Browser**. No model is needed.
+Browse with **Chromium** or **Blood Browser**. Click **Blood** in the
+address bar or choose **View with Blood** from a page’s context menu.
+Follow links, type, scroll and navigate in a separate Blood window. You can
+also start from **New Blood window** in the browser menu. No model is needed.
+
+Each live window has its own temporary session. **Tab snapshot** shows
+a local copy of the Chromium page, including content visible after sign-in.
+Return to **Browse** to pick up where you left off in Blood.
 
 For background research add a trusted HTTPS site in **Settings → Background
 research**. Enable **Use Chromium session** separately for each site where

@@ -526,7 +526,11 @@ resolved-address check has these limits:
   An additional site grant lets WebBrain request HTML through Chromium with
   applicable session cookies. Chromium rejects redirects. Only the document
   goes to the offline Blood process. Local MCP `research_read` stays in guest mode. Failed
-  reads do not retry with another engine. Blood remains experimental.
+  reads do not retry with another engine. Manual Blood windows run a separate
+  sandboxed engine with temporary storage, outside WebBrain and MCP. User
+  navigation can cross public HTTPS origins. A private pipe carries live
+  viewport frames and input. The local renderer cannot issue arbitrary
+  protocol commands. Blood remains experimental.
 - Other model-callable requests, such as skill HTTP tools and the download
   tools, still check only the URL text.
 

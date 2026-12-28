@@ -1,35 +1,42 @@
 # How Murshid uses Chromium and Blood Browser
 
-Open a page in Chromium and choose **View with Blood** to see how a second
-engine renders it. Or stay on the original tab while WebBrain checks another
-page in the background. You decide which sites can use your signed-in session.
+Browse in a Chromium tab or open a live Blood Browser window. You can
+also let WebBrain check another page in the background and choose which
+sites it may read with your Chromium session.
 
 The 0.1.13 installers use Chromium only. For this preview, [run the current
 source](../README.md#run-it) with npm's optional dependencies installed.
 Check **About Murshid** for a Blood Browser version. Use a regular, persistent
 profile. Private windows and temporary profiles have no Blood access.
 
-## View a page yourself
+## Browse with Blood
 
-1. Visit an HTTPS page such as [Example Domain](https://example.com/). Click
-   **Blood** in the address bar or right-click the page background and choose
-   **View with Blood**. You can do this without configuring WebBrain.
-2. **Current tab** shows a snapshot of what Chromium has already loaded,
-   including content shown after sign-in or added by scripts. Blood lays out
-   the document locally, without a second request. The viewer sends nothing
-   to a model and grants no background access.
-3. Choose **Guest** to load the same address directly in a fresh Blood process
-   without your session. This makes a new request. Guest is available for
-   public HTTPS addresses without a query or fragment.
-4. Switch between **Snapshot** for the first 1200 × 900 pixels and **Text**
-   to select and copy the article. Reload repeats the selected mode. Press
-   Escape to close the viewer. Navigating or closing the source tab also
-   closes the viewer.
+1. Choose **New Blood window** in the browser menu or the macOS File menu.
+   Type a public HTTPS address or a search and press Enter. Search uses
+   your configured search provider. You can browse without setting up AI.
+2. To start from a Chromium page, click **Blood** in its address bar or
+   right-click the page and choose **View with Blood**. Blood loads that
+   address in a separate guest session. If the original address includes
+   a query or fragment, review it and press Enter to send the full address.
+3. Follow a link, type in a field or scroll. Use Back, Forward, Reload and
+   Stop in the Blood toolbar. Press Cmd/Ctrl+L for another address.
+   A link that requests a new window may open in the same window.
+4. **Tab snapshot** lets you compare the original Chromium page, including
+   signed-in content, with the live page. Select **Text** to read or copy
+   the snapshot. **Browse** returns to the live session. Navigating or
+   closing the source tab removes the snapshot option.
 
-This is a read-only preview. Use the original Chromium tab to click, sign in or
-submit forms. The local snapshot removes scripts, form controls, editable areas
-and embedded frames. It can include styles already available to the tab.
-Images, some styles, video and canvas content may be missing.
+Each live window starts with an empty cookie jar. Blood handles network
+requests, layout, scripts, input and history. Closing the window discards
+its session. This window does not inherit Chromium sign-ins, extensions or
+background research permissions. Browsing does not grant WebBrain or MCP
+access to the site. A page you visit can still receive what you enter.
+
+Blood is experimental. Use trusted public HTTPS pages. Some sites, video,
+downloads, pop-ups and browser dialogs may not work as they do in Chromium.
+The separate **Tab snapshot** is read-only. Blood lays out a local copy
+without making another request. It omits scripts, controls, editable areas
+and embedded frames. Images and some styles may be missing.
 
 ## Give WebBrain access to a site
 
@@ -71,7 +78,7 @@ to the Blood worker.
 
 ## Session limits and privacy
 
-- Background reads and Guest require public HTTPS hostnames on the default
+- Background reads require public HTTPS hostnames on the default
   port. Leave out credentials, queries and fragments. Murshid rejects IP
   literals, local hostnames and non-public or mixed DNS answers. The initial
   DNS check does not pin the connection.
@@ -85,8 +92,8 @@ to the Blood worker.
   the profile's cookie store, storage, authentication headers or extensions
   to Blood. Site scripts and remote resources are omitted in this mode.
   Sites that build their pages with JavaScript or keep sign-in tokens in
-  local storage may show an incomplete page. Use **View with Blood** on
-  the loaded tab to check what is visible there.
+  local storage may show an incomplete page. Use **Tab snapshot** to
+  compare with the page already open in Chromium.
 - Public Blood loads contact the website directly. Chromium extensions,
   content blockers and proxy settings do not govern them. Blood enforces its
   own origin and private-network checks. [Blood's security policy](https://github.com/context-dot-dev/blood-browser/blob/main/SECURITY.md)
@@ -115,10 +122,15 @@ WebBrain worker, Settings, the local MCP server and the dedicated viewer.
 Public reads use a fixed script restricted to the requested origin.
 [Session reads and current-tab snapshots](../app/blood/session.js) use
 Blood's stdio protocol in a sandbox without outbound network access.
-The viewer alone can request a screenshot. It displays a PNG or plain text
-in an isolated local window.
+[Live windows](../app/blood/live.js) have a separate sandboxed process
+per window. The main process communicates over inherited pipes without
+opening a debugging port. The local window displays Blood’s live viewport
+and forwards pointer and keyboard input. Remote page code runs in Blood.
+The window has no general protocol or script execution API. Interactive
+navigation allows queries and fragments on public HTTPS sites. A DNS
+check for document requests supplements Blood’s own network restrictions.
 
-Up to four jobs can run at once. The default deadline is eight seconds and
+Up to four background reads or snapshot jobs can run at once. The default deadline is eight seconds and
 the maximum is fifteen. Text reads require a nonempty result of at most
 256,000 characters. The output limit is 1 MiB for text and 7 MiB for views
 with an image. Each continuation reads the page again.

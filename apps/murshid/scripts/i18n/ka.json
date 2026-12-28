@@ -8,16 +8,16 @@
       "ka": "Murshid — ხელოვნური ინტელექტისთვის შექმნილი ორძრავიანი ბრაუზერი"
     },
     "meta.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "ka": "შედით ანგარიშში Chromium-ით. ნახეთ იმავე გვერდის ვერსია Blood Browser-ში ან მიეცით WebBrain-ს უფლება თქვენი სესიით შეამოწმოს სხვა გვერდები არჩეულ საიტებზე."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "ka": "დაათვალიერეთ ვები Chromium-ით ან Blood Browser-ით. აირჩიეთ საიტები, რომელთა წაკითხვაც WebBrain-ს თქვენი Chromium სესიით შეეძლება."
     },
     "meta.og.title": {
       "en": "Murshid — A dual-engine, AI-native browser",
       "ka": "Murshid — ხელოვნური ინტელექტისთვის შექმნილი ორძრავიანი ბრაუზერი"
     },
     "meta.og.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "ka": "შედით ანგარიშში Chromium-ით. ნახეთ იმავე გვერდის ვერსია Blood Browser-ში ან მიეცით WebBrain-ს უფლება თქვენი სესიით შეამოწმოს სხვა გვერდები არჩეულ საიტებზე."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "ka": "დაათვალიერეთ ვები Chromium-ით ან Blood Browser-ით. აირჩიეთ საიტები, რომელთა წაკითხვაც WebBrain-ს თქვენი Chromium სესიით შეეძლება."
     },
     "nav.skip": {
       "en": "Skip to content",
@@ -84,8 +84,8 @@
       "ka": "Blood-ით ნახვა"
     },
     "hero.view.text": {
-      "en": "Compare your open tab with what a guest sees in Blood Browser. No AI needed.",
-      "ka": "ნახეთ მიმდინარე ჩანართი Blood Browser-ში და შეადარეთ სტუმრის ხედს ხელოვნური ინტელექტის გარეშე."
+      "en": "Open the page in Blood Browser. Follow links, type and scroll without an AI assistant.",
+      "ka": "გახსენით გვერდი Blood Browser-ში. გადადით ბმულებზე, აკრიფეთ ტექსტი და გადაახვიეთ გვერდი AI-ის გარეშე."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -768,16 +768,16 @@
       "ka": "Murshid დოკუმენტაცია — Chromium, Blood Browser, WebBrain &amp; MCP"
     },
     "docs.meta.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "ka": "შედით ანგარიშში Chromium-ით. ნახეთ იმავე გვერდის ვერსია Blood Browser-ში ან მიეცით WebBrain-ს უფლება თქვენი სესიით შეამოწმოს სხვა გვერდები არჩეულ საიტებზე."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "ka": "დაათვალიერეთ ვები Chromium-ით ან Blood Browser-ით. აირჩიეთ საიტები, რომელთა წაკითხვაც WebBrain-ს თქვენი Chromium სესიით შეეძლება."
     },
     "docs.meta.og.title": {
       "en": "Murshid Docs &amp; Agent Guide",
       "ka": "Murshid დოკუმენტაცია &amp; აგენტების გზამკვლევი"
     },
     "docs.meta.og.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "ka": "შედით ანგარიშში Chromium-ით. ნახეთ იმავე გვერდის ვერსია Blood Browser-ში ან მიეცით WebBrain-ს უფლება თქვენი სესიით შეამოწმოს სხვა გვერდები არჩეულ საიტებზე."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "ka": "დაათვალიერეთ ვები Chromium-ით ან Blood Browser-ით. აირჩიეთ საიტები, რომელთა წაკითხვაც WebBrain-ს თქვენი Chromium სესიით შეეძლება."
     },
     "docs.hero.eyebrow": {
       "en": "Reference &amp; Agents",
@@ -788,8 +788,8 @@
       "ka": "<em>Murshid-ის</em> შიგნით."
     },
     "docs.hero.lede": {
-      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
-      "ka": "შედით ანგარიშში <strong>Chromium</strong>-ით. ნახეთ იმავე გვერდის ვერსია <strong>Blood Browser</strong>-ში ან მიეცით WebBrain-ს უფლება თქვენი სესიით შეამოწმოს სხვა გვერდები არჩეულ საიტებზე."
+      "en": "Browse in <strong>Chromium</strong> or <strong>Blood Browser</strong>. Choose which sites WebBrain can read with your Chromium session.",
+      "ka": "დაათვალიერეთ ვები <strong>Chromium</strong>-ით ან <strong>Blood Browser</strong>-ით. აირჩიეთ საიტები, რომელთა წაკითხვაც WebBrain-ს თქვენი Chromium სესიით შეეძლება."
     },
     "docs.hero.ctaMcp": {
       "en": "Local MCP setup",
@@ -832,8 +832,8 @@
       "ka": "ჩანართები, სესიები და მოქმედებები Chromium-ში რჩება. გასამოწმებლად ან საქმის გასაგრძელებლად წყარო იქ გახსენით."
     },
     "engines.view": {
-      "en": "Select <strong>Blood</strong> in the address bar or right-click and choose <strong>View with Blood</strong>. Compare a local snapshot of the current tab with a fresh <strong>Guest</strong> load on eligible URLs. Switch to <strong>Text</strong> to read or copy. No model is involved.",
-      "ka": "მისამართის ზოლში აირჩიეთ <strong>Blood</strong> ან მარჯვენა ღილაკით გახსენით მენიუ და აირჩიეთ <strong>Blood-ით ნახვა</strong>. მხარდაჭერილ მისამართებზე შეადარეთ ჩანართის ადგილობრივი სურათი <strong>სტუმარი</strong> რეჟიმში ხელახლა ჩატვირთულ გვერდს. წასაკითხად და დასაკოპირებლად აირჩიეთ <strong>ტექსტი</strong>. ხელოვნური ინტელექტის მოდელი არ გამოიყენება."
+      "en": "Click <strong>Blood</strong> in the address bar or choose <strong>New Blood window</strong> from the menu. Browse public HTTPS sites in a separate session that ends when you close the window. <strong>Tab snapshot</strong> shows a local copy of the original Chromium page. Select <strong>Browse</strong> to return to the live page.",
+      "ka": "მისამართის ზოლში დააჭირეთ <strong>Blood</strong> ან მენიუში აირჩიეთ <strong>Blood-ის ახალი ფანჯარა</strong>. დაათვალიერეთ საჯარო HTTPS საიტები ცალკე სესიაში, რომელიც ფანჯრის დახურვისას დასრულდება. <strong>ჩანართის სურათი</strong> აჩვენებს Chromium-ის საწყისი გვერდის ლოკალურ ასლს. ცოცხალ გვერდზე დასაბრუნებლად აირჩიეთ <strong>დათვალიერება</strong>."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

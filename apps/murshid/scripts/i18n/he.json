@@ -8,16 +8,16 @@
       "he": "Murshid — דפדפן עם שני מנועים שתוכנן לבינה מלאכותית"
     },
     "meta.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "he": "היכנסו לחשבון ב־Chromium. צפו באותו דף ב־Blood Browser או אפשרו ל־WebBrain להשתמש בחיבור שלכם לבדיקת דפים נוספים באתרים שתבחרו."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "he": "גלשו עם Chromium או Blood Browser. בחרו באילו אתרים יוכל WebBrain להשתמש בחיבור שלכם ל־Chromium."
     },
     "meta.og.title": {
       "en": "Murshid — A dual-engine, AI-native browser",
       "he": "Murshid — דפדפן עם שני מנועים שתוכנן לבינה מלאכותית"
     },
     "meta.og.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "he": "היכנסו לחשבון ב־Chromium. צפו באותו דף ב־Blood Browser או אפשרו ל־WebBrain להשתמש בחיבור שלכם לבדיקת דפים נוספים באתרים שתבחרו."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "he": "גלשו עם Chromium או Blood Browser. בחרו באילו אתרים יוכל WebBrain להשתמש בחיבור שלכם ל־Chromium."
     },
     "nav.skip": {
       "en": "Skip to content",
@@ -84,8 +84,8 @@
       "he": "הצגה באמצעות Blood"
     },
     "hero.view.text": {
-      "en": "Compare your open tab with what a guest sees in Blood Browser. No AI needed.",
-      "he": "צפו בלשונית הנוכחית ב־Blood Browser והשוו אותה לתצוגת אורח ללא צורך בבינה מלאכותית."
+      "en": "Open the page in Blood Browser. Follow links, type and scroll without an AI assistant.",
+      "he": "פתחו את הדף ב־Blood Browser. אפשר לעבור בין קישורים, להקליד ולגלול בלי עוזר בינה מלאכותית."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -768,16 +768,16 @@
       "he": "תיעוד Murshid — Chromium, Blood Browser, WebBrain &amp; MCP"
     },
     "docs.meta.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "he": "היכנסו לחשבון ב־Chromium. צפו באותו דף ב־Blood Browser או אפשרו ל־WebBrain להשתמש בחיבור שלכם לבדיקת דפים נוספים באתרים שתבחרו."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "he": "גלשו עם Chromium או Blood Browser. בחרו באילו אתרים יוכל WebBrain להשתמש בחיבור שלכם ל־Chromium."
     },
     "docs.meta.og.title": {
       "en": "Murshid Docs &amp; Agent Guide",
       "he": "תיעוד Murshid ומדריך סוכנים"
     },
     "docs.meta.og.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "he": "היכנסו לחשבון ב־Chromium. צפו באותו דף ב־Blood Browser או אפשרו ל־WebBrain להשתמש בחיבור שלכם לבדיקת דפים נוספים באתרים שתבחרו."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "he": "גלשו עם Chromium או Blood Browser. בחרו באילו אתרים יוכל WebBrain להשתמש בחיבור שלכם ל־Chromium."
     },
     "docs.hero.eyebrow": {
       "en": "Reference &amp; Agents",
@@ -788,8 +788,8 @@
       "he": "בתוך <em>Murshid.</em>"
     },
     "docs.hero.lede": {
-      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
-      "he": "היכנסו לחשבון ב־<strong>Chromium</strong>. צפו באותו דף ב־<strong>Blood Browser</strong> או אפשרו ל־WebBrain להשתמש בחיבור שלכם לבדיקת דפים נוספים באתרים שתבחרו."
+      "en": "Browse in <strong>Chromium</strong> or <strong>Blood Browser</strong>. Choose which sites WebBrain can read with your Chromium session.",
+      "he": "גלשו עם <strong>Chromium</strong> או <strong>Blood Browser</strong>. בחרו באילו אתרים יוכל WebBrain להשתמש בחיבור שלכם ל־Chromium."
     },
     "docs.hero.ctaMcp": {
       "en": "Local MCP setup",
@@ -832,8 +832,8 @@
       "he": "הכרטיסיות, החיבורים לחשבונות והפעולות שלך נשארים ב־Chromium. אפשר לפתוח בו מקור לבדיקה עצמאית או כדי לקחת לידיך את המשימה."
     },
     "engines.view": {
-      "en": "Select <strong>Blood</strong> in the address bar or right-click and choose <strong>View with Blood</strong>. Compare a local snapshot of the current tab with a fresh <strong>Guest</strong> load on eligible URLs. Switch to <strong>Text</strong> to read or copy. No model is involved.",
-      "he": "בחרו <strong>Blood</strong> בשורת הכתובת או לחצו לחיצה ימנית ובחרו <strong>הצגה באמצעות Blood</strong>. בכתובות נתמכות השוו את הצילום המקומי של הלשונית לטעינה חדשה במצב <strong>אורח</strong>. בחרו <strong>טקסט</strong> לקריאה ולהעתקה ללא מודל בינה מלאכותית."
+      "en": "Click <strong>Blood</strong> in the address bar or choose <strong>New Blood window</strong> from the menu. Browse public HTTPS sites in a separate session that ends when you close the window. <strong>Tab snapshot</strong> shows a local copy of the original Chromium page. Select <strong>Browse</strong> to return to the live page.",
+      "he": "לחצו על <strong>Blood</strong> בשורת הכתובת או בחרו <strong>חלון Blood חדש</strong> בתפריט. גלשו באתרי HTTPS ציבוריים בהפעלה נפרדת שמסתיימת עם סגירת החלון. <strong>צילום הכרטיסייה</strong> מציג עותק מקומי של הדף המקורי ב־Chromium. בחרו <strong>גלישה</strong> כדי לחזור לדף הפעיל."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

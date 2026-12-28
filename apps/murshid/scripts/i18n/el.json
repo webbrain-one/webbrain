@@ -8,16 +8,16 @@
       "el": "Murshid — Πρόγραμμα περιήγησης με δύο μηχανές, σχεδιασμένο για τεχνητή νοημοσύνη"
     },
     "meta.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "el": "Συνδεθείτε στο Chromium. Δείτε την ίδια σελίδα με το Blood Browser ή αφήστε το WebBrain να ελέγξει άλλες σελίδες με τη συνεδρία σας στους ιστοτόπους που επιλέγετε."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "el": "Περιηγηθείτε με Chromium ή Blood Browser. Επιλέξτε τους ιστοτόπους που μπορεί να διαβάζει το WebBrain με τη συνεδρία σας στο Chromium."
     },
     "meta.og.title": {
       "en": "Murshid — A dual-engine, AI-native browser",
       "el": "Murshid — Πρόγραμμα περιήγησης με δύο μηχανές, σχεδιασμένο για τεχνητή νοημοσύνη"
     },
     "meta.og.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "el": "Συνδεθείτε στο Chromium. Δείτε την ίδια σελίδα με το Blood Browser ή αφήστε το WebBrain να ελέγξει άλλες σελίδες με τη συνεδρία σας στους ιστοτόπους που επιλέγετε."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "el": "Περιηγηθείτε με Chromium ή Blood Browser. Επιλέξτε τους ιστοτόπους που μπορεί να διαβάζει το WebBrain με τη συνεδρία σας στο Chromium."
     },
     "nav.skip": {
       "en": "Skip to content",
@@ -84,8 +84,8 @@
       "el": "Προβολή με Blood"
     },
     "hero.view.text": {
-      "en": "Compare your open tab with what a guest sees in Blood Browser. No AI needed.",
-      "el": "Δείτε την καρτέλα στο Blood Browser και συγκρίνετέ τη με την προβολή επισκέπτη χωρίς χρήση ΤΝ."
+      "en": "Open the page in Blood Browser. Follow links, type and scroll without an AI assistant.",
+      "el": "Ανοίξτε τη σελίδα στο Blood Browser. Ακολουθήστε συνδέσμους, γράψτε και κάντε κύλιση χωρίς βοήθεια από AI."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -768,16 +768,16 @@
       "el": "Τεκμηρίωση Murshid — Chromium, Blood Browser, WebBrain &amp; MCP"
     },
     "docs.meta.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "el": "Συνδεθείτε στο Chromium. Δείτε την ίδια σελίδα με το Blood Browser ή αφήστε το WebBrain να ελέγξει άλλες σελίδες με τη συνεδρία σας στους ιστοτόπους που επιλέγετε."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "el": "Περιηγηθείτε με Chromium ή Blood Browser. Επιλέξτε τους ιστοτόπους που μπορεί να διαβάζει το WebBrain με τη συνεδρία σας στο Chromium."
     },
     "docs.meta.og.title": {
       "en": "Murshid Docs &amp; Agent Guide",
       "el": "Τεκμηρίωση Murshid &amp; Οδηγός Agents"
     },
     "docs.meta.og.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "el": "Συνδεθείτε στο Chromium. Δείτε την ίδια σελίδα με το Blood Browser ή αφήστε το WebBrain να ελέγξει άλλες σελίδες με τη συνεδρία σας στους ιστοτόπους που επιλέγετε."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "el": "Περιηγηθείτε με Chromium ή Blood Browser. Επιλέξτε τους ιστοτόπους που μπορεί να διαβάζει το WebBrain με τη συνεδρία σας στο Chromium."
     },
     "docs.hero.eyebrow": {
       "en": "Reference &amp; Agents",
@@ -788,8 +788,8 @@
       "el": "Μέσα στον <em>Murshid.</em>"
     },
     "docs.hero.lede": {
-      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
-      "el": "Συνδεθείτε στο <strong>Chromium</strong>. Δείτε την ίδια σελίδα με το <strong>Blood Browser</strong> ή αφήστε το WebBrain να ελέγξει άλλες σελίδες με τη συνεδρία σας στους ιστοτόπους που επιλέγετε."
+      "en": "Browse in <strong>Chromium</strong> or <strong>Blood Browser</strong>. Choose which sites WebBrain can read with your Chromium session.",
+      "el": "Περιηγηθείτε με <strong>Chromium</strong> ή <strong>Blood Browser</strong>. Επιλέξτε τους ιστοτόπους που μπορεί να διαβάζει το WebBrain με τη συνεδρία σας στο Chromium."
     },
     "docs.hero.ctaMcp": {
       "en": "Local MCP setup",
@@ -832,8 +832,8 @@
       "el": "Οι καρτέλες, οι συνδέσεις και οι ενέργειές σας παραμένουν στο Chromium. Ανοίξτε εκεί μια πηγή για να την ελέγξετε ή να αναλάβετε την εργασία."
     },
     "engines.view": {
-      "en": "Select <strong>Blood</strong> in the address bar or right-click and choose <strong>View with Blood</strong>. Compare a local snapshot of the current tab with a fresh <strong>Guest</strong> load on eligible URLs. Switch to <strong>Text</strong> to read or copy. No model is involved.",
-      "el": "Επιλέξτε <strong>Blood</strong> στη γραμμή διευθύνσεων ή κάντε δεξί κλικ και επιλέξτε <strong>Προβολή με Blood</strong>. Συγκρίνετε το τοπικό στιγμιότυπο με νέα φόρτωση ως <strong>Επισκέπτης</strong> στις υποστηριζόμενες διευθύνσεις. Επιλέξτε <strong>Κείμενο</strong> για ανάγνωση και αντιγραφή χωρίς μοντέλο ΤΝ."
+      "en": "Click <strong>Blood</strong> in the address bar or choose <strong>New Blood window</strong> from the menu. Browse public HTTPS sites in a separate session that ends when you close the window. <strong>Tab snapshot</strong> shows a local copy of the original Chromium page. Select <strong>Browse</strong> to return to the live page.",
+      "el": "Πατήστε <strong>Blood</strong> στη γραμμή διευθύνσεων ή επιλέξτε <strong>Νέο παράθυρο Blood</strong> από το μενού. Περιηγηθείτε σε δημόσιους ιστοτόπους HTTPS σε ξεχωριστή συνεδρία που λήγει με το κλείσιμο του παραθύρου. Το <strong>Στιγμιότυπο καρτέλας</strong> δείχνει τοπικό αντίγραφο της αρχικής σελίδας του Chromium. Επιλέξτε <strong>Περιήγηση</strong> για επιστροφή στη ζωντανή σελίδα."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

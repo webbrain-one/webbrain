@@ -8,16 +8,16 @@
       "az": "Murshid — Süni intellekt üçün hazırlanmış iki mühərrikli brauzer"
     },
     "meta.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "az": "Chromium ilə daxil olun. Eyni səhifəyə Blood Browser ilə baxın və ya seçdiyiniz saytlarda başqa səhifələri yoxlamaq üçün WebBrain-ə sessiyanızdan istifadə etməyə icazə verin."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "az": "Chromium və ya Blood Browser ilə gəzin. WebBrain-in Chromium sessiyanızla oxuya biləcəyi saytları seçin."
     },
     "meta.og.title": {
       "en": "Murshid — A dual-engine, AI-native browser",
       "az": "Murshid — Süni intellekt üçün hazırlanmış iki mühərrikli brauzer"
     },
     "meta.og.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "az": "Chromium ilə daxil olun. Eyni səhifəyə Blood Browser ilə baxın və ya seçdiyiniz saytlarda başqa səhifələri yoxlamaq üçün WebBrain-ə sessiyanızdan istifadə etməyə icazə verin."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "az": "Chromium və ya Blood Browser ilə gəzin. WebBrain-in Chromium sessiyanızla oxuya biləcəyi saytları seçin."
     },
     "nav.skip": {
       "en": "Skip to content",
@@ -84,8 +84,8 @@
       "az": "Blood ilə bax"
     },
     "hero.view.text": {
-      "en": "Compare your open tab with what a guest sees in Blood Browser. No AI needed.",
-      "az": "Cari vərəqi Blood Browser ilə açın. Süni intellektə müraciət etmədən qonaq görünüşü ilə müqayisə edin."
+      "en": "Open the page in Blood Browser. Follow links, type and scroll without an AI assistant.",
+      "az": "Səhifəni Blood Browser ilə açın. Süni intellekt olmadan keçidlərə klikləyin, yazın və səhifəni sürüşdürün."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -768,16 +768,16 @@
       "az": "Murshid Sənədləri — Chromium, Blood Browser, WebBrain &amp; MCP"
     },
     "docs.meta.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "az": "Chromium ilə daxil olun. Eyni səhifəyə Blood Browser ilə baxın və ya seçdiyiniz saytlarda başqa səhifələri yoxlamaq üçün WebBrain-ə sessiyanızdan istifadə etməyə icazə verin."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "az": "Chromium və ya Blood Browser ilə gəzin. WebBrain-in Chromium sessiyanızla oxuya biləcəyi saytları seçin."
     },
     "docs.meta.og.title": {
       "en": "Murshid Docs &amp; Agent Guide",
       "az": "Murshid Sənədləri və Agent Bələdçisi"
     },
     "docs.meta.og.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "az": "Chromium ilə daxil olun. Eyni səhifəyə Blood Browser ilə baxın və ya seçdiyiniz saytlarda başqa səhifələri yoxlamaq üçün WebBrain-ə sessiyanızdan istifadə etməyə icazə verin."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "az": "Chromium və ya Blood Browser ilə gəzin. WebBrain-in Chromium sessiyanızla oxuya biləcəyi saytları seçin."
     },
     "docs.hero.eyebrow": {
       "en": "Reference &amp; Agents",
@@ -788,8 +788,8 @@
       "az": "Murshid-in <em>daxili.</em>"
     },
     "docs.hero.lede": {
-      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
-      "az": "<strong>Chromium</strong> ilə daxil olun. Eyni səhifəyə <strong>Blood Browser</strong> ilə baxın və ya seçdiyiniz saytlarda başqa səhifələri yoxlamaq üçün WebBrain-ə sessiyanızdan istifadə etməyə icazə verin."
+      "en": "Browse in <strong>Chromium</strong> or <strong>Blood Browser</strong>. Choose which sites WebBrain can read with your Chromium session.",
+      "az": "<strong>Chromium</strong> və ya <strong>Blood Browser</strong> ilə gəzin. WebBrain-in Chromium sessiyanızla oxuya biləcəyi saytları seçin."
     },
     "docs.hero.ctaMcp": {
       "en": "Local MCP setup",
@@ -832,8 +832,8 @@
       "az": "Vərəqləriniz, açıq sessiyalarınız və əməliyyatlarınız Chromium-da qalır. Mənbəni özünüz yoxlamaq və ya işi davam etdirmək üçün orada açın."
     },
     "engines.view": {
-      "en": "Select <strong>Blood</strong> in the address bar or right-click and choose <strong>View with Blood</strong>. Compare a local snapshot of the current tab with a fresh <strong>Guest</strong> load on eligible URLs. Switch to <strong>Text</strong> to read or copy. No model is involved.",
-      "az": "Ünvan sətrində <strong>Blood</strong> düyməsini və ya sağ kliklə <strong>Blood ilə bax</strong> seçin. Dəstəklənən ünvanlarda vərəqin yerli görüntüsünü <strong>Qonaq</strong> kimi yenidən yüklənən səhifə ilə müqayisə edin. Süni intellektsiz oxumaq və köçürmək üçün <strong>Mətn</strong> seçin."
+      "en": "Click <strong>Blood</strong> in the address bar or choose <strong>New Blood window</strong> from the menu. Browse public HTTPS sites in a separate session that ends when you close the window. <strong>Tab snapshot</strong> shows a local copy of the original Chromium page. Select <strong>Browse</strong> to return to the live page.",
+      "az": "Ünvan sətrində <strong>Blood</strong> düyməsinə basın və ya menyudan <strong>Yeni Blood pəncərəsi</strong> seçin. Açıq HTTPS saytlarında ayrıca sessiyada gəzin. Pəncərə bağlananda sessiya bitir. <strong>Vərəqin görüntüsü</strong> ilkin Chromium səhifəsinin yerli surətini göstərir. Canlı səhifəyə qayıtmaq üçün <strong>Gəzin</strong> seçin."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

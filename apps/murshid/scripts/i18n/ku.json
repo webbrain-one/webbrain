@@ -8,16 +8,16 @@
       "ku": "Murshid — Gerokek bi du motoran ji bo hişê çêkirî"
     },
     "meta.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "ku": "Bi Chromium têkeve. Heman rûpelê bi Blood Browser bibîne an jî rê bide WebBrain ku bi danişîna te li malperên hilbijartî rûpelên din kontrol bike."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "ku": "Bi Chromium an Blood Browser bigere. Hilbijêre ku WebBrain dikare kîjan malperan bi danişîna te ya Chromium bixwîne."
     },
     "meta.og.title": {
       "en": "Murshid — A dual-engine, AI-native browser",
       "ku": "Murshid — Gerokek bi du motoran ji bo hişê çêkirî"
     },
     "meta.og.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "ku": "Bi Chromium têkeve. Heman rûpelê bi Blood Browser bibîne an jî rê bide WebBrain ku bi danişîna te li malperên hilbijartî rûpelên din kontrol bike."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "ku": "Bi Chromium an Blood Browser bigere. Hilbijêre ku WebBrain dikare kîjan malperan bi danişîna te ya Chromium bixwîne."
     },
     "nav.skip": {
       "en": "Skip to content",
@@ -84,8 +84,8 @@
       "ku": "Bi Blood bibîne"
     },
     "hero.view.text": {
-      "en": "Compare your open tab with what a guest sees in Blood Browser. No AI needed.",
-      "ku": "Hilpekîna heyî di Blood Browser de bibîne û bêyî pirsîna ji AI bi dîmena mêvan re bide ber hev."
+      "en": "Open the page in Blood Browser. Follow links, type and scroll without an AI assistant.",
+      "ku": "Rûpelê di Blood Browser de veke. Bê alîkariya AI girêdanan bişopîne, binivîse û rûpelê bikşîne."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -768,16 +768,16 @@
       "ku": "Belg-ên Murshid — Chromium, Blood Browser, WebBrain &amp; MCP"
     },
     "docs.meta.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "ku": "Bi Chromium têkeve. Heman rûpelê bi Blood Browser bibîne an jî rê bide WebBrain ku bi danişîna te li malperên hilbijartî rûpelên din kontrol bike."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "ku": "Bi Chromium an Blood Browser bigere. Hilbijêre ku WebBrain dikare kîjan malperan bi danişîna te ya Chromium bixwîne."
     },
     "docs.meta.og.title": {
       "en": "Murshid Docs &amp; Agent Guide",
       "ku": "Belg û Rêbera Agent-ên Murshid"
     },
     "docs.meta.og.description": {
-      "en": "Sign in with Chromium. View the same page in Blood Browser, or let WebBrain use your session to check other pages on sites you choose.",
-      "ku": "Bi Chromium têkeve. Heman rûpelê bi Blood Browser bibîne an jî rê bide WebBrain ku bi danişîna te li malperên hilbijartî rûpelên din kontrol bike."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "ku": "Bi Chromium an Blood Browser bigere. Hilbijêre ku WebBrain dikare kîjan malperan bi danişîna te ya Chromium bixwîne."
     },
     "docs.hero.eyebrow": {
       "en": "Reference &amp; Agents",
@@ -788,8 +788,8 @@
       "ku": "Di hundirê <em>Murshid.</em>"
     },
     "docs.hero.lede": {
-      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
-      "ku": "Bi <strong>Chromium</strong> têkeve. Heman rûpelê bi <strong>Blood Browser</strong> bibîne an jî rê bide WebBrain ku bi danişîna te li malperên hilbijartî rûpelên din kontrol bike."
+      "en": "Browse in <strong>Chromium</strong> or <strong>Blood Browser</strong>. Choose which sites WebBrain can read with your Chromium session.",
+      "ku": "Bi <strong>Chromium</strong> an <strong>Blood Browser</strong> bigere. Hilbijêre ku WebBrain dikare kîjan malperan bi danişîna te ya Chromium bixwîne."
     },
     "docs.hero.ctaMcp": {
       "en": "Local MCP setup",
@@ -832,8 +832,8 @@
       "ku": "Hilpekîn, danişîn û kiryarên te di Chromium de dimînin. Ji bo ku tu bi xwe çavkaniyekê kontrol bikî an kar bigirî ser xwe, wê li wir veke."
     },
     "engines.view": {
-      "en": "Select <strong>Blood</strong> in the address bar or right-click and choose <strong>View with Blood</strong>. Compare a local snapshot of the current tab with a fresh <strong>Guest</strong> load on eligible URLs. Switch to <strong>Text</strong> to read or copy. No model is involved.",
-      "ku": "Di rêzika navnîşanê de <strong>Blood</strong> hilbijêre an klîka rastê bike û <strong>Bi Blood bibîne</strong> hilbijêre. Li navnîşanên guncaw dîmena herêmî ya hilpekînê bi barkirina nû ya wek <strong>Mêvan</strong> re bide ber hev. Ji bo xwendin û kopîkirina bê modela AI <strong>Nivîs</strong> hilbijêre."
+      "en": "Click <strong>Blood</strong> in the address bar or choose <strong>New Blood window</strong> from the menu. Browse public HTTPS sites in a separate session that ends when you close the window. <strong>Tab snapshot</strong> shows a local copy of the original Chromium page. Select <strong>Browse</strong> to return to the live page.",
+      "ku": "Di darika navnîşanê de <strong>Blood</strong> bitikîne an ji menuyê <strong>Paceya nû ya Blood</strong> hilbijêre. Di danişîneke cuda de li malperên HTTPS yên giştî bigere. Dema pace tê girtin danişîn bi dawî dibe. <strong>Wêneya hilpekînê</strong> kopiyeke herêmî ya rûpela destpêkê ya Chromium nîşan dide. Ji bo vegera rûpela zindî <strong>Bigere</strong> hilbijêre."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
