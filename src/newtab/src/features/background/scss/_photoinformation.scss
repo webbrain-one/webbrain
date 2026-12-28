@@ -219,7 +219,7 @@
   @extend %basic;
 
   animation: fadeIn 2s;
-  min-width: 300px;
+  max-width: calc(100vw - 2rem - 20px);
   font-size: 0.8em;
   font-weight: 300;
   z-index: 99;

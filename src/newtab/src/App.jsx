@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { ToastContainer } from 'react-toastify';
 import Background from 'features/background/Background';
 import Widgets from 'features/misc/views/Widgets';
-import Modals from 'features/misc/modals/Modals';
 import { loadSettings, moveSettings } from 'utils/settings';
 import EventBus from 'utils/eventbus';
 import variables from 'config/variables';
@@ -100,7 +99,6 @@ const App = () => {
       />
       <div id="center" key={setupKey}>
         <Widgets />
-        <Modals />
       </div>
     </TranslationProvider>
   );
