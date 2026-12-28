@@ -71,21 +71,9 @@
       "en": "A dual-engine,<br>AI-native<br>browser.",
       "hi": "दो इंजन वाला<br>एआई के लिए<br>बना ब्राउज़र"
     },
-    "hero.session.title": {
-      "en": "Session sharing",
-      "hi": "सत्र साझा करें"
-    },
-    "hero.session.text": {
-      "en": "Let WebBrain use your Chromium session to read signed-in pages on sites you choose.",
-      "hi": "चुनी हुई साइटों पर WebBrain आपके Chromium सत्र से वे पेज पढ़ सकता है जिनके लिए लॉगिन ज़रूरी है।"
-    },
-    "hero.view.title": {
-      "en": "View with Blood",
-      "hi": "Blood में देखें"
-    },
-    "hero.view.text": {
-      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
-      "hi": "अपने Chromium सत्र के साथ Blood Browser में उसी साइट पर ब्राउज़ करना जारी रखें। कभी भी अतिथि मोड चुनें।"
+    "hero.lede": {
+      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>.",
+      "hi": "आप <strong>Chromium</strong> में पढ़ते रहें और WebBrain को <strong>Blood Browser</strong> में दूसरे स्रोत जाँचने दें।"
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -132,8 +120,8 @@
       "hi": "काम करते Murshid"
     },
     "shot.bloodDetail": {
-      "en": "Open this page in Blood with your Chromium session, or browse as a guest.",
-      "hi": "इस पेज को Blood में अपने Chromium सत्र के साथ खोलें या अतिथि के रूप में ब्राउज़ करें।"
+      "en": "With session sharing, WebBrain can use your Chromium sign-in on sites you choose. You can also browse as a guest.",
+      "hi": "सत्र साझा करने पर WebBrain आपकी चुनी हुई साइटों पर वे पेज पढ़ सकता है जिनके लिए साइन इन ज़रूरी है। आप अतिथि के रूप में भी ब्राउज़ कर सकते हैं।"
     },
     "shot.blood": {
       "en": "Blood",
@@ -400,8 +388,8 @@
       "hi": "इंस्टॉलर डाउनलोड करें"
     },
     "get.win.status": {
-      "en": "0.2.0 · x64 · 161 MB",
-      "hi": "0.2.0 · x64 · 161 MB"
+      "en": "0.2.1 · x64 · 161 MB",
+      "hi": "0.2.1 · x64 · 161 MB"
     },
     "get.win.fine": {
       "en": "Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.",
@@ -412,8 +400,8 @@
       "hi": "13 Ventura और उसके बाद; Apple Silicon और Intel।"
     },
     "get.mac.status": {
-      "en": "0.2.0 · Apple Silicon and Intel · 312 MB",
-      "hi": "0.2.0 · Apple Silicon और Intel · 312 MB"
+      "en": "0.2.1 · Apple Silicon and Intel · 312 MB",
+      "hi": "0.2.1 · Apple Silicon और Intel · 312 MB"
     },
     "get.mac.fine": {
       "en": "Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.",
@@ -424,12 +412,12 @@
       "hi": "x64। Arm64 पर स्रोत से चलता है।"
     },
     "get.linux.status": {
-      "en": "0.2.0 · x64 · 198 MB · 157 MB",
-      "hi": "0.2.0 · x64 · 198 MB · 157 MB"
+      "en": "0.2.1 · x64 · 198 MB · 157 MB",
+      "hi": "0.2.1 · x64 · 198 MB · 157 MB"
     },
     "get.linux.fine": {
-      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.2.0-linux-amd64.deb</code>",
-      "hi": "AppImage: इसे एग्ज़ेक्यूटेबल बनाकर चलाएँ। Debian या Ubuntu पर: <code>sudo apt install ./Murshid-0.2.0-linux-amd64.deb</code>"
+      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.2.1-linux-amd64.deb</code>",
+      "hi": "AppImage: इसे एग्ज़ेक्यूटेबल बनाकर चलाएँ। Debian या Ubuntu पर: <code>sudo apt install ./Murshid-0.2.1-linux-amd64.deb</code>"
     },
     "get.checksums": {
       "en": "SHA-256 checksums",

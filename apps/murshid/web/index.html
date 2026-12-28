@@ -125,16 +125,7 @@
 
   <div class="hero-copy">
     <h1 id="hero-title" data-i18n="hero.title">A dual-engine,<br>AI-native<br>browser.</h1>
-    <div class="engine-features">
-      <a href="docs/#session-sharing">
-        <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg><span data-i18n="hero.session.title">Session sharing</span></h2>
-        <p data-i18n="hero.session.text">Let WebBrain use your Chromium session to read signed-in pages on sites you choose.</p>
-      </a>
-      <a href="docs/#view-with-blood">
-        <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C10 6 4 10 4 14a8 8 0 0 0 16 0C20 10 14 6 12 2ZM8 14q0 3 4 4"/></svg><span data-i18n="hero.view.title">View with Blood</span></h2>
-        <p data-i18n="hero.view.text">Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.</p>
-      </a>
-    </div>
+    <p class="lede" data-i18n="hero.lede">Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>.</p>
     <div class="cta">
       <a class="button" href="#get" data-get data-win="Download for Windows" data-i18n-data-win="hero.get.win" data-mac="Download for macOS" data-i18n-data-mac="hero.get.mac" data-linux="Download for Linux" data-i18n-data-linux="hero.get.linux"><span data-i18n="hero.get">Get Murshid</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="docs/#engines" data-i18n="hero.meet">How the engines work</a>
@@ -166,7 +157,7 @@
   <header class="shot-head">
     <h2 id="shot-title" data-i18n="shot.title">Murshid at work</h2>
     <div class="tour-controls" hidden>
-      <button type="button" data-feature="blood" aria-pressed="false" data-i18n-data-detail="shot.bloodDetail" data-detail="Open this page in Blood with your Chromium session, or browse as a guest.">
+      <button type="button" data-feature="blood" aria-pressed="false" data-i18n-data-detail="shot.bloodDetail" data-detail="With session sharing, WebBrain can use your Chromium sign-in on sites you choose. You can also browse as a guest.">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C10 6 4 10 4 14a8 8 0 0 0 16 0C20 10 14 6 12 2ZM8 14q0 3 4 4"/></svg>
         <span data-i18n="shot.blood">Blood</span>
       </button>
@@ -359,29 +350,29 @@
       <h3>Windows</h3>
       <p data-i18n="get.win.req">10 and 11, x64. Arm64 runs from source.</p>
       <div class="downloads">
-        <a class="button crimson download" href="download/Murshid-0.2.0-windows-x64-setup.exe" download data-i18n="get.download">Download installer</a>
+        <a class="button crimson download" href="download/Murshid-0.2.1-windows-x64-setup.exe" download data-i18n="get.download">Download installer</a>
       </div>
-      <span class="status" data-i18n="get.win.status">0.2.0 · x64 · 161 MB</span>
+      <span class="status" data-i18n="get.win.status">0.2.1 · x64 · 161 MB</span>
       <p class="fine" data-i18n="get.win.fine">Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.</p>
     </article>
     <article class="platform" data-platform="mac" data-you="Your system" data-i18n-data-you="get.yours">
       <h3>macOS</h3>
       <p data-i18n="get.mac.req">13 Ventura and later, Apple Silicon and Intel.</p>
       <div class="downloads">
-        <a class="button crimson download" href="download/Murshid-0.2.0-macos-universal.dmg" download data-i18n="get.download">Download installer</a>
+        <a class="button crimson download" href="download/Murshid-0.2.1-macos-universal.dmg" download data-i18n="get.download">Download installer</a>
       </div>
-      <span class="status" data-i18n="get.mac.status">0.2.0 · Apple Silicon and Intel · 312 MB</span>
+      <span class="status" data-i18n="get.mac.status">0.2.1 · Apple Silicon and Intel · 312 MB</span>
       <p class="fine" data-i18n="get.mac.fine">Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.</p>
     </article>
     <article class="platform" data-platform="linux" data-you="Your system" data-i18n-data-you="get.yours">
       <h3>Linux</h3>
       <p data-i18n="get.linux.req">x64. Arm64 runs from source.</p>
       <div class="downloads">
-        <a class="button crimson download" href="download/Murshid-0.2.0-linux-x86_64.AppImage" download lang="en">AppImage</a>
-        <a class="button crimson" href="download/Murshid-0.2.0-linux-amd64.deb" download>.deb</a>
+        <a class="button crimson download" href="download/Murshid-0.2.1-linux-x86_64.AppImage" download lang="en">AppImage</a>
+        <a class="button crimson" href="download/Murshid-0.2.1-linux-amd64.deb" download>.deb</a>
       </div>
-      <span class="status" data-i18n="get.linux.status">0.2.0 · x64 · 198 MB · 157 MB</span>
-      <p class="fine" data-i18n="get.linux.fine">AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.2.0-linux-amd64.deb</code></p>
+      <span class="status" data-i18n="get.linux.status">0.2.1 · x64 · 198 MB · 157 MB</span>
+      <p class="fine" data-i18n="get.linux.fine">AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.2.1-linux-amd64.deb</code></p>
     </article>
   </div>
   <p class="checksums"><a href="download/SHA256SUMS.txt" data-i18n="get.checksums">SHA-256 checksums</a></p>
