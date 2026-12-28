@@ -204,19 +204,19 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       window.onOverlayMessage(msg, {}, value => { response = value; });
       return response;
     }, { type, ...data });
-    return { page, send, errors };
-  }
-
-  test(`${build}: the floating bar has one mode stop between the prompt and Send`, async t => {
-    const { page, send, errors } = await createOverlayPage(t, true);
-    await send('WB_OVERLAY_DISMISS');
-    await send('WB_OVERLAY_TOGGLE');
-    await page.clock.runFor(50);
     const press = key => page.keyboard.press(key);
     const focused = () => page.evaluate(() => {
       const el = window.overlayRoot.activeElement;
       return el?.getAttribute('aria-label') || el?.textContent || el?.className;
     });
+    return { page, send, errors, press, focused };
+  }
+
+  test(`${build}: the floating bar has one mode stop between the prompt and Send`, async t => {
+    const { page, send, errors, press, focused } = await createOverlayPage(t, true);
+    await send('WB_OVERLAY_DISMISS');
+    await send('WB_OVERLAY_TOGGLE');
+    await page.clock.runFor(50);
     const checkMode = async label => {
       assert.equal(await focused(), label);
       assert.deepEqual(await page.evaluate(() => {
@@ -274,6 +274,110 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await press('Enter');
     assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getStage()), 'overlay');
     assert.match(await page.evaluate(() => window.__webbrainOverlayUi.getOverlayBodyText()), /Previous answer/);
+    assert.deepEqual(errors, []);
+  });
+
+  test(`${build}: compact bar keeps one panel, the draft and the selected mode across resizes`, async t => {
+    const { page, send, errors, press, focused } = await createOverlayPage(t, true);
+    const resize = async width => {
+      await page.setViewportSize({ width, height: 600 });
+      // Media query change events run on the browser's rendering clock.
+      await page.waitForFunction(width => {
+        const root = window.overlayRoot;
+        return !!root.querySelector('.wb-bar-shell .wb-bar-utilities') === (width <= 640)
+          && root.querySelector('.wb-mode-pill').hidden === (width <= 400);
+      }, width, { timeout: 3000 });
+    };
+    const visible = selector => page.evaluate(s => !!window.overlayRoot.querySelector(s)?.offsetWidth, selector);
+    const click = async selector => {
+      const [x, y] = await page.evaluate(s => {
+        const rect = window.overlayRoot.querySelector(s).getBoundingClientRect();
+        return [rect.x + rect.width / 2, rect.y + rect.height / 2];
+      }, selector);
+      await page.mouse.click(x, y);
+    };
+
+    await send('WB_OVERLAY_DISMISS');
+    await resize(507);
+    await send('WB_OVERLAY_TOGGLE');
+    await page.clock.runFor(50);
+    assert.ok(await visible('.wb-bar-shell .wb-starter-row .is-resume'));
+    assert.ok(await visible('.wb-bar-shell [aria-label="Close WebBrain bar"]'));
+    assert.equal(await visible('.wb-bar-utilities [aria-label="Open full Side Panel"]'), false);
+    await page.keyboard.insertText('SELAM');
+    assert.equal(await visible('.wb-starter-row'), false);
+    assert.ok(await page.evaluate(() => {
+      const root = window.overlayRoot;
+      const rect = s => root.querySelector(s).getBoundingClientRect();
+      const send = rect('.wb-bar-shell .wb-send-btn');
+      const close = rect('[aria-label="Close WebBrain bar"]');
+      return close.bottom < send.top && rect('.wb-mode-pill').right <= rect('.wb-bar-input-tools').left
+        && rect('.wb-bar-input-tools').right <= send.left && send.right <= rect('.wb-bar-shell').right;
+    }));
+    await press('Tab');
+    assert.equal(await focused(), 'Auto');
+    await press('ArrowRight');
+    await press('Tab');
+    assert.equal(await focused(), 'Send');
+    await press('Shift+Tab');
+    assert.equal(await focused(), 'Ask');
+
+    await resize(320);
+    assert.equal(await visible('.wb-mode-pill'), false);
+    assert.ok(await visible('.wb-mode-select select'));
+    assert.equal(await focused(), 'Mode');
+    assert.equal(await page.evaluate(() => window.overlayRoot.activeElement.value), 'ask');
+    await press('ArrowDown');
+    assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getFollowupModeLabel()), 'Act');
+    await press('Tab');
+    assert.equal(await focused(), 'Send');
+    await press('Shift+Tab');
+    await press('Enter');
+    assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getStage()), 'bar');
+    await resize(800);
+    assert.equal(await visible('.wb-mode-select select'), false);
+    assert.ok(await visible('.wb-bar-prism + .wb-bar-utilities [aria-label="Open full Side Panel"]'));
+    assert.ok(await visible('.wb-starter-row'));
+    assert.equal(await focused(), 'Act');
+    await press('Shift+Tab');
+    await resize(390);
+    assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getBarInputValue()), 'SELAM');
+    assert.equal(await visible('.wb-starter-row'), false);
+    await page.evaluate(() => window.overlayRoot.activeElement.select());
+    await press('Backspace');
+    assert.ok(await visible('.wb-starter-row'));
+    await press('Shift+Tab');
+    assert.equal(await focused(), 'Last answer');
+    await press('Enter');
+    assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getStage()), 'overlay');
+    await press('Escape');
+    await send('WB_OVERLAY_TOGGLE');
+    await page.clock.runFor(50);
+
+    const more = '[aria-label="More options"][aria-expanded]';
+    await click(more);
+    assert.match(await focused(), /^Theme/);
+    await press('ArrowDown');
+    assert.equal(await focused(), 'Open full Side Panel');
+    await press('Escape');
+    assert.equal(await focused(), 'More options');
+    assert.equal(await visible('.wb-bar-utilities [role="menu"]'), false);
+    await press('Enter');
+    await click('.wb-bar-utilities [aria-label^="Theme"]');
+    assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getResolvedTheme()), 'dark');
+    assert.equal(await visible('.wb-bar-utilities [role="menu"]'), false);
+    await click('.wb-bar-input');
+    await page.keyboard.insertText('Keep my draft');
+    await page.evaluate(() => {
+      window.browser.runtime.sendMessage = async msg => {
+        if (msg.type === 'WB_OVERLAY_OPEN_SIDEPANEL') window.handoff = msg;
+        return { ok: true };
+      };
+    });
+    await click(more);
+    await click('.wb-bar-utilities [aria-label="Open full Side Panel"]');
+    assert.equal(await page.evaluate(() => window.handoff?.draftText), 'Keep my draft');
+    assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getStage()), 'idle');
     assert.deepEqual(errors, []);
   });
 

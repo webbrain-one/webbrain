@@ -204,6 +204,8 @@
     ['ask', 'Ask', 'Read-only'],
     ['act', 'Act', 'Browser'],
   ];
+  const COMPACT_BAR = '(max-width: 640px)';
+  const NARROW_BAR = '(max-width: 400px)';
 
   function normalizeOverlayMode(value, fallback = 'auto') {
     const v = String(value || '').toLowerCase();
@@ -450,6 +452,7 @@
         ['path', { d: 'M12 3.5a8.5 8.5 0 0 1 0 17z', fill: 'currentColor', stroke: 'none' }],
       ]));
     }
+    ui.themeBtn.dataset.label = `Theme: ${label}`;
   }
 
   function applyTheme(forceDetect = false) {
@@ -1589,16 +1592,118 @@
       .wb-send-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
       .wb-send-btn:active { transform: scale(0.96); }
 
-      @media (max-width: 640px) {
-        .wb-bar-shell { flex-wrap: wrap; }
-        .wb-bar-input { flex-basis: calc(100% - 28px - 8px); }
-        .wb-bar-input-tools { margin-inline-start: auto; }
-        .wb-bar-input-tools::before { display: none; }
+      .wb-mode-select {
+        display: inline-flex;
+        align-items: center;
+        position: relative;
       }
-      @media (max-width: 490px) {
-        .wb-bar-row { flex-direction: column; align-items: flex-end; }
-        .wb-bar-prism { flex: none; width: 100%; }
-        .wb-mode-pill button { padding-inline: 6px; }
+      .wb-mode-select select {
+        appearance: none;
+        padding-inline: 11px 28px;
+        height: 33px;
+        background: var(--wb-surface-subtle);
+        color: var(--wb-ink);
+        border: 1px solid var(--wb-border);
+        border-radius: var(--wb-control-radius);
+        font-family: inherit;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .wb-mode-select svg {
+        position: absolute;
+        inset-inline-end: 8px;
+        pointer-events: none;
+        color: var(--wb-ink-dim);
+      }
+      @media ${COMPACT_BAR} {
+        .wb-bar-shell {
+          display: grid;
+          grid-template-columns: 28px minmax(0, 1fr) auto 38px;
+          gap: 8px;
+          padding: 9px 10px 10px 12px;
+        }
+        .wb-bar-shell > :is(.wb-starter-row, .wb-attach-row, .wb-dictation-bar) {
+          grid-column: 1 / -1;
+          min-width: 0;
+          margin: 0;
+        }
+        .wb-bar-shell > .wb-dictation-bar {
+          box-shadow: none;
+          background: var(--wb-surface-subtle);
+        }
+        /* Also follows programmatic drafts from voice input and slash commands. */
+        .wb-bar-shell:has(.wb-bar-input:not(:placeholder-shown)) .wb-starter-row {
+          display: none;
+        }
+        .wb-bar-shell .wb-starter-row {
+          position: relative;
+          gap: 0;
+          padding-bottom: 6px;
+          border-bottom: 1px solid var(--wb-border);
+        }
+        /* Anchor menus to the row so a rightmost trigger can't push them offscreen. */
+        .wb-chip-wrap { position: static; max-width: 100%; }
+        .wb-chip, .wb-chip-split {
+          max-width: 100%;
+          border: none;
+          border-radius: 8px;
+          background: transparent;
+          box-shadow: none;
+          backdrop-filter: none;
+          -webkit-backdrop-filter: none;
+        }
+        .wb-chip, .wb-chip-split-main, .wb-chip-split-caret { padding: 5px 7px; }
+        .wb-chip, .wb-chip-split-main { font-size: 12px; }
+        .wb-chip-dot { display: none; }
+        .wb-chip:hover, .wb-chip-split:hover, .wb-chip.is-open {
+          background: var(--wb-surface-hover);
+          transform: none;
+        }
+        .wb-chip.is-resume {
+          min-width: 0;
+          gap: 4px;
+          color: var(--wb-accent-bright);
+        }
+        .wb-bar-input { text-overflow: ellipsis; }
+        .wb-bar-utilities {
+          grid-column: 3 / -1;
+          justify-self: end;
+          order: 1;
+          position: relative;
+          width: auto;
+          padding: 0;
+          border: none;
+          background: none;
+          box-shadow: none;
+          backdrop-filter: none;
+          -webkit-backdrop-filter: none;
+        }
+        .wb-bar-utilities .wb-chip-menu {
+          bottom: calc(100% + 18px);
+          left: auto;
+          right: 0;
+          min-width: 200px;
+        }
+        .wb-bar-utilities .wb-chip-menu-item {
+          font-family: inherit;
+          font-size: 13px;
+          min-height: 34px;
+          gap: 10px;
+        }
+        .wb-bar-utilities .wb-chip-menu-item::after { content: attr(data-label); }
+        .wb-bar-utilities .is-open { background: var(--wb-surface-hover); }
+        .wb-mode-pill, .wb-mode-select {
+          grid-column: 1 / 3;
+          justify-self: start;
+          order: 2;
+        }
+        .wb-bar-input-tools { grid-column: 3; order: 2; }
+        .wb-bar-input-tools::before { display: none; }
+        .wb-bar-shell .wb-send-btn { grid-column: 4; order: 3; }
+      }
+      @media (max-width: 360px) {
+        .wb-command-dock { width: calc(100% - 16px); }
+        .wb-chip { font-size: 11.5px; padding-inline: 4px; }
       }
 
       /* ── State 2: Compact Ambient Thinking Capsule (Dynamic Island → Side Panel handoff) ── */
@@ -1846,6 +1951,7 @@
         background: var(--wb-border);
       }
       .wb-command-dock button:focus-visible,
+      .wb-mode-select select:focus-visible,
       .wb-overlay-card button:focus-visible {
         outline: 2px solid var(--wb-accent-bright);
         outline-offset: 1px;
@@ -2585,9 +2691,9 @@
   }
 
   const DEFAULT_SUGGESTIONS = Object.freeze([
-    { id: 'fallback-summarize', label: 'Summarize this page', prompt: 'Summarize this page concisely with key takeaways.', mode: 'ask' },
-    { id: 'fallback-facts', label: 'Key facts & numbers', prompt: 'Extract the key facts, limits, and numbers from this page.', mode: 'ask' },
-    { id: 'fallback-explain', label: 'Explain simply', prompt: 'Explain what this page is about in plain language.', mode: 'ask' },
+    { id: 'fallback-summarize', label: 'Summarize this page', shortLabel: 'Summarize', prompt: 'Summarize this page concisely with key takeaways.', mode: 'ask' },
+    { id: 'fallback-facts', label: 'Key facts & numbers', shortLabel: 'Key facts', prompt: 'Extract the key facts, limits, and numbers from this page.', mode: 'ask' },
+    { id: 'fallback-explain', label: 'Explain simply', shortLabel: 'Explain', prompt: 'Explain what this page is about in plain language.', mode: 'ask' },
   ]);
 
   const TEXT_EXT_RE = /\.(txt|md|markdown|csv|tsv|json|jsonl|xml|yaml|yml|toml|ini|log|html?|css|scss|less|js|mjs|cjs|ts|tsx|jsx|py|rb|go|rs|java|kt|swift|c|cpp|h|hpp|cs|php|sh|bash|zsh|sql|env)$/i;
@@ -2660,10 +2766,8 @@
       if (ui.dictationBar.parentNode !== ui.footer) {
         ui.footer.insertBefore(ui.dictationBar, ui.followupAttachRow);
       }
-    } else if (ui.dock && ui.attachRow) {
-      if (ui.dictationBar.parentNode !== ui.dock) {
-        ui.dock.insertBefore(ui.dictationBar, ui.attachRow);
-      }
+    } else if (ui.dictationBar.parentNode !== ui.attachRow.parentNode) {
+      ui.attachRow.before(ui.dictationBar);
     }
   }
 
@@ -3069,6 +3173,17 @@
     }
   }
 
+  function toggleChipMenu(menu, trigger) {
+    const willOpen = menu.hidden;
+    closeOpenChipMenu();
+    if (!willOpen) return;
+    menu.hidden = false;
+    trigger.classList.add('is-open');
+    trigger.setAttribute('aria-expanded', 'true');
+    openChipMenu = menu;
+    openChipTrigger = trigger;
+  }
+
   function runSuggestedAction(action) {
     closeOpenChipMenu();
     closeSlashMenu();
@@ -3107,22 +3222,14 @@
     }
     const toggle = (e) => {
       e.stopPropagation();
-      const willOpen = menu.hidden;
-      closeOpenChipMenu();
-      if (willOpen) {
-        menu.hidden = false;
-        triggerBtn.classList.add('is-open');
-        triggerBtn.setAttribute('aria-expanded', 'true');
-        openChipMenu = menu;
-        openChipTrigger = triggerBtn;
-      }
+      toggleChipMenu(menu, triggerBtn);
     };
     return { menu, toggle };
   }
 
   function renderSuggestedActionChips(actions) {
     if (!ui?.starterRow) return;
-    closeOpenChipMenu();
+    if (openChipMenu && ui.starterRow.contains(openChipMenu)) closeOpenChipMenu();
     ui.starterRow.textContent = '';
     const list = (Array.isArray(actions) && actions.length ? actions : DEFAULT_SUGGESTIONS);
     const paperAnalysisActions = [];
@@ -3198,7 +3305,9 @@
       const dot = document.createElement('span');
       dot.className = 'wb-chip-dot';
       chip.appendChild(dot);
-      chip.appendChild(document.createTextNode(action.label));
+      const shortLabel = ui.compactBar.matches && action.shortLabel;
+      if (shortLabel) chip.title = action.label;
+      chip.appendChild(document.createTextNode(shortLabel || action.label));
       chip.addEventListener('click', () => runSuggestedAction(action));
       ui.starterRow.appendChild(chip);
     }
@@ -3531,6 +3640,7 @@
   function setMode(next) {
     mode = normalizeOverlayMode(next, 'auto');
     if (!ui) return;
+    ui.modeSelect.value = mode;
     for (const button of ui.modeButtons) {
       const selected = button.value === mode;
       button.tabIndex = selected ? 0 : -1;
@@ -3547,19 +3657,38 @@
     syncFollowupButtonState();
   }
 
-  function handleBarModeKeydown(e) {
-    if (stage !== 'bar' || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  function handleBarKeydown(e) {
+    if (stage !== 'bar') return;
+    // Chromium can implicitly submit the form on Enter in a closed select.
+    if (shadow.activeElement === ui.modeSelect && e.key === 'Enter') {
+      e.preventDefault();
+      if (e.isTrusted && !e.repeat) ui.modeSelect.showPicker?.();
+      return;
+    }
+    if (openChipMenu === ui.barMenu) {
+      if (e.key === 'Tab') {
+        closeOpenChipMenu();
+        focusNoScroll(ui.moreBtn);
+      } else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
+        e.preventDefault();
+        const first = e.key === 'Home' || (e.key !== 'End' && shadow.activeElement === ui.sidepanelBtn);
+        focusNoScroll(first ? ui.themeBtn : ui.sidepanelBtn);
+      }
+      return;
+    }
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     const buttons = ui.modeButtons;
-    const index = buttons.indexOf(shadow.activeElement);
+    const isSelect = shadow.activeElement === ui.modeSelect;
+    const index = isSelect ? ui.modeSelect.selectedIndex : buttons.indexOf(shadow.activeElement);
     if (index < 0 || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return;
     e.preventDefault();
-    const rtl = getComputedStyle(buttons[index]).direction === 'rtl';
+    const rtl = getComputedStyle(shadow.activeElement).direction === 'rtl';
     const forward = e.key === 'ArrowDown' || e.key === (rtl ? 'ArrowLeft' : 'ArrowRight');
     const next = e.key === 'Home' ? 0
       : e.key === 'End' ? buttons.length - 1
         : (index + (forward ? 1 : -1) + buttons.length) % buttons.length;
     setMode(buttons[next].value);
-    focusNoScroll(buttons[next]);
+    if (!isSelect) focusNoScroll(buttons[next]);
   }
 
   // An effect can be the only in-page UI, even when the command bar is disabled.
@@ -3648,7 +3777,6 @@
     const barInput = document.createElement('input');
     barInput.type = 'text';
     barInput.className = 'wb-bar-input';
-    barInput.placeholder = 'Ask or instruct WebBrain on this page…';
     barInput.autocomplete = 'off';
 
     const fileInput = document.createElement('input');
@@ -3694,6 +3822,24 @@
     });
     modePill.append(...modeButtons);
 
+    const modeSelectWrap = document.createElement('div');
+    modeSelectWrap.className = 'wb-mode-select';
+    const modeSelect = document.createElement('select');
+    modeSelect.setAttribute('aria-label', 'Mode');
+    for (const [key, label] of MODE_OPTIONS) modeSelect.add(new Option(label, key));
+    modeSelect.addEventListener('change', () => setMode(modeSelect.value));
+    modeSelectWrap.append(modeSelect, makeIconSvg(14, [['path', { d: 'M6 9l6 6 6-6' }]]));
+    // Transfer focus before hiding the old control drops it back onto the page.
+    const narrowBar = window.matchMedia(NARROW_BAR);
+    const syncModeControl = () => {
+      const focused = shadow.activeElement === modeSelect || modePill.contains(shadow.activeElement);
+      modeSelectWrap.hidden = !narrowBar.matches;
+      modePill.hidden = narrowBar.matches;
+      if (focused) focusNoScroll(narrowBar.matches ? modeSelect : modeButtons[modeSelect.selectedIndex]);
+    };
+    syncModeControl();
+    narrowBar.addEventListener('change', syncModeControl);
+
     const themeBtn = document.createElement('button');
     themeBtn.type = 'button';
     themeBtn.className = 'wb-icon-btn';
@@ -3702,6 +3848,7 @@
     sidepanelBtn.type = 'button';
     sidepanelBtn.className = 'wb-icon-btn';
     sidepanelBtn.title = 'Open full Side Panel';
+    sidepanelBtn.dataset.label = sidepanelBtn.title;
     sidepanelBtn.setAttribute('aria-label', 'Open full Side Panel');
     sidepanelBtn.appendChild(makeSidePanelIcon());
 
@@ -3725,13 +3872,26 @@
     const barInputTools = document.createElement('div');
     barInputTools.className = 'wb-bar-input-tools';
     barInputTools.append(attachBtn, micBtn);
-    barForm.append(barMark, barInput, modePill, sendBtn, barInputTools, fileInput);
+    barForm.append(barMark, barInput, modeSelectWrap, modePill, sendBtn, barInputTools, fileInput);
 
     const barUtilities = document.createElement('div');
     barUtilities.className = 'wb-bar-utilities';
     barUtilities.setAttribute('role', 'group');
     barUtilities.setAttribute('aria-label', 'WebBrain controls');
-    barUtilities.append(themeBtn, sidepanelBtn, barCloseBtn);
+    const moreBtn = document.createElement('button');
+    moreBtn.type = 'button';
+    moreBtn.className = 'wb-icon-btn';
+    moreBtn.title = 'More options';
+    moreBtn.setAttribute('aria-label', moreBtn.title);
+    moreBtn.setAttribute('aria-haspopup', 'menu');
+    moreBtn.setAttribute('aria-expanded', 'false');
+    moreBtn.appendChild(makeIconSvg(18, [5, 12, 19].map(cx =>
+      ['circle', { cx, cy: 12, r: 1.7, fill: 'currentColor', stroke: 'none' }])));
+    const barMenu = document.createElement('div');
+    barMenu.className = 'wb-chip-menu';
+    barMenu.setAttribute('role', 'menu');
+    barMenu.setAttribute('aria-label', 'More options');
+    barMenu.hidden = true;
 
     const bindPrismPointer = (el) => {
       el.addEventListener('pointermove', (e) => {
@@ -3756,8 +3916,8 @@
 
     const barRow = document.createElement('div');
     barRow.className = 'wb-bar-row';
-    barRow.append(barPrism, barUtilities);
-    dock.append(dictationBar, attachRow, starterRow, barRow);
+    barRow.appendChild(barPrism);
+    dock.appendChild(barRow);
 
     // ── State 2: Thinking Capsule (clickable status + Steer / Follow up → Side Panel handoff) ──
     const thinkingStack = document.createElement('div');
@@ -3939,30 +4099,49 @@
 
     rootEl.prepend(dock, thinkingStack, scrim);
 
+    const compactBar = window.matchMedia(COMPACT_BAR);
     ui = {
       dock, dictationBar, dictationText, dictationActions,
-      attachRow, starterRow, resumeChip, barPrism, slashMenu, barForm, barInput, fileInput, attachBtn, micBtn,
-      modeButtons, themeBtn, sidepanelBtn, barCloseBtn,
+      compactBar, attachRow, starterRow, resumeChip, barPrism, slashMenu, barForm, barInput, fileInput, attachBtn, micBtn,
+      modeButtons, modeSelect, themeBtn, sidepanelBtn, barCloseBtn, moreBtn, barMenu,
       thinkingStack, thinkingPill, thinkingMainBtn, thinkingLabel, thinkingStep, thinkingHandoff, stopBtn,
       scrim, card, promptTitle, copyBtn, shareBtn, newChatBtn, pinBtn, closeBtn,
       bodyEl, footer, followupAttachRow, followupForm, followupInput, followupAttachBtn, followupMicBtn,
       followupModeBtn, followupModeLabel, followupModeMenu, followupModeItems, followupSend,
     };
+    // Keep the same input, draft, attachments and control handlers across resizes.
+    const mountBarLayout = () => {
+      const compact = compactBar.matches;
+      barInput.placeholder = compact ? 'Ask WebBrain…' : 'Ask or instruct WebBrain on this page…';
+      const hadUtilityFocus = barUtilities.contains(shadow.activeElement);
+      if (openChipMenu && dock.contains(openChipMenu)) closeOpenChipMenu();
+      for (const btn of [themeBtn, sidepanelBtn]) {
+        btn.className = compact ? 'wb-chip-menu-item' : 'wb-icon-btn';
+        if (compact) btn.setAttribute('role', 'menuitem');
+        else btn.removeAttribute('role');
+      }
+      if (compact) {
+        barMenu.append(themeBtn, sidepanelBtn);
+        barUtilities.replaceChildren(moreBtn, barMenu, barCloseBtn);
+        barForm.prepend(attachRow, starterRow);
+        barForm.appendChild(barUtilities);
+      } else {
+        barUtilities.replaceChildren(themeBtn, sidepanelBtn, barCloseBtn);
+        barRow.before(attachRow, starterRow);
+        barRow.appendChild(barUtilities);
+      }
+      mountDictationBarForStage();
+      if (!suggestedActions.length) renderSuggestedActionChips(DEFAULT_SUGGESTIONS);
+      if (hadUtilityFocus) focusNoScroll(compact ? moreBtn : themeBtn);
+    };
+    mountBarLayout();
+    compactBar.addEventListener('change', mountBarLayout);
     renderThemeButtonIcon();
-    renderSuggestedActionChips(DEFAULT_SUGGESTIONS);
 
     // ── Interactions ──
     followupModeBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const willOpen = followupModeMenu.hidden;
-      closeOpenChipMenu();
-      if (willOpen) {
-        followupModeMenu.hidden = false;
-        followupModeBtn.classList.add('is-open');
-        followupModeBtn.setAttribute('aria-expanded', 'true');
-        openChipMenu = followupModeMenu;
-        openChipTrigger = followupModeBtn;
-      }
+      toggleChipMenu(followupModeMenu, followupModeBtn);
     });
     for (const [mKey, item] of Object.entries(followupModeItems)) {
       item.addEventListener('click', (e) => {
@@ -4010,9 +4189,18 @@
     micBtn.addEventListener('click', toggleVoiceDictation);
     followupMicBtn.addEventListener('click', toggleVoiceDictation);
 
+    moreBtn.addEventListener('click', () => {
+      closeSlashMenu();
+      toggleChipMenu(barMenu, moreBtn);
+      if (!barMenu.hidden) focusNoScroll(themeBtn);
+    });
     themeBtn.addEventListener('click', () => {
       themePreference = themePreference === 'auto' ? 'dark' : (themePreference === 'dark' ? 'light' : 'auto');
       applyTheme(true);
+      if (openChipMenu === barMenu) {
+        closeOpenChipMenu();
+        focusNoScroll(moreBtn);
+      }
     });
 
     const openSidePanel = () => handOffToSidePanel();
@@ -4021,7 +4209,6 @@
     thinkingMainBtn.addEventListener('click', openSidePanel);
     barCloseBtn.addEventListener('click', () => setStage('idle'));
 
-    barForm.addEventListener('pointerdown', () => closeOpenChipMenu());
     shadow.addEventListener('pointerdown', (e) => {
       const path = e.composedPath ? e.composedPath() : [];
       if (openChipMenu && !path.includes(openChipMenu) && !(openChipTrigger && path.includes(openChipTrigger))) {
@@ -4935,7 +5122,9 @@
         } else if ((stage === 'bar' || stage === 'overlay') && ui?.slashMenu && !ui.slashMenu.hidden) {
           closeSlashMenu();
         } else if ((stage === 'bar' || stage === 'overlay') && openChipMenu) {
+          const trigger = openChipTrigger;
           closeOpenChipMenu();
+          focusNoScroll(trigger);
         } else if (stage === 'overlay' && inlineOverlayRun && activeRequestId) {
           abortActiveRun();
         } else if (stage === 'overlay' && shareViewOpen) {
@@ -4950,7 +5139,7 @@
       }
       if (inSurface) {
         // Window capture keeps page shortcuts out, so keydowns never reach the buttons.
-        if (evtType === 'keydown' && !handleSlashMenuKeydown(e)) handleBarModeKeydown(e);
+        if (evtType === 'keydown' && !handleSlashMenuKeydown(e)) handleBarKeydown(e);
         e.stopImmediatePropagation();
       }
     }, true);
