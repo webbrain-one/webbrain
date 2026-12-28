@@ -7,7 +7,7 @@
   <meta name="description" content="将 Codex、Claude Code、Cursor、OpenClaw、OpenCode 或其他 stdio MCP 客户端连接到你已登录的 Chromium 浏览器中的 WebBrain，然后安全地运行、提取、监控、澄清和停止浏览器任务。">
   <link rel="canonical" href="https://webbrain.one/docs/zh/mcp/"><link rel="alternate" hreflang="en" href="https://webbrain.one/docs/mcp/"><link rel="alternate" hreflang="hi" href="https://webbrain.one/docs/hi/mcp/"><link rel="alternate" hreflang="zh" href="https://webbrain.one/docs/zh/mcp/"><link rel="alternate" hreflang="ar" href="https://webbrain.one/docs/ar/mcp/"><link rel="alternate" hreflang="nl" href="https://webbrain.one/docs/nl/mcp/"><link rel="alternate" hreflang="tl" href="https://webbrain.one/docs/tl/mcp/"><link rel="alternate" hreflang="fr" href="https://webbrain.one/docs/fr/mcp/"><link rel="alternate" hreflang="de" href="https://webbrain.one/docs/de/mcp/"><link rel="alternate" hreflang="id" href="https://webbrain.one/docs/id/mcp/"><link rel="alternate" hreflang="es" href="https://webbrain.one/docs/es/mcp/"><link rel="alternate" hreflang="tr" href="https://webbrain.one/docs/tr/mcp/"><link rel="alternate" hreflang="x-default" href="https://webbrain.one/docs/mcp/"><link rel="icon" href="/favicon.png">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('webbrain-theme')||'dark'}catch(_){}</script>
-  <link rel="stylesheet" href="/docs/assets/docs.css?v=20261213">
+  <link rel="stylesheet" href="/docs/assets/docs.css?v=20261228">
   <!-- Plausible analytics: start -->
   <!-- Privacy-friendly analytics by Plausible -->
   <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
@@ -137,7 +137,51 @@ tool_timeout_sec = 360</code></pre><p>更改文件后重启应用或 IDE 扩展�
   mode: "ask"
 )</code></pre><p>对于需要交互的任务，明确说"使用 WebBrain 的 Act 模式"并保持浏览器可见。WebBrain 将应用其正常的按来源能力审批提示。</p></section>
 
-      <section class="doc-section" id="tools"><div class="eyebrow">六个工具，一个信任边界</div><h2>MCP 客户端为你使用的工具</h2><p>你通常选择结果，而不是工具。你的 MCP 客户端读取这些描述，选择适当的工具，根据你的请求填充其输入，并处理后续调用。此参考用于让你理解或调试该行为。</p><div class="table-wrap"><table><thead><tr><th>工具</th><th>用途</th><th>重要输入</th></tr></thead><tbody><tr><td><code>webbrain_run</code></td><td>任何浏览器目标，只读或交互式。</td><td><code>task</code>、<code>mode</code>、可选 <code>tab_id</code>、<code>wait</code>、<code>timeout_seconds</code>，以及仅限 Act 的 <code>allow_api_mutations</code>。</td></tr><tr><td><code>webbrain_extract</code></td><td>从已认证的页面数据中提取可预测的 JSON。始终为 Ask 模式。</td><td><code>task</code>、<code>output_schema</code>、可选 <code>tab_id</code>、<code>wait</code> 和 <code>timeout_seconds</code>。</td></tr><tr><td><code>webbrain_status</code></td><td>轮询一个后台运行或列出所有已知运行。</td><td>可选 <code>run_id</code>。省略以列出运行。</td></tr><tr><td><code>webbrain_respond</code></td><td>将用户的回答传递回暂停的运行。</td><td><code>run_id</code>、<code>clarify_id</code>、<code>answer</code>、可选 <code>timeout_seconds</code>。</td></tr><tr><td><code>webbrain_abort</code></td><td>停止错误或不再需要的运行。</td><td><code>run_id</code>。它不会撤销已执行的操作。</td></tr><tr><td><code>webbrain_connection</code></td><td>检查扩展握手并在断开连接时获取针对性修复。</td><td>无输入。</td></tr></tbody></table></div><div class="callout tip"><strong class="callout-title">为什么没有 MCP 点击或输入工具</strong><p>WebBrain 的权限检查位于扩展代理循环中。直接通过 MCP 暴露底层原语会绕过该边界。如果需要确定性的低级浏览器自动化（如 Playwright），请考虑其他 MCP 服务器。WebBrain 通过保持操作在扩展权限模型内来保护你的已登录会话。</p></div></section>
+      <section class="doc-section" id="compare">
+        <div class="eyebrow">MCP</div>
+        <h2>本地 MCP 还是云端 MCP？</h2>
+        <div class="table-wrap"><table class="mcp-comparison">
+          <thead><tr><th scope="col">任务</th><th scope="col">本地 MCP</th><th scope="col">Cloud MCP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">连接</th><td>Node.js 20+ · stdio</td><td>Streamable HTTP · OAuth</td></tr>
+            <tr><th scope="row">查看工具</th><td><code dir="ltr">webbrain_<wbr>capabilities</code> <code dir="ltr">{}</code></td><td><code dir="ltr">webbrain_<wbr>capabilities</code> · <code dir="ltr">session_id</code></td></tr>
+            <tr><th scope="row">读取网址</th><td><code dir="ltr">webbrain_read</code> · HTTP(S)</td><td><code dir="ltr">read_url</code> · HTTPS</td></tr>
+            <tr><th scope="row">搜索网站</th><td><code dir="ltr">webbrain_search</code> · 1–10 每站</td><td><code dir="ltr">search_sites</code> · 1–10 合计</td></tr>
+            <tr><th scope="row">比较报告</th><td>在客户端比较</td><td><code dir="ltr">market_scan</code> + <code dir="ltr">compare_<wbr>research</code></td></tr>
+            <tr><th scope="row">费用</th><td>模型用量</td><td>浏览器时长和按量计费的任务</td></tr>
+          </tbody>
+        </table></div>
+        <p><a href="https://webbrain.cloud/docs#mcp">云端设置与权限 →</a></p>
+      </section>
+
+      <section class="doc-section" id="research">
+        <div class="eyebrow">本地 MCP</div>
+        <h2>研究示例</h2>
+        <h3><code dir="ltr">webbrain_capabilities</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_capabilities"><code>{}</code></pre>
+        <p>无需访问网站即可查看模式、技能和工具。当前客户端可调用的 MCP 工具列在 <code dir="ltr">mcp_tools</code> 中。 仅在用户明确要求实时检查时使用 <code dir="ltr">check_site</code>。它会访问网站，并可能消耗模型额度。</p>
+        <h3><code dir="ltr">webbrain_read</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_read"><code>{
+  "url": "https://www.v2ex.com/t/123",
+  "include_comments": true
+}</code></pre>
+        <p>使用 Ask 模式读取页面，可选择包含最多 20 条可见回复。</p>
+        <p>请直接提供以下网站的网址。它们有专用的浏览指引，但不能作为搜索筛选项。 <bdi>V2EX · Xueqiu · Xiaoyuzhou · Douban</bdi></p>
+        <h3><code dir="ltr">webbrain_search</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_search"><code>{
+  "query": "browser automation",
+  "platforms": [
+    "zhihu",
+    "bilibili"
+  ],
+  "sort": "recent",
+  "limit": 3
+}</code></pre>
+        <p>选择 1 至 5 个网站。查询会发送给这些网站，请逐一检查访问限制及结果是否完整。</p>
+        <p dir="ltr"><code>platforms</code> · reddit, x, youtube, github, linkedin, bilibili, xiaohongshu, zhihu</p>
+      </section>
+
+      <section class="doc-section" id="tools"><div class="eyebrow">本地 MCP</div><h2>MCP 客户端为你使用的工具</h2><p>你通常选择结果，而不是工具。你的 MCP 客户端读取这些描述，选择适当的工具，根据你的请求填充其输入，并处理后续调用。此参考用于让你理解或调试该行为。</p><div class="table-wrap"><table><thead><tr><th>工具</th><th>用途</th><th>重要输入</th></tr></thead><tbody><tr><td><code>webbrain_capabilities</code></td><td>无需访问网站即可查看模式、技能和工具。当前客户端可调用的 MCP 工具列在 <code dir="ltr">mcp_tools</code> 中。</td><td><code dir="ltr">check_site?</code></td></tr><tr><td><code>webbrain_read</code></td><td>使用 Ask 模式读取页面，可选择包含最多 20 条可见回复。</td><td><code dir="ltr">url, include_comments?, tab_id?, wait?, timeout_seconds?</code></td></tr><tr><td><code>webbrain_search</code></td><td>选择 1 至 5 个网站。查询会发送给这些网站，请逐一检查访问限制及结果是否完整。</td><td><code dir="ltr">query, platforms, limit?, sort?, tab_id?, timeout_seconds?</code></td></tr><tr><td><code>webbrain_run</code></td><td>任何浏览器目标，只读或交互式。</td><td><code>task</code>、<code>mode</code>、可选 <code>tab_id</code>、<code>wait</code>、<code>timeout_seconds</code>，以及仅限 Act 的 <code>allow_api_mutations</code>。</td></tr><tr><td><code>webbrain_extract</code></td><td>从已认证的页面数据中提取可预测的 JSON。始终为 Ask 模式。</td><td><code>task</code>、<code>output_schema</code>、可选 <code>tab_id</code>、<code>wait</code> 和 <code>timeout_seconds</code>。</td></tr><tr><td><code>webbrain_status</code></td><td>轮询一个后台运行或列出所有已知运行。</td><td>可选 <code>run_id</code>。省略以列出运行。</td></tr><tr><td><code>webbrain_respond</code></td><td>将用户的回答传递回暂停的运行。</td><td><code>run_id</code>、<code>clarify_id</code>、<code>answer</code>、可选 <code>timeout_seconds</code>。</td></tr><tr><td><code>webbrain_abort</code></td><td>停止错误或不再需要的运行。</td><td><code>run_id</code>。它不会撤销已执行的操作。</td></tr><tr><td><code>webbrain_connection</code></td><td>检查扩展握手并在断开连接时获取针对性修复。</td><td>无输入。</td></tr></tbody></table></div><div class="callout tip"><strong class="callout-title">为什么没有 MCP 点击或输入工具</strong><p>WebBrain 的权限检查位于扩展代理循环中。直接通过 MCP 暴露底层原语会绕过该边界。如果需要确定性的低级浏览器自动化（如 Playwright），请考虑其他 MCP 服务器。WebBrain 通过保持操作在扩展权限模型内来保护你的已登录会话。</p></div></section>
 
       <section class="doc-section" id="structured"><h2>请求结构化 JSON</h2><p>正常使用时，说出要提取什么并命名所需字段："使用 WebBrain 从已打开的仪表盘提取所有逾期发票，返回包含客户、金额、货币、到期日和发票 URL 的 JSON。"一个有能力的 MCP 客户端可以将这些字段翻译成所需的 schema 并为你调用 <code>webbrain_extract</code>。</p><p>下面的函数形式示例展示了客户端开发者和调试等价的工具调用。在 <code>task</code> 中描述选择逻辑；仅在 <code>output_schema</code> 中描述输出形状。</p><pre class="code-block"><code>webbrain_extract(
   task: "extract every overdue invoice visible in this account; preserve the displayed currency and use ISO dates where the page provides a full date",
@@ -189,7 +233,7 @@ webbrain_status(run_id: "mcp_…")</code></pre><p>WebBrain 运行超时会将控
       <nav class="next-links" aria-label="后续指南"><a href="/docs/zh/safety/"><span>相关</span>← 模式、安全与隐私</a><a href="/docs/zh/lm-studio/"><span>另一个本地集成</span>LM Studio 插件指南 →</a></nav>
     </main>
 
-    <aside class="on-this-page" aria-label="本页内容"><h2>本页内容</h2><a href="#architecture">架构</a><a href="#requirements">安装要求</a><a href="#register">注册客户端</a><a href="#browser">连接浏览器</a><a href="#first-task">第一个任务</a><a href="#tools">工具参考</a><a href="#structured">结构化提取</a><a href="#lifecycle">运行生命周期</a><a href="#modes">权限控制</a><a href="#security">安全性</a><a href="#troubleshooting">排查问题</a><a href="#configuration">配置</a><a href="#lm-studio">LM Studio</a><a href="#limits">刻意限制</a></aside>
+    <aside class="on-this-page" aria-label="本页内容"><h2>本页内容</h2><a href="#architecture">架构</a><a href="#requirements">安装要求</a><a href="#register">注册客户端</a><a href="#browser">连接浏览器</a><a href="#first-task">第一个任务</a><a href="#compare">本地 MCP 还是云端 MCP？</a><a href="#research">研究示例</a><a href="#tools">工具参考</a><a href="#structured">结构化提取</a><a href="#lifecycle">运行生命周期</a><a href="#modes">权限控制</a><a href="#security">安全性</a><a href="#troubleshooting">排查问题</a><a href="#configuration">配置</a><a href="#lm-studio">LM Studio</a><a href="#limits">刻意限制</a></aside>
   </div>
 
   <!-- Site footer: start -->

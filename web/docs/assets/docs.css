@@ -685,3 +685,19 @@ tr:last-child td { border-bottom: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Keep both MCP options visible together, even on narrow screens. */
+.mcp-comparison { min-width: 0; table-layout: fixed; overflow-wrap: anywhere; }
+.mcp-comparison th:first-child { width: 23%; }
+.mcp-comparison :is(th, td) { text-align: start; }
+.mcp-comparison th[scope="row"] {
+  color: var(--ink);
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.mcp-comparison code { white-space: normal; overflow-wrap: anywhere; }
+#research pre[data-mcp] { white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; }
+@media (max-width: 560px) {
+  .mcp-comparison :is(th, td) { padding: 10px 5px; }
+}

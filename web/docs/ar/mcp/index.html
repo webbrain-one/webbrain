@@ -7,7 +7,7 @@
   <meta name="description" content="اربط Codex أو Claude Code أو Cursor أو OpenClaw أو OpenCode أو أي عميل MCP آخر عبر stdio بـ WebBrain في متصفح Chromium المسجَّل الدخول إليه بالفعل، ثم شغِّل مهام المتصفح واستخرجها وراقبها ووضِّحها وأوقفها بأمان.">
   <link rel="canonical" href="https://webbrain.one/docs/ar/mcp/"><link rel="alternate" hreflang="en" href="https://webbrain.one/docs/mcp/"><link rel="alternate" hreflang="hi" href="https://webbrain.one/docs/hi/mcp/"><link rel="alternate" hreflang="zh" href="https://webbrain.one/docs/zh/mcp/"><link rel="alternate" hreflang="ar" href="https://webbrain.one/docs/ar/mcp/"><link rel="alternate" hreflang="nl" href="https://webbrain.one/docs/nl/mcp/"><link rel="alternate" hreflang="tl" href="https://webbrain.one/docs/tl/mcp/"><link rel="alternate" hreflang="fr" href="https://webbrain.one/docs/fr/mcp/"><link rel="alternate" hreflang="de" href="https://webbrain.one/docs/de/mcp/"><link rel="alternate" hreflang="id" href="https://webbrain.one/docs/id/mcp/"><link rel="alternate" hreflang="es" href="https://webbrain.one/docs/es/mcp/"><link rel="alternate" hreflang="tr" href="https://webbrain.one/docs/tr/mcp/"><link rel="alternate" hreflang="x-default" href="https://webbrain.one/docs/mcp/"><link rel="icon" href="/favicon.png">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('webbrain-theme')||'dark'}catch(_){}</script>
-  <link rel="stylesheet" href="/docs/assets/docs.css?v=20261213">
+  <link rel="stylesheet" href="/docs/assets/docs.css?v=20261228">
   <!-- Plausible analytics: start -->
   <!-- Privacy-friendly analytics by Plausible -->
   <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
@@ -137,7 +137,51 @@ tool_timeout_sec = 360</code></pre><p>أعد تشغيل التطبيق أو ام
   mode: "ask"
 )</code></pre><p>للمهام التي تتطلب تفاعلًا، قل صراحةً «استخدم وضع Act في WebBrain» وأبقِ المتصفح مرئيًا. سيطبّق WebBrain رسائل الموافقة المعتادة لكل قدرة ولكل أصل.</p></section>
 
-      <section class="doc-section" id="tools"><div class="eyebrow">ست أدوات وحدّ ثقة واحد</div><h2>الأدوات التي يستخدمها عميل MCP نيابةً عنك</h2><p>تختار عادةً النتيجة لا الأداة. يقرأ عميل MCP هذه الأوصاف، ويختار الأداة المناسبة، ويملأ مدخلاتها وفق طلبك، ويتعامل مع الاستدعاءات اللاحقة. وهذا المرجع يساعدك على فهم هذا السلوك أو تصحيحه.</p><div class="table-wrap"><table><thead><tr><th>الأداة</th><th>الاستخدام</th><th>المدخلات المهمة</th></tr></thead><tbody><tr><td><code>webbrain_run</code></td><td>أي هدف في المتصفح، للقراءة فقط أو تفاعلي.</td><td><code>task</code> و<code>mode</code> واختياريًا <code>tab_id</code> و<code>wait</code> و<code>timeout_seconds</code>، إضافة إلى <code>allow_api_mutations</code> الخاص بوضع Act فقط.</td></tr><tr><td><code>webbrain_extract</code></td><td>JSON قابل للتنبؤ مستخرج من بيانات صفحات موثَّقة. يكون دائمًا في وضع Ask.</td><td><code>task</code> و<code>output_schema</code> واختياريًا <code>tab_id</code> و<code>wait</code> و<code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_status</code></td><td>استطلاع تشغيل جارٍ في الخلفية أو إدراج جميع التشغيلات المعروفة.</td><td><code>run_id</code> اختياري. احذفه لإدراج التشغيلات.</td></tr><tr><td><code>webbrain_respond</code></td><td>إيصال إجابة المستخدم إلى تشغيل متوقف مؤقتًا.</td><td><code>run_id</code> و<code>clarify_id</code> و<code>answer</code> واختياريًا <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_abort</code></td><td>إيقاف تشغيل خاطئ أو لم يعد مطلوبًا.</td><td><code>run_id</code>. لا يتراجع عن الإجراءات المنفَّذة بالفعل.</td></tr><tr><td><code>webbrain_connection</code></td><td>فحص مصافحة الامتداد والحصول على إصلاح موجَّه عند انقطاع الاتصال.</td><td>لا مدخلات.</td></tr></tbody></table></div><div class="callout tip"><strong class="callout-title">لماذا لا توجد أداة نقر أو كتابة في MCP</strong><p>تقع فحوص الأذونات في WebBrain داخل حلقة الوكيل في الامتداد. ولو عُرضت البدائيات منخفضة المستوى مباشرة عبر MCP لتجاوزت تلك الحدود. إذا احتجت إلى أتمتة متصفح حتمية منخفضة المستوى (مثل Playwright) ففكر في خوادم MCP أخرى. يحمي WebBrain جلستك المسجَّل الدخول إليها بإبقاء الإجراءات داخل نموذج أذونات الامتداد.</p></div></section>
+      <section class="doc-section" id="compare">
+        <div class="eyebrow">MCP</div>
+        <h2>MCP محلي أم سحابي؟</h2>
+        <div class="table-wrap"><table class="mcp-comparison">
+          <thead><tr><th scope="col">المهمة</th><th scope="col">MCP محلي</th><th scope="col">Cloud MCP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">الاتصال</th><td>Node.js 20+ · stdio</td><td>Streamable HTTP · OAuth</td></tr>
+            <tr><th scope="row">عرض الأدوات</th><td><code dir="ltr">webbrain_<wbr>capabilities</code> <code dir="ltr">{}</code></td><td><code dir="ltr">webbrain_<wbr>capabilities</code> · <code dir="ltr">session_id</code></td></tr>
+            <tr><th scope="row">قراءة رابط</th><td><code dir="ltr">webbrain_read</code> · HTTP(S)</td><td><code dir="ltr">read_url</code> · HTTPS</td></tr>
+            <tr><th scope="row">البحث في المواقع</th><td><code dir="ltr">webbrain_search</code> · 1–10 لكل موقع</td><td><code dir="ltr">search_sites</code> · 1–10 إجمالاً</td></tr>
+            <tr><th scope="row">مقارنة التقارير</th><td>في تطبيقك</td><td><code dir="ltr">market_scan</code> + <code dir="ltr">compare_<wbr>research</code></td></tr>
+            <tr><th scope="row">التكلفة</th><td>استخدام النموذج</td><td>وقت المتصفح والمهام المدفوعة</td></tr>
+          </tbody>
+        </table></div>
+        <p><a href="https://webbrain.cloud/docs#mcp">إعداد السحابة والأذونات →</a></p>
+      </section>
+
+      <section class="doc-section" id="research">
+        <div class="eyebrow">MCP محلي</div>
+        <h2>أمثلة البحث</h2>
+        <h3><code dir="ltr">webbrain_capabilities</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_capabilities"><code>{}</code></pre>
+        <p>اعرض الأوضاع والمهارات والأدوات دون زيارة أي موقع. يعرض الحقل <code dir="ltr">mcp_tools</code> استدعاءات MCP المتاحة لتطبيقك. استخدم <code dir="ltr">check_site</code> فقط عند طلب فحص مباشر صراحةً. يتصل الفحص بالموقع وقد يستهلك رصيد النموذج.</p>
+        <h3><code dir="ltr">webbrain_read</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_read"><code>{
+  "url": "https://www.v2ex.com/t/123",
+  "include_comments": true
+}</code></pre>
+        <p>اقرأ الصفحة في وضع Ask مع إمكانية تضمين ما يصل إلى 20 ردًا ظاهرًا.</p>
+        <p>استخدم رابطًا مباشرًا لهذه المواقع. تتوفر إرشادات خاصة بها لكنها غير متاحة كخيارات لتصفية البحث. <bdi>V2EX · Xueqiu · Xiaoyuzhou · Douban</bdi></p>
+        <h3><code dir="ltr">webbrain_search</code></h3>
+        <pre class="code-block" dir="ltr" data-mcp="webbrain_search"><code>{
+  "query": "browser automation",
+  "platforms": [
+    "zhihu",
+    "bilibili"
+  ],
+  "sort": "recent",
+  "limit": 3
+}</code></pre>
+        <p>اختر من موقع واحد إلى خمسة مواقع. ستتلقى هذه المواقع طلب البحث. تحقق من قيود الوصول واكتمال النتائج لكل مصدر.</p>
+        <p dir="ltr"><code>platforms</code> · reddit, x, youtube, github, linkedin, bilibili, xiaohongshu, zhihu</p>
+      </section>
+
+      <section class="doc-section" id="tools"><div class="eyebrow">MCP محلي</div><h2>الأدوات التي يستخدمها عميل MCP نيابةً عنك</h2><p>تختار عادةً النتيجة لا الأداة. يقرأ عميل MCP هذه الأوصاف، ويختار الأداة المناسبة، ويملأ مدخلاتها وفق طلبك، ويتعامل مع الاستدعاءات اللاحقة. وهذا المرجع يساعدك على فهم هذا السلوك أو تصحيحه.</p><div class="table-wrap"><table><thead><tr><th>الأداة</th><th>الاستخدام</th><th>المدخلات المهمة</th></tr></thead><tbody><tr><td><code>webbrain_capabilities</code></td><td>اعرض الأوضاع والمهارات والأدوات دون زيارة أي موقع. يعرض الحقل <code dir="ltr">mcp_tools</code> استدعاءات MCP المتاحة لتطبيقك.</td><td><code dir="ltr">check_site?</code></td></tr><tr><td><code>webbrain_read</code></td><td>اقرأ الصفحة في وضع Ask مع إمكانية تضمين ما يصل إلى 20 ردًا ظاهرًا.</td><td><code dir="ltr">url, include_comments?, tab_id?, wait?, timeout_seconds?</code></td></tr><tr><td><code>webbrain_search</code></td><td>اختر من موقع واحد إلى خمسة مواقع. ستتلقى هذه المواقع طلب البحث. تحقق من قيود الوصول واكتمال النتائج لكل مصدر.</td><td><code dir="ltr">query, platforms, limit?, sort?, tab_id?, timeout_seconds?</code></td></tr><tr><td><code>webbrain_run</code></td><td>أي هدف في المتصفح، للقراءة فقط أو تفاعلي.</td><td><code>task</code> و<code>mode</code> واختياريًا <code>tab_id</code> و<code>wait</code> و<code>timeout_seconds</code>، إضافة إلى <code>allow_api_mutations</code> الخاص بوضع Act فقط.</td></tr><tr><td><code>webbrain_extract</code></td><td>JSON قابل للتنبؤ مستخرج من بيانات صفحات موثَّقة. يكون دائمًا في وضع Ask.</td><td><code>task</code> و<code>output_schema</code> واختياريًا <code>tab_id</code> و<code>wait</code> و<code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_status</code></td><td>استطلاع تشغيل جارٍ في الخلفية أو إدراج جميع التشغيلات المعروفة.</td><td><code>run_id</code> اختياري. احذفه لإدراج التشغيلات.</td></tr><tr><td><code>webbrain_respond</code></td><td>إيصال إجابة المستخدم إلى تشغيل متوقف مؤقتًا.</td><td><code>run_id</code> و<code>clarify_id</code> و<code>answer</code> واختياريًا <code>timeout_seconds</code>.</td></tr><tr><td><code>webbrain_abort</code></td><td>إيقاف تشغيل خاطئ أو لم يعد مطلوبًا.</td><td><code>run_id</code>. لا يتراجع عن الإجراءات المنفَّذة بالفعل.</td></tr><tr><td><code>webbrain_connection</code></td><td>فحص مصافحة الامتداد والحصول على إصلاح موجَّه عند انقطاع الاتصال.</td><td>لا مدخلات.</td></tr></tbody></table></div><div class="callout tip"><strong class="callout-title">لماذا لا توجد أداة نقر أو كتابة في MCP</strong><p>تقع فحوص الأذونات في WebBrain داخل حلقة الوكيل في الامتداد. ولو عُرضت البدائيات منخفضة المستوى مباشرة عبر MCP لتجاوزت تلك الحدود. إذا احتجت إلى أتمتة متصفح حتمية منخفضة المستوى (مثل Playwright) ففكر في خوادم MCP أخرى. يحمي WebBrain جلستك المسجَّل الدخول إليها بإبقاء الإجراءات داخل نموذج أذونات الامتداد.</p></div></section>
 
       <section class="doc-section" id="structured"><h2>اطلب JSON مهيكلًا</h2><p>في الاستخدام العادي، قل ما الذي تريد استخراجه وسمِّ الحقول المطلوبة: «استخرج جميع الفواتير المتأخرة من لوحة المعلومات المفتوحة باستخدام WebBrain، وأعد JSON يتضمن العميل والمبلغ والعملة وتاريخ الاستحقاق ورابط الفاتورة». ويستطيع عميل MCP قادر ترجمة هذه الحقول إلى المخطط المطلوب واستدعاء <code>webbrain_extract</code> نيابةً عنك.</p><p>يوضح المثال بصيغة الدالة أدناه استدعاء الأداة المكافئ لمطوري العملاء ولأغراض التصحيح. صِف منطق الاختيار في <code>task</code>، واكتب شكل المخرجات في <code>output_schema</code> فقط.</p><pre class="code-block"><code>webbrain_extract(
   task: "extract every overdue invoice visible in this account; preserve the displayed currency and use ISO dates where the page provides a full date",
@@ -189,7 +233,7 @@ webbrain_status(run_id: "mcp_…")</code></pre><p>يُعيد انتهاء مهل
       <nav class="next-links" aria-label="أدلة تالية"><a href="/docs/ar/safety/"><span>ذو صلة</span>← الأوضاع والأمان والخصوصية</a><a href="/docs/ar/lm-studio/"><span>تكامل محلي آخر</span>دليل إضافة LM Studio ←</a></nav>
     </main>
 
-    <aside class="on-this-page" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><a href="#architecture">البنية</a><a href="#requirements">متطلبات التثبيت</a><a href="#register">تسجيل العميل</a><a href="#browser">توصيل المتصفح</a><a href="#first-task">أول مهمة</a><a href="#tools">مرجع الأدوات</a><a href="#structured">الاستخراج المهيكل</a><a href="#lifecycle">دورة حياة التشغيل</a><a href="#modes">التحكم في الصلاحيات</a><a href="#security">الأمان</a><a href="#troubleshooting">استكشاف الأخطاء</a><a href="#configuration">التهيئة</a><a href="#lm-studio">LM Studio</a><a href="#limits">حدود مقصودة</a></aside>
+    <aside class="on-this-page" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><a href="#architecture">البنية</a><a href="#requirements">متطلبات التثبيت</a><a href="#register">تسجيل العميل</a><a href="#browser">توصيل المتصفح</a><a href="#first-task">أول مهمة</a><a href="#compare">MCP محلي أم سحابي؟</a><a href="#research">أمثلة البحث</a><a href="#tools">مرجع الأدوات</a><a href="#structured">الاستخراج المهيكل</a><a href="#lifecycle">دورة حياة التشغيل</a><a href="#modes">التحكم في الصلاحيات</a><a href="#security">الأمان</a><a href="#troubleshooting">استكشاف الأخطاء</a><a href="#configuration">التهيئة</a><a href="#lm-studio">LM Studio</a><a href="#limits">حدود مقصودة</a></aside>
   </div>
 
   <!-- Site footer: start -->

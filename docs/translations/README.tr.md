@@ -319,7 +319,7 @@ webbrain_run(task: "Stripe panosunu aç ve geçen haftaki başarısız
 ```
 
 Çağıran tarafın düz metin bir özet yerine öngörülebilir ve yapılandırılmış bir çıktıya
-ihtiyaç duyduğu durumlarda, JSON Şeması (JSON Schema) ile birlikte `webbrain_extract` kullanın. Sunucu görev düzeyinde altı araç sunar: çalıştırma (run), yapılandırılmış veri çıkarma (structured extraction), durum (status), açıklama talebine yanıt (clarification response), iptal (abort) ve bağlantı tanılaması (connection diagnostics).
+ihtiyaç duyduğu durumlarda, JSON Şeması (JSON Schema) ile birlikte `webbrain_extract` kullanın. Bir sayfayı ve yanıtları okumak için `webbrain_read`, seçili sitelerde arama yapmak için `webbrain_search`, kullanılabilir araçları görmek için `webbrain_capabilities` kullanın. [Yerel MCP ve Cloud MCP’yi karşılaştırın](https://webbrain.one/docs/tr/mcp/#compare).
 
 `mode='ask'` modu salt okunurdur. `mode='act'` modu ise tıklama ve yazma işlemlerini gerçekleştirebilir; ancak bu işlemler, bir insanın karşılaştığı tarayıcı içi onay istemlerine tabidir. Sunucu, yaklaşık 50 adet düşük seviyeli tarayıcı ilkel komutu (primitive) yerine görev devretme (delegation) yeteneği sunar; WebBrain'in izin denetim mekanizması (permission gate) ajan döngüsü içinde yer aldığından, bir soket üzerinden doğrudan ilkel komut erişimi sağlamak bu denetim mekanizmasının altında kalır ve onu devre dışı bırakırdı. Ayrıntılar [`integrations/mcp-server/`](../../integrations/mcp-server/) dizinindedir.
 

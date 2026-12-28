@@ -192,6 +192,8 @@ again with `npx -y @webbrain/mcp-server pairing-key`. If the server runs with
 |---|---|
 | `webbrain_run` | Delegate a task. `mode='ask'` is read-only; `mode='act'` can click and type, gated by in-browser approval. |
 | `webbrain_read` | Read a specific HTTP(S) URL in Ask mode. Example: `{"url":"https://www.v2ex.com/t/123","include_comments":true}`. Returns title, author, text, up to 20 visible replies, coverage and limitation. |
+| `webbrain_search` | Search 1–5 platforms with a query in Ask mode. The limit applies to each site. |
+| `webbrain_capabilities` | Discover MCP tools and browser capabilities. Only an explicit `check_site` starts a site check. |
 | `webbrain_extract` | Read authenticated page data into a caller-supplied JSON Schema. Always runs in read-only Ask mode. |
 | `webbrain_status` | Poll a run, or list every run. |
 | `webbrain_respond` | Answer a run sitting at `needs_user_input`. |
@@ -251,7 +253,7 @@ webbrain_extract(
 This is still a task-level delegation through the browser agent and its normal
 permission boundary; it is not a direct page-scraping primitive.
 
-## Why six task-level tools and not 50 browser primitives
+## How task delegation preserves browser permissions
 
 WebBrain exposes roughly fifty primitives internally — `click_ax`, `type_ax`, `extract_data`, `iframe_read` and so on. This server deliberately does **not** surface them.
 
