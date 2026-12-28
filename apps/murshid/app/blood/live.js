@@ -3,7 +3,9 @@
 const { lookup } = require('node:dns/promises');
 const { publicUrl, publicAddress } = require('./index');
 const { BloodPipe } = require('./pipe');
+const { LiveStorage } = require('./live-storage');
 const { resolveInput, looksLikeHost } = require('../url');
+const HISTORY_LIMIT = 100;
 
 // Queries and fragments are allowed for intentional, interactive navigation.
 // Research and automatic loads from Chromium keep their stricter URL rules.
@@ -85,8 +87,13 @@ function inputCommand(event, viewport) {
 }
 
 class LivePage {
-  constructor(engine, notify, { profile, resolve = lookup } = {}) {
+  constructor(engine, notify, { profile, resolve = lookup, openGuest, previous = [] } = {}) {
     this.profile = profile;
+    this.openGuest = openGuest;
+    if (previous.length) {
+      this.visits = previous.map(url => ({ url }));
+      this.position = this.visits.length - 1;
+    }
     this.resolve = resolve;
     this.pipe = new BloodPipe(engine);
     this.notify = notify;
@@ -97,6 +104,7 @@ class LivePage {
       this.event(method, params, session).catch(() => this.close());
     });
     this.pipe.on('close', () => {
+      this.storage?.close();
       this.profile?.close();
       notify('closed');
     });
@@ -113,10 +121,24 @@ class LivePage {
     this.target = (await this.pipe.send('Target.createTarget', { url: 'about:blank' })).targetId;
     this.frame = this.target;
     this.session = (await this.pipe.send('Target.attachToTarget', { targetId: this.target, flatten: true })).sessionId;
+    if (this.profile) {
+      // Write from a blank sibling so Blood delivers native storage events
+      // to the document, just as it does for changes from another tab.
+      this.storageTarget = (await this.pipe.send('Target.createTarget', { url: 'about:blank' })).targetId;
+      this.storageSession = (await this.pipe.send('Target.attachToTarget', {
+        targetId: this.storageTarget, flatten: true,
+      })).sessionId;
+    }
     await this.pipe.send('Target.setDiscoverTargets', { discover: true });
     await this.call('Page.enable');
     const patterns = [{ urlPattern: '*', resourceType: 'Document' }];
-    if (this.profile) patterns.push({ urlPattern: this.profile.origin + '/*' });
+    if (this.profile) {
+      patterns.push({ urlPattern: this.profile.origin + '/*' });
+      await this.call('DOMStorage.enable');
+      this.storage = new LiveStorage(this.profile.origin,
+        (method, data) => this.pipe.send(method, data, this.storageSession), () => this.close());
+      await this.storage.start(this.profile.session);
+    }
     await this.call('Fetch.enable', { patterns });
     await this.resize(size);
     await this.call('Page.startScreencast', { format: 'png', everyNthFrame: 1 });
@@ -129,13 +151,15 @@ class LivePage {
 
   async event(method, params, session) {
     if (method === 'Target.targetDestroyed') {
-      if (params.targetId === this.target) this.close();
+      if (params.targetId === this.target || params.targetId === this.storageTarget) this.close();
       this.popups.delete(params.targetId);
       return;
     }
     if (method === 'Target.targetInfoChanged' || method === 'Target.targetCreated') {
       const t = params.targetInfo;
-      if (t.targetId === this.target) {
+      if (t.targetId === this.storageTarget) {
+        if (t.url && t.url !== 'about:blank') this.close();
+      } else if (t.targetId === this.target) {
         const title = typeof t.title === 'string' ? t.title.slice(0, 256) : '';
         if (title !== this.state.title) this.update({ title });
       } else if (t.type === 'page' && t.url && !this.popups.has(t.targetId)) {
@@ -151,7 +175,11 @@ class LivePage {
       return;
     }
     if (session !== this.session) return;
-    if (method === 'Fetch.requestPaused') {
+    if (method.startsWith('DOMStorage.')) {
+      if (this.storage && destination(this.state.url)?.origin === this.profile.origin) {
+        this.storage.fromPage(method, params);
+      }
+    } else if (method === 'Fetch.requestPaused') {
       await this.intercept(params);
     } else if (method === 'Page.screencastFrame') {
       // Keep only the latest update while the previous frame is being
@@ -186,26 +214,31 @@ class LivePage {
 
   // The first navigation away from the source origin ends the grant.
   // A page on another site cannot re-enable it by navigating back.
-  disconnect() {
-    if (!this.profile) return;
-    this.profile.close();
-    this.profile = null;
-    this.update({ shared: false });
+  disconnect(url) {
+    // Clearing localStorage alone would leave JS state and cached pages
+    // accessible via Back. Only carry addresses into a fresh guest engine.
+    const previous = this.previous || (this.state.url ? [this.state.url] : []);
+    if (this.openGuest) this.openGuest(url, this.viewport, previous);
+    else this.close();
   }
 
   async intercept({ requestId, frameId, request, resourceType }) {
     const document = resourceType === 'Document';
     const top = frameId === this.frame;
     const url = destination(request.url);
-    if (document && top && this.profile && url?.origin !== this.profile.origin) this.disconnect();
     const profile = this.profile;
     try {
       if (document && !await allowedDocument(request.url, this.resolve)) throw Error('Not a public document');
+      if (document && top && profile && url?.origin !== profile.origin) {
+        if (request.method !== 'GET') throw Error('Cannot transfer a submission to a guest');
+        return this.disconnect(url);
+      }
       // Only the main frame and its first-party resources may use the
       // profile. Iframes and external assets keep Blood's own credentials.
       if (profile && top && url?.origin === profile.origin
           && (document || destination(this.state.url)?.origin === profile.origin)) {
-        const response = await profile.request(request);
+        if (document) await this.storage?.flush();
+        const response = await profile.request(request, resourceType);
         if (profile !== this.profile) throw Error('Session ended');
         await this.call('Fetch.fulfillRequest', { requestId, ...response });
       } else {
@@ -233,13 +266,37 @@ class LivePage {
     if (value === 'about:blank' && !this.state.url) return;
     const url = destination(value);
     if (!url) return this.close();
-    if (this.profile && url.origin !== this.profile.origin) this.disconnect();
+    if (this.profile && url.origin !== this.profile.origin) return this.disconnect(url);
     this.update({ url: url.href, pending: '', error: false });
     await this.history();
   }
 
   async history() {
     const { currentIndex, entries } = await this.call('Page.getNavigationHistory');
+    if (this.profile) {
+      this.previous = entries.slice(Math.max(0, currentIndex + 1 - HISTORY_LIMIT), currentIndex + 1).map(e => e.url)
+        .filter(url => destination(url)?.origin === this.profile.origin);
+    }
+    // Native history IDs do not survive isolation. Keep using them where
+    // possible, loading a URL as guest only when its old entry is gone.
+    const current = entries[currentIndex];
+    if (this.visits && destination(current?.url)) {
+      const known = this.visits.findIndex(v => v.id === current.id);
+      if (known >= 0) this.position = known;
+      else if (this.restoring != null) this.position = this.restoring;
+      else {
+        this.position++;
+        this.visits.length = this.position;
+      }
+      this.visits[this.position] = { id: current.id, url: current.url };
+      if (this.visits.length > HISTORY_LIMIT) {
+        this.visits.shift();
+        this.position--;
+      }
+      this.restoring = null;
+      this.ids = new Set(entries.map(e => e.id));
+      return this.update({ back: this.position > 0, forward: this.position < this.visits.length - 1 });
+    }
     const entry = n => destination(entries[n]?.url) ? entries[n].id : null;
     this.back = entry(currentIndex - 1);
     this.forward = entry(currentIndex + 1);
@@ -249,7 +306,7 @@ class LivePage {
   async navigate(raw) {
     const url = destination(raw);
     if (!url) return this.update({ error: true, loading: false });
-    if (this.profile && url.origin !== this.profile.origin) this.disconnect();
+    if (this.profile && url.origin !== this.profile.origin) return this.disconnect(url);
     this.update({ pending: url.href, loading: true, error: false });
     const result = await this.call('Page.navigate', { url: url.href });
     if (result?.errorText && this.state.pending === url.href) this.update({ loading: false, error: true });
@@ -264,6 +321,16 @@ class LivePage {
       if (this.state.error && this.state.pending) return this.navigate(this.state.pending);
       if (this.state.url) await this.call('Page.reload');
     } else if (name === 'back' || name === 'forward') {
+      if (this.visits) {
+        const index = this.position + (name === 'back' ? -1 : 1);
+        const next = this.visits[index];
+        if (!next) return;
+        if (next.id == null || !this.ids?.has(next.id)) {
+          this.restoring = index;
+          return this.navigate(next.url);
+        }
+        return this.call('Page.navigateToHistoryEntry', { entryId: next.id });
+      }
       const entryId = name === 'back' ? this.back : this.forward;
       if (entryId != null) await this.call('Page.navigateToHistoryEntry', { entryId });
     }

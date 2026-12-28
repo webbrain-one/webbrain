@@ -24,6 +24,7 @@ execFileSync('openssl', [
 ], { stdio: 'ignore' });
 const pem = fs.readFileSync(cert, 'utf8');
 let saved = false;
+let externalRedirect = false;
 const server = https.createServer({ key: fs.readFileSync(key), cert: pem }, async (req, res) => {
   const member = (req.headers.cookie || '').split('; ').includes('demo=member');
   res.setHeader('Cache-Control', 'no-store');
@@ -41,6 +42,40 @@ const server = https.createServer({ key: fs.readFileSync(key), cert: pem }, asyn
     return res.end(saved ? 'Saved' : 'Failed');
   }
   if (req.url === '/account/next') return res.writeHead(302, { Location: '/account/dashboard' }).end();
+  // Neither the login cookie nor a server-side session can authenticate
+  // this app. It reads localStorage synchronously on the first script turn.
+  if (req.url === '/api/me') {
+    const auth = req.headers.authorization;
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    if (req.headers.cookie) return res.end('Unexpected cookie');
+    if (auth === 'Bearer demo-first') return res.end('First');
+    if (auth === 'Bearer demo-renewed') return res.end('Renewed');
+    if (auth === 'Bearer demo-latest') return res.end('Latest');
+    return res.end('Signed out');
+  }
+  if (req.url === '/api/redirect') {
+    externalRedirect = req.headers.authorization === 'Bearer demo-first';
+    return res.writeHead(302, { Location: 'https://elsewhere.murshid.example/' }).end();
+  }
+  if (req.url === '/app') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    return res.end(`<!doctype html><title>Loading</title>
+      <style>button{position:fixed;left:0;width:180px;height:60px}</style>
+      <button style="top:0" onclick="localStorage.setItem('login','demo-renewed'); check()">Renew</button>
+      <button style="top:160px" onclick="localStorage.removeItem('login'); check()">Sign out</button>
+      <button style="top:240px" onclick="localStorage.clear(); check()">Clear</button>
+      <script>
+        function check() {
+          if (sessionStorage.length) { document.title = 'Unexpected tab data'; return }
+          const login = localStorage.getItem('login');
+          const headers = login ? { Authorization: 'Bearer ' + login } : {};
+          fetch('/api/me', { headers }).then(r => r.text()).then(text => { document.title = text });
+          if (login === 'demo-first') fetch('/api/redirect', { headers }).catch(() => {});
+        }
+        window.addEventListener('storage', check);
+        check();
+      </script>`);
+  }
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
   res.end(`<!doctype html><title>Loading</title>
     <a style="position:fixed;left:0;top:0;width:180px;height:60px" href="/account/next">Next</a>
@@ -82,7 +117,7 @@ async function run() {
   await w.ui.executeJavaScript("document.querySelector('#blood-view').click()");
   const find = () => BrowserWindow.getAllWindows().find(win => win.webContents.getURL().endsWith('/blood/view.html'));
   await until(find, 'Blood window');
-  const win = find();
+  let win = find();
   const ui = expression => win.webContents.executeJavaScript(expression, true);
   const title = text => until(() => win.getTitle().startsWith(text + ' ·'), text);
   await title('Member private');
@@ -106,7 +141,80 @@ async function run() {
   await ui('document.querySelector("#reload").click()');
   await title('Guest public');
   win.close();
-  console.log('Chromium login, live Blood requests, redirects, POST, logout and independent research grants passed');
+  await until(() => win.isDestroyed(), 'cookie window closed');
+  await tab.wc.loadURL(origin + '/app');
+  const chromium = code => tab.wc.executeJavaScript(code);
+  await chromium(`localStorage.setItem('login','demo-first');
+    localStorage.setItem('draft','Türkçe 🌍');
+    sessionStorage.setItem('tab-only','private'); true`);
+  await w.ui.executeJavaScript("document.querySelector('#blood-view').click()");
+  await until(find, 'localStorage window');
+  win = find();
+  await title('First');
+  await until(() => externalRedirect, 'authenticated API redirect');
+  assert.equal(await chromium('sessionStorage.length'), 1);
+  await click(25);
+  await title('Renewed');
+  await until(() => chromium("localStorage.login === 'demo-renewed'"), 'Blood renewal in Chromium');
+  await chromium("localStorage.setItem('login','demo-latest')");
+  await title('Latest');
+  await click(185);
+  await title('Signed out');
+  await until(() => chromium("localStorage.getItem('login') === null"), 'Blood logout in Chromium');
+  assert.equal(await chromium("localStorage.getItem('draft')"), 'Türkçe 🌍');
+  await chromium("localStorage.setItem('login','demo-renewed')");
+  await ui('document.querySelector("#reload").click()');
+  await title('Renewed');
+  await chromium('localStorage.clear()');
+  await title('Signed out');
+  await chromium("localStorage.setItem('login','demo-latest')");
+  await title('Latest');
+  await click(265);
+  await title('Signed out');
+  await until(() => chromium('localStorage.length === 0'), 'Blood clear in Chromium');
+  assert.equal(await chromium('sessionStorage.length'), 1);
+  await chromium("localStorage.setItem('login','demo-latest')");
+  await title('Latest');
+
+  // Guest Blood cannot resolve the local HTTPS fixture. Supply only its
+  // guest documents here, leaving navigation and storage to the real engine.
+  const { LivePage } = require('../app/blood/live');
+  const intercept = LivePage.prototype.intercept;
+  const other = 'https://elsewhere.murshid.example/';
+  LivePage.prototype.intercept = async function (params) {
+    if (this.profile || params.resourceType !== 'Document'
+        || ![origin + '/app', other].includes(params.request.url)) return intercept.call(this, params);
+    const label = params.request.url === other ? 'Other' : 'Guest';
+    const html = `<title>Checking</title><script>
+      document.title = localStorage.getItem('login') ? 'Unexpected session' : '${label}';
+      localStorage.setItem('guest', 'separate');
+    </script>`;
+    await this.call('Fetch.fulfillRequest', {
+      requestId: params.requestId, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: 'text/html' }],
+      body: Buffer.from(html).toString('base64'),
+    });
+  };
+  const toggle = () => ui('document.querySelector("#session-mode").click()');
+  await toggle();
+  await title('Guest');
+  await chromium("localStorage.setItem('login','demo-renewed')");
+  await toggle();
+  await title('Renewed');
+  await ui(`document.querySelector('#address').value = '${other}'; document.querySelector('#go').click()`);
+  await title('Other');
+  await until(() => ui('!document.querySelector("#back").disabled'), 'back into guest history');
+  await ui('document.querySelector("#back").click()');
+  await title('Guest');
+  assert.equal(await ui('document.querySelector("#session-mode").getAttribute("aria-pressed")'), 'false');
+  await until(() => ui('!document.querySelector("#forward").disabled'), 'forward in guest history');
+  await ui('document.querySelector("#forward").click()');
+  await title('Other');
+  assert.equal(await chromium("localStorage.getItem('guest')"), null);
+  assert.equal(await chromium("localStorage.getItem('login')"), 'demo-renewed');
+  LivePage.prototype.intercept = intercept;
+  assert.deepEqual(ctx.blood.sessionSites, []);
+  win.close();
+  console.log('Chromium cookies, POST, localStorage login, API authorization, renewal, logout and guest isolation passed');
 }
 
 run().then(() => app.exit(0), error => { console.error(error); app.exit(1); });

@@ -11,14 +11,19 @@ const METHODS = new Set(['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIO
 const SKIP_RESPONSE = /^(?:set-cookie2?|cookie|authorization|proxy-authorization|authentication-info|proxy-authentication-info|connection|keep-alive|transfer-encoding|content-length|content-encoding|upgrade|trailer|clear-site-data)$/i;
 const REQUEST_HEADER = /^(?:accept|accept-language|content-type|cache-control|pragma|range|if-match|if-unmodified-since|origin|referer|x-requested-with|x-csrf-token|x-xsrf-token)$/i;
 
-function profileRequest(origin, request) {
+function profileRequest(origin, request, resourceType) {
   const { method, url, postData, hasPostData } = request;
   const dest = new URL(url);
   if (dest.origin !== origin || dest.username || dest.password || !METHODS.has(method)) throw Error('Invalid site request');
   const headers = {};
   for (const [name, value] of Object.entries(request.headers || {})) {
-    if (!REQUEST_HEADER.test(name) || typeof value !== 'string') continue;
+    if (typeof value !== 'string') continue;
     const lower = name.toLowerCase();
+    // Keep the application's own API authorization on this origin. Never
+    // synthesize a token from storage or add one to a document navigation.
+    if (lower === 'authorization' && (resourceType === 'Fetch' || resourceType === 'XHR')
+        && /^[\x20-\x7e]{1,16384}$/.test(value)) headers.authorization = value;
+    if (!REQUEST_HEADER.test(name)) continue;
     if ((lower === 'origin' || lower === 'referer') && new URL(value).origin !== origin) throw Error('Other initiator');
     headers[lower] = value;
   }
@@ -73,7 +78,8 @@ function load(session, options, signal) {
       let dest;
       try { dest = new URL(next); } catch { return done(); }
       if (dest.protocol !== 'https:' || dest.username || dest.password
-          || (dest.origin !== new URL(params.url).origin && !['GET', 'HEAD'].includes(params.method))) return done();
+          || (dest.origin !== new URL(params.url).origin
+              && (params.headers.authorization || !['GET', 'HEAD'].includes(params.method)))) return done();
       done({ responseCode: status, responseHeaders: [{ name: 'Location', value: dest.href }], body: '' });
     });
     req.on('response', res => {
@@ -109,9 +115,9 @@ class LiveSession {
     this.controller = new AbortController();
   }
 
-  async request(request) {
+  async request(request, resourceType) {
     const { signal } = this.controller;
-    const result = await load(this.session, profileRequest(this.origin, request), signal);
+    const result = await load(this.session, profileRequest(this.origin, request, resourceType), signal);
     signal.throwIfAborted();
     return result;
   }

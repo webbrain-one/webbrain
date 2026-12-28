@@ -80,6 +80,45 @@ function openView(ctx, tab) {
     else send('shortcut', command);
   });
 
+  async function browse(target, size, previous) {
+    let current;
+    try {
+      if (!live) {
+        const profile = share && target.origin === origin ? new LiveSession(ctx.ses, origin) : null;
+        const page = new LivePage(ctx.blood.engine, (type, value) => {
+          if (live !== page) return;
+          if (type === 'closed') live = null;
+          if (type === 'state') share = value.shared;
+          send(type, value);
+        }, {
+          profile, resolve: ctx.blood.resolve, previous,
+          openGuest(url, viewport, history) {
+            if (live !== page) return;
+            reset(url, false);
+            browse(url, viewport, history).then(ok => { if (!ok) send('failed'); });
+          },
+        });
+        live = page;
+        ready = page.start(size);
+      }
+      current = live;
+      await ready;
+      await current.navigate(target.href);
+      return true;
+    } catch {
+      current?.close();
+      return !!live && current !== live;
+    }
+  }
+
+  function reset(target, shared) {
+    share = shared;
+    const previous = live;
+    live = null;
+    previous.close();
+    send('reset', { shared: share, pending: target.href, loading: true });
+  }
+
   wc.ipc.handle('blood-view', async (event, command, data) => {
     if (event.senderFrame !== wc.mainFrame) return null;
     if (command === 'info') return { url, automatic: Boolean(publicUrl(url)), snapshot: !!attached(), shared: share };
@@ -101,37 +140,14 @@ function openView(ctx, tab) {
       if (!target) return false;
       if (switching) {
         if (!live || live.state.pending || target.origin !== origin) return false;
-        share = !live.state.shared;
         // Separate engines prevent cached member pages, cookies or history
         // from bleeding into the guest comparison, and vice versa.
-        const previous = live;
-        live = null;
-        previous.close();
-        send('reset', { shared: share, pending: target.href, loading: true });
+        reset(target, !live.state.shared);
       }
-      let current;
-      try {
-        if (!live) {
-          const profile = share && target.origin === origin ? new LiveSession(ctx.ses, origin) : null;
-          const page = new LivePage(ctx.blood.engine, (type, value) => {
-            if (live !== page) return;
-            if (type === 'closed') live = null;
-            if (type === 'state') share = value.shared;
-            send(type, value);
-          }, { profile, resolve: ctx.blood.resolve });
-          live = page;
-          ready = page.start(data.size);
-        }
-        current = live;
-        await ready;
-        await current.navigate(target.href);
-        return true;
-      } catch {
-        current?.close();
-        return false;
-      }
+      return browse(target, data?.size);
     }
     if (!live) return;
+    const current = live;
     try {
       if (command === 'painted') await live.painted();
       else if (command === 'input') await live.input(data);
@@ -139,7 +155,7 @@ function openView(ctx, tab) {
       else if (['back', 'forward', 'reload', 'stop'].includes(command)) await live.action(command);
     } catch {
       // A document can disappear while the pointer is moving over it.
-      if (command !== 'input') send('failed');
+      if (command !== 'input' && live === current) send('failed');
     }
   });
   win.once('ready-to-show', () => win.show());

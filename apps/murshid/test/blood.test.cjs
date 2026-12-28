@@ -402,7 +402,7 @@ test('Blood itself handles clicks, typing, scripts, wheel events, resizing and p
 
 const { LiveSession, profileRequest, responseHeaders } = require('../app/blood/live-session');
 
-test('live authentication leaves cookies, auth headers and decompression to Chromium', () => {
+test('live authentication leaves cookies and decompression to Chromium', () => {
   const req = profileRequest(origin, {
     url: target + '?scope=site#local', method: 'POST', postData: 'name=test',
     headers: { Cookie: 'example=guest', Authorization: 'removed', Origin: origin, 'Content-Type': 'text/plain',
@@ -428,7 +428,27 @@ test('live authentication leaves cookies, auth headers and decompression to Chro
   assert.throws(() => new LiveSession({ isPersistent: () => true }, 'http://example.com'));
 });
 
-test('only first-party requests share the session and leaving the origin revokes it', async () => {
+test('only same-origin API calls retain the app’s own authorization', () => {
+  const request = {
+    url: target, method: 'GET', headers: {
+      Authorization: 'Bearer fixture', 'Proxy-Authorization': 'ignored', Cookie: 'ignored', Referer: origin + '/',
+    },
+  };
+  for (const type of ['XHR', 'Fetch']) {
+    assert.deepEqual(profileRequest(origin, request, type).headers, {
+      referer: origin + '/', authorization: 'Bearer fixture',
+    });
+    assert.throws(() => profileRequest(origin, { ...request, url: 'https://sub.example.com/' }, type));
+  }
+  for (const type of ['Document', 'Image', 'Script', undefined]) {
+    assert.equal(profileRequest(origin, request, type).headers.authorization, undefined);
+  }
+  for (const bad of ['a\r\nb', 'a\0b', 'x'.repeat(16385)]) {
+    assert.equal(profileRequest(origin, { ...request, headers: { Authorization: bad } }, 'Fetch').headers.authorization, undefined);
+  }
+});
+
+test('only first-party requests share the session and leaving the origin recreates the engine', async () => {
   const commands = [];
   const profile = {
     origin, close() { this.closed = true; },
@@ -442,6 +462,10 @@ test('only first-party requests share the session and leaving the origin revokes
     frame: 'top', state: { url: target, shared: true }, profile, notify() {},
     resolve: async () => [{ address: '8.8.8.8' }],
     async call(name) { commands.push(name); },
+    openGuest(url, size, previous) {
+      profile.close();
+      commands.push({ url: url.href, previous });
+    },
   });
   const run = async (url, resourceType, frameId = 'top', method = 'GET') => {
     await page.intercept({ requestId: 'fixture', request: { url, method }, resourceType, frameId });
@@ -454,8 +478,43 @@ test('only first-party requests share the session and leaving the origin revokes
   assert.equal(await run(target, 'Fetch', 'subframe'), 'Fetch.continueRequest');
   assert.equal(await run('https://cdn.example.com/a', 'Script'), 'Fetch.continueRequest');
   assert.equal(page.state.shared, true);
-  assert.equal(await run('https://other.example.com/', 'Document'), 'Fetch.continueRequest');
+  assert.equal(await run('https://other.example.com/', 'Document', 'top', 'POST'), 'Fetch.failRequest');
+  assert.deepEqual(await run('https://other.example.com/', 'Document'), {
+    url: 'https://other.example.com/', previous: [target],
+  });
   assert.equal(profile.closed, true);
-  assert.equal(page.state.shared, false);
-  assert.equal(await run(target, 'Document'), 'Fetch.continueRequest');
+});
+
+const { LiveStorage } = require('../app/blood/live-storage');
+
+test('the localStorage link filters origin, partition, frame session and storage type, including clears', async () => {
+  const calls = [];
+  const storage = new LiveStorage(origin, assert.fail, assert.fail);
+  storage.chromium.call = async (method, params) => calls.push([method, params]);
+  const id = { isLocalStorage: true, securityOrigin: origin, storageKey: origin + '/' };
+  const page = Object.assign(Object.create(LivePage.prototype), {
+    storage, session: 'main', profile: { origin }, state: { url: target },
+  });
+  const update = (storageId, session = 'main', method = 'DOMStorage.domStorageItemAdded') =>
+    page.event(method, { storageId, key: '__proto__', newValue: 'Türkçe 🌍' }, session);
+  for (const wrong of [undefined, {}, { ...id, isLocalStorage: false }, { ...id, securityOrigin: 'https://sub.example.com' },
+    { ...id, storageKey: origin + '/^0https://other.example' }]) {
+    await update(wrong);
+    await update(wrong, 'main', 'DOMStorage.domStorageItemsCleared');
+  }
+  await update(id, 'blank');
+  page.state.url = 'https://other.example.com/';
+  await update(id);
+  assert.deepEqual(calls, []);
+  page.state.url = target;
+  await update(id);
+  await storage.flush();
+  await update(id, 'main', 'DOMStorage.domStorageItemsCleared');
+  await storage.flush();
+  storage.close();
+  await update(id);
+  assert.deepEqual(calls, [
+    ['DOMStorage.setDOMStorageItem', { storageId: storage.storageId, key: '__proto__', value: 'Türkçe 🌍' }],
+    ['DOMStorage.clear', { storageId: storage.storageId }],
+  ]);
 });
