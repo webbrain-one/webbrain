@@ -17,6 +17,21 @@ test('the preset modules and their copy are shared verbatim by both builds', () 
   }
 });
 
+test('the completion animation and all its options are translated identically in both builds', async () => {
+  const keys = [
+    'completion_confetti.label', 'completion_confetti.desc', 'completion_effect.label', 'completion_effect.desc',
+    'completion_effect.random', 'completion_effect.paper', 'completion_effect.stars', 'completion_effect.fireworks', 'completion_effect.aurora',
+  ].map(name => `st.display.${name}`);
+  for (const file of fs.readdirSync(path.join(ROOT, 'src/chrome/src/ui/locales')).filter(file => /^[a-z]{2}\.js$/.test(file))) {
+    const { default: chrome } = await import(`../src/chrome/src/ui/locales/${file}`);
+    const { default: firefox } = await import(`../src/firefox/src/ui/locales/${file}`);
+    for (const key of keys) {
+      assert.ok(chrome[key]?.trim(), `${file}: ${key}`);
+      assert.equal(firefox[key], chrome[key], `${file}: ${key}`);
+    }
+  }
+});
+
 for (const build of ['chrome', 'firefox']) {
   const {
     PRESET_CUSTOM, PRESET_GROUPS, PRESET_GROUP_IDS, PRESET_SETTING_KEYS,

@@ -4,20 +4,20 @@
   "locale": "hi_IN",
   "strings": {
     "meta.title": {
-      "en": "Murshid (Development Preview) — the browser that knows the way",
-      "hi": "Murshid (डेवलपमेंट प्रीव्यू) — वह ब्राउज़र जो राह जानता है"
+      "en": "Murshid — A dual-engine, AI-native browser",
+      "hi": "Murshid — एआई के लिए बना दो इंजन वाला ब्राउज़र"
     },
     "meta.description": {
-      "en": "Development preview. Murshid is a Chromium browser with the WebBrain agent built in: ask about any page, hand it a task, and let your own AI plans run it from the system tray. Open source.",
-      "hi": "डेवलपमेंट प्रीव्यू। Murshid एक Chromium ब्राउज़र है जिसमें WebBrain एजेंट पहले से मौजूद है: किसी भी पेज के बारे में पूछें, उसे एक काम सौंपें, और अपने ही AI प्लान को सिस्टम ट्रे से उसे चलाने दें। ओपन सोर्स।"
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "hi": "Chromium या Blood Browser में ब्राउज़ करें। चुनें कि WebBrain आपके Chromium सत्र के साथ कौन सी साइटें पढ़ सकता है।"
     },
     "meta.og.title": {
-      "en": "Murshid — the browser that knows the way",
-      "hi": "Murshid — वह ब्राउज़र जो राह जानता है"
+      "en": "Murshid — A dual-engine, AI-native browser",
+      "hi": "Murshid — एआई के लिए बना दो इंजन वाला ब्राउज़र"
     },
     "meta.og.description": {
-      "en": "A Chromium browser with WebBrain built in. Ask, plan, act — in your own tabs.",
-      "hi": "WebBrain अंदर से मौजूद Chromium ब्राउज़र। पूछें, योजना बनाएँ, कार्य करें — अपने ही टैबों में।"
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "hi": "Chromium या Blood Browser में ब्राउज़ करें। चुनें कि WebBrain आपके Chromium सत्र के साथ कौन सी साइटें पढ़ सकता है।"
     },
     "nav.skip": {
       "en": "Skip to content",
@@ -68,12 +68,24 @@
       "hi": "शीर्ष पीला करें"
     },
     "hero.title": {
-      "en": "The browser<br>that knows<br><em>the way.</em>",
-      "hi": "वह ब्राउज़र<br>जो राह को<br><em>जानता है।</em>"
+      "en": "A dual-engine,<br>AI-native<br>browser.",
+      "hi": "दो इंजन वाला<br>एआई के लिए<br>बना ब्राउज़र"
     },
-    "hero.lede": {
-      "en": "Murshid is a Chromium browser with <strong>WebBrain</strong> inside. Ask about the page in front of you, or hand it a task. It reads, clicks and types in your own tabs while you watch, and runs on the AI plans you already pay for.",
-      "hi": "Murshid एक Chromium ब्राउज़र है जिसके अंदर <strong>WebBrain</strong> है। आपके सामने के पेज के बारे में पूछें, या उसे एक काम सौंपें। आप देखते रहें, और वह आपके ही टैबों में पढ़ता, क्लिक करता और टाइप करता है; यह उन्हीं AI प्लानों पर चलता है जिनका आप पहले से भुगतान करते हैं।"
+    "hero.session.title": {
+      "en": "Session sharing",
+      "hi": "सत्र साझा करें"
+    },
+    "hero.session.text": {
+      "en": "Let WebBrain use your Chromium session to read signed-in pages on sites you choose.",
+      "hi": "चुनी हुई साइटों पर WebBrain आपके Chromium सत्र से वे पेज पढ़ सकता है जिनके लिए लॉगिन ज़रूरी है।"
+    },
+    "hero.view.title": {
+      "en": "View with Blood",
+      "hi": "Blood में देखें"
+    },
+    "hero.view.text": {
+      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
+      "hi": "अपने Chromium सत्र के साथ Blood Browser में उसी साइट पर ब्राउज़ करना जारी रखें। कभी भी अतिथि मोड चुनें।"
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -92,8 +104,12 @@
       "hi": "Murshid पाएँ"
     },
     "hero.meet": {
-      "en": "Meet WebBrain",
-      "hi": "WebBrain से मिलिए"
+      "en": "How the engines work",
+      "hi": "दोनों इंजन कैसे काम करते हैं"
+    },
+    "engines.preview": {
+      "en": "Blood Browser is available from source. The current installers use Chromium only.",
+      "hi": "Blood Browser को सोर्स कोड से चलाएँ। मौजूदा इंस्टॉलर में केवल Chromium है।"
     },
     "hero.arcLink": {
       "en": "Switching from Arc?",
@@ -128,12 +144,12 @@
       "hi": "मार्गदर्शक की झोली में क्या है"
     },
     "carries.title": {
-      "en": "A whole browser,<br><em>and a mind for it.</em>",
-      "hi": "पूरा का पूरा ब्राउज़र,<br><em>और उसके लिए एक दिमाग़ भी।</em>"
+      "en": "Check the source.<br><em>Keep your place.</em>",
+      "hi": "स्रोत जाँचें।<br><em>पढ़ना जारी रखें।</em>"
     },
     "carries.lede": {
-      "en": "Organize your tabs and ask WebBrain for help without leaving the page.",
-      "hi": "अपने टैब व्यवस्थित रखें और जिस पेज पर हैं, वहीं WebBrain की मदद लें।"
+      "en": "Reading a news story in Chromium? Ask WebBrain to check a figure against the original report. Blood Browser can read it on a public site you approve while you stay on the article.",
+      "hi": "Chromium में कोई खबर पढ़ रहे हैं? WebBrain से कहें कि वह किसी आँकड़े का मिलान मूल रिपोर्ट से करे। आप खबर पढ़ते रह सकते हैं और Blood Browser आपकी मंज़ूरी वाली सार्वजनिक साइट से रिपोर्ट पढ़ सकता है।"
     },
     "card1.num": {
       "en": "#1 Browse",
@@ -744,24 +760,24 @@
       "hi": "होम"
     },
     "footer.short": {
-      "en": "GPL-3.0-or-later · Open source Chromium browser with WebBrain built in.",
-      "hi": "GPL-3.0-or-later · WebBrain अंतर्निहित ओपन-सोर्स Chromium ब्राउज़र।"
+      "en": "GPL-3.0-or-later · A dual-engine, AI-native browser",
+      "hi": "GPL-3.0-or-later · एआई के लिए बना दो इंजन वाला ब्राउज़र"
     },
     "docs.meta.title": {
-      "en": "Murshid Docs — Layouts, ⌘T WebBrain, Adblock &amp; Local MCP",
-      "hi": "Murshid दस्तावेज़ — लेआउट, ⌘T WebBrain, एडब्लॉक और स्थानीय MCP"
+      "en": "Murshid Docs — Chromium, Blood Browser, WebBrain &amp; MCP",
+      "hi": "Murshid दस्तावेज़ — Chromium, Blood Browser, WebBrain &amp; MCP"
     },
     "docs.meta.description": {
-      "en": "Complete guide to Murshid: switching between Classic Chrome and Arc Sidebar, WebBrain in ⌘T, Tab Sleeping, HTTPS-Only, Adblock modes, and connecting external agents via Local MCP (--mcp).",
-      "hi": "Murshid की पूरी गाइड: Classic Chrome और Arc साइडबार, ⌘T में WebBrain, टैब स्लीपिंग, HTTPS-Only, विज्ञापन अवरोध और स्थानीय MCP (--mcp)।"
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "hi": "Chromium या Blood Browser में ब्राउज़ करें। चुनें कि WebBrain आपके Chromium सत्र के साथ कौन सी साइटें पढ़ सकता है।"
     },
     "docs.meta.og.title": {
       "en": "Murshid Docs &amp; Agent Guide",
       "hi": "Murshid दस्तावेज़ और एजेंट गाइड"
     },
     "docs.meta.og.description": {
-      "en": "Classic Chrome or Arc Sidebar, WebBrain inside ⌘T, Strict Adblock, HTTPS-Only, and local Unix-socket MCP control.",
-      "hi": "Classic Chrome या Arc साइडबार, ⌘T में WebBrain, Strict एडब्लॉक, HTTPS-Only और स्थानीय MCP नियंत्रण।"
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "hi": "Chromium या Blood Browser में ब्राउज़ करें। चुनें कि WebBrain आपके Chromium सत्र के साथ कौन सी साइटें पढ़ सकता है।"
     },
     "docs.hero.eyebrow": {
       "en": "Reference &amp; Agents",
@@ -772,8 +788,8 @@
       "hi": "<em>Murshid</em> के भीतर।"
     },
     "docs.hero.lede": {
-      "en": "How Murshid combines familiar Chromium browsing, optional Arc workspaces, <code>⌘T</code> WebBrain integration, built-in protection, and opt-in Local MCP control for external agents.",
-      "hi": "कैसे Murshid परिचित Chromium ब्राउज़िंग, वैकल्पिक Arc कार्यक्षेत्र, <code>⌘T</code> WebBrain एकीकरण, सुरक्षा और स्थानीय MCP नियंत्रण को जोड़ता है।"
+      "en": "Browse in <strong>Chromium</strong> or <strong>Blood Browser</strong>. Choose which sites WebBrain can read with your Chromium session.",
+      "hi": "<strong>Chromium</strong> या <strong>Blood Browser</strong> में ब्राउज़ करें। चुनें कि WebBrain आपके Chromium सत्र के साथ कौन सी साइटें पढ़ सकता है।"
     },
     "docs.hero.ctaMcp": {
       "en": "Local MCP setup",
@@ -810,6 +826,42 @@
     "docs.toc.shortcuts": {
       "en": "Keyboard shortcuts",
       "hi": "कीबोर्ड शॉर्टकट"
+    },
+    "engines.chromium": {
+      "en": "Sign in to a trusted site in a regular Chromium tab.",
+      "hi": "Chromium के सामान्य टैब में किसी भरोसेमंद साइट पर साइन इन करें।"
+    },
+    "engines.view": {
+      "en": "Click <strong>Blood</strong> to keep browsing with that site's Chromium cookies and <code>localStorage</code>. Changes sync both ways. Signing out in one engine can sign you out of both. Some sites may still ask you to sign in. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "hi": "उसी साइट की Chromium कुकी और <code>localStorage</code> डेटा के साथ ब्राउज़िंग जारी रखने के लिए <strong>Blood</strong> पर क्लिक करें। बदलाव दोनों तरफ़ सिंक होते हैं। एक इंजन में साइन आउट करने पर आप दूसरे में भी साइन आउट हो सकते हैं। कुछ साइटें दोबारा साइन इन करने को कह सकती हैं। <strong>अतिथि</strong> मोड के लिए <strong>Chromium</strong> पर क्लिक करें। अन्य साइटें और नई Blood विंडो अतिथि मोड में खुलती हैं। <strong>टैब की झलक</strong> मूल पेज की स्थानीय कॉपी दिखाता है।"
+    },
+    "engines.platforms": {
+      "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
+      "hi": "यह इंजन प्रयोगात्मक है और इसका सुरक्षा ऑडिट नहीं हुआ है। केवल भरोसेमंद साइटों का उपयोग करें। Apple silicon पर macOS 15 या नया संस्करण, या Bubblewrap वाला x64 या arm64 Linux चाहिए।"
+    },
+    "engines.add": {
+      "en": "In <code>murshid://settings</code>, add <code>https://example.com</code> under Background research. Select Test to see the title and character count.",
+      "hi": "<code>murshid://settings</code> में बैकग्राउंड में रिसर्च के तहत <code>https://example.com</code> जोड़ें। शीर्षक और अक्षरों की संख्या देखने के लिए जाँचें चुनें।"
+    },
+    "engines.session": {
+      "en": "Optionally turn on <strong>Use Chromium session</strong> for a site. Chromium sends its cookies with the request and Blood reads the returned HTML offline. Private content may reach your AI provider. Local MCP reads stay signed out.",
+      "hi": "चाहें तो साइट के लिए <strong>Chromium सत्र इस्तेमाल करें</strong> चालू करें। Chromium अनुरोध के साथ आपकी कुकी भेजता है और Blood लौटे हुए HTML को ऑफ़लाइन पढ़ता है। निजी सामग्री आपके एआई प्रदाता तक पहुँच सकती है। स्थानीय MCP बिना लॉग इन किए पढ़ता है।"
+    },
+    "engines.ask": {
+      "en": "From a different tab, try <code>/ask Use research_url to read https://example.com/ and tell me which engine you used.</code>",
+      "hi": "किसी दूसरे टैब में यह आज़माएँ। <code>/ask research_url से https://example.com/ पढ़ो और बताओ कि तुमने किस इंजन का इस्तेमाल किया।</code>"
+    },
+    "engines.stop": {
+      "en": "Select the stop button next to <strong>Blood</strong> in the address bar to cancel all current Blood reads.",
+      "hi": "सभी चालू रीडिंग रद्द करने के लिए पता बार में <strong>Blood</strong> के पास रोकने वाला बटन दबाएँ।"
+    },
+    "engines.route": {
+      "en": "WebBrain can use Blood for <code>research_url</code> on that exact HTTPS site. Approved local MCP clients can use <code>research_read</code>. Leave out query strings and fragments. Remove the site to stop reads and revoke access.",
+      "hi": "WebBrain इसी HTTPS साइट पर <code>research_url</code> के लिए Blood का उपयोग कर सकता है। स्वीकृत स्थानीय MCP क्लाइंट <code>research_read</code> चला सकते हैं। पते से क्वेरी और फ़्रैगमेंट हटाएँ। साइट हटाने से पढ़ना बंद हो जाता है और अनुमति वापस ले ली जाती है।"
+    },
+    "engines.failure": {
+      "en": "Other WebBrain research uses Chromium. If a Blood read fails, Murshid reports the failure without retrying with your session.",
+      "hi": "दूसरी रिसर्च के लिए WebBrain Chromium इस्तेमाल करता है। Blood से पढ़ने में विफलता पर Murshid इसकी सूचना देता है और आपके सत्र से दोबारा कोशिश नहीं करता।"
     },
     "docs.layouts.num": {
       "en": "01 · Arrangement",
@@ -944,8 +996,8 @@
       "hi": "<strong>स्पष्ट Stop बटन:</strong> परिवर्तन करने वाले कार्य <em>“&lt;Agent&gt; is using Murshid”</em> फ़्लोटिंग पिल और तुरंत <strong>Stop</strong> बटन दिखाते हैं।"
     },
     "docs.mcp.toolsTitle": {
-      "en": "Exposed MCP tools (19)",
-      "hi": "उपलब्ध MCP टूल (19)"
+      "en": "Exposed MCP tools (20)",
+      "hi": "उपलब्ध MCP टूल (20)"
     },
     "docs.keys.num": {
       "en": "06 · Reference",

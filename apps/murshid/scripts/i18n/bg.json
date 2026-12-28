@@ -4,20 +4,20 @@
   "locale": "bg_BG",
   "strings": {
     "meta.title": {
-      "en": "Murshid (Development Preview) — the browser that knows the way",
-      "bg": "Murshid (Development Preview) — браузърът, който знае пътя"
+      "en": "Murshid — A dual-engine, AI-native browser",
+      "bg": "Murshid — Браузър с два двигателя и вграден ИИ"
     },
     "meta.description": {
-      "en": "Development preview. Murshid is a Chromium browser with the WebBrain agent built in: ask about any page, hand it a task, and let your own AI plans run it from the system tray. Open source.",
-      "bg": "Development preview. Murshid е Chromium браузър с вградения агент WebBrain: попитай за която и да е страница, възложи му задача и остави твоите AI планове да я изпълняват от системния tray. Отворен код."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "bg": "Разглеждайте сайтове с Chromium или Blood Browser. Изберете кои сайтове WebBrain може да чете със сесията ви в Chromium."
     },
     "meta.og.title": {
-      "en": "Murshid — the browser that knows the way",
-      "bg": "Murshid — браузърът, който знае пътя"
+      "en": "Murshid — A dual-engine, AI-native browser",
+      "bg": "Murshid — Браузър с два двигателя и вграден ИИ"
     },
     "meta.og.description": {
-      "en": "A Chromium browser with WebBrain built in. Ask, plan, act — in your own tabs.",
-      "bg": "Chromium браузър с вграден WebBrain. Попитай, планирай, действай — в твоите си раздели."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "bg": "Разглеждайте сайтове с Chromium или Blood Browser. Изберете кои сайтове WebBrain може да чете със сесията ви в Chromium."
     },
     "nav.skip": {
       "en": "Skip to content",
@@ -68,12 +68,24 @@
       "bg": "Направи горната лента жълта"
     },
     "hero.title": {
-      "en": "The browser<br>that knows<br><em>the way.</em>",
-      "bg": "Браузърът<br>който знае<br><em>пътя.</em>"
+      "en": "A dual-engine,<br>AI-native<br>browser.",
+      "bg": "Браузър с ИИ<br>и два<br>двигателя."
     },
-    "hero.lede": {
-      "en": "Murshid is a Chromium browser with <strong>WebBrain</strong> inside. Ask about the page in front of you, or hand it a task. It reads, clicks and types in your own tabs while you watch, and runs on the AI plans you already pay for.",
-      "bg": "Murshid е Chromium браузър с <strong>WebBrain</strong> отвътре. Попитай за страницата пред теб или му възложи задача. Той чете, кликва и пише в твоите си раздели, докато ти гледаш, и работи с AI планите, които вече плащаш."
+    "hero.session.title": {
+      "en": "Session sharing",
+      "bg": "Споделена сесия"
+    },
+    "hero.session.text": {
+      "en": "Let WebBrain use your Chromium session to read signed-in pages on sites you choose.",
+      "bg": "На избрани от вас сайтове WebBrain може да чете страници, изискващи вход, чрез сесията ви в Chromium."
+    },
+    "hero.view.title": {
+      "en": "View with Blood",
+      "bg": "Преглед с Blood"
+    },
+    "hero.view.text": {
+      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
+      "bg": "Продължете да разглеждате сайта в Blood Browser със сесията си от Chromium. Можете да преминете в режим на гост."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -92,8 +104,12 @@
       "bg": "Свали Murshid"
     },
     "hero.meet": {
-      "en": "Meet WebBrain",
-      "bg": "Познай WebBrain"
+      "en": "How the engines work",
+      "bg": "Как работят двата двигателя"
+    },
+    "engines.preview": {
+      "en": "Blood Browser is available from source. The current installers use Chromium only.",
+      "bg": "Blood Browser е достъпен при стартиране от изходния код. Текущите инсталатори използват само Chromium."
     },
     "hero.arcLink": {
       "en": "Switching from Arc?",
@@ -128,12 +144,12 @@
       "bg": "Какво носи наставникът"
     },
     "carries.title": {
-      "en": "A whole browser,<br><em>and a mind for it.</em>",
-      "bg": "Цял браузър,<br><em>и ум за него.</em>"
+      "en": "Check the source.<br><em>Keep your place.</em>",
+      "bg": "Проверете източника.<br><em>Продължете да четете.</em>"
     },
     "carries.lede": {
-      "en": "Organize your tabs and ask WebBrain for help without leaving the page.",
-      "bg": "Подреди разделите си и попитай WebBrain за помощ, без да напускаш страницата."
+      "en": "Reading a news story in Chromium? Ask WebBrain to check a figure against the original report. Blood Browser can read it on a public site you approve while you stay on the article.",
+      "bg": "Четете новина в Chromium? Помолете WebBrain да сравни число с оригиналния доклад. Докато четете статията, Blood Browser може да отвори доклада на одобрен от вас публичен сайт."
     },
     "card1.num": {
       "en": "#1 Browse",
@@ -744,24 +760,24 @@
       "bg": "Начало"
     },
     "footer.short": {
-      "en": "GPL-3.0-or-later · Open source Chromium browser with WebBrain built in.",
-      "bg": "GPL-3.0-or-later · Open source Chromium браузър с вграден WebBrain."
+      "en": "GPL-3.0-or-later · A dual-engine, AI-native browser",
+      "bg": "GPL-3.0-or-later · Браузър с два двигателя и вграден ИИ"
     },
     "docs.meta.title": {
-      "en": "Murshid Docs — Layouts, ⌘T WebBrain, Adblock &amp; Local MCP",
-      "bg": "Murshid Docs — Подредби, ⌘T WebBrain, Adblock &amp; Local MCP"
+      "en": "Murshid Docs — Chromium, Blood Browser, WebBrain &amp; MCP",
+      "bg": "Murshid Docs — Chromium, Blood Browser, WebBrain &amp; MCP"
     },
     "docs.meta.description": {
-      "en": "Complete guide to Murshid: switching between Classic Chrome and Arc Sidebar, WebBrain in ⌘T, Tab Sleeping, HTTPS-Only, Adblock modes, and connecting external agents via Local MCP (--mcp).",
-      "bg": "Пълен наставник за Murshid: превключване между Classic Chrome и Arc Sidebar, WebBrain в ⌘T, Tab Sleeping, HTTPS-Only, Adblock режими и свързване на външни агенти през Local MCP (--mcp)."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "bg": "Разглеждайте сайтове с Chromium или Blood Browser. Изберете кои сайтове WebBrain може да чете със сесията ви в Chromium."
     },
     "docs.meta.og.title": {
       "en": "Murshid Docs &amp; Agent Guide",
       "bg": "Murshid Документация &amp; Наставник за агенти"
     },
     "docs.meta.og.description": {
-      "en": "Classic Chrome or Arc Sidebar, WebBrain inside ⌘T, Strict Adblock, HTTPS-Only, and local Unix-socket MCP control.",
-      "bg": "Classic Chrome или Arc Sidebar, WebBrain отвътре в ⌘T, Strict Adblock, HTTPS-Only и локален Unix-socket MCP контрол."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "bg": "Разглеждайте сайтове с Chromium или Blood Browser. Изберете кои сайтове WebBrain може да чете със сесията ви в Chromium."
     },
     "docs.hero.eyebrow": {
       "en": "Reference &amp; Agents",
@@ -772,8 +788,8 @@
       "bg": "Отвътре в <em>Murshid.</em>"
     },
     "docs.hero.lede": {
-      "en": "How Murshid combines familiar Chromium browsing, optional Arc workspaces, <code>⌘T</code> WebBrain integration, built-in protection, and opt-in Local MCP control for external agents.",
-      "bg": "Как Murshid комбинира запознатото Chromium разглеждане, опционални Arc работни пространства, <code>⌘T</code> WebBrain интеграция, вградена защита и локален Local MCP контрол, който включваш сам, за външни агенти."
+      "en": "Browse in <strong>Chromium</strong> or <strong>Blood Browser</strong>. Choose which sites WebBrain can read with your Chromium session.",
+      "bg": "Разглеждайте сайтове с <strong>Chromium</strong> или <strong>Blood Browser</strong>. Изберете кои сайтове WebBrain може да чете със сесията ви в Chromium."
     },
     "docs.hero.ctaMcp": {
       "en": "Local MCP setup",
@@ -810,6 +826,42 @@
     "docs.toc.shortcuts": {
       "en": "Keyboard shortcuts",
       "bg": "Клавишни комбинации"
+    },
+    "engines.chromium": {
+      "en": "Sign in to a trusted site in a regular Chromium tab.",
+      "bg": "Влезте в доверен сайт в обикновен раздел на Chromium."
+    },
+    "engines.view": {
+      "en": "Click <strong>Blood</strong> to keep browsing with that site's Chromium cookies and <code>localStorage</code>. Changes sync both ways. Signing out in one engine can sign you out of both. Some sites may still ask you to sign in. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "bg": "Натиснете <strong>Blood</strong>, за да продължите с бисквитките и данните от <code>localStorage</code> на сайта в Chromium. Промените се синхронизират двупосочно. Излизането от профила в единия енджин може да прекрати сесията и в другия. Някои сайтове може да поискат повторно влизане. Натиснете <strong>Chromium</strong> за режим <strong>Гост</strong>. Другите сайтове и новите прозорци на Blood се отварят като гост. <strong>Снимка на раздела</strong> показва локално копие на оригиналната страница."
+    },
+    "engines.platforms": {
+      "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
+      "bg": "Този експериментален двигател не е преминал одит за сигурност. Използвайте само надеждни сайтове. Изисква macOS 15 или по-нова версия на Apple silicon или Linux x64 или arm64 с Bubblewrap."
+    },
+    "engines.add": {
+      "en": "In <code>murshid://settings</code>, add <code>https://example.com</code> under Background research. Select Test to see the title and character count.",
+      "bg": "В <code>murshid://settings</code> добавете <code>https://example.com</code> под „Проучване във фонов режим“. Изберете „Проба“, за да видите заглавието и броя знаци."
+    },
+    "engines.session": {
+      "en": "Optionally turn on <strong>Use Chromium session</strong> for a site. Chromium sends its cookies with the request and Blood reads the returned HTML offline. Private content may reach your AI provider. Local MCP reads stay signed out.",
+      "bg": "По желание включете <strong>Използване на сесията на Chromium</strong> за сайта. Chromium изпраща заявката с вашите бисквитки, а Blood чете получения HTML офлайн. Лично съдържание може да стигне до доставчика на ИИ. Локалният MCP чете без вход."
+    },
+    "engines.ask": {
+      "en": "From a different tab, try <code>/ask Use research_url to read https://example.com/ and tell me which engine you used.</code>",
+      "bg": "Опитайте в друг раздел. <code>/ask Прочети https://example.com/ чрез research_url и ми кажи кой двигател използва.</code>"
+    },
+    "engines.stop": {
+      "en": "Select the stop button next to <strong>Blood</strong> in the address bar to cancel all current Blood reads.",
+      "bg": "За да прекратите всички текущи четения, натиснете бутона за спиране до <strong>Blood</strong> в адресната лента."
+    },
+    "engines.route": {
+      "en": "WebBrain can use Blood for <code>research_url</code> on that exact HTTPS site. Approved local MCP clients can use <code>research_read</code>. Leave out query strings and fragments. Remove the site to stop reads and revoke access.",
+      "bg": "WebBrain може да използва Blood за <code>research_url</code> на точно този HTTPS сайт. Одобрените локални MCP клиенти могат да извикват <code>research_read</code>. Пропуснете заявката и фрагмента в адреса. Премахнете сайта, за да спрете четенето и да отнемете достъпа."
+    },
+    "engines.failure": {
+      "en": "Other WebBrain research uses Chromium. If a Blood read fails, Murshid reports the failure without retrying with your session.",
+      "bg": "За други проучвания WebBrain използва Chromium. Ако Blood не успее да прочете страницата, Murshid съобщава за грешката, без да опитва отново с вашата сесия."
     },
     "docs.layouts.num": {
       "en": "01 · Arrangement",
@@ -944,8 +996,8 @@
       "bg": "<strong>Видим Stop контрол:</strong> променящи действия повдигат плаващ <em>“&lt;Agent&gt; is using Murshid”</em> pill с незабавен <strong>Stop</strong> бутон."
     },
     "docs.mcp.toolsTitle": {
-      "en": "Exposed MCP tools (19)",
-      "bg": "MCP инструменти на разположение (19)"
+      "en": "Exposed MCP tools (20)",
+      "bg": "MCP инструменти на разположение (20)"
     },
     "docs.keys.num": {
       "en": "06 · Reference",

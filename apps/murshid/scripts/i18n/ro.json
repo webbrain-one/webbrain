@@ -4,20 +4,20 @@
   "locale": "ro_RO",
   "strings": {
     "meta.title": {
-      "en": "Murshid (Development Preview) — the browser that knows the way",
-      "ro": "Murshid (previzualizare de dezvoltare) — browserul care știe drumul"
+      "en": "Murshid — A dual-engine, AI-native browser",
+      "ro": "Murshid — Un browser cu două motoare, conceput pentru inteligența artificială"
     },
     "meta.description": {
-      "en": "Development preview. Murshid is a Chromium browser with the WebBrain agent built in: ask about any page, hand it a task, and let your own AI plans run it from the system tray. Open source.",
-      "ro": "Previzualizare de dezvoltare. Murshid este un browser Chromium cu agentul WebBrain inclus: întreabă despre orice pagină, dă-i o sarcină și lasă-ți planurile tale de AI să o execute din tray-ul sistemului. Open source."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "ro": "Navighează cu Chromium sau Blood Browser. Alege site-urile pe care WebBrain le poate citi folosind sesiunea ta din Chromium."
     },
     "meta.og.title": {
-      "en": "Murshid — the browser that knows the way",
-      "ro": "Murshid — browserul care știe drumul"
+      "en": "Murshid — A dual-engine, AI-native browser",
+      "ro": "Murshid — Un browser cu două motoare, conceput pentru inteligența artificială"
     },
     "meta.og.description": {
-      "en": "A Chromium browser with WebBrain built in. Ask, plan, act — in your own tabs.",
-      "ro": "Un browser Chromium cu WebBrain inclus. Întreabă, planifică, acționează — în filele tale."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "ro": "Navighează cu Chromium sau Blood Browser. Alege site-urile pe care WebBrain le poate citi folosind sesiunea ta din Chromium."
     },
     "nav.skip": {
       "en": "Skip to content",
@@ -68,12 +68,24 @@
       "ro": "Fă partea de sus galbenă"
     },
     "hero.title": {
-      "en": "The browser<br>that knows<br><em>the way.</em>",
-      "ro": "Browserul<br>care știe<br><em>drumul.</em>"
+      "en": "A dual-engine,<br>AI-native<br>browser.",
+      "ro": "Un browser cu<br>două motoare<br>și AI integrat."
     },
-    "hero.lede": {
-      "en": "Murshid is a Chromium browser with <strong>WebBrain</strong> inside. Ask about the page in front of you, or hand it a task. It reads, clicks and types in your own tabs while you watch, and runs on the AI plans you already pay for.",
-      "ro": "Murshid este un browser Chromium cu <strong>WebBrain</strong> în el. Întreabă despre pagina din fața ta sau încredințează-i o sarcină. Citește, dă click și tastează în filele tale în timp ce privești, și rulează pe planurile de AI pe care le ai deja."
+    "hero.session.title": {
+      "en": "Session sharing",
+      "ro": "Sesiune partajată"
+    },
+    "hero.session.text": {
+      "en": "Let WebBrain use your Chromium session to read signed-in pages on sites you choose.",
+      "ro": "WebBrain poate folosi sesiunea ta Chromium pentru a citi pagini care cer autentificare pe site-urile alese."
+    },
+    "hero.view.title": {
+      "en": "View with Blood",
+      "ro": "Vezi cu Blood"
+    },
+    "hero.view.text": {
+      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
+      "ro": "Continuă să navighezi pe același site în Blood Browser cu sesiunea din Chromium. Poți trece oricând la modul vizitator."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -92,8 +104,12 @@
       "ro": "Obține Murshid"
     },
     "hero.meet": {
-      "en": "Meet WebBrain",
-      "ro": "Descoperă WebBrain"
+      "en": "How the engines work",
+      "ro": "Cum funcționează motoarele"
+    },
+    "engines.preview": {
+      "en": "Blood Browser is available from source. The current installers use Chromium only.",
+      "ro": "Blood Browser este disponibil prin rularea din codul sursă. Instalatoarele actuale folosesc doar Chromium."
     },
     "hero.arcLink": {
       "en": "Switching from Arc?",
@@ -128,12 +144,12 @@
       "ro": "Ce poartă călăuzul"
     },
     "carries.title": {
-      "en": "A whole browser,<br><em>and a mind for it.</em>",
-      "ro": "Un browser complet,<br><em>și o minte pentru el.</em>"
+      "en": "Check the source.<br><em>Keep your place.</em>",
+      "ro": "Verifică sursa.<br><em>Continuă să citești.</em>"
     },
     "carries.lede": {
-      "en": "Organize your tabs and ask WebBrain for help without leaving the page.",
-      "ro": "Îți organizezi filele și ceri ajutor de la WebBrain fără să părăsești pagina."
+      "en": "Reading a news story in Chromium? Ask WebBrain to check a figure against the original report. Blood Browser can read it on a public site you approve while you stay on the article.",
+      "ro": "Citești o știre în Chromium? Cere-i lui WebBrain să compare o cifră cu raportul original. Cât timp citești articolul, Blood Browser poate consulta raportul pe un site public aprobat de tine."
     },
     "card1.num": {
       "en": "#1 Browse",
@@ -744,24 +760,24 @@
       "ro": "Acasă"
     },
     "footer.short": {
-      "en": "GPL-3.0-or-later · Open source Chromium browser with WebBrain built in.",
-      "ro": "GPL-3.0-or-later · Browser Chromium open source cu WebBrain inclus."
+      "en": "GPL-3.0-or-later · A dual-engine, AI-native browser",
+      "ro": "GPL-3.0-or-later · Un browser cu două motoare, conceput pentru inteligența artificială"
     },
     "docs.meta.title": {
-      "en": "Murshid Docs — Layouts, ⌘T WebBrain, Adblock &amp; Local MCP",
-      "ro": "Documentația Murshid — Aspecte, ⌘T WebBrain, Adblock &amp; MCP local"
+      "en": "Murshid Docs — Chromium, Blood Browser, WebBrain &amp; MCP",
+      "ro": "Documentația Murshid — Chromium, Blood Browser, WebBrain &amp; MCP"
     },
     "docs.meta.description": {
-      "en": "Complete guide to Murshid: switching between Classic Chrome and Arc Sidebar, WebBrain in ⌘T, Tab Sleeping, HTTPS-Only, Adblock modes, and connecting external agents via Local MCP (--mcp).",
-      "ro": "Ghid complet Murshid: comutare între Chrome clasic și bara laterală Arc, WebBrain în ⌘T, file în repaus, Doar HTTPS, moduri Adblock și conectarea agenților externi prin MCP local (--mcp)."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "ro": "Navighează cu Chromium sau Blood Browser. Alege site-urile pe care WebBrain le poate citi folosind sesiunea ta din Chromium."
     },
     "docs.meta.og.title": {
       "en": "Murshid Docs &amp; Agent Guide",
       "ro": "Documentația Murshid &amp; ghid pentru agenți"
     },
     "docs.meta.og.description": {
-      "en": "Classic Chrome or Arc Sidebar, WebBrain inside ⌘T, Strict Adblock, HTTPS-Only, and local Unix-socket MCP control.",
-      "ro": "Chrome clasic sau bara laterală Arc, WebBrain în ⌘T, Adblock strict, Doar HTTPS și control MCP prin socket Unix local."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "ro": "Navighează cu Chromium sau Blood Browser. Alege site-urile pe care WebBrain le poate citi folosind sesiunea ta din Chromium."
     },
     "docs.hero.eyebrow": {
       "en": "Reference &amp; Agents",
@@ -772,8 +788,8 @@
       "ro": "Interiorul <em>Murshid.</em>"
     },
     "docs.hero.lede": {
-      "en": "How Murshid combines familiar Chromium browsing, optional Arc workspaces, <code>⌘T</code> WebBrain integration, built-in protection, and opt-in Local MCP control for external agents.",
-      "ro": "Cum combină Murshid navigarea Chromium familiară, spațiile de lucru Arc opționale, integrarea WebBrain în <code>⌘T</code>, protecția inclusă și controlul MCP local opt-in pentru agenți externi."
+      "en": "Browse in <strong>Chromium</strong> or <strong>Blood Browser</strong>. Choose which sites WebBrain can read with your Chromium session.",
+      "ro": "Navighează cu <strong>Chromium</strong> sau <strong>Blood Browser</strong>. Alege site-urile pe care WebBrain le poate citi folosind sesiunea ta din Chromium."
     },
     "docs.hero.ctaMcp": {
       "en": "Local MCP setup",
@@ -810,6 +826,42 @@
     "docs.toc.shortcuts": {
       "en": "Keyboard shortcuts",
       "ro": "Scurtături de tastatură"
+    },
+    "engines.chromium": {
+      "en": "Sign in to a trusted site in a regular Chromium tab.",
+      "ro": "Autentifică-te pe un site de încredere într-o filă obișnuită din Chromium."
+    },
+    "engines.view": {
+      "en": "Click <strong>Blood</strong> to keep browsing with that site's Chromium cookies and <code>localStorage</code>. Changes sync both ways. Signing out in one engine can sign you out of both. Some sites may still ask you to sign in. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "ro": "Apasă <strong>Blood</strong> ca să continui cu modulele cookie și datele <code>localStorage</code> ale site-ului din Chromium. Modificările se sincronizează în ambele sensuri. Deconectarea într-un motor te poate deconecta și în celălalt. Unele site-uri pot solicita din nou autentificarea. Apasă <strong>Chromium</strong> pentru a trece la modul <strong>Vizitator</strong>. Alte site-uri și ferestrele Blood noi pornesc în modul vizitator. <strong>Captura filei</strong> arată o copie locală a paginii originale."
+    },
+    "engines.platforms": {
+      "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
+      "ro": "Acest motor experimental nu a trecut printr-un audit de securitate. Folosiți doar site-uri de încredere. Necesită macOS 15 sau mai nou pe Apple silicon ori Linux x64 sau arm64 cu Bubblewrap."
+    },
+    "engines.add": {
+      "en": "In <code>murshid://settings</code>, add <code>https://example.com</code> under Background research. Select Test to see the title and character count.",
+      "ro": "În <code>murshid://settings</code> adăugați <code>https://example.com</code> la Cercetare în fundal. Selectați Testează pentru a vedea titlul și numărul de caractere."
+    },
+    "engines.session": {
+      "en": "Optionally turn on <strong>Use Chromium session</strong> for a site. Chromium sends its cookies with the request and Blood reads the returned HTML offline. Private content may reach your AI provider. Local MCP reads stay signed out.",
+      "ro": "Poți activa <strong>Folosește sesiunea Chromium</strong> pentru un site. Chromium trimite modulele cookie cu cererea, iar Blood citește offline documentul HTML primit. Conținutul privat poate ajunge la furnizorul de IA. MCP local citește fără autentificare."
+    },
+    "engines.ask": {
+      "en": "From a different tab, try <code>/ask Use research_url to read https://example.com/ and tell me which engine you used.</code>",
+      "ro": "Încercați într-o altă filă. <code>/ask Citește https://example.com/ cu research_url și spune-mi ce motor ai folosit.</code>"
+    },
+    "engines.stop": {
+      "en": "Select the stop button next to <strong>Blood</strong> in the address bar to cancel all current Blood reads.",
+      "ro": "Apasă butonul de oprire de lângă <strong>Blood</strong> din bara de adrese pentru a anula toate citirile în curs."
+    },
+    "engines.route": {
+      "en": "WebBrain can use Blood for <code>research_url</code> on that exact HTTPS site. Approved local MCP clients can use <code>research_read</code>. Leave out query strings and fragments. Remove the site to stop reads and revoke access.",
+      "ro": "WebBrain poate folosi Blood pentru <code>research_url</code> pe acest site HTTPS. Clienții MCP locali aprobați pot apela <code>research_read</code>. Omiteți parametrii de interogare și fragmentul din adresă. Eliminați site-ul pentru a opri citirile și a revoca accesul."
+    },
+    "engines.failure": {
+      "en": "Other WebBrain research uses Chromium. If a Blood read fails, Murshid reports the failure without retrying with your session.",
+      "ro": "Pentru alte cercetări, WebBrain folosește Chromium. Dacă citirea cu Blood eșuează, Murshid raportează eroarea fără să reîncerce prin sesiunea dvs."
     },
     "docs.layouts.num": {
       "en": "01 · Arrangement",
@@ -944,8 +996,8 @@
       "ro": "<strong>Control Stop vizibil:</strong> acțiunile care modifică ceva ridică o pastilă flotantă <em>“&lt;Agent&gt; is using Murshid”</em> cu un buton <strong>Stop</strong> imediat."
     },
     "docs.mcp.toolsTitle": {
-      "en": "Exposed MCP tools (19)",
-      "ro": "Instrumente MCP expuse (19)"
+      "en": "Exposed MCP tools (20)",
+      "ro": "Instrumente MCP expuse (20)"
     },
     "docs.keys.num": {
       "en": "06 · Reference",

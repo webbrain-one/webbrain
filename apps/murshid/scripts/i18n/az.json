@@ -4,20 +4,20 @@
   "locale": "az_AZ",
   "strings": {
     "meta.title": {
-      "en": "Murshid (Development Preview) — the browser that knows the way",
-      "az": "Murshid (Tərtibat Önizləməsi) — yolu bilən brauzer"
+      "en": "Murshid — A dual-engine, AI-native browser",
+      "az": "Murshid — Süni intellekt üçün hazırlanmış iki mühərrikli brauzer"
     },
     "meta.description": {
-      "en": "Development preview. Murshid is a Chromium browser with the WebBrain agent built in: ask about any page, hand it a task, and let your own AI plans run it from the system tray. Open source.",
-      "az": "Tərtibat önizləməsi. Murshid, içərisinə WebBrain agenti qurulmuş Chromium brauzeridir: istənilən səhifə haqqında soruşun, ona tapşırıq verin və sistem tepsisindəki öz süni intellekt abunəliklərinizin işi aparmasına imkan verin. Açıq mənbə."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "az": "Chromium və ya Blood Browser ilə gəzin. WebBrain-in Chromium sessiyanızla oxuya biləcəyi saytları seçin."
     },
     "meta.og.title": {
-      "en": "Murshid — the browser that knows the way",
-      "az": "Murshid — yolu bilən brauzer"
+      "en": "Murshid — A dual-engine, AI-native browser",
+      "az": "Murshid — Süni intellekt üçün hazırlanmış iki mühərrikli brauzer"
     },
     "meta.og.description": {
-      "en": "A Chromium browser with WebBrain built in. Ask, plan, act — in your own tabs.",
-      "az": "WebBrain qurulmuş bir Chromium brauzeri. Soruşun, planlaşdırın, hərəkət edin — öz sekmələrinizdə."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "az": "Chromium və ya Blood Browser ilə gəzin. WebBrain-in Chromium sessiyanızla oxuya biləcəyi saytları seçin."
     },
     "nav.skip": {
       "en": "Skip to content",
@@ -68,12 +68,24 @@
       "az": "Yuxarı hissəni sarı et"
     },
     "hero.title": {
-      "en": "The browser<br>that knows<br><em>the way.</em>",
-      "az": "<em>Yolu</em> bilən<br>brauzer."
+      "en": "A dual-engine,<br>AI-native<br>browser.",
+      "az": "İki mühərrikli,<br>süni intellektli<br>brauzer."
     },
-    "hero.lede": {
-      "en": "Murshid is a Chromium browser with <strong>WebBrain</strong> inside. Ask about the page in front of you, or hand it a task. It reads, clicks and types in your own tabs while you watch, and runs on the AI plans you already pay for.",
-      "az": "Murshid, içərisində <strong>WebBrain</strong> olan bir Chromium brauzeridir. Qarşınızdakı səhifə haqqında soruşun və ya ona tapşırıq verin. Siz izləyərkən öz sekmələrinizdə oxuyur, klikləyir və yazır; üstəlik artıq ödədiyiniz süni intellekt abunəlikləri ilə işləyir."
+    "hero.session.title": {
+      "en": "Session sharing",
+      "az": "Sessiya paylaşımı"
+    },
+    "hero.session.text": {
+      "en": "Let WebBrain use your Chromium session to read signed-in pages on sites you choose.",
+      "az": "WebBrain seçdiyiniz saytlarda Chromium sessiyanızla hesabınızdakı səhifələri oxuya bilər."
+    },
+    "hero.view.title": {
+      "en": "View with Blood",
+      "az": "Blood ilə bax"
+    },
+    "hero.view.text": {
+      "en": "Keep browsing the same site in Blood Browser with your Chromium session. Switch to Guest whenever you like.",
+      "az": "Chromium sessiyanızla eyni saytda Blood Browser ilə gəzməyə davam edin. İstədiyiniz vaxt qonaq rejiminə keçin."
     },
     "hero.get.win": {
       "en": "Download for Windows",
@@ -92,8 +104,12 @@
       "az": "<span lang=\"en\">Murshid</span>'i yükləyin"
     },
     "hero.meet": {
-      "en": "Meet WebBrain",
-      "az": "<span lang=\"en\">WebBrain</span> ilə tanış olun"
+      "en": "How the engines work",
+      "az": "İki mühərrik necə işləyir?"
+    },
+    "engines.preview": {
+      "en": "Blood Browser is available from source. The current installers use Chromium only.",
+      "az": "Blood Browser mənbə kodundan işləyir. Hazırkı quraşdırma paketlərində yalnız Chromium var."
     },
     "hero.arcLink": {
       "en": "Switching from Arc?",
@@ -128,12 +144,12 @@
       "az": "Rehbərin daşıdıqları"
     },
     "carries.title": {
-      "en": "A whole browser,<br><em>and a mind for it.</em>",
-      "az": "Tam bir brauzer,<br><em>bir də onun ağlı.</em>"
+      "en": "Check the source.<br><em>Keep your place.</em>",
+      "az": "Mənbəni yoxlayın.<br><em>Oxumağa davam edin.</em>"
     },
     "carries.lede": {
-      "en": "Organize your tabs and ask WebBrain for help without leaving the page.",
-      "az": "Vərəqlərinizi qaydaya salın və elə açdığınız səhifədə WebBrain-dən kömək alın."
+      "en": "Reading a news story in Chromium? Ask WebBrain to check a figure against the original report. Blood Browser can read it on a public site you approve while you stay on the article.",
+      "az": "Chromium-da xəbər oxuyursunuz? WebBrain-dən bir rəqəmi ilkin hesabatla müqayisə etməsini istəyin. Siz xəbəri oxuyarkən Blood Browser icazə verdiyiniz açıq saytdakı hesabatı oxuya bilər."
     },
     "card1.num": {
       "en": "#1 Browse",
@@ -744,24 +760,24 @@
       "az": "Ana səhifə"
     },
     "footer.short": {
-      "en": "GPL-3.0-or-later · Open source Chromium browser with WebBrain built in.",
-      "az": "GPL-3.0-or-later · WebBrain quraşdırılmış açıq mənbəli Chromium brauzeri."
+      "en": "GPL-3.0-or-later · A dual-engine, AI-native browser",
+      "az": "GPL-3.0-or-later · Süni intellekt üçün hazırlanmış iki mühərrikli brauzer"
     },
     "docs.meta.title": {
-      "en": "Murshid Docs — Layouts, ⌘T WebBrain, Adblock &amp; Local MCP",
-      "az": "Murshid Sənədləri — Düzülüşlər, ⌘T WebBrain, Reklam Bloklaması və Yerli MCP"
+      "en": "Murshid Docs — Chromium, Blood Browser, WebBrain &amp; MCP",
+      "az": "Murshid Sənədləri — Chromium, Blood Browser, WebBrain &amp; MCP"
     },
     "docs.meta.description": {
-      "en": "Complete guide to Murshid: switching between Classic Chrome and Arc Sidebar, WebBrain in ⌘T, Tab Sleeping, HTTPS-Only, Adblock modes, and connecting external agents via Local MCP (--mcp).",
-      "az": "Murshid bələdçisi: Klassik Chrome və Arc Yan Paneli, ⌘T-də WebBrain, Vərəq Yuxusu, Yalnız HTTPS, Reklam Bloklaması və Yerel MCP (--mcp)."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "az": "Chromium və ya Blood Browser ilə gəzin. WebBrain-in Chromium sessiyanızla oxuya biləcəyi saytları seçin."
     },
     "docs.meta.og.title": {
       "en": "Murshid Docs &amp; Agent Guide",
       "az": "Murshid Sənədləri və Agent Bələdçisi"
     },
     "docs.meta.og.description": {
-      "en": "Classic Chrome or Arc Sidebar, WebBrain inside ⌘T, Strict Adblock, HTTPS-Only, and local Unix-socket MCP control.",
-      "az": "Klassik Chrome və ya Arc Yan Paneli, ⌘T içində WebBrain, Sərt Reklam Bloklaması, Yalnız HTTPS və yerli MCP idarəsi."
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "az": "Chromium və ya Blood Browser ilə gəzin. WebBrain-in Chromium sessiyanızla oxuya biləcəyi saytları seçin."
     },
     "docs.hero.eyebrow": {
       "en": "Reference &amp; Agents",
@@ -772,8 +788,8 @@
       "az": "Murshid-in <em>daxili.</em>"
     },
     "docs.hero.lede": {
-      "en": "How Murshid combines familiar Chromium browsing, optional Arc workspaces, <code>⌘T</code> WebBrain integration, built-in protection, and opt-in Local MCP control for external agents.",
-      "az": "Murshid-in tanış Chromium gəzintisini, seçimli Arc iş məkanlarını, <code>⌘T</code> WebBrain inteqrasiyasını, quraşdırılmış müdafiəni və xarici agentlər üçün yerli MCP nəzarətini necə birləşdirdiyi."
+      "en": "Browse in <strong>Chromium</strong> or <strong>Blood Browser</strong>. Choose which sites WebBrain can read with your Chromium session.",
+      "az": "<strong>Chromium</strong> və ya <strong>Blood Browser</strong> ilə gəzin. WebBrain-in Chromium sessiyanızla oxuya biləcəyi saytları seçin."
     },
     "docs.hero.ctaMcp": {
       "en": "Local MCP setup",
@@ -810,6 +826,42 @@
     "docs.toc.shortcuts": {
       "en": "Keyboard shortcuts",
       "az": "Klaviatura qısayolları"
+    },
+    "engines.chromium": {
+      "en": "Sign in to a trusted site in a regular Chromium tab.",
+      "az": "Adi Chromium vərəqində etibar etdiyiniz sayta daxil olun."
+    },
+    "engines.view": {
+      "en": "Click <strong>Blood</strong> to keep browsing with that site's Chromium cookies and <code>localStorage</code>. Changes sync both ways. Signing out in one engine can sign you out of both. Some sites may still ask you to sign in. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "az": "Həmin saytın Chromium kukiləri və <code>localStorage</code> məlumatları ilə gəzməyə davam etmək üçün <strong>Blood</strong> düyməsinə basın. Dəyişikliklər hər iki istiqamətdə sinxronlaşdırılır. Bir mühərrikdə hesabdan çıxsanız, digərində də sessiya bağlana bilər. Bəzi saytlar yenidən giriş tələb edə bilər. <strong>Chromium</strong> düyməsi ilə <strong>Qonaq</strong> rejiminə keçin. Digər saytlar və yeni Blood pəncərələri qonaq rejimində açılır. <strong>Vərəqin görüntüsü</strong> ilkin səhifənin yerli surətini göstərir."
+    },
+    "engines.platforms": {
+      "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
+      "az": "Bu eksperimental mühərrik təhlükəsizlik auditindən keçməyib. Yalnız etibarlı saytlardan istifadə edin. Apple silicon üzərində macOS 15 və ya daha yeni versiya, yaxud Bubblewrap quraşdırılmış x64 və ya arm64 Linux tələb olunur."
+    },
+    "engines.add": {
+      "en": "In <code>murshid://settings</code>, add <code>https://example.com</code> under Background research. Select Test to see the title and character count.",
+      "az": "<code>murshid://settings</code> səhifəsində Arxa planda araşdırma bölməsinə <code>https://example.com</code> əlavə edin. Başlığı və simvol sayını görmək üçün Sına düyməsini basın."
+    },
+    "engines.session": {
+      "en": "Optionally turn on <strong>Use Chromium session</strong> for a site. Chromium sends its cookies with the request and Blood reads the returned HTML offline. Private content may reach your AI provider. Local MCP reads stay signed out.",
+      "az": "İstəsəniz sayt üçün <strong>Chromium sessiyasından istifadə et</strong> seçimini açın. Chromium sorğunu kukilərinizlə göndərir, Blood isə HTML-i oflayn oxuyur. Şəxsi məzmun süni intellekt provayderinə çata bilər. Yerli MCP sessiyasız oxuyur."
+    },
+    "engines.ask": {
+      "en": "From a different tab, try <code>/ask Use research_url to read https://example.com/ and tell me which engine you used.</code>",
+      "az": "Başqa vərəqdə bunu sınayın. <code>/ask https://example.com/ səhifəsini research_url ilə oxu və hansı mühərrikdən istifadə etdiyini söylə.</code>"
+    },
+    "engines.stop": {
+      "en": "Select the stop button next to <strong>Blood</strong> in the address bar to cancel all current Blood reads.",
+      "az": "Bütün cari oxumaları dayandırmaq üçün ünvan sətrində <strong>Blood</strong> yazısının yanındakı dayandır düyməsinə basın."
+    },
+    "engines.route": {
+      "en": "WebBrain can use Blood for <code>research_url</code> on that exact HTTPS site. Approved local MCP clients can use <code>research_read</code>. Leave out query strings and fragments. Remove the site to stop reads and revoke access.",
+      "az": "WebBrain həmin HTTPS saytında <code>research_url</code> üçün Blood istifadə edə bilər. Təsdiqlənmiş yerli MCP müştəriləri <code>research_read</code> çağıra bilər. Ünvana sorğu və fraqment əlavə etməyin. Saytı silməklə oxunuşları dayandırın və icazəni ləğv edin."
+    },
+    "engines.failure": {
+      "en": "Other WebBrain research uses Chromium. If a Blood read fails, Murshid reports the failure without retrying with your session.",
+      "az": "Digər araşdırmalar üçün WebBrain Chromium-dan istifadə edir. Blood oxuya bilmədikdə Murshid xətanı bildirir və sessiyanızla yenidən cəhd etmir."
     },
     "docs.layouts.num": {
       "en": "01 · Arrangement",
@@ -944,8 +996,8 @@
       "az": "<strong>Görünən Dayandır düyməsi:</strong> dəyişdirici əməllər <em>“&lt;Agent&gt; is using Murshid”</em> yazısı və <strong>Dayandır</strong> düyməli üzən bildiriş göstərir."
     },
     "docs.mcp.toolsTitle": {
-      "en": "Exposed MCP tools (19)",
-      "az": "Mövcud MCP alətləri (19)"
+      "en": "Exposed MCP tools (20)",
+      "az": "Mövcud MCP alətləri (20)"
     },
     "docs.keys.num": {
       "en": "06 · Reference",

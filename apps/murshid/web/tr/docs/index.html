@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Murshid Belgeleri — Düzenler, ⌘T WebBrain, Reklam Engelleyici ve Yerel MCP</title>
-<meta name="description" content="Murshid kapsamlı kılavuzu: Klasik Chrome ve Arc Kenar Çubuğu geçişi, ⌘T'de WebBrain, Sekme Uyutma, Yalnızca HTTPS, Reklam Engelleme modları ve Yerel MCP (--mcp) kurulumu.">
+<title>Murshid Belgeleri — Chromium, Blood Browser, WebBrain &amp; MCP</title>
+<meta name="description" content="Chromium veya Blood Browser ile gezinin. WebBrain’in hangi sitelerde Chromium oturumunuzu kullanabileceğini siz seçin.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   try {
@@ -16,7 +16,7 @@
   } catch {}
 </script>
 <meta property="og:title" content="Murshid Belgeleri ve Ajan Kılavuzu">
-<meta property="og:description" content="Klasik Chrome veya Arc Kenar Çubuğu, ⌘T içinde WebBrain, Katı Reklam Engelleyici, Yalnızca HTTPS ve yerel Unix soketi MCP kontrolü.">
+<meta property="og:description" content="Chromium veya Blood Browser ile gezinin. WebBrain’in hangi sitelerde Chromium oturumunuzu kullanabileceğini siz seçin.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/tr/docs/">
@@ -103,7 +103,7 @@
   <div class="subhero-inner">
     <p class="eyebrow">Başvuru ve Ajanlar</p>
     <h1 id="docs-hero-title">Murshid'in <em>içi.</em></h1>
-    <p class="lede">Murshid'in alışıldık Chromium gezintisini, isteğe bağlı Arc çalışma alanlarını, <code>⌘T</code> WebBrain entegrasyonunu, yerleşik korumayı ve dış ajanlar için yerel MCP kontrolünü nasıl birleştirdiğini görün.</p>
+    <p class="lede"><strong>Chromium</strong> veya <strong>Blood Browser</strong> ile gezinin. WebBrain’in hangi sitelerde Chromium oturumunuzu kullanabileceğini siz seçin.</p>
     <div class="cta">
       <a class="button" href="#mcp"><span>Yerel <span lang="en">MCP</span> kurulumu</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="../arc/"><span lang="en">Arc</span>'tan mı geçiyorsunuz?</a>
@@ -117,6 +117,7 @@
   <aside class="docs-toc" aria-label="Documentation sections">
     <h2>İçindekiler</h2>
     <ul>
+      <li><a href="#engines">İki motor nasıl çalışır?</a></li>
       <li><a href="#layouts">Chrome ve Arc düzenleri</a></li>
       <li><a href="#command-bar">Komut çubuğu ve WebBrain</a></li>
       <li><a href="#tabs">Sekmeler, Uyutma, Peek ve Boost</a></li>
@@ -127,6 +128,24 @@
   </aside>
 
   <div class="docs-main">
+    <section class="doc-card" id="engines">
+      <h2>İki motor nasıl çalışır?</h2>
+      <p><a href="../#source">Blood Browser’ı kaynak koddan deneyebilirsiniz. Mevcut kurulum paketlerinde yalnızca Chromium var.</a></p>
+      <h3 lang="en">Chromium</h3>
+      <p>Normal bir Chromium sekmesinde güvendiğiniz bir siteye giriş yapın.</p>
+      <h3 lang="en">Blood Browser</h3>
+      <p id="view-with-blood">Aynı sitenin Chromium çerezleri ve <code>localStorage</code> verileriyle gezinmeye devam etmek için <strong>Blood</strong> düğmesine tıklayın. Değişiklikler iki yönlü eşitlenir. Bir motorda çıkış yaparsanız diğerinde de oturumunuz kapanabilir. Bazı siteler yeniden giriş isteyebilir. <strong>Chromium</strong> düğmesine tıklayarak <strong>Misafir</strong> moduna geçebilirsiniz. Diğer siteler ve yeni Blood pencereleri misafir olarak açılır. <strong>Sekme görüntüsü</strong>, ilk sayfanın yerel kopyasını gösterir.</p>
+      <p>Bu deneysel motor henüz güvenlik denetiminden geçmedi. Yalnızca güvendiğiniz siteleri ekleyin. Apple Silicon üzerinde macOS 15 ve üzeri veya Bubblewrap yüklü x64 ya da arm64 Linux gerekir.</p>
+      <ol>
+        <li><code>murshid://settings</code> sayfasında Arka planda araştırma bölümüne <code>https://example.com</code> adresini ekleyin. Başlığı ve karakter sayısını görmek için Dene’ye basın.</li>
+        <li id="session-sharing">Dilerseniz site için <strong>Chromium oturumunu kullan</strong> seçeneğini açın. Chromium isteği çerezlerinizle gönderir. Blood dönen HTML’i çevrimdışı okur. Özel içerik yapay zekâ sağlayıcınıza gönderilebilir. Yerel MCP okumaları oturum kullanmaz.</li>
+        <li>Başka bir sekmede adres çubuğuna <code>/ask https://example.com/ sayfasını research_url ile oku ve hangi motoru kullandığını söyle.</code> yazın.</li>
+        <li>Devam eden tüm <strong>Blood</strong> okumalarını iptal etmek için adres çubuğunda Blood yazısının yanındaki durdur düğmesine basın.</li>
+        <li>WebBrain bu HTTPS sitesinde <code>research_url</code> için Blood kullanabilir. Onaylı yerel MCP istemcileri <code>research_read</code> çağırabilir. Adrese sorgu veya sayfa içi bağlantı eklemeyin. Siteyi listeden kaldırmak okumaları durdurur ve izni iptal eder.</li>
+      </ol>
+      <p>WebBrain diğer araştırmalarda Chromium’u kullanır. Blood sayfayı okuyamazsa Murshid hatayı bildirir. Açık oturumunuzla yeniden deneme yapmaz.</p>
+    </section>
+
     <section class="doc-card" id="layouts">
       <p class="num">01 · Düzen</p>
       <h2>Klasik Chrome veya Arc Kenar Çubuğu</h2>
@@ -194,10 +213,10 @@
         <li><strong>Görünür Durdur denetimi:</strong> değişiklik yapan eylemler anında <strong>Durdur</strong> düğmeli yüzer <em>“&lt;Agent&gt; is using Murshid”</em> rozeti gösterir.</li>
       </ul>
 
-      <h3>Sunulan MCP araçları (19)</h3>
+      <h3>Sunulan MCP araçları (20)</h3>
       <ul class="tool-pills">
         <li>tabs_list</li><li>tab_open</li><li>tab_focus</li><li>tab_close</li><li>tab_move</li><li>group_create</li>
-        <li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
+        <li>research_read</li><li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
         <li>page_screenshot</li><li>page_console</li><li>page_network</li><li>page_batch</li><li>permissions_pending</li>
         <li>page_eval</li><li>history_search</li>
       </ul>
@@ -242,7 +261,7 @@
       <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
       <a href="https://webbrain.one/privacy">Gizlilik</a>
     </nav>
-    <p>GPL-3.0-or-later · WebBrain yerleşik açık kaynaklı Chromium tarayıcısı.</p>
+    <p>GPL-3.0-or-later · Yapay zekâ için tasarlanmış çift motorlu tarayıcı</p>
   </div>
 </footer>
 

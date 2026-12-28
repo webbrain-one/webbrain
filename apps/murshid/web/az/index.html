@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Murshid (Tərtibat Önizləməsi) — yolu bilən brauzer</title>
-<meta name="description" content="Tərtibat önizləməsi. Murshid, içərisinə WebBrain agenti qurulmuş Chromium brauzeridir: istənilən səhifə haqqında soruşun, ona tapşırıq verin və sistem tepsisindəki öz süni intellekt abunəliklərinizin işi aparmasına imkan verin. Açıq mənbə.">
+<title>Murshid — Süni intellekt üçün hazırlanmış iki mühərrikli brauzer</title>
+<meta name="description" content="Chromium və ya Blood Browser ilə gəzin. WebBrain-in Chromium sessiyanızla oxuya biləcəyi saytları seçin.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   // The top of the page is yellow unless this visitor chose red with the
@@ -17,8 +17,8 @@
     }
   } catch {}
 </script>
-<meta property="og:title" content="Murshid — yolu bilən brauzer">
-<meta property="og:description" content="WebBrain qurulmuş bir Chromium brauzeri. Soruşun, planlaşdırın, hərəkət edin — öz sekmələrinizdə.">
+<meta property="og:title" content="Murshid — Süni intellekt üçün hazırlanmış iki mühərrikli brauzer">
+<meta property="og:description" content="Chromium və ya Blood Browser ilə gəzin. WebBrain-in Chromium sessiyanızla oxuya biləcəyi saytları seçin.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/az/">
@@ -29,8 +29,8 @@
 <meta property="og:image:alt" content="Murshid">
 <meta property="og:locale" content="az_AZ">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Murshid — yolu bilən brauzer">
-<meta name="twitter:description" content="WebBrain qurulmuş bir Chromium brauzeri. Soruşun, planlaşdırın, hərəkət edin — öz sekmələrinizdə.">
+<meta name="twitter:title" content="Murshid — Süni intellekt üçün hazırlanmış iki mühərrikli brauzer">
+<meta name="twitter:description" content="Chromium və ya Blood Browser ilə gəzin. WebBrain-in Chromium sessiyanızla oxuya biləcəyi saytları seçin.">
 <meta name="twitter:image" content="https://murshid.one/art/murshid-social.png">
 <meta name="twitter:image:alt" content="Murshid">
 <link rel="canonical" href="https://murshid.one/az/">
@@ -125,12 +125,22 @@
   <div class="hero-rays" aria-hidden="true"></div>
 
   <div class="hero-copy">
-    <h1 id="hero-title"><em>Yolu</em> bilən<br>brauzer.</h1>
-    <p class="lede">Murshid, içərisində <strong>WebBrain</strong> olan bir Chromium brauzeridir. Qarşınızdakı səhifə haqqında soruşun və ya ona tapşırıq verin. Siz izləyərkən öz sekmələrinizdə oxuyur, klikləyir və yazır; üstəlik artıq ödədiyiniz süni intellekt abunəlikləri ilə işləyir.</p>
+    <h1 id="hero-title">İki mühərrikli,<br>süni intellektli<br>brauzer.</h1>
+    <div class="engine-features">
+      <a href="docs/#session-sharing">
+        <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg><span>Sessiya paylaşımı</span></h2>
+        <p>WebBrain seçdiyiniz saytlarda Chromium sessiyanızla hesabınızdakı səhifələri oxuya bilər.</p>
+      </a>
+      <a href="docs/#view-with-blood">
+        <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C10 6 4 10 4 14a8 8 0 0 0 16 0C20 10 14 6 12 2ZM8 14q0 3 4 4"/></svg><span>Blood ilə bax</span></h2>
+        <p>Chromium sessiyanızla eyni saytda Blood Browser ilə gəzməyə davam edin. İstədiyiniz vaxt qonaq rejiminə keçin.</p>
+      </a>
+    </div>
     <div class="cta">
       <a class="button" href="#get" data-get data-win="Windows üçün yükləyin" data-mac="macOS üçün yükləyin" data-linux="Linux üçün yükləyin"><span><span lang="en">Murshid</span>'i yükləyin</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
-      <a class="button ghost" href="https://webbrain.one"><span lang="en">WebBrain</span> ilə tanış olun</a>
+      <a class="button ghost" href="docs/#engines">İki mühərrik necə işləyir?</a>
     </div>
+    <p class="preview-note"><a href="#source">Blood Browser mənbə kodundan işləyir. Hazırkı quraşdırma paketlərində yalnız Chromium var.</a></p>
     <p class="hero-note">
       <a href="arc/">Arc-dan keçirsiniz?</a> · <a href="docs/#mcp">Agentlər üçün yerli MCP</a>
     </p>
@@ -169,8 +179,8 @@
 <section class="carries" id="carries" aria-labelledby="carries-title">
   <header class="section-head">
     <p class="eyebrow">Rehbərin daşıdıqları</p>
-    <h2 id="carries-title">Tam bir brauzer,<br><em>bir də onun ağlı.</em></h2>
-    <p>Vərəqlərinizi qaydaya salın və elə açdığınız səhifədə WebBrain-dən kömək alın.</p>
+    <h2 id="carries-title">Mənbəni yoxlayın.<br><em>Oxumağa davam edin.</em></h2>
+    <p>Chromium-da xəbər oxuyursunuz? WebBrain-dən bir rəqəmi ilkin hesabatla müqayisə etməsini istəyin. Siz xəbəri oxuyarkən Blood Browser icazə verdiyiniz açıq saytdakı hesabatı oxuya bilər.</p>
   </header>
 
   <div class="cards">
@@ -346,7 +356,8 @@
     </article>
   </div>
   <p class="checksums"><a href="../download/SHA256SUMS.txt">SHA-256 yoxlama cəmləri</a></p>
-  <div class="get-source">
+  <div class="get-source" id="source">
+    <p class="source-note"><a href="docs/#engines">Blood Browser mənbə kodundan işləyir. Hazırkı quraşdırma paketlərində yalnız Chromium var.</a></p>
     <div class="get-cta">
       <a class="button crimson" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid"><svg><use href="#i-github"/></svg> <span><span lang="en">GitHub</span>'da mənbə kodu</span></a>
     </div>

@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مستندات Murshid — چیدمان‌ها، ⌘T WebBrain، مسدودساز و MCP محلی</title>
-<meta name="description" content="راهنمای کامل Murshid: جابه‌جایی بین Chrome و Arc، WebBrain در ⌘T، خواب زبانه‌ها، HTTPS-Only، مسدودساز تبلیغات و MCP محلی (--mcp).">
+<title>مستندات Murshid — Chromium, Blood Browser, WebBrain &amp; MCP</title>
+<meta name="description" content="با Chromium یا Blood Browser وب را مرور کنید. انتخاب کنید WebBrain کدام سایت‌ها را با نشست Chromium شما بخواند.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   try {
@@ -16,7 +16,7 @@
   } catch {}
 </script>
 <meta property="og:title" content="مستندات Murshid و راهنمای عامل‌ها">
-<meta property="og:description" content="چیدمان کروم یا Arc، WebBrain درون ⌘T، مسدودساز سخت‌گیرانه، HTTPS-Only و کنترل MCP محلی.">
+<meta property="og:description" content="با Chromium یا Blood Browser وب را مرور کنید. انتخاب کنید WebBrain کدام سایت‌ها را با نشست Chromium شما بخواند.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/fa/docs/">
@@ -103,7 +103,7 @@
   <div class="subhero-inner">
     <p class="eyebrow">مرجع و عامل‌ها</p>
     <h1 id="docs-hero-title">درون <em><span lang="en">Murshid</span>.</em></h1>
-    <p class="lede">چگونه Murshid مرور آشنای کرومیوم، فضاهای اختیاری Arc، یکپارچگی <code>⌘T</code> با WebBrain، حفاظت داخلی و کنترل MCP محلی را ترکیب می‌کند.</p>
+    <p class="lede">با <strong>Chromium</strong> یا <strong>Blood Browser</strong> وب را مرور کنید. انتخاب کنید WebBrain کدام سایت‌ها را با نشست Chromium شما بخواند.</p>
     <div class="cta">
       <a class="button" href="#mcp"><span>راه‌اندازی <span lang="en">MCP</span> محلی</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="../arc/">از <span lang="en">Arc</span> مهاجرت می‌کنید؟</a>
@@ -117,6 +117,7 @@
   <aside class="docs-toc" aria-label="Documentation sections">
     <h2>فهرست</h2>
     <ul>
+      <li><a href="#engines">دو موتور چگونه کار می‌کنند؟</a></li>
       <li><a href="#layouts">چیدمان Chrome و Arc</a></li>
       <li><a href="#command-bar">نوار فرمان و WebBrain</a></li>
       <li><a href="#tabs">زبانه‌ها، خواب، Peek و Boost</a></li>
@@ -127,6 +128,24 @@
   </aside>
 
   <div class="docs-main">
+    <section class="doc-card" id="engines">
+      <h2>دو موتور چگونه کار می‌کنند؟</h2>
+      <p><a href="../#source">نسخهٔ دارای Blood Browser را از کد منبع اجرا کنید. بسته‌های نصب فعلی فقط Chromium دارند.</a></p>
+      <h3 lang="en">Chromium</h3>
+      <p>در یک زبانهٔ عادی Chromium وارد سایتی شوید که به آن اعتماد دارید.</p>
+      <h3 lang="en">Blood Browser</h3>
+      <p id="view-with-blood">روی <strong>Blood</strong> کلیک کنید تا با کوکی‌ها و داده‌های <code>localStorage</code> همان سایت در Chromium به مرور ادامه دهید. تغییرات در هر دو جهت همگام می‌شوند. خروج از حساب در یک موتور ممکن است شما را از موتور دیگر هم خارج کند. برخی سایت‌ها ممکن است دوباره از شما بخواهند وارد شوید. برای رفتن به حالت <strong>مهمان</strong> روی <strong>Chromium</strong> کلیک کنید. سایت‌های دیگر و پنجره‌های جدید Blood در حالت مهمان باز می‌شوند. <strong>تصویر زبانه</strong> نسخه‌ای محلی از صفحهٔ اولیه نشان می‌دهد.</p>
+      <p>این موتور آزمایشی است و هنوز ممیزی امنیتی نشده است. تنها از سایت‌های مورد اعتماد استفاده کنید. به macOS ۱۵ به بالا روی Apple silicon یا Linux با معماری x64 یا arm64 و Bubblewrap نیاز دارید.</p>
+      <ol>
+        <li>در <code>murshid://settings</code> نشانی <code>https://example.com</code> را به بخش «پژوهش در پس‌زمینه» اضافه کنید. برای دیدن عنوان و تعداد نویسه‌ها «آزمایش» را بزنید.</li>
+        <li id="session-sharing">در صورت تمایل <strong>استفاده از نشست Chromium</strong> را برای سایت فعال کنید. Chromium درخواست را با کوکی‌های شما می‌فرستد و Blood سند HTML را آفلاین می‌خواند. ممکن است محتوای خصوصی به ارائه‌دهندهٔ هوش مصنوعی برسد. خواندن محلی MCP بدون ورود است.</li>
+        <li>در زبانه‌ای دیگر امتحان کنید. <code>/ask صفحهٔ https://example.com/ را با research_url بخوان و بگو از کدام موتور استفاده کردی.</code></li>
+        <li>برای لغو تمام خواندن‌های جاری، دکمهٔ توقف کنار <strong>Blood</strong> را در نوار نشانی بزنید.</li>
+        <li>WebBrain می‌تواند در همان سایت HTTPS برای <code>research_url</code> از Blood استفاده کند. کارخواه‌های محلی تأییدشدهٔ MCP می‌توانند <code>research_read</code> را فراخوانی کنند. پرس‌وجو و شناسهٔ بخش را از نشانی بردارید. با حذف سایت، خواندن متوقف و مجوز لغو می‌شود.</li>
+      </ol>
+      <p>WebBrain برای پژوهش‌های دیگر از Chromium استفاده می‌کند. اگر Blood نتواند صفحه را بخواند، Murshid خطا را گزارش می‌کند و با نشست شما دوباره تلاش نمی‌کند.</p>
+    </section>
+
     <section class="doc-card" id="layouts">
       <p class="num">۰۱ · چیدمان</p>
       <h2>کروم کلاسیک یا نوار کناری Arc</h2>
@@ -194,10 +213,10 @@
         <li><strong>دکمه توقف آشکار:</strong> کارهای تغییردهنده صفحه، کپسول شناور <em>«&lt;Agent&gt; در حال استفاده از Murshid»</em> را با دکمه فوری <strong>توقف</strong> نمایش می‌دهند.</li>
       </ul>
 
-      <h3>ابزارهای در دسترس MCP (۱۹)</h3>
+      <h3>ابزارهای در دسترس MCP (۲۰)</h3>
       <ul class="tool-pills">
         <li>tabs_list</li><li>tab_open</li><li>tab_focus</li><li>tab_close</li><li>tab_move</li><li>group_create</li>
-        <li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
+        <li>research_read</li><li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
         <li>page_screenshot</li><li>page_console</li><li>page_network</li><li>page_batch</li><li>permissions_pending</li>
         <li>page_eval</li><li>history_search</li>
       </ul>
@@ -242,7 +261,7 @@
       <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
       <a href="https://webbrain.one/privacy">حریم خصوصی</a>
     </nav>
-    <p><bdi>GPL-3.0-or-later</bdi> · مرورگر متن‌باز <bdi>Chromium</bdi> با <bdi>WebBrain</bdi> یکپارچه.</p>
+    <p><bdi>GPL-3.0-or-later</bdi> · مرورگری با دو موتور، طراحی‌شده برای هوش مصنوعی</p>
   </div>
 </footer>
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
+import { chromium, firefox } from 'playwright';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -89,6 +89,103 @@ test('background canUseInPageOverlayUrl filters restricted browser and store URL
     assert.equal(fn(null), false);
   }
 });
+
+for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
+  test(`${build}: completion effects share the closed overlay without taking focus or dismissing an answer`, async t => {
+    const content = path.join(root, 'src', build, 'src/content');
+    const browser = await engine.launch(engine === chromium && process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
+      ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {});
+    t.after(() => browser.close());
+    const page = await browser.newPage({ viewport: { width: 800, height: 600 }, reducedMotion: 'reduce' });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.clock.install();
+    await page.setContent('<body style="background:white"><input id="draft" value="Page draft"></body>');
+    await page.focus('#draft');
+    await page.evaluate(() => {
+      const attach = Element.prototype.attachShadow;
+      Element.prototype.attachShadow = function (options) {
+        const root = attach.call(this, options);
+        if (this.id === 'webbrain-overlay-host') window.overlayRoot = root;
+        return root;
+      };
+      window.browser = {
+        storage: { local: { get: async () => ({ inPageOverlayEnabled: false }) } },
+        runtime: {
+          onMessage: { addListener(fn) { window.onOverlayMessage = fn; } },
+          sendMessage: async () => ({ ok: true, openOverlay: true, lastAnswer: 'Previous answer' }),
+        },
+      };
+    });
+    await page.addScriptTag({ path: path.join(content, 'completion-effects.js') });
+    await page.addScriptTag({ path: path.join(content, 'overlay-ui.js') });
+    const send = (type, data) => page.evaluate(msg => {
+      let response;
+      window.onOverlayMessage(msg, {}, value => { response = value; });
+      return response;
+    }, { type, ...data });
+    const play = effect => send('WB_COMPLETION_EFFECT', { effect });
+    const host = page.locator('#webbrain-overlay-host');
+    const effects = () => page.evaluate(() => Array.from(
+      window.overlayRoot.querySelectorAll('canvas.completion-confetti'), canvas => canvas.dataset.effect));
+
+    // The display preference for the bar is independent of the motion preference.
+    assert.deepEqual(await play('paper'), { ok: true, shown: false });
+    assert.equal(await host.isVisible(), false);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    assert.deepEqual(await play('paper'), { ok: true, shown: true });
+    assert.deepEqual(await effects(), ['paper']);
+    await page.waitForFunction(() => {
+      const canvas = window.overlayRoot.querySelector('canvas.completion-confetti');
+      return canvas?.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data.some(Boolean);
+    }, null, { timeout: 4000 });
+    assert.deepEqual(await page.evaluate(() => {
+      const canvas = window.overlayRoot.querySelector('canvas.completion-confetti');
+      return {
+        stage: window.__webbrainOverlayUi.getStage(),
+        closed: window.overlayRoot.host.shadowRoot === null,
+        hidden: canvas.getAttribute('aria-hidden'),
+        pointerEvents: getComputedStyle(canvas).pointerEvents,
+        focus: document.activeElement.id,
+        hit: document.elementFromPoint(16, 16)?.id,
+        size: [canvas.clientWidth, canvas.clientHeight],
+      };
+    }), { stage: 'idle', closed: true, hidden: 'true', pointerEvents: 'none', focus: 'draft', hit: 'draft', size: [800, 600] });
+    await send('WB_HIDE_FOR_TOOL_USE');
+    assert.equal(await host.isVisible(), false);
+    await play('random');
+    assert.equal(await host.isVisible(), false, 'A replacement during capture must stay hidden');
+    assert.match((await effects()).join(), /^(paper|stars|fireworks|aurora)$/);
+    await send('WB_SHOW_AFTER_TOOL_USE');
+    assert.equal(await host.isVisible(), true);
+    await page.clock.fastForward(4000);
+    assert.deepEqual(await effects(), []);
+    assert.equal(await host.isVisible(), false);
+
+    // The delayed close of a previous bar must not hide a new effect.
+    await send('WB_OVERLAY_TOGGLE');
+    await send('WB_OVERLAY_DISMISS');
+    await play('stars');
+    await page.clock.fastForward(350);
+    assert.equal(await host.isVisible(), true);
+    await send('WB_OVERLAY_RESUME', { requestId: 'task', question: 'Publish' });
+    await send('WB_OVERLAY_RUN_COMPLETE', { requestId: 'task', ok: true, content: 'Published' });
+    await page.keyboard.insertText('Follow-up draft');
+    await play('fireworks');
+    assert.deepEqual(await effects(), ['fireworks']);
+    await page.clock.fastForward(4000);
+    assert.deepEqual(await effects(), []);
+    assert.equal(await host.isVisible(), true);
+    assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getStage()), 'overlay');
+    assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getFollowupInputValue()), 'Follow-up draft');
+    await play('aurora');
+    assert.deepEqual(await effects(), ['aurora']);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.waitForFunction(() => !window.overlayRoot.querySelector('canvas.completion-confetti'), null, { timeout: 1500 });
+    assert.equal(await host.isVisible(), true);
+    assert.deepEqual(errors, []);
+  });
+}
 
 test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and runs full Bar -> Thinking -> Overlay flow', async () => {
   const overlaySrc = readFileSync(chromeOverlayPath, 'utf8');

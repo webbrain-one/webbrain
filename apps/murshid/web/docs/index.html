@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="docs.meta.title">Murshid Docs — Layouts, ⌘T WebBrain, Adblock &amp; Local MCP</title>
-<meta name="description" data-i18n-content="docs.meta.description" content="Complete guide to Murshid: switching between Classic Chrome and Arc Sidebar, WebBrain in ⌘T, Tab Sleeping, HTTPS-Only, Adblock modes, and connecting external agents via Local MCP (--mcp).">
+<title data-i18n="docs.meta.title">Murshid Docs — Chromium, Blood Browser, WebBrain &amp; MCP</title>
+<meta name="description" data-i18n-content="docs.meta.description" content="Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   try {
@@ -15,7 +15,7 @@
   } catch {}
 </script>
 <meta property="og:title" data-i18n-content="docs.meta.og.title" content="Murshid Docs &amp; Agent Guide">
-<meta property="og:description" data-i18n-content="docs.meta.og.description" content="Classic Chrome or Arc Sidebar, WebBrain inside ⌘T, Strict Adblock, HTTPS-Only, and local Unix-socket MCP control.">
+<meta property="og:description" data-i18n-content="docs.meta.og.description" content="Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/docs/">
@@ -102,7 +102,7 @@
   <div class="subhero-inner">
     <p class="eyebrow" data-i18n="docs.hero.eyebrow">Reference &amp; Agents</p>
     <h1 id="docs-hero-title" data-i18n="docs.hero.title">Inside <em>Murshid.</em></h1>
-    <p class="lede" data-i18n="docs.hero.lede">How Murshid combines familiar Chromium browsing, optional Arc workspaces, <code>⌘T</code> WebBrain integration, built-in protection, and opt-in Local MCP control for external agents.</p>
+    <p class="lede" data-i18n="docs.hero.lede">Browse in <strong>Chromium</strong> or <strong>Blood Browser</strong>. Choose which sites WebBrain can read with your Chromium session.</p>
     <div class="cta">
       <a class="button" href="#mcp"><span data-i18n="docs.hero.ctaMcp">Local MCP setup</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="../arc/" data-i18n="docs.hero.ctaArc">Switching from Arc?</a>
@@ -116,6 +116,7 @@
   <aside class="docs-toc" aria-label="Documentation sections">
     <h2 data-i18n="docs.toc.title">Contents</h2>
     <ul>
+      <li><a href="#engines" data-i18n="hero.meet">How the engines work</a></li>
       <li><a href="#layouts" data-i18n="docs.toc.layouts">Chrome &amp; Arc layouts</a></li>
       <li><a href="#command-bar" data-i18n="docs.toc.command">Command bar &amp; WebBrain</a></li>
       <li><a href="#tabs" data-i18n="docs.toc.tabs">Tabs, Sleep, Peek &amp; Boosts</a></li>
@@ -126,6 +127,24 @@
   </aside>
 
   <div class="docs-main">
+    <section class="doc-card" id="engines">
+      <h2 data-i18n="hero.meet">How the engines work</h2>
+      <p><a href="../#source" data-i18n="engines.preview">Blood Browser is available from source. The current installers use Chromium only.</a></p>
+      <h3 lang="en">Chromium</h3>
+      <p data-i18n="engines.chromium">Sign in to a trusted site in a regular Chromium tab.</p>
+      <h3 lang="en">Blood Browser</h3>
+      <p id="view-with-blood" data-i18n="engines.view">Click <strong>Blood</strong> to keep browsing with that site's Chromium cookies and <code>localStorage</code>. Changes sync both ways. Signing out in one engine can sign you out of both. Some sites may still ask you to sign in. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.</p>
+      <p data-i18n="engines.platforms">This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.</p>
+      <ol>
+        <li data-i18n="engines.add">In <code>murshid://settings</code>, add <code>https://example.com</code> under Background research. Select Test to see the title and character count.</li>
+        <li id="session-sharing" data-i18n="engines.session">Optionally turn on <strong>Use Chromium session</strong> for a site. Chromium sends its cookies with the request and Blood reads the returned HTML offline. Private content may reach your AI provider. Local MCP reads stay signed out.</li>
+        <li data-i18n="engines.ask">From a different tab, try <code>/ask Use research_url to read https://example.com/ and tell me which engine you used.</code></li>
+        <li data-i18n="engines.stop">Select the stop button next to <strong>Blood</strong> in the address bar to cancel all current Blood reads.</li>
+        <li data-i18n="engines.route">WebBrain can use Blood for <code>research_url</code> on that exact HTTPS site. Approved local MCP clients can use <code>research_read</code>. Leave out query strings and fragments. Remove the site to stop reads and revoke access.</li>
+      </ol>
+      <p data-i18n="engines.failure">Other WebBrain research uses Chromium. If a Blood read fails, Murshid reports the failure without retrying with your session.</p>
+    </section>
+
     <section class="doc-card" id="layouts">
       <p class="num" data-i18n="docs.layouts.num">01 · Arrangement</p>
       <h2 data-i18n="docs.layouts.title">Classic Chrome or Arc Sidebar</h2>
@@ -193,10 +212,10 @@
         <li data-i18n="docs.mcp.g4"><strong>Visible Stop control:</strong> mutating actions raise a floating <em>“&lt;Agent&gt; is using Murshid”</em> pill with an immediate <strong>Stop</strong> button.</li>
       </ul>
 
-      <h3 data-i18n="docs.mcp.toolsTitle">Exposed MCP tools (19)</h3>
+      <h3 data-i18n="docs.mcp.toolsTitle">Exposed MCP tools (20)</h3>
       <ul class="tool-pills">
         <li>tabs_list</li><li>tab_open</li><li>tab_focus</li><li>tab_close</li><li>tab_move</li><li>group_create</li>
-        <li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
+        <li>research_read</li><li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
         <li>page_screenshot</li><li>page_console</li><li>page_network</li><li>page_batch</li><li>permissions_pending</li>
         <li>page_eval</li><li>history_search</li>
       </ul>
@@ -241,7 +260,7 @@
       <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
       <a href="https://webbrain.one/privacy" data-i18n="footer.privacy">Privacy</a>
     </nav>
-    <p data-i18n="footer.short">GPL-3.0-or-later · Open source Chromium browser with WebBrain built in.</p>
+    <p data-i18n="footer.short">GPL-3.0-or-later · A dual-engine, AI-native browser</p>
   </div>
 </footer>
 

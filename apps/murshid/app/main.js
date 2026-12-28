@@ -1,8 +1,7 @@
 'use strict';
 
-// Murshid — a Chromium browser (Electron) with WebBrain built in: the WebBrain
-// extension and its new tab page are preinstalled, the WebBrain side panel is
-// part of the window, and WebBrain Companion runs in the system tray.
+// Murshid uses Electron's Chromium for tabs. WebBrain can also read approved
+// sites in Blood Browser, with a separate opt-in for Chromium sessions.
 
 const { app, BrowserWindow, clipboard, ipcMain, nativeImage, session, webContents: allWebContents } = require('electron');
 const fs = require('node:fs');
@@ -22,6 +21,8 @@ if (process.argv.includes('--mcp')) {
 }
 
 const paths = require('./paths');
+const { BloodBrowser, installation } = require('./blood');
+const { openView, closeViews } = require('./blood/view');
 const { Settings, SEARCH_ENGINES, LANGUAGES, searchQueryOf } = require('./settings');
 const i18n = require('./i18n');
 const { History } = require('./history');
@@ -281,6 +282,7 @@ const ctx = {
     w?.scheduleState?.();
   },
   stopAllAgents() {
+    this.blood?.stop();
     this.crx?.detachAllDebuggers?.();
     this.mcp?.abortActive?.();
     for (const timer of this.agentIdleTimers.values()) clearTimeout(timer);
@@ -382,6 +384,12 @@ async function start() {
 
   const ses = session.fromPartition(persist ? PERSISTENT_PARTITION : TEMPORARY_PARTITION);
   ctx.ses = ses;
+  ctx.blood = new BloodBrowser({
+    session: ses,
+    settings: ctx.settings,
+    engine: ses.isPersistent() ? installation(app.isPackaged ? process.resourcesPath : null) : null,
+    onActivity: () => ctx.refreshAllWindows(),
+  });
   if (!ses.isPersistent()) ctx.uiPartition = TEMPORARY_UI_PARTITION;
   ses.setUserAgent(app.userAgentFallback);
   ctx.adblock = new Adblock({ settings: ctx.settings, userData: ctx.userData });
@@ -855,6 +863,12 @@ function installUiIpc() {
       case 'stopAgents':
         ctx.stopAllAgents();
         return null;
+      case 'bloodView':
+        if (w.ui === event.sender && event.senderFrame === event.sender.mainFrame && tab?.id === args[0]) openView(ctx, tab);
+        return null;
+      case 'stopResearch':
+        if (w.ui === event.sender && !w.incognito) ctx.blood.stop();
+        return null;
       case 'resolvePermission':
         return w.resolvePermissionPrompt(args[0], args[1]);
       case 'siteMenu': {
@@ -1150,6 +1164,16 @@ function installPageIpc() {
     if (!url.startsWith('murshid://')) return null;
     const w = ctx.windowForContents(event.sender);
     const tab = w?.tabs.find((t) => t.wc === event.sender);
+    const ownsSettings = tab && !w.incognito && w.sesIsPersistent()
+      && event.senderFrame === event.sender.mainFrame && new URL(url).hostname === 'settings';
+    if (command === 'bloodSite' || command === 'bloodPreview' || command === 'bloodSession') {
+      if (!ownsSettings || w.activeTab !== tab) return null;
+      if (command === 'bloodSite') return ctx.blood.setSite(args[0], args[1]);
+      if (!ctx.blood.sites.includes(args[0])) return null;
+      if (command === 'bloodSession') return ctx.blood.setSession(args[0], args[1]);
+      const page = await ctx.blood.read(args[0], { sourceTabId: tab.id, useSiteSession: true });
+      return page?.text ? { title: page.title, length: page.text.length } : null;
+    }
     if (/^(boost|easel)/.test(command) && (!tab || w.incognito)) return null;
     // Update actions belong only to an owned, top-level Updates page.
     if (['updateStatus', 'checkUpdates', 'downloadUpdate', 'installUpdate'].includes(command)) {
@@ -1168,6 +1192,7 @@ function installPageIpc() {
           incognito: Boolean(w?.incognito),
           version: app.getVersion(),
           chrome: process.versions.chrome,
+          blood: ctx.blood.engine?.version,
           electron: process.versions.electron,
           node: process.versions.node,
           v8: process.versions.v8,
@@ -1179,6 +1204,7 @@ function installPageIpc() {
         };
       case 'settings':
         return {
+          blood: ownsSettings ? { version: ctx.blood.engine?.version, sites: ctx.blood.sites, sessionSites: ctx.blood.sessionSites } : null,
           values: {
             language: ctx.settings.get('language'),
             searchEngine: ctx.settings.get('searchEngine'),
@@ -1261,12 +1287,14 @@ function installPageIpc() {
       }
       case 'mcpForgetClient': {
         const name = String(args[0] || '');
+        ctx.mcp?.cancelResearch(name);
         const next = { ...(ctx.settings.get('mcpApprovedClients') || {}) };
         delete next[name];
         ctx.settings.set('mcpApprovedClients', next);
         return next;
       }
       case 'mcpClearClients':
+        ctx.mcp?.cancelResearch();
         ctx.settings.set('mcpApprovedClients', {});
         return {};
       case 'mcpCopyConfig': {
@@ -1379,6 +1407,8 @@ app.on('window-all-closed', () => {
 app.on('will-quit', () => profiles?.finish(reopenProfile));
 
 app.on('before-quit', () => {
+  closeViews();
+  ctx.blood?.stop();
   ctx.updates?.stop();
   ctx.tabSleep?.stop();
   ctx.mcp?.stop();
