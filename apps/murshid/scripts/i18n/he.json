@@ -828,12 +828,12 @@
       "he": "קיצורי מקלדת"
     },
     "engines.chromium": {
-      "en": "Your tabs, signed-in sessions and actions stay in Chromium. Open a source there to check it yourself or take over a task.",
-      "he": "הכרטיסיות, החיבורים לחשבונות והפעולות שלך נשארים ב־Chromium. אפשר לפתוח בו מקור לבדיקה עצמאית או כדי לקחת לידיך את המשימה."
+      "en": "Sign in to a trusted site in a regular Chromium tab.",
+      "he": "התחברו לאתר מהימן בכרטיסייה רגילה של Chromium."
     },
     "engines.view": {
-      "en": "Click <strong>Blood</strong> on a signed-in tab. Blood uses your Chromium session on that site for cookie-based logins. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
-      "he": "לחצו על <strong>Blood</strong> בכרטיסייה שבה התחברתם. בהתחברות באמצעות עוגיות Blood משתמש בחיבור ל־Chromium באותו אתר. לחצו על <strong>Chromium</strong> למעבר למצב <strong>אורח</strong>. אתרים אחרים וחלונות Blood חדשים נפתחים במצב אורח. <strong>צילום הכרטיסייה</strong> מציג עותק מקומי של הדף המקורי."
+      "en": "Click <strong>Blood</strong> to keep browsing with that site's Chromium cookies and <code>localStorage</code>. Changes sync both ways. Signing out in one engine can sign you out of both. Some sites may still ask you to sign in. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "he": "לחצו על <strong>Blood</strong> כדי להמשיך לגלוש עם קובצי ה־Cookie ונתוני <code>localStorage</code> של אותו אתר ב־Chromium. השינויים מסתנכרנים בשני הכיוונים. יציאה מהחשבון במנוע אחד עשויה לנתק אתכם גם במנוע השני. בחלק מהאתרים ייתכן שתידרשו להתחבר שוב. לחצו על <strong>Chromium</strong> למעבר למצב <strong>אורח</strong>. אתרים אחרים וחלונות Blood חדשים נפתחים במצב אורח. <strong>צילום הכרטיסייה</strong> מציג עותק מקומי של הדף המקורי."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

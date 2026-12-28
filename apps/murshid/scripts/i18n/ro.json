@@ -828,12 +828,12 @@
       "ro": "Scurtături de tastatură"
     },
     "engines.chromium": {
-      "en": "Your tabs, signed-in sessions and actions stay in Chromium. Open a source there to check it yourself or take over a task.",
-      "ro": "Filele, sesiunile și acțiunile rămân în Chromium. Deschideți o sursă acolo pentru a o verifica sau a prelua sarcina."
+      "en": "Sign in to a trusted site in a regular Chromium tab.",
+      "ro": "Autentifică-te pe un site de încredere într-o filă obișnuită din Chromium."
     },
     "engines.view": {
-      "en": "Click <strong>Blood</strong> on a signed-in tab. Blood uses your Chromium session on that site for cookie-based logins. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
-      "ro": "Apasă <strong>Blood</strong> în fila în care te-ai autentificat. Dacă autentificarea folosește cookie-uri, Blood utilizează sesiunea Chromium pe acel site. Apasă <strong>Chromium</strong> pentru a trece la modul <strong>Vizitator</strong>. Alte site-uri și ferestrele Blood noi pornesc în modul vizitator. <strong>Captura filei</strong> arată o copie locală a paginii originale."
+      "en": "Click <strong>Blood</strong> to keep browsing with that site's Chromium cookies and <code>localStorage</code>. Changes sync both ways. Signing out in one engine can sign you out of both. Some sites may still ask you to sign in. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "ro": "Apasă <strong>Blood</strong> ca să continui cu modulele cookie și datele <code>localStorage</code> ale site-ului din Chromium. Modificările se sincronizează în ambele sensuri. Deconectarea într-un motor te poate deconecta și în celălalt. Unele site-uri pot solicita din nou autentificarea. Apasă <strong>Chromium</strong> pentru a trece la modul <strong>Vizitator</strong>. Alte site-uri și ferestrele Blood noi pornesc în modul vizitator. <strong>Captura filei</strong> arată o copie locală a paginii originale."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

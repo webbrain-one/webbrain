@@ -24,8 +24,10 @@ Follow links, type, scroll and navigate in a separate Blood window. You can
 also start from **New Blood window** in the browser menu. No model is needed.
 
 **View with Blood** uses your Chromium session on the site you opened.
-For cookie-based logins you can usually keep browsing without signing in
-again. Click **Chromium** beside the address to reload as a **Guest**.
+Chromium handles cookies and syncs that site's `localStorage` with Blood.
+You can usually keep browsing without signing in again. Signing out in
+either engine can sign you out of both. Click **Chromium** beside the
+address to reload as a **Guest**.
 New Blood windows and other sites use guest mode. **Tab snapshot** shows
 a read-only local copy of the original Chromium page.
 

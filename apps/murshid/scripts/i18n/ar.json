@@ -829,12 +829,12 @@
       "ar": "اختصارات لوحة المفاتيح"
     },
     "engines.chromium": {
-      "en": "Your tabs, signed-in sessions and actions stay in Chromium. Open a source there to check it yourself or take over a task.",
-      "ar": "تبقى علامات التبويب وجلسات تسجيل الدخول والإجراءات في Chromium. افتح المصدر هناك للتحقق منه بنفسك أو لتولي المهمة."
+      "en": "Sign in to a trusted site in a regular Chromium tab.",
+      "ar": "سجّل الدخول إلى موقع تثق به في علامة تبويب Chromium عادية."
     },
     "engines.view": {
-      "en": "Click <strong>Blood</strong> on a signed-in tab. Blood uses your Chromium session on that site for cookie-based logins. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
-      "ar": "انقر على <strong>Blood</strong> في علامة التبويب التي سجلت الدخول فيها. يستخدم Blood جلسة Chromium لهذا الموقع إذا كان تسجيل الدخول يعتمد على ملفات تعريف الارتباط. انقر على <strong>Chromium</strong> للتبديل إلى وضع <strong>ضيف</strong>. تبدأ المواقع الأخرى ونوافذ Blood الجديدة بوضع الضيف. تعرض <strong>لقطة التبويب</strong> نسخة محلية من الصفحة الأصلية."
+      "en": "Click <strong>Blood</strong> to keep browsing with that site's Chromium cookies and <code>localStorage</code>. Changes sync both ways. Signing out in one engine can sign you out of both. Some sites may still ask you to sign in. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "ar": "انقر على <strong>Blood</strong> لمتابعة التصفح باستخدام ملفات تعريف الارتباط وبيانات <code>localStorage</code> الخاصة بهذا الموقع في Chromium. تتزامن التغييرات في الاتجاهين. قد يؤدي تسجيل الخروج من أحد المحركين إلى تسجيل الخروج من الآخر أيضًا. قد تطلب بعض المواقع تسجيل الدخول مجددًا. انقر على <strong>Chromium</strong> للتبديل إلى وضع <strong>ضيف</strong>. تبدأ المواقع الأخرى ونوافذ Blood الجديدة بوضع الضيف. تعرض <strong>لقطة التبويب</strong> نسخة محلية من الصفحة الأصلية."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

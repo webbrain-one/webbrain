@@ -828,12 +828,12 @@
       "el": "Συντομεύσεις πληκτρολογίου"
     },
     "engines.chromium": {
-      "en": "Your tabs, signed-in sessions and actions stay in Chromium. Open a source there to check it yourself or take over a task.",
-      "el": "Οι καρτέλες, οι συνδέσεις και οι ενέργειές σας παραμένουν στο Chromium. Ανοίξτε εκεί μια πηγή για να την ελέγξετε ή να αναλάβετε την εργασία."
+      "en": "Sign in to a trusted site in a regular Chromium tab.",
+      "el": "Συνδεθείτε σε έναν ιστότοπο που εμπιστεύεστε σε μια κανονική καρτέλα Chromium."
     },
     "engines.view": {
-      "en": "Click <strong>Blood</strong> on a signed-in tab. Blood uses your Chromium session on that site for cookie-based logins. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
-      "el": "Πατήστε <strong>Blood</strong> στην καρτέλα όπου συνδεθήκατε. Για συνδέσεις μέσω cookie το Blood χρησιμοποιεί τη συνεδρία Chromium στον ίδιο ιστότοπο. Πατήστε <strong>Chromium</strong> για μετάβαση σε λειτουργία <strong>Επισκέπτης</strong>. Οι άλλοι ιστότοποι και τα νέα παράθυρα Blood ανοίγουν ως επισκέπτης. Το <strong>Στιγμιότυπο καρτέλας</strong> δείχνει τοπικό αντίγραφο της αρχικής σελίδας."
+      "en": "Click <strong>Blood</strong> to keep browsing with that site's Chromium cookies and <code>localStorage</code>. Changes sync both ways. Signing out in one engine can sign you out of both. Some sites may still ask you to sign in. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "el": "Πατήστε <strong>Blood</strong> για να συνεχίσετε την περιήγηση με τα cookie και τα δεδομένα <code>localStorage</code> του ιστότοπου από το Chromium. Οι αλλαγές συγχρονίζονται και προς τις δύο κατευθύνσεις. Η αποσύνδεση από τη μία μηχανή μπορεί να σας αποσυνδέσει και από την άλλη. Ορισμένοι ιστότοποι ίσως ζητήσουν νέα σύνδεση. Πατήστε <strong>Chromium</strong> για μετάβαση σε λειτουργία <strong>Επισκέπτης</strong>. Οι άλλοι ιστότοποι και τα νέα παράθυρα Blood ανοίγουν ως επισκέπτης. Το <strong>Στιγμιότυπο καρτέλας</strong> δείχνει τοπικό αντίγραφο της αρχικής σελίδας."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

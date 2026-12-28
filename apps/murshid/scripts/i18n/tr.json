@@ -828,12 +828,12 @@
       "tr": "Klavye kısayolları"
     },
     "engines.chromium": {
-      "en": "Your tabs, signed-in sessions and actions stay in Chromium. Open a source there to check it yourself or take over a task.",
-      "tr": "Sekmeleriniz, açık oturumlarınız ve işlemleriniz Chromium’da kalır. Bir kaynağı kendiniz kontrol etmek veya işi devralmak için Chromium’da açın."
+      "en": "Sign in to a trusted site in a regular Chromium tab.",
+      "tr": "Normal bir Chromium sekmesinde güvendiğiniz bir siteye giriş yapın."
     },
     "engines.view": {
-      "en": "Click <strong>Blood</strong> on a signed-in tab. Blood uses your Chromium session on that site for cookie-based logins. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
-      "tr": "Giriş yaptığınız sekmede <strong>Blood</strong> düğmesine tıklayın. Çerezle giriş yapılan sitelerde Blood aynı site için Chromium oturumunuzu kullanır. <strong>Chromium</strong> düğmesine tıklayarak <strong>Misafir</strong> moduna geçebilirsiniz. Diğer siteler ve yeni Blood pencereleri misafir olarak açılır. <strong>Sekme görüntüsü</strong>, ilk sayfanın yerel kopyasını gösterir."
+      "en": "Click <strong>Blood</strong> to keep browsing with that site's Chromium cookies and <code>localStorage</code>. Changes sync both ways. Signing out in one engine can sign you out of both. Some sites may still ask you to sign in. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "tr": "Aynı sitenin Chromium çerezleri ve <code>localStorage</code> verileriyle gezinmeye devam etmek için <strong>Blood</strong> düğmesine tıklayın. Değişiklikler iki yönlü eşitlenir. Bir motorda çıkış yaparsanız diğerinde de oturumunuz kapanabilir. Bazı siteler yeniden giriş isteyebilir. <strong>Chromium</strong> düğmesine tıklayarak <strong>Misafir</strong> moduna geçebilirsiniz. Diğer siteler ve yeni Blood pencereleri misafir olarak açılır. <strong>Sekme görüntüsü</strong>, ilk sayfanın yerel kopyasını gösterir."
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",

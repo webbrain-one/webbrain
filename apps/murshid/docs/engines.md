@@ -17,8 +17,9 @@ profile. Private windows and temporary profiles have no Blood access.
    address and press Enter.
 2. **Chromium** beside the Blood address means this window can use that
    site's Chromium session. Follow links, type, scroll and submit forms.
-   A cookie-based login usually carries over. The label indicates access
-   to the session. The site decides whether you are signed in.
+   Sign-ins that rely on cookies or `localStorage` usually carry over.
+   The label indicates access to the session. The site decides whether
+   you are signed in.
 3. Click **Chromium** to reload as a **Guest**. On the original site, click
    **Guest** to reconnect. Each switch starts a fresh Blood process and
    clears the window's previous page history.
@@ -44,11 +45,19 @@ and handles scripts, input and navigation. **Submitting a form, changing
 account settings or signing out can affect your Chromium account too.**
 Closing the Blood window ends its access and discards Blood's own session.
 
-Murshid does not export the cookie jar or copy local storage, passwords,
-browser extensions or login tokens to Blood. Iframes and other origins use
-Blood's own network. Sites that depend on JavaScript reading cookies,
-local storage, cross-site authentication or device-bound credentials may
-still request sign-in. File uploads and attachments are unsupported through
+Blood receives a copy of the origin’s **entire localStorage** before the
+first page script runs. This can include sign-in tokens, drafts and
+preferences. Scripts on that site can read and change those values.
+Changes sync both ways while connected, including token renewals, removals
+and clearing site storage. A switch to Guest or a change of origin discards
+the shared Blood process. Back can reopen a previous address as a guest.
+Reconnecting loads the current Chromium values.
+
+Murshid does not export Chromium's cookie jar, saved passwords, extensions,
+`sessionStorage` or IndexedDB. Iframes and other origins use Blood's own
+network. Sites that need JavaScript access to cookies, tab-specific data,
+cross-site authentication or device-bound credentials may still request
+sign-in. File uploads and attachments are unsupported through
 the shared session. The limits are 2 MiB per request body and 8 MiB per
 response. Use your Chromium tab for unsupported actions.
 
@@ -112,7 +121,7 @@ to the Blood worker.
   change account state. Avoid links for sign-out, password resets, invitations
   and other actions. A signed-in read rejects redirects, downloads, non-HTML
   responses and documents larger than 2 MiB.
-- Blood gets the document through a private pipe. Murshid does not pass
+- For a background session read, Blood gets the document through a private pipe. Murshid does not pass
   the profile's cookie store, storage, authentication headers or extensions
   to Blood. Site scripts and remote resources are omitted in this mode.
   Sites that build their pages with JavaScript or keep sign-in tokens in
@@ -154,8 +163,15 @@ The window has no general protocol or script execution API. A
 [site session](../app/blood/live-session.js) uses Chromium's network stack
 for eligible first-party requests. It checks each redirect separately,
 strips cookie headers from responses and aborts pending work on disconnect.
-Interactive
-navigation allows queries and fragments on public HTTPS sites. A DNS
+Same-origin Fetch and XHR requests can carry the site's own Authorization
+header. Such a request cannot follow a cross-origin redirect.
+The [localStorage link](../app/blood/live-storage.js) uses the engines'
+native DOMStorage protocols. A script-disabled Chromium document with no
+network requests observes the exact origin in the source profile. A blank
+Blood target applies changes so the live document gets native storage
+events. The viewer, background readers and model receive no storage data
+through this link. Interactive navigation allows queries and fragments on
+public HTTPS sites. A DNS
 check for document requests supplements Blood’s own network restrictions.
 
 Up to four background reads or snapshot jobs can run at once. The default deadline is eight seconds and
@@ -170,6 +186,8 @@ that Ask sends the result back as untrusted content and leaves the
 original tab in place. The final check requires OpenSSL and creates an
 isolated, local HTTPS login fixture. It checks authenticated navigation,
 data requests, form submission and logout without using a personal account.
+It also covers a separate localStorage-only app, authenticated API calls,
+two-way changes, guest switching and history after leaving the site.
 
 ```sh
 npm test

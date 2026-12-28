@@ -828,12 +828,12 @@
       "hi": "कीबोर्ड शॉर्टकट"
     },
     "engines.chromium": {
-      "en": "Your tabs, signed-in sessions and actions stay in Chromium. Open a source there to check it yourself or take over a task.",
-      "hi": "आपके टैब, साइन इन किए हुए सत्र और कार्रवाइयाँ Chromium में रहते हैं। खुद जाँचने या काम अपने हाथ में लेने के लिए स्रोत वहीं खोलें।"
+      "en": "Sign in to a trusted site in a regular Chromium tab.",
+      "hi": "Chromium के सामान्य टैब में किसी भरोसेमंद साइट पर साइन इन करें।"
     },
     "engines.view": {
-      "en": "Click <strong>Blood</strong> on a signed-in tab. Blood uses your Chromium session on that site for cookie-based logins. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
-      "hi": "जिस टैब में आपने साइन इन किया है उसमें <strong>Blood</strong> पर क्लिक करें। कुकी से लॉगिन करने पर Blood उसी साइट के लिए आपका Chromium सत्र इस्तेमाल करता है। <strong>अतिथि</strong> मोड के लिए <strong>Chromium</strong> पर क्लिक करें। अन्य साइटें और नई Blood विंडो अतिथि मोड में खुलती हैं। <strong>टैब की झलक</strong> मूल पेज की स्थानीय कॉपी दिखाता है।"
+      "en": "Click <strong>Blood</strong> to keep browsing with that site's Chromium cookies and <code>localStorage</code>. Changes sync both ways. Signing out in one engine can sign you out of both. Some sites may still ask you to sign in. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "hi": "उसी साइट की Chromium कुकी और <code>localStorage</code> डेटा के साथ ब्राउज़िंग जारी रखने के लिए <strong>Blood</strong> पर क्लिक करें। बदलाव दोनों तरफ़ सिंक होते हैं। एक इंजन में साइन आउट करने पर आप दूसरे में भी साइन आउट हो सकते हैं। कुछ साइटें दोबारा साइन इन करने को कह सकती हैं। <strong>अतिथि</strong> मोड के लिए <strong>Chromium</strong> पर क्लिक करें। अन्य साइटें और नई Blood विंडो अतिथि मोड में खुलती हैं। <strong>टैब की झलक</strong> मूल पेज की स्थानीय कॉपी दिखाता है।"
     },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
