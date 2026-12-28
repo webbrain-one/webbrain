@@ -131,13 +131,49 @@
       "en": "Murshid at work",
       "el": "Το Murshid στη δράση"
     },
+    "shot.bloodDetail": {
+      "en": "Open this page in Blood with your Chromium session, or browse as a guest.",
+      "el": "Ανοίξτε τη σελίδα στο Blood με τη συνεδρία σας από το Chromium ή ως επισκέπτης."
+    },
+    "shot.blood": {
+      "en": "Blood",
+      "el": "Blood"
+    },
+    "shot.usageDetail": {
+      "en": "Open the gauge to see how much of each AI plan is left and when its limits reset.",
+      "el": "Ανοίξτε τον δείκτη για να δείτε το υπόλοιπο κάθε προγράμματος AI και πότε ανανεώνεται."
+    },
+    "shot.usage": {
+      "en": "Subscriptions",
+      "el": "Συνδρομές"
+    },
+    "shot.profilesDetail": {
+      "en": "Keep work and personal tabs, history and sign-ins separate.",
+      "el": "Κρατήστε χωριστά τις καρτέλες, το ιστορικό και τις συνδέσεις σας για τη δουλειά και την προσωπική σας ζωή."
+    },
+    "shot.profiles": {
+      "en": "Profiles",
+      "el": "Προφίλ"
+    },
+    "shot.play": {
+      "en": "Play tour",
+      "el": "Έναρξη ξενάγησης"
+    },
+    "shot.pause": {
+      "en": "Pause tour",
+      "el": "Παύση ξενάγησης"
+    },
     "shot.alt": {
-      "en": "The Murshid browser on Windows. The Wikipedia article on the Mevlevi Order is open in a tab, and the WebBrain side panel beside it has read the whole page and is answering &quot;Summarize this page&quot; with a bulleted summary.",
-      "el": "Ο φυλλομετρητής Murshid στα Windows. Σε μια καρτέλα είναι ανοιχτό το λήμμα της Wikipedia για το τάγμα των Μεβλεβήδων και ο πλευρικός πίνακας WebBrain δίπλα του έχει διαβάσει ολόκληρη τη σελίδα και απαντά στο &quot;Summarize this page&quot; (σύνοψη της σελίδας) με μια περίληψη σε κουκκίδες."
+      "en": "Murshid shows Wikipedia’s Mevlevi Order article beside a WebBrain summary. The toolbar shows Blood, 72% remaining and the Research profile.",
+      "el": "Το Murshid δείχνει το λήμμα της Βικιπαίδειας για το τάγμα των Μεβλεβήδων δίπλα σε μια σύνοψη του WebBrain. Στη γραμμή εργαλείων φαίνονται το Blood, το υπόλοιπο 72% και το προφίλ Research."
+    },
+    "shot.close": {
+      "en": "Show full screenshot",
+      "el": "Προβολή ολόκληρου του στιγμιότυπου"
     },
     "shot.caption": {
-      "en": "A real capture of Murshid on Windows, asked to summarise the page it is on. Development preview build, on a fresh profile with no accounts.",
-      "el": "Πραγματικό στιγμιότυπο οθόνης του Murshid στα Windows, με εντολή να συνοψίσει τη σελίδα στην οποία βρίσκεται. Έκδοση αναπτυξιακής προεπισκόπησης, σε νέο προφίλ χωρίς λογαριασμούς."
+      "en": "Murshid on macOS with a sample profile, usage data and WebBrain summary.",
+      "el": "Murshid σε macOS με ενδεικτικό προφίλ, στοιχεία χρήσης και σύνοψη του WebBrain."
     },
     "carries.eyebrow": {
       "en": "What the guide carries",

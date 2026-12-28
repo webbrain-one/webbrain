@@ -663,7 +663,42 @@ section { position: relative; }
     radial-gradient(60% 50% at 50% 0%, rgba(158, 27, 43, .1), transparent 70%),
     var(--parchment);
 }
-.shot figure { max-width: 1180px; margin: 0 auto; }
+.shot-head, .shot figure { max-width: 1180px; margin: 0 auto; }
+.shot-head, .tour-controls, .tour-controls button {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.shot-head { justify-content: space-between; margin-bottom: 20px; }
+.shot-head h2 { margin: 0; color: var(--crimson-ink); font: 600 clamp(32px, 3.5vw, 48px)/1.1 var(--display); }
+.tour-controls button, .tour-close {
+  appearance: none;
+  border: 0;
+  border-radius: 24px;
+  background: none;
+  color: var(--crimson-ink);
+  cursor: pointer;
+  font: 500 16px/1.25 var(--sans);
+  padding: 0 14px;
+  min-height: 44px;
+  flex-wrap: nowrap;
+  justify-content: center;
+}
+.tour-controls svg { flex: none; width: 19px; height: 19px; }
+.tour-controls button:is(:hover, [aria-pressed="true"]) { background: var(--parchment-3); }
+.tour-controls button[aria-pressed="true"] { color: var(--crimson-deep); box-shadow: inset 0 0 0 1px var(--gold-deep); }
+.tour-controls .tour-play { display: grid; grid-template-columns: auto auto; padding: 0 20px; background: var(--crimson); color: white; }
+.tour-controls .tour-play:hover { background: var(--crimson-deep); }
+.tour-play span { grid-area: 1 / 2; }
+.tour-play svg { fill: currentColor; stroke: none; }
+.shot:not(.playing) .tour-play :is(path, span):last-child,
+.shot.playing .tour-play :is(path, span):first-of-type { visibility: hidden; }
+.tour-controls button:focus-visible, .tour-close:focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 3px; }
+.shot-frame { position: relative; container-type: inline-size; border-radius: 10px; }
+.shot-frame .zoom-btn:hover img { transform: none; }
+.shot-frame .zoom-badge { bottom: 17%; inset-inline-end: auto; right: 2%; }
+.shot.touring .zoom-badge { opacity: 0; }
 .shot picture { display: block; }
 .shot img {
   width: 100%;
@@ -674,6 +709,137 @@ section { position: relative; }
 }
 .shot + .carries { padding-top: clamp(56px, 7vw, 96px); }
 .shot figcaption { margin: 16px auto 0; max-width: 720px; text-align: center; font: 500 12px/1.5 var(--mono); letter-spacing: .06em; color: rgba(74, 9, 18, .7); }
+
+/* Centers and widths in the 424 × 42 toolbar crop at (856, 38) in the
+   1280 × 800 screenshot. The captured browser is LTR in every locale. */
+.tour-overlay { --x: 50; --w: 78; } /* Blood */
+.tour-overlay[data-feature="usage"] { --x: 311; --w: 75; }
+.tour-overlay[data-feature="profiles"] { --x: 366; --w: 35; }
+.tour-overlay {
+  --target: calc((856 + var(--x)) * 100% / 1280);
+  --opacity: 0;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 18cqw;
+  gap: clamp(14px, 4cqw, 44px);
+  pointer-events: none;
+  color: var(--parchment);
+  text-align: center;
+  visibility: hidden;
+  transition: visibility .35s;
+}
+.shot.touring .tour-overlay { visibility: visible; --opacity: 1; }
+/* A partially transparent parent would isolate the backdrop from the screenshot. */
+.tour-overlay > *, .tour-overlay::before, .tour-overlay::after {
+  opacity: var(--opacity);
+  transition: opacity .35s;
+}
+.tour-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at top right, rgba(65, 16, 21, .64), rgba(20, 12, 10, .87) 72%);
+  backdrop-filter: blur(clamp(3px, .55cqw, 7px));
+  mask: radial-gradient(ellipse 5.5% 5%, transparent 29%, #0008 54%, black 95%) no-repeat;
+  mask-size: 200% 200%;
+  mask-position: calc(100% - var(--target)) 92.625%;
+  transition: opacity .35s, mask-position .7s cubic-bezier(.22, 1, .36, 1);
+}
+.tour-overlay::after {
+  content: "";
+  position: absolute;
+  left: var(--target);
+  top: 7.375%;
+  width: calc(var(--w) * 100% / 1280);
+  height: 4.5%;
+  transform: translate(-50%, -50%);
+  border-radius: 100px;
+  box-shadow: 0 0 0 2px var(--gold-hi), 0 0 0 7px #f0cd7e44, 0 0 30px 6px #f0cd7e66;
+  transition: opacity .35s, left .7s cubic-bezier(.22, 1, .36, 1), width .5s;
+}
+.tour-lens {
+  position: relative;
+  direction: ltr;
+  flex: none;
+  width: min(84%, 760px);
+  border-radius: clamp(10px, 2cqw, 20px);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #f0cd7e88, 0 16px 50px #140f0d88;
+}
+/* Pan the enlarged strip on narrow screens so the selected button stays legible. */
+.tour-strip {
+  --strip: clamp(min(132cqw, 520px), 84cqw, 760px);
+  position: relative;
+  width: var(--strip);
+  aspect-ratio: 424 / 42;
+  left: clamp(100% - var(--strip), 50% - var(--x) * var(--strip) / 424, 0px);
+  background: url(art/screenshot/murshid-webbrain-toolbar.webp) center / cover;
+  transition: left .7s cubic-bezier(.22, 1, .36, 1);
+}
+.tour-strip::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  left: calc(var(--x) * 100% / 424);
+  width: calc(var(--w) * 100% / 424);
+  transform: translateX(-50%);
+  border-radius: 100px;
+  box-shadow: 0 0 0 2px var(--gold-hi), 0 0 18px 3px #edb3488c, 0 0 0 100vmax #140f0da8;
+  transition: left .7s cubic-bezier(.22, 1, .36, 1), width .5s;
+}
+.tour-copy { position: relative; width: min(88%, 540px); text-wrap: balance; }
+.tour-copy h3 { margin: 0 0 12px; color: var(--gold-hi); font: 600 clamp(36px, 6cqw, 72px)/1.05 var(--display); }
+.tour-copy p { margin: 0; font: 400 clamp(16px, 2cqw, 22px)/1.45 var(--sans); }
+@media (prefers-reduced-motion: no-preference) {
+  .tour-copy > * { animation: tour-in .5s ease-out both; }
+  .tour-copy p { animation-delay: .08s; }
+}
+@keyframes tour-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.tour-close {
+  position: absolute;
+  top: 2%;
+  left: 1.5%;
+  display: grid;
+  place-items: center;
+  color: var(--parchment);
+  font-size: 20px;
+  pointer-events: auto;
+}
+.tour-close:hover { background: #ffffff26; }
+@media (max-width: 960px) {
+  .shot-head { justify-content: center; flex-direction: column; text-align: center; }
+  .tour-controls { justify-content: center; gap: 4px; }
+  .tour-controls button { padding: 0 10px; font-size: 15px; }
+}
+@media (max-width: 610px) {
+  .tour-controls { width: 100%; align-items: stretch; }
+  .tour-controls button { flex: 1; flex-direction: column; gap: 4px; padding: 5px 0; font-size: 14px; overflow-wrap: anywhere; border-radius: 12px; }
+  .tour-controls .tour-play { flex-basis: 100%; margin-top: 6px; font-size: 16px; border-radius: 24px; }
+}
+@container (max-width: 580px) {
+  .tour-overlay { padding-top: 14cqw; gap: 3cqw; }
+  .tour-copy h3 { margin: 0 0 4px; font-size: 7cqw; }
+  .tour-copy p { font-size: clamp(14px, 3.6cqw, 17px); line-height: 1.3; }
+  .tour-close { top: 0; left: 0; }
+  .shot-frame .zoom-badge { height: 24px; width: 24px; }
+}
+@container (max-width: 340px) {
+  .tour-copy { width: 94%; }
+  .tour-copy h3 { font-size: 18px; margin-bottom: 2px; }
+  .tour-copy p { line-height: 1.2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-overlay, .tour-overlay > *, .tour-overlay::before, .tour-overlay::after, .tour-strip, .tour-strip::after { transition: none; }
+}
 
 /* --------------------------------------------------------------------- way */
 

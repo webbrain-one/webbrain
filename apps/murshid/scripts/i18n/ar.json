@@ -132,13 +132,49 @@
       "en": "Murshid at work",
       "ar": "Murshid أثناء العمل"
     },
+    "shot.bloodDetail": {
+      "en": "Open this page in Blood with your Chromium session, or browse as a guest.",
+      "ar": "افتح هذه الصفحة في Blood بجلسة Chromium أو تصفحها كضيف."
+    },
+    "shot.blood": {
+      "en": "Blood",
+      "ar": "Blood"
+    },
+    "shot.usageDetail": {
+      "en": "Open the gauge to see how much of each AI plan is left and when its limits reset.",
+      "ar": "افتح المؤشر لمعرفة المتبقي من كل باقة ذكاء اصطناعي وموعد تجددها."
+    },
+    "shot.usage": {
+      "en": "Subscriptions",
+      "ar": "الاشتراكات"
+    },
+    "shot.profilesDetail": {
+      "en": "Keep work and personal tabs, history and sign-ins separate.",
+      "ar": "افصل علامات التبويب وسجل التصفح وجلسات تسجيل الدخول للعمل عن تلك الخاصة بك."
+    },
+    "shot.profiles": {
+      "en": "Profiles",
+      "ar": "الملفات الشخصية"
+    },
+    "shot.play": {
+      "en": "Play tour",
+      "ar": "ابدأ الجولة"
+    },
+    "shot.pause": {
+      "en": "Pause tour",
+      "ar": "أوقف الجولة مؤقتًا"
+    },
     "shot.alt": {
-      "en": "The Murshid browser on Windows. The Wikipedia article on the Mevlevi Order is open in a tab, and the WebBrain side panel beside it has read the whole page and is answering &quot;Summarize this page&quot; with a bulleted summary.",
-      "ar": "متصفح Murshid على Windows. في علامة تبويب مقالة ويكيبيديا الإنجليزية عن الطريقة المولوية، وإلى جانبها اللوحة الجانبية لـ WebBrain وقد قرأت الصفحة كاملة وهي تجيب عن &quot;Summarize this page&quot; (لخّص هذه الصفحة) بملخّص في نقاط."
+      "en": "Murshid shows Wikipedia’s Mevlevi Order article beside a WebBrain summary. The toolbar shows Blood, 72% remaining and the Research profile.",
+      "ar": "يعرض Murshid مقالة الطريقة المولوية في ويكيبيديا وبجانبها ملخص WebBrain. يظهر في شريط الأدوات زر Blood والنسبة المتبقية 72% والملف الشخصي Research."
+    },
+    "shot.close": {
+      "en": "Show full screenshot",
+      "ar": "اعرض لقطة الشاشة كاملة"
     },
     "shot.caption": {
-      "en": "A real capture of Murshid on Windows, asked to summarise the page it is on. Development preview build, on a fresh profile with no accounts.",
-      "ar": "لقطة حقيقية لـ Murshid على Windows، وقد طُلب منه تلخيص الصفحة المفتوحة فيه. إصدار معاينة تطويرية، على ملف تعريف جديد بلا أي حسابات."
+      "en": "Murshid on macOS with a sample profile, usage data and WebBrain summary.",
+      "ar": "Murshid على macOS مع أمثلة للملف الشخصي وبيانات الاستخدام وملخص WebBrain."
     },
     "carries.eyebrow": {
       "en": "What the guide carries",

@@ -131,13 +131,49 @@
       "en": "Murshid at work",
       "ka": "Murshid მუშაობაში"
     },
+    "shot.bloodDetail": {
+      "en": "Open this page in Blood with your Chromium session, or browse as a guest.",
+      "ka": "გახსენით ეს გვერდი Blood-ში Chromium-ის სესიით ან სტუმრის რეჟიმში."
+    },
+    "shot.blood": {
+      "en": "Blood",
+      "ka": "Blood"
+    },
+    "shot.usageDetail": {
+      "en": "Open the gauge to see how much of each AI plan is left and when its limits reset.",
+      "ka": "ნახეთ თითოეული AI გეგმის დარჩენილი ლიმიტი და მისი განახლების დრო."
+    },
+    "shot.usage": {
+      "en": "Subscriptions",
+      "ka": "გამოწერები"
+    },
+    "shot.profilesDetail": {
+      "en": "Keep work and personal tabs, history and sign-ins separate.",
+      "ka": "ცალ-ცალკე შეინახეთ სამუშაო და პირადი ჩანართები, ისტორია და ანგარიშებზე შესვლის სესიები."
+    },
+    "shot.profiles": {
+      "en": "Profiles",
+      "ka": "პროფილები"
+    },
+    "shot.play": {
+      "en": "Play tour",
+      "ka": "ტურის დაწყება"
+    },
+    "shot.pause": {
+      "en": "Pause tour",
+      "ka": "ტურის შეჩერება"
+    },
     "shot.alt": {
-      "en": "The Murshid browser on Windows. The Wikipedia article on the Mevlevi Order is open in a tab, and the WebBrain side panel beside it has read the whole page and is answering &quot;Summarize this page&quot; with a bulleted summary.",
-      "ka": "Murshid ბრაუზერი Windows-ზე. ჩანართში ღიაა ვიკიპედიის სტატია მევლვის ორდენზე, ხოლო გვერდის მხრით მდებარე WebBrain-ის გვერდითი პანელიკით კითხულობს მთელ გვერდს და პასუხობს &quot;შეაჯამეთ ეს გვერდი&quot; ჩეკლით შეჯამებით."
+      "en": "Murshid shows Wikipedia’s Mevlevi Order article beside a WebBrain summary. The toolbar shows Blood, 72% remaining and the Research profile.",
+      "ka": "Murshid-ში გახსნილია ვიკიპედიის სტატია მევლევის ორდენის შესახებ, გვერდით კი WebBrain-ის შეჯამებაა. ხელსაწყოთა ზოლზე ჩანს Blood, დარჩენილი 72% და Research პროფილი."
+    },
+    "shot.close": {
+      "en": "Show full screenshot",
+      "ka": "სრული სურათის ჩვენება"
     },
     "shot.caption": {
-      "en": "A real capture of Murshid on Windows, asked to summarise the page it is on. Development preview build, on a fresh profile with no accounts.",
-      "ka": "Murshid-ის ნამდვილი გადაღება Windows-ზე, რომელსაც ვთხოვეთ მისი გვერდის შეჯამება. დეველოპმენტის წინასწარი ვერსია, ახალ პროფილზე, ანგარიშების გარეშე."
+      "en": "Murshid on macOS with a sample profile, usage data and WebBrain summary.",
+      "ka": "Murshid macOS-ზე. პროფილი, გამოყენების მონაცემები და WebBrain-ის შეჯამება ნიმუშებია."
     },
     "carries.eyebrow": {
       "en": "What the guide carries",
