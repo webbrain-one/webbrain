@@ -131,13 +131,49 @@
       "en": "Murshid at work",
       "hi": "काम करते Murshid"
     },
+    "shot.bloodDetail": {
+      "en": "Open this page in Blood with your Chromium session, or browse as a guest.",
+      "hi": "इस पेज को Blood में अपने Chromium सत्र के साथ खोलें या अतिथि के रूप में ब्राउज़ करें।"
+    },
+    "shot.blood": {
+      "en": "Blood",
+      "hi": "Blood"
+    },
+    "shot.usageDetail": {
+      "en": "Open the gauge to see how much of each AI plan is left and when its limits reset.",
+      "hi": "हर AI प्लान का बचा हुआ कोटा और उसके रीसेट होने का समय देखने के लिए मीटर खोलें।"
+    },
+    "shot.usage": {
+      "en": "Subscriptions",
+      "hi": "सदस्यताएँ"
+    },
+    "shot.profilesDetail": {
+      "en": "Keep work and personal tabs, history and sign-ins separate.",
+      "hi": "काम और निजी इस्तेमाल के टैब, इतिहास और साइन-इन अलग रखें।"
+    },
+    "shot.profiles": {
+      "en": "Profiles",
+      "hi": "प्रोफ़ाइल"
+    },
+    "shot.play": {
+      "en": "Play tour",
+      "hi": "टूर चलाएँ"
+    },
+    "shot.pause": {
+      "en": "Pause tour",
+      "hi": "टूर रोकें"
+    },
     "shot.alt": {
-      "en": "The Murshid browser on Windows. The Wikipedia article on the Mevlevi Order is open in a tab, and the WebBrain side panel beside it has read the whole page and is answering &quot;Summarize this page&quot; with a bulleted summary.",
-      "hi": "Windows पर Murshid ब्राउज़र। एक टैब में मेवलवी सिलसिले पर Wikipedia का लेख खुला है, और बग़ल का WebBrain साइड पैनल पूरा पेज पढ़ चुका है और &quot;इस पेज का सारांश बताएँ&quot; के जवाब में बिंदुवार सारांश दे रहा है।"
+      "en": "Murshid shows Wikipedia’s Mevlevi Order article beside a WebBrain summary. The toolbar shows Blood, 72% remaining and the Research profile.",
+      "hi": "Murshid में मेवलेवी पंथ पर विकिपीडिया का लेख और उसके बगल में WebBrain का सारांश है। टूलबार में Blood, बचा हुआ 72% कोटा और Research प्रोफ़ाइल दिखते हैं।"
+    },
+    "shot.close": {
+      "en": "Show full screenshot",
+      "hi": "पूरा स्क्रीनशॉट दिखाएँ"
     },
     "shot.caption": {
-      "en": "A real capture of Murshid on Windows, asked to summarise the page it is on. Development preview build, on a fresh profile with no accounts.",
-      "hi": "Windows पर Murshid का असली स्क्रीनशॉट, जिससे अपने पेज का सारांश माँगा गया। डेवलपमेंट प्रीव्यू बिल्ड, बिना किसी अकाउंट वाली एक नई प्रोफ़ाइल पर।"
+      "en": "Murshid on macOS with a sample profile, usage data and WebBrain summary.",
+      "hi": "macOS पर Murshid। प्रोफ़ाइल, उपयोग के आँकड़े और WebBrain का सारांश उदाहरण के लिए हैं।"
     },
     "carries.eyebrow": {
       "en": "What the guide carries",

@@ -132,13 +132,49 @@
       "en": "Murshid at work",
       "fa": "Murshid در حال کار"
     },
+    "shot.bloodDetail": {
+      "en": "Open this page in Blood with your Chromium session, or browse as a guest.",
+      "fa": "این صفحه را در Blood با نشست Chromium باز کنید یا به‌عنوان مهمان مرور کنید."
+    },
+    "shot.blood": {
+      "en": "Blood",
+      "fa": "Blood"
+    },
+    "shot.usageDetail": {
+      "en": "Open the gauge to see how much of each AI plan is left and when its limits reset.",
+      "fa": "نشانگر را باز کنید تا سهمیهٔ باقی‌مانده و زمان تمدید آن را برای هر طرح هوش مصنوعی ببینید."
+    },
+    "shot.usage": {
+      "en": "Subscriptions",
+      "fa": "اشتراک‌ها"
+    },
+    "shot.profilesDetail": {
+      "en": "Keep work and personal tabs, history and sign-ins separate.",
+      "fa": "برگه‌ها، سابقهٔ مرور و ورود به حساب‌های کاری و شخصی را جدا نگه دارید."
+    },
+    "shot.profiles": {
+      "en": "Profiles",
+      "fa": "نمایه‌ها"
+    },
+    "shot.play": {
+      "en": "Play tour",
+      "fa": "شروع تور"
+    },
+    "shot.pause": {
+      "en": "Pause tour",
+      "fa": "مکث در تور"
+    },
     "shot.alt": {
-      "en": "The Murshid browser on Windows. The Wikipedia article on the Mevlevi Order is open in a tab, and the WebBrain side panel beside it has read the whole page and is answering &quot;Summarize this page&quot; with a bulleted summary.",
-      "fa": "مرورگر Murshid روی Windows. مقالهٔ انگلیسی ویکی‌پدیا دربارهٔ طریقت مولویه در یک زبانه باز است و پنل کناری WebBrain در کنارش کل صفحه را خوانده و به درخواست &quot;Summarize this page&quot; (این صفحه را خلاصه کن) با خلاصه‌ای فهرست‌وار پاسخ می‌دهد."
+      "en": "Murshid shows Wikipedia’s Mevlevi Order article beside a WebBrain summary. The toolbar shows Blood, 72% remaining and the Research profile.",
+      "fa": "Murshid مقالهٔ طریقت مولویه در ویکی‌پدیا را کنار خلاصهٔ WebBrain نشان می‌دهد. دکمهٔ Blood،‏ سهمیهٔ باقی‌ماندهٔ ۷۲٪ و نمایهٔ Research در نوار ابزار دیده می‌شوند."
+    },
+    "shot.close": {
+      "en": "Show full screenshot",
+      "fa": "نمایش کامل تصویر"
     },
     "shot.caption": {
-      "en": "A real capture of Murshid on Windows, asked to summarise the page it is on. Development preview build, on a fresh profile with no accounts.",
-      "fa": "تصویری واقعی از Murshid روی Windows که از آن خواسته شده صفحهٔ باز را خلاصه کند. نسخهٔ پیش‌نمایش توسعه، روی پروفایلی تازه و بدون هیچ حسابی."
+      "en": "Murshid on macOS with a sample profile, usage data and WebBrain summary.",
+      "fa": "Murshid در macOS همراه با نمونه‌ای از نمایه، داده‌های مصرف و خلاصهٔ WebBrain."
     },
     "carries.eyebrow": {
       "en": "What the guide carries",

@@ -131,13 +131,49 @@
       "en": "Murshid at work",
       "ro": "Murshid în acțiune"
     },
+    "shot.bloodDetail": {
+      "en": "Open this page in Blood with your Chromium session, or browse as a guest.",
+      "ro": "Deschide pagina în Blood cu sesiunea din Chromium sau navighează ca vizitator."
+    },
+    "shot.blood": {
+      "en": "Blood",
+      "ro": "Blood"
+    },
+    "shot.usageDetail": {
+      "en": "Open the gauge to see how much of each AI plan is left and when its limits reset.",
+      "ro": "Deschide indicatorul ca să vezi cât mai ai din fiecare plan AI și când se resetează limitele."
+    },
+    "shot.usage": {
+      "en": "Subscriptions",
+      "ro": "Abonamente"
+    },
+    "shot.profilesDetail": {
+      "en": "Keep work and personal tabs, history and sign-ins separate.",
+      "ro": "Ține separat filele, istoricul și autentificările de serviciu de cele personale."
+    },
+    "shot.profiles": {
+      "en": "Profiles",
+      "ro": "Profiluri"
+    },
+    "shot.play": {
+      "en": "Play tour",
+      "ro": "Pornește turul"
+    },
+    "shot.pause": {
+      "en": "Pause tour",
+      "ro": "Pune turul pe pauză"
+    },
     "shot.alt": {
-      "en": "The Murshid browser on Windows. The Wikipedia article on the Mevlevi Order is open in a tab, and the WebBrain side panel beside it has read the whole page and is answering &quot;Summarize this page&quot; with a bulleted summary.",
-      "ro": "Browserul Murshid pe Windows. Articolul Wikipedia despre Ordinul Mevlevi este deschis într-o filă, iar panoul lateral WebBrain, de alături, a citit toată pagina și răspunde la &quot;Summarize this page&quot; cu un rezumat în puncte."
+      "en": "Murshid shows Wikipedia’s Mevlevi Order article beside a WebBrain summary. The toolbar shows Blood, 72% remaining and the Research profile.",
+      "ro": "Murshid afișează articolul Wikipedia despre Ordinul Mevlevi alături de un rezumat WebBrain. În bara de instrumente apar Blood, cota rămasă de 72% și profilul Research."
+    },
+    "shot.close": {
+      "en": "Show full screenshot",
+      "ro": "Arată captura completă"
     },
     "shot.caption": {
-      "en": "A real capture of Murshid on Windows, asked to summarise the page it is on. Development preview build, on a fresh profile with no accounts.",
-      "ro": "O captură reală de pe Windows cu Murshid, rugat să rezume pagina pe care se află. Versiune de previzualizare de dezvoltare, pe un profil nou, fără conturi."
+      "en": "Murshid on macOS with a sample profile, usage data and WebBrain summary.",
+      "ro": "Murshid pe macOS. Profilul, datele de utilizare și rezumatul WebBrain sunt exemple."
     },
     "carries.eyebrow": {
       "en": "What the guide carries",

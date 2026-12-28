@@ -163,15 +163,45 @@
 <div class="border-band" aria-hidden="true"></div>
 
 <!-- ========================================================== SCREENSHOT -->
-<section class="shot" aria-labelledby="shot-title">
-  <h2 class="visually-hidden" id="shot-title">Murshid iş başında</h2>
+<section class="shot" id="tour" aria-labelledby="shot-title">
+  <header class="shot-head">
+    <h2 id="shot-title">Murshid iş başında</h2>
+    <div class="tour-controls" hidden>
+      <button type="button" data-feature="blood" aria-pressed="false" data-detail="Bu səhifəni Blood-da Chromium sessiyanızla və ya qonaq kimi açın.">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C10 6 4 10 4 14a8 8 0 0 0 16 0C20 10 14 6 12 2ZM8 14q0 3 4 4"/></svg>
+        <span>Blood</span>
+      </button>
+      <button type="button" data-feature="usage" aria-pressed="false" data-detail="Hər süni intellekt planında nə qədər limit qaldığını və nə vaxt yenilənəcəyini görmək üçün göstəricini açın.">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19a10 10 0 1 1 16 0M12 13l5-6"/><circle cx="12" cy="13" r="1.5"/></svg>
+        <span>Abunəliklər</span>
+      </button>
+      <button type="button" data-feature="profiles" aria-pressed="false" data-detail="İş və şəxsi vərəqlərinizi, tarixçənizi və hesab girişlərinizi ayrı saxlayın.">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>
+        <span>Profillər</span>
+      </button>
+      <button type="button" class="tour-play">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/><path d="M5 4h4v16H5zM15 4h4v16h-4z"/></svg>
+        <span>Tura başlayın</span>
+        <span>Tura fasilə verin</span>
+      </button>
+    </div>
+  </header>
   <figure>
-    <picture>
-      <source type="image/avif" srcset="../art/screenshot/murshid-webbrain-1x.avif 1280w, ../art/screenshot/murshid-webbrain-2x.avif 2560w" sizes="(max-width: 1240px) calc(100vw - 32px), 1180px">
-      <source type="image/webp" srcset="../art/screenshot/murshid-webbrain-1x.webp 1280w, ../art/screenshot/murshid-webbrain-2x.webp 2560w" sizes="(max-width: 1240px) calc(100vw - 32px), 1180px">
-      <img src="../art/screenshot/murshid-webbrain.jpg" width="2560" height="1599" loading="lazy" decoding="async" alt="Windows-da Murshid brauzeri. Bir sekmədə Mevlevi təriqəti haqqında ingilis dilində Vikipediya məqaləsi açıqdır; yanındakı WebBrain yan paneli səhifənin bütününü oxuyub və &quot;Summarize this page&quot; (bu səhifəni xülasə et) sorğusunu maddələr şəklində bir xülasə ilə cavablandırır.">
-    </picture>
-    <figcaption>Murshid-in Windows-da çəkilmiş real ekran görüntüsü; olduğu səhifəni xülasə etməsi tapşırılıb. Tərtibat önizləmə qurulumu, heç bir hesab açılmamış təzə profildə.</figcaption>
+    <div class="shot-frame">
+      <picture>
+        <source type="image/avif" srcset="../art/screenshot/murshid-webbrain-1x.avif 1280w, ../art/screenshot/murshid-webbrain-2x.avif 2560w" sizes="(max-width: 1240px) calc(100vw - 32px), 1180px">
+        <source type="image/webp" srcset="../art/screenshot/murshid-webbrain-1x.webp 1280w, ../art/screenshot/murshid-webbrain-2x.webp 2560w" sizes="(max-width: 1240px) calc(100vw - 32px), 1180px">
+        <img src="../art/screenshot/murshid-webbrain.jpg" width="2560" height="1600" loading="lazy" decoding="async" alt="Murshid-də Vikipediyanın Mövləvilik məqaləsi və yanında WebBrain xülasəsi açıqdır. Alətlər panelində Blood, qalan 72% limit və Research profili görünür.">
+      </picture>
+      <div class="tour-overlay">
+        <div class="tour-lens" aria-hidden="true"><div class="tour-strip"></div></div>
+        <div class="tour-copy" role="status" aria-atomic="true"></div>
+        <button class="tour-close" type="button" aria-label="Ekran görüntüsünü tam göstər">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+    </div>
+    <figcaption><span>macOS-da Murshid. Profil, istifadə məlumatları və WebBrain xülasəsi nümunədir.</span> <a href="https://en.wikipedia.org/wiki/Mevlevi_Order" dir="ltr">Wikipedia&nbsp;↗</a></figcaption>
   </figure>
 </section>
 

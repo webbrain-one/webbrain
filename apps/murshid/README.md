@@ -587,8 +587,18 @@ The app icon is a crimson fez with its black silk tassel on a parchment tile,
 drawn by `scripts/art/icon.mjs` so it reads from 1024 px down to 16 px. `npm
 run art:icons` rebuilds the icon files, and `npm run art` runs both steps.
 
-The screenshot in `web/art/screenshot/` is a real capture of Murshid on
-Windows, at 2x, on a fresh profile with no accounts.
+The homepage shows Murshid on macOS at 2× with [Wikipedia’s Mevlevi Order
+article](https://en.wikipedia.org/wiki/Mevlevi_Order) (Wikipedia contributors,
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The Research
+profile, 72% allowance and WebBrain response are examples from an isolated
+profile with no accounts connected.
+
+When refreshing `web/art/screenshot/murshid-webbrain-*`, keep the toolbar
+close-up in sync. From the 2560 × 1600 PNG, run
+`cwebp -lossless -crop 1712 76 848 84 capture.png -o web/art/screenshot/murshid-webbrain-toolbar.webp`.
+The spotlight positions in `web/style.css` use the half-size coordinates.
+Run `npm run build:web` at the repository root to copy the 1× WebP to the
+WebBrain desktop page.
 
 ## The homepage
 

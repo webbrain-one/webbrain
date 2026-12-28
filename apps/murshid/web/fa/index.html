@@ -163,15 +163,45 @@
 <div class="border-band" aria-hidden="true"></div>
 
 <!-- ========================================================== SCREENSHOT -->
-<section class="shot" aria-labelledby="shot-title">
-  <h2 class="visually-hidden" id="shot-title">Murshid در حال کار</h2>
+<section class="shot" id="tour" aria-labelledby="shot-title">
+  <header class="shot-head">
+    <h2 id="shot-title">Murshid در حال کار</h2>
+    <div class="tour-controls" hidden>
+      <button type="button" data-feature="blood" aria-pressed="false" data-detail="این صفحه را در Blood با نشست Chromium باز کنید یا به‌عنوان مهمان مرور کنید.">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C10 6 4 10 4 14a8 8 0 0 0 16 0C20 10 14 6 12 2ZM8 14q0 3 4 4"/></svg>
+        <span>Blood</span>
+      </button>
+      <button type="button" data-feature="usage" aria-pressed="false" data-detail="نشانگر را باز کنید تا سهمیهٔ باقی‌مانده و زمان تمدید آن را برای هر طرح هوش مصنوعی ببینید.">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19a10 10 0 1 1 16 0M12 13l5-6"/><circle cx="12" cy="13" r="1.5"/></svg>
+        <span>اشتراک‌ها</span>
+      </button>
+      <button type="button" data-feature="profiles" aria-pressed="false" data-detail="برگه‌ها، سابقهٔ مرور و ورود به حساب‌های کاری و شخصی را جدا نگه دارید.">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>
+        <span>نمایه‌ها</span>
+      </button>
+      <button type="button" class="tour-play">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/><path d="M5 4h4v16H5zM15 4h4v16h-4z"/></svg>
+        <span>شروع تور</span>
+        <span>مکث در تور</span>
+      </button>
+    </div>
+  </header>
   <figure>
-    <picture>
-      <source type="image/avif" srcset="../art/screenshot/murshid-webbrain-1x.avif 1280w, ../art/screenshot/murshid-webbrain-2x.avif 2560w" sizes="(max-width: 1240px) calc(100vw - 32px), 1180px">
-      <source type="image/webp" srcset="../art/screenshot/murshid-webbrain-1x.webp 1280w, ../art/screenshot/murshid-webbrain-2x.webp 2560w" sizes="(max-width: 1240px) calc(100vw - 32px), 1180px">
-      <img src="../art/screenshot/murshid-webbrain.jpg" width="2560" height="1599" loading="lazy" decoding="async" alt="مرورگر Murshid روی Windows. مقالهٔ انگلیسی ویکی‌پدیا دربارهٔ طریقت مولویه در یک زبانه باز است و پنل کناری WebBrain در کنارش کل صفحه را خوانده و به درخواست &quot;Summarize this page&quot; (این صفحه را خلاصه کن) با خلاصه‌ای فهرست‌وار پاسخ می‌دهد.">
-    </picture>
-    <figcaption>تصویری واقعی از Murshid روی Windows که از آن خواسته شده صفحهٔ باز را خلاصه کند. نسخهٔ پیش‌نمایش توسعه، روی پروفایلی تازه و بدون هیچ حسابی.</figcaption>
+    <div class="shot-frame">
+      <picture>
+        <source type="image/avif" srcset="../art/screenshot/murshid-webbrain-1x.avif 1280w, ../art/screenshot/murshid-webbrain-2x.avif 2560w" sizes="(max-width: 1240px) calc(100vw - 32px), 1180px">
+        <source type="image/webp" srcset="../art/screenshot/murshid-webbrain-1x.webp 1280w, ../art/screenshot/murshid-webbrain-2x.webp 2560w" sizes="(max-width: 1240px) calc(100vw - 32px), 1180px">
+        <img src="../art/screenshot/murshid-webbrain.jpg" width="2560" height="1600" loading="lazy" decoding="async" alt="Murshid مقالهٔ طریقت مولویه در ویکی‌پدیا را کنار خلاصهٔ WebBrain نشان می‌دهد. دکمهٔ Blood،‏ سهمیهٔ باقی‌ماندهٔ ۷۲٪ و نمایهٔ Research در نوار ابزار دیده می‌شوند.">
+      </picture>
+      <div class="tour-overlay">
+        <div class="tour-lens" aria-hidden="true"><div class="tour-strip"></div></div>
+        <div class="tour-copy" role="status" aria-atomic="true"></div>
+        <button class="tour-close" type="button" aria-label="نمایش کامل تصویر">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+    </div>
+    <figcaption><span>Murshid در macOS همراه با نمونه‌ای از نمایه، داده‌های مصرف و خلاصهٔ WebBrain.</span> <a href="https://en.wikipedia.org/wiki/Mevlevi_Order" dir="ltr">Wikipedia&nbsp;↗</a></figcaption>
   </figure>
 </section>
 

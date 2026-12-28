@@ -131,13 +131,49 @@
       "en": "Murshid at work",
       "uk": "Murshid у роботі"
     },
+    "shot.bloodDetail": {
+      "en": "Open this page in Blood with your Chromium session, or browse as a guest.",
+      "uk": "Відкрийте сторінку в Blood із сеансом Chromium або в гостьовому режимі."
+    },
+    "shot.blood": {
+      "en": "Blood",
+      "uk": "Blood"
+    },
+    "shot.usageDetail": {
+      "en": "Open the gauge to see how much of each AI plan is left and when its limits reset.",
+      "uk": "Натисніть на індикатор, щоб побачити залишок за кожним тарифом ШІ й час оновлення лімітів."
+    },
+    "shot.usage": {
+      "en": "Subscriptions",
+      "uk": "Підписки"
+    },
+    "shot.profilesDetail": {
+      "en": "Keep work and personal tabs, history and sign-ins separate.",
+      "uk": "Зберігайте робочі й особисті вкладки, історію та сеанси входу окремо."
+    },
+    "shot.profiles": {
+      "en": "Profiles",
+      "uk": "Профілі"
+    },
+    "shot.play": {
+      "en": "Play tour",
+      "uk": "Почати огляд"
+    },
+    "shot.pause": {
+      "en": "Pause tour",
+      "uk": "Призупинити огляд"
+    },
     "shot.alt": {
-      "en": "The Murshid browser on Windows. The Wikipedia article on the Mevlevi Order is open in a tab, and the WebBrain side panel beside it has read the whole page and is answering &quot;Summarize this page&quot; with a bulleted summary.",
-      "uk": "Браузер Murshid у Windows. У вкладці відкрита стаття Вікіпедії про орден Мевлеві, а бічна панель WebBrain поруч уже прочитала всю сторінку й відповідає на &quot;Підсумуйте цю сторінку&quot; стислим списком."
+      "en": "Murshid shows Wikipedia’s Mevlevi Order article beside a WebBrain summary. The toolbar shows Blood, 72% remaining and the Research profile.",
+      "uk": "У Murshid відкрито статтю Вікіпедії про орден Мевлеві, поруч — її стислий виклад від WebBrain. На панелі видно Blood, залишок 72% і профіль Research."
+    },
+    "shot.close": {
+      "en": "Show full screenshot",
+      "uk": "Показати весь знімок екрана"
     },
     "shot.caption": {
-      "en": "A real capture of Murshid on Windows, asked to summarise the page it is on. Development preview build, on a fresh profile with no accounts.",
-      "uk": "Справжній знімок Murshid у Windows, якому доручили підсумувати відкриту сторінку. Експериментальна збірка, на новому профілі без облікових записів."
+      "en": "Murshid on macOS with a sample profile, usage data and WebBrain summary.",
+      "uk": "Murshid на macOS. Профіль, дані використання та підсумок WebBrain наведено для прикладу."
     },
     "carries.eyebrow": {
       "en": "What the guide carries",

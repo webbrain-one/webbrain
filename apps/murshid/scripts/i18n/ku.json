@@ -131,13 +131,49 @@
       "en": "Murshid at work",
       "ku": "Murshid kar dike"
     },
+    "shot.bloodDetail": {
+      "en": "Open this page in Blood with your Chromium session, or browse as a guest.",
+      "ku": "Vê rûpelê di Blood de bi danişîna xwe ya Chromium an wek mêvan veke."
+    },
+    "shot.blood": {
+      "en": "Blood",
+      "ku": "Blood"
+    },
+    "shot.usageDetail": {
+      "en": "Open the gauge to see how much of each AI plan is left and when its limits reset.",
+      "ku": "Nîşankerê veke da ku bibînî ji her plana AI çiqas maye û sînor kengê nû dibin."
+    },
+    "shot.usage": {
+      "en": "Subscriptions",
+      "ku": "Abonetî"
+    },
+    "shot.profilesDetail": {
+      "en": "Keep work and personal tabs, history and sign-ins separate.",
+      "ku": "Tab, dîrok û têketinên kar û yên kesane ji hev cuda bihêle."
+    },
+    "shot.profiles": {
+      "en": "Profiles",
+      "ku": "Profîl"
+    },
+    "shot.play": {
+      "en": "Play tour",
+      "ku": "Gerê bide destpêkirin"
+    },
+    "shot.pause": {
+      "en": "Pause tour",
+      "ku": "Gerê rawestîne"
+    },
     "shot.alt": {
-      "en": "The Murshid browser on Windows. The Wikipedia article on the Mevlevi Order is open in a tab, and the WebBrain side panel beside it has read the whole page and is answering &quot;Summarize this page&quot; with a bulleted summary.",
-      "ku": "Geroka Murshid li Windows. Wêne Wikipedia ya li ser Mevlevî Order di tabekê ve ye, û panela kêlekê ya WebBrain li kêleka wê rûpelê bi tevahî xwandiye û bi kurtebîyek bi nuqteyan &quot;Summarize this page&quot; (Vê rûpelê kurte bike) bersiv dide."
+      "en": "Murshid shows Wikipedia’s Mevlevi Order article beside a WebBrain summary. The toolbar shows Blood, 72% remaining and the Research profile.",
+      "ku": "Murshid gotara Wîkîpediyayê ya li ser Mewlewîtiyê li kêleka kurteya WebBrain nîşan dide. Di darika amûran de Blood, rêjeya mayî ya 72% û profîla Research xuya ne."
+    },
+    "shot.close": {
+      "en": "Show full screenshot",
+      "ku": "Wêneya ekranê bi tevahî nîşan bide"
     },
     "shot.caption": {
-      "en": "A real capture of Murshid on Windows, asked to summarise the page it is on. Development preview build, on a fresh profile with no accounts.",
-      "ku": "Wêneyek rastîn e ji Murshid li Windows, ku hatibû xwestin rûpelê xwe kurte bike. Pêkhata pêşdîtinê ya pêşveçûnê, li profîlek nû bê hesab."
+      "en": "Murshid on macOS with a sample profile, usage data and WebBrain summary.",
+      "ku": "Murshid li ser macOS. Profîl, daneyên bikaranînê û kurteya WebBrain mînak in."
     },
     "carries.eyebrow": {
       "en": "What the guide carries",
