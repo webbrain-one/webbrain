@@ -4,7 +4,7 @@ Open a page in Chromium and choose **View with Blood** to see how a second
 engine renders it. Or stay on the original tab while WebBrain checks another
 page in the background. You decide which sites can use your signed-in session.
 
-The 0.1.12 installers use Chromium only. For this preview, [run the current
+The 0.1.13 installers use Chromium only. For this preview, [run the current
 source](../README.md#run-it) with npm's optional dependencies installed.
 Check **About Murshid** for a Blood Browser version. Use a regular, persistent
 profile. Private windows and temporary profiles have no Blood access.
