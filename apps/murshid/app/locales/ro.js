@@ -184,6 +184,7 @@ module.exports = {
   'ui.reloadTip': 'Reîncarcă ({key})',
   'ui.stop': 'Oprește',
   'blood.view': 'Vezi cu Blood',
+  'blood.viewTip': 'Vezi în Blood folosind sesiunea Chromium și datele salvate pentru acest site',
   'blood.tab': 'Fila curentă',
   'blood.guest': 'Vizitator',
   'blood.image': 'Captură',

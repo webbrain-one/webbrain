@@ -165,6 +165,7 @@ module.exports = {
   'ui.reloadTip': 'Jî nû bar bike ({key})',
   'ui.stop': 'Rawestîne',
   'blood.view': 'Bi Blood bibîne',
+  'blood.viewTip': 'Bi danişîna Chromium û daneyên tomarkirî yên vê malperê di Blood de bibîne',
   'blood.tab': 'Hilpekîna heyî',
   'blood.guest': 'Mêvan',
   'blood.image': 'Dîmen',

@@ -518,3 +518,70 @@ test('the localStorage link filters origin, partition, frame session and storage
     ['DOMStorage.clear', { storageId: storage.storageId }],
   ]);
 });
+
+const { startSiteStorage, storageDocument } = require('../app/blood/site-storage');
+
+test('new-window site storage follows the original tab, profile, and document only', async () => {
+  const session = { isPersistent: () => true };
+  const writes = [], reads = [];
+  const page = {
+    pipe: {}, profile: { session, origin },
+    call: async (method, data) => writes.push([method, data]),
+    storage: {
+      origin,
+      chromium: { call: async method => {
+        reads.push(method);
+        return { frameTree: { frame: { securityOrigin: 'https://other.example.com' } } };
+      } },
+    },
+  };
+  const wc = {
+    isDestroyed: () => false, mainFrame: { origin }, session,
+    executeJavaScriptInIsolatedWorld: async world => {
+      reads.push(world);
+      return [['workspace', 'First']];
+    },
+  };
+  for (const tab of [null, { ...wc, session: {} }, { ...wc, isDestroyed: () => true },
+    { ...wc, mainFrame: { origin: 'https://other.example.com' } }]) {
+    await startSiteStorage(page, () => tab);
+  }
+  assert.deepEqual(reads, []);
+  let attached = wc;
+  const pending = startSiteStorage(page, () => attached);
+  attached = null;
+  await pending;
+  assert.deepEqual(writes, []);
+  await startSiteStorage(page, () => wc);
+  assert.deepEqual(writes, [['DOMStorage.setDOMStorageItem', {
+    storageId: { securityOrigin: origin, isLocalStorage: false }, key: 'workspace', value: 'First',
+  }]]);
+  assert.deepEqual(reads, [983, 'Page.getFrameTree', 983, 'Page.getFrameTree']);
+  await assert.rejects(startSiteStorage({ ...page, profile: {
+    origin, session: { isPersistent: () => false },
+  } }, () => wc));
+  await assert.rejects(startSiteStorage({ ...page, storage: { origin: 'https://wrong.example' } }, () => wc));
+});
+
+test('the storage sibling can load only one local, inert document and never forwards a request', async () => {
+  const calls = [];
+  const page = {
+    storageTarget: 'sibling', storageURL: origin + '/', openingStorage: true,
+    storage: { blood: { call: async (method, data) => calls.push([method, data]) } },
+  };
+  const request = { method: 'GET', url: page.storageURL };
+  const expected = { requestId: 'A', request, resourceType: 'Document', frameId: 'sibling' };
+  for (const invalid of [{ frameId: 'other' }, { resourceType: 'Script' },
+    { request: { ...request, method: 'POST' } }, { request: { ...request, url: origin + '/other' } },
+    { request: { ...request, url: 'https://other.example.com/' } }]) {
+    await storageDocument(page, { ...expected, ...invalid });
+    assert.equal(calls.pop()[0], 'Fetch.failRequest');
+  }
+  await storageDocument(page, expected);
+  const [method, data] = calls.pop();
+  assert.equal(method, 'Fetch.fulfillRequest');
+  assert.ok(data.responseHeaders.some(h => h.name === 'Content-Security-Policy' && h.value === "default-src 'none'"));
+  assert.doesNotMatch(Buffer.from(data.body, 'base64').toString(), /script|iframe|href|src/i);
+  await storageDocument(page, expected);
+  assert.equal(calls.pop()[0], 'Fetch.failRequest');
+});

@@ -180,6 +180,7 @@ module.exports = {
   'ui.reloadTip': 'Презареди ({key})',
   'ui.stop': 'Спри',
   'blood.view': 'Преглед с Blood',
+  'blood.viewTip': 'Преглед с Blood със сесията в Chromium и запазените данни за този сайт',
   'blood.tab': 'Текущ раздел',
   'blood.guest': 'Гост',
   'blood.image': 'Снимка',

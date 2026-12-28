@@ -172,6 +172,7 @@ module.exports = {
   'ui.reloadTip': 'Yenidən yüklə ({key})',
   'ui.stop': 'Dayandır',
   'blood.view': 'Blood ilə bax',
+  'blood.viewTip': 'Bu saytın Chromium sessiyası və saxlanmış sayt məlumatları ilə Blood-da bax',
   'blood.tab': 'Cari vərəq',
   'blood.guest': 'Qonaq',
   'blood.image': 'Görüntü',

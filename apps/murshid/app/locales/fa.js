@@ -174,6 +174,7 @@ module.exports = {
   'ui.reloadTip': 'تازه‌سازی ({key})',
   'ui.stop': 'توقف',
   'blood.view': 'نمایش با Blood',
+  'blood.viewTip': 'نمایش با Blood با استفاده از نشست Chromium و داده‌های ذخیره‌شدهٔ این سایت',
   'blood.tab': 'برگهٔ فعلی',
   'blood.guest': 'مهمان',
   'blood.image': 'تصویر',

@@ -185,6 +185,7 @@ module.exports = {
   'ui.reloadTip': 'Reload ({key})',
   'ui.stop': 'Stop',
   'blood.view': 'View with Blood',
+  'blood.viewTip': 'View with Blood using this site’s Chromium session and saved site data',
   'blood.tab': 'Current tab',
   'blood.guest': 'Guest',
   'blood.image': 'Snapshot',

@@ -175,6 +175,7 @@ module.exports = {
   'ui.reloadTip': 'إعادة التحميل ({key})',
   'ui.stop': 'إيقاف',
   'blood.view': 'العرض عبر Blood',
+  'blood.viewTip': 'اعرض الموقع عبر Blood باستخدام جلسة Chromium وبيانات هذا الموقع المحفوظة',
   'blood.tab': 'علامة التبويب الحالية',
   'blood.guest': 'ضيف',
   'blood.image': 'لقطة',

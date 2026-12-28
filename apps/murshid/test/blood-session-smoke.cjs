@@ -25,7 +25,9 @@ execFileSync('openssl', [
 const pem = fs.readFileSync(cert, 'utf8');
 let saved = false;
 let externalRedirect = false;
+let unexpectedRootRequest = false;
 const server = https.createServer({ key: fs.readFileSync(key), cert: pem }, async (req, res) => {
+  if (req.url === '/') unexpectedRootRequest = true;
   const member = (req.headers.cookie || '').split('; ').includes('demo=member');
   res.setHeader('Cache-Control', 'no-store');
   if (req.url === '/login') {
@@ -65,8 +67,9 @@ const server = https.createServer({ key: fs.readFileSync(key), cert: pem }, asyn
       <button style="top:160px" onclick="localStorage.removeItem('login'); check()">Sign out</button>
       <button style="top:240px" onclick="localStorage.clear(); check()">Clear</button>
       <script>
+        const firstTab = sessionStorage.getItem('tab-only');
         function check() {
-          if (sessionStorage.length) { document.title = 'Unexpected tab data'; return }
+          if (firstTab !== 'private') { document.title = 'Missing source tab'; return }
           const login = localStorage.getItem('login');
           const headers = login ? { Authorization: 'Bearer ' + login } : {};
           fetch('/api/me', { headers }).then(r => r.text()).then(text => { document.title = text });
@@ -75,6 +78,26 @@ const server = https.createServer({ key: fs.readFileSync(key), cert: pem }, asyn
         window.addEventListener('storage', check);
         check();
       </script>`);
+  }
+  if (req.url === '/workspace') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    return res.end(`<!doctype html><title>Loading</title><script>
+      const tab = sessionStorage.getItem('workspace');
+      const request = indexedDB.open('workspace');
+      request.onupgradeneeded = () => request.transaction.abort();
+      request.onerror = () => { document.title = 'No workspace' };
+      request.onsuccess = () => {
+        const db = request.result;
+        const tx = db.transaction(['notes', 'options'], 'readonly');
+        const note = tx.objectStore('notes').index('slug').get('welcome');
+        const option = tx.objectStore('options').get('current');
+        tx.oncomplete = async () => {
+          db.close();
+          const names = (await indexedDB.databases()).map(db => db.name);
+          document.title = [tab, db.version, note.result?.body, option.result, names.sort().join(',')].join(' ');
+        };
+      };
+    </script>`);
   }
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
   res.end(`<!doctype html><title>Loading</title>
@@ -183,10 +206,13 @@ async function run() {
   const other = 'https://elsewhere.murshid.example/';
   LivePage.prototype.intercept = async function (params) {
     if (this.profile || params.resourceType !== 'Document'
-        || ![origin + '/app', other].includes(params.request.url)) return intercept.call(this, params);
+        || ![origin + '/app', origin + '/workspace', other].includes(params.request.url)) return intercept.call(this, params);
     const label = params.request.url === other ? 'Other' : 'Guest';
     const html = `<title>Checking</title><script>
-      document.title = localStorage.getItem('login') ? 'Unexpected session' : '${label}';
+      indexedDB.databases().then(dbs => {
+        document.title = localStorage.getItem('login') || sessionStorage.length || dbs.length
+          ? 'Unexpected session' : '${label}';
+      });
       localStorage.setItem('guest', 'separate');
     </script>`;
     await this.call('Fetch.fulfillRequest', {
@@ -211,10 +237,69 @@ async function run() {
   await title('Other');
   assert.equal(await chromium("localStorage.getItem('guest')"), null);
   assert.equal(await chromium("localStorage.getItem('login')"), 'demo-renewed');
+  win.close();
+  await until(() => win.isDestroyed(), 'localStorage window closed');
+  await chromium('localStorage.clear(); sessionStorage.clear()');
+  await tab.wc.loadURL(origin + '/workspace');
+  await until(() => tab.wc.getTitle() === 'No workspace', 'empty workspace');
+  const sibling = w.addTab({ url: origin + '/workspace', active: true });
+  await until(() => sibling.wc.getTitle() === 'No workspace', 'second Chromium tab');
+  await sibling.wc.executeJavaScript("sessionStorage.setItem('workspace', 'Other')");
+  w.selectTab(tab);
+  await chromium(`(async () => {
+    sessionStorage.setItem('workspace', 'Original');
+    for (const name of ['binary', 'cache', 'workspace', 'oversize']) {
+      await new Promise((resolve, reject) => {
+        const request = indexedDB.open(name, 3);
+        request.onupgradeneeded = () => {
+          const db = request.result;
+          const options = db.createObjectStore('options');
+          options.put('First', 'current');
+          if (name === 'cache') for (let i = 0; i < 1025; i++) options.put('row', i);
+          const notes = db.createObjectStore('notes', { keyPath: 'id', autoIncrement: true });
+          notes.createIndex('slug', 'slug', { unique: true });
+          const body = name === 'binary' ? new Uint8Array([3,4]) :
+            name === 'oversize' ? 'a'.repeat(2 * 1024 * 1024) : 'İstanbul 🌍';
+          notes.put({ id: 12, slug: 'welcome', body });
+        };
+        request.onsuccess = () => { request.result.close(); resolve() };
+        request.onerror = () => reject(request.error);
+      });
+    }
+  })()`);
+  await w.ui.executeJavaScript("document.querySelector('#blood-view').click()");
+  await until(find, 'site storage window');
+  win = find();
+  await title('Original 3 İstanbul 🌍 First workspace');
+  await ui('document.querySelector("#reload").click()');
+  await title('Original 3 İstanbul 🌍 First workspace');
+  assert.equal(await sibling.wc.executeJavaScript('sessionStorage.workspace'), 'Other');
+  await toggle();
+  await title('Guest');
+  await chromium(`sessionStorage.setItem('workspace', 'Updated');
+    new Promise((resolve, reject) => {
+      const request = indexedDB.open('workspace');
+      request.onsuccess = () => {
+        const tx = request.result.transaction('options', 'readwrite');
+        tx.objectStore('options').put('Second', 'current');
+        tx.oncomplete = () => { request.result.close(); resolve() };
+        tx.onabort = () => reject(tx.error);
+      };
+    })`);
+  await toggle();
+  await title('Updated 3 İstanbul 🌍 Second workspace');
+  await ui(`document.querySelector('#address').value = '${other}'; document.querySelector('#go').click()`);
+  await title('Other');
+  await until(() => ui('!document.querySelector("#back").disabled'), 'back after storage handoff');
+  await ui('document.querySelector("#back").click()');
+  await title('Guest');
+  assert.equal(unexpectedRootRequest, false);
+  assert.deepEqual(await chromium('indexedDB.databases().then(dbs => dbs.map(db => db.name).sort())'),
+    ['binary', 'cache', 'oversize', 'workspace']);
   LivePage.prototype.intercept = intercept;
   assert.deepEqual(ctx.blood.sessionSites, []);
   win.close();
-  console.log('Chromium cookies, POST, localStorage login, API authorization, renewal, logout and guest isolation passed');
+  console.log('Chromium cookies, POST, localStorage, tab sessionStorage, IndexedDB and guest isolation passed');
 }
 
 run().then(() => app.exit(0), error => { console.error(error); app.exit(1); });
