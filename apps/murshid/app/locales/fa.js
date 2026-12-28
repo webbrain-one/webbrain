@@ -387,6 +387,7 @@ module.exports = {
   'agent.stop': 'توقف',
   'welcome.title': 'چیدمان مرورگر خود را انتخاب کنید',
   'welcome.desc': 'هر زمان می‌توانید از تنظیمات بین این دو جابه‌جا شوید.',
+  'welcome.fromChrome': 'ادامه از Chrome',
   'welcome.chromeTitle': 'Chrome کلاسیک',
   'welcome.chromeDesc': 'نوار برگه‌های بالایی و نوار نشانی آشنا، همراه با پنل WebBrain در کنار صفحه.',
   'welcome.arcTitle': 'نوار کناری Arc',

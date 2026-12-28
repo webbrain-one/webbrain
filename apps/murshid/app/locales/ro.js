@@ -403,6 +403,7 @@ module.exports = {
   'agent.stop': 'Oprește',
   'welcome.title': 'Alege aranjamentul browserului',
   'welcome.desc': 'Poți comuta între ele oricând din Setări.',
+  'welcome.fromChrome': 'Continuă din Chrome',
   'welcome.chromeTitle': 'Chrome clasic',
   'welcome.chromeDesc': 'Banda familiară de file sus și bara de adrese, cu WebBrain ancorat lângă pagina ta.',
   'welcome.arcTitle': 'Bara laterală Arc',

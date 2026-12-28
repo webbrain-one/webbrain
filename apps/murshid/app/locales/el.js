@@ -385,6 +385,7 @@ module.exports = {
   'agent.stop': 'Διακοπή',
   'welcome.title': 'Επιλέξτε τη διάταξη του προγράμματος περιήγησης',
   'welcome.desc': 'Μπορείτε να αλλάξετε ανά πάσα στιγμή στις Ρυθμίσεις.',
+  'welcome.fromChrome': 'Συνέχεια από το Chrome',
   'welcome.chromeTitle': 'Κλασικό Chrome',
   'welcome.chromeDesc': 'Οικεία επάνω γραμμή καρτελών και γραμμή διευθύνσεων, με το WebBrain στο πλάι.',
   'welcome.arcTitle': 'Πλευρική γραμμή Arc',

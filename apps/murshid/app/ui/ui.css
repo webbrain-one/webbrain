@@ -651,6 +651,17 @@ body.arc #toolbar button, body.arc #toolbar form, body.app-mode #toolbar button,
 }
 .banner-copy strong { font-size: 13px; }
 .banner-copy span { font-size: 12px; color: var(--muted); }
+#from-chrome {
+  align-self: flex-start;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--gold);
+  padding: 4px 0;
+}
+#from-chrome:hover { text-decoration-color: currentColor; }
 .banner-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .banner-btn {
   display: flex;

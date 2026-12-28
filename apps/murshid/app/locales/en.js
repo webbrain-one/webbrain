@@ -404,6 +404,7 @@ module.exports = {
   'agent.stop': 'Stop',
   'welcome.title': 'Choose your browser arrangement',
   'welcome.desc': 'You can switch between these anytime in Settings.',
+  'welcome.fromChrome': 'Continue from Chrome',
   'welcome.chromeTitle': 'Classic Chrome',
   'welcome.chromeDesc': 'Familiar top tab strip and address bar, with WebBrain docked beside your page.',
   'welcome.arcTitle': 'Arc Sidebar',

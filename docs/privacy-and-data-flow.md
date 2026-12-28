@@ -596,6 +596,19 @@ requests.
 
 ---
 
+### Optional transfer of site addresses to Murshid
+
+In Chrome, the WebBrain toolbar menu can list regular HTTPS tabs locally.
+The user selects site addresses and drags them to Murshid or saves a JSON
+file. The list contains origins and a fixed web client path for recognized
+Jellyfin servers. A saved file can reveal visited sites and stays on disk
+until the user deletes it. Murshid shows a preview before opening sites.
+
+The transfer uses no WebBrain server. It excludes private tabs, original
+page paths, queries, fragments, browser storage, cookies and credentials.
+Where supported, the user approves a new session directly with the site.
+The transfer feature never handles the approval code.
+
 ## What Stays in the Browser
 
 ### Conversation History

@@ -398,6 +398,7 @@ module.exports = {
   'agent.stop': 'Спри',
   'welcome.title': 'Избери подредбата на браузъра си',
   'welcome.desc': 'Можеш да превключваш между тях по всяко време в Настройките.',
+  'welcome.fromChrome': 'Продължаване от Chrome',
   'welcome.chromeTitle': 'Classic Chrome',
   'welcome.chromeDesc': 'Запозната лента с раздели отгоре и лента за адрес, с WebBrain прикачен до страницата ти.',
   'welcome.arcTitle': 'Arc Sidebar',

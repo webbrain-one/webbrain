@@ -385,6 +385,7 @@ module.exports = {
   'agent.stop': 'रोकें',
   'welcome.title': 'अपना ब्राउज़र लेआउट चुनें',
   'welcome.desc': 'आप इसे कभी भी सेटिंग्स से बदल सकते हैं।',
+  'welcome.fromChrome': 'Chrome से आगे बढ़ें',
   'welcome.chromeTitle': 'क्लासिक Chrome',
   'welcome.chromeDesc': 'परिचित ऊपरी टैब पट्टी और पता पट्टी, साथ में WebBrain पैनल।',
   'welcome.arcTitle': 'Arc साइडबार',
