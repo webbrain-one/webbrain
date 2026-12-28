@@ -130,11 +130,12 @@
   <div class="docs-main">
     <section class="doc-card" id="engines">
       <h2>İki motor nasıl çalışır?</h2>
-      <p><a href="../#source">Blood Browser’ı kaynak koddan deneyebilirsiniz. Mevcut kurulum paketlerinde yalnızca Chromium var.</a></p>
+      <p><a href="../#get">Blood, macOS 15 ve üzeri Apple Silicon Mac’lerde ve Bubblewrap yüklü Linux x64 sistemlerde pakete dahil.</a></p>
       <h3 lang="en">Chromium</h3>
       <p>Normal bir Chromium sekmesinde güvendiğiniz bir siteye giriş yapın.</p>
       <h3 lang="en">Blood Browser</h3>
       <p id="view-with-blood">Aynı sitenin Chromium çerezleri ve <code>localStorage</code> verileriyle gezinmeye devam etmek için <strong>Blood</strong> düğmesine tıklayın. Değişiklikler iki yönlü eşitlenir. Bir motorda çıkış yaparsanız diğerinde de oturumunuz kapanabilir. Bazı siteler yeniden giriş isteyebilir. <strong>Chromium</strong> düğmesine tıklayarak <strong>Misafir</strong> moduna geçebilirsiniz. Diğer siteler ve yeni Blood pencereleri misafir olarak açılır. <strong>Sekme görüntüsü</strong>, ilk sayfanın yerel kopyasını gösterir.</p>
+      <p>Pencere açılırken Blood, kaynak sekmenin <code>sessionStorage</code> verilerini ve uyumlu <code>IndexedDB</code> veritabanlarını da kopyalar. Bu kopyalardaki değişiklikler Blood’da kalır.</p>
       <p>Bu deneysel motor henüz güvenlik denetiminden geçmedi. Yalnızca güvendiğiniz siteleri ekleyin. Apple Silicon üzerinde macOS 15 ve üzeri veya Bubblewrap yüklü x64 ya da arm64 Linux gerekir.</p>
       <ol>
         <li><code>murshid://settings</code> sayfasında Arka planda araştırma bölümüne <code>https://example.com</code> adresini ekleyin. Başlığı ve karakter sayısını görmek için Dene’ye basın.</li>
@@ -144,6 +145,13 @@
         <li>WebBrain bu HTTPS sitesinde <code>research_url</code> için Blood kullanabilir. Onaylı yerel MCP istemcileri <code>research_read</code> çağırabilir. Adrese sorgu veya sayfa içi bağlantı eklemeyin. Siteyi listeden kaldırmak okumaları durdurur ve izni iptal eder.</li>
       </ol>
       <p>WebBrain diğer araştırmalarda Chromium’u kullanır. Blood sayfayı okuyamazsa Murshid hatayı bildirir. Açık oturumunuzla yeniden deneme yapmaz.</p>
+    </section>
+
+    <section class="doc-card" id="continue-from-chrome">
+      <h2>Chrome’dan devam et</h2>
+      <p>Chrome’da WebBrain simgesine sağ tıklayıp varsa Murshid’i seçin. Seçiminizi Murshid’e sürükleyin veya listeyi kaydedip Murshid’de açın.</p>
+      <p>Açmak istediğiniz siteleri seçin. Murshid’de ilk açılışta veya Ayarlar’da “Chrome’dan devam et” düğmesine basın. Onay işlemleri için Chrome’u açık tutun.</p>
+      <p>Yalnızca seçtiğiniz HTTPS site adresleri aktarılır. Gizli sekmeler, sayfa yolları, çerezler ve kayıtlı oturumlar Chrome’da kalır. Kaydettiğiniz listeyi başkalarıyla paylaşmayın.</p>
     </section>
 
     <section class="doc-card" id="layouts">

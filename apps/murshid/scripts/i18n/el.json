@@ -108,8 +108,8 @@
       "el": "Πώς λειτουργούν οι δύο μηχανές"
     },
     "engines.preview": {
-      "en": "Blood Browser is available from source. The current installers use Chromium only.",
-      "el": "Το Blood Browser διατίθεται μέσω του πηγαίου κώδικα. Τα τρέχοντα πακέτα εγκατάστασης χρησιμοποιούν μόνο το Chromium."
+      "en": "Blood is included on Apple Silicon with macOS 15+ and on Linux x64 with Bubblewrap.",
+      "el": "Το Blood περιλαμβάνεται σε Mac με Apple Silicon και macOS 15 ή νεότερο και σε Linux x64 με Bubblewrap."
     },
     "hero.arcLink": {
       "en": "Switching from Arc?",
@@ -364,20 +364,20 @@
       "el": "Λήψη εγκαταστάτη"
     },
     "get.win.status": {
-      "en": "0.1.13 · x64 · 161 MB",
-      "el": "0.1.13 · x64 · 161 MB"
+      "en": "0.2.0 · x64 · 161 MB",
+      "el": "0.2.0 · x64 · 161 MB"
     },
     "get.win.fine": {
       "en": "Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.",
       "el": "Δεν έχει ακόμη υπογραφεί ψηφιακά, γι’ αυτό το Windows SmartScreen μπορεί να το σταματήσει: επιλέξτε <b>Περισσότερες πληροφορίες</b> και έπειτα <b>Εκτέλεση παρόλα αυτά</b>."
     },
     "get.mac.req": {
-      "en": "12 Monterey and later, Apple Silicon and Intel.",
-      "el": "12 Monterey και νεότερες, Apple Silicon και Intel."
+      "en": "13 Ventura and later, Apple Silicon and Intel.",
+      "el": "13 Ventura και νεότερες, Apple Silicon και Intel."
     },
     "get.mac.status": {
-      "en": "0.1.13 · Apple Silicon and Intel · 299 MB",
-      "el": "0.1.13 · Apple Silicon και Intel · 299 MB"
+      "en": "0.2.0 · Apple Silicon and Intel · 312 MB",
+      "el": "0.2.0 · Apple Silicon και Intel · 312 MB"
     },
     "get.mac.fine": {
       "en": "Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.",
@@ -388,12 +388,12 @@
       "el": "x64. Το Arm64 εκτελείται από την πηγή."
     },
     "get.linux.status": {
-      "en": "0.1.13 · x64 · 184 MB · 146 MB",
-      "el": "0.1.13 · x64 · 184 MB · 146 MB"
+      "en": "0.2.0 · x64 · 198 MB · 157 MB",
+      "el": "0.2.0 · x64 · 198 MB · 157 MB"
     },
     "get.linux.fine": {
-      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.13-linux-amd64.deb</code>",
-      "el": "AppImage: κάντε το εκτελέσιμο και εκτελέστε το. Σε Debian ή Ubuntu: <code>sudo apt install ./Murshid-0.1.13-linux-amd64.deb</code>"
+      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.2.0-linux-amd64.deb</code>",
+      "el": "AppImage: κάντε το εκτελέσιμο και εκτελέστε το. Σε Debian ή Ubuntu: <code>sudo apt install ./Murshid-0.2.0-linux-amd64.deb</code>"
     },
     "get.checksums": {
       "en": "SHA-256 checksums",
@@ -835,6 +835,10 @@
       "en": "Click <strong>Blood</strong> to keep browsing with that site's Chromium cookies and <code>localStorage</code>. Changes sync both ways. Signing out in one engine can sign you out of both. Some sites may still ask you to sign in. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
       "el": "Πατήστε <strong>Blood</strong> για να συνεχίσετε την περιήγηση με τα cookie και τα δεδομένα <code>localStorage</code> του ιστότοπου από το Chromium. Οι αλλαγές συγχρονίζονται και προς τις δύο κατευθύνσεις. Η αποσύνδεση από τη μία μηχανή μπορεί να σας αποσυνδέσει και από την άλλη. Ορισμένοι ιστότοποι ίσως ζητήσουν νέα σύνδεση. Πατήστε <strong>Chromium</strong> για μετάβαση σε λειτουργία <strong>Επισκέπτης</strong>. Οι άλλοι ιστότοποι και τα νέα παράθυρα Blood ανοίγουν ως επισκέπτης. Το <strong>Στιγμιότυπο καρτέλας</strong> δείχνει τοπικό αντίγραφο της αρχικής σελίδας."
     },
+    "engines.copies": {
+      "en": "When the window opens, Blood also copies the original tab’s <code>sessionStorage</code> and compatible <code>IndexedDB</code> databases. Changes to these copies stay in Blood.",
+      "el": "Όταν ανοίγει το παράθυρο, το Blood αντιγράφει επίσης το <code>sessionStorage</code> της αρχικής καρτέλας και τις συμβατές βάσεις <code>IndexedDB</code>. Οι αλλαγές στα αντίγραφα μένουν στο Blood."
+    },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
       "el": "Η πειραματική μηχανή δεν έχει περάσει έλεγχο ασφαλείας. Χρησιμοποιήστε μόνο έμπιστους ιστοτόπους. Απαιτείται macOS 15 ή νεότερο σε Apple silicon ή Linux x64 ή arm64 με Bubblewrap."
@@ -862,6 +866,22 @@
     "engines.failure": {
       "en": "Other WebBrain research uses Chromium. If a Blood read fails, Murshid reports the failure without retrying with your session.",
       "el": "Για τις υπόλοιπες αναζητήσεις το WebBrain χρησιμοποιεί το Chromium. Αν η ανάγνωση μέσω Blood αποτύχει, το Murshid αναφέρει το σφάλμα χωρίς να δοκιμάσει ξανά με τη συνεδρία σας."
+    },
+    "docs.chrome.title": {
+      "en": "Continue from Chrome",
+      "el": "Συνέχεια από το Chrome"
+    },
+    "docs.chrome.start": {
+      "en": "In Chrome, right-click WebBrain and choose Murshid if available. Drag your selection into Murshid or save the list and open it there.",
+      "el": "Στο Chrome κάντε δεξί κλικ στο WebBrain και επιλέξτε Murshid αν υπάρχει η επιλογή. Σύρετε την επιλογή σας στο Murshid ή αποθηκεύστε τη λίστα και ανοίξτε την εκεί."
+    },
+    "docs.chrome.sites": {
+      "en": "Choose the sites you want to open. In Murshid, choose “Continue from Chrome” on first launch or in Settings. Keep Chrome open for site approvals.",
+      "el": "Επιλέξτε ιστοτόπους. Στο Murshid επιλέξτε «Συνέχεια από το Chrome» στην πρώτη εκκίνηση ή στις Ρυθμίσεις. Κρατήστε το Chrome ανοιχτό για επιβεβαίωση."
+    },
+    "docs.chrome.privacy": {
+      "en": "Only the selected HTTPS site addresses travel between browsers. Private tabs, page paths, cookies and saved sign-ins stay in Chrome. Keep any saved list private.",
+      "el": "Μεταφέρονται μόνο οι διευθύνσεις HTTPS που επιλέξατε. Οι ιδιωτικές καρτέλες, οι διαδρομές, τα cookie και οι συνεδρίες παραμένουν στο Chrome. Κρατήστε τη λίστα ιδιωτική."
     },
     "docs.layouts.num": {
       "en": "01 · Arrangement",

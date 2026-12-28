@@ -130,11 +130,12 @@
   <div class="docs-main">
     <section class="doc-card" id="engines">
       <h2>दोनों इंजन कैसे काम करते हैं</h2>
-      <p><a href="../#source">Blood Browser को सोर्स कोड से चलाएँ। मौजूदा इंस्टॉलर में केवल Chromium है।</a></p>
+      <p><a href="../#get">Blood, macOS 15 या बाद के संस्करण वाले Apple Silicon Mac और Bubblewrap वाले Linux x64 के पैकेज में शामिल है।</a></p>
       <h3 lang="en">Chromium</h3>
       <p>Chromium के सामान्य टैब में किसी भरोसेमंद साइट पर साइन इन करें।</p>
       <h3 lang="en">Blood Browser</h3>
       <p id="view-with-blood">उसी साइट की Chromium कुकी और <code>localStorage</code> डेटा के साथ ब्राउज़िंग जारी रखने के लिए <strong>Blood</strong> पर क्लिक करें। बदलाव दोनों तरफ़ सिंक होते हैं। एक इंजन में साइन आउट करने पर आप दूसरे में भी साइन आउट हो सकते हैं। कुछ साइटें दोबारा साइन इन करने को कह सकती हैं। <strong>अतिथि</strong> मोड के लिए <strong>Chromium</strong> पर क्लिक करें। अन्य साइटें और नई Blood विंडो अतिथि मोड में खुलती हैं। <strong>टैब की झलक</strong> मूल पेज की स्थानीय कॉपी दिखाता है।</p>
+      <p>विंडो खोलते समय Blood मूल टैब का <code>sessionStorage</code> और संगत <code>IndexedDB</code> डेटाबेस भी कॉपी करता है। इन कॉपियों में किए गए बदलाव Blood में ही रहते हैं।</p>
       <p>यह इंजन प्रयोगात्मक है और इसका सुरक्षा ऑडिट नहीं हुआ है। केवल भरोसेमंद साइटों का उपयोग करें। Apple silicon पर macOS 15 या नया संस्करण, या Bubblewrap वाला x64 या arm64 Linux चाहिए।</p>
       <ol>
         <li><code>murshid://settings</code> में बैकग्राउंड में रिसर्च के तहत <code>https://example.com</code> जोड़ें। शीर्षक और अक्षरों की संख्या देखने के लिए जाँचें चुनें।</li>
@@ -144,6 +145,13 @@
         <li>WebBrain इसी HTTPS साइट पर <code>research_url</code> के लिए Blood का उपयोग कर सकता है। स्वीकृत स्थानीय MCP क्लाइंट <code>research_read</code> चला सकते हैं। पते से क्वेरी और फ़्रैगमेंट हटाएँ। साइट हटाने से पढ़ना बंद हो जाता है और अनुमति वापस ले ली जाती है।</li>
       </ol>
       <p>दूसरी रिसर्च के लिए WebBrain Chromium इस्तेमाल करता है। Blood से पढ़ने में विफलता पर Murshid इसकी सूचना देता है और आपके सत्र से दोबारा कोशिश नहीं करता।</p>
+    </section>
+
+    <section class="doc-card" id="continue-from-chrome">
+      <h2>Chrome से आगे बढ़ें</h2>
+      <p>Chrome में WebBrain पर राइट-क्लिक करें और उपलब्ध होने पर Murshid चुनें। चुनी गई साइटों को Murshid में खींचें या सूची सहेजकर वहाँ खोलें।</p>
+      <p>साइटें चुनें। Murshid पहली बार खोलते समय या सेटिंग में “Chrome से आगे बढ़ें” चुनें। मंज़ूरी के लिए Chrome खुला रखें।</p>
+      <p>केवल चुनी हुई HTTPS साइटों के पते भेजे जाते हैं। निजी टैब, पेज के पाथ, कुकी और सत्र Chrome में रहते हैं। सहेजी हुई सूची निजी रखें।</p>
     </section>
 
     <section class="doc-card" id="layouts">

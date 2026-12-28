@@ -108,8 +108,8 @@
       "hi": "दोनों इंजन कैसे काम करते हैं"
     },
     "engines.preview": {
-      "en": "Blood Browser is available from source. The current installers use Chromium only.",
-      "hi": "Blood Browser को सोर्स कोड से चलाएँ। मौजूदा इंस्टॉलर में केवल Chromium है।"
+      "en": "Blood is included on Apple Silicon with macOS 15+ and on Linux x64 with Bubblewrap.",
+      "hi": "Blood, macOS 15 या बाद के संस्करण वाले Apple Silicon Mac और Bubblewrap वाले Linux x64 के पैकेज में शामिल है।"
     },
     "hero.arcLink": {
       "en": "Switching from Arc?",
@@ -364,20 +364,20 @@
       "hi": "इंस्टॉलर डाउनलोड करें"
     },
     "get.win.status": {
-      "en": "0.1.13 · x64 · 161 MB",
-      "hi": "0.1.13 · x64 · 161 MB"
+      "en": "0.2.0 · x64 · 161 MB",
+      "hi": "0.2.0 · x64 · 161 MB"
     },
     "get.win.fine": {
       "en": "Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.",
       "hi": "अभी कोड-साइन्ड नहीं है, इसलिए Windows SmartScreen इसे रोक सकता है: पहले <b>अधिक जानकारी</b> चुनें, फिर <b>फिर भी चलाएँ</b>।"
     },
     "get.mac.req": {
-      "en": "12 Monterey and later, Apple Silicon and Intel.",
-      "hi": "12 Monterey और उसके बाद; Apple Silicon और Intel।"
+      "en": "13 Ventura and later, Apple Silicon and Intel.",
+      "hi": "13 Ventura और उसके बाद; Apple Silicon और Intel।"
     },
     "get.mac.status": {
-      "en": "0.1.13 · Apple Silicon and Intel · 299 MB",
-      "hi": "0.1.13 · Apple Silicon और Intel · 299 MB"
+      "en": "0.2.0 · Apple Silicon and Intel · 312 MB",
+      "hi": "0.2.0 · Apple Silicon और Intel · 312 MB"
     },
     "get.mac.fine": {
       "en": "Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.",
@@ -388,12 +388,12 @@
       "hi": "x64। Arm64 पर स्रोत से चलता है।"
     },
     "get.linux.status": {
-      "en": "0.1.13 · x64 · 184 MB · 146 MB",
-      "hi": "0.1.13 · x64 · 184 MB · 146 MB"
+      "en": "0.2.0 · x64 · 198 MB · 157 MB",
+      "hi": "0.2.0 · x64 · 198 MB · 157 MB"
     },
     "get.linux.fine": {
-      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.13-linux-amd64.deb</code>",
-      "hi": "AppImage: इसे एग्ज़ेक्यूटेबल बनाकर चलाएँ। Debian या Ubuntu पर: <code>sudo apt install ./Murshid-0.1.13-linux-amd64.deb</code>"
+      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.2.0-linux-amd64.deb</code>",
+      "hi": "AppImage: इसे एग्ज़ेक्यूटेबल बनाकर चलाएँ। Debian या Ubuntu पर: <code>sudo apt install ./Murshid-0.2.0-linux-amd64.deb</code>"
     },
     "get.checksums": {
       "en": "SHA-256 checksums",
@@ -835,6 +835,10 @@
       "en": "Click <strong>Blood</strong> to keep browsing with that site's Chromium cookies and <code>localStorage</code>. Changes sync both ways. Signing out in one engine can sign you out of both. Some sites may still ask you to sign in. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
       "hi": "उसी साइट की Chromium कुकी और <code>localStorage</code> डेटा के साथ ब्राउज़िंग जारी रखने के लिए <strong>Blood</strong> पर क्लिक करें। बदलाव दोनों तरफ़ सिंक होते हैं। एक इंजन में साइन आउट करने पर आप दूसरे में भी साइन आउट हो सकते हैं। कुछ साइटें दोबारा साइन इन करने को कह सकती हैं। <strong>अतिथि</strong> मोड के लिए <strong>Chromium</strong> पर क्लिक करें। अन्य साइटें और नई Blood विंडो अतिथि मोड में खुलती हैं। <strong>टैब की झलक</strong> मूल पेज की स्थानीय कॉपी दिखाता है।"
     },
+    "engines.copies": {
+      "en": "When the window opens, Blood also copies the original tab’s <code>sessionStorage</code> and compatible <code>IndexedDB</code> databases. Changes to these copies stay in Blood.",
+      "hi": "विंडो खोलते समय Blood मूल टैब का <code>sessionStorage</code> और संगत <code>IndexedDB</code> डेटाबेस भी कॉपी करता है। इन कॉपियों में किए गए बदलाव Blood में ही रहते हैं।"
+    },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
       "hi": "यह इंजन प्रयोगात्मक है और इसका सुरक्षा ऑडिट नहीं हुआ है। केवल भरोसेमंद साइटों का उपयोग करें। Apple silicon पर macOS 15 या नया संस्करण, या Bubblewrap वाला x64 या arm64 Linux चाहिए।"
@@ -862,6 +866,22 @@
     "engines.failure": {
       "en": "Other WebBrain research uses Chromium. If a Blood read fails, Murshid reports the failure without retrying with your session.",
       "hi": "दूसरी रिसर्च के लिए WebBrain Chromium इस्तेमाल करता है। Blood से पढ़ने में विफलता पर Murshid इसकी सूचना देता है और आपके सत्र से दोबारा कोशिश नहीं करता।"
+    },
+    "docs.chrome.title": {
+      "en": "Continue from Chrome",
+      "hi": "Chrome से आगे बढ़ें"
+    },
+    "docs.chrome.start": {
+      "en": "In Chrome, right-click WebBrain and choose Murshid if available. Drag your selection into Murshid or save the list and open it there.",
+      "hi": "Chrome में WebBrain पर राइट-क्लिक करें और उपलब्ध होने पर Murshid चुनें। चुनी गई साइटों को Murshid में खींचें या सूची सहेजकर वहाँ खोलें।"
+    },
+    "docs.chrome.sites": {
+      "en": "Choose the sites you want to open. In Murshid, choose “Continue from Chrome” on first launch or in Settings. Keep Chrome open for site approvals.",
+      "hi": "साइटें चुनें। Murshid पहली बार खोलते समय या सेटिंग में “Chrome से आगे बढ़ें” चुनें। मंज़ूरी के लिए Chrome खुला रखें।"
+    },
+    "docs.chrome.privacy": {
+      "en": "Only the selected HTTPS site addresses travel between browsers. Private tabs, page paths, cookies and saved sign-ins stay in Chrome. Keep any saved list private.",
+      "hi": "केवल चुनी हुई HTTPS साइटों के पते भेजे जाते हैं। निजी टैब, पेज के पाथ, कुकी और सत्र Chrome में रहते हैं। सहेजी हुई सूची निजी रखें।"
     },
     "docs.layouts.num": {
       "en": "01 · Arrangement",

@@ -108,8 +108,8 @@
       "bg": "Как работят двата двигателя"
     },
     "engines.preview": {
-      "en": "Blood Browser is available from source. The current installers use Chromium only.",
-      "bg": "Blood Browser е достъпен при стартиране от изходния код. Текущите инсталатори използват само Chromium."
+      "en": "Blood is included on Apple Silicon with macOS 15+ and on Linux x64 with Bubblewrap.",
+      "bg": "Blood е включен за Mac с Apple Silicon и macOS 15 или по-нова версия и за Linux x64 с Bubblewrap."
     },
     "hero.arcLink": {
       "en": "Switching from Arc?",
@@ -364,20 +364,20 @@
       "bg": "Свали инсталатора"
     },
     "get.win.status": {
-      "en": "0.1.13 · x64 · 161 MB",
-      "bg": "0.1.13 · x64 · 161 MB"
+      "en": "0.2.0 · x64 · 161 MB",
+      "bg": "0.2.0 · x64 · 161 MB"
     },
     "get.win.fine": {
       "en": "Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.",
       "bg": "Още не е подписан с код, така че Windows SmartScreen може да го спре: избери <b>More info</b>, после <b>Run anyway</b>."
     },
     "get.mac.req": {
-      "en": "12 Monterey and later, Apple Silicon and Intel.",
-      "bg": "12 Monterey и по-нови, Apple Silicon и Intel."
+      "en": "13 Ventura and later, Apple Silicon and Intel.",
+      "bg": "13 Ventura и по-нови, Apple Silicon и Intel."
     },
     "get.mac.status": {
-      "en": "0.1.13 · Apple Silicon and Intel · 299 MB",
-      "bg": "0.1.13 · Apple Silicon и Intel · 299 MB"
+      "en": "0.2.0 · Apple Silicon and Intel · 312 MB",
+      "bg": "0.2.0 · Apple Silicon и Intel · 312 MB"
     },
     "get.mac.fine": {
       "en": "Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.",
@@ -388,12 +388,12 @@
       "bg": "x64. За Arm64 — от изходния код."
     },
     "get.linux.status": {
-      "en": "0.1.13 · x64 · 184 MB · 146 MB",
-      "bg": "0.1.13 · x64 · 184 MB · 146 MB"
+      "en": "0.2.0 · x64 · 198 MB · 157 MB",
+      "bg": "0.2.0 · x64 · 198 MB · 157 MB"
     },
     "get.linux.fine": {
-      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.13-linux-amd64.deb</code>",
-      "bg": "AppImage: направи го изпълним и го пускай. В Debian или Ubuntu: <code>sudo apt install ./Murshid-0.1.13-linux-amd64.deb</code>"
+      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.2.0-linux-amd64.deb</code>",
+      "bg": "AppImage: направи го изпълним и го пускай. В Debian или Ubuntu: <code>sudo apt install ./Murshid-0.2.0-linux-amd64.deb</code>"
     },
     "get.checksums": {
       "en": "SHA-256 checksums",
@@ -835,6 +835,10 @@
       "en": "Click <strong>Blood</strong> to keep browsing with that site's Chromium cookies and <code>localStorage</code>. Changes sync both ways. Signing out in one engine can sign you out of both. Some sites may still ask you to sign in. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
       "bg": "Натиснете <strong>Blood</strong>, за да продължите с бисквитките и данните от <code>localStorage</code> на сайта в Chromium. Промените се синхронизират двупосочно. Излизането от профила в единия енджин може да прекрати сесията и в другия. Някои сайтове може да поискат повторно влизане. Натиснете <strong>Chromium</strong> за режим <strong>Гост</strong>. Другите сайтове и новите прозорци на Blood се отварят като гост. <strong>Снимка на раздела</strong> показва локално копие на оригиналната страница."
     },
+    "engines.copies": {
+      "en": "When the window opens, Blood also copies the original tab’s <code>sessionStorage</code> and compatible <code>IndexedDB</code> databases. Changes to these copies stay in Blood.",
+      "bg": "При отваряне на прозореца Blood копира и <code>sessionStorage</code> на първоначалния раздел и съвместимите бази данни <code>IndexedDB</code>. Промените в копията остават в Blood."
+    },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
       "bg": "Този експериментален двигател не е преминал одит за сигурност. Използвайте само надеждни сайтове. Изисква macOS 15 или по-нова версия на Apple silicon или Linux x64 или arm64 с Bubblewrap."
@@ -862,6 +866,22 @@
     "engines.failure": {
       "en": "Other WebBrain research uses Chromium. If a Blood read fails, Murshid reports the failure without retrying with your session.",
       "bg": "За други проучвания WebBrain използва Chromium. Ако Blood не успее да прочете страницата, Murshid съобщава за грешката, без да опитва отново с вашата сесия."
+    },
+    "docs.chrome.title": {
+      "en": "Continue from Chrome",
+      "bg": "Продължаване от Chrome"
+    },
+    "docs.chrome.start": {
+      "en": "In Chrome, right-click WebBrain and choose Murshid if available. Drag your selection into Murshid or save the list and open it there.",
+      "bg": "В Chrome щракнете с десния бутон върху WebBrain и изберете Murshid, ако е налично. Плъзнете избраното в Murshid или запазете списъка и го отворете там."
+    },
+    "docs.chrome.sites": {
+      "en": "Choose the sites you want to open. In Murshid, choose “Continue from Chrome” on first launch or in Settings. Keep Chrome open for site approvals.",
+      "bg": "Изберете сайтове. При първото отваряне на Murshid или в настройките изберете „Продължаване от Chrome“. Оставете Chrome отворен за потвърждение."
+    },
+    "docs.chrome.privacy": {
+      "en": "Only the selected HTTPS site addresses travel between browsers. Private tabs, page paths, cookies and saved sign-ins stay in Chrome. Keep any saved list private.",
+      "bg": "Прехвърлят се само адресите на избраните HTTPS сайтове. Частните раздели, пътищата, бисквитките и сесиите остават в Chrome. Не споделяйте списъка."
     },
     "docs.layouts.num": {
       "en": "01 · Arrangement",

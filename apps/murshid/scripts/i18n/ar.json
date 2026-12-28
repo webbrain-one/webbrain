@@ -109,8 +109,8 @@
       "ar": "كيف يعمل المحركان؟"
     },
     "engines.preview": {
-      "en": "Blood Browser is available from source. The current installers use Chromium only.",
-      "ar": "يتوفر Blood Browser من الشفرة المصدرية. تتضمن حزم التثبيت الحالية Chromium فقط."
+      "en": "Blood is included on Apple Silicon with macOS 15+ and on Linux x64 with Bubblewrap.",
+      "ar": "يتوفر Blood ضمن الحزمة على أجهزة Apple Silicon بنظام macOS 15 أو أحدث وعلى Linux x64 مع Bubblewrap."
     },
     "hero.arcLink": {
       "en": "Switching from Arc?",
@@ -365,20 +365,20 @@
       "ar": "نزّل برنامج التثبيت"
     },
     "get.win.status": {
-      "en": "0.1.13 · x64 · 161 MB",
-      "ar": "0.1.13 · x64 · ‏161 ميغابايت"
+      "en": "0.2.0 · x64 · 161 MB",
+      "ar": "0.2.0 · x64 · ‏161 ميغابايت"
     },
     "get.win.fine": {
       "en": "Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.",
       "ar": "لم يُوقَّع رقميًا بعد، لذا قد يوقفه Windows SmartScreen: اختر <b>مزيد من المعلومات</b>، ثم <b>تشغيل على أي حال</b>."
     },
     "get.mac.req": {
-      "en": "12 Monterey and later, Apple Silicon and Intel.",
-      "ar": "الإصدار 12 Monterey وما بعده، Apple Silicon وIntel."
+      "en": "13 Ventura and later, Apple Silicon and Intel.",
+      "ar": "الإصدار 13 Ventura وما بعده، Apple Silicon وIntel."
     },
     "get.mac.status": {
-      "en": "0.1.13 · Apple Silicon and Intel · 299 MB",
-      "ar": "0.1.13 · Apple Silicon وIntel · ‏299 ميغابايت"
+      "en": "0.2.0 · Apple Silicon and Intel · 312 MB",
+      "ar": "0.2.0 · Apple Silicon وIntel · ‏312 ميغابايت"
     },
     "get.mac.fine": {
       "en": "Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.",
@@ -389,12 +389,12 @@
       "ar": "x64. أما Arm64 فيعمل من المصدر."
     },
     "get.linux.status": {
-      "en": "0.1.13 · x64 · 184 MB · 146 MB",
-      "ar": "0.1.13 · x64 · ‏184 ميغابايت · 146 ميغابايت"
+      "en": "0.2.0 · x64 · 198 MB · 157 MB",
+      "ar": "0.2.0 · x64 · ‏198 ميغابايت · 157 ميغابايت"
     },
     "get.linux.fine": {
-      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.13-linux-amd64.deb</code>",
-      "ar": "AppImage: اجعله قابلًا للتنفيذ ثم شغّله. على Debian أو Ubuntu: <code>sudo apt install ./Murshid-0.1.13-linux-amd64.deb</code>"
+      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.2.0-linux-amd64.deb</code>",
+      "ar": "AppImage: اجعله قابلًا للتنفيذ ثم شغّله. على Debian أو Ubuntu: <code>sudo apt install ./Murshid-0.2.0-linux-amd64.deb</code>"
     },
     "get.checksums": {
       "en": "SHA-256 checksums",
@@ -836,6 +836,10 @@
       "en": "Click <strong>Blood</strong> to keep browsing with that site's Chromium cookies and <code>localStorage</code>. Changes sync both ways. Signing out in one engine can sign you out of both. Some sites may still ask you to sign in. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
       "ar": "انقر على <strong>Blood</strong> لمتابعة التصفح باستخدام ملفات تعريف الارتباط وبيانات <code>localStorage</code> الخاصة بهذا الموقع في Chromium. تتزامن التغييرات في الاتجاهين. قد يؤدي تسجيل الخروج من أحد المحركين إلى تسجيل الخروج من الآخر أيضًا. قد تطلب بعض المواقع تسجيل الدخول مجددًا. انقر على <strong>Chromium</strong> للتبديل إلى وضع <strong>ضيف</strong>. تبدأ المواقع الأخرى ونوافذ Blood الجديدة بوضع الضيف. تعرض <strong>لقطة التبويب</strong> نسخة محلية من الصفحة الأصلية."
     },
+    "engines.copies": {
+      "en": "When the window opens, Blood also copies the original tab’s <code>sessionStorage</code> and compatible <code>IndexedDB</code> databases. Changes to these copies stay in Blood.",
+      "ar": "عند فتح النافذة ينسخ Blood أيضًا بيانات <code>sessionStorage</code> لعلامة التبويب الأصلية وقواعد بيانات <code>IndexedDB</code> المتوافقة. تبقى التغييرات على هذه النسخ في Blood."
+    },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
       "ar": "هذا المحرك تجريبي ولم يخضع لتدقيق أمني. استخدم مواقع موثوقة فقط. يتطلب macOS 15 أو أحدث على معالجات Apple silicon أو Linux بمعمارية x64 أو arm64 مع Bubblewrap."
@@ -863,6 +867,22 @@
     "engines.failure": {
       "en": "Other WebBrain research uses Chromium. If a Blood read fails, Murshid reports the failure without retrying with your session.",
       "ar": "يستخدم WebBrain محرك Chromium للأبحاث الأخرى. إذا فشلت القراءة عبر Blood، يعرض Murshid الخطأ دون إعادة المحاولة بجلستك."
+    },
+    "docs.chrome.title": {
+      "en": "Continue from Chrome",
+      "ar": "المتابعة من Chrome"
+    },
+    "docs.chrome.start": {
+      "en": "In Chrome, right-click WebBrain and choose Murshid if available. Drag your selection into Murshid or save the list and open it there.",
+      "ar": "في Chrome، انقر بزر الفأرة الأيمن على WebBrain واختر Murshid إن توفر. اسحب اختيارك إلى Murshid أو احفظ القائمة وافتحها فيه."
+    },
+    "docs.chrome.sites": {
+      "en": "Choose the sites you want to open. In Murshid, choose “Continue from Chrome” on first launch or in Settings. Keep Chrome open for site approvals.",
+      "ar": "اختر المواقع التي تريد فتحها. في Murshid، اختر «المتابعة من Chrome» عند التشغيل الأول أو من الإعدادات. أبقِ Chrome مفتوحًا للموافقة."
+    },
+    "docs.chrome.privacy": {
+      "en": "Only the selected HTTPS site addresses travel between browsers. Private tabs, page paths, cookies and saved sign-ins stay in Chrome. Keep any saved list private.",
+      "ar": "تُنقل عناوين مواقع HTTPS المحددة فقط. تبقى علامات التبويب الخاصة ومسارات الصفحات وملفات تعريف الارتباط والجلسات في Chrome. احتفظ بالقائمة لنفسك."
     },
     "docs.layouts.num": {
       "en": "01 · Arrangement",

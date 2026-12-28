@@ -4,8 +4,10 @@ Browse in a Chromium tab or open a live Blood Browser window. You can
 also let WebBrain check another page in the background and choose which
 sites it may read with your Chromium session.
 
-The 0.1.13 installers use Chromium only. For this preview, [run the current
-source](../README.md#run-it) with npm's optional dependencies installed.
+[Murshid 0.2.0](https://murshid.one/#get) includes Blood Browser for
+Apple Silicon on macOS 15+ and Linux x64 with Bubblewrap. Windows and
+Intel Macs use Chromium. On Linux arm64, [run from source](../README.md#run-it)
+with npm's optional dependencies installed.
 Check **About Murshid** for a Blood Browser version. Use a regular, persistent
 profile. Private windows and temporary profiles have no Blood access.
 

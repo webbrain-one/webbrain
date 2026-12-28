@@ -108,8 +108,8 @@
       "ka": "როგორ მუშაობს ორი ძრავა"
     },
     "engines.preview": {
-      "en": "Blood Browser is available from source. The current installers use Chromium only.",
-      "ka": "Blood Browser ხელმისაწვდომია საწყისი კოდიდან გაშვებისას. მიმდინარე საინსტალაციო პაკეტები მხოლოდ Chromium-ს იყენებს."
+      "en": "Blood is included on Apple Silicon with macOS 15+ and on Linux x64 with Bubblewrap.",
+      "ka": "Blood შედის პაკეტში Apple Silicon-ის მქონე Mac-ზე macOS 15 ან უფრო ახალი ვერსიით და Linux x64-ზე Bubblewrap-ით."
     },
     "hero.arcLink": {
       "en": "Switching from Arc?",
@@ -364,20 +364,20 @@
       "ka": "ინსტალატორის ჩამოტვირთვა"
     },
     "get.win.status": {
-      "en": "0.1.13 · x64 · 161 MB",
-      "ka": "0.1.13 · x64 · 161 MB"
+      "en": "0.2.0 · x64 · 161 MB",
+      "ka": "0.2.0 · x64 · 161 MB"
     },
     "get.win.fine": {
       "en": "Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.",
       "ka": "ჯერ კოდურად არ არის მოწერული, ამიტომ Windows SmartScreen შეუძლია შეაჩეროს: აირჩიეთ <b>More info</b>, შემდეგ <b>Run anyway</b>."
     },
     "get.mac.req": {
-      "en": "12 Monterey and later, Apple Silicon and Intel.",
-      "ka": "12 Monterey და უფრო ახალი, Apple Silicon და Intel."
+      "en": "13 Ventura and later, Apple Silicon and Intel.",
+      "ka": "13 Ventura და უფრო ახალი, Apple Silicon და Intel."
     },
     "get.mac.status": {
-      "en": "0.1.13 · Apple Silicon and Intel · 299 MB",
-      "ka": "0.1.13 · Apple Silicon და Intel · 299 MB"
+      "en": "0.2.0 · Apple Silicon and Intel · 312 MB",
+      "ka": "0.2.0 · Apple Silicon და Intel · 312 MB"
     },
     "get.mac.fine": {
       "en": "Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.",
@@ -388,12 +388,12 @@
       "ka": "x64. Arm64 მუშაობს წყაროდან."
     },
     "get.linux.status": {
-      "en": "0.1.13 · x64 · 184 MB · 146 MB",
-      "ka": "0.1.13 · x64 · 184 MB · 146 MB"
+      "en": "0.2.0 · x64 · 198 MB · 157 MB",
+      "ka": "0.2.0 · x64 · 198 MB · 157 MB"
     },
     "get.linux.fine": {
-      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.13-linux-amd64.deb</code>",
-      "ka": "AppImage: გახადეთ შესრულებადი და გაუშვით. Debian ან Ubuntu-ზე: <code>sudo apt install ./Murshid-0.1.13-linux-amd64.deb</code>"
+      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.2.0-linux-amd64.deb</code>",
+      "ka": "AppImage: გახადეთ შესრულებადი და გაუშვით. Debian ან Ubuntu-ზე: <code>sudo apt install ./Murshid-0.2.0-linux-amd64.deb</code>"
     },
     "get.checksums": {
       "en": "SHA-256 checksums",
@@ -835,6 +835,10 @@
       "en": "Click <strong>Blood</strong> to keep browsing with that site's Chromium cookies and <code>localStorage</code>. Changes sync both ways. Signing out in one engine can sign you out of both. Some sites may still ask you to sign in. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
       "ka": "დააჭირეთ <strong>Blood</strong>, რომ განაგრძოთ დათვალიერება ამ საიტის Chromium-ის ქუქიებითა და <code>localStorage</code> მონაცემებით. ცვლილებები ორივე მიმართულებით სინქრონდება. ერთი ძრავიდან გასვლისას სესია შესაძლოა მეორეშიც დასრულდეს. ზოგმა საიტმა შეიძლება ხელახლა შესვლა მოგთხოვოთ. დააჭირეთ <strong>Chromium</strong> და აირჩიეთ <strong>სტუმარი</strong> რეჟიმი. სხვა საიტები და Blood-ის ახალი ფანჯრები სტუმრის რეჟიმში იხსნება. <strong>ჩანართის სურათი</strong> აჩვენებს საწყისი გვერდის ადგილობრივ ასლს."
     },
+    "engines.copies": {
+      "en": "When the window opens, Blood also copies the original tab’s <code>sessionStorage</code> and compatible <code>IndexedDB</code> databases. Changes to these copies stay in Blood.",
+      "ka": "ფანჯრის გახსნისას Blood ასევე აკოპირებს საწყისი ჩანართის <code>sessionStorage</code>-ის მონაცემებსა და თავსებად <code>IndexedDB</code> მონაცემთა ბაზებს. ამ ასლებში შეტანილი ცვლილებები Blood-ში რჩება."
+    },
     "engines.platforms": {
       "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
       "ka": "ამ ექსპერიმენტულ ძრავას უსაფრთხოების აუდიტი ჯერ არ გაუვლია. გამოიყენეთ მხოლოდ სანდო საიტები. საჭიროა macOS 15 ან უფრო ახალი ვერსია Apple silicon-ზე ან Linux x64 ან arm64 Bubblewrap-ით."
@@ -862,6 +866,22 @@
     "engines.failure": {
       "en": "Other WebBrain research uses Chromium. If a Blood read fails, Murshid reports the failure without retrying with your session.",
       "ka": "სხვა კვლევებისთვის WebBrain იყენებს Chromium-ს. თუ Blood გვერდს ვერ წაიკითხავს, Murshid შეცდომას გაცნობებთ და თქვენი სესიით აღარ ცდის."
+    },
+    "docs.chrome.title": {
+      "en": "Continue from Chrome",
+      "ka": "Chrome-იდან გაგრძელება"
+    },
+    "docs.chrome.start": {
+      "en": "In Chrome, right-click WebBrain and choose Murshid if available. Drag your selection into Murshid or save the list and open it there.",
+      "ka": "Chrome-ში მარჯვენა ღილაკით დააწკაპუნეთ WebBrain-ზე და თუ ხელმისაწვდომია, აირჩიეთ Murshid. გადმოიტანეთ არჩეული საიტები Murshid-ში ან შეინახეთ სია და იქ გახსენით."
+    },
+    "docs.chrome.sites": {
+      "en": "Choose the sites you want to open. In Murshid, choose “Continue from Chrome” on first launch or in Settings. Keep Chrome open for site approvals.",
+      "ka": "აირჩიეთ საიტები. Murshid-ის პირველი გაშვებისას ან პარამეტრებში აირჩიეთ „Chrome-იდან გაგრძელება“. დასადასტურებლად Chrome ღია დატოვეთ."
+    },
+    "docs.chrome.privacy": {
+      "en": "Only the selected HTTPS site addresses travel between browsers. Private tabs, page paths, cookies and saved sign-ins stay in Chrome. Keep any saved list private.",
+      "ka": "გადადის მხოლოდ არჩეული HTTPS საიტების მისამართები. პირადი ჩანართები, გვერდების ბილიკები, ქუქიები და სესიები Chrome-ში რჩება. შენახული სია არ გააზიაროთ."
     },
     "docs.layouts.num": {
       "en": "01 · Arrangement",

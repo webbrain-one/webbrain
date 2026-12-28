@@ -39,8 +39,10 @@ WebBrain may use your cookies. Chromium requests the document and Blood
 renders the returned HTML offline. Private content can reach your model.
 Local MCP reads via `research_read` always use guest mode.
 
-**Source preview.** The 0.1.13 installers use Chromium only. On Apple Silicon
-with macOS 15+ or Linux x64/arm64 with Bubblewrap, [run from source](#run-it).
+**Available in 0.2.0.** The Mac installer includes Blood for Apple Silicon
+on macOS 15 or later. The Linux x64 packages include Blood and require
+Bubblewrap for it to run. Windows, Intel Macs and older supported macOS
+versions use Chromium. Linux arm64 users can [run from source](#run-it).
 See [how the engines work](docs/engines.md) for examples and limitations.
 
 The stop button next to **Blood** cancels active reads. Address bar prompts
@@ -532,8 +534,8 @@ installer's architecture. The Windows uninstaller stops a running
 uninstalling Murshid takes the tray app with it. Signing depends on the
 available build identity.
 
-Murshid 0.1.13 packages WebBrain 57.0.10. The macOS Companion is built
-from this checkout and reports `murshid-0.1.13` so it updates with its
+Murshid 0.2.0 packages WebBrain 58.0.1. The macOS Companion is built
+from this checkout and reports `murshid-0.2.0` so it updates with its
 parent app. For the Windows and Linux builds, explicitly select the 0.6.0
 Companion release. Keep each platform's artifacts in a separate directory
 until they have been verified.
@@ -541,9 +543,9 @@ until they have been verified.
 ```sh
 node scripts/fetch-companion.mjs darwin-x64 darwin-arm64
 MURSHID_COMPANION_RELEASE=systray-v0.6.0 node scripts/fetch-companion.mjs win32-x64 linux-x64 --force
-npx electron-builder --mac dmg zip --universal --publish never -c.directories.output=dist/mac013
-npx electron-builder --win nsis --x64 --publish never -c.directories.output=dist/win013
-npx electron-builder --linux AppImage deb --x64 --publish never -c.directories.output=dist/linux013
+npx electron-builder --mac dmg zip --universal --publish never -c.directories.output=dist/mac020
+npx electron-builder --win nsis --x64 --publish never -c.directories.output=dist/win020
+npx electron-builder --linux AppImage deb --x64 --publish never -c.directories.output=dist/linux020
 ```
 
 For the macOS build and update checks, see the [0.1.11 Mac handoff](docs/macos-0.1.11.md).
