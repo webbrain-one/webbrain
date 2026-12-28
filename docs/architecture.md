@@ -1083,7 +1083,9 @@ click, scroll or any tool not known to leave the tab alone, the line stops at
 kept across a steering revision. For `research_url` with a background tab, the
 note says the browser was asked to close it. A [Murshid Blood Browser
 read](../apps/murshid/docs/engines.md) reports `retrieval: "headless"` and
-names the engine, with no tab or Chromium cookie sharing. Without a
+names the engine. The `chromiumSession` flag and the final note distinguish
+direct guest reads from HTML requested through the user's Chromium profile.
+Neither opens a tab or exports cookie values to Blood. Without a
 background read the question is not sent. Where no judge runs,
 a model reads the
 summary with the `done_summary` question: a short Ask answer with no structure

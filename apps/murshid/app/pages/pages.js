@@ -249,6 +249,7 @@
       const form = $('blood-form');
       form.hidden = !blood.version;
       const input = $('blood-origin');
+      let sessionSites = blood.sessionSites;
       const renderSites = sites => {
         $('blood-sites').replaceChildren(...sites.map(origin => {
           const row = document.createElement('div');
@@ -260,6 +261,20 @@
           receipt.setAttribute('role', 'status');
           receipt.dir = 'auto';
           site.append(receipt);
+          const session = document.createElement('label');
+          session.className = 'blood-session';
+          const toggle = document.createElement('input');
+          toggle.type = 'checkbox';
+          toggle.checked = sessionSites.includes(origin);
+          toggle.addEventListener('change', async () => {
+            toggle.disabled = true;
+            const updated = await api.bloodSession(origin, toggle.checked).catch(() => null);
+            if (updated) sessionSites = updated;
+            toggle.checked = sessionSites.includes(origin);
+            receipt.textContent = '';
+            toggle.disabled = false;
+          });
+          session.append(toggle, t('blood.session'));
           const preview = document.createElement('button');
           preview.className = 'button';
           preview.textContent = t('page.settings.bloodTest');
@@ -277,10 +292,13 @@
           remove.textContent = t('page.settings.mcpForget');
           remove.addEventListener('click', async () => {
             const updated = await api.bloodSite(origin, false);
-            if (updated) renderSites(updated);
+            if (updated) {
+              sessionSites = sessionSites.filter(site => updated.includes(site));
+              renderSites(updated);
+            }
           });
           row.append(site);
-          if (blood.version) row.append(preview);
+          if (blood.version) row.append(session, preview);
           row.append(remove);
           return row;
         }));

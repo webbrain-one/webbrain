@@ -18,21 +18,24 @@
   <a href="../../LICENSE">GPL-3.0-or-later</a>
 </p>
 
-Keep reading in your current tab while WebBrain checks another source.
-Electron's **Chromium** runs your tabs, signed-in sessions, extensions and
-interactive tasks. **Blood Browser** renders approved public pages in the
-background without opening tabs or sharing your Chromium cookies.
+Sign in through **Chromium**. Choose **View with Blood** from the page
+context menu or click **Blood** in the address bar for a local snapshot
+and selectable text. On eligible URLs, **Guest** lets you compare the same
+page with a fresh load in **Blood Browser**. No model is needed.
+
+For background research add a trusted HTTPS site in **Settings → Background
+research**. Enable **Use Chromium session** separately for each site where
+WebBrain may use your cookies. Chromium requests the document and Blood
+renders the returned HTML offline. Private content can reach your model.
+Local MCP reads via `research_read` always use guest mode.
 
 **Source preview.** The 0.1.12 installers use Chromium only. On Apple Silicon
-with macOS 15+ or Linux x64/arm64 with Bubblewrap, [run from source](#run-it)
-and add a trusted HTTPS site in **Settings → Background research**. The list
-starts empty. See [how the engines work](docs/engines.md) for a one-minute
-test, routing rules, limitations and the security model.
+with macOS 15+ or Linux x64/arm64 with Bubblewrap, [run from source](#run-it).
+See [how the engines work](docs/engines.md) for examples and limitations.
 
-The address bar shows **Blood** during a read. Select its stop button to
-end active Blood reads without changing site permissions. Address bar
-prompts open the docked panel beside your page. The WebBrain button
-respects your preference for the in-page overlay.
+The stop button next to **Blood** cancels active reads. Address bar prompts
+open the docked panel beside your page. The WebBrain button respects your
+preference for the in-page overlay.
 
 ## Browser features
 
@@ -354,7 +357,7 @@ server (`--mcp`), see [External Agents & Local MCP](docs/agents.md).
 ```
 app/
   main.js             startup, sessions, incognito/app windows, IPC, MCP wiring
-  blood/              site grants, public page extraction and process isolation
+  blood/              site grants, session reads, isolated renders and the viewer
   window.js           browser window: horizontal strip / Arc sidebar, tabs, panel
   tab.js              one tab (WebContentsView), sleep/discard, Boost injection
   tab-sleep.js        30m freeze / 4h discard policy and keep-awake guards

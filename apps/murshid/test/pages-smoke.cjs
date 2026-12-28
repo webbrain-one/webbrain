@@ -33,8 +33,19 @@ module.exports = async function checkPages({ ctx, w, base, waitFor }) {
       await run("document.querySelector('#blood-sites button').click()");
       await waitFor(() => run("document.querySelector('#blood-sites small').textContent.includes('Example Domain')"), 'live Blood preview');
     }
+    const toggle = "document.querySelector('#blood-sites input[type=checkbox]')";
+    assert.equal(await run(toggle + '.checked'), false);
+    await run(toggle + '.click()');
+    await waitFor(() => ctx.blood.sessionSites.length === 1, 'session enabled');
+    if (process.env.MURSHID_TEST_BLOOD === '1') {
+      await run("document.querySelector('#blood-sites button').click()");
+      await waitFor(() => run("document.querySelector('#blood-sites small').textContent.includes('Example Domain')"), 'session preview');
+      await require('./blood-view.cjs')({ ctx, w, waitFor });
+      w.selectTab(settings);
+    }
     await run("document.querySelector('#blood-sites button:last-child').click()");
     await waitFor(() => ctx.blood.sites.length === 0, 'revoked research site');
+    assert.deepEqual(ctx.settings.get('bloodSessionSites'), []);
   }
   await run("document.getElementById('custom-list-url').value = 'ftp://example.com/'");
   await click('custom-list-add');

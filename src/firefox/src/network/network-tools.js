@@ -2410,6 +2410,7 @@ export function fitResearchResult(result, opts = {}) {
     ...(result.retrieval === 'headless' ? {
       retrieval: 'headless', engine: 'Blood Browser', activeTabChanged: false,
       visibleTabOpened: false, backgroundTabOpened: false, browserCookiesShared: false,
+      chromiumSession: result.chromiumSession === true,
     } : BACKGROUND_TAB_RETRIEVAL),
     // A giant URL must not crowd out the read or become a different URL.
     ...(url.length <= 2048 && JSON.stringify(url).length <= 2048 ? { url } : { urlOmitted: true }),
@@ -2468,9 +2469,10 @@ export function recordBackgroundRead(reads, name, args, result) {
   } catch {}
   if (!retrieval || !host) return reads;
   const list = Array.isArray(reads) ? reads : [];
-  const index = list.findIndex(read => read.retrieval === retrieval && read.host === host);
+  const session = retrieval === 'headless' && result.chromiumSession === true;
+  const index = list.findIndex(read => read.retrieval === retrieval && read.host === host && !!read.chromiumSession === session);
   if (index >= 0) return list.map((read, i) => i === index ? { ...read, count: read.count + 1 } : read);
-  return list.length < BACKGROUND_READ_SITES ? [...list, { retrieval, host, count: 1 }] : list;
+  return list.length < BACKGROUND_READ_SITES ? [...list, { retrieval, host, count: 1, ...(session && { chromiumSession: true }) }] : list;
 }
 
 // The line a final answer gets when the request said how pages were to be
@@ -2487,7 +2489,8 @@ export function backgroundReadNote(reads, { activeTabUnchanged = false } = {}) {
     return shown.length > 1 ? `${shown.slice(0, -1).join(', ')} and ${shown[shown.length - 1]}` : shown[0];
   };
   const fetched = list.filter(read => read?.retrieval === 'background_fetch').map(read => read.host);
-  const headless = list.filter(read => read?.retrieval === 'headless').map(read => read.host);
+  const headless = list.filter(read => read?.retrieval === 'headless' && !read.chromiumSession).map(read => read.host);
+  const signed = list.filter(read => read?.retrieval === 'headless' && read.chromiumSession).map(read => read.host);
   const tabbed = list.filter(read => read?.retrieval === 'background_tab');
   const tabs = tabbed.reduce((sum, read) => sum + (Number(read.count) || 1), 0);
   const lines = [];
@@ -2496,6 +2499,9 @@ export function backgroundReadNote(reads, { activeTabUnchanged = false } = {}) {
   }
   if (headless.length) {
     lines.push(`Read ${sites(headless)} with Blood Browser in the background, without opening a tab or sharing Chromium cookies.`);
+  }
+  if (signed.length) {
+    lines.push(`Read ${sites(signed)} with Blood Browser using your Chromium session, without opening a tab.`);
   }
   if (tabbed.length) {
     lines.push(tabs === 1

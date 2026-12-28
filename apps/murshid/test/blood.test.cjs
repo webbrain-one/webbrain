@@ -188,3 +188,124 @@ test('live native read returns Example Domain and a resolved link', { skip: proc
   assert.equal(page.title, 'Example Domain');
   assert.ok(page.links.some(link => link.href.includes('iana.org')));
 });
+
+test('only explicit per-site session reads use the Chromium transport, including the matching receipt', async () => {
+  const calls = [];
+  const documents = [];
+  const session = {
+    isPersistent: () => true,
+    async fetch(url, opts) {
+      calls.push({ url, opts });
+      return new Response('<main>Members</main>', { headers: { 'Content-Type': 'text/html' } });
+    },
+  };
+  const blood = fixture({ session, run: async (_, url, signal, { html }) => {
+    documents.push(html);
+    return { ...sample, url: url.href, text: html ? 'Member' : 'Guest' };
+  } });
+  const signed = { useSiteSession: true };
+  assert.equal(blood.setSession(origin, true), null);
+  blood.setSite(origin, true);
+  assert.equal(blood.setSession(origin + '/guide', true), null);
+  assert.equal((await blood.read(target, signed)).text, 'Guest');
+  assert.deepEqual(blood.setSession(origin, true), [origin]);
+  assert.equal((await blood.read(target)).text, 'Guest');
+  assert.equal(await blood.read(target + '?code=123', signed), null);
+  assert.equal(await blood.read('https://other.example.com/', signed), null);
+  const member = await blood.read(target, signed);
+  assert.equal(member.text, 'Member');
+  assert.deepEqual(documents, [undefined, undefined, '<main>Members</main>']);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, target);
+  assert.equal(calls[0].opts.method, 'GET');
+  assert.equal(calls[0].opts.credentials, 'include');
+  assert.equal(calls[0].opts.redirect, 'error');
+  assert.deepEqual(calls[0].opts.headers, { Accept: 'text/html' });
+
+  const net = await network;
+  const result = net.fitResearchResult({ ...member, retrieval: 'headless' });
+  assert.equal(result.chromiumSession, true);
+  assert.equal(result.browserCookiesShared, false);
+  const list = net.recordBackgroundRead([], 'research_url', {}, result);
+  assert.match(net.backgroundReadNote(list), /your Chromium session/);
+  assert.doesNotMatch(net.backgroundReadNote(list), /sharing Chromium cookies/);
+  const both = net.recordBackgroundRead(list, 'research_url', {}, { ...result, chromiumSession: false });
+  assert.equal(both.length, 2);
+  const mcp = new McpServer({ blood, settings: blood.settings, ses: session });
+  const anonymous = await mcp.callTool('research_read', { url: target, useSiteSession: true }, 'Test');
+  assert.equal(anonymous.text, 'Guest');
+  assert.equal(calls.length, 1);
+  blood.setSite(origin, false);
+  blood.setSite(origin, true);
+  assert.deepEqual(blood.sessionSites, []);
+  assert.equal((await blood.read(target, signed)).text, 'Guest');
+});
+
+test('session errors never fall back and revoking only the session stops pending profile requests', async () => {
+  let ran = 0;
+  const session = { isPersistent: () => true };
+  const blood = fixture({ session, run: async () => { ran++; return sample; } });
+  const read = () => blood.read(target, { useSiteSession: true });
+  blood.setSite(origin, true);
+  blood.setSession(origin, true);
+  for (const response of [
+    { ok: true, redirected: true }, { ok: true, url: 'https://other.org/' },
+    { status: 403 }, { mime: 'application/json' }, { disposition: 'attachment' },
+    { length: '5000000' }, { body: 'x'.repeat(2097153) },
+  ]) {
+    session.fetch = async () => {
+      const r = new Response(response.body || 'Invalid', { status: response.status || 200, headers: {
+        'content-length': response.length || '0', 'content-type': response.mime || 'text/html',
+        'content-disposition': response.disposition || 'inline',
+      } });
+      if (response.redirected) Object.defineProperty(r, 'redirected', { value: true });
+      if (response.url) Object.defineProperty(r, 'url', { value: response.url });
+      return r;
+    };
+    assert.deepEqual(await read(), { failed: true });
+  }
+  let signal;
+  session.fetch = (url, options) => { signal = options.signal; return new Promise(() => {}); };
+  const pending = read();
+  await new Promise(resolve => setImmediate(resolve));
+  blood.setSession(origin, false);
+  assert.equal(signal.aborted, true);
+  assert.deepEqual(await pending, { cancelled: true });
+  assert.equal(ran, 0);
+  assert.equal((await read()).title, sample.title);
+  assert.equal(ran, 1);
+});
+
+test('manual Blood views confer no site access and never fetch an ineligible URL', async () => {
+  const calls = [];
+  const engine = fixture({ run: async (_, url, signal, opts) => {
+    calls.push({ url: url.href, ...opts });
+    return { ...sample, url: url.href };
+  } });
+  const snapshot = async () => '<article>Snapshot</article>';
+  const url = target + '?token=abc#private';
+  assert.equal(await engine.view(url), null);
+  assert.equal(await engine.view('file:///secret', { snapshot }), null);
+  assert.equal(await engine.view('blob:https://example.com/abc', { snapshot }), null);
+  assert.equal((await engine.view(url, { snapshot })).title, sample.title);
+  assert.deepEqual(calls, [{ url: target, html: await snapshot(), visual: true }]);
+  assert.deepEqual(engine.sites, []);
+  assert.equal(await engine.read(target), null);
+  assert.deepEqual(await engine.view(target, { snapshot: async () => null }), { failed: true });
+  assert.equal(calls.length, 1);
+});
+
+test('offline Blood renders a long authenticated HTML fixture with a PNG and no form values',
+  { skip: process.env.MURSHID_TEST_BLOOD !== '1' }, async () => {
+    const text = 'Türkçe, 中文, Ελληνικά. '.repeat(3700);
+    const html = '<title>My account</title><main>' + text + '<a href="/guide">About</a>' +
+      '<textarea>Secret draft</textarea><input value="Secret value"><script>document.title="Modified"</script></main>';
+    const engine = fixture({ engine: installation(), run: undefined });
+    const page = await engine.view(target, { snapshot: async () => html });
+    assert.equal(page.title, 'My account');
+    assert.ok(page.text.includes('Ελληνικά'));
+    assert.ok(page.text.endsWith('About'));
+    assert.doesNotMatch(page.text, /Secret/);
+    assert.deepEqual(page.links, [{ href: target, text: 'About' }]);
+    assert.ok(page.image.startsWith('iVBORw0KGgo'));
+  });

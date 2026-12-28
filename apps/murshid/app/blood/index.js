@@ -1,6 +1,6 @@
 'use strict';
 
-// Blood gets a fresh, restricted process per public read. There is no CDP
+// Blood gets a fresh, restricted process per read. There is no CDP
 // listener, shared cookie jar, or model-controlled script / command line.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -9,6 +9,8 @@ const { BlockList, isIP } = require('node:net');
 const { lookup } = require('node:dns/promises');
 const { spawn } = require('node:child_process');
 const { randomUUID } = require('node:crypto');
+
+const { sessionDocument, renderDocument } = require('./session');
 
 const MAX_WORKERS = 4;
 const MAX_OUTPUT = 1024 * 1024;
@@ -71,25 +73,36 @@ function installation(resources, platform = process.platform, arch = process.arc
   } catch { return null; }
 }
 
-// The only page program. The URL is a JSON literal in the outer driver,
-// never interpolated in page code. Reject overlong documents instead of
-// misrepresenting a truncated window as the entire source.
-function readScript(url) {
-  return `await page.goto(${JSON.stringify(url)});
-return await page.evaluate(() => {
-  const root = document.querySelector('main,article,[role="main"]') || document.body;
-  const text = (root.innerText || '').trim();
-  const links = Array.from(document.querySelectorAll('a[href]')).slice(0,50)
-    .map(a => ({ text: (a.innerText || a.textContent || '').trim().slice(0,80), href: a.href }));
-  return { url: location.href, title: document.title.slice(0,256),
-    text: text.length <= ${MAX_TEXT} ? text : '', links };
-});`;
+// Manual snapshots from a live tab never request the URL again. Its query
+// and fragment stay in Chromium, including on sites with private links.
+function viewUrl(raw) {
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== 'https:' || url.username || url.password) return null;
+    return publicUrl(url.origin + url.pathname) || publicUrl(url.origin);
+  } catch { return null; }
 }
 
-function cleanPage(page, target) {
+function inspectPage() {
+  const root = document.querySelector('main,article,[role="main"]') || document.body;
+  const text = (root.innerText || '').trim();
+  const links = Array.from(document.querySelectorAll('a[href]')).slice(0, 50)
+    .map(a => ({ text: (a.innerText || a.textContent || '').trim().slice(0, 80),
+      href: location.protocol === 'https:' ? a.href : a.getAttribute('href') }));
+  return { url: location.href, title: document.title.slice(0, 256),
+    text: text.length <= 256000 ? text : '', links };
+}
+
+function readScript(url, visual) {
+  return 'await page.goto(' + JSON.stringify(url) + ');\n' +
+    'const data = await page.evaluate(' + inspectPage.toString() + ');\n' +
+    (visual ? 'data.image = await page.screenshot();\n' : '') + 'return data;';
+}
+
+function cleanPage(page, target, visual = false) {
   const url = publicUrl(page?.url);
   if (!url || url.origin !== target.origin || typeof page.text !== 'string'
-      || page.text.length > MAX_TEXT || !page.text.trim() || !Array.isArray(page.links)) return null;
+      || page.text.length > MAX_TEXT || (!visual && !page.text.trim()) || !Array.isArray(page.links)) return null;
   const links = [];
   for (const link of page.links.slice(0, 50)) {
     if (typeof link?.href !== 'string' || link.href.length > 2048 || typeof link.text !== 'string') continue;
@@ -100,18 +113,30 @@ function cleanPage(page, target) {
       }
     } catch {}
   }
-  return { url: url.href, title: typeof page.title === 'string' ? page.title.slice(0, 256) : '', text: page.text.trim(), links };
+  // Only the requested viewport may reach the local PNG decoder.
+  let image = null;
+  if (visual && typeof page.image === 'string' && page.image.length <= 6 * MAX_OUTPUT
+      && /^iVBORw0KGgo[A-Za-z0-9+/]+={0,2}$/.test(page.image)) {
+    const header = Buffer.from(page.image.slice(0, 32), 'base64');
+    if (header.length >= 24 && header.readUInt32BE(16) === 1200 && header.readUInt32BE(20) === 900) image = page.image;
+  }
+  if (visual && !image && !page.text.trim()) return null;
+  return { ...(image && { image }), url: url.href, title: typeof page.title === 'string' ? page.title.slice(0, 256) : '', text: page.text.trim(), links };
 }
 
-function launchArgs(binary, dir, origin) {
-  const args = ['run', 'read.js', '--allow-origin', origin, '--tools', 'goto,evaluate'];
+function launchArgs(binary, dir, origin, offline, visual) {
+  const args = [
+    ...(offline ? ['mcp'] : ['run', 'read.js']),
+    '--allow-origin', origin, '--tools', (offline ? '' : 'goto,') + 'evaluate' + (visual ? ',screenshot' : ''),
+    ...(visual ? ['--window-size', '1200x900'] : []),
+  ];
   if (process.platform === 'darwin') {
     const policy = fs.readFileSync(path.join(__dirname, 'macos.sb'), 'utf8');
-    return ['-D', 'ENGINE=' + binary, '-D', 'JOB=' + dir, '-p', policy, binary, ...args];
+    return ['-D', 'ENGINE=' + binary, '-D', 'JOB=' + dir, '-D', 'ONLINE=' + (offline ? '0' : '1'), '-p', policy, binary, ...args];
   }
   // A private filesystem and PID namespace. Blood controls the allowed
   // HTTPS origin and rejects private addresses on its own connections.
-  return ['--die-with-parent', '--unshare-all', '--share-net', '--cap-drop', 'ALL',
+  return ['--die-with-parent', '--unshare-all', ...(offline ? [] : ['--share-net']), '--cap-drop', 'ALL',
     '--ro-bind', '/usr', '/usr', '--ro-bind-try', '/lib', '/lib', '--ro-bind-try', '/lib64', '/lib64',
     ...['/etc/hosts', '/etc/resolv.conf', '/etc/nsswitch.conf', '/etc/ssl', '/etc/pki', '/etc/fonts']
       .flatMap(file => ['--ro-bind-try', file, file]),
@@ -119,16 +144,18 @@ function launchArgs(binary, dir, origin) {
     '--ro-bind', dir, '/job', '--chdir', '/job', '/blood-browser', ...args];
 }
 
-async function render(engine, url, signal) {
+async function render(engine, url, signal, { html, visual = false } = {}) {
+  const offline = html !== undefined;
+  const limit = (visual ? 7 : 1) * MAX_OUTPUT;
   const dir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'murshid-blood-'));
   try {
-    await fs.promises.writeFile(path.join(dir, 'read.js'), readScript(url.href), { mode: 0o600, flag: 'wx' });
-    const args = launchArgs(engine.binary, await fs.promises.realpath(dir), url.origin);
+    if (!offline) await fs.promises.writeFile(path.join(dir, 'read.js'), readScript(url.href, visual), { mode: 0o600, flag: 'wx' });
+    const args = launchArgs(engine.binary, await fs.promises.realpath(dir), url.origin, offline, visual);
     const home = process.platform === 'darwin' ? dir : '/tmp';
     signal.throwIfAborted();
     return await new Promise((resolve, reject) => {
       const child = spawn(engine.launcher, args, {
-        cwd: dir, detached: true, stdio: ['ignore', 'pipe', 'ignore'],
+        cwd: dir, detached: true, stdio: [offline ? 'pipe' : 'ignore', 'pipe', 'ignore'],
         env: { HOME: home, TMPDIR: home, BLOOD_JS_CACHE: '0', PATH: '/usr/bin:/bin' },
       });
       // Blood may fork a page worker. Stop the entire private process group.
@@ -138,17 +165,25 @@ async function render(engine, url, signal) {
       };
       const chunks = [];
       let size = 0;
+      let document = null;
       signal.addEventListener('abort', kill, { once: true });
       child.on('error', reject);
       child.stdout.on('error', kill);
       child.stdout.on('data', chunk => {
         size += chunk.length;
-        if (size > MAX_OUTPUT) return kill();
-        chunks.push(chunk);
+        if (size > limit) return kill();
+        if (!offline) chunks.push(chunk);
       });
+      if (offline) {
+        child.stdin.on('error', kill);
+        renderDocument(child, html, inspectPage.toString(), visual, signal)
+          .then(data => { document = data; }, () => {}).finally(kill);
+      }
       child.once('close', code => {
         signal.removeEventListener('abort', kill);
-        if (code !== 0 || signal.aborted || size > MAX_OUTPUT) return resolve(null);
+        if (signal.aborted || size > limit) return resolve(null);
+        if (offline) return resolve(document && { ...document, url: url.href });
+        if (code !== 0) return resolve(null);
         try { resolve(JSON.parse(Buffer.concat(chunks).toString('utf8'))); }
         catch { resolve(null); }
       });
@@ -159,8 +194,9 @@ async function render(engine, url, signal) {
 }
 
 class BloodBrowser {
-  constructor({ settings, engine, resolve = lookup, run = render, onActivity }) {
+  constructor({ settings, engine, resolve = lookup, run = render, session, onActivity }) {
     this.settings = settings;
+    this.session = session;
     this.engine = engine;
     this.resolve = resolve;
     this.run = run;
@@ -173,12 +209,33 @@ class BloodBrowser {
     return Array.isArray(sites) ? [...new Set(sites.slice(0, MAX_SITES).map(siteOrigin).filter(Boolean))] : [];
   }
 
+  get sessionSites() {
+    const grants = this.settings.get('bloodSessionSites');
+    return this.sites.filter(site => Array.isArray(grants) && grants.includes(site));
+  }
+
+  setSession(value, enabled) {
+    const origin = siteOrigin(value);
+    if (!origin || !this.sites.includes(origin) || typeof enabled !== 'boolean'
+        || (enabled && (!this.engine || !this.session?.isPersistent()))) return null;
+    const sites = new Set(this.sessionSites);
+    if (enabled) sites.add(origin);
+    else {
+      sites.delete(origin);
+      this.stop(job => job.origin === origin && job.session);
+    }
+    this.settings.set('bloodSessionSites', [...sites]);
+    this.settings.flush();
+    return [...sites];
+  }
+
   setSite(value, enabled) {
     const origin = siteOrigin(value);
     if ((!this.engine && enabled) || !origin || typeof enabled !== 'boolean') return null;
     const sites = new Set(this.sites);
     if (enabled) sites.add(origin);
     else {
+      this.settings.set('bloodSessionSites', this.sessionSites.filter(site => site !== origin));
       sites.delete(origin);
       this.stop(job => job.origin === origin);
     }
@@ -193,14 +250,28 @@ class BloodBrowser {
   }
 
   // null only before dispatch, when the ordinary Chromium route applies.
-  // Never repeat an attempted anonymous read in a signed-in session.
-  async read(raw, { id = randomUUID(), owner, sourceTabId, timeoutMs } = {}) {
+  // Only trusted WebBrain / Settings callers can opt into a profile GET.
+  // MCP and anonymous previews do not inherit these grants.
+  async read(raw, { id, owner, sourceTabId, timeoutMs, useSiteSession = false } = {}) {
     const url = publicUrl(raw);
     if (!url || !this.engine || !this.sites.includes(url.origin)) return null;
+    const session = useSiteSession && this.sessionSites.includes(url.origin);
+    return this._read(url, { id, owner, sourceTabId, timeoutMs, session });
+  }
+
+  // Only the native toolbar and page context menu can create a view. This
+  // one-shot operation must never add the origin to an agent's allowlist.
+  async view(raw, { owner, sourceTabId, snapshot } = {}) {
+    const url = snapshot ? viewUrl(raw) : publicUrl(raw);
+    if (!url || !this.engine) return null;
+    return this._read(url, { owner, sourceTabId, snapshot, visual: true, timeoutMs: 15000 });
+  }
+
+  async _read(url, { id = randomUUID(), owner, sourceTabId, timeoutMs, session, snapshot, visual }) {
     if (this.jobs.size >= MAX_WORKERS || this.jobs.has(id)) return { failed: true };
     const controller = new AbortController();
     const { signal } = controller;
-    const job = { id, owner, sourceTabId, origin: url.origin, controller };
+    const job = { id, owner, sourceTabId, origin: url.origin, session, controller };
     this.jobs.set(id, job);
     const timeout = setTimeout(() => controller.abort('timeout'),
       Math.max(1, Math.min(Number(timeoutMs) || 8000, 15000)));
@@ -208,12 +279,25 @@ class BloodBrowser {
       this.onActivity?.();
       const stopped = new Promise((_, reject) =>
         signal.addEventListener('abort', () => reject(signal.reason), { once: true }));
-      const addresses = await Promise.race([this.resolve(url.hostname, { all: true }), stopped]);
-      if (!addresses.length || !addresses.every(a => publicAddress(a.address))) return { failed: true };
+      let html;
+      if (snapshot) {
+        html = await Promise.race([snapshot(), stopped]);
+      } else {
+        const addresses = await Promise.race([this.resolve(url.hostname, { all: true }), stopped]);
+        if (!addresses.length || !addresses.every(a => publicAddress(a.address))) return { failed: true };
+        signal.throwIfAborted();
+        if (session) {
+          if (!this.session?.isPersistent()) return { failed: true };
+          html = await Promise.race([sessionDocument(this.session, url, signal), stopped]);
+        }
+      }
+      if ((snapshot || session) && (typeof html !== 'string' || !html)) return { failed: true };
       signal.throwIfAborted();
-      const result = await this.run(this.engine, url, signal);
+      const result = await this.run(this.engine, url, signal, { html, visual });
       signal.throwIfAborted();
-      return cleanPage(result, url) || { failed: true };
+      const page = cleanPage(result, url, visual);
+      if (page && session) page.chromiumSession = true;
+      return page || { failed: true };
     } catch {
       return signal.aborted && signal.reason !== 'timeout' ? { cancelled: true } : { failed: true };
     } finally {
@@ -224,4 +308,4 @@ class BloodBrowser {
   }
 }
 
-module.exports = { BloodBrowser, installation, publicUrl, siteOrigin, publicAddress, render, cleanPage };
+module.exports = { BloodBrowser, installation, publicUrl, viewUrl, siteOrigin, publicAddress, render, cleanPage };

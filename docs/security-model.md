@@ -520,11 +520,13 @@ resolved-address check has these limits:
   subresources that page loads follow the browser's own private-network
   rules; the tool does not return their content.
 - [Murshid's optional Blood Browser route](../apps/murshid/docs/engines.md)
-  runs outside Chromium's `webRequest` hooks. Murshid requires an approved
-  HTTPS origin, checks public DNS answers in the main process and limits the
-  native reader to that origin. DNS checks do not pin the address. Blood runs
-  page code and is experimental. Approve only trusted public sites. A failed
-  native read returns an error without retrying in the signed-in profile.
+  requires an approved HTTPS site. Murshid checks public DNS answers before
+  dispatch. This does not pin the address. Guest reads run outside Chromium's
+  `webRequest` hooks, can execute page code and restrict Blood to one origin.
+  An additional site grant lets WebBrain request HTML through Chromium with
+  applicable session cookies. Chromium rejects redirects. Only the document
+  goes to the offline Blood process. Local MCP `research_read` stays in guest mode. Failed
+  reads do not retry with another engine. Blood remains experimental.
 - Other model-callable requests, such as skill HTTP tools and the download
   tools, still check only the URL text.
 

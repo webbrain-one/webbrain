@@ -9,6 +9,7 @@
   (literal "/private/var/run/resolv.conf") (literal "/private/etc/hosts") (literal "/dev/random") (literal "/dev/urandom"))
 (allow file-read* file-write* (subpath (param "JOB")) (literal "/dev/null")
   (regex #"^/private/var/folders/[^/]+/[^/]+/C/mds/mds[.]lock$"))
-(allow network-outbound (remote tcp "*:443") (remote udp "*:53") (remote tcp "*:53"))
+(if (equal? (param "ONLINE") "1")
+  (allow network-outbound (remote tcp "*:443") (remote udp "*:53") (remote tcp "*:53")))
 (allow file-read* (regex #"^/private/var/folders/[^/]+/[^/]+/C/mds/[^/]+$"))
 (allow mach-lookup (global-name-prefix "com.apple."))

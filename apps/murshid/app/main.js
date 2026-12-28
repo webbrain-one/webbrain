@@ -1,7 +1,7 @@
 'use strict';
 
 // Murshid uses Electron's Chromium for tabs. WebBrain can also read approved
-// public sites in Blood Browser without attaching to the user's session.
+// sites in Blood Browser, with a separate opt-in for Chromium sessions.
 
 const { app, BrowserWindow, clipboard, ipcMain, nativeImage, session, webContents: allWebContents } = require('electron');
 const fs = require('node:fs');
@@ -22,6 +22,7 @@ if (process.argv.includes('--mcp')) {
 
 const paths = require('./paths');
 const { BloodBrowser, installation } = require('./blood');
+const { openView } = require('./blood/view');
 const { Settings, SEARCH_ENGINES, LANGUAGES, searchQueryOf } = require('./settings');
 const i18n = require('./i18n');
 const { History } = require('./history');
@@ -384,6 +385,7 @@ async function start() {
   const ses = session.fromPartition(persist ? PERSISTENT_PARTITION : TEMPORARY_PARTITION);
   ctx.ses = ses;
   ctx.blood = new BloodBrowser({
+    session: ses,
     settings: ctx.settings,
     engine: ses.isPersistent() ? installation(app.isPackaged ? process.resourcesPath : null) : null,
     onActivity: () => ctx.refreshAllWindows(),
@@ -859,6 +861,9 @@ function installUiIpc() {
       case 'stopAgents':
         ctx.stopAllAgents();
         return null;
+      case 'bloodView':
+        if (w.ui === event.sender && event.senderFrame === event.sender.mainFrame && tab?.id === args[0]) openView(ctx, tab);
+        return null;
       case 'stopResearch':
         if (w.ui === event.sender && !w.incognito) ctx.blood.stop();
         return null;
@@ -1159,11 +1164,12 @@ function installPageIpc() {
     const tab = w?.tabs.find((t) => t.wc === event.sender);
     const ownsSettings = tab && !w.incognito && w.sesIsPersistent()
       && event.senderFrame === event.sender.mainFrame && new URL(url).hostname === 'settings';
-    if (command === 'bloodSite' || command === 'bloodPreview') {
+    if (command === 'bloodSite' || command === 'bloodPreview' || command === 'bloodSession') {
       if (!ownsSettings || w.activeTab !== tab) return null;
       if (command === 'bloodSite') return ctx.blood.setSite(args[0], args[1]);
       if (!ctx.blood.sites.includes(args[0])) return null;
-      const page = await ctx.blood.read(args[0], { sourceTabId: tab.id });
+      if (command === 'bloodSession') return ctx.blood.setSession(args[0], args[1]);
+      const page = await ctx.blood.read(args[0], { sourceTabId: tab.id, useSiteSession: true });
       return page?.text ? { title: page.title, length: page.text.length } : null;
     }
     if (/^(boost|easel)/.test(command) && (!tab || w.incognito)) return null;
@@ -1196,7 +1202,7 @@ function installPageIpc() {
         };
       case 'settings':
         return {
-          blood: ownsSettings ? { version: ctx.blood.engine?.version, sites: ctx.blood.sites } : null,
+          blood: ownsSettings ? { version: ctx.blood.engine?.version, sites: ctx.blood.sites, sessionSites: ctx.blood.sessionSites } : null,
           values: {
             language: ctx.settings.get('language'),
             searchEngine: ctx.settings.get('searchEngine'),

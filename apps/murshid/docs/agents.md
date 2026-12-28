@@ -126,5 +126,7 @@ reads the page again, so its contents may have changed.
 The tool accepts only a public HTTPS URL without a query or fragment and
 an optional offset. It uses a fixed reader and needs no `page_eval` permission.
 If Blood is unavailable, the site is unapproved or the read fails, expect
-`result.isError`. The tool never opens a Chromium tab. To inspect a tab the
-user has already opened in Chromium, use `page_read` with that tab's ID.
+`result.isError`. The tool always uses a fresh guest process, including on sites
+where you enabled **Use Chromium session** for WebBrain. It never opens
+a Chromium tab. To inspect a tab the user has already opened in Chromium,
+use `page_read` with that tab's ID.

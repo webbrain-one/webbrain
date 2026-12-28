@@ -1,0 +1,40 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fffcf6, #241c18);
+  --ink: light-dark(#2a1d16, #f3e8d4);
+  --muted: light-dark(#725d50, #cebcac);
+  --line: light-dark(#e3d7c5, #493930);
+  --wash: light-dark(#f2ebdf, #17120f);
+  --accent: light-dark(#9e1b2b, #fe8d83);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 14px system-ui, sans-serif; height: 100vh; display: flex; flex-direction: column; }
+header, section, .brand, .switch { display: flex; align-items: center; gap: 12px; }
+header, section { flex-wrap: wrap; border-bottom: 1px solid var(--line); padding: 14px 22px; }
+.brand { gap: 8px; }
+.brand svg { color: var(--accent); width: 17px; }
+strong { font: 600 19px Georgia, serif; }
+#site { flex: 1 1 120px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; color: var(--muted); font-size: 13px; }
+.switch { gap: 2px; padding: 3px; background: var(--wash); border-radius: 10px; }
+button { font: 550 13px system-ui, sans-serif; color: var(--muted); background: transparent; border: 0; border-radius: 7px; padding: 7px 11px; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible { outline: 2px solid var(--accent); }
+button:enabled:hover { color: var(--accent); }
+button[aria-pressed="true"] { color: var(--ink); background: var(--paper); box-shadow: 0 1px 3px #40190622; }
+#reload { padding: 7px; }
+#reload svg { display: block; width: 18px; }
+.copy { flex: 1 1 260px; min-width: 0; }
+h1 { margin: 0; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+p { color: var(--muted); margin: 5px 0 0; font-size: 13px; line-height: 1.45; }
+main { flex: 1; overflow: auto; padding: 20px; background: var(--wash); }
+img, article { display: block; background: var(--paper); margin: 0 auto; width: 100%; max-width: 1200px; box-shadow: 0 2px 12px #30150512; border-radius: 5px; }
+article { font: 19px/1.7 Georgia, serif; max-width: 760px; white-space: pre-wrap; padding: clamp(22px, 5vw, 60px); overflow-wrap: anywhere; }
+#status { text-align: center; margin: 16vh auto; }
+.loading { font-size: 32px; color: var(--accent); }
+@media (max-width: 640px) {
+  header, section { gap: 8px; padding: 12px; }
+  main { padding: 10px; }
+  #site { flex-basis: 50%; }
+  .copy { flex-basis: 100%; }
+}

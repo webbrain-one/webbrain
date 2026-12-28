@@ -185,6 +185,8 @@ textarea { width: 100%; font-family: ui-monospace, "Cascadia Code", Consolas, mo
 .sub-item span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #blood-sites .sub-item { flex-wrap: wrap; }
 #blood-sites span { flex: 1 1 210px; white-space: normal; overflow-wrap: anywhere; }
+#blood-sites .blood-session { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 500; }
+#blood-sites .blood-session input { margin: 0; }
 #blood-sites small { font-size: inherit; }
 #blood-version { color: var(--muted); font-weight: 400; }
 

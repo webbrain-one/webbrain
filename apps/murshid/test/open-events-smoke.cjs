@@ -380,6 +380,8 @@ const waitFor = async (condition) => {
       const before = urls();
       ctx.blood.setSite('https://example.com', true);
       await require('./blood-ask.cjs')({ ctx, tab: ordinaryTab, waitFor });
+      ctx.blood.setSession('https://example.com', true);
+      await require('./blood-ask.cjs')({ ctx, tab: ordinaryTab, waitFor, signed: true });
       assert.deepEqual(urls(), before, 'the worker read must not open or navigate a Chromium tab');
       ctx.blood.setSite('https://example.com', false);
       console.log('Blood Browser read through the WebBrain service worker passed');

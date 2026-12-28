@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Murshid · Blood Browser</title>
+  <link rel="stylesheet" href="view.css">
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 24 28" aria-hidden="true"><path fill="currentColor" d="M12 1C10 6 2 12 2 18a10 10 0 0020 0C22 12 14 6 12 1Z"/><path d="M7 18q0 4 5 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      <strong dir="ltr">Blood Browser</strong>
+    </div>
+    <bdi dir="ltr" id="site"></bdi>
+    <div class="switch">
+      <button id="tab" aria-pressed="true" data-label="blood.tab"></button>
+      <button id="guest" aria-pressed="false" data-label="blood.guest" hidden></button>
+    </div>
+    <button id="reload" data-tip="ui.reload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 10-2 7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </header>
+  <section>
+    <div class="copy">
+      <h1 id="title" dir="auto">…</h1>
+      <p id="detail"></p>
+    </div>
+    <div class="switch">
+      <button id="visual" aria-pressed="true" data-label="blood.image"></button>
+      <button id="reader" aria-pressed="false" data-label="blood.text"></button>
+    </div>
+  </section>
+  <main>
+    <p id="status" role="status">…</p>
+    <img id="image" hidden draggable="false">
+    <article id="text" hidden dir="auto"></article>
+  </main>
+</body>
+</html>

@@ -55,6 +55,7 @@ const DEFAULTS = {
   searchSuggestions: true,
   startCompanion: true,
   bloodSites: [],
+  bloodSessionSites: [],
   // Off: sites see Murshid in the client hints, as Brave shows Brave. On: they
   // see Google Chrome, as Vivaldi does. See app/identity.js.
   identifyAsChrome: false,

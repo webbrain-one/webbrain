@@ -1,76 +1,100 @@
 # How Murshid uses Chromium and Blood Browser
 
-Read a page in Chromium while WebBrain checks a second source in Blood Browser.
-You can open the source yourself in a normal tab to inspect it, sign in or
-continue a task. The two engines do not transfer live page state.
-
-## Try it in a minute
+Open a page in Chromium and choose **View with Blood** to see how a second
+engine renders it. Or stay on the original tab while WebBrain checks another
+page in the background. You decide which sites can use your signed-in session.
 
 The 0.1.12 installers use Chromium only. For this preview, [run the current
 source](../README.md#run-it) with npm's optional dependencies installed.
 Check **About Murshid** for a Blood Browser version. Use a regular, persistent
-profile. Each profile has its own list of approved sites, initially empty.
-Local clients also need approval in that profile. Incognito windows have
-no access to the reader or site list.
+profile. Private windows and temporary profiles have no Blood access.
+
+## View a page yourself
+
+1. Visit an HTTPS page such as [Example Domain](https://example.com/). Click
+   **Blood** in the address bar or right-click the page background and choose
+   **View with Blood**. You can do this without configuring WebBrain.
+2. **Current tab** shows a snapshot of what Chromium has already loaded,
+   including content shown after sign-in or added by scripts. Blood lays out
+   the document locally, without a second request. The viewer sends nothing
+   to a model and grants no background access.
+3. Choose **Guest** to load the same address directly in a fresh Blood process
+   without your session. This makes a new request. Guest is available for
+   public HTTPS addresses without a query or fragment.
+4. Switch between **Snapshot** for the first 1200 × 900 pixels and **Text**
+   to select and copy the article. Reload repeats the selected mode. Press
+   Escape to close the viewer. Navigating or closing the source tab also
+   closes the viewer.
+
+This is a read-only preview. Use the original Chromium tab to click, sign in or
+submit forms. The local snapshot removes scripts, form controls, editable areas
+and embedded frames. It can include styles already available to the tab.
+Images, some styles, video and canvas content may be missing.
+
+## Give WebBrain access to a site
 
 1. Open `murshid://settings` and find **Background research**.
-2. Add `https://example.com`. This approves the exact HTTPS origin, including
-   all its public paths. Subdomains need their own approval.
+2. Add `https://example.com`. Each profile starts with an empty list. This
+   approves the exact HTTPS site and its eligible paths. Subdomains require
+   separate approval.
 3. Select **Test**. A successful read shows **Example Domain** and the number
-   of characters read. This checks the native engine without using a model.
-4. With WebBrain configured, focus the address bar in another tab and try
-   `/ask Use research_url to read https://example.com/ and tell me which engine you used.`
-   If WebBrain asks for network access, review the destination before approving.
-   When WebBrain uses that tool and Blood succeeds, the read reports
-   **Blood Browser**. The current tab stays in place.
-5. While a read is active, the address bar shows **Blood** and a stop
-   button. Select it to cancel current Blood reads across this profile's
-   regular windows and local clients. Your site approvals stay in place.
-6. Remove the site in Settings to stop its active Blood reads and revoke
-   access. Removing the last site turns off background research with Blood.
+   of characters read. This check runs locally without a model.
+4. For an account page, sign in through Chromium and add the site's origin.
+   Select **Use Chromium session** only if WebBrain should be able to read
+   private pages there. Previously approved sites stay in guest mode until
+   you enable this option. **Test** uses the selected mode.
+5. With WebBrain configured, focus the address bar in another tab and try
+   `/ask Use research_url to read https://example.com/ and tell me which engine and session you used.`
+   Review any network permission prompts. A model can choose a different tool.
+6. During a read, click the stop button next to **Blood** in the address bar
+   to cancel active Blood jobs across this profile. Uncheck **Use Chromium
+   session** to stop session requests for that site and keep guest access.
+   Remove the site to revoke both permissions and stop its pending reads.
 
-A model can choose a different tool. To request a Blood read explicitly
-from an approved local client, see the [MCP example](agents.md#5-read-a-public-page-without-opening-a-tab).
+## What each mode does
 
-## Which engine runs a task?
-
-| Task | What happens |
+| Request | How Murshid handles it |
 | --- | --- |
-| Open a tab, sign in, inspect the screen, fill a form, click or take over | Chromium in the browser window |
-| WebBrain calls `research_url` with an eligible public URL from a regular tab | Blood renders the page in a fresh process and returns text, a title and links |
-| WebBrain calls `research_url` on another site, with an ineligible URL or on an unsupported system | The usual WebBrain background tab rules apply. Chromium may use your signed-in session |
-| A dispatched Blood read times out, is stopped, exceeds a limit or fails | The call ends without a retry in Chromium |
-| A local agent calls `research_read` | Blood or an error. Both MCP client approval and site approval are required |
-| WebBrain calls `fetch_url` | The existing HTTP fetch path is unchanged |
+| WebBrain calls `research_url` for an approved site in guest mode | Blood loads the page directly in a fresh process. It can run page scripts. |
+| WebBrain calls `research_url` with **Use Chromium session** enabled for the site | Chromium makes one GET with the profile's applicable cookies. Blood renders the response HTML offline. |
+| WebBrain uses another site, an ineligible URL or an unsupported system | The usual background tab rules apply. Chromium may use your signed-in session. |
+| An attempted Blood read fails, times out or is stopped | The call ends without an automatic retry in another mode. |
+| An approved local MCP client calls [`research_read`](agents.md#5-read-a-public-page-without-opening-a-tab) | Blood uses guest mode or returns an error. Both client and site approval are required. |
+| WebBrain calls `fetch_url` | The existing HTTP fetch path is unchanged. |
 
-The site list controls Blood only. It does not block navigation or other
-WebBrain tools. Use **Test** or **research_read** if you require a read
-without a Chromium session. Blood has no visible tabs in this preview.
+The list controls Blood research only. It does not restrict normal browsing
+or other WebBrain or MCP tools. A successful WebBrain read reports the engine
+and `chromiumSession`. A true value means Chromium handled the request with
+the session enabled. It cannot establish whether the server accepted your
+login. `browserCookiesShared` stays false because no cookie jar is exported
+to the Blood worker.
 
-## What you are granting
+## Session limits and privacy
 
-Approve only public websites you trust. [Blood's security
-policy](https://github.com/context-dot-dev/blood-browser/blob/main/SECURITY.md)
-describes an experimental browser that has not had a security audit.
-A page can execute JavaScript and issue network requests. Even loading a
-URL may have side effects. Avoid private links, ticket URLs, password resets
-and paths that contain secrets.
-
-- Use an HTTPS hostname on the default port. Omit credentials, query strings
-  and fragments. Murshid rejects IP literals, local hostnames and non-public
-  DNS answers, including mixed answers. It also checks the returned origin.
-- Each run has a temporary directory, a minimal environment and a fixed
-  page reader. There is no debug port, model-provided JavaScript or transfer
-  of Chromium cookies, storage, custom headers or extensions.
-- Your machine contacts the site directly. Chromium's extensions, content
-  blockers, proxy settings and network observers do not govern this process.
-  The DNS preflight does not pin the connection. Blood applies its own origin
-  restriction and private-network checks. OS restrictions limit filesystem
-  access but do not provide a separate network or a virtual machine.
-- Results are untrusted web content. WebBrain can pass them to your model.
-  An approved MCP client receives its result directly. Clearing a site stops
-  new Blood reads and cancels ongoing ones. It cannot recall data already
-  sent to a model or saved in a conversation.
+- Background reads and Guest require public HTTPS hostnames on the default
+  port. Leave out credentials, queries and fragments. Murshid rejects IP
+  literals, local hostnames and non-public or mixed DNS answers. The initial
+  DNS check does not pin the connection.
+- **Use Chromium session** applies to eligible paths on the whole approved
+  site. Chromium decides which cookies, including HttpOnly cookies, apply
+  and processes the server's response in that profile. Loading a URL may
+  change account state. Avoid links for sign-out, password resets, invitations
+  and other actions. A signed-in read rejects redirects, downloads, non-HTML
+  responses and documents larger than 2 MiB.
+- Blood gets the document through a private pipe. Murshid does not pass
+  the profile's cookie store, storage, authentication headers or extensions
+  to Blood. Site scripts and remote resources are omitted in this mode.
+  Sites that build their pages with JavaScript or keep sign-in tokens in
+  local storage may show an incomplete page. Use **View with Blood** on
+  the loaded tab to check what is visible there.
+- Public Blood loads contact the website directly. Chromium extensions,
+  content blockers and proxy settings do not govern them. Blood enforces its
+  own origin and private-network checks. [Blood's security policy](https://github.com/context-dot-dev/blood-browser/blob/main/SECURITY.md)
+  describes an experimental browser that has not had a security audit.
+  Use trusted sites only.
+- WebBrain can send titles, URLs, text and links, including private content,
+  to the configured AI provider. Results are treated as untrusted page data.
+  Disabling access cannot recall information already sent or saved in a chat.
 
 ## Build and runtime details
 
@@ -86,14 +110,18 @@ an Apple Silicon build host. Check `resources/blood/` for the executable,
 package metadata, license and notices. Missing dependencies never trigger
 a runtime download or an unsandboxed retry.
 
-[The main process](../app/blood/index.js) accepts approved reads from the
-bundled WebBrain worker, Settings and the local MCP server. It runs the
-Blood CLI with a fixed script, the requested origin and only `goto` and
-`evaluate`. Up to four reads can run at once across all three callers. The
-default deadline is eight seconds and the maximum is fifteen. The reader
-rejects empty pages, pages above 256,000 characters and output above 1 MiB.
-It takes text from the main article or body. Results can differ from a
-signed-in Chromium view. Each continuation reads the page again.
+[The main process](../app/blood/index.js) accepts reads from the bundled
+WebBrain worker, Settings, the local MCP server and the dedicated viewer.
+Public reads use a fixed script restricted to the requested origin.
+[Session reads and current-tab snapshots](../app/blood/session.js) use
+Blood's stdio protocol in a sandbox without outbound network access.
+The viewer alone can request a screenshot. It displays a PNG or plain text
+in an isolated local window.
+
+Up to four jobs can run at once. The default deadline is eight seconds and
+the maximum is fifteen. Text reads require a nonempty result of at most
+256,000 characters. The output limit is 1 MiB for text and 7 MiB for views
+with an image. Each continuation reads the page again.
 
 Run the following checks in `apps/murshid`. The live checks contact
 `https://example.com/` and require a supported machine. The integration

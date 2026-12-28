@@ -354,8 +354,9 @@ test/           Node test suite, LLM scenario benchmarks, security corpora
 ```
 
 [Murshid](apps/murshid/README.md#run-it) is a dual-engine, AI-native desktop
-browser. Chromium runs interactive tabs. WebBrain can read approved public
-pages in [Blood Browser](apps/murshid/docs/engines.md) in the background.
+browser. Chromium runs interactive tabs. [Blood Browser](apps/murshid/docs/engines.md)
+renders snapshots on demand and reads approved sites in the background.
+You can let WebBrain use your Chromium session per site.
 See also [WebBrain Companion](apps/webbrain-systray/README.md).
 
 Nearly all agent code is shared between the two builds. See

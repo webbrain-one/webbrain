@@ -5,6 +5,7 @@
 
 const { Menu, MenuItem, clipboard } = require('electron');
 const { t } = require('./i18n');
+const { canView, openView } = require('./blood/view');
 
 function buildContextMenu(ctx, tab, params, contents) {
   const wc = contents || tab.wc;
@@ -65,6 +66,7 @@ function buildContextMenu(ctx, tab, params, contents) {
     add({ label: t('context.reload'), click: () => tab.reload() });
     sep();
     add({ label: t('context.print'), click: () => wc.print() });
+    if (canView(ctx, tab)) add({ label: t('blood.view'), click: () => openView(ctx, tab) });
     add({ label: t('context.viewSource'), enabled: /^https?:/i.test(tab.url), click: () => w?.addTab({ url: `view-source:${tab.url}`, after: tab }) });
     sep();
   }

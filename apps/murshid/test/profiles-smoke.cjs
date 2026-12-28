@@ -114,6 +114,7 @@ async function exercise() {
   assert.equal(ctx.history.entries.has(base + '/legacy'), !work);
   assert.equal(ctx.permissions.listForOrigin(base)[0]?.allowed, work ? (restart ? false : undefined) : true);
   assert.equal(Boolean(ctx.settings.get('mcpApprovedClients').legacy), !work);
+  assert.deepEqual(ctx.blood.sessionSites, work ? [] : ['https://example.com'], 'session grants belong to one profile');
   assert.deepEqual(ctx.blood.sites, work ? [] : ['https://example.com'], 'research grants belong to one profile');
   if (!work && !restart) assert.equal(fs.existsSync(index), false, 'legacy startup needs no profile index');
 

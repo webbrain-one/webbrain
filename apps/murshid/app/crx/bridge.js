@@ -593,7 +593,7 @@ CrxBridge.prototype.handlers = {
         || typeof id !== 'string' || !/^[0-9a-f-]{36}$/.test(id)) return null;
     const win = this.ctx.windowForTab(sourceTabId);
     if (!win || win.incognito || win.session() !== this.ses) return null;
-    return this.ctx.blood.read(url, { id, owner: worker, sourceTabId, timeoutMs });
+    return this.ctx.blood.read(url, { id, owner: worker, sourceTabId, timeoutMs, useSiteSession: true });
   },
   'murshid.cancelResearch'({ extId, worker }, id) {
     if (!worker || extId !== this.ctx.webBrainId) return;
