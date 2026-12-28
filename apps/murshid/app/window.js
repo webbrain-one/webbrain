@@ -608,7 +608,7 @@ class MurshidWindow {
     }, 16);
   }
 
-  pushState() {
+  pushState({ addressSubmissionId } = {}) {
     if (this.win.isDestroyed() || !this.uiReady) return;
     const newTabUrls = this.ctx.newTabUrls();
     const panelEntry = !this.incognito && this.visiblePanelKey && this.panelViews.get(this.visiblePanelKey);
@@ -620,6 +620,7 @@ class MurshidWindow {
       : null;
 
     this.ui.send('murshid:state', {
+      addressSubmissionId,
       platform: process.platform,
       incognito: this.incognito,
       profile: this.incognito ? null : this.ctx.profile,

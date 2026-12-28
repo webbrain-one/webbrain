@@ -676,8 +676,8 @@ function installUiIpc() {
         }
         tab.typedPending = true; // the visit this starts counts as typed in history
         tab.load(url, { fromAddressBar: true });
-        // Hand the submitted address to the toolbar before blur can repaint it.
-        w.pushState();
+        // Acknowledge this submission in the state that carries its destination.
+        w.pushState({ addressSubmissionId: options?.submissionId });
         tab.wc.focus();
         return null;
       }

@@ -102,7 +102,19 @@ server.listen(0, '127.0.0.1', () => {
           set(value) { window.addressWrites.push(value); set.call(this, value); },
         });
       })()`);
+      // The invoke reply can beat the first state message. Hold that message
+      // back so the toolbar must survive the reply and blur with old state.
+      const pushState = w.pushState;
+      const delayed = [];
+      w.pushState = function (...args) {
+        if (opened.pendingAddress) delayed.push(args);
+        else pushState.apply(this, args);
+      };
       const slow = await startPending('/hold-next');
+      w.pushState = pushState;
+      assert.ok(delayed.length);
+      assert.equal(await readAddress(), base + '/hold-next', 'destination before state arrives');
+      for (const args of delayed) w.pushState(...args);
       assert.equal(opened.url, base + '/edit', 'the existing page is still committed');
       const writes = await w.ui.executeJavaScript(`(() => {
         delete document.getElementById('address').value;

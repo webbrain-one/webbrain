@@ -784,6 +784,7 @@ const omni = {
   open: false,
   seq: 0,
   pending: null,
+  submissionSeq: 0,
   submitting: null,
   composing: false,
   popupFocused: false, // a click in the list took focus for a moment
@@ -932,14 +933,15 @@ function endEditing() {
 }
 
 async function submitAddress(value, kind, newTab) {
-  // endEditing and blur both render the toolbar before the main process
-  // receives navigate. Keep the chosen value through that IPC round trip.
-  const submission = newTab ? null : { tabId: state.activeId, value };
+  // Blur repaints immediately, and the invoke reply can arrive before the
+  // corresponding toolbar state. Only that state may retire this value.
+  const submission = newTab ? null : { id: ++omni.submissionSeq, tabId: state.activeId, value };
   omni.submitting = submission;
   endEditing();
   try {
-    await api.invoke('navigate', value, { kind, newTab });
-  } finally {
+    await api.invoke('navigate', value, { kind, newTab, submissionId: submission?.id });
+  } catch (error) {
+    console.error('Navigation failed', error);
     if (submission && omni.submitting === submission) {
       omni.submitting = null;
       renderToolbar();
@@ -1224,8 +1226,8 @@ api.on('murshid:state', (next) => {
   const switched = next.activeId !== state.activeId;
   const sidebarWasHidden = els.sidebar.hidden;
   state = next;
+  if (switched || next.addressSubmissionId === omni.submitting?.id) omni.submitting = null;
   if (switched) {
-    omni.submitting = null;
     editing = false;
     omni.commandBar = false;
     exitSiteSearch();
