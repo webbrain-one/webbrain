@@ -190,11 +190,13 @@ function installPermissions(ctx, { ses = ctx.ses, persist } = {}) {
 
   if (ses === ctx.ses) ctx.permissions = api;
 
-  ses.setPermissionCheckHandler((_wc, permission, requestingOrigin, details = {}) => {
+  ses.setPermissionCheckHandler((wc, permission, requestingOrigin, details = {}) => {
     const origin = originOf(requestingOrigin);
     const link = linkOf(permission, details);
     if (deniedLink(link)) return false;
-    if (trusted(origin) || ALWAYS.has(permission)) return true;
+    if (trusted(origin)) return true;
+    if (ctx.privacy?.denies(ses, wc, permission, origin)) return false;
+    if (ALWAYS.has(permission)) return true;
     if (!origin) return false;
     const keys = keysFor(origin, permission, [details.mediaType], link);
     return keys.length > 0 && keys.every((key) => answers.get(key) === true);
@@ -205,7 +207,9 @@ function installPermissions(ctx, { ses = ctx.ses, persist } = {}) {
     const origin = originOf(url);
     const link = linkOf(permission, details);
     if (deniedLink(link)) { callback(false); return; }
-    if (trusted(origin) || ALWAYS.has(permission)) { callback(true); return; }
+    if (trusted(origin)) { callback(true); return; }
+    if (ctx.privacy?.denies(ses, wc, permission, origin)) { callback(false); return; }
+    if (ALWAYS.has(permission)) { callback(true); return; }
     const keys = keysFor(origin, permission, details.mediaTypes, link);
     if (!keys.length) { callback(false); return; }
     if (origin && keys.some((key) => answers.get(key) === false)) { callback(false); return; }
@@ -227,6 +231,7 @@ function installPermissions(ctx, { ses = ctx.ses, persist } = {}) {
 
     const finish = ({ allowed, remember = true }) => {
       pending.delete(promptId);
+      if (ctx.privacy?.denies(ses, wc, permission, origin)) { callback(false); return; }
       if (origin && remember) {
         missing.forEach((key) => answers.set(key, allowed));
         if (link && !allowed) answers.set(appsBlocked, false);

@@ -1,0 +1,58 @@
+[
+  {
+    "level": "old",
+    "googleStyle": true,
+    "microsoftStyle": true,
+    "checkout": true,
+    "embeddedCheckbox": true,
+    "editor": true,
+    "upload": true,
+    "download": true,
+    "rtc": {
+      "videoNegotiated": true,
+      "directDataChannel": false
+    }
+  },
+  {
+    "level": "standard",
+    "googleStyle": true,
+    "microsoftStyle": true,
+    "checkout": true,
+    "embeddedCheckbox": true,
+    "editor": true,
+    "upload": true,
+    "download": true,
+    "rtc": {
+      "videoNegotiated": true,
+      "directDataChannel": false
+    }
+  },
+  {
+    "level": "enhanced",
+    "googleStyle": true,
+    "microsoftStyle": true,
+    "checkout": true,
+    "embeddedCheckbox": true,
+    "editor": true,
+    "upload": true,
+    "download": true,
+    "rtc": {
+      "videoNegotiated": true,
+      "directDataChannel": false
+    }
+  },
+  {
+    "level": "strict",
+    "googleStyle": true,
+    "microsoftStyle": true,
+    "checkout": true,
+    "embeddedCheckbox": true,
+    "editor": true,
+    "upload": true,
+    "download": true,
+    "rtc": {
+      "videoNegotiated": true,
+      "directDataChannel": false
+    }
+  }
+]

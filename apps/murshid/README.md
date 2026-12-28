@@ -211,6 +211,18 @@ menu, or `>Switch to Arc Sidebar` / `>Switch to Classic Chrome` in the command b
   `<profile>/murshid-permissions.json`, and can be inspected or reset per origin
   in `murshid://settings`.
 
+## Privacy and Security
+
+Choose **Settings → Privacy and Security** in each profile. **Standard** keeps
+your current choices. **Enhanced** limits third-party HTTP cookies, referrers,
+device hints and WebRTC address exposure. **Strict** also restricts permissions
+and network connections, which can affect calls and embedded sign-in.
+
+Use the site icon in the address bar to switch a single origin back to Standard
+for this session or this profile. WebRTC stays at the profile level. Reload
+affected pages after a change. See the [privacy guide and measured limits](docs/privacy/README.md)
+for examples, Incognito behavior and verification instructions.
+
 ## Ad and tracker blocking
 
 Murshid blocks ads and trackers by default, with

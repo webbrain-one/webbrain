@@ -153,7 +153,7 @@ function install(ses, settings, ctx) {
     }
     // WebBrain still sees a blocked request, then its onErrorOccurred
     // (net::ERR_BLOCKED_BY_CLIENT), as Chrome extensions do.
-    const response = ctx.adblock?.blockRequest(details) || {};
+    const response = ctx.adblock?.blockRequest(details, ctx.privacy?.extraBlocking(ses, details)) || {};
     Promise.resolve(ctx.crx?.forwardWebRequest('onBeforeRequest', details)).catch(() => {}).finally(() => callback(response));
   });
   ses.webRequest.onBeforeRedirect((details) => { Promise.resolve(ctx.crx?.forwardWebRequest('onBeforeRedirect', details)).catch(() => {}); });
@@ -176,8 +176,10 @@ function install(ses, settings, ctx) {
   });
 
   ses.webRequest.onHeadersReceived((details, callback) => {
-    const responseHeaders = ctx.adblock?.responseHeaders(details);
-    Promise.resolve(ctx.crx?.forwardWebRequest('onHeadersReceived', details)).catch(() => {})
+    const filtered = ctx.adblock?.responseHeaders(details);
+    const responseHeaders = ctx.privacy?.responseHeaders(ses, details, filtered) ?? filtered;
+    const visible = responseHeaders === filtered ? details : { ...details, responseHeaders };
+    Promise.resolve(ctx.crx?.forwardWebRequest('onHeadersReceived', visible)).catch(() => {})
       .finally(() => callback(responseHeaders ? { responseHeaders } : {}));
     if (details.resourceType !== 'mainFrame') return;
     if (!secureHintUrl(details.url)) return;
@@ -195,6 +197,7 @@ function install(ses, settings, ctx) {
       if (!secureHintUrl(details.url) || !/^sec-ch-ua/i.test(name)) requestHeaders[name] = value;
     }
     if (secureHintUrl(details.url)) Object.assign(requestHeaders, hintHeaders(id, asked.get(origin)));
+    ctx.privacy?.requestHeaders(ses, details, requestHeaders);
     Promise.resolve(ctx.crx?.forwardWebRequest('onBeforeSendHeaders', { ...details, requestHeaders }))
       .catch(() => {}).finally(() => callback({ requestHeaders }));
   });

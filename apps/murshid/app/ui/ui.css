@@ -531,6 +531,11 @@ html[dir="rtl"] #address, html[dir="rtl"] #find-input { text-align: right; }
   flex: none;
 }
 #site:hover { background: var(--hover); color: var(--text); }
+#site.privacy-exception { position: relative; }
+#site.privacy-exception::after {
+  position: absolute; inset-block-start: 1px; inset-inline-end: 1px;
+  content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--crimson);
+}
 #site.secure { color: var(--gold); }
 
 #site-search-chip {

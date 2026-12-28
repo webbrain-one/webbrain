@@ -55,6 +55,64 @@
     }
   }
 
+  function setupPrivacy() {
+    const input = $('privacy-origin');
+    const duration = $('privacy-duration');
+    const form = $('privacy-form');
+    const levels = $('privacy-levels').querySelectorAll('input');
+    const render = (state) => {
+      if (!state) return;
+      $('privacy-controls').hidden = false;
+      $('privacy-unavailable').hidden = state.rtcAvailable;
+      for (const radio of levels) {
+        radio.checked = radio.value === state.level;
+        radio.disabled = !state.editable;
+      }
+      duration.querySelector('[value="saved"]').disabled = !state.canSave;
+      if (!state.canSave) duration.value = 'temporary';
+      const rows = [];
+      for (const key of ['temporary', 'saved']) {
+        for (const origin of state[key]) {
+          const row = document.createElement('div');
+          row.className = 'sub-item';
+          const site = document.createElement('bdi');
+          site.dir = 'ltr';
+          site.textContent = origin;
+          const status = document.createElement('small');
+          status.textContent = t(`privacy.${key}`);
+          const remove = document.createElement('button');
+          remove.className = 'button';
+          remove.textContent = t('page.settings.mcpForget');
+          remove.setAttribute('aria-label', remove.textContent + ' ' + origin);
+          remove.onclick = () => api.privacy('remove', origin).then(render);
+          row.append(site, status, remove);
+          rows.push(row);
+        }
+      }
+      $('privacy-sites').replaceChildren(...rows);
+    };
+    const refresh = () => api.privacy().then(render);
+    for (const radio of levels) {
+      radio.onchange = () => api.privacy('level', radio.value).then(state => state ? render(state) : refresh());
+    }
+    input.oninput = () => input.setCustomValidity('');
+    form.onsubmit = async event => {
+      event.preventDefault();
+      const state = await api.privacy(duration.value, input.value);
+      if (!state) {
+        input.setCustomValidity(t('privacy.invalid'));
+        input.reportValidity();
+        return;
+      }
+      form.reset();
+      render(state);
+    };
+    // A website menu or a different Settings tab can change these while away.
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+    refresh();
+  }
+
   function setupProfiles(webBrain) {
     const dialog = $('profile-editor');
     const name = $('profile-name');
@@ -193,6 +251,7 @@
   }
 
   if (page === 'settings' && api) {
+    setupPrivacy();
     const count = new Intl.NumberFormat(api.i18n?.locale || 'en');
     const showHistoryCount = (n) => {
       $('history-count').textContent = n === 1

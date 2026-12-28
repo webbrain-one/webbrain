@@ -8,6 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { EventEmitter } = require('node:events');
 const { SUPPORTED, SETTINGS_FILE } = require('./i18n');
+const { levelOf, origins } = require('./privacy');
 
 const LANGUAGES = ['auto', ...SUPPORTED];
 
@@ -59,6 +60,8 @@ const DEFAULTS = {
   // Off: sites see Murshid in the client hints, as Brave shows Brave. On: they
   // see Google Chrome, as Vivaldi does. See app/identity.js.
   identifyAsChrome: false,
+  privacyLevel: 'standard',
+  privacyExceptions: [],
   // Ad and tracker blocking (app/adblock), and the host names it is turned
   // off for from the ⋮ menu.
   adblock: true,
@@ -99,6 +102,8 @@ class Settings extends EventEmitter {
     if (!LANGUAGES.includes(this.data.language)) this.data.language = DEFAULTS.language;
     if (!['chrome', 'arc'].includes(this.data.layoutMode)) this.data.layoutMode = DEFAULTS.layoutMode;
     if (!['standard', 'strict'].includes(this.data.adblockMode)) this.data.adblockMode = DEFAULTS.adblockMode;
+    this.data.privacyLevel = levelOf(this.data.privacyLevel);
+    this.data.privacyExceptions = origins(this.data.privacyExceptions);
     if (!Array.isArray(this.data.adblockAllowedSites)) this.data.adblockAllowedSites = [];
     this.data.adblockAllowedSites = this.data.adblockAllowedSites.filter((site) => typeof site === 'string');
     if (!Array.isArray(this.data.adblockCustomLists)) this.data.adblockCustomLists = [];

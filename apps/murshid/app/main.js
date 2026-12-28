@@ -41,6 +41,7 @@ const { resolveInput } = require('./url');
 const { urlsFromArgs } = require('./open-arguments');
 const identity = require('./identity');
 const { Adblock } = require('./adblock');
+const { ProfilePrivacy } = require('./privacy');
 const { HttpsOnlyPolicy } = require('./https-only');
 const { TabSleepManager } = require('./tab-sleep');
 const { SessionStore } = require('./session-store');
@@ -384,6 +385,7 @@ async function start() {
 
   const ses = session.fromPartition(persist ? PERSISTENT_PARTITION : TEMPORARY_PARTITION);
   ctx.ses = ses;
+  ctx.privacy = new ProfilePrivacy(ctx.settings, ses);
   ctx.blood = new BloodBrowser({
     session: ses,
     settings: ctx.settings,
@@ -885,13 +887,35 @@ function installUiIpc() {
       case 'resolvePermission':
         return w.resolvePermissionPrompt(args[0], args[1]);
       case 'siteMenu': {
-        if (!tab || !/^https?:/i.test(tab.url || '')) return null;
+        if (!tab || tab.pendingAddress || !/^https?:/i.test(tab.url || '')) return null;
+        if (w.ui !== event.sender || event.senderFrame !== w.ui.mainFrame) return null;
         const { Menu } = require('electron');
-        const host = new URL(tab.url).hostname;
-        const origin = new URL(tab.url).origin;
+        const { hostname: host, origin } = new URL(tab.url);
         const perms = w.incognito ? [] : ctx.permissions?.listForOrigin(origin) || [];
         const adblock = ctx.adblockSite(tab);
+        const privacy = ctx.privacy;
+        const ses = w.session();
+        const scope = privacy.scope(ses, origin);
+        const change = (action) => {
+          if (w.activeTab !== tab || tab.pendingAddress || tab.wc.isDestroyed() || URL.parse(tab.wc.getURL())?.origin !== origin) return;
+          privacy.change(ses, action, origin);
+          ctx.refreshAllWindows();
+        };
         const items = [
+          {
+            label: i18n.t('page.settings.privacyHeading') + ' · ' + i18n.t(`privacy.${privacy.effective(ses, origin)}`),
+            submenu: [
+              { label: origin, enabled: false },
+              ...(scope && privacy.level !== 'standard' ? [
+                { label: 'WebRTC · ' + i18n.t(`privacy.${privacy.level}`), enabled: false },
+              ] : []),
+              ...['temporary', 'saved'].filter(key => key !== 'saved' || privacy.canSave(ses)).map(key => ({
+                label: i18n.t(`privacy.${key}`), type: 'checkbox', checked: scope === key,
+                click: () => change(scope === key ? 'remove' : key),
+              })),
+              { label: i18n.t('mac.settings'), click: () => w.addTab({ url: 'murshid://settings/#privacy' }) },
+            ],
+          },
           ...(adblock ? [{
             label: i18n.t('menu.blockAds', { host: adblock.site }),
             type: 'checkbox',
@@ -1179,6 +1203,14 @@ function installPageIpc() {
     const tab = w?.tabs.find((t) => t.wc === event.sender);
     const ownsSettings = tab && !w.incognito && w.sesIsPersistent()
       && event.senderFrame === event.sender.mainFrame && new URL(url).hostname === 'settings';
+    if (command === 'privacy') {
+      if (!tab || event.senderFrame !== event.sender.mainFrame || new URL(url).hostname !== 'settings') return null;
+      if (args[0] === 'read') return ctx.privacy.snapshot(w.session());
+      if (w.activeTab !== tab) return null;
+      const result = ctx.privacy.change(w.session(), args[0], args[1]);
+      if (result) ctx.refreshAllWindows();
+      return result;
+    }
     if (command === 'bloodSite' || command === 'bloodPreview' || command === 'bloodSession') {
       if (!ownsSettings || w.activeTab !== tab) return null;
       if (command === 'bloodSite') return ctx.blood.setSite(args[0], args[1]);

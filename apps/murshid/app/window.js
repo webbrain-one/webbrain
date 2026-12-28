@@ -651,6 +651,7 @@ class MurshidWindow {
       downloads: this.ctx.downloads?.summary() || null,
       updates: this.ctx.updates?.snapshot() || null,
       adblock: this.ctx.adblockSite?.(this.activeTab) || null,
+      privacy: this.ctx.privacy?.indicator(this.session(), this.activeTab?.url) || null,
       companion: this.incognito ? null : (this.ctx.companion?.uiState() || null),
     });
   }
@@ -664,6 +665,7 @@ class MurshidWindow {
   }
 
   onClosed() {
+    if (this.incognito) this.ctx.privacy?.forgetSession(this.session());
     nativeTheme.off('updated', this.onTheme);
     while (this.permissionQueue.length) {
       const item = this.permissionQueue.shift();
