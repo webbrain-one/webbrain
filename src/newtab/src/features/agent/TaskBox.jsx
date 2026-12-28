@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { MdArrowForward, MdChatBubbleOutline, MdSearch, MdSmartToy } from 'react-icons/md';
+import { LuArrowRight, LuBot, LuMessageSquare, LuSearch } from 'react-icons/lu';
+import webbrainIcon from 'assets/icons/webbrain.png';
 import { wbT } from 'lib/wb-strings';
 import { canSearch, isHandoffPending, openAskChat, pendingHandoffText, primeCurrentTab, runSearch, submitTask, toNavigableUrl, whenClaimed } from './handoff';
 
 import './taskbox.scss';
 
 const MODES = [
-  { id: 'ask', icon: MdChatBubbleOutline },
-  { id: 'act', icon: MdSmartToy },
-  { id: 'search', icon: MdSearch },
+  { id: 'ask', icon: LuMessageSquare },
+  { id: 'act', icon: LuBot },
+  { id: 'search', icon: LuSearch },
 ];
 
 const availableModes = () => MODES.filter((mode) => mode.id !== 'search' || canSearch());
@@ -100,6 +101,7 @@ function TaskBox() {
   return (
     <div className="taskBox">
       <form className="taskBoxForm" onSubmit={onSubmit}>
+        <img className="taskBoxLogo" src={webbrainIcon} alt="" draggable={false} />
         <input
           ref={inputRef}
           className="taskBoxInput"
@@ -113,28 +115,29 @@ function TaskBox() {
           disabled={waiting}
           onChange={(event) => setText(event.target.value)}
         />
+        <div className="taskBoxModes" role="radiogroup" aria-label={wbT('wb.settings_taskbox')}>
+          {availableModes().map(({ id, icon: Icon }) => (
+            <label key={id} className="taskBoxMode">
+              <input
+                type="radio"
+                name="taskBoxMode"
+                value={id}
+                checked={mode === id}
+                onChange={() => setMode(id)}
+                onClick={(event) => {
+                  // Pointer users can type immediately. Keyboard users can keep using arrow keys.
+                  if (event.detail) inputRef.current?.focus();
+                }}
+              />
+              <Icon aria-hidden="true" />
+              <span>{wbT(`wb.${id}`)}</span>
+            </label>
+          ))}
+        </div>
         <button className="taskBoxGo" type="submit" aria-label={wbT('wb.go')} disabled={waiting || !text.trim()}>
-          <MdArrowForward />
+          <LuArrowRight aria-hidden="true" />
         </button>
       </form>
-      <div className="taskBoxModes" role="radiogroup">
-        {availableModes().map(({ id, icon: Icon }) => (
-          <button
-            key={id}
-            type="button"
-            role="radio"
-            aria-checked={mode === id}
-            className={mode === id ? 'taskBoxMode active' : 'taskBoxMode'}
-            onClick={() => {
-              setMode(id);
-              inputRef.current?.focus();
-            }}
-          >
-            <Icon />
-            <span>{wbT(`wb.${id}`)}</span>
-          </button>
-        ))}
-      </div>
       {mode === 'act' && (
         <span className="taskBoxHint taskBoxWarning" role="note">
           {wbT('wb.act_hint')}

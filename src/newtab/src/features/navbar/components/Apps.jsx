@@ -5,7 +5,7 @@ import { memo, useState, useEffect } from 'react';
 import { MdPlaylistRemove, MdOutlineApps } from 'react-icons/md';
 import { Tooltip } from 'components/Elements';
 
-import { shift, useFloating } from '@floating-ui/react-dom';
+import { useNavbarPopup } from './useNavbarPopup';
 import EventBus from 'utils/eventbus';
 import { quickLinkTile } from 'features/quicklinks/tile';
 
@@ -130,17 +130,11 @@ const Apps = ({ appsRef, floatRef, position, xPosition, yPosition }) => {
 };
 
 function AppsWrapper() {
-  const [reference, setReference] = useState(null);
-
-  const { x, y, refs, strategy } = useFloating({
-    placement: 'bottom',
-    middleware: [shift()],
-    elements: { reference },
-  });
+  const { x, y, refs, strategy } = useNavbarPopup();
 
   return (
     <Apps
-      appsRef={setReference}
+      appsRef={refs.setReference}
       floatRef={refs.setFloating}
       position={strategy}
       xPosition={x}

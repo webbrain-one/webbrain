@@ -3,15 +3,14 @@
  *
  * Replaces the default side-panel open on normal webpages with a 3-stage
  * floating interface inside a closed Shadow DOM:
- *   1. Bottom Floating Command Bar  — compact frosted-glass bar with Ask/Act toggle
+ *   1. Bottom Floating Command Bar  — prompt and send controls beside a separate utility group
  *   2. Retracted Thinking Capsule   — bar dissolves so the page stays unobstructed;
  *                                     neural-circuit brain mark + live step + Stop
- *   3. Page-Top Editorial Overlay   — centered translucent answer card with safe
- *                                     Markdown, copy, inline follow-up, and Side Panel handoff
+ *   3. Conversation Dialog         — message bubbles with safe Markdown, follow-up
+ *                                     input, and Side Panel handoff
  *
- * Automatically adapts between Warm Cream Light Glass (on light pages) and
- * Dark Indigo Glass (on dark pages) by sampling the active host webpage's
- * background luminance and observing live theme changes.
+ * Adapts to light and dark pages by sampling the host webpage's background
+ * luminance and observing live theme changes.
  *
  * Isolation & safety:
  *   - Top frame only.
@@ -397,6 +396,20 @@
     return svg;
   }
 
+  function makeSendIcon() {
+    return makeIconSvg(16, [
+      ['line', { x1: '5', y1: '12', x2: '19', y2: '12' }],
+      ['polyline', { points: '12 5 19 12 12 19' }],
+    ], '2.4');
+  }
+
+  function makeSidePanelIcon() {
+    return makeIconSvg(15, [
+      ['rect', { x: '3', y: '3', width: '18', height: '18', rx: '3' }],
+      ['line', { x1: '15', y1: '3', x2: '15', y2: '21' }],
+    ]);
+  }
+
   function renderThemeButtonIcon() {
     if (!ui?.themeBtn) return;
     const label = themePreference === 'auto'
@@ -591,7 +604,21 @@
   }
 
   // ── Safe DOM-Only Markdown Renderer (no innerHTML for model output) ────
+  function appendWebLink(parent, label, href) {
+    const link = document.createElement('a');
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = label;
+    parent.appendChild(link);
+  }
+
   function appendInlineNodes(parent, text) {
+    // A link on a line of its own is common in summaries and draft posts.
+    if (/^https?:\/\/[^\s<>"\x60]+$/i.test(text) && URL.canParse?.(text)) {
+      appendWebLink(parent, text, text);
+      return;
+    }
     const tokenRe = /(`[^`\n]+`|\*\*[^*\n]+\*\*|\*[^*\n]+\*|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\))/g;
     let lastIndex = 0;
     let match;
@@ -614,12 +641,7 @@
         em.textContent = raw.slice(1, -1);
         parent.appendChild(em);
       } else if (match[2] && match[3]) {
-        const a = document.createElement('a');
-        a.href = match[3];
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.textContent = match[2];
-        parent.appendChild(a);
+        appendWebLink(parent, match[2], match[3]);
       }
       lastIndex = tokenRe.lastIndex;
     }
@@ -897,17 +919,6 @@
           0 26px 66px -10px rgba(2, 6, 23, 0.74),
           0 0 42px -4px rgba(108, 99, 255, 0.46),
           0 0 26px -4px rgba(244, 114, 182, 0.32);
-        --wb-card-prism-glow:
-          0 34px 90px -14px rgba(2, 5, 18, 0.78),
-          0 0 46px -8px rgba(108, 99, 255, 0.34),
-          0 0 28px -8px rgba(244, 114, 182, 0.24);
-        --wb-header-wash: linear-gradient(
-          120deg,
-          rgba(244, 114, 182, 0.10) 0%,
-          rgba(108, 99, 255, 0.08) 38%,
-          rgba(56, 189, 248, 0.04) 72%,
-          transparent 100%
-        );
         --wb-bar-inset:
           inset 0 1px 0 rgba(255, 255, 255, 0.22),
           inset 0 -1px 0 rgba(108, 99, 255, 0.16);
@@ -963,17 +974,6 @@
           0 22px 58px -12px rgba(15, 23, 42, 0.24),
           0 0 36px -4px rgba(108, 99, 255, 0.34),
           0 0 22px -4px rgba(244, 114, 182, 0.28);
-        --wb-card-prism-glow:
-          0 32px 84px -16px rgba(15, 23, 42, 0.28),
-          0 0 40px -8px rgba(108, 99, 255, 0.24),
-          0 0 24px -8px rgba(244, 114, 182, 0.20);
-        --wb-header-wash: linear-gradient(
-          120deg,
-          rgba(244, 114, 182, 0.08) 0%,
-          rgba(108, 99, 255, 0.06) 38%,
-          rgba(56, 189, 248, 0.035) 72%,
-          transparent 100%
-        );
         --wb-bar-inset:
           inset 0 1px 0 rgba(255, 255, 255, 0.96),
           inset 0 -1px 0 rgba(108, 99, 255, 0.10);
@@ -1249,8 +1249,28 @@
         flex-shrink: 0;
       }
 
+      .wb-bar-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .wb-bar-utilities {
+        display: flex;
+        align-items: center;
+        flex: none;
+        gap: 11px;
+        padding: 6px 10px;
+        border: 1px solid var(--wb-border);
+        border-radius: 17px;
+        background: var(--wb-surface);
+        backdrop-filter: blur(28px) saturate(1.75);
+        -webkit-backdrop-filter: blur(28px) saturate(1.75);
+        box-shadow: var(--wb-chip-shadow), var(--wb-bar-inset);
+      }
       .wb-bar-prism {
         position: relative;
+        flex: 1;
+        min-width: 0;
         padding: 1.5px;
         border-radius: 19.5px;
         background: var(--wb-prism-gradient);
@@ -1269,7 +1289,7 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        min-height: 54px;
+        min-height: 52px;
         padding: 7px 8px 7px 13px;
         border-radius: 18px;
         background: var(--wb-surface);
@@ -1299,12 +1319,14 @@
 
       .wb-bar-input {
         flex: 1;
-        min-width: 100px;
+        min-width: 0;
         border: none;
         outline: none;
         background: transparent;
         color: var(--wb-ink);
-        font: 450 14.5px/1.4 inherit;
+        font-family: inherit;
+        font-size: 14px;
+        line-height: 1.4;
       }
       .wb-bar-input::placeholder { color: var(--wb-ink-muted); }
 
@@ -1320,7 +1342,9 @@
         border: none;
         background: transparent;
         color: var(--wb-ink-muted);
-        font: 600 11.5px/1 inherit;
+        font-family: inherit;
+        font-size: 13px;
+        line-height: 1.15;
         padding: 6px 9px;
         border-radius: 8px;
         cursor: pointer;
@@ -1502,6 +1526,17 @@
       .wb-send-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
       .wb-send-btn:active { transform: scale(0.96); }
 
+      @media (max-width: 640px) {
+        .wb-bar-shell { flex-wrap: wrap; }
+        .wb-bar-input { flex-basis: calc(100% - 28px - 8px); }
+        .wb-mode-pill { margin-left: auto; }
+      }
+      @media (max-width: 490px) {
+        .wb-bar-row { flex-direction: column; align-items: flex-end; }
+        .wb-bar-prism { flex: none; width: 100%; }
+        .wb-mode-pill button { padding-inline: 6px; }
+      }
+
       /* ── State 2: Compact Ambient Thinking Capsule (Dynamic Island → Side Panel handoff) ── */
       .wb-thinking-stack {
         position: absolute;
@@ -1629,7 +1664,7 @@
       }
       .wb-stop-btn:hover { filter: brightness(1.1); }
 
-      /* ── State 3: Page-Top Editorial Overlay (Prismatic Liquid Glass) ── */
+      /* ── State 3: Conversation dialog ── */
       .wb-overlay-scrim {
         position: absolute;
         inset: 0;
@@ -1650,75 +1685,105 @@
         pointer-events: auto;
       }
 
-      .wb-card-prism {
-        width: min(760px, calc(100% - 28px));
-        max-height: min(700px, calc(100% - 72px));
+      .wb-overlay-card {
+        --wb-overlay-surface: #fff;
+        --wb-surface-solid: #fff;
+        --wb-surface-subtle: #f7f7f9;
+        --wb-surface-hover: #efeff3;
+        --wb-ink: #18181b;
+        --wb-ink-dim: #44444e;
+        --wb-ink-muted: #666674;
+        --wb-border: #dedee5;
+        width: min(760px, 100%);
+        max-height: min(700px, 100%);
         display: flex;
         flex-direction: column;
-        padding: 1.5px;
-        border-radius: 23.5px;
-        background: var(--wb-prism-gradient);
-        box-shadow: var(--wb-card-prism-glow);
+        border-radius: 12px;
+        background: var(--wb-overlay-surface);
+        box-shadow: var(--wb-shadow-overlay);
+        color: var(--wb-ink);
         transform: translate3d(0, 16px, 0) scale(0.985);
         opacity: 0;
         backface-visibility: hidden;
         transition: transform 0.32s var(--wb-ease), opacity 0.24s var(--wb-ease);
       }
-      .wb-root[data-stage="overlay"] .wb-card-prism {
+      .wb-root[data-wb-theme="dark"] .wb-overlay-card {
+        --wb-overlay-surface: #121214;
+        --wb-surface-solid: #19191c;
+        --wb-surface-subtle: #202023;
+        --wb-surface-hover: #2a2a30;
+        --wb-ink: #f4f4f6;
+        --wb-ink-dim: #d2d2db;
+        --wb-ink-muted: #a1a1b1;
+        --wb-border: #38383e;
+      }
+      .wb-root[data-stage="overlay"] .wb-overlay-card {
         transform: translate3d(0, 0, 0) scale(1);
         opacity: 1;
-        animation: wb-prism-sweep 0.95s var(--wb-ease) 1;
-      }
-
-      .wb-overlay-card {
-        width: 100%;
-        max-height: 100%;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-        border-radius: 22px;
-        background: var(--wb-overlay-surface);
-        backdrop-filter: blur(32px) saturate(1.75);
-        -webkit-backdrop-filter: blur(32px) saturate(1.75);
-        border: none;
-        box-shadow: var(--wb-bar-inset);
-        color: var(--wb-ink);
-        overflow: visible;
       }
 
       .wb-overlay-header {
         display: flex;
+        flex: none;
         align-items: center;
-        gap: 10px;
-        padding: 13px 15px 12px 17px;
-        border-radius: 22px 22px 0 0;
+        gap: 8px;
+        padding: 11px 10px 11px 17px;
         border-bottom: 1px solid var(--wb-border);
-        background: var(--wb-header-wash);
       }
       .wb-prompt-title {
         flex: 1;
         min-width: 0;
-        font-size: 13.5px;
+        font-size: 16px;
         font-weight: 600;
         color: var(--wb-ink);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
-      .wb-meta-pill {
-        font-size: 11px;
-        font-weight: 600;
-        padding: 3px 9px;
-        border-radius: 999px;
-        background: var(--wb-accent-soft);
-        color: var(--wb-accent-bright);
-        white-space: nowrap;
-      }
       .wb-header-actions {
         display: flex;
         align-items: center;
-        gap: 5px;
+        gap: 6px;
         flex-shrink: 0;
+      }
+      .wb-header-actions button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 32px;
+        min-width: 32px;
+        padding: 0 9px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--wb-ink);
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .wb-header-actions button:hover { background: var(--wb-surface-hover); }
+      .wb-header-actions button.is-active {
+        background: var(--wb-accent-soft);
+        color: var(--wb-accent-bright);
+      }
+      .wb-header-actions .wb-close {
+        padding: 0;
+        margin-left: 5px;
+        position: relative;
+      }
+      .wb-close::before {
+        content: '';
+        position: absolute;
+        left: -6px;
+        height: 19px;
+        width: 1px;
+        background: var(--wb-border);
+      }
+      .wb-overlay-card button:focus-visible {
+        outline: 2px solid var(--wb-accent-bright);
+        outline-offset: 1px;
       }
       .wb-action-pill {
         height: 28px;
@@ -1738,11 +1803,6 @@
         background: var(--wb-surface-hover);
         border-color: var(--wb-border-strong);
         color: var(--wb-ink);
-      }
-      .wb-action-pill.is-active {
-        background: var(--wb-accent-soft);
-        border-color: var(--wb-border-strong);
-        color: var(--wb-accent-bright);
       }
 
       /* ── Inline Share Sheet inside Overlay Card ── */
@@ -1824,7 +1884,7 @@
         color: var(--wb-danger);
         font-size: 12.5px;
       }
-      .wb-share-primary {
+      .wb-share-primary, .wb-recovery-retry {
         height: 36px;
         padding: 0 16px;
         border-radius: 10px;
@@ -1895,12 +1955,13 @@
       }
 
       .wb-overlay-body {
-        flex: 1;
+        min-height: 0;
         overflow-y: auto;
+        overflow-wrap: anywhere;
         overscroll-behavior: contain;
-        padding: 18px 22px 20px;
+        padding: 20px 20px 22px;
         font-size: 14px;
-        line-height: 1.65;
+        line-height: 1.55;
         color: var(--wb-ink);
       }
 
@@ -1974,7 +2035,8 @@
       }
       .wb-md-list li { margin-bottom: 5px; }
       .wb-md-list strong, .wb-md-p strong { color: var(--wb-ink); font-weight: 650; }
-      .wb-overlay-body a { color: var(--wb-accent-bright); text-decoration: underline; }
+      .wb-overlay-body a { color: var(--wb-accent-bright); text-decoration: none; }
+      .wb-overlay-body a:hover, .wb-overlay-body a:focus-visible { text-decoration: underline; }
       .wb-inline-code {
         font-family: var(--font-mono);
         font-size: 12.5px;
@@ -2035,10 +2097,8 @@
       .wb-overlay-footer {
         position: relative;
         z-index: 3;
-        padding: 10px 15px 13px;
-        border-radius: 0 0 22px 22px;
-        border-top: 1px solid var(--wb-border);
-        background: var(--wb-surface-subtle);
+        flex: none;
+        padding: 10px 16px 22px;
       }
       .wb-overlay-footer .wb-attach-row {
         margin-bottom: 7px;
@@ -2051,16 +2111,16 @@
         position: relative;
         display: flex;
         align-items: center;
-        gap: 5px;
-        padding: 4px 6px 4px 12px;
-        border-radius: 14px;
+        gap: 7px;
+        padding: 5px 6px 5px 14px;
+        border-radius: 16px;
         background: var(--wb-surface-solid);
         border: 1px solid var(--wb-border);
         transition: border-color 0.18s ease, box-shadow 0.18s ease;
       }
       .wb-followup-row:focus-within {
         border-color: var(--wb-border-strong);
-        box-shadow: 0 0 0 3px var(--wb-accent-soft), 0 4px 16px -4px rgba(108, 99, 255, 0.22);
+        box-shadow: 0 0 0 1px var(--wb-accent-soft);
       }
       .wb-followup-row.is-dragover {
         border-color: var(--wb-accent-bright);
@@ -2073,14 +2133,11 @@
         outline: none;
         background: transparent;
         color: var(--wb-ink);
-        font: 450 13.5px/1.35 inherit;
+        font-family: inherit;
+        font-size: 14px;
+        line-height: 1.4;
       }
       .wb-followup-row input::placeholder { color: var(--wb-ink-muted); }
-      .wb-followup-row .wb-icon-btn {
-        width: 28px;
-        height: 28px;
-        border-radius: 8px;
-      }
       .wb-mode-dropdown-wrap {
         position: relative;
         display: inline-flex;
@@ -2090,14 +2147,16 @@
       .wb-mode-dropdown-btn {
         display: inline-flex;
         align-items: center;
-        gap: 4px;
-        height: 28px;
-        padding: 0 9px;
+        gap: 7px;
+        height: 32px;
+        padding: 0 10px;
         border-radius: 9px;
         border: 1px solid var(--wb-border);
         background: var(--wb-surface-subtle);
         color: var(--wb-ink-dim);
-        font: 600 11.5px/1 inherit;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 500;
         cursor: pointer;
         transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
       }
@@ -2151,45 +2210,44 @@
         color: var(--wb-ink-muted);
       }
       .wb-followup-send {
-        height: 30px;
-        padding: 0 13px;
+        height: 34px;
+        width: 42px;
+        padding: 0;
         border-radius: 10px;
-        border: none;
-        background: linear-gradient(135deg, var(--wb-accent), #544be8);
-        color: #ffffff;
-        font: 600 12px/1 inherit;
-        cursor: pointer;
-        flex-shrink: 0;
-        box-shadow: 0 6px 14px -4px rgba(99, 91, 255, 0.50);
-        transition: transform 0.14s ease, filter 0.14s ease, background 0.14s ease;
+        box-shadow: none;
       }
-      .wb-followup-send:hover { filter: brightness(1.06); transform: translateY(-0.5px); }
       .wb-followup-send.is-stop {
         background: var(--wb-danger-soft);
         color: var(--wb-danger);
         border: 1px solid rgba(251, 113, 133, 0.42);
-        box-shadow: none;
       }
-      .wb-turn-block + .wb-turn-block {
-        margin-top: 16px;
-        padding-top: 14px;
-        border-top: 1px solid var(--wb-border);
+      .wb-turn-block + .wb-turn-block { margin-top: 20px; }
+      .wb-turn-question, .wb-turn-answer {
+        width: fit-content;
+        max-width: 95%;
+        padding: 8px 14px;
+        border-radius: 12px;
       }
       .wb-turn-question {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        max-width: 100%;
-        margin: 0 0 10px;
-        padding: 6px 11px;
-        border-radius: 12px;
+        margin-left: auto;
+        margin-bottom: 14px;
+        background: var(--wb-accent);
+        color: white;
+        white-space: pre-wrap;
+        border-bottom-right-radius: 6px;
+      }
+      .wb-turn-answer {
         background: var(--wb-surface-subtle);
         border: 1px solid var(--wb-border);
-        color: var(--wb-ink);
-        font-size: 13px;
-        font-weight: 600;
-        line-height: 1.4;
+        border-bottom-left-radius: 6px;
+        overflow-x: auto;
       }
+      .wb-turn-answer:empty { display: none; }
+      .wb-turn-answer > :first-child { margin-top: 0; }
+      .wb-turn-answer > :last-child { margin-bottom: 0; }
+      .wb-turn-answer + .wb-error-banner,
+      .wb-turn-answer + .wb-recovery,
+      .wb-turn-block + .wb-handoff-banner { margin-top: 12px; }
       .wb-turn-inline-status {
         display: flex;
         align-items: center;
@@ -2210,13 +2268,22 @@
         0%, 100% { opacity: 0.4; transform: scale(0.85); }
         50% { opacity: 1; transform: scale(1.1); }
       }
-      .wb-followup-hints {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-top: 7px;
-        font-size: 11.5px;
-        color: var(--wb-ink-muted);
+      @media (max-width: 600px) {
+        .wb-overlay-scrim { padding: 10px; }
+        .wb-overlay-header { padding: 9px; gap: 5px; }
+        .wb-header-actions { gap: 2px; }
+        .wb-header-actions button { padding: 0; }
+        .wb-header-actions button span { display: none; }
+        .wb-header-actions .wb-close { margin-left: 9px; }
+        .wb-overlay-body { padding: 15px 12px; }
+        .wb-overlay-footer { padding: 6px 10px 12px; }
+        .wb-followup-row { gap: 4px; padding-left: 9px; }
+        .wb-followup-send { width: 34px; }
+      }
+      @media (max-width: 420px) {
+        .wb-followup-row { flex-wrap: wrap; }
+        .wb-followup-row input { flex-basis: 100%; padding: 5px 3px; }
+        .wb-mode-dropdown-wrap { margin-left: auto; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -3382,16 +3449,13 @@
     const isInlineStreaming = Boolean(inlineOverlayRun && activeRequestId);
     ui.followupSend.disabled = Boolean(activeRequestId && !isInlineStreaming);
     ui.followupSend.classList.toggle('is-stop', isInlineStreaming);
-    if (isInlineStreaming) {
-      ui.followupSend.textContent = 'Stop';
-      ui.followupSend.title = 'Stop generating (Esc)';
-      ui.followupSend.setAttribute('aria-label', 'Stop generating');
-      return;
-    }
-    const label = mode === 'act' ? 'Act ↵' : (mode === 'ask' ? 'Ask ↵' : 'Send ↵');
-    ui.followupSend.textContent = label;
-    ui.followupSend.title = 'Send follow-up (Enter)';
-    ui.followupSend.setAttribute('aria-label', 'Send follow-up');
+    const sendLabel = mode === 'act' ? 'Act' : (mode === 'ask' ? 'Ask' : 'Send follow-up');
+    const label = isInlineStreaming ? 'Stop generating' : sendLabel;
+    ui.followupSend.title = label + (isInlineStreaming ? ' (Esc)' : ' (Enter)');
+    ui.followupSend.setAttribute('aria-label', label);
+    ui.followupSend.replaceChildren(isInlineStreaming
+      ? makeIconSvg(16, [['rect', { x: 5, y: 5, width: 14, height: 14, rx: 2, fill: 'currentColor' }]])
+      : makeSendIcon());
   }
 
   function setMode(next) {
@@ -3552,20 +3616,14 @@
     sidepanelBtn.className = 'wb-icon-btn';
     sidepanelBtn.title = 'Open full Side Panel';
     sidepanelBtn.setAttribute('aria-label', 'Open full Side Panel');
-    sidepanelBtn.appendChild(makeIconSvg(15, [
-      ['rect', { x: '3', y: '3', width: '18', height: '18', rx: '3' }],
-      ['line', { x1: '15', y1: '3', x2: '15', y2: '21' }],
-    ]));
+    sidepanelBtn.appendChild(makeSidePanelIcon());
 
     const sendBtn = document.createElement('button');
     sendBtn.type = 'submit';
     sendBtn.className = 'wb-send-btn';
     sendBtn.title = 'Send (Enter)';
     sendBtn.setAttribute('aria-label', 'Send');
-    sendBtn.appendChild(makeIconSvg(16, [
-      ['line', { x1: '5', y1: '12', x2: '19', y2: '12' }],
-      ['polyline', { points: '12 5 19 12 12 19' }],
-    ], '2.4'));
+    sendBtn.appendChild(makeSendIcon());
 
     const barCloseBtn = document.createElement('button');
     barCloseBtn.type = 'button';
@@ -3577,7 +3635,13 @@
       ['line', { x1: '6', y1: '6', x2: '18', y2: '18' }],
     ]));
 
-    barForm.append(barMark, barInput, attachBtn, micBtn, modePill, themeBtn, sidepanelBtn, sendBtn, barCloseBtn, fileInput);
+    barForm.append(barMark, barInput, attachBtn, micBtn, modePill, sendBtn, fileInput);
+
+    const barUtilities = document.createElement('div');
+    barUtilities.className = 'wb-bar-utilities';
+    barUtilities.setAttribute('role', 'group');
+    barUtilities.setAttribute('aria-label', 'WebBrain controls');
+    barUtilities.append(themeBtn, sidepanelBtn, barCloseBtn);
 
     const bindPrismPointer = (el) => {
       el.addEventListener('pointermove', (e) => {
@@ -3600,7 +3664,10 @@
     barPrism.append(slashMenu, barForm);
     bindPrismPointer(barPrism);
 
-    dock.append(dictationBar, attachRow, starterRow, barPrism);
+    const barRow = document.createElement('div');
+    barRow.className = 'wb-bar-row';
+    barRow.append(barPrism, barUtilities);
+    dock.append(dictationBar, attachRow, starterRow, barRow);
 
     // ── State 2: Thinking Capsule (clickable status + Steer / Follow up → Side Panel handoff) ──
     const thinkingStack = document.createElement('div');
@@ -3662,32 +3729,35 @@
     const headerActions = document.createElement('div');
     headerActions.className = 'wb-header-actions';
 
-    const copyBtn = document.createElement('button');
-    copyBtn.type = 'button';
-    copyBtn.className = 'wb-action-pill';
-    copyBtn.textContent = 'Copy';
-
-    const shareBtn = document.createElement('button');
-    shareBtn.type = 'button';
-    shareBtn.className = 'wb-action-pill';
-    shareBtn.textContent = 'Share';
-    shareBtn.title = 'Create an unlisted share link for this response';
-
-    const newChatBtn = document.createElement('button');
-    newChatBtn.type = 'button';
-    newChatBtn.className = 'wb-action-pill';
-    newChatBtn.textContent = 'New';
-    newChatBtn.title = 'Clear conversation for this tab';
-
-    const pinBtn = document.createElement('button');
-    pinBtn.type = 'button';
-    pinBtn.className = 'wb-action-pill';
-    pinBtn.textContent = 'Side panel ↗';
-
+    const headerButton = (label, icon, title = label) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.title = title;
+      button.setAttribute('aria-label', label);
+      button.appendChild(icon);
+      const caption = document.createElement('span');
+      caption.textContent = label;
+      button.appendChild(caption);
+      return button;
+    };
+    const copyIcon = makeIconSvg(15, [
+      ['rect', { x: 8, y: 8, width: 13, height: 13, rx: 2 }],
+      ['path', { d: 'M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2' }],
+    ]);
+    const copyBtn = headerButton('Copy', copyIcon, 'Copy response');
+    const shareBtn = headerButton('Share', makeIconSvg(15, [
+      ['path', { d: 'M16 9h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h3M12 15V2m-5 5 5-5 5 5' }],
+    ]), 'Create an unlisted share link for this response');
+    const newChatBtn = headerButton('New chat', makeIconSvg(16, [
+      ['path', { d: 'M4 12h16M12 4v16' }],
+    ]), 'Clear conversation for this tab');
+    const pinBtn = headerButton('Side panel', makeSidePanelIcon(), 'Open full Side Panel');
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
-    closeBtn.className = 'wb-action-pill';
-    closeBtn.textContent = 'Esc ✕';
+    closeBtn.className = 'wb-close';
+    closeBtn.title = 'Close (Esc)';
+    closeBtn.setAttribute('aria-label', 'Close');
+    closeBtn.appendChild(makeIconSvg(17, [['path', { d: 'M6 6l12 12M6 18 18 6' }]]));
 
     headerActions.append(copyBtn, shareBtn, newChatBtn, pinBtn, closeBtn);
     header.append(overlayMark, promptTitle, headerActions);
@@ -3707,6 +3777,7 @@
     const followupInput = document.createElement('input');
     followupInput.type = 'text';
     followupInput.placeholder = 'Ask a follow-up or instruct WebBrain…';
+    followupInput.setAttribute('aria-label', 'Ask a follow-up or instruct WebBrain');
     followupInput.autocomplete = 'off';
 
     const followupAttachBtn = document.createElement('button');
@@ -3773,25 +3844,12 @@
 
     const followupSend = document.createElement('button');
     followupSend.type = 'submit';
-    followupSend.className = 'wb-followup-send';
-    followupSend.textContent = 'Send ↵';
+    followupSend.className = 'wb-send-btn wb-followup-send';
     followupForm.append(followupInput, followupAttachBtn, followupMicBtn, followupModeWrap, followupSend);
-
-    const hints = document.createElement('div');
-    hints.className = 'wb-followup-hints';
-    const hintLeft = document.createElement('span');
-    hintLeft.textContent = 'Adaptive theme matches this page';
-    const hintRight = document.createElement('span');
-    hintRight.textContent = 'Click backdrop or press Esc to return';
-    hints.append(hintLeft, hintRight);
-    footer.append(followupAttachRow, followupForm, hints);
+    footer.append(followupAttachRow, followupForm);
 
     card.append(header, bodyEl, footer);
-    const cardPrism = document.createElement('div');
-    cardPrism.className = 'wb-card-prism';
-    cardPrism.appendChild(card);
-    bindPrismPointer(cardPrism);
-    scrim.appendChild(cardPrism);
+    scrim.appendChild(card);
 
     rootEl.append(dock, thinkingStack, scrim);
     shadow.appendChild(rootEl);
@@ -3803,7 +3861,7 @@
       thinkingStack, thinkingPill, thinkingMainBtn, thinkingLabel, thinkingStep, thinkingHandoff, stopBtn,
       scrim, card, promptTitle, copyBtn, shareBtn, newChatBtn, pinBtn, closeBtn,
       bodyEl, footer, followupAttachRow, followupForm, followupInput, followupAttachBtn, followupMicBtn,
-      followupModeBtn, followupModeLabel, followupModeMenu, followupModeItems, followupSend, hintLeft,
+      followupModeBtn, followupModeLabel, followupModeMenu, followupModeItems, followupSend,
     };
     renderThemeButtonIcon();
     renderSuggestedActionChips(DEFAULT_SUGGESTIONS);
@@ -3923,12 +3981,20 @@
       }
     });
 
+    let copyTimer;
     copyBtn.addEventListener('click', () => {
       const textToCopy = lastAnswer || bodyEl.textContent || '';
       if (!textToCopy) return;
       navigator.clipboard?.writeText(textToCopy).then(() => {
-        copyBtn.textContent = 'Copied ✓';
-        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1400);
+        clearTimeout(copyTimer);
+        copyBtn.firstElementChild.replaceWith(makeIconSvg(15, [['path', { d: 'M4 12l5 5L20 6' }]]));
+        copyBtn.lastElementChild.textContent = 'Copied';
+        copyBtn.setAttribute('aria-label', 'Copied');
+        copyTimer = setTimeout(() => {
+          copyBtn.firstElementChild.replaceWith(copyIcon);
+          copyBtn.lastElementChild.textContent = 'Copy';
+          copyBtn.setAttribute('aria-label', 'Copy');
+        }, 1400);
       }).catch(() => {});
     });
 
@@ -4170,7 +4236,7 @@
       for (const [choice, label] of [['give_up', 'Give up'], ['retry', 'Retry']]) {
         const button = document.createElement('button');
         button.type = 'button';
-        button.className = choice === 'retry' ? 'wb-followup-send' : 'wb-action-pill';
+        button.className = choice === 'retry' ? 'wb-recovery-retry' : 'wb-action-pill';
         button.dataset.recoveryChoice = choice;
         button.textContent = label;
         button.addEventListener('click', event => {
@@ -4221,12 +4287,6 @@
     focusNoScroll(ui.followupInput);
   }
 
-  function renderTurnAnswer(parent, turn) {
-    const answer = turn.answer?.trim();
-    if (answer && answer !== turn.recovery?.message?.trim()) renderMarkdownSafe(parent, turn.answer);
-    appendRecovery(parent, turn);
-  }
-
   function appendOverlayBanners() {
     if (!ui) return;
     if (needsPanelHandoffReason) {
@@ -4270,6 +4330,7 @@
     ui.promptTitle.textContent = lastQuestion || 'WebBrain';
     ui.shareBtn.hidden = !lastAnswer || Boolean(activeRequestId || overlayTurns.at(-1)?.recovery);
     ui.shareBtn.classList.toggle('is-active', shareViewOpen);
+    ui.shareBtn.setAttribute('aria-pressed', String(shareViewOpen));
     ui.bodyEl.textContent = '';
 
     if (shareViewOpen && lastAnswer) {
@@ -4291,37 +4352,23 @@
       return;
     }
 
-    const singleStaticTurn = turnsToRender.length === 1 && !turnsToRender[0].streaming;
-    if (singleStaticTurn) {
-      appendOverlayBanners();
-      const t = turnsToRender[0];
-      if (t.answer || t.recovery) {
-        const answerContainer = document.createElement('div');
-        renderTurnAnswer(answerContainer, t);
-        ui.bodyEl.appendChild(answerContainer);
-        if (scrollToBottom && t.recovery) ui.bodyEl.scrollTop = ui.bodyEl.scrollHeight;
-      } else if (!lastError && !needsPanelHandoffReason) {
-        const answerContainer = document.createElement('div');
-        renderMarkdownSafe(answerContainer, 'No response returned.');
-        ui.bodyEl.appendChild(answerContainer);
-      }
-      return;
-    }
-
-    const showQuestionPills = turnsToRender.length > 1;
     let lastTurnHasInlineError = false;
     for (let i = 0; i < turnsToRender.length; i++) {
       const t = turnsToRender[i];
       const block = document.createElement('div');
       block.className = 'wb-turn-block';
 
-      if (showQuestionPills && t.question) {
-        const qPill = document.createElement('div');
-        qPill.className = 'wb-turn-question';
-        qPill.textContent = t.question;
-        block.appendChild(qPill);
+      if (t.question) {
+        const question = document.createElement('div');
+        question.className = 'wb-turn-question';
+        question.textContent = t.question;
+        block.appendChild(question);
       }
 
+      const ansEl = document.createElement('div');
+      ansEl.className = 'wb-turn-answer';
+      const answer = t.answer?.trim();
+      if (answer && answer !== t.recovery?.message?.trim()) renderMarkdownSafe(ansEl, answer);
       if (t.streaming) {
         const statusRow = document.createElement('div');
         statusRow.className = 'wb-turn-inline-status';
@@ -4333,13 +4380,14 @@
         block.appendChild(statusRow);
         liveTurnStatusEl = statusTxt;
 
-        const ansEl = document.createElement('div');
-        if (t.answer) renderMarkdownSafe(ansEl, t.answer);
         block.appendChild(ansEl);
         liveTurnAnswerEl = ansEl;
       } else {
-        const ansEl = document.createElement('div');
-        renderTurnAnswer(ansEl, t);
+        if (!answer && !t.recovery && !t.error && !lastError && !needsPanelHandoffReason) {
+          renderMarkdownSafe(ansEl, 'No response returned.');
+        }
+        if (ansEl.hasChildNodes()) block.appendChild(ansEl);
+        appendRecovery(block, t);
         if (t.error) {
           const errBanner = document.createElement('div');
           errBanner.className = 'wb-error-banner';
@@ -4351,10 +4399,9 @@
           btn.textContent = 'Side panel ↗';
           btn.addEventListener('click', () => handOffToSidePanel());
           errBanner.append(msg, btn);
-          ansEl.appendChild(errBanner);
+          block.appendChild(errBanner);
           if (i === turnsToRender.length - 1) lastTurnHasInlineError = true;
         }
-        block.appendChild(ansEl);
       }
       ui.bodyEl.appendChild(block);
     }
@@ -4366,7 +4413,9 @@
       lastError = savedErr;
     }
 
-    if (scrollToBottom) {
+    // Keep the start of a long first answer visible. Follow-ups and retry
+    // prompts should open at the latest turn.
+    if (scrollToBottom && (turnsToRender.length > 1 || turnsToRender[0].recovery || turnsToRender[0].streaming)) {
       ui.bodyEl.scrollTop = ui.bodyEl.scrollHeight;
     }
   }
@@ -4376,6 +4425,10 @@
     ensureSurface();
     clearTimeout(hideHostTimer);
     stage = next;
+    // The inactive surfaces stay mounted for transitions and draft retention.
+    ui.dock.inert = next !== 'bar';
+    ui.thinkingStack.inert = next !== 'thinking';
+    ui.scrim.inert = next !== 'overlay';
     window.__wbOverlayOwnsStopButton = (next === 'thinking');
     if (next === 'thinking') {
       // The capsule owns Stop now; retire the page-level pill an earlier show() created.
@@ -5022,7 +5075,7 @@
     clickFollowupMic: () => ui?.followupMicBtn?.click(),
     openFollowupModeMenu: () => ui?.followupModeBtn?.click(),
     getFollowupModeLabel: () => ui?.followupModeLabel?.textContent || '',
-    getFollowupSendLabel: () => ui?.followupSend?.textContent || '',
+    getFollowupSendLabel: () => ui?.followupSend?.getAttribute('aria-label') || '',
     getDictationText: () => ui?.dictationText?.textContent || '',
     getBarInputValue: () => ui?.barInput?.value || '',
     getFollowupInputValue: () => ui?.followupInput?.value || '',

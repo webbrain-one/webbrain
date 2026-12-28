@@ -2,7 +2,7 @@ import variables from 'config/variables';
 import { useState, useEffect, useRef } from 'react';
 import { useT } from 'contexts';
 
-import { MdSettings } from 'react-icons/md';
+import { LuSettings } from 'react-icons/lu';
 
 import { Notes, Todo, Apps, Refresh, Maximise } from './components';
 import { Tooltip } from 'components/Elements';
@@ -117,7 +117,7 @@ const Navbar = ({ openModal }) => {
               type: t('modals.main.navbar.tooltips.refresh_' + refreshOption),
             })}
           >
-            <MdSettings className="settings-icon topicons" />
+            <LuSettings className="settings-icon topicons" />
           </button>
         </Tooltip>
       </div>

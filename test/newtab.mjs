@@ -2323,7 +2323,11 @@ test('round-17: maximise and effect controls handle video backgrounds; dismissin
   const read = (f) => readFileSync(nt(f), 'utf8');
   const max = read('features/navbar/components/Maximise.jsx');
   assert.match(max, /getElementById\('backgroundVideo'\)/);
-  assert.match(max, /if \(widgets\) widgets\.style\.display = 'none'/);
+  assert.match(max, /document\.documentElement\.dataset\.bgMaximised = 'true'/);
+  assert.match(max, /delete document\.documentElement\.dataset\.bgMaximised/);
+  assert.match(read('features/agent/taskbox.scss'),
+    /html\[data-bg-maximised\] #widgets\s*\{\s*> :not\(\.taskBoxRow\),\s*\.taskBox\s*\{\s*display: none/,
+    'Maximise must hide the widgets but leave the photo controls accessible');
   const fx = read('features/background/options/sections/EffectsSettings.jsx');
   assert.equal((fx.match(/element="#backgroundImage, #backgroundVideo"/g) || []).length, 4);
   assert.doesNotMatch(fx, /element="#backgroundImage"/);
@@ -3527,7 +3531,7 @@ test('bulletin: the frame keeps relative links on webbrain.one, injects a restri
   assert.doesNotMatch(view, /\bsrc=\{/);
   // Under the task box, rendered whether or not the box is shown.
   const widgets = readFileSync(nt('features/misc/views/Widgets.jsx'), 'utf8');
-  assert.match(widgets, /\{enabled\('taskBox'\) && <TaskBox \/>\}\s*\{\/\*[^*]*\*\/\}\s*<Bulletin \/>/);
+  assert.match(widgets, /\{enabled\('taskBox'\) && <TaskBox \/>\}\s*<Modals \/>\s*<\/div>\s*\{\/\*[^*]*\*\/\}\s*<Bulletin \/>/);
 });
 
 test('bulletin: concurrent new tabs coordinate refreshes so only one request is sent', async () => {
