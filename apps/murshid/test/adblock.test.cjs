@@ -95,6 +95,24 @@ test('onBeforeRequest cancels what the lists block and still forwards it to WebB
   assert.equal(ses.preloads[1].filePath, require.resolve('@ghostery/adblocker-electron-preload'));
 });
 
+test('additional privacy filters respect the ad blocker switch, site allows and custom exceptions', () => {
+  const { adblock, settings } = browser();
+  const details = page('https://news.test/', { url: 'https://metrics.collector.test/sample' });
+  assert.equal(adblock.blockRequest(details), null);
+  assert.deepEqual(adblock.blockRequest(details, true), { cancel: true });
+  settings.set('adblockAllowedSites', ['news.test']);
+  assert.equal(adblock.blockRequest(details, true), null);
+  settings.set('adblockAllowedSites', []);
+  settings.set('adblockCustomRules', '@@||metrics.collector.test^');
+  assert.equal(adblock.blockRequest(details, true), null);
+  assert.deepEqual(adblock.blockRequest({ ...details, url: 'https://metrics.other.test/sample' }, true), { cancel: true });
+  settings.set('adblockCustomRules', '');
+  settings.set('adblockMode', 'strict');
+  assert.deepEqual(adblock.blockRequest(details, false), { cancel: true });
+  settings.set('adblock', false);
+  assert.equal(adblock.blockRequest(details, true), null);
+});
+
 test('pages themselves, Murshid, WebBrain and other extensions are never blocked', async () => {
   const { before, forwarded } = browser();
   const ad = 'https://ads.example/banner.js';

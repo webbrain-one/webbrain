@@ -368,6 +368,10 @@ function renderToolbar() {
   // A pending destination has no verified connection yet.
   const secure = tab?.secure && !tab.pendingUrl && !submitting;
   els.site.className = secure && address ? 'secure' : '';
+  const privacy = !tab?.pendingUrl && !submitting && state.privacy;
+  els.site.title = t('page.settings.privacyHeading') + (privacy ? ' · ' + t(`privacy.${privacy}`) : '');
+  els.site.setAttribute('aria-label', els.site.title);
+  els.site.classList.toggle('privacy-exception', privacy === 'temporary' || privacy === 'saved');
   els.site.querySelector('use')?.setAttribute('href', !address ? '#i-search' : secure ? '#i-lock' : '#i-globe');
   if (!els.site.querySelector('use')) els.site.innerHTML = '<svg><use href="#i-search"/></svg>';
   els.zoom.hidden = !tab || tab.zoom === 100;

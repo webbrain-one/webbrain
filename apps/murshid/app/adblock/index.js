@@ -350,7 +350,7 @@ class Adblock {
    * A $redirect match is cancelled too: the library's stand-in is a data: URL,
    * which Chromium refuses as a redirect target (net::ERR_UNSAFE_REDIRECT).
    */
-  blockRequest(details) {
+  blockRequest(details, extraBlocking = false) {
     if (details.resourceType === 'mainFrame') return null; // pages themselves always load
     try {
       const request = this.requestFor(details);
@@ -360,7 +360,17 @@ class Adblock {
         if (custom.exception) return null;
         if (custom.match) return { cancel: true };
       }
-      return this.engine?.match(request).match ? { cancel: true } : null;
+      const builtIn = this.engine?.match(request);
+      if (builtIn?.match) return { cancel: true };
+      if (!extraBlocking || builtIn?.exception || this.mode === 'strict') return null;
+      this.privacyEngine ||= FiltersEngine.parse(STRICT_RULES, lists.OPTIONS);
+      if (!this.privacyEngine.match(request).match) return null;
+      // match() only reports @@ exceptions paired with a blocking rule in
+      // the same engine. Check standalone user allows before adding a block.
+      for (const rule of this.customEngine?.matchAll(request) || []) {
+        if (rule.isException() && !rule.isCSP()) return null;
+      }
+      return { cancel: true };
     } catch (error) {
       console.warn('[murshid] filter error:', error);
       return null;

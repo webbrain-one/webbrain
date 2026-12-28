@@ -131,7 +131,39 @@
     </div>
   </div>
 
-  <h2 class="section-heading">{{t:page.settings.privacyHeading}}</h2>
+  <h2 id="privacy" class="section-heading">{{t:page.settings.privacyHeading}}</h2>
+  <div class="panel" id="privacy-controls" hidden>
+    <div class="row column">
+      <div class="choice-grid" role="group" aria-labelledby="privacy" id="privacy-levels">
+        <label class="choice-card">
+          <strong><input type="radio" name="privacy" value="standard"> {{t:privacy.standard}}</strong>
+          <small>{{t:privacy.standardHelp}}</small>
+        </label>
+        <label class="choice-card">
+          <strong><input type="radio" name="privacy" value="enhanced"> {{t:privacy.enhanced}}</strong>
+          <small>{{t:privacy.enhancedHelp}}</small>
+        </label>
+        <label class="choice-card">
+          <strong><input type="radio" name="privacy" value="strict"> {{t:privacy.strict}}</strong>
+          <small>{{t:privacy.strictHelp}}</small>
+        </label>
+      </div>
+      <small>{{t:privacy.reload}}</small>
+      <small id="privacy-unavailable" role="status" hidden>{{t:privacy.unavailable}}</small>
+    </div>
+    <div class="row column">
+      <label for="privacy-origin">{{t:privacy.exceptions}}<small>{{t:privacy.scope}}</small></label>
+      <form class="inline-form" id="privacy-form">
+        <input id="privacy-origin" type="url" dir="ltr" required autocomplete="off" spellcheck="false" maxlength="512" placeholder="https://example.com">
+        <select id="privacy-duration" aria-label="{{t:privacy.exceptions}}">
+          <option value="temporary">{{t:privacy.temporary}}</option>
+          <option value="saved">{{t:privacy.saved}}</option>
+        </select>
+        <button type="submit" class="button">{{t:arc.add}}</button>
+      </form>
+      <div class="sub-list" id="privacy-sites" aria-live="polite"></div>
+    </div>
+  </div>
   <div class="panel">
     <div class="row">
       <label for="https-only">{{t:page.settings.httpsOnly}}<small>{{t:page.settings.httpsOnlyHelp}}</small></label>
