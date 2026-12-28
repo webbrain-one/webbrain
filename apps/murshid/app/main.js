@@ -42,6 +42,8 @@ const { BoostsStore, ZAPPER_SCRIPT } = require('./boosts');
 const { EaselsStore } = require('./easels');
 const { McpServer } = require('./mcp/server');
 const { Updates } = require('./updates');
+const { ProfileController, focusProfile } = require('./profile-controller');
+const { nativeConfig } = require('./profile-mcp');
 
 const PERSISTENT_PARTITION = 'persist:murshid';
 const TEMPORARY_PARTITION = 'murshid-temporary';
@@ -53,6 +55,18 @@ const DEBUG = process.argv.includes('--murshid-devtools') || process.env.MURSHID
 
 app.setName('Murshid');
 if (process.env.MURSHID_PROFILE) app.setPath('userData', path.resolve(process.env.MURSHID_PROFILE));
+// Select the data directory before Electron chooses its instance lock or opens Chromium.
+let profiles;
+if (!process.argv.includes('--mcp')) {
+  try {
+    profiles = new ProfileController();
+  } catch (error) {
+    console.error('[murshid] unable to open the selected profile:', error.message);
+    app.exit(1);
+    return;
+  }
+}
+let reopenProfile = false;
 if (process.platform === 'win32') app.setAppUserModelId('one.webbrain.murshid');
 // A language picked in Settings also becomes Chromium's locale, so native menus
 // and dialogs lay out right to left for Arabic and Persian. (On macOS the system
@@ -86,12 +100,13 @@ app.on('open-file', (event, file) => {
 });
 
 if (!process.argv.includes('--mcp')) {
-  if (!app.requestSingleInstanceLock()) {
+  if (!app.requestSingleInstanceLock({ switchProfile: Boolean(profiles.explicit) })) {
     app.quit();
   } else {
-    app.on('second-instance', (_event, argv) => {
+    app.on('second-instance', (_event, argv, _cwd, data) => {
       const urls = urlsFromArgs(argv);
       if (urls.length) openDestinations(urls);
+      else if (startupComplete && data?.switchProfile) focusProfile(ctx);
       else if (startupComplete) (ctx.lastFocusedWindow() || ctx.createWindow({ empty: true })).addTab({});
     });
     app.whenReady().then(start).catch((error) => {
@@ -123,6 +138,7 @@ const ctx = {
   mcp: null,
   icon: null,
   userData: null,
+  profile: null,
   windows: [],
   focusOrder: [],
   webBrainId: null,
@@ -166,6 +182,7 @@ const ctx = {
   createWindow({ url, empty = false, bounds, incognito = false, appMode = false, spaceId = null } = {}) {
     const w = new MurshidWindow(this, { bounds, incognito, appMode, spaceId });
     this.windows.push(w);
+    if (!incognito && !appMode) reopenProfile = true;
     this.focusOrder.unshift(w);
     if (!empty) w.addTab({ url: url || 'murshid://newtab' });
     return w;
@@ -176,13 +193,22 @@ const ctx = {
     return hit || this.focusOrder.find((w) => !w.win.isDestroyed()) || null;
   },
   onWindowFocused(w) {
+    if (profiles?.store && !w.incognito) {
+      try {
+        this.profile = profiles.store.get(profiles.id);
+        w.scheduleState();
+      } catch (error) {
+        console.warn('[murshid] could not refresh profile:', error.message);
+      }
+    }
     this.focusOrder = [w, ...this.focusOrder.filter((x) => x !== w)];
   },
   onWindowClosed(w) {
     this.windows = this.windows.filter((x) => x !== w);
     this.focusOrder = this.focusOrder.filter((x) => x !== w);
     this.scheduleSessionSave();
-    if (!this.windows.length && process.platform !== 'darwin') app.quit();
+    if (!this.quitting && !this.windows.some(x => !x.incognito && !x.appMode)) reopenProfile = false;
+    if (!this.windows.length && (process.platform !== 'darwin' || profiles?.id !== 'default')) app.quit();
   },
   windowForTab(tabId) {
     return this.windows.find((w) => w.tabs.some((t) => t.id === tabId)) || null;
@@ -317,10 +343,15 @@ const ctx = {
 
 async function start() {
   ctx.userData = app.getPath('userData');
+  i18n.setLocale(i18n.resolve(pickedLanguage, app.getLocale(), app.getPreferredSystemLanguages()));
+  i18n.setFrameLocale(app.getLocale());
+  if (!await profiles.start(urlsFromArgs(process.argv).length || pendingUrls.length, pendingUrls)) {
+    app.quit();
+    return;
+  }
+  ctx.profile = profiles.current;
   ctx.settings = new Settings();
   const persist = ctx.settings.get('persistBrowserSession') !== false;
-  i18n.setLocale(i18n.resolve(ctx.settings.get('language'), app.getLocale(), app.getPreferredSystemLanguages()));
-  i18n.setFrameLocale(app.getLocale());
   // The browser chrome and murshid:// pages ask for their strings from their
   // preloads, before anything is drawn.
   ipcMain.on('murshid-i18n', (event) => { event.returnValue = i18n.bundle(); });
@@ -593,6 +624,9 @@ function installUiIpc() {
         return { searchEngine: SEARCH_ENGINES[ctx.settings.get('searchEngine')]?.name };
       case 'layout':
         w.setChromeHeight(args[0]);
+        return null;
+      case 'profiles-menu':
+        if (event.sender === w.ui && !w.incognito) profiles.menu(ctx, w);
         return null;
       case 'newTab':
         w.addTab({});
@@ -1108,6 +1142,9 @@ function installPageIpc() {
       return ctx.updates.install();
     }
     switch (command) {
+      case 'profiles':
+        if (!tab || w.incognito || event.senderFrame !== event.sender.mainFrame || new URL(url).hostname !== 'settings') return null;
+        return profiles.handle(ctx, ...args);
       case 'info':
         return {
           incognito: Boolean(w?.incognito),
@@ -1215,14 +1252,8 @@ function installPageIpc() {
         ctx.settings.set('mcpApprovedClients', {});
         return {};
       case 'mcpCopyConfig': {
-        // Electron's Node mode can read app.asar and keeps stdin/stdout piped
-        // on Windows, where launching the GUI executable loses the client pipe.
-        const stdioPath = path.join(__dirname, 'mcp', 'stdio.js');
-        const murshid = { command: process.execPath, args: [stdioPath], env: { ELECTRON_RUN_AS_NODE: '1' } };
-        const quote = (s) => process.platform === 'win32' ? `"${s}"` : `'${s.replaceAll("'", "'\\''")}'`;
-        const snippet = args[0] === 'cli'
-          ? `claude mcp add murshid -e ELECTRON_RUN_AS_NODE=1 -- ${quote(process.execPath)} ${quote(stdioPath)}`
-          : JSON.stringify({ mcpServers: { murshid } }, null, 2);
+        if (!tab || w.incognito || event.senderFrame !== event.sender.mainFrame || new URL(url).hostname !== 'settings') return null;
+        const snippet = nativeConfig(ctx, args[0]);
         clipboard.writeText(snippet);
         return snippet;
       }
@@ -1324,8 +1355,10 @@ function installPageIpc() {
 }
 
 app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin' || ctx.quitting) app.quit();
+  if (ctx.quitting || (startupComplete && process.platform !== 'darwin')) app.quit();
 });
+
+app.on('will-quit', () => profiles?.finish(reopenProfile));
 
 app.on('before-quit', () => {
   ctx.updates?.stop();

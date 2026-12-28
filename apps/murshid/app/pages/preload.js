@@ -18,6 +18,7 @@ if (typeof location !== 'undefined' && location.protocol === 'murshid:' && windo
     installUpdate: () => ipcRenderer.invoke('murshid-page', 'installUpdate'),
     info: () => ipcRenderer.invoke('murshid-page', 'info'),
     settings: () => ipcRenderer.invoke('murshid-page', 'settings'),
+    profiles: (action = 'list', payload = {}) => ipcRenderer.invoke('murshid-page', 'profiles', action, payload),
     setSetting: (key, value) => ipcRenderer.invoke('murshid-page', 'setSetting', key, value),
     adblockAddList: (url) => ipcRenderer.invoke('murshid-page', 'adblockAddList', url),
     adblockRemoveList: (url) => ipcRenderer.invoke('murshid-page', 'adblockRemoveList', url),

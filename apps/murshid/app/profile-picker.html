@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Murshid</title>
+<style>
+  :root { color-scheme: light dark; font: 14px system-ui, sans-serif; }
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; }
+  header { padding: 24px 28px 12px; }
+  h1 { margin: 4px 0; font-size: 22px; letter-spacing: -.5px; }
+  small { font-weight: 600; color: light-dark(#9e1b2b, #ffadb1); }
+  main { padding: 4px 20px; overflow: auto; }
+  button { border: 0; background: transparent; display: flex; align-items: center; gap: 14px;
+    color: inherit; font: inherit; cursor: pointer; padding: 10px; width: 100%; border-radius: 10px; }
+  button:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+  b { flex: none; width: 38px; line-height: 38px; text-align: center; border-radius: 50%; color: white; font-size: 17px; }
+  span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  #cancel { margin: auto 20px 12px; align-self: end; width: auto; }
+</style>
+<header><small>Murshid</small><h1></h1></header>
+<main></main>
+<button id="cancel"></button>

@@ -82,6 +82,9 @@ server.listen(0, '127.0.0.1', () => {
           content: getComputedStyle(document.getElementById('content')).display })`);
       };
 
+      // Step 2 exercises the native dock. WebBrain defaults to an in-page overlay on HTTP pages.
+      await evaluate('chrome.storage.local.set({ inPageOverlayEnabled: false })');
+
       // 1. On by default: the ad script and the tracking pixel are blocked, and hidden ad slots.
       const tab = w.addTab({ url: `${base}/page` });
       let result = await load(tab);
