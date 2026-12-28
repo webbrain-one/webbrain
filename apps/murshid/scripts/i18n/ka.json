@@ -71,9 +71,21 @@
       "en": "A dual-engine,<br>AI-native<br>browser.",
       "ka": "ორი ძრავა და<br>ხელოვნური ინტელექტი<br>ერთ ბრაუზერში."
     },
-    "hero.lede": {
-      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
-      "ka": "შედით ანგარიშში <strong>Chromium</strong>-ით. ნახეთ იმავე გვერდის ვერსია <strong>Blood Browser</strong>-ში ან მიეცით WebBrain-ს უფლება თქვენი სესიით შეამოწმოს სხვა გვერდები არჩეულ საიტებზე."
+    "hero.session.title": {
+      "en": "Session sharing",
+      "ka": "სესიის გაზიარება"
+    },
+    "hero.session.text": {
+      "en": "Let WebBrain use your Chromium session to read signed-in pages on sites you choose.",
+      "ka": "არჩეულ საიტებზე WebBrain თქვენი Chromium სესიით წაიკითხავს გვერდებს, რომლებიც შესვლას მოითხოვს."
+    },
+    "hero.view.title": {
+      "en": "View with Blood",
+      "ka": "Blood-ით ნახვა"
+    },
+    "hero.view.text": {
+      "en": "Compare your open tab with what a guest sees in Blood Browser. No AI needed.",
+      "ka": "ნახეთ მიმდინარე ჩანართი Blood Browser-ში და შეადარეთ სტუმრის ხედს ხელოვნური ინტელექტის გარეშე."
     },
     "hero.get.win": {
       "en": "Download for Windows",

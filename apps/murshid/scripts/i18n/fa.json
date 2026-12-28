@@ -72,9 +72,21 @@
       "en": "A dual-engine,<br>AI-native<br>browser.",
       "fa": "مرورگری با دو موتور<br>طراحی‌شده برای<br>هوش مصنوعی"
     },
-    "hero.lede": {
-      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
-      "fa": "در <strong>Chromium</strong> وارد حساب خود شوید. همان صفحه را در <strong>Blood Browser</strong> ببینید یا به WebBrain اجازه دهید با نشست شما صفحات دیگر سایت‌های منتخب را بررسی کند."
+    "hero.session.title": {
+      "en": "Session sharing",
+      "fa": "اشتراک نشست"
+    },
+    "hero.session.text": {
+      "en": "Let WebBrain use your Chromium session to read signed-in pages on sites you choose.",
+      "fa": "در سایت‌های منتخب، WebBrain با نشست Chromium شما صفحاتی را می‌خواند که نیاز به ورود دارند."
+    },
+    "hero.view.title": {
+      "en": "View with Blood",
+      "fa": "نمایش با Blood"
+    },
+    "hero.view.text": {
+      "en": "Compare your open tab with what a guest sees in Blood Browser. No AI needed.",
+      "fa": "برگهٔ فعلی را در Blood Browser ببینید و بدون نیاز به هوش مصنوعی آن را با نمای مهمان مقایسه کنید."
     },
     "hero.get.win": {
       "en": "Download for Windows",

@@ -71,9 +71,21 @@
       "en": "A dual-engine,<br>AI-native<br>browser.",
       "el": "Δύο μηχανές,<br>ένα πρόγραμμα<br>περιήγησης με ΤΝ."
     },
-    "hero.lede": {
-      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
-      "el": "Συνδεθείτε στο <strong>Chromium</strong>. Δείτε την ίδια σελίδα με το <strong>Blood Browser</strong> ή αφήστε το WebBrain να ελέγξει άλλες σελίδες με τη συνεδρία σας στους ιστοτόπους που επιλέγετε."
+    "hero.session.title": {
+      "en": "Session sharing",
+      "el": "Κοινή συνεδρία"
+    },
+    "hero.session.text": {
+      "en": "Let WebBrain use your Chromium session to read signed-in pages on sites you choose.",
+      "el": "Το WebBrain διαβάζει σελίδες που απαιτούν σύνδεση με τη συνεδρία σας στο Chromium, στους ιστοτόπους που επιλέγετε."
+    },
+    "hero.view.title": {
+      "en": "View with Blood",
+      "el": "Προβολή με Blood"
+    },
+    "hero.view.text": {
+      "en": "Compare your open tab with what a guest sees in Blood Browser. No AI needed.",
+      "el": "Δείτε την καρτέλα στο Blood Browser και συγκρίνετέ τη με την προβολή επισκέπτη χωρίς χρήση ΤΝ."
     },
     "hero.get.win": {
       "en": "Download for Windows",

@@ -71,9 +71,21 @@
       "en": "A dual-engine,<br>AI-native<br>browser.",
       "az": "İki mühərrikli,<br>süni intellektli<br>brauzer."
     },
-    "hero.lede": {
-      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
-      "az": "<strong>Chromium</strong> ilə daxil olun. Eyni səhifəyə <strong>Blood Browser</strong> ilə baxın və ya seçdiyiniz saytlarda başqa səhifələri yoxlamaq üçün WebBrain-ə sessiyanızdan istifadə etməyə icazə verin."
+    "hero.session.title": {
+      "en": "Session sharing",
+      "az": "Sessiya paylaşımı"
+    },
+    "hero.session.text": {
+      "en": "Let WebBrain use your Chromium session to read signed-in pages on sites you choose.",
+      "az": "WebBrain seçdiyiniz saytlarda Chromium sessiyanızla hesabınızdakı səhifələri oxuya bilər."
+    },
+    "hero.view.title": {
+      "en": "View with Blood",
+      "az": "Blood ilə bax"
+    },
+    "hero.view.text": {
+      "en": "Compare your open tab with what a guest sees in Blood Browser. No AI needed.",
+      "az": "Cari vərəqi Blood Browser ilə açın. Süni intellektə müraciət etmədən qonaq görünüşü ilə müqayisə edin."
     },
     "hero.get.win": {
       "en": "Download for Windows",

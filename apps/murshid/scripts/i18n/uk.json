@@ -71,9 +71,21 @@
       "en": "A dual-engine,<br>AI-native<br>browser.",
       "uk": "Браузер із ШІ<br>та двома<br>рушіями."
     },
-    "hero.lede": {
-      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
-      "uk": "Увійдіть до облікового запису в <strong>Chromium</strong>. Перегляньте ту саму сторінку в <strong>Blood Browser</strong> або дозвольте WebBrain перевіряти інші сторінки з вашим сеансом на вибраних сайтах."
+    "hero.session.title": {
+      "en": "Session sharing",
+      "uk": "Спільний сеанс"
+    },
+    "hero.session.text": {
+      "en": "Let WebBrain use your Chromium session to read signed-in pages on sites you choose.",
+      "uk": "На вибраних сайтах WebBrain може читати сторінки, що потребують входу, через ваш сеанс Chromium."
+    },
+    "hero.view.title": {
+      "en": "View with Blood",
+      "uk": "Переглянути в Blood"
+    },
+    "hero.view.text": {
+      "en": "Compare your open tab with what a guest sees in Blood Browser. No AI needed.",
+      "uk": "Перегляньте вкладку в Blood Browser і порівняйте її з тим, що бачить гість. ШІ для цього не потрібен."
     },
     "hero.get.win": {
       "en": "Download for Windows",

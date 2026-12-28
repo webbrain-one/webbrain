@@ -134,11 +134,11 @@
       <h3 lang="en">Chromium</h3>
       <p>Vərəqləriniz, açıq sessiyalarınız və əməliyyatlarınız Chromium-da qalır. Mənbəni özünüz yoxlamaq və ya işi davam etdirmək üçün orada açın.</p>
       <h3 lang="en">Blood Browser</h3>
-      <p>Ünvan sətrində <strong>Blood</strong> düyməsini və ya sağ kliklə <strong>Blood ilə bax</strong> seçin. Dəstəklənən ünvanlarda vərəqin yerli görüntüsünü <strong>Qonaq</strong> kimi yenidən yüklənən səhifə ilə müqayisə edin. Süni intellektsiz oxumaq və köçürmək üçün <strong>Mətn</strong> seçin.</p>
+      <p id="view-with-blood">Ünvan sətrində <strong>Blood</strong> düyməsini və ya sağ kliklə <strong>Blood ilə bax</strong> seçin. Dəstəklənən ünvanlarda vərəqin yerli görüntüsünü <strong>Qonaq</strong> kimi yenidən yüklənən səhifə ilə müqayisə edin. Süni intellektsiz oxumaq və köçürmək üçün <strong>Mətn</strong> seçin.</p>
       <p>Bu eksperimental mühərrik təhlükəsizlik auditindən keçməyib. Yalnız etibarlı saytlardan istifadə edin. Apple silicon üzərində macOS 15 və ya daha yeni versiya, yaxud Bubblewrap quraşdırılmış x64 və ya arm64 Linux tələb olunur.</p>
       <ol>
         <li><code>murshid://settings</code> səhifəsində Arxa planda araşdırma bölməsinə <code>https://example.com</code> əlavə edin. Başlığı və simvol sayını görmək üçün Sına düyməsini basın.</li>
-        <li>İstəsəniz sayt üçün <strong>Chromium sessiyasından istifadə et</strong> seçimini açın. Chromium sorğunu kukilərinizlə göndərir, Blood isə HTML-i oflayn oxuyur. Şəxsi məzmun süni intellekt provayderinə çata bilər. Yerli MCP sessiyasız oxuyur.</li>
+        <li id="session-sharing">İstəsəniz sayt üçün <strong>Chromium sessiyasından istifadə et</strong> seçimini açın. Chromium sorğunu kukilərinizlə göndərir, Blood isə HTML-i oflayn oxuyur. Şəxsi məzmun süni intellekt provayderinə çata bilər. Yerli MCP sessiyasız oxuyur.</li>
         <li>Başqa vərəqdə bunu sınayın. <code>/ask https://example.com/ səhifəsini research_url ilə oxu və hansı mühərrikdən istifadə etdiyini söylə.</code></li>
         <li>Bütün cari oxumaları dayandırmaq üçün ünvan sətrində <strong>Blood</strong> yazısının yanındakı dayandır düyməsinə basın.</li>
         <li>WebBrain həmin HTTPS saytında <code>research_url</code> üçün Blood istifadə edə bilər. Təsdiqlənmiş yerli MCP müştəriləri <code>research_read</code> çağıra bilər. Ünvana sorğu və fraqment əlavə etməyin. Saytı silməklə oxunuşları dayandırın və icazəni ləğv edin.</li>

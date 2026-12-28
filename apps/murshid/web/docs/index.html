@@ -133,11 +133,11 @@
       <h3 lang="en">Chromium</h3>
       <p data-i18n="engines.chromium">Your tabs, signed-in sessions and actions stay in Chromium. Open a source there to check it yourself or take over a task.</p>
       <h3 lang="en">Blood Browser</h3>
-      <p data-i18n="engines.view">Select <strong>Blood</strong> in the address bar or right-click and choose <strong>View with Blood</strong>. Compare a local snapshot of the current tab with a fresh <strong>Guest</strong> load on eligible URLs. Switch to <strong>Text</strong> to read or copy. No model is involved.</p>
+      <p id="view-with-blood" data-i18n="engines.view">Select <strong>Blood</strong> in the address bar or right-click and choose <strong>View with Blood</strong>. Compare a local snapshot of the current tab with a fresh <strong>Guest</strong> load on eligible URLs. Switch to <strong>Text</strong> to read or copy. No model is involved.</p>
       <p data-i18n="engines.platforms">This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.</p>
       <ol>
         <li data-i18n="engines.add">In <code>murshid://settings</code>, add <code>https://example.com</code> under Background research. Select Test to see the title and character count.</li>
-        <li data-i18n="engines.session">Optionally turn on <strong>Use Chromium session</strong> for a site. Chromium sends its cookies with the request and Blood reads the returned HTML offline. Private content may reach your AI provider. Local MCP reads stay signed out.</li>
+        <li id="session-sharing" data-i18n="engines.session">Optionally turn on <strong>Use Chromium session</strong> for a site. Chromium sends its cookies with the request and Blood reads the returned HTML offline. Private content may reach your AI provider. Local MCP reads stay signed out.</li>
         <li data-i18n="engines.ask">From a different tab, try <code>/ask Use research_url to read https://example.com/ and tell me which engine you used.</code></li>
         <li data-i18n="engines.stop">Select the stop button next to <strong>Blood</strong> in the address bar to cancel all current Blood reads.</li>
         <li data-i18n="engines.route">WebBrain can use Blood for <code>research_url</code> on that exact HTTPS site. Approved local MCP clients can use <code>research_read</code>. Leave out query strings and fragments. Remove the site to stop reads and revoke access.</li>

@@ -71,9 +71,21 @@
       "en": "A dual-engine,<br>AI-native<br>browser.",
       "bg": "Браузър с ИИ<br>и два<br>двигателя."
     },
-    "hero.lede": {
-      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
-      "bg": "Влезте в профила си в <strong>Chromium</strong>. Вижте същата страница в <strong>Blood Browser</strong> или позволете на WebBrain да проверява други страници чрез сесията ви в избрани сайтове."
+    "hero.session.title": {
+      "en": "Session sharing",
+      "bg": "Споделена сесия"
+    },
+    "hero.session.text": {
+      "en": "Let WebBrain use your Chromium session to read signed-in pages on sites you choose.",
+      "bg": "На избрани от вас сайтове WebBrain може да чете страници, изискващи вход, чрез сесията ви в Chromium."
+    },
+    "hero.view.title": {
+      "en": "View with Blood",
+      "bg": "Преглед с Blood"
+    },
+    "hero.view.text": {
+      "en": "Compare your open tab with what a guest sees in Blood Browser. No AI needed.",
+      "bg": "Вижте раздела в Blood Browser и го сравнете с изгледа за гости. За това не ви е нужен ИИ."
     },
     "hero.get.win": {
       "en": "Download for Windows",

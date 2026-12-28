@@ -134,11 +134,11 @@
       <h3 lang="en">Chromium</h3>
       <p>Sekmeleriniz, açık oturumlarınız ve işlemleriniz Chromium’da kalır. Bir kaynağı kendiniz kontrol etmek veya işi devralmak için Chromium’da açın.</p>
       <h3 lang="en">Blood Browser</h3>
-      <p>Adres çubuğundaki <strong>Blood</strong> düğmesine tıklayın veya sayfaya sağ tıklayıp <strong>Blood’la gör</strong> seçeneğini kullanın. Açık sekmenin yerel görüntüsünü, uygun adreslerde <strong>Misafir</strong> olarak yüklenen sayfayla karşılaştırın. Okumak veya kopyalamak için <strong>Metin</strong>’i seçin. Bu işlem yapay zekâ modeli kullanmaz.</p>
+      <p id="view-with-blood">Adres çubuğundaki <strong>Blood</strong> düğmesine tıklayın veya sayfaya sağ tıklayıp <strong>Blood’la gör</strong> seçeneğini kullanın. Açık sekmenin yerel görüntüsünü, uygun adreslerde <strong>Misafir</strong> olarak yüklenen sayfayla karşılaştırın. Okumak veya kopyalamak için <strong>Metin</strong>’i seçin. Bu işlem yapay zekâ modeli kullanmaz.</p>
       <p>Bu deneysel motor henüz güvenlik denetiminden geçmedi. Yalnızca güvendiğiniz siteleri ekleyin. Apple Silicon üzerinde macOS 15 ve üzeri veya Bubblewrap yüklü x64 ya da arm64 Linux gerekir.</p>
       <ol>
         <li><code>murshid://settings</code> sayfasında Arka planda araştırma bölümüne <code>https://example.com</code> adresini ekleyin. Başlığı ve karakter sayısını görmek için Dene’ye basın.</li>
-        <li>Dilerseniz site için <strong>Chromium oturumunu kullan</strong> seçeneğini açın. Chromium isteği çerezlerinizle gönderir. Blood dönen HTML’i çevrimdışı okur. Özel içerik yapay zekâ sağlayıcınıza gönderilebilir. Yerel MCP okumaları oturum kullanmaz.</li>
+        <li id="session-sharing">Dilerseniz site için <strong>Chromium oturumunu kullan</strong> seçeneğini açın. Chromium isteği çerezlerinizle gönderir. Blood dönen HTML’i çevrimdışı okur. Özel içerik yapay zekâ sağlayıcınıza gönderilebilir. Yerel MCP okumaları oturum kullanmaz.</li>
         <li>Başka bir sekmede adres çubuğuna <code>/ask https://example.com/ sayfasını research_url ile oku ve hangi motoru kullandığını söyle.</code> yazın.</li>
         <li>Devam eden tüm <strong>Blood</strong> okumalarını iptal etmek için adres çubuğunda Blood yazısının yanındaki durdur düğmesine basın.</li>
         <li>WebBrain bu HTTPS sitesinde <code>research_url</code> için Blood kullanabilir. Onaylı yerel MCP istemcileri <code>research_read</code> çağırabilir. Adrese sorgu veya sayfa içi bağlantı eklemeyin. Siteyi listeden kaldırmak okumaları durdurur ve izni iptal eder.</li>

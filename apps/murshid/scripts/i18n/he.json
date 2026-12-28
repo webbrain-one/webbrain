@@ -71,9 +71,21 @@
       "en": "A dual-engine,<br>AI-native<br>browser.",
       "he": "דפדפן עם שני מנועים<br>שתוכנן לבינה<br>מלאכותית"
     },
-    "hero.lede": {
-      "en": "Sign in with <strong>Chromium</strong>. View the same page in <strong>Blood Browser</strong>, or let WebBrain use your session to check other pages on sites you choose.",
-      "he": "היכנסו לחשבון ב־<strong>Chromium</strong>. צפו באותו דף ב־<strong>Blood Browser</strong> או אפשרו ל־WebBrain להשתמש בחיבור שלכם לבדיקת דפים נוספים באתרים שתבחרו."
+    "hero.session.title": {
+      "en": "Session sharing",
+      "he": "שיתוף החיבור"
+    },
+    "hero.session.text": {
+      "en": "Let WebBrain use your Chromium session to read signed-in pages on sites you choose.",
+      "he": "באתרים שתבחרו, WebBrain יכול לקרוא דפים הדורשים כניסה באמצעות החיבור שלכם ב־Chromium."
+    },
+    "hero.view.title": {
+      "en": "View with Blood",
+      "he": "הצגה באמצעות Blood"
+    },
+    "hero.view.text": {
+      "en": "Compare your open tab with what a guest sees in Blood Browser. No AI needed.",
+      "he": "צפו בלשונית הנוכחית ב־Blood Browser והשוו אותה לתצוגת אורח ללא צורך בבינה מלאכותית."
     },
     "hero.get.win": {
       "en": "Download for Windows",
