@@ -131,6 +131,7 @@ const agentIndicatorStyleSelect = document.getElementById('select-agent-indicato
 // Read by content/agent-visual-indicator.js; 'random' is the default.
 const AGENT_INDICATOR_STYLES = ['random', 'circuit', 'aurora', 'scan', 'gears', 'classic', 'off'];
 const inPageOverlayToggle = document.getElementById('toggle-in-page-overlay');
+const inPageOverlayBlurSelect = document.getElementById('select-in-page-overlay-blur');
 const selectionShortcutToggle = document.getElementById('toggle-selection-shortcut');
 const pdfViewerToggle = document.getElementById('toggle-pdf-viewer');
 const autoGroupTabsToggle = document.getElementById('toggle-auto-group-tabs');
@@ -705,7 +706,7 @@ async function init() {
   permissionsLoad.catch(() => {}); // awaited further down
 
   // Load display settings
-  const stored = await chrome.storage.local.get([...DECISION_SETTINGS_KEYS, 'verboseMode', 'composerDeliveryMode', 'agentIndicatorStyle', 'inPageOverlayEnabled', 'selectionShortcutEnabled', 'pdfViewerEnabled', AUTO_GROUP_TABS_KEY, 'helpImproveWebBrain', 'newTabEnabled', 'maxAgentSteps', 'autoScreenshot', 'useSiteAdapters', 'researchEscalationEnabled', 'researchEscalationEngine', 'voiceInputEnabled', 'alwaysAllowApiMutations', 'apiMutationObserverEnabled', 'webMcpEnabled', 'openaiAskStreamingEnabled', 'planBeforeActMode', 'planBeforeAct', 'planReviewMode', 'planReviewConfidenceThreshold', DOWNLOAD_DIRECTORY_STORAGE_KEY, 'notifySound', 'completionConfetti', 'completionEffect', 'completionFlashTab', 'tracingEnabled', 'feedbackDiagnosticsEnabled', 'strictSecretMode', 'enforceActionGuards', 'strictGuards', 'leanMode', 'visionMode', 'visionQuality', 'agentAllowLocalNetwork', 'scheduledTasksEnabled', 'scheduledRequireConsequentialConfirmation', 'systemOneEnabled', 'systemOneWatchEnabled', 'systemOneCompletionEnabled', 'systemOneFastClassifications', 'systemOneFastBrowser', 'systemOneWatchThreshold', 'systemOneCompletionThreshold', 'typesafeApiKey', 'providerFilter', 'requestTimeoutMs', 'clarifyTimeoutSec', 'clarifyTimeoutSemanticsV2', 'clarifyTimeoutPolicy', 'costAllowanceSessionUsd', 'costAllowanceTotalUsd', 'meteredProviderCostSpentUsd', 'screenshotRedaction', 'imageDetail', 'maxScreenshotsPerTurn', 'maxImageDimension']);
+  const stored = await chrome.storage.local.get([...DECISION_SETTINGS_KEYS, 'verboseMode', 'composerDeliveryMode', 'agentIndicatorStyle', 'inPageOverlayEnabled', 'inPageOverlayBlur', 'selectionShortcutEnabled', 'pdfViewerEnabled', AUTO_GROUP_TABS_KEY, 'helpImproveWebBrain', 'newTabEnabled', 'maxAgentSteps', 'autoScreenshot', 'useSiteAdapters', 'researchEscalationEnabled', 'researchEscalationEngine', 'voiceInputEnabled', 'alwaysAllowApiMutations', 'apiMutationObserverEnabled', 'webMcpEnabled', 'openaiAskStreamingEnabled', 'planBeforeActMode', 'planBeforeAct', 'planReviewMode', 'planReviewConfidenceThreshold', DOWNLOAD_DIRECTORY_STORAGE_KEY, 'notifySound', 'completionConfetti', 'completionEffect', 'completionFlashTab', 'tracingEnabled', 'feedbackDiagnosticsEnabled', 'strictSecretMode', 'enforceActionGuards', 'strictGuards', 'leanMode', 'visionMode', 'visionQuality', 'agentAllowLocalNetwork', 'scheduledTasksEnabled', 'scheduledRequireConsequentialConfirmation', 'systemOneEnabled', 'systemOneWatchEnabled', 'systemOneCompletionEnabled', 'systemOneFastClassifications', 'systemOneFastBrowser', 'systemOneWatchThreshold', 'systemOneCompletionThreshold', 'typesafeApiKey', 'providerFilter', 'requestTimeoutMs', 'clarifyTimeoutSec', 'clarifyTimeoutSemanticsV2', 'clarifyTimeoutPolicy', 'costAllowanceSessionUsd', 'costAllowanceTotalUsd', 'meteredProviderCostSpentUsd', 'screenshotRedaction', 'imageDetail', 'maxScreenshotsPerTurn', 'maxImageDimension']);
   if (typeof stored.providerFilter === 'string' && ['all','active','local','cloud','router','private','uncensored'].includes(stored.providerFilter)) {
     providerFilter = stored.providerFilter;
   }
@@ -717,6 +718,7 @@ async function init() {
   if (agentIndicatorStyleSelect) {
     agentIndicatorStyleSelect.value = AGENT_INDICATOR_STYLES.includes(stored.agentIndicatorStyle) ? stored.agentIndicatorStyle : 'random';
   }
+  showInPageOverlayBlur(stored.inPageOverlayBlur);
   if (inPageOverlayToggle) inPageOverlayToggle.checked = stored.inPageOverlayEnabled !== false;
   if (selectionShortcutToggle) selectionShortcutToggle.checked = stored.selectionShortcutEnabled !== false;
   if (pdfViewerToggle) pdfViewerToggle.checked = stored.pdfViewerEnabled === undefined || stored.pdfViewerEnabled === true;
@@ -1530,6 +1532,16 @@ inPageOverlayToggle?.addEventListener('change', async () => {
   await chrome.storage.local.set({ inPageOverlayEnabled: inPageOverlayToggle.checked }).catch(() => {});
 });
 
+function showInPageOverlayBlur(level) {
+  if (inPageOverlayBlurSelect) {
+    inPageOverlayBlurSelect.value = level === 'off' || level === 'light' ? level : 'medium';
+  }
+}
+
+inPageOverlayBlurSelect?.addEventListener('change', async () => {
+  await chrome.storage.local.set({ inPageOverlayBlur: inPageOverlayBlurSelect.value }).catch(() => {});
+});
+
 selectionShortcutToggle?.addEventListener('change', async () => {
   await chrome.storage.local.set({ selectionShortcutEnabled: selectionShortcutToggle.checked }).catch(() => {});
 });
@@ -1785,6 +1797,7 @@ completionEffectSelect?.addEventListener('change', async () => {
 });
 
 chrome.storage.onChanged?.addListener((changes, area) => {
+  if (area === 'local' && changes.inPageOverlayBlur) showInPageOverlayBlur(changes.inPageOverlayBlur.newValue);
   if (area === 'local' && changes.completionEffect) showCompletionEffect(changes.completionEffect.newValue);
 });
 

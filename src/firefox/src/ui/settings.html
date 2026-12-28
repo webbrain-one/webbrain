@@ -1544,6 +1544,17 @@
         </label>
       </div>
       <h3 class="settings-group-heading" id="adv-group-interface" tabindex="-1" data-i18n="st.advanced.group.interface"></h3>
+      <div class="setting-row" data-depends-on="toggle-in-page-overlay">
+        <div class="setting-info">
+          <label class="setting-label" for="select-in-page-overlay-blur" data-i18n="st.display.in_page_overlay_blur.label"></label>
+          <div class="setting-desc" id="in-page-overlay-blur-desc" data-i18n="st.display.in_page_overlay_blur.desc"></div>
+        </div>
+        <select id="select-in-page-overlay-blur" class="setting-input" aria-describedby="in-page-overlay-blur-desc">
+          <option value="off" data-i18n="st.display.in_page_overlay_blur.off"></option>
+          <option value="light" data-i18n="st.display.in_page_overlay_blur.light"></option>
+          <option value="medium" data-i18n="st.display.in_page_overlay_blur.medium" selected></option>
+        </select>
+      </div>
       <div class="setting-row">
         <div class="setting-info">
           <div class="setting-label" data-i18n="st.display.verbose.label"></div>
