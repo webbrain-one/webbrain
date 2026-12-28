@@ -339,6 +339,10 @@ function prettyUrl(url) {
   return url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
 }
 
+function addressSubmission(tab) {
+  return omni.submitting?.tabId === tab?.id ? omni.submitting : null;
+}
+
 function renderToolbar() {
   const tab = activeTab();
   els.sidebarToggle.hidden = state.layoutMode !== 'arc' || Boolean(state.appMode);
@@ -352,12 +356,15 @@ function renderToolbar() {
   // The input stays document.activeElement after focus moves to a tab view, so
   // also check that this page has focus before treating it as in use.
   const addressInUse = document.hasFocus() && document.activeElement === els.address;
+  const submitting = addressSubmission(tab);
+  const address = submitting?.value ?? tab?.displayUrl;
   if (!editing && !addressInUse && !omni.siteSearch) {
-    els.address.value = tab ? prettyUrl(tab.displayUrl) : '';
+    els.address.value = prettyUrl(address);
   }
-  const isWeb = tab && tab.displayUrl;
-  els.site.className = tab?.secure && isWeb ? 'secure' : '';
-  els.site.querySelector('use')?.setAttribute('href', !isWeb ? '#i-search' : tab.secure ? '#i-lock' : '#i-globe');
+  // A pending destination has no verified connection yet.
+  const secure = tab?.secure && !tab.pendingUrl && !submitting;
+  els.site.className = secure && address ? 'secure' : '';
+  els.site.querySelector('use')?.setAttribute('href', !address ? '#i-search' : secure ? '#i-lock' : '#i-globe');
   if (!els.site.querySelector('use')) els.site.innerHTML = '<svg><use href="#i-search"/></svg>';
   els.zoom.hidden = !tab || tab.zoom === 100;
   if (tab) els.zoom.textContent = percentFormat.format(tab.zoom / 100);
@@ -781,6 +788,8 @@ const omni = {
   open: false,
   seq: 0,
   pending: null,
+  submissionSeq: 0,
+  submitting: null,
   composing: false,
   popupFocused: false, // a click in the list took focus for a moment
 };
@@ -927,6 +936,23 @@ function endEditing() {
   renderToolbar();
 }
 
+async function submitAddress(value, kind, newTab) {
+  // Blur repaints immediately, and the invoke reply can arrive before the
+  // corresponding toolbar state. Only that state may retire this value.
+  const submission = newTab ? null : { id: ++omni.submissionSeq, tabId: state.activeId, value };
+  omni.submitting = submission;
+  endEditing();
+  try {
+    await api.invoke('navigate', value, { kind, newTab, submissionId: submission?.id });
+  } catch (error) {
+    console.error('Navigation failed', error);
+    if (submission && omni.submitting === submission) {
+      omni.submitting = null;
+      renderToolbar();
+    }
+  }
+}
+
 /** Enter, or a click in the list: do what the highlighted row (or the text) says. */
 function accept({ index = omni.selected, newTab = false, wwwCom = false } = {}) {
   // Enter can arrive in the same tick as a paste or the final keystroke.
@@ -949,8 +975,7 @@ function accept({ index = omni.selected, newTab = false, wwwCom = false } = {}) 
     // Ctrl+Enter: "example" → www.example.com
     const word = (omni.userText || value).trim();
     if (/^[\p{L}\p{N}-]+$/u.test(word)) {
-      endEditing();
-      api.invoke('navigate', `www.${word}.com`, { kind: 'input', newTab });
+      submitAddress(`www.${word}.com`, 'input', newTab);
       return;
     }
   }
@@ -972,24 +997,17 @@ function accept({ index = omni.selected, newTab = false, wwwCom = false } = {}) 
     api.invoke('restoreArchived', usable.archiveId);
     return;
   }
-  if (usable?.type === 'site-search') {
-    endEditing();
-    api.invoke('navigate', usable.url, { kind: 'url', newTab });
-    return;
-  }
   if (usable?.type === 'tab') {
     endEditing();
     api.invoke('switchToTab', usable.tabId);
     return;
   }
-  if (usable?.type === 'url') {
-    endEditing();
-    api.invoke('navigate', usable.url, { kind: 'url', newTab });
+  if (usable?.type === 'url' || usable?.type === 'site-search') {
+    submitAddress(usable.url, 'url', newTab);
     return;
   }
   if (usable && usable.query !== undefined) {
-    endEditing();
-    api.invoke('navigate', usable.query, { kind: 'search', newTab });
+    submitAddress(usable.query, 'search', newTab);
     return;
   }
   if (!value) return;
@@ -999,8 +1017,7 @@ function accept({ index = omni.selected, newTab = false, wwwCom = false } = {}) 
     requestSuggestions(false);
     return;
   }
-  endEditing();
-  api.invoke('navigate', value, { kind: 'input', newTab });
+  submitAddress(value, 'input', newTab);
 }
 
 els.address.addEventListener('focus', () => {
@@ -1011,8 +1028,11 @@ els.address.addEventListener('focus', () => {
   }
   api.invoke('omniboxFocus');
   const tab = activeTab();
-  if (tab && !editing && !omni.siteSearch) els.address.value = tab.displayUrl || '';
-  requestAnimationFrame(() => els.address.select());
+  if (tab && !editing && !omni.siteSearch) els.address.value = addressSubmission(tab)?.value ?? tab.displayUrl ?? '';
+  requestAnimationFrame(() => {
+    // select() can steal focus back if Enter already moved it to the page.
+    if (document.hasFocus() && document.activeElement === els.address && !editing) els.address.select();
+  });
 });
 els.address.addEventListener('compositionstart', () => { omni.composing = true; });
 els.address.addEventListener('compositionend', () => { omni.composing = false; });
@@ -1101,7 +1121,7 @@ els.address.addEventListener('keydown', (event) => {
       editing = false;
       omni.commandBar = false;
       const tab = activeTab();
-      els.address.value = tab?.displayUrl || '';
+      els.address.value = addressSubmission(tab)?.value ?? tab?.displayUrl ?? '';
       els.address.select();
       if (!tab?.isNewTab) api.invoke('focusContent');
       return;
@@ -1213,6 +1233,7 @@ api.on('murshid:state', (next) => {
   const switched = next.activeId !== state.activeId;
   const sidebarWasHidden = els.sidebar.hidden;
   state = next;
+  if (switched || next.addressSubmissionId === omni.submitting?.id) omni.submitting = null;
   if (switched) {
     editing = false;
     omni.commandBar = false;

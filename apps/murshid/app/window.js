@@ -608,7 +608,7 @@ class MurshidWindow {
     }, 16);
   }
 
-  pushState() {
+  pushState({ addressSubmissionId } = {}) {
     if (this.win.isDestroyed() || !this.uiReady) return;
     const newTabUrls = this.ctx.newTabUrls();
     const panelEntry = !this.incognito && this.visiblePanelKey && this.panelViews.get(this.visiblePanelKey);
@@ -620,6 +620,7 @@ class MurshidWindow {
       : null;
 
     this.ui.send('murshid:state', {
+      addressSubmissionId,
       platform: process.platform,
       incognito: this.incognito,
       profile: this.incognito ? null : this.ctx.profile,
@@ -640,7 +641,7 @@ class MurshidWindow {
       permissionPrompt: curPerm,
       tabs: this.tabs.map((tab) => {
         const s = tab.state();
-        return { ...s, displayUrl: displayUrl(s.url, newTabUrls) };
+        return { ...s, displayUrl: displayUrl(s.pendingUrl || s.url, newTabUrls) };
       }),
       panel: this.panelGeometry ? { ...this.panelGeometry, title: /^chrome-extension:/.test(panelTitle) ? 'WebBrain' : panelTitle } : null,
       webBrain: this.incognito ? { loaded: false, version: null, icon: null } : this.ctx.webBrainInfo(),

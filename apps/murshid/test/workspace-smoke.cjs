@@ -9,7 +9,12 @@ const path = require('node:path');
 
 app.commandLine.appendSwitch('host-resolver-rules', 'MAP public.example 127.0.0.1');
 
+const held = new Map();
 const server = http.createServer((_req, res) => {
+  if (_req.url.startsWith('/hold-')) {
+    held.set(_req.url, res);
+    return;
+  }
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
   res.end(`<!doctype html><title>Fixture</title><h1>Fixture</h1><input id="field" value="old">`);
 });
@@ -53,7 +58,7 @@ server.listen(0, '127.0.0.1', () => {
 
       const original = w.addTab({ url: base + '/original', active: true });
       await waitFor(() => original.url === base + '/original' && !original.wc.isLoading(), 'original loaded');
-      const enterAddress = async (url) => {
+      const submitAddress = async (url) => {
         await waitFor(() => w.ui.executeJavaScript("document.activeElement.id === 'address'"), 'address focus');
         await w.ui.executeJavaScript(`(() => {
           const input = document.getElementById('address');
@@ -61,6 +66,9 @@ server.listen(0, '127.0.0.1', () => {
           input.dispatchEvent(new Event('input', { bubbles: true }));
           input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
         })()`);
+      };
+      const enterAddress = async (url) => {
+        await submitAddress(url);
         await waitFor(() => w.activeTab.url === url && !w.activeTab.wc.isLoading(), 'address loaded');
       };
       const beforeNew = w.tabs.length;
@@ -73,6 +81,69 @@ server.listen(0, '127.0.0.1', () => {
       await enterAddress(base + '/edit');
       assert.equal(w.activeTab, opened);
       assert.equal(w.tabs.length, beforeNew + 1);
+
+      // Keep the response pending until we have inspected the toolbar. Capture
+      // every write, including any flash in the same frame as Enter or blur.
+      const readAddress = () => w.ui.executeJavaScript("document.getElementById('address').value");
+      const startPending = async (path) => {
+        ctx.commands.run.focusOmnibox(w);
+        await submitAddress(base + path);
+        await waitFor(() => held.has(path), 'pending address request');
+        w.pushState();
+        await w.ui.executeJavaScript('new Promise(resolve => requestAnimationFrame(() => resolve()))');
+        return held.get(path);
+      };
+      await w.ui.executeJavaScript(`(() => {
+        const input = document.getElementById('address');
+        const { get, set } = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+        window.addressWrites = [];
+        Object.defineProperty(input, 'value', {
+          configurable: true, get,
+          set(value) { window.addressWrites.push(value); set.call(this, value); },
+        });
+      })()`);
+      // The invoke reply can beat the first state message. Hold that message
+      // back so the toolbar must survive the reply and blur with old state.
+      const pushState = w.pushState;
+      const delayed = [];
+      w.pushState = function (...args) {
+        if (opened.pendingAddress) delayed.push(args);
+        else pushState.apply(this, args);
+      };
+      const slow = await startPending('/hold-next');
+      w.pushState = pushState;
+      assert.ok(delayed.length);
+      assert.equal(await readAddress(), base + '/hold-next', 'destination before state arrives');
+      ctx.commands.run.focusOmnibox(w);
+      await waitFor(() => w.ui.executeJavaScript("document.hasFocus() && document.activeElement.id === 'address'"), 'refocus before state');
+      assert.equal(await readAddress(), base + '/hold-next', 'refocusing keeps the submitted address');
+      await w.ui.executeJavaScript("document.getElementById('address').blur()");
+      for (const args of delayed) w.pushState(...args);
+      assert.equal(opened.url, base + '/edit', 'the existing page is still committed');
+      const writes = await w.ui.executeJavaScript(`(() => {
+        delete document.getElementById('address').value;
+        const writes = window.addressWrites;
+        delete window.addressWrites;
+        return writes;
+      })()`);
+      assert.equal(await readAddress(), base + '/hold-next', JSON.stringify(writes));
+      const first = writes.indexOf(base + '/hold-next');
+      assert.ok(first >= 0 && writes.slice(first).every(value => value === base + '/hold-next'), JSON.stringify(writes));
+      w.selectTab(original);
+      await waitFor(async () => await readAddress() === base + '/original', 'switch away during load');
+      w.selectTab(opened);
+      await waitFor(async () => await readAddress() === base + '/hold-next', 'return to pending address');
+      slow.writeHead(302, { Location: '/landed' }).end();
+      await waitFor(async () => await readAddress() === base + '/landed', 'redirect destination');
+
+      await startPending('/hold-stop');
+      assert.equal(await readAddress(), base + '/hold-stop');
+      ctx.commands.run.stop(w);
+      await waitFor(async () => await readAddress() === base + '/landed', 'Stop restores committed page');
+      held.get('/hold-stop').end();
+      ctx.commands.run.focusOmnibox(w);
+      await enterAddress(base + '/edit');
+      console.log('Submitted address survives blur, slow loads, tab switches, redirects and Stop');
 
       // A new Space must not inherit the old page or overwrite it on navigation.
       await w.ui.executeJavaScript("document.getElementById('pin-add').click()");
