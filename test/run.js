@@ -79010,7 +79010,7 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
     api-route 302ai abacus abliteration aigrow aihubmix alibaba-coding-plan alibaba-coding-plan-cn
     atlara atlascloud azure-cognitive-services bailing baseten berget bf16 bitcoin-com-ai cerebras cheaperinference chutes clarifai
     cloudgpu
-    cloudferro-sherlock cohere cortecs dagon deepinfra digitalocean dinference drun
+    cloudferro-sherlock cohere colibri cortecs dagon deepinfra digitalocean dinference drun
     evroc experientiallabs fastrouter flatkey freebuff2api friendli gmicloud google-vertex google-vertex-anthropic greenpt haryai heabsy helicone hopscotch
     iflowcn impact-relay inception inference io-net jiekou kilo kimi-for-coding
     kuae-cloud-coding-plan kunavo lebrel llama llmtr lucidquery lutheos lyber maple martllm meganova minimax-cn-coding-plan
@@ -79024,7 +79024,7 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
   `.trim().split(/\s+/);
   const excluded = ['github-models', 'github-copilot', 'gitlab', 'sap-ai-core'];
 
-  assert.equal(expectedIds.length, 134);
+  assert.equal(expectedIds.length, 135);
   assert.deepEqual(ProviderCatalogCh.ADDITIONAL_PROVIDER_IDS, expectedIds);
   assert.deepEqual(ProviderCatalogFx.ADDITIONAL_PROVIDER_IDS, expectedIds);
   assert.deepEqual(
@@ -79039,8 +79039,8 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
   ]) {
     const defaults = new PM()._defaultConfigs();
     // Includes the sidepanel-only WebBrain Compass XL runtime profile, which is
-    // deliberately omitted from the 170/169 Settings provider cards.
-    const expectedDefaultCount = label === 'chrome' ? 171 : 170;
+    // deliberately omitted from the 171/170 Settings provider cards.
+    const expectedDefaultCount = label === 'chrome' ? 172 : 171;
     assert.equal(
       Object.keys(defaults).length,
       expectedDefaultCount,

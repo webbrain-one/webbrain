@@ -407,6 +407,15 @@ for (const browser of ['chrome', 'firefox']) {
   assert.equal(freebuff.requiresApiKey, undefined, `${browser}: Freebuff2API API key must remain optional`);
   assert.equal(ADDITIONAL_PROVIDER_UI.freebuff2api.apiKeyPlaceholder, 'Optional proxy API key', `${browser}: Freebuff2API API key hint changed`);
 
+  const colibri = ADDITIONAL_PROVIDER_DEFAULTS.colibri;
+  assert.equal(colibri.type, 'openai', `${browser}: Colibri must use the OpenAI-compatible adapter`);
+  assert.equal(colibri.category, 'local', `${browser}: Colibri must be a local engine card`);
+  assert.equal(colibri.baseUrl, 'http://127.0.0.1:8000/v1', `${browser}: Colibri default endpoint changed`);
+  assert.equal(colibri.requiresModel, true, `${browser}: Colibri must require a selected model`);
+  assert.equal(colibri.requiresApiKey, undefined, `${browser}: Colibri API key must remain optional`);
+  assert.equal(ADDITIONAL_PROVIDER_UI.colibri.apiKeyPlaceholder, 'Optional API key (colibri key)', `${browser}: Colibri API key hint changed`);
+  assert.ok(providerIconUrl('colibri').endsWith('/colibri.svg'));
+
   const { providerCategories } = await import(
     pathToFileURL(path.join(prefix, 'providers', 'provider-categories.js')).href
   );

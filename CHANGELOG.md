@@ -4,6 +4,11 @@ All notable changes to WebBrain are documented in this file.
 
 This changelog was generated from the repository Git history and release tags. Versions without a Git tag are inferred from version-bump commits and the current `package.json` / browser manifest versions.
 
+## [Unreleased]
+
+### Added
+- New provider card in Settings → Models → LLM: **Colibri (Local)** (`http://127.0.0.1:8000/v1`), an OpenAI-compatible server for the colibri mixture-of-experts engine, listed under **Local**. Colibri runs very large GGUF models on ordinary computers by keeping each model's active expert in memory and reading the rest from disk on demand. It serves whichever model you launch, so you type the served model name into WebBrain; local use needs no API key. Settings → Models → LLM now lists 171 built-in providers on Chromium and 170 on Firefox.
+
 ## [58.0.0] - 2026-12-28
 
 ### Added
