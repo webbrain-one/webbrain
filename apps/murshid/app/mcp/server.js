@@ -4,23 +4,14 @@
 // Windows; no TCP port opened). Implements JSON-RPC 2.0 MCP over newline-delimited
 // frames, with per-client user approval and strict page/session guardrails.
 
-const crypto = require('node:crypto');
 const fs = require('node:fs');
 const net = require('node:net');
 const path = require('node:path');
+const { defaultSocketPath, checkSocketDir } = require('./stdio');
 const { TOOL_DEFINITIONS, MUTATING_TOOLS, isAllowedAgentUrl, redactHeaders } = require('./tools');
 
 const PROTOCOL_VERSION = '2024-11-05';
 const MAX_BUFFER = 4 * 1024 * 1024;
-
-function defaultSocketPath(userData) {
-  if (!userData) return '';
-  if (process.platform === 'win32') {
-    const hash = crypto.createHash('sha256').update(path.resolve(userData)).digest('hex').slice(0, 12);
-    return `\\\\.\\pipe\\murshid-mcp-${hash}`;
-  }
-  return path.join(userData, 'mcp.sock');
-}
 
 class McpServer {
   /**
@@ -51,8 +42,17 @@ class McpServer {
   start() {
     if (this.server || !this.socketPath) return;
     if (process.platform !== 'win32') {
-      try { fs.mkdirSync(path.dirname(this.socketPath), { recursive: true }); } catch {}
-      try { fs.rmSync(this.socketPath, { force: true }); } catch {}
+      try {
+        fs.mkdirSync(path.dirname(this.socketPath), { recursive: true, mode: 0o700 });
+        checkSocketDir(this.socketPath);
+        // Only remove a stale socket, never a file or symlink at the same path.
+        const stale = fs.lstatSync(this.socketPath, { throwIfNoEntry: false });
+        if (stale?.isSocket() && stale.uid === process.getuid()) fs.unlinkSync(this.socketPath);
+        else if (stale) throw new Error('MCP socket path is occupied.');
+      } catch (error) {
+        console.warn('[murshid] Could not prepare MCP socket:', error.message);
+        return;
+      }
     }
     this.aborted = false;
     const server = net.createServer((socket) => this.handleConnection(socket));
@@ -75,11 +75,10 @@ class McpServer {
     this.sockets.clear();
     this.activeClients.clear();
     if (this.server) {
+      // Node removes its own Unix socket on close. An inactive profile must
+      // never unlink another listener's path.
       try { this.server.close(); } catch {}
       this.server = null;
-    }
-    if (process.platform !== 'win32' && this.socketPath) {
-      try { fs.rmSync(this.socketPath, { force: true }); } catch {}
     }
   }
 

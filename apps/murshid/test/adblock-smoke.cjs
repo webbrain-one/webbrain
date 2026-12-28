@@ -48,9 +48,12 @@ server.listen(0, '127.0.0.1', () => {
       assert.ok(ctx.adblock.engine, 'the bundled engine loads');
 
       // WebBrain's worker, through its own chrome.webRequest.
-      const list = await (await fetch(`http://127.0.0.1:${process.env.MURSHID_TEST_CDP_PORT}/json/list`)).json();
-      const target = list.find((t) => t.type === 'service_worker' && t.url === `chrome-extension://${ctx.webBrainId}/src/background.js`);
-      assert.ok(target, 'WebBrain worker target');
+      let target;
+      await waitFor(async () => {
+        const list = await (await fetch(`http://127.0.0.1:${process.env.MURSHID_TEST_CDP_PORT}/json/list`)).json();
+        target = list.find((t) => t.type === 'service_worker' && t.url === `chrome-extension://${ctx.webBrainId}/src/background.js`);
+        return target;
+      }, 'WebBrain worker target');
       const socket = new WebSocket(target.webSocketDebuggerUrl);
       await new Promise((resolve, reject) => { socket.addEventListener('open', resolve, { once: true }); socket.addEventListener('error', reject, { once: true }); });
       const evaluate = (expression) => new Promise((resolve, reject) => {
@@ -65,6 +68,9 @@ server.listen(0, '127.0.0.1', () => {
         socket.addEventListener('message', listener);
         socket.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, awaitPromise: true, returnByValue: true } }));
       });
+      // The debugger can see the worker before its extension APIs are ready.
+      await waitFor(() => evaluate('Boolean(globalThis.chrome?.webRequest?.onBeforeRequest && globalThis.chrome?.storage?.local)'),
+        'the WebBrain worker request and storage APIs');
       await evaluate(`(() => {
         globalThis.adEvents = [];
         for (const name of ['onBeforeRequest', 'onErrorOccurred', 'onResponseStarted']) {
@@ -81,6 +87,9 @@ server.listen(0, '127.0.0.1', () => {
           slot: getComputedStyle(document.querySelector('.ad-slot')).display,
           content: getComputedStyle(document.getElementById('content')).display })`);
       };
+
+      // Step 2 exercises the native dock. WebBrain defaults to an in-page overlay on HTTP pages.
+      await evaluate('chrome.storage.local.set({ inPageOverlayEnabled: false })');
 
       // 1. On by default: the ad script and the tracking pixel are blocked, and hidden ad slots.
       const tab = w.addTab({ url: `${base}/page` });

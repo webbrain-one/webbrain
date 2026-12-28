@@ -5,6 +5,7 @@
 // running Murshid instance's local socket (Unix socket or Windows named pipe).
 
 const crypto = require('node:crypto');
+const fs = require('node:fs');
 const net = require('node:net');
 const os = require('node:os');
 const path = require('node:path');
@@ -17,19 +18,64 @@ function defaultUserData() {
   return path.join(process.env.XDG_CONFIG_HOME || path.join(home, '.config'), 'Murshid');
 }
 
-function resolveSocketPath(argv = process.argv.slice(2)) {
-  const idx = argv.indexOf('--mcp');
-  if (idx !== -1 && argv[idx + 1] && !argv[idx + 1].startsWith('-')) return argv[idx + 1];
-  const profIdx = argv.indexOf('--profile');
-  const userData = profIdx !== -1 && argv[profIdx + 1] ? path.resolve(argv[profIdx + 1]) : defaultUserData();
+// The MCP client and Electron may have different TMPDIRs. Both must choose
+// the same short path when the profile path exceeds sockaddr_un.sun_path.
+const shortDir = process.platform === 'win32' ? null : `/tmp/murshid-mcp-${process.getuid()}`;
+
+function defaultSocketPath(userData) {
+  if (!userData) return '';
+  const hash = dir => crypto.createHash('sha256').update(path.resolve(dir)).digest('hex');
   if (process.platform === 'win32') {
-    const hash = crypto.createHash('sha256').update(path.resolve(userData)).digest('hex').slice(0, 12);
-    return `\\\\.\\pipe\\murshid-mcp-${hash}`;
+    return `\\\\.\\pipe\\murshid-mcp-${hash(userData).slice(0, 12)}`;
   }
-  return path.join(userData, 'mcp.sock');
+  const file = path.join(userData, 'mcp.sock');
+  const limit = process.platform === 'linux' ? 107 : 103;
+  // /tmp and /private/tmp (or other aliases) must hash to the same socket.
+  // A long alias can also point to a profile with a normal local socket.
+  let directory = userData;
+  try { directory = fs.realpathSync.native(userData); } catch {}
+  const realFile = path.join(directory, 'mcp.sock');
+  if (Buffer.byteLength(realFile) > limit) return path.join(shortDir, `${hash(directory).slice(0, 32)}.sock`);
+  return Buffer.byteLength(file) <= limit ? file : realFile;
 }
 
-function bridgeStdio(socketPath = resolveSocketPath()) {
+function checkSocketDir(socketPath) {
+  if (path.dirname(socketPath) !== shortDir) return;
+  const dir = fs.lstatSync(shortDir);
+  if (!dir.isDirectory() || dir.uid !== process.getuid() || (dir.mode & 0o077)) {
+    throw new Error('Expected a private Murshid MCP socket directory.');
+  }
+}
+
+function resolveSocketPath(argv = process.argv.slice(2)) {
+  // Never silently connect an agent to Default when its profile selector
+  // is incomplete or belongs to the browser's launch command.
+  if (argv.some(arg => arg === '--profile-id' || arg.startsWith('--profile-id='))) {
+    throw new Error('--profile-id selects a browser window. For MCP, use --profile <directory> or copy the profile configuration from Settings.');
+  }
+  const flags = argv.filter(arg => arg === '--profile' || arg.startsWith('--profile='));
+  const index = argv.indexOf('--mcp');
+  const next = index === -1 ? undefined : argv[index + 1];
+  if (next !== undefined && !next.trim()) throw new Error('Expected an MCP socket or profile directory.');
+  const socket = next && !next.startsWith('-') ? next : null;
+  if (flags.length > 1 || (socket && flags.length) || index !== argv.lastIndexOf('--mcp')) {
+    throw new Error('Specify only one MCP socket or profile directory.');
+  }
+  if (socket) return socket;
+  if (!flags.length) return defaultSocketPath(defaultUserData());
+  const dir = flags[0] === '--profile' ? argv[argv.indexOf('--profile') + 1] : flags[0].slice('--profile='.length);
+  if (!dir?.trim() || dir.startsWith('--')) throw new Error('--profile requires a profile directory.');
+  return defaultSocketPath(path.resolve(dir));
+}
+
+function bridgeStdio(socketPath) {
+  try {
+    socketPath ??= resolveSocketPath();
+    checkSocketDir(socketPath);
+  } catch (err) {
+    process.stderr.write(`[murshid-mcp] ${err.message}\n`);
+    process.exit(1);
+  }
   const sock = net.createConnection(socketPath);
   sock.on('error', (err) => {
     process.stderr.write(`[murshid-mcp] could not connect to ${socketPath}: ${err.message}\n`);
@@ -51,4 +97,4 @@ if (require.main === module) {
   bridgeStdio();
 }
 
-module.exports = { resolveSocketPath, bridgeStdio, defaultUserData };
+module.exports = { resolveSocketPath, bridgeStdio, defaultUserData, defaultSocketPath, checkSocketDir };

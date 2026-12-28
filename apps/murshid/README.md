@@ -58,6 +58,39 @@ Murshid is a Chromium browser, built on Electron, with WebBrain built in:
 The homepage (`web/`), Arc landing page (`web/arc/`), and online Docs & Agents
 guide (`web/docs/`) are static pages served from `apps/murshid/web/`.
 
+## Browser profiles
+
+Choose the profile icon in the toolbar and **Manage profiles** to create,
+rename, or open a profile. Each profile runs in its own process with its own
+tabs, cookies, history, site permissions, Spaces, WebBrain storage and local
+MCP approvals. Selecting an open profile brings its window to the front.
+Incognito windows stay temporary and do not offer profile management.
+
+- **Existing installations** open as Default in their original directory.
+  No browser data moves. Renaming Default keeps the directory and all existing
+  connections. Default cannot be archived.
+- **Startup** opens Default unless you choose **Choose a profile** or
+  **Reopen previous profiles** in Settings. Restoring tabs remains a separate
+  setting inside each profile. Launching Murshid with a URL or file goes
+  straight to Default unless a profile was explicitly selected.
+- **Archive** hides a closed profile and retains its files and pairing key.
+  Choose **Restore** in Settings to bring it back.
+
+Profiles share the operating system account, the usual Downloads folder and
+WebBrain Companion. Only Default updates Companion's shared billing identity.
+Anyone with access to this Murshid installation can open the other profiles.
+See [connecting agents to individual profiles](docs/agents.md#using-multiple-profiles).
+
+The first change to a profile or startup preference creates
+`murshid-profiles.sqlite` in the original user data directory (or
+`MURSHID_PROFILE` override). Ordinary startup and viewing Settings leave
+the single-profile layout unchanged. Each additional profile lives under
+`profiles/<id>/`. Back up the whole directory with Murshid closed.
+If the index is unreadable, Default can still start with management disabled.
+An explicit `--profile-id=<id>` launch fails if that profile is unavailable.
+If none of the profiles selected for restoration can be opened, Murshid
+offers the picker. Missing folders stay untouched.
+
 ## The address bar & Command Bar
 
 In Classic Chrome mode `Cmd/Ctrl+L` (or `Cmd/Ctrl+K`) focuses the address bar; in
@@ -260,6 +293,10 @@ extension at your checkout's HEAD. `MURSHID_PROFILE=<folder>` uses a separate
 profile (handy for testing first-run behaviour); `MURSHID_DEBUG=1` mirrors the
 extension worker's console to the terminal. Extension warnings and errors are
 always written to `<profile>/logs/extensions.log`.
+
+Run `npm test` with Node 22.13 or newer and `npm run test:profiles` to exercise
+upgrades, concurrent browser processes, agent routing and restart in a
+temporary directory.
 
 ## How WebBrain runs inside Electron
 

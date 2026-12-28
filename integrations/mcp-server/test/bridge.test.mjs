@@ -634,3 +634,66 @@ test("discovery reads current browser metadata only and discards stale or malfor
   bridge.request = async () => { generation++; return snapshot; };
   await assert.rejects(inspect(), /Connection changed/);
 });
+
+test("two Murshid profile configs route simultaneous MCP runs to separate paired extensions", { timeout: 15000 }, async (t) => {
+  const { mkdtempSync, rmSync } = await import("node:fs");
+  const { createServer } = await import("node:net");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { fileURLToPath } = await import("node:url");
+  const { Client } = await import("@modelcontextprotocol/sdk/client/index.js");
+  const { StdioClientTransport } = await import("@modelcontextprotocol/sdk/client/stdio.js");
+  const { default: { webBrainConfig, webBrainKey } } = await import("../../../apps/murshid/app/profile-mcp.js");
+  const root = mkdtempSync(join(tmpdir(), "murshid-bridge-"));
+  const clients = [];
+  t.after(async () => {
+    await Promise.all(clients.map(client => client.close()));
+    rmSync(root, { recursive: true, force: true });
+  });
+
+  async function connect(id) {
+    const probe = createServer();
+    probe.listen(0, "127.0.0.1");
+    await once(probe, "listening");
+    const port = probe.address().port;
+    probe.close();
+    await once(probe, "close");
+
+    const context = { profile: { id, port }, userData: join(root, id) };
+    const { env } = JSON.parse(webBrainConfig(context)).mcpServers["webbrain-" + id];
+    // Invoke the local build instead of downloading a package from npm.
+    const transport = new StdioClientTransport({
+      command: process.execPath,
+      args: [fileURLToPath(new URL("../dist/index.js", import.meta.url))],
+      env: { ...process.env, ...env },
+      stderr: "pipe",
+    });
+    const client = new Client({ name: "murshid-" + id, version: "1.0.0" });
+    clients.push(client);
+    await client.connect(transport);
+    const key = webBrainKey(context); // The server created its key first.
+    const url = `ws://127.0.0.1:${port}/extension`;
+    const socket = fakeExtension(url, ({ payload }) => ({
+      ok: true, result: { runId: id, status: "running", task: payload.task },
+    }), { key });
+    const call = async (name, args = {}) => (await client.callTool({ name, arguments: args })).content[0].text;
+    await once(socket, "open");
+    for (let i = 0; i < 100; i++) {
+      if ((await call("webbrain_connection")).startsWith("Connected.")) break;
+      await new Promise(resolve => setTimeout(resolve, 10));
+    }
+    return { url, key, socket, run: task => call("webbrain_run", { task, wait: false }) };
+  }
+
+  const [left, right] = await Promise.all([connect("000000000001"), connect("000000000002")]);
+  const wrong = fakeExtension(right.url, () => ({}), { key: left.key });
+  assert.equal((await closeInfo(wrong)).code, 4001);
+  const results = await Promise.all([left.run("read left"), right.run("read right")]);
+  assert.match(results[0], /000000000001/);
+  assert.match(results[1], /000000000002/);
+  assert.deepEqual(left.socket.frames.filter(m => m.action).map(m => m.payload.task), ["read left"]);
+  assert.deepEqual(right.socket.frames.filter(m => m.action).map(m => m.payload.task), ["read right"]);
+  left.socket.close();
+  await once(left.socket, "close");
+  assert.match(await right.run("read again"), /000000000002/);
+});

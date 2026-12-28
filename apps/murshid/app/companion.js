@@ -293,6 +293,9 @@ class Companion {
    * tracks the same account the extension's cloud requests use. Companions
    * without the route keep their generated id and show no checkout links. */
   async pushCompassGuid() {
+    // Companion has one shared billing identity. Only the original profile
+    // can set it, even when a secondary profile is the first one to start.
+    if (this.ctx.profile && this.ctx.profile.id !== 'default') return;
     if (!this.deviceGuid || this.guidReported === this.deviceGuid) return;
     const settings = this.companionSettings || this.readCompanionSettings();
     const token = settings?.token || '';

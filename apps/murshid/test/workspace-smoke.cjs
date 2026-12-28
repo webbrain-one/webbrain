@@ -139,7 +139,9 @@ server.listen(0, '127.0.0.1', () => {
       await fresh.wc.executeJavaScript('chrome.storage.local.set({ newTabEnabled: false })');
       const fallback = w.addTab({});
       await waitFor(() => fallback.wc.getURL() === 'murshid://newtab/' && !fallback.wc.isLoading(), 'WebBrain new tab opt-out');
-      await fresh.wc.executeJavaScript('chrome.storage.local.set({ newTabEnabled: true })');
+      // Step 7 checks the native dock's geometry. Opt out of the default overlay
+      // while the extension page is still available in this temporary profile.
+      await fresh.wc.executeJavaScript('chrome.storage.local.set({ newTabEnabled: true, inPageOverlayEnabled: false })');
       await w.closeTab(fallback);
       assert.equal(w.activeTab, fresh);
       await enterAddress(base + '/classic');

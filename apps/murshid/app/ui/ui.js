@@ -77,6 +77,7 @@ const els = {
   quotaValue: $('quota-value'),
   downloads: $('downloads'),
   downloadRing: $('download-ring'),
+  profileMenu: $('profile-menu'),
   menu: $('menu'),
   updates: $('updates'),
   adblock: $('adblock'),
@@ -362,6 +363,15 @@ function renderToolbar() {
   if (tab) els.zoom.textContent = percentFormat.format(tab.zoom / 100);
 
   els.incognitoBadge.hidden = !state.incognito;
+  const profile = state.profile;
+  els.profileMenu.hidden = !profile || Boolean(state.incognito);
+  if (!els.profileMenu.hidden) {
+    const avatar = els.profileMenu.firstElementChild;
+    avatar.textContent = profile.icon || Array.from(profile.name)[0]?.toLocaleUpperCase(i18n.locale);
+    avatar.style.backgroundColor = profile.color;
+    els.profileMenu.title = `${t('profiles.title')} · ${profile.name}`;
+    els.profileMenu.setAttribute('aria-label', els.profileMenu.title);
+  }
   els.boostBtn.hidden = Boolean(state.incognito || !/^https?:/i.test(tab?.url || ''));
   els.boostBtn.classList.toggle('active', Boolean(state.boost?.enabled));
 
@@ -685,6 +695,7 @@ els.quota.addEventListener('click', () => {
   api.invoke('quotaMenu', { x: r.left, y: r.bottom + 2 });
 });
 els.adblock.addEventListener('click', () => api.invoke('adblockSite'));
+els.profileMenu.addEventListener('click', () => api.invoke('profiles-menu'));
 els.menu.addEventListener('click', () => {
   const r = els.menu.getBoundingClientRect();
   api.invoke('mainMenu', { x: r.right - 4, y: r.bottom + 2 });

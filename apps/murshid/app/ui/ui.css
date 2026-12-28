@@ -349,6 +349,16 @@ html[dir="rtl"] .tab .title { mask-image: linear-gradient(270deg, #000 calc(100%
    faint one where ads are allowed. */
 #adblock svg { width: 19px; height: 19px; color: var(--gold); }
 #adblock.allowed svg { color: var(--muted); }
+#profile-menu span {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  color: white;
+  font: 650 13px/1 system-ui, sans-serif;
+  text-shadow: 0 1px 3px #0009;
+}
 
 #downloads i {
   position: absolute;
@@ -583,7 +593,10 @@ body.arc #toolbar button, body.arc #toolbar form, body.app-mode #toolbar button,
 
 /* On a split screen keep the address editable and Menu clear of the
    native window buttons, even while a download or update is visible. */
-@media (max-width: 680px) {
+@media (max-width: 840px) {
+  body.arc:not(.mac) .toolbar-pill span, body.app-mode:not(.mac) .toolbar-pill span { display: none; }
+}
+@media (max-width: 700px) {
   #site-search-hint { display: none; }
   #site-search-label { max-width: 68px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   body.arc #toolbar, body.app-mode #toolbar { gap: 0; }
@@ -594,6 +607,7 @@ body.arc #toolbar button, body.arc #toolbar form, body.app-mode #toolbar button,
 @media (max-width: 600px) {
   body.arc #boost-btn, body.app-mode #boost-btn { display: none; }
   body.arc #toolbar .toolbar-pill, body.app-mode #toolbar .toolbar-pill { padding-inline: 3px; }
+  body.arc #omnibox, body.app-mode #omnibox { min-width: 80px; }
 }
 
 /* ----------------------------------------------------- first-launch banner & permissions */
