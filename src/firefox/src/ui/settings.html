@@ -1408,12 +1408,25 @@
       <div class="setting-row">
         <div class="setting-info">
           <div class="setting-label" data-i18n="st.display.completion_confetti.label"></div>
-          <div class="setting-desc" data-i18n="st.display.completion_confetti.desc"></div>
+          <div class="setting-desc" id="completion-animation-desc" data-i18n="st.display.completion_confetti.desc"></div>
         </div>
         <label class="toggle">
-          <input type="checkbox" id="toggle-completion-confetti" checked>
+          <input type="checkbox" id="toggle-completion-confetti" checked data-i18n-aria-label="st.display.completion_confetti.label" aria-describedby="completion-animation-desc">
           <span class="toggle-slider"></span>
         </label>
+      </div>
+      <div class="setting-row" data-depends-on="toggle-completion-confetti">
+        <div class="setting-info">
+          <div class="setting-label" data-i18n="st.display.completion_effect.label"></div>
+          <div class="setting-desc" id="completion-effect-desc" data-i18n="st.display.completion_effect.desc"></div>
+        </div>
+        <select id="select-completion-effect" class="setting-input" data-i18n-aria-label="st.display.completion_effect.label" aria-describedby="completion-effect-desc">
+          <option value="random" selected data-i18n="st.display.completion_effect.random"></option>
+          <option value="paper" data-i18n="st.display.completion_effect.paper"></option>
+          <option value="stars" data-i18n="st.display.completion_effect.stars"></option>
+          <option value="fireworks" data-i18n="st.display.completion_effect.fireworks"></option>
+          <option value="aurora" data-i18n="st.display.completion_effect.aurora"></option>
+        </select>
       </div>
       <div class="setting-row">
         <div class="setting-info">

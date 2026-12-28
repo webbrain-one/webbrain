@@ -2357,9 +2357,16 @@
     'display: none !important',
   ].join('; ');
 
+  // Completion effects share the host without taking over the conversation stage.
+  function hostLayerNeeded() {
+    return stage !== 'idle' || Boolean(rootEl?.querySelector('canvas.completion-confetti'));
+  }
+
   function showHostLayer() {
     if (!host) return;
+    startHostAttachObserver();
     if (!host.isConnected) (document.documentElement || document.body)?.appendChild(host);
+    host.style.setProperty('visibility', hiddenForToolUse ? 'hidden' : 'visible', 'important');
     host.style.setProperty('display', 'block', 'important');
     if (typeof host.showPopover === 'function') {
       try {
@@ -2369,23 +2376,21 @@
   }
 
   function hideHostLayer() {
-    if (!host) return;
+    if (!host || hostLayerNeeded()) return;
+    stopHostAttachObserver();
     if (typeof host.hidePopover === 'function') {
       try {
         if (host.matches(':popover-open')) host.hidePopover();
       } catch { /* ignore */ }
     }
     host.style.setProperty('display', 'none', 'important');
+    if (!ui) host.remove();
   }
 
   function startHostAttachObserver() {
     if (hostAttachObserver || !document.documentElement) return;
     hostAttachObserver = new MutationObserver(() => {
-      if (stage === 'idle' || !host) return;
-      if (!host.isConnected) {
-        (document.documentElement || document.body)?.appendChild(host);
-        showHostLayer();
-      }
+      if (host && !host.isConnected && hostLayerNeeded()) showHostLayer();
     });
     hostAttachObserver.observe(document.documentElement, { childList: true });
   }
@@ -3489,7 +3494,9 @@
     syncFollowupButtonState();
   }
 
-  function ensureSurface() {
+  // An effect can be the only in-page UI, even when the command bar is disabled.
+  // Keep its host free of focusable controls until a user opens the overlay.
+  function ensureHost() {
     if (host) {
       if (!host.isConnected) (document.documentElement || document.body)?.appendChild(host);
       return;
@@ -3517,6 +3524,13 @@
     rootEl.setAttribute('data-stage', 'idle');
     rootEl.setAttribute('data-wb-theme', resolvedTheme);
     rootEl.setAttribute('data-thinking-edge', 'bottom');
+    shadow.appendChild(rootEl);
+    (document.documentElement || document.body)?.appendChild(host);
+  }
+
+  function ensureSurface() {
+    ensureHost();
+    if (ui) return;
 
     // ── State 1: Command Bar Dock ──
     const dock = document.createElement('div');
@@ -3851,8 +3865,7 @@
     card.append(header, bodyEl, footer);
     scrim.appendChild(card);
 
-    rootEl.append(dock, thinkingStack, scrim);
-    shadow.appendChild(rootEl);
+    rootEl.prepend(dock, thinkingStack, scrim);
 
     ui = {
       dock, dictationBar, dictationText, dictationActions,
@@ -4007,8 +4020,6 @@
     newChatBtn.addEventListener('click', () => {
       void resetOverlayConversation();
     });
-
-    (document.documentElement || document.body)?.appendChild(host);
   }
 
   function renderShareSheet() {
@@ -4449,18 +4460,13 @@
       host.setAttribute('aria-hidden', 'true');
       brainAnim?.stop();
       stopHostThemeObserver();
-      stopHostAttachObserver();
-      hideHostTimer = setTimeout(() => {
-        if (stage === 'idle') hideHostLayer();
-      }, 260);
+      hideHostTimer = setTimeout(hideHostLayer, 260);
       return;
     }
 
     applyTheme(true);
     startHostThemeObserver();
-    startHostAttachObserver();
     showHostLayer();
-    if (!hiddenForToolUse) host.style.setProperty('visibility', 'visible', 'important');
     host.setAttribute('aria-hidden', 'false');
     ui.resumeChip.hidden = !lastAnswer || next !== 'bar';
     if (next !== 'overlay') {
@@ -4902,6 +4908,21 @@
   api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     if (!msg || typeof msg !== 'object') return;
 
+    if (msg.type === 'WB_COMPLETION_EFFECT') {
+      const render = globalThis.__wbShowCompletionEffect;
+      if (typeof render !== 'function') {
+        sendResponse?.({ ok: false, shown: false });
+        return false;
+      }
+      ensureHost();
+      if (stage === 'idle') applyTheme(true);
+      const shown = render(rootEl, msg.effect, hideHostLayer);
+      if (shown) showHostLayer();
+      else if (!ui) hideHostLayer();
+      sendResponse?.({ ok: true, shown });
+      return false;
+    }
+
     if (msg.type === 'WB_OVERLAY_CLEARED') {
       clearLocalConversation();
       if (stage !== 'idle') setStage('bar');
@@ -4998,7 +5019,7 @@
 
     if (msg.type === 'WB_SHOW_AFTER_TOOL_USE') {
       hiddenForToolUse = false;
-      if (host && stage !== 'idle') host.style.setProperty('visibility', 'visible', 'important');
+      if (host && hostLayerNeeded()) host.style.setProperty('visibility', 'visible', 'important');
       return false;
     }
   });

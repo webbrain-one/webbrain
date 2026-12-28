@@ -165,6 +165,7 @@ const planReviewConfidenceValueLabel = document.getElementById('plan-review-conf
 const planReviewConfidenceRow = document.getElementById('row-plan-review-confidence');
 const notifySoundToggle = document.getElementById('toggle-notify-sound');
 const completionConfettiToggle = document.getElementById('toggle-completion-confetti');
+const completionEffectSelect = document.getElementById('select-completion-effect');
 const completionFlashTabToggle = document.getElementById('toggle-completion-flash-tab');
 const tracingToggle = document.getElementById('toggle-tracing');
 const feedbackDiagnosticsToggle = document.getElementById('toggle-feedback-diagnostics');
@@ -704,7 +705,7 @@ async function init() {
   permissionsLoad.catch(() => {}); // awaited further down
 
   // Load display settings
-  const stored = await chrome.storage.local.get([...DECISION_SETTINGS_KEYS, 'verboseMode', 'composerDeliveryMode', 'agentIndicatorStyle', 'inPageOverlayEnabled', 'selectionShortcutEnabled', 'pdfViewerEnabled', AUTO_GROUP_TABS_KEY, 'helpImproveWebBrain', 'newTabEnabled', 'maxAgentSteps', 'autoScreenshot', 'useSiteAdapters', 'researchEscalationEnabled', 'researchEscalationEngine', 'voiceInputEnabled', 'alwaysAllowApiMutations', 'apiMutationObserverEnabled', 'webMcpEnabled', 'openaiAskStreamingEnabled', 'planBeforeActMode', 'planBeforeAct', 'planReviewMode', 'planReviewConfidenceThreshold', DOWNLOAD_DIRECTORY_STORAGE_KEY, 'notifySound', 'completionConfetti', 'completionFlashTab', 'tracingEnabled', 'feedbackDiagnosticsEnabled', 'strictSecretMode', 'enforceActionGuards', 'strictGuards', 'leanMode', 'visionMode', 'visionQuality', 'agentAllowLocalNetwork', 'scheduledTasksEnabled', 'scheduledRequireConsequentialConfirmation', 'systemOneEnabled', 'systemOneWatchEnabled', 'systemOneCompletionEnabled', 'systemOneFastClassifications', 'systemOneFastBrowser', 'systemOneWatchThreshold', 'systemOneCompletionThreshold', 'typesafeApiKey', 'providerFilter', 'requestTimeoutMs', 'clarifyTimeoutSec', 'clarifyTimeoutSemanticsV2', 'clarifyTimeoutPolicy', 'costAllowanceSessionUsd', 'costAllowanceTotalUsd', 'meteredProviderCostSpentUsd', 'screenshotRedaction', 'imageDetail', 'maxScreenshotsPerTurn', 'maxImageDimension']);
+  const stored = await chrome.storage.local.get([...DECISION_SETTINGS_KEYS, 'verboseMode', 'composerDeliveryMode', 'agentIndicatorStyle', 'inPageOverlayEnabled', 'selectionShortcutEnabled', 'pdfViewerEnabled', AUTO_GROUP_TABS_KEY, 'helpImproveWebBrain', 'newTabEnabled', 'maxAgentSteps', 'autoScreenshot', 'useSiteAdapters', 'researchEscalationEnabled', 'researchEscalationEngine', 'voiceInputEnabled', 'alwaysAllowApiMutations', 'apiMutationObserverEnabled', 'webMcpEnabled', 'openaiAskStreamingEnabled', 'planBeforeActMode', 'planBeforeAct', 'planReviewMode', 'planReviewConfidenceThreshold', DOWNLOAD_DIRECTORY_STORAGE_KEY, 'notifySound', 'completionConfetti', 'completionEffect', 'completionFlashTab', 'tracingEnabled', 'feedbackDiagnosticsEnabled', 'strictSecretMode', 'enforceActionGuards', 'strictGuards', 'leanMode', 'visionMode', 'visionQuality', 'agentAllowLocalNetwork', 'scheduledTasksEnabled', 'scheduledRequireConsequentialConfirmation', 'systemOneEnabled', 'systemOneWatchEnabled', 'systemOneCompletionEnabled', 'systemOneFastClassifications', 'systemOneFastBrowser', 'systemOneWatchThreshold', 'systemOneCompletionThreshold', 'typesafeApiKey', 'providerFilter', 'requestTimeoutMs', 'clarifyTimeoutSec', 'clarifyTimeoutSemanticsV2', 'clarifyTimeoutPolicy', 'costAllowanceSessionUsd', 'costAllowanceTotalUsd', 'meteredProviderCostSpentUsd', 'screenshotRedaction', 'imageDetail', 'maxScreenshotsPerTurn', 'maxImageDimension']);
   if (typeof stored.providerFilter === 'string' && ['all','active','local','cloud','router','private','uncensored'].includes(stored.providerFilter)) {
     providerFilter = stored.providerFilter;
   }
@@ -796,6 +797,7 @@ async function init() {
   }
   if (notifySoundToggle) notifySoundToggle.checked = stored.notifySound ?? true; // on by default
   if (completionConfettiToggle) completionConfettiToggle.checked = stored.completionConfetti ?? true; // on by default
+  showCompletionEffect(stored.completionEffect);
   if (completionFlashTabToggle) completionFlashTabToggle.checked = stored.completionFlashTab ?? true; // on by default
   // One switch records traces with full request details, or neither.
   if (tracingToggle) tracingToggle.checked = stored.tracingEnabled === true;
@@ -1770,6 +1772,20 @@ notifySoundToggle?.addEventListener('change', async () => {
 
 completionConfettiToggle?.addEventListener('change', async () => {
   await chrome.storage.local.set({ completionConfetti: completionConfettiToggle.checked }).catch(() => {});
+});
+
+function showCompletionEffect(effect) {
+  if (!completionEffectSelect) return;
+  completionEffectSelect.value = [...completionEffectSelect.options].some(option => option.value === effect)
+    ? effect : 'random';
+}
+
+completionEffectSelect?.addEventListener('change', async () => {
+  await chrome.storage.local.set({ completionEffect: completionEffectSelect.value }).catch(() => {});
+});
+
+chrome.storage.onChanged?.addListener((changes, area) => {
+  if (area === 'local' && changes.completionEffect) showCompletionEffect(changes.completionEffect.newValue);
 });
 
 completionFlashTabToggle?.addEventListener('change', async () => {

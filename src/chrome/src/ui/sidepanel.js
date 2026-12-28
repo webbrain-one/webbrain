@@ -1703,21 +1703,15 @@ const newtabHandoff = createNewtabHandoff({
   sendMessage,
 });
 newtabHandoff.watch();
-// Completion notification + success celebration. Default on; togglable via Settings.
+// Completion sound is enabled by default.
 let notifySoundEnabled = true;
-let completionConfettiEnabled = true;
 let notifyAudio = null;
-let completionConfettiTimer = null;
-chrome.storage.local.get(['notifySound', 'completionConfetti']).then((stored) => {
+chrome.storage.local.get('notifySound').then((stored) => {
   if (stored && stored.notifySound === false) notifySoundEnabled = false;
-  if (stored && stored.completionConfetti === false) completionConfettiEnabled = false;
 }).catch(() => {});
 chrome.storage.onChanged.addListener((changes) => {
   if (changes.notifySound) {
     notifySoundEnabled = changes.notifySound.newValue !== false;
-  }
-  if (changes.completionConfetti) {
-    completionConfettiEnabled = changes.completionConfetti.newValue !== false;
   }
 });
 
@@ -2433,45 +2427,15 @@ function playCompletionSound() {
   } catch { /* ignore */ }
 }
 
-function triggerCompletionConfetti() {
-  if (!completionConfettiEnabled) return;
-  if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
-  try {
-    document.querySelector('.completion-confetti')?.remove();
-    if (completionConfettiTimer) {
-      clearTimeout(completionConfettiTimer);
-      completionConfettiTimer = null;
-    }
-
-    const layer = document.createElement('div');
-    layer.className = 'completion-confetti';
-    layer.setAttribute('aria-hidden', 'true');
-    const colors = ['#4caf50', '#6c63ff', '#ffb703', '#ef476f', '#00b4d8', '#f77f00'];
-    for (let i = 0; i < 42; i += 1) {
-      const piece = document.createElement('span');
-      piece.className = 'confetti-piece';
-      piece.style.setProperty('--x', `${Math.random() * 100}%`);
-      piece.style.setProperty('--drift', `${Math.round((Math.random() - 0.5) * 160)}px`);
-      piece.style.setProperty('--delay', `${Math.random() * 0.28}s`);
-      piece.style.setProperty('--duration', `${1.55 + Math.random() * 0.95}s`);
-      piece.style.setProperty('--rotation', `${Math.round(240 + Math.random() * 600)}deg`);
-      const size = 5 + Math.random() * 5;
-      piece.style.setProperty('--size', `${size}px`);
-      piece.style.setProperty('--height', `${size * 1.7}px`);
-      piece.style.backgroundColor = colors[i % colors.length];
-      layer.appendChild(piece);
-    }
-    document.body.appendChild(layer);
-    completionConfettiTimer = setTimeout(() => {
-      layer.remove();
-      completionConfettiTimer = null;
-    }, 3000);
-  } catch { /* ignore */ }
+function handleCompletionEffect(msg) {
+  if (msg?.target !== 'sidepanel' || msg.action !== 'completion_effect') return;
+  if (isBtwWindow || isTabChat || document.hidden || msg.tabId !== currentTabId) return;
+  globalThis.__wbShowCompletionEffect(document.body, msg.effect);
 }
+chrome.runtime.onMessage.addListener(handleCompletionEffect);
 
-function notifyCompletion({ success = false, storeReviewSuccess = success } = {}) {
+function notifyCompletion({ storeReviewSuccess = false } = {}) {
   playCompletionSound();
-  if (success) triggerCompletionConfetti();
   if (storeReviewSuccess) void maybePromptStoreReviewAfterSuccess();
   // The tab attention flash itself is owned by the background: live runs,
   // continuations, and scheduled jobs all settle there — even when this
@@ -4549,7 +4513,7 @@ async function settleScheduledRun(event, job, tabId = currentTabId) {
   // suppresses the signal while the finished tab is being watched.
   if ((event === 'completed' || event === 'failed') && job?.source !== 'watch') {
     notifyCompletion({
-      success: event === 'completed' && job?.lastOutcome === 'success',
+      storeReviewSuccess: event === 'completed' && job?.lastOutcome === 'success',
     });
   }
 }
@@ -11276,7 +11240,6 @@ async function sendMessage(extraChatParams = {}) {
     if (renderToCurrentTab && renderedTabId === tabId) await flushChatHistorySnapshot(tabId, { refreshTabInfo: true });
     if (renderToCurrentTab && !wasAborted && !captureStartFailed && !contextMenuReservationRejected) {
       notifyCompletion({
-        success: currentTabId === tabId && completedSuccessfully,
         storeReviewSuccess: currentTabId === tabId && promptEligibleCompletion,
       });
     }

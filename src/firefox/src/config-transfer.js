@@ -67,6 +67,7 @@ export const DEFAULT_CONFIG_SETTINGS = Object.freeze({
   downloadDirectory: '',
   notifySound: true,
   completionConfetti: true,
+  completionEffect: 'random',
   completionFlashTab: true,
   tracingEnabled: false,
   feedbackDiagnosticsEnabled: true,
@@ -223,6 +224,7 @@ const NUMBER_KEYS = new Set([
 const STRING_KEYS = new Set([
   'composerDeliveryMode',
   'agentIndicatorStyle',
+  'completionEffect',
   'clarifyTimeoutPolicy',
   'leanMode',
   'visionMode',
@@ -292,6 +294,7 @@ function validSettingValue(key, value) {
   if (key === 'visionQuality') return ['economy', 'balanced', 'sharp'].includes(value);
   if (key === 'imageDetail') return ['high', 'low', 'auto'].includes(value);
   if (key === 'cookieBanners') return CONFIG_COOKIE_BANNER_MODES.includes(value);
+  if (key === 'completionEffect') return ['random', 'paper', 'stars', 'fireworks', 'aurora'].includes(value);
   if (key === 'agentIndicatorStyle') return ['random', 'circuit', 'aurora', 'scan', 'gears', 'classic', 'off'].includes(value);
   if (key === 'decisionBaseUrl') {
     if (typeof value !== 'string') return false;
