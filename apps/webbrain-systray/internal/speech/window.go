@@ -18,7 +18,10 @@ func (j job) audioContextFor(apple bool) int32 {
 	switch {
 	case size <= 0:
 		return 0
-	case j.Command:
+	case j.Command || (apple && !j.Preview):
+		// Longer dictation can repeat just the last sentence in a short
+		// window, which the whole-transcript retry cannot detect. Use the
+		// command cutoff for Apple Silicon finals and keep previews fast.
 		if size <= 5*bytesPerSecond {
 			return 768
 		}
