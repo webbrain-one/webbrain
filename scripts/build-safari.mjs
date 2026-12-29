@@ -124,7 +124,7 @@ export function buildSafari({ rootDir = root, outDir = 'build' } = {}) {
   }).split('\0').filter(Boolean);
   const files = [
     ...list('--cached', '--', '.'),
-    ...list('--others', '--exclude-standard', '--', 'src/*.js'),
+    ...list('--others', '--exclude-standard', '--', 'src/*.js', 'src/ui/locales/*-copy.mjs'),
   ];
   assertSingleRootExtensionManifest(files, 'Safari resources');
   assertPackageRootGplLicense(readFileSync(path.join(source, 'LICENSE'), 'utf8'), 'Safari LICENSE');

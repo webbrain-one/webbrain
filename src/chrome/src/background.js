@@ -110,6 +110,7 @@ import {
   SELECTION_CONTEXT_SOURCE_GROUNDING,
   SELECTION_ONLY_SOURCE_GROUNDING,
   SELECTION_TRANSLATION_LANGUAGES,
+  buildClaimVerificationPrompt,
   buildContextMenuPrompt,
   buildContinuationSelectionPrompt,
   INLINE_CONTINUE_PARTIAL_MAX_CHARS,
@@ -2138,7 +2139,8 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
 // gesture; prompt recovery storage can finish afterward.
 async function queueSelectionShortcutPromptAfterProviders(msg, tab, sendResponse, { panelOpened = false } = {}) {
   const selectionAction = normalizeSelectionAction(msg.action);
-  const includePageContext = selectionAction === 'custom' && msg.includePageContext === true;
+  const verifyClaim = msg.action === 'verify' && msg.includePageContext === true;
+  const includePageContext = verifyClaim || (selectionAction === 'custom' && msg.includePageContext === true);
   const sourceGrounding = includePageContext
     ? ''
     : selectionAction === 'custom'
@@ -2160,7 +2162,9 @@ async function queueSelectionShortcutPromptAfterProviders(msg, tab, sendResponse
   // which would meet the same output limit.
   const resumesCutOffAnswer = selectionAction !== 'custom'
     && typeof msg.continueFrom === 'string' && msg.continueFrom.trim() !== '';
-  const text = resumesCutOffAnswer
+  const text = verifyClaim
+    ? buildClaimVerificationPrompt(msg.selectionText, msg.language)
+    : resumesCutOffAnswer
     ? buildContinuationSelectionPrompt(
       msg.selectionText,
       selectionAction,

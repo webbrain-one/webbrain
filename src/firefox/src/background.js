@@ -97,6 +97,7 @@ import {
   SELECTION_CONTEXT_SOURCE_GROUNDING,
   SELECTION_ONLY_SOURCE_GROUNDING,
   SELECTION_TRANSLATION_LANGUAGES,
+  buildClaimVerificationPrompt,
   buildContextMenuPrompt,
   buildContinuationSelectionPrompt,
   INLINE_CONTINUE_PARTIAL_MAX_CHARS,
@@ -1858,7 +1859,8 @@ browser.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
 // user opens WebBrain manually.
 async function queueFirefoxSelectionShortcutPromptAfterProviders(msg, tab, sendResponse) {
   const selectionAction = normalizeSelectionAction(msg.action);
-  const includePageContext = selectionAction === 'custom' && msg.includePageContext === true;
+  const verifyClaim = msg.action === 'verify' && msg.includePageContext === true;
+  const includePageContext = verifyClaim || (selectionAction === 'custom' && msg.includePageContext === true);
   const sourceGrounding = includePageContext
     ? ''
     : selectionAction === 'custom'
@@ -1880,7 +1882,9 @@ async function queueFirefoxSelectionShortcutPromptAfterProviders(msg, tab, sendR
   // which would meet the same output limit.
   const resumesCutOffAnswer = selectionAction !== 'custom'
     && typeof msg.continueFrom === 'string' && msg.continueFrom.trim() !== '';
-  const text = resumesCutOffAnswer
+  const text = verifyClaim
+    ? buildClaimVerificationPrompt(msg.selectionText, msg.language)
+    : resumesCutOffAnswer
     ? buildContinuationSelectionPrompt(
       msg.selectionText,
       selectionAction,

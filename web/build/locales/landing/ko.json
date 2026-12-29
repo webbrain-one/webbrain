@@ -1850,15 +1850,60 @@
         }
       ],
       "slug": "ai-research-assistant",
-      "featuredGuide": "trace-news-sources",
       "intent": "AI 리서치 어시스턴트",
       "title": "논문, 프리프린트, PDF를 위한 AI 리서치 어시스턴트",
+      "headline": "논문을 읽고 주장을 검토하며 근거를 추적하세요.",
       "metaTitle": "논문·PDF·인용을 위한 AI 리서치 어시스턴트 | WebBrain",
-      "metaDescription": "브라우저에서 논문을 읽고, 철회 공지를 확인하고, BibTeX를 얻으세요. PDF 읽기는 Moonlight과, 인용은 Citeasy와 비교해 보세요.",
-      "lede": "arXiv나 PubMed에서 논문을 여세요. 저자가 결과를 어떻게 측정했는지 묻고, 정정을 찾고, 메모용 인용문을 얻으세요. WebBrain은 사이드패널에서 로컬이든 클라우드든 당신이 고른 모델로 동작합니다.",
+      "metaDescription": "arXiv나 PubMed에서 논문을 열고 브라우저에서 /paper 로 요약하거나 /lit 로 주제별 또는 저자별 논문을 검색하세요.",
+      "lede": "arXiv나 PubMed에서 논문을 열고 브라우저에서 `/paper` 로 요약하거나 `/lit` 로 주제별 또는 저자별 논문을 검색하세요.",
       "media": {
-        "type": "use-case",
-        "slug": "summarize-pubchem-compounds"
+        "type": "video",
+        "src": "/assets/pubmed-retraction.mp4",
+        "poster": "/assets/pubmed-retraction.jpg",
+        "caption": "[PubMed · PMID 9500320](https://pubmed.ncbi.nlm.nih.gov/9500320/) · `/paper --status` · 30초 · 영어 자막"
+      },
+      "commands": {
+        "title": "명령어 사용해 보기",
+        "sites": "arXiv · PubMed",
+        "intro": "arXiv에서 [Attention Is All You Need](https://arxiv.org/abs/1706.03762v7) 논문을 열고 WebBrain 사이드 패널에 명령어를 붙여넣으세요.",
+        "note": "AI 답변을 인용된 원문과 대조하세요. 일부 출처는 초록만 제공합니다.",
+        "sources": {
+          "title": "WebBrain이 근거를 찾는 곳",
+          "papers": "논문 본문",
+          "search": "문헌 검색",
+          "notices": "출판 공지",
+          "code": "코드 및 데이터",
+          "privacy": "로컬 모델을 사용해도 WebBrain은 검색어와 공개된 논문 식별자를 학술 색인 서비스에 전송할 수 있습니다."
+        },
+        "copy": "복사",
+        "copied": "복사됨",
+        "fallback": "텍스트를 선택해 복사하세요",
+        "items": [
+          {
+            "command": "/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE",
+            "description": "인용한 출처가 주장을 뒷받침하나요? 원문에서 해당 부분을 확인하세요."
+          },
+          {
+            "command": "/paper --review",
+            "description": "연구 방법을 검토하고 취약점을 찾아보세요."
+          },
+          {
+            "command": "/paper --compare https://arxiv.org/abs/1705.03122v2",
+            "description": "다른 논문의 번역 결과와 비교하세요."
+          },
+          {
+            "command": "/paper --audit",
+            "description": "링크된 코드를 실행하지 않고 논문 내용과 대조하세요."
+          },
+          {
+            "command": "/paper --replicate",
+            "description": "결과를 재현하는 데 필요한 세부 정보를 확인하세요."
+          },
+          {
+            "command": "/lit vision transformers",
+            "description": "비전 트랜스포머 논문을 찾아보세요. 저자별 검색에는 `/lit --author Ashish Vaswani` 명령어를 사용하세요."
+          }
+        ]
       },
       "steps": [
         {
@@ -1871,7 +1916,7 @@
         },
         {
           "title": "인용하기 전에",
-          "body": "**Check retraction & status**를 쓴 뒤 **Get citation & BibTeX**를 쓰세요. 제목, 저자, DOI를 당신이 읽은 버전과 대조해 확인하세요."
+          "body": "**철회 및 정정 확인**을 선택한 후 **인용 정보 및 BibTeX 가져오기**를 선택하세요. 읽은 버전의 제목, 저자, DOI가 일치하는지 확인하세요."
         }
       ],
       "capabilities": [
@@ -1924,7 +1969,7 @@
           "a": "네. 제목, 저자, 출판 연도가 제공되는 페이지에서 텍스트를 선택하세요. 더보기… → 복사 및 저장을 고르면 인용문 초안이 복사됩니다. 쓰기 전에 이름, 날짜, 형식을 원문과 대조하세요."
         },
         {
-          "q": "논문용 추가 기능 4가지는 어느 사이트에서 쓸 수 있나요?",
+          "q": "논문용 추가 기능은 어느 사이트에서 쓸 수 있나요?",
           "a": "alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar 및 지원되는 출판사 사이트에서 개별 논문을 열어 보세요. 메뉴는 페이지 URL에 따라 달라집니다. Google Scholar 검색 결과, 임상시험 등록 정보, 일반 PDF에는 각각 다른 메뉴가 표시됩니다."
         }
       ],

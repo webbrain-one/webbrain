@@ -1848,15 +1848,60 @@
         }
       ],
       "slug": "ai-research-assistant",
-      "featuredGuide": "trace-news-sources",
       "intent": "Trợ lý nghiên cứu AI",
       "title": "Trợ lý nghiên cứu AI cho bài báo, bản thảo công bố sớm và PDF",
+      "headline": "Đọc bài báo. Kiểm tra luận điểm. Truy tìm bằng chứng.",
       "metaTitle": "Trợ lý nghiên cứu AI cho bài báo, PDF & trích dẫn | WebBrain",
-      "metaDescription": "Đọc bài báo, kiểm tra thông báo rút bài và lấy BibTeX ngay trong trình duyệt. So sánh WebBrain với Moonlight về đọc PDF và với Citeasy về trích dẫn.",
-      "lede": "Mở một bài báo trên arXiv hoặc PubMed. Hỏi tác giả đã đo lường kết quả thế nào, tìm các bản đính chính và lấy trích dẫn cho ghi chú của bạn. WebBrain làm việc trong bảng điều khiển bên với mô hình cục bộ hay đám mây tùy bạn chọn.",
+      "metaDescription": "Mở bài báo trên arXiv hoặc PubMed. Dùng /paper để tóm tắt hoặc /lit để tìm nghiên cứu theo chủ đề hay tác giả ngay trong trình duyệt.",
+      "lede": "Mở bài báo trên arXiv hoặc PubMed. Dùng `/paper` để tóm tắt hoặc `/lit` để tìm nghiên cứu theo chủ đề hay tác giả ngay trong trình duyệt.",
       "media": {
-        "type": "use-case",
-        "slug": "summarize-pubchem-compounds"
+        "type": "video",
+        "src": "/assets/pubmed-retraction.mp4",
+        "poster": "/assets/pubmed-retraction.jpg",
+        "caption": "[PubMed · PMID 9500320](https://pubmed.ncbi.nlm.nih.gov/9500320/) · `/paper --status` · 30 giây · Phụ đề tiếng Anh"
+      },
+      "commands": {
+        "title": "Thử các lệnh này",
+        "sites": "arXiv · PubMed",
+        "intro": "Mở [Attention Is All You Need](https://arxiv.org/abs/1706.03762v7) trên arXiv và dán một lệnh vào bảng bên của WebBrain.",
+        "note": "Đối chiếu câu trả lời của AI với các đoạn được trích dẫn. Một số nguồn chỉ hiển thị phần tóm tắt.",
+        "sources": {
+          "title": "WebBrain tìm bằng chứng ở đâu?",
+          "papers": "Nội dung bài báo",
+          "search": "Tìm tài liệu",
+          "notices": "Thông báo xuất bản",
+          "code": "Mã và dữ liệu",
+          "privacy": "Ngay cả khi dùng mô hình cục bộ, WebBrain vẫn có thể gửi từ khóa tìm kiếm và mã định danh công khai của bài báo đến các dịch vụ lập chỉ mục học thuật."
+        },
+        "copy": "Sao chép",
+        "copied": "Đã sao chép",
+        "fallback": "Chọn văn bản để sao chép",
+        "items": [
+          {
+            "command": "/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE",
+            "description": "Nguồn được trích dẫn có củng cố luận điểm không? Hãy kiểm tra đoạn văn gốc."
+          },
+          {
+            "command": "/paper --review",
+            "description": "Đánh giá phương pháp và tìm điểm yếu."
+          },
+          {
+            "command": "/paper --compare https://arxiv.org/abs/1705.03122v2",
+            "description": "So sánh kết quả dịch với kết quả trong một bài báo khác."
+          },
+          {
+            "command": "/paper --audit",
+            "description": "Đối chiếu mã nguồn trong liên kết với bài báo mà không chạy mã."
+          },
+          {
+            "command": "/paper --replicate",
+            "description": "Tìm hiểu những chi tiết cần có để tái lập kết quả."
+          },
+          {
+            "command": "/lit vision transformers",
+            "description": "Tìm bài báo về mô hình Vision Transformer. Để tìm theo tác giả, hãy thử `/lit --author Ashish Vaswani`."
+          }
+        ]
       },
       "steps": [
         {
@@ -1869,7 +1914,7 @@
         },
         {
           "title": "Trước khi trích dẫn",
-          "body": "Dùng **Check retraction & status**, rồi **Get citation & BibTeX**. Đối chiếu tiêu đề, tác giả và DOI với phiên bản bạn đã đọc."
+          "body": "Dùng **Kiểm tra việc rút bài và đính chính**, rồi **Lấy trích dẫn và BibTeX**. Đối chiếu tiêu đề, tác giả và DOI với phiên bản bạn đã đọc."
         }
       ],
       "capabilities": [
@@ -1922,7 +1967,7 @@
           "a": "Có. Chọn văn bản trên trang có tiêu đề, tác giả và năm xuất bản. Chọn Thêm… → Sao chép và lưu để sao chép bản nháp trích dẫn. Đối chiếu tên, ngày và định dạng với bản gốc trước khi dùng."
         },
         {
-          "q": "Bốn thao tác bổ sung cho bài báo xuất hiện trên những trang nào?",
+          "q": "Các thao tác bổ sung cho bài báo xuất hiện trên những trang nào?",
           "a": "Hãy mở từng bài báo trên alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar hoặc trang của nhà xuất bản được hỗ trợ. Trình đơn tùy thuộc vào URL của trang. Kết quả tìm kiếm trên Google Scholar, hồ sơ thử nghiệm lâm sàng và tệp PDF thông thường có trình đơn khác nhau."
         }
       ],

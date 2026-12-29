@@ -153,6 +153,7 @@ export async function extractPdfText(url, opts = {}, ctx = {}) {
       options: {
         fromPage: opts.fromPage,
         toPage: opts.toPage,
+        ...(opts.pageOffset != null ? { pageOffset: opts.pageOffset } : {}),
         maxChars: opts.maxChars,
         includeBase64: opts.includeDocument === true,
         allowLocalNetwork: allowLocal,

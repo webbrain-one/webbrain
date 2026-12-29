@@ -59,16 +59,18 @@ intro: |
     <figcaption id="demo-caption">30 saniye · İngilizce altyazılar · <a href="https://pubmed.ncbi.nlm.nih.gov/9500320/">Makaleyi PubMed'de açın</a></figcaption>
   </figure>
 
-  Bir arXiv ön baskısı, PubMed kaydı veya makale PDF'i açın. WebBrain'in yan panelinde **Geri çekme ve durumu kontrol et** seçeneğini seçerek geri çekmeleri, düzeltmeleri ve endişe bildirimlerini arayın. Yanıttaki bağlantıları izleyerek bildirimleri kendiniz okuyun.
+  Bir arXiv ön baskısı, PubMed kaydı veya makale PDF'i açın. WebBrain'in yan panelinde **Düzeltme ve geri çekmeleri kontrol et** seçeneğini seçerek geri çekmeleri, düzeltmeleri ve endişe bildirimlerini arayın. Yanıttaki bağlantıları izleyerek bildirimleri kendiniz okuyun.
 
   Ayrıca yazarların ORCID kimliklerini ve h-index'lerini arayabilir, bir BibTeX atıfı dışa aktarabilir, makaleyi özetleyebilir, ilgili çalışmalar bulabilir ya da kod ve veri setlerini arayabilirsiniz.
 ---
 
-## Önerilen işlemler bağlamdır, kalabalık değil
+## /paper ve /lit ile kaynakları kontrol edin
 
-WebBrain'in yan paneli yeni bir sohbette açıldığında mevcut sekmeyi okur ve önerilen işlemleri baloncuklar olarak sunar; en fazla dört, makale veya PDF sekmesinde ise hiçbir faydalı olan kaçmasın diye altı. Bir Google Meet araması *Bu toplantıyı kaydet* alır. Bir GitHub pull request *Bu pull request'i incele* alır. Bilinen bir satıcının ürün sayfası *Kupon kodları bul* alır. Bir LinkedIn profili *Bu kişiyi araştır* alır.
+[Attention Is All You Need](https://arxiv.org/pdf/1706.03762v7) makalesini açıp `/paper --verify Tablo 2, ConvS2S Ensemble [9], EN-DE` yazın. Makalede 26,36 BLEU olarak verilen sonuç, atıf yapılan kaynağın [ikinci sürümüyle](https://arxiv.org/pdf/1705.03122v2#page=7) eşleşiyor. [Üçüncü sürümde](https://arxiv.org/pdf/1705.03122v3#page=7) ise sonuç 26,43. Farkı hata olarak yorumlamadan önce kaynakçada belirtilen sürümü kontrol edin.
 
-Bu bağlam farkındalığı [#335 numaralı issue](https://github.com/webbrain-one/webbrain/issues/335)'in konusu ve bilimsel kısmı artık ağaçta. Bir makale sayfası, "bu sayfayla ne yapardım?" sorusunun zengin bir cevabı olduğu en yaygın yerlerden biri ve tarayıcı zaten belgenin tek kopyasının üzerinde oturuyor.
+Bir iddiayı seçip **Diğer → Bu iddiayı doğrula** seçeneğini de kullanabilirsiniz. Bu işlem seçtiğiniz metni kullandığınız modele gönderir. Model sayfayı okuyabilir ve herkese açık kaynaklara bakabilir. Yanıttaki bağlantıları açıp modelin metnin ne kadarına erişebildiğini kontrol edin.
+
+Eleştirel bir değerlendirme için `/paper --review`, yayımlanmış kodu makaleyle karşılaştırmak için `/paper --audit` yazın. WebBrain bu inceleme sırasında kodu çalıştırmaz. Daha geniş bir tarama için `/lit makine çevirisinde dikkat mekanizmaları` veya `/lit --author Ashish Vaswani` komutlarını deneyin. Tüm seçenekleri `/paper --help` ve `/lit --help` ile görebilirsiniz.
 
 ## Makale sayılan şey
 
@@ -85,12 +87,12 @@ Benzer görünen hostlar (`arxiv.org.evil.test`) ve makale olmayan yollar (bir a
 
 | Baloncuk | Ne yapar |
 | --- | --- |
-| **Bu makaleyi özetle** | Sayfayı veya PDF'i okur ve araştırma sorusunu, yöntemi, somut rakamlarla öne çıkan sonuçları ve yazarların belirttiği kısıtları döndürür; bir geri çekme veya editoryal bildirim varsa onunla başlar. arXiv'de prompt PDF'i ve export-API uç noktalarını zaten bildiği için başıboş dolaşmayı atlar. |
+| **Makaleyi özetle** | Sayfayı veya PDF'i okur ve araştırma sorusunu, yöntemi, somut rakamlarla öne çıkan sonuçları ve yazarların belirttiği kısıtları döndürür; bir geri çekme veya editoryal bildirim varsa onunla başlar. arXiv'de prompt PDF'i ve export-API uç noktalarını zaten bildiği için başıboş dolaşmayı atlar. |
 | **Yazarları araştır** | En çok istediğimiz işlem. Yazar listesini çıkarır, ardından her yazar için h-index, toplam atıf, ORCID ve kurum bilgilerini önce herkese açık [OpenAlex yazar API'sinden](https://api.openalex.org/authors), sonra [Semantic Scholar](https://api.semanticscholar.org/graph/v1/author/search)'dan çeker ve her yazarın herkese açık sosyal ve profil sayfalarını arayarak Google Scholar, **X/Twitter**, LinkedIn, kişisel site ve ORCID bağlantılarını sıralayabilir. İki farklı araştırmacıya ait olabilecek bir isim, olgu olarak sunulmak yerine olası eşleşme olarak etiketlenir. |
-| **Geri çekme ve durumu kontrol et** | Asta/Scite'ın geri çekme rozetleri örnek alınarak: makaleyi OpenAlex'te çözer (`is_retracted`, `pull_notice_works`) ve Crossref'in `updates`/`update-type` bildirimleriyle çapraz kontrol eder; ardından geri çekmeleri, düzeltmeleri, errata ve endişe bildirimlerini bağlantılarıyla raporlar. Bir kaynakta kayıt yoksa tahmin etmek yerine bunu söyler. |
+| **Düzeltme ve geri çekmeleri kontrol et** | Asta/Scite'ın geri çekme rozetleri örnek alınarak: makaleyi OpenAlex'te çözer (`is_retracted`, `pull_notice_works`) ve Crossref'in `updates`/`update-type` bildirimleriyle çapraz kontrol eder; ardından geri çekmeleri, düzeltmeleri, errata ve endişe bildirimlerini bağlantılarıyla raporlar. Bir kaynakta kayıt yoksa tahmin etmek yerine bunu söyler. |
 | **Atıf ve BibTeX al** | arXiv'de resmi BibTeX'i `arxiv.org/bibtex/<id>` adresinden çeker. Bir DOI yönlendirmesinde `doi.org` içerik pazarlığını kullanır. Diğer yerlerde girdiyi görünen metaverilerden kurar ve çekildiğini değil türetildiğini belirtir. |
 | **İlgili ve atıf yapan makaleleri bul** | Semantic Scholar'ın atıf ve kaynak uç noktaları; bağlantılarla gruplanmış ve her çalışmanın nasıl ilişkili olduğuna dair tek satırla. |
-| **Kod ve veri setlerini bul** | Önce sayfa üstü bağlantılar: GitHub, Papers with Code, Hugging Face, ek arşivler; sonra arXiv id'siyle Papers with Code API'si. Her bağlantı raporlanmadan önce makaleye karşı kontrol edilir. |
+| **Kod ve veri kümelerini bul** | Önce sayfa üstü bağlantılar: GitHub, Papers with Code, Hugging Face, ek arşivler; sonra arXiv id'siyle Papers with Code API'si. Her bağlantı raporlanmadan önce makaleye karşı kontrol edilir. |
 
 Araştırmacı profil sayfaları **Bu araştırmacıyı özetle** alır: göründüğü haliyle kurum, alanlar, h-index ve toplam atıflar, en çok atıf alan makaleler ve aynı OpenAlex/Scholar/X/LinkedIn profil bağlantıları. Bir Google Scholar arama sayfası **Bu arama sonuçlarını sırala** alır; ön baskı ve dergi kopyalarını birleştirir ve önce ne okunacağını önerir.
 
@@ -110,6 +112,6 @@ Her makale işlemi Ask modunda çalışır. Hiçbir şey giriş yapmaz, takip et
 
 ## Kullanılabilirlik
 
-İlk makale işlemleri Chrome ve Firefox için WebBrain 50.9.0 ile yayınlandı. **Geri çekme ve durumu kontrol et** 50.10.0 veya sonrası gerektiriyor. #335'in bilimsel kısmı aşamalarla geldi: tespit ve ilk makale işlemleri [PR #728](https://github.com/esokullu/webbrain/pull/728)'de, sosyal ve X bağlantılarıyla OpenAlex-önce yazar araması [PR #730](https://github.com/esokullu/webbrain/pull/730)'da ve daha geniş yayıncı kapsamıyla geri çekme ve durum kontrolü [PR #731](https://github.com/esokullu/webbrain/pull/731)'de. #335'in Stripe kısmı ayrıca ele alınıyor.
+İlk makale işlemleri Chrome ve Firefox için WebBrain 50.9.0 ile yayınlandı. **Düzeltme ve geri çekmeleri kontrol et** 50.10.0 veya sonrası gerektiriyor. #335'in bilimsel kısmı aşamalarla geldi: tespit ve ilk makale işlemleri [PR #728](https://github.com/esokullu/webbrain/pull/728)'de, sosyal ve X bağlantılarıyla OpenAlex-önce yazar araması [PR #730](https://github.com/esokullu/webbrain/pull/730)'da ve daha geniş yayıncı kapsamıyla geri çekme ve durum kontrolü [PR #731](https://github.com/esokullu/webbrain/pull/731)'de. #335'in Stripe kısmı ayrıca ele alınıyor.
 
 Eğer tarayıcıda makale okuyorsanız, baloncuk sırası artık sonunda odayı okumuş gibi hissettirmeli.
