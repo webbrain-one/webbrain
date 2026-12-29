@@ -551,6 +551,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       const page = await browser.newPage({ viewport: { width: 380, height: 600 } });
       await page.setContent(`<style>${read(build, 'styles/sidepanel.css')}</style>${queueMarkup}<textarea id="user-input"></textarea><button id="btn-send"></button>`);
       await page.addScriptTag({ content: `(() => {
+        ${unexport(read(build, 'src/ui/research-prompts.js'))}
         ${unexport(read(build, 'src/context-menu-storage.js'))}
         ${unexport(read(build, 'src/ui/context-menu-prompts.js'))}
         const STRINGS = ${JSON.stringify(en)};

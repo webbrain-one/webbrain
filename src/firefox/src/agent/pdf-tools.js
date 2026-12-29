@@ -22,6 +22,7 @@
  * additional context.
  */
 
+import { extractPdfTextFromBytes } from './pdf-text.js';
 import {
   validateFetchUrl,
   registrableDomain,
@@ -259,10 +260,6 @@ export async function fetchPdfBytes(url, {
  * having to render every page to PNG ourselves.
  */
 export async function extractPdfText(url, opts = {}, ctx = {}) {
-  const fromPage = Math.max(1, Math.floor(opts.fromPage || 1));
-  const requestedTo = opts.toPage ? Math.floor(opts.toPage) : fromPage + 49;
-  const maxChars = Math.max(1000, Math.floor(opts.maxChars || 50000));
-
   const allowLocal = getAllowLocalNetwork();
   const attachCookies = (await pdfFetchCredentials(url, ctx?.tabId ?? opts.tabId)) === 'include';
 
@@ -271,93 +268,17 @@ export async function extractPdfText(url, opts = {}, ctx = {}) {
     attachCookies,
   });
   // PDF.js transfers the input buffer to its worker, which detaches the
-  // caller's Uint8Array (its length becomes 0). Capture the length and the
+  // caller's Uint8Array (its length becomes 0). Preserve the
   // optional Claude document copy before getDocument(); reading `bytes`
   // afterwards would report 0 bytes and attach an empty document.
-  const byteLength = bytes.length;
-  const passthrough = opts.includeDocument === true && byteLength <= PDF_PASSTHROUGH_MAX_BYTES
+  const passthrough = opts.includeDocument === true && bytes.length <= PDF_PASSTHROUGH_MAX_BYTES
     ? bytes.slice()
     : null;
   const pdfjs = await getPdfjs();
 
-  const loadingTask = pdfjs.getDocument({
-    data: bytes,
-    // Suppress pdfjs's noisy console.warn for "non-embedded font fallback" etc.
-    // We surface real errors via the catch below.
-    verbosity: 0,
-  });
-  const pdf = await loadingTask.promise;
-
-  const totalPages = pdf.numPages;
-  const startPage = Math.min(fromPage, totalPages);
-  const endPage = Math.min(totalPages, Math.max(startPage, requestedTo));
-
-  // Best-effort title from the document's metadata dictionary.
-  let title = '';
-  try {
-    const meta = await pdf.getMetadata();
-    title = meta?.info?.Title || '';
-  } catch { /* ignore */ }
-
-  const pages = [];
-  let charCount = 0;
-  let truncated = false;
-  // Last page actually read, so the truncation notice's "read more with
-  // fromPage" advice resolves to a page that was really covered. Reporting
-  // `endPage` after an early `break` would make a caller resume past the
-  // unread pages and silently lose them.
-  let lastRead = startPage - 1;
-
-  for (let i = startPage; i <= endPage; i++) {
-    const page = await pdf.getPage(i);
-    const content = await page.getTextContent();
-
-    // pdfjs returns text items as a flat array with positional info.
-    // For LLM consumption we just join them with spaces — preserving
-    // exact layout would be more accurate but blows the token budget.
-    const pageText = content.items
-      .map((item) => (item && typeof item.str === 'string' ? item.str : ''))
-      .join(' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-
-    if (charCount + pageText.length > maxChars) {
-      const remaining = Math.max(0, maxChars - charCount);
-      pages.push(pageText.slice(0, remaining) + '… [page truncated, use read_pdf with fromPage to read more]');
-      lastRead = i;
-      truncated = true;
-      break;
-    }
-
-    pages.push(pageText);
-    charCount += pageText.length;
-    lastRead = i;
-
-    // Free per-page resources — pdfjs caches aggressively otherwise.
-    page.cleanup?.();
-  }
-
-  // Heuristic: <100 chars across the whole requested range almost certainly
-  // means the pages are scanned images with no text layer. Tell the model.
-  const hasExtractableText = pages.join('\n').length > 100;
-
-  return {
-    success: true,
-    title,
-    totalPages,
-    fromPage: startPage,
-    toPage: lastRead,
-    pageCount: pages.length,
-    pages,
-    hasExtractableText,
-    truncated,
-    byteLength,
-    // The pre-parse copy is kept on `_pdfBytes` for the Tier 2 Claude
-    // passthrough path; the read_pdf handler strips it before the result
-    // is stringified so the LLM doesn't see ~1 MB of base64 nonsense in
-    // the tool result text.
-    ...(passthrough ? { _pdfBytes: passthrough } : {}),
-  };
+  const result = await extractPdfTextFromBytes(pdfjs, bytes, opts);
+  if (passthrough) result._pdfBytes = passthrough;
+  return result;
 }
 
 /**

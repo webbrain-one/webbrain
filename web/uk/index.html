@@ -2460,10 +2460,16 @@
     .use-cases-section svg { flex: none; }
     .interactive-cases {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       column-gap: 24px;
       margin-top: 12px;
       list-style: none;
+    }
+    @media (max-width: 1040px) {
+      .interactive-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .interactive-cases { grid-template-columns: minmax(0, 1fr); }
     }
     .interactive-cases a {
       display: grid;
@@ -5877,6 +5883,11 @@
     <li><a href="/ai-grocery-shopping/uk/">
       <strong>Від задуму страви до кошика з продуктами</strong>
       <span dir="auto">Walmart · Getir</span>
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+    </a></li>
+    <li><a href="/ai-research-assistant/uk/">
+      <strong>Читайте статті. Перевіряйте твердження. Досліджуйте докази.</strong>
+      <span dir="auto">arXiv · PubMed</span>
       <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
     </a></li>
   </ul>

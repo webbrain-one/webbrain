@@ -1868,15 +1868,60 @@
           "sources": "[alphaXiv li ser Chrome Web Store](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [Derbarê alphaXiv](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
         }
       ],
-      "featuredGuide": "trace-news-sources",
       "intent": "Alîkara lêkolînê ya AI",
       "title": "Alîkareke lêkolînê ya AI ji bo gotar, pêş-çap û PDF-an",
+      "headline": "Gotaran bixwîne. Îdîayan bipişkîne. Li pey delîlan biçe.",
       "metaTitle": "Alîkara Lêkolînê ya AI ji bo Gotar, PDF û Jêderan | WebBrain",
-      "metaDescription": "Gotaran bixwîne, agahdariyên paşvekişandinê kontrol bike û di geroka xwe de BibTeX bistîne. WebBrain bi Moonlight re ji bo xwendina PDF û bi Citeasy re ji bo jêderan bide ber hev.",
-      "lede": "Gotarekê li ser arXiv an PubMed veke. Bipirse ka nivîskaran çawa encam pîvane, li sererastkirinan bigere û ji bo notên xwe jêderekê bistîne. WebBrain bi modela herêmî an ewrê ya bijarteya te di panela kêlekê de dixebite.",
+      "metaDescription": "Li ser arXiv an PubMed gotarekê veke. Di gerokê de bi /paper kurteya wê bistîne an bi /lit li gorî mijar an nivîskar li lêkolînan bigere.",
+      "lede": "Li ser arXiv an PubMed gotarekê veke. Di gerokê de bi `/paper` kurteya wê bistîne an bi `/lit` li gorî mijar an nivîskar li lêkolînan bigere.",
       "media": {
-        "type": "use-case",
-        "slug": "summarize-pubchem-compounds"
+        "type": "video",
+        "src": "/assets/pubmed-retraction.mp4",
+        "poster": "/assets/pubmed-retraction.jpg",
+        "caption": "[PubMed · PMID 9500320](https://pubmed.ncbi.nlm.nih.gov/9500320/) · `/paper --status` · 30 çirke · binnivîsa Îngilîzî"
+      },
+      "commands": {
+        "title": "Van fermanan biceribîne",
+        "sites": "arXiv · PubMed",
+        "intro": "Li ser arXiv gotara [Attention Is All You Need](https://arxiv.org/abs/1706.03762v7) veke û fermanekê di panela kêlekê ya WebBrain de bizeliqîne.",
+        "note": "Bersivên hişmendiya çêkirî bi beşên jêgirtî re bide ber hev. Hin çavkanî tenê kurteyê nîşan didin.",
+        "sources": {
+          "title": "WebBrain li ku derê li delîlan digere?",
+          "papers": "Nivîsa gotarê",
+          "search": "Lêgerîna wêjeya zanistî",
+          "notices": "Daxuyaniyên weşanger",
+          "code": "Kod û dane",
+          "privacy": "Tevî ku model herêmî ye jî, WebBrain dikare peyvên lêgerînê û nasnameyên giştî yên gotaran ji îndeksên lêkolînê re bişîne."
+        },
+        "copy": "Kopî bike",
+        "copied": "Hat kopîkirin",
+        "fallback": "Ji bo kopîkirinê nivîsê hilbijêre",
+        "items": [
+          {
+            "command": "/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE",
+            "description": "Ma çavkaniya jêgirtî piştgiriya îdîayê dike? Beşa orîjînal bipişkîne."
+          },
+          {
+            "command": "/paper --review",
+            "description": "Rêbazan binirxîne û li xalên lawaz bigere."
+          },
+          {
+            "command": "/paper --compare https://arxiv.org/abs/1705.03122v2",
+            "description": "Encamên wergerê bi yên gotareke din re bide ber hev."
+          },
+          {
+            "command": "/paper --audit",
+            "description": "Koda li girêdanê bêyî ku wê bixebitînî bi gotarê re bide ber hev."
+          },
+          {
+            "command": "/paper --replicate",
+            "description": "Fêr bibe ku ji bo dubarekirina encaman kîjan hûrgilî pêwîst in."
+          },
+          {
+            "command": "/lit vision transformers",
+            "description": "Li gotarên der barê Vision Transformer de bigere. Ji bo lêgerîna li gorî nivîskar `/lit --author Ashish Vaswani` biceribîne."
+          }
+        ]
       },
       "steps": [
         {
@@ -1889,7 +1934,7 @@
         },
         {
           "title": "Beriya ku tu jêder bikî",
-          "body": "**Paşvekişandin û rewşê kontrol bike** bi kar bîne, paşê **Jêder û BibTeX bistîne**. Sernav, nivîskar û DOI li gorî guhertoya ku te xwendiye piştrast bike."
+          "body": "**Vekişandin û sererastkirinan kontrol bike** bi kar bîne, paşê **Jêder û BibTeX bistîne**. Sernav, nivîskar û DOI li gorî guhertoya ku te xwendiye piştrast bike."
         }
       ],
       "capabilities": [
@@ -1942,7 +1987,7 @@
           "a": "Erê. Nivîsê li ser rûpeleke ku sernav, nivîskar û sala weşanê dide hilbijêre. Ji bo kopîkirina pêşnûmeya jêderê Zêdetir… → Kopî bike û tomar bike hilbijêre. Beriya bikaranînê nav, dîrok û formatê li gorî resenê kontrol bike."
         },
         {
-          "q": "Kîjan malper çar kiryarên gotarê yên zêde nîşan didin?",
+          "q": "Kîjan malper kiryarên zêde yên gotarê nîşan didin?",
           "a": "Li ser gotarên kesane yên li alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar û malperên weşanxaneyên piştgirîkirî li wan binêre. URL-ya rûpelê girîng e. Encamên Google Scholar, tomarên ceribandinan û PDF-ên asayî xwedî menûyên cuda ne."
         }
       ],

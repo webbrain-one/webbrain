@@ -1848,15 +1848,60 @@
         }
       ],
       "slug": "ai-research-assistant",
-      "featuredGuide": "trace-news-sources",
       "intent": "AI リサーチアシスタント",
       "title": "論文、プレプリント、PDF のための AI リサーチアシスタント",
+      "headline": "論文を読み、主張を検討し、根拠をたどる。",
       "metaTitle": "論文、PDF、引用のための AI リサーチアシスタント | WebBrain",
-      "metaDescription": "ブラウザで論文を読み、撤回通知を確認し、BibTeX を取得。PDF 読解での Moonlight との比較、引用での Citeasy との比較も。",
-      "lede": "arXiv や PubMed で論文を開きましょう。著者が結果をどう測ったかを尋ね、訂正を探し、メモ用の引用を取得——WebBrain はサイドパネルで、ローカルでもクラウド、あなたのモデル選択で動きます。",
+      "metaDescription": "arXiv や PubMed で論文を開きます。ブラウザで /paper を使って要約したり、/lit でテーマや著者から文献を探したりできます。",
+      "lede": "arXiv や PubMed で論文を開きます。ブラウザで `/paper` を使って要約したり、`/lit` でテーマや著者から文献を探したりできます。",
       "media": {
-        "type": "use-case",
-        "slug": "summarize-pubchem-compounds"
+        "type": "video",
+        "src": "/assets/pubmed-retraction.mp4",
+        "poster": "/assets/pubmed-retraction.jpg",
+        "caption": "[PubMed · PMID 9500320](https://pubmed.ncbi.nlm.nih.gov/9500320/) · `/paper --status` · 30 秒 · 英語字幕"
+      },
+      "commands": {
+        "title": "コマンドを試す",
+        "sites": "arXiv · PubMed",
+        "intro": "arXiv で [Attention Is All You Need](https://arxiv.org/abs/1706.03762v7) を開き、WebBrain のサイドパネルにコマンドを貼り付けてください。",
+        "note": "AI の回答を引用元の記述と照らし合わせてください。抄録しか読めない場合もあります。",
+        "sources": {
+          "title": "WebBrain が根拠を探す場所",
+          "papers": "論文の本文",
+          "search": "文献検索",
+          "notices": "出版社の告知",
+          "code": "コードとデータ",
+          "privacy": "ローカルモデルを使っていても、WebBrain は検索語や公開されている論文の識別子を学術文献データベースに送信する場合があります。"
+        },
+        "copy": "コピー",
+        "copied": "コピーしました",
+        "fallback": "テキストを選択してコピーしてください",
+        "items": [
+          {
+            "command": "/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE",
+            "description": "引用元は主張を裏付けていますか？原文の該当箇所を確認しましょう。"
+          },
+          {
+            "command": "/paper --review",
+            "description": "研究方法を検討し、弱点を探します。"
+          },
+          {
+            "command": "/paper --compare https://arxiv.org/abs/1705.03122v2",
+            "description": "別の論文と翻訳結果を比較します。"
+          },
+          {
+            "command": "/paper --audit",
+            "description": "リンク先のコードを実行せずに論文の記述と照合します。"
+          },
+          {
+            "command": "/paper --replicate",
+            "description": "結果の再現に必要な情報を確認します。"
+          },
+          {
+            "command": "/lit vision transformers",
+            "description": "Vision Transformer の論文を探します。著者で検索するには `/lit --author Ashish Vaswani` をお試しください。"
+          }
+        ]
       },
       "steps": [
         {
@@ -1869,7 +1914,7 @@
         },
         {
           "title": "引用する前に",
-          "body": "**Check retraction & status** を使い、続いて **Get citation & BibTeX**。タイトル・著者・DOI が、読んだ版と一致するか確認してください。"
+          "body": "**撤回と訂正を確認** を使い、続いて **引用情報とBibTeXを取得**。タイトル・著者・DOI が、読んだ版と一致するか確認してください。"
         }
       ],
       "capabilities": [
@@ -1922,7 +1967,7 @@
           "a": "はい。タイトル・著者・出版年のそろうページでテキストを選択し、その他… → コピーと保存 で引用の下書きをコピーできます。使う前に、名前・日付・書式を原文と照合してください。"
         },
         {
-          "q": "論文向けの追加機能4つはどのサイトで使えますか？",
+          "q": "論文向けの追加機能はどのサイトで使えますか？",
           "a": "alphaXiv、arXiv、bioRxiv、medRxiv、PubMed、PubMed Central、Europe PMC、PLOS、Semantic Scholar、対応する出版社のサイトで個別の論文を開いてください。メニューはページのURLによって変わります。Google Scholar の検索結果、臨床試験の登録情報、通常のPDFには別のメニューが表示されます。"
         }
       ],

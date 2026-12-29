@@ -1848,15 +1848,60 @@
         }
       ],
       "slug": "ai-research-assistant",
-      "featuredGuide": "trace-news-sources",
       "intent": "Assistente de pesquisa com IA",
       "title": "Um assistente de pesquisa com IA para artigos, preprints e PDFs",
+      "headline": "Leia artigos. Confira as afirmações. Siga as evidências.",
       "metaTitle": "Assistente de Pesquisa com IA para Artigos, PDFs e Citações | WebBrain",
-      "metaDescription": "Leia artigos, confira avisos de retratação e obtenha BibTeX no seu navegador. Compare o WebBrain com o Moonlight para leitura de PDFs e com o Citeasy para citações.",
-      "lede": "Abra um artigo no arXiv ou no PubMed. Pergunte como os autores mediram o resultado, procure correções e obtenha uma citação para suas anotações. O WebBrain funciona no painel lateral com o modelo local ou em nuvem que você escolher.",
+      "metaDescription": "Abra um artigo no arXiv ou no PubMed. Use /paper para resumi-lo ou /lit para buscar estudos por tema ou autor no navegador.",
+      "lede": "Abra um artigo no arXiv ou no PubMed. Use `/paper` para resumi-lo ou `/lit` para buscar estudos por tema ou autor no navegador.",
       "media": {
-        "type": "use-case",
-        "slug": "summarize-pubchem-compounds"
+        "type": "video",
+        "src": "/assets/pubmed-retraction.mp4",
+        "poster": "/assets/pubmed-retraction.jpg",
+        "caption": "[PubMed · PMID 9500320](https://pubmed.ncbi.nlm.nih.gov/9500320/) · `/paper --status` · 30 seg · Legendas em inglês"
+      },
+      "commands": {
+        "title": "Experimente os comandos",
+        "sites": "arXiv · PubMed",
+        "intro": "Abra [Attention Is All You Need](https://arxiv.org/abs/1706.03762v7) no arXiv e cole um comando no painel lateral do WebBrain.",
+        "note": "Confira as respostas da IA nos trechos citados. Algumas fontes mostram apenas o resumo.",
+        "sources": {
+          "title": "Onde o WebBrain busca evidências",
+          "papers": "Texto dos artigos",
+          "search": "Busca bibliográfica",
+          "notices": "Avisos editoriais",
+          "code": "Código e dados",
+          "privacy": "Mesmo com um modelo local, o WebBrain pode enviar termos de busca e identificadores públicos dos artigos a índices acadêmicos."
+        },
+        "copy": "Copiar",
+        "copied": "Copiado",
+        "fallback": "Selecione o texto para copiar",
+        "items": [
+          {
+            "command": "/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE",
+            "description": "A fonte citada sustenta a afirmação? Confira o trecho original."
+          },
+          {
+            "command": "/paper --review",
+            "description": "Analise os métodos e procure possíveis pontos fracos."
+          },
+          {
+            "command": "/paper --compare https://arxiv.org/abs/1705.03122v2",
+            "description": "Compare os resultados de tradução com os de outro artigo."
+          },
+          {
+            "command": "/paper --audit",
+            "description": "Compare o código indicado no link com o artigo sem executá-lo."
+          },
+          {
+            "command": "/paper --replicate",
+            "description": "Descubra de quais informações você precisaria para reproduzir os resultados."
+          },
+          {
+            "command": "/lit vision transformers",
+            "description": "Busque artigos sobre transformers de visão. Para pesquisar por autor, experimente `/lit --author Ashish Vaswani`."
+          }
+        ]
       },
       "steps": [
         {
@@ -1869,7 +1914,7 @@
         },
         {
           "title": "Antes de citar",
-          "body": "Use **Check retraction & status** e depois **Get citation & BibTeX**. Confira título, autores e DOI comparando com a versão que você leu."
+          "body": "Use **Verificar retratações e correções** e depois **Obter referência e BibTeX**. Confira título, autores e DOI comparando com a versão que você leu."
         }
       ],
       "capabilities": [
@@ -1922,7 +1967,7 @@
           "a": "Sim. Selecione um texto em uma página que forneça título, autor e ano de publicação. Escolha Mais… → Copiar e salvar para copiar um rascunho de citação. Confira nomes, datas e formatação comparando com o original antes de usar."
         },
         {
-          "q": "Quais sites oferecem as quatro ações extras para artigos científicos?",
+          "q": "Quais sites oferecem ações extras para artigos científicos?",
           "a": "Elas aparecem nas páginas de artigos individuais no alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar e nos sites de editoras compatíveis. O menu depende da URL da página. Os resultados do Google Scholar, os registros de ensaios clínicos e os PDFs comuns têm outros menus."
         }
       ],

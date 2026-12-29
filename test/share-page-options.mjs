@@ -29,7 +29,9 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await page.setContent('<div id="recommendations" class="recommended-actions-list"></div>');
     await page.addStyleTag({ content: await read('styles/sidepanel.css') });
     const panel = await read('src/ui/sidepanel.js');
-    const source = panel.slice(panel.indexOf('function videoDownloadControl('), panel.indexOf('// After restoring innerHTML the copy buttons'));
+    const { isResearchAction } = await import(root + 'src/ui/research-sources.js');
+    const source = isResearchAction.toString() + '\n'
+      + panel.slice(panel.indexOf('function videoDownloadControl('), panel.indexOf('// After restoring innerHTML the copy buttons'));
     await page.evaluate(({ info, action, source }) => {
       const panelApi = { tabs: { get: async () => ({ url: window.activeUrl }) } };
       window.chrome = window.browser = panelApi;
