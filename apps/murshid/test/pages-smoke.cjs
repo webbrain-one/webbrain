@@ -2,6 +2,7 @@
 
 // Called by workspace-smoke after choosing the Arc layout in a fresh profile.
 const assert = require('node:assert/strict');
+const { once } = require('node:events');
 
 module.exports = async function checkPages({ ctx, w, base, waitFor }) {
   const original = w.activeTab;
@@ -11,6 +12,7 @@ module.exports = async function checkPages({ ctx, w, base, waitFor }) {
   const loaded = (url) => waitFor(() => settings.wc.getURL().startsWith(url) && !settings.wc.isLoading(), url);
   await loaded('murshid://settings/');
   await waitFor(() => run("document.getElementById('language').options.length > 0"), 'settings loaded');
+  assert.equal(await run('typeof window.murshid.easelWatchNotes'), 'undefined');
   if (ctx.blood.engine) {
     await run("document.getElementById('blood-origin').value = 'https://example.com'");
     await run("document.querySelector('#blood-form button').click()");
@@ -63,6 +65,38 @@ module.exports = async function checkPages({ ctx, w, base, waitFor }) {
     document.querySelector('a[href="murshid://easel"]').click();
   })()`);
   await loaded('murshid://easel/');
+  await waitFor(() => run("document.getElementById('easel-dialog').open"), 'empty profile asks for a board');
+  assert.equal(await run("document.getElementById('easel-notes').hidden"), true);
+  const newTab = w.addTab({ url: ctx.newTabUrl() });
+  const source = expr => newTab.wc.executeJavaScript(expr);
+  await waitFor(() => !newTab.wc.isLoading() && source('!!document.querySelector(".taskBoxInput")'), 'WebBrain new tab');
+  await source("localStorage.setItem('notesEnabled', 'true'); localStorage.setItem('notesPinned', 'true')");
+  const pinned = once(newTab.wc, 'did-finish-load');
+  newTab.wc.reload();
+  await pinned;
+  await waitFor(() => !newTab.wc.isLoading() && source('!!document.querySelector(".notesContainer textarea")'), 'pinned notes');
+  const typeNotes = text => source(`(() => {
+    const input = document.querySelector('.notesContainer textarea');
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(input, ${JSON.stringify(text)});
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  })()`);
+  const sample = 'İstanbul 🌍\n<b>plain text</b>';
+  const readNotes = () => run("document.getElementById('easel-notes-text').textContent");
+  await typeNotes(sample);
+  await waitFor(async () => await readNotes() === sample, 'live new tab note');
+  assert.equal(await run("document.getElementById('easel-notes-text').childElementCount"), 0);
+  await w.closeTab(newTab);
+  w.selectTab(settings);
+  const reloaded = once(settings.wc, 'did-finish-load');
+  settings.wc.reload();
+  await reloaded;
+  await waitFor(() => !settings.wc.isLoading() && run("!document.getElementById('easel-notes').hidden"), 'note after reload');
+  assert.equal(await readNotes(), sample);
+  assert.equal(await run("document.getElementById('easel-dialog').open"), false);
+  assert.equal(ctx.easels.list().length, 0, 'viewing the note creates no board');
+  await click('easel-copy-notes');
+  await click('easel-cancel');
+  await click('easel-new');
   const createBoard = async title => {
     await waitFor(() => run("document.getElementById('easel-dialog').open"), 'name prompt');
     assert.equal(await run("document.getElementById('easel-create').disabled"), true);
@@ -79,6 +113,7 @@ module.exports = async function checkPages({ ctx, w, base, waitFor }) {
 
   await waitFor(() => run("document.getElementById('easel-select').value"), 'easel loaded');
   const board = ctx.easels.get(await run("document.getElementById('easel-select').value"));
+  assert.equal(board.items.length, 0, 'cancelling the copy leaves a new board empty');
   await click('easel-add-note');
   await click('easel-draw-toggle');
   const ink = await run(`(() => {
@@ -115,9 +150,28 @@ module.exports = async function checkPages({ ctx, w, base, waitFor }) {
   await createBoard('Second board');
   await waitFor(() => run("document.getElementById('easel-select').options.length === 2"), 'second board loaded');
   assert.equal(board.items.length, 3, 'new board preserves earlier unsaved changes');
+  await click('easel-copy-notes');
+  const second = ctx.easels.get(await run("document.getElementById('easel-select').value"));
+  await waitFor(() => second.items[0]?.text === sample, 'copied card saved');
+  const reader = ctx.easelNotes;
+  const sibling = w.addTab({ url: 'murshid://easel/', active: false });
+  await waitFor(async () => !sibling.wc.isLoading() && await sibling.wc.executeJavaScript(
+    "document.getElementById('easel-notes-text')?.textContent") === sample, 'second Easel shows the same note');
+  assert.equal(reader.clients.size, 2, 'both Easels share the profile reader');
+  await w.closeTab(sibling);
+  await waitFor(() => reader.clients.size === 1, 'closing one Easel keeps the other subscribed');
+  const other = w.addTab({ url: ctx.newTabUrl(), active: false });
+  await waitFor(() => !other.wc.isLoading() && other.wc.executeJavaScript('!!document.querySelector(".taskBoxInput")'), 'another new tab');
+  await other.wc.executeJavaScript("['notes', 'notesEnabled', 'notesPinned'].forEach(key => localStorage.removeItem(key))");
+  await waitFor(() => run("document.getElementById('easel-notes').hidden"), 'cleared note disappears');
+  assert.equal(second.items.length, 1);
+  assert.equal(second.items[0].text, sample, 'clearing the scratchpad preserves an explicit copy');
+  assert.equal(board.items.length, 3);
+  await w.closeTab(other);
   await w.closeTab(fixture);
   settings.load('http://127.0.0.1:1/');
   await loaded('murshid://error/');
+  assert.equal(ctx.easelNotes, null, 'leaving the last Easel releases the notes reader');
   await click('new-tab');
   await loaded(ctx.newTabUrl());
   await w.closeTab(settings);

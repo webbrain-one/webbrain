@@ -459,6 +459,8 @@ module.exports = {
   'page.easel.nameError': 'აირჩიეთ უნიკალური სახელი ნაგულისხმევის ნაცვლად.',
   'page.easel.new': 'ახალი Easel',
   'page.easel.addNote': 'შენიშვნის დამატება',
+  'page.easel.newTabNotes': 'ახალი ჩანართის შენიშვნები',
+  'page.easel.copyNotes': 'დაფაზე კოპირება',
   'page.easel.captureTab': 'ღია ჩანართის ანაბეჭდი',
   'page.easel.captureFailed': 'ჩანართის ანაბეჭდი ვერ მოხერხდა. გახსენით ვებ-გვერდი ამ ფანჯარაში და ხელახლა სცადეთ.',
   'page.easel.draw': 'ხაზვით',

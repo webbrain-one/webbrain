@@ -37,6 +37,12 @@ if (typeof location !== 'undefined' && location.protocol === 'murshid:' && windo
     boostSave: (data) => ipcRenderer.invoke('murshid-page', 'boostSave', data),
     boostRemove: (host) => ipcRenderer.invoke('murshid-page', 'boostRemove', host),
     easelList: () => ipcRenderer.invoke('murshid-page', 'easelList'),
+    ...(location.hostname === 'easel' && ['/', '/easel.html'].includes(location.pathname) && {
+      easelWatchNotes: (update) => {
+        ipcRenderer.on('easel-notes', (_event, text) => update(text));
+        return ipcRenderer.invoke('murshid-page', 'easelWatchNotes');
+      },
+    }),
     easelGet: (id) => ipcRenderer.invoke('murshid-page', 'easelGet', id),
     easelCreate: (title) => ipcRenderer.invoke('murshid-page', 'easelCreate', title),
     easelSave: (id, patch) => ipcRenderer.invoke('murshid-page', 'easelSave', id, patch),

@@ -469,6 +469,8 @@ module.exports = {
   'page.easel.nameError': 'יש לבחור שם ייחודי שונה מברירת המחדל.',
   'page.easel.new': 'Easel חדש',
   'page.easel.addNote': 'הוסף הערה',
+  'page.easel.newTabNotes': 'הערות מהכרטיסייה החדשה',
+  'page.easel.copyNotes': 'העתקה ללוח',
   'page.easel.captureTab': 'צלם לשונית פתוחה',
   'page.easel.captureFailed': 'צילום הלשונית נכשל. יש לפתוח אתר בחלון הזה ולנסות שוב.',
   'page.easel.draw': 'צייר',

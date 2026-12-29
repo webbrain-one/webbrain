@@ -473,6 +473,8 @@ module.exports = {
   'page.easel.nameError': 'Choose a unique name other than the default.',
   'page.easel.new': 'New Easel',
   'page.easel.addNote': 'Add note',
+  'page.easel.newTabNotes': 'New tab notes',
+  'page.easel.copyNotes': 'Copy to board',
   'page.easel.captureTab': 'Capture open tab',
   'page.easel.captureFailed': 'Could not capture a tab. Open a website in this window and try again.',
   'page.easel.draw': 'Draw',

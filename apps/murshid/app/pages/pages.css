@@ -199,7 +199,22 @@ textarea { width: 100%; font-family: ui-monospace, "Cascadia Code", Consolas, mo
 #blood-sites small { font-size: inherit; }
 #blood-version { color: var(--muted); font-weight: 400; }
 
+#easel-notes {
+  display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: start;
+  margin-bottom: 20px; padding: 14px 18px; background: var(--panel);
+  border: 1px solid var(--line); border-inline-start: 3px solid var(--gold); border-radius: 12px;
+}
+#easel-notes details { flex: 1 1 320px; min-width: 0; }
+#easel-notes summary { font-weight: 600; cursor: pointer; }
+#easel-notes summary::marker { color: var(--gold); }
+#easel-notes-text {
+  margin-top: 6px; max-height: 8em; overflow: auto;
+  white-space: pre-wrap; overflow-wrap: anywhere; unicode-bidi: plaintext;
+}
+#easel-copy-notes { height: auto; min-height: 32px; padding: 4px 14px; font-size: 13px; }
 .easel-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+.easel-toolbar:has(#easel-title:disabled) > :not(#easel-new),
+.easel-toolbar:has(#easel-title:disabled) ~ #easel-stage { display: none; }
 #recently-closed { padding: 0 0 16px; border-bottom: 1px solid var(--line); scroll-margin-top: 40px; }
 #recently-closed summary { cursor: pointer; font-weight: 600; }
 #closed-count { color: var(--muted); font-weight: 400; }

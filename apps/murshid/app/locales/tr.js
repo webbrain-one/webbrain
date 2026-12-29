@@ -454,6 +454,8 @@ module.exports = {
   'page.easel.nameError': 'Varsayılan addan farklı, kullanılmayan bir ad seçin.',
   'page.easel.new': 'Yeni Easel',
   'page.easel.addNote': 'Not ekle',
+  'page.easel.newTabNotes': 'Yeni sekme notları',
+  'page.easel.copyNotes': 'Kart olarak ekle',
   'page.easel.captureTab': 'Açık sekmeyi yakala',
   'page.easel.captureFailed': 'Sekme görüntüsü alınamadı. Bu pencerede bir web sitesi açıp tekrar deneyin.',
   'page.easel.draw': 'Çiz',

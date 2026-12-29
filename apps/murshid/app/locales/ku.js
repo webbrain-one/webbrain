@@ -440,6 +440,8 @@ module.exports = {
   'page.easel.nameError': 'Navekî yekta ji navê standard cuda hilbijêre.',
   'page.easel.new': 'Easel-a nû',
   'page.easel.addNote': 'Nîşe zêde bike',
+  'page.easel.newTabNotes': 'Nîşeyên taba nû',
+  'page.easel.copyNotes': 'Li ser panelê kopî bike',
   'page.easel.captureTab': 'Tab-a vebe gire',
   'page.easel.captureFailed': 'Tab nehat girtin. Di vî paceyî de malperkarek veke û dîsa biceribîne.',
   'page.easel.draw': 'Xêz bike',

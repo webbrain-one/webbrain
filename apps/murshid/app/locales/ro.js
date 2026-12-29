@@ -472,6 +472,8 @@ module.exports = {
   'page.easel.nameError': 'Alege un nume unic, diferit de cel implicit.',
   'page.easel.new': 'Easel nou',
   'page.easel.addNote': 'Adaugă notă',
+  'page.easel.newTabNotes': 'Notițe din fila nouă',
+  'page.easel.copyNotes': 'Copiază pe panou',
   'page.easel.captureTab': 'Captează fila deschisă',
   'page.easel.captureFailed': 'Nu s-a putut capta o filă. Deschide un site în această fereastră și încearcă din nou.',
   'page.easel.draw': 'Desenează',
