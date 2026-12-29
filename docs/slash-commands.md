@@ -13,6 +13,17 @@ to browse, Tab to complete, and Enter to submit a complete command. Escape
 closes the suggestions. Type `/help` for a clickable list or try
 `/workflow --help` for one command. Start an option with `--` to see matches.
 
+Both inputs support the [research commands](#research-commands) in Ask mode.
+On an arXiv paper, try `/paper --verify` with a highlighted citation or type
+`/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE` on the
+[example paper](https://arxiv.org/abs/1706.03762v7). You can leave out the
+page number. Expand **Public sources opened** under the reply to jump to
+the matching PDF pages when WebBrain finds them.
+
+Use `/lit vision transformers` to search from either input without sharing
+the active page with the search. Remove attachments before running a
+research command. In a selection-only chat, start a new chat first.
+
 During a task, click **View chat** to see the conversation. You can use
 `/progress`, `/scratchpad`, `/memory`, `/schedule --list`, `/workflow`,
 `/teach` or `/help` without interrupting the task. A pending question stays

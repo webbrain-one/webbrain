@@ -10,6 +10,7 @@ import { fixtureControlEffectReading, fixtureFollowStateReading, fixtureHomeInst
  */
 
 import { strict as assert } from 'node:assert';
+import { RESEARCH_COMMANDS } from '../src/chrome/src/ui/research-catalog.js';
 // The site's WebBrain for websites switch: the web tests check whichever side the build keeps.
 import { WEBSITES_LAUNCHED } from '../web/build/site-footer.mjs';
 import { applyLaunchBlocks } from '../web/build/build.mjs';
@@ -57,7 +58,8 @@ function loadSlashCommandRuntime(panelRel) {
   assert.notEqual(start, -1, `${panelRel}: slash command metadata missing`);
   assert.notEqual(end, -1, `${panelRel}: slash parser boundary missing`);
   const block = source.slice(start, end);
-  return Function('escapeHtml', 't', `${block}\nreturn { SLASH_COMMANDS, SLASH_HELP_OPTION, slashCommandOptions, slashCommandIsDiscoverable, slashOptionIsDiscoverable, slashOptionIsAvailable, findSlashCommand, parseSlashInvocation, slashInvocationIsOutOfBand, buildSlashCommandHelpHtml, buildSlashCommandDetailHtml, parseTrailingRunCaptureDirective, trailingRunCaptureUsage, sanitizeRunCaptureSaveAs, buildRunScreenshotFilenames, buildRunRecordingFilename };`)(
+  return Function('RESEARCH_COMMANDS', 'escapeHtml', 't', `${block}\nreturn { SLASH_COMMANDS, SLASH_HELP_OPTION, slashCommandOptions, slashCommandIsDiscoverable, slashOptionIsDiscoverable, slashOptionIsAvailable, findSlashCommand, parseSlashInvocation, slashInvocationIsOutOfBand, buildSlashCommandHelpHtml, buildSlashCommandDetailHtml, parseTrailingRunCaptureDirective, trailingRunCaptureUsage, sanitizeRunCaptureSaveAs, buildRunScreenshotFilenames, buildRunRecordingFilename };`)(
+    RESEARCH_COMMANDS,
     (value) => String(value),
     (key) => key,
   );

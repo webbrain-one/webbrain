@@ -92,6 +92,8 @@ test('background canUseInPageOverlayUrl filters restricted browser and store URL
 });
 
 for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
+  const { RESEARCH_COMMANDS, overlayResearchCommands } = await import(`../src/${build}/src/ui/research-catalog.js`);
+
   test(`${build}: floating bar blur defaults to medium and round-trips in config`, async () => {
     const { createConfigExport, parseConfigImport } = await import(`../src/${build}/src/config-transfer.js`);
     const config = createConfigExport();
@@ -172,7 +174,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await page.waitForFunction(() => getComputedStyle(window.overlayRoot.querySelector('.wb-root'), '::after').opacity === '0');
   });
 
-  async function createOverlayPage(t, inPageOverlayEnabled) {
+  async function createOverlayPage(t, inPageOverlayEnabled, state = { openOverlay: true, lastAnswer: 'Previous answer' }) {
     const content = path.join(root, 'src', build, 'src/content');
     const browser = await engine.launch(engine === chromium && process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
       ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {});
@@ -183,7 +185,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await page.clock.install();
     await page.setContent('<body style="background:white"><input id="draft" value="Page draft"></body>');
     await page.focus('#draft');
-    await page.evaluate(({ enabled, build }) => {
+    await page.evaluate(({ enabled, build, state, researchCommands }) => {
       const attach = Element.prototype.attachShadow;
       Element.prototype.attachShadow = function (options) {
         const root = attach.call(this, options);
@@ -195,10 +197,11 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         runtime: {
           ...(build === 'firefox' ? { getBrowserInfo: async () => ({ name: 'Firefox' }) } : {}),
           onMessage: { addListener(fn) { window.onOverlayMessage = fn; } },
-          sendMessage: async () => ({ ok: true, openOverlay: true, lastAnswer: 'Previous answer' }),
+          sendMessage: async msg => msg.type === 'WB_OVERLAY_GET_STATE'
+            ? { ok: true, ...state, researchCommands } : { ok: true },
         },
       };
-    }, { enabled: inPageOverlayEnabled, build });
+    }, { enabled: inPageOverlayEnabled, build, state, researchCommands: overlayResearchCommands() });
     await page.addScriptTag({ path: path.join(content, 'completion-effects.js') });
     await page.addScriptTag({ path: path.join(content, 'overlay-ui.js') });
     const send = (type, data) => page.evaluate(msg => {
@@ -268,7 +271,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     // Keep discovery in sync when the side panel adds a command.
     const panel = readFileSync(path.join(root, 'src', build, 'src/ui/sidepanel.js'), 'utf8');
     const catalog = panel.match(/const SLASH_COMMANDS = (\[[\s\S]*?\n\]);/)[1];
-    const supported = new Function('return ' + catalog)()
+    const supported = new Function('RESEARCH_COMMANDS', 'return ' + catalog)(RESEARCH_COMMANDS)
       .filter(command => !command.unsupported).map(command => command.value);
     await page.keyboard.insertText('/');
     const discovered = await page.evaluate(() => window.__webbrainOverlayUi.getSlashMenuItems());
@@ -375,6 +378,106 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     assert.match(await body(), /Workflow finished/);
     assert.doesNotMatch(await body(), /Desk lamp/);
     assert.deepEqual(await messages('WB_OVERLAY_OPEN_SIDEPANEL'), []);
+    assert.deepEqual(errors, []);
+  });
+
+  test(`${build}: floating research commands run in Ask, retain the typed question and link PDF pages`, async t => {
+    const { page, send, errors, press, submit, focus, choose, messages, body, stage } = await openInlineChat(t);
+    const runs = () => messages('WB_OVERLAY_RUN');
+    const followup = () => focus('.wb-followup-row input[type=text]');
+    const complete = async (prefix, expected) => {
+      await page.keyboard.insertText(prefix);
+      await press('Tab');
+      assert.equal(await page.evaluate(() => window.overlayRoot.activeElement.value), expected);
+    };
+    await page.evaluate(() => window.__webbrainOverlayUi.setMode('act'));
+    await complete('/paper --ver', '/paper --verify ');
+    const claim = 'Table 2, ConvS2S Ensemble [9], EN-DE';
+    await submit(claim);
+    const [paper] = await runs();
+    assert.equal(paper.text, '/paper --verify ' + claim);
+    await send('WB_OVERLAY_AGENT_UPDATE', {
+      requestId: paper.requestId, eventType: 'clarify',
+      data: { clarifyId: 'paper-host', question: 'Read arxiv.org?', permission: { host: 'arxiv.org' },
+        options: ['once', 'always', 'deny'] },
+    });
+    await page.clock.runFor(32);
+    await choose('[data-clarify-option=once]');
+    assert.deepEqual(await messages('WB_OVERLAY_RESPOND'), [{
+      type: 'WB_OVERLAY_RESPOND', requestId: paper.requestId, action: 'clarify_response',
+      clarifyId: 'paper-host', answer: 'once', source: 'option',
+    }]);
+    const url = 'https://arxiv.org/pdf/1705.03122v2#page=7';
+    await send('WB_OVERLAY_RUN_COMPLETE', {
+      requestId: paper.requestId, ok: true, content: 'The score is supported.', sources: [{ url, title: 'Cited paper' }],
+    });
+    await page.clock.runFor(32);
+    assert.equal(await stage(), 'overlay');
+    assert.ok((await body()).includes(paper.text));
+    const links = () => page.evaluate(() => Array.from(window.overlayRoot.querySelectorAll('.wb-turn-block a'), a => a.href));
+    assert.deepEqual(await links(), [url]);
+
+    await followup();
+    await complete('/lit --au', '/lit --author ');
+    await submit('Kai Han');
+    await page.evaluate(() => window.finish({ ok: true, content: 'Author results' }));
+    for (const text of ['/lit vision transformers', '/paper --verify', '/paper']) {
+      await followup();
+      await submit(text);
+      await page.evaluate(() => window.finish({ ok: true, content: 'Done.' }));
+      await page.clock.runFor(32);
+    }
+    const requests = await runs();
+    assert.deepEqual(requests.map(r => r.text), [paper.text, '/lit --author Kai Han', '/lit vision transformers', '/paper --verify', '/paper']);
+    for (const request of requests) {
+      assert.equal(request.mode, 'ask');
+      assert.equal(request.research, true);
+      assert.equal(request.displayQuestion, request.text);
+      assert.equal(request.recommendedAction, undefined);
+      assert.equal(request.prompt, undefined);
+    }
+    assert.deepEqual(await links(), [url], 'the source belongs only to the original turn');
+    assert.deepEqual(await messages('WB_OVERLAY_COMMAND'), []);
+    assert.deepEqual(await messages('WB_OVERLAY_OPEN_SIDEPANEL'), []);
+    assert.deepEqual(errors, []);
+  });
+
+  test(`${build}: research help and invalid arguments stay in the floating composer`, async t => {
+    const { page, errors, submit, messages, body } = await openInlineChat(t);
+    for (const command of RESEARCH_COMMANDS) {
+      await page.keyboard.insertText(command.value + ' --');
+      const flags = await page.evaluate(() => window.__webbrainOverlayUi.getSlashMenuItems());
+      assert.deepEqual(flags.sort(), [...command.options.map(o => o.value), '--help'].sort());
+      await submit('help');
+      const help = await body();
+      for (const option of command.options) assert.ok(help.includes(option.value), option.value);
+    }
+    for (const text of ['/paper --unknown', '/paper --compare', '/paper --verify --review', '/lit', '/lit --author', '/lit --unknown topic']) {
+      await submit(text);
+      const latest = await page.evaluate(() => [...window.overlayRoot.querySelectorAll('.wb-turn-block')].at(-1).textContent);
+      assert.ok(latest.includes(text), text);
+      assert.match(latest, /Usage|--help|--draft/i);
+    }
+    const picker = await page.evaluateHandle(() => window.overlayRoot.querySelector('input[type=file]'));
+    await picker.asElement().setInputFiles({ name: 'draft.txt', mimeType: 'text/plain', buffer: Buffer.from('Private draft') });
+    await page.waitForFunction(() => window.overlayRoot.querySelector('.wb-attach-chip'));
+    await submit('/lit vision transformers');
+    assert.match(await body(), /Remove attachments/);
+    assert.deepEqual(await messages('WB_OVERLAY_RUN'), []);
+    assert.deepEqual(await messages('WB_OVERLAY_COMMAND'), []);
+    assert.deepEqual(await messages('WB_OVERLAY_OPEN_SIDEPANEL'), []);
+    assert.deepEqual(errors, []);
+  });
+
+  test(`${build}: floating research source links survive navigation`, async t => {
+    const url = 'https://arxiv.org/pdf/1706.03762v7#page=8';
+    const sources = [{ url }, { url: 'javascript:alert(1)' }, { url: 'https://user@invalid.example/' }];
+    const turn = { requestId: 'first', question: '/paper --verify', answer: 'Verified.', sources };
+    const { page, errors } = await createOverlayPage(t, true, {
+      openOverlay: true, requestId: turn.requestId, question: turn.question, lastAnswer: turn.answer, turns: [turn],
+    });
+    await page.clock.runFor(32);
+    assert.deepEqual(await page.evaluate(() => Array.from(window.overlayRoot.querySelectorAll('.wb-turn-block a'), a => a.href)), [url]);
     assert.deepEqual(errors, []);
   });
 

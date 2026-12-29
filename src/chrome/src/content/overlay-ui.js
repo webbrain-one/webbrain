@@ -259,6 +259,22 @@
     if (!command) return { error: 'Unknown command. Type /help to see the available commands.' };
     const payload = (match[2] || '').trim();
     if (/^--help$/i.test(payload)) return { kind: 'help', command };
+    if (command.research) {
+      if (hasAttachments) return { error: 'Remove attachments before running a research command.' };
+      if (!payload && command.requiresInput) return { kind: 'help', command };
+      const flag = payload.match(/^--\S*/)?.[0].toLowerCase();
+      const option = command.options.find(item => item.value === flag);
+      const input = payload.slice(flag?.length || 0).trim();
+      const value = input.replace(/^--(?:\s+|$)/, '');
+      if (option) {
+        if (/^--\S/.test(input) || (!option.label && input) || (option.label && !option.optional && !value)) {
+          return { error: 'Usage: ' + cmd + ' ' + option.value + (option.label ? ' ' + option.label : '') };
+        }
+      } else if (payload && (!command.requiresInput || (flag && (flag !== '--' || !input)))) {
+        return { error: 'Usage: ' + cmd + ' ' + command.args };
+      }
+      return { kind: 'research' };
+    }
     const invalid = { error: 'Usage: ' + [cmd, command.args].filter(Boolean).join(' ') };
     const option = /^--\S+/.exec(payload)?.[0].toLowerCase();
     if ((!command.args && payload) || (option && !(command.args?.match(/--[a-z-]+/g) || []).includes(option)
@@ -2442,6 +2458,10 @@
         overflow-x: auto;
       }
       .wb-turn-answer:empty { display: none; }
+      .wb-research-sources { margin: 8px 0 0; font-size: 13px; overflow-wrap: anywhere; }
+      .wb-research-sources summary { cursor: pointer; font-weight: 600; }
+      .wb-research-sources ol { margin: 6px 0 0; padding-inline-start: 22px; }
+      .wb-research-sources a { color: inherit; text-decoration: underline; }
       .wb-turn-answer > :first-child { margin-top: 0; }
       .wb-turn-answer > :last-child { margin-bottom: 0; }
       .wb-turn-answer + .wb-error-banner,
@@ -3513,13 +3533,15 @@
     const command = option && OVERLAY_SLASH_COMMANDS.find(c => c.value === option[1].toLowerCase());
     const matches = [];
     if (command) {
-      const flags = [...(command.args.match(/--[a-z-]+/g) || []), '--help'];
+      const flags = [...(command.options?.map(o => o.value) || command.args.match(/--[a-z-]+/g) || []), '--help'];
       for (const value of flags.filter(flag => flag.startsWith(option[2].toLowerCase()))) {
         if (activeRequestId && value !== '--help' && !liveCommands.has(command.value + ' ' + value)) continue;
+        const spec = command.options?.find(item => item.value === value);
         matches.push({
           value, completion: command.value + ' ' + value,
-          desc: value === '--help' ? 'Show command help' : command.value + ' ' + command.args,
-          acceptsPayload: command.args.includes(value + ' <') || value === '--import' || command.value === '/watch',
+          desc: spec ? [spec.desc, spec.label].filter(Boolean).join(' ') :
+            value === '--help' ? 'Show command help' : command.value + ' ' + command.args,
+          acceptsPayload: spec ? !!spec.label : command.args.includes(value + ' <') || value === '--import' || command.value === '/watch',
         });
       }
     } else if (showAll || /^\s*\/[a-z0-9-]*$/i.test(raw)) {
@@ -3713,6 +3735,11 @@
       if (parsed.kind === 'reset') {
         if (inputEl) inputEl.value = '';
         void resetOverlayConversation();
+        return;
+      }
+      if (parsed.kind === 'research') {
+        inputEl.value = '';
+        void startRun(trimmed, 'ask', { research: true, fromOverlay });
         return;
       }
       if (parsed.kind === 'local_mode') {
@@ -4824,7 +4851,10 @@
     const turn = { requestId: newRequestId(), question: text, command, answer: '', error: command.error || '' };
     if (command.kind === 'help') {
       const item = command.command;
-      turn.answer = item ? item.desc + '\n' + [item.value, item.args].filter(Boolean).join(' ')
+      turn.answer = item?.research
+        ? [item.desc + ' · ' + item.value + (item.requiresInput ? ' <topic>' : ''),
+          ...item.options.map(o => [o.value, o.label, '—', o.desc].filter(Boolean).join(' '))].join('\n')
+        : item ? item.desc + '\n' + [item.value, item.args].filter(Boolean).join(' ')
         : 'Slash commands\nChoose a command to put it in the composer. Add --help for details.';
     } else if (command.kind === 'panel') {
       turn.panelText = text;
@@ -5192,6 +5222,24 @@
     }
   }
 
+  function appendResearchSources(parent, sources) {
+    if (!Array.isArray(sources) || !sources.length) return;
+    const list = document.createElement('ol');
+    for (const row of sources) {
+      if (typeof row?.url !== 'string' || !/^https?:\/\/[^\s\\]+$/i.test(row.url)) continue;
+      let url;
+      try { url = new URL(row.url); } catch { continue; }
+      if (url.username || url.password || url.port) continue;
+      const item = document.createElement('li');
+      appendWebLink(item, url.href.replace(/^https?:\/\//i, ''), url.href);
+      list.appendChild(item);
+    }
+    if (!list.childElementCount) return;
+    const details = element('details', 'wb-research-sources');
+    details.append(element('summary', '', 'Public sources opened (' + list.childElementCount + ')'), list);
+    parent.appendChild(details);
+  }
+
   function renderOverlayContent({ scrollToBottom = false } = {}) {
     if (!ui) return;
     liveTurnAnswerEl = null;
@@ -5264,6 +5312,7 @@
           renderMarkdownSafe(ansEl, 'No response returned.');
         }
         if (ansEl.hasChildNodes()) block.appendChild(ansEl);
+        appendResearchSources(block, t.sources);
         appendRecovery(block, t);
         if (t.command) appendCommandControls(block, t);
         if (t.error) {
@@ -5385,6 +5434,7 @@
     const turnIdx = overlayTurns.findIndex((t) => t.requestId === requestId);
     const turn = turnIdx >= 0 ? overlayTurns[turnIdx] : null;
     if (turn) turn.streaming = false;
+    if (turn && res?.sources?.length) turn.sources = res.sources;
     syncFollowupButtonState();
 
     if (res?.handedOff) {
@@ -5545,6 +5595,7 @@
       displayQuestion,
       mode: effectiveMode,
       uiMode: mode,
+      ...(options.research ? { research: true } : {}),
       ...(options.workflowId ? {
         workflowId: options.workflowId,
         workflowUpdatedAt: options.workflowUpdatedAt,
@@ -5917,6 +5968,10 @@
 
   // On page load (e.g. after navigation during an Act run), restore active overlay state if any.
   sendBg({ type: 'WB_OVERLAY_GET_STATE' }).then((state) => {
+    if (state?.ok && Array.isArray(state.researchCommands)) {
+      OVERLAY_SLASH_COMMANDS.push(...state.researchCommands);
+      if (slashMenuInput) updateSlashMenu(slashMenuInput);
+    }
     if (!state?.ok || activeRequestId || pendingCommand || overlayTurns.length || !inPageOverlayEnabledPref) return;
     if (Array.isArray(state.turns) && state.turns.length > 0) {
       overlayTurns = state.turns
@@ -5927,6 +5982,7 @@
           question: t.question || '',
           answer: t.answer || '',
           error: t.error || '',
+          sources: t.sources,
           recovery: t.requestId === state.requestId ? state.recovery : null,
           streaming: Boolean(state.running && state.requestId && t.requestId === state.requestId),
           statusLabel: state.statusLabel || '',

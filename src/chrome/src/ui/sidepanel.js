@@ -38,6 +38,7 @@ import {
 } from './ui-scale.js';
 import { buildRecommendedActions, isDocumentTabUrl, recommendedActionLimit, shouldShowRecommendedActions } from './recommended-actions.js';
 import { createResearchAction } from './research-commands.js';
+import { RESEARCH_COMMANDS } from './research-catalog.js';
 import { isResearchAction, startResearchSources, trackResearchRead, installResearchSourceCopy } from './research-sources.js';
 import { createContextMenuPromptHandler } from './context-menu-prompts.js';
 import { createNewtabHandoff, NEWTAB_HANDOFF_TARGET_PANEL, NEWTAB_HANDOFF_TARGET_TAB_CHAT } from './newtab-handoff.js';
@@ -925,34 +926,7 @@ let selectionAskActionLabel = '';
 const SLASH_COMMANDS = [
   { value: '/help', usage: '/help', descriptionKey: 'sp.slash.help', action: 'show', outOfBand: true },
   { value: '/prompts', usage: '/prompts [search]', descriptionKey: 'sp.slash.prompts', action: 'show', acceptsPayload: true },
-  {
-    value: '/paper', usage: '/paper [--option]', descriptionKey: 'sp.recommended.paper_summary',
-    action: 'summary', research: true,
-    options: [
-      { value: '--review', valueLabel: '[focus]', descriptionKey: 'sp.recommended.paper_review', takesRemainder: true, optionalValue: true },
-      { value: '--verify', valueLabel: '[claim]', descriptionKey: 'sp.recommended.paper_verify', takesRemainder: true, optionalValue: true },
-      { value: '--compare', valueLabel: '<URL>', descriptionKey: 'sp.recommended.paper_compare', takesRemainder: true },
-      { value: '--audit', valueLabel: '[URL]', descriptionKey: 'sp.recommended.paper_audit', takesRemainder: true, optionalValue: true },
-      { value: '--replicate', descriptionKey: 'sp.recommended.paper_reproduction' },
-      { value: '--cite', descriptionKey: 'sp.recommended.paper_cite' },
-      { value: '--status', descriptionKey: 'sp.recommended.paper_status' },
-      { value: '--authors', descriptionKey: 'sp.recommended.paper_authors' },
-      { value: '--related', descriptionKey: 'sp.recommended.paper_related' },
-      { value: '--code', descriptionKey: 'sp.recommended.paper_code' },
-      { value: '--baselines', descriptionKey: 'sp.recommended.paper_baselines' },
-      { value: '--reading-path', descriptionKey: 'sp.recommended.paper_reading_path' },
-      { value: '--followups', descriptionKey: 'sp.recommended.paper_followups' },
-    ].map(option => ({ ...option, action: option.value.slice(2), exclusiveGroup: 'paper-action' })),
-  },
-  {
-    value: '/lit', usage: '/lit <topic> | /lit --author <name> | /lit --deep <topic> | /lit --draft <topic>',
-    descriptionKey: 'sp.recommended.lit_topic', action: 'topic', research: true, acceptsPayload: true,
-    options: [
-      { value: '--author', valueLabel: '<name>', descriptionKey: 'sp.recommended.lit_author' },
-      { value: '--deep', valueLabel: '<topic>', descriptionKey: 'sp.recommended.lit_deep' },
-      { value: '--draft', valueLabel: '<topic>', descriptionKey: 'sp.recommended.lit_draft' },
-    ].map(option => ({ ...option, action: option.value.slice(2), takesRemainder: true })),
-  },
+  ...RESEARCH_COMMANDS,
   {
     value: '/schedule',
     usage: '/schedule [prompt] | /schedule --list',

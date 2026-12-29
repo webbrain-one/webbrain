@@ -30,12 +30,16 @@ export function publicResearchUrl(input) {
   }
 }
 
-export function startResearchSources(assistant, tabUrl) {
+export function createResearchReads(tabUrl) {
   let source = tabUrl;
   if (/^(?:chrome|moz)-extension:\/\/[^/]+\/src\/ui\/pdf-handler\.html\?/.test(source)) {
     source = new URL(source).searchParams.get('url');
   }
-  active.set(assistant, { source: publicResearchUrl(source), pending: new Map() });
+  return { source: publicResearchUrl(source), pending: new Map(), rows: [] };
+}
+
+export function startResearchSources(assistant, tabUrl) {
+  active.set(assistant, createResearchReads(tabUrl));
   assistant.dataset.research = 'true';
 }
 
@@ -66,18 +70,36 @@ export function sourceListText(links, style) {
   ].join('\n')).join('\n\n');
 }
 
-export function trackResearchRead(assistant, event, data, t) {
-  if (assistant?.dataset.research !== 'true' || !readers.has(data.name)) return;
-  if (!active.has(assistant)) startResearchSources(assistant);
-  const state = active.get(assistant);
+// Both interfaces derive links from successful tool events. Preserve only a
+// page number measured by the PDF reader, never a caller-provided fragment.
+export function recordResearchRead(state, event, data) {
+  if (!readers.has(data?.name)) return;
   const id = data.callId || data.name;
   if (event === 'tool_call') {
     const url = data.args?.url;
     state.pending.set(id, url ? publicResearchUrl(url) : /^read_/.test(data.name) ? state.source : '');
     return;
   }
+  if (event !== 'tool_result') return;
   const row = researchSource(data.result, state.pending.get(id), data.name);
   state.pending.delete(id);
+  if (!row) return;
+  const page = data.evidencePage;
+  const located = (data.name === 'read_pdf' || data.name === 'read_page')
+    && Number.isInteger(page) && page >= 1 && page <= data.result.totalPages;
+  const existing = state.rows.find(item => item.url.split('#')[0] === row.url);
+  if (existing && (!located || existing.url.includes('#'))) return;
+  if (!existing && state.rows.length >= 40) return;
+  if (located) row.url += '#page=' + page;
+  if (existing) existing.url = row.url;
+  else state.rows.push(row);
+  return existing || row;
+}
+
+export function trackResearchRead(assistant, event, data, t) {
+  if (assistant?.dataset.research !== 'true' || !readers.has(data.name)) return;
+  if (!active.has(assistant)) startResearchSources(assistant);
+  const row = recordResearchRead(active.get(assistant), event, data);
   if (!row) return;
   const content = assistant.querySelector('.message-content');
   if (!content) return;
@@ -96,15 +118,10 @@ export function trackResearchRead(assistant, event, data, t) {
     content.insertBefore(details, content.querySelector(':scope > .message-actions'));
   }
   const list = details.querySelector('ol');
-  // Only the reader's page number may set a fragment. Ignore URL fragments
-  // supplied by the model or by the page, including on subsequent rereads.
-  const page = data.evidencePage;
-  const located = (data.name === 'read_pdf' || data.name === 'read_page')
-    && Number.isInteger(page) && page >= 1 && page <= data.result.totalPages;
-  const existing = [...list.querySelectorAll('a')].find(a => a.href.split('#')[0] === row.url);
-  if (existing && (!located || existing.hash)) return;
+  const href = row.url;
+  const existing = [...list.querySelectorAll('a')].find(a => a.href.split('#')[0] === href.split('#')[0]);
+  if (existing?.hash) return;
   if (!existing && list.childElementCount >= 40) return;
-  const href = located ? row.url + '#page=' + page : row.url;
   if (existing) {
     existing.href = href;
     existing.textContent = href.replace(/^https?:\/\//, '');

@@ -5,6 +5,7 @@ import { installVoiceCommands } from './voice-commands.js';
 import { registerSelectionSaving } from './ui/saved-selections.js';
 import { getChatHistoryRecord } from './ui/chat-history-store.js';
 import { buildRecommendedActions, recommendedActionLimit } from './ui/recommended-actions.js';
+import { overlayResearchCommands } from './ui/research-catalog.js';
 import { resolveDecisionConfig, listDecisionModels, DECISION_SETTINGS_KEYS, BROWSER_DECISION_PREFERENCE_KEYS, browserDecisionRunOptions } from './agent/decision-config.js';
 import { resolveCurrentDecisionConfig } from './agent/decision-availability.js';
 import { d1Request } from './providers/d1.js';
@@ -2894,7 +2895,7 @@ function launchDetachedRun(action, msg, sender, overlay = false) {
   const entry = { requestId, promise: null, cancelled: false };
   if (overlay) entry.overlay = true;
   detachedRunStarts.set(tabId, entry);
-  const task = Promise.resolve().then(() => {
+  const task = Promise.resolve().then(async () => {
     const detachedMessage = {
       ...msg,
       action,
@@ -2911,6 +2912,16 @@ function launchDetachedRun(action, msg, sender, overlay = false) {
         && !msg.standaloneChat && !msg.workflowId && !msg.contextMenuClaim && !msg.contextMenuClear
         && !msg.sourceGrounding && !msg.selectionAction) {
       entry.guardChoiceMessage = detachedMessage;
+    }
+    if (overlay && msg.overlayResearch) {
+      // Check persisted selection scope after a worker restart, while this
+      // request owns the run reservation and Stop can still cancel it.
+      if ((await agent.getConversationState(tabId)).sourceGrounding) {
+        throw new Error('Start a new chat to use research commands outside a text selection.');
+      }
+      if (msg.overlayResearch === 'paper' && (await chrome.tabs.get(tabId)).url !== sender.tab.url) {
+        throw new Error('The paper changed. Check the current tab and try again.');
+      }
     }
     assertDetachedRunStartNotCancelled(tabId, detachedMessage);
     return handleMessage(detachedMessage, sender);
@@ -3636,6 +3647,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     sendResponse({
       ok: true,
       running: !!(state && activeOverlayTabs.has(tabId)),
+      researchCommands: overlayResearchCommands(),
       prompts: state ? overlayRuns.currentPrompts(tabId) : [],
       requestId: state?.requestId || null,
       question: state?.question || '',
@@ -3650,6 +3662,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           question: t.question || '',
           answer: t.answer || '',
           error: t.error || '',
+          ...(t.sources?.length ? { sources: t.sources } : {}),
         }))
         : [],
       openOverlay: shouldOpenOverlay,
