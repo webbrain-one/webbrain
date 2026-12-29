@@ -208,6 +208,7 @@ Promise.all([
   console.warn('[WebBrain] Apocalypse Mode schedules could not be restored:', error);
 });
 const agent = new Agent(providerManager);
+agent.browserProxy = createBrowserProxy(browser); // @firefox-only
 agent.strictSecretMode = false;
 const ALWAYS_ALLOW_API_MUTATIONS_KEY = 'alwaysAllowApiMutations';
 // apiMutationSitePrompt: true keeps each host's network permission prompt for
@@ -1158,7 +1159,6 @@ async function loadCustomSkills() {
   agent.setCustomSkills(skills);
 }
 const customSkillsReady = loadCustomSkills();
-const browserProxy = createBrowserProxy(browser); // @firefox-only
 
 // Local browsers require a valid key and explicit consent. Managed Cloud
 // browsers use the broker flag and never use a CapSolver key from storage.
@@ -3783,7 +3783,7 @@ async function d1UsedForDecisions(api) {
 }
 
 async function handleMessage(msg, sender) {
-  if (msg.action === 'browser_proxy') return browserProxy(msg, sender); // @firefox-only
+  if (msg.action === 'browser_proxy') return agent.browserProxy.handle(msg, sender); // @firefox-only
   if (msg.action === 'guard_supervision_response') return handleGuardSupervisionResponse(msg, sender);
   if (msg.action === 'failure_recovery_response') return handleFailureRecoveryResponse(msg, sender);
   if (['chat_start', 'chat', 'chat_stream'].includes(msg.action)) assertChatRequestInput(msg);
@@ -4266,6 +4266,7 @@ async function handleMessage(msg, sender) {
             result = await agent.processMessage(tabId, replay.prompt, publishUpdate, 'act', [], {
               ...runOptions,
               preserveRichTextToolbarAudit: true,
+              savedWorkflowId: workflow.id,
             });
           }
         } else {

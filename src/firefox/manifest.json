@@ -25,7 +25,7 @@
     "search",
     "<all_urls>"
   ],
-  "optional_permissions": ["proxy"],
+  "optional_permissions": ["proxy", "webRequestBlocking"],
   "chrome_url_overrides": {
     "newtab": "newtab/index.html"
   },

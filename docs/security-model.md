@@ -14,25 +14,24 @@ For vulnerability disclosure, see [SECURITY.md](SECURITY.md).
 {
   "permissions": [
     "sidePanel", "activeTab", "contextMenus", "tabs", "tabGroups",
-    "scripting", "storage", "notifications", "webNavigation", "webRequest",
-    "proxy", "debugger", "downloads", "alarms", "unlimitedStorage", "offscreen",
+    "scripting", "storage", "identity", "cookies", "notifications", "webNavigation",
+    "webRequest", "proxy", "webRequestAuthProvider", "debugger", "downloads",
+    "alarms", "unlimitedStorage", "offscreen",
     "privateNetworkAccess", "tabCapture",
-    "clipboardWrite", "clipboardRead"
+    "clipboardWrite", "clipboardRead", "search"
   ],
   "host_permissions": ["<all_urls>", "http://localhost/*", "http://127.0.0.1/*", "http://*/*"]
 }
 ```
 
-(This is the Chrome MV3 manifest. Firefox MV2 grants a narrower set —
-`activeTab`, `menus`, `webNavigation`, `webRequest`, `dns`, `storage`,
-`unlimitedStorage`, `tabs`, `tabGroups`, `notifications`, `downloads`,
-`alarms`, `clipboard*`, `<all_urls>` — and has no
-`debugger`/`offscreen`/`tabCapture`/`sidePanel`/`scripting`/`privateNetworkAccess`,
-see Firefox Differences below.)
+These are the [Chrome MV3 permissions](../src/chrome/manifest.json).
+The [Firefox MV2 manifest](../src/firefox/manifest.json) makes `proxy` and
+`webRequestBlocking` optional. See [Firefox differences](#firefox-differences).
 
 | Permission | Risk | Mitigation |
 |---|---|---|
-| `proxy` | Can route traffic across normal browser windows through another service | Off by default. Chrome requires the permission at install time. Firefox requests it with browsing activity and website content consent when you choose a provider. Only Settings can switch gateways. See [Browser proxies](privacy-and-data-flow.md#browser-proxies). |
+| `proxy` | Can route traffic across regular browser windows through another service | Off by default. Only Settings can select or test a built-in gateway. Chrome requires permission at install time. Firefox requests permission and consent for browsing activity and website content on first use or test. See [Browser proxies](privacy-and-data-flow.md#browser-proxies). |
+| `webRequestAuthProvider` (Chrome) / `webRequestBlocking` (Firefox) | Can respond to authentication challenges | Chrome grants access at install. Firefox requests access and authentication information consent when you supply proxy credentials. WebBrain answers only proxy challenges for the active or test route, matching the destination scope and gateway host and port. Site login challenges receive no credentials. |
 | `<all_urls>` | Content script injection anywhere — the agent can read and interact with any page the user visits | A turn needs an action mode (Act or Dev) before clicks/types/navigation, and only the user's own request grants one: in their own words or with `/act` or `/dev` (see **Automatic mode selection** below). Ask mode is read-only. General browser-tab creation, enumeration, activation, and run retargeting are not exposed as model-callable tools. The one OTP-skill-gated Mid/Full reader internally selects an already-open supported mailbox and returns only bounded service-matching content; it exposes no tab catalog. Candidate inspection is read-only, while opening a selected message requires Act/Dev and mailbox-host click permission because it may mark mail read. Its disposable inactive clone consumes exact message continuations to completion or fails closed. |
 | `debugger` | CDP access provides trusted events and full DOM/network control on any tab | The debugger is attached only to the target tab while a CDP-backed run or mode-scoped Dev diagnostics own it. Run cleanup closes run-scoped WebMCP state and detaches unless Dev diagnostics remain active; conversation cleanup and tab removal drain all owners and detach. |
 | `webRequest` | Can observe XHR/fetch metadata for requests made by the active page | API mutation observer is on by default; it keeps only a bounded in-memory per-tab buffer for repeated-click shortcut hints and opaque same-origin replay. `fetch_url`, `read_page_source` and `research_url` also read the server address of their own requests while they run, to discard responses from blocked addresses (see **Local network blocking**). |
@@ -44,14 +43,27 @@ see Firefox Differences below.)
 | `activeTab` | Temporary access to the currently active tab when invoked | Scoped to the tab the user invoked the extension on. Reads stay read-only in Ask mode; writes still require Act/Dev plus the capability × origin gate. |
 | `contextMenus` (`menus` on Firefox) | Adds right-click menu entries | Menu entries only surface user-invoked prompts (selection context, page actions). Invoking one still routes through the normal Ask/Act tool gating — it grants no silent capability. |
 | `tabs` / `tabGroups` | Can see tab titles/URLs and group membership | Used for run scoping, tab selection, and conversation recovery. General tab creation, enumeration, activation, and run retargeting are not exposed as model-callable tools. |
-| `scripting` (Chrome only) | Can inject content scripts / execute code in pages | Injection targets the user's own open tabs and runs the same audited content scripts (`accessibility-tree.js`, teacher capture, visual indicator). Arbitrary page JS execution (`execute_js`) is a Dev-only tool and always passes the capability × origin gate. |
-| `storage` / `unlimitedStorage` | Persists settings, traces, workflows, and model files locally | Data stays in `chrome.storage.local` / IndexedDB on the user's machine. Cloud Sync encrypts credentials, autofill, and memory in an AES-GCM envelope before egress; the sync password never leaves the device. |
+| `scripting` | Can inject content scripts / execute code in pages | Injection targets the user's own open tabs and runs the same audited content scripts (`accessibility-tree.js`, teacher capture, visual indicator). Arbitrary page JS execution (`execute_js`) is a Dev-only tool and always passes the capability × origin gate. |
+| `storage` / `unlimitedStorage` | Stores settings, traces, workflows, and model files locally | Data stays in extension storage or IndexedDB. Cloud Sync encrypts eligible credentials, autofill, and memory in an AES-GCM envelope before upload. The sync password and proxy settings stay on the device. |
 | `webNavigation` | Observes navigation events (URL, tab, frame transitions) | Used to scope runs to the current page family, detect navigations mid-run, and invalidate stale element references. It exposes no page content by itself. |
 | `notifications` | Can show OS-level notifications | Used as a completion fallback for restricted or discarded background tabs, including scheduled runs. The message is the current tab title, falling back to its URL, so page-controlled titles and sensitive URL components may appear on OS notification surfaces or in notification history. Run output, page bodies, and trace payloads are not intentionally included. |
 | `tabCapture` (Chrome only) | Can capture tab audio/video | Used only for the explicit slash-driven tab/screen recording flow. Recording starts on a user command and stops on completion; there is no background capture. |
 | `clipboardWrite` / `clipboardRead` | Can write to / read from the clipboard | Writes place agent-produced snippets the user asked for; reads support paste-driven tasks. Clipboard content entering a prompt is treated like other untrusted input and never exfiltrated except as the user's requested result. |
 | `privateNetworkAccess` (Chrome only) | Allows requests to local/private-network LLM endpoints | Required for llama.cpp / Ollama / LM Studio on localhost or LAN. Agent network tools block URLs written with private or loopback IP literals and localhost names by default; `fetch_url`, `read_page_source` and `research_url` also block hostnames that resolve to those addresses (see **Local network blocking**). Cloud-metadata IP literals (169.254.169.254) and listed metadata or `*.internal`/`*.local` hostnames remain blocked even when local access is enabled. |
 | `http://localhost/*`, `http://127.0.0.1/*`, `http://*/*` host permissions | Lets the extension call local-model servers and plain-HTTP endpoints | Localhost entries exist for local LLM servers (llama.cpp, Ollama, LM Studio). Provider inference and discovery requests to a user-configured HTTP endpoint use the provider transport directly and do not pass the agent-tool permission prompt. Model-callable network tools such as `fetch_url` and `research_url` are separately subject to the capability × origin gate; `connect-src *` in the extension CSP does not waive that gate. |
+
+### Proxy credentials
+
+WebBrain keeps proxy credentials in extension session storage. When Settings
+reads the selection, it receives the username and a flag indicating whether
+a password is saved.
+
+Browsers can reuse authenticated connections and cached credentials. A
+session-only fingerprint per gateway and port guards against reusing a prior
+login when the username, password or exit country changes. The fingerprint
+survives **Turn off proxy** until browser restart. Byteful encrypts the
+connection to the gateway. **Swiftproxy sends proxy credentials over HTTP**
+even when the destination uses HTTPS.
 
 ### Authentication
 

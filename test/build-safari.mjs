@@ -59,6 +59,7 @@ test('Safari toolbar, background and content scripts resolve in the packaged ext
   const read = file => readFileSync(path.join(extensionDir, file), 'utf8');
   await t.test('Safari omits browser proxies and their permission', () => {
     assert.ok(!manifest.optional_permissions?.includes('proxy'));
+    assert.ok(!manifest.optional_permissions?.includes('webRequestBlocking'));
     assert.doesNotMatch(read(manifest.options_ui.page), /data-tab="proxy"|data-panel="proxy"|proxy-settings\.js/);
     assert.doesNotMatch(read('src/background.js'), /createBrowserProxy|browser_proxy/);
   });

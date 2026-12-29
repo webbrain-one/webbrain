@@ -6898,12 +6898,32 @@ export class Agent extends LoopDetector {
       }, 'Browser startup', RUN_STARTUP_TIMEOUT_MS, controller.signal);
     } catch (error) {
       this._restoreFailureRecoveryStart(tabId, monitoringRetry?.requestId, onUpdate, monitoringRetry);
-      try { this._finishSteeringRun(tabId); } finally { this._releaseRunEntry(tabId); }
+      try { this._finishSteeringRun(tabId); } finally { await this._releaseRunEntry(tabId); }
       throw error;
     }
   }
 
-  _releaseRunEntry(tabId) {
+  // The lease belongs to this run, including when Stop arrives during setup.
+  // Keep the tab claimed until its proxy has been released.
+  async _beginTaskProxy(tabId, { savedWorkflowId, scheduledJobId }) {
+    const run = this._runAbortStates.get(tabId);
+    this._throwIfAborted(run.controller.signal);
+    const taskId = savedWorkflowId ? 'workflow:' + savedWorkflowId
+      : scheduledJobId ? 'job:' + scheduledJobId : undefined;
+    run.releaseProxy = await this.browserProxy.beginTask(tabId, taskId);
+    this._throwIfAborted(run.controller.signal);
+  }
+
+  async _releaseRunEntry(tabId) {
+    const release = this._runAbortStates.get(tabId)?.releaseProxy;
+    try {
+      if (release) await release();
+    } finally {
+      this._clearRunEntry(tabId);
+    }
+  }
+
+  _clearRunEntry(tabId) {
     this._settleUnverifiedStepScope(tabId);
     this._cancelSocialPublicationBackground(tabId);
     this._preReadAttemptedCaptions?.delete(tabId);
@@ -50861,6 +50881,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       this._throwIfAborted(this._runAbortSignal(tabId));
       this._prepareClarificationAuthorizationForRun(tabId);
       this.permissions.beginTurn(tabId);
+      if (this.browserProxy) await this._beginTaskProxy(tabId, { savedWorkflowId: workflow.id });
       this.conversationModes.set(tabId, 'act');
       await cdpClient.startDialogHandling(tabId, { signal: this._runAbortSignal(tabId) })
         .catch(error => {
@@ -50904,7 +50925,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
           try {
             await cdpClient.cleanupRun(tabId);
           } catch { /* preserve the original setup failure */ }
-          finally { this._workflowReplayTabs?.delete(tabId); this._releaseRunEntry(tabId); }
+          finally { this._workflowReplayTabs?.delete(tabId); await this._releaseRunEntry(tabId); }
         }
       }
       throw error;
@@ -51223,7 +51244,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
             } catch { /* the debugger may already be detached during teardown */ }
             finally {
               this._workflowReplayTabs?.delete(tabId);
-              this._releaseRunEntry(tabId);
+              await this._releaseRunEntry(tabId);
             }
           }
         }
@@ -61894,6 +61915,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         this._botMemorySessions.set(tabId, botMemorySession);
       } else this._botMemorySessions.delete(tabId);
       if ((mode === 'act' || mode === 'dev') && !this._isStandaloneChatRun(runOptions)) {
+        if (this.browserProxy) await this._beginTaskProxy(tabId, runOptions);
         await cdpClient.startDialogHandling(tabId, {
           signal: this._runAbortSignal(tabId),
         }).catch(error => {
@@ -61984,7 +62006,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         this._autoModeDevDrainTabs.delete(tabId);
         this._autoModeEscalationTabs.delete(tabId);
         this._autoModeRoutePendingTabs.delete(tabId);
-        try { this._finishSteeringRun(tabId); } finally { this._releaseRunEntry(tabId); }
+        try { this._finishSteeringRun(tabId); } finally { await this._releaseRunEntry(tabId); }
       }
     }
   }
@@ -62295,6 +62317,8 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     );
     if (autoModeRoute) {
       ({ mode, runOptions } = await this._settleAutoModeRun(tabId, autoModeRoute, enriched, onUpdate, runOptions, followUpProbe));
+      // The provisional Ask phase ends only once the route and any corrections settle.
+      if (this.browserProxy && this._isActionMode(mode) && !standaloneChatRun) await this._beginTaskProxy(tabId, runOptions);
     }
     // A turn routed into an action mode reads how it relates to the earlier
     // task the way an action-mode turn does.
@@ -64093,6 +64117,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         this._botMemorySessions.set(tabId, botMemorySession);
       } else this._botMemorySessions.delete(tabId);
       if ((mode === 'act' || mode === 'dev') && !this._isStandaloneChatRun(runOptions)) {
+        if (this.browserProxy) await this._beginTaskProxy(tabId, runOptions);
         await cdpClient.startDialogHandling(tabId, {
           signal: this._runAbortSignal(tabId),
         }).catch(error => {
@@ -64166,7 +64191,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       return stopped;
     } finally {
       if (runClaimed) {
-        try { this._finishSteeringRun(tabId); } finally { this._releaseRunEntry(tabId); }
+        try { this._finishSteeringRun(tabId); } finally { await this._releaseRunEntry(tabId); }
       }
     }
   }

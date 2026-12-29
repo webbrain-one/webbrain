@@ -1287,6 +1287,8 @@
         </div>
         <p class="setting-desc" data-i18n="st.proxy.scope"></p>
         <p class="setting-desc" data-i18n="st.proxy.login"></p>
+        <p class="setting-desc" data-i18n="st.proxy.test_help"></p>
+        <p class="setting-desc" data-i18n="st.proxy.direct"></p>
         <div id="proxy-error" role="alert"></div>
         <template id="proxy-provider">
           <form class="proxy-provider">
@@ -1298,12 +1300,38 @@
               <code dir="ltr"></code>
               <p class="setting-desc" data-i18n="st.proxy.http"></p>
             </div>
-            <div class="proxy-actions">
+            <div class="proxy-fields">
+              <div class="field">
+                <label data-i18n="st.proxy.username"></label>
+                <input name="username" type="text" dir="ltr" autocomplete="off" spellcheck="false" maxlength="1024">
+              </div>
+              <div class="field">
+                <label data-i18n="st.proxy.password"></label>
+                <input name="password" type="password" dir="ltr" autocomplete="new-password" maxlength="1024">
+              </div>
+              <div class="field">
+                <label data-i18n="st.proxy.country"></label>
+                <select name="country"></select>
+              </div>
               <div class="field">
                 <label data-i18n="st.proxy.port"></label>
-                <input type="number" dir="ltr" required min="1" max="65535" autocomplete="off">
+                <input name="port" type="number" dir="ltr" required min="1" max="65535" autocomplete="off">
               </div>
+            </div>
+            <div class="field">
+              <label data-i18n="st.proxy.domains"></label>
+              <input name="domains" type="text" dir="ltr" autocomplete="off" spellcheck="false" maxlength="8192" placeholder="example.com, example.org">
+              <p class="setting-desc" data-i18n="st.proxy.sites_help"></p>
+            </div>
+            <div class="proxy-task">
+              <label><input name="taskOnly" type="checkbox"><span data-i18n="st.proxy.task"></span></label>
+                <select name="taskScope" data-i18n-aria-label="st.proxy.task" hidden></select>
+            </div>
+            <p class="setting-desc proxy-cache" data-i18n="st.proxy.cache" hidden></p>
+            <div class="proxy-actions">
               <button type="submit" class="btn-primary" data-i18n="st.proxy.use" disabled></button>
+              <button type="button" class="btn-secondary" data-i18n="st.providers.test" disabled></button>
+              <output aria-live="polite"></output>
             </div>
           </form>
         </template>
