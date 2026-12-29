@@ -324,10 +324,11 @@ html[data-tab-chat-backdrop] #user-input {
   z-index: 1000;
   background: var(--bg-primary);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
   padding: 16px;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
   animation: fadeIn 0.3s ease;
 }
 
@@ -674,14 +675,35 @@ html[data-tab-chat-backdrop] #user-input {
   }
 }
 
-.ob-card {
+.ob-card,
+.ob-actions {
   width: 100%;
   max-width: 400px;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  margin: auto;
-  padding-block: 16px;
+}
+
+/* Center short steps and let long steps scroll above the controls. */
+.ob-card {
+  margin-block-start: auto;
+  min-height: 6rem;
+  padding-block-start: 16px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+.ob-card::-webkit-scrollbar {
+  width: 12px;
+}
+
+.ob-card::-webkit-scrollbar-thumb {
+  border: 2px solid var(--bg-primary);
+  background: var(--text-muted);
+  border-radius: 6px;
+}
+
+.ob-actions {
+  flex: none;
+  margin-block-end: auto;
+  padding-block-end: 16px;
 }
 
 .ob-step-indicator {
@@ -991,7 +1013,7 @@ html[data-tab-chat-backdrop] #user-input {
 .ob-nav {
   display: flex;
   justify-content: space-between;
-  margin-top: 28px;
+  margin-top: 16px;
   gap: 10px;
 }
 
@@ -1076,6 +1098,16 @@ html[data-tab-chat-backdrop] #user-input {
 
 .ob-skip.hidden {
   display: none;
+}
+
+/* Give the preference checkboxes priority over decoration in short panels. */
+@media (max-height: 740px) {
+  .ob-card { padding-block-start: 0; }
+  .ob-actions { padding-block-end: 0; }
+  .ob-step-indicator { margin-bottom: 12px; }
+  .ob-icon-key { display: none; }
+  .ob-step h2, .ob-body { margin-bottom: 6px; }
+  .ob-provider-status, .ob-help-improve { margin-bottom: 8px; padding: 8px; }
 }
 
 

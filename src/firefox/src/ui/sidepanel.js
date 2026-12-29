@@ -167,6 +167,7 @@ if (globalThis.browser?.storage?.onChanged) {
   applyDOMTranslations(overlay);
   overlay.classList.remove('hidden');
 
+  const card = overlay.querySelector('.ob-card');
   const steps = overlay.querySelectorAll('.ob-step');
   const dots = overlay.querySelectorAll('.ob-step-dot');
   const nextBtn = document.getElementById('ob-next');
@@ -532,6 +533,10 @@ if (globalThis.browser?.storage?.onChanged) {
     settingsBtn.classList.toggle('hidden', !isLast);
     skipBtn.classList.toggle('hidden', !isLast);
     if (!isLast) nextBtn.textContent = t('ob.btn.next');
+    // Next disappears on the last step. Keep paging keys in the visible content.
+    card.setAttribute('aria-labelledby', steps[current].querySelector('h2').id);
+    card.scrollTop = 0;
+    card.focus({ preventScroll: true });
     if (isLast) void scanLocalModels();
     else scanGeneration += 1;
   }
