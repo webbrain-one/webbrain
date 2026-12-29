@@ -120,8 +120,7 @@ html[data-ui-scale-ready="false"] body { visibility: hidden; }
 /* Full-page chat: the page the new tab turns into when the user asks there
    (sidepanel.html?…&tab=1). A centred column for readable lines, on the background
    the new tab was showing (tab-chat-backdrop.js sets the variables) or on a plain,
-   slightly darker surround when there is none. The column itself stays solid: the
-   answers are never drawn over the picture. */
+   slightly darker surround when there is none. */
 html[data-tab-chat="true"] {
   background: var(--bg-tertiary);
   background: color-mix(in srgb, var(--bg-primary) 82%, #000);
@@ -149,6 +148,170 @@ html[data-tab-chat-backdrop="image"]::before {
 
 html[data-tab-chat-backdrop="colour"]::before {
   background: var(--tab-chat-backdrop-background);
+}
+
+/* Match the new tab task box. Keep the blur on a single layer behind the
+   conversation so fixed menus and dialogs still use the viewport. */
+html[data-tab-chat-backdrop] body {
+  --tab-glass: rgb(24 23 37 / 65%);
+  --tab-solid: linear-gradient(160deg, #292c4d, #2f233b 48%, #181725);
+  --tab-edge: rgb(255 255 255 / 23%);
+  --tab-gutter: clamp(12px, 2vw, 22px);
+  --bg-primary: #181725;
+  --bg-secondary: #252437;
+  --bg-input: #2c2b40;
+  --text-primary: #f7f6fd;
+  --text-secondary: #d5d3e6;
+  --text-muted: #b6b3cd;
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-tab-chat-backdrop][data-theme="light"] body {
+  --tab-glass: rgb(252 250 255 / 60%);
+  --tab-solid: linear-gradient(160deg, #d9e1ff, #fbe9f2 48%, #e2e1f5);
+  --tab-edge: rgb(255 255 255 / 60%);
+  --bg-primary: #fcfaff;
+  --bg-secondary: #fff;
+  --bg-input: #faf9ff;
+  --text-primary: #1e1c27;
+  --text-secondary: #423e56;
+  --text-muted: #645f78;
+  --border: rgb(36 28 62 / 12%);
+}
+
+html[data-tab-chat-backdrop] #app {
+  position: relative;
+}
+
+html[data-tab-chat-backdrop] #app::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tab-solid);
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--tab-edge), 0 16px 56px rgb(12 7 40 / 22%);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  html[data-tab-chat-backdrop] #app::before {
+    background: var(--tab-glass);
+    backdrop-filter: blur(28px) saturate(135%);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active), (prefers-contrast: more) {
+  html[data-tab-chat-backdrop] #app::before {
+    background: var(--tab-solid);
+    backdrop-filter: none;
+  }
+}
+
+@media (min-width: 680px) and (min-height: 520px) {
+  html[data-tab-chat-backdrop] body {
+    padding: clamp(12px, 3vh, 32px) 16px;
+  }
+
+  html[data-tab-chat-backdrop] #app {
+    border-radius: 26px;
+  }
+}
+
+html[data-tab-chat-backdrop] #header,
+html[data-tab-chat-backdrop] #input-area {
+  background: transparent;
+  border: 0;
+  padding: var(--tab-gutter);
+}
+
+html[data-tab-chat-backdrop] #header {
+  padding-block: 16px 8px;
+}
+
+html[data-tab-chat-backdrop] .header-tools {
+  --text-secondary: var(--text-primary);
+  gap: 6px;
+}
+
+html[data-tab-chat-backdrop] #btn-clear {
+  border-radius: 16px;
+  font-size: 12px;
+}
+
+html[data-tab-chat-backdrop] #chat-container {
+  padding: 16px var(--tab-gutter);
+}
+
+html[data-tab-chat-backdrop] #messages {
+  gap: 16px;
+  font-size: 14px;
+}
+
+html[data-tab-chat-backdrop] .message.assistant {
+  width: fit-content;
+  max-width: min(95%, 76ch);
+}
+
+html[data-tab-chat-backdrop] .message-content {
+  padding: 12px 16px;
+  border-radius: 17px;
+  box-shadow: 0 3px 12px rgb(12 7 40 / 7%);
+}
+
+html[data-tab-chat-backdrop] .message.user .message-content,
+html[data-tab-chat-backdrop] #btn-send:not(:hover) {
+  background: linear-gradient(135deg, #5144ed, #7137f8);
+}
+
+html[data-tab-chat-backdrop] .message.assistant .message-content,
+html[data-tab-chat-backdrop] #agent-activity,
+html[data-tab-chat-backdrop] #input-wrapper {
+  background: color-mix(in srgb, var(--bg-secondary) 94%, transparent);
+}
+
+html[data-tab-chat-backdrop] .message.error .message-content {
+  background: color-mix(in srgb, var(--error) 6%, var(--bg-secondary));
+}
+
+html[data-tab-chat-backdrop] .message.system .message-content,
+html[data-tab-chat-backdrop] .slash-command-content {
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-secondary));
+}
+
+html[data-tab-chat-backdrop] #agent-activity {
+  margin: 0 var(--tab-gutter) 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+html[data-tab-chat-backdrop] .step-details-toggle {
+  font-size: 11px;
+  opacity: 1;
+}
+
+html[data-tab-chat-backdrop] #input-area {
+  padding-top: 0;
+}
+
+html[data-tab-chat-backdrop] #input-wrapper {
+  padding: 12px 12px 10px;
+  gap: 10px;
+  border-radius: 19px;
+  box-shadow: 0 4px 18px rgb(12 7 40 / 10%);
+}
+
+html[data-tab-chat-backdrop] #input-wrapper:focus-within {
+  box-shadow: 0 0 0 3px var(--accent-dim), 0 4px 18px rgb(12 7 40 / 10%);
+}
+
+html[data-tab-chat-backdrop] .composer-toolbar {
+  flex-wrap: wrap;
+}
+
+html[data-tab-chat-backdrop] #input-highlight,
+html[data-tab-chat-backdrop] #user-input {
+  font-size: 14px;
 }
 
 /* ==========================================================================

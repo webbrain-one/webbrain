@@ -427,6 +427,9 @@ test('the chat backdrop script is loaded before first paint and matches the new 
     assert.match(css, /html\[data-tab-chat-backdrop\]::before \{[^}]*position: fixed;[^}]*z-index: -1;[^}]*filter: var\(--tab-chat-backdrop-filter, none\);/, `${browserDir}: effects apply to every backdrop kind`);
     // The surround needs its own background, or the column's would spread to the whole page.
     assert.match(css, /html\[data-tab-chat="true"\] \{[^}]*background:/, browserDir);
+    // Filtering the app itself would also anchor fixed overlays to the chat column.
+    assert.match(css, /html\[data-tab-chat-backdrop\] #app::before \{[^}]*backdrop-filter: blur\(/, browserDir);
+    assert.match(css, /@media [^{]*prefers-reduced-transparency: reduce[^{]*\{\s*html\[data-tab-chat-backdrop\] #app::before \{[^}]*background: var\(--tab-solid\);[^}]*backdrop-filter: none;/, browserDir);
   }
 });
 
