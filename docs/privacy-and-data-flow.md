@@ -218,6 +218,32 @@ can still contain sensitive information.
 in a selection-only Ask turn. The saved list is separate from chat history.
 Deleting an entry does not remove earlier chats or clipboard copies.
 
+### Browser proxies
+
+**Settings → Integrations → Proxies** offers two WebBrain sponsors,
+[Byteful](https://documentation.byteful.com/general/generating-residential-proxies)
+and [Swiftproxy](https://docs.swiftproxy.net/proxies/code-sample). The proxy is
+off by default. The sponsor images ship with the extension. Opening Settings
+does not contact either provider.
+
+Choose the port from your provider's dashboard and select **Use Byteful** or
+**Use Swiftproxy**. The setting persists across restarts. It covers HTTP and
+HTTPS requests in regular windows, including other tabs and external model
+requests. Private windows, localhost and common private IP ranges are excluded.
+The provider can see destination hosts and unencrypted HTTP content, and may
+charge for traffic. The status shows the configured route. Your browser handles
+authentication when it connects.
+
+Enter the provider's proxy credentials in the browser's own prompt. WebBrain
+does not save them. Byteful uses [TLS to the proxy](https://documentation.byteful.com/general/supported-protocols).
+The Swiftproxy preset uses HTTP, so proxy credentials travel unencrypted even
+when the destination site uses HTTPS.
+
+**Turn off proxy** releases WebBrain's override. Chrome stores the proxy rule
+in the regular profile. Firefox stores only the provider ID and port locally
+and removes the rule if you revoke permission. The selection stays out of
+WebBrain configuration exports and Cloud Sync.
+
 ### LLM Provider Requests
 
 The user's message, the current page content (AX tree, screenshot, or extracted text), and the tool-call history are sent to the **configured LLM provider** on every turn.

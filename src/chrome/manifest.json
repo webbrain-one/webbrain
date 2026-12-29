@@ -17,6 +17,7 @@
     "notifications",
     "webNavigation",
     "webRequest",
+    "proxy",
     "debugger",
     "downloads",
     "alarms",

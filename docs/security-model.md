@@ -15,7 +15,7 @@ For vulnerability disclosure, see [SECURITY.md](SECURITY.md).
   "permissions": [
     "sidePanel", "activeTab", "contextMenus", "tabs", "tabGroups",
     "scripting", "storage", "notifications", "webNavigation", "webRequest",
-    "debugger", "downloads", "alarms", "unlimitedStorage", "offscreen",
+    "proxy", "debugger", "downloads", "alarms", "unlimitedStorage", "offscreen",
     "privateNetworkAccess", "tabCapture",
     "clipboardWrite", "clipboardRead"
   ],
@@ -32,6 +32,7 @@ see Firefox Differences below.)
 
 | Permission | Risk | Mitigation |
 |---|---|---|
+| `proxy` | Can route traffic across normal browser windows through another service | Off by default. Chrome requires the permission at install time. Firefox requests it with browsing activity and website content consent when you choose a provider. Only Settings can switch gateways. See [Browser proxies](privacy-and-data-flow.md#browser-proxies). |
 | `<all_urls>` | Content script injection anywhere — the agent can read and interact with any page the user visits | A turn needs an action mode (Act or Dev) before clicks/types/navigation, and only the user's own request grants one: in their own words or with `/act` or `/dev` (see **Automatic mode selection** below). Ask mode is read-only. General browser-tab creation, enumeration, activation, and run retargeting are not exposed as model-callable tools. The one OTP-skill-gated Mid/Full reader internally selects an already-open supported mailbox and returns only bounded service-matching content; it exposes no tab catalog. Candidate inspection is read-only, while opening a selected message requires Act/Dev and mailbox-host click permission because it may mark mail read. Its disposable inactive clone consumes exact message continuations to completion or fails closed. |
 | `debugger` | CDP access provides trusted events and full DOM/network control on any tab | The debugger is attached only to the target tab while a CDP-backed run or mode-scoped Dev diagnostics own it. Run cleanup closes run-scoped WebMCP state and detaches unless Dev diagnostics remain active; conversation cleanup and tab removal drain all owners and detach. |
 | `webRequest` | Can observe XHR/fetch metadata for requests made by the active page | API mutation observer is on by default; it keeps only a bounded in-memory per-tab buffer for repeated-click shortcut hints and opaque same-origin replay. `fetch_url`, `read_page_source` and `research_url` also read the server address of their own requests while they run, to discard responses from blocked addresses (see **Local network blocking**). |

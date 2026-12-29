@@ -88,6 +88,7 @@ import { testImageGenProvider } from './agent/fal-media.js';
 import { IMAGE_GEN_MODEL_KEY } from './agent/media-config.js';
 import { CAPTCHA_SETTINGS_KEYS, getCaptchaProviders } from './agent/captcha-provider-config.js';
 import { createCaptchaBridgeRegistration } from './agent/captcha-bridge-registration.js';
+import { createBrowserProxy } from './network/browser-proxy.js'; // @firefox-only
 import { createCookieBannerHost } from './agent/cookie-banner-host.js';
 import { getAdditionalCaptchaBalance } from './agent/captcha-additional-providers.js';
 import { getTwoCaptchaBalance } from './agent/two-captcha.js';
@@ -1157,6 +1158,7 @@ async function loadCustomSkills() {
   agent.setCustomSkills(skills);
 }
 const customSkillsReady = loadCustomSkills();
+const browserProxy = createBrowserProxy(browser); // @firefox-only
 
 // Local browsers require a valid key and explicit consent. Managed Cloud
 // browsers use the broker flag and never use a CapSolver key from storage.
@@ -3781,6 +3783,7 @@ async function d1UsedForDecisions(api) {
 }
 
 async function handleMessage(msg, sender) {
+  if (msg.action === 'browser_proxy') return browserProxy(msg, sender); // @firefox-only
   if (msg.action === 'guard_supervision_response') return handleGuardSupervisionResponse(msg, sender);
   if (msg.action === 'failure_recovery_response') return handleFailureRecoveryResponse(msg, sender);
   if (['chat_start', 'chat', 'chat_stream'].includes(msg.action)) assertChatRequestInput(msg);

@@ -57,6 +57,12 @@ test('Safari toolbar, background and content scripts resolve in the packaged ext
   assert.equal(manifest.options_ui.open_in_tab, undefined, 'options_ui must not carry open_in_tab');
 
   const read = file => readFileSync(path.join(extensionDir, file), 'utf8');
+  await t.test('Safari omits browser proxies and their permission', () => {
+    assert.ok(!manifest.optional_permissions?.includes('proxy'));
+    assert.doesNotMatch(read(manifest.options_ui.page), /data-tab="proxy"|data-panel="proxy"|proxy-settings\.js/);
+    assert.doesNotMatch(read('src/background.js'), /createBrowserProxy|browser_proxy/);
+  });
+
   await t.test('Safari has no new-tab takeover, prompt handoff or automatic install tab', () => {
     assert.equal(manifest.chrome_url_overrides, undefined);
     for (const file of ['newtab', 'src/ui/newtab-handoff.js', 'src/ui/tab-chat-backdrop.js']) {

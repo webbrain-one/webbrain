@@ -1467,6 +1467,36 @@ button:active { transform: scale(0.97); }
 #safesocial-labels .safesocial-label { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text); }
 #safesocial-labels input { width: auto; margin: 0; flex-shrink: 0; }
 #safesocial-status { margin-top: 12px; }
+
+.proxy-header, .proxy-provider, .proxy-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.proxy-header { margin-bottom: 12px; }
+#proxy-status { margin-inline-end: auto; font-size: 15px; }
+#proxy-status.active { color: var(--success); }
+#proxy-card .setting-desc { font-size: 12px; line-height: 1.55; }
+#proxy-card > p + p { margin-top: 6px; }
+#proxy-error:not(:empty) { color: var(--error); margin-top: 12px; font-size: 13px; }
+.proxy-provider {
+  gap: 16px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.proxy-sponsor { color: var(--text2); font-size: 11px; text-align: center; text-decoration: none; }
+.proxy-sponsor:hover { text-decoration: underline; }
+.proxy-sponsor img { display: block; border-radius: 6px; margin-bottom: 5px; }
+.proxy-endpoint { flex: 1 1 230px; min-width: 0; font-size: 14px; text-align: start; }
+.proxy-endpoint code { display: inline-block; color: var(--text2); font-size: 12px; margin-top: 4px; overflow-wrap: anywhere; }
+.proxy-endpoint .setting-desc { color: var(--warning); }
+.proxy-actions { align-items: end; }
+.proxy-actions .field { width: 88px; margin: 0; }
+.proxy-actions button { min-height: 34px; min-width: 128px; }
+#proxy-card button:disabled { opacity: .55; cursor: default; }
+
 #captcha-heading { font-size: 15px; margin-bottom: 8px; }
 .captcha-description { font-size: 12px; color: var(--text2); line-height: 1.55; margin: 0 0 14px; }
 .captcha-provider { padding: 18px 0; border-top: 1px solid var(--border); }

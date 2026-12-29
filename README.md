@@ -484,6 +484,10 @@ no browser) and, with the extension attached, `browser_task` delegation to your
 real signed-in browser; the HTTP tools keep working on Firefox. Source:
 [`integrations/lmstudio-plugin/`](integrations/lmstudio-plugin/).
 
+**Browser proxies** — choose Byteful or Swiftproxy in **Settings → Integrations
+→ Proxies**. This is off by default. Enabling a provider routes web traffic
+across regular browser windows, including tabs outside WebBrain. See
+[proxy setup and privacy](docs/privacy-and-data-flow.md#browser-proxies).
 
 ## Sponsors
 

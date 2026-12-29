@@ -1,6 +1,6 @@
 // Settings is one page, settings.html, with a sidebar of sections: General,
 // the models (LLM and the assistive models), Permissions & privacy, Budgets,
-// Memory, Skills, the integrations (CAPTCHA, Bridge), Offline and Advanced.
+// Memory, Skills, the integrations (CAPTCHA, Bridge, Proxies), Offline and Advanced.
 // providers.html and permissions.html only forward old links into it. This
 // drives the page in both builds with a stubbed extension API: the sections,
 // deep links from the old tabs and pages, the search across every section,
@@ -33,7 +33,7 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 
 const SETTINGS_TABS = [
   'display', 'llm', 'vision', 'speech', 'generative', 'decision', 'safesocial', 'permissions',
-  'budgets', 'memory', 'skills', 'captcha', 'cloudbridge', 'offline', 'advanced',
+  'budgets', 'memory', 'skills', 'captcha', 'cloudbridge', 'proxy', 'offline', 'advanced',
 ];
 // The sections that came over from the Providers page, and their main cards.
 const MODEL_CARDS = [['vision', '#vision-card'], ['speech', '#transcription-card'], ['generative', '#image-gen-card'], ['decision', '#system-one-card'], ['safesocial', '#safesocial-card']];
@@ -60,6 +60,13 @@ function stub({ build, lang, seed }) {
   save();
   window.testStore = data;
   window.testRequests = [];
+  // The browser's proxy selection survives reloading Settings independently of storage.local.
+  window.testProxyWrites = [];
+  const readProxy = () => JSON.parse(sessionStorage.getItem('test-proxy') || 'null');
+  const writeProxy = (request, value) => {
+    window.testProxyWrites.push(request);
+    sessionStorage.setItem('test-proxy', JSON.stringify(value));
+  };
   const pick = keys => keys == null ? { ...data }
     : Object.fromEntries((Array.isArray(keys) ? keys : typeof keys === 'string' ? [keys] : Object.keys(keys))
       .map(k => [k, data[k] ?? (keys && typeof keys === 'object' && !Array.isArray(keys) ? keys[k] : undefined)]));
@@ -99,6 +106,10 @@ function stub({ build, lang, seed }) {
     if (msg.action === 'get_user_memory') return { ok: true, enabled: true, records: [] };
     if (msg.action === 'get_webgpu_vision_choice') return { ok: true, choice: 'auto', bonsaiReady: false };
     if (msg.action === 'profile_sync_state') return window.testProfileSyncState || {};
+    if (build === 'firefox' && msg.target === 'background' && msg.action === 'browser_proxy') {
+      if (Object.hasOwn(msg, 'selection')) writeProxy(msg.selection, msg.selection);
+      return { ok: true, selection: readProxy() };
+    }
     if (msg.action === 'apocalypse_mode') {
       if (msg.command === 'enable') { data.testApocalypseEnabled = msg.enabled === true; save(); }
       return { enabled: data.testApocalypseEnabled === true, archives: [], installedCount: 0, totalBytes: 0, storage: { usage: 0 } };
@@ -121,14 +132,27 @@ function stub({ build, lang, seed }) {
     },
     commands: { getAll: async () => [] },
     tabs: { create: async () => ({}) },
-    // Firefox asks its own consent before research sharing can save.
+    // Firefox asks its own consent for research sharing and proxy use.
     permissions: {
       async request(permission) {
         (window.testPermissionRequests ||= []).push(permission);
-        return true;
+        return !window.testDenyProxy;
       },
     },
   };
+  if (build === 'chrome') {
+    window.chrome.proxy = { settings: {
+      async get() {
+        const value = readProxy();
+        return { value: value || { mode: 'system' }, levelOfControl: value ? 'controlled_by_this_extension' : 'controllable_by_this_extension' };
+      },
+      async set(details) {
+        if (window.testDenyProxy) throw Error('Proxy setting blocked');
+        writeProxy(details, details.value);
+      },
+      async clear(details) { writeProxy(details, null); },
+    } };
+  }
 }
 
 // Keeps the background reply to `action`, or the storage read of the single
@@ -392,6 +416,74 @@ async function testBridgeSetup(browser, build) {
   await page.close();
 }
 
+async function testProxySetup(browser, build) {
+  const { page, errors } = await open(browser, build, 'settings.html#proxy', { width: 390 });
+  const card = page.locator('#proxy-card');
+  const status = card.locator('#proxy-status');
+  const off = status.filter({ hasText: /WebBrain proxy is off/i });
+  const writes = () => page.evaluate(() => window.testProxyWrites);
+  const permissions = () => page.evaluate(() => window.testPermissionRequests || []);
+  await off.waitFor();
+  assert.equal(await activeTab(page), 'proxy');
+  assert.equal(await card.locator('[data-proxy-provider]').count(), 2);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${build}: proxy settings fit a narrow window`);
+  await page.locator('[data-tab="display"]').click();
+  await page.locator('#input-general-search').fill('Swiftproxy');
+  await page.locator('[data-search-tab="proxy"]').click();
+  assert.equal(await activeTab(page), 'proxy');
+
+  const byteful = card.locator('[data-proxy-provider="byteful"]');
+  assert.equal(await byteful.locator('input[type="number"]').inputValue(), '8765');
+  await byteful.locator('input[type="number"]').fill('65536');
+  await byteful.locator('button[type="submit"]').click();
+  assert.deepEqual(await permissions(), [], `${build}: opening, searching and invalid ports never request permission`);
+  assert.deepEqual(await writes(), []);
+  await byteful.locator('input[type="number"]').fill('8765');
+  await page.evaluate(() => { window.testDenyProxy = true; });
+  await byteful.locator('button[type="submit"]').click();
+  await page.locator('#proxy-error:not(:empty)').waitFor();
+  assert.ok(await off.isVisible(), `${build}: failed activation leaves the proxy off`);
+  assert.deepEqual(await writes(), []);
+  await page.evaluate(() => { window.testDenyProxy = false; });
+
+  for (const [id, name, link, server] of [
+    ['byteful', 'Byteful', 'https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor',
+      { scheme: 'https', host: 'residential.byteful.com', port: 8766 }],
+    ['swiftproxy', 'Swiftproxy', 'https://www.swiftproxy.net/?ref=webbrain',
+      { scheme: 'http', host: 'us.swiftproxy.net', port: 7878 }],
+  ]) {
+    const provider = card.locator(`[data-proxy-provider="${id}"]`);
+    const sponsor = provider.locator('a:has(img)');
+    assert.equal(await sponsor.getAttribute('href'), link);
+    const image = sponsor.locator('img');
+    await image.evaluate(img => img.decode());
+    assert.equal(await image.evaluate(img => img.src), `${origin}/src/${build}/icons/sponsors/${id}.png`);
+    const port = provider.locator('input[type="number"]');
+    if (id === 'byteful') await port.fill(String(server.port));
+    else assert.equal(await port.inputValue(), String(server.port));
+    await provider.locator('button[type="submit"]').click();
+    await status.filter({ hasText: new RegExp(`${name}.*${server.port}`, 'i') }).waitFor();
+    const change = (await writes()).at(-1);
+    if (build === 'chrome') {
+      assert.equal(change.scope, 'regular_only');
+      assert.deepEqual(change.value.rules.proxyForHttp, server);
+      assert.deepEqual(change.value.rules.proxyForHttps, server);
+    } else {
+      assert.deepEqual((await permissions()).at(-1), { permissions: ['proxy'], data_collection: ['browsingActivity', 'websiteContent'] });
+      assert.deepEqual(change, { id, port: server.port });
+    }
+  }
+  await page.reload();
+  await status.filter({ hasText: /Swiftproxy.*7878/i }).waitFor();
+  assert.deepEqual(await writes(), [], `${build}: reopening Settings reads the active proxy without applying it again`);
+  await page.locator('#proxy-disable').click();
+  await off.waitFor();
+  assert.deepEqual(await writes(), [build === 'chrome' ? { scope: 'regular_only' } : null]);
+  assert.deepEqual(await permissions(), [], `${build}: disabling needs no new permission`);
+  assert.deepEqual(errors, [], `${build}: proxy setup page errors`);
+  await page.close();
+}
+
 // Keys that resolved to nothing: i18n.js renders a missing key as the key itself.
 const untranslated = page => page.evaluate(() => {
   const missing = [];
@@ -416,6 +508,7 @@ try {
       await testVoicePairing(browser, build);
       await testCompassPlan(browser, build);
       await testBridgeSetup(browser, build);
+      await testProxySetup(browser, build);
       // --- settings.html: tabs, moved controls, defaults ---
       for (const lang of ['en', 'tr', 'ar']) {
         const { page, errors } = await open(browser, build, 'settings.html', { lang });
