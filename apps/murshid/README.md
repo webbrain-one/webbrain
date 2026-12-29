@@ -18,6 +18,15 @@
   <a href="../../LICENSE">GPL-3.0-or-later</a>
 </p>
 
+<p align="center">
+  <a href="https://murshid.one/#tour">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="web/art/screenshot/murshid-webbrain-1x.webp">
+      <img src="docs/images/murshid-at-work.gif" width="960" alt="Murshid shows a WebBrain summary of the Mevlevi Order, then highlights session sharing in Blood, subscription usage, and profiles.">
+    </picture>
+  </a>
+</p>
+
 Browse with **Chromium** or **Blood Browser**. Click **Blood** in the
 address bar or choose **View with Blood** from a page’s context menu.
 Follow links, type, scroll and navigate in a separate Blood window. You can
@@ -587,7 +596,8 @@ The app icon is a crimson fez with its black silk tassel on a parchment tile,
 drawn by `scripts/art/icon.mjs` so it reads from 1024 px down to 16 px. `npm
 run art:icons` rebuilds the icon files, and `npm run art` runs both steps.
 
-The homepage shows Murshid on macOS at 2× with [Wikipedia’s Mevlevi Order
+The homepage and the animation above use a 2× macOS screenshot of
+Murshid displaying [Wikipedia’s Mevlevi Order
 article](https://en.wikipedia.org/wiki/Mevlevi_Order) (Wikipedia contributors,
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The Research
 profile, 72% allowance and WebBrain response are examples from an isolated
