@@ -232,18 +232,19 @@ test('page and tab menu Reload retry the failed address', async () => {
   }
 });
 
-test('closing other tabs in Arc keeps tabs in other Spaces open', () => {
+test('sidebar close commands cover all visible tabs including legacy Spaces', () => {
   const { ctx, owner, tab } = makeTab();
   ctx.settings.get = () => 'arc';
   owner.activeSpaceId = tab.spaceId;
   const next = { spaceId: tab.spaceId };
-  owner.tabs.push({ spaceId: 'work' }, next);
+  const work = { spaceId: 'work' };
+  owner.tabs.push(work, next);
   for (const key of ['tabMenu.closeOthers', 'tabMenu.closeRight']) {
     const closed = [];
     owner.closeTab = (item) => closed.push(item);
     popupTabMenu(ctx, owner, tab, { x: 0, y: 0 });
     electron.lastMenu.items.find((item) => item.label === t(key)).click();
-    assert.deepEqual(closed, [next]);
+    assert.deepEqual(closed, [work, next]);
   }
 });
 

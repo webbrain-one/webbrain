@@ -63,6 +63,17 @@ module.exports = async function checkPages({ ctx, w, base, waitFor }) {
     document.querySelector('a[href="murshid://easel"]').click();
   })()`);
   await loaded('murshid://easel/');
+  const createBoard = async title => {
+    await waitFor(() => run("document.getElementById('easel-dialog').open"), 'name prompt');
+    assert.equal(await run("document.getElementById('easel-create').disabled"), true);
+    await run(`(() => {
+      const name = document.getElementById('easel-name');
+      name.value = ${JSON.stringify(title)};
+      name.dispatchEvent(new Event('input'));
+    })()`);
+    await click('easel-create');
+  };
+  await createBoard('First board');
   assert.equal(ctx.settings.get('adblockCustomRules'), '||fixture.example^', 'keep edits on immediate navigation');
   ctx.settings.set('adblockCustomRules', '');
 
@@ -101,6 +112,7 @@ module.exports = async function checkPages({ ctx, w, base, waitFor }) {
   assert.equal(w.win.contentView.children.includes(fixture.view), false, 'capture detached the background tab');
   await click('easel-add-note');
   await click('easel-new');
+  await createBoard('Second board');
   await waitFor(() => run("document.getElementById('easel-select').options.length === 2"), 'second board loaded');
   assert.equal(board.items.length, 3, 'new board preserves earlier unsaved changes');
   await w.closeTab(fixture);

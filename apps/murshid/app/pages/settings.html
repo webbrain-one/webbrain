@@ -14,18 +14,9 @@
 
   <h2 class="section-heading">{{t:page.settings.arrangementHeading}}</h2>
   <div class="panel">
-    <div class="row column">
-      <div class="k">{{t:page.settings.layoutMode}}<small>{{t:page.settings.layoutModeHelp}}</small></div>
-      <div class="choice-grid">
-        <button class="choice-card" id="layout-chrome" type="button">
-          <strong>{{t:welcome.chromeTitle}}</strong>
-          <small>{{t:welcome.chromeDesc}}</small>
-        </button>
-        <button class="choice-card" id="layout-arc" type="button">
-          <strong>{{t:welcome.arcTitle}}</strong>
-          <small>{{t:welcome.arcDesc}}</small>
-        </button>
-      </div>
+    <div class="row">
+      <label for="auto-archive">{{t:page.settings.autoArchive}}</label>
+      <input id="auto-archive" type="checkbox">
     </div>
     <div class="row" id="from-chrome-row" hidden>
       <button id="from-chrome" type="button" class="button">{{t:welcome.fromChrome}}</button>
