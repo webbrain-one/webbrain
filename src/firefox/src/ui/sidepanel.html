@@ -33,7 +33,7 @@
 <body>
   <!-- Onboarding Overlay (shown on first launch only) -->
   <div id="onboarding" class="onboarding hidden">
-    <div class="ob-card">
+    <div class="ob-card" role="region" aria-labelledby="ob-welcome-title" tabindex="0">
       <div class="ob-step-indicator">
         <span class="ob-step-dot active"></span>
         <span class="ob-step-dot"></span>
@@ -45,7 +45,7 @@
         <div class="ob-icon">
           <img class="ob-brand-logo" src="../../icons/icon128.png" alt="" aria-hidden="true">
         </div>
-        <h2 data-i18n="ob.welcome.title"></h2>
+        <h2 id="ob-welcome-title" data-i18n="ob.welcome.title"></h2>
         <p class="ob-body" data-i18n="ob.welcome.body"></p>
         <p class="ob-note" data-i18n="ob.welcome.note"></p>
         <!-- @firefox-only:start -->
@@ -62,7 +62,7 @@
             <line x1="12" y1="17" x2="12.01" y2="17"/>
           </svg>
         </div>
-        <h2 data-i18n="ob.act.title"></h2>
+        <h2 id="ob-act-title" data-i18n="ob.act.title"></h2>
         <p class="ob-body" data-i18n="ob.act.body"></p>
         <ul class="ob-warn-list">
           <li data-i18n="ob.act.warn1"></li>
@@ -79,7 +79,7 @@
             <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
           </svg>
         </div>
-        <h2 data-i18n="ob.tokens.title"></h2>
+        <h2 id="ob-tokens-title" data-i18n="ob.tokens.title"></h2>
         <p class="ob-body" id="ob-provider-body" data-i18n="ob.tokens.body"></p>
         <div class="ob-provider-status" id="ob-provider-status" data-i18n="ob.tokens.scanning"></div>
         <p class="ob-companion-hint hidden" id="ob-companion-hint">
@@ -115,7 +115,8 @@
           <li data-i18n="ob.tokens.option_other"></li>
         </ul>
       </div>
-
+    </div>
+    <div class="ob-actions">
       <div class="ob-nav">
         <button class="ob-btn ob-btn-back hidden" id="ob-back" data-i18n="ob.btn.back"></button>
         <button class="ob-btn ob-btn-next" id="ob-next" data-i18n="ob.btn.next"></button>

@@ -145,6 +145,36 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       } finally { await context.close(); }
     }
 
+    test('short panels keep Start in view while the model choices scroll with small wheel deltas and the keyboard', async () => {
+      const cloud = { active: 'webbrain_cloud', providers: { webbrain_cloud: { enabled: true, label: 'WebBrain Compass' } } };
+      await fixture(async ({ page, enter }) => {
+        await page.setViewportSize({ width: 420, height: 645 });
+        await enter();
+        await page.waitForFunction(() => document.querySelector('#ob-open-settings').textContent === 'Start');
+        const start = page.locator('#ob-open-settings');
+        const panel = page.getByRole('region', { name: 'Choose a model' });
+        assert.ok(await panel.evaluate(el => el === document.activeElement));
+        const visible = await start.boundingBox();
+        assert.ok(visible.y >= 0 && visible.y + visible.height <= 645, 'Start must be reachable without scrolling');
+
+        // A locator click would scroll the target into view and mask a stuck panel.
+        await page.setViewportSize({ width: 360, height: 460 });
+        const box = await start.boundingBox();
+        assert.ok(box.y >= 0 && box.y + box.height <= 460);
+        const heading = page.locator('.ob-step.active h2');
+        const initial = (await heading.boundingBox()).y;
+        await page.mouse.move(90, 250);
+        for (let i = 0; i < 6; i++) await page.mouse.wheel(0, 8);
+        await page.waitForFunction(y => document.querySelector('.ob-step.active h2').getBoundingClientRect().top < y, initial);
+        await page.keyboard.press('End');
+        await page.waitForFunction(() => document.querySelector('#ob-selection').getBoundingClientRect().bottom
+          <= document.querySelector('.ob-card').getBoundingClientRect().bottom + 1);
+        assert.equal((await start.boundingBox()).y, box.y);
+        await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+        await page.locator('#onboarding').waitFor({ state: 'hidden' });
+      }, { snapshot: cloud });
+    });
+
     test('already selected configured OpenRouter starts directly without scanning, switching or exposing credentials', async () => {
       await fixture(async ({ page, enter, snapshot }) => {
         await enter();
