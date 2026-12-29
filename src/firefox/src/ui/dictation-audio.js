@@ -132,6 +132,7 @@ export async function localSpeech(address, signal, language = 'auto') {
   });
   if (!response.ok) throw new Error('offline');
   const status = await response.json();
+  if (status.busy === true) throw new Error('companion-busy');
   if (status.ready !== true || status.model !== target.model) throw new Error('offline');
   if (status.detectLanguage === true && target.language === 'auto') target.detectLanguage = true;
   // Checking availability alone must never start the local worker.

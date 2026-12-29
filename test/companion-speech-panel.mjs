@@ -193,7 +193,7 @@ test('TinyASR allows activation without Whisper and keeps cache removal separate
   });
   const choice = sheet.getByRole('combobox', { name: 'Dictation engine' });
   assert.equal(await choice.inputValue(), 'tinyasr');
-  assert.match(await sheet.innerText(), /downloads each language pack on first use/);
+  assert.match(await sheet.innerText(), /downloads the matching pack on first use/);
   assert.ok(await button('Enable until quit').isEnabled());
   assert.ok(await button('Install').isEnabled());
   assert.deepEqual(await posts(), []);
@@ -228,6 +228,38 @@ test('TinyASR allows activation without Whisper and keeps cache removal separate
     ['PATCH', '/companion/api/speech/engine'],
   ]);
   assert.ok(await sheet.evaluate(el => el.scrollWidth <= el.clientWidth));
+});
+
+test('Shortcut activation and speech installs exclude each other while Stop and Cancel stay usable', async t => {
+  const { page, update, button, posts } = await openPanel(t);
+  await page.evaluate(() => {
+    snapshot.voice = { available: true, dictation_only: true };
+    updateSpeech({ engine: 'tinyasr', installing: true });
+  });
+  assert.ok(await button('Enable until quit').isDisabled());
+  await button('Cancel').click();
+  await update({ installing: false });
+  assert.ok(await button('Enable until quit').isEnabled());
+  await page.evaluate(() => {
+    snapshot.voice.enabled = true;
+    snapshot.voice.phase = 'ready';
+    updateSpeech({});
+  });
+  assert.ok(await button('Install').isDisabled());
+  await update({ ready: true });
+  assert.ok(await button('Install CUDA support').isDisabled());
+  await update({ cuda_installed: true });
+  assert.ok(await button('Remove CUDA support').isDisabled());
+  await button('Stop dictation').click();
+  await page.evaluate(() => {
+    snapshot.voice.enabled = false;
+    updateSpeech({});
+  });
+  assert.ok(await button('Remove CUDA support').isEnabled());
+  assert.deepEqual(await posts(), [
+    ['POST', '/companion/api/speech/cancel'],
+    ['POST', '/companion/api/voice/disable'],
+  ]);
 });
 
 test('Turkish TinyASR errors stay actionable and a failed engine change restores the current choice', async t => {

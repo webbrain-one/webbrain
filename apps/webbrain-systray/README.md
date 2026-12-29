@@ -245,7 +245,9 @@ window. On empty or looping output from a short window, Companion retries
 the complete audio with the full window.
 
 The loopback-only API requires `X-WebBrain-Client: extension`. Check
-`GET /v1/audio/status` for `ready` and `model`. If the response includes
+`GET /v1/audio/status` for `ready` and `model`. A response with
+`busy: true` means TinyASR or the installer is using the speech engine.
+Wait before opening the microphone and try again. If the response includes
 `prepare: true`, the extension sends an empty `POST /v1/audio/prepare` after
 microphone access is granted. Recording continues while the model loads.
 The HTTP 204 response can include `X-WebBrain-Preview: cuda` when the worker

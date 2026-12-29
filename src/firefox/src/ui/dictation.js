@@ -190,10 +190,10 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
       const { providers, companionDictationLanguage } = await api.storage.local.get(['providers', 'companionDictationLanguage']);
       try {
         target = await localSpeech(providers?.webbrain_companion?.baseUrl, signal, companionDictationLanguage);
-      } catch {
+      } catch (error) {
         if (signal.aborted) return;
         cancel();
-        report(t('dictation.install'));
+        report(t(error?.message === 'companion-busy' ? 'dictation.busy' : 'dictation.install'));
         return;
       }
     } else {

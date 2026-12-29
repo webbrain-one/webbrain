@@ -118,7 +118,7 @@
       speechName: "Offline dictation",
       speechHint: "Speech recognition runs on this computer. Audio stays here.",
       speechEngine: "Dictation engine",
-      speechSwitch: "Turn off the shortcut to switch engines or delete files.",
+      speechSwitch: "Turn off the shortcut to switch engines, install models or manage files.",
       speechTinyHint: "TinyASR downloads shared files when you enable the shortcut. After recording, it detects the language and downloads the matching pack on first use. The same choice applies in the terminal.",
       speechTinyStart: "Downloads on first use",
       speechTinyCached: "Files cached",
@@ -373,7 +373,7 @@
       speechName: "Çevrimdışı dikte",
       speechHint: "Konuşmanız bu bilgisayarda metne çevrilir. Sesiniz cihazınızda kalır.",
       speechEngine: "Dikte motoru",
-      speechSwitch: "Motoru değiştirmek veya dosyaları silmek için kısayolu kapatın.",
+      speechSwitch: "Motoru değiştirmek, model kurmak veya dosyaları yönetmek için kısayolu kapatın.",
       speechTinyHint: "TinyASR, kısayolu açtığınızda ortak dosyaları indirir. Konuştuğunuz dili algılar ve o dilin paketini ilk kullanımda indirir. Bu seçim terminalde de geçerlidir.",
       speechTinyStart: "İlk kullanımda indirilir",
       speechTinyCached: "Dosyalar cihazda",
@@ -1010,15 +1010,16 @@
       const active = S.running && !S.tiny_running;
       return { dot: active ? "busy" : "on", text: t(active ? "running" : "ready") };
     }
-    if (S.error) return { dot: "warn", tone: "warn", text: goText(S.error), act: ["speech-install", t("retry"), S.running] };
-    return { text: t("downloadSize", { size: gb(S.download_bytes) }), act: ["speech-install", t("install"), S.running] };
+    const locked = S.running || state.voice?.enabled;
+    if (S.error) return { dot: "warn", tone: "warn", text: goText(S.error), act: ["speech-install", t("retry"), locked] };
+    return { text: t("downloadSize", { size: gb(S.download_bytes) }), act: ["speech-install", t("install"), locked] };
   }
 
   // Voice uses Compass directly, even when it is absent from the proxy's model list.
   const voiceCompass = "compass";
   function voiceControls(V) {
     if (!V?.available) return "";
-    const ready = state.speech.engine === "tinyasr" || state.speech.ready;
+    const ready = !state.speech.installing && (state.speech.engine === "tinyasr" || state.speech.ready);
     if (V.dictation_only) {
       const status = !V.enabled ? "dictationOff" : V.phase === "starting" ? "dictationStarting" : "voice_" + V.phase;
       return `<h4>${t("dictationTitle")}</h4>
@@ -1079,6 +1080,7 @@
 
   function speechCudaControls(S) {
     if (S.installing || !S.ready || (!S.cuda_available && !S.cuda_installed)) return "";
+    const locked = S.running || state.voice?.enabled;
     const installed = S.cuda_installed;
     const note = installed ? t("speechCudaInstalled") : t("speechCudaOffer", { size: gb(S.cuda_bytes) });
     const action = installed ? "ask-speech-cuda-remove" : "speech-cuda-install";
@@ -1086,9 +1088,9 @@
       <h4 id="speech-cuda-title">${t("speechCuda")}</h4>
       ${S.cuda_error ? `<div class="error-box" role="alert">${esc(goText(S.cuda_error))}</div>` : ""}
       <p class="sheet-note" id="speech-cuda-note" role="status">${esc(note)}</p>
-      ${installed && !S.running && confirming("speech-cuda-remove")
+      ${installed && !locked && confirming("speech-cuda-remove")
         ? confirmRow(t("speechCudaConfirm"), "speech-cuda-remove", t("speechCudaRemove"))
-        : `<div class="sheet-actions"><button class="btn small" data-act="${action}" aria-describedby="speech-cuda-note" ${S.running ? "disabled" : ""}>${t(installed ? "speechCudaRemove" : "speechCudaInstall")}</button></div>`}
+        : `<div class="sheet-actions"><button class="btn small" data-act="${action}" aria-describedby="speech-cuda-note" ${locked ? "disabled" : ""}>${t(installed ? "speechCudaRemove" : "speechCudaInstall")}</button></div>`}
     </section>`;
   }
 

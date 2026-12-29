@@ -69,6 +69,28 @@ func TestNativeOnlyRunsChosenEngine(t *testing.T) {
 	}
 }
 
+func TestNativeReadinessDuringInstall(t *testing.T) {
+	t.Setenv("WBC_HOME", t.TempDir())
+	m := New(t.Context(), func() {})
+	n := m.Native(settings.TinyASR)
+	_, cancel := context.WithCancel(t.Context())
+	m.cancel = cancel
+	status := m.Status()
+	status.Engine = settings.TinyASR
+	if n.Ready() || status.NativeReady() {
+		t.Fatal("TinyASR must not arm during a Whisper installation")
+	}
+	// Cancel requests shutdown. Only the installer releases its reservation.
+	m.Cancel()
+	if n.Ready() {
+		t.Fatal("shortcut armed during installer cleanup")
+	}
+	m.cancel = nil
+	if !n.Ready() {
+		t.Fatal("TinyASR should become available when installation finishes")
+	}
+}
+
 func TestTinyExcludesOtherWorkAndCancels(t *testing.T) {
 	t.Setenv("WBC_HOME", t.TempDir())
 	m := New(t.Context(), func() {})

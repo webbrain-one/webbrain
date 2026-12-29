@@ -122,6 +122,9 @@ async function startSession(msg) {
     }
   } catch (error) {
     if (active === session) cancelSession(false);
+    if (error?.message === 'companion-busy') {
+      return { ok: false, code: 'companion_busy', error: dictationCopy(msg.locale)['dictation.busy'] };
+    }
     return {
       ok: false,
       code: msg.engine === 'companion' ? 'companion_offline' : 'endpoint',

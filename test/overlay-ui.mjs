@@ -1623,12 +1623,12 @@ test('in-page overlay setting defaults to enabled and sidepanel hydrates overlay
   const chromeBg = readFileSync(chromeBgPath, 'utf8');
   assert.match(
     chromeBg,
-    /const ownsActive = activeOverlayDictationTab === tabId;[\s\S]*?if\s*\(!ownsActive && !ownsPending\)/,
+    /const ownsActive = activeOverlayDictationTab === tabId;[\s\S]*?if\s*\(!ownsActive && !ownsPending && activeOverlayDictationTab != null\)/,
     'Non-owning tabs must not cancel another tab’s active offscreen dictation',
   );
   assert.match(
     chromeBg,
-    /if\s*\(op === 'stop' \|\| \(op === 'toggle' && activeOverlayDictationTab === tabId\)\)\s*\{\s*if\s*\(activeOverlayDictationTab !== tabId\)/,
+    /if\s*\(op === 'stop' \|\| \(op === 'toggle' && activeOverlayDictationTab === tabId\)\)\s*\{\s*if\s*\(activeOverlayDictationTab != null && activeOverlayDictationTab !== tabId\)/,
     'Non-owning tabs must not stop another tab’s active offscreen dictation',
   );
 
@@ -1656,7 +1656,7 @@ test('background offscreen dictation scopes stop/cancel to owning tab and notifi
   const offscreenCalls = [];
   const tabMessages = [];
   let offscreenActiveTab = null;
-  let listener, settingsChanged;
+  let listener, settingsChanged, tabRemoved;
 
   const chromeMock = {
     runtime: {
@@ -1707,23 +1707,26 @@ test('background offscreen dictation scopes stop/cancel to owning tab and notifi
   };
 
   const buildListener = new Function(
-    'dictationEngineFor', 'chrome', 'ensureOffscreen', 'openMicPermissionPopupFromBackground', 'providerManager', 'overlayStateByTab', 'activeOverlayTabs',
+    'dictationEngineFor', 'chrome', 'ensureOffscreen', 'openMicPermissionPopupFromBackground', 'providerManager', 'overlayStateByTab', 'activeOverlayTabs', 'onTabRemoved',
     `
       ${bgSrc.slice(bgSrc.indexOf('let activeOverlayDictationTab'), bgSrc.indexOf('function openMicPermissionPopupFromBackground'))}
+      onTabRemoved(cancelOverlayDictationForTab);
       return function handleMessage(msg, sender, sendResponse) {
         ${handlerBody}
         return false;
       };
     `,
   );
-  listener = buildListener(
+  const newWorker = () => buildListener(
     dictationEngineFor, chromeMock,
     async () => {},
     async () => false,
     { init: async () => {}, getAll: () => ({}) },
     new Map(),
     new Set(),
+    fn => { tabRemoved = fn; },
   );
+  listener = newWorker();
 
   const sendFromTab = (tabId, msg) => new Promise((resolve) => {
     listener(msg, { tab: { id: tabId }, frameId: 0 }, (res) => resolve(res));
@@ -1778,6 +1781,29 @@ test('background offscreen dictation scopes stop/cancel to owning tab and notifi
   settingsChanged({ dictationEngine: { newValue: 'auto' } }, 'local');
   assert.equal(offscreenCalls.at(-1).action, 'cancel', 'changing engines stops the old recording');
   assert.equal(offscreenActiveTab, null);
+
+  // A long preview-free local recording can outlive the MV3 service worker.
+  // Restart just the background listener, retaining the offscreen session.
+  const start = { type: 'WB_OVERLAY_DICTATION', op: 'toggle' };
+  for (const op of ['stop', 'cancel']) {
+    assert.equal((await sendFromTab(404, start)).state, 'recording');
+    listener = newWorker();
+    const control = { type: 'WB_OVERLAY_DICTATION', op, tabId: 404 };
+    assert.equal((await sendFromTab(505, control)).ignored, true, 'use the sender tab even after restart');
+    assert.equal(offscreenActiveTab, 404);
+    const result = await sendFromTab(404, control);
+    assert.equal(result.ok, true);
+    assert.equal(offscreenCalls.at(-1).action, op);
+    assert.equal(offscreenCalls.at(-1).tabId, 404);
+    if (op === 'stop') assert.equal(result.state, 'processing');
+    else assert.equal(offscreenActiveTab, null);
+  }
+  await sendFromTab(404, start);
+  listener = newWorker();
+  await tabRemoved(505);
+  assert.equal(offscreenActiveTab, 404);
+  await tabRemoved(404);
+  assert.equal(offscreenActiveTab, null, 'closing the owner tab must release the microphone after restart');
 });
 
 test('Chrome waits for an explicit side panel click and reviews each dictation handoff once', async () => {

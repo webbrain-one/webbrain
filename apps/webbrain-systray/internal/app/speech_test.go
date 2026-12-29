@@ -59,11 +59,19 @@ func TestSpeechChoiceRequiresPanelAndInactiveShortcut(t *testing.T) {
 		request(path, whisper, a.Store.Get().APIKey, http.StatusUnauthorized)
 	}
 	request("engine", `{"engine":"cloud"}`, key, http.StatusBadRequest)
-	a.voice.active = &voiceSession{}
+	ctx, stop := context.WithCancel(t.Context())
+	a.voice.active = &voiceSession{ctx: ctx, stop: stop}
 	request("engine", whisper, key, http.StatusConflict)
-	request("tiny/remove", "", key, http.StatusConflict)
-	request("remove", "", key, http.StatusConflict)
-	a.voice.active = nil
+	for _, path := range []string{"install", "cuda/install", "cuda/remove", "tiny/remove", "remove"} {
+		request(path, "", key, http.StatusConflict)
+	}
+	if a.Speech.Busy() || !a.voiceStatus().Enabled {
+		t.Fatal("blocked changes must leave the shortcut armed and the installer idle")
+	}
+	a.disableVoice()
+	if ctx.Err() == nil || a.voiceStatus().Enabled {
+		t.Fatal("the shortcut must remain stoppable")
+	}
 	request("engine", whisper, key, http.StatusOK)
 	if status := a.Snapshot().Speech; status.Engine != settings.Whisper || status.NativeReady() || status.HasFiles || status.TinyFiles {
 		t.Fatalf("selection should not download either engine: %+v", status)
@@ -74,6 +82,26 @@ func TestSpeechChoiceRequiresPanelAndInactiveShortcut(t *testing.T) {
 	request("engine", `{"engine":"tinyasr"}`, key, http.StatusOK)
 	request("tiny/cancel", "", key, http.StatusOK)
 	request("tiny/remove", "", key, http.StatusOK)
+}
+
+func TestExtensionSpeechReadiness(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		status speech.Status
+		busy   bool
+	}{
+		{"idle", speech.Status{Ready: true}, false},
+		{"Whisper preview", speech.Status{Ready: true, Running: true}, false},
+		{"TinyASR preparation or recording", speech.Status{Ready: true, Running: true, TinyRunning: true}, true},
+		{"Whisper install", speech.Status{Installing: true}, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			response := extensionSpeechStatus(tc.status)
+			if response["ready"] != !tc.busy || (response["busy"] == true) != tc.busy {
+				t.Fatalf("unexpected extension status: %v", response)
+			}
+		})
+	}
 }
 
 func TestSpeechRoutes(t *testing.T) {

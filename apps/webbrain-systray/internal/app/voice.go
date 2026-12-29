@@ -25,7 +25,7 @@ type voiceSession struct {
 }
 
 type voiceControl struct {
-	setup    sync.Mutex // serialize engine choice/removal and arming the shortcut
+	setup    sync.Mutex // serialize engine changes, installs, removals and shortcut activation
 	mu       sync.Mutex
 	active   *voiceSession
 	phase    string
@@ -90,6 +90,9 @@ func (a *App) enableVoice() error {
 	native := a.Speech.Native(engine)
 	if !native.Ready() {
 		v.mu.Unlock()
+		if a.Speech.Busy() {
+			return speech.ErrBusy
+		}
 		return errors.New("install offline dictation first")
 	}
 	ctx, cancel := context.WithCancel(a.ctx)

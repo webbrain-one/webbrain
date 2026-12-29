@@ -24,11 +24,17 @@ func (m *Manager) Native(engine string) Native {
 }
 
 func (n Native) Ready() bool {
-	return n.engine == settings.TinyASR || (n.engine == settings.Whisper && n.m.Status().Ready)
+	if n.engine == settings.TinyASR {
+		// Check the shared install reservation without verifying Whisper files.
+		n.m.mu.Lock()
+		defer n.m.mu.Unlock()
+		return n.m.cancel == nil
+	}
+	return n.engine == settings.Whisper && n.m.Status().Ready
 }
 
 func (s Status) NativeReady() bool {
-	return s.Engine == settings.TinyASR || s.Ready
+	return !s.Installing && (s.Engine == settings.TinyASR || s.Ready)
 }
 
 // TinyASR can need a language download on first use. This only extends the

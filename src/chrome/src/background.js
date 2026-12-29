@@ -3102,6 +3102,32 @@ let activeOverlayDictationTab = null;
 let pendingOverlayDictationTab = null;
 let overlayDictationSeq = 0;
 
+// A recording can outlive the MV3 worker. When the owner is unknown,
+// the offscreen host checks the sender or closed tab against its session.
+// A tab closing must never create a new offscreen document.
+async function cancelOverlayDictationForTab(tabId) {
+  const ownsActive = activeOverlayDictationTab === tabId;
+  const ownsPending = pendingOverlayDictationTab === tabId;
+  const idle = { ok: true, state: 'idle' };
+  if (!ownsActive && !ownsPending && activeOverlayDictationTab != null) {
+    return { ...idle, ignored: true };
+  }
+  if (ownsActive) activeOverlayDictationTab = null;
+  if (ownsPending) {
+    pendingOverlayDictationTab = null;
+    overlayDictationSeq += 1;
+  }
+  try {
+    if (await chrome.offscreen.hasDocument()) {
+      const res = await chrome.runtime.sendMessage({
+        target: 'offscreen-dictation', action: 'cancel', tabId, notify: false,
+      });
+      if (res?.ignored && !ownsPending) return { ...idle, ignored: true };
+    }
+  } catch { /* The offscreen document was already closed. */ }
+  return idle;
+}
+
 // Offscreen documents cannot subscribe to storage changes themselves. Stop
 // pending permission flows and live capture before a changed route can send.
 chrome.storage.onChanged.addListener((changes, area) => {
@@ -3266,32 +3292,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     }
     const op = String(msg.op || 'toggle');
     if (op === 'cancel') {
-      const ownsActive = activeOverlayDictationTab === tabId;
-      const ownsPending = pendingOverlayDictationTab === tabId;
-      if (!ownsActive && !ownsPending) {
-        sendResponse({ ok: true, state: 'idle', ignored: true });
-        return false;
-      }
-      if (ownsActive) activeOverlayDictationTab = null;
-      if (ownsPending) {
-        pendingOverlayDictationTab = null;
-        overlayDictationSeq += 1;
-      }
-      chrome.offscreen.hasDocument().then((has) => {
-        if (has) {
-          chrome.runtime.sendMessage({
-            target: 'offscreen-dictation',
-            action: 'cancel',
-            tabId,
-            notify: false,
-          }).catch(() => {});
-        }
-      }).catch(() => {});
-      sendResponse({ ok: true, state: 'idle' });
-      return false;
+      cancelOverlayDictationForTab(tabId).then(sendResponse);
+      return true;
     }
     if (op === 'stop' || (op === 'toggle' && activeOverlayDictationTab === tabId)) {
-      if (activeOverlayDictationTab !== tabId) {
+      if (activeOverlayDictationTab != null && activeOverlayDictationTab !== tabId) {
         sendResponse({ ok: true, state: 'idle', ignored: true });
         return false;
       }
@@ -3356,6 +3361,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         engine: remote ? 'cloud' : engine,
         ...(remote ? { transcriptionModel: stored.transcriptionModel || null, deviceId }
           : engine === 'companion' ? {
+              locale: stored.wbLocale,
               companionBaseUrl: stored.providers?.webbrain_companion?.baseUrl,
               companionLanguage: stored.companionDictationLanguage || 'auto',
             } : { tinyasrLanguage: stored.tinyasrDictationLanguage, locale: stored.wbLocale }),
@@ -3751,23 +3757,7 @@ chrome.tabs.onRemoved.addListener((tabId) => {
   panelTabs.delete(tabId);
   activeOverlayTabs.delete(tabId);
   overlayStateByTab.delete(tabId);
-  if (activeOverlayDictationTab === tabId || pendingOverlayDictationTab === tabId) {
-    if (activeOverlayDictationTab === tabId) activeOverlayDictationTab = null;
-    if (pendingOverlayDictationTab === tabId) {
-      pendingOverlayDictationTab = null;
-      overlayDictationSeq += 1;
-    }
-    chrome.offscreen.hasDocument().then((has) => {
-      if (has) {
-        chrome.runtime.sendMessage({
-          target: 'offscreen-dictation',
-          action: 'cancel',
-          tabId,
-          notify: false,
-        }).catch(() => {});
-      }
-    }).catch(() => {});
-  }
+  void cancelOverlayDictationForTab(tabId);
   clearRunUiSnapshot(tabId);
   clearDetachedRunFailure(tabId);
   clearTimeout(pendingContextMenuNotifications.get(tabId));

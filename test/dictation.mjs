@@ -284,6 +284,15 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
     }
     assert.deepEqual(await page.evaluate(() => errors), []);
 
+    const beforeBusy = await page.evaluate(() => {
+      window.fetch = async () => Response.json({ model: 'whisper-large-v3-turbo', ready: false, busy: true });
+      return recordings;
+    });
+    await mic.click();
+    await page.waitForFunction(() => errors.length);
+    assert.deepEqual(await page.evaluate(() => errors.splice(0)), ['dictation.busy']);
+    assert.equal(await page.evaluate(() => recordings), beforeBusy, 'busy Companion must not open the microphone');
+
     // A stale consent handoff or remembered Cloud permission cannot start local
     // capture. The local run never calls a provider, even on error or cancel.
     const draft = page.locator('textarea');
@@ -342,14 +351,22 @@ async function checkOffscreenTiny(page) {
     window.chrome ??= {};
     chrome.runtime = {
       onMessage: { addListener(listener) {
-        window.send = action => new Promise(resolve => listener({
-          target: 'offscreen-dictation', engine: 'tinyasr', action, locale: 'tr', tabId: 123,
+        window.send = (action, engine = 'tinyasr') => new Promise(resolve => listener({
+          target: 'offscreen-dictation', engine, action, locale: 'tr', tabId: 123,
         }, {}, resolve));
       } },
       sendMessage: async msg => events.push(msg),
     };
     await import('/src/chrome/src/offscreen/dictation-host.js');
   });
+  const busy = await page.evaluate(async () => {
+    const original = window.fetch;
+    window.fetch = async () => Response.json({ ready: false, busy: true });
+    try { return await send('start', 'companion'); }
+    finally { window.fetch = original; }
+  });
+  assert.equal(busy.code, 'companion_busy');
+  assert.match(busy.error, /meşgul/);
   for (const cancel of [true, false]) {
     assert.equal((await page.evaluate(() => { events.length = 0; return send('start'); })).label, 'TinyASR');
     await page.waitForTimeout(350);
