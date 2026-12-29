@@ -11,6 +11,32 @@ function validWorkflowRun({ workflowId, workflowUpdatedAt, workflowParameters, w
       /^[A-Za-z0-9_-]{1,80}$/.test(key) && typeof value === 'string' && value.length <= 10000));
 }
 
+import { parseResearchCommand } from './ui/research-catalog.js';
+import { createResearchAction } from './ui/research-commands.js';
+import { createResearchReads, recordResearchRead } from './ui/research-sources.js';
+
+// Only the typed draft crosses the overlay boundary. Build the hidden Ask
+// prompt, reader options and web-only policy inside the extension worker.
+const researchFields = new Set(['type', 'requestId', 'text', 'displayQuestion', 'mode', 'uiMode', 'research']);
+function researchRequest(msg, text, sender) {
+  const invalid = { error: 'Invalid research command. Use /paper --help or /lit --help.' };
+  if (msg.type !== 'WB_OVERLAY_RUN' || msg.research !== true
+      || Object.keys(msg).some(key => !researchFields.has(key))
+      || (msg.mode !== undefined && msg.mode !== 'ask')
+      || (msg.uiMode !== undefined && !['auto', 'ask', 'act'].includes(msg.uiMode))
+      || (msg.displayQuestion !== undefined && msg.displayQuestion !== text)) return invalid;
+  const parsed = parseResearchCommand(text);
+  if (!parsed) return invalid;
+  const paper = parsed.command === 'paper';
+  const url = paper ? sender.tab.url : '';
+  if (paper && (!url || url !== sender.url || !/^https?:\/\//i.test(url))) {
+    return { error: 'Open the paper in this tab and try again.' };
+  }
+  const action = createResearchAction({ ...parsed, pageInfo: { url } });
+  if (action.error) return { error: 'Usage: ' + action.error };
+  return { command: parsed.command, action };
+}
+
 // Firefox asks for a file after upload permission is granted. Check the
 // encoded length and padding against the actual file size before dispatch.
 function selectedFile({ cancelled, name, mimeType, size, base64 }) {
@@ -33,6 +59,10 @@ export function createOverlayRuns({
   tabs, states, active, agent, assertIdle, launch, panelVisible,
   isOverlaySender, getOwner, planResolved, clarificationAnswered,
 }) {
+  // A restored overlay may belong to a new document. Keep the paper URL
+  // private and never resume a paper check against a different source.
+  const paperUrls = new WeakMap();
+
   function senderTab(sender) {
     const id = sender?.tab?.id;
     if (!Number.isSafeInteger(id) || id <= 0 || sender.frameId !== 0
@@ -140,6 +170,7 @@ export function createOverlayRuns({
   function update(tabId, requestId, type, data) {
     const state = states.get(tabId);
     if (!state || state.requestId !== requestId || state.aborted || state.runSettled) return;
+    if (state.reads) recordResearchRead(state.reads, type, data);
     const prompts = state.prompts;
     if (type === 'upload_picker' && data?.pickerId && agent._pendingUploadPickers?.get(tabId)?.has(data.pickerId)) {
       prompts.set(type, { pickerId: data.pickerId, selector: data.selector });
@@ -202,7 +233,19 @@ export function createOverlayRuns({
       return { ok: false, error: 'Invalid overlay request.' };
     }
 
-    const mode = recovering ? prev.mode : ['auto', 'ask', 'act', 'dev'].includes(msg.mode) ? msg.mode : 'auto';
+    const request = !recovering && msg.research !== undefined ? researchRequest(msg, text, sender) : null;
+    if (request?.error) return { ok: false, error: request.error };
+    const research = recovering ? prev.research : request?.command;
+    if (research && (!recovering || msg.choice === 'retry')) {
+      if (agent.selectionGroundingScopes?.has(tabId)) {
+        return { ok: false, error: 'Start a new chat to use research commands outside a text selection.' };
+      }
+      if (recovering && research === 'paper'
+          && (sender.tab.url !== paperUrls.get(prev) || sender.tab.url !== sender.url)) {
+        return { ok: false, error: 'Return to the original paper to retry this check.' };
+      }
+    }
+    const mode = research ? 'ask' : recovering ? prev.mode : ['auto', 'ask', 'act', 'dev'].includes(msg.mode) ? msg.mode : 'auto';
     const uiMode = recovering ? prev.uiMode : ['auto', 'ask', 'act'].includes(msg.uiMode)
       ? msg.uiMode : (mode === 'dev' ? 'act' : mode);
     const question = recovering ? prev.question
@@ -212,6 +255,7 @@ export function createOverlayRuns({
     const turns = prev?.turns || [];
     const state = {
       requestId, question, mode, uiMode,
+      ...(research ? { research } : {}),
       documentId: sender.documentId, prompts: new Map(),
       statusLabel: mode === 'act' ? 'Inspecting page…' : (mode === 'auto' ? 'Thinking…' : 'Reading page…'),
       lastAnswer: '', openOverlay: false, aborted: false, handedOffToSidePanel: false, runSettled: false,
@@ -233,7 +277,13 @@ export function createOverlayRuns({
       }
       task = launch(recovering ? 'continue' : 'chat', {
         tabId, requestId, mode,
-        ...(!recovering && {
+        ...(research && { overlayResearch: research }),
+        ...(research === 'lit' && { standaloneChat: true, standaloneWebTools: true }),
+        ...(request && {
+          text: request.action.prompt,
+          ...(request.action.runOptions && { recommendedAction: request.action.runOptions }),
+        }),
+        ...(!recovering && !request && {
           text: text || 'Analyze the attached file(s).',
           ...(workflowId ? { workflowId, workflowUpdatedAt, ...(workflowHandle ? { workflowHandle } : { workflowParameters }) } : {}),
           ...(msg.foreground === true ? { foreground: true } : {}),
@@ -245,6 +295,12 @@ export function createOverlayRuns({
     } catch (error) {
       if (recovering) agent._restoreFailureRecoveryStart(tabId, requestId);
       return { ok: false, error: error.message };
+    }
+    if (research === 'paper') paperUrls.set(state, sender.tab.url);
+    if (research) {
+      state.reads = createResearchReads(research === 'paper' ? sender.tab.url : '');
+      if (recovering) state.reads.rows.push(...(prev.turns.at(-1)?.sources || []));
+      turn.sources = state.reads.rows;
     }
     states.set(tabId, state);
     active.add(tabId);
@@ -271,7 +327,8 @@ export function createOverlayRuns({
 
     // Deliver only display data, never raw tool results, conversation state
     // or monitoring tokens. The callback and navigation path share one result.
-    const outcome = { ok: !turn.error, content: turn.answer, error: turn.error, recovery };
+    const outcome = { ok: !turn.error, content: turn.answer, error: turn.error, recovery,
+      ...(turn.sources?.length ? { sources: turn.sources } : {}) };
     state.openOverlay = true;
     tabs.sendMessage(tabId, {
       type: 'WB_OVERLAY_RUN_COMPLETE', requestId, ...outcome,

@@ -1469,7 +1469,7 @@
       flex-direction: column;
       flex-shrink: 0;
     }
-    /* Scene 5 has list-like extraction output, so keep the response aligned
+    /* The product demo has list-like extraction output, so keep the response aligned
        like real chat content instead of inheriting the centered hero text. */
     .scene-response-left .sp-msg.assistant { text-align: start; }
     .sp-header {
@@ -2460,10 +2460,16 @@
     .use-cases-section svg { flex: none; }
     .interactive-cases {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       column-gap: 24px;
       margin-top: 12px;
       list-style: none;
+    }
+    @media (max-width: 1040px) {
+      .interactive-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .interactive-cases { grid-template-columns: minmax(0, 1fr); }
     }
     .interactive-cases a {
       display: grid;
@@ -5203,26 +5209,23 @@
         </div>
       </div>
 
-      <!-- Scene 3: Dev mode — CSS spacing question answered in a code editor -->
-      <div class="browser-mockup" data-scene="2" aria-hidden="true" inert>
+      <!-- Scene 3: Product extraction (Act mode) -->
+      <div class="browser-mockup scene-response-left" data-scene="2" aria-hidden="true" inert>
         <div class="browser-bar">
           <div class="browser-dots"><span></span><span></span><span></span></div>
-          <div class="browser-url">http://localhost:3000/preview</div>
+          <div class="browser-url">https://example.com/products</div>
         </div>
         <div class="browser-body">
-          <div class="browser-page page-landing">
-            <div class="pl-logo"><span class="pl-mark">⬢</span>Acme Studio</div>
-            <div class="pl-hero">
-              <div class="pl-headline">xây dựng <em>đẹp</em> nhiều thứ</div>
-              <div class="pl-buttons">
-                <span class="pl-btn primary"></span>
-                <span class="pl-btn"></span>
-              </div>
-            </div>
-            <div class="pl-grid">
-              <div class="pl-tile"></div>
-              <div class="pl-tile"></div>
-              <div class="pl-tile"></div>
+          <div class="browser-page page-products">
+            <h3>Danh mục sản phẩm</h3>
+            <div class="pp-sub">248 mặt hàng · Sắp xếp theo bán chạy nhất</div>
+            <div class="pp-grid">
+              <div class="pp-card"><div class="pp-thumb t1"></div><div class="pp-name">Widget Pro</div><div class="pp-price">$29.99</div></div>
+              <div class="pp-card"><div class="pp-thumb t2"></div><div class="pp-name">Super Gadget</div><div class="pp-price">$49.99</div></div>
+              <div class="pp-card"><div class="pp-thumb t3"></div><div class="pp-name">MegaTool X</div><div class="pp-price">$19.99</div></div>
+              <div class="pp-card"><div class="pp-thumb t4"></div><div class="pp-name">Nano Hub</div><div class="pp-price">$34.99</div></div>
+              <div class="pp-card"><div class="pp-thumb t5"></div><div class="pp-name">Flex Stand</div><div class="pp-price">$24.99</div></div>
+              <div class="pp-card"><div class="pp-thumb t6"></div><div class="pp-name">Prism Lamp</div><div class="pp-price">$59.99</div></div>
             </div>
           </div>
           <div class="side-panel">
@@ -5239,14 +5242,17 @@
               </div>
             </div>
             <div class="sp-messages">
-              <div class="sp-msg user">Làm cách nào tôi có thể làm cho các khối này cách xa nhau hơn, với nhiều khoảng cách hơn?</div>
+              <div class="sp-msg user">Trích xuất tất cả tên sản phẩm và giá từ trang này</div>
               <div class="sp-msg assistant">
-                <div class="step"><span class="check">&#10003;</span> Kiểm tra lưới trong DevTools</div>
-                <div class="sp-code">
-                  <div class="sp-code-bar">styles.css</div>
-                  <div class="sp-code-body"><span>.feature-grid {</span><span class="del">-  gap: 10px;</span><span class="add">+  gap: 28px;</span><span class="add">+  margin-top: 32px;</span><span>}</span></div>
+                <div class="step"><span class="check">&#10003;</span> Trang đọc</div>
+                <div class="step"><span class="check">&#10003;</span> Trích xuất dữ liệu</div>
+                <div style="margin-top:6px;">Đã tìm thấy <strong>24 sản phẩm</strong>. Dưới đây là kết quả:</div>
+                <div style="margin-top:4px; font-size:11px; color: var(--text-dim);">
+                  1. Widget Pro — $29.99<br>
+                  2. Super Gadget — $49.99<br>
+                  3. MegaTool X — $19.99<br>
+                  <span style="color:var(--accent2);">...và 21 cái khác</span>
                 </div>
-                <div style="margin-top:6px;">Đập lưới <strong>khoảng trống</strong> và cung cấp cho phần này một số lợi nhuận.</div>
               </div>
             </div>
             <div class="sp-input" aria-hidden="true">
@@ -5344,73 +5350,8 @@
         </div>
       </div>
 
-      <!-- Scene 5: Product extraction (Act mode) -->
-      <div class="browser-mockup scene-response-left" data-scene="4" aria-hidden="true" inert>
-        <div class="browser-bar">
-          <div class="browser-dots"><span></span><span></span><span></span></div>
-          <div class="browser-url">https://example.com/products</div>
-        </div>
-        <div class="browser-body">
-          <div class="browser-page page-products">
-            <h3>Danh mục sản phẩm</h3>
-            <div class="pp-sub">248 mặt hàng · Sắp xếp theo bán chạy nhất</div>
-            <div class="pp-grid">
-              <div class="pp-card"><div class="pp-thumb t1"></div><div class="pp-name">Widget Pro</div><div class="pp-price">$29.99</div></div>
-              <div class="pp-card"><div class="pp-thumb t2"></div><div class="pp-name">Super Gadget</div><div class="pp-price">$49.99</div></div>
-              <div class="pp-card"><div class="pp-thumb t3"></div><div class="pp-name">MegaTool X</div><div class="pp-price">$19.99</div></div>
-              <div class="pp-card"><div class="pp-thumb t4"></div><div class="pp-name">Nano Hub</div><div class="pp-price">$34.99</div></div>
-              <div class="pp-card"><div class="pp-thumb t5"></div><div class="pp-name">Flex Stand</div><div class="pp-price">$24.99</div></div>
-              <div class="pp-card"><div class="pp-thumb t6"></div><div class="pp-name">Prism Lamp</div><div class="pp-price">$59.99</div></div>
-            </div>
-          </div>
-          <div class="side-panel">
-            <div class="sp-header" aria-hidden="true">
-              <div class="sp-tools">
-                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-language"/></svg></span>
-                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-scale"/></svg></span>
-                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-settings"/></svg></span>
-                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-expand"/></svg></span>
-              </div>
-              <div class="sp-conversation-tools">
-                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-history"/></svg></span>
-                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-plus"/></svg></span>
-              </div>
-            </div>
-            <div class="sp-messages">
-              <div class="sp-msg user">Trích xuất tất cả tên sản phẩm và giá từ trang này</div>
-              <div class="sp-msg assistant">
-                <div class="step"><span class="check">&#10003;</span> Trang đọc</div>
-                <div class="step"><span class="check">&#10003;</span> Trích xuất dữ liệu</div>
-                <div style="margin-top:6px;">Đã tìm thấy <strong>24 sản phẩm</strong>. Dưới đây là kết quả:</div>
-                <div style="margin-top:4px; font-size:11px; color: var(--text-dim);">
-                  1. Widget Pro — $29.99<br>
-                  2. Super Gadget — $49.99<br>
-                  3. MegaTool X — $19.99<br>
-                  <span style="color:var(--accent2);">...và 21 cái khác</span>
-                </div>
-              </div>
-            </div>
-            <div class="sp-input" aria-hidden="true">
-              <div class="sp-input-box">
-                <span class="sp-placeholder">Hỏi bất cứ điều gì về trang này...</span>
-                <div class="sp-toolbar">
-                  <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-attach"/></svg></span>
-                  <span class="sp-model">
-                    <span class="sp-model-icon"><img src="/assets/providers/webbrain_cloud.png" alt="" width="18" height="18"></span>
-                    <svg viewBox="0 0 24 24"><use href="#sp-icon-caret"/></svg>
-                  </span>
-                  <span class="sp-tool sp-permissions"><svg viewBox="0 0 24 24"><use href="#sp-icon-permissions"/></svg></span>
-                  <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-mic"/></svg></span>
-                  <span class="sp-tool sp-send"><svg viewBox="0 0 24 24"><use href="#sp-icon-send"/></svg></span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Scene 6: Start recording the current call tab. -->
-      <div class="browser-mockup scene-capture scene-record" data-scene="5" aria-hidden="true" inert>
+      <!-- Scene 5: Start recording the current call tab. -->
+      <div class="browser-mockup scene-capture scene-record" data-scene="4" aria-hidden="true" inert>
         <div class="browser-bar">
           <div class="browser-dots"><span></span><span></span><span></span></div>
           <div class="browser-url" dir="ltr">https://xoom.dev/meet/design-sync</div>
@@ -5480,8 +5421,8 @@
         </div>
       </div>
 
-      <!-- Scene 7: The page and its returned full-length preview share one source. -->
-      <div class="browser-mockup scene-capture scene-screenshot" data-scene="6" aria-hidden="true" inert>
+      <!-- Scene 6: The page and its returned full-length preview share one source. -->
+      <div class="browser-mockup scene-capture scene-screenshot" data-scene="5" aria-hidden="true" inert>
         <div class="browser-bar">
           <div class="browser-dots"><span></span><span></span><span></span></div>
           <div class="browser-url" dir="ltr">https://atlas.example.com/gobekli-tepe</div>
@@ -5535,6 +5476,71 @@
         </div>
       </div>
 
+      <!-- Scene 7: Dev mode — CSS spacing question answered in a code editor -->
+      <div class="browser-mockup" data-scene="6" aria-hidden="true" inert>
+        <div class="browser-bar">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-url">http://localhost:3000/preview</div>
+        </div>
+        <div class="browser-body">
+          <div class="browser-page page-landing">
+            <div class="pl-logo"><span class="pl-mark">⬢</span>Acme Studio</div>
+            <div class="pl-hero">
+              <div class="pl-headline">xây dựng <em>đẹp</em> nhiều thứ</div>
+              <div class="pl-buttons">
+                <span class="pl-btn primary"></span>
+                <span class="pl-btn"></span>
+              </div>
+            </div>
+            <div class="pl-grid">
+              <div class="pl-tile"></div>
+              <div class="pl-tile"></div>
+              <div class="pl-tile"></div>
+            </div>
+          </div>
+          <div class="side-panel">
+            <div class="sp-header" aria-hidden="true">
+              <div class="sp-tools">
+                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-language"/></svg></span>
+                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-scale"/></svg></span>
+                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-settings"/></svg></span>
+                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-expand"/></svg></span>
+              </div>
+              <div class="sp-conversation-tools">
+                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-history"/></svg></span>
+                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-plus"/></svg></span>
+              </div>
+            </div>
+            <div class="sp-messages">
+              <div class="sp-msg user">Làm cách nào tôi có thể làm cho các khối này cách xa nhau hơn, với nhiều khoảng cách hơn?</div>
+              <div class="sp-msg assistant">
+                <div class="step"><span class="check">&#10003;</span> Kiểm tra lưới trong DevTools</div>
+                <div class="sp-code">
+                  <div class="sp-code-bar">styles.css</div>
+                  <div class="sp-code-body"><span>.feature-grid {</span><span class="del">-  gap: 10px;</span><span class="add">+  gap: 28px;</span><span class="add">+  margin-top: 32px;</span><span>}</span></div>
+                </div>
+                <div style="margin-top:6px;">Đập lưới <strong>khoảng trống</strong> và cung cấp cho phần này một số lợi nhuận.</div>
+              </div>
+            </div>
+            <div class="sp-input" aria-hidden="true">
+              <div class="sp-input-box">
+                <span class="sp-placeholder">Hỏi bất cứ điều gì về trang này...</span>
+                <div class="sp-toolbar">
+                  <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-attach"/></svg></span>
+                  <span class="sp-model">
+                    <span class="sp-model-icon"><img src="/assets/providers/webbrain_cloud.png" alt="" width="18" height="18"></span>
+                    <svg viewBox="0 0 24 24"><use href="#sp-icon-caret"/></svg>
+                  </span>
+                  <span class="sp-tool sp-permissions"><svg viewBox="0 0 24 24"><use href="#sp-icon-permissions"/></svg></span>
+                  <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-mic"/></svg></span>
+                  <span class="sp-tool sp-send"><svg viewBox="0 0 24 24"><use href="#sp-icon-send"/></svg></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       </div>
       <button class="scene-arrow scene-arrow-next" type="button" data-scene-step="1" aria-label="Kịch bản demo tiếp theo" aria-controls="mockup-stack">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
@@ -5546,11 +5552,11 @@
     <div class="scene-nav" role="tablist" aria-label="Chuyển đổi kịch bản demo">
       <button class="scene-dot is-active" type="button" data-scene="0" role="tab" aria-selected="true" title="Bản demo câu hỏi tiếp theo">Tóm tắt</button>
       <button class="scene-dot" type="button" data-scene="1" role="tab" aria-selected="false" title="Bản demo điền biểu mẫu">Điền biểu mẫu</button>
-      <button class="scene-dot" type="button" data-scene="2" role="tab" aria-selected="false" title="Bản trình diễn khoảng cách CSS">Phát triển web</button>
+      <button class="scene-dot" type="button" data-scene="2" role="tab" aria-selected="false" title="Demo trích xuất sản phẩm">Tự động hóa</button>
       <button class="scene-dot" type="button" data-scene="3" role="tab" aria-selected="false" title="Bản demo tải xuống video">Lưu video</button>
-      <button class="scene-dot" type="button" data-scene="4" role="tab" aria-selected="false" title="Demo trích xuất sản phẩm">Tự động hóa</button>
-      <button class="scene-dot" type="button" data-scene="5" role="tab" aria-selected="false" title="Ghi lại cuộc gọi video trên Xoom">Ghi hình</button>
-      <button class="scene-dot" type="button" data-scene="6" role="tab" aria-selected="false" title="Chụp toàn bộ trang trong một ảnh">Chụp toàn trang</button>
+      <button class="scene-dot" type="button" data-scene="4" role="tab" aria-selected="false" title="Ghi lại cuộc gọi video trên Xoom">Ghi hình</button>
+      <button class="scene-dot" type="button" data-scene="5" role="tab" aria-selected="false" title="Chụp toàn bộ trang trong một ảnh">Chụp toàn trang</button>
+      <button class="scene-dot" type="button" data-scene="6" role="tab" aria-selected="false" title="Bản trình diễn khoảng cách CSS">Phát triển web</button>
     </div>
     </div>
   </div>
@@ -5877,6 +5883,11 @@
     <li><a href="/ai-grocery-shopping/vi/">
       <strong>Từ ý tưởng món ăn đến giỏ hàng</strong>
       <span dir="auto">Walmart · Getir</span>
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+    </a></li>
+    <li><a href="/ai-research-assistant/vi/">
+      <strong>Đọc bài báo. Kiểm tra luận điểm. Truy tìm bằng chứng.</strong>
+      <span dir="auto">arXiv · PubMed</span>
       <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
     </a></li>
   </ul>

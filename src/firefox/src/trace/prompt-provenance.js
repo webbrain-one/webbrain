@@ -22,7 +22,8 @@ function systemPromptVariant(prompt) {
   if (text.startsWith("You are WebBrain's private on-device chat assistant")) return 'standalone_webgpu';
   if (text.startsWith("You are WebBrain's on-device page assistant")) return 'tiny_ask';
   if (text.startsWith("You are WebBrain's standalone chat assistant")) return 'standalone_chat';
-  if (text.startsWith("You are WebBrain's chat assistant, opened from the browser's new tab page")) return 'standalone_web_chat';
+  if (text.startsWith("You are WebBrain's chat assistant with read-only web access")
+      || text.startsWith("You are WebBrain's chat assistant, opened from the browser's new tab page")) return 'standalone_web_chat';
   if (text.startsWith('You are WebBrain, a helpful AI browser assistant running in Ask mode.')) return 'ask';
 
   let actTier = '';

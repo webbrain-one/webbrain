@@ -2,6 +2,14 @@
  * Context-menu prompt storage for background.js.
  * The Chrome and Firefox copies of this file are identical — edit both together.
  */
+import { VERIFY_CITATIONS_TASK } from './ui/research-prompts.js';
+
+// Keep this out of the tools-disabled, selection-only presets. Its explicit
+// public-source action opens a normal Ask turn with the passage as evidence.
+const VERIFY_CLAIM_LABEL = 'Verify this claim against public sources.';
+const VERIFY_CLAIM_INSTRUCTION = VERIFY_CLAIM_LABEL +
+  ' Focus on the selected passage. Locate it and its references on this page with read_page or read_pdf. ' +
+  VERIFY_CITATIONS_TASK;
 
 export const SELECTION_SHORTCUT_ACTIONS = Object.freeze({
   summarize: 'Summarize this selected text clearly and concisely.',
@@ -182,6 +190,7 @@ export function formatSelectionPromptForDisplay(promptText) {
     instruction = instruction.slice(CUSTOM_QUESTION_PREFIX.length).trim();
   } else {
     instruction = stripResponseLanguageInstruction(instruction);
+    if (instruction === VERIFY_CLAIM_INSTRUCTION) instruction = VERIFY_CLAIM_LABEL;
     for (const [actionId, displayInstruction] of Object.entries(SELECTION_SHORTCUT_DISPLAY_INSTRUCTIONS)) {
       if (instruction === SELECTION_SHORTCUT_ACTIONS[actionId]) {
         instruction = displayInstruction;
@@ -230,6 +239,24 @@ export function buildSelectionPrompt(
   const instruction = selectionActionInstruction(actionId, question, language);
   if (!instruction) return '';
   return wrapSelectedPageText(selectionText, instruction, normalizedSourceGrounding, options);
+}
+
+export function buildClaimVerificationPrompt(selectionText, language) {
+  return wrapSelectedPageText(
+    selectionText,
+    VERIFY_CLAIM_INSTRUCTION + responseLanguageInstruction(language),
+    FULL_CONTEXT_PROMPT_GROUNDING,
+  );
+}
+
+// For labeling source lookups in the panel only. Prompt text cannot grant
+// permissions or select a run mode.
+export function isClaimVerificationPrompt(text) {
+  if (typeof text !== 'string' || !text.startsWith(VERIFY_CLAIM_INSTRUCTION)) return false;
+  const contract = `\n\n${SELECTION_UNTRUSTED_PREAMBLE}\n\n${FULL_CONTEXT_SOURCE_CONTRACT}\n\n`;
+  const start = text.indexOf(contract);
+  if (start < 0 || stripResponseLanguageInstruction(text.slice(0, start)) !== VERIFY_CLAIM_INSTRUCTION) return false;
+  return /^<untrusted_page_content id="ctx-[^"]+">\n[\s\S]+\n<\/untrusted_page_content>$/.test(text.slice(start + contract.length));
 }
 
 export function buildFullContextSelectionPrompt(selectionText, question, options = {}) {

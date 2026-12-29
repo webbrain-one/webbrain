@@ -1848,15 +1848,60 @@
         }
       ],
       "slug": "ai-research-assistant",
-      "featuredGuide": "trace-news-sources",
       "intent": "KI-Rechercheassistent",
       "title": "Ein KI-Rechercheassistent für Papers, Preprints und PDFs",
+      "headline": "Fachartikel lesen. Aussagen prüfen. Belegen nachgehen.",
       "metaTitle": "KI-Rechercheassistent für Papers, PDFs & Zitate | WebBrain",
-      "metaDescription": "Lesen Sie Papers, prüfen Sie Rücknahmen und holen Sie BibTeX in Ihrem Browser. Vergleichen Sie WebBrain mit Moonlight für das PDF-Lesen und mit Citeasy fürs Zitieren.",
-      "lede": "Öffnen Sie ein Paper auf arXiv oder PubMed. Fragen Sie, wie die Autoren das Ergebnis gemessen haben, suchen Sie nach Korrekturen und holen Sie ein Zitat für Ihre Notizen. WebBrain arbeitet im Seitenpanel mit dem Modell Ihrer Wahl – lokal oder aus der Cloud.",
+      "metaDescription": "Öffnen Sie einen Artikel auf arXiv oder PubMed. Mit /paper erhalten Sie eine Zusammenfassung, mit /lit suchen Sie im Browser nach Thema oder Autor.",
+      "lede": "Öffnen Sie einen Artikel auf arXiv oder PubMed. Mit `/paper` erhalten Sie eine Zusammenfassung, mit `/lit` suchen Sie im Browser nach Thema oder Autor.",
       "media": {
-        "type": "use-case",
-        "slug": "summarize-pubchem-compounds"
+        "type": "video",
+        "src": "/assets/pubmed-retraction.mp4",
+        "poster": "/assets/pubmed-retraction.jpg",
+        "caption": "[PubMed · PMID 9500320](https://pubmed.ncbi.nlm.nih.gov/9500320/) · `/paper --status` · 30 Sek. · Englische Untertitel"
+      },
+      "commands": {
+        "title": "Befehle ausprobieren",
+        "sites": "arXiv · PubMed",
+        "intro": "Öffnen Sie [Attention Is All You Need](https://arxiv.org/abs/1706.03762v7) auf arXiv und fügen Sie einen Befehl in die WebBrain-Seitenleiste ein.",
+        "note": "Prüfen Sie die KI-Antworten anhand der zitierten Stellen. Manche Quellen zeigen nur das Abstract.",
+        "sources": {
+          "title": "Wo WebBrain nach Belegen sucht",
+          "papers": "Artikeltexte",
+          "search": "Literatursuche",
+          "notices": "Redaktionelle Hinweise",
+          "code": "Code und Daten",
+          "privacy": "Auch bei einem lokalen Modell kann WebBrain Suchbegriffe und öffentliche Artikelkennungen an Literaturdatenbanken senden."
+        },
+        "copy": "Kopieren",
+        "copied": "Kopiert",
+        "fallback": "Zum Kopieren den Text markieren",
+        "items": [
+          {
+            "command": "/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE",
+            "description": "Stützt die zitierte Quelle die Aussage? Prüfen Sie die Originalstelle."
+          },
+          {
+            "command": "/paper --review",
+            "description": "Prüfen Sie die Methoden auf mögliche Schwachstellen."
+          },
+          {
+            "command": "/paper --compare https://arxiv.org/abs/1705.03122v2",
+            "description": "Vergleichen Sie die Übersetzungsergebnisse mit denen einer zweiten Arbeit."
+          },
+          {
+            "command": "/paper --audit",
+            "description": "Gleichen Sie den verlinkten Code mit dem Artikel ab, ohne ihn auszuführen."
+          },
+          {
+            "command": "/paper --replicate",
+            "description": "Finden Sie heraus, welche Angaben Sie zum Reproduzieren der Ergebnisse brauchen."
+          },
+          {
+            "command": "/lit vision transformers",
+            "description": "Suchen Sie nach Arbeiten zu Vision Transformers. Für die Autorensuche probieren Sie `/lit --author Ashish Vaswani`."
+          }
+        ]
       },
       "steps": [
         {
@@ -1869,7 +1914,7 @@
         },
         {
           "title": "Bevor Sie zitieren",
-          "body": "Nutzen Sie **Check retraction & status**, dann **Get citation & BibTeX**. Prüfen Sie Titel, Autoren und DOI anhand der Fassung, die Sie gelesen haben."
+          "body": "Nutzen Sie **Rücknahmen und Korrekturen prüfen**, dann **Quellenangabe und BibTeX abrufen**. Prüfen Sie Titel, Autoren und DOI anhand der Fassung, die Sie gelesen haben."
         }
       ],
       "capabilities": [
@@ -1922,7 +1967,7 @@
           "a": "Ja. Markieren Sie Text auf einer Seite, die Titel, Autor und Erscheinungsjahr liefert. Wählen Sie Mehr… → Kopieren und speichern, um einen Zitatsentwurf zu kopieren. Prüfen Sie Namen, Daten und Formatierung anhand des Originals, bevor Sie ihn verwenden."
         },
         {
-          "q": "Auf welchen Websites gibt es die vier zusätzlichen Aktionen für Papers?",
+          "q": "Auf welchen Websites gibt es die zusätzlichen Aktionen für Fachartikel?",
           "a": "Sie finden sie auf den Seiten einzelner Papers bei alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar und unterstützten Verlagen. Entscheidend ist die Seitenadresse. Für Suchergebnisse bei Google Scholar, Einträge in Studienregistern und gewöhnliche PDFs gibt es andere Menüs."
         }
       ],

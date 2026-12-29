@@ -1848,15 +1848,60 @@
         }
       ],
       "slug": "ai-research-assistant",
-      "featuredGuide": "trace-news-sources",
       "intent": "AI na research assistant",
       "title": "Isang AI research assistant para sa mga papel, preprints at PDFs",
+      "headline": "Magbasa ng pag-aaral. Suriin ang mga pahayag. Sundan ang ebidensya.",
       "metaTitle": "AI Research Assistant para sa mga Papel, PDF at Sipi | WebBrain",
-      "metaDescription": "Magbasa ng mga papel, suriin ang mga retraktion at kumuha ng BibTeX sa browser mo. Ihambing ang WebBrain sa Moonlight para sa pagbabasa ng PDF at sa Citeasy para sa mga sipi.",
-      "lede": "Magbukas ng papel sa arXiv o PubMed. Itanong kung paano sinusukat ng mga may-akda ang resulta, maghanap ng mga koreksyon at kumuha ng sipi para sa mga tala mo. Gumagana ang WebBrain sa side panel gamit ang pipili mong lokal o cloud model.",
+      "metaDescription": "Magbukas ng pag-aaral sa arXiv o PubMed. Gamitin ang /paper para ibuod ito o ang /lit para maghanap ng mga pag-aaral ayon sa paksa o may-akda sa browser.",
+      "lede": "Magbukas ng pag-aaral sa arXiv o PubMed. Gamitin ang `/paper` para ibuod ito o ang `/lit` para maghanap ng mga pag-aaral ayon sa paksa o may-akda sa browser.",
       "media": {
-        "type": "use-case",
-        "slug": "summarize-pubchem-compounds"
+        "type": "video",
+        "src": "/assets/pubmed-retraction.mp4",
+        "poster": "/assets/pubmed-retraction.jpg",
+        "caption": "[PubMed · PMID 9500320](https://pubmed.ncbi.nlm.nih.gov/9500320/) · `/paper --status` · 30 sec · English captions"
+      },
+      "commands": {
+        "title": "Subukan ang mga utos",
+        "sites": "arXiv · PubMed",
+        "intro": "Buksan ang [Attention Is All You Need](https://arxiv.org/abs/1706.03762v7) sa arXiv at mag-paste ng utos sa side panel ng WebBrain.",
+        "note": "Ihambing ang sagot ng AI sa mga siping binanggit nito. Abstrak lang ang ipinapakita ng ilang sanggunian.",
+        "sources": {
+          "title": "Saan naghahanap ng ebidensya ang WebBrain",
+          "papers": "Teksto ng pag-aaral",
+          "search": "Paghahanap ng literatura",
+          "notices": "Abiso ng tagapaglathala",
+          "code": "Code at datos",
+          "privacy": "Kahit lokal ang modelo, puwedeng ipadala ng WebBrain ang mga salita sa paghahanap at mga pampublikong ID ng mga pag-aaral sa mga indeks ng pananaliksik."
+        },
+        "copy": "Kopyahin",
+        "copied": "Nakopya",
+        "fallback": "Piliin ang teksto para makopya",
+        "items": [
+          {
+            "command": "/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE",
+            "description": "Sinusuportahan ba ng binanggit na sanggunian ang pahayag? Suriin ang orihinal na sipi."
+          },
+          {
+            "command": "/paper --review",
+            "description": "Suriin ang mga pamamaraan at hanapin ang posibleng kahinaan."
+          },
+          {
+            "command": "/paper --compare https://arxiv.org/abs/1705.03122v2",
+            "description": "Ihambing ang mga resulta ng pagsasalin sa isa pang pag-aaral."
+          },
+          {
+            "command": "/paper --audit",
+            "description": "Ihambing ang code sa link sa nilalaman ng pag-aaral nang hindi pinapatakbo ang code."
+          },
+          {
+            "command": "/paper --replicate",
+            "description": "Alamin kung aling mga detalye ang kailangan para makuha muli ang parehong resulta."
+          },
+          {
+            "command": "/lit vision transformers",
+            "description": "Maghanap ng mga pag-aaral tungkol sa vision transformer. Subukan ang `/lit --author Ashish Vaswani` para maghanap ayon sa may-akda."
+          }
+        ]
       },
       "steps": [
         {
@@ -1869,7 +1914,7 @@
         },
         {
           "title": "Bago ito i-sipi",
-          "body": "Gamitin ang **Check retraction & status**, pagkatapos ang **Get citation & BibTeX**. Beripikahin ang pamagat, mga may-akda at DOI laban sa bersyong binasa mo."
+          "body": "Gamitin ang **Suriin ang pagbawi at mga pagwawasto**, pagkatapos ang **Kunin ang sanggunian at BibTeX**. Beripikahin ang pamagat, mga may-akda at DOI laban sa bersyong binasa mo."
         }
       ],
       "capabilities": [
@@ -1922,7 +1967,7 @@
           "a": "Oo. Pumili ng teksto sa page na nagbibigay ng pamagat, may-akda at taon ng paglalathala. Gamitin ang Higit pa… → Kopyahin at i-save para kopyahin ang draft ng sipi. Suriin ang mga pangalan, petsa at pag-format laban sa orihinal bago ito gamitin."
         },
         {
-          "q": "Saang mga site makikita ang apat na dagdag na opsyon para sa mga papel?",
+          "q": "Saang mga site makikita ang mga dagdag na opsyon para sa mga papel?",
           "a": "Buksan ang pahina ng isang papel sa alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar o sa mga sinusuportahang site ng tagapaglathala. Depende sa URL ng pahina ang menu. Magkakaiba ang menu para sa mga resulta sa Google Scholar, mga rekord ng klinikal na pagsubok at mga karaniwang PDF."
         }
       ],

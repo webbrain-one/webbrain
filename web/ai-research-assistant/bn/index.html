@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>প্রবন্ধ, PDF ও উদ্ধৃতির জন্য AI রিসার্চ অ্যাসিস্ট্যান্ট | WebBrain</title>
-  <meta name="description" content="ব্রাউজারেই প্রবন্ধ পড়ুন, রিট্র্যাকশন নোটিশ দেখুন ও BibTeX নিন। PDF পড়ায় WebBrain বনাম Moonlight এবং উদ্ধৃতিতে WebBrain বনাম Citeasy তুলনা করুন।">
+  <meta name="description" content="arXiv বা PubMed-এ একটি গবেষণাপত্র খুলুন। ব্রাউজারে /paper দিয়ে সারাংশ পড়ুন অথবা /lit দিয়ে বিষয় বা লেখক অনুযায়ী গবেষণাপত্র খুঁজুন।">
   <meta property="og:title" content="প্রবন্ধ, PDF ও উদ্ধৃতির জন্য AI রিসার্চ অ্যাসিস্ট্যান্ট | WebBrain">
-  <meta property="og:description" content="ব্রাউজারেই প্রবন্ধ পড়ুন, রিট্র্যাকশন নোটিশ দেখুন ও BibTeX নিন। PDF পড়ায় WebBrain বনাম Moonlight এবং উদ্ধৃতিতে WebBrain বনাম Citeasy তুলনা করুন।">
+  <meta property="og:description" content="arXiv বা PubMed-এ একটি গবেষণাপত্র খুলুন। ব্রাউজারে /paper দিয়ে সারাংশ পড়ুন অথবা /lit দিয়ে বিষয় বা লেখক অনুযায়ী গবেষণাপত্র খুঁজুন।">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-research-assistant/bn/">
   <meta property="og:site_name" content="WebBrain">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="প্রবন্ধ, PDF ও উদ্ধৃতির জন্য AI রিসার্চ অ্যাসিস্ট্যান্ট | WebBrain">
-  <meta name="twitter:description" content="ব্রাউজারেই প্রবন্ধ পড়ুন, রিট্র্যাকশন নোটিশ দেখুন ও BibTeX নিন। PDF পড়ায় WebBrain বনাম Moonlight এবং উদ্ধৃতিতে WebBrain বনাম Citeasy তুলনা করুন।">
+  <meta name="twitter:description" content="arXiv বা PubMed-এ একটি গবেষণাপত্র খুলুন। ব্রাউজারে /paper দিয়ে সারাংশ পড়ুন অথবা /lit দিয়ে বিষয় বা লেখক অনুযায়ী গবেষণাপত্র খুঁজুন।">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -65,7 +65,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "ব্রাউজারেই প্রবন্ধ পড়ুন, রিট্র্যাকশন নোটিশ দেখুন ও BibTeX নিন। PDF পড়ায় WebBrain বনাম Moonlight এবং উদ্ধৃতিতে WebBrain বনাম Citeasy তুলনা করুন।",
+      "description": "arXiv বা PubMed-এ একটি গবেষণাপত্র খুলুন। ব্রাউজারে /paper দিয়ে সারাংশ পড়ুন অথবা /lit দিয়ে বিষয় বা লেখক অনুযায়ী গবেষণাপত্র খুঁজুন।",
       "url": "https://webbrain.one/ai-research-assistant/bn/",
       "inLanguage": "bn-BD",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -103,7 +103,7 @@
         },
         {
           "@type": "Question",
-          "name": "কোন কোন সাইটে গবেষণাপত্রের জন্য চারটি বাড়তি বিকল্প দেখা যায়?",
+          "name": "কোন কোন সাইটে গবেষণাপত্রের জন্য বাড়তি বিকল্প দেখা যায়?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar এবং সমর্থিত প্রকাশকদের সাইটে আলাদা কোনো গবেষণাপত্রের পৃষ্ঠায় এই বিকল্পগুলো পাবেন। পৃষ্ঠার ঠিকানা অনুযায়ী মেনু বদলায়। Google Scholar-এর অনুসন্ধান ফলাফল, ক্লিনিক্যাল ট্রায়ালের নথি ও সাধারণ PDF ফাইলের মেনু আলাদা।"
@@ -623,6 +623,102 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+/* Keep the PubMed recording at its original proportions, including its captions. */
+.landing-hero .media-frame video { aspect-ratio: 4 / 3; }
+.landing-hero .media-caption { font-size: 14px; }
+.landing-hero code, .command-sheet code {
+  font: 600 .94em var(--mono);
+  color: var(--accent-text);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.landing-hero .kicker { text-transform: none; font-size: 15px; letter-spacing: 0; }
+.landing-hero .btn { white-space: normal; overflow-wrap: anywhere; }
+.command-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 24px clamp(26px, 5vw, 76px);
+  padding: 40px 0;
+  border-top: 1px solid var(--border-strong);
+  scroll-margin-top: 80px;
+  overflow-wrap: anywhere;
+}
+.command-sheet h2 {
+  font-size: clamp(24px, 2.5vw, 32px);
+  letter-spacing: -.02em;
+  line-height: 1.22;
+}
+.command-sheet > div p { margin-top: 16px; }
+.command-sheet > div p:last-child { font-size: 15px; color: var(--text-dim); }
+.command-sheet a { text-decoration: underline; text-underline-offset: .2em; }
+.command-sources {
+  font-size: 14px;
+  border-top: 1px solid var(--border-strong);
+  padding-top: 18px;
+}
+.command-sources h3 { font-size: 17px; line-height: 1.35; }
+.command-sources dl { margin-block: 14px; }
+.command-sources dl > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  padding-block: 4px;
+}
+.command-sources dt { font-weight: 600; }
+.command-sources p { color: var(--text-dim); }
+/* Keep the examples before the reference list on narrow screens. */
+@media (min-width: 921px) {
+  .command-sheet { grid-template-rows: max-content 1fr; }
+  .command-sheet > ul { grid-area: 1 / 2 / span 2; }
+}
+.command-sheet li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 18px;
+  padding-block: 16px;
+}
+.command-sheet li:first-child { padding-top: 0; }
+.command-sheet li + li { border-top: 1px solid var(--border); }
+.command-sheet .example-prompt { display: contents; }
+.command-sheet .example-prompt p {
+  grid-column: 1;
+  font: 600 15px/1.55 var(--mono);
+  color: var(--accent-text);
+  text-align: start;
+  user-select: all;
+}
+[dir="rtl"] .command-sheet .example-prompt p { text-align: right; }
+.command-sheet button:not([hidden]) {
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 160px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--bg-card);
+  color: var(--text);
+  font: 600 14px/1.4 var(--font);
+  cursor: pointer;
+}
+.command-sheet button svg { flex: none; }
+.command-sheet button:hover { border-color: var(--accent-text); }
+.command-sheet :focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+@media (max-width: 920px) {
+  .command-sheet { grid-template-columns: minmax(0, 1fr); padding-block: 28px; }
+}
+@media (max-width: 540px) {
+  .command-sheet li { column-gap: 8px; }
+  .command-sheet li > p { grid-column: 1 / -1; }
+  .command-sheet button:not([hidden]) { grid-row: 2; max-width: 118px; padding-inline: 10px; }
+  .command-sheet .example-prompt p { align-self: center; font-size: 14px; }
+}
+
 .product-comparison { scroll-margin-top: 72px; }
 .product-comparison table {
   width: 100%; margin-block: 20px 12px; table-layout: fixed;
@@ -781,11 +877,11 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-hero" aria-labelledby="landing-title">
     <div>
       <p class="kicker">AI রিসার্চ অ্যাসিস্ট্যান্ট</p>
-      <h1 id="landing-title">প্রবন্ধ, প্রিপ্রিন্ট ও PDF-এর জন্য AI রিসার্চ অ্যাসিস্ট্যান্ট</h1>
-      <p class="lede">arXiv বা PubMed-এ একটি প্রবন্ধ খুলুন। লেখকরা ফলাফল কীভাবে মেপেছেন জিজ্ঞেস করুন, কারেকশন খুঁজুন, আর নিজের নোটার জন্য উদ্ধৃতি নিন। WebBrain সাইড প্যানেলে চলে — লোকাল বা ক্লাউড, মডেল আপনার পছন্দ।</p>
+      <h1 id="landing-title">গবেষণাপত্র পড়ুন। দাবি যাচাই করুন। প্রমাণ খুঁজে দেখুন।</h1>
+      <p class="lede">arXiv বা PubMed-এ একটি গবেষণাপত্র খুলুন। ব্রাউজারে <code>/paper</code> দিয়ে সারাংশ পড়ুন অথবা <code>/lit</code> দিয়ে বিষয় বা লেখক অনুযায়ী গবেষণাপত্র খুঁজুন।</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">এক্সটেনশন ইনস্টল করুন</a>
-        <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub-এ স্টার দিন</a>
+        <a class="btn btn-secondary" href="#commands">কমান্ডগুলো ব্যবহার করে দেখুন</a>
       </div>
     <div class="hero-proof">
       <a class="hero-proof-cell" href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">
@@ -814,24 +910,91 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       </a>
     </div>
     </div>
-    <figure class="recording">
-      <video id="video" controls playsinline preload="none" width="1440" height="1080" poster="/assets/use-cases/summarize-pubchem-compounds.jpg"
-             aria-label="PubChem-এ ক্যাফেইন খুঁজুন" aria-describedby="video-caption">
-        <source src="/assets/use-cases/en/summarize-pubchem-compounds.mp4" type="video/mp4">
-        <a href="/assets/use-cases/en/summarize-pubchem-compounds.mp4">ভিডিও খুলুন</a>
-      </video>
-      <figcaption>
-        <span class="recording-title">PubChem-এ ক্যাফেইন খুঁজুন</span>
-        <details class="recording-notes">
-          <summary><span id="video-caption">30 সেকেন্ড · ইংরেজি ভয়েসওভার ও ক্যাপশন</span><span>ট্রান্সক্রিপ্ট ও কৃতজ্ঞতা</span></summary>
-          <p class="transcript">ক্যাফেইনের আণবিক ওজন কত? PubChem-এ তার রেকর্ড খুলুন।
-“এই যৌগের সারাংশ দাও” বেছে রেকর্ড নম্বর মিলিয়ে দেখুন।
-WebBrain সংকেত ও 194.19 গ্রাম প্রতি মোল ওজন দেখায়।
-মূল রেকর্ডের সঙ্গে দুটি মানই তুলনা করুন। সংখ্যার সঙ্গে একক রাখুন।</p>
-          <p>এই এডিট করা ওয়াকথ্রুতে AI-জেনারেটেড ভয়েস ব্যবহার করা হয়েছে। WebBrain-এর “Switch” মিউজিক, ট্রিম ও মিক্স করা হয়েছে — <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
-        </details>
-      </figcaption>
-    </figure>
+    <figure class="hero-media">
+        <div class="media-frame"><video controls preload="none" playsinline poster="/assets/pubmed-retraction.jpg" src="/assets/pubmed-retraction.mp4" aria-labelledby="video-caption"></video></div>
+        <figcaption id="video-caption" class="media-caption"><a href="https://pubmed.ncbi.nlm.nih.gov/9500320/" target="_blank" rel="noopener">PubMed · PMID 9500320</a> · <code>/paper --status</code> · 30 সেকেন্ড · ইংরেজি ক্যাপশন</figcaption>
+      </figure>
+  </section>
+
+  <section class="command-sheet" id="commands" aria-labelledby="commands-title">
+    <div>
+      <h2 id="commands-title">কমান্ডগুলো ব্যবহার করে দেখুন</h2>
+      <p>arXiv-এ <a href="https://arxiv.org/abs/1706.03762v7" target="_blank" rel="noopener">Attention Is All You Need</a> খুলুন এবং WebBrain-এর পাশের প্যানেলে একটি কমান্ড পেস্ট করুন।</p>
+      <p>উদ্ধৃত অংশের সঙ্গে AI-এর উত্তর মিলিয়ে দেখুন। কিছু উৎসে শুধু সারাংশ পাওয়া যায়।</p>
+    </div>
+    <ul>
+    <li>
+      <p>উদ্ধৃত উৎসটি কি দাবিকে সমর্থন করে? মূল লেখার সংশ্লিষ্ট অংশ যাচাই করুন।</p>
+      <div class="example-prompt">
+      <p id="command-0" dir="ltr">/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE</p>
+      <button type="button" hidden aria-describedby="command-0" data-copied="কপি হয়েছে" data-fallback="কপি করতে লেখাটি বেছে নিন">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">কপি করুন</span>
+      </button>
+    </div>
+    </li>
+    <li>
+      <p>গবেষণার পদ্ধতি পর্যালোচনা করে সম্ভাব্য দুর্বলতা খুঁজুন।</p>
+      <div class="example-prompt">
+      <p id="command-1" dir="ltr">/paper --review</p>
+      <button type="button" hidden aria-describedby="command-1" data-copied="কপি হয়েছে" data-fallback="কপি করতে লেখাটি বেছে নিন">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">কপি করুন</span>
+      </button>
+    </div>
+    </li>
+    <li>
+      <p>অন্য একটি গবেষণাপত্রের সঙ্গে অনুবাদের ফলাফল তুলনা করুন।</p>
+      <div class="example-prompt">
+      <p id="command-2" dir="ltr">/paper --compare https://arxiv.org/abs/1705.03122v2</p>
+      <button type="button" hidden aria-describedby="command-2" data-copied="কপি হয়েছে" data-fallback="কপি করতে লেখাটি বেছে নিন">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">কপি করুন</span>
+      </button>
+    </div>
+    </li>
+    <li>
+      <p>লিংকে দেওয়া কোড না চালিয়েই গবেষণাপত্রের সঙ্গে মিলিয়ে দেখুন।</p>
+      <div class="example-prompt">
+      <p id="command-3" dir="ltr">/paper --audit</p>
+      <button type="button" hidden aria-describedby="command-3" data-copied="কপি হয়েছে" data-fallback="কপি করতে লেখাটি বেছে নিন">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">কপি করুন</span>
+      </button>
+    </div>
+    </li>
+    <li>
+      <p>একই ফলাফল পুনরায় পেতে কী কী তথ্য লাগবে তা জানুন।</p>
+      <div class="example-prompt">
+      <p id="command-4" dir="ltr">/paper --replicate</p>
+      <button type="button" hidden aria-describedby="command-4" data-copied="কপি হয়েছে" data-fallback="কপি করতে লেখাটি বেছে নিন">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">কপি করুন</span>
+      </button>
+    </div>
+    </li>
+    <li>
+      <p>ভিশন ট্রান্সফর্মার নিয়ে গবেষণাপত্র খুঁজুন। লেখক অনুযায়ী খুঁজতে <code>/lit --author Ashish Vaswani</code> ব্যবহার করুন।</p>
+      <div class="example-prompt">
+      <p id="command-5" dir="ltr">/lit vision transformers</p>
+      <button type="button" hidden aria-describedby="command-5" data-copied="কপি হয়েছে" data-fallback="কপি করতে লেখাটি বেছে নিন">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">কপি করুন</span>
+      </button>
+    </div>
+    </li>
+    </ul>
+    <aside class="command-sources" aria-labelledby="sources-title">
+      <h3 id="sources-title">WebBrain কোথায় প্রমাণ খোঁজে</h3>
+      <dl>
+        <div><dt>গবেষণাপত্রের মূল লেখা</dt><dd dir="ltr">arXiv, PubMed Central</dd></div>
+        <div><dt>গবেষণা অনুসন্ধান</dt><dd dir="ltr">OpenAlex, Semantic Scholar</dd></div>
+        <div><dt>প্রকাশনা সংক্রান্ত বিজ্ঞপ্তি</dt><dd dir="ltr">OpenAlex, Crossref</dd></div>
+        <div><dt>কোড ও ডেটা</dt><dd dir="ltr">GitHub, Hugging Face</dd></div>
+      </dl>
+      <p>স্থানীয় মডেল ব্যবহার করলেও WebBrain অনুসন্ধানের শব্দ ও গবেষণাপত্রের প্রকাশ্য শনাক্তকারী গবেষণা সূচি পরিষেবায় পাঠাতে পারে।</p>
+    </aside>
+    <script defer src="/assets/landing/copy-prompt.js"></script>
   </section>
 
 <section class="section voices-section" id="voices" lang="en" dir="ltr" aria-labelledby="voices-title">
@@ -881,17 +1044,9 @@ WebBrain সংকেত ও 194.19 গ্রাম প্রতি মোল �
     <div class="steps">
       <div class="step-card"><h3>প্রবন্ধ খুলুন</h3><p>সাপোর্টেড জার্নাল বা প্রিপ্রিন্ট পেজে শুরু করুন। চ্যাট চলাকালীন প্রবন্ধের টুলে ফিরতে সাইড প্যানেলে <strong>পৃষ্ঠার কাজ</strong> খুলুন।</p></div>
       <div class="step-card"><h3>ফলাফল যাচাই করুন</h3><p>ছয়টি শর্টকাটের নিচে <strong>গবেষণাপত্রের আরও বিকল্প</strong> খুলুন। গবেষণাপত্রে দেওয়া পরিসংখ্যান তুলনা করুন অথবা ফলাফল পুনরুৎপাদনের জন্য কোন কোন তথ্যের ঘাটতি আছে তা দেখায় এমন একটি চেকলিস্ট তৈরি করুন।</p></div>
-      <div class="step-card"><h3>উদ্ধৃত করার আগে</h3><p><strong>Check retraction &amp; status</strong> ব্যবহার করুন, তারপর <strong>Get citation &amp; BibTeX</strong>। যে সংস্করণটি পড়েছেন, তার সঙ্গে শিরোনাম, লেখক ও DOI মিলিয়ে নিন।</p></div>
+      <div class="step-card"><h3>উদ্ধৃত করার আগে</h3><p><strong>প্রত্যাহার ও সংশোধন যাচাই করুন</strong> ব্যবহার করুন, তারপর <strong>উদ্ধৃতি ও BibTeX নিন</strong>। যে সংস্করণটি পড়েছেন, তার সঙ্গে শিরোনাম, লেখক ও DOI মিলিয়ে নিন।</p></div>
     </div>
   </section>
-
-  <a class="guide-spotlight" href="/use-cases/trace-news-sources/bn/">
-    <img src="/assets/use-cases/trace-news-sources.webp" alt="" loading="lazy">
-    <span class="spotlight-copy">
-      <strong>একটি সংবাদকে তার সূত্র পর্যন্ত ধরে যান</strong>
-      <span>30 সেকেন্ডের ওয়াকথ্রু দেখুন <span aria-hidden="true">→</span></span>
-    </span>
-  </a>
 
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">এটি কী করে</h2>
@@ -1048,7 +1203,7 @@ WebBrain সংকেত ও 194.19 গ্রাম প্রতি মোল �
         <div class="faq-a">হ্যাঁ। যে পেজে শিরোনাম, লেখক ও প্রকাশের বছর দেওয়া আছে, সেখানে লেখা বেছে নিন। আরও… → কপি ও সংরক্ষণ বেছে উদ্ধৃতির খসড়া কপি করুন। ব্যবহারের আগে নাম, তারিখ ও ফরম্যাট মূল লেখার সঙ্গে যাচাই করুন।</div>
       </details>
       <details class="faq-item">
-        <summary>কোন কোন সাইটে গবেষণাপত্রের জন্য চারটি বাড়তি বিকল্প দেখা যায়?</summary>
+        <summary>কোন কোন সাইটে গবেষণাপত্রের জন্য বাড়তি বিকল্প দেখা যায়?</summary>
         <div class="faq-a">alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar এবং সমর্থিত প্রকাশকদের সাইটে আলাদা কোনো গবেষণাপত্রের পৃষ্ঠায় এই বিকল্পগুলো পাবেন। পৃষ্ঠার ঠিকানা অনুযায়ী মেনু বদলায়। Google Scholar-এর অনুসন্ধান ফলাফল, ক্লিনিক্যাল ট্রায়ালের নথি ও সাধারণ PDF ফাইলের মেনু আলাদা।</div>
       </details>
     </div>

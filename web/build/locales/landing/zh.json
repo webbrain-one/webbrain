@@ -1848,15 +1848,60 @@
         }
       ],
       "slug": "ai-research-assistant",
-      "featuredGuide": "trace-news-sources",
       "intent": "AI 研究助手",
       "title": "面向论文、预印本和 PDF 的 AI 研究助手",
+      "headline": "读论文，核查论点，追溯证据。",
       "metaTitle": "面向论文、PDF 与引用的 AI 研究助手 | WebBrain",
-      "metaDescription": "在浏览器中阅读论文、核查撤稿公告并获取 BibTeX。查看 WebBrain 与 Moonlight 的 PDF 阅读对比，以及与 Citeasy 的引注对比。",
-      "lede": "在 arXiv 或 PubMed 上打开一篇论文。询问作者如何测量结果、查找勘误，并为笔记获取引注。WebBrain 在侧边栏中工作，本地或云端模型由你选择。",
+      "metaDescription": "在 arXiv 或 PubMed 打开论文。在浏览器中用 /paper 概括论文，或用 /lit 按主题或作者查找文献。",
+      "lede": "在 arXiv 或 PubMed 打开论文。在浏览器中用 `/paper` 概括论文，或用 `/lit` 按主题或作者查找文献。",
       "media": {
-        "type": "use-case",
-        "slug": "summarize-pubchem-compounds"
+        "type": "video",
+        "src": "/assets/pubmed-retraction.mp4",
+        "poster": "/assets/pubmed-retraction.jpg",
+        "caption": "[PubMed · PMID 9500320](https://pubmed.ncbi.nlm.nih.gov/9500320/) · `/paper --status` · 30 秒 · 英文字幕"
+      },
+      "commands": {
+        "title": "试试这些命令",
+        "sites": "arXiv · PubMed",
+        "intro": "在 arXiv 打开 [Attention Is All You Need](https://arxiv.org/abs/1706.03762v7)，把一条命令粘贴到 WebBrain 侧边栏。",
+        "note": "请对照引用的原文核查 AI 的回答。有些来源只提供摘要。",
+        "sources": {
+          "title": "WebBrain 从哪里查找证据",
+          "papers": "论文正文",
+          "search": "文献检索",
+          "notices": "出版声明",
+          "code": "代码和数据",
+          "privacy": "即使使用本地模型，WebBrain 也可能将搜索词和公开的论文标识符发送给学术索引服务。"
+        },
+        "copy": "复制",
+        "copied": "已复制",
+        "fallback": "选中文字即可复制",
+        "items": [
+          {
+            "command": "/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE",
+            "description": "引用的文献是否支持这一说法？请核对原文。"
+          },
+          {
+            "command": "/paper --review",
+            "description": "审视研究方法，寻找潜在不足。"
+          },
+          {
+            "command": "/paper --compare https://arxiv.org/abs/1705.03122v2",
+            "description": "对比两篇论文的翻译结果。"
+          },
+          {
+            "command": "/paper --audit",
+            "description": "对照论文查看链接中的代码，无需运行。"
+          },
+          {
+            "command": "/paper --replicate",
+            "description": "了解复现结果需要哪些细节。"
+          },
+          {
+            "command": "/lit vision transformers",
+            "description": "查找视觉 Transformer 相关论文。按作者搜索可试用 `/lit --author Ashish Vaswani`。"
+          }
+        ]
       },
       "steps": [
         {
@@ -1869,7 +1914,7 @@
         },
         {
           "title": "引用之前",
-          "body": "使用 **Check retraction & status**，再使用 **Get citation & BibTeX**。对照你阅读的版本核实标题、作者和 DOI。"
+          "body": "使用 **检查撤稿和更正情况**，再使用 **获取引用和 BibTeX**。对照你阅读的版本核实标题、作者和 DOI。"
         }
       ],
       "capabilities": [
@@ -1922,7 +1967,7 @@
           "a": "可以。在提供标题、作者和出版年份的页面上选中文字，选择“更多…” → “复制和保存”，即可复制引注草稿。使用前对照原文核对姓名、日期和格式。"
         },
         {
-          "q": "哪些网站提供这四项额外的论文操作？",
+          "q": "哪些网站提供额外的论文操作？",
           "a": "可在 alphaXiv、arXiv、bioRxiv、medRxiv、PubMed、PubMed Central、Europe PMC、PLOS、Semantic Scholar 和受支持的出版商网站上打开单篇论文查看。菜单取决于页面网址。Google Scholar 搜索结果、临床试验记录和普通 PDF 的菜单各不相同。"
         }
       ],

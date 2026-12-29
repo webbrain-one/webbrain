@@ -1690,8 +1690,8 @@ for (const [label, sourcePath, manualOpen] of [
     const localized = await selectFixtureText(page);
     if (localized.summarizeLabel !== '总结'
         || localized.quizLabel !== '测验我'
-        || localized.popupActions.join('|') !== 'summarize|quiz|humanize'
-        || localized.actionIconCount !== 3
+        || localized.popupActions.join('|') !== 'summarize|quiz|humanize|verify'
+        || localized.actionIconCount !== 4
         || localized.barLabels.join('|') !== '翻译|解释|校对|更多…'
         || localized.followUpPlaceholder !== '继续追问'
         || localized.direction !== 'ltr') {
@@ -1710,7 +1710,7 @@ for (const [label, sourcePath, manualOpen] of [
     await page.evaluate(() => window.__setSelectionShortcutLocale('ar'));
     await page.waitForFunction(() => window.__webbrainSelectionShortcut.getState().direction === 'rtl');
     const rtl = await page.evaluate(() => window.__webbrainSelectionShortcut.getState());
-    if (rtl.summarizeLabel !== 'تلخيص' || rtl.actionIconCount !== 3) {
+    if (rtl.summarizeLabel !== 'تلخيص' || rtl.actionIconCount !== 4) {
       throw new Error(`live Arabic localization mismatch: ${JSON.stringify(rtl)}`);
     }
   });

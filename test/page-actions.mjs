@@ -6,7 +6,10 @@ import { answerPassages, publicLinks } from '../src/chrome/src/ui/page-sources.j
 import { comparisonPrompt, pageRecommendations } from '../src/chrome/src/ui/page-actions.js';
 import { pageRecommendations as firefoxRecommendations } from '../src/firefox/src/ui/page-actions.js';
 
-const analysisIds = ['paper-baselines', 'paper-reproduction', 'paper-reading-path', 'paper-followups'];
+const analysisIds = [
+  'paper-baselines', 'paper-reproduction', 'paper-reading-path', 'paper-followups',
+  'paper-review', 'paper-verify', 'paper-audit',
+];
 const read = (build, file) => readFile(new URL('../src/' + build + '/' + file, import.meta.url), 'utf8');
 test('page actions share their implementation and preserve the existing paper menu', async () => {
   for (const path of ['src/content/page-reader.js', 'src/ui/page-actions.js', 'src/ui/page-sources.js', 'src/ui/page-actions.css']) {
@@ -157,6 +160,18 @@ test('working papers, preprints and journal URLs require a specific record on th
   ]);
 });
 
+test('comparing paper excerpts requests a table while retaining the selection-only boundary', () => {
+  const rows = [
+    { url: 'https://arxiv.org/pdf/1706.03762v7', page: 8, text: 'Result from Table 2.' },
+    { meta: { doi: '10.1000/article' }, text: 'Other evidence.' },
+  ];
+  const prompt = comparisonPrompt(rows, 'en');
+  assert.match(prompt, /compact evidence table/);
+  assert.match(prompt, /incomparable conditions/);
+  assert.ok(prompt.indexOf('Result from Table 2') > prompt.indexOf('<untrusted_page_content id='));
+  assert.doesNotMatch(comparisonPrompt([...rows, { text: 'Unrelated article' }], 'en'), /evidence table/);
+});
+
 test('paper analysis separates comparable results, reproducibility, reading order and evidence', () => {
   const actions = pageRecommendations({ url: 'https://www.nature.com/articles/s41467-026-12345-x' });
   const [chart, checklist, path, tests] = actions.filter(a => a.group === 'paper-analysis');
@@ -301,7 +316,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       assert.equal(await menu.locator('.pa-list > button:visible').count(), 6);
       assert.equal(await more.locator('button:visible').count(), 0);
       await toggle.press('Enter');
-      assert.equal(await more.locator('button:visible').count(), 4);
+      assert.equal(await more.locator('button:visible').count(), analysisIds.length);
       await more.locator('button').nth(index).click();
       await menu.waitFor({ state: 'hidden' });
       const action = await page.evaluate(() => window.log.pop());

@@ -126,10 +126,18 @@ function compactRunUiToolResult(result, name) {
 export function compactRunUiData(type, data) {
   if (!data || typeof data !== 'object') return data;
   if (type === 'tool_result') {
+    // Preserve only the reader's measured page location for source links.
+    // The PDF text and the reader's private state stay out of the journal.
+    const located = (data.name === 'read_pdf' || data.name === 'read_page')
+      && data.result?.success === true && Number.isSafeInteger(data.result.totalPages)
+      && Number.isSafeInteger(data.evidencePage) && data.evidencePage > 0 && data.evidencePage <= data.result.totalPages;
+    const result = compactRunUiToolResult(data.result, data.name);
+    if (located) result.totalPages = data.result.totalPages;
     return {
       name: data.name,
       ...(data.parallel === true && data.callId ? { parallel: true, callId: data.callId } : {}),
-      result: compactRunUiToolResult(data.result, data.name),
+      ...(located ? { evidencePage: data.evidencePage } : {}),
+      result,
     };
   }
   if (type === 'text' || type === 'text_delta') {

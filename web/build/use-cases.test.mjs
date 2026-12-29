@@ -189,6 +189,39 @@ test('Apocalypse Mode has a dedicated guide, opt-in film and setup links distinc
   }
 });
 
+test('every research page pairs the PubMed demo with working paper and literature examples', () => {
+  const page = JSON.parse(read('./landing.json')).pages.find(p => p.slug === 'ai-research-assistant');
+  const examples = page.commands.items.map(item => item.command);
+  assert.deepEqual(examples.map(command => command.split(' ').slice(0, 2).join(' ')).slice(0, 5),
+    ['/paper --verify', '/paper --review', '/paper --compare', '/paper --audit', '/paper --replicate']);
+  assert.match(examples[2], /^\/paper --compare https:\/\/arxiv\.org\/abs\/\S+$/);
+  assert.match(examples[5], /^\/lit \S+/);
+  for (const asset of [page.media.src, page.media.poster]) {
+    assert.ok(statSync(new URL('..' + asset, import.meta.url)).size > 0, asset);
+  }
+  for (const { code, isDefault } of JSON.parse(read('./languages.json'))) {
+    const suffix = isDefault ? '' : code + '/';
+    const home = read(`../${suffix}index.html`);
+    const href = `/ai-research-assistant/${suffix}`;
+    assert.ok(home.split('class="interactive-cases"')[1].split('</ul>')[0].includes(`href="${href}"`), code);
+    const html = read(`..${href}index.html`);
+    assert.match(html, /<video [^>]*src="\/assets\/pubmed-retraction\.mp4"/, code);
+    assert.match(html, /href="https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/9500320\/"/, code);
+    assert.doesNotMatch(html, /class="guide-spotlight"|<video [^>]*summarize-pubchem/, code);
+    assert.ok(html.includes('href="#commands"'), code);
+    const section = html.split('id="commands"')[1].split('</section>')[0];
+    const sources = section.split('class="command-sources"')[1].split('</aside>')[0];
+    assert.deepEqual([...sources.matchAll(/<dt>[^<]+<\/dt><dd dir="ltr">([^<]+)<\/dd>/g)].map(match => match[1]),
+      ['arXiv, PubMed Central', 'OpenAlex, Semantic Scholar', 'OpenAlex, Crossref', 'GitHub, Hugging Face'], code);
+    assert.match(sources, /<p>[^<]+<\/p>/, code);
+    assert.match(section, /src="\/assets\/landing\/copy-prompt\.js"/, code);
+    assert.match(section, /<code>\/lit --author [^<]+<\/code>/, code);
+    assert.match(section, /href="https:\/\/arxiv\.org\/abs\/1706\.03762v7"/, code);
+    const buttons = [...section.matchAll(/<p id="(command-\d+)" dir="ltr">([^<]+)<\/p>\s*<button [^>]*aria-describedby="\1" data-copied="[^"]+" data-fallback="[^"]+">/g)];
+    assert.deepEqual(buttons.map(([, , command]) => command), examples, code);
+  }
+});
+
 test('research comparisons have linked sources and reachable headings in every locale', () => {
   const locales = JSON.parse(read('./languages.json')).map(({ code }) => code);
   const pageHtml = (slug, code) => read(`../${slug}/${code === 'en' ? '' : `${code}/`}index.html`);

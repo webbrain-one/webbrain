@@ -39,10 +39,14 @@ import {
   uiScaleShortcutAction,
 } from './ui-scale.js';
 import { buildRecommendedActions, isDocumentTabUrl, recommendedActionLimit, shouldShowRecommendedActions } from './recommended-actions.js';
+import { createResearchAction } from './research-commands.js';
+import { RESEARCH_COMMANDS } from './research-catalog.js';
+import { isResearchAction, startResearchSources, trackResearchRead, installResearchSourceCopy } from './research-sources.js';
 import { createContextMenuPromptHandler } from './context-menu-prompts.js';
 import { createNewtabHandoff, NEWTAB_HANDOFF_TARGET_PANEL, NEWTAB_HANDOFF_TARGET_TAB_CHAT } from './newtab-handoff.js'; // @firefox-only
 import {
   formatSelectionPromptForDisplay,
+  isClaimVerificationPrompt,
   normalizeSelectionAction,
   normalizeSelectionSourceGrounding,
   SELECTION_CONTEXT_SOURCE_GROUNDING,
@@ -615,6 +619,7 @@ if (globalThis.browser?.storage?.onChanged) {
 })();
 
 const messagesEl = document.getElementById('messages');
+installResearchSourceCopy(messagesEl, t);
 const disposeChatLinkIcons = installChatLinkIcons(messagesEl, {
   fetchImpl: async (url, options) => {
     const { strictSecretMode } = await chrome.storage.local.get('strictSecretMode');
@@ -802,6 +807,7 @@ const SLASH_COMMANDS = [
   { value: '/settings', usage: '/settings', descriptionKey: 'sp.btn.settings', action: 'show', outOfBand: true },
   { value: '/model', usage: '/model', descriptionKey: 'sp.provider_picker.none', action: 'show' },
   { value: '/prompts', usage: '/prompts [search]', descriptionKey: 'sp.slash.prompts', action: 'show', acceptsPayload: true },
+  ...RESEARCH_COMMANDS,
   {
     value: '/schedule',
     usage: '/schedule [prompt] | /schedule --list',
@@ -1041,7 +1047,7 @@ function parseSlashInvocation(value) {
     }
   }
 
-  if (valueOption && !payload) {
+  if (valueOption && !valueOption.optionalValue && !payload) {
     return { error: 'invalid-usage', command, commandToken };
   }
   if (payload && !valueOption && !command.acceptsPayload) {
@@ -6823,6 +6829,7 @@ async function runRecommendedAction(action) {
 
 function recommendedActionSendParams(action, { tabId = null, displayText = '' } = {}) {
   const params = action?.runOptions ? { recommendedAction: action.runOptions } : {};
+  if (isResearchAction(action)) params.__researchSource = action.sourceUrl || '';
   if (typeof action?.prompt === 'string' && action.prompt.trim()) {
     params.__agentPrompt = action.prompt.trim();
     params.__agentDisplayText = String(displayText || '').trim();
@@ -9396,6 +9403,13 @@ function handleSlashCommandKeydown(e) {
       e.preventDefault();
       return activateSlashCommandBaseAction();
     }
+    // A copied example such as /paper --review is complete. Enter should
+    // send it immediately. Tab still completes the option to add a focus.
+    if (match?.kind === 'option') {
+      const invocation = parseSlashInvocation(inputEl.value);
+      if (!invocation?.error && invocation?.command?.research
+          && invocation.options.at(-1)?.value === match.value) return false;
+    }
     if (match?.kind === 'option' || !isExactSlashCommandQuery()) {
       e.preventDefault();
       return applySlashCommandCompletion();
@@ -10324,9 +10338,43 @@ async function parseSlashCommands(text, tabId = currentTabId, options = {}) {
   return '';
 }
 
+// Resolve a research shortcut once, against its initiating tab. Send it through
+// the same Ask path as the corresponding button, keeping the typed command
+// visible and the expanded instructions out of the user's draft and history.
+async function researchCommandForDraft({ tabId, text }) {
+  const invocation = parseSlashInvocation(parseTrailingRunCaptureDirective(text)?.prompt || text);
+  if (!invocation?.command?.research || invocation.action === 'help') return null;
+  if (invocation.error) {
+    showSlashInvocationError(invocation);
+    return false;
+  }
+  const { command, options, payload } = invocation;
+  const paper = command.value === '/paper';
+  if (!paper && !payload.trim()) {
+    addPersistentSlashMessage(systemHtml(buildSlashCommandDetailHtml(command)));
+    return false;
+  }
+  const tab = paper ? await browser.tabs.get(tabId).catch(() => null) : null;
+  if (!composerSubmissionIsCurrent({ tabId, text }) || !sameTabId(renderedTabId, tabId)) return false;
+  if (paper && !tab?.url) {
+    showComposerToast(t('sp.page.unavailable'));
+    return false;
+  }
+  const action = createResearchAction({
+    command: command.value.slice(1), flag: options[0]?.action || '', input: payload.trim(),
+    pageInfo: tab ? { url: tab.url, title: tab.title || '' } : {},
+  });
+  if (action.error) {
+    showComposerToast(t('sp.slash.invalid_usage', { usage: action.error }), { duration: 5000 });
+    return false;
+  }
+  return { ...action, sourceUrl: tab?.url || '' };
+}
+
 function modeForMessageText(text) {
   if (isStandaloneWindow) return 'ask';
   const invocation = parseSlashInvocation(text);
+  if (invocation?.command?.research) return 'ask';
   if (invocation?.command?.value === '/ask' || invocation?.command?.value === '/plan') return 'ask';
   if (invocation?.command?.value === '/act') return 'act';
   if (invocation?.command?.value === '/dev') return 'dev';
@@ -10366,11 +10414,24 @@ async function sendMessage(extraChatParams = {}) {
   const automaticDraft = inputEl.queuedComposerSubmission;
   const queuedComposerMessage = extraChatParams?.__queuedComposerMessage
     || (automaticDraft && queuedComposerSubmissionIsCurrent(automaticDraft) ? automaticDraft : null);
+  let researchAction = null;
+  if (!retryOptions && !isProcessing && !extraChatParams.__agentPrompt && !extraChatParams.contextMenuClaim
+      && /^\/(?:paper|lit)(?:\s|$)/i.test(composerSubmission.text)) {
+    researchAction = await researchCommandForDraft(composerSubmission);
+    if (researchAction === false) return false;
+    if (researchAction) {
+      extraChatParams = { ...extraChatParams, ...recommendedActionSendParams(researchAction, {
+        tabId: composerSubmission.tabId, displayText: composerSubmission.text,
+      }) };
+    }
+  }
   const modeOverride = ['ask', 'act', 'dev'].includes(extraChatParams?.__mode) ? extraChatParams.__mode : null;
   const onContextMenuClaimRejected = typeof extraChatParams?.__onContextMenuClaimRejected === 'function'
     ? extraChatParams.__onContextMenuClaimRejected
     : null;
   const chatExtraParams = { ...(extraChatParams || {}) };
+  const researchSource = chatExtraParams.__researchSource;
+  delete chatExtraParams.__researchSource;
   const agentPrompt = typeof chatExtraParams.__agentPrompt === 'string'
     ? chatExtraParams.__agentPrompt.trim()
     : '';
@@ -10464,7 +10525,7 @@ async function sendMessage(extraChatParams = {}) {
     }
     return;
   }
-  if (agentPrompt) text = agentPrompt;
+  if (agentPrompt && !researchAction) text = agentPrompt;
   const tabId = currentTabId;
   if (isConversationClearInProgress(tabId)) {
     await releaseOwnedContextMenuClaim({ reason: 'conversation-clear', retryAfterMs: 1_000 });
@@ -10525,6 +10586,10 @@ async function sendMessage(extraChatParams = {}) {
       showComposerToast(t('sp.selection_scope.description'), { duration: 5000 });
       return false;
     }
+    if (researchAction && (sourceGrounding || isSelectionGroundedForTab(tabId))) {
+      showComposerToast(t('sp.selection_scope.description'), { duration: 5000 });
+      return false;
+    }
     runCaptureDirective = parseTrailingRunCaptureDirective(text);
     if (runCaptureDirective?.error) {
       showComposerToast(t('sp.slash.invalid_usage', {
@@ -10538,6 +10603,7 @@ async function sendMessage(extraChatParams = {}) {
       return false;
     }
     if (runCaptureDirective) text = runCaptureDirective.prompt;
+    if (researchAction) text = agentPrompt;
   }
   const modeForSend = retryOptions?.mode || modeOverride || modeForMessageText(text);
   if (rejectSelectionScopedMode(modeForSend, tabId, sourceGrounding)) return false;
@@ -10559,6 +10625,10 @@ async function sendMessage(extraChatParams = {}) {
     syncSendButtonState();
   }
 
+  if (researchAction && !(await recommendedActionSourceStillCurrent(researchAction, tabId))) {
+    if (currentTabId === tabId) showComposerToast(t('sp.page.changed'));
+    return false;
+  }
   if (!retryOptions) text = await parseSlashCommands(text, tabId, { permissionSkipContext });
   let renderToCurrentTab = document.visibilityState !== 'hidden'
     && sameTabId(currentTabId, tabId)
@@ -10719,6 +10789,11 @@ async function sendMessage(extraChatParams = {}) {
     assistantEl = addMessage('assistant', '');
     assistantEl.dataset.runRequestId = requestId;
     assistantEl.dataset.runMode = modeForSend;
+    if (typeof researchSource === 'string'
+        || (contextMenuClaimOwned && chatExtraParams.restoreSelectionScope && isClaimVerificationPrompt(text))
+        || (retryOptions && /^\/(?:paper|lit)(?:\s|$)/i.test(submittedText))) {
+      startResearchSources(assistantEl, researchSource);
+    }
     assistantEl.dataset.retryApiMutationsAllowed = apiMutationsAllowedForSend ? 'true' : 'false';
     assistantEl.dataset.retryForeground = foregroundForSend ? 'true' : 'false';
     assistantEl.dataset.retrySourceGrounding = sourceGrounding || '';
@@ -10745,6 +10820,12 @@ async function sendMessage(extraChatParams = {}) {
   let runEndedByStop = false;
   const selectionGroundedBeforeSend = isSelectionGroundedForTab(tabId);
   if (sourceGrounding) setSelectionGroundedForTab(tabId, true, sourceGrounding);
+  // A new literature search uses the existing web-only Ask profile. Normal
+  // Ask supplies a live snapshot of the active page before each model call.
+  // Keep the same boundary on retries and leave tool-free windows alone.
+  const literatureSearch = !isStandaloneWindow && modeForSend === 'ask' && agentPrompt
+    && (researchAction?.id?.startsWith('lit-') || (retryOptions && /^\/lit\s/i.test(submittedText)));
+  if (assistantEl && literatureSearch) assistantEl.dataset.literatureSearch = 'true';
   try {
     const res = await sendRunWithReconnect('chat_start', {
       tabId,
@@ -10757,6 +10838,7 @@ async function sendMessage(extraChatParams = {}) {
       foreground: foregroundForSend,
       ...(isStandaloneWindow ? { standaloneChat: true } : {}),
       ...(isTabChat ? { standaloneWebTools: true } : {}),
+      ...(literatureSearch ? { standaloneChat: true, standaloneWebTools: true } : {}),
       ...(runCaptureDirective ? {
         runCapture: {
           kind: runCaptureDirective.kind,
@@ -11529,6 +11611,7 @@ function handleAgentUpdateMessage(msg) {
       break;
 
     case 'tool_call':
+      if (currentAssistantEl?.dataset?.research) trackResearchRead(currentAssistantEl, 'tool_call', data, t);
       showActivity(friendlyToolLabel(data.name, data.args));
       // "Finishing up" stays only while the run is actually finishing; a
       // later main step means the completion did not end the run.
@@ -11551,6 +11634,7 @@ function handleAgentUpdateMessage(msg) {
       break;
 
     case 'tool_result':
+      if (currentAssistantEl?.dataset?.research) trackResearchRead(currentAssistantEl, 'tool_result', data, t);
       // A refused completion (blocked done, or a completion skipped for a
       // fresh turn) keeps the run working; do not leave "Finishing up" shown
       // while the next step is decided.
@@ -14761,10 +14845,14 @@ function showContinueButton(options = {}) {
   }));
 }
 
-// In Automatic mode a continuation keeps the routed mode of the latest run.
+// Keep research in Ask even if the composer is pinned to Act.
+// Automatic continuations keep the routed mode of the latest run.
 function automaticContinuationMode() {
-  if (!autoModeSelection) return {};
   const latest = [...messagesEl.querySelectorAll('.message.assistant')].at(-1)?.dataset;
+  if (latest?.research === 'true') {
+    return { mode: 'ask', research: true, literatureSearch: latest.literatureSearch === 'true' };
+  }
+  if (!autoModeSelection) return {};
   const mode = latest?.runMode;
   return ['ask', 'act', 'dev'].includes(mode) ? { mode, ...(latest.autoRouted === 'true' ? { autoRouted: true } : {}) } : {};
 }
@@ -14824,6 +14912,10 @@ async function continueAgent(options = {}) {
     assistantEl.dataset.runRequestId = requestId;
     assistantEl.dataset.runMode = modeForSend;
     assistantEl.dataset.retryForeground = foregroundForSend ? 'true' : 'false';
+    if (options.research && modeForSend === 'ask') {
+      startResearchSources(assistantEl);
+      if (options.literatureSearch) assistantEl.dataset.literatureSearch = 'true';
+    }
     assistantEl.dataset.lastRenderedSeq = '0';
     currentAssistantEl = assistantEl;
     const questionEl = precedingUserMessage(assistantEl);
@@ -14840,6 +14932,8 @@ async function continueAgent(options = {}) {
       ...(options.failureRecoveryId ? { recoveryId: options.failureRecoveryId, choice: 'retry' } : { manualContinue: true }),
       ...(isStandaloneWindow ? { standaloneChat: true } : {}),
       ...(isTabChat ? { standaloneWebTools: true } : {}),
+      ...(!isStandaloneWindow && modeForSend === 'ask' && options.literatureSearch
+        ? { standaloneChat: true, standaloneWebTools: true } : {}),
     }, {
       onStateObserved: state => {
         if (!runAccepted && (state?.runUi?.requestId === requestId || state?.startingRequestId === requestId)) {

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-const sender = { id: 'extension', tab: { id: 7 }, frameId: 0, url: 'https://example.org/', documentId: 'first' };
+const sender = { id: 'extension', tab: { id: 7, url: 'https://example.org/' }, frameId: 0, url: 'https://example.org/', documentId: 'first' };
 const requestId = 'ov-request';
 const start = { type: 'WB_OVERLAY_RUN', requestId, text: 'Visit the link', mode: 'act' };
 
@@ -10,6 +10,7 @@ for (const build of ['chrome', 'firefox']) {
   const base = new URL('../src/' + build + '/src/', import.meta.url);
   const { createOverlayRuns } = await import(new URL('overlay-runs.js', base));
   const { createOverlayCommands } = await import(new URL('overlay-commands.js', base));
+  const { overlayResearchCommands } = await import(new URL('ui/research-catalog.js', base));
   const bg = (await readFile(new URL('background.js', base), 'utf8')).replace(/\r\n/g, '\n');
   const fn = name => {
     const index = bg.search(new RegExp('^(?:async )?function ' + name + '\\(', 'm'));
@@ -43,10 +44,11 @@ for (const build of ['chrome', 'firefox']) {
       storage: { local: {} },
     };
     const { runs, owner, respond, state, active, resume, panelReply } = new Function(
-      'agent', 'api', 'createOverlayRuns', 'createOverlayCommands', 'snapshot', 'handleMessage', `
+      'agent', 'api', 'createOverlayRuns', 'createOverlayCommands', 'overlayResearchCommands', 'snapshot', 'handleMessage', `
       const chrome = api, browser = api, inPageOverlayEnabled = true;
       const detachedRunStarts = new Map(), runUiJournal = { get: () => snapshot };
       const noop = () => {}, assertNoActiveTabRun = noop, assertDetachedRunStartNotCancelled = noop;
+      const rememberDetachedRunFailure = noop, console = { warn: noop };
       const clearDetachedRunFailure = noop, clearPlanReviewAttention = noop, recordClarificationMemoryCandidate = noop;
       const sendAgentUpdate = (...args) => overlayRuns.update(...args);
       ${['canUseInPageOverlayUrl', 'isGuardChoicePanel', 'validGuardChoiceId', 'handleGuardSupervisionResponse',
@@ -61,9 +63,9 @@ for (const build of ['chrome', 'firefox']) {
           const answer = receive(msg, from, resolve);
           if (answer?.then) resolve(answer);
         }) };
-    `)(agent, api, createOverlayRuns, createOverlayCommands, snapshot, msg => { started.push(msg); return task.promise; });
+    `)(agent, api, createOverlayRuns, createOverlayCommands, overlayResearchCommands, snapshot, msg => { started.push(msg); return task.promise; });
     return {
-      agent, live, calls, messages, started, snapshot, owner, state, active, resume, panelReply,
+      agent, api, live, calls, messages, started, snapshot, owner, state, active, resume, panelReply,
       run: (extra = {}) => runs.run({ ...start, ...extra }, sender),
       finish: () => task.resolve({ content: 'Done' }),
       update: (event, data, id = requestId) => runs.update(7, id, event, data),
@@ -71,6 +73,32 @@ for (const build of ['chrome', 'firefox']) {
       reply: (fields, from = sender) => respond({ type: 'WB_OVERLAY_RESPOND', requestId, ...fields }, from),
     };
   }
+
+  test(build + ': research checks persisted scope and paper freshness while the detached run is reserved', async () => {
+    for (const [text, selected, current, expected] of [
+      ['/lit topic', true, null, /text selection/], ['/paper', true, null, /text selection/],
+      ['/paper', false, 'https://example.org/other', /paper changed/],
+      ['/lit topic', false, null, null], ['/paper', false, sender.url, null],
+    ]) {
+      const f = fixture(), lookups = [], scope = Promise.withResolvers();
+      f.agent.getConversationState = () => scope.promise;
+      f.api.tabs.get = async id => { lookups.push(id); return { url: current }; };
+      const running = f.run({ text, mode: 'ask', research: true });
+      assert.ok(f.owner()?.overlay);
+      await Promise.resolve();
+      assert.equal(f.started.length, 0);
+      scope.resolve({ sourceGrounding: selected ? 'selection_only' : null });
+      f.finish();
+      const result = await running;
+      assert.equal(result.ok, !expected);
+      if (expected) assert.match(result.error, expected);
+      assert.equal(f.started.length, expected ? 0 : 1);
+      assert.deepEqual(lookups, current ? [7] : []);
+      const restored = await f.get();
+      assert.deepEqual(restored.researchCommands.map(c => c.value), ['/paper', '/lit']);
+      assert.equal(restored.question, text);
+    }
+  });
 
   test(build + ': partial replies retain their error until a retry supersedes it', async () => {
     for (const retry of [false, true]) {

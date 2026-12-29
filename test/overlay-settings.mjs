@@ -119,13 +119,14 @@ test('settings reject unsupported writes, arbitrary destinations and unconfigure
 
 for (const build of ['chrome', 'firefox']) {
   test(`${build}: /model and /settings invoke existing panel controls, never a model prompt`, async () => {
+    const { RESEARCH_COMMANDS } = await import(`../src/${build}/src/ui/research-catalog.js`);
     const panel = source(build, 'ui/sidepanel.js');
     const parser = panel.slice(panel.indexOf('const SLASH_COMMANDS = ['), panel.indexOf('function showSlashInvocationError('));
     const handler = panel.slice(panel.indexOf('async function parseSlashCommands('), panel.indexOf('function modeForMessageText('));
     const opened = [];
-    const run = new Function('settingsBtn', 'providerPickerBtn', 'setProviderPickerOpen',
+    const run = new Function('RESEARCH_COMMANDS', 'settingsBtn', 'providerPickerBtn', 'setProviderPickerOpen',
       parser + handler + '\nreturn { parseSlashInvocation, parseSlashCommands };')(
-      { click: () => opened.push('settings') }, { disabled: false }, open => opened.push(open),
+      RESEARCH_COMMANDS, { click: () => opened.push('settings') }, { disabled: false }, open => opened.push(open),
     );
     for (const command of ['/model', '/settings']) {
       assert.equal(run.parseSlashInvocation(command + ' --help').action, 'help');

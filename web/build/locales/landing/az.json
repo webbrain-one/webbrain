@@ -1848,15 +1848,60 @@
           "sources": "[Chrome Web Store-da alphaXiv](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [alphaXiv haqqında](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
         }
       ],
-      "featuredGuide": "trace-news-sources",
       "intent": "AI tədqiqat köməkçisi",
       "title": "Məqalələr, preprintlər və PDF-lər üçün AI tədqiqat köməkçisi",
+      "headline": "Məqalələri oxuyun. İddiaları yoxlayın. Dəlilləri izləyin.",
       "metaTitle": "Məqalələr, PDF-lər və İstinadlar üçün AI Tədqiqat Köməkçisi | WebBrain",
-      "metaDescription": "Məqalələri oxuyun, geri çağırılma bildirişlərini yoxlayın və brauzerinizdə BibTeX alın.",
-      "lede": "arXiv və ya PubMed-də məqalə açın. Müəlliflərin nəticəni necə ölçdüyünü soruşun, düzəlişlərə baxın və qeydləriniz üçün istinad alın.",
+      "metaDescription": "arXiv və ya PubMed-də məqalə açın. Brauzerdə /paper ilə xülasəni əldə edin və ya /lit ilə mövzuya və ya müəllifə görə araşdırma axtarın.",
+      "lede": "arXiv və ya PubMed-də məqalə açın. Brauzerdə `/paper` ilə xülasəni əldə edin və ya `/lit` ilə mövzuya və ya müəllifə görə araşdırma axtarın.",
       "media": {
-        "type": "use-case",
-        "slug": "summarize-pubchem-compounds"
+        "type": "video",
+        "src": "/assets/pubmed-retraction.mp4",
+        "poster": "/assets/pubmed-retraction.jpg",
+        "caption": "[PubMed · PMID 9500320](https://pubmed.ncbi.nlm.nih.gov/9500320/) · `/paper --status` · 30 san · İngiliscə altyazı"
+      },
+      "commands": {
+        "title": "Əmrləri sınayın",
+        "sites": "arXiv · PubMed",
+        "intro": "arXiv-də [Attention Is All You Need](https://arxiv.org/abs/1706.03762v7) məqaləsini açın və əmri WebBrain-in yan panelinə yapışdırın.",
+        "note": "Süni intellektin cavablarını istinad edilən hissələrlə tutuşdurun. Bəzi mənbələrdə yalnız xülasə var.",
+        "sources": {
+          "title": "WebBrain dəlilləri harada axtarır?",
+          "papers": "Məqalə mətni",
+          "search": "Ədəbiyyat axtarışı",
+          "notices": "Nəşriyyat bildirişləri",
+          "code": "Kod və məlumatlar",
+          "privacy": "Yerli modeldən istifadə etdikdə belə WebBrain axtarış sözlərini və açıq məqalə identifikatorlarını elmi indekslərə göndərə bilər."
+        },
+        "copy": "Kopyala",
+        "copied": "Kopyalandı",
+        "fallback": "Kopyalamaq üçün mətni seçin",
+        "items": [
+          {
+            "command": "/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE",
+            "description": "İstinad edilən mənbə iddianı dəstəkləyirmi? Orijinal mətni yoxlayın."
+          },
+          {
+            "command": "/paper --review",
+            "description": "Metodları nəzərdən keçirin və zəif cəhətləri axtarın."
+          },
+          {
+            "command": "/paper --compare https://arxiv.org/abs/1705.03122v2",
+            "description": "Tərcümə nəticələrini başqa bir məqalədəki nəticələrlə müqayisə edin."
+          },
+          {
+            "command": "/paper --audit",
+            "description": "Keçiddəki kodu işə salmadan məqalə ilə tutuşdurun."
+          },
+          {
+            "command": "/paper --replicate",
+            "description": "Nəticələri təkrarlamaq üçün hansı məlumatların lazım olduğunu öyrənin."
+          },
+          {
+            "command": "/lit vision transformers",
+            "description": "Vision Transformer modelləri haqqında məqalələr axtarın. Müəllifə görə axtarış üçün `/lit --author Ashish Vaswani` əmrini sınayın."
+          }
+        ]
       },
       "steps": [
         {
@@ -1869,7 +1914,7 @@
         },
         {
           "title": "İstinad etməzdən əvvəl",
-          "body": "**Geri çağırılma və statusu yoxla**, sonra **İstinad və BibTeX al** istifadə edin."
+          "body": "**Geri çəkilmə və düzəlişləri yoxla**, sonra **İstinad və BibTeX al** istifadə edin."
         }
       ],
       "capabilities": [
@@ -1922,7 +1967,7 @@
           "a": "Bəli. Başlıq, müəllif və nəşr ili olan səhifədə mətn seçin və Daha çox… → Kopyala və saxla seçin."
         },
         {
-          "q": "Dörd əlavə məqalə əməliyyatı hansı saytlarda görünür?",
+          "q": "Əlavə məqalə əməliyyatları hansı saytlarda görünür?",
           "a": "alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar və dəstəklənən naşir saytlarındakı fərdi məqalələrdə."
         }
       ],

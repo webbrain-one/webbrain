@@ -1848,15 +1848,60 @@
           "sources": "[alphaXiv Chrome Web Store](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [alphaXiv-ის შესახებ](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
         }
       ],
-      "featuredGuide": "trace-news-sources",
       "intent": "AI კვლევის ასისტენტი",
       "title": "AI კვლევის ასისტენტი ნაშრომებისთვის, პრეპრინტებისა და PDF-ებისთვის",
+      "headline": "წაიკითხეთ სტატიები. შეამოწმეთ მტკიცებები. მიჰყევით მტკიცებულებებს.",
       "metaTitle": "AI კვლევის ასისტენტი ნაშრომების, PDF-ებისა და ციტირებებისთვის | WebBrain",
-      "metaDescription": "წაიკითხეთ ნაშრომები, შეამოწმეთ გაწვევის შეტყობინებები და მიიღეთ BibTeX ბრაუზერში.",
-      "lede": "გახსენით ნაშრომი arXiv-ზე ან PubMed-ზე. ჰკითხეთ მეთოდებზე, შეამოწმეთ შესწორებები და მიიღეთ ციტირება.",
+      "metaDescription": "გახსენით სტატია arXiv-ზე ან PubMed-ზე. ბრაუზერში /paper ბრძანებით მიიღეთ შეჯამება ან /lit ბრძანებით მოძებნეთ კვლევები თემის ან ავტორის მიხედვით.",
+      "lede": "გახსენით სტატია arXiv-ზე ან PubMed-ზე. ბრაუზერში `/paper` ბრძანებით მიიღეთ შეჯამება ან `/lit` ბრძანებით მოძებნეთ კვლევები თემის ან ავტორის მიხედვით.",
       "media": {
-        "type": "use-case",
-        "slug": "summarize-pubchem-compounds"
+        "type": "video",
+        "src": "/assets/pubmed-retraction.mp4",
+        "poster": "/assets/pubmed-retraction.jpg",
+        "caption": "[PubMed · PMID 9500320](https://pubmed.ncbi.nlm.nih.gov/9500320/) · `/paper --status` · 30 წმ · ინგლისური სუბტიტრები"
+      },
+      "commands": {
+        "title": "სცადეთ ეს ბრძანებები",
+        "sites": "arXiv · PubMed",
+        "intro": "გახსენით [Attention Is All You Need](https://arxiv.org/abs/1706.03762v7) arXiv-ზე და ჩასვით ბრძანება WebBrain-ის გვერდით პანელში.",
+        "note": "შეადარეთ ხელოვნური ინტელექტის პასუხები ციტირებულ მონაკვეთებს. ზოგიერთ წყაროში მხოლოდ ანოტაციაა ხელმისაწვდომი.",
+        "sources": {
+          "title": "სად ეძებს WebBrain მტკიცებულებებს?",
+          "papers": "სტატიის ტექსტი",
+          "search": "ლიტერატურის ძიება",
+          "notices": "გამომცემლის ცნობები",
+          "code": "კოდი და მონაცემები",
+          "privacy": "ლოკალური მოდელის გამოყენების შემთხვევაშიც კი WebBrain-მა შეიძლება საძიებო სიტყვები და სტატიების საჯარო იდენტიფიკატორები სამეცნიერო ინდექსებს გაუგზავნოს."
+        },
+        "copy": "კოპირება",
+        "copied": "დაკოპირდა",
+        "fallback": "მონიშნეთ ტექსტი კოპირებისთვის",
+        "items": [
+          {
+            "command": "/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE",
+            "description": "ადასტურებს თუ არა მითითებული წყარო მტკიცებას? შეამოწმეთ შესაბამისი მონაკვეთი ორიგინალში."
+          },
+          {
+            "command": "/paper --review",
+            "description": "შეაფასეთ მეთოდები და მოძებნეთ სუსტი მხარეები."
+          },
+          {
+            "command": "/paper --compare https://arxiv.org/abs/1705.03122v2",
+            "description": "შეადარეთ თარგმანის შედეგები სხვა სტატიის შედეგებს."
+          },
+          {
+            "command": "/paper --audit",
+            "description": "შეადარეთ ბმულზე მითითებული კოდი სტატიას მისი გაშვების გარეშე."
+          },
+          {
+            "command": "/paper --replicate",
+            "description": "გაარკვიეთ, რა დეტალები გჭირდებათ შედეგების გასამეორებლად."
+          },
+          {
+            "command": "/lit vision transformers",
+            "description": "მოძებნეთ სტატიები Vision Transformer-ის შესახებ. ავტორის მიხედვით საძიებლად სცადეთ `/lit --author Ashish Vaswani`."
+          }
+        ]
       },
       "steps": [
         {
@@ -1869,7 +1914,7 @@
         },
         {
           "title": "ციტირებამდე",
-          "body": "გამოიყენეთ **Check retraction & status** და **Get citation & BibTeX**."
+          "body": "გამოიყენეთ **გაწვევისა და შესწორებების შემოწმება** და **ციტირებისა და BibTeX-ის მიღება**."
         }
       ],
       "capabilities": [
@@ -1922,7 +1967,7 @@
           "a": "დიახ — More… → Copy & save."
         },
         {
-          "q": "რომელ საიტებზე ჩანს დამატებითი მოქმედებები?",
+          "q": "რომელ საიტებზეა ხელმისაწვდომი დამატებითი მოქმედებები სამეცნიერო სტატიებისთვის?",
           "a": "alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar და სხვ."
         }
       ],
