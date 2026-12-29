@@ -1162,10 +1162,11 @@ upstream provider). See the
 
 #### Flatkey
 
-[Flatkey](https://flatkey.ai) is an OpenAI-compatible gateway for DeepSeek,
-Qwen, GLM, Kimi, MiniMax, Gemini and other models behind one endpoint,
-`https://router.flatkey.ai/v1`, with a Bearer key from the
-[API keys page](https://console.flatkey.ai/keys). Model IDs have no vendor
+[Flatkey](https://flatkey.ai) is an AI infrastructure platform with one API key
+for image (Nano Banana 3, GPT Image), video (Seedance, Kling) and text models.
+WebBrain uses the text models, such as Gemini, DeepSeek and Qwen, at the
+OpenAI-compatible endpoint `https://router.flatkey.ai/v1`, with a Bearer key from
+the [API keys page](https://console.flatkey.ai/keys). Model IDs have no vendor
 prefix (`deepseek-v4-1-flash-1214`, `qwen3.8-max`, `qwen3.8-flash`,
 `glm-5.3` and others); `GET https://router.flatkey.ai/v1/models` with a key
 returns the live list, and the [models page](https://flatkey.ai/models) shows
