@@ -455,6 +455,8 @@ module.exports = {
   'page.easel.new': 'नया Easel',
   'page.easel.addNote': 'नोट जोड़ें',
   'page.easel.newTabNotes': 'नए टैब के नोट्स',
+  'page.easel.notesHint': 'बदलाव नए टैब में भी दिखते हैं।',
+  'page.easel.notesError': 'नोट्स सेव नहीं हो सके।',
   'page.easel.copyNotes': 'बोर्ड पर कॉपी करें',
   'page.easel.captureTab': 'खुला टैब कैप्चर करें',
   'page.easel.captureFailed': 'टैब का स्क्रीनशॉट नहीं लिया जा सका। इस विंडो में कोई वेबसाइट खोलें और फिर से कोशिश करें।',

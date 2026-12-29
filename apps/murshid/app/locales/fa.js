@@ -457,6 +457,8 @@ module.exports = {
   'page.easel.new': 'تخته جدید',
   'page.easel.addNote': 'افزودن یادداشت',
   'page.easel.newTabNotes': 'یادداشت‌های زبانهٔ جدید',
+  'page.easel.notesHint': 'تغییرات در زبانهٔ جدید هم نمایش داده می‌شوند.',
+  'page.easel.notesError': 'یادداشت‌ها ذخیره نشدند.',
   'page.easel.copyNotes': 'کپی در تابلو',
   'page.easel.captureTab': 'تصویربرداری از برگه باز',
   'page.easel.captureFailed': 'تصویربرداری از برگه انجام نشد. یک وب‌سایت در این پنجره باز کنید و دوباره تلاش کنید.',

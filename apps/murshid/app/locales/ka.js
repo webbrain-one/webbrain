@@ -460,6 +460,8 @@ module.exports = {
   'page.easel.new': 'ახალი Easel',
   'page.easel.addNote': 'შენიშვნის დამატება',
   'page.easel.newTabNotes': 'ახალი ჩანართის შენიშვნები',
+  'page.easel.notesHint': 'ცვლილებები ახალ ჩანართშიც გამოჩნდება.',
+  'page.easel.notesError': 'შენიშვნების შენახვა ვერ მოხერხდა.',
   'page.easel.copyNotes': 'დაფაზე კოპირება',
   'page.easel.captureTab': 'ღია ჩანართის ანაბეჭდი',
   'page.easel.captureFailed': 'ჩანართის ანაბეჭდი ვერ მოხერხდა. გახსენით ვებ-გვერდი ამ ფანჯარაში და ხელახლა სცადეთ.',

@@ -42,6 +42,7 @@ if (typeof location !== 'undefined' && location.protocol === 'murshid:' && windo
         ipcRenderer.on('easel-notes', (_event, text) => update(text));
         return ipcRenderer.invoke('murshid-page', 'easelWatchNotes');
       },
+      easelWriteNotes: text => ipcRenderer.invoke('murshid-page', 'easelWriteNotes', text),
     }),
     easelGet: (id) => ipcRenderer.invoke('murshid-page', 'easelGet', id),
     easelCreate: (title) => ipcRenderer.invoke('murshid-page', 'easelCreate', title),
