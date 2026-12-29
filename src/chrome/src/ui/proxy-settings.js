@@ -15,11 +15,8 @@ let revision = 0;
 const rows = PROXY_PROVIDERS.map(provider => {
   const form = template.content.firstElementChild.cloneNode(true);
   form.dataset.proxyProvider = provider.id;
-  form.querySelector('a').href = provider.url;
-  const img = form.querySelector('img');
-  img.src = `../../icons/sponsors/${provider.id}.png`;
-  img.alt = provider.name;
-  const name = form.querySelector('h4');
+  const name = form.querySelector('a');
+  name.href = provider.url;
   name.id = 'proxy-' + provider.id;
   name.textContent = provider.name;
   form.setAttribute('aria-labelledby', name.id);

@@ -426,6 +426,7 @@ async function testProxySetup(browser, build) {
   await off.waitFor();
   assert.equal(await activeTab(page), 'proxy');
   assert.equal(await card.locator('[data-proxy-provider]').count(), 2);
+  assert.equal(await card.locator('img, svg, picture').count(), 0, 'proxy providers use text links only');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${build}: proxy settings fit a narrow window`);
   await page.locator('[data-tab="display"]').click();
   await page.locator('#input-general-search').fill('Swiftproxy');
@@ -453,11 +454,8 @@ async function testProxySetup(browser, build) {
       { scheme: 'http', host: 'us.swiftproxy.net', port: 7878 }],
   ]) {
     const provider = card.locator(`[data-proxy-provider="${id}"]`);
-    const sponsor = provider.locator('a:has(img)');
+    const sponsor = provider.getByRole('link', { name, exact: true });
     assert.equal(await sponsor.getAttribute('href'), link);
-    const image = sponsor.locator('img');
-    await image.evaluate(img => img.decode());
-    assert.equal(await image.evaluate(img => img.src), `${origin}/src/${build}/icons/sponsors/${id}.png`);
     const port = provider.locator('input[type="number"]');
     if (id === 'byteful') await port.fill(String(server.port));
     else assert.equal(await port.inputValue(), String(server.port));

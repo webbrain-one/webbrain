@@ -223,8 +223,7 @@ Deleting an entry does not remove earlier chats or clipboard copies.
 **Settings → Integrations → Proxies** offers two WebBrain sponsors,
 [Byteful](https://documentation.byteful.com/general/generating-residential-proxies)
 and [Swiftproxy](https://docs.swiftproxy.net/proxies/code-sample). The proxy is
-off by default. The sponsor images ship with the extension. Opening Settings
-does not contact either provider.
+off by default. Opening Settings does not contact either provider.
 
 Choose the port from your provider's dashboard and select **Use Byteful** or
 **Use Swiftproxy**. The setting persists across restarts. It covers HTTP and

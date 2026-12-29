@@ -1627,10 +1627,11 @@ button:active { transform: scale(0.97); }
   padding-top: 18px;
   border-top: 1px solid var(--border);
 }
-.proxy-sponsor { color: var(--text2); font-size: 11px; text-align: center; text-decoration: none; }
-.proxy-sponsor:hover { text-decoration: underline; }
-.proxy-sponsor img { display: block; border-radius: 6px; margin-bottom: 5px; }
 .proxy-endpoint { flex: 1 1 230px; min-width: 0; font-size: 14px; text-align: start; }
+.proxy-endpoint h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.proxy-endpoint a { color: var(--accent); text-decoration: none; }
+.proxy-endpoint a:hover { text-decoration: underline; }
+.proxy-endpoint span { color: var(--text2); font-size: 12px; font-weight: 400; }
 .proxy-endpoint code { display: inline-block; color: var(--text2); font-size: 12px; margin-top: 4px; overflow-wrap: anywhere; }
 .proxy-endpoint .setting-desc { color: var(--warning); }
 .proxy-actions { align-items: end; }

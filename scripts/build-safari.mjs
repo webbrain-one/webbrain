@@ -32,8 +32,6 @@ const excludedFiles = new Set([
   'src/ui/newtab-handoff.js',
   'src/ui/tab-chat-backdrop.js',
   // Safari has no WebExtensions proxy API.
-  'icons/sponsors/byteful.png',
-  'icons/sponsors/swiftproxy.png',
   'src/network/browser-proxy.js',
   'src/network/proxy-permissions.js',
   'src/network/proxy-providers.js',
