@@ -26,18 +26,43 @@ Markdown. The schedule form targets the current tab. Run a saved workflow
 with `/workflow --run <id>`, fill in its inputs and select **Run workflow**.
 Use the side panel for managing saved prompts and run-capture suffixes.
 
-Recording in Chromium, settings and workflow transfers, trace exports,
-`/allow-api`, `/dangerously-skip-permissions` and workflows with sensitive
-inputs offer **Review in side panel**. Select it to transfer the command as
-an unsent draft. Keep secrets in the extension UI because a webpage can
-observe keystrokes in a floating chat. The side panel also remains available
-on restricted pages where WebBrain cannot show a floating chat.
+### Models and quick settings
+
+Click the model name or type `/model`. Search by model or provider, then
+select an entry to change WebBrain's active provider. Each configured
+provider uses its saved model. You can change that configuration under
+**Manage providers**. The Auto, Ask and Act controls keep their own selection.
+Finish the current task before switching models.
+
+Use the gear or `/settings` to open **Quick settings**. Change the theme,
+background blur, vision, verbose replies or profile without losing your draft.
+**All settings** opens the extension Settings page. Escape closes the picker
+or settings view first.
+
+### Confirmations and file transfers
+
+- `/allow-api` asks for confirmation in the chat. The grant ends on `/reset`.
+- In Chromium, confirm `/record` in the chat. If Chrome needs a capture grant,
+  open WebBrain from the toolbar or use `/record --full-screen` and choose the
+  tab. Use **Stop recording** or `/record --stop` to finish.
+- Settings and workflow transfers, trace exports, workflows with sensitive
+  inputs and `/dangerously-skip-permissions` open a WebBrain review window.
+  Check the site and details before confirming. Closing the window cancels
+  a pending choice. **Permissions off** restores permission prompts.
+- For private settings, type `/import` and paste JSON in the review window,
+  or use `/import --file`. A webpage can observe text typed or pasted into
+  the floating composer. Settings exports can contain plaintext API keys.
+
+The side panel is still available from its button and on restricted pages
+where WebBrain cannot show a floating chat.
 
 ## Reference
 
 | Command | What it does |
 |---------|--------------|
 | `/help` | Show the list of available commands |
+| `/model` | Choose a configured model or manage providers |
+| `/settings` | Open quick settings in floating chat or the Settings page from the side panel |
 | `/prompts [search]` | Search, insert and manage saved prompts on this device |
 | `/ask` | Switch to Ask mode before sending |
 | `/act` | Switch to Act mode before sending |

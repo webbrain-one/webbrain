@@ -66,6 +66,11 @@
       for (const key of prefs) {
         if (changes[key]) syncOverlayPrefs({ [key]: changes[key].newValue });
       }
+      // Changes made in another tab or the full Settings page should also
+      // update an open composer. Do not touch its draft.
+      if (ui && !changingSettings && (stage === 'bar' || stage === 'overlay')
+          && ['activeProvider', 'providers', 'themeMode', 'inPageOverlayBlur', 'verboseMode', 'profileEnabled',
+            'askBeforeConsequentialActions'].some(key => changes[key])) void loadQuickSettings();
     });
   } catch { /* ignore in mocked environments without storage */ }
 
@@ -206,7 +211,7 @@
     ['ask', 'Ask', 'Read-only'],
     ['act', 'Act', 'Browser'],
   ];
-  const COMPACT_BAR = '(max-width: 640px)';
+  const COMPACT_BAR = '(max-width: 740px)';
   const NARROW_BAR = '(max-width: 400px)';
 
   function normalizeOverlayMode(value, fallback = 'auto') {
@@ -223,15 +228,17 @@
     ['/plan', 'Plan step by step', '[prompt]'],
     ['/reset', 'Clear this conversation'],
     ['/help', 'Show all commands'],
+    ['/model', 'Choose a model'],
+    ['/settings', 'Open quick settings'],
     ['/prompts', 'Insert a saved prompt', '[search]'],
     ['/schedule', 'Schedule a task on this tab', '[prompt] | --list'],
     ['/watch', 'Monitor this page', '[--keep] [--secs <30-120>] [--long | --short] <condition and action> [/beep]'],
     ['/workflow', 'List, save or run workflows', '[--save <name> | --run <id> | --delete <id> | --export <id> | --import --file]'],
     ['/teach', 'Record a browser skill', '[--start <name> | --end]'],
     ['/screenshot', 'Attach a screenshot', '[--full-page]'],
-    ['/record', 'Record a tab or screen', '[--stop | --full-screen] [--hide-recording-indicator] [--transcribe]', true],
+    ['/record', 'Record a tab or screen', '[--stop | --full-screen] [--hide-recording-indicator] [--transcribe]'],
     ['/export', 'Download chat as Markdown', '[--traces [--full] | --config]'],
-    ['/import', 'Import settings', '[--replace] <json> | --file [--replace]', true],
+    ['/import', 'Import settings', '[--replace] <json> | --file [--replace]'],
     ['/memory', 'View or update saved memory', '[--add <text> | --forget <id>]'],
     ['/scratchpad', 'Read or edit the scratchpad', '[--append <text> | --clear]'],
     ['/btw', 'Open a side question', '[prompt]'],
@@ -242,11 +249,11 @@
     ['/progress', 'Show task progress'],
     ['/compact', 'Compact conversation context', '[prompt]'],
     ['/foreground', 'Keep the tab in front', '[prompt]'],
-    ['/allow-api', 'Manage API changes for this conversation', '[prompt]', true],
-    ['/dangerously-skip-permissions', 'Review permission settings', '[prompt]', true],
+    ['/allow-api', 'Manage API changes for this conversation', '[prompt]'],
+    ['/dangerously-skip-permissions', 'Review permission settings', '[prompt]'],
   ].filter(([value]) => value !== '/record' || !api.runtime.getBrowserInfo)
-    .map(([value, desc, args = '', panel = false]) => ({
-      value, desc, args, panel, acceptsPayload: !!args,
+    .map(([value, desc, args = '']) => ({
+      value, desc, args, acceptsPayload: !!args,
       runOnClick: !['/ask', '/act', '/plan', '/dev', '/watch', '/foreground', '/import'].includes(value),
     }));
 
@@ -280,9 +287,11 @@
       const id = payload.slice(5).trim();
       return id && !/\s/.test(id) && !hasAttachments ? { kind: 'workflow', id } : invalid;
     }
-    if (command.panel || (cmd === '/export' && payload)
+    if (cmd === '/model' || cmd === '/settings') return { kind: 'options', view: cmd.slice(1) };
+    if (cmd === '/allow-api' || cmd === '/record') return { kind: 'action', cmd };
+    if (cmd === '/import' || cmd === '/dangerously-skip-permissions' || (cmd === '/export' && payload)
         || (cmd === '/workflow' && /^--(?:export|import)(?:\s|$)/i.test(payload))) {
-      return { kind: 'panel', cmd };
+      return { kind: 'review', cmd };
     }
     if (cmd === '/schedule' && !/^--list$/i.test(payload)) {
       if (/^--\S/.test(payload)) return invalid;
@@ -1046,7 +1055,7 @@
         left: 50%;
         bottom: 24px;
         transform: translate3d(-50%, 16px, 0) scale(0.985);
-        width: min(860px, calc(100% - 28px));
+        width: min(980px, calc(100% - 28px));
         opacity: 0;
         pointer-events: none;
         backface-visibility: hidden;
@@ -2178,6 +2187,124 @@
       .wb-recovery-actions button { height: 32px; padding-inline: 15px; border-radius: 10px; }
       .wb-recovery-actions button:disabled { cursor: wait; opacity: 0.6; }
 
+      .wb-model-btn {
+        display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+        border: 1px solid transparent; border-radius: 9px; height: 33px;
+        padding: 0 8px; font: 500 13px system-ui, sans-serif;
+        color: var(--wb-ink); background: transparent; cursor: pointer;
+      }
+      .wb-model-btn span, .wb-setting-value, .wb-model-name, .wb-model-provider {
+        overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0;
+      }
+      .wb-model-btn span { max-width: 122px; }
+      @media (min-width: 741px) {
+        .wb-bar-input-tools { order: 1; }
+        .wb-mode-pill, .wb-mode-select, .wb-bar-shell .wb-send-btn { order: 2; }
+      }
+      .wb-model-btn:hover { background: var(--wb-surface-hover); }
+      .wb-model-btn[aria-expanded="true"], .wb-settings-btn[aria-expanded="true"] {
+        color: var(--wb-accent-bright); background: var(--wb-accent-soft);
+      }
+      .wb-model-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+      .wb-overlay-card.wb-show-settings { width: min(960px, 100%); }
+      .wb-chat-middle { display: flex; min-height: 0; }
+      .wb-chat-middle .wb-overlay-body { flex: 1; min-width: 0; }
+      .wb-overlay-footer { position: relative; }
+      .wb-options {
+        padding: 12px 18px 10px; color: var(--wb-ink); font-size: 14px;
+        line-height: 1.45; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+        scrollbar-width: thin; background: var(--wb-overlay-surface, var(--wb-surface-solid));
+      }
+      .wb-settings-drawer { flex: 0 0 320px; border-left: 1px solid var(--wb-border); }
+      .wb-popover {
+        position: absolute; z-index: 6; right: 0; bottom: calc(100% + 10px);
+        width: min(348px, 100%); max-height: min(440px, 58vh);
+        border: 1px solid var(--wb-border); border-radius: 16px; box-shadow: var(--wb-shadow-overlay);
+      }
+      .wb-overlay-footer .wb-popover {
+        right: 12px; bottom: 100%; width: min(348px, calc(100% - 24px));
+        max-height: min(440px, calc(50vh - 30px));
+      }
+      .wb-popover:has(.wb-model-results) { display: flex; flex-direction: column; }
+      .wb-popover .wb-model-search { flex-shrink: 0; }
+      .wb-options-title, .wb-setting, .wb-model-option {
+        display: flex; gap: 8px; align-items: center; justify-content: space-between;
+        color: inherit; text-align: start; background: transparent; width: 100%;
+        padding: 0; min-height: 45px; font: inherit;
+      }
+      .wb-options-title { font-weight: 600; font-size: 16px; min-height: 39px; }
+      .wb-setting { border: 0; border-top: 1px solid var(--wb-border); cursor: pointer; }
+      .wb-options-title + .wb-setting { border-top: none; }
+      .wb-setting-value { max-width: 62%; color: var(--wb-ink-dim); }
+      .wb-setting select {
+        background: var(--wb-surface-solid); border: none; border-radius: 7px;
+        font: inherit; color: var(--wb-ink-dim); cursor: pointer; text-align: end;
+        padding: 5px 2px;
+      }
+      .wb-setting:hover { color: var(--wb-accent-bright); }
+      .wb-options :focus-visible, .wb-model-btn:focus-visible {
+        outline: 2px solid var(--wb-accent-bright); outline-offset: 1px; border-radius: 6px;
+      }
+      .wb-options[aria-busy="true"] { cursor: wait; }
+      .wb-switch {
+        display: inline-flex; width: 34px; height: 20px; padding: 2px; border-radius: 14px;
+        background: var(--wb-ink-muted); transition: background 140ms ease;
+      }
+      .wb-switch::after {
+        content: ''; background: white; width: 16px; height: 16px; border-radius: 50%;
+        box-shadow: 0 1px 3px #0002; transition: transform 140ms ease;
+      }
+      [aria-checked="true"] > .wb-switch { background: #6054ee; }
+      [aria-checked="true"] > .wb-switch::after { transform: translateX(14px); }
+      .wb-model-search {
+        width: 100%; font: inherit; color: inherit; border: 1px solid var(--wb-border);
+        border-radius: 9px; margin: 6px 0 12px; padding: 9px 11px; background: var(--wb-surface-subtle);
+      }
+      .wb-model-results { margin: 0 -6px 7px; overflow-y: auto; min-height: 45px; overscroll-behavior: contain; }
+      .wb-model-option { justify-content: start; border: none; border-radius: 8px; min-height: 39px; padding: 0 9px; cursor: pointer; }
+      .wb-model-option:hover { background: var(--wb-surface-hover); }
+      .wb-model-option[aria-pressed="true"] { background: var(--wb-accent-soft); }
+      .wb-model-provider { margin-left: auto; font-size: 12px; max-width: 42%; color: var(--wb-ink-muted); }
+      .wb-model-check { color: var(--wb-accent-bright); width: 15px; flex-shrink: 0; }
+      .wb-model-results p, .wb-options-error { padding: 8px; font-size: 13px; color: var(--wb-ink-dim); }
+      .wb-options-error { background: var(--wb-surface-subtle); border-left: 2px solid #d97706; }
+      .wb-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+      .wb-overlay-card > .wb-badges { padding: 5px 16px; }
+      .wb-status-badge {
+        border-radius: 8px; border: 1px solid var(--wb-border); background: var(--wb-surface-solid);
+        color: var(--wb-ink); font: 500 12px system-ui, sans-serif; cursor: pointer; padding: 5px 9px;
+        box-shadow: inset 3px 0 0 #ef8841;
+      }
+      .wb-overlay-card .wb-header-actions button span { display: none; }
+      .wb-overlay-card .wb-header-actions button { padding: 0; width: 32px; }
+      .wb-approval { margin-top: 8px; }
+      .wb-approval strong { display: flex; gap: 7px; align-items: center; font-size: 14px; }
+      .wb-approval p { white-space: pre-wrap; margin: 6px 0; }
+      @media (max-width: 850px) {
+        .wb-model-btn span { max-width: 82px; }
+        .wb-bar-shell { gap: 4px; }
+        .wb-bar-input-tools { gap: 1px; }
+      }
+      @media (max-width: 680px) {
+        .wb-show-settings .wb-overlay-body { display: none; }
+        .wb-settings-drawer { flex-basis: 100%; border-left: none; }
+      }
+      @media (max-width: 480px) {
+        .wb-bar-input-tools .wb-icon-btn, .wb-followup-row .wb-icon-btn { width: 26px; }
+        .wb-bar-input-tools .wb-model-btn, .wb-followup-row .wb-model-btn { padding-inline: 4px; }
+        .wb-followup-row .wb-send-btn { margin-left: auto; }
+        .wb-bar-input-tools .wb-model-btn span { max-width: 53px; }
+        .wb-overlay-card .wb-header-actions button { width: 27px; }
+      }
+      @media (max-width: 410px) {
+        .wb-followup-row .wb-model-btn span { max-width: 54px; }
+      }
+      @media (max-width: 350px) {
+        .wb-followup-row .wb-model-btn span, .wb-bar-input-tools .wb-model-btn span { max-width: 38px; }
+        .wb-followup-row .wb-model-btn svg, .wb-bar-input-tools .wb-model-btn svg { display: none; }
+        .wb-followup-row .wb-icon-btn { width: 22px; }
+        .wb-bar-shell { column-gap: 4px; }
+      }
       .wb-icon-btn.wb-command-trigger {
         font: 600 17px/1 var(--font-mono);
         color: var(--wb-ink-dim);
@@ -3399,8 +3526,252 @@
     }
   }
 
-  const liveCommands = new Set(['/progress', '/help', '/memory', '/scratchpad', '/workflow', '/schedule --list', '/teach']);
+  const liveCommands = new Set(['/model', '/settings', '/progress', '/help', '/memory', '/scratchpad', '/workflow', '/schedule --list', '/teach']);
   const draftPrefixes = new Set(['/ask', '/act', '/plan', '/dev', '/foreground', '/watch', '/schedule', '/btw', '/compact']);
+
+  // Both composers share one settings view. Move it between the dock and
+  // chat without re-rendering the conversation or its pending inputs.
+  let quickSettings = null;
+  let settingsView = '';
+  let settingsVersion = 0;
+  let changingSettings = false;
+  let settingsOpener;
+  let actionState = {};
+
+  function control(label, className, activate) {
+    const button = element('button', className);
+    button.type = 'button';
+    button.title = label;
+    button.setAttribute('aria-label', label);
+    button.addEventListener('click', event => {
+      if (event.isTrusted && button.isConnected && (stage === 'bar' || stage === 'overlay')) activate(button);
+    });
+    return button;
+  }
+
+  function settingsTrigger(view) {
+    const model = view === 'model';
+    const button = control(model ? 'Choose model' : 'Quick settings',
+      model ? 'wb-model-btn' : 'wb-icon-btn wb-settings-btn', anchor => {
+        if (settingsView === view) closeOptions(true);
+        else openOptions(view, anchor);
+      });
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-expanded', 'false');
+    if (model) {
+      button.append(element('span', '', 'Model'), makeIconSvg(13, [['path', { d: 'M6 9l6 6 6-6' }]]));
+    } else {
+      button.append(makeIconSvg(17, [
+        ['path', { d: 'M10 2h4l.6 2.5 2 .9 2.2-1.2 2.9 4-1.7 1.9v3.8l1.7 1.9-2.9 4-2.2-1.2-2 .9L14 22h-4l-.6-2.5-2-.9-2.2 1.2-2.9-4L4 14v-4L2.3 8.2l2.9-4 2.2 1.2 2-.9z' }],
+        ['circle', { cx: 12, cy: 12, r: 3.2 }],
+      ], '1.8'));
+    }
+    return button;
+  }
+
+  function updateActionBadges(patch = {}) {
+    Object.assign(actionState, patch);
+    if (!ui) return;
+    for (const list of ui.badges) {
+      list.replaceChildren();
+      const add = (label, hint, onClick) => {
+        const badge = control(hint, 'wb-status-badge', onClick);
+        badge.textContent = label;
+        list.append(badge);
+      };
+      if (actionState.recording && actionState.showBanner !== false) {
+        add('● Stop recording', 'Stop recording', () => void stopRecording());
+      }
+      if (quickSettings?.permissionGate === false) {
+        add('Permissions off', 'Restore permission prompts', () => void loadQuickSettings({ key: 'permissionGate', value: true }));
+      }
+      if (actionState.allowApi) {
+        add('API writes on', 'Use /reset to end API access for this conversation', () => {
+          showDictationBar({ mode: 'processing', text: 'API writes are allowed for this chat. Use /reset to clear it.', autoHideMs: 4500 });
+        });
+      }
+      list.hidden = !list.childElementCount;
+    }
+  }
+
+  async function stopRecording() {
+    const result = await sendBg({ type: 'WB_OVERLAY_ACTION', text: '/record --stop', requestId: newRequestId() });
+    if (result.ok) updateActionBadges({ recording: false });
+    showDictationBar({ mode: result.ok ? 'processing' : 'error', text: result.content || result.error || 'Recording stopped.', autoHideMs: 4200 });
+  }
+
+  function currentModelLabel() {
+    const selected = quickSettings?.models.find(entry => entry.id === quickSettings.model);
+    return selected?.model || selected?.label || 'Model';
+  }
+
+  async function loadQuickSettings(change) {
+    if (changingSettings) return;
+    const version = ++settingsVersion;
+    changingSettings = !!change;
+    const box = ui.options;
+    if (change) box.setAttribute('aria-busy', 'true');
+    const result = await sendBg({ type: 'WB_OVERLAY_SETTINGS', ...(change && { change }) });
+    if (version !== settingsVersion) return;
+    changingSettings = false;
+    box.removeAttribute('aria-busy');
+    if (!result?.ok || (!result.settings && change?.key !== 'open')) {
+      const error = result?.error || 'Settings unavailable. Try again.';
+      if (settingsView) {
+        if (!quickSettings) box.replaceChildren();
+        box.querySelector('.wb-options-error')?.remove();
+        const message = element('div', 'wb-options-error', error);
+        message.setAttribute('role', 'alert');
+        box.prepend(message);
+      } else if (change) showDictationBar({ mode: 'error', text: error, autoHideMs: 4000 });
+      return;
+    }
+    if (change?.key === 'open') return closeOptions(true);
+    quickSettings = result.settings;
+    const label = currentModelLabel();
+    for (const btn of [ui.barModel, ui.chatModel]) {
+      btn.firstChild.textContent = label;
+      btn.title = 'Choose model · ' + label;
+    }
+    themePreference = ['light', 'dark'].includes(quickSettings.theme) ? quickSettings.theme : 'auto';
+    inPageOverlayBlur = quickSettings.blur || 'medium';
+    rootEl.setAttribute('data-bar-blur', inPageOverlayBlur);
+    applyTheme(true);
+    updateActionBadges();
+    if (change?.key === 'model' && settingsView === 'model') closeOptions(true);
+    else if (settingsView) renderOptions(change?.key);
+  }
+
+  function closeOptions(restoreFocus = false) {
+    if (!settingsView) return;
+    settingsView = '';
+    ui.options.remove();
+    ui.options.replaceChildren();
+    ui.card.classList.remove('wb-show-settings');
+    for (const button of ui.triggers) button.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) focusNoScroll(settingsOpener?.isConnected ? settingsOpener : activeDraftInput());
+    settingsOpener = null;
+  }
+
+  function openOptions(view, opener) {
+    closeSlashMenu();
+    closeOpenChipMenu();
+    closeOptions();
+    settingsView = view;
+    settingsOpener = opener || activeDraftInput();
+    const model = view === 'model';
+    const drawer = !model && stage === 'overlay';
+    ui.card.classList.toggle('wb-show-settings', drawer);
+    const trigger = stage === 'bar'
+      ? model ? ui.barModel : ui.barGear
+      : model ? ui.chatModel : ui.chatGear;
+    trigger.setAttribute('aria-expanded', 'true');
+    const box = ui.options;
+    box.className = drawer ? 'wb-options wb-settings-drawer' : 'wb-options wb-popover';
+    box.setAttribute('aria-label', model ? 'Choose model' : 'Quick settings');
+    (drawer ? ui.middle : stage === 'overlay' ? ui.footer : ui.barPrism).append(box);
+    box.textContent = 'Loading…';
+    if (quickSettings) renderOptions();
+    else void loadQuickSettings();
+  }
+
+  function renderOptions(changedKey) {
+    const box = ui.options;
+    const oldSearch = box.querySelector('input')?.value || '';
+    const focusInside = box.contains(shadow.activeElement);
+    const opening = !box.childElementCount;
+    const modelView = settingsView === 'model';
+    const title = element('div', 'wb-options-title', modelView ? 'Choose model' : 'Quick settings');
+    const close = control('Close ' + (modelView ? 'model picker' : 'quick settings'), 'wb-icon-btn', () => closeOptions(true));
+    close.append(makeIconSvg(15, [['path', { d: 'M6 6l12 12M18 6 6 18' }]]));
+    title.append(close);
+    box.replaceChildren(title);
+    const row = (label, key, onClick) => {
+      const button = control(label, 'wb-setting', onClick);
+      button.dataset.setting = key;
+      button.append(element('span', '', label));
+      box.append(button);
+      return button;
+    };
+    const change = (key, value) => void loadQuickSettings({ key, value });
+    const go = label => change('open', label);
+
+    if (modelView) {
+      const search = element('input', 'wb-model-search');
+      search.type = 'search';
+      search.placeholder = 'Search models';
+      search.autocomplete = 'off';
+      search.setAttribute('aria-label', search.placeholder);
+      search.value = oldSearch;
+      const results = element('div', 'wb-model-results');
+      results.setAttribute('role', 'group');
+      results.setAttribute('aria-label', 'Configured models');
+      const renderMatches = () => {
+        results.replaceChildren();
+        const query = search.value.trim().toLowerCase();
+        for (const { id, model, label } of quickSettings.models) {
+          if (!(model + ' ' + label).toLowerCase().includes(query)) continue;
+          const selected = quickSettings.model === id;
+          const option = control([model, label].filter(Boolean).join(' · '), 'wb-model-option', () => change('model', id));
+          option.setAttribute('aria-pressed', String(selected));
+          option.append(element('span', 'wb-model-check', selected ? '✓' : ''),
+            element('span', 'wb-model-name', model || label), element('span', 'wb-model-provider', model ? label : ''));
+          results.append(option);
+        }
+        if (!results.childElementCount) results.append(element('p', '', query ? 'No matching models.' : 'Connect a provider to choose a model.'));
+      };
+      search.addEventListener('input', renderMatches);
+      box.append(search, results);
+      renderMatches();
+      row('Manage providers', 'providers', () => go('providers')).append(element('span', '', '›'));
+      if (opening || focusInside) focusNoScroll(search);
+      return;
+    }
+
+    const model = row('Model', 'model', () => openOptions('model'));
+    model.append(element('span', 'wb-setting-value', currentModelLabel() + '  ›'));
+    for (const [key, label, choices] of [
+      ['theme', 'Theme', ['system', 'light', 'dark']],
+      ['blur', 'Background blur', ['off', 'light', 'medium']],
+    ]) {
+      const field = element('label', 'wb-setting', label);
+      const select = element('select');
+      select.dataset.setting = key;
+      select.setAttribute('aria-label', label);
+      for (const value of choices) select.add(new Option(value[0].toUpperCase() + value.slice(1), value));
+      select.value = quickSettings[key];
+      select.addEventListener('change', e => { if (e.isTrusted) change(key, select.value); });
+      field.append(select);
+      box.append(field);
+    }
+    for (const [key, label] of [['vision', 'Vision'], ['verbose', 'Verbose replies'], ['profile', 'Use profile']]) {
+      const toggle = row(label, key, () => change(key, !quickSettings[key]));
+      toggle.setAttribute('role', 'switch');
+      toggle.setAttribute('aria-checked', String(!!quickSettings[key]));
+      toggle.append(element('span', 'wb-switch'));
+    }
+    row('All settings', 'all', () => go('settings')).append(element('span', '', '↗'));
+    if (opening || focusInside) focusNoScroll(changedKey && box.querySelector('[data-setting="' + changedKey + '"]') || close);
+  }
+
+  function optionsKeydown(event) {
+    if (!settingsView || !ui.options.contains(shadow.activeElement)) return false;
+    if (settingsView !== 'model' || !event.isTrusted) return true;
+    const search = ui.options.querySelector('input');
+    const options = [...ui.options.querySelectorAll('.wb-model-option')];
+    const index = options.indexOf(shadow.activeElement);
+    if (index === -1 && shadow.activeElement !== search) return true;
+    if (event.key === 'Enter' && index === -1 && options.length) {
+      event.preventDefault();
+      const first = quickSettings.models.find(item => (item.model + ' ' + item.label).toLowerCase().includes(search.value.trim().toLowerCase()));
+      if (first) void loadQuickSettings({ key: 'model', value: first.id });
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const next = event.key === 'ArrowDown' ? index + 1 : index - 1;
+      (options[next] || search).focus();
+    }
+    return true;
+  }
 
   function slashButton(input) {
     const button = document.createElement('button');
@@ -3462,14 +3833,6 @@
       desc.className = 'wb-slash-item-desc';
       desc.textContent = cmd.desc;
       meta.appendChild(desc);
-      if (cmd.panel) {
-        const badge = document.createElement('span');
-        badge.className = 'wb-slash-item-badge';
-        badge.textContent = '↗';
-        badge.setAttribute('aria-hidden', 'true');
-        meta.appendChild(badge);
-      }
-
       btn.append(cmdSpan, meta);
       btn.addEventListener('pointerdown', (e) => {
         e.preventDefault();
@@ -3644,6 +4007,7 @@
       return;
     }
     clearLocalConversation();
+    updateActionBadges({ allowApi: false });
     setStage('bar');
   }
 
@@ -3686,6 +4050,18 @@
     closeSlashMenu();
     const raw = String(inputEl?.value || '');
     const trimmed = raw.trim();
+    const parsed = parseOverlaySlashCommand(trimmed, pendingAttachments.length > 0);
+    if (parsed?.kind === 'options') {
+      inputEl.value = '';
+      voiceDrafts.delete(inputEl);
+      openOptions(parsed.view);
+      return;
+    }
+    if (activeRequestId && /^\/record\s+--stop$/i.test(trimmed) && !api.runtime.getBrowserInfo) {
+      inputEl.value = '';
+      void stopRecording();
+      return;
+    }
     if (activeRequestId) {
       if (trimmed && fromOverlay) void inspectActiveRun(inputEl, trimmed);
       return;
@@ -3703,7 +4079,6 @@
     if (!trimmed && attachments.length === 0) return;
 
     voiceDrafts.delete(inputEl);
-    const parsed = parseOverlaySlashCommand(trimmed, attachments.length > 0);
     if (parsed) {
       if (parsed.kind === 'draft') {
         inputEl.value = parsed.cmd + ' ';
@@ -3990,9 +4365,12 @@
       ['line', { x1: '6', y1: '6', x2: '18', y2: '18' }],
     ]));
 
-    const barInputTools = document.createElement('div');
-    barInputTools.className = 'wb-bar-input-tools';
-    barInputTools.append(slashButton(barInput), attachBtn, micBtn);
+    const barModel = settingsTrigger('model');
+    const chatModel = settingsTrigger('model');
+    const barGear = settingsTrigger('settings');
+    const chatGear = settingsTrigger('settings');
+    const barInputTools = element('div', 'wb-bar-input-tools');
+    barInputTools.append(slashButton(barInput), attachBtn, micBtn, barModel);
     barForm.append(barMark, barInput, modeSelectWrap, modePill, sendBtn, barInputTools, fileInput);
 
     const barUtilities = document.createElement('div');
@@ -4039,7 +4417,9 @@
     const barRow = document.createElement('div');
     barRow.className = 'wb-bar-row';
     barRow.appendChild(barPrism);
-    dock.appendChild(barRow);
+    const badges = [element('div', 'wb-badges'), element('div', 'wb-badges')];
+    for (const group of badges) group.hidden = true;
+    dock.append(badges[0], barRow);
 
     // ── State 2: Thinking Capsule (open the conversation) ──
     const thinkingStack = document.createElement('div');
@@ -4131,7 +4511,7 @@
     closeBtn.setAttribute('aria-label', 'Close');
     closeBtn.appendChild(makeIconSvg(17, [['path', { d: 'M6 6l12 12M6 18 18 6' }]]));
 
-    headerActions.append(copyBtn, shareBtn, newChatBtn, pinBtn, closeBtn);
+    headerActions.append(copyBtn, shareBtn, newChatBtn, chatGear, pinBtn, closeBtn);
     header.append(overlayMark, promptTitle, headerActions);
 
     const bodyEl = document.createElement('div');
@@ -4213,7 +4593,7 @@
     const followupSend = document.createElement('button');
     followupSend.type = 'submit';
     followupSend.className = 'wb-send-btn wb-followup-send';
-    followupForm.append(followupInput, slashButton(followupInput), followupAttachBtn, followupMicBtn, followupModeWrap, followupSend);
+    followupForm.append(followupInput, slashButton(followupInput), followupAttachBtn, followupMicBtn, chatModel, followupModeWrap, followupSend);
     for (const input of [barInput, followupInput]) {
       input.setAttribute('role', 'combobox');
       input.setAttribute('aria-controls', slashMenu.id);
@@ -4222,13 +4602,19 @@
     }
     footer.append(followupAttachRow, followupForm);
 
-    card.append(header, bodyEl, footer);
+    const middle = element('div', 'wb-chat-middle');
+    const options = element('section', 'wb-options');
+    options.setAttribute('role', 'dialog');
+    middle.append(bodyEl);
+    card.append(header, badges[1], middle, footer);
     scrim.appendChild(card);
 
     rootEl.prepend(dock, thinkingStack, scrim);
 
     const compactBar = window.matchMedia(COMPACT_BAR);
     ui = {
+      barGear, chatGear, barModel, chatModel, options, middle, badges,
+      triggers: [barGear, chatGear, barModel, chatModel],
       dock, dictationBar, dictationText, dictationActions,
       compactBar, attachRow, starterRow, resumeChip, barPrism, slashMenu, barForm, barInput, fileInput, attachBtn, micBtn,
       modeButtons, modeSelect, themeBtn, sidepanelBtn, barCloseBtn, moreBtn, barMenu,
@@ -4250,17 +4636,17 @@
       }
       if (compact) {
         barMenu.append(themeBtn, sidepanelBtn);
-        barUtilities.replaceChildren(moreBtn, barMenu, barCloseBtn);
+        barUtilities.replaceChildren(barGear, moreBtn, barMenu, barCloseBtn);
         barForm.prepend(attachRow, starterRow);
         barForm.appendChild(barUtilities);
       } else {
-        barUtilities.replaceChildren(themeBtn, sidepanelBtn, barCloseBtn);
+        barUtilities.replaceChildren(barGear, sidepanelBtn, barCloseBtn);
         barRow.before(attachRow, starterRow);
         barRow.appendChild(barUtilities);
       }
       mountDictationBarForStage();
       if (!suggestedActions.length) renderSuggestedActionChips(DEFAULT_SUGGESTIONS);
-      if (hadUtilityFocus) focusNoScroll(compact ? moreBtn : themeBtn);
+      if (hadUtilityFocus) focusNoScroll(compact ? moreBtn : barGear);
     };
     mountBarLayout();
     compactBar.addEventListener('change', mountBarLayout);
@@ -4325,6 +4711,7 @@
     themeBtn.addEventListener('click', () => {
       themePreference = themePreference === 'auto' ? 'dark' : (themePreference === 'dark' ? 'light' : 'auto');
       applyTheme(true);
+      if (quickSettings) void loadQuickSettings({ key: 'theme', value: themePreference === 'auto' ? 'system' : themePreference });
       if (openChipMenu === barMenu) {
         closeOpenChipMenu();
         focusNoScroll(moreBtn);
@@ -4339,6 +4726,8 @@
 
     shadow.addEventListener('pointerdown', (e) => {
       const path = e.composedPath ? e.composedPath() : [];
+      if (settingsView && !path.includes(options) && !ui.triggers.some(trigger => path.includes(trigger))
+          && (settingsView === 'model' || stage === 'bar')) closeOptions();
       if (openChipMenu && !path.includes(openChipMenu) && !(openChipTrigger && path.includes(openChipTrigger))) {
         closeOpenChipMenu();
       }
@@ -4747,15 +5136,16 @@
     renderAttachmentChips();
   }
 
-  async function runCommand(turn, extra = {}) {
+  async function runCommand(turn, extra = {}, sourceText = turn.question) {
     if (pendingCommand || activeRequestId || turn !== overlayTurns.at(-1)) return;
     pendingCommand = turn;
     syncFollowupButtonState();
-    turn.answer = 'Working…';
+    turn.answer = turn.command.kind === 'review' ? 'Review the request in the WebBrain window.' : 'Working…';
     turn.error = '';
     turn.confirmationId = null;
     turn.schedule = null;
     const { cmd, payload } = turn.command;
+    let secureWorkflow;
     const capture = cmd === '/screenshot' || cmd === '/print';
     if (capture) host.style.setProperty('visibility', 'hidden', 'important');
     else renderOverlayContent({ scrollToBottom: true });
@@ -4765,7 +5155,7 @@
       if (cmd === '/print') {
         window.print();
         turn.answer = 'Print dialog opened.';
-      } else if (cmd === '/export') {
+      } else if (cmd === '/export' && turn.command.kind === 'command') {
         downloadConversation();
         turn.answer = 'Chat exported as Markdown.';
       } else if (cmd === '/prompts') {
@@ -4776,17 +5166,21 @@
           && (row.name + ' ' + row.text).toLowerCase().includes(query));
         turn.answer = turn.library.length ? 'Choose a prompt to insert and review.' : 'No matching saved prompts.';
       } else {
-        const result = await sendBg({ type: 'WB_OVERLAY_COMMAND', requestId: turn.requestId, text: turn.question, ...extra });
+        const type = turn.command.kind === 'action' ? 'WB_OVERLAY_ACTION' : 'WB_OVERLAY_COMMAND';
+        const result = await sendBg({ type, requestId: turn.requestId, text: sourceText, ...extra });
         if (pendingCommand !== turn || turn !== overlayTurns.at(-1)) return;
         if (result?.confirm && result.confirmationId) {
           turn.confirmationId = result.confirmationId;
           turn.answer = result.confirm;
         } else if (!result?.ok) {
           throw Error(result?.error || 'The command could not be completed.');
-        } else if (result.action === 'panel') {
-          turn.panelText = turn.question;
-          turn.answer = 'This workflow needs sensitive inputs. Enter them in the side panel.';
-        } else if (turn.command.kind === 'workflow') {
+        } else if (turn.command.kind === 'workflow' && result.workflowHandle) {
+          if (result.workflowId !== turn.command.id || attachmentReads || pendingAttachments.length) {
+            throw Error('Review the workflow again without attachments.');
+          }
+          secureWorkflow = { workflowId: result.workflowId, workflowUpdatedAt: result.workflowUpdatedAt, workflowHandle: result.workflowHandle };
+          turn.answer = 'Workflow approved.';
+        } else if (turn.command.kind === 'workflow' && !result.content) {
           const workflow = result.workflow;
           if (workflow?.id !== turn.command.id) throw Error('Workflow unavailable.');
           turn.workflow = workflow;
@@ -4796,7 +5190,13 @@
           turn.answer = 'Screenshot attached. Send a follow-up to use it.';
         } else {
           turn.answer = result.content || 'Done.';
-          if (cmd === '/compact' && result.prompt) turn.followup = result.prompt;
+          if ((cmd === '/compact' || cmd === '/dangerously-skip-permissions') && result.prompt) turn.followup = result.prompt;
+          if (cmd === '/record') updateActionBadges({ recording: !!result.recording, showBanner: result.showBanner });
+          if (cmd === '/allow-api' && result.allowApi) {
+            updateActionBadges({ allowApi: true });
+            if (result.followup) turn.followup = result.followup;
+          }
+          if (['/dangerously-skip-permissions', '/import', '/profile', '/verbose', '/vision'].includes(cmd)) void loadQuickSettings();
         }
       }
     } catch (error) {
@@ -4812,7 +5212,8 @@
     lastError = turn.error;
     if (stage !== 'overlay') return;
     renderOverlayContent({ scrollToBottom: true });
-    if (turn.followup) void startRun(turn.followup, mode, { fromOverlay: true, attachments: pendingAttachments.slice() });
+    if (secureWorkflow) void startRun(turn.question, 'act', secureWorkflow);
+    else if (turn.followup) void startRun(turn.followup, mode, { fromOverlay: true, attachments: pendingAttachments.slice() });
     else focusNoScroll(ui.followupInput);
   }
 
@@ -4820,16 +5221,14 @@
     if (pendingCommand || activeRequestId) return;
     // Commands are local transcript entries. Never add results such as
     // memories or scratch notes to agent history or the share sheet.
-    if (overlayTurns.length) delete overlayTurns.at(-1).panelText;
     const turn = { requestId: newRequestId(), question: text, command, answer: '', error: command.error || '' };
     if (command.kind === 'help') {
       const item = command.command;
       turn.answer = item ? item.desc + '\n' + [item.value, item.args].filter(Boolean).join(' ')
         : 'Slash commands\nChoose a command to put it in the composer. Add --help for details.';
-    } else if (command.kind === 'panel') {
-      turn.panelText = text;
+    } else if (command.kind === 'review' && command.cmd === '/import') {
+      // Never retain a configuration snapshot in the local transcript.
       turn.question = command.cmd;
-      turn.answer = 'This command needs the full WebBrain interface. Review it there before running it.';
     } else if (command.kind === 'schedule') {
       turn.schedule = command.payload;
       turn.answer = 'Schedule a task on this tab';
@@ -4846,7 +5245,7 @@
     shareViewOpen = false;
     shareCreated = null;
     setStage('overlay');
-    if (command.kind === 'command' || command.kind === 'workflow') void runCommand(turn);
+    if (['command', 'workflow', 'review', 'action'].includes(command.kind)) void runCommand(turn, {}, text);
   }
 
   function appendCommandControls(parent, turn) {
@@ -4856,7 +5255,7 @@
       for (const cmd of OVERLAY_SLASH_COMMANDS) {
         const button = actionButton('', () => editDraft(cmd.value + (cmd.acceptsPayload ? ' ' : '')));
         button.className = 'wb-command-row';
-        button.append(element('code', '', cmd.value), element('span', '', cmd.desc + (cmd.panel ? ' ↗' : '')));
+        button.append(element('code', '', cmd.value), element('span', '', cmd.desc));
         controls.append(button);
       }
     }
@@ -4864,19 +5263,27 @@
       controls.append(actionButton(row.name, () => editDraft(row.text)));
     }
     if (turn.confirmationId) {
+      const grant = turn.command.cmd === '/allow-api';
+      const record = turn.command.cmd === '/record';
       const cancel = actionButton('Cancel', () => {
         turn.confirmationId = null;
         turn.answer = lastAnswer = 'Cancelled.';
         renderOverlayContent({ scrollToBottom: true });
+        focusNoScroll(ui.followupInput);
       });
-      controls.append(cancel, actionButton('Confirm', () => runCommand(turn, { confirmationId: turn.confirmationId })));
-    }
-    if (turn.panelText) {
-      const button = actionButton('Review in side panel ↗', () => handOffToSidePanel({
-        commandText: turn.panelText, autoSubmit: false,
-      }));
-      button.dataset.overlayPanelCommand = '';
-      controls.append(button);
+      const confirm = actionButton(grant ? 'Allow for this chat' : record ? 'Start recording' : 'Confirm',
+        () => runCommand(turn, { confirmationId: turn.confirmationId }), grant || record);
+      if (grant || record) {
+        const card = element('section', 'wb-recovery wb-approval');
+        const buttons = element('div', 'wb-recovery-actions');
+        buttons.append(cancel, confirm);
+        const heading = element('strong', '', grant ? 'Allow API changes?' : 'Start recording?');
+        if (grant) heading.prepend(makeIconSvg(17, [['path', { d: 'M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6zM8.5 12l2 2 5-5' }]]));
+        card.append(heading, element('p', '', turn.answer));
+        if (grant) card.append(element('div', 'wb-recovery-note', 'Clears on /reset'));
+        card.append(buttons);
+        controls.append(card);
+      } else controls.append(cancel, confirm);
     }
     if (turn.workflow) {
       const workflow = turn.workflow;
@@ -5243,7 +5650,7 @@
       const answer = t.answer?.trim();
       if (t.command) {
         ansEl.classList.add('wb-command-output');
-        ansEl.textContent = answer || '';
+        if (!(t.confirmationId && t.command.kind === 'action' && t === overlayTurns.at(-1))) ansEl.textContent = answer || '';
       } else if (answer && answer !== t.recovery?.message?.trim()) renderMarkdownSafe(ansEl, answer);
       if (t.streaming) {
         const statusRow = document.createElement('div');
@@ -5296,7 +5703,14 @@
     submitAfterRead = null;
     ensureSurface();
     clearTimeout(hideHostTimer);
+    if (stage !== next || prompts.size) closeOptions();
     stage = next;
+    if (next === 'bar' || next === 'overlay') {
+      if (!settingsView && !changingSettings) void loadQuickSettings();
+      void sendBg({ type: 'WB_OVERLAY_ACTION_STATE' }).then(state => {
+        if (state.ok) updateActionBadges({ allowApi: !!state.allowApi, recording: !!state.recording, showBanner: state.showBanner });
+      });
+    }
     // The inactive surfaces stay mounted for transitions and draft retention.
     ui.dock.inert = next !== 'bar';
     ui.thinkingStack.inert = next !== 'thinking';
@@ -5467,7 +5881,6 @@
     if (activeRequestId || recoveryBusy || pendingCommand) return;
     if (overlayTurns.length) {
       overlayTurns.at(-1).recovery = null;
-      delete overlayTurns.at(-1).panelText;
     }
     replacingStream = false;
     ensureSurface();
@@ -5548,7 +5961,7 @@
       ...(options.workflowId ? {
         workflowId: options.workflowId,
         workflowUpdatedAt: options.workflowUpdatedAt,
-        workflowParameters: options.workflowParameters,
+        ...(options.workflowHandle ? { workflowHandle: options.workflowHandle } : { workflowParameters: options.workflowParameters }),
       } : {}),
       ...(options.foreground ? { foreground: true } : {}),
       ...(attachments.length ? { attachments } : {}),
@@ -5744,6 +6157,8 @@
           stopVoiceDictation({ cancelRemote: true });
         } else if ((stage === 'bar' || stage === 'overlay') && ui?.slashMenu && !ui.slashMenu.hidden) {
           closeSlashMenu();
+        } else if (settingsView) {
+          closeOptions(true);
         } else if ((stage === 'bar' || stage === 'overlay') && openChipMenu) {
           const trigger = openChipTrigger;
           closeOpenChipMenu();
@@ -5762,7 +6177,7 @@
       }
       if (inSurface) {
         // Window capture keeps page shortcuts out, so keydowns never reach the buttons.
-        if (evtType === 'keydown' && !e.isComposing && !handleSlashMenuKeydown(e)) {
+        if (evtType === 'keydown' && !e.isComposing && !optionsKeydown(e) && !handleSlashMenuKeydown(e)) {
           const enter = e.isTrusted && e.key === 'Enter' && !e.shiftKey;
           const clarification = prompts.get('clarify');
           if (enter && clarification?.field && shadow.activeElement === clarification.field) {
@@ -5797,6 +6212,15 @@
   api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     if (!msg || typeof msg !== 'object') return;
 
+    if (msg.type === 'WB_OVERLAY_RECORDING') {
+      if (msg.event !== 'transcribing' && msg.event !== 'transcribed') {
+        updateActionBadges({ recording: !!msg.active, showBanner: msg.showBanner });
+      }
+      if (ui && (stage === 'overlay' || stage === 'bar') && msg.content && msg.event !== 'started') {
+        showDictationBar({ mode: 'processing', text: msg.content, autoHideMs: 4000 });
+      }
+      return false;
+    }
     if (msg.type === 'WB_COMPLETION_EFFECT') {
       const render = globalThis.__wbShowCompletionEffect;
       if (typeof render !== 'function') {

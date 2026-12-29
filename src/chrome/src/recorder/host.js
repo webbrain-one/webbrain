@@ -166,7 +166,29 @@ function broadcastContentRecordingState(active) {
   } catch {}
 }
 
-function broadcast(event, payload = {}, { contentActive } = {}) {
+// Keep the original session across the disk write and asynchronous transcription.
+// Content scripts get only the status, never bytes, paths, provider errors or text.
+function notifyOverlay(session, event, result) {
+  if (!session?.overlay || !session.tabId) return;
+  const content = {
+    started: 'Recording started. Use /record --stop to finish.',
+    saving: 'Saving recording…',
+    stopped: result?.staleCleared ? 'Recording ended.' : result?.ok
+      ? 'Recording saved to your downloads.' : 'The recording could not be saved.',
+    transcribing: 'Transcribing recording…',
+    transcribed: result?.ok ? 'Transcript saved to your downloads.' : 'The transcript could not be saved.',
+  }[event];
+  if (!content) return;
+  try {
+    chrome.tabs.sendMessage(session.tabId, {
+      type: 'WB_OVERLAY_RECORDING', recordingId: session.recordingId,
+      event, content, active: event === 'started', showBanner: session.showBanner !== false,
+    }, { frameId: 0 }).catch(() => {});
+  } catch {}
+}
+
+function broadcast(event, payload = {}, { contentActive, session = recordingState } = {}) {
+  notifyOverlay(session, event, payload.result);
   try {
     chrome.runtime.sendMessage({
       target: 'sidepanel',
@@ -252,6 +274,7 @@ async function reconcileStaleRecordingState({ finalizeInactiveSession = false, b
   // the stuck active state instead of leaving the banner/agent to believe a
   // capture is still running.
   clearRecordingSafetyWatchdog();
+  const session = recordingState;
   recordingState = { active: false };
   saveRecordingState();
   broadcast('stopped', {
@@ -260,7 +283,7 @@ async function reconcileStaleRecordingState({ finalizeInactiveSession = false, b
       alreadyStopped: true,
       staleCleared: true,
     },
-  });
+  }, { session });
   return true;
 }
 
@@ -301,14 +324,20 @@ async function startRecordingSession({ source, tabId = null, streamId = null, op
     };
   }
 
-  if (source === 'tab') {
+  if (options.overlay) {
+    // Floating commands are tied to the tab the user is already viewing.
+    const tab = await chrome.tabs.get(tabId).catch(() => null);
+    if (!tab?.active) return { ok: false, error: 'Return to the recording tab and try again.' };
+  } else if (source === 'tab') {
     // tabCapture.getMediaStreamId requires the target tab to be active in
     // its window. Activate first if needed.
     try {
       const tab = await chrome.tabs.get(tabId);
       if (tab && !tab.active) await chrome.tabs.update(tabId, { active: true });
     } catch { /* let the next step's error speak for it */ }
+  }
 
+  if (source === 'tab') {
     try {
       streamId = await new Promise((resolve, reject) => {
         chrome.tabCapture.getMediaStreamId(
@@ -366,6 +395,7 @@ async function startRecordingSession({ source, tabId = null, streamId = null, op
     hasMic: recResult.hasMic,
     micError: recResult.micError || null,
     captureAudioError: recResult.captureAudioError || null,
+    overlay: options.overlay === true,
     transcribeAfter: !!options.transcribeAfter,
     showBanner: source === 'tab' ? options.showBanner !== false : options.showBanner === true,
     filename: normalizeRecordingFilename(options.filename),
@@ -457,6 +487,7 @@ export async function stopTabRecording(opts = {}) {
     broadcast('stopped', { result: { ok: true, alreadyStopped: true } });
     return { ok: true, alreadyStopped: true };
   }
+  const session = recordingState;
   let res = null;
   let stopError = null;
   try {
@@ -475,7 +506,7 @@ export async function stopTabRecording(opts = {}) {
     clearRecordingSafetyWatchdog();
     recordingState = { active: false };
     saveRecordingState();
-    broadcast('stopped', { result: { ok: false, error } });
+    broadcast('stopped', { result: { ok: false, error } }, { session });
     // No recorder-release-data needed here: stop() never succeeded, so
     // pendingDataUrl was never populated in the offscreen doc.
     return { ok: true, cleared: true, warning: error };
@@ -496,6 +527,8 @@ export async function stopTabRecording(opts = {}) {
   recordingState = {
     active: false,
     saving: true,
+    overlay: session.overlay,
+    showBanner: session.showBanner,
     recordingId: savingRecordingId,
     tabId: recordingState.tabId,
     source: recordingState.source,
@@ -508,6 +541,7 @@ export async function stopTabRecording(opts = {}) {
   // keeps it in memory and sendsResponse can't handle payloads > 64 MiB.
   let fetchError = null;
   try {
+    if (res.sizeBytes === 0) throw new Error('Chrome ended capture before receiving any media.');
     res.dataUrl = await fetchDataUrlFromOffscreen(res.dataUrlLength);
   } catch (e) {
     fetchError = `data fetch failed: ${e.message}`;
@@ -516,7 +550,7 @@ export async function stopTabRecording(opts = {}) {
     clearRecordingSafetyWatchdog();
     recordingState = { active: false };
     saveRecordingState();
-    broadcast('stopped', { result: { ok: false, error: fetchError } });
+    broadcast('stopped', { result: { ok: false, error: fetchError } }, { session });
     await chrome.runtime.sendMessage({ type: 'recorder-release-data' }).catch(() => {});
     return { ok: true, cleared: true, warning: fetchError };
   }
@@ -564,22 +598,24 @@ export async function stopTabRecording(opts = {}) {
   if (stillOurSave) {
     recordingState = { active: false };
     saveRecordingState();
-    broadcast('stopped', { result: final });
+    broadcast('stopped', { result: final }, { session });
   } else if (recordingState.active) {
     // A newer live session exists — deliver the path toast without content:false
     // or banner teardown.
     broadcast('saved', { result: final }, { contentActive: true });
   } else {
-    broadcast('stopped', { result: final });
+    broadcast('stopped', { result: final }, { session });
   }
 
   if (wantTranscribe) {
     runTranscription({
+      session,
       dataUrl: res.dataUrl,
       mimeType: res.mimeType,
       baseFilename: filename.replace(/\.webm$/, ''),
     }).catch((e) => {
       console.error('[WebBrain] runTranscription crashed:', e);
+      notifyOverlay(session, 'transcribed', { ok: false });
     });
   }
 
@@ -590,8 +626,13 @@ export async function stopTabRecording(opts = {}) {
   return final;
 }
 
-async function runTranscription({ dataUrl, mimeType, baseFilename }) {
-  broadcast('transcribing');
+async function runTranscription({ dataUrl, mimeType, baseFilename, session }) {
+  broadcast('transcribing', {}, { session });
+
+  function broadcastTranscribed(result) {
+    broadcast('transcribed', { result }, { session });
+    return result;
+  }
 
   let blob;
   try {
@@ -660,9 +701,4 @@ async function runTranscription({ dataUrl, mimeType, baseFilename }) {
     model: result.model,
     latencyMs: result.latencyMs,
   });
-}
-
-function broadcastTranscribed(result) {
-  broadcast('transcribed', { result });
-  return result;
 }
