@@ -93,6 +93,7 @@ function installAppMenu(ctx) {
         item('mac.back', 'Cmd+[', c.back),
         item('mac.forward', 'Cmd+]', c.forward),
         item('mac.home', 'Cmd+Shift+H', c.home),
+        item('arc.archive', undefined, c.recentlyClosed),
       ],
     },
     {
@@ -149,7 +150,16 @@ function popupMainMenu(ctx, w, { x, y }) {
     { label: t('menu.newWindow'), accelerator: `${mod}+N`, click: () => c.newWindow() },
     ...bloodMenu(ctx, w),
     { label: t('menu.newIncognito'), accelerator: `${mod}+Shift+N`, click: () => c.newIncognito() },
-    { label: t('menu.reopenTab'), accelerator: `${mod}+Shift+T`, click: () => c.reopenTab(w) },
+    {
+      label: t('mac.history'),
+      submenu: [
+        { label: t('menu.reopenTab'), accelerator: `${mod}+Shift+T`, click: () => c.reopenTab(w) },
+        ...(!w.incognito ? [
+          { label: t('arc.archive'), click: () => c.recentlyClosed(w) },
+          { label: t('page.settings.history'), click: () => w.addTab({ url: 'murshid://settings/#history-row' }) },
+        ] : []),
+      ],
+    },
     { type: 'separator' },
     ...(!w.incognito ? [{ label: t('menu.webBrainPanel'), accelerator: 'Alt+Shift+W', click: () => c.webBrain(w) }] : []),
     {
@@ -235,13 +245,6 @@ function popupTabMenu(ctx, w, tab, { x, y }) {
       label: t('tabMenu.pinToSpace'),
       click: () => {
         w.spaces.pinTab({ spaceId: tab.spaceId, url: tab.url, title: tab.title, favicon: tab.favicon });
-        ctx.refreshAllWindows?.();
-      },
-    },
-    {
-      label: t('tabMenu.addFavorite'),
-      click: () => {
-        w.spaces.addFavorite({ spaceId: tab.spaceId, url: tab.url, title: tab.title, favicon: tab.favicon });
         ctx.refreshAllWindows?.();
       },
     },

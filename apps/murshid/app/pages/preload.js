@@ -42,6 +42,8 @@ if (typeof location !== 'undefined' && location.protocol === 'murshid:' && windo
     easelSave: (id, patch) => ipcRenderer.invoke('murshid-page', 'easelSave', id, patch),
     easelRemove: (id) => ipcRenderer.invoke('murshid-page', 'easelRemove', id),
     easelCaptureTab: (id) => ipcRenderer.invoke('murshid-page', 'easelCaptureTab', id),
+    recentlyClosed: () => ipcRenderer.invoke('murshid-page', 'recentlyClosed'),
+    restoreArchived: (id) => ipcRenderer.invoke('murshid-page', 'restoreArchived', id),
     clearHistory: () => ipcRenderer.invoke('murshid-page', 'clearHistory'),
     navigate: (text) => ipcRenderer.invoke('murshid-page', 'navigate', text),
     openWebBrain: () => ipcRenderer.invoke('murshid-page', 'openWebBrain'),
