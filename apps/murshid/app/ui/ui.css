@@ -105,16 +105,6 @@ svg rect { fill: none; }
   padding-inline-end: 8px;
 }
 
-#strip-lead {
-  flex: none;
-  width: 44px;
-  height: 100%;
-  display: grid;
-  place-items: center;
-}
-
-#brand { width: 22px; height: 22px; border-radius: 6px; }
-
 #tabs {
   display: flex;
   align-items: flex-end;
