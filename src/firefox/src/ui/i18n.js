@@ -48,11 +48,13 @@ import ro from './locales/ro.js';
 import { providerGuideEnglish, providerGuideTranslations } from './locales/provider-guide-copy.mjs';
 import { inPageOverlayEnglish, inPageOverlayTranslations } from './locales/in-page-overlay-copy.mjs';
 import { setRecommendedActionsTranslator } from './recommended-actions-i18n.js';
+import { researchCopy } from './locales/research-copy.mjs';
 
 const DICTS = Object.fromEntries(Object.entries({ en, es, fr, tr, zh, ru, uk, ar, ja, ko, id, th, ms, tl, pl, he, hi, pt, vi, bn, fa, nl, de, az, bg, el, ka, ku, ro })
   .map(([code, dict]) => [code, {
     ...dict,
     ...dictationCopy(code),
+    ...researchCopy(code),
     ...feedbackTranslations[code],
     ...(composerDeliveryTranslations[code] || {}),
     ...(permissionSkipTranslations[code] || {}),

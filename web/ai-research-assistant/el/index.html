@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Βοηθός Έρευνας AI για Δημοσιεύσεις, PDFs &amp; Παραπομπές | WebBrain</title>
-  <meta name="description" content="Διαβάστε δημοσιεύσεις, ελέγξτε ανακλήσεις και πάρτε BibTeX στο πρόγραμμα περιήγησής σας.">
+  <meta name="description" content="Ανοίξτε ένα άρθρο στο arXiv ή στο PubMed. Με την εντολή /paper δείτε μια σύνοψη ή με την /lit αναζητήστε μελέτες ανά θέμα ή συγγραφέα στο πρόγραμμα περιήγησης.">
   <meta property="og:title" content="Βοηθός Έρευνας AI για Δημοσιεύσεις, PDFs &amp; Παραπομπές | WebBrain">
-  <meta property="og:description" content="Διαβάστε δημοσιεύσεις, ελέγξτε ανακλήσεις και πάρτε BibTeX στο πρόγραμμα περιήγησής σας.">
+  <meta property="og:description" content="Ανοίξτε ένα άρθρο στο arXiv ή στο PubMed. Με την εντολή /paper δείτε μια σύνοψη ή με την /lit αναζητήστε μελέτες ανά θέμα ή συγγραφέα στο πρόγραμμα περιήγησης.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-research-assistant/el/">
   <meta property="og:site_name" content="WebBrain">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Βοηθός Έρευνας AI για Δημοσιεύσεις, PDFs &amp; Παραπομπές | WebBrain">
-  <meta name="twitter:description" content="Διαβάστε δημοσιεύσεις, ελέγξτε ανακλήσεις και πάρτε BibTeX στο πρόγραμμα περιήγησής σας.">
+  <meta name="twitter:description" content="Ανοίξτε ένα άρθρο στο arXiv ή στο PubMed. Με την εντολή /paper δείτε μια σύνοψη ή με την /lit αναζητήστε μελέτες ανά θέμα ή συγγραφέα στο πρόγραμμα περιήγησης.">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -65,7 +65,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "Διαβάστε δημοσιεύσεις, ελέγξτε ανακλήσεις και πάρτε BibTeX στο πρόγραμμα περιήγησής σας.",
+      "description": "Ανοίξτε ένα άρθρο στο arXiv ή στο PubMed. Με την εντολή /paper δείτε μια σύνοψη ή με την /lit αναζητήστε μελέτες ανά θέμα ή συγγραφέα στο πρόγραμμα περιήγησης.",
       "url": "https://webbrain.one/ai-research-assistant/el/",
       "inLanguage": "el-GR",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -103,7 +103,7 @@
         },
         {
           "@type": "Question",
-          "name": "Ποιοι ιστότοποι δείχνουν τις τέσσερις επιπλέον ενέργειες δημοσίευσης;",
+          "name": "Ποιοι ιστότοποι προσφέρουν πρόσθετες ενέργειες για επιστημονικά άρθρα;",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar και υποστηριζόμενοι εκδότες."
@@ -623,6 +623,102 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+/* Keep the PubMed recording at its original proportions, including its captions. */
+.landing-hero .media-frame video { aspect-ratio: 4 / 3; }
+.landing-hero .media-caption { font-size: 14px; }
+.landing-hero code, .command-sheet code {
+  font: 600 .94em var(--mono);
+  color: var(--accent-text);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.landing-hero .kicker { text-transform: none; font-size: 15px; letter-spacing: 0; }
+.landing-hero .btn { white-space: normal; overflow-wrap: anywhere; }
+.command-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 24px clamp(26px, 5vw, 76px);
+  padding: 40px 0;
+  border-top: 1px solid var(--border-strong);
+  scroll-margin-top: 80px;
+  overflow-wrap: anywhere;
+}
+.command-sheet h2 {
+  font-size: clamp(24px, 2.5vw, 32px);
+  letter-spacing: -.02em;
+  line-height: 1.22;
+}
+.command-sheet > div p { margin-top: 16px; }
+.command-sheet > div p:last-child { font-size: 15px; color: var(--text-dim); }
+.command-sheet a { text-decoration: underline; text-underline-offset: .2em; }
+.command-sources {
+  font-size: 14px;
+  border-top: 1px solid var(--border-strong);
+  padding-top: 18px;
+}
+.command-sources h3 { font-size: 17px; line-height: 1.35; }
+.command-sources dl { margin-block: 14px; }
+.command-sources dl > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  padding-block: 4px;
+}
+.command-sources dt { font-weight: 600; }
+.command-sources p { color: var(--text-dim); }
+/* Keep the examples before the reference list on narrow screens. */
+@media (min-width: 921px) {
+  .command-sheet { grid-template-rows: max-content 1fr; }
+  .command-sheet > ul { grid-area: 1 / 2 / span 2; }
+}
+.command-sheet li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 18px;
+  padding-block: 16px;
+}
+.command-sheet li:first-child { padding-top: 0; }
+.command-sheet li + li { border-top: 1px solid var(--border); }
+.command-sheet .example-prompt { display: contents; }
+.command-sheet .example-prompt p {
+  grid-column: 1;
+  font: 600 15px/1.55 var(--mono);
+  color: var(--accent-text);
+  text-align: start;
+  user-select: all;
+}
+[dir="rtl"] .command-sheet .example-prompt p { text-align: right; }
+.command-sheet button:not([hidden]) {
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 160px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--bg-card);
+  color: var(--text);
+  font: 600 14px/1.4 var(--font);
+  cursor: pointer;
+}
+.command-sheet button svg { flex: none; }
+.command-sheet button:hover { border-color: var(--accent-text); }
+.command-sheet :focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+@media (max-width: 920px) {
+  .command-sheet { grid-template-columns: minmax(0, 1fr); padding-block: 28px; }
+}
+@media (max-width: 540px) {
+  .command-sheet li { column-gap: 8px; }
+  .command-sheet li > p { grid-column: 1 / -1; }
+  .command-sheet button:not([hidden]) { grid-row: 2; max-width: 118px; padding-inline: 10px; }
+  .command-sheet .example-prompt p { align-self: center; font-size: 14px; }
+}
+
 .product-comparison { scroll-margin-top: 72px; }
 .product-comparison table {
   width: 100%; margin-block: 20px 12px; table-layout: fixed;
@@ -781,11 +877,11 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-hero" aria-labelledby="landing-title">
     <div>
       <p class="kicker">Βοηθός έρευνας AI</p>
-      <h1 id="landing-title">Ένας βοηθός έρευνας AI για δημοσιεύσεις, preprints και PDFs</h1>
-      <p class="lede">Ανοίξτε μια δημοσίευση σε arXiv ή PubMed. Ρωτήστε πώς μέτρησαν το αποτέλεσμα οι συγγραφείς, αναζητήστε διορθώσεις και πάρτε μια παραπομπή για τις σημειώσεις σας.</p>
+      <h1 id="landing-title">Διαβάστε μελέτες. Ελέγξτε ισχυρισμούς. Αναζητήστε τεκμήρια.</h1>
+      <p class="lede">Ανοίξτε ένα άρθρο στο arXiv ή στο PubMed. Με την εντολή <code>/paper</code> δείτε μια σύνοψη ή με την <code>/lit</code> αναζητήστε μελέτες ανά θέμα ή συγγραφέα στο πρόγραμμα περιήγησης.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Προσθήκη στο Chrome — δωρεάν</a>
-        <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Αστέρι στο GitHub</a>
+        <a class="btn btn-secondary" href="#commands">Δοκιμάστε τις εντολές</a>
       </div>
     <div class="hero-proof">
       <a class="hero-proof-cell" href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">
@@ -814,24 +910,91 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       </a>
     </div>
     </div>
-    <figure class="recording">
-      <video id="video" controls playsinline preload="none" width="1440" height="1080" poster="/assets/use-cases/summarize-pubchem-compounds.jpg"
-             aria-label="Αναζητήστε την καφεΐνη στο PubChem" aria-describedby="video-caption">
-        <source src="/assets/use-cases/en/summarize-pubchem-compounds.mp4" type="video/mp4">
-        <a href="/assets/use-cases/en/summarize-pubchem-compounds.mp4">Άνοιγμα βίντεο</a>
-      </video>
-      <figcaption>
-        <span class="recording-title">Αναζητήστε την καφεΐνη στο PubChem</span>
-        <details class="recording-notes">
-          <summary><span id="video-caption">30 δευτ. · Αγγλική αφήγηση &amp; υπότιτλοι</span><span>Απομαγνητοφώνηση &amp; συντελεστές</span></summary>
-          <p class="transcript">Ποιο είναι το μοριακό βάρος της καφεΐνης; Ανοίξτε την εγγραφή της στο PubChem.
-Επιλέξτε «Σύνοψη αυτής της ένωσης» και ελέγξτε ότι οι αριθμοί εγγραφής ταιριάζουν.
-Το WebBrain αναφέρει τον τύπο και βάρος 194,19 γραμμάρια ανά mol.
-Συγκρίνετε και τις δύο τιμές με την αρχική εγγραφή. Κρατήστε τις μονάδες μαζί με τον αριθμό.</p>
-          <p>Αυτή η επεξεργασμένη παρουσίαση χρησιμοποιεί φωνή παραγόμενη από AI. Μουσική «Switch» από το WebBrain, μονταρισμένη και μιξαρισμένη υπό άδεια <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
-        </details>
-      </figcaption>
-    </figure>
+    <figure class="hero-media">
+        <div class="media-frame"><video controls preload="none" playsinline poster="/assets/pubmed-retraction.jpg" src="/assets/pubmed-retraction.mp4" aria-labelledby="video-caption"></video></div>
+        <figcaption id="video-caption" class="media-caption"><a href="https://pubmed.ncbi.nlm.nih.gov/9500320/" target="_blank" rel="noopener">PubMed · PMID 9500320</a> · <code>/paper --status</code> · 30 δευτ. · Αγγλικοί υπότιτλοι</figcaption>
+      </figure>
+  </section>
+
+  <section class="command-sheet" id="commands" aria-labelledby="commands-title">
+    <div>
+      <h2 id="commands-title">Δοκιμάστε τις εντολές</h2>
+      <p>Ανοίξτε το <a href="https://arxiv.org/abs/1706.03762v7" target="_blank" rel="noopener">Attention Is All You Need</a> στο arXiv και επικολλήστε μια εντολή στο πλαϊνό πλαίσιο του WebBrain.</p>
+      <p>Συγκρίνετε τις απαντήσεις της ΤΝ με τα αποσπάσματα που παραθέτει. Ορισμένες πηγές εμφανίζουν μόνο την περίληψη.</p>
+    </div>
+    <ul>
+    <li>
+      <p>Στηρίζει η πηγή τον ισχυρισμό; Ελέγξτε το πρωτότυπο απόσπασμα.</p>
+      <div class="example-prompt">
+      <p id="command-0" dir="ltr">/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE</p>
+      <button type="button" hidden aria-describedby="command-0" data-copied="Αντιγράφηκε" data-fallback="Επιλέξτε το κείμενο για αντιγραφή">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">Αντιγραφή</span>
+      </button>
+    </div>
+    </li>
+    <li>
+      <p>Εξετάστε τις μεθόδους και αναζητήστε αδυναμίες.</p>
+      <div class="example-prompt">
+      <p id="command-1" dir="ltr">/paper --review</p>
+      <button type="button" hidden aria-describedby="command-1" data-copied="Αντιγράφηκε" data-fallback="Επιλέξτε το κείμενο για αντιγραφή">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">Αντιγραφή</span>
+      </button>
+    </div>
+    </li>
+    <li>
+      <p>Συγκρίνετε τα αποτελέσματα μετάφρασης με εκείνα ενός άλλου άρθρου.</p>
+      <div class="example-prompt">
+      <p id="command-2" dir="ltr">/paper --compare https://arxiv.org/abs/1705.03122v2</p>
+      <button type="button" hidden aria-describedby="command-2" data-copied="Αντιγράφηκε" data-fallback="Επιλέξτε το κείμενο για αντιγραφή">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">Αντιγραφή</span>
+      </button>
+    </div>
+    </li>
+    <li>
+      <p>Αντιπαραβάλετε τον κώδικα του συνδέσμου με το άρθρο χωρίς να τον εκτελέσετε.</p>
+      <div class="example-prompt">
+      <p id="command-3" dir="ltr">/paper --audit</p>
+      <button type="button" hidden aria-describedby="command-3" data-copied="Αντιγράφηκε" data-fallback="Επιλέξτε το κείμενο για αντιγραφή">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">Αντιγραφή</span>
+      </button>
+    </div>
+    </li>
+    <li>
+      <p>Δείτε ποιες πληροφορίες χρειάζεστε για να αναπαραγάγετε τα αποτελέσματα.</p>
+      <div class="example-prompt">
+      <p id="command-4" dir="ltr">/paper --replicate</p>
+      <button type="button" hidden aria-describedby="command-4" data-copied="Αντιγράφηκε" data-fallback="Επιλέξτε το κείμενο για αντιγραφή">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">Αντιγραφή</span>
+      </button>
+    </div>
+    </li>
+    <li>
+      <p>Βρείτε άρθρα για Vision Transformers. Για αναζήτηση ανά συγγραφέα, δοκιμάστε <code>/lit --author Ashish Vaswani</code>.</p>
+      <div class="example-prompt">
+      <p id="command-5" dir="ltr">/lit vision transformers</p>
+      <button type="button" hidden aria-describedby="command-5" data-copied="Αντιγράφηκε" data-fallback="Επιλέξτε το κείμενο για αντιγραφή">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">Αντιγραφή</span>
+      </button>
+    </div>
+    </li>
+    </ul>
+    <aside class="command-sources" aria-labelledby="sources-title">
+      <h3 id="sources-title">Πού αναζητά στοιχεία το WebBrain</h3>
+      <dl>
+        <div><dt>Κείμενο άρθρων</dt><dd dir="ltr">arXiv, PubMed Central</dd></div>
+        <div><dt>Αναζήτηση βιβλιογραφίας</dt><dd dir="ltr">OpenAlex, Semantic Scholar</dd></div>
+        <div><dt>Ανακοινώσεις εκδοτών</dt><dd dir="ltr">OpenAlex, Crossref</dd></div>
+        <div><dt>Κώδικας και δεδομένα</dt><dd dir="ltr">GitHub, Hugging Face</dd></div>
+      </dl>
+      <p>Ακόμα και με τοπικό μοντέλο, το WebBrain μπορεί να στείλει όρους αναζήτησης και δημόσια αναγνωριστικά άρθρων σε βιβλιογραφικές βάσεις δεδομένων.</p>
+    </aside>
+    <script defer src="/assets/landing/copy-prompt.js"></script>
   </section>
 
 <section class="section voices-section" id="voices" lang="en" dir="ltr" aria-labelledby="voices-title">
@@ -881,17 +1044,9 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="steps">
       <div class="step-card"><h3>Ανοίξτε μια δημοσίευση</h3><p>Ξεκινήστε σε υποστηριζόμενο περιοδικό ή σελίδα preprint. Ανοίξτε <strong>Ενέργειες σελίδας</strong> στο πλαϊνό πλαίσιο.</p></div>
       <div class="step-card"><h3>Ελέγξτε το εύρημα</h3><p>Αναπτύξτε <strong>Περισσότερες ενέργειες δημοσίευσης</strong> για σύγκριση αριθμών ή λίστα αναπαραγωγής.</p></div>
-      <div class="step-card"><h3>Πριν την παραθέσετε</h3><p>Χρησιμοποιήστε <strong>Έλεγχος ανάκλησης &amp; κατάστασης</strong> και μετά <strong>Λήψη παραπομπής &amp; BibTeX</strong>.</p></div>
+      <div class="step-card"><h3>Πριν την παραθέσετε</h3><p>Χρησιμοποιήστε <strong>Έλεγχος ανάκλησης και διορθώσεων</strong> και μετά <strong>Λήψη αναφοράς και BibTeX</strong>.</p></div>
     </div>
   </section>
-
-  <a class="guide-spotlight" href="/use-cases/trace-news-sources/el/">
-    <img src="/assets/use-cases/trace-news-sources.webp" alt="" loading="lazy">
-    <span class="spotlight-copy">
-      <strong>Εντοπισμός της πηγής μιας είδησης</strong>
-      <span>Δείτε την παρουσίαση 30 δευτερολέπτων <span aria-hidden="true">→</span></span>
-    </span>
-  </a>
 
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">Τι κάνει</h2>
@@ -1048,7 +1203,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
         <div class="faq-a">Ναι, μέσω Περισσότερα… → Αντιγραφή και αποθήκευση.</div>
       </details>
       <details class="faq-item">
-        <summary>Ποιοι ιστότοποι δείχνουν τις τέσσερις επιπλέον ενέργειες δημοσίευσης;</summary>
+        <summary>Ποιοι ιστότοποι προσφέρουν πρόσθετες ενέργειες για επιστημονικά άρθρα;</summary>
         <div class="faq-a">alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar και υποστηριζόμενοι εκδότες.</div>
       </details>
     </div>

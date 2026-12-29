@@ -1,5 +1,5 @@
 import { t, getLocale } from './i18n.js';
-import { buildRecommendedActions, recommendedActionLimit } from './recommended-actions.js';
+import { buildRecommendedActions, paperContextFromUrl, recommendedActionLimit } from './recommended-actions.js';
 import { buildSelectionPrompt, buildFullContextSelectionPrompt, responseLanguageInstruction } from '../context-menu-storage.js';
 import { selectArea } from './explain-area.js';
 import {
@@ -49,12 +49,16 @@ export function appendRecommendations(container, actions, render) {
 
 export function comparisonPrompt(rows, locale) {
   if (rows.length < 2 || rows.length > 6) return '';
+  const papers = rows.every(row => row.meta?.doi || paperContextFromUrl(row.url));
   const sources = rows.map(({ title, text, url, page }, index) => ({
     source: index + 1, title, url, page, passage: text,
   }));
   return buildSelectionPrompt(JSON.stringify(sources, null, 2), 'custom',
     'Compare these passages. Cite the source numbers for each point and include a short source key. ' +
-    'Identify agreements, differences and missing information. Preserve units, dates and qualifiers.' + responseLanguageInstruction(locale));
+    'Identify agreements, differences and missing information. Preserve units, dates and qualifiers.' +
+    (papers ? ' Use a compact evidence table with the source number and page, method, population or dataset, outcome and limitations. ' +
+      'Use only the selected passages. Mark absent details as not reported in the excerpt. Distinguish conflicting results from incomparable conditions.' : '') +
+    responseLanguageInstruction(locale));
 }
 
 export function installPageActions(host) {

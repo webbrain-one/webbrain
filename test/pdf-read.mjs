@@ -275,12 +275,19 @@ async function testPdfExtractionPreservesBoundedPageMetadataAndTruncation() {
   assert.equal(result.title, 'Fixture PDF');
   assert.equal(result.totalPages, 2);
   assert.equal(result.fromPage, 1);
-  assert.equal(result.toPage, 2);
-  assert.equal(result.pageCount, 2);
+  assert.equal(result.toPage, 1);
+  assert.equal(result.pageCount, 1);
   assert.equal(result.truncated, true);
   assert.equal(result.byteLength, 3);
-  assert.match(result.pages[1], /page truncated/);
+  assert.deepEqual(result.pages, ['First page']);
+  assert.deepEqual(result.continuationArgs, { fromPage: 2, toPage: 2, maxChars: 1000 });
   assert.deepEqual(cleanedPages, [1, 2]);
+  const next = await extractPdfTextFromBytes(pdfjs, new Uint8Array([1, 2, 3]), result.continuationArgs);
+  assert.deepEqual(next.pages, ['x'.repeat(1000)]);
+  assert.deepEqual(next.continuationArgs, { fromPage: 2, toPage: 2, maxChars: 1000, pageOffset: 1000 });
+  const tail = await extractPdfTextFromBytes(pdfjs, new Uint8Array([1, 2, 3]), next.continuationArgs);
+  assert.deepEqual(tail.pages, ['x'.repeat(200)]);
+  assert.equal(tail.hasMore, false);
 }
 
 async function testPdfFacadeRequestsOffscreenExtractionAndPreservesClaudeBytes() {
@@ -343,6 +350,7 @@ async function testPdfFacadeRequestsOffscreenExtractionAndPreservesClaudeBytes()
     const plainResult = await extractPdfText('https://example.test/document.pdf', {
       fromPage: 2,
       toPage: 4,
+      pageOffset: 600,
       maxChars: 5000,
     });
     assert.equal(plainResult.title, 'Facade fixture');
@@ -367,7 +375,7 @@ async function testPdfFacadeRequestsOffscreenExtractionAndPreservesClaudeBytes()
       {
         type: 'offscreen-pdf-extract',
         url: 'https://example.test/document.pdf',
-        options: { fromPage: 2, toPage: 4, maxChars: 5000, includeBase64: false, allowLocalNetwork: false, attachCookies: false },
+        options: { fromPage: 2, toPage: 4, pageOffset: 600, maxChars: 5000, includeBase64: false, allowLocalNetwork: false, attachCookies: false },
       },
       { type: 'offscreen-pdf-extract-ready' },
       {
@@ -819,6 +827,9 @@ async function testFirefoxReadPdfKeepsClaudeBytesAfterPdfjsDetachesThem() {
     assert.equal(other.byteLength, pdf.length);
     assert.equal(other._attachDocument, undefined);
     assert.equal('_pdfBytes' in other, false);
+    const resumed = await new Agent({ getActive: () => new OpenAIProvider() })
+      ._executeToolImpl(71, 'read_pdf', { url, fromPage: 1, pageOffset: 6 });
+    assert.deepEqual(resumed.pages, ['from Firefox']);
   } finally {
     if (!hadDomMatrix) delete globalThis.DOMMatrix;
     globalThis.browser = previous.browser;

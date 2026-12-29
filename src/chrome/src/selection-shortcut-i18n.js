@@ -5,6 +5,8 @@
 
 const STRINGS = Object.freeze({
   en: {
+    verify: 'Verify this claim',
+    verifyPublicSources: 'Checks cited public sources',
     copySave: 'Copy & save',
     copySource: 'Copy with source',
     saveSelection: 'Save selection',
@@ -55,6 +57,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'Continue in side panel',
   },
   zh: {
+    verify: '核实这项说法',
+    verifyPublicSources: '查阅文中引用的公开来源',
     copySave: '复制和保存',
     copySource: '复制并附上来源',
     saveSelection: '保存选中内容',
@@ -105,6 +109,8 @@ const STRINGS = Object.freeze({
     continueInPanel: '在侧边栏继续',
   },
   ar: {
+    verify: 'تحقّق من هذا الادعاء',
+    verifyPublicSources: 'يراجع المصادر العامة المُستشهد بها',
     copySave: 'نسخ وحفظ',
     copySource: 'نسخ مع المصدر',
     saveSelection: 'حفظ التحديد',
@@ -155,6 +161,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'المتابعة في اللوحة الجانبية',
   },
   bn: {
+    verify: 'এই দাবি যাচাই করুন',
+    verifyPublicSources: 'উদ্ধৃত প্রকাশ্য উৎসগুলো পরীক্ষা করে',
     copySave: 'কপি ও সংরক্ষণ',
     copySource: 'উৎসসহ কপি করুন',
     saveSelection: 'নির্বাচন সংরক্ষণ করুন',
@@ -205,6 +213,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'সাইড প্যানেলে চালিয়ে যান',
   },
   de: {
+    verify: 'Diese Aussage überprüfen',
+    verifyPublicSources: 'Prüft zitierte öffentliche Quellen',
     copySave: 'Kopieren und speichern',
     copySource: 'Mit Quelle kopieren',
     saveSelection: 'Auswahl speichern',
@@ -255,6 +265,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'In der Seitenleiste fortsetzen',
   },
   es: {
+    verify: 'Verificar esta afirmación',
+    verifyPublicSources: 'Consulta las fuentes públicas citadas',
     copySave: 'Copiar y guardar',
     copySource: 'Copiar con fuente',
     saveSelection: 'Guardar selección',
@@ -305,6 +317,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'Continuar en el panel lateral',
   },
   fa: {
+    verify: 'بررسی این ادعا',
+    verifyPublicSources: 'منابع عمومیِ ارجاع‌شده را بررسی می‌کند',
     copySave: 'کپی و ذخیره',
     copySource: 'کپی با منبع',
     saveSelection: 'ذخیره انتخاب',
@@ -355,6 +369,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'ادامه در پنل کناری',
   },
   fr: {
+    verify: 'Vérifier cette affirmation',
+    verifyPublicSources: 'Consulte les sources publiques citées',
     copySave: 'Copier et enregistrer',
     copySource: 'Copier avec la source',
     saveSelection: 'Enregistrer la sélection',
@@ -405,6 +421,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'Continuer dans le panneau latéral',
   },
   he: {
+    verify: 'אימות הטענה הזו',
+    verifyPublicSources: 'בדיקת המקורות הציבוריים המצוטטים',
     copySave: 'העתקה ושמירה',
     copySource: 'העתקה עם המקור',
     saveSelection: 'שמירת הבחירה',
@@ -455,6 +473,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'המשך בחלונית הצד',
   },
   hi: {
+    verify: 'इस दावे की जाँच करें',
+    verifyPublicSources: 'उद्धृत सार्वजनिक स्रोतों की जाँच करता है',
     copySave: 'कॉपी करें और सहेजें',
     copySource: 'स्रोत के साथ कॉपी करें',
     saveSelection: 'चयन सहेजें',
@@ -505,6 +525,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'साइड पैनल में जारी रखें',
   },
   id: {
+    verify: 'Verifikasi klaim ini',
+    verifyPublicSources: 'Memeriksa sumber publik yang dikutip',
     copySave: 'Salin dan simpan',
     copySource: 'Salin dengan sumber',
     saveSelection: 'Simpan pilihan',
@@ -555,6 +577,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'Lanjutkan di panel samping',
   },
   ja: {
+    verify: 'この主張を検証',
+    verifyPublicSources: '引用された公開資料を確認します',
     copySave: 'コピーと保存',
     copySource: '出典付きでコピー',
     saveSelection: '選択範囲を保存',
@@ -605,6 +629,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'サイドパネルで続ける',
   },
   ko: {
+    verify: '이 주장 검증하기',
+    verifyPublicSources: '인용된 공개 출처를 확인합니다',
     copySave: '복사 및 저장',
     copySource: '출처와 함께 복사',
     saveSelection: '선택 영역 저장',
@@ -655,6 +681,8 @@ const STRINGS = Object.freeze({
     continueInPanel: '사이드 패널에서 계속',
   },
   ms: {
+    verify: 'Sahkan dakwaan ini',
+    verifyPublicSources: 'Menyemak sumber awam yang dipetik',
     copySave: 'Salin dan simpan',
     copySource: 'Salin dengan sumber',
     saveSelection: 'Simpan pilihan',
@@ -705,6 +733,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'Teruskan di panel sisi',
   },
   nl: {
+    verify: 'Deze bewering controleren',
+    verifyPublicSources: 'Raadpleegt de aangehaalde openbare bronnen',
     copySave: 'Kopiëren en opslaan',
     copySource: 'Kopiëren met bron',
     saveSelection: 'Selectie opslaan',
@@ -755,6 +785,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'Verder in het zijpaneel',
   },
   pl: {
+    verify: 'Zweryfikuj to twierdzenie',
+    verifyPublicSources: 'Sprawdza cytowane źródła publiczne',
     copySave: 'Kopiuj i zapisz',
     copySource: 'Kopiuj ze źródłem',
     saveSelection: 'Zapisz zaznaczenie',
@@ -805,6 +837,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'Kontynuuj w panelu bocznym',
   },
   pt: {
+    verify: 'Verificar esta afirmação',
+    verifyPublicSources: 'Consulta as fontes públicas citadas',
     copySave: 'Copiar e salvar',
     copySource: 'Copiar com fonte',
     saveSelection: 'Salvar seleção',
@@ -855,6 +889,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'Continuar no painel lateral',
   },
   ru: {
+    verify: 'Проверить утверждение',
+    verifyPublicSources: 'Сверяет с указанными открытыми источниками',
     copySave: 'Копировать и сохранить',
     copySource: 'Копировать с источником',
     saveSelection: 'Сохранить выделенное',
@@ -905,6 +941,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'Продолжить в боковой панели',
   },
   th: {
+    verify: 'ตรวจสอบข้อกล่าวอ้างนี้',
+    verifyPublicSources: 'ตรวจสอบแหล่งข้อมูลสาธารณะที่อ้างถึง',
     copySave: 'คัดลอกและบันทึก',
     copySource: 'คัดลอกพร้อมแหล่งที่มา',
     saveSelection: 'บันทึกส่วนที่เลือก',
@@ -955,6 +993,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'ดำเนินการต่อในแผงด้านข้าง',
   },
   tl: {
+    verify: 'Suriin ang pahayag na ito',
+    verifyPublicSources: 'Sinusuri ang mga binanggit na pampublikong sanggunian',
     copySave: 'Kopyahin at i-save',
     copySource: 'Kopyahin kasama ang pinagmulan',
     saveSelection: 'I-save ang napili',
@@ -1005,6 +1045,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'Ipagpatuloy sa side panel',
   },
   tr: {
+    verify: 'Bu iddiayı doğrula',
+    verifyPublicSources: 'Atıf yapılan açık kaynakları kontrol eder',
     copySave: 'Kopyala ve kaydet',
     copySource: 'Kaynakla kopyala',
     saveSelection: 'Seçimi kaydet',
@@ -1055,6 +1097,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'Yan panelde devam et',
   },
   uk: {
+    verify: 'Перевірити це твердження',
+    verifyPublicSources: 'Зіставляє з наведеними відкритими джерелами',
     copySave: 'Копіювати й зберегти',
     copySource: 'Копіювати з джерелом',
     saveSelection: 'Зберегти виділене',
@@ -1105,6 +1149,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'Продовжити в бічній панелі',
   },
   vi: {
+    verify: 'Xác minh nhận định này',
+    verifyPublicSources: 'Kiểm tra các nguồn công khai được trích dẫn',
     copySave: 'Sao chép và lưu',
     copySource: 'Sao chép kèm nguồn',
     saveSelection: 'Lưu phần đã chọn',
@@ -1155,6 +1201,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'Tiếp tục trong bảng bên',
   },
   az: {
+    verify: 'Bu iddianı yoxla',
+    verifyPublicSources: 'İstinad edilən açıq mənbələri yoxlayır',
     copySave: 'Kopyala və yadda saxla',
     copySource: 'Mənbə ilə kopyala',
     saveSelection: 'Seçimi yadda saxla',
@@ -1205,6 +1253,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'Yan paneldə davam et',
   },
   bg: {
+    verify: 'Провери това твърдение',
+    verifyPublicSources: 'Проверява цитираните публични източници',
     copySave: 'Копирай и запази',
     copySource: 'Копирай с източник',
     saveSelection: 'Запази избраното',
@@ -1255,6 +1305,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'Продължи в страничния панел',
   },
   el: {
+    verify: 'Επαλήθευση ισχυρισμού',
+    verifyPublicSources: 'Ελέγχει τις δημόσιες πηγές που παρατίθενται',
     copySave: 'Αντιγραφή και αποθήκευση',
     copySource: 'Αντιγραφή με πηγή',
     saveSelection: 'Αποθήκευση επιλογής',
@@ -1305,6 +1357,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'Συνέχεια στον πλαϊνό πίνακα',
   },
   ka: {
+    verify: 'ამ მტკიცების შემოწმება',
+    verifyPublicSources: 'ამოწმებს მითითებულ საჯარო წყაროებს',
     copySave: 'კოპირება და შენახვა',
     copySource: 'კოპირება წყაროსთან ერთად',
     saveSelection: 'მონიშნულის შენახვა',
@@ -1355,6 +1409,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'გაგრძელება გვერდით პანელში',
   },
   ku: {
+    verify: 'Vê îdiayê piştrast bike',
+    verifyPublicSources: 'Çavkaniyên giştî yên hatine destnîşankirin kontrol dike',
     copySave: 'Kopî bike û tomar bike',
     copySource: 'Bi çavkanî kopî bike',
     saveSelection: 'Hilbijartinê tomar bike',
@@ -1405,6 +1461,8 @@ const STRINGS = Object.freeze({
     continueInPanel: 'Li panela kêlekê bidomîne',
   },
   ro: {
+    verify: 'Verifică această afirmație',
+    verifyPublicSources: 'Consultă sursele publice citate',
     copySave: 'Copiază și salvează',
     copySource: 'Copiază cu sursă',
     saveSelection: 'Salvează selecția',

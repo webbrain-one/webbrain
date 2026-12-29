@@ -1868,15 +1868,60 @@
           "sources": "[alphaXiv pe Chrome Web Store](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [Despre alphaXiv](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
         }
       ],
-      "featuredGuide": "trace-news-sources",
       "intent": "Asistent AI de cercetare",
       "title": "Un asistent AI de cercetare pentru lucrări, preprint-uri și PDF-uri",
+      "headline": "Citește articole. Verifică afirmațiile. Urmărește dovezile.",
       "metaTitle": "Asistent AI de cercetare pentru lucrări, PDF-uri și citări | WebBrain",
-      "metaDescription": "Citește lucrări, verifică notificările de retractare și obține BibTeX în browser.",
-      "lede": "Deschide o lucrare pe arXiv sau PubMed. Întreabă cum au măsurat autorii rezultatul, caută corecturi și obține o citare pentru notițe.",
+      "metaDescription": "Deschide un articol pe arXiv sau PubMed. Rezumă-l cu /paper sau caută studii după subiect ori autor cu /lit, direct în browser.",
+      "lede": "Deschide un articol pe arXiv sau PubMed. Rezumă-l cu `/paper` sau caută studii după subiect ori autor cu `/lit`, direct în browser.",
       "media": {
-        "type": "use-case",
-        "slug": "summarize-pubchem-compounds"
+        "type": "video",
+        "src": "/assets/pubmed-retraction.mp4",
+        "poster": "/assets/pubmed-retraction.jpg",
+        "caption": "[PubMed · PMID 9500320](https://pubmed.ncbi.nlm.nih.gov/9500320/) · `/paper --status` · 30 sec · Subtitrări în engleză"
+      },
+      "commands": {
+        "title": "Încearcă aceste comenzi",
+        "sites": "arXiv · PubMed",
+        "intro": "Deschide [Attention Is All You Need](https://arxiv.org/abs/1706.03762v7) pe arXiv și lipește o comandă în panoul lateral WebBrain.",
+        "note": "Compară răspunsurile oferite de IA cu pasajele citate. Unele surse afișează doar rezumatul.",
+        "sources": {
+          "title": "Unde caută WebBrain dovezi",
+          "papers": "Textul articolelor",
+          "search": "Căutare bibliografică",
+          "notices": "Anunțuri editoriale",
+          "code": "Cod și date",
+          "privacy": "Chiar și cu un model local, WebBrain poate trimite termenii de căutare și identificatorii publici ai articolelor către baze de date bibliografice."
+        },
+        "copy": "Copiază",
+        "copied": "Copiat",
+        "fallback": "Selectează textul pentru a-l copia",
+        "items": [
+          {
+            "command": "/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE",
+            "description": "Sursa citată susține afirmația? Verifică pasajul original."
+          },
+          {
+            "command": "/paper --review",
+            "description": "Analizează metodele și caută eventualele puncte slabe."
+          },
+          {
+            "command": "/paper --compare https://arxiv.org/abs/1705.03122v2",
+            "description": "Compară rezultatele traducerii cu cele dintr-un al doilea articol."
+          },
+          {
+            "command": "/paper --audit",
+            "description": "Compară codul din link cu articolul fără să îl rulezi."
+          },
+          {
+            "command": "/paper --replicate",
+            "description": "Află ce informații îți trebuie pentru a reproduce rezultatele."
+          },
+          {
+            "command": "/lit vision transformers",
+            "description": "Caută articole despre modele Vision Transformer. Pentru a căuta după autor, încearcă `/lit --author Ashish Vaswani`."
+          }
+        ]
       },
       "steps": [
         {
@@ -1889,7 +1934,7 @@
         },
         {
           "title": "Înainte să citezi",
-          "body": "Verifică retractările și obține citarea BibTeX, apoi verifică titlul, autorii și DOI-ul."
+          "body": "Alege **Verifică retragerile și corecturile**, apoi **Obține referința și BibTeX**. Compară titlul, autorii și DOI-ul cu versiunea pe care ai citit-o."
         }
       ],
       "capabilities": [
@@ -1942,7 +1987,7 @@
           "a": "Da, prin Mai multe… → Copiere și salvare când pagina are metadate suficiente."
         },
         {
-          "q": "Ce site-uri afișează cele patru acțiuni extra?",
+          "q": "Ce site-uri afișează acțiunile suplimentare pentru articole?",
           "a": "alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar și edituri acceptate."
         }
       ],

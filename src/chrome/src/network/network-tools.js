@@ -1,6 +1,7 @@
 import { filenameInConfiguredDownloadDirectory } from '../download-directory.js';
 import { createRequestDeadline, readResponseText, responseAbortError } from './response-body.js';
 import { researchHighlights } from './research-highlights.js';
+import { literatureRecords } from './literature-records.js';
 import { prepareAuthenticatedDownload, createAuthenticatedDownloadJobs, createDiskDownloadStore } from './download-staging.js';
 import { isMastodonPublicMediaUrl } from '../agent/public-media-url.js';
 import { isKnownMastodonHost } from '../agent/adapters.js';
@@ -2343,7 +2344,12 @@ export async function fetchUrl(url, opts = {}, ctx = {}) {
     if (contentType.includes('json')) {
       const text = await readFetchResponseText(res, deadline.signal);
       let pretty = text;
-      try { pretty = JSON.stringify(JSON.parse(text), null, 2); } catch (e) {}
+      try {
+        const data = JSON.parse(text);
+        const records = ctx?.literatureSearch === true && status === 200 && String(opts.method || 'GET').toUpperCase() === 'GET'
+          ? literatureRecords(data, url, finalUrl) : null;
+        pretty = records ? JSON.stringify(records) : JSON.stringify(data, null, 2);
+      } catch { /* Keep non-JSON text served with a JSON content type. */ }
       return constrainFetchTextResult({
         success,
         ...(error ? { error } : {}),

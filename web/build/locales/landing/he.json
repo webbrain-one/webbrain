@@ -1849,15 +1849,60 @@
         }
       ],
       "slug": "ai-research-assistant",
-      "featuredGuide": "trace-news-sources",
       "intent": "עוזר מחקר AI",
       "title": "עוזר מחקר AI למאמרים, טיוטות מקדימות ו־PDF",
+      "headline": "קראו מאמרים. בדקו טענות. עקבו אחר הראיות.",
       "metaTitle": "עוזר מחקר AI למאמרים, PDF וציטוטים | WebBrain",
-      "metaDescription": "קראו מאמרים, בדקו הודעות משיכה וקבלו BibTeX בדפדפן. השוו בין WebBrain ל-Moonlight בקריאת PDF ובין WebBrain ל-Citeasy בציטוטים.",
-      "lede": "פתחו מאמר ב-arXiv או ב-PubMed. שאלו כיצד המחברים מדדו את התוצאה, חפשו תיקונים וקבלו ציטוט לפתקים שלכם. WebBrain עובד בפאנל הצד עם המודל שבחרתם — מקומי או ענני.",
+      "metaDescription": "פתחו מאמר ב־arXiv או ב־PubMed. השתמשו בפקודה /paper לסיכום המאמר או בפקודה /lit לחיפוש מחקרים לפי נושא או מחבר בדפדפן.",
+      "lede": "פתחו מאמר ב־arXiv או ב־PubMed. השתמשו בפקודה `/paper` לסיכום המאמר או בפקודה `/lit` לחיפוש מחקרים לפי נושא או מחבר בדפדפן.",
       "media": {
-        "type": "use-case",
-        "slug": "summarize-pubchem-compounds"
+        "type": "video",
+        "src": "/assets/pubmed-retraction.mp4",
+        "poster": "/assets/pubmed-retraction.jpg",
+        "caption": "[PubMed · PMID 9500320](https://pubmed.ncbi.nlm.nih.gov/9500320/) · `/paper --status` · 30 שנ׳ · כיתוב באנגלית"
+      },
+      "commands": {
+        "title": "נסו את הפקודות",
+        "sites": "arXiv · PubMed",
+        "intro": "פתחו את [Attention Is All You Need](https://arxiv.org/abs/1706.03762v7) ב־arXiv והדביקו פקודה בחלונית הצדדית של WebBrain.",
+        "note": "השוו את תשובות הבינה המלאכותית לקטעים המצוטטים. חלק מהמקורות מציגים רק תקציר.",
+        "sources": {
+          "title": "היכן WebBrain מחפש ראיות",
+          "papers": "טקסט המאמרים",
+          "search": "חיפוש בספרות",
+          "notices": "הודעות המוציאים לאור",
+          "code": "קוד ונתונים",
+          "privacy": "גם עם מודל מקומי, WebBrain עשוי לשלוח מונחי חיפוש ומזהים פומביים של מאמרים למאגרים אקדמיים."
+        },
+        "copy": "העתקה",
+        "copied": "הועתק",
+        "fallback": "בחרו את הטקסט כדי להעתיק אותו",
+        "items": [
+          {
+            "command": "/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE",
+            "description": "האם המקור המצוטט תומך בטענה? בדקו את הקטע המקורי."
+          },
+          {
+            "command": "/paper --review",
+            "description": "בחנו את השיטות וחפשו נקודות תורפה."
+          },
+          {
+            "command": "/paper --compare https://arxiv.org/abs/1705.03122v2",
+            "description": "השוו את תוצאות התרגום לתוצאות ממאמר אחר."
+          },
+          {
+            "command": "/paper --audit",
+            "description": "השוו את הקוד שבקישור למאמר בלי להריץ אותו."
+          },
+          {
+            "command": "/paper --replicate",
+            "description": "בררו אילו פרטים נחוצים לשחזור התוצאות."
+          },
+          {
+            "command": "/lit vision transformers",
+            "description": "חפשו מאמרים על מודלי Vision Transformer. לחיפוש לפי מחבר נסו `/lit --author Ashish Vaswani`."
+          }
+        ]
       },
       "steps": [
         {
@@ -1870,7 +1915,7 @@
         },
         {
           "title": "לפני שאתם מצטטים",
-          "body": "השתמשו ב-**Check retraction & status**, ואז ב-**Get citation & BibTeX**. אמתו את הכותרת, המחברים ו-DOI מול הגרסה שקראתם."
+          "body": "השתמשו ב-**בדיקת משיכות ותיקונים**, ואז ב-**קבלת הפניה ו־BibTeX**. אמתו את הכותרת, המחברים ו-DOI מול הגרסה שקראתם."
         }
       ],
       "capabilities": [
@@ -1923,7 +1968,7 @@
           "a": "כן. סמנו טקסט בדף שמספק כותרת, מחבר ושנת הוצאה לאור. בחרו עוד… ← העתקה ושמירה כדי להעתיק טיוטת ציטוט. בדקו שמות, תאריכים ועיצוב מול המקור לפני השימוש."
         },
         {
-          "q": "באילו אתרים מופיעות ארבע הפעולות הנוספות למאמר?",
+          "q": "באילו אתרים מופיעות הפעולות הנוספות למאמר?",
           "a": "חפשו אותן בעמודים של מאמרים ב־alphaXiv, ב־arXiv, ב־bioRxiv, ב־medRxiv, ב־PubMed, ב־PubMed Central, ב־Europe PMC, ב־PLOS, ב־Semantic Scholar ובאתרים נתמכים של מו״לים. התפריט תלוי בכתובת העמוד. תוצאות ב־Google Scholar, רשומות של ניסויים וקובצי PDF רגילים מציגים תפריטים שונים."
         }
       ],

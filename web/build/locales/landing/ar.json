@@ -1848,15 +1848,60 @@
         }
       ],
       "slug": "ai-research-assistant",
-      "featuredGuide": "trace-news-sources",
       "intent": "مساعد بحث بالذكاء الاصطناعي",
       "title": "مساعد بحث ذكي للأوراق والمسودات الأولية وملفات PDF",
+      "headline": "اقرأ الأبحاث. تحقّق من الادعاءات. تتبّع الأدلة.",
       "metaTitle": "مساعد بحث بالذكاء الاصطناعي للأوراق وملفات PDF والاستشهادات | WebBrain",
-      "metaDescription": "اقرأ الأوراق، وتحقّق من قرارات السحب، واحصل على BibTeX في متصفحك. وقارن WebBrain مع Moonlight في قراءة ملفات PDF، ومع Citeasy في الاستشهادات.",
-      "lede": "افتح ورقة على arXiv أو PubMed. واسأل كيف قاس المؤلفون النتيجة، وابحث عن التصحيحات، واحصل على استشهاد لملاحظاتك. يعمل WebBrain في اللوحة الجانبية بالنموذج المحلي أو السحابي الذي تختاره.",
+      "metaDescription": "افتح ورقة بحثية على arXiv أو PubMed. استخدم /paper لتلخيصها أو /lit للبحث عن دراسات حسب الموضوع أو المؤلف من متصفّحك.",
+      "lede": "افتح ورقة بحثية على arXiv أو PubMed. استخدم `/paper` لتلخيصها أو `/lit` للبحث عن دراسات حسب الموضوع أو المؤلف من متصفّحك.",
       "media": {
-        "type": "use-case",
-        "slug": "summarize-pubchem-compounds"
+        "type": "video",
+        "src": "/assets/pubmed-retraction.mp4",
+        "poster": "/assets/pubmed-retraction.jpg",
+        "caption": "[PubMed · PMID 9500320](https://pubmed.ncbi.nlm.nih.gov/9500320/) · `/paper --status` · 30 ثانية · ترجمة إنجليزية"
+      },
+      "commands": {
+        "title": "جرّب هذه الأوامر",
+        "sites": "arXiv · PubMed",
+        "intro": "افتح [Attention Is All You Need](https://arxiv.org/abs/1706.03762v7) على arXiv والصق أمرًا في لوحة WebBrain الجانبية.",
+        "note": "قارن إجابات الذكاء الاصطناعي بالمقاطع التي يستشهد بها. بعض المصادر لا تتيح سوى الملخّص.",
+        "sources": {
+          "title": "أين يبحث WebBrain عن الأدلة؟",
+          "papers": "نصوص الأبحاث",
+          "search": "البحث في المراجع",
+          "notices": "إشعارات الناشر",
+          "code": "الشيفرة والبيانات",
+          "privacy": "حتى مع استخدام نموذج محلي، قد يرسل WebBrain عبارات البحث ومعرّفات الأبحاث المتاحة للعامة إلى الفهارس الأكاديمية."
+        },
+        "copy": "نسخ",
+        "copied": "تم النسخ",
+        "fallback": "حدّد النص لنسخه",
+        "items": [
+          {
+            "command": "/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE",
+            "description": "هل يدعم المصدر المذكور هذا الادعاء؟ راجع المقطع الأصلي."
+          },
+          {
+            "command": "/paper --review",
+            "description": "راجع المنهجية وابحث عن نقاط الضعف المحتملة."
+          },
+          {
+            "command": "/paper --compare https://arxiv.org/abs/1705.03122v2",
+            "description": "قارن نتائج الترجمة بنتائج ورقة أخرى."
+          },
+          {
+            "command": "/paper --audit",
+            "description": "قارن الشيفرة في الرابط بما ورد في الورقة دون تشغيلها."
+          },
+          {
+            "command": "/paper --replicate",
+            "description": "تعرّف على التفاصيل اللازمة لإعادة إنتاج النتائج."
+          },
+          {
+            "command": "/lit vision transformers",
+            "description": "ابحث عن أبحاث حول محوّلات الرؤية. للبحث حسب المؤلف، جرّب `/lit --author Ashish Vaswani`."
+          }
+        ]
       },
       "steps": [
         {
@@ -1869,7 +1914,7 @@
         },
         {
           "title": "قبل أن تستشهد بها",
-          "body": "استخدم **Check retraction & status**، ثم **Get citation & BibTeX**. وتحقّق من العنوان والمؤلفين وDOI مقابل النسخة التي قرأتها."
+          "body": "استخدم **التحقق من السحب والتصحيحات**، ثم **الحصول على المرجع وBibTeX**. وتحقّق من العنوان والمؤلفين وDOI مقابل النسخة التي قرأتها."
         }
       ],
       "capabilities": [
@@ -1922,7 +1967,7 @@
           "a": "نعم. حدّد نصًا في صفحة توفّر عنوانًا ومؤلفًا وسنة نشر. واختر المزيد… ← نسخ وحفظ لنسخ مسوّدة استشهاد. وتحقّق من الأسماء والتواريخ والتنسيق مقابل الأصل قبل استخدامه."
         },
         {
-          "q": "ما المواقع التي تعرض الإجراءات الأربعة الإضافية للأوراق البحثية؟",
+          "q": "ما المواقع التي تعرض الإجراءات الإضافية للأوراق البحثية؟",
           "a": "ابحث عنها في صفحة الورقة البحثية على alphaXiv وarXiv وbioRxiv وmedRxiv وPubMed وPubMed Central وEurope PMC وPLOS وSemantic Scholar ومواقع الناشرين المدعومة. تتغيّر القائمة بحسب عنوان الصفحة. لنتائج Google Scholar وسجلات التجارب وملفات PDF العادية قوائم مختلفة."
         }
       ],
