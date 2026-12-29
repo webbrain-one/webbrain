@@ -29,6 +29,7 @@ type job struct {
 	WAV      []byte
 	Language string
 	Command  bool
+	Preview  bool `json:",omitempty"`
 	Detect   bool `json:",omitempty"`
 	Cancel   bool `json:",omitempty"`
 }

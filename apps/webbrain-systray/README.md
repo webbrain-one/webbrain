@@ -222,11 +222,13 @@ cancellation check. Companion discards the interrupted decoding state and
 keeps the model loaded. If the worker stops responding, Companion restarts
 it after one second (three seconds for regular CPU Auto transcriptions).
 
-For browser dictation Whisper uses a shorter processing window for recordings
-up to 6 seconds and an intermediate window up to 12 seconds. Apple Silicon
-uses the intermediate window for both. Longer recordings keep the full
-window. On empty or looping output from a short window, Companion retries
-the complete audio with the full window.
+On Apple Silicon, Whisper uses its full processing window for final
+dictation longer than 5 seconds to reduce repeated or missing words.
+It uses an intermediate window for final transcripts up to 5 seconds and
+live previews up to 12 seconds. On other platforms, dictation uses a short
+window up to 6 seconds and an intermediate window up to 12 seconds. Longer
+recordings use the full window. If a shorter window returns empty or
+looping output, Companion retries the complete audio with the full window.
 
 The loopback-only API requires `X-WebBrain-Client: extension`. Check
 `GET /v1/audio/status` for `ready` and `model`. If the response includes

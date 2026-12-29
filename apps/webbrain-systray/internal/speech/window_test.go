@@ -14,9 +14,11 @@ func TestAudioContext(t *testing.T) {
 		{true, 5*second + 1, 0, 0},
 		{true, 60 * second, 0, 0},
 		{false, second, 384, 768},
-		{false, 6 * second, 384, 768},
-		{false, 6*second + 1, 768, 768},
-		{false, 12 * second, 768, 768},
+		{false, 5 * second, 384, 768},
+		{false, 5*second + 1, 384, 0},
+		{false, 6 * second, 384, 0},
+		{false, 6*second + 1, 768, 0},
+		{false, 12 * second, 768, 0},
 		{false, 12*second + 1, 0, 0},
 		{false, 60 * second, 0, 0},
 	} {
@@ -32,6 +34,29 @@ func TestAudioContext(t *testing.T) {
 			if apple == appleSilicon && j.audioContext() != want {
 				t.Errorf("native window for command=%v samples=%d got %d want %d", tc.command, tc.samples, j.audioContext(), want)
 			}
+		}
+	}
+}
+
+func TestPreviewAudioContext(t *testing.T) {
+	const second = 16000
+	for _, tc := range []struct {
+		samples    int
+		cli, apple int32
+	}{
+		{5 * second, 384, 768},
+		{5*second + 1, 384, 768},
+		{6 * second, 384, 768},
+		{6*second + 1, 768, 768},
+		{12 * second, 768, 768},
+		{12*second + 1, 0, 0},
+	} {
+		j := job{Preview: true, WAV: NewWAV(tc.samples), Language: "tr"}
+		if got := j.audioContextFor(false); got != tc.cli {
+			t.Errorf("CLI preview samples=%d got %d want %d", tc.samples, got, tc.cli)
+		}
+		if got := j.audioContextFor(true); got != tc.apple {
+			t.Errorf("Apple preview samples=%d got %d want %d", tc.samples, got, tc.apple)
 		}
 	}
 }

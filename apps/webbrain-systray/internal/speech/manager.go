@@ -389,7 +389,10 @@ func (m *Manager) transcribe(ctx context.Context, wav []byte, language string, c
 		return "", err
 	}
 	m.changed()
-	request := job{WAV: wav, Language: language, Command: command, Detect: recording.Detect}
+	request := job{
+		WAV: wav, Language: language, Command: command,
+		Preview: recording.Preview, Detect: recording.Detect,
+	}
 	if CanPrepare {
 		text, err := m.runWorker(ctx, &request)
 		if recording.Detect {
