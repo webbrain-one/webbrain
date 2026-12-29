@@ -5,6 +5,34 @@ Type `/help` in the panel to see complete usage signatures and flag
 descriptions. Typing a canonical command followed by a space opens autocomplete
 for its available flags.
 
+## Floating chat
+
+Open WebBrain with **Alt+Shift+W** on a supported webpage. Type `/` or click
+the **/** button in the command bar or the follow-up box. Use the arrow keys
+to browse, Tab to complete, and Enter to submit a complete command. Escape
+closes the suggestions. Type `/help` for a clickable list or try
+`/workflow --help` for one command. Start an option with `--` to see matches.
+
+During a task, click **View chat** to see the conversation. You can use
+`/progress`, `/scratchpad`, `/memory`, `/schedule --list`, `/workflow`,
+`/teach` or `/help` without interrupting the task. A pending question stays
+open. Answer it in the card, review or edit a proposed plan, or choose a
+permission there. Errors appear alongside the reply. Use **Edit** to revise
+a request or **Retry** when WebBrain offers recovery.
+
+In floating chat, `/prompts` inserts a saved prompt for review, `/screenshot`
+attaches an image to the next draft and `/export` downloads this chat as
+Markdown. The schedule form targets the current tab. Run a saved workflow
+with `/workflow --run <id>`, fill in its inputs and select **Run workflow**.
+Use the side panel for managing saved prompts and run-capture suffixes.
+
+Recording in Chromium, settings and workflow transfers, trace exports,
+`/allow-api`, `/dangerously-skip-permissions` and workflows with sensitive
+inputs offer **Review in side panel**. Select it to transfer the command as
+an unsent draft. Keep secrets in the extension UI because a webpage can
+observe keystrokes in a floating chat. The side panel also remains available
+on restricted pages where WebBrain cannot show a floating chat.
+
 ## Reference
 
 | Command | What it does |

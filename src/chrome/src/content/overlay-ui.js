@@ -160,7 +160,9 @@
   let lastError = '';
   let recoveryBusy = false;
   let replacingStream = false;
-  let needsPanelHandoffReason = '';
+  const prompts = new Map();
+  let pendingCommand = null;
+  let promptClock = null;
   let shareViewOpen = false;
   let shareCreated = null;
   let pendingAttachments = [];
@@ -212,89 +214,81 @@
     return MODE_OPTIONS.some(([key]) => key === v) ? v : fallback;
   }
 
-  function resolveEffectiveRunMode(text, selectedMode) {
-    const trimmed = String(text || '').trimStart();
-    if (/^\/(?:ask|plan)(?:\s|$)/i.test(trimmed)) return 'ask';
-    if (/^\/act(?:\s|$)/i.test(trimmed)) return 'act';
-    if (/^\/dev(?:\s|$)/i.test(trimmed)) return 'dev';
-    if (String(selectedMode || '').toLowerCase() === 'dev') return 'dev';
-    return normalizeOverlayMode(selectedMode, 'auto');
-  }
-
-  const OVERLAY_SLASH_COMMANDS = Object.freeze([
-    { value: '/ask', desc: 'Ask read-only question', local: true, acceptsPayload: true },
-    { value: '/act', desc: 'Interact with this page', local: true, acceptsPayload: true },
-    { value: '/dev', desc: 'DevTools & debugging', local: true, acceptsPayload: true },
-    { value: '/plan', desc: 'Step-by-step plan', local: true, acceptsPayload: true },
-    { value: '/reset', desc: 'Clear conversation', local: true, acceptsPayload: false, runOnClick: true },
-    { value: '/help', desc: 'Show all commands', local: false, acceptsPayload: false, runOnClick: true },
-    { value: '/prompts', desc: 'Open prompt library', local: false, acceptsPayload: true, runOnClick: true },
-    { value: '/schedule', desc: 'Schedule a recurring task', local: false, acceptsPayload: true },
-    { value: '/watch', desc: 'Monitor page for changes', local: false, acceptsPayload: true },
-    { value: '/workflow', desc: 'Save or run workflows', local: false, acceptsPayload: true, runOnClick: true },
-    { value: '/teach', desc: 'Record a browser skill', local: false, acceptsPayload: true, runOnClick: true },
-    { value: '/screenshot', desc: 'Capture page screenshot', local: false, acceptsPayload: true, runOnClick: true },
-    { value: '/record', desc: 'Record tab or screen', local: false, acceptsPayload: true, runOnClick: true },
-    { value: '/export', desc: 'Export chat or config', local: false, acceptsPayload: true, runOnClick: true },
-    { value: '/import', desc: 'Import configuration', local: false, acceptsPayload: true },
-    { value: '/memory', desc: 'View or add memory', local: false, acceptsPayload: true, runOnClick: true },
-    { value: '/scratchpad', desc: 'Inspect agent scratchpad', local: false, acceptsPayload: true, runOnClick: true },
-    { value: '/btw', desc: 'Open side-question window', local: false, acceptsPayload: true },
-    { value: '/print', desc: 'Print or save page as PDF', local: false, acceptsPayload: false, runOnClick: true },
-    { value: '/verbose', desc: 'Toggle verbose details', local: false, acceptsPayload: false, runOnClick: true },
-    { value: '/vision', desc: 'Toggle vision screenshots', local: false, acceptsPayload: false, runOnClick: true },
-    { value: '/profile', desc: 'Toggle saved profile info', local: false, acceptsPayload: false, runOnClick: true },
-    { value: '/progress', desc: 'Show task progress', local: false, acceptsPayload: false, runOnClick: true },
-    { value: '/compact', desc: 'Compact conversation context', local: false, acceptsPayload: true, runOnClick: true },
-  ]);
-
-  function requiresSidePanelGesture(commandText) {
-    const t = String(commandText || '').trim();
-    if (!t || /(?:^|\s)--help(?:\s|$)/i.test(t)) return false;
-    if (/^\/record(?:\s|$)/i.test(t) && !/(?:^|\s)--stop(?:\s|$)/i.test(t)) return true;
-    if (/^\/import(?:\s|$)/i.test(t) && /(?:^|\s)--file(?:\s|$)/i.test(t)) return true;
-    if (/^\/workflow(?:\s|$)/i.test(t)
-      && /(?:^|\s)--import(?:\s|$)/i.test(t)
-      && /(?:^|\s)--file(?:\s|$)/i.test(t)) return true;
-    return false;
-  }
+  // A command never becomes a model prompt by accident. Only mode commands
+  // and the explicit run paths below start the agent.
+  const OVERLAY_SLASH_COMMANDS = [
+    ['/ask', 'Ask a read-only question', '[prompt]'],
+    ['/act', 'Interact with this page', '[prompt]'],
+    ['/dev', 'DevTools & debugging', '[prompt]'],
+    ['/plan', 'Plan step by step', '[prompt]'],
+    ['/reset', 'Clear this conversation'],
+    ['/help', 'Show all commands'],
+    ['/prompts', 'Insert a saved prompt', '[search]'],
+    ['/schedule', 'Schedule a task on this tab', '[prompt] | --list'],
+    ['/watch', 'Monitor this page', '[--keep] [--secs <30-120>] [--long | --short] <condition and action> [/beep]'],
+    ['/workflow', 'List, save or run workflows', '[--save <name> | --run <id> | --delete <id> | --export <id> | --import --file]'],
+    ['/teach', 'Record a browser skill', '[--start <name> | --end]'],
+    ['/screenshot', 'Attach a screenshot', '[--full-page]'],
+    ['/record', 'Record a tab or screen', '[--stop | --full-screen] [--hide-recording-indicator] [--transcribe]', true],
+    ['/export', 'Download chat as Markdown', '[--traces [--full] | --config]'],
+    ['/import', 'Import settings', '[--replace] <json> | --file [--replace]', true],
+    ['/memory', 'View or update saved memory', '[--add <text> | --forget <id>]'],
+    ['/scratchpad', 'Read or edit the scratchpad', '[--append <text> | --clear]'],
+    ['/btw', 'Open a side question', '[prompt]'],
+    ['/print', 'Print or save this page as PDF'],
+    ['/verbose', 'Toggle verbose details'],
+    ['/vision', 'Toggle vision screenshots'],
+    ['/profile', 'Toggle saved profile info'],
+    ['/progress', 'Show task progress'],
+    ['/compact', 'Compact conversation context', '[prompt]'],
+    ['/foreground', 'Keep the tab in front', '[prompt]'],
+    ['/allow-api', 'Manage API changes for this conversation', '[prompt]', true],
+    ['/dangerously-skip-permissions', 'Review permission settings', '[prompt]', true],
+  ].filter(([value]) => value !== '/record' || !api.runtime.getBrowserInfo)
+    .map(([value, desc, args = '', panel = false]) => ({
+      value, desc, args, panel, acceptsPayload: !!args,
+      runOnClick: !['/ask', '/act', '/plan', '/dev', '/watch', '/foreground', '/import'].includes(value),
+    }));
 
   function parseOverlaySlashCommand(rawText, hasAttachments = false) {
-    const trimmed = String(rawText || '').trim();
-    if (!trimmed.startsWith('/')) return null;
-    const m = /^(\/[a-z][a-z0-9-]*)(?:\s+([\s\S]*))?$/i.exec(trimmed);
-    if (!m) {
+    const text = String(rawText || '').trim();
+    if (!text.startsWith('/')) return null;
+    const match = /^(\/[a-z][a-z0-9-]*)(?:\s+([\s\S]*))?$/i.exec(text);
+    const cmd = match?.[1].toLowerCase();
+    const command = OVERLAY_SLASH_COMMANDS.find(item => item.value === cmd);
+    if (!command) return { error: 'Unknown command. Type /help to see the available commands.' };
+    const payload = (match[2] || '').trim();
+    if (/^--help$/i.test(payload)) return { kind: 'help', command };
+    const invalid = { error: 'Usage: ' + [cmd, command.args].filter(Boolean).join(' ') };
+    const option = /^--\S+/.exec(payload)?.[0].toLowerCase();
+    if ((!command.args && payload) || (option && !(command.args?.match(/--[a-z-]+/g) || []).includes(option)
+        && !(cmd === '/screenshot' && option === '--full-screen'))) return invalid;
+    if (cmd === '/reset') return { kind: 'reset' };
+    if (['/ask', '/act', '/plan', '/dev', '/foreground'].includes(cmd)) {
+      if (!payload && !hasAttachments && (cmd === '/dev' || cmd === '/foreground')) return { kind: 'draft', cmd };
+      const prompt = payload.replace(/^--(?:\s+|$)/, '');
       return {
-        kind: 'sidepanel',
-        commandText: trimmed,
-        autoSubmit: !requiresSidePanelGesture(trimmed),
+        kind: 'local_mode', cmd,
+        mode: cmd === '/foreground' ? mode : cmd === '/plan' ? 'ask' : cmd.slice(1),
+        payload: prompt,
+        runText: cmd === '/plan' && prompt ? 'Plan the following step by step: ' + prompt : prompt,
+        displayQuestion: text,
       };
     }
-    const cmd = m[1].toLowerCase();
-    const payload = (m[2] || '').trim();
-    const hasHelpFlag = /(?:^|\s)--help(?:\s|$)/i.test(payload);
-
-    if (!hasHelpFlag && cmd === '/reset' && !payload) {
-      return { kind: 'reset' };
+    if (cmd === '/help') return { kind: 'help' };
+    if (cmd === '/workflow' && /^--run(?:\s|$)/i.test(payload)) {
+      const id = payload.slice(5).trim();
+      return id && !/\s/.test(id) && !hasAttachments ? { kind: 'workflow', id } : invalid;
     }
-    if (!hasHelpFlag && (cmd === '/ask' || cmd === '/act' || cmd === '/plan' || cmd === '/dev')) {
-      if (cmd === '/dev' && !payload && !hasAttachments) {
-        return { kind: 'sidepanel', commandText: trimmed, autoSubmit: true };
-      }
-      return {
-        kind: 'local_mode',
-        cmd,
-        mode: cmd === '/plan' ? 'ask' : cmd.slice(1),
-        payload,
-        runText: cmd === '/plan' && payload ? `Plan the following step by step: ${payload}` : payload,
-        displayQuestion: payload ? trimmed : '',
-      };
+    if (command.panel || (cmd === '/export' && payload)
+        || (cmd === '/workflow' && /^--(?:export|import)(?:\s|$)/i.test(payload))) {
+      return { kind: 'panel', cmd };
     }
-    return {
-      kind: 'sidepanel',
-      commandText: trimmed,
-      autoSubmit: !requiresSidePanelGesture(trimmed),
-    };
+    if (cmd === '/schedule' && !/^--list$/i.test(payload)) {
+      if (/^--\S/.test(payload)) return invalid;
+      return { kind: 'schedule', payload: payload.replace(/^--\s+/, '') };
+    }
+    return { kind: 'command', cmd, payload };
   }
 
   // Cached shadow elements
@@ -1706,7 +1700,7 @@
         .wb-chip { font-size: 11.5px; padding-inline: 4px; }
       }
 
-      /* ── State 2: Compact Ambient Thinking Capsule (Dynamic Island → Side Panel handoff) ── */
+      /* ── State 2: Compact Ambient Thinking Capsule (open the conversation) ── */
       .wb-thinking-stack {
         position: absolute;
         left: 50%;
@@ -2136,7 +2130,6 @@
         color: var(--wb-ink);
       }
 
-      .wb-handoff-banner,
       .wb-error-banner {
         display: flex;
         align-items: center;
@@ -2147,11 +2140,6 @@
         margin-bottom: 14px;
         font-size: 13px;
         line-height: 1.45;
-      }
-      .wb-handoff-banner {
-        background: var(--wb-accent-soft);
-        border: 1px solid var(--wb-border-strong);
-        color: var(--wb-ink);
       }
       .wb-error-banner {
         background: var(--wb-danger-soft);
@@ -2189,6 +2177,46 @@
       .wb-recovery-actions { display: flex; gap: 8px; margin-top: 13px; align-items: center; }
       .wb-recovery-actions button { height: 32px; padding-inline: 15px; border-radius: 10px; }
       .wb-recovery-actions button:disabled { cursor: wait; opacity: 0.6; }
+
+      .wb-icon-btn.wb-command-trigger {
+        font: 600 17px/1 var(--font-mono);
+        color: var(--wb-ink-dim);
+      }
+      .wb-command-output, .wb-prompt-context { white-space: pre-wrap; overflow-wrap: anywhere; }
+      .wb-command-controls, .wb-prompt-card .wb-recovery-actions {
+        display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+      }
+      .wb-command-controls button, .wb-prompt-card .wb-recovery-actions button {
+        height: auto; min-height: 32px; padding: 6px 12px; line-height: 1.4;
+        max-width: 100%; white-space: normal; text-align: start; overflow-wrap: anywhere;
+      }
+      .wb-command-controls .wb-command-row {
+        width: 100%; padding: 6px 8px; border: 0; border-radius: 7px;
+        background: none; color: var(--wb-ink-dim); cursor: pointer;
+        display: grid; grid-template-columns: 34% 1fr; gap: 12px; font-size: 13px;
+      }
+      .wb-command-row code { font: 600 13px/1.4 var(--font-mono); color: var(--wb-ink); }
+      .wb-command-row:hover, .wb-command-row:focus-visible { background: var(--wb-accent-soft); }
+      .wb-schedule {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+        align-items: end; gap: 10px; width: 100%; color: var(--wb-ink-dim); font-size: 12px;
+      }
+      .wb-schedule textarea { grid-column: 1 / -1; }
+      .wb-schedule label { display: grid; gap: 5px; }
+      .wb-schedule :is(input, textarea, select), .wb-prompt-card textarea {
+        width: 100%; min-width: 0; padding: 9px 10px; border-radius: 8px;
+        font: inherit; font-size: 14px; line-height: 1.4; resize: vertical;
+        background: var(--wb-surface-solid); color: var(--wb-ink); border: 1px solid var(--wb-border);
+      }
+      .wb-prompt-card + .wb-prompt-card, .wb-prompt-card p, .wb-plan-text, .wb-prompt-card > textarea { margin: 10px 0 0; }
+      .wb-prompt-card > textarea { min-height: 24vh; }
+      .wb-prompt-card p { color: var(--wb-ink-dim); }
+      .wb-plan-text { max-height: 32vh; overflow: auto; }
+      .wb-prompt-card :focus-visible, .wb-command-controls :focus-visible {
+        outline: 2px solid var(--wb-accent-bright); outline-offset: 2px;
+      }
+      .wb-error-banner { overflow-wrap: anywhere; }
+      .wb-error-banner button { flex-shrink: 0; }
 
       .wb-md-p { margin: 0 0 11px; color: var(--wb-ink); }
       .wb-md-p:last-child { margin-bottom: 0; }
@@ -2418,7 +2446,7 @@
       .wb-turn-answer > :last-child { margin-bottom: 0; }
       .wb-turn-answer + .wb-error-banner,
       .wb-turn-answer + .wb-recovery,
-      .wb-turn-block + .wb-handoff-banner { margin-top: 12px; }
+      .wb-turn-block + .wb-prompt-card { margin-top: 12px; }
       .wb-turn-inline-status {
         display: flex;
         align-items: center;
@@ -2664,6 +2692,7 @@
       if (!commandText && draftInput && draftText) {
         draftInput.value = '';
       }
+      clearPrompts();
       activeRequestId = null;
       inlineOverlayRun = false;
       for (const t of overlayTurns) t.streaming = false;
@@ -3194,11 +3223,8 @@
     closeSlashMenu();
     if (!action) return;
     const trimmedPrompt = String(action.prompt || '').trim();
-    if (trimmedPrompt.startsWith('/record')) {
-      handOffToSidePanel({
-        commandText: trimmedPrompt,
-        autoSubmit: !requiresSidePanelGesture(trimmedPrompt),
-      });
+    if (/^\/record(?:\s|$)/i.test(trimmedPrompt)) {
+      submitCommand(trimmedPrompt, parseOverlaySlashCommand(trimmedPrompt));
       return;
     }
     if (!trimmedPrompt) return;
@@ -3373,7 +3399,34 @@
     }
   }
 
+  const liveCommands = new Set(['/progress', '/help', '/memory', '/scratchpad', '/workflow', '/schedule --list', '/teach']);
+  const draftPrefixes = new Set(['/ask', '/act', '/plan', '/dev', '/foreground', '/watch', '/schedule', '/btw', '/compact']);
+
+  function slashButton(input) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'wb-icon-btn wb-command-trigger';
+    button.title = 'Slash commands';
+    button.setAttribute('aria-label', button.title);
+    button.setAttribute('aria-haspopup', 'listbox');
+    button.textContent = '/';
+    button.addEventListener('click', () => {
+      if (pendingCommand) return;
+      if (activeRequestId && input.value.trim() && !input.value.trim().startsWith('/')) {
+        showDictationBar({ mode: 'error', text: 'Finish or clear your draft first.', autoHideMs: 3500 });
+        return;
+      }
+      if (slashMenuInput === input) { closeSlashMenu(); focusNoScroll(input); return; }
+      if (!input.value.trim()) input.value = '/';
+      focusNoScroll(input);
+      updateSlashMenu(input, true);
+    });
+    return button;
+  }
+
   function closeSlashMenu() {
+    slashMenuInput?.setAttribute('aria-expanded', 'false');
+    slashMenuInput?.removeAttribute('aria-activedescendant');
     slashMenuMatches = [];
     slashMenuIndex = 0;
     slashMenuInput = null;
@@ -3395,6 +3448,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `wb-slash-item${idx === slashMenuIndex ? ' is-selected' : ''}`;
+      btn.id = 'wb-command-' + idx;
       btn.setAttribute('role', 'option');
       btn.setAttribute('aria-selected', idx === slashMenuIndex ? 'true' : 'false');
 
@@ -3408,7 +3462,7 @@
       desc.className = 'wb-slash-item-desc';
       desc.textContent = cmd.desc;
       meta.appendChild(desc);
-      if (!cmd.local) {
+      if (cmd.panel) {
         const badge = document.createElement('span');
         badge.className = 'wb-slash-item-badge';
         badge.textContent = '↗';
@@ -3429,6 +3483,8 @@
       ui.slashMenu.appendChild(btn);
     });
     ui.slashMenu.hidden = false;
+    slashMenuInput.setAttribute('aria-expanded', 'true');
+    slashMenuInput.setAttribute('aria-activedescendant', 'wb-command-' + slashMenuIndex);
     const selectedEl = ui.slashMenu.children[slashMenuIndex];
     if (selectedEl && typeof selectedEl.scrollIntoView === 'function') {
       selectedEl.scrollIntoView({ block: 'nearest' });
@@ -3439,6 +3495,7 @@
     if (!slashMenuMatches.length) return;
     slashMenuIndex = (slashMenuIndex + delta + slashMenuMatches.length) % slashMenuMatches.length;
     if (!ui?.slashMenu) return;
+    slashMenuInput.setAttribute('aria-activedescendant', 'wb-command-' + slashMenuIndex);
     Array.from(ui.slashMenu.children).forEach((el, idx) => {
       const selected = idx === slashMenuIndex;
       el.classList.toggle('is-selected', selected);
@@ -3449,27 +3506,39 @@
     });
   }
 
-  function updateSlashMenu(inputEl) {
+  function updateSlashMenu(inputEl, showAll = false) {
     if (!ui?.slashMenu || !inputEl) return;
     const raw = String(inputEl.value || '');
-    const m = /^\s*(\/[a-z0-9-]*)$/i.exec(raw);
-    if (!m) {
-      closeSlashMenu();
-      return;
+    const option = /^\s*(\/[a-z-]+)\s+(--[a-z-]*)$/i.exec(raw);
+    const command = option && OVERLAY_SLASH_COMMANDS.find(c => c.value === option[1].toLowerCase());
+    const matches = [];
+    if (command) {
+      const flags = [...(command.args.match(/--[a-z-]+/g) || []), '--help'];
+      for (const value of flags.filter(flag => flag.startsWith(option[2].toLowerCase()))) {
+        if (activeRequestId && value !== '--help' && !liveCommands.has(command.value + ' ' + value)) continue;
+        matches.push({
+          value, completion: command.value + ' ' + value,
+          desc: value === '--help' ? 'Show command help' : command.value + ' ' + command.args,
+          acceptsPayload: command.args.includes(value + ' <') || value === '--import' || command.value === '/watch',
+        });
+      }
+    } else if (showAll || /^\s*\/[a-z0-9-]*$/i.test(raw)) {
+      const query = showAll ? '/' : raw.trim().toLowerCase();
+      const contains = [];
+      for (const cmd of OVERLAY_SLASH_COMMANDS) {
+        if (showAll && raw.trim() && !raw.trim().startsWith('/') && !draftPrefixes.has(cmd.value)) continue;
+        if (activeRequestId && !liveCommands.has(cmd.value)) {
+          if (cmd.value === '/schedule' && cmd.value.startsWith(query)) {
+            matches.push({ value: '/schedule --list', desc: 'Show scheduled tasks', runOnClick: true });
+          }
+          continue;
+        }
+        if (cmd.value.startsWith(query)) matches.push(cmd);
+        else if (cmd.value.includes(query.slice(1)) || cmd.desc.toLowerCase().includes(query.slice(1))) contains.push(cmd);
+      }
+      matches.push(...contains);
     }
-    const query = m[1].toLowerCase();
-    const needle = query.slice(1);
-    const prefix = [];
-    const contains = [];
-    for (const cmd of OVERLAY_SLASH_COMMANDS) {
-      if (cmd.value.startsWith(query)) prefix.push(cmd);
-      else if (needle && (cmd.value.includes(needle) || cmd.desc.toLowerCase().includes(needle))) contains.push(cmd);
-    }
-    const matches = [...prefix, ...contains];
-    if (!matches.length) {
-      closeSlashMenu();
-      return;
-    }
+    if (!matches.length) { closeSlashMenu(); return; }
     const prevSelected = slashMenuMatches[slashMenuIndex]?.value || '';
     slashMenuMatches = matches;
     const prevIdx = prevSelected ? matches.findIndex((c) => c.value === prevSelected) : -1;
@@ -3485,12 +3554,16 @@
     if (!cmd || !targetInput) return false;
     const fromOverlay = targetInput === ui?.followupInput;
     closeSlashMenu();
-    if (executeIfStandalone && cmd.runOnClick) {
+    const draft = targetInput.value.trim();
+    const keepDraft = draft && !draft.startsWith('/');
+    if (!keepDraft && executeIfStandalone && cmd.runOnClick) {
       targetInput.value = cmd.value;
       submitOverlayPrompt(targetInput, { fromOverlay });
       return true;
     }
-    targetInput.value = cmd.acceptsPayload ? `${cmd.value} ` : cmd.value;
+    const prefix = cmd.completion || cmd.value;
+    if (keepDraft && !draftPrefixes.has(prefix)) return false;
+    targetInput.value = prefix + (cmd.acceptsPayload ? ' ' : '') + (keepDraft ? draft : '');
     focusNoScroll(targetInput);
     const end = targetInput.value.length;
     try { targetInput.setSelectionRange(end, end); } catch { /* ignore */ }
@@ -3521,7 +3594,8 @@
     if (e.key === 'Enter' && !e.shiftKey) {
       const selected = slashMenuMatches[slashMenuIndex];
       const typed = String(slashMenuInput.value || '').trim().toLowerCase();
-      if (selected && typed === selected.value) {
+      const completion = selected?.completion || selected?.value;
+      if (typed === completion || (!slashMenuIndex && !completion?.startsWith(typed))) {
         closeSlashMenu();
         return false;
       }
@@ -3533,6 +3607,7 @@
   }
 
   function clearLocalConversation() {
+    pendingCommand = null;
     activeRequestId = null;
     inlineOverlayRun = false;
     streamedBuffer = '';
@@ -3543,7 +3618,7 @@
     lastQuestion = '';
     lastAnswer = '';
     lastError = '';
-    needsPanelHandoffReason = '';
+    clearPrompts();
     shareViewOpen = false;
     shareCreated = null;
     voiceDrafts.delete(ui?.barInput);
@@ -3572,11 +3647,49 @@
     setStage('bar');
   }
 
+  // Read-only commands can inspect a live task without disturbing its
+  // controls, the answer being streamed, or a pending clarification.
+  async function inspectActiveRun(input, text) {
+    const parsed = parseOverlaySlashCommand(text);
+    if (!parsed) {
+      showDictationBar({ mode: 'error', text: 'Send your draft after this step finishes.', autoHideMs: 3000 });
+      return;
+    }
+    const key = text.toLowerCase().replace(/\s+/g, ' ');
+    const help = parsed.kind === 'help';
+    const card = element('section', 'wb-recovery wb-live-result');
+    const result = element('div', 'wb-command-output', 'Working…');
+    result.setAttribute('role', 'status');
+    const actions = element('div', 'wb-recovery-actions');
+    actions.append(actionButton('Dismiss', () => card.remove()));
+    card.append(result, actions);
+    ui.bodyEl.querySelector('.wb-live-result')?.remove();
+    ui.bodyEl.append(card);
+    ui.bodyEl.scrollTop = ui.bodyEl.scrollHeight;
+    if (!help && !liveCommands.has(key)) {
+      result.textContent = parsed.error || 'Wait for the task to finish. Available now: ' + [...liveCommands].join(', ');
+      return;
+    }
+    input.value = '';
+    if (help) {
+      const cmd = parsed.command;
+      result.textContent = cmd ? [cmd.value, cmd.args, '·', cmd.desc].filter(Boolean).join(' ')
+        : 'Available during a task\n' + [...liveCommands].join('   ');
+      return;
+    }
+    const response = await sendBg({ type: 'WB_OVERLAY_COMMAND', requestId: newRequestId(), text: key });
+    if (card.isConnected) result.textContent = response.ok ? response.content : response.error || 'Command unavailable.';
+  }
+
   function submitOverlayPrompt(inputEl, { fromOverlay = false } = {}) {
-    if (activeRequestId || recoveryBusy) return;
+    if (recoveryBusy || pendingCommand) return;
     closeSlashMenu();
     const raw = String(inputEl?.value || '');
     const trimmed = raw.trim();
+    if (activeRequestId) {
+      if (trimmed && fromOverlay) void inspectActiveRun(inputEl, trimmed);
+      return;
+    }
     if (attachmentReads && trimmed.toLowerCase() !== '/reset') {
       const requestedMode = mode;
       submitAfterRead = () => {
@@ -3592,6 +3705,11 @@
     voiceDrafts.delete(inputEl);
     const parsed = parseOverlaySlashCommand(trimmed, attachments.length > 0);
     if (parsed) {
+      if (parsed.kind === 'draft') {
+        inputEl.value = parsed.cmd + ' ';
+        focusNoScroll(inputEl);
+        return;
+      }
       if (parsed.kind === 'reset') {
         if (inputEl) inputEl.value = '';
         void resetOverlayConversation();
@@ -3606,19 +3724,16 @@
         }
         void startRun(parsed.runText, parsed.mode, {
           displayQuestion: parsed.displayQuestion || trimmed,
+          foreground: parsed.cmd === '/foreground',
           attachments,
           fromOverlay,
         });
         return;
       }
-      if (parsed.kind === 'sidepanel') {
-        if (inputEl) inputEl.value = '';
-        handOffToSidePanel({
-          commandText: parsed.commandText,
-          autoSubmit: parsed.autoSubmit,
-        });
-        return;
-      }
+      inputEl.value = '';
+      if (parsed.error && /^\/import(?:\s|$)/i.test(trimmed)) return submitCommand('/import', parsed);
+      submitCommand(parsed.kind === 'workflow' ? '/workflow --run ' + parsed.id : trimmed, parsed);
+      return;
     }
 
     if (inputEl) inputEl.value = '';
@@ -3631,7 +3746,8 @@
   function syncFollowupButtonState() {
     if (!ui?.followupSend) return;
     const isInlineStreaming = Boolean(inlineOverlayRun && activeRequestId);
-    ui.followupSend.disabled = Boolean(activeRequestId && !isInlineStreaming);
+    ui.followupInput.placeholder = isInlineStreaming ? 'Type / for commands while WebBrain works…' : 'Ask a follow-up or instruct WebBrain…';
+    ui.followupSend.disabled = Boolean(pendingCommand || (activeRequestId && !isInlineStreaming));
     ui.followupSend.classList.toggle('is-stop', isInlineStreaming);
     const sendLabel = mode === 'act' ? 'Act' : (mode === 'ask' ? 'Ask' : 'Send follow-up');
     const label = isInlineStreaming ? 'Stop generating' : sendLabel;
@@ -3876,7 +3992,7 @@
 
     const barInputTools = document.createElement('div');
     barInputTools.className = 'wb-bar-input-tools';
-    barInputTools.append(attachBtn, micBtn);
+    barInputTools.append(slashButton(barInput), attachBtn, micBtn);
     barForm.append(barMark, barInput, modeSelectWrap, modePill, sendBtn, barInputTools, fileInput);
 
     const barUtilities = document.createElement('div');
@@ -3910,6 +4026,7 @@
 
     const slashMenu = document.createElement('div');
     slashMenu.className = 'wb-slash-menu';
+    slashMenu.id = 'wb-slash-menu';
     slashMenu.setAttribute('role', 'listbox');
     slashMenu.setAttribute('aria-label', 'Slash commands');
     slashMenu.hidden = true;
@@ -3924,7 +4041,7 @@
     barRow.appendChild(barPrism);
     dock.appendChild(barRow);
 
-    // ── State 2: Thinking Capsule (clickable status + Steer / Follow up → Side Panel handoff) ──
+    // ── State 2: Thinking Capsule (open the conversation) ──
     const thinkingStack = document.createElement('div');
     thinkingStack.className = 'wb-thinking-stack';
 
@@ -3936,8 +4053,8 @@
     const thinkingMainBtn = document.createElement('button');
     thinkingMainBtn.type = 'button';
     thinkingMainBtn.className = 'wb-thinking-main';
-    thinkingMainBtn.title = 'Open Side Panel to view live steps, steer, or follow up';
-    thinkingMainBtn.setAttribute('aria-label', 'Open Side Panel to view live steps, steer, or follow up');
+    thinkingMainBtn.title = 'View the conversation';
+    thinkingMainBtn.setAttribute('aria-label', thinkingMainBtn.title);
 
     const brainCanvas = document.createElement('canvas');
     brainAnim = createBrainCanvasController(brainCanvas);
@@ -3949,7 +4066,7 @@
     thinkingStep.textContent = '';
     const thinkingHandoff = document.createElement('span');
     thinkingHandoff.className = 'wb-thinking-handoff';
-    thinkingHandoff.textContent = 'Steer / Follow up ↗';
+    thinkingHandoff.textContent = 'View chat';
 
     thinkingMainBtn.append(brainCanvas, thinkingLabel, thinkingStep, thinkingHandoff);
 
@@ -4096,7 +4213,13 @@
     const followupSend = document.createElement('button');
     followupSend.type = 'submit';
     followupSend.className = 'wb-send-btn wb-followup-send';
-    followupForm.append(followupInput, followupAttachBtn, followupMicBtn, followupModeWrap, followupSend);
+    followupForm.append(followupInput, slashButton(followupInput), followupAttachBtn, followupMicBtn, followupModeWrap, followupSend);
+    for (const input of [barInput, followupInput]) {
+      input.setAttribute('role', 'combobox');
+      input.setAttribute('aria-controls', slashMenu.id);
+      input.setAttribute('aria-autocomplete', 'list');
+      input.setAttribute('aria-expanded', 'false');
+    }
     footer.append(followupAttachRow, followupForm);
 
     card.append(header, bodyEl, footer);
@@ -4211,7 +4334,7 @@
     const openSidePanel = () => handOffToSidePanel();
     sidepanelBtn.addEventListener('click', openSidePanel);
     pinBtn.addEventListener('click', openSidePanel);
-    thinkingMainBtn.addEventListener('click', openSidePanel);
+    thinkingMainBtn.addEventListener('click', showActiveConversation);
     barCloseBtn.addEventListener('click', () => setStage('idle'));
 
     shadow.addEventListener('pointerdown', (e) => {
@@ -4233,10 +4356,8 @@
 
     followupForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (inlineOverlayRun && activeRequestId) {
-        if (e.submitter === followupSend || !followupInput.value.trim()) {
-          abortActiveRun();
-        }
+      if (inlineOverlayRun && activeRequestId && e.submitter === followupSend) {
+        abortActiveRun();
         return;
       }
       submitOverlayPrompt(followupInput, { fromOverlay: true });
@@ -4537,7 +4658,7 @@
       stepCount = 0;
       lastError = '';
       lastAnswer = '';
-      needsPanelHandoffReason = '';
+      clearPrompts();
       shareCreated = null;
       Object.assign(turn, { requestId, answer: '', error: '', streaming: true, recovery: null });
       ui.thinkingLabel.textContent = 'Retrying…';
@@ -4558,38 +4679,516 @@
     focusNoScroll(ui.followupInput);
   }
 
-  function appendOverlayBanners() {
-    if (!ui) return;
-    if (needsPanelHandoffReason) {
-      const banner = document.createElement('div');
-      banner.className = 'wb-handoff-banner';
-      const msg = document.createElement('span');
-      msg.textContent = needsPanelHandoffReason;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'wb-action-pill';
-      btn.textContent = 'Open Side Panel ↗';
-      btn.addEventListener('click', () => {
-        handOffToSidePanel();
-      });
-      banner.append(msg, btn);
-      ui.bodyEl.appendChild(banner);
-    }
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
 
-    if (lastError) {
-      const errBanner = document.createElement('div');
-      errBanner.className = 'wb-error-banner';
-      const msg = document.createElement('span');
-      msg.textContent = lastError;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'wb-action-pill';
-      btn.textContent = 'Side panel ↗';
-      btn.addEventListener('click', () => {
-        handOffToSidePanel();
+  function actionButton(label, onClick, primary = false) {
+    const button = element('button', primary ? 'wb-recovery-retry' : 'wb-action-pill', label);
+    button.type = 'button';
+    button.addEventListener('click', e => {
+      if (e.isTrusted && button.isConnected && stage === 'overlay') onClick();
+    });
+    return button;
+  }
+
+  function editDraft(text) {
+    const field = ui.followupInput;
+    if (field.value && field.value !== text) {
+      showDictationBar({ mode: 'error', text: 'Finish or clear your draft first.', autoHideMs: 3500 });
+    } else {
+      field.value = text;
+      field.setSelectionRange(text.length, text.length);
+    }
+    focusNoScroll(field);
+  }
+
+  function appendError(parent, message, turn) {
+    const banner = element('div', 'wb-error-banner');
+    banner.setAttribute('role', 'alert');
+    banner.append(element('span', '', message));
+    if (turn?.question && turn === overlayTurns.at(-1) && !activeRequestId) {
+      const edit = actionButton('Edit', () => editDraft(turn.question));
+      edit.dataset.editPrompt = '';
+      banner.append(edit);
+    }
+    parent.append(banner);
+  }
+
+  function downloadConversation() {
+    const text = overlayTurns.filter(turn => !turn.command)
+      .map(turn => '## ' + turn.question + '\n\n' + (turn.answer || turn.error || '')).join('\n\n');
+    if (!text) throw Error('There are no chat messages to export yet.');
+    const link = element('a');
+    link.href = URL.createObjectURL(new Blob([text], { type: 'text/markdown' }));
+    link.download = 'webbrain-chat.md';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  }
+
+  function stageCapture(result, fullPage) {
+    const mimeType = /^data:(image\/(?:jpeg|png));base64,/i.exec(result.dataUrl)?.[1];
+    const size = Math.ceil(result.dataUrl.length * 0.75);
+    if (!mimeType || result.redactionUnavailable) throw Error('Could not prepare a private screenshot.');
+    if (size > 16 * 1024 * 1024 || pendingAttachments.length >= 6) {
+      throw Error('Attachment limit reached. Use up to six files and screenshots under 16 MB.');
+    }
+    // Keep the same capture-time privacy data and source tag as the side panel.
+    pendingAttachments.push({
+      kind: 'image', source: 'slash_screenshot', name: 'screenshot.' + mimeType.split('/')[1],
+      mimeType, size, dataUrl: result.dataUrl, capturedAt: Date.now(), fullPage,
+      redactionSnapshotReady: result.redactionSnapshotReady === true,
+      redactionSnapshot: result.redactionSnapshot, captureBounds: result.captureBounds,
+      modelRedactionReady: result.modelRedactionReady === true, modelDataUrl: result.modelDataUrl,
+    });
+    renderAttachmentChips();
+  }
+
+  async function runCommand(turn, extra = {}) {
+    if (pendingCommand || activeRequestId || turn !== overlayTurns.at(-1)) return;
+    pendingCommand = turn;
+    syncFollowupButtonState();
+    turn.answer = 'Working…';
+    turn.error = '';
+    turn.confirmationId = null;
+    turn.schedule = null;
+    const { cmd, payload } = turn.command;
+    const capture = cmd === '/screenshot' || cmd === '/print';
+    if (capture) host.style.setProperty('visibility', 'hidden', 'important');
+    else renderOverlayContent({ scrollToBottom: true });
+    try {
+      if (capture) await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      if (pendingCommand !== turn) return;
+      if (cmd === '/print') {
+        window.print();
+        turn.answer = 'Print dialog opened.';
+      } else if (cmd === '/export') {
+        downloadConversation();
+        turn.answer = 'Chat exported as Markdown.';
+      } else if (cmd === '/prompts') {
+        const rows = (await api.storage.local.get('wbSavedPrompts')).wbSavedPrompts || [];
+        const query = payload.toLowerCase();
+        turn.library = rows.slice(0, 50).filter(row =>
+          typeof row?.name === 'string' && typeof row.text === 'string' && row.text.length <= 8000
+          && (row.name + ' ' + row.text).toLowerCase().includes(query));
+        turn.answer = turn.library.length ? 'Choose a prompt to insert and review.' : 'No matching saved prompts.';
+      } else {
+        const result = await sendBg({ type: 'WB_OVERLAY_COMMAND', requestId: turn.requestId, text: turn.question, ...extra });
+        if (pendingCommand !== turn || turn !== overlayTurns.at(-1)) return;
+        if (result?.confirm && result.confirmationId) {
+          turn.confirmationId = result.confirmationId;
+          turn.answer = result.confirm;
+        } else if (!result?.ok) {
+          throw Error(result?.error || 'The command could not be completed.');
+        } else if (result.action === 'panel') {
+          turn.panelText = turn.question;
+          turn.answer = 'This workflow needs sensitive inputs. Enter them in the side panel.';
+        } else if (turn.command.kind === 'workflow') {
+          const workflow = result.workflow;
+          if (workflow?.id !== turn.command.id) throw Error('Workflow unavailable.');
+          turn.workflow = workflow;
+          turn.answer = 'Run saved workflow “' + workflow.name + '”';
+        } else if (cmd === '/screenshot') {
+          stageCapture(result, !!payload);
+          turn.answer = 'Screenshot attached. Send a follow-up to use it.';
+        } else {
+          turn.answer = result.content || 'Done.';
+          if (cmd === '/compact' && result.prompt) turn.followup = result.prompt;
+        }
+      }
+    } catch (error) {
+      turn.answer = '';
+      turn.error = error.message;
+    } finally {
+      if (capture && !hiddenForToolUse && hostLayerNeeded()) host.style.setProperty('visibility', 'visible', 'important');
+      if (pendingCommand === turn) pendingCommand = null;
+      syncFollowupButtonState();
+    }
+    if (turn !== overlayTurns.at(-1)) return;
+    lastAnswer = turn.answer;
+    lastError = turn.error;
+    if (stage !== 'overlay') return;
+    renderOverlayContent({ scrollToBottom: true });
+    if (turn.followup) void startRun(turn.followup, mode, { fromOverlay: true, attachments: pendingAttachments.slice() });
+    else focusNoScroll(ui.followupInput);
+  }
+
+  function submitCommand(text, command) {
+    if (pendingCommand || activeRequestId) return;
+    // Commands are local transcript entries. Never add results such as
+    // memories or scratch notes to agent history or the share sheet.
+    if (overlayTurns.length) delete overlayTurns.at(-1).panelText;
+    const turn = { requestId: newRequestId(), question: text, command, answer: '', error: command.error || '' };
+    if (command.kind === 'help') {
+      const item = command.command;
+      turn.answer = item ? item.desc + '\n' + [item.value, item.args].filter(Boolean).join(' ')
+        : 'Slash commands\nChoose a command to put it in the composer. Add --help for details.';
+    } else if (command.kind === 'panel') {
+      turn.panelText = text;
+      turn.question = command.cmd;
+      turn.answer = 'This command needs the full WebBrain interface. Review it there before running it.';
+    } else if (command.kind === 'schedule') {
+      turn.schedule = command.payload;
+      turn.answer = 'Schedule a task on this tab';
+    }
+    if (stage === 'bar' && ui.barInput.value && !ui.followupInput.value) {
+      ui.followupInput.value = ui.barInput.value;
+      ui.barInput.value = '';
+    }
+    overlayTurns.push(turn);
+    overlayTurns = overlayTurns.slice(-20);
+    lastQuestion = turn.question;
+    lastAnswer = turn.answer;
+    lastError = turn.error;
+    shareViewOpen = false;
+    shareCreated = null;
+    setStage('overlay');
+    if (command.kind === 'command' || command.kind === 'workflow') void runCommand(turn);
+  }
+
+  function appendCommandControls(parent, turn) {
+    if (turn !== overlayTurns.at(-1) || activeRequestId) return;
+    const controls = element('div', 'wb-command-controls');
+    if (turn.command?.kind === 'help' && !turn.command.command) {
+      for (const cmd of OVERLAY_SLASH_COMMANDS) {
+        const button = actionButton('', () => editDraft(cmd.value + (cmd.acceptsPayload ? ' ' : '')));
+        button.className = 'wb-command-row';
+        button.append(element('code', '', cmd.value), element('span', '', cmd.desc + (cmd.panel ? ' ↗' : '')));
+        controls.append(button);
+      }
+    }
+    for (const row of turn.library || []) {
+      controls.append(actionButton(row.name, () => editDraft(row.text)));
+    }
+    if (turn.confirmationId) {
+      const cancel = actionButton('Cancel', () => {
+        turn.confirmationId = null;
+        turn.answer = lastAnswer = 'Cancelled.';
+        renderOverlayContent({ scrollToBottom: true });
       });
-      errBanner.append(msg, btn);
-      ui.bodyEl.appendChild(errBanner);
+      controls.append(cancel, actionButton('Confirm', () => runCommand(turn, { confirmationId: turn.confirmationId })));
+    }
+    if (turn.panelText) {
+      const button = actionButton('Review in side panel ↗', () => handOffToSidePanel({
+        commandText: turn.panelText, autoSubmit: false,
+      }));
+      button.dataset.overlayPanelCommand = '';
+      controls.append(button);
+    }
+    if (turn.workflow) {
+      const workflow = turn.workflow;
+      const form = element('form', 'wb-schedule wb-workflow');
+      form.autocomplete = 'off';
+      form.addEventListener('submit', e => e.preventDefault());
+      const inputs = workflow.parameters.map(param => {
+        const field = element('input');
+        field.type = 'text';
+        field.maxLength = 10000;
+        field.required = param.required;
+        field.autocomplete = 'off';
+        const label = element('label', '', param.label || param.id);
+        label.append(field);
+        form.append(label);
+        return [param.id, field];
+      });
+      form.append(actionButton('Run workflow', () => {
+        if (attachmentReads || pendingAttachments.length) return showDictationBar({
+          mode: 'error', text: 'Remove attachments before running a workflow.', autoHideMs: 3500,
+        });
+        if (!form.reportValidity()) return;
+        const values = Object.fromEntries(inputs.map(([id, field]) => [id, field.value]));
+        for (const [, field] of inputs) field.value = '';
+        turn.workflow = null;
+        void startRun(turn.question, 'act', {
+          workflowId: workflow.id, workflowParameters: values, workflowUpdatedAt: workflow.updatedAt,
+        });
+      }, true));
+      controls.append(form);
+    }
+    if (turn.schedule != null) {
+      const form = element('form', 'wb-schedule');
+      const task = element('textarea');
+      task.required = true;
+      task.value = turn.schedule;
+      task.setAttribute('aria-label', 'Task');
+      task.placeholder = 'What should WebBrain do?';
+      const delay = element('input');
+      Object.assign(delay, { type: 'number', value: '5', min: '1', max: '10080', required: true });
+      const repeat = element('input');
+      Object.assign(repeat, { type: 'number', min: '1', max: '525600', placeholder: 'Once' });
+      const runMode = element('select');
+      for (const value of ['ask', 'act']) {
+        const option = element('option', '', value === 'ask' ? 'Ask' : 'Act');
+        option.value = value;
+        runMode.append(option);
+      }
+      form.append(task);
+      for (const [name, field] of [['Start in (min)', delay], ['Repeat every (min)', repeat], ['Mode', runMode]]) {
+        const label = element('label', '', name);
+        label.append(field);
+        form.append(label);
+      }
+      const save = actionButton('Schedule', () => {
+        if (!form.reportValidity() || !task.value.trim()) return;
+        turn.question = lastQuestion = '/schedule ' + (task.value.trim().startsWith('--') ? '-- ' : '') + task.value.trim();
+        void runCommand(turn, { schedule: {
+          mode: runMode.value, after_seconds: delay.valueAsNumber * 60,
+          ...(repeat.value ? { interval_minutes: repeat.valueAsNumber } : {}),
+        } });
+      }, true);
+      form.addEventListener('submit', e => e.preventDefault());
+      form.append(save);
+      controls.append(form);
+    }
+    if (controls.childElementCount) parent.append(controls);
+  }
+
+  function clearPrompts() {
+    prompts.clear();
+    clearInterval(promptClock);
+    promptClock = null;
+  }
+
+  function showActiveConversation() {
+    if (!activeRequestId) return;
+    inlineOverlayRun = true;
+    shareViewOpen = false;
+    setStage('overlay');
+  }
+
+  // A choice stays bound to its run and exact card, including while a reply
+  // is in flight. The agent owns timeouts and consumes a choice only once.
+  function handlePromptEvent(type, data) {
+    const ids = { clarify: 'clarifyId', plan_review: 'planId', guard_supervision_notice: 'choiceId', upload_picker: 'pickerId' };
+    if (Object.hasOwn(ids, type) && data[ids[type]]) {
+      const existing = prompts.get(type);
+      if (existing?.data[ids[type]] === data[ids[type]]) return true;
+      prompts.set(type, { type, data, requestId: activeRequestId });
+      showActiveConversation();
+      return true;
+    }
+    const pending = prompts.get('clarify');
+    if (type === 'clarify_timeout_extended' && pending && pending.data.clarifyId === data.clarifyId) {
+      pending.data.deadlineTs = Math.max(pending.data.deadlineTs || 0, Number(data.deadlineTs) || 0);
+      return true;
+    }
+    const resolved = { clarify_auto: 'clarify', plan_resolved: 'plan_review', guard_supervision_resolved: 'guard_supervision_notice' };
+    if (Object.hasOwn(resolved, type)) {
+      const key = resolved[type];
+      const id = ids[key];
+      if (data[id] && prompts.get(key)?.data[id] === data[id]) {
+        prompts.delete(key);
+        if (stage === 'overlay') renderOverlayContent({ scrollToBottom: true });
+      }
+      return true;
+    }
+    return false;
+  }
+
+  function restorePrompts(items) {
+    clearPrompts();
+    for (const item of items || []) handlePromptEvent(item.eventType, item.data || {});
+  }
+
+  async function respondToPrompt(prompt, fields) {
+    const { type, requestId } = prompt;
+    const current = () => activeRequestId === requestId && prompts.get(type) === prompt;
+    if (prompt.sending || !current()) return;
+    prompt.sending = true;
+    for (const control of prompt.card.querySelectorAll('button, textarea')) control.disabled = true;
+    const result = await sendBg({ type: 'WB_OVERLAY_RESPOND', requestId, ...fields });
+    if (!current()) return;
+    if (result?.ok || result?.accepted) {
+      prompts.delete(type);
+      const turn = overlayTurns.find(turn => turn.requestId === requestId);
+      if (turn) turn.statusLabel = 'Continuing…';
+    } else {
+      prompt.sending = false;
+      prompt.error = result?.error || 'The response could not be applied. Check whether this request is still active.';
+    }
+    if (stage === 'overlay') {
+      renderOverlayContent({ scrollToBottom: true });
+      focusNoScroll(ui.followupInput);
+    }
+  }
+
+  function promptContext(data) {
+    const submit = data.submitConfirmation;
+    const mutation = data.mutationConfirmation;
+    const recipient = data.recipientConfirmation;
+    const step = data.unverifiedStepConfirmation;
+    const research = data.researchEscalation;
+    const changed = submit?.changedFields || [];
+    const recipients = recipient?.recipients?.map(({ identity, role }) =>
+      role === 'cc' || role === 'bcc' ? identity + ' (' + role.toUpperCase() + ')' : identity).filter(Boolean);
+    return [
+      data.reason, research?.request && (research.engine || 'ChatGPT') + ' ← ' + research.request,
+      submit?.summary, changed.map(field => (field.label || 'Field') + ': ' + (field.value || '(blank)')).join('\n'),
+      mutation?.item, mutation?.url, mutation?.dialog,
+      recipient?.host, recipients?.length && 'Recipients: ' + recipients.join(', '),
+      recipient?.reason === 'unrequested' && 'Check the recipients. Some were not requested.',
+      recipient?.requested?.length && 'Requested recipients: ' + recipient.requested.join(', '),
+      recipient?.message, step?.contentLabel !== 'hidden' && step?.content,
+      data.downloadReadConfirmation?.url,
+    ].filter(Boolean).join('\n');
+  }
+
+  function clarifyChoices(data) {
+    const choices = [];
+    for (const candidate of data.workflowHealing?.candidates || []) {
+      if (!/^candidate_[0-4]$/.test(candidate.id)) continue;
+      const t = candidate.target || {};
+      choices.push([candidate.id, 'Use ' + [t.role, t.name || t.label || t.ariaLabel || t.placeholder, t.id || t.href].filter(Boolean).join(' · ')]);
+    }
+    const labels = data.modeConfirmation ? { ask: 'Stay in Ask', act: 'Switch to Act', dev: 'Switch to Dev' }
+      : data.permission ? { once: 'Allow once', always: 'Always allow on ' + data.permission.host, deny: 'Don’t allow' }
+      : data.recipientConfirmation ? { once: 'Send once', always: 'Allow all recipients for this task', deny: 'Don’t send' }
+      : data.mutationConfirmation ? { once: 'Delete', deny: 'Don’t delete' }
+      : data.submitConfirmation ? { once: 'Submit once', deny: 'Don’t submit' }
+      : data.workflowHealing ? { deny: 'Keep original' }
+      : data.downloadReadConfirmation ? { once: 'Read once', deny: 'Don’t read' }
+      : data.videoLengthConfirmation ? { once: 'Generate video', deny: 'Cancel' }
+      : data.promptKind !== 'clarify' ? { once: 'Continue once', deny: 'Decline' } : {};
+    for (const value of data.options || []) {
+      if (typeof value === 'string' && value.trim()) choices.push([value, Object.hasOwn(labels, value) ? labels[value] : value]);
+    }
+    return choices;
+  }
+
+  function appendPrompt(prompt) {
+    const { data, type, requestId } = prompt;
+    const card = prompt.card = element('section', 'wb-recovery wb-prompt-card');
+    card.setAttribute('role', 'group');
+    const actions = element('div', 'wb-recovery-actions');
+    const title = element('strong');
+    card.append(title);
+    if (type === 'upload_picker') {
+      title.textContent = 'Choose a file to upload';
+      card.append(element('p', '', 'Select a file up to 25 MB for ' + (data.selector || 'this page') + '.'));
+      const picker = element('input');
+      picker.type = 'file';
+      picker.hidden = true;
+      const error = element('div', 'wb-error-banner');
+      error.setAttribute('role', 'alert');
+      error.hidden = true;
+      const reply = { action: 'upload_picker_response', pickerId: data.pickerId };
+      const choose = actionButton('Choose file…', () => picker.click(), true);
+      picker.addEventListener('change', async e => {
+        if (!e.isTrusted || !picker.isConnected || prompts.get(type) !== prompt || prompt.sending) return;
+        const file = picker.files?.[0];
+        if (!file) return;
+        picker.value = '';
+        choose.disabled = true;
+        error.hidden = true;
+        try {
+          if (!file.size || file.size > 25 * 1024 * 1024) throw Error('Choose a nonempty file up to 25 MB.');
+          const url = await readFileAsDataUrl(file);
+          if (!picker.isConnected) return;
+          await respondToPrompt(prompt, {
+            ...reply, name: file.name, mimeType: file.type, size: file.size, base64: url.slice(url.indexOf(',') + 1),
+          });
+        } catch (err) {
+          error.textContent = err?.message || 'Could not read the file. Choose another file.';
+          error.hidden = false;
+        } finally {
+          choose.disabled = false;
+        }
+      });
+      card.append(picker, error);
+      actions.append(actionButton('Cancel', () => void respondToPrompt(prompt, { ...reply, cancelled: true })), choose);
+    } else if (type === 'plan_review') {
+      title.textContent = 'Review the plan';
+      const plan = element('div', 'wb-plan-text');
+      renderMarkdownSafe(plan, data.markdown || data.verboseMarkdown || '');
+      card.append(plan);
+      const editor = element('textarea');
+      editor.setAttribute('aria-label', 'Edit plan');
+      editor.value = prompt.draft ?? data.markdown ?? data.verboseMarkdown ?? '';
+      editor.addEventListener('input', () => { prompt.draft = editor.value; });
+      const edit = actionButton('Edit', () => {
+        prompt.editing = true;
+        plan.hidden = edit.hidden = true;
+        editor.hidden = false;
+        focusNoScroll(editor);
+      });
+      plan.hidden = edit.hidden = !!prompt.editing;
+      editor.hidden = !prompt.editing;
+      card.append(editor);
+      actions.append(edit);
+      for (const [decision, label] of [['reject', 'Cancel plan'], ['approve', 'Approve']]) {
+        const button = actionButton(label, () => {
+          if (decision === 'approve' && prompt.editing && !editor.value.trim()) return focusNoScroll(editor);
+          void respondToPrompt(prompt, {
+            action: 'plan_response', planId: data.planId, decision,
+            editedText: decision === 'approve' && prompt.editing ? editor.value.trim() : '',
+            markdownMode: data.markdown ? 'compact' : 'verbose',
+          });
+        }, decision === 'approve');
+        button.dataset.planDecision = decision;
+        actions.append(button);
+      }
+    } else if (type === 'guard_supervision_notice') {
+      title.textContent = 'WebBrain paused an action for safety.';
+      card.append(element('p', '', 'This choice applies only to the current run.'));
+      for (const [decision, label] of [['keep', 'Keep guards on'], ['disable', 'Turn off guards for this run']]) {
+        actions.append(actionButton(label, () => void respondToPrompt(prompt, {
+          action: 'guard_supervision_response', choiceId: data.choiceId, decision,
+        })));
+      }
+    } else {
+      title.textContent = data.question || 'WebBrain needs your answer.';
+      const context = promptContext(data);
+      if (context) card.append(element('p', 'wb-prompt-context', context));
+      const answer = (answer, source) => respondToPrompt(prompt, {
+        action: 'clarify_response', clarifyId: data.clarifyId, answer, source,
+      });
+      for (const [value, label] of clarifyChoices(data)) {
+        const option = actionButton(label, () => void answer(value, 'option'));
+        option.dataset.clarifyOption = value;
+        actions.append(option);
+      }
+      if ((!data.promptKind || data.promptKind === 'clarify') && !data.permission && !data.researchEscalation && !data.pendingReconciliation) {
+        const field = element('textarea');
+        field.rows = 2;
+        field.placeholder = actions.childElementCount ? 'Or type a different answer…' : 'Type your answer…';
+        field.setAttribute('aria-label', 'Your answer');
+        field.value = prompt.draft || '';
+        field.addEventListener('input', () => {
+          prompt.draft = field.value;
+          if (!data.deadlineTs || prompt.sending || Date.now() < prompt.nextActivity) return;
+          prompt.nextActivity = Date.now() + Math.min(5000, Math.max(250, data.timeoutSec * 500));
+          void sendBg({ type: 'WB_OVERLAY_RESPOND', requestId, action: 'clarify_input_activity', clarifyId: data.clarifyId });
+        });
+        prompt.field = field;
+        prompt.submit = () => {
+          if (field.value.trim()) void answer(field.value.trim(), 'text');
+          else focusNoScroll(field);
+        };
+        const send = actionButton('Send answer', prompt.submit, true);
+        send.dataset.clarifySend = '';
+        actions.append(field, send);
+      }
+    }
+    card.setAttribute('aria-label', title.textContent);
+    if (data.deadlineTs) {
+      prompt.timer = element('div', 'wb-recovery-note');
+      card.append(prompt.timer);
+    }
+    if (prompt.error) card.append(element('div', 'wb-error-banner', prompt.error));
+    card.append(actions);
+    if (prompt.sending) for (const control of card.querySelectorAll('button, textarea')) control.disabled = true;
+    ui.bodyEl.append(card);
+  }
+
+  function updatePromptTimers() {
+    for (const { timer, type, data } of prompts.values()) {
+      if (!timer) continue;
+      const seconds = Math.max(0, Math.ceil((data.deadlineTs - Date.now()) / 1000));
+      const action = type === 'plan_review' ? 'Plan starts automatically' : data.timeoutAnswer ? 'Automatic answer: ' + data.timeoutAnswer : 'Time remaining';
+      timer.textContent = action + ' · ' + seconds + 's';
     }
   }
 
@@ -4599,7 +5198,10 @@
     liveTurnStatusEl = null;
 
     ui.promptTitle.textContent = lastQuestion || 'WebBrain';
-    ui.shareBtn.hidden = !lastAnswer || Boolean(activeRequestId || overlayTurns.at(-1)?.recovery);
+    ui.shareBtn.hidden = !lastAnswer || Boolean(activeRequestId || overlayTurns.at(-1)?.recovery || overlayTurns.at(-1)?.command);
+    ui.newChatBtn.disabled = !!(activeRequestId || pendingCommand);
+    clearInterval(promptClock);
+    promptClock = null;
     ui.shareBtn.classList.toggle('is-active', shareViewOpen);
     ui.shareBtn.setAttribute('aria-pressed', String(shareViewOpen));
     ui.bodyEl.textContent = '';
@@ -4614,8 +5216,8 @@
       : (lastAnswer ? [{ requestId: 'single', question: lastQuestion, answer: lastAnswer, error: '', streaming: false, statusLabel: '' }] : []);
 
     if (turnsToRender.length === 0) {
-      appendOverlayBanners();
-      if (!lastError && !needsPanelHandoffReason) {
+      if (lastError) appendError(ui.bodyEl, lastError);
+      else {
         const emptyEl = document.createElement('div');
         renderMarkdownSafe(emptyEl, 'No response returned.');
         ui.bodyEl.appendChild(emptyEl);
@@ -4639,7 +5241,10 @@
       const ansEl = document.createElement('div');
       ansEl.className = 'wb-turn-answer';
       const answer = t.answer?.trim();
-      if (answer && answer !== t.recovery?.message?.trim()) renderMarkdownSafe(ansEl, answer);
+      if (t.command) {
+        ansEl.classList.add('wb-command-output');
+        ansEl.textContent = answer || '';
+      } else if (answer && answer !== t.recovery?.message?.trim()) renderMarkdownSafe(ansEl, answer);
       if (t.streaming) {
         const statusRow = document.createElement('div');
         statusRow.className = 'wb-turn-inline-status';
@@ -4653,41 +5258,37 @@
 
         block.appendChild(ansEl);
         liveTurnAnswerEl = ansEl;
+        if (t.error) appendError(block, t.error, t);
       } else {
-        if (!answer && !t.recovery && !t.error && !lastError && !needsPanelHandoffReason) {
+        if (!t.command && !answer && !t.recovery && !t.error && !lastError) {
           renderMarkdownSafe(ansEl, 'No response returned.');
         }
         if (ansEl.hasChildNodes()) block.appendChild(ansEl);
         appendRecovery(block, t);
+        if (t.command) appendCommandControls(block, t);
         if (t.error) {
-          const errBanner = document.createElement('div');
-          errBanner.className = 'wb-error-banner';
-          const msg = document.createElement('span');
-          msg.textContent = t.error;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'wb-action-pill';
-          btn.textContent = 'Side panel ↗';
-          btn.addEventListener('click', () => handOffToSidePanel());
-          errBanner.append(msg, btn);
-          block.appendChild(errBanner);
+          appendError(block, t.error, t);
           if (i === turnsToRender.length - 1) lastTurnHasInlineError = true;
         }
       }
       ui.bodyEl.appendChild(block);
     }
 
-    if (needsPanelHandoffReason || (lastError && !lastTurnHasInlineError)) {
-      const savedErr = lastError;
-      if (lastTurnHasInlineError) lastError = '';
-      appendOverlayBanners();
-      lastError = savedErr;
+    if (lastError && !lastTurnHasInlineError) appendError(ui.bodyEl, lastError);
+    for (const prompt of prompts.values()) appendPrompt(prompt);
+    if ([...prompts.values()].some(prompt => prompt.timer)) {
+      updatePromptTimers();
+      promptClock = setInterval(updatePromptTimers, 500);
     }
 
     // Keep the start of a long first answer visible. Follow-ups and retry
     // prompts should open at the latest turn.
-    if (scrollToBottom && (turnsToRender.length > 1 || turnsToRender[0].recovery || turnsToRender[0].streaming)) {
-      ui.bodyEl.scrollTop = ui.bodyEl.scrollHeight;
+    if (scrollToBottom && (turnsToRender.length > 1 || turnsToRender[0].recovery || turnsToRender[0].streaming || lastError)) {
+      const target = ui.bodyEl.querySelector('.wb-prompt-card') ||
+        (lastError && ui.bodyEl.lastElementChild?.querySelector('.wb-error-banner')) ||
+        (turnsToRender.at(-1)?.command && ui.bodyEl.lastElementChild);
+      if (target) ui.bodyEl.scrollTop += target.getBoundingClientRect().top - ui.bodyEl.getBoundingClientRect().top;
+      else ui.bodyEl.scrollTop = ui.bodyEl.scrollHeight;
     }
   }
 
@@ -4728,7 +5329,7 @@
     startHostThemeObserver();
     showHostLayer();
     host.setAttribute('aria-hidden', 'false');
-    ui.resumeChip.hidden = !lastAnswer || next !== 'bar';
+    ui.resumeChip.hidden = !(lastAnswer || lastError || overlayTurns.length) || next !== 'bar';
     if (next !== 'overlay') {
       shareViewOpen = false;
     }
@@ -4747,7 +5348,7 @@
         if (stage === 'bar') focusNoScroll(ui.barInput);
       });
     } else if (next === 'thinking') {
-      ui.thinkingHandoff.textContent = 'Steer / Follow up ↗';
+      ui.thinkingHandoff.textContent = 'View chat';
       brainAnim?.start();
     } else if (next === 'overlay') {
       brainAnim?.stop();
@@ -4755,9 +5356,10 @@
       renderAttachmentChips();
       syncFollowupButtonState();
       renderOverlayContent({ scrollToBottom: true });
-      focusNoScroll(ui.followupInput);
+      const field = prompts.get('clarify')?.field || ui.followupInput;
+      focusNoScroll(field);
       requestAnimationFrame(() => {
-        if (stage === 'overlay') focusNoScroll(ui.followupInput);
+        if (stage === 'overlay' && field.isConnected) focusNoScroll(field);
       });
     }
   }
@@ -4776,6 +5378,7 @@
 
   function finishRun(requestId, res) {
     if (activeRequestId !== requestId) return;
+    clearPrompts();
     const wasInline = inlineOverlayRun && stage === 'overlay';
     activeRequestId = null;
     inlineOverlayRun = false;
@@ -4808,17 +5411,17 @@
       return;
     }
 
-    needsPanelHandoffReason = '';
     // A terminal null explicitly revokes an earlier live offer. A transport
     // failure can still fall back to the last offer delivered to this turn.
     const recovery = Object.hasOwn(res || {}, 'recovery') ? res.recovery : turn?.recovery;
     if (turn) turn.recovery = recovery;
     hiddenForToolUse = false;
-    if (!recovery && (res?.error || (!res?.content && turn?.error))) {
+    if (!recovery && (res?.error || turn?.error)) {
       lastError = String(res?.error || turn.error);
-      if (streamedBuffer) lastAnswer = streamedBuffer;
+      const partial = res?.content || streamedBuffer;
+      lastAnswer = partial === lastError ? '' : partial;
       if (turn) {
-        turn.answer = streamedBuffer || '';
+        turn.answer = lastAnswer;
         turn.error = lastError;
       }
       if (wasInline) {
@@ -4861,8 +5464,11 @@
   }
 
   async function startRun(text, runMode, options = {}) {
-    if (activeRequestId || recoveryBusy) return;
-    if (overlayTurns.length) overlayTurns.at(-1).recovery = null;
+    if (activeRequestId || recoveryBusy || pendingCommand) return;
+    if (overlayTurns.length) {
+      overlayTurns.at(-1).recovery = null;
+      delete overlayTurns.at(-1).panelText;
+    }
     replacingStream = false;
     ensureSurface();
     stopVoiceDictation();
@@ -4873,7 +5479,8 @@
     const displayQuestion = typeof options.displayQuestion === 'string' && options.displayQuestion.trim()
       ? options.displayQuestion.trim()
       : (text || attachments.map((a) => a?.name).filter(Boolean).join(', ') || 'Attached file');
-    const effectiveMode = resolveEffectiveRunMode(text, runMode);
+    // A mode prefix was consumed exactly once, before reaching this point.
+    const effectiveMode = runMode === 'dev' ? 'dev' : normalizeOverlayMode(runMode, 'auto');
     const stayInline = options.fromOverlay === true
       && stage === 'overlay'
       && (effectiveMode === 'auto' || effectiveMode === 'ask');
@@ -4898,7 +5505,7 @@
     lastQuestion = displayQuestion;
     lastMode = effectiveMode;
     lastError = '';
-    needsPanelHandoffReason = '';
+    clearPrompts();
     shareViewOpen = false;
     shareCreated = null;
     streamedBuffer = '';
@@ -4938,6 +5545,12 @@
       displayQuestion,
       mode: effectiveMode,
       uiMode: mode,
+      ...(options.workflowId ? {
+        workflowId: options.workflowId,
+        workflowUpdatedAt: options.workflowUpdatedAt,
+        workflowParameters: options.workflowParameters,
+      } : {}),
+      ...(options.foreground ? { foreground: true } : {}),
       ...(attachments.length ? { attachments } : {}),
       ...(options.recommendedAction ? { recommendedAction: options.recommendedAction } : {}),
     });
@@ -4946,6 +5559,7 @@
   }
 
   function abortActiveRun() {
+    clearPrompts();
     const req = activeRequestId;
     const wasInline = inlineOverlayRun && stage === 'overlay';
     activeRequestId = null;
@@ -4971,21 +5585,23 @@
   }
 
   function handleAgentUpdate(msg) {
-    if (!msg || (activeRequestId && msg.requestId && msg.requestId !== activeRequestId)) return;
-    // A run handed to the Side Panel is owned there until the panel closes; its events
-    // must not pop plan/clarify cards over the page.
-    if (!activeRequestId) return;
+    if (!activeRequestId || msg?.requestId !== activeRequestId) return;
     const type = msg.eventType;
     const data = msg.data || {};
     const activeTurn = activeRequestId
       ? overlayTurns.find((t) => t.requestId === activeRequestId) || null
       : null;
 
+    if (handlePromptEvent(type, data)) return;
+    if (type === 'steering_applied') {
+      clearPrompts();
+      if (stage === 'overlay') renderOverlayContent();
+    }
     if (type === 'run_mode') {
       const escalated = String(data.mode || '').toLowerCase();
       if (escalated === 'act' || escalated === 'dev') {
         lastMode = escalated;
-        if (inlineOverlayRun && stage === 'overlay') {
+        if (!prompts.size && inlineOverlayRun && stage === 'overlay') {
           retractInlineToThinking(escalated === 'dev' ? 'Opening DevTools…' : 'Acting on page…');
         }
       }
@@ -4995,7 +5611,7 @@
     if (type === 'tool_call' && data.name) {
       stepCount += 1;
       const label = formatToolLabel(data.name);
-      if (inlineOverlayRun && stage === 'overlay' && ACT_RETRACT_TOOLS.has(data.name)) {
+      if (!prompts.size && inlineOverlayRun && stage === 'overlay' && ACT_RETRACT_TOOLS.has(data.name)) {
         retractInlineToThinking(label);
         return;
       }
@@ -5017,8 +5633,15 @@
     } else if (type === 'failure_recovery') {
       if (activeTurn) activeTurn.recovery = data;
     } else if (type === 'error') {
-      if (activeTurn && !activeTurn.recovery) activeTurn.error = data.message || '';
+      if (activeTurn && !activeTurn.recovery && data.message && data.message !== activeTurn.error) {
+        activeTurn.error = data.message;
+        showActiveConversation();
+      }
     } else if (type === 'response_retry') {
+      if (activeTurn?.error) {
+        activeTurn.error = '';
+        if (stage === 'overlay') renderOverlayContent();
+      }
       replacingStream = true;
       if (!data.retainPartial) {
         streamedBuffer = '';
@@ -5042,16 +5665,11 @@
       } else if (ui && stage === 'thinking' && streamedBuffer.trim().length > 20) {
         ui.thinkingLabel.textContent = 'Drafting answer…';
       }
-    } else if (['plan_review', 'clarify', 'guard_choice', 'captcha_gate'].includes(type)) {
-      needsPanelHandoffReason = 'WebBrain needs your review or confirmation to continue this step.';
-      lastAnswer = streamedBuffer || lastAnswer;
-      if (activeTurn) {
-        activeTurn.streaming = false;
-        activeTurn.answer = streamedBuffer || activeTurn.answer;
-      }
-      inlineOverlayRun = false;
-      syncFollowupButtonState();
-      setStage('overlay');
+    } else if (type === 'captcha_gate' || type === 'guard_supervision_notice' || type === 'guard_choice') {
+      const label = String(data.message || (type === 'captcha_gate' ? 'Checking CAPTCHA…' : 'An action was paused for safety.'));
+      if (activeTurn) activeTurn.statusLabel = label;
+      if (liveTurnStatusEl) liveTurnStatusEl.textContent = label;
+      if (stage === 'thinking') ui.thinkingLabel.textContent = label;
     } else if (type === 'warning' && data.message) {
       const label = String(data.message).slice(0, 64);
       if (inlineOverlayRun && stage === 'overlay') {
@@ -5144,7 +5762,18 @@
       }
       if (inSurface) {
         // Window capture keeps page shortcuts out, so keydowns never reach the buttons.
-        if (evtType === 'keydown' && !handleSlashMenuKeydown(e)) handleBarKeydown(e);
+        if (evtType === 'keydown' && !e.isComposing && !handleSlashMenuKeydown(e)) {
+          const enter = e.isTrusted && e.key === 'Enter' && !e.shiftKey;
+          const clarification = prompts.get('clarify');
+          if (enter && clarification?.field && shadow.activeElement === clarification.field) {
+            e.preventDefault();
+            if (!e.repeat) clarification.submit();
+          } else if (enter && activeRequestId && shadow.activeElement === ui.followupInput) {
+            // Implicit form submission would click Stop, even for /progress.
+            e.preventDefault();
+            if (!e.repeat) submitOverlayPrompt(ui.followupInput, { fromOverlay: true });
+          } else handleBarKeydown(e);
+        }
         e.stopImmediatePropagation();
       }
     }, true);
@@ -5191,6 +5820,7 @@
     }
 
     if (msg.type === 'WB_OVERLAY_DISMISS') {
+      clearPrompts();
       activeRequestId = null;
       inlineOverlayRun = false;
       syncFollowupButtonState();
@@ -5222,17 +5852,18 @@
       ui.thinkingLabel.textContent = msg.statusLabel || 'Still working…';
       ui.thinkingStep.textContent = '';
       setStage('thinking');
+      restorePrompts(msg.prompts);
       sendResponse?.({ ok: true });
       return false;
     }
 
     if (msg.type === 'WB_OVERLAY_TOGGLE') {
       hiddenForToolUse = false;
-      if (stage === 'idle') setStage('bar');
+      if (stage === 'idle' && activeRequestId) showActiveConversation();
+      else if (stage === 'idle') setStage('bar');
+      else if (stage === 'overlay' && activeRequestId) retractInlineToThinking('Working…');
       else if (stage === 'bar' || stage === 'overlay') setStage('idle');
-      else if (stage === 'thinking') {
-        handOffToSidePanel();
-      }
+      else if (stage === 'thinking') showActiveConversation();
       sendResponse?.({ ok: true, stage });
       return false;
     }
@@ -5286,7 +5917,7 @@
 
   // On page load (e.g. after navigation during an Act run), restore active overlay state if any.
   sendBg({ type: 'WB_OVERLAY_GET_STATE' }).then((state) => {
-    if (!state?.ok || activeRequestId || !inPageOverlayEnabledPref) return;
+    if (!state?.ok || activeRequestId || pendingCommand || overlayTurns.length || !inPageOverlayEnabledPref) return;
     if (Array.isArray(state.turns) && state.turns.length > 0) {
       overlayTurns = state.turns
         .filter((t) => t && (t.question || t.answer))
@@ -5314,6 +5945,7 @@
       setMode(restoredUiMode);
       ui.thinkingLabel.textContent = state.statusLabel || 'Continuing on this page…';
       setStage('thinking');
+      restorePrompts(state.prompts);
     } else if ((state.lastAnswer || lastError || state.recovery) && state.openOverlay) {
       lastQuestion = state.question || '';
       lastAnswer = state.lastAnswer;

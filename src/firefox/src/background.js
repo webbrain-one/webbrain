@@ -1,4 +1,5 @@
 import { createOverlayRuns } from './overlay-runs.js';
+import { createOverlayCommands } from './overlay-commands.js';
 import { installVoiceCommands } from './voice-commands.js';
 import { registerSelectionSaving } from './ui/saved-selections.js';
 import { getChatHistoryRecord } from './ui/chat-history-store.js';
@@ -2248,12 +2249,37 @@ let firefoxVoiceInputEnabled = true;
 let firefoxDictationEngine = 'tinyasr';
 const activeOverlayTabs = new Set();
 const overlayStateByTab = new Map();
+function isOverlaySender(sender) {
+  return inPageOverlayEnabled && sender?.id === browser.runtime.id && sender.frameId === 0
+    && canUseInPageOverlayUrl(sender.url);
+}
+const overlayCommands = createOverlayCommands({
+  handleMessage, agent, tabs: browser.tabs, windows: browser.windows, runtime: browser.runtime,
+  storage: browser.storage.local, states: overlayStateByTab, active: activeOverlayTabs,
+});
 const overlayRuns = createOverlayRuns({
   tabs: browser.tabs, states: overlayStateByTab, active: activeOverlayTabs, agent,
+  isOverlaySender,
+  getOwner(tabId) {
+    const owner = detachedRunStarts.get(tabId);
+    const snapshot = runUiJournal.get(tabId);
+    return snapshot?.requestId === owner?.requestId && ['running', 'awaiting_plan'].includes(snapshot?.status)
+      ? owner : null;
+  },
+  planResolved(tabId, requestId, data) {
+    sendAgentUpdate(tabId, requestId, 'plan_resolved', data);
+  },
+  clarificationAnswered(tabId, data, answer) {
+    clearPlanReviewAttention(tabId, null, data.clarifyId);
+    if (data.submitConfirmation) recordFormCompletionMemoryCandidate(tabId, answer);
+    else if (data.promptKind === 'clarify' && !data.pendingReconciliation) {
+      recordClarificationMemoryCandidate(tabId, String(data.question || '').slice(0, 600), answer);
+    }
+  },
   assertIdle: assertNoActiveTabRun,
   panelVisible: windowId => !inPageOverlayEnabled || visibleSidebarWindows.has(windowId),
   launch(action, msg, sender) {
-    launchDetachedRun(action, msg, sender);
+    launchDetachedRun(action, msg, sender, true);
     return detachedRunStarts.get(msg.tabId).promise;
   },
 });
@@ -2277,11 +2303,12 @@ async function restoreOverlayAfterPanelClosed(windowId) {
       browser.tabs.sendMessage(tabId, {
         type: 'WB_OVERLAY_RESUME',
         requestId: st.requestId,
+        prompts: overlayRuns.currentPrompts(tabId),
         question: st.question || '',
         mode: st.mode || 'auto',
         uiMode: st.uiMode || st.mode || 'auto',
         statusLabel: st.statusLabel || '',
-      }).catch(() => {});
+      }, { frameId: 0 }).catch(() => {});
     }
   }
 }
@@ -2607,14 +2634,20 @@ browser.runtime.onMessage.addListener((msg, sender) => {
     }).then((resp) => ({ ok: resp.ok }))
       .catch(() => ({ ok: false }));
   }
+  if (msg.type === 'WB_OVERLAY_COMMAND' || msg.type === 'WB_OVERLAY_RESPOND') {
+    if (!isOverlaySender(sender)) return Promise.resolve({ ok: false });
+    if (msg.type === 'WB_OVERLAY_RESPOND') return Promise.resolve(overlayRuns.respond(msg, sender));
+    return overlayCommands(msg, sender).catch(error => ({ ok: false, error: error.message }));
+  }
   if (msg.type === 'WB_OVERLAY_GET_STATE') {
     const tabId = sender?.tab?.id;
-    const state = tabId && sender.frameId === 0 ? overlayStateByTab.get(tabId) : null;
+    const state = overlayRuns.stateForSender(sender);
     const shouldOpenOverlay = state?.openOverlay === true && !state?.handedOffToSidePanel;
     if (state && shouldOpenOverlay) state.openOverlay = false;
     return Promise.resolve({
       ok: true,
-      running: !!(tabId && activeOverlayTabs.has(tabId)),
+      running: !!(state && activeOverlayTabs.has(tabId)),
+      prompts: state ? overlayRuns.currentPrompts(tabId) : [],
       requestId: state?.requestId || null,
       question: state?.question || '',
       mode: state?.mode || 'auto',
@@ -3561,13 +3594,14 @@ function handleGuardSupervisionResponse(msg, sender) {
   return agent.respondToGuardNotice(tabId, { requestId, choiceId, decision });
 }
 
-function launchDetachedRun(action, msg, sender) {
+function launchDetachedRun(action, msg, sender, overlay = false) {
   const tabId = msg.tabId || sender.tab?.id;
   if (!tabId) throw new Error('No tab ID');
   assertNoActiveTabRun(tabId);
   clearDetachedRunFailure(tabId);
   const requestId = String(msg.requestId || `req_${tabId}_${Date.now()}`);
   const entry = { requestId, promise: null, cancelled: false };
+  if (overlay) entry.overlay = true;
   detachedRunStarts.set(tabId, entry);
   const task = Promise.resolve().then(() => {
     const detachedMessage = {
@@ -3576,12 +3610,12 @@ function launchDetachedRun(action, msg, sender) {
       requestId,
       __detachedRunRequestId: requestId,
     };
-    // Only this in-memory message can carry the panel's capability through
+    // Only this in-memory message can carry a manual run's capability through
     // internal dispatch. Reconnect also uses continue_start, without the
     // manual marker. No previous decision follows a new request.
     const manualStart = (action === 'chat' && msg.action === 'chat_start')
       || (action === 'continue' && msg.action === 'continue_start' && msg.manualContinue === true && !msg.recoveryId);
-    if (manualStart && isGuardChoicePanel(sender)
+    if (((manualStart && isGuardChoicePanel(sender)) || (overlay && action === 'chat'))
         && Number.isSafeInteger(tabId) && tabId > 0 && validGuardChoiceId(msg.requestId)
         && !msg.standaloneChat && !msg.workflowId && !msg.contextMenuClaim && !msg.contextMenuClear
         && !msg.sourceGrounding && !msg.selectionAction) {
@@ -3709,7 +3743,7 @@ browser.runtime.onMessage.addListener((msg, sender) => {
  * Central message handler.
  */
 browser.runtime.onMessage.addListener((msg, sender) => {
-  if (msg.target !== 'background') return;
+  if (msg.target !== 'background' || msg.type === 'WB_OVERLAY_COMMAND' || msg.type === 'WB_OVERLAY_RESPOND') return;
 
   return handleMessage(msg, sender).catch(e => ({ error: e.message, quota: e.quota }));
 });
@@ -4234,6 +4268,18 @@ async function handleMessage(msg, sender) {
         if (isWorkflowRun) {
           const workflow = await savedWorkflowStore.get(String(msg.workflowId || ''));
           if (!workflow) throw new Error('Saved workflow not found.');
+          if (detachedRunStarts.get(tabId)?.overlay) {
+            // Preflight is an earlier read. Check it again before any step
+            // runs, even if a required input is used only in a later step.
+            const values = msg.workflowParameters;
+            if (msg.workflowUpdatedAt !== workflow.updatedAt || !values
+                || Object.keys(values).length !== workflow.parameters.length
+                || workflow.parameters.some(({ id, required, sensitive }) => sensitive || !Object.hasOwn(values, id)
+                  || typeof values[id] !== 'string' || values[id].length > 10000
+                  || (required && !values[id]))) {
+              throw new Error('Check the saved workflow and its inputs, then run it again.');
+            }
+          }
           const replay = await agent.replaySavedWorkflow(
             tabId,
             workflow,
