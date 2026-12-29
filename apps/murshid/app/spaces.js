@@ -1,6 +1,6 @@
 'use strict';
 
-// Arc-mode Spaces, Favorites, Pinned tabs (with home URL), Folders, and
+// Profile pins (with home URL), Folders, and
 // 24-hour Auto-Archive. Persisted atomically in <profile>/murshid-spaces.json.
 
 const fs = require('node:fs');
@@ -27,7 +27,6 @@ function defaultState() {
     spaces: [
       { id: 'default', name: 'Personal', icon: '✦', color: '#a87a22' },
     ],
-    favorites: [], // { id, spaceId, title, url, favicon }
     folders: [],   // { id, spaceId, title, collapsed }
     pinned: [],    // { id, spaceId, title, url, homeUrl, favicon, folderId }
     archive: [],   // { id, spaceId, title, url, favicon, archivedAt }
@@ -71,11 +70,21 @@ class SpacesStore {
           icon: typeof s.icon === 'string' && s.icon ? s.icon.slice(0, 4) : '✦',
           color: typeof s.color === 'string' && /^#[0-9a-f]{6}$/i.test(s.color) ? s.color : '#a87a22',
         })),
-        favorites: Array.isArray(raw.favorites) ? raw.favorites.filter((f) => f && f.id && f.url && spaceIds.has(f.spaceId)) : [],
         folders: Array.isArray(raw.folders) ? raw.folders.filter((f) => f && f.id && spaceIds.has(f.spaceId)) : [],
         pinned: Array.isArray(raw.pinned) ? raw.pinned.filter((p) => p && p.id && p.homeUrl && spaceIds.has(p.spaceId)) : [],
         archive: Array.isArray(raw.archive) ? raw.archive.filter((a) => a && a.id && a.url).slice(0, MAX_ARCHIVE) : [],
       };
+      // Older profiles stored favorites separately. Keep existing folder placement
+      // and metadata when the same address is already pinned in any Space.
+      if (Array.isArray(raw.favorites)) {
+        const urls = new Set(this.data.pinned.flatMap(pin => [pin.url, pin.homeUrl]));
+        for (const fav of raw.favorites) {
+          if (!fav || typeof fav.url !== 'string' || !/^https?:\/\//i.test(fav.url) || urls.has(fav.url)) continue;
+          this.pinTab({ ...fav, folderId: null, spaceId: spaceIds.has(fav.spaceId) ? fav.spaceId : activeSpaceId });
+          urls.add(fav.url);
+        }
+        this.scheduleSave();
+      }
     } catch {
       // First run or unreadable file: keep defaults.
     }
@@ -106,10 +115,8 @@ class SpacesStore {
     return {
       activeSpaceId: this.data.activeSpaceId,
       spaces: this.data.spaces.map((s) => ({ ...s })),
-      favorites: this.data.favorites.map((f) => ({ ...f })),
       folders: this.data.folders.map((f) => ({ ...f })),
       pinned: this.data.pinned.map((p) => ({ ...p })),
-      archive: this.data.archive.slice(0, 100).map((a) => ({ ...a })),
     };
   }
 
@@ -158,7 +165,6 @@ class SpacesStore {
     const idx = this.data.spaces.findIndex((s) => s.id === spaceId);
     if (idx === -1) return false;
     this.data.spaces.splice(idx, 1);
-    this.data.favorites = this.data.favorites.filter((f) => f.spaceId !== spaceId);
     this.data.folders = this.data.folders.filter((f) => f.spaceId !== spaceId);
     this.data.pinned = this.data.pinned.filter((p) => p.spaceId !== spaceId);
     if (this.data.activeSpaceId === spaceId) {
@@ -166,33 +172,6 @@ class SpacesStore {
     }
     this.scheduleSave();
     return true;
-  }
-
-  addFavorite({ spaceId, url, title = '', favicon = null }) {
-    if (!url) return null;
-    const targetSpace = this.ensureSpace(spaceId).id;
-    const existing = this.data.favorites.find((f) => f.url === url);
-    if (existing) return existing;
-    const fav = {
-      id: `fav-${randomUUID().slice(0, 8)}`,
-      spaceId: targetSpace,
-      url,
-      title: String(title || url).slice(0, 120),
-      favicon: favicon || null,
-    };
-    this.data.favorites.push(fav);
-    this.scheduleSave();
-    return fav;
-  }
-
-  removeFavorite(id) {
-    const before = this.data.favorites.length;
-    this.data.favorites = this.data.favorites.filter((f) => f.id !== id);
-    if (this.data.favorites.length !== before) {
-      this.scheduleSave();
-      return true;
-    }
-    return false;
   }
 
   createFolder({ spaceId, title = 'New Folder' } = {}) {
@@ -279,7 +258,6 @@ class SpacesStore {
   savedTabFlags(_spaceId, url) {
     return {
       pinned: this.data.pinned.some((p) => p.url === url || p.homeUrl === url),
-      favorite: this.data.favorites.some((f) => f.url === url),
     };
   }
 
@@ -296,6 +274,11 @@ class SpacesStore {
     this.data.archive = [entry, ...this.data.archive.filter((a) => a.url !== url)].slice(0, MAX_ARCHIVE);
     this.scheduleSave();
     return entry;
+  }
+
+  clearArchive() {
+    this.data.archive = [];
+    this.scheduleSave();
   }
 
   removeArchived(id) {
@@ -325,7 +308,7 @@ class SpacesStore {
         const lastActive = Number(tab.lastActiveAt) || 0;
         if (!lastActive || (now - lastActive) < archiveAfterMs) continue;
         const saved = this.savedTabFlags(tab.spaceId, tab.url);
-        if (saved.pinned || saved.favorite) continue;
+        if (saved.pinned) continue;
         expired.push({ win: w, tab });
       }
     }

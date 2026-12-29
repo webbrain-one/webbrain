@@ -163,9 +163,12 @@ server.listen(0, '127.0.0.1', () => {
       // A new Space must not inherit the old page or overwrite it on navigation.
       await w.ui.executeJavaScript("document.getElementById('pin-add').click()");
       await waitFor(() => opened.sleepSnapshot().pinned, 'current URL pinned');
-      await w.ui.executeJavaScript("document.getElementById('lib-archive').click()");
-      assert.equal(await w.ui.executeJavaScript('document.activeElement.id'), 'archive-filter');
-      await w.ui.executeJavaScript("document.getElementById('lib-archive').click()");
+      assert.equal(await w.ui.executeJavaScript("!!document.querySelector('#lib-archive, #favorites-grid')"), false);
+      ctx.commands.run.recentlyClosed(w);
+      const history = w.activeTab;
+      await waitFor(() => !history.wc.isLoading() && history.wc.executeJavaScript("document.getElementById('recently-closed')?.open"), 'recently closed in history');
+      await w.closeTab(history);
+      w.selectTab(opened);
       await w.ui.executeJavaScript("document.getElementById('folder-add').click()");
       await waitFor(() => w.ui.executeJavaScript("!!document.querySelector('.sb-folder-pin:enabled')"), 'folder pin action');
       await w.ui.executeJavaScript("document.querySelector('.sb-folder-pin').click()");
@@ -180,9 +183,9 @@ server.listen(0, '127.0.0.1', () => {
       await enterAddress(base + '/work');
       assert.equal(w.activeTab, work);
       assert.equal(opened.url, base + '/edit');
-      await waitFor(() => w.ui.executeJavaScript("!document.getElementById('fav-add').disabled"), 'favorite available');
-      await w.ui.executeJavaScript("document.getElementById('fav-add').click()");
-      await waitFor(() => work.sleepSnapshot().favorite, 'current URL favorited');
+      await waitFor(() => w.ui.executeJavaScript("!document.getElementById('pin-add').disabled"), 'pin available');
+      await w.ui.executeJavaScript("document.getElementById('pin-add').click()");
+      await waitFor(() => work.sleepSnapshot().pinned, 'current URL pinned');
       w.selectTab(opened);
       ctx.commands.run.toggleSidebar(w);
       w.selectTab(work);
@@ -196,8 +199,8 @@ server.listen(0, '127.0.0.1', () => {
       await waitFor(() => privateArc.ui.executeJavaScript("!!document.querySelector('#today-list .sb-row.active')"), 'private tab visible');
       assert.equal(privateArc.ui.session.isPersistent(), false);
       assert.equal(privateArc.omniPopup.ensure().webContents.session.isPersistent(), false);
-      assert.equal(await privateArc.ui.executeJavaScript("['pin-add', 'fav-add', 'lib-easel'].some(id => document.getElementById(id).checkVisibility())"), false);
-      await privateArc.ui.executeJavaScript("Promise.all(['addFavorite', 'pinActiveTab', 'createFolder'].map(cmd => window.murshidUI.invoke(cmd)))");
+      assert.equal(await privateArc.ui.executeJavaScript("['pin-add', 'lib-easel'].some(id => document.getElementById(id).checkVisibility())"), false);
+      await privateArc.ui.executeJavaScript("Promise.all(['pinActiveTab', 'createFolder'].map(cmd => window.murshidUI.invoke(cmd)))");
       assert.deepEqual(ctx.spaces.snapshot(), spacesBefore, 'private actions must not modify the shared profile');
       privateArc.win.close();
       await waitFor(() => !ctx.windows.includes(privateArc), 'private Arc window closed');

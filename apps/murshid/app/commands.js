@@ -35,6 +35,9 @@ function createCommands(ctx) {
     closeTab: (w) => w && w.closeTab(tabOf(w)),
     closeWindow: (w) => w?.win.close(),
     reopenTab: (w) => w?.reopenClosedTab(),
+    recentlyClosed: (w) => {
+      if (w && !w.incognito) w.addTab({ url: 'murshid://settings/#recently-closed' });
+    },
     nextTab: (w) => w?.cycleTab(1),
     prevTab: (w) => w?.cycleTab(-1),
     selectIndex: (w, n) => w?.selectTabIndex(n),
