@@ -473,6 +473,8 @@ module.exports = {
   'page.easel.new': 'Easel nou',
   'page.easel.addNote': 'Adaugă notă',
   'page.easel.newTabNotes': 'Notițe din fila nouă',
+  'page.easel.notesHint': 'Modificările apar și în fila nouă.',
+  'page.easel.notesError': 'Notițele nu au putut fi salvate.',
   'page.easel.copyNotes': 'Copiază pe panou',
   'page.easel.captureTab': 'Captează fila deschisă',
   'page.easel.captureFailed': 'Nu s-a putut capta o filă. Deschide un site în această fereastră și încearcă din nou.',

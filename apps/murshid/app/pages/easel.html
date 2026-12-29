@@ -13,9 +13,15 @@
   <p class="lede">{{t:page.easel.lede}}</p>
 
   <section id="easel-notes" hidden>
-    <details open>
-      <summary>{{t:page.easel.newTabNotes}}</summary>
-      <div id="easel-notes-text" dir="auto" tabindex="0"></div>
+    <details>
+      <summary id="easel-notes-label">{{t:page.easel.newTabNotes}}</summary>
+      <textarea id="easel-notes-text" dir="auto" rows="2" aria-labelledby="easel-notes-label"
+        aria-describedby="easel-notes-hint"></textarea>
+      <small id="easel-notes-hint">{{t:page.easel.notesHint}}</small>
+      <div id="easel-notes-error" role="alert" class="warn" hidden>
+        {{t:page.easel.notesError}}
+        <button class="button" id="easel-notes-retry" type="button">{{t:page.error.retry}}</button>
+      </div>
     </details>
     <button class="button" id="easel-copy-notes" type="button">{{t:page.easel.copyNotes}}</button>
   </section>

@@ -455,6 +455,8 @@ module.exports = {
   'page.easel.new': 'Yeni Easel',
   'page.easel.addNote': 'Qeyd əlavə et',
   'page.easel.newTabNotes': 'Yeni vərəqin qeydləri',
+  'page.easel.notesHint': 'Dəyişikliklər yeni vərəqdə də görünür.',
+  'page.easel.notesError': 'Qeydləri yadda saxlamaq mümkün olmadı.',
   'page.easel.copyNotes': 'Lövhəyə köçür',
   'page.easel.captureTab': 'Açıq vərəqi çək',
   'page.easel.captureFailed': 'Vərəqin şəklini çəkmək mümkün olmadı. Bu pəncərədə sayt açın və yenidən cəhd edin.',

@@ -468,6 +468,8 @@ module.exports = {
   'page.easel.new': 'Нов Easel',
   'page.easel.addNote': 'Добави бележка',
   'page.easel.newTabNotes': 'Бележки от новия раздел',
+  'page.easel.notesHint': 'Промените се виждат и в новия раздел.',
+  'page.easel.notesError': 'Бележките не можаха да бъдат запазени.',
   'page.easel.copyNotes': 'Копирай на таблото',
   'page.easel.captureTab': 'Зафикси отворен раздел',
   'page.easel.captureFailed': 'Раздел не може да се зафиксира. Отвори сайт в този прозорец и опитай отново.',

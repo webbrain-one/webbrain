@@ -470,6 +470,8 @@ module.exports = {
   'page.easel.new': 'Easel חדש',
   'page.easel.addNote': 'הוסף הערה',
   'page.easel.newTabNotes': 'הערות מהכרטיסייה החדשה',
+  'page.easel.notesHint': 'השינויים מופיעים גם בכרטיסייה החדשה.',
+  'page.easel.notesError': 'שמירת ההערות נכשלה.',
   'page.easel.copyNotes': 'העתקה ללוח',
   'page.easel.captureTab': 'צלם לשונית פתוחה',
   'page.easel.captureFailed': 'צילום הלשונית נכשל. יש לפתוח אתר בחלון הזה ולנסות שוב.',

@@ -455,6 +455,8 @@ module.exports = {
   'page.easel.new': 'Νέο Easel',
   'page.easel.addNote': 'Προσθήκη σημείωσης',
   'page.easel.newTabNotes': 'Σημειώσεις νέας καρτέλας',
+  'page.easel.notesHint': 'Οι αλλαγές εμφανίζονται και στη νέα καρτέλα.',
+  'page.easel.notesError': 'Δεν ήταν δυνατή η αποθήκευση των σημειώσεων.',
   'page.easel.copyNotes': 'Αντιγραφή στον πίνακα',
   'page.easel.captureTab': 'Λήψη ανοιχτής καρτέλας',
   'page.easel.captureFailed': 'Η λήψη της καρτέλας απέτυχε. Ανοίξτε έναν ιστότοπο σε αυτό το παράθυρο και δοκιμάστε ξανά.',
