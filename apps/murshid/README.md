@@ -193,6 +193,10 @@ profile. Saved favorites move to Pinned on first use. Existing pins keep their f
 - **Easels (`<profile>/murshid-easels.json`, `murshid://easel`).** Local
   freeform boards for sticky notes, link cards, captured images, and sketches.
   Choose a unique name to create a board. Changes save automatically.
+  In regular profiles, **New tab notes** shows the current WebBrain scratchpad
+  above the canvas, even after the new tab closes. Edit or clear it on the new
+  tab. **Copy to board** makes an independent, editable card on the selected
+  board. Only that explicit copy is saved with the board.
 
 ## Tabs, Sleeping, Sessions, Peek & Security
 

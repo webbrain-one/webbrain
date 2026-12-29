@@ -454,6 +454,8 @@ module.exports = {
   'page.easel.nameError': 'डिफ़ॉल्ट से अलग और अनोखा नाम चुनें।',
   'page.easel.new': 'नया Easel',
   'page.easel.addNote': 'नोट जोड़ें',
+  'page.easel.newTabNotes': 'नए टैब के नोट्स',
+  'page.easel.copyNotes': 'बोर्ड पर कॉपी करें',
   'page.easel.captureTab': 'खुला टैब कैप्चर करें',
   'page.easel.captureFailed': 'टैब का स्क्रीनशॉट नहीं लिया जा सका। इस विंडो में कोई वेबसाइट खोलें और फिर से कोशिश करें।',
   'page.easel.draw': 'चित्र बनाएँ',

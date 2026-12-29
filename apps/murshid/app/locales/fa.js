@@ -456,6 +456,8 @@ module.exports = {
   'page.easel.nameError': 'نامی یکتا و متفاوت با نام پیش‌فرض انتخاب کنید.',
   'page.easel.new': 'تخته جدید',
   'page.easel.addNote': 'افزودن یادداشت',
+  'page.easel.newTabNotes': 'یادداشت‌های زبانهٔ جدید',
+  'page.easel.copyNotes': 'کپی در تابلو',
   'page.easel.captureTab': 'تصویربرداری از برگه باز',
   'page.easel.captureFailed': 'تصویربرداری از برگه انجام نشد. یک وب‌سایت در این پنجره باز کنید و دوباره تلاش کنید.',
   'page.easel.draw': 'طراحی',

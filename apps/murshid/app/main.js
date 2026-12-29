@@ -48,6 +48,7 @@ const { SessionStore } = require('./session-store');
 const { SpacesStore } = require('./spaces');
 const { BoostsStore, ZAPPER_SCRIPT } = require('./boosts');
 const { EaselsStore } = require('./easels');
+const { watchEaselNotes } = require('./easel-notes');
 const { McpServer } = require('./mcp/server');
 const { Updates } = require('./updates');
 const { ProfileController, focusProfile } = require('./profile-controller');
@@ -150,6 +151,7 @@ const ctx = {
   spaces: null,
   boosts: null,
   easels: null,
+  easelNotes: null,
   sessionStore: null,
   tabSleep: null,
   permissions: null,
@@ -1324,6 +1326,8 @@ function installPageIpc() {
         ctx.boosts?.removeBoost(String(args[0] || ''));
         ctx.refreshAllWindows();
         return true;
+      case 'easelWatchNotes':
+        return watchEaselNotes(ctx, event);
       case 'easelList':
         return ctx.easels?.list() || [];
       case 'easelGet':

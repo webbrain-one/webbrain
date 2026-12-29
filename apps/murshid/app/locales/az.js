@@ -454,6 +454,8 @@ module.exports = {
   'page.easel.nameError': 'Standart addan fərqli, unikal ad seçin.',
   'page.easel.new': 'Yeni Easel',
   'page.easel.addNote': 'Qeyd əlavə et',
+  'page.easel.newTabNotes': 'Yeni vərəqin qeydləri',
+  'page.easel.copyNotes': 'Lövhəyə köçür',
   'page.easel.captureTab': 'Açıq vərəqi çək',
   'page.easel.captureFailed': 'Vərəqin şəklini çəkmək mümkün olmadı. Bu pəncərədə sayt açın və yenidən cəhd edin.',
   'page.easel.draw': 'Çək',
