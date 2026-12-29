@@ -6,6 +6,39 @@ import (
 	"testing"
 )
 
+func TestSpeechEngine(t *testing.T) {
+	for _, tc := range []struct{ file, want string }{
+		{"", TinyASR},
+		{`{"version":2,"voice_model":""}`, TinyASR},
+		{`{"speech_engine":"whisper"}`, Whisper},
+	} {
+		home := t.TempDir()
+		t.Setenv("WBC_HOME", home)
+		path := filepath.Join(home, "companion.json")
+		if tc.file != "" {
+			if err := os.WriteFile(path, []byte(tc.file), 0600); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if engine, err := ReadSpeechEngine(); err != nil || engine != tc.want {
+			t.Fatalf("terminal choice %q: %v", engine, err)
+		}
+		if data, err := os.ReadFile(path); string(data) != tc.file || (tc.file == "" && !os.IsNotExist(err)) {
+			t.Fatal("terminal helper wrote settings")
+		}
+		st, err := Open()
+		if err != nil || st.Get().SpeechEngine != tc.want {
+			t.Fatalf("unexpected app choice for %s: %v", tc.file, err)
+		}
+		if _, err := st.Update(func(s *Settings) { s.SpeechEngine = Whisper }); err != nil {
+			t.Fatal(err)
+		}
+		if engine, err := ReadSpeechEngine(); err != nil || engine != Whisper {
+			t.Fatalf("terminal lost Whisper choice: %q %v", engine, err)
+		}
+	}
+}
+
 func TestPortMigration(t *testing.T) {
 	cases := []struct {
 		file string

@@ -3,7 +3,18 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { chromium, firefox } from 'playwright';
-import { speechDestination, speechHeaders, wav } from '../src/chrome/src/ui/dictation-audio.js';
+import { dictationEngineFor, speechDestination, speechHeaders, wav } from '../src/chrome/src/ui/dictation-audio.js';
+
+test('TinyASR is the default, separate from grants and earlier custom provider choices', () => {
+  const transcriptionModel = { baseUrl: 'https://stt.example', model: 'speech' };
+  assert.equal(dictationEngineFor({}), 'tinyasr');
+  assert.equal(dictationEngineFor({ dictationPermission: speechDestination(null).url }), 'tinyasr');
+  assert.equal(dictationEngineFor({ transcriptionModel }), 'auto');
+  assert.equal(dictationEngineFor({ dictationEngine: 'invalid' }), 'tinyasr');
+  for (const dictationEngine of ['companion', 'auto', 'tinyasr', 'browser']) {
+    assert.equal(dictationEngineFor({ dictationEngine, transcriptionModel }), dictationEngine);
+  }
+});
 
 test('speech credentials stay scoped, malformed overrides fail closed', () => {
   const target = speechDestination({ baseUrl: 'http://localhost:3030', model: 'whisper', apiKey: 'private' });
@@ -36,10 +47,28 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
       'ui/dictation.js', 'ui/dictation-audio.js', 'ui/dictation-worklet.js',
       'ui/dictation-live.js', 'ui/dictation-preview.js',
       'providers/provider-compatibility.js', 'providers/deepseek-config.js',
+      ...(name === 'chrome' ? ['offscreen/dictation-host.js', 'ui/locales/dictation-copy.mjs'] : []),
     ]) {
       const url = '/src/' + name + '/src/' + file;
       modules.set(url, await readFile('.' + url));
     }
+    // Exercise real capture and routing without downloading speech models.
+    modules.set('/src/' + name + '/src/tinyasr/client.js', `
+      export const supportedLanguages = ['tr', 'en'];
+      export async function transcribeTiny(samples, language, signal, progress) {
+        if (!(samples instanceof Float32Array) || samples.length < 1600
+            || !samples.some(value => value > 0.1) || samples.some(value => Math.abs(value) > 1)
+            || stream.active) throw new Error('invalid capture');
+        window.localLanguage = language;
+        window.localSignal = signal;
+        progress({ stage: 'detect' });
+        progress({ stage: 'download', language: 'tr', percent: 54 });
+        await new Promise(resolve => { window.ready = resolve; });
+        progress({ stage: 'transcribe', language: 'tr' });
+        if (window.failure) throw new Error(window.failure);
+        return '  Sesli not  ';
+      }
+    `);
     const server = createServer((req, res) => {
       if (req.url === '/') {
         res.setHeader('Content-Type','text/html');
@@ -143,6 +172,7 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
     // checks that audio is sent *before* the second click.
     await page.evaluate(() => {
       delete data.transcriptionModel;
+      data.dictationEngine = 'auto';
       window.tickets = window.sockets = window.closedSockets = 0;
       window.fetch = async (url, { headers }) => {
         tickets++;
@@ -197,12 +227,13 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
     await hover();
     assert.deepEqual(await counts(), before, 'missing Firefox grant');
     await page.evaluate(() => { window.grants = {}; });
-    for (const override of [{ dictationEngine: 'companion' }, { dictationEngine: 'browser' },
+    for (const override of [{ dictationEngine: null }, { dictationEngine: 'tinyasr' },
+      { dictationEngine: 'companion' }, { dictationEngine: 'browser' },
       { voiceInputEnabled: false }, { strictSecretMode: true }, { transcriptionModel: { model: 'custom' } }]) {
       await page.evaluate(override => Object.assign(data, override), override);
       await hover();
       assert.deepEqual(await counts(), before, JSON.stringify(override));
-      await page.evaluate(key => { delete data[key]; }, Object.keys(override)[0]);
+      await page.evaluate(key => { delete data[key]; data.dictationEngine = 'auto'; }, Object.keys(override)[0]);
     }
     await page.mouse.move(300, 60);
     await page.locator('textarea').focus();
@@ -235,7 +266,7 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
         if (url !== 'http://127.0.0.1:9889/v1/audio/transcriptions' || headers.Authorization
             || headers['X-WebBrain-Device-Id'] || headers['X-WebBrain-Client'] !== 'extension') throw new Error('unexpected destination');
         const wav = new DataView(await body.get('file').arrayBuffer());
-        localRequests.push([body.get('language'), [...body.keys()].sort(), wav.getUint32(24, true)]);
+        localRequests.push([body.get('language'), body.get('model'), [...body.keys()].sort(), wav.getUint32(24, true)]);
         return Response.json({ text: 'offline' });
       };
     });
@@ -248,11 +279,110 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
       await page.waitForFunction(() => !document.querySelector('#mic.listening'));
       const expected = ['tr', 'en', 'yue'].includes(code) ? code : null;
       assert.deepEqual(await page.evaluate(() => localRequests.splice(0)), [
-        [expected, expected ? ['file', 'language'] : ['file'], 16000],
+        [expected, 'whisper-large-v3-turbo', expected ? ['file', 'language', 'model'] : ['file', 'model'], 16000],
       ], 'offline dictation with ' + code);
     }
     assert.deepEqual(await page.evaluate(() => errors), []);
+
+    const beforeBusy = await page.evaluate(() => {
+      window.fetch = async () => Response.json({ model: 'whisper-large-v3-turbo', ready: false, busy: true });
+      return recordings;
+    });
+    await mic.click();
+    await page.waitForFunction(() => errors.length);
+    assert.deepEqual(await page.evaluate(() => errors.splice(0)), ['dictation.busy']);
+    assert.equal(await page.evaluate(() => recordings), beforeBusy, 'busy Companion must not open the microphone');
+
+    // A stale consent handoff or remembered Cloud permission cannot start local
+    // capture. The local run never calls a provider, even on error or cancel.
+    const draft = page.locator('textarea');
+    await draft.fill('Note');
+    const initial = await page.evaluate(() => {
+      delete data.dictationEngine;
+      delete data.transcriptionModel;
+      data.companionDictationLanguage = 'tr';
+      window.fetch = async () => { errors.push('network'); throw new Error('remote'); };
+      window.grants = { data_collection: [] };
+      window.review();
+      return recordings;
+    });
+    assert.equal(await page.evaluate(() => recordings), initial);
+    async function tinyRun() {
+      await mic.click();
+      await page.locator('#mic.listening').waitFor();
+      await page.waitForTimeout(350);
+      await mic.click();
+      await page.waitForFunction(() => document.querySelector('output').textContent.includes('54%'));
+      assert.equal(await page.locator('output').textContent(), 'dictation.download · Türkçe · 54% · Esc');
+      assert.equal(await page.locator('dialog').count(), 0);
+      assert.equal(await page.evaluate(() => stream.active), false);
+    }
+    await tinyRun();
+    assert.equal(await page.evaluate(() => localLanguage), 'auto');
+    await draft.fill('Edited');
+    await page.evaluate(() => ready());
+    await page.waitForFunction(() => document.querySelector('textarea').value === 'Edited Sesli not');
+    await page.evaluate(() => {
+      data.dictationEngine = 'tinyasr';
+      data.tinyasrDictationLanguage = 'en';
+      data.transcriptionModel = { baseUrl: 'https://stt.example', model: 'speech' };
+    });
+    await tinyRun();
+    assert.equal(await page.evaluate(() => localLanguage), 'en');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.evaluate(() => localSignal.aborted), true);
+    await page.evaluate(() => ready());
+    assert.equal(await draft.inputValue(), 'Edited Sesli not');
+    assert.equal(await page.locator('output').isVisible(), false);
+    await tinyRun();
+    await page.evaluate(() => { window.failure = 'tinyasr-download'; ready(); });
+    await page.waitForFunction(() => errors.length);
+    assert.deepEqual(await page.evaluate(() => errors), ['dictation.download_failed']);
+    assert.equal(await draft.inputValue(), 'Edited Sesli not');
+    assert.equal(await page.evaluate(() => sockets), 3);
+    if (name === 'chrome') await checkOffscreenTiny(page);
   });
+}
+
+async function checkOffscreenTiny(page) {
+  await page.evaluate(async () => {
+    delete window.failure;
+    window.events = [];
+    window.chrome ??= {};
+    chrome.runtime = {
+      onMessage: { addListener(listener) {
+        window.send = (action, engine = 'tinyasr') => new Promise(resolve => listener({
+          target: 'offscreen-dictation', engine, action, locale: 'tr', tabId: 123,
+        }, {}, resolve));
+      } },
+      sendMessage: async msg => events.push(msg),
+    };
+    await import('/src/chrome/src/offscreen/dictation-host.js');
+  });
+  const busy = await page.evaluate(async () => {
+    const original = window.fetch;
+    window.fetch = async () => Response.json({ ready: false, busy: true });
+    try { return await send('start', 'companion'); }
+    finally { window.fetch = original; }
+  });
+  assert.equal(busy.code, 'companion_busy');
+  assert.match(busy.error, /meşgul/);
+  for (const cancel of [true, false]) {
+    assert.equal((await page.evaluate(() => { events.length = 0; return send('start'); })).label, 'TinyASR');
+    await page.waitForTimeout(350);
+    await page.evaluate(() => send('stop'));
+    await page.waitForFunction(() => events.some(m => m.label?.includes('54%')));
+    assert.equal(await page.evaluate(() => events.at(-1).label), 'Model indiriliyor… · Türkçe · 54%');
+    if (cancel) await page.evaluate(() => send('cancel'));
+    await page.evaluate(() => ready());
+    const seen = await page.evaluate(() => events);
+    assert.deepEqual(seen.map(m => m.event), [
+      'recording', 'processing', 'progress', 'progress', ...(cancel ? ['cancelled'] : ['progress', 'final']),
+    ]);
+    if (!cancel) assert.equal(seen.at(-1).text, 'Sesli not');
+    assert.equal(await page.evaluate(() => localSignal.aborted), true);
+    assert.equal(await page.evaluate(() => errors.includes('network')), false);
+  }
 }
 
 test('the Companion language stays local even when a custom or Cloud WAV is sent', async t => {

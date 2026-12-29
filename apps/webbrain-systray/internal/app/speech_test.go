@@ -32,6 +32,78 @@ func speechTestApp(t *testing.T) (*App, *gin.Engine) {
 	return a, e
 }
 
+func TestSpeechChoiceRequiresPanelAndInactiveShortcut(t *testing.T) {
+	a, e := speechTestApp(t)
+	key := a.Store.Get().PanelToken
+	request := func(path, body, token string, want int) {
+		t.Helper()
+		method := http.MethodPost
+		if path == "engine" {
+			method = http.MethodPatch
+		}
+		r := httptest.NewRequest(method, "http://127.0.0.1:8327/companion/api/speech/"+path, strings.NewReader(body))
+		r.RemoteAddr = "127.0.0.1:52000"
+		r.Header.Set("Content-Type", "application/json")
+		r.Header.Set("X-Companion-Key", token)
+		w := httptest.NewRecorder()
+		e.ServeHTTP(w, r)
+		if w.Code != want {
+			t.Fatalf("%s: got %d %s, want %d", path, w.Code, w.Body.String(), want)
+		}
+	}
+	const whisper = `{"engine":"whisper"}`
+	if status := a.Snapshot().Speech; status.Engine != settings.TinyASR || !status.NativeReady() || status.Ready || status.TinyFiles {
+		t.Fatalf("unexpected default: %+v", status)
+	}
+	for _, path := range []string{"engine", "tiny/remove", "tiny/cancel"} {
+		request(path, whisper, a.Store.Get().APIKey, http.StatusUnauthorized)
+	}
+	request("engine", `{"engine":"cloud"}`, key, http.StatusBadRequest)
+	ctx, stop := context.WithCancel(t.Context())
+	a.voice.active = &voiceSession{ctx: ctx, stop: stop}
+	request("engine", whisper, key, http.StatusConflict)
+	for _, path := range []string{"install", "cuda/install", "cuda/remove", "tiny/remove", "remove"} {
+		request(path, "", key, http.StatusConflict)
+	}
+	if a.Speech.Busy() || !a.voiceStatus().Enabled {
+		t.Fatal("blocked changes must leave the shortcut armed and the installer idle")
+	}
+	a.disableVoice()
+	if ctx.Err() == nil || a.voiceStatus().Enabled {
+		t.Fatal("the shortcut must remain stoppable")
+	}
+	request("engine", whisper, key, http.StatusOK)
+	if status := a.Snapshot().Speech; status.Engine != settings.Whisper || status.NativeReady() || status.HasFiles || status.TinyFiles {
+		t.Fatalf("selection should not download either engine: %+v", status)
+	}
+	if got, err := settings.ReadSpeechEngine(); err != nil || got != settings.Whisper {
+		t.Fatalf("terminal settings: %q %v", got, err)
+	}
+	request("engine", `{"engine":"tinyasr"}`, key, http.StatusOK)
+	request("tiny/cancel", "", key, http.StatusOK)
+	request("tiny/remove", "", key, http.StatusOK)
+}
+
+func TestExtensionSpeechReadiness(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		status speech.Status
+		busy   bool
+	}{
+		{"idle", speech.Status{Ready: true}, false},
+		{"Whisper preview", speech.Status{Ready: true, Running: true}, false},
+		{"TinyASR preparation or recording", speech.Status{Ready: true, Running: true, TinyRunning: true}, true},
+		{"Whisper install", speech.Status{Installing: true}, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			response := extensionSpeechStatus(tc.status)
+			if response["ready"] != !tc.busy || (response["busy"] == true) != tc.busy {
+				t.Fatalf("unexpected extension status: %v", response)
+			}
+		})
+	}
+}
+
 func TestSpeechRoutes(t *testing.T) {
 	a, e := speechTestApp(t)
 	if _, err := a.Store.Update(func(s *settings.Settings) { s.Network = true }); err != nil {
@@ -77,7 +149,7 @@ func TestSpeechRoutes(t *testing.T) {
 				t.Fatal(err)
 			}
 			detect, advertised := status["detectLanguage"]
-			if status["ready"] != false || advertised != speech.CanDetectLanguage || (advertised && detect != true) {
+			if status["ready"] != false || status["model"] != speech.Model || status["engine"] != nil || advertised != speech.CanDetectLanguage || (advertised && detect != true) {
 				t.Errorf("unexpected speech status: %s", w.Body.String())
 			}
 		}

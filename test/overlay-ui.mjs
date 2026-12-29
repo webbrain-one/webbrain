@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, firefox } from 'playwright';
+import { dictationEngineFor } from '../src/chrome/src/ui/dictation-audio.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -1622,12 +1623,12 @@ test('in-page overlay setting defaults to enabled and sidepanel hydrates overlay
   const chromeBg = readFileSync(chromeBgPath, 'utf8');
   assert.match(
     chromeBg,
-    /const ownsActive = activeOverlayDictationTab === tabId;[\s\S]*?if\s*\(!ownsActive && !ownsPending\)/,
+    /const ownsActive = activeOverlayDictationTab === tabId;[\s\S]*?if\s*\(!ownsActive && !ownsPending && activeOverlayDictationTab != null\)/,
     'Non-owning tabs must not cancel another tab’s active offscreen dictation',
   );
   assert.match(
     chromeBg,
-    /if\s*\(op === 'stop' \|\| \(op === 'toggle' && activeOverlayDictationTab === tabId\)\)\s*\{\s*if\s*\(activeOverlayDictationTab !== tabId\)/,
+    /if\s*\(op === 'stop' \|\| \(op === 'toggle' && activeOverlayDictationTab === tabId\)\)\s*\{\s*if\s*\(activeOverlayDictationTab != null && activeOverlayDictationTab !== tabId\)/,
     'Non-owning tabs must not stop another tab’s active offscreen dictation',
   );
 
@@ -1655,7 +1656,7 @@ test('background offscreen dictation scopes stop/cancel to owning tab and notifi
   const offscreenCalls = [];
   const tabMessages = [];
   let offscreenActiveTab = null;
-  let listener;
+  let listener, settingsChanged, tabRemoved;
 
   const chromeMock = {
     runtime: {
@@ -1698,6 +1699,7 @@ test('background offscreen dictation scopes stop/cancel to owning tab and notifi
       hasDocument: async () => true,
     },
     storage: {
+      onChanged: { addListener(fn) { settingsChanged = fn; } },
       local: {
         get: async () => ({ voiceInputEnabled: true, dictationEngine: 'companion', providers: {} }),
       },
@@ -1705,25 +1707,26 @@ test('background offscreen dictation scopes stop/cancel to owning tab and notifi
   };
 
   const buildListener = new Function(
-    'chrome', 'ensureOffscreen', 'openMicPermissionPopupFromBackground', 'providerManager', 'overlayStateByTab', 'activeOverlayTabs',
+    'dictationEngineFor', 'chrome', 'ensureOffscreen', 'openMicPermissionPopupFromBackground', 'providerManager', 'overlayStateByTab', 'activeOverlayTabs', 'onTabRemoved',
     `
-      let activeOverlayDictationTab = null;
-      let pendingOverlayDictationTab = null;
-      let overlayDictationSeq = 0;
+      ${bgSrc.slice(bgSrc.indexOf('let activeOverlayDictationTab'), bgSrc.indexOf('function openMicPermissionPopupFromBackground'))}
+      onTabRemoved(cancelOverlayDictationForTab);
       return function handleMessage(msg, sender, sendResponse) {
         ${handlerBody}
         return false;
       };
     `,
   );
-  listener = buildListener(
-    chromeMock,
+  const newWorker = () => buildListener(
+    dictationEngineFor, chromeMock,
     async () => {},
     async () => false,
     { init: async () => {}, getAll: () => ({}) },
     new Map(),
     new Set(),
+    fn => { tabRemoved = fn; },
   );
+  listener = newWorker();
 
   const sendFromTab = (tabId, msg) => new Promise((resolve) => {
     listener(msg, { tab: { id: tabId }, frameId: 0 }, (res) => resolve(res));
@@ -1761,6 +1764,46 @@ test('background offscreen dictation scopes stop/cancel to owning tab and notifi
   assert.equal(stopOwnerB.ok, true);
   assert.equal(stopOwnerB.state, 'processing');
   assert.ok(offscreenCalls.some((c) => c.action === 'stop' && c.tabId === 202));
+
+  // The default route carries no provider config or device identifiers.
+  chromeMock.storage.local.get = async () => ({ wbLocale: 'en', tinyasrDictationLanguage: 'tr' });
+  assert.equal((await sendFromTab(303, { type: 'WB_OVERLAY_DICTATION' })).ok, true);
+  assert.deepEqual(offscreenCalls.at(-1), {
+    target: 'offscreen-dictation', action: 'start', tabId: 303,
+    engine: 'tinyasr', tinyasrLanguage: 'tr', locale: 'en',
+  });
+  chromeMock.storage.local.get = async () => ({
+    dictationEngine: 'tinyasr', transcriptionModel: { apiKey: 'private' }, wbLocale: 'en', tinyasrDictationLanguage: 'tr',
+  });
+  assert.equal((await sendFromTab(404, { type: 'WB_OVERLAY_DICTATION' })).ok, true);
+  assert.deepEqual(offscreenCalls.at(-1), { ...offscreenCalls.at(-2), tabId: 404 });
+
+  settingsChanged({ dictationEngine: { newValue: 'auto' } }, 'local');
+  assert.equal(offscreenCalls.at(-1).action, 'cancel', 'changing engines stops the old recording');
+  assert.equal(offscreenActiveTab, null);
+
+  // A long preview-free local recording can outlive the MV3 service worker.
+  // Restart just the background listener, retaining the offscreen session.
+  const start = { type: 'WB_OVERLAY_DICTATION', op: 'toggle' };
+  for (const op of ['stop', 'cancel']) {
+    assert.equal((await sendFromTab(404, start)).state, 'recording');
+    listener = newWorker();
+    const control = { type: 'WB_OVERLAY_DICTATION', op, tabId: 404 };
+    assert.equal((await sendFromTab(505, control)).ignored, true, 'use the sender tab even after restart');
+    assert.equal(offscreenActiveTab, 404);
+    const result = await sendFromTab(404, control);
+    assert.equal(result.ok, true);
+    assert.equal(offscreenCalls.at(-1).action, op);
+    assert.equal(offscreenCalls.at(-1).tabId, 404);
+    if (op === 'stop') assert.equal(result.state, 'processing');
+    else assert.equal(offscreenActiveTab, null);
+  }
+  await sendFromTab(404, start);
+  listener = newWorker();
+  await tabRemoved(505);
+  assert.equal(offscreenActiveTab, 404);
+  await tabRemoved(404);
+  assert.equal(offscreenActiveTab, null, 'closing the owner tab must release the microphone after restart');
 });
 
 test('Chrome waits for an explicit side panel click and reviews each dictation handoff once', async () => {
@@ -1768,13 +1811,13 @@ test('Chrome waits for an explicit side panel click and reviews each dictation h
   const panel = readFileSync(path.join(root, 'src/chrome/src/ui/sidepanel.js'), 'utf8');
   const states = new Map(), active = new Set([5]), messages = [];
   let visible = false, rejectOpening = true, opens = 0, delayOpen = false, finishOpen;
-  const listener = new Function('chrome', 'overlayStateByTab', 'activeOverlayTabs', 'sidePanelPresence', 'openSidePanelSynchronously', `
+  const listener = new Function('dictationEngineFor', 'chrome', 'overlayStateByTab', 'activeOverlayTabs', 'sidePanelPresence', 'openSidePanelSynchronously', `
     let activeOverlayDictationTab, pendingOverlayDictationTab, overlayDictationSeq = 0;
     return function(msg, sender, sendResponse) {
       ${bg.slice(bg.indexOf("if (msg.type === 'WB_OVERLAY_DICTATION')"), bg.indexOf("if (msg.type === 'WB_OVERLAY_CREATE_SHARE')"))}
     };
-  `)({
-    storage: { local: { get: async () => ({}) } },
+  `)(dictationEngineFor, {
+    storage: { local: { get: async () => ({ dictationEngine: 'auto' }) } },
     runtime: { sendMessage: async m => messages.push(m) },
   }, states, active, { isVisibleInWindow: () => visible }, async () => {
     opens++;

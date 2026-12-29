@@ -11,6 +11,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"github.com/esokullu/webbrain-systray/internal/settings"
 	"github.com/esokullu/webbrain-systray/internal/speech"
 	"github.com/esokullu/webbrain-systray/internal/tray"
 	"golang.org/x/sys/unix"
@@ -80,8 +81,13 @@ func TerminalDictation(ctx context.Context, in *os.File, out, status io.Writer) 
 	if !lineEditor(fd) || pendingKey(fd, 0) {
 		return errors.New("use the dictation shortcut at a local zsh prompt")
 	}
+	choice, err := settings.ReadSpeechEngine()
+	if err != nil {
+		return err
+	}
 	engine := speech.New(ctx, func() {})
-	if !engine.Status().Ready {
+	native := engine.Native(choice)
+	if !native.Ready() {
 		return errors.New("install Whisper in Companion under Models → Offline dictation")
 	}
 	// The initial model verification can take long enough for a cancellation.
@@ -91,7 +97,9 @@ func TerminalDictation(ctx context.Context, in *os.File, out, status io.Writer) 
 	defer engine.CloseIdleWorker()
 	pcm, err := tray.RecordTerminal(ctx, func(recording context.Context) error {
 		fmt.Fprintln(status, "WebBrain listening · Space to finish · Esc to cancel")
-		go engine.Prepare(recording)
+		if choice == settings.Whisper {
+			go native.Prepare(recording)
+		}
 		return finishOnSpace(recording, fd)
 	})
 	if err != nil {
@@ -101,15 +109,41 @@ func TerminalDictation(ctx context.Context, in *os.File, out, status io.Writer) 
 	if wav == nil {
 		return errors.New("no speech detected")
 	}
-	fmt.Fprintln(status, "Transcribing on this Mac…")
-	ctx, cancel := context.WithTimeout(ctx, time.Minute)
+	expires := time.Now().Add(time.Minute)
+	ctx, cancel := context.WithTimeout(ctx, native.Timeout(time.Minute))
 	defer cancel()
-	text, err := engine.Transcribe(ctx, wav, "auto")
-	if err != nil {
-		return errors.New("local transcription failed")
+	if choice == settings.TinyASR {
+		fmt.Fprintln(status, "Transcribing on this Mac · TinyASR downloads new languages on first use · Esc to cancel")
+		go func() {
+			tick := time.NewTicker(50 * time.Millisecond)
+			defer tick.Stop()
+			for {
+				select {
+				case <-ctx.Done():
+					return
+				case <-tick.C:
+					if !lineEditor(fd) || pendingKey(fd, 0) {
+						cancel()
+						return
+					}
+				}
+			}
+		}()
+	} else {
+		fmt.Fprintln(status, "Transcribing on this Mac…")
 	}
+	text, err := native.Transcribe(ctx, wav, "auto")
 	if ctx.Err() != nil || !lineEditor(fd) || pendingKey(fd, 0) {
 		return errClipCancelled
+	}
+	if err != nil {
+		if choice == settings.TinyASR {
+			return err
+		}
+		return errors.New("local transcription failed")
+	}
+	if !time.Now().Before(expires) {
+		return errors.New("dictation expired. Try again")
 	}
 	text, err = terminalText(text)
 	if err != nil {

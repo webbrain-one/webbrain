@@ -17,6 +17,7 @@ import (
 	"unsafe"
 
 	"github.com/esokullu/webbrain-systray/internal/app"
+	"github.com/esokullu/webbrain-systray/internal/settings"
 	"github.com/esokullu/webbrain-systray/internal/speech"
 	"github.com/esokullu/webbrain-systray/internal/tray"
 	"github.com/esokullu/webbrain-systray/internal/windictation"
@@ -98,9 +99,14 @@ func dictateAtPrompt(ctx context.Context, marker string) error {
 	active := func() bool { return activePrompt(window, marker) && !heldKey(0x1b) }
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
+	choice, err := settings.ReadSpeechEngine()
+	if err != nil {
+		return err
+	}
 	engine := speech.New(ctx, func() {})
 	defer engine.CloseIdleWorker()
-	if !engine.Status().Ready {
+	native := engine.Native(choice)
+	if !native.Ready() {
 		return speech.ErrMissing
 	}
 
@@ -139,10 +145,12 @@ func dictateAtPrompt(ctx context.Context, marker string) error {
 	done := make(chan error, 1)
 	var line string
 	go func(released <-chan struct{}) {
-		go engine.Prepare(ctx)
+		if choice == settings.Whisper {
+			go native.Prepare(ctx)
+		}
 		pcm, err := tray.RecordDictation(ctx, released)
 		if err == nil {
-			err = app.LocalDictation(ctx, pcm, engine.Transcribe, func(_ context.Context, text string) error {
+			err = app.LocalDictation(ctx, pcm, native.Transcribe, func(_ context.Context, text string) error {
 				if !windictation.Literal(text) {
 					return windictation.ErrText
 				}
@@ -152,15 +160,18 @@ func dictateAtPrompt(ctx context.Context, marker string) error {
 		}
 		done <- err
 	}(release)
-	var expires time.Time
+	var expires, cancelBy time.Time
 	for {
 		select {
 		case err := <-done:
 			if err != nil {
 				return err
 			}
-			if ctx.Err() != nil || !active() || !time.Now().Before(expires) {
+			if ctx.Err() != nil || !active() {
 				return context.Canceled
+			}
+			if !time.Now().Before(expires) {
+				return errors.New("dictation expired. Try again")
 			}
 			// An ASCII frame also survives Windows PowerShell 5.1 code pages.
 			_, err = fmt.Fprint(os.Stdout, "WB1:"+base64.StdEncoding.EncodeToString([]byte(line)))
@@ -173,12 +184,14 @@ func dictateAtPrompt(ctx context.Context, marker string) error {
 			}
 			return ctx.Err()
 		case <-tick.C:
-			if !active() || (!expires.IsZero() && !time.Now().Before(expires)) {
+			if !active() || (!cancelBy.IsZero() && !time.Now().Before(cancelBy)) {
 				cancel()
 				continue
 			}
 			if release != nil && !heldKey(0x11) {
-				expires = time.Now().Add(15 * time.Second)
+				released := time.Now()
+				expires = released.Add(15 * time.Second)
+				cancelBy = released.Add(native.Timeout(15 * time.Second))
 				close(release)
 				release = nil
 			}

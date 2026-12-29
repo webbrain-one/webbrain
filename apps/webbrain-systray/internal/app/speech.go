@@ -8,6 +8,7 @@ import (
 	"regexp"
 
 	"github.com/esokullu/webbrain-systray/internal/access"
+	"github.com/esokullu/webbrain-systray/internal/settings"
 	"github.com/esokullu/webbrain-systray/internal/speech"
 	"github.com/gin-gonic/gin"
 )
@@ -27,15 +28,25 @@ func guardExtension(c *gin.Context) {
 	c.Next()
 }
 
+// Keep the Whisper model's installation state in the panel, but don't
+// invite a browser to record while TinyASR owns the shared manager. A
+// Whisper preview must still allow the final request for that recording.
+func extensionSpeechStatus(s speech.Status) gin.H {
+	busy := s.TinyRunning || s.Installing
+	status := gin.H{"ready": s.Ready && !busy, "model": s.Model, "prepare": speech.CanPrepare}
+	if busy {
+		status["busy"] = true
+	}
+	if speech.CanDetectLanguage {
+		status["detectLanguage"] = true
+	}
+	return status
+}
+
 func (a *App) speechRoutes(e *gin.Engine, panel *gin.RouterGroup) {
 	speechAPI := e.Group("/v1/audio", access.Local, guardExtension)
 	speechAPI.GET("/status", func(c *gin.Context) {
-		s := a.Speech.Status()
-		status := gin.H{"ready": s.Ready, "model": s.Model, "prepare": speech.CanPrepare}
-		if speech.CanDetectLanguage {
-			status["detectLanguage"] = true
-		}
-		c.JSON(http.StatusOK, status)
+		c.JSON(http.StatusOK, extensionSpeechStatus(a.Speech.Status()))
 	})
 	speechAPI.POST("/prepare", func(c *gin.Context) {
 		if c.Request.ContentLength != 0 {
@@ -45,12 +56,51 @@ func (a *App) speechRoutes(e *gin.Engine, panel *gin.RouterGroup) {
 		writePreviewHint(c, a.Speech.Prepare(c.Request.Context()))
 	})
 	speechAPI.POST("/transcriptions", a.transcribe)
+	panel.PATCH("/speech/engine", func(c *gin.Context) {
+		var req struct {
+			Engine string `json:"engine"`
+		}
+		if c.ShouldBindJSON(&req) != nil || (req.Engine != settings.TinyASR && req.Engine != settings.Whisper) {
+			fail(c, http.StatusBadRequest, errors.New("unknown offline dictation engine"))
+			return
+		}
+		a.voice.setup.Lock()
+		defer a.voice.setup.Unlock()
+		if a.voiceStatus().Enabled || a.Speech.Busy() {
+			fail(c, http.StatusConflict, speech.ErrBusy)
+			return
+		}
+		if _, err := a.Store.Update(func(s *settings.Settings) { s.SpeechEngine = req.Engine }); err != nil {
+			fail(c, http.StatusInternalServerError, err)
+			return
+		}
+		a.changed()
+		c.JSON(http.StatusOK, gin.H{"ok": true})
+	})
+	panel.POST("/speech/cancel", func(c *gin.Context) {
+		a.Speech.Cancel()
+		c.JSON(http.StatusOK, gin.H{"ok": true})
+	})
+	panel.POST("/speech/tiny/cancel", func(c *gin.Context) {
+		a.Speech.CancelTiny()
+		c.JSON(http.StatusOK, gin.H{"ok": true})
+	})
+	// Installs and shortcut activation must be mutually exclusive in
+	// either order. The manager reserves the installer before returning.
 	for path, action := range map[string]func() error{
 		"/speech/install":      a.Speech.Install,
 		"/speech/cuda/install": a.Speech.InstallCUDA,
 		"/speech/cuda/remove":  a.Speech.RemoveCUDA,
+		"/speech/remove":       a.Speech.Remove,
+		"/speech/tiny/remove":  a.Speech.RemoveTiny,
 	} {
 		panel.POST(path, func(c *gin.Context) {
+			a.voice.setup.Lock()
+			defer a.voice.setup.Unlock()
+			if a.voiceStatus().Enabled {
+				fail(c, http.StatusConflict, speech.ErrBusy)
+				return
+			}
 			if err := action(); err != nil {
 				fail(c, http.StatusConflict, err)
 				return
@@ -58,20 +108,6 @@ func (a *App) speechRoutes(e *gin.Engine, panel *gin.RouterGroup) {
 			c.JSON(http.StatusOK, gin.H{"ok": true})
 		})
 	}
-	panel.POST("/speech/cancel", func(c *gin.Context) {
-		a.Speech.Cancel()
-		c.JSON(http.StatusOK, gin.H{"ok": true})
-	})
-	panel.POST("/speech/remove", func(c *gin.Context) {
-		if a.voiceStatus().Enabled {
-			a.disableVoice()
-		}
-		if err := a.Speech.Remove(); err != nil {
-			fail(c, http.StatusConflict, err)
-			return
-		}
-		c.JSON(http.StatusOK, gin.H{"ok": true})
-	})
 }
 
 // Only successful prepare and detection requests can hint at the current

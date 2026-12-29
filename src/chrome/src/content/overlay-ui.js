@@ -2984,14 +2984,14 @@
   }
 
   function handleDictationEvent(msg) {
-    if (!ui) return;
+    if (!ui || offscreenDictationState === 'idle') return;
     const ev = msg.event;
     if (ev === 'recording') {
       offscreenDictationState = 'recording';
-      setMicActiveVisual(true, `Stop (${msg.label || 'Whisper'})`);
+      setMicActiveVisual(true, `Stop (${msg.label || 'TinyASR'})`);
       showDictationBar({
         mode: 'recording',
-        text: `${msg.label || 'Whisper'} · listening…`,
+        text: `${msg.label || 'TinyASR'} · listening…`,
         buttons: [
           {
             label: 'Stop',
@@ -3012,6 +3012,11 @@
       if (previewText) {
         ui.dictationText.textContent = previewText;
       }
+      return;
+    }
+    if (ev === 'progress') {
+      // Keep the cancel button (and keyboard focus) stable during downloads.
+      if (offscreenDictationState === 'processing') ui.dictationText.textContent = msg.label;
       return;
     }
     if (ev === 'processing') {
@@ -3157,7 +3162,7 @@
     }
 
     if (res.state === 'recording') {
-      handleDictationEvent({ event: 'recording', label: res.label || 'Whisper' });
+      handleDictationEvent({ event: 'recording', label: res.label || 'TinyASR' });
     }
   }
 

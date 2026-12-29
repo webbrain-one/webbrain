@@ -123,7 +123,8 @@ async function installFixture({ language, prepare, detectLanguage, spoofStatus }
     }
     // A transport may still deliver an answer after cancellation.
     const language = body.get('language');
-    if ([...body.keys()].sort().join(',') !== (language ? 'file,language' : 'file')) {
+    if (body.get('model') !== 'whisper-large-v3-turbo'
+        || [...body.keys()].sort().join(',') !== (language ? 'file,language,model' : 'file,model')) {
       errors.push('unexpected multipart fields');
     }
     const result = await new Promise(resolve => uploads.push({ final, signal, resolve, language, id, kind, samples: pcm.length }));

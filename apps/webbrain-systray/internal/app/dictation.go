@@ -7,7 +7,7 @@ import (
 	"unicode"
 )
 
-// Only the original Whisper transcript can opt into literal insertion. A
+// Only the original local transcript can opt into literal insertion. A
 // classifier returning "desktop" still enters the normal vision workflow.
 func resolveSpokenCommand(ctx context.Context, transcript string, interpret func(context.Context, string) (string, error)) (voiceCommand, error) {
 	if err := ctx.Err(); err != nil {

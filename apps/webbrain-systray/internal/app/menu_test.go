@@ -10,6 +10,7 @@ import (
 	"github.com/esokullu/webbrain-systray/internal/compass"
 	"github.com/esokullu/webbrain-systray/internal/i18n"
 	"github.com/esokullu/webbrain-systray/internal/quota"
+	"github.com/esokullu/webbrain-systray/internal/settings"
 	"github.com/esokullu/webbrain-systray/internal/tray"
 )
 
@@ -158,6 +159,11 @@ func TestVoiceMenu(t *testing.T) {
 				t.Fatal("no global shortcut support")
 			}
 			s.Voice.Available = true
+			s.Speech.Engine = settings.TinyASR
+			if tiny := items(); len(tiny) != 2 || tiny[0].Title != i18n.T("voice_start") {
+				t.Fatal("TinyASR should be available before a Whisper installation")
+			}
+			s.Speech.Engine = settings.Whisper
 			setup := items()
 			if len(setup) != 1 || setup[0].Title != i18n.T("voice_setup") {
 				t.Fatal("missing Whisper setup")

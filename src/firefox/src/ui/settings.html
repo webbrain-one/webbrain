@@ -263,17 +263,23 @@
         <div class="field">
           <label for="dictation-engine" data-i18n="st.display.voice_input.label"></label>
           <select id="dictation-engine" style="max-width:100%">
-            <option value="auto" data-i18n="dictation.auto"></option>
+            <option value="tinyasr" data-i18n="dictation.tiny">TinyASR</option>
             <option value="companion" data-i18n="dictation.companion">WebBrain Companion · Whisper (offline)</option>
+            <option value="auto" data-i18n="dictation.auto"></option>
             <option value="browser">Web Speech API</option>
           </select>
           <p class="setting-desc" data-i18n="st.speech.shortcut.desc"></p>
         </div>
         <div class="field" hidden>
-          <label for="companion-dictation-language" data-i18n="sp.btn.language"></label>
-          <select id="companion-dictation-language" style="max-width:100%">
+          <label for="dictation-language" data-i18n="sp.btn.language"></label>
+          <select id="dictation-language" style="max-width:100%">
             <option value="auto" data-i18n="st.providers.compat.value.auto"></option>
           </select>
+        </div>
+        <div id="dictation-tiny" hidden>
+          <p class="setting-desc" data-i18n="dictation.tiny_info"></p>
+          <button type="button" class="btn-secondary" id="dictation-clear-models" data-i18n="dictation.clear_models"></button>
+          <span role="status" id="dictation-cache-status"></span>
         </div>
         <p class="setting-desc" id="dictation-install" data-i18n="dictation.install" hidden></p>
         <button type="button" class="btn-secondary" id="dictation-revoke" data-i18n="dictation.revoke" hidden></button>

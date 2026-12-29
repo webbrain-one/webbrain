@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/esokullu/webbrain-systray/internal/i18n"
+	"github.com/esokullu/webbrain-systray/internal/tinyasr"
 )
 
 // LocalDictation has no command interpreter, preconnection, browser,
@@ -26,6 +27,12 @@ func LocalDictation(ctx context.Context, pcm []byte,
 	}
 	if err != nil {
 		// Avoid copying arbitrary process output into the status HUD or panel.
+		switch err {
+		case tinyasr.ErrSilence:
+			return errors.New(i18n.T("dictation_quiet"))
+		case tinyasr.ErrLanguage, tinyasr.ErrDownload:
+			return err
+		}
 		return errors.New(i18n.T("dictation_failed"))
 	}
 	text = strings.TrimSpace(text)

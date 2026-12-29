@@ -1,6 +1,9 @@
 import { createLiveConnection } from './dictation-live.js';
 import { createOfflinePreview } from './dictation-preview.js';
-import { capture, localSpeech, MAX_SECONDS, speechDestination, transcribe } from './dictation-audio.js';
+import {
+  capture, dictationEngineFor, localSpeech, MAX_SECONDS, speechDestination,
+  tinyError, tinyProgress, tinySpeech, transcribe, watchTranscription,
+} from './dictation-audio.js';
 
 const audioTypes = ['personallyIdentifyingInfo', 'personalCommunications'];
 
@@ -80,7 +83,7 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
       'dictationEngine', 'dictationPermission', 'strictSecretMode']);
     const target = speechDestination(null);
     if (!eligible() || stored.voiceInputEnabled === false || stored.strictSecretMode
-        || stored.transcriptionModel || (stored.dictationEngine && stored.dictationEngine !== 'auto')
+        || stored.transcriptionModel || dictationEngineFor(stored) !== 'auto'
         || stored.dictationPermission !== target.url || await needsAudioGrant(api)) return;
     if (!eligible()) return;
     target.device = await device();
@@ -133,6 +136,7 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
   function fail(session, error) {
     if (session !== active) return;
     cancel();
+    if (session.target?.tiny && session.state === 'processing') return report(tinyError(error, t));
     const code = /^HTTP [0-9]{3}$/.test(error?.message) ? error.message : t('st.tab.speech');
     report(error?.name === 'NotAllowedError' ? t('sp.mic.permission_denied')
       : t('sp.record.transcribe_failed', { error: code }));
@@ -142,10 +146,9 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
     if (session !== active || session.state !== 'recording') return;
     session.state = 'processing';
     session.preview?.stop();
-    clearTimeout(session.timeout);
     status.textContent = t('st.providers.loading');
     mic.title = t('sp.plan.cancel');
-    session.timeout = setTimeout(() => fail(session), session.target.local ? 150000 : 45000);
+    watchTranscription(session, fail);
     try {
       await session.source.flush();
       releaseMicrophone(session);
@@ -168,19 +171,29 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
 
   async function start(session) {
     const { signal } = session;
-    const stored = await api.storage.local.get(['transcriptionModel', 'voiceInputEnabled', 'dictationEngine']);
+    const stored = await api.storage.local.get([
+      'transcriptionModel', 'voiceInputEnabled', 'dictationEngine', 'tinyasrDictationLanguage',
+    ]);
     signal.throwIfAborted();
-    if (stored.voiceInputEnabled === false || stored.dictationEngine === 'browser') return cancel();
+    const engine = dictationEngineFor(stored);
+    if (stored.voiceInputEnabled === false || engine === 'browser') return cancel();
+    // A queued remote-consent review must never start a local recording.
+    if (session.review && engine !== 'auto') return cancel();
     let target;
-    if (stored.dictationEngine === 'companion') {
-      if (session.review) return cancel();
+    if (engine === 'tinyasr') {
+      target = tinySpeech(stored.tinyasrDictationLanguage, progress => {
+        if (session !== active) return;
+        watchTranscription(session, fail);
+        status.textContent = tinyProgress(progress, t) + ' · Esc';
+      });
+    } else if (engine === 'companion') {
       const { providers, companionDictationLanguage } = await api.storage.local.get(['providers', 'companionDictationLanguage']);
       try {
         target = await localSpeech(providers?.webbrain_companion?.baseUrl, signal, companionDictationLanguage);
-      } catch {
+      } catch (error) {
         if (signal.aborted) return;
         cancel();
-        report(t('dictation.install'));
+        report(t(error?.message === 'companion-busy' ? 'dictation.busy' : 'dictation.install'));
         return;
       }
     } else {
@@ -229,7 +242,7 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
       status.textContent = '● ' + text;
       status.scrollTop = status.scrollHeight;
     };
-    if (target.local) {
+    if (target.local && !target.tiny) {
       session.preview = createOfflinePreview(target, signal, showPreview);
       for (const chunk of session.chunks) session.preview.send(chunk);
     } else if (target.cloud) {

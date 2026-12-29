@@ -1,5 +1,5 @@
-// Package speech installs and runs an optional, offline transcription engine.
-// Installation is only requested by the authenticated Companion panel.
+// Package speech manages local dictation. Whisper installation is explicit.
+// Native TinyASR downloads only on voice activation or local dictation.
 package speech
 
 import (
@@ -15,6 +15,7 @@ import (
 
 	"github.com/esokullu/webbrain-systray/internal/download"
 	"github.com/esokullu/webbrain-systray/internal/paths"
+	"github.com/esokullu/webbrain-systray/internal/tinyasr"
 )
 
 const (
@@ -74,6 +75,12 @@ func modelPath() string { return filepath.Join(dir(), modelFile) }
 func ready() bool       { return runtimeReady() && verified.Valid(modelPath(), modelBytes, modelSHA) }
 
 type Status struct {
+	// Ready, Model and the installation fields describe the extension's
+	// explicit Whisper endpoint even when native dictation uses TinyASR.
+	Engine         string            `json:"engine"`
+	TinyFiles      bool              `json:"tiny_files"`
+	TinyRunning    bool              `json:"tiny_running"`
+	TinyError      string            `json:"tiny_error,omitempty"`
 	Ready          bool              `json:"ready"`
 	Model          string            `json:"model"`
 	Installing     bool              `json:"installing"`
@@ -126,10 +133,14 @@ type Manager struct {
 	cudaInstalling bool
 	cudaFailure    string
 	worker         *worker
+	tiny           tinyEngine
+	tinyCancel     context.CancelFunc
+	tinyPreparing  *tinyPreparation
+	tinyError      string
 }
 
 func New(ctx context.Context, changed func()) *Manager {
-	return &Manager{parent: ctx, changed: changed}
+	return &Manager{parent: ctx, changed: changed, tiny: &tinyasr.Engine{}}
 }
 func (m *Manager) Busy() bool {
 	m.mu.Lock()
@@ -141,6 +152,7 @@ func (m *Manager) Status() Status {
 	defer m.mu.Unlock()
 	_, err := os.Stat(dir())
 	return Status{Ready: m.cancel == nil && m.failure == "" && ready(), Model: Model, Installing: m.cancel != nil, Running: m.running,
+		TinyFiles: m.tiny.HasFiles(), TinyRunning: m.tinyCancel != nil, TinyError: m.tinyError,
 		CUDAInstalled: cudaReady(), CUDAInstalling: m.cudaInstalling, CUDABytes: cudaAsset.bytes, CUDAError: m.cudaFailure,
 		DownloadBytes: modelBytes + runtimeAsset().bytes, HasFiles: err == nil, Progress: m.progress, Error: m.failure}
 }

@@ -2245,7 +2245,7 @@ browser.tabs.onRemoved.addListener((tabId) => {
 const IN_PAGE_OVERLAY_SETTING_KEY = 'inPageOverlayEnabled';
 let inPageOverlayEnabled = true;
 let firefoxVoiceInputEnabled = true;
-let firefoxDictationEngine = 'auto';
+let firefoxDictationEngine = 'tinyasr';
 const activeOverlayTabs = new Set();
 const overlayStateByTab = new Map();
 const overlayRuns = createOverlayRuns({
@@ -2331,7 +2331,7 @@ browser.runtime.onConnect.addListener((port) => {
 browser.storage.local.get([IN_PAGE_OVERLAY_SETTING_KEY, 'voiceInputEnabled', 'dictationEngine']).then((stored) => {
   inPageOverlayEnabled = stored?.[IN_PAGE_OVERLAY_SETTING_KEY] !== false;
   firefoxVoiceInputEnabled = stored?.voiceInputEnabled !== false;
-  firefoxDictationEngine = String(stored?.dictationEngine || 'auto');
+  firefoxDictationEngine = String(stored?.dictationEngine || 'tinyasr');
 }).catch(() => {});
 
 browser.storage.onChanged.addListener((changes, areaName) => {
@@ -2340,7 +2340,7 @@ browser.storage.onChanged.addListener((changes, areaName) => {
     firefoxVoiceInputEnabled = changes.voiceInputEnabled?.newValue !== false;
   }
   if (Object.prototype.hasOwnProperty.call(changes, 'dictationEngine')) {
-    firefoxDictationEngine = String(changes.dictationEngine?.newValue || 'auto');
+    firefoxDictationEngine = String(changes.dictationEngine?.newValue || 'tinyasr');
   }
   if (!Object.prototype.hasOwnProperty.call(changes, IN_PAGE_OVERLAY_SETTING_KEY)) return;
   inPageOverlayEnabled = changes[IN_PAGE_OVERLAY_SETTING_KEY]?.newValue !== false;

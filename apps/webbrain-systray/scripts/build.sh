@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
-# Builds WebBrain Companion for Windows, macOS and Linux from any host
-# (everything is pure Go: CGO_ENABLED=0). Packages land in dist/.
+# Cross-build WebBrain Companion for Windows, macOS and Linux into dist/.
 #
 #   VERSION=0.5.0 ./scripts/build.sh
+#
+# CI provides TINYASR_WORKERS_DIR/<goos>-<goarch>/tinyasr-worker[.exe]
+# for macOS and Windows targets. Without it, local Go builds use bundled WebAssembly.
 #
 # Optional: RCODESIGN=/path/to/rcodesign ad-hoc signs the macOS app bundle
 # on Linux (on macOS the system codesign is used instead).
 # Optional: SIGN_WINDOWS is a shell command that signs the file "$1" in place
-# (Authenticode), run for both executables and the installer, e.g.
+# (Authenticode), run for each executable and the installer, e.g.
 #   SIGN_WINDOWS='osslsigncode sign -pkcs12 cert.p12 -readpass pass.txt \
 #     -t http://timestamp.digicert.com -in "$1" -out "$1.signed" && mv "$1.signed" "$1"'
 # The Windows installer needs makensis (NSIS 3, apt install nsis).
@@ -23,6 +25,25 @@ STAGE="$DIST/.stage"
 NAME="WebBrain-Companion-$VERSION"
 LDFLAGS="-s -w -X main.version=$VERSION"
 export CGO_ENABLED=0
+workers=""
+win_workers=""
+if [ -n "${TINYASR_WORKERS_DIR:-}" ]; then
+  workers=$(cd "$TINYASR_WORKERS_DIR" && pwd)
+  for arch in amd64 arm64; do
+    for worker in "windows-$arch/tinyasr-worker.exe" "darwin-$arch/tinyasr-worker"; do
+      if [ ! -s "$workers/$worker" ]; then
+        echo "Missing TinyASR worker: $workers/$worker" >&2
+        exit 1
+      fi
+    done
+  done
+  win_workers="$STAGE/win"
+elif [[ "${GITHUB_REF:-}" == refs/tags/systray-v* ]]; then
+  echo "Companion releases require TINYASR_WORKERS_DIR" >&2
+  exit 1
+else
+  echo "Warning: no native TinyASR workers supplied. Using the slower WebAssembly fallback." >&2
+fi
 cd "$ROOT"
 
 rm -rf "$STAGE"
@@ -38,7 +59,11 @@ go run github.com/tc-hib/go-winres@v0.3.3 simply \
 
 build() { # goos goarch out [extra ldflags] [package]
   echo "==> $1/$2 ${5:-.}"
-  GOOS="$1" GOARCH="$2" go build -trimpath -ldflags "$LDFLAGS ${4:-}" -o "$3" "${5:-.}"
+  local flags="$LDFLAGS ${4:-}"
+  if [ -n "$workers" ] && [ "$1" != linux ]; then
+    flags+=" -X github.com/esokullu/webbrain-systray/internal/tinyasr.packaged=1"
+  fi
+  GOOS="$1" GOARCH="$2" go build -trimpath -ldflags "$flags" -o "$3" "${5:-.}"
 }
 
 sign_windows() {
@@ -48,15 +73,28 @@ sign_windows() {
   fi
 }
 
+sign_macos_binary() {
+  if command -v codesign >/dev/null 2>&1; then
+    codesign --force -s - "$1"
+  elif [ -n "${RCODESIGN:-}" ]; then
+    "$RCODESIGN" sign "$1" >/dev/null
+  fi
+}
+
 mkdir -p "$STAGE/win"
 for arch in amd64 arm64; do
   build windows "$arch" "$STAGE/win/WebBrainCompanion-$arch.exe" "-H windowsgui"
   sign_windows "$STAGE/win/WebBrainCompanion-$arch.exe"
+  if [ -n "$workers" ]; then
+    cp "$workers/windows-$arch/tinyasr-worker.exe" "$win_workers/tinyasr-worker-$arch.exe"
+    sign_windows "$win_workers/tinyasr-worker-$arch.exe"
+  fi
 done
 echo "==> Windows installer"
 makensis -V2 -INPUTCHARSET UTF8 \
   -DVERSION="$VERSION" -DNUMVER="$NUMVER" \
   -DSRC_X64="$STAGE/win/WebBrainCompanion-amd64.exe" -DSRC_ARM64="$STAGE/win/WebBrainCompanion-arm64.exe" \
+  -DWORKER_DIR="$win_workers" -DNOTICES="$ROOT/THIRD_PARTY_NOTICES.md" \
   -DICON="$ROOT/assets/icons/app.ico" -DLICENSE="$ROOT/LICENSE" -DREADME="$ROOT/README.md" \
   -DOUTFILE="$DIST/$NAME-windows-setup.exe" \
   packaging/windows/installer.nsi
@@ -68,8 +106,14 @@ build darwin arm64 "$STAGE/mac/companion-arm64"
 build darwin amd64 "$STAGE/mac/companion-amd64"
 APP="$STAGE/mac/WebBrain Companion.app"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-go run github.com/randall77/makefat@v0.0.0-20260406194835-1b91746796b7 "$APP/Contents/MacOS/WebBrain Companion" "$STAGE/mac/companion-arm64" "$STAGE/mac/companion-amd64"
+makefat=github.com/randall77/makefat@v0.0.0-20260406194835-1b91746796b7
+go run "$makefat" "$APP/Contents/MacOS/WebBrain Companion" "$STAGE/mac/companion-arm64" "$STAGE/mac/companion-amd64"
 chmod +x "$APP/Contents/MacOS/WebBrain Companion"
+if [ -n "$workers" ]; then
+  helper="$APP/Contents/MacOS/tinyasr-worker"
+  go run "$makefat" "$helper" "$workers/darwin-arm64/tinyasr-worker" "$workers/darwin-amd64/tinyasr-worker"
+  sign_macos_binary "$helper"
+fi
 sed "s/__VERSION__/$VERSION/g" packaging/macos/Info.plist > "$APP/Contents/Info.plist"
 cp assets/icons/app.icns "$APP/Contents/Resources/app.icns"
 cp packaging/macos/dictation.zsh "$APP/Contents/Resources/dictation.zsh"
@@ -81,8 +125,8 @@ elif [ -n "${RCODESIGN:-}" ]; then
 else
   echo "   (not signed: set RCODESIGN or build on macOS)"
 fi
-cp README.md LICENSE "$STAGE/mac/"
-(cd "$STAGE/mac" && rm -f "$DIST/$NAME-macos-universal.zip" && zip -qry "$DIST/$NAME-macos-universal.zip" "WebBrain Companion.app" README.md LICENSE)
+cp README.md LICENSE THIRD_PARTY_NOTICES.md "$STAGE/mac/"
+(cd "$STAGE/mac" && rm -f "$DIST/$NAME-macos-universal.zip" && zip -qry "$DIST/$NAME-macos-universal.zip" "WebBrain Companion.app" README.md LICENSE THIRD_PARTY_NOTICES.md)
 
 for arch in amd64 arm64; do
   label=$([ "$arch" = amd64 ] && echo x64 || echo arm64)
@@ -91,7 +135,7 @@ for arch in amd64 arm64; do
   build linux "$arch" "$dir/webbrain-companion"
   cp packaging/linux/webbrain-companion.desktop "$dir/"
   cp assets/icons/app-256.png "$dir/webbrain-companion.png"
-  cp README.md LICENSE "$dir/"
+  cp README.md LICENSE THIRD_PARTY_NOTICES.md "$dir/"
   tar -C "$STAGE/linux-$label" -czf "$DIST/$NAME-linux-$label.tar.gz" webbrain-companion
 done
 
@@ -105,14 +149,14 @@ for arch in amd64 arm64; do
   cp packaging/windows/Enable-WebBrainDictation.ps1 "$dir/"
   build windows "$arch" "$dir/wbc.exe" "" ./cmd/wbc
   sign_windows "$dir/wbc.exe"
-  archive="$DIST/$NAME-cli-windows-$label.zip"
-  (cd "$dir" && rm -f "$archive" && zip -q "$archive" wbc.exe Enable-WebBrainDictation.ps1 CLI.md LICENSE THIRD_PARTY_NOTICES.md)
-  build darwin "$arch" "$dir/wbc" "" ./cmd/wbc
-  if command -v codesign >/dev/null 2>&1; then
-    codesign --force -s - "$dir/wbc"
-  elif [ -n "${RCODESIGN:-}" ]; then
-    "$RCODESIGN" sign "$dir/wbc" >/dev/null
+  # Only the Windows CLI implements terminal dictation.
+  if [ -n "$workers" ]; then
+    cp "$win_workers/tinyasr-worker-$arch.exe" "$dir/tinyasr-worker.exe"
   fi
+  archive="$DIST/$NAME-cli-windows-$label.zip"
+  (cd "$dir" && rm -f "$archive" && zip -q "$archive" wbc.exe ${win_workers:+tinyasr-worker.exe} Enable-WebBrainDictation.ps1 CLI.md LICENSE THIRD_PARTY_NOTICES.md)
+  build darwin "$arch" "$dir/wbc" "" ./cmd/wbc
+  sign_macos_binary "$dir/wbc"
   tar -C "$dir" -czf "$DIST/$NAME-cli-macos-$label.tar.gz" wbc CLI.md LICENSE THIRD_PARTY_NOTICES.md
   build linux "$arch" "$dir/wbc" "" ./cmd/wbc
   tar -C "$dir" -czf "$DIST/$NAME-cli-linux-$label.tar.gz" wbc CLI.md LICENSE THIRD_PARTY_NOTICES.md

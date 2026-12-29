@@ -23,6 +23,11 @@ const DefaultPort = 8327
 
 const legacyDefaultPort = 8317
 
+const (
+	TinyASR = "tinyasr"
+	Whisper = "whisper"
+)
+
 // Version 2 moved the default port off 8317. Version 3 persists both voice
 // model choices, including an explicit empty string for Off.
 const settingsVersion = 3
@@ -72,6 +77,8 @@ type Settings struct {
 	// with the API key. Off by default: 127.0.0.1 only.
 	Network  bool   `json:"network,omitempty"`
 	VoiceKey string `json:"voice_key,omitempty"`
+	// Native voice and terminal dictation only. Browser clients select their own provider.
+	SpeechEngine string `json:"speech_engine"`
 	// Empty disables each model independently. Saving a model never enables
 	// the microphone shortcut, which only runs for the current session.
 	VoiceModel          string   `json:"voice_model"`
@@ -126,7 +133,7 @@ func NewAPIKey() string { return "wb-" + randomHex(20) }
 func Open() (*Store, error) {
 	// Default only absent fields. Decoding over these values preserves Off
 	// and custom choices independently, even on an older settings file.
-	defaults := Settings{VoiceModel: compass.ModelID, VoiceVisionModel: compass.ModelID}
+	defaults := Settings{SpeechEngine: TinyASR, VoiceModel: compass.ModelID, VoiceVisionModel: compass.ModelID}
 	st := &Store{path: paths.Settings(), s: defaults}
 	data, err := os.ReadFile(st.path)
 	switch {
@@ -141,6 +148,10 @@ func Open() (*Store, error) {
 		return nil, err
 	}
 	changed := false
+	if st.s.SpeechEngine != TinyASR && st.s.SpeechEngine != Whisper {
+		st.s.SpeechEngine = TinyASR
+		changed = true
+	}
 	if st.s.Version < settingsVersion {
 		if st.s.Version < 2 && st.s.Port == legacyDefaultPort {
 			st.s.Port = DefaultPort
@@ -182,6 +193,28 @@ func Open() (*Store, error) {
 		}
 	}
 	return st, nil
+}
+
+// ReadSpeechEngine is for isolated terminal helpers. Never initialize accounts,
+// create credentials or write back settings alongside the running desktop app.
+func ReadSpeechEngine() (string, error) {
+	var pref struct {
+		Engine string `json:"speech_engine"`
+	}
+	data, err := os.ReadFile(paths.Settings())
+	if errors.Is(err, os.ErrNotExist) {
+		return TinyASR, nil
+	}
+	if err != nil || json.Unmarshal(data, &pref) != nil {
+		return "", errors.New("could not read the offline dictation setting")
+	}
+	if pref.Engine == "" {
+		return TinyASR, nil
+	}
+	if pref.Engine != TinyASR && pref.Engine != Whisper {
+		return "", errors.New("unknown offline dictation engine")
+	}
+	return pref.Engine, nil
 }
 
 // Get returns a copy of the current settings.
