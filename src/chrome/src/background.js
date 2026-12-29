@@ -1,4 +1,5 @@
 import { createOverlayRuns } from './overlay-runs.js';
+import { dictationEngineFor } from './ui/dictation-audio.js';
 import { installVoiceCommands } from './voice-commands.js';
 import { registerSelectionSaving } from './ui/saved-selections.js';
 import { getChatHistoryRecord } from './ui/chat-history-store.js';
@@ -3101,6 +3102,17 @@ let activeOverlayDictationTab = null;
 let pendingOverlayDictationTab = null;
 let overlayDictationSeq = 0;
 
+// Offscreen documents cannot subscribe to storage changes themselves. Stop
+// pending permission flows and live capture before a changed route can send.
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'local') return;
+  if (!changes.dictationEngine && !changes.transcriptionModel && !changes.voiceInputEnabled
+      && !(changes.dictationPermission && !changes.dictationPermission.newValue)) return;
+  overlayDictationSeq += 1;
+  pendingOverlayDictationTab = activeOverlayDictationTab = null;
+  chrome.runtime.sendMessage({ target: 'offscreen-dictation', action: 'cancel' }).catch(() => {});
+});
+
 function openMicPermissionPopupFromBackground() {
   return new Promise((resolve) => {
     let popupId = null;
@@ -3296,7 +3308,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     (async () => {
       const stored = await chrome.storage.local.get([
         'voiceInputEnabled', 'dictationEngine', 'transcriptionModel',
-        'dictationPermission', 'providers', 'companionDictationLanguage',
+        'dictationPermission', 'providers', 'companionDictationLanguage', 'tinyasrDictationLanguage', 'wbLocale',
       ]);
       if (startSeq !== overlayDictationSeq) {
         sendResponse({ ok: false, cancelled: true });
@@ -3307,26 +3319,26 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         sendResponse({ ok: false, error: 'Voice input is disabled in Settings.' });
         return;
       }
-      const engine = stored.dictationEngine || 'auto';
+      const engine = dictationEngineFor(stored);
       if (engine === 'browser') {
         if (pendingOverlayDictationTab === tabId) pendingOverlayDictationTab = null;
         sendResponse({ ok: true, mode: 'browser_speech' });
         return;
       }
-      const isCompanion = engine === 'companion';
+      const remote = engine === 'auto';
       const cloudUrl = 'https://api.webbrain.one/v1/audio/transcriptions';
       const customBase = typeof stored.transcriptionModel?.baseUrl === 'string'
         ? stored.transcriptionModel.baseUrl.replace(/\/+$/, '') : '';
       const expectedTargetUrl = customBase ? `${customBase}/audio/transcriptions` : cloudUrl;
       // Cloud/remote transcription requires prior one-time audio consent in Side Panel.
-      if (!isCompanion && stored.dictationPermission !== expectedTargetUrl) {
+      if (remote && stored.dictationPermission !== expectedTargetUrl) {
         if (pendingOverlayDictationTab === tabId) pendingOverlayDictationTab = null;
         // Dismissing the overlay must not leave a mic request for the next panel open.
         sendResponse({ ok: true, needsSidePanelConsent: true });
         return;
       }
       let deviceId = '';
-      if (!isCompanion && !stored.transcriptionModel) {
+      if (remote && !stored.transcriptionModel) {
         try {
           await providerManager.init?.();
           deviceId = String(providerManager.getAll?.()?.webbrain_cloud?.deviceGuid || '');
@@ -3341,11 +3353,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         target: 'offscreen-dictation',
         action: 'start',
         tabId,
-        engine: isCompanion ? 'companion' : 'cloud',
-        companionBaseUrl: stored.providers?.webbrain_companion?.baseUrl,
-        companionLanguage: stored.companionDictationLanguage || 'auto',
-        transcriptionModel: stored.transcriptionModel || null,
-        deviceId,
+        engine: remote ? 'cloud' : engine,
+        ...(remote ? { transcriptionModel: stored.transcriptionModel || null, deviceId }
+          : engine === 'companion' ? {
+              companionBaseUrl: stored.providers?.webbrain_companion?.baseUrl,
+              companionLanguage: stored.companionDictationLanguage || 'auto',
+            } : { tinyasrLanguage: stored.tinyasrDictationLanguage, locale: stored.wbLocale }),
       };
       let res = await chrome.runtime.sendMessage(startPayload);
       if (res?.code === 'mic_permission_required' && startSeq === overlayDictationSeq) {

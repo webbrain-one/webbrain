@@ -13,6 +13,7 @@ require (
 	github.com/mattn/go-isatty v0.0.20
 	github.com/router-for-me/CLIProxyAPI/v8 v8.0.35
 	github.com/sirupsen/logrus v1.9.3
+	github.com/tetratelabs/wazero v1.12.0
 	github.com/wailsapp/go-webview2 v1.0.23
 	golang.org/x/image v0.47.0
 	golang.org/x/sys v0.49.0

@@ -54,7 +54,15 @@ func chordHeld(isDown func(uintptr) bool) bool {
 	return isDown(spaceKey) && isDown(0x11) && isDown(0xa4) && !isDown(0xa5)
 }
 
+// DictationRelease.Expires is published by closing Done. Setup may outlast
+// this deadline, but text must never be inserted into a stale target.
+type DictationRelease struct {
+	Done    <-chan struct{}
+	Expires time.Time
+}
+
 type press struct {
+	gesture  DictationRelease
 	stop     context.CancelCauseFunc
 	deadline *time.Timer
 	release  chan struct{}
@@ -62,16 +70,17 @@ type press struct {
 	escape   []uintptr
 }
 
-func newPress(ctx context.Context, run func(context.Context, <-chan struct{}) error) *press {
+func newPress(ctx context.Context, run func(context.Context, *DictationRelease) error) *press {
 	ctx, stop := context.WithCancelCause(ctx)
 	p := &press{stop: stop, release: make(chan struct{}), done: make(chan error, 1)}
 	start := time.Now()
-	go func(release <-chan struct{}) {
+	p.gesture.Done = p.release
+	go func() {
 		if time.Since(start) > 75*time.Millisecond {
 			p.done <- errors.New(i18n.T("dictation_changed"))
 			return
 		}
-		err := run(ctx, release)
+		err := run(ctx, &p.gesture)
 		switch {
 		case errors.Is(err, errMicrophone):
 			err = errors.New(i18n.T("dictation_microphone"))
@@ -81,7 +90,7 @@ func newPress(ctx context.Context, run func(context.Context, <-chan struct{}) er
 			err = errors.New(i18n.T("dictation_timeout"))
 		}
 		p.done <- err
-	}(p.release)
+	}()
 	return p
 }
 
@@ -97,7 +106,7 @@ func (p *press) armEscape() {
 }
 
 func (p *press) onRelease(timeout time.Duration) {
-	// Expire at key-up even if microphone teardown or Whisper stalls.
+	p.gesture.Expires = time.Now().Add(15 * time.Second)
 	p.deadline = time.AfterFunc(timeout, func() { p.stop(context.DeadlineExceeded) })
 	close(p.release)
 	p.release = nil
@@ -115,7 +124,7 @@ func (p *press) close() {
 
 // RunDictation owns a thread message queue for one opt-in session. Never
 // install a keyboard hook or run recognition on the tray's UI thread.
-func RunDictation(ctx context.Context, ready func(error), bind func() func(context.Context, <-chan struct{}) error, finished func(error)) {
+func RunDictation(ctx context.Context, timeout time.Duration, ready func(error), bind func() func(context.Context, *DictationRelease) error, finished func(error)) {
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
 	if ctx.Err() != nil {
@@ -160,7 +169,7 @@ func RunDictation(ctx context.Context, ready func(error), bind func() func(conte
 				active.stop(context.Canceled)
 			}
 			if active.release != nil && !chordHeld(down) {
-				active.onRelease(15 * time.Second)
+				active.onRelease(timeout)
 				hud.show(i18n.T("dictation_processing"), 0)
 			}
 			select {

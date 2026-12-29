@@ -106,6 +106,7 @@ func (a *App) Snapshot() Snapshot {
 		LocalContext: s.Local.Context,
 		Update:       a.UpdateStatus(),
 	}
+	snap.Speech.Engine = s.SpeechEngine
 	snap.Speech.CUDAAvailable = speech.SupportsCUDA(snap.Local.System)
 	snap.Decision.Endpoint = base + "/companion/v1/decide"
 	// Checkout only when the tracked id is the inference identity Murshid

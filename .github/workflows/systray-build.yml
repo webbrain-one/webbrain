@@ -41,7 +41,51 @@ jobs:
       - name: Check PSReadLine insertion and literal text validation
         run: pwsh -NoProfile -File ./packaging/windows/Test-WebBrainDictation.ps1
 
+  tinyasr:
+    strategy:
+      matrix:
+        include:
+          - { os: macos-latest,    platform: darwin-amd64,  target: x86_64-apple-darwin }
+          - { os: macos-latest,    platform: darwin-arm64,  target: aarch64-apple-darwin }
+          - { os: windows-2025,    platform: windows-amd64, target: x86_64-pc-windows-msvc }
+          - { os: windows-2025,    platform: windows-arm64, target: aarch64-pc-windows-msvc }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: apps/webbrain-systray/tinyasr-worker
+          persist-credentials: false
+      - name: Check out the pinned recognizer without model weights
+        uses: actions/checkout@v4
+        with:
+          repository: dkaraush/tinyasr
+          ref: 8bdecc4d2bdd3eb53f3c7961372f8b102ea86dd0
+          path: apps/webbrain-systray/tinyasr-worker/upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Cargo.toml
+            /src/
+            /LICENSE
+            /LICENSE-EXCEPTION.md
+            /README.md
+      - name: Build the native speech worker
+        working-directory: apps/webbrain-systray/tinyasr-worker
+        env:
+          RUSTFLAGS: ${{ runner.os == 'Windows' && '-C target-feature=+crt-static' || '' }}
+        run: |
+          rustup toolchain install 1.90.0 --profile minimal --target ${{ matrix.target }}
+          cargo +1.90.0 build --locked --release --target ${{ matrix.target }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.platform }}
+          path: apps/webbrain-systray/tinyasr-worker/target/${{ matrix.target }}/release/tinyasr-worker${{ runner.os == 'Windows' && '.exe' || '' }}
+          if-no-files-found: error
+          retention-days: 1
+
   build:
+    needs: tinyasr
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -71,7 +115,14 @@ jobs:
           tar -xzf "$RUNNER_TEMP/rcodesign.tar.gz" -C "$RUNNER_TEMP"
           echo "RCODESIGN=$RUNNER_TEMP/apple-codesign-0.29.0-x86_64-unknown-linux-musl/rcodesign" >> "$GITHUB_ENV"
 
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "*-*64"
+          path: ${{ runner.temp }}/tinyasr
+
       - name: Build packages
+        env:
+          TINYASR_WORKERS_DIR: ${{ runner.temp }}/tinyasr
         run: |
           if [[ "$GITHUB_REF" == refs/tags/systray-v* ]]; then
             export VERSION="${GITHUB_REF_NAME#systray-v}"

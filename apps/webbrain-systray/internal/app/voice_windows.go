@@ -5,23 +5,27 @@ package app
 import (
 	"context"
 	"errors"
+	"time"
 
 	"github.com/esokullu/webbrain-systray/internal/i18n"
+	"github.com/esokullu/webbrain-systray/internal/settings"
 	"github.com/esokullu/webbrain-systray/internal/tray"
 	"github.com/esokullu/webbrain-systray/internal/windictation"
 )
 
 func (a *App) startWindowsDictation(s *voiceSession) {
-	tray.RunDictation(s.ctx, func(err error) {
+	engine := a.Store.Get().SpeechEngine
+	native := a.Speech.Native(engine)
+	tray.RunDictation(s.ctx, native.Timeout(15*time.Second), func(err error) {
 		if err != nil {
 			s.stop()
 		} else {
-			go a.Speech.Prepare(s.ctx)
+			go native.Prepare(s.ctx)
 		}
 		a.voicePhase(s, "ready", err)
-	}, func() func(context.Context, <-chan struct{}) error {
+	}, func() func(context.Context, *tray.DictationRelease) error {
 		pin := windictation.AtPress()
-		return func(ctx context.Context, released <-chan struct{}) error {
+		return func(ctx context.Context, released *tray.DictationRelease) error {
 			// Bind to the original caret before opening the microphone. Never
 			// take focus, retry insertion, or choose a new target after release.
 			target, err := pin(ctx)
@@ -30,13 +34,22 @@ func (a *App) startWindowsDictation(s *voiceSession) {
 			}
 			defer target.Close()
 			a.voicePhase(s, "recording", nil)
-			go a.Speech.Prepare(ctx)
-			pcm, err := tray.RecordDictation(ctx, released)
+			if engine == settings.Whisper {
+				go native.Prepare(ctx)
+			}
+			pcm, err := tray.RecordDictation(ctx, released.Done)
 			if err != nil {
 				return err
 			}
 			a.voicePhase(s, "processing", nil)
-			return dictationError(LocalDictation(ctx, pcm, a.Speech.Transcribe, target.Insert))
+			return dictationError(LocalDictation(ctx, pcm, native.Transcribe, func(ctx context.Context, text string) error {
+				insert, cancel := context.WithDeadline(ctx, released.Expires)
+				defer cancel()
+				if err := insert.Err(); err != nil {
+					return err
+				}
+				return target.Insert(insert, text)
+			}))
 		}
 	}, func(err error) {
 		a.voicePhase(s, "ready", err)

@@ -8,6 +8,7 @@ import (
 	"regexp"
 
 	"github.com/esokullu/webbrain-systray/internal/access"
+	"github.com/esokullu/webbrain-systray/internal/settings"
 	"github.com/esokullu/webbrain-systray/internal/speech"
 	"github.com/gin-gonic/gin"
 )
@@ -45,6 +46,27 @@ func (a *App) speechRoutes(e *gin.Engine, panel *gin.RouterGroup) {
 		writePreviewHint(c, a.Speech.Prepare(c.Request.Context()))
 	})
 	speechAPI.POST("/transcriptions", a.transcribe)
+	panel.PATCH("/speech/engine", func(c *gin.Context) {
+		var req struct {
+			Engine string `json:"engine"`
+		}
+		if c.ShouldBindJSON(&req) != nil || (req.Engine != settings.TinyASR && req.Engine != settings.Whisper) {
+			fail(c, http.StatusBadRequest, errors.New("unknown offline dictation engine"))
+			return
+		}
+		a.voice.setup.Lock()
+		defer a.voice.setup.Unlock()
+		if a.voiceStatus().Enabled || a.Speech.Busy() {
+			fail(c, http.StatusConflict, speech.ErrBusy)
+			return
+		}
+		if _, err := a.Store.Update(func(s *settings.Settings) { s.SpeechEngine = req.Engine }); err != nil {
+			fail(c, http.StatusInternalServerError, err)
+			return
+		}
+		a.changed()
+		c.JSON(http.StatusOK, gin.H{"ok": true})
+	})
 	for path, action := range map[string]func() error{
 		"/speech/install":      a.Speech.Install,
 		"/speech/cuda/install": a.Speech.InstallCUDA,
@@ -62,16 +84,28 @@ func (a *App) speechRoutes(e *gin.Engine, panel *gin.RouterGroup) {
 		a.Speech.Cancel()
 		c.JSON(http.StatusOK, gin.H{"ok": true})
 	})
-	panel.POST("/speech/remove", func(c *gin.Context) {
-		if a.voiceStatus().Enabled {
-			a.disableVoice()
-		}
-		if err := a.Speech.Remove(); err != nil {
-			fail(c, http.StatusConflict, err)
-			return
-		}
+	panel.POST("/speech/tiny/cancel", func(c *gin.Context) {
+		a.Speech.CancelTiny()
 		c.JSON(http.StatusOK, gin.H{"ok": true})
 	})
+	for path, remove := range map[string]func() error{
+		"/speech/remove":      a.Speech.Remove,
+		"/speech/tiny/remove": a.Speech.RemoveTiny,
+	} {
+		panel.POST(path, func(c *gin.Context) {
+			a.voice.setup.Lock()
+			defer a.voice.setup.Unlock()
+			if a.voiceStatus().Enabled {
+				fail(c, http.StatusConflict, speech.ErrBusy)
+				return
+			}
+			if err := remove(); err != nil {
+				fail(c, http.StatusConflict, err)
+				return
+			}
+			c.JSON(http.StatusOK, gin.H{"ok": true})
+		})
+	}
 }
 
 // Only successful prepare and detection requests can hint at the current

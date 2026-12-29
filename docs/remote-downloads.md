@@ -28,7 +28,8 @@ WebBrain is designed to minimize remote network dependencies. All downloads fall
 | **Multilingual Semantic Model** | `huggingface.co` / Hugging Face CDN (`Xenova/multilingual-e5-small`) | ONNX weights for multilingual query embedding and vector search / candidate reranking | ~134 MB | HTTPS GET (ONNX Runtime Web / Transformers.js) | SHA-256 verification via Transformers.js manifest | Browser Cache API & IndexedDB (`transformers-cache`) |
 | **Wikipedia ZIM Archive** | `library.kiwix.org` / `download.kiwix.org` / Wikimedia Mirrors | Kiwix openZIM archives containing compressed Wikipedia editions (e.g. Simple English) | ~50 MB – 50+ GB | Metalink XML resolution + piece-by-piece chunked HTTPS download | Chunked **SHA-256** piece verification per Metalink block boundaries | OPFS (`webbrain_apocalypse_mode`) |
 | **Emergency Field PDFs** | `openstax.org`, Internet Archive, or designated mirrors | OpenStax open textbooks and public-domain survival/medical field manuals | 5 – 50 MB per document | Direct streaming HTTPS fetch | Content-length and SHA-256 document hashing | IndexedDB (`webbrain_emergency_box` store `resources`) |
-| **Companion offline dictation** | Hugging Face and GitHub Releases | Multilingual Whisper Large V3 Turbo Q5 and whisper.cpp | ~574 MB + runtime | HTTPS GET in Companion | Pinned SHA-256 checks | Companion models directory |
+| **TinyASR local dictation** | `raw.githubusercontent.com/dkaraush/tinyasr` | Shared detector, VAD, paragraph model and language packs | ~6.5 MB shared + ~30–40 MB per pack | HTTPS GET | Pinned commit, lengths and SHA-256 | Extension Cache Storage or Companion models directory |
+| **Optional Companion Whisper** | Hugging Face and GitHub Releases | Multilingual Whisper Large V3 Turbo Q5 and whisper.cpp | ~574 MB + runtime | HTTPS GET in Companion | Pinned SHA-256 checks | Companion models directory |
 
 ---
 
@@ -85,11 +86,20 @@ flowchart TD
    - The user selects a collection kit or individual field document (e.g., Wilderness First Aid, Disaster Sanitation).
    - WebBrain streams the PDF file into the local `webbrain_emergency_box` IndexedDB store.
 
-3. **Local Whisper Speech-to-Text (Companion)**:
-   - Choose Install in Companion → Models → Offline dictation.
-   - The extension checks local availability when you choose Companion and click the microphone. It never downloads speech models by itself.
+3. **TinyASR local dictation (default)**
 
-4. **WebGPU text model (`apocalypse-mode.html`)**:
+   The extension fetches shared data on the first dictation. Companion can
+   prefetch shared data when enabling the shortcut. Language detection runs
+   locally after speech, and downloads only the needed language pack. A fixed
+   browser language skips detection. Each app has a separate cache. Clearing
+   a cache requires downloading the relevant files again before offline use.
+   Both apps bundle their executable runtimes.
+
+4. **Local Whisper Speech-to-Text (Companion)**:
+   - Choose Install in Companion → Models → Offline dictation.
+   - The extension checks local availability when you choose Companion and click the microphone. The extension does not download Whisper.
+
+5. **WebGPU text model (`apocalypse-mode.html`)**:
    - The picker offers only Compass Tiny v2.1 (about 1.87 GB); starting its
      download caches that repository.
    - Local vision never downloads on its own. Ternary Bonsai 2 2B Vision

@@ -1,0 +1,15 @@
+[package]
+name = "tinyasr-worker"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "GPL-3.0-or-later"
+
+[dependencies]
+tinyasr = { path = "upstream" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true

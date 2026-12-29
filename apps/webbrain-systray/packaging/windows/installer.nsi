@@ -4,7 +4,7 @@
 ;
 ; Built by scripts/build.sh:
 ;   makensis -DVERSION=0.1.0 -DNUMVER=0.1.0.0 -DSRC_X64=... -DSRC_ARM64=...
-;            -DICON=... -DLICENSE=... -DREADME=... -DOUTFILE=... installer.nsi
+;            -DWORKER_DIR=... -DNOTICES=... -DICON=... -DLICENSE=... -DREADME=... -DOUTFILE=... installer.nsi
 
 Unicode True
 SetCompressor /SOLID lzma
@@ -108,32 +108,40 @@ FunctionEnd
   Sleep 600
 !macroend
 
-Section "Install"
-  SetOutPath "$INSTDIR"
-  !insertmacro CloseRunning
 ; Both builds ride in the setup under distinct names, and only the one for
 ; this machine is kept: tools (Murshid's fetch-companion) can then take a
 ; single architecture out of the installer.
-  File "/oname=WebBrainCompanion-x64.tmp" "${SRC_X64}"
-  File "/oname=WebBrainCompanion-arm64.tmp" "${SRC_ARM64}"
+!macro InstallProgram base x64 arm64
+  File "/oname=${base}-x64.tmp" "${x64}"
+  File "/oname=${base}-arm64.tmp" "${arm64}"
 ; Rename fails when the destination exists, and CloseRunning only stops the
 ; old build: remove it first, then check the replacement happened before the
 ; version is recorded as installed.
-  Delete "$INSTDIR\${EXE}"
+  Delete "$INSTDIR\${base}.exe"
   ClearErrors
   ${If} ${IsNativeARM64}
-    Rename "WebBrainCompanion-arm64.tmp" "${EXE}"
-    Delete "WebBrainCompanion-x64.tmp"
+    Rename "${base}-arm64.tmp" "${base}.exe"
+    Delete "${base}-x64.tmp"
   ${Else}
-    Rename "WebBrainCompanion-x64.tmp" "${EXE}"
-    Delete "WebBrainCompanion-arm64.tmp"
+    Rename "${base}-x64.tmp" "${base}.exe"
+    Delete "${base}-arm64.tmp"
   ${EndIf}
   ${If} ${Errors}
-    MessageBox MB_ICONSTOP|MB_OK|MB_SETFOREGROUND "${APPNAME} could not replace $INSTDIR\${EXE}. Close it and run the installer again." /SD IDOK
+    MessageBox MB_ICONSTOP|MB_OK|MB_SETFOREGROUND "${APPNAME} could not replace $INSTDIR\${base}.exe. Close it and run the installer again." /SD IDOK
     Abort
   ${EndIf}
+!macroend
+
+Section "Install"
+  SetOutPath "$INSTDIR"
+  !insertmacro CloseRunning
+!if "${WORKER_DIR}" != ""
+  !insertmacro InstallProgram "tinyasr-worker" "${WORKER_DIR}/tinyasr-worker-amd64.exe" "${WORKER_DIR}/tinyasr-worker-arm64.exe"
+!endif
+  !insertmacro InstallProgram "WebBrainCompanion" "${SRC_X64}" "${SRC_ARM64}"
   File "/oname=LICENSE.txt" "${LICENSE}"
   File "/oname=README.md" "${README}"
+  File "/oname=THIRD_PARTY_NOTICES.md" "${NOTICES}"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
 
   CreateShortcut "$SMPROGRAMS\${APPNAME}.lnk" "$INSTDIR\${EXE}"
@@ -161,8 +169,10 @@ SectionEnd
 Section "Uninstall"
   !insertmacro CloseRunning
   Delete "$INSTDIR\${EXE}"
+  Delete "$INSTDIR\tinyasr-worker.exe"
   Delete "$INSTDIR\LICENSE.txt"
   Delete "$INSTDIR\README.md"
+  Delete "$INSTDIR\THIRD_PARTY_NOTICES.md"
   Delete "$INSTDIR\Uninstall.exe"
   RMDir "$INSTDIR"
   Delete "$SMPROGRAMS\${APPNAME}.lnk"

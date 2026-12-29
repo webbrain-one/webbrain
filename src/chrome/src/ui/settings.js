@@ -15,7 +15,8 @@ import { initD1Settings } from './d1-settings.js';
  */
 
 import { getLocale, t, translationsForKey } from './i18n.js';
-import { COMPANION_DICTATION_LANGUAGES, normalizeCompanionDictationLanguage } from './dictation-audio.js';
+import { COMPANION_DICTATION_LANGUAGES, dictationEngineFor, tinyLanguageName } from './dictation-audio.js';
+import { clearTinyModels, supportedLanguages } from '../tinyasr/client.js';
 import { escapeHtml } from './utils.js';
 import { formatQuotaUsd } from './compass-quota.js';
 import { MEDIA_PROVIDERS, FAL_SELF_HOST_EXAMPLE, mediaProvider, validateMediaConfig, falVideoResolution } from '../agent/media-config.js';
@@ -1684,36 +1685,62 @@ if (pairingInput) {
 const dictationEngine = document.getElementById('dictation-engine');
 const revokeDictation = document.getElementById('dictation-revoke');
 if (dictationEngine && revokeDictation) {
-  const install = document.getElementById('dictation-install');
-  const language = document.getElementById('companion-dictation-language');
-  const languages = Object.entries(COMPANION_DICTATION_LANGUAGES).sort((a, b) => a[1].localeCompare(b[1]));
-  for (const [code, name] of languages) language.add(new Option(name, code));
-  const renderEngine = () => {
-    const offline = dictationEngine.value === 'companion';
-    install.hidden = !offline;
-    language.closest('.field').hidden = !offline;
-  };
   const local = chrome.storage.local;
-  local.get(['dictationEngine', 'dictationPermission', 'companionDictationLanguage']).then(saved => {
-    dictationEngine.value = saved.dictationEngine || 'auto';
-    language.value = normalizeCompanionDictationLanguage(saved.companionDictationLanguage);
+  const install = document.getElementById('dictation-install');
+  const tiny = document.getElementById('dictation-tiny');
+  const clear = document.getElementById('dictation-clear-models');
+  const result = document.getElementById('dictation-cache-status');
+  const language = document.getElementById('dictation-language');
+  const languageKey = () => dictationEngine.value === 'tinyasr' ? 'tinyasrDictationLanguage' : 'companionDictationLanguage';
+  const preferences = ['dictationEngine', 'transcriptionModel', 'tinyasrDictationLanguage', 'companionDictationLanguage'];
+  const saved = {};
+  function renderEngine() {
+    const engine = dictationEngine.value;
+    install.hidden = engine !== 'companion';
+    tiny.hidden = engine !== 'tinyasr';
+    language.closest('.field').hidden = install.hidden && tiny.hidden;
+    if (install.hidden && tiny.hidden) return;
+    const languages = engine === 'tinyasr'
+      ? supportedLanguages.map(code => [code, tinyLanguageName(code)])
+      : Object.entries(COMPANION_DICTATION_LANGUAGES);
+    language.length = 1; // Keep the localized Auto option.
+    for (const [code, name] of languages.sort((a, b) => a[1].localeCompare(b[1]))) language.add(new Option(name, code));
+    language.value = saved[languageKey()];
+    if (language.selectedIndex < 0) language.value = 'auto';
+  }
+  local.get([...preferences, 'dictationPermission']).then(values => {
+    for (const key of preferences) saved[key] = key === 'transcriptionModel' ? !!values[key] : values[key];
+    dictationEngine.value = dictationEngineFor(saved);
     renderEngine();
-    revokeDictation.hidden = !saved.dictationPermission;
+    revokeDictation.hidden = !values.dictationPermission;
   });
   dictationEngine.addEventListener('change', () => {
+    result.textContent = '';
     renderEngine();
     local.set({ dictationEngine: dictationEngine.value });
   });
-  language.addEventListener('change', () => local.set({ companionDictationLanguage: language.value }));
+  language.addEventListener('change', () => local.set({ [languageKey()]: language.value }));
+  clear.addEventListener('click', async () => {
+    clear.disabled = true;
+    result.textContent = '';
+    try {
+      await clearTinyModels();
+      result.textContent = t('st.transcription.cleared');
+    } catch {
+      result.textContent = t('st.transcription.failed', { error: 'TinyASR' });
+    } finally {
+      clear.disabled = false;
+    }
+  });
   revokeDictation.addEventListener('click', () => local.remove('dictationPermission'));
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local') return;
-    if (changes.dictationEngine) {
-      dictationEngine.value = changes.dictationEngine.newValue || 'auto';
+    if (preferences.some(key => changes[key])) {
+      for (const key of preferences) {
+        if (changes[key]) saved[key] = key === 'transcriptionModel' ? !!changes[key].newValue : changes[key].newValue;
+      }
+      dictationEngine.value = dictationEngineFor(saved);
       renderEngine();
-    }
-    if (changes.companionDictationLanguage) {
-      language.value = normalizeCompanionDictationLanguage(changes.companionDictationLanguage.newValue);
     }
     if (changes.dictationPermission) revokeDictation.hidden = !changes.dictationPermission.newValue;
   });

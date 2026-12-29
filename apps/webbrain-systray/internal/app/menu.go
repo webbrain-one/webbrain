@@ -221,7 +221,7 @@ func voiceItems(s Snapshot, act MenuActions, enable func() error, disable func()
 	if s.Voice.Enabled {
 		return []tray.Item{{Title: i18n.T(prefix + "stop"), OnClick: disable}, settings}
 	}
-	if !s.Speech.Ready {
+	if !s.Speech.NativeReady() {
 		return []tray.Item{{Title: i18n.T(prefix + "setup"), OnClick: open}}
 	}
 	return []tray.Item{{Title: i18n.T(prefix + "start"), OnClick: func() {
@@ -245,7 +245,7 @@ func (a *App) Menu(act MenuActions) []tray.Item {
 		items = append(items, tray.Item{Title: i18n.T("copy") + "  " + url, Tooltip: i18n.T("copy_hint"), OnClick: func() { _ = osutil.Copy(url) }})
 	}
 	// The shortcut can be enabled without opening the speech settings.
-	if s.Voice.Available && !s.Voice.DictationOnly && s.Speech.Ready && s.Voice.Model != "" {
+	if s.Voice.Available && !s.Voice.DictationOnly && s.Speech.NativeReady() && s.Voice.Model != "" {
 		provider := s.Voice.Model
 		if provider == compass.ModelID {
 			provider = i18n.T("compass")

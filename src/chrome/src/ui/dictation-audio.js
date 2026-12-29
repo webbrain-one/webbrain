@@ -3,6 +3,7 @@ import { normalizeOpenAICompatibleBaseUrl } from '../providers/provider-compatib
 export const CLOUD_URL = 'https://api.webbrain.one/v1/audio/transcriptions';
 export const RATE = 24000;
 export const MAX_SECONDS = 120;
+const COMPANION_MODEL = 'whisper-large-v3-turbo';
 
 // Companion uses whisper.cpp b5907 language IDs (including jw for Javanese).
 // These are independent of WebBrain's interface languages.
@@ -33,6 +34,65 @@ export function normalizeCompanionDictationLanguage(code) {
   return typeof code === 'string' && Object.hasOwn(COMPANION_DICTATION_LANGUAGES, code) ? code : 'auto';
 }
 
+// Older profiles could select a custom speech provider before the engine
+// picker existed. A remembered permission alone is not an engine choice.
+export function dictationEngineFor({ dictationEngine, transcriptionModel }) {
+  if (['auto', 'browser', 'companion', 'tinyasr'].includes(dictationEngine)) return dictationEngine;
+  return !dictationEngine && transcriptionModel ? 'auto' : 'tinyasr';
+}
+
+// The first recording may need several model files. Keep the watchdog
+// bounded for a stalled request, but restart it on real progress.
+export function watchTranscription(session, fail) {
+  clearTimeout(session.timeout);
+  session.timeout = setTimeout(() => fail(session, new Error('Transcription timed out.')),
+    session.target.local ? 150000 : 45000);
+}
+
+export function tinySpeech(language = 'auto', onProgress) {
+  return { local: true, tiny: true, rate: 16000, label: 'TinyASR', language, onProgress };
+}
+
+export function tinyLanguageName(code) {
+  const extra = { ckb: 'کوردیی ناوەندی', kmr: 'Kurdî (Kurmancî)', ky: 'Кыргызча', or: 'ଓଡ଼ିଆ', no: 'Norsk bokmål' };
+  return extra[code] || COMPANION_DICTATION_LANGUAGES[code] || code.toUpperCase();
+}
+
+export function tinyProgress({ stage, language, percent }, t) {
+  const parts = [t(stage === 'download' ? 'dictation.download'
+    : stage === 'detect' ? 'dictation.detect' : 'dictation.transcribe')];
+  if (language !== 'auto' && /^[a-z]{2,3}$/.test(language)) {
+    parts.push(tinyLanguageName(language));
+  }
+  if (Number.isFinite(percent)) parts.push(Math.round(percent) + '%');
+  return parts.join(' · ');
+}
+
+export function tinyError(error, t) {
+  switch (error?.message) {
+    case 'tinyasr-download': return t('dictation.download_failed');
+    case 'tinyasr-language': return t('dictation.pick_language');
+    case 'tinyasr-silence':
+    case 'short': return t('dictation.silence');
+    default: return t('dictation.tiny_failed');
+  }
+}
+
+async function transcribeInBrowser(target, chunks, signal) {
+  const { transcribeTiny, supportedLanguages } = await import('../tinyasr/client.js');
+  signal.throwIfAborted();
+  const samples = new Float32Array(chunks.reduce((n, frame) => n + frame.length, 0));
+  let offset = 0;
+  for (const frame of chunks) {
+    for (let i = 0; i < frame.length; ++i) samples[offset++] = frame[i] / 32768;
+  }
+  const language = supportedLanguages.includes(target.language) ? target.language : 'auto';
+  const text = await transcribeTiny(samples, language, signal, target.onProgress);
+  signal.throwIfAborted();
+  if (typeof text !== 'string' || !text.trim()) throw new Error('tinyasr-silence');
+  return text.trim();
+}
+
 export function speechDestination(config) {
   if (!config) return { cloud: true, url: CLOUD_URL, label: 'WebBrain Cloud → OpenAI', rate: RATE };
   const base = normalizeOpenAICompatibleBaseUrl(config.baseUrl);
@@ -61,7 +121,7 @@ export function companionOrigin(address = 'http://127.0.0.1:8327/v1') {
 export async function localSpeech(address, signal, language = 'auto') {
   const origin = companionOrigin(address);
   const target = {
-    local: true, rate: 16000, label: 'Companion · Whisper', model: 'whisper-large-v3-turbo',
+    local: true, rate: 16000, label: 'Companion · Whisper', model: COMPANION_MODEL,
     url: origin + '/v1/audio/transcriptions', language: normalizeCompanionDictationLanguage(language),
   };
   const options = {
@@ -120,11 +180,13 @@ export function wav(chunks, rate) {
 }
 
 export async function transcribe(target, chunks, signal, dictation) {
+  if (target.tiny) return transcribeInBrowser(target, chunks, signal);
   const body = new FormData();
   body.append('file', wav(chunks, target.rate), 'dictation.wav');
   if (target.cloud) {
     for (const word of ['WebBrain', 'Murshid', 'Companion']) body.append('keywords[]', word);
   } else if (target.local) {
+    body.append('model', COMPANION_MODEL);
     if (target.language && target.language !== 'auto') body.append('language', target.language);
   } else {
     body.append('model', target.model);

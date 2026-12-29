@@ -84,7 +84,7 @@
       loading: "Loading…",
       dictationTitle: "Windows dictation · Ctrl + Alt + Space",
       dictationHint: "Place the cursor in a text editor such as Notepad. Hold Ctrl + Alt + Space to speak, then release to insert one line. Press Esc to cancel. Recordings stop after 60 seconds.",
-      dictationLocal: "Whisper runs on this PC. Your words go directly into the editor. Voice commands are off.",
+      dictationLocal: "Your words go directly into the editor. Voice commands are off.",
       dictationOff: "Shortcut off. Enable it here or from the tray each time Companion starts.",
       dictationStarting: "Enabling shortcut…",
       dictationStop: "Stop dictation",
@@ -116,7 +116,20 @@
       voice_ready: "Shortcut enabled",
       voice_starting: "Waiting for microphone access…",
       speechName: "Offline dictation",
-      speechHint: "Download whisper.cpp and multilingual Whisper Large V3 Turbo (Q5). Select Companion in WebBrain’s Speech settings. Audio is processed on this computer.",
+      speechHint: "Speech recognition runs on this computer. Audio stays here.",
+      speechEngine: "Dictation engine",
+      speechSwitch: "Turn off the shortcut to switch engines or delete files.",
+      speechTinyHint: "TinyASR downloads shared files when you enable the shortcut. After recording, it detects the language and downloads the matching pack on first use. The same choice applies in the terminal.",
+      speechTinyStart: "Downloads on first use",
+      speechTinyCached: "Files cached",
+      speechTinyBusy: "Working…",
+      speechTinyFailed: "TinyASR could not transcribe. Try again.",
+      speechTinyDownload: "TinyASR couldn’t download or verify its files. Check your connection and free space, then try again.",
+      speechTinyRemove: "Delete TinyASR files",
+      speechTinyConfirm: "Delete all TinyASR files? They’ll download again the next time you use TinyASR.",
+      speechWhisper: "Whisper Large V3 Turbo (Q5)",
+      speechWhisperHint: "Install this model and whisper.cpp if you choose Whisper here or in WebBrain’s browser settings.",
+      speechWhisperRemove: "Delete Whisper files",
       speechMac: "Apple Silicon requires macOS 13.3 or later. Intel Macs need whisper-cpp from Homebrew.",
       speechRemove: "Delete the downloaded speech model and runtime?",
       speechWarm: "Preparing Whisper…",
@@ -127,7 +140,6 @@
       speechCudaInstalled: "CUDA support is installed. If the GPU is unavailable, Whisper runs on the CPU.",
       speechCudaRemove: "Remove CUDA support",
       speechCudaConfirm: "Remove only CUDA support? Whisper will stay installed and run on the CPU.",
-      speechRemoveFiles: "Delete all dictation files",
       speechRemoveAll: "Delete the speech model, runtime and CUDA support?",
       ready: "Ready",
       readyServed: "Ready, {n} decisions served",
@@ -327,7 +339,7 @@
       loading: "Yükleniyor…",
       dictationTitle: "Windows’ta dikte · Ctrl + Alt + Boşluk",
       dictationHint: "İmleci Not Defteri gibi bir metin düzenleyicisine yerleştirin. Konuşurken Ctrl + Alt + Boşluk tuşlarını basılı tutun. Tuşları bıraktığınızda metin tek satır olarak eklenir. Esc ile iptal edebilirsiniz. Kayıt 60 saniyede durur.",
-      dictationLocal: "Whisper bu bilgisayarda çalışır. Söyledikleriniz doğrudan düzenleyiciye yazılır. Sesli komutlar kapalıdır.",
+      dictationLocal: "Söyledikleriniz doğrudan düzenleyiciye yazılır. Sesli komutlar kapalıdır.",
       dictationOff: "Kısayol kapalı. Companion her başladığında buradan veya sistem tepsisinden açabilirsiniz.",
       dictationStarting: "Kısayol açılıyor…",
       dictationStop: "Dikteyi durdur",
@@ -359,7 +371,20 @@
       voice_ready: "Kısayol açık",
       voice_starting: "Mikrofon izni bekleniyor…",
       speechName: "Çevrimdışı dikte",
-      speechHint: "whisper.cpp ve çok dilli Whisper Large V3 Turbo (Q5) modelini indirin. WebBrain’in konuşma ayarlarında Companion’ı seçin. Sesiniz bu bilgisayarda işlenir.",
+      speechHint: "Konuşmanız bu bilgisayarda metne çevrilir. Sesiniz cihazınızda kalır.",
+      speechEngine: "Dikte motoru",
+      speechSwitch: "Motoru değiştirmek veya dosyaları silmek için kısayolu kapatın.",
+      speechTinyHint: "TinyASR, kısayolu açtığınızda ortak dosyaları indirir. Konuştuğunuz dili algılar ve o dilin paketini ilk kullanımda indirir. Bu seçim terminalde de geçerlidir.",
+      speechTinyStart: "İlk kullanımda indirilir",
+      speechTinyCached: "Dosyalar cihazda",
+      speechTinyBusy: "Çalışıyor…",
+      speechTinyFailed: "TinyASR konuşmayı metne çeviremedi. Yeniden deneyin.",
+      speechTinyDownload: "TinyASR dosyaları indirilemedi veya doğrulanamadı. Bağlantınızı ve boş disk alanını kontrol edip yeniden deneyin.",
+      speechTinyRemove: "TinyASR dosyalarını sil",
+      speechTinyConfirm: "Tüm TinyASR dosyaları silinsin mi? TinyASR’ı tekrar kullandığınızda dosyalar yeniden indirilir.",
+      speechWhisper: "Whisper Large V3 Turbo (Q5)",
+      speechWhisperHint: "Burada veya WebBrain’in tarayıcı ayarlarında Whisper’ı seçerseniz bu modeli ve whisper.cpp’yi kurun.",
+      speechWhisperRemove: "Whisper dosyalarını sil",
       speechMac: "Apple Silicon için macOS 13.3 veya üstü gerekir. Intel Mac’lerde Homebrew üzerinden whisper-cpp kurun.",
       speechRemove: "İndirilen ses modeli ve motoru silinsin mi?",
       speechWarm: "Whisper hazırlanıyor…",
@@ -370,7 +395,6 @@
       speechCudaInstalled: "CUDA desteği kurulu. GPU kullanılamazsa Whisper işlemcide (CPU) çalışır.",
       speechCudaRemove: "CUDA desteğini kaldır",
       speechCudaConfirm: "Yalnızca CUDA desteği kaldırılsın mı? Whisper kurulu kalır ve işlemcide (CPU) çalışır.",
-      speechRemoveFiles: "Tüm dikte dosyalarını sil",
       speechRemoveAll: "Ses modeli, motoru ve CUDA desteği silinsin mi?",
       ready: "Hazır",
       readyServed: "Hazır, {n} karar verildi",
@@ -521,6 +545,10 @@
     [/^recording cancelled at 60 seconds$/, () => "60 saniye dolduğu için kayıt iptal edildi."],
     [/^no speech detected$/, () => "Konuşma algılanmadı."],
     [/^speech engine is busy$/, () => "Konuşma motoru meşgul."],
+    [/^TinyASR could not identify the language/, () => "TinyASR dili algılayamadı. Biraz daha uzun konuşun."],
+    [/^TinyASR could not transcribe\./, () => t("speechTinyFailed")],
+    [/^TinyASR model download or verification failed\./, () => t("speechTinyDownload")],
+    [/^Dictation expired\. Try again\.$/, () => "Dikte süresi doldu. Yeniden deneyin."],
     [/^install offline (?:dictation first|speech in WebBrain Companion)$/, () => "Önce WebBrain Companion’da çevrimdışı dikteyi kurun."],
     [/^Intel Mac: install whisper-cpp with Homebrew first \(\/usr\/local\/bin\/whisper-cli\)$/, () => "Intel işlemcili Mac’lerde önce Homebrew ile whisper-cpp kurun (/usr/local/bin/whisper-cli)."],
     [/^whisper\.cpp runtime did not verify$/, () => "whisper.cpp çalışma ortamı doğrulanamadı."],
@@ -958,21 +986,39 @@
     </li>`;
   }
 
+  function tinyInfo(S) {
+    if (S.tiny_running) {
+      const progress = progressText(S.progress);
+      return { dot: "busy", text: "TinyASR · " + (progress || t("speechTinyBusy")), act: ["speech-tiny-cancel", t("cancel")], prog: progressOf(S.progress) };
+    }
+    if (S.tiny_error) return { dot: "warn", tone: "warn", text: goText(S.tiny_error) };
+    return { dot: S.tiny_files ? "on" : "", text: "TinyASR · " + t(S.tiny_files ? "speechTinyCached" : "speechTinyStart") };
+  }
+
   function speechInfo(S) {
+    if (state.voice?.available && S.engine === "tinyasr" && !S.installing) return tinyInfo(S);
+    return whisperInfo(S);
+  }
+
+  function whisperInfo(S) {
     if (S.installing) {
       const progress = progressText(S.progress);
       const text = S.cuda_installing ? [t("speechCudaInstalling"), progress].filter(Boolean).join(" ") : progress || t("speechWarm");
       return { dot: "busy", text, act: ["speech-cancel", t("cancel")], prog: progressOf(S.progress) };
     }
-    if (S.ready) return { dot: S.running ? "busy" : "on", text: t(S.running ? "running" : "ready") };
-    if (S.error) return { dot: "warn", tone: "warn", text: goText(S.error), act: ["speech-install", t("retry")] };
-    return { text: t("downloadSize", { size: gb(S.download_bytes) }), act: ["speech-install", t("install")] };
+    if (S.ready) {
+      const active = S.running && !S.tiny_running;
+      return { dot: active ? "busy" : "on", text: t(active ? "running" : "ready") };
+    }
+    if (S.error) return { dot: "warn", tone: "warn", text: goText(S.error), act: ["speech-install", t("retry"), S.running] };
+    return { text: t("downloadSize", { size: gb(S.download_bytes) }), act: ["speech-install", t("install"), S.running] };
   }
 
   // Voice uses Compass directly, even when it is absent from the proxy's model list.
   const voiceCompass = "compass";
   function voiceControls(V) {
     if (!V?.available) return "";
+    const ready = state.speech.engine === "tinyasr" || state.speech.ready;
     if (V.dictation_only) {
       const status = !V.enabled ? "dictationOff" : V.phase === "starting" ? "dictationStarting" : "voice_" + V.phase;
       return `<h4>${t("dictationTitle")}</h4>
@@ -982,7 +1028,7 @@
         ${V.error ? `<div role="alert" class="error-box">${esc(goText(V.error))}</div>` : ""}
         <div class="sheet-actions">${V.enabled
           ? `<button class="btn small danger" data-act="voice-disable">${t("dictationStop")}</button>`
-          : `<button class="btn small primary" data-act="voice-enable" aria-describedby="voice-sharing" ${state.speech.ready ? "" : "disabled"}>${t("voiceEnable")}</button>`}</div>`;
+          : `<button class="btn small primary" data-act="voice-enable" aria-describedby="voice-sharing" ${ready ? "" : "disabled"}>${t("voiceEnable")}</button>`}</div>`;
     }
     const secret = ui.sheet.voiceKey;
     const language = V.model ?? voiceCompass;
@@ -995,7 +1041,7 @@
       ${V.error ? `<div role="alert" class="error-box">${esc(goText(V.error))}</div>` : ""}
       <div class="sheet-actions">${V.enabled
         ? `<button class="btn small danger" data-act="voice-disable">${t("voiceDisable")}</button>`
-        : `<button class="btn small primary" data-act="voice-enable" aria-describedby="voice-sharing" ${state.speech.ready ? "" : "disabled"}>${t("voiceEnable")}</button>`}</div>
+        : `<button class="btn small primary" data-act="voice-enable" aria-describedby="voice-sharing" ${ready ? "" : "disabled"}>${t("voiceEnable")}</button>`}</div>
       ${voiceModelControls(V)}
       <h4>${t("voiceBrowser")}</h4>
       <p class="sheet-note">${t("voicePairHint")}</p>
@@ -1046,17 +1092,37 @@
     </section>`;
   }
 
+  function engineChoice(S) {
+    if (!S.engine || !state.voice?.available) return "";
+    const locked = state.voice.enabled || S.running || S.installing;
+    return `<label class="setting"><span>${t("speechEngine")}</span>
+      <select data-change="speech-engine" ${locked ? "disabled" : ""}>
+        <option value="tinyasr" ${S.engine === "tinyasr" ? "selected" : ""}>TinyASR</option>
+        <option value="whisper" ${S.engine === "whisper" ? "selected" : ""}>Whisper</option>
+      </select></label>
+      ${state.voice.enabled ? `<p class="sheet-note">${t("speechSwitch")}</p>` : ""}`;
+  }
+
   function speechSheet() {
     const S = state.speech;
     const cuda = speechCudaControls(S);
-    return sheetHead(t("speechName"), t("speechHint"))
-      + statusBlock(speechInfo(S))
+    const removable = !S.installing && !S.running && !state.voice?.enabled;
+    const tiny = S.engine === "tinyasr" && state.voice?.available;
+    const tinyRemove = S.tiny_files && removable ? (confirming("speech-tiny-remove")
+      ? confirmRow(t("speechTinyConfirm"), "speech-tiny-remove", t("delete"))
+      : `<div class="sheet-actions end"><button class="btn small danger" data-act="ask-speech-tiny-remove">${t("speechTinyRemove")}</button></div>`) : "";
+    const whisper = `<h4>${t("speechWhisper")}</h4><p class="sheet-note">${t("speechWhisperHint")}</p>`
+      + statusBlock(whisperInfo(S))
       + (state.os === "darwin" ? `<p class="sheet-note">${t("speechMac")}</p>` : "")
       + cuda
-      + voiceControls(state.voice)
-      + (S.has_files && !S.installing && !S.running && !state.voice?.enabled ? (confirming("speech-remove")
+      + (S.has_files && removable ? (confirming("speech-remove")
         ? confirmRow(t(S.cuda_installed ? "speechRemoveAll" : "speechRemove"), "speech-remove", t("delete"))
-        : `<div class="${cuda ? "sheet-foot" : "sheet-actions end"}"><button class="btn small danger" data-act="ask-speech-remove">${t(cuda ? "speechRemoveFiles" : "removeFiles")}</button></div>`) : "");
+        : `<div class="${cuda ? "sheet-foot" : "sheet-actions end"}"><button class="btn small danger" data-act="ask-speech-remove">${t("speechWhisperRemove")}</button></div>`) : "");
+    return sheetHead(t("speechName"), t("speechHint")) + engineChoice(S)
+      + (tiny ? `<p class="sheet-note">${t("speechTinyHint")}</p>` + statusBlock(tinyInfo(S)) : whisper)
+      + voiceControls(state.voice)
+      + tinyRemove
+      + (tiny ? whisper : "");
   }
 
   function modelsSection() {
@@ -1064,7 +1130,7 @@
       <div class="sec-head"><h2 id="h-models">${t("models")}</h2></div>
       <ul class="rows">
         ${modelRow("row-local", "local-open", state.local.engine === "lingloop" ? "L" : "B", state.local.engine === "lingloop" ? "--h:205;--s:45%;--l:36%" : "--h:150;--s:42%;--l:34%", state.local.model_name, localInfo(state.local))}
-        ${modelRow("row-speech", "speech-open", "W", "--h:205;--s:45%;--l:36%", t("speechName"), speechInfo(state.speech))}
+        ${modelRow("row-speech", "speech-open", state.voice?.available && state.speech.engine === "tinyasr" ? "T" : "W", "--h:205;--s:45%;--l:36%", t("speechName"), speechInfo(state.speech))}
         ${modelRow("row-d1", "d1-open", state.decision.id === "d1" ? "d1" : "C", "--h:336;--s:58%;--l:46%", decisionName(state.decision), d1Info(state.decision))}
       </ul>
     </section>`;
@@ -1621,6 +1687,9 @@
         run(api("POST", "/voice/unpair"));
         reRender(); break;
       case "speech-open": openSheet({ view: "speech" }, "row-speech"); break;
+      case "speech-tiny-cancel": run(api("POST", "/speech/tiny/cancel")); break;
+      case "ask-speech-tiny-remove": ui.confirm = { type: "speech-tiny-remove" }; reRender(); break;
+      case "speech-tiny-remove": ui.confirm = null; run(api("POST", "/speech/tiny/remove")); reRender(); break;
       case "speech-install": run(api("POST", "/speech/install")); break;
       case "speech-cancel": run(api("POST", "/speech/cancel")); break;
       case "ask-speech-cuda-remove": ui.confirm = { type: "speech-cuda-remove" }; reRender(); break;
@@ -1686,6 +1755,17 @@
       case "local-vision": run(api("PATCH", "/local", { vision: v })); el.blur(); break;
       case "local-context": state.local_context_setting = parseInt(v, 10); run(api("PATCH", "/local", { context: parseInt(v, 10) })); el.blur(); break;
       case "local-autostart": run(api("PATCH", "/local", { auto_start: v })); break;
+      case "speech-engine":
+        ui.confirm = null;
+        el.blur();
+        el.disabled = true;
+        run(api("PATCH", "/speech/engine", { engine: v }).catch(error => {
+          el.disabled = false;
+          el.value = state.speech.engine;
+          reRender();
+          throw error;
+        }));
+        break;
       case "voice-model": {
         const field = el.dataset.id;
         delete ui.sheet.voiceSaveError;

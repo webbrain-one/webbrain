@@ -147,7 +147,23 @@ LingLoop, whichever is selected in the panel. Existing clients can keep using
 
 ## Offline dictation
 
-Open **Models → Offline dictation** and choose **Install**. Then choose
+TinyASR is the default for native dictation. Choose the engine in **Models
+→ Offline dictation** before enabling a shortcut. When enabled, the shortcut
+can download about 6.5 MB of common files. TinyASR detects one language per
+recording and downloads a 30–40 MB pack on first use. Related languages
+can share a pack. The downloads come from the pinned TinyASR repository
+on GitHub. The app verifies checksums and keeps the models locally.
+The shortcut never uploads audio. If setup outlasts the original caret's
+insertion window, dictate again after the download finishes.
+
+The browser extension can run TinyASR on its own. It has its own selection
+and cache. You can delete the native files here and browser files under
+**Settings → Speech**. A failed local transcription stays local.
+
+### Optional Whisper
+
+Open **Models → Offline dictation** and install Whisper. To use it
+for native shortcuts select **Whisper** here. For browser dictation choose
 Companion in WebBrain’s speech settings. Installation downloads a pinned,
 SHA-256-checked multilingual Whisper Large V3 Turbo Q5 model (574 MB,
 [model card](https://huggingface.co/ggerganov/whisper.cpp)) and
@@ -255,14 +271,14 @@ while busy. Older extensions can omit the header for independent requests.
 
 ### Dictate into a Windows editor
 
-On Windows x64 or ARM64, install Whisper under **Local models → Offline
+On Windows x64 or ARM64, select a speech engine under **Local models → Offline
 dictation**. Choose **Enable until quit** there or **Enable dictation** in
 the tray. Put the cursor in a text field or editor such as Notepad
 without selecting text. Hold **Ctrl + left Alt + Space** and speak. Release to
 insert the transcript. **Esc** cancels recording or transcription. A small
 status label leaves the editor focused.
 
-Companion runs Whisper locally. Dictated words become plain text, including
+Companion transcribes locally. Dictated words become plain text, including
 phrases like “open Notes”. There is no command interpretation, browser
 pairing, clipboard copy, automatic submission or upload. Check the result
 in the editor. Use the editor’s Undo command to revert an insertion.
@@ -282,7 +298,7 @@ in the editor. Use the editor’s Undo command to revert an insertion.
 
 ### Global voice commands on macOS
 
-Install Whisper in **Local models → Offline dictation** in the packaged Mac app.
+Choose a speech engine in **Local models → Offline dictation** in the packaged Mac app.
 Then choose **Enable voice commands** from the Companion menu bar icon or
 **Enable until quit** in Offline dictation. Grant microphone access when asked.
 The menu also opens voice settings for installation, pairing and errors. Hold
@@ -318,7 +334,7 @@ browser extension without registering a system-wide OS shortcut.
   poll. Polls and replies are signed with HMAC-SHA256 using a new nonce each
   time. Only a live poll can receive a command. There is no history or queue.
 
-On Apple Silicon, enabling the shortcut or starting a recording prepares
+With Whisper on Apple Silicon, enabling the shortcut or starting a recording prepares
 the installed Whisper model in the background. The worker releases its
 memory after two idle minutes. Commands of up to five seconds use a shorter
 audio window with automatic language detection. Empty or looping results
@@ -326,7 +342,7 @@ get one retry at full size. Longer voice commands use the full window.
 
 ### Natural voice requests
 
-Whisper detects the language locally. Exact shortcuts still work without a
+Both engines detect the language locally. Exact shortcuts still work without a
 language model. Explicit Ask, Act and Desktop requests go directly to their
 review flows. For anything else, try **Bir sonraki sekmeye geçebilir misin?**
 or **Pasa el resumen de esta página a Notas**.
@@ -339,7 +355,7 @@ arbitrary chat and does not enable the paid **Serve WebBrain Compass**
 option for other apps.
 
 When Compass is the language model, Companion starts a TLS connection to
-WebBrain Cloud while Whisper transcribes speech on the Mac. The handshake
+WebBrain Cloud during local transcription on the Mac. The handshake
 reveals the network address but sends no recording, transcript or device ID.
 Exact shortcuts close the connection without making an HTTP request.
 Choosing a different language model or **Off** disables this preparation.
@@ -398,7 +414,7 @@ See [supported apps, permissions and limitations](internal/desktop/README.md).
 
 ### Dictate at a local zsh prompt on macOS
 
-Install Whisper in **Models → Offline dictation** in the packaged Mac app.
+Choose a speech engine in **Models → Offline dictation** in the packaged Mac app.
 Run this in an interactive zsh to try it for the current session. Adjust the
 path if you installed Companion elsewhere. To keep the shortcut, add the
 same line to `~/.zshrc` after your key bindings.

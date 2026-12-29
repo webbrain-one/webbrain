@@ -1,7 +1,7 @@
 /**
  * Offscreen Dictation Host (Chrome MV3).
  *
- * Runs WebBrain's real speech engine (Companion · Whisper, WebBrain Cloud,
+ * Runs WebBrain's speech engine (TinyASR, Companion · Whisper, WebBrain Cloud,
  * or custom transcription provider) on the extension origin so the In-Page
  * Overlay Command Bar shares the exact same engine and microphone permission
  * as the Side Panel without asking host websites for mic access or hitting
@@ -9,7 +9,10 @@
  */
 import { createLiveConnection } from '../ui/dictation-live.js';
 import { createOfflinePreview } from '../ui/dictation-preview.js';
-import { capture, localSpeech, MAX_SECONDS, speechDestination, transcribe } from '../ui/dictation-audio.js';
+import { dictationCopy } from '../ui/locales/dictation-copy.mjs';
+import {
+  capture, localSpeech, MAX_SECONDS, speechDestination, tinyError, tinyProgress, tinySpeech, transcribe, watchTranscription,
+} from '../ui/dictation-audio.js';
 
 const connection = createLiveConnection();
 let active = null;
@@ -46,6 +49,10 @@ function failSession(session, error) {
   if (session !== active) return;
   const tabId = session.tabId;
   cancelSession(false);
+  if (session.target?.tiny && session.state === 'processing') {
+    emit(tabId, 'error', { error: tinyError(error, session.t) });
+    return;
+  }
   const name = error?.name || '';
   const message = name === 'NotAllowedError'
     ? 'Microphone permission denied.'
@@ -61,12 +68,8 @@ async function finishSession(session) {
   if (session !== active || session.state !== 'recording') return;
   session.state = 'processing';
   session.preview?.stop();
-  clearTimeout(session.timeout);
+  watchTranscription(session, failSession);
   emit(session.tabId, 'processing', { label: 'Transcribing…' });
-  session.timeout = setTimeout(
-    () => failSession(session, new Error('Transcription timed out.')),
-    session.target?.local ? 150000 : 45000,
-  );
   try {
     await session.source.flush();
     releaseMic(session);
@@ -105,9 +108,17 @@ async function startSession(msg) {
   try {
     if (msg.engine === 'companion') {
       target = await localSpeech(msg.companionBaseUrl, session.signal, msg.companionLanguage || 'auto');
-    } else {
+    } else if (msg.engine === 'cloud') {
       target = speechDestination(msg.transcriptionModel || null);
       if (target.cloud) target.device = String(msg.deviceId || '');
+    } else {
+      const copy = dictationCopy(msg.locale);
+      session.t = key => copy[key];
+      target = tinySpeech(msg.tinyasrLanguage, progress => {
+        if (session !== active) return;
+        watchTranscription(session, failSession);
+        emit(session.tabId, 'progress', { label: tinyProgress(progress, session.t) });
+      });
     }
   } catch (error) {
     if (active === session) cancelSession(false);
@@ -177,7 +188,7 @@ async function startSession(msg) {
     emit(session.tabId, 'preview', { text: String(text || ''), label: target.label });
   };
 
-  if (target.local) {
+  if (target.local && !target.tiny) {
     session.preview = createOfflinePreview(target, session.signal, showPreview);
     for (const chunk of session.chunks) session.preview.send(chunk);
   } else if (target.cloud) {

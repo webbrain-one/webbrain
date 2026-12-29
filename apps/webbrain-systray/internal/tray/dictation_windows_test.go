@@ -54,9 +54,12 @@ func TestDictationReleasedBeforeMicrophone(t *testing.T) {
 
 func TestDictationReleaseDeadline(t *testing.T) {
 	entered := make(chan struct{})
-	p := newPress(t.Context(), func(ctx context.Context, released <-chan struct{}) error {
+	p := newPress(t.Context(), func(ctx context.Context, released *DictationRelease) error {
 		close(entered)
-		<-released
+		<-released.Done
+		if expires := time.Until(released.Expires); expires <= 0 || expires > 15*time.Second {
+			t.Errorf("invalid target window: %v", expires)
+		}
 		<-ctx.Done()
 		return ctx.Err()
 	})

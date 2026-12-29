@@ -217,7 +217,15 @@ async function testCompanionDictationLanguage(browser, build) {
   const engine = page.locator('#dictation-engine');
   const language = page.getByLabel('Dil', { exact: true });
   await page.waitForFunction(() => document.documentElement.dataset.settingsReady === 'true');
-  assert.equal(await language.isVisible(), false);
+  assert.equal(await engine.inputValue(), 'tinyasr');
+  assert.match(await engine.locator('option:checked').textContent(), /TinyASR/);
+  await language.waitFor();
+  assert.equal(await language.inputValue(), 'auto');
+  assert.equal(await language.locator('option[value="ky"]').textContent(), 'Кыргызча');
+  assert.equal(await language.locator('option[value="af"]').count(), 1);
+  assert.equal(await language.locator('option[value="la"]').count(), 0);
+  await language.selectOption('en');
+  assert.equal(await store(page, 'tinyasrDictationLanguage'), 'en');
   await engine.selectOption('companion');
   assert.equal(await engine.locator('option:checked').textContent(), 'WebBrain Companion · Whisper (çevrimdışı)');
   await language.waitFor();
@@ -242,11 +250,23 @@ async function testCompanionDictationLanguage(browser, build) {
   assert.equal(await language.inputValue(), 'en');
   await language.selectOption('auto');
   assert.equal(await store(page, 'companionDictationLanguage'), 'auto');
+  await engine.selectOption('tinyasr');
+  assert.equal(await language.inputValue(), 'en');
+  await page.evaluate(async () => { await caches.open('webbrain-tinyasr-v1'); });
+  await page.locator('#dictation-clear-models').click();
+  await page.locator('#dictation-cache-status:not(:empty)').waitFor();
+  assert.equal(await page.evaluate(() => caches.has('webbrain-tinyasr-v1')), false);
+  await page.evaluate(() => chrome.storage.local.remove('dictationEngine'));
+  await page.reload();
+  await page.waitForFunction(() => document.documentElement.dataset.settingsReady === 'true');
+  assert.equal(await engine.inputValue(), 'tinyasr');
+  await page.evaluate(() => chrome.storage.local.set({ transcriptionModel: { baseUrl: 'https://test.invalid', model: 'speech' } }));
+  assert.equal(await engine.inputValue(), 'auto', 'retain an older profile’s configured speech provider');
   assert.equal(await store(page, 'dictationPermission'), 'saved');
   assert.equal(await page.evaluate(() => window.testPermissionRequests?.length || 0), 0);
   assert.deepEqual(errors, []);
   await page.close();
-  console.log(`PASS ${build}: Companion dictation language, localization, persistence and scope`);
+  console.log(`PASS ${build}: TinyASR and Companion dictation languages, localization, persistence and scope`);
 }
 
 async function testVoicePairing(browser, build) {

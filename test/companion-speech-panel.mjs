@@ -137,7 +137,7 @@ test('Turkish panel distinguishes installed CUDA from active GPU use and confirm
   assert.ok(await remove.isDisabled());
   await update({ running: false });
   assert.match(await sheet.getByRole('status').innerText(), /CUDA desteği kurulu.*CPU/);
-  await button('Tüm dikte dosyalarını sil').click();
+  await button('Whisper dosyalarını sil').click();
   assert.match(await sheet.getByRole('group').innerText(), /Ses modeli, motoru ve CUDA/);
   await page.keyboard.press('Escape');
   await remove.click();
@@ -183,4 +183,69 @@ test('a failed voice model save keeps both draft choices for retry and shows the
   assert.equal(await vision.inputValue(), 'local/vision');
   assert.ok(await save.isDisabled());
   assert.deepEqual(await posts(), [['PATCH', '/companion/api/voice/models'], ['PATCH', '/companion/api/voice/models']]);
+});
+
+test('TinyASR allows activation without Whisper and keeps cache removal separate', async t => {
+  const { page, sheet, update, button, posts } = await openPanel(t);
+  await page.evaluate(() => {
+    snapshot.voice = { available: true, dictation_only: true };
+    updateSpeech({ engine: 'tinyasr' });
+  });
+  const choice = sheet.getByRole('combobox', { name: 'Dictation engine' });
+  assert.equal(await choice.inputValue(), 'tinyasr');
+  assert.match(await sheet.innerText(), /downloads each language pack on first use/);
+  assert.ok(await button('Enable until quit').isEnabled());
+  assert.ok(await button('Install').isEnabled());
+  assert.deepEqual(await posts(), []);
+  await page.evaluate(() => {
+    snapshot.voice.enabled = true;
+    snapshot.voice.phase = 'ready';
+    updateSpeech({ running: true, tiny_running: true, tiny_files: true, progress: { done: 2000000, total: 8000000 } });
+  });
+  assert.ok(await choice.isDisabled());
+  assert.ok(await button('Install').isDisabled());
+  assert.match(await sheet.innerText(), /TinyASR.*2 MB of 8 MB/);
+  assert.equal(await button('Delete TinyASR files').count(), 0);
+  await button('Cancel').click();
+  await page.evaluate(() => {
+    snapshot.voice.enabled = false;
+    updateSpeech({ running: false, tiny_running: false, has_files: true });
+  });
+  assert.ok(await button('Delete Whisper files').isEnabled());
+  await button('Delete TinyASR files').click();
+  assert.match(await sheet.getByRole('group').innerText(), /Delete all TinyASR files/);
+  await button('Delete').click();
+  await update({ tiny_files: false });
+  assert.ok(await button('Delete Whisper files').isEnabled());
+  await choice.selectOption('whisper');
+  await update({ engine: 'whisper' });
+  assert.ok(await button('Enable until quit').isDisabled());
+  await update({ ready: true });
+  assert.ok(await button('Enable until quit').isEnabled());
+  assert.deepEqual(await posts(), [
+    ['POST', '/companion/api/speech/tiny/cancel'],
+    ['POST', '/companion/api/speech/tiny/remove'],
+    ['PATCH', '/companion/api/speech/engine'],
+  ]);
+  assert.ok(await sheet.evaluate(el => el.scrollWidth <= el.clientWidth));
+});
+
+test('Turkish TinyASR errors stay actionable and a failed engine change restores the current choice', async t => {
+  const { page, sheet, update, button } = await openPanel(t, 'tr');
+  await page.evaluate(() => {
+    snapshot.os = 'darwin';
+    snapshot.voice = { available: true, model: '', vision_model: '' };
+    window.failure = 'speech engine is busy';
+    updateSpeech({ engine: 'tinyasr', tiny_error: 'TinyASR model download or verification failed. Check your connection and storage' });
+  });
+  const choice = sheet.getByRole('combobox', { name: 'Dikte motoru' });
+  assert.match(await sheet.innerText(), /TinyASR dosyaları indirilemedi/);
+  assert.ok(await button('Uygulama kapanana kadar aç').isEnabled());
+  await choice.selectOption('whisper');
+  await page.locator('#toast').waitFor();
+  assert.equal(await choice.inputValue(), 'tinyasr');
+  assert.ok(await choice.isEnabled());
+  await update({ tiny_error: 'TinyASR could not identify the language. Try a longer recording' });
+  assert.match(await sheet.innerText(), /TinyASR dili algılayamadı/);
+  assert.ok(await sheet.evaluate(el => el.scrollWidth <= el.clientWidth));
 });

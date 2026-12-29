@@ -7,8 +7,10 @@ import (
 	"runtime"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/esokullu/webbrain-systray/internal/desktop"
+	"github.com/esokullu/webbrain-systray/internal/i18n"
 	"github.com/esokullu/webbrain-systray/internal/osutil"
 	"github.com/esokullu/webbrain-systray/internal/settings"
 	"github.com/esokullu/webbrain-systray/internal/speech"
@@ -23,6 +25,7 @@ type voiceSession struct {
 }
 
 type voiceControl struct {
+	setup    sync.Mutex // serialize engine choice/removal and arming the shortcut
 	mu       sync.Mutex
 	active   *voiceSession
 	phase    string
@@ -76,12 +79,16 @@ func (a *App) enableVoice() error {
 		return errors.New("use the desktop app on macOS or 64-bit Windows")
 	}
 	v := &a.voice
+	v.setup.Lock()
+	defer v.setup.Unlock()
 	v.mu.Lock()
 	if v.active != nil {
 		v.mu.Unlock()
 		return nil
 	}
-	if !a.Speech.Status().Ready {
+	engine := a.Store.Get().SpeechEngine
+	native := a.Speech.Native(engine)
+	if !native.Ready() {
 		v.mu.Unlock()
 		return errors.New("install offline dictation first")
 	}
@@ -106,8 +113,7 @@ func (a *App) enableVoice() error {
 		if err != nil {
 			s.stop()
 		} else {
-			// Metal setup on a new build can outlast a short recording.
-			go a.Speech.Prepare(ctx)
+			go native.Prepare(ctx)
 		}
 		a.voicePhase(s, "ready", err)
 	}, func() bool {
@@ -117,7 +123,9 @@ func (a *App) enableVoice() error {
 			return false
 		}
 		// Refresh the idle timer or reload during speech after idle eviction.
-		go a.Speech.Prepare(ctx)
+		if engine == settings.Whisper {
+			go native.Prepare(ctx)
+		}
 		v.phase = "recording"
 		v.failure = ""
 		v.mu.Unlock()
@@ -306,9 +314,15 @@ func (a *App) recognizeVoice(ctx context.Context, wav []byte, prefs settings.Set
 	// release it before any browser delivery or desktop review begins.
 	ctx, release := desktop.PrepareCompass(ctx, prefs.VoiceModel, prefs.CompassGuid)
 	defer release()
-	text, err := a.Speech.TranscribeCommand(ctx, wav)
+	started := time.Now()
+	text, err := a.Speech.Native(prefs.SpeechEngine).TranscribeCommand(ctx, wav)
 	if err != nil {
 		return voiceCommand{}, err
+	}
+	// A first-use language download may complete after the gesture has
+	// expired. Never launch a delayed command or forward stale speech.
+	if prefs.SpeechEngine == settings.TinyASR && time.Since(started) >= 10*time.Second {
+		return voiceCommand{}, errors.New(i18n.T("dictation_timeout"))
 	}
 	return resolveSpokenCommand(ctx, text, func(ctx context.Context, transcript string) (string, error) {
 		return desktop.Interpret(ctx, a.Proxy.Port(), transcript, prefs.VoiceModel, prefs.CompassGuid)
