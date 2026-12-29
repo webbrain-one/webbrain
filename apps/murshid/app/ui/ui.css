@@ -102,15 +102,8 @@ svg rect { fill: none; }
   align-items: flex-end;
   background: var(--strip);
   -webkit-app-region: drag;
-  padding-inline-end: 140px; /* Windows/Linux caption buttons (title bar overlay). */
+  padding-inline-end: 8px;
 }
-body.mac #strip { padding-inline-end: 8px; }
-body.fullscreen #strip { padding-inline-end: 8px; }
-/* The window's buttons can be at the start of the line instead (ui.js sets
-   controls-start / controls-end): a mirrored frame under a left-to-right
-   interface, or the other way round. */
-body.controls-start:not(.mac) #strip { padding-inline: 140px 8px; }
-body.controls-start.fullscreen:not(.mac) #strip { padding-inline-start: 0; }
 
 #strip-lead {
   flex: none;
@@ -119,11 +112,7 @@ body.controls-start.fullscreen:not(.mac) #strip { padding-inline-start: 0; }
   display: grid;
   place-items: center;
 }
-body.mac #strip-lead { width: 80px; } /* room for the traffic lights */
-body.mac.controls-end #strip-lead { width: 8px; }
-body.mac.controls-end #strip { padding-inline-end: 80px; }
-body.mac.controls-end.fullscreen #strip { padding-inline-end: 8px; }
-body.mac #brand { display: none; }
+
 #brand { width: 22px; height: 22px; border-radius: 6px; }
 
 #tabs {
@@ -598,92 +587,42 @@ body.incognito {
 }
 
 body.arc #strip, body.app-mode #strip { display: none; }
-body.arc #toolbar, body.app-mode #toolbar {
+body.controls-start:not(.mac):not(.fullscreen) #toolbar { padding-inline: 140px 8px; }
+body #toolbar {
   -webkit-app-region: drag;
   padding-inline-end: 140px;
 }
-body.arc.mac #toolbar, body.app-mode.mac #toolbar {
+body.mac #toolbar {
   padding-inline-start: 80px;
   padding-inline-end: 10px;
 }
-body.arc.mac.controls-end #toolbar, body.app-mode.mac.controls-end #toolbar {
+body.mac.controls-end #toolbar {
   padding-inline-start: 10px;
   padding-inline-end: 80px;
 }
-body.arc.fullscreen #toolbar, body.app-mode.fullscreen #toolbar { padding-inline: 10px; }
-body.arc #toolbar button, body.arc #toolbar form, body.app-mode #toolbar button, body.app-mode #toolbar form {
+body.fullscreen #toolbar { padding-inline: 10px; }
+body #toolbar button, body #toolbar form {
   -webkit-app-region: no-drag;
 }
 
 /* On a split screen keep the address editable and Menu clear of the
    native window buttons, even while a download or update is visible. */
 @media (max-width: 840px) {
-  body.arc:not(.mac) .toolbar-pill span, body.app-mode:not(.mac) .toolbar-pill span { display: none; }
+  body:not(.mac) .toolbar-pill span { display: none; }
 }
 @media (max-width: 700px) {
   #site-search-hint { display: none; }
   #site-search-label { max-width: 68px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  body.arc #toolbar, body.app-mode #toolbar { gap: 0; }
-  body.arc #toolbar .icon-button, body.app-mode #toolbar .icon-button { width: 26px; }
-  body.arc #omnibox, body.app-mode #omnibox { margin-inline: 3px; padding-inline: 6px; gap: 3px; }
+  body #toolbar { gap: 0; }
+  body #toolbar .icon-button { width: 26px; }
+  body #omnibox { margin-inline: 3px; padding-inline: 6px; gap: 3px; }
   #omnibox:has(#site-search-chip:not([hidden])) #site { display: none; }
 }
 @media (max-width: 600px) {
-  body.arc #boost-btn, body.app-mode #boost-btn { display: none; }
-  body.arc #toolbar .toolbar-pill, body.app-mode #toolbar .toolbar-pill { padding-inline: 3px; }
-  body.arc #omnibox, body.app-mode #omnibox { min-width: 80px; }
+  body #boost-btn { display: none; }
+  body #toolbar .toolbar-pill { padding-inline: 3px; }
+  body #omnibox { min-width: 80px; }
 }
-
-/* ----------------------------------------------------- first-launch banner & permissions */
-
-#layout-banner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 16px;
-  background: var(--panel);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.banner-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 220px;
-  flex: 1 1 260px;
-}
-.banner-copy strong { font-size: 13px; }
-.banner-copy span { font-size: 12px; color: var(--muted); }
-#from-chrome {
-  align-self: flex-start;
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--gold);
-  padding: 4px 0;
-}
-#from-chrome:hover { text-decoration-color: currentColor; }
-.banner-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.banner-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: start;
-  padding: 7px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--toolbar);
-  cursor: pointer;
-  max-width: 240px;
-}
-.banner-btn:hover { border-color: var(--gold); background: var(--hover); }
-.banner-btn.accent { border-color: color-mix(in srgb, var(--gold) 65%, transparent); background: var(--gold-soft); }
-.banner-btn strong { font-size: 12.5px; }
-.banner-btn small { font-size: 11px; color: var(--muted); font-weight: 400; }
 
 #permission-bar {
   display: flex;
@@ -744,28 +683,6 @@ body.incognito #sidebar [data-workspace] { display: none; }
 }
 #sidebar-splitter:hover, #sidebar-splitter.dragging { background: var(--gold-soft); }
 
-#sidebar-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 10px 6px;
-}
-#space-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--space-color, var(--gold));
-  flex: none;
-}
-#space-name {
-  flex: 1;
-  min-width: 0;
-  font-weight: 700;
-  font-size: 13px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 .icon-button.small { width: 24px; height: 24px; }
 .icon-button.small svg { width: 14px; height: 14px; }
 
@@ -923,39 +840,16 @@ body.incognito #sidebar [data-workspace] { display: none; }
   flex-direction: column;
   gap: 6px;
 }
-#space-switcher {
+#library-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  max-height: min(108px, 20vh);
-  overflow-y: auto;
-  scrollbar-width: thin;
-}
-.space-pill {
-  height: 24px;
-  padding: 0 8px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 11.5px;
-  color: var(--muted);
-  cursor: pointer;
-}
-.space-pill:hover { background: var(--hover); color: var(--text); }
-.space-pill.active {
-  background: var(--gold-soft);
-  color: var(--text);
-  font-weight: 600;
-  box-shadow: inset 0 0 0 1px var(--space-color, var(--gold));
-}
-#library-bar {
-  display: flex;
-  gap: 4px;
 }
 .lib-btn {
-  flex: 1;
-  height: 26px;
+  flex: 1 1 auto;
+  min-height: 26px;
+  padding: 4px;
+  overflow-wrap: anywhere;
   border-radius: 7px;
   display: inline-flex;
   align-items: center;

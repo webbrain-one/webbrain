@@ -200,6 +200,11 @@ textarea { width: 100%; font-family: ui-monospace, "Cascadia Code", Consolas, mo
 #blood-version { color: var(--muted); font-weight: 400; }
 
 .easel-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+#easel-dialog { background: var(--bg); color: inherit; border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+#easel-dialog::backdrop { background: rgb(0 0 0 / 35%); }
+#easel-form { display: grid; gap: 16px; width: min(320px, 72vw); }
+#easel-form > div { display: flex; justify-content: end; gap: 8px; }
+#easel-name { width: 100%; }
 .easel-toolbar input[type="text"], .easel-toolbar select { min-width: 180px; max-width: 100%; }
 #easel-stage {
   position: relative;

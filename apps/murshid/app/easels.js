@@ -82,8 +82,17 @@ class EaselsStore {
     return this.easels.find((e) => e.id === id) || null;
   }
 
-  create(title = 'Untitled Easel') {
-    const clean = String(title || '').trim().slice(0, 120) || 'Untitled Easel';
+  validTitle(title, id) {
+    if (typeof title !== 'string') return false;
+    const key = title.trim().normalize('NFKC').toLowerCase();
+    return key.length > 0 && title.trim().length <= 120 &&
+      !/^(untitled|workspace)\s+easel$/.test(key) &&
+      !this.easels.some(e => e.id !== id && e.title.trim().normalize('NFKC').toLowerCase() === key);
+  }
+
+  create(title) {
+    if (!this.validTitle(title)) return null;
+    const clean = title.trim();
     const easel = {
       id: `easel-${randomUUID().slice(0, 8)}`,
       title: clean,
@@ -99,7 +108,9 @@ class EaselsStore {
   save(id, patch = {}) {
     const easel = this.get(id);
     if (!easel) return null;
-    if (typeof patch.title === 'string' && patch.title.trim()) easel.title = patch.title.trim().slice(0, 120);
+    const title = patch.title === undefined ? easel.title : patch.title;
+    if (!this.validTitle(title, id)) return null;
+    easel.title = title.trim();
     if (Array.isArray(patch.items)) easel.items = patch.items.slice(0, MAX_ITEMS);
     if (Array.isArray(patch.strokes)) easel.strokes = patch.strokes.slice(0, 500);
     easel.updatedAt = this.now();
@@ -108,7 +119,8 @@ class EaselsStore {
   }
 
   addItem(id, item) {
-    const easel = this.get(id) || this.create();
+    const easel = this.get(id);
+    if (!easel || !this.validTitle(easel.title, id)) return null;
     const entry = {
       id: `item-${randomUUID().slice(0, 8)}`,
       kind: ['note', 'link', 'image'].includes(item?.kind) ? item.kind : 'note',
