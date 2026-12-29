@@ -454,6 +454,8 @@ module.exports = {
   'page.easel.nameError': 'Выберите уникальное имя, отличное от стандартного.',
   'page.easel.new': 'Новый Easel',
   'page.easel.addNote': 'Добавить заметку',
+  'page.easel.newTabNotes': 'Заметки с новой вкладки',
+  'page.easel.copyNotes': 'Копировать на доску',
   'page.easel.captureTab': 'Снимок открытой вкладки',
   'page.easel.captureFailed': 'Не удалось сделать снимок вкладки. Откройте сайт в этом окне и попробуйте ещё раз.',
   'page.easel.draw': 'Рисовать',

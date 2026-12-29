@@ -12,6 +12,14 @@
   <h1>{{rich:page.easel.heading}}</h1>
   <p class="lede">{{t:page.easel.lede}}</p>
 
+  <section id="easel-notes" hidden>
+    <details open>
+      <summary>{{t:page.easel.newTabNotes}}</summary>
+      <div id="easel-notes-text" dir="auto" tabindex="0"></div>
+    </details>
+    <button class="button" id="easel-copy-notes" type="button">{{t:page.easel.copyNotes}}</button>
+  </section>
+
   <dialog id="easel-dialog" aria-labelledby="easel-prompt">
     <form id="easel-form">
       <label id="easel-prompt" for="easel-name">{{t:page.easel.new}}</label>
@@ -26,7 +34,7 @@
   <p class="warn" role="alert" id="easel-title-error" hidden>{{t:page.easel.nameError}}</p>
   <div class="easel-toolbar">
     <select id="easel-select" aria-label="{{t:page.easel.title}}"></select>
-    <input id="easel-title" type="text" dir="auto" maxlength="120" aria-label="{{t:page.easel.title}}">
+    <input id="easel-title" type="text" dir="auto" maxlength="120" aria-label="{{t:page.easel.title}}" disabled>
     <button class="button" id="easel-new" type="button">{{t:page.easel.new}}</button>
     <button class="button" id="easel-add-note" type="button">{{t:page.easel.addNote}}</button>
     <button class="button" id="easel-capture" type="button">{{t:page.easel.captureTab}}</button>

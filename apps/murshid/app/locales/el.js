@@ -454,6 +454,8 @@ module.exports = {
   'page.easel.nameError': 'Επιλέξτε μοναδικό όνομα διαφορετικό από το προεπιλεγμένο.',
   'page.easel.new': 'Νέο Easel',
   'page.easel.addNote': 'Προσθήκη σημείωσης',
+  'page.easel.newTabNotes': 'Σημειώσεις νέας καρτέλας',
+  'page.easel.copyNotes': 'Αντιγραφή στον πίνακα',
   'page.easel.captureTab': 'Λήψη ανοιχτής καρτέλας',
   'page.easel.captureFailed': 'Η λήψη της καρτέλας απέτυχε. Ανοίξτε έναν ιστότοπο σε αυτό το παράθυρο και δοκιμάστε ξανά.',
   'page.easel.draw': 'Σχεδίαση',

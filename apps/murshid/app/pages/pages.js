@@ -709,6 +709,14 @@
     const dialog = $('easel-dialog');
     const name = $('easel-name');
     const create = $('easel-create');
+    const notes = $('easel-notes');
+    const notesText = $('easel-notes-text');
+    const copyNotes = $('easel-copy-notes');
+    const showNotes = text => {
+      notesText.textContent = text || '';
+      notes.hidden = !notesText.textContent.trim();
+    };
+    const notesReady = api.easelWatchNotes?.(showNotes).then(showNotes).catch(() => {});
     const key = text => text.trim().normalize('NFKC').toLowerCase();
     const valid = (text, id) => key(text) && !/^(untitled|workspace)\s+easel$/.test(key(text)) &&
       !Array.from($('easel-select').options).some(o => o.value !== id && key(o.textContent) === key(text));
@@ -777,6 +785,8 @@
     new ResizeObserver(redrawStrokes).observe(canvas);
 
     const renderItems = () => {
+      // The store keeps at most 250 cards. Don't offer to copy one it would drop.
+      copyNotes.disabled = activeEasel.items.length >= 250;
       itemsRoot.replaceChildren(...(activeEasel?.items || []).map((item) => {
         const card = document.createElement('div');
         card.className = 'easel-card';
@@ -824,6 +834,7 @@
           card.append(img);
         } else {
           const ta = document.createElement('textarea');
+          ta.dir = 'auto';
           ta.value = item.text || '';
           ta.addEventListener('input', () => { item.text = ta.value; markChanged(); });
           card.append(ta);
@@ -837,8 +848,8 @@
       if (!easel) {
         const list = await api.easelList();
         if (!list.length) {
-          title.disabled = true;
-          showNew();
+          await notesReady;
+          if (notes.hidden && !dialog.open) showNew();
           return;
         }
         easel = await api.easelGet(list[0].id);
@@ -885,7 +896,9 @@
       if (await saveEasel()) await loadEasel(id);
       else $('easel-select').value = activeEasel.id;
     });
-    const showNew = () => {
+    let noteForNewBoard = '';
+    const showNew = (text = '') => {
+      noteForNewBoard = text;
       name.value = '';
       create.disabled = true;
       $('easel-name-error').hidden = true;
@@ -909,15 +922,28 @@
         $('easel-name-error').hidden = false;
         return;
       }
+      const text = noteForNewBoard;
       dialog.close();
       await loadEasel(board.id);
+      if (text) addNote(text);
     });
-    $('easel-add-note').addEventListener('click', () => {
+    dialog.addEventListener('close', () => { noteForNewBoard = ''; });
+    const addNote = (text) => {
       if (!activeEasel) return;
-      activeEasel.items.push({ id: `n-${Date.now()}`, kind: 'note', x: 40 + (activeEasel.items.length % 4) * 30, y: 40 + (activeEasel.items.length % 3) * 30, width: 240, text: '' });
+      const index = activeEasel.items.length;
+      activeEasel.items.push({
+        id: `n-${Date.now()}`, kind: 'note', width: 240, text,
+        x: 40 + (index % 4) * 30, y: 40 + (index % 3) * 30,
+      });
       markChanged();
       renderItems();
       itemsRoot.lastElementChild.querySelector('textarea').focus();
+    };
+    $('easel-add-note').addEventListener('click', () => addNote(''));
+    copyNotes.addEventListener('click', () => {
+      if (notes.hidden) return;
+      if (activeEasel) addNote(notesText.textContent);
+      else showNew(notesText.textContent);
     });
     $('easel-capture').addEventListener('click', async () => {
       if (!activeEasel) return;

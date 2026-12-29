@@ -342,6 +342,33 @@ test('boosts normalize hosts, build safe zap CSS, and persist across restarts', 
   assert.deepEqual(reloaded.getForUrl('https://www.example.com').zapped, ['#cookie-wall']);
 });
 
+test('Easel notes require an owned, top-level Easel in the regular profile', () => {
+  const { watchEaselNotes } = loadWithElectron('../app/easel-notes.js', {
+    WebContentsView: class { constructor() { assert.fail('unexpected notes reader'); } },
+  });
+  const ses = { isPersistent: () => true };
+  const frame = { url: 'murshid://easel/?id=test' };
+  const sender = { mainFrame: frame, session: ses, isDestroyed: () => false };
+  const win = { tabs: [{ wc: sender }] };
+  const ctx = { ses, webBrainId: 'test', windowForContents: () => win };
+  const denied = (overrides = {}, senderFrame = frame) => {
+    assert.equal(watchEaselNotes({ ...ctx, ...overrides }, { sender, senderFrame }), '');
+  };
+  denied({ webBrainId: null });
+  denied({ windowForContents: () => null });
+  denied({ windowForContents: () => ({ tabs: [] }) });
+  denied({ windowForContents: () => ({ ...win, incognito: true }) });
+  denied({ ses: { ...ses } });
+  denied({}, { ...frame });
+  for (const url of ['murshid://settings/', 'murshid://easel/settings.html', 'https://example.org/']) {
+    frame.url = url;
+    denied();
+  }
+  frame.url = 'murshid://easel/';
+  ses.isPersistent = () => false;
+  denied();
+});
+
 test('easels store creates, updates, sanitizes media URLs, and persists items and strokes', (t) => {
   const dir = withTempDir(t);
   const { EaselsStore } = require('../app/easels');
