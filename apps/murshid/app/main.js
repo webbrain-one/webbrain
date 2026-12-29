@@ -398,9 +398,9 @@ async function start() {
   identity.install(ses, ctx.settings, ctx);
   ctx.adblock.install(ses);
   ctx.settings.on('changed', (key) => {
-    if (['adblock', 'adblockAllowedSites', 'adblockMode', 'layoutMode', 'layoutChosen', 'sidebarCollapsed', 'httpsOnly'].includes(key)) {
+    if (['adblock', 'adblockAllowedSites', 'adblockMode', 'layoutMode', 'httpsOnly'].includes(key)) {
       ctx.refreshAllWindows();
-      if (key === 'layoutMode' || key === 'sidebarCollapsed') {
+      if (key === 'layoutMode') {
         ctx.windows.forEach((w) => w.layout());
       }
     }
@@ -474,7 +474,7 @@ async function start() {
   });
   ctx.tabSleep.start();
   const archiveTimer = setInterval(() => {
-    if (ctx.settings.get('layoutMode') !== 'arc') return;
+    if (ctx.settings.get('autoArchive') !== true) return;
     const expired = ctx.spaces.collectExpiredTodayTabs(ctx.windows);
     for (const { win, tab } of expired) win.closeTab(tab);
   }, 15 * 60 * 1000);
@@ -632,7 +632,7 @@ function installLogging(ses) {
 function continueFromChrome(w) {
   if (w.incognito || w.appMode || !ctx.webBrainId) return;
   const url = `chrome-extension://${ctx.webBrainId}/src/ui/murshid.html?receive=${i18n.locale()}`;
-  const existing = w.tabs.find(t => t.spaceId === w.activeSpaceId && t.url === url);
+  const existing = w.tabs.find(t => t.url === url);
   if (existing) w.selectTab(existing);
   else w.addTab({ url });
 }
@@ -713,7 +713,6 @@ function installUiIpc() {
         const map = {
           'new-tab': () => c.newTab(w),
           'new-incognito': () => c.newIncognito(),
-          'switch-layout': () => c.switchLayout(w),
           'toggle-sidebar': () => c.toggleSidebar(w),
           'toggle-webbrain': () => c.webBrain(w),
           'open-webbrain': () => { if (!w.visiblePanelKey) c.webBrain(w); },
@@ -740,18 +739,6 @@ function installUiIpc() {
         w.omniPopup.hide();
         return ctx.crx.askWebBrainPrompt(w, prompt, { mode });
       }
-      case 'fromChrome':
-        if (event.sender === w.ui && event.senderFrame === w.ui.mainFrame) continueFromChrome(w);
-        return null;
-      case 'chooseLayout': {
-        const mode = args[0] === 'arc' ? 'arc' : 'chrome';
-        ctx.settings.set('layoutMode', mode);
-        ctx.settings.set('layoutChosen', true);
-        ctx.settings.flush();
-        ctx.refreshAllWindows();
-        ctx.windows.forEach((win) => win.layout());
-        return mode;
-      }
       case 'toggleSidebar':
         ctx.commands.run.toggleSidebar(w);
         return null;
@@ -764,39 +751,11 @@ function installUiIpc() {
       case 'sidebarResizeEnd':
         endPanelDrag(w);
         return null;
-      case 'selectSpace':
-        w.selectSpace(String(args[0] || ''));
-        return null;
-      case 'createSpace': {
-        const sp = spaces?.createSpace(args[0] || {});
-        if (sp) {
-          w.selectSpace(sp.id);
-          ctx.refreshAllWindows();
-        }
-        return sp || null;
-      }
-      case 'updateSpace':
-        spaces?.updateSpace(String(args[0] || ''), args[1] || {});
-        ctx.refreshAllWindows();
-        return null;
-      case 'removeSpace':
-        if (spaces?.removeSpace(String(args[0] || ''))) {
-          for (const other of ctx.windows) {
-            if (other.spaces !== spaces) continue;
-            if (other.activeSpaceId === args[0]) other.activeSpaceId = spaces.data.activeSpaceId;
-            for (const t of other.tabs) {
-              if (t.spaceId === args[0]) t.spaceId = spaces.data.activeSpaceId;
-            }
-          }
-          ctx.scheduleSessionSave();
-          ctx.refreshAllWindows();
-        }
-        return null;
       case 'openPinned': {
         const [pinId, opts] = args;
         const pin = spaces?.data.pinned.find((p) => p.id === pinId);
         if (!pin) return null;
-        const existing = w.tabs.find((t) => t.spaceId === pin.spaceId && (t.url === pin.url || t.url === pin.homeUrl));
+        const existing = w.tabs.find((t) => (t.url === pin.url || t.url === pin.homeUrl));
         if (existing) {
           w.selectTab(existing);
           if (opts?.reset && existing.url !== pin.homeUrl) existing.load(pin.homeUrl);
@@ -852,8 +811,7 @@ function installUiIpc() {
         return null;
       }
       case 'clearToday': {
-        const spaceId = w.activeSpaceId;
-        const targets = w.tabs.filter((t) => t.spaceId === spaceId && t !== w.activeTab);
+        const targets = w.tabs.filter((t) => t !== w.activeTab);
         for (const t of targets) await w.closeTab(t);
         return null;
       }
@@ -939,8 +897,8 @@ function installUiIpc() {
       case 'boostSite':
         ctx.commands.run.boostSite(w);
         return null;
-      case 'newEasel':
-        ctx.commands.run.newEasel(w);
+      case 'openEasels':
+        if (!w.incognito) w.addTab({ url: 'murshid://easel/' });
         return null;
       case 'omniboxFocus':
         w.omniPopup.ensure(); // load the list's page before the first keystroke
@@ -1265,8 +1223,7 @@ function installPageIpc() {
             adblockCustomLists: ctx.settings.get('adblockCustomLists'),
             adblockCustomRules: ctx.settings.get('adblockCustomRules'),
             httpsOnly: ctx.settings.get('httpsOnly'),
-            layoutMode: ctx.settings.get('layoutMode'),
-            layoutChosen: ctx.settings.get('layoutChosen'),
+            autoArchive: ctx.settings.get('autoArchive') === true,
             tabSleeping: ctx.settings.get('tabSleeping'),
             restoreLastSession: ctx.settings.get('restoreLastSession'),
             mcpEnabled: ctx.settings.get('mcpEnabled'),
@@ -1298,9 +1255,8 @@ function installPageIpc() {
         }
         if (key === 'adblockMode' && ['standard', 'strict'].includes(value)) ctx.settings.set(key, value);
         if (key === 'adblockCustomRules' && typeof value === 'string') ctx.settings.set(key, value.slice(0, 100_000));
-        if (key === 'layoutMode' && ['chrome', 'arc'].includes(value)) {
-          ctx.settings.set('layoutMode', value);
-          ctx.settings.set('layoutChosen', true);
+        if (key === 'autoArchive' && typeof value === 'boolean') {
+          ctx.settings.set(key, value);
           ctx.settings.flush();
         }
         if (key === 'checkUpdates' && typeof value === 'boolean') {
@@ -1393,8 +1349,7 @@ function installPageIpc() {
         if (!tab || w.incognito || w.activeTab !== tab || event.senderFrame !== event.sender.mainFrame ||
             new URL(url).hostname !== 'easel' || !ctx.easels?.get(easelId)) return null;
         const candidate = w.tabs
-          .filter((t) => t !== tab && !t.discarded && !t.pendingClose && /^https?:/i.test(t.url) &&
-            (ctx.settings.get('layoutMode') !== 'arc' || t.spaceId === tab.spaceId))
+          .filter((t) => t !== tab && !t.discarded && !t.pendingClose && /^https?:/i.test(t.url))
           .sort((a, b) => b.lastActiveAt - a.lastActiveAt)[0];
         if (!candidate) return null;
         // Background tabs are detached. Give the most recent page a surface

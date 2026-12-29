@@ -80,7 +80,6 @@ function installAppMenu(ctx) {
         item('mac.zoomOut', 'Cmd+-', c.zoomOut),
         { type: 'separator' },
         item('mac.toggleSidebar', 'Cmd+\\', c.toggleSidebar),
-        item('mac.switchLayout', undefined, c.switchLayout),
         item('mac.webBrainPanel', 'Alt+Shift+W', c.webBrain),
         { type: 'separator' },
         item('mac.fullscreen', 'Ctrl+Cmd+F', c.fullscreen),
@@ -128,7 +127,6 @@ function popupMainMenu(ctx, w, { x, y }) {
   const zoom = tab ? Math.round(tab.wc.getZoomFactor() * 100) : 100;
   const mod = isMac ? 'Cmd' : 'Ctrl';
   const companion = ctx.companion.status();
-  const isArc = ctx.settings?.get?.('layoutMode') === 'arc';
   const isWebPage = Boolean(tab?.url && /^https?:/i.test(tab.url));
 
   // Ad blocking for the site in this tab; unticking allows its ads.
@@ -159,8 +157,8 @@ function popupMainMenu(ctx, w, { x, y }) {
       click: () => ctx.companion.openPanel(w),
     },
     {
-      label: isArc ? t('menu.switchChrome') : t('menu.switchArc'),
-      click: () => c.switchLayout(w),
+      label: t('ui.toggleSidebar'),
+      click: () => c.toggleSidebar(w),
     },
     { type: 'separator' },
     {

@@ -71,9 +71,8 @@ const DEFAULTS = {
   adblockCustomRules: '',
   httpsOnly: false,
   layoutMode: 'chrome', // 'chrome' | 'arc'
-  layoutChosen: false,
+  autoArchive: false,
   sidebarWidth: 260,
-  sidebarCollapsed: false,
   tabSleeping: true,
   mcpEnabled: false,
   mcpAllowJs: false,
@@ -100,6 +99,10 @@ class Settings extends EventEmitter {
     }
     if (!SEARCH_ENGINES[this.data.searchEngine]) this.data.searchEngine = DEFAULTS.searchEngine;
     if (!LANGUAGES.includes(this.data.language)) this.data.language = DEFAULTS.language;
+    // Preserve the last visible tab position from older profiles.
+    if (this.data.sidebarCollapsed) this.data.layoutMode = 'chrome';
+    delete this.data.sidebarCollapsed;
+    delete this.data.layoutChosen;
     if (!['chrome', 'arc'].includes(this.data.layoutMode)) this.data.layoutMode = DEFAULTS.layoutMode;
     if (!['standard', 'strict'].includes(this.data.adblockMode)) this.data.adblockMode = DEFAULTS.adblockMode;
     this.data.privacyLevel = levelOf(this.data.privacyLevel);

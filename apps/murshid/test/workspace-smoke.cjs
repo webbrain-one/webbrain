@@ -39,16 +39,12 @@ server.listen(0, '127.0.0.1', () => {
       await waitFor(() => ctx.windows.length >= 1 && ctx.windows[0].uiReady, 'initial window ready');
       const w = ctx.windows[0];
 
-      // 1. First-launch arrangement picker & Classic Chrome <-> Arc Sidebar switcher
-      await waitFor(
-        () => w.ui.executeJavaScript("!document.getElementById('layout-banner').hidden"),
-        'first-run layout banner visible',
-      );
-      const chromeX = await w.ui.executeJavaScript("document.getElementById('sidebar').hidden");
-      assert.equal(chromeX, true, 'sidebar should start hidden in classic mode');
-
-      const beforeImport = w.activeTab;
-      await w.ui.executeJavaScript("document.getElementById('from-chrome').click()");
+      // Horizontal tabs below the compact toolbar. Import remains in Settings.
+      await waitFor(() => w.ui.executeJavaScript("document.getElementById('sidebar-toggle').checkVisibility() && document.getElementById('strip').offsetTop >= document.getElementById('toolbar').offsetHeight"), 'horizontal tabs');
+      const beforeImport = w.addTab({ url: 'murshid://settings' });
+      await waitFor(() => !beforeImport.wc.isLoading() && beforeImport.wc.getURL().startsWith('murshid://settings/'), 'settings');
+      await waitFor(() => beforeImport.wc.executeJavaScript("document.getElementById('from-chrome').checkVisibility()"), 'import visible');
+      await beforeImport.wc.executeJavaScript("document.getElementById('from-chrome').click()");
       await waitFor(() => w.activeTab !== beforeImport && !w.activeTab.wc.isLoading()
         && w.activeTab.wc.getURL().startsWith(`chrome-extension://${ctx.webBrainId}/src/ui/murshid.html?receive=`),
       'first-run WebBrain site import');
@@ -64,11 +60,11 @@ server.listen(0, '127.0.0.1', () => {
       await waitFor(() => inspect('document.querySelector("#sites bdi")?.textContent === "public.example"'), 'site preview');
       assert.equal(w.tabs.length, countBefore, 'a drop cannot open sites without confirmation');
       await w.closeTab(importer);
-      assert.equal(ctx.settings.get('layoutChosen'), false);
+      await w.closeTab(beforeImport);
 
-      await w.ui.executeJavaScript("document.getElementById('choose-arc').click()");
+      await w.ui.executeJavaScript("document.getElementById('sidebar-toggle').click()");
       await waitFor(
-        () => w.ui.executeJavaScript("document.getElementById('layout-banner').hidden && !document.getElementById('sidebar').hidden"),
+        () => w.ui.executeJavaScript("!document.getElementById('strip').checkVisibility() && !document.getElementById('sidebar').hidden"),
         'Arc sidebar visible after choosing Arc',
       );
       await waitFor(() => w.activeTab && w.activeTab.view.getBounds().x > 100, 'Arc sidebar shifts content bounds');
@@ -177,10 +173,9 @@ server.listen(0, '127.0.0.1', () => {
       assert.equal(ctx.spaces.data.pinned.length, 1);
       await w.ui.executeJavaScript("document.querySelector('.sb-folder-remove').click()");
       await waitFor(() => w.ui.executeJavaScript("!document.querySelector('.sb-folder-head') && !!document.querySelector('#pinned-list > .sb-row')"), 'removing folder keeps its pins');
-      await w.ui.executeJavaScript("document.getElementById('space-add').click()");
-      await waitFor(() => w.activeTab.spaceId !== opened.spaceId && w.activeTab.isNewTabPage(), 'fresh Space tab');
-      const work = w.activeTab;
-      await waitFor(() => w.ui.executeJavaScript("document.querySelectorAll('#today-list .sb-row').length === 1"), 'only the new Space visible');
+      const legacy = ctx.spaces.createSpace({ name: 'Work' });
+      const work = w.addTab({ spaceId: legacy.id });
+      await waitFor(() => w.ui.executeJavaScript("document.querySelectorAll('#today-list .sb-row').length >= 2 && !document.getElementById('space-add')"), 'legacy spaces visible together');
       ctx.commands.run.focusOmnibox(w);
       await enterAddress(base + '/work');
       assert.equal(w.activeTab, work);
@@ -188,15 +183,12 @@ server.listen(0, '127.0.0.1', () => {
       await waitFor(() => w.ui.executeJavaScript("!document.getElementById('fav-add').disabled"), 'favorite available');
       await w.ui.executeJavaScript("document.getElementById('fav-add').click()");
       await waitFor(() => work.sleepSnapshot().favorite, 'current URL favorited');
-      w.selectTabIndex(1);
-      assert.equal(w.activeTab, work);
-      await w.ui.executeJavaScript("document.querySelector('.space-pill').click()");
-      await waitFor(() => w.activeTab === opened, 'return to the last used tab in Personal');
-      ctx.commands.run.switchLayout(w);
+      w.selectTab(opened);
+      ctx.commands.run.toggleSidebar(w);
       w.selectTab(work);
-      ctx.commands.run.switchLayout(w);
-      await waitFor(() => w.ui.executeJavaScript("document.querySelector('.space-pill:last-child.active') && !!document.querySelector('#today-list .sb-row.active')"), 'Arc follows the active Classic tab');
-      assert.equal(w.activeSpaceId, work.spaceId);
+      ctx.commands.run.toggleSidebar(w);
+      await waitFor(() => w.ui.executeJavaScript("!!document.querySelector('#today-list .sb-row.active')"), 'active sidebar tab');
+      assert.equal(w.activeTab, work);
 
       const spacesBefore = ctx.spaces.snapshot();
       const privateArc = ctx.createWindow({ incognito: true, url: base + '/private-arc' });
@@ -204,20 +196,20 @@ server.listen(0, '127.0.0.1', () => {
       await waitFor(() => privateArc.ui.executeJavaScript("!!document.querySelector('#today-list .sb-row.active')"), 'private tab visible');
       assert.equal(privateArc.ui.session.isPersistent(), false);
       assert.equal(privateArc.omniPopup.ensure().webContents.session.isPersistent(), false);
-      assert.equal(await privateArc.ui.executeJavaScript("['space-add', 'pin-add', 'fav-add', 'lib-easel'].some(id => document.getElementById(id).checkVisibility())"), false);
-      await privateArc.ui.executeJavaScript("Promise.all(['addFavorite', 'pinActiveTab', 'createFolder', 'createSpace'].map(cmd => window.murshidUI.invoke(cmd)))");
+      assert.equal(await privateArc.ui.executeJavaScript("['pin-add', 'fav-add', 'lib-easel'].some(id => document.getElementById(id).checkVisibility())"), false);
+      await privateArc.ui.executeJavaScript("Promise.all(['addFavorite', 'pinActiveTab', 'createFolder'].map(cmd => window.murshidUI.invoke(cmd)))");
       assert.deepEqual(ctx.spaces.snapshot(), spacesBefore, 'private actions must not modify the shared profile');
       privateArc.win.close();
       await waitFor(() => !ctx.windows.includes(privateArc), 'private Arc window closed');
       console.log('Arc Spaces, saved URLs and private sidebar isolation passed');
 
       // Switch back to Classic Chrome via Settings API (one-click switch behavior)
-      ctx.commands.run.switchLayout(w);
+      ctx.commands.run.toggleSidebar(w);
       await waitFor(
         () => w.ui.executeJavaScript("document.getElementById('sidebar').hidden") && w.activeTab?.view.getBounds().x === 0,
         'Classic Chrome restores full-width bounds',
       );
-      console.log('Arrangement picker and Chrome <-> Arc switch passed');
+      console.log('Horizontal and vertical tab switch passed');
 
       // Check the focused view after the extension renderer commits. The
       // address stays activeElement even when another view stole the keyboard.
@@ -360,7 +352,7 @@ server.listen(0, '127.0.0.1', () => {
       // 7. WebBrain Ask handoff & Agent Toast + Stop
       assert.equal(await ctx.crx.askWebBrainPrompt(w, 'summarize this fixture page', { mode: 'ask' }), true);
       const originalSize = w.win.getContentSize();
-      ctx.commands.run.switchLayout(w);
+      ctx.commands.run.toggleSidebar(w);
       for (const width of [560, 960]) {
         w.win.setContentSize(width, 620);
         await waitFor(async () => {
@@ -373,7 +365,7 @@ server.listen(0, '127.0.0.1', () => {
         assert.ok(w.activeTab.view.getBounds().width >= 190, 'the page is still visible beside WebBrain');
       }
       w.win.setContentSize(...originalSize);
-      ctx.commands.run.switchLayout(w);
+      ctx.commands.run.toggleSidebar(w);
       ctx.markAgentActivity(w, w.activeTab, { agentName: 'WebBrain', mutating: true });
       await waitFor(
         () => w.agentToast.open && Boolean(w.agentToast.view) && !w.agentToast.view.webContents.isLoading() && w.activeTab.agentAttached,

@@ -171,7 +171,7 @@ class SpacesStore {
   addFavorite({ spaceId, url, title = '', favicon = null }) {
     if (!url) return null;
     const targetSpace = this.ensureSpace(spaceId).id;
-    const existing = this.data.favorites.find((f) => f.spaceId === targetSpace && f.url === url);
+    const existing = this.data.favorites.find((f) => f.url === url);
     if (existing) return existing;
     const fav = {
       id: `fav-${randomUUID().slice(0, 8)}`,
@@ -231,10 +231,10 @@ class SpacesStore {
   pinTab({ spaceId, url, title = '', favicon = null, folderId }) {
     if (!url) return null;
     const targetSpace = this.ensureSpace(spaceId).id;
-    const folder = folderId && this.data.folders.find((f) => f.id === folderId && f.spaceId === targetSpace);
+    const folder = folderId && this.data.folders.find((f) => f.id === folderId);
     if (folderId && !folder) return null;
     if (folder) folder.collapsed = false;
-    const existing = this.data.pinned.find((p) => p.spaceId === targetSpace && p.homeUrl === url);
+    const existing = this.data.pinned.find((p) => p.homeUrl === url);
     if (existing) {
       // The sidebar chooses a destination. Context-menu pins keep their folder.
       if (folderId !== undefined) this.updatePinned(existing.id, { folderId });
@@ -275,11 +275,11 @@ class SpacesStore {
     return false;
   }
 
-  // Pins and favorites are saved per URL and Space, independently of live tabs.
-  savedTabFlags(spaceId, url) {
+  // Legacy space IDs are retained on disk. Saved URLs now apply to the entire profile.
+  savedTabFlags(_spaceId, url) {
     return {
-      pinned: this.data.pinned.some((p) => p.spaceId === spaceId && (p.url === url || p.homeUrl === url)),
-      favorite: this.data.favorites.some((f) => f.spaceId === spaceId && f.url === url),
+      pinned: this.data.pinned.some((p) => p.url === url || p.homeUrl === url),
+      favorite: this.data.favorites.some((f) => f.url === url),
     };
   }
 
@@ -310,7 +310,7 @@ class SpacesStore {
 
   /**
    * Find Today tabs across windows that have been inactive >= `archiveAfterMs`
-   * (24h by default), archive them, and return them for closing.
+   * (24h by default), return them for closing. The window records confirmed closures.
    * Pinned, favorite, active, audible, recording, or agent-attached tabs are skipped.
    */
   collectExpiredTodayTabs(windows, { archiveAfterMs = ARCHIVE_AFTER_MS } = {}) {
@@ -326,13 +326,7 @@ class SpacesStore {
         if (!lastActive || (now - lastActive) < archiveAfterMs) continue;
         const saved = this.savedTabFlags(tab.spaceId, tab.url);
         if (saved.pinned || saved.favorite) continue;
-        const entry = this.archiveTab({
-          url: tab.url,
-          title: tab.title,
-          favicon: tab.favicon,
-          spaceId: tab.spaceId || this.data.activeSpaceId,
-        });
-        expired.push({ win: w, tab, entry });
+        expired.push({ win: w, tab });
       }
     }
     return expired;

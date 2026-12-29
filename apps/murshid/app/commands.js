@@ -68,19 +68,14 @@ function createCommands(ctx) {
     webBrain: (w) => w && !w.incognito && ctx.crx.togglePanelForActiveTab(w),
     webBrainCommand: (w, name) => !w?.incognito && ctx.sendExtensionCommand(w, name),
     toggleSidebar: (w) => {
-      if (ctx.settings?.get?.('layoutMode') !== 'arc') return;
-      const show = w?.sidebarConstrained || ctx.settings.get('sidebarCollapsed');
-      if (w?.sidebarConstrained) ctx.crx.closePanelInWindow(w);
-      ctx.settings.set('sidebarCollapsed', !show);
-      ctx.refreshAllWindows?.();
-      w?.layout();
-    },
-    switchLayout: () => {
-      const next = ctx.settings?.get?.('layoutMode') === 'arc' ? 'chrome' : 'arc';
-      ctx.settings?.set?.('layoutMode', next);
-      ctx.settings?.set?.('layoutChosen', true);
-      ctx.refreshAllWindows?.();
-      ctx.windows?.forEach((win) => win.layout());
+      if (w?.appMode) return;
+      if (w?.sidebarConstrained) {
+        ctx.crx.closePanelInWindow(w);
+        return;
+      }
+      const vertical = ctx.settings.get('layoutMode') === 'arc';
+      ctx.settings.set('layoutMode', vertical ? 'chrome' : 'arc');
+      ctx.settings.flush?.();
     },
     clearSiteCookies: (w) => ctx.clearSiteCookies?.(tabOf(w)),
     openAsApp: (w) => {
@@ -96,14 +91,15 @@ function createCommands(ctx) {
     },
     newEasel: (w) => {
       if (w?.incognito) return;
-      const easel = ctx.easels?.create?.();
-      if (easel) (w || ctx.createWindow({ empty: true })).addTab({ url: `murshid://easel/?id=${encodeURIComponent(easel.id)}` });
+      (w || ctx.createWindow({ empty: true })).addTab({ url: 'murshid://easel/?new=1' });
     },
     boostSite: (w) => {
       if (w?.incognito) return;
       const tab = tabOf(w);
       if (tab && /^https?:/i.test(tab.url)) {
         w.addTab({ url: `murshid://boost/?host=${encodeURIComponent(new URL(tab.url).hostname)}`, after: tab });
+      } else if (w) {
+        w.addTab({ url: 'murshid://boost/' });
       }
     },
     zapElement: (w) => ctx.zapElementInTab?.(w, tabOf(w)),
@@ -199,7 +195,6 @@ function createCommands(ctx) {
     if (isMac && input.meta && !PAGE_YIELDABLE.has(yieldKey)) return;
     for (const [key, mods, name, arg] of bindings) {
       if (!keyMatches(input, key) || !modifiersMatch(input, mods)) continue;
-      if (name === 'toggleSidebar' && ctx.settings?.get?.('layoutMode') !== 'arc') continue;
       event.preventDefault();
       try { run[name](w, arg); } catch (error) { console.error(`[murshid] ${name} failed:`, error); }
       return;
@@ -213,7 +208,7 @@ function createCommands(ctx) {
     if (!mod || payload.altKey || payload.shiftKey) return;
     if (key === 'f') run.find(w);
     else if (key === 'k') run.focusOmnibox(w);
-    else if (key === 's' && ctx.settings?.get?.('layoutMode') === 'arc') run.toggleSidebar(w);
+    else if (key === 's') run.toggleSidebar(w);
   }
 
   return { run, bindings, handleInput, handleUnhandledFromPage };

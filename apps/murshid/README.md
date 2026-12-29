@@ -60,12 +60,10 @@ preference for the in-page overlay.
 
 ## Browser features
 
-- **Classic Chrome or Arc Sidebar, your choice.** Pick **Classical Chrome** or
-  **Arc Sidebar** on first launch, or flip anytime with one click in
-  `murshid://settings` or the View menu. Arc mode adds a resizable vertical
-  sidebar with color-coded Spaces, Favorites, Pinned URLs & Folders, Today
-  tabs with 24-hour Auto-Archive, Boosts, and Easels (`app/spaces.js`,
-  `app/boosts.js`, `app/easels.js`).
+- **One compact toolbar.** Tabs start underneath it. Click the sidebar icon
+  to move them to the side or back. Murshid remembers the position per profile.
+  The sidebar includes Favorites, pinned links, folders, Recently Closed,
+  Boosts and Easels.
 - **Tabs, groups, sleeping & Peek.** Horizontal or vertical tabs with drag to
   reorder, `chrome.tabGroups` colored tab groups, reopen closed tabs,
   session capture/restore across restarts (`app/session-store.js`), automatic
@@ -103,7 +101,7 @@ guide (`web/docs/`) are static pages served from `apps/murshid/web/`.
 
 Choose the profile icon in the toolbar and **Manage profiles** to create,
 rename, or open a profile. Each profile runs in its own process with its own
-tabs, cookies, history, site permissions, Spaces, WebBrain storage and local
+tabs, cookies, history, site permissions, saved tabs, WebBrain storage and local
 MCP approvals. Selecting an open profile brings its window to the front.
 Incognito windows stay temporary and do not offer profile management.
 
@@ -144,8 +142,8 @@ The list contains only selected HTTPS site addresses and a standard web client p
 
 ## The address bar & Command Bar
 
-In Classic Chrome mode `Cmd/Ctrl+L` (or `Cmd/Ctrl+K`) focuses the address bar; in
-Arc Sidebar mode `Cmd/Ctrl+T` also opens it as a command bar. It completes as you type:
+`Cmd/Ctrl+L` or `Cmd/Ctrl+K` focuses the address bar. With vertical tabs,
+`Cmd/Ctrl+T` also opens it as a command bar. It completes as you type:
 
 - **Inline completion.** Type the start of a site you have typed before, or
   visited at least twice, and the rest of its address is filled in and
@@ -155,11 +153,11 @@ Arc Sidebar mode `Cmd/Ctrl+T` also opens it as a command bar. It completes as yo
   `/act` to send a prompt straight to WebBrain (`askWebBrainPrompt` in
   `app/crx/bridge.js`), or pick the **Ask WebBrain** suggestion shown on
   multi-word queries (hidden in Incognito windows).
-- **Site Search (`Tab`), Commands (`>`), Tabs (`%`) & Archive.** Type a built-in
+- **Site Search (`Tab`), Commands (`>`), Tabs (`%`) & Recently Closed.** Type a built-in
   keyword (`yt`, `gh`, `wiki`, `mdn`, `npm`, `reddit`, `ddg`, `g`) and press
-  `Tab` to search that site directly; prefix `>` for browser actions (switch
-  Chrome/Arc layout, create easel, boost site, sleep tab, settings, HTTPS-Only);
-  prefix `%` to filter open tabs; or match 24-hour archived Today tabs.
+  `Tab` to search that site directly; prefix `>` for browser actions (toggle
+  sidebar, create easel, boost site, sleep tab, settings, HTTPS-Only);
+  prefix `%` to filter open tabs; or match recently closed tabs.
 - **Suggestions & learned ranking.** Matches open tabs, history pages, past
   searches, and optional search engine suggestions, boosted dynamically by
   previous picks (`<profile>/murshid-omnibox-prefs.json`). Up/Down and Tab move
@@ -178,24 +176,23 @@ The list is its own small view (`app/omnibox-popup.js`, `app/ui/popup.*`)
 because the tab views are drawn above the browser chrome; matching and ranking
 are in `app/omnibox.js`, the history store in `app/history.js`.
 
-## Arrangements: Classic Chrome & Arc Sidebar
+## Tabs and sidebar
 
-On first run, `#layout-banner` asks whether you prefer **Classical Chrome** or
-**Arc Sidebar**. You can switch anytime from `murshid://settings`, the View
-menu, or `>Switch to Arc Sidebar` / `>Switch to Classic Chrome` in the command bar:
+Click the toolbar's sidebar icon or use the Toggle Sidebar command. Both
+positions show the same tabs. Existing Spaces share one view within each
+profile. Their favorites, folders and pinned links remain available.
 
-- **Spaces & Favorites (`<profile>/murshid-spaces.json`).** Color- and
-  icon-themed workspaces (`Personal`, plus any you create), a top Favorites
-  strip, collapsible folders, and Pinned tabs that remember their `homeUrl`.
-- **24-hour Auto-Archive.** Unpinned Today tabs inactive for 24 hours move
-  automatically into a searchable Archive (`collectExpiredTodayTabs`), skipping
-  active tabs, audio/recording tabs, loading tabs, form-dirty tabs, pinned tabs,
-  and agent-attached tabs.
+- **Recently Closed** lets you search and reopen closed pages.
+  Automatic closing is off by default. Enable it in Settings to close
+  eligible tabs after 24 hours of inactivity in either position.
+  Active, pinned, favorite, audible, recording, loading, edited and
+  agent-controlled tabs are excluded.
 - **Boosts & Element Zapper (`<profile>/murshid-boosts.json`, `murshid://boost`).**
   Per-host CSS (and optional JS) plus a click-to-zap inspector inside a closed
   Shadow DOM (`ZAPPER_SCRIPT`) to hide page elements permanently.
 - **Easels (`<profile>/murshid-easels.json`, `murshid://easel`).** Local
   freeform boards for sticky notes, link cards, captured images, and sketches.
+  Choose a unique name to create a board. Changes save automatically.
 
 ## Tabs, Sleeping, Sessions, Peek & Security
 
@@ -405,7 +402,7 @@ app/
   tab.js              one tab (WebContentsView), sleep/discard, Boost injection
   tab-sleep.js        30m freeze / 4h discard policy and keep-awake guards
   session-store.js    debounced atomic session capture/restore (murshid-session.json)
-  spaces.js           Arc Spaces, Favorites, Pinned tabs, Folders, 24h Auto-Archive
+  spaces.js           Favorites, pins, folders, recently closed tabs
   boosts.js           per-host CSS/JS customization and Shadow DOM Element Zapper
   easels.js           local sticky/link/image/sketch canvas boards
   peek.js             floating Shift+Click link preview card and tab promotion
@@ -555,18 +552,18 @@ installer's architecture. The Windows uninstaller stops a running
 uninstalling Murshid takes the tray app with it. Signing depends on the
 available build identity.
 
-Murshid 0.2.1 packages WebBrain 58.1.0. The macOS Companion is built
-from this checkout and reports `murshid-0.2.1` so it updates with its
-parent app. For the Windows and Linux builds, explicitly select the 0.6.0
+Murshid 0.3.0 packages WebBrain 58.2.0. The macOS Companion is built
+from this checkout and reports `murshid-0.3.0` so it updates with its
+parent app. For the Windows and Linux builds, explicitly select the 0.7.0
 Companion release. Keep each platform's artifacts in a separate directory
 until they have been verified.
 
 ```sh
 node scripts/fetch-companion.mjs darwin-x64 darwin-arm64
-MURSHID_COMPANION_RELEASE=systray-v0.6.0 node scripts/fetch-companion.mjs win32-x64 linux-x64 --force
-npx electron-builder --mac dmg zip --universal --publish never -c.directories.output=dist/mac021
-npx electron-builder --win nsis --x64 --publish never -c.directories.output=dist/win021
-npx electron-builder --linux AppImage deb --x64 --publish never -c.directories.output=dist/linux021
+MURSHID_COMPANION_RELEASE=systray-v0.7.0 node scripts/fetch-companion.mjs win32-x64 linux-x64 --force
+npx electron-builder --mac dmg zip --universal --publish never -c.directories.output=dist/mac030
+npx electron-builder --win nsis --x64 --publish never -c.directories.output=dist/win030
+npx electron-builder --linux AppImage deb --x64 --publish never -c.directories.output=dist/linux030
 ```
 
 For the macOS build and update checks, see the [0.1.11 Mac handoff](docs/macos-0.1.11.md).

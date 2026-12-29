@@ -217,8 +217,22 @@ test('https-only upgrades public mainFrame requests, skips local/private/allowed
 });
 
 // ---------------------------------------------------------------------------
-// 4. Arc Spaces, Favorites, Folders, Pinned & 24h Auto-Archive
+// 4. Profile-wide favorites, folders, pins and opt-in auto-close
 // ---------------------------------------------------------------------------
+
+test('new profiles start horizontal with auto-close off and remember tab position', (t) => {
+  const dir = withTempDir(t);
+  const { Settings } = loadWithElectron('../app/settings.js', { app: { getPath: () => dir } });
+  const settings = new Settings();
+  assert.equal(settings.get('layoutMode'), 'chrome');
+  assert.equal(settings.get('autoArchive'), false);
+  settings.set('layoutMode', 'arc');
+  settings.flush();
+  assert.equal(new Settings().get('layoutMode'), 'arc');
+  settings.set('sidebarCollapsed', true);
+  settings.flush();
+  assert.equal(new Settings().get('layoutMode'), 'chrome');
+});
 
 test('spaces store manages spaces, folders, favorites, pinned home URLs, and 24h auto-archive', (t) => {
   const dir = withTempDir(t);
@@ -239,7 +253,7 @@ test('spaces store manages spaces, folders, favorites, pinned home URLs, and 24h
   // Explicit destinations move an existing pin without duplicating it.
   assert.equal(store.pinTab({ spaceId: work.id, url: pin.homeUrl }).folderId, folder.id);
   assert.equal(store.pinTab({ spaceId: work.id, url: pin.homeUrl, folderId: null }).folderId, null);
-  assert.equal(store.pinTab({ spaceId: 'default', url: pin.homeUrl, folderId: folder.id }), null);
+  assert.equal(store.pinTab({ spaceId: 'default', url: pin.homeUrl, folderId: folder.id }).id, pin.id);
   store.updateFolder(folder.id, { collapsed: true });
   assert.equal(store.pinTab({ spaceId: work.id, url: pin.homeUrl, folderId: folder.id }).id, pin.id);
   assert.equal(store.snapshot().pinned.length, 1);
@@ -262,14 +276,15 @@ test('spaces store manages spaces, folders, favorites, pinned home URLs, and 24h
   const expired = store.collectExpiredTodayTabs([{ incognito: false, appMode: false, activeTab: tabs[0], tabs }]);
   assert.equal(expired.length, 1);
   assert.equal(expired[0].tab.id, 4);
-  assert.equal(store.getArchive()[0].url, 'https://old-today.example');
+  assert.equal(store.getArchive().length, 0, 'an unconfirmed close is not a closed tab');
+  store.archiveTab(expired[0].tab);
 
   store.flush();
   const reloaded = new SpacesStore({ userData: dir, persist: true, now: () => clock });
   assert.equal(reloaded.snapshot().spaces.some((s) => s.id === work.id), true);
   assert.deepEqual(reloaded.savedTabFlags(work.id, pin.homeUrl), { pinned: true, favorite: false });
   assert.deepEqual(reloaded.savedTabFlags(work.id, fav.url), { pinned: false, favorite: true });
-  assert.deepEqual(reloaded.savedTabFlags('default', fav.url), { pinned: false, favorite: false });
+  assert.deepEqual(reloaded.savedTabFlags('default', fav.url), { pinned: false, favorite: true });
   assert.equal(reloaded.getArchive()[0].url, 'https://old-today.example');
 });
 
@@ -306,7 +321,18 @@ test('easels store creates, updates, sanitizes media URLs, and persists items an
   const { EaselsStore } = require('../app/easels');
 
   const store = new EaselsStore({ userData: dir, persist: true });
+  for (const title of [undefined, '', '  ', 'Untitled Easel', ' workspace easel ']) {
+    assert.equal(store.create(title), null);
+  }
+  assert.equal(store.addItem('missing', {}), null);
+  assert.equal(store.list().length, 0);
   const easel = store.create('Trip Notes');
+  assert.equal(store.create(' TRIP Notes '), null);
+  const other = store.create('Other');
+  assert.equal(store.save(other.id, { title: 'trip notes' }), null);
+  assert.equal(store.save(other.id, { title: ' ' }), null);
+  assert.equal(other.title, 'Other');
+  store.remove(other.id);
   store.addItem(easel.id, { kind: 'note', text: 'Pack adapters', x: 50, y: 60 });
   const { item: badImg } = store.addItem(easel.id, { kind: 'image', src: 'javascript:alert(1)' });
   assert.equal(badImg.src, '');
@@ -416,9 +442,9 @@ test('omnibox prefs learn picks with decay and omnibox exposes WebBrain, actions
   assert.equal(incogAsk.items.some((it) => it.type === 'webbrain'), false);
 
   // Command mode (>...) and tab mode (%...).
-  const cmdRes = omnibox.compute(win, { text: '>arc', seq: 4, allowInline: false });
+  const cmdRes = omnibox.compute(win, { text: '>sidebar', seq: 4, allowInline: false });
   assert.equal(cmdRes.items[0].type, 'action');
-  assert.equal(cmdRes.items[0].actionId, 'switch-layout');
+  assert.equal(cmdRes.items[0].actionId, 'toggle-sidebar');
 
   const tabRes = omnibox.compute(win, { text: '%daily', seq: 5, allowInline: false });
   assert.equal(tabRes.items[0].type, 'tab');
@@ -597,8 +623,9 @@ test('commands yield Mod+F/K/S to page first and open command bar on newTab in A
     { key: 's', metaKey: isMac, ctrlKey: !isMac, shiftKey: false, altKey: false },
     w,
   );
-  assert.equal(settings.get('sidebarCollapsed'), true);
-  assert.ok(calls.includes('refreshAll'));
+  assert.equal(settings.get('layoutMode'), 'chrome');
+  commands.run.toggleSidebar(w);
+  assert.equal(settings.get('layoutMode'), 'arc');
 
   // Cmd/Ctrl+T opens command bar in Arc mode, or murshid://newtab in Classic Chrome mode.
   calls.length = 0;

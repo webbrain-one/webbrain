@@ -84,7 +84,6 @@ const els = {
   menu: $('menu'),
   updates: $('updates'),
   adblock: $('adblock'),
-  layoutBanner: $('layout-banner'),
   permBar: $('permission-bar'),
   permMessage: $('perm-message'),
   permDetail: $('perm-detail'),
@@ -98,9 +97,6 @@ const els = {
   findCount: $('find-count'),
   sidebar: $('sidebar'),
   sidebarSplitter: $('sidebar-splitter'),
-  spaceDot: $('space-dot'),
-  spaceName: $('space-name'),
-  spaceAdd: $('space-add'),
   favAdd: $('fav-add'),
   favoritesGrid: $('favorites-grid'),
   folderAdd: $('folder-add'),
@@ -112,7 +108,6 @@ const els = {
   archiveDrawer: $('archive-drawer'),
   archiveFilter: $('archive-filter'),
   archiveList: $('archive-list'),
-  spaceSwitcher: $('space-switcher'),
   libArchive: $('lib-archive'),
   libEasel: $('lib-easel'),
   libBoost: $('lib-boost'),
@@ -123,13 +118,6 @@ const els = {
 };
 
 // Populate static localized text nodes.
-$('layout-banner-title').textContent = t('welcome.title');
-$('layout-banner-desc').textContent = t('welcome.desc');
-$('from-chrome').textContent = t('welcome.fromChrome');
-$('choose-chrome-title').textContent = t('welcome.chromeTitle');
-$('choose-chrome-desc').textContent = t('welcome.chromeDesc');
-$('choose-arc-title').textContent = t('welcome.arcTitle');
-$('choose-arc-desc').textContent = t('welcome.arcDesc');
 els.incognitoBadge.textContent = t('ui.incognito');
 $('fav-label').textContent = t('arc.favorites');
 els.favAdd.textContent = t('arc.add');
@@ -144,7 +132,7 @@ $('lib-archive-label').textContent = t('arc.archive');
 $('lib-easel-label').textContent = t('arc.easels');
 $('lib-boost-label').textContent = t('arc.boosts');
 
-let state = { tabs: [], activeId: null, panel: null, groups: [], layoutMode: 'chrome', layoutChosen: true };
+let state = { tabs: [], activeId: null, panel: null, groups: [], layoutMode: 'chrome' };
 let editing = false; // the address bar holds what the user is typing
 let archiveOpen = false;
 const tabEls = new Map();
@@ -349,7 +337,8 @@ function addressSubmission(tab) {
 
 function renderToolbar() {
   const tab = activeTab();
-  els.sidebarToggle.hidden = state.layoutMode !== 'arc' || Boolean(state.appMode);
+  els.sidebarToggle.hidden = Boolean(state.appMode);
+  els.sidebarToggle.setAttribute('aria-expanded', String(state.layoutMode === 'arc'));
   els.back.disabled = !tab?.canGoBack;
   els.forward.disabled = !tab?.canGoForward;
   const loading = Boolean(tab?.loading);
@@ -447,8 +436,6 @@ function renderToolbar() {
 }
 
 function renderBanners() {
-  els.layoutBanner.hidden = Boolean(state.layoutChosen || state.incognito || state.appMode);
-  $('from-chrome').hidden = !state.webBrain?.loaded || state.incognito || state.appMode;
   const perm = state.permissionPrompt;
   els.permBar.hidden = !perm;
   if (!perm) return;
@@ -510,7 +497,7 @@ function makeSidebarRow({ title, favicon, isNewTab, active, sleeping, agentAttac
 }
 
 function renderSidebar() {
-  const show = state.layoutMode === 'arc' && !state.sidebarCollapsed && !state.appMode && !state.htmlFullscreen;
+  const show = state.layoutMode === 'arc' && !state.appMode && !state.htmlFullscreen;
   els.sidebar.hidden = !show;
   els.sidebarSplitter.hidden = !show;
   if (!show) return;
@@ -523,17 +510,12 @@ function renderSidebar() {
   els.sidebarSplitter.style.insetInlineStart = `${sb.width}px`;
   els.sidebarSplitter.style.width = `${sb.splitter}px`;
 
-  const spacesData = state.spaces || { spaces: [{ id: 'default', name: 'Personal', icon: '✦', color: '#a87a22' }], favorites: [], folders: [], pinned: [], archive: [] };
-  const activeSpaceId = state.activeSpaceId || spacesData.activeSpaceId || 'default';
-  const activeSpace = spacesData.spaces.find((s) => s.id === activeSpaceId) || spacesData.spaces[0];
-  els.sidebar.style.setProperty('--space-color', activeSpace.color || '#a87a22');
-  els.spaceDot.style.background = activeSpace.color || '#a87a22';
-  els.spaceName.textContent = `${activeSpace.icon} ${activeSpace.name}`;
+  const spacesData = state.spaces || { favorites: [], folders: [], pinned: [], archive: [] };
   const currentUrl = activeTab()?.url;
   const canSave = !state.incognito && /^https?:/i.test(currentUrl || '');
 
   // Favorites grid
-  const favs = spacesData.favorites.filter((f) => f.spaceId === activeSpace.id);
+  const favs = spacesData.favorites;
   els.favAdd.disabled = !canSave || favs.some((f) => f.url === currentUrl);
   els.favoritesGrid.replaceChildren(...favs.map((fav) => {
     const tile = document.createElement('div');
@@ -554,7 +536,7 @@ function renderSidebar() {
     del.addEventListener('click', (e) => { e.stopPropagation(); api.invoke('removeFavorite', fav.id); });
     tile.append(del);
     tile.addEventListener('click', () => {
-      const open = state.tabs.find((tab) => tab.spaceId === activeSpace.id && tab.url === fav.url);
+      const open = state.tabs.find((tab) => tab.url === fav.url);
       if (open) api.invoke('selectTab', open.id);
       else api.invoke('navigate', fav.url, { kind: 'url', newTab: true });
     });
@@ -562,8 +544,8 @@ function renderSidebar() {
   }));
 
   // Pinned & Folders
-  const folders = spacesData.folders.filter((f) => f.spaceId === activeSpace.id);
-  const pinned = spacesData.pinned.filter((p) => p.spaceId === activeSpace.id);
+  const folders = spacesData.folders;
+  const pinned = spacesData.pinned;
   const currentPin = pinned.find((p) => p.homeUrl === currentUrl);
   els.pinAdd.disabled = !canSave || currentPin?.folderId === null;
   const pinRow = (pin) => makeSidebarRow({
@@ -608,7 +590,7 @@ function renderSidebar() {
   els.pinnedList.replaceChildren(pinnedFrag);
 
   // Today tabs
-  const visibleToday = state.tabs.filter((tab) => state.incognito || !tab.spaceId || tab.spaceId === activeSpace.id);
+  const visibleToday = state.tabs;
   els.todayClear.disabled = visibleToday.length < 2;
   const groupMap = new Map((state.groups || []).map((g) => [g.id, g]));
   const seenGroups = new Set();
@@ -653,17 +635,6 @@ function renderSidebar() {
       onClick: () => api.invoke('restoreArchived', entry.id),
     })));
   }
-
-  // Space switcher
-  els.spaceSwitcher.replaceChildren(...spacesData.spaces.map((sp) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `space-pill${sp.id === activeSpace.id ? ' active' : ''}`;
-    btn.style.setProperty('--space-color', sp.color || '#a87a22');
-    btn.textContent = `${sp.icon} ${sp.name}`;
-    btn.addEventListener('click', () => api.invoke('selectSpace', sp.id));
-    return btn;
-  }));
 }
 
 function renderPanel() {
@@ -726,9 +697,6 @@ els.downloads.addEventListener('click', () => {
   api.invoke('downloadsMenu', { x: r.left, y: r.bottom + 2 });
 });
 $('panel-close').addEventListener('click', () => api.invoke('panelClose'));
-$('choose-chrome').addEventListener('click', () => api.invoke('chooseLayout', 'chrome'));
-$('from-chrome').addEventListener('click', () => api.invoke('fromChrome'));
-$('choose-arc').addEventListener('click', () => api.invoke('chooseLayout', 'arc'));
 
 els.permAllow.addEventListener('click', () => {
   const perm = state.permissionPrompt;
@@ -749,14 +717,10 @@ els.permBlock.addEventListener('click', () => {
   api.invoke('resolvePermission', perm.id, perm.kind === 'screen' ? -1 : 'block');
 });
 
-els.spaceAdd.addEventListener('click', () => {
-  const count = (state.spaces?.spaces?.length || 1) + 1;
-  api.invoke('createSpace', { name: `Space ${count}` });
-});
 els.favAdd.addEventListener('click', () => api.invoke('addFavorite'));
 els.pinAdd.addEventListener('click', () => api.invoke('pinActiveTab'));
 els.folderAdd.addEventListener('click', () => {
-  const used = new Set(state.spaces?.folders.filter((f) => f.spaceId === state.activeSpaceId).map((f) => f.title));
+  const used = new Set(state.spaces?.folders.map((f) => f.title));
   const folder = t('arc.folder').replace(/^\+\s*/, '');
   let n = 1;
   while (used.has(`${folder} ${numberFormat.format(n)}`)) ++n;
@@ -775,7 +739,7 @@ els.libArchive.addEventListener('click', () => {
   }
 });
 els.archiveFilter.addEventListener('input', () => renderSidebar());
-els.libEasel.addEventListener('click', () => api.invoke('newEasel'));
+els.libEasel.addEventListener('click', () => api.invoke('openEasels'));
 els.libBoost.addEventListener('click', () => api.invoke('boostSite'));
 
 els.caption.addEventListener('click', (event) => {
@@ -1262,7 +1226,6 @@ api.on('murshid:state', (next) => {
   // Keep a manual scroll position during unrelated loading and title updates.
   if (!els.sidebar.hidden && (switched || sidebarWasHidden)) {
     els.todayList.querySelector('.active')?.scrollIntoView({ block: 'nearest', container: 'nearest' });
-    els.spaceSwitcher.querySelector('.active')?.scrollIntoView({ block: 'nearest', container: 'nearest' });
   }
   if (switched && document.hasFocus() && document.activeElement === els.address) {
     // Switched tabs with the address bar focused: show the new tab's address.

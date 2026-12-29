@@ -132,12 +132,7 @@ function buildActionCatalog(ctx, w) {
   const actions = [
     { id: 'new-tab', title: t('action.newTab'), keywords: 'new tab open ctrl+t cmd+t' },
     { id: 'new-incognito', title: t('action.newIncognito'), keywords: 'incognito private window secret temp' },
-    {
-      id: 'switch-layout',
-      title: layoutMode === 'arc' ? t('action.switchChrome') : t('action.switchArc'),
-      keywords: 'arc chrome sidebar layout arrangement switch vertical tabs',
-    },
-    ...(layoutMode === 'arc' ? [{ id: 'toggle-sidebar', title: t('action.toggleSidebar'), keywords: 'sidebar hide show collapse arc' }] : []),
+    { id: 'toggle-sidebar', title: t('ui.toggleSidebar'), keywords: 'sidebar vertical horizontal tabs layout' },
     ...(ctx.webBrainId ? [{ id: 'toggle-webbrain', title: t('action.toggleWebBrain'), keywords: 'webbrain ai panel side assistant' }] : []),
     { id: 'settings', title: t('action.settings'), keywords: 'settings preferences options config' },
     { id: 'updates', title: t('action.updates'), keywords: 'updates check version upgrade' },

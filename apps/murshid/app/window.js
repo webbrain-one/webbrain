@@ -218,6 +218,7 @@ class MurshidWindow {
       if (tab.wc !== contents) return;
       const entry = tab.pendingClose;
       if (entry && entry.url) {
+        if (!this.closingWindow) this.spaces?.archiveTab({ url: entry.url, title: entry.title, favicon: entry.favicon, spaceId: tab.spaceId });
         this.closedTabs.push({ url: entry.url, index: entry.index, spaceId: tab.spaceId });
         if (this.closedTabs.length > 25) this.closedTabs.shift();
       }
@@ -232,20 +233,7 @@ class MurshidWindow {
   }
 
   tabsInLayout() {
-    if (this.ctx.settings.get('layoutMode') !== 'arc') return this.tabs;
-    return this.tabs.filter((tab) => tab.spaceId === this.activeSpaceId);
-  }
-
-  selectSpace(id) {
-    if (!this.spaces?.selectSpace(id)) return;
-    this.activeSpaceId = id;
-    let recent = null;
-    for (const tab of this.tabs) {
-      if (tab.spaceId === id && (!recent || tab.lastActiveAt > recent.lastActiveAt)) recent = tab;
-    }
-    if (this.activeTab?.spaceId === id) this.selectTab(this.activeTab);
-    else if (recent) this.selectTab(recent);
-    else this.addTab({ spaceId: id });
+    return this.tabs;
   }
 
   selectTab(tab) {
@@ -257,11 +245,6 @@ class MurshidWindow {
     }
     if (tab.discarded || tab.sleeping) tab.wake();
     tab.lastActiveAt = Date.now();
-    // Keep the active Space in sync even while the user is in Classic layout.
-    if (tab.spaceId && tab.spaceId !== this.activeSpaceId) {
-      this.activeSpaceId = tab.spaceId;
-      this.spaces?.selectSpace(tab.spaceId);
-    }
     this.activeTab = tab;
     if (previous && previous !== tab && previous.view && !previous.wc?.isDestroyed?.()) {
       try { this.win.contentView.removeChildView(previous.view); } catch {}
@@ -297,10 +280,8 @@ class MurshidWindow {
     let resolve;
     const promise = new Promise((done) => { resolve = done; });
     const closingUrl = tab.isNewTabPage() ? '' : tab.url;
-    if (closingUrl && !this.closingWindow) {
-      this.spaces?.archiveTab({ url: closingUrl, title: tab.title, favicon: tab.favicon, spaceId: tab.spaceId });
-    }
-    tab.pendingClose = { url: closingUrl, index: this.tabs.indexOf(tab), promise, resolve };
+    // Record only confirmed closures. A page can still cancel beforeunload.
+    tab.pendingClose = { url: closingUrl, title: tab.title, favicon: tab.favicon, index: this.tabs.indexOf(tab), promise, resolve };
     try { tab.wc.close({ waitForBeforeUnload: true }); }
     catch { tab.pendingClose = null; resolve(false); }
     return promise;
@@ -457,12 +438,11 @@ class MurshidWindow {
     }
     const top = this.chromeHeight;
     const isArc = !this.appMode && this.ctx.settings?.get?.('layoutMode') === 'arc';
-    const sidebarCollapsed = Boolean(this.ctx.settings?.get?.('sidebarCollapsed'));
     // A narrow window cannot fit both sidebars. Keep the page usable and
     // bring Arc back automatically when WebBrain closes or the window grows.
     const available = width - PANEL_MIN - PAGE_MIN_WITH_PANELS - 2 * SPLITTER_WIDTH;
     this.sidebarConstrained = Boolean(isArc && panel && available < SIDEBAR_MIN);
-    const sidebarW = isArc && !sidebarCollapsed && !this.sidebarConstrained
+    const sidebarW = isArc && !this.sidebarConstrained
       ? Math.min(this.arcSidebarWidth(width), panel ? available : width) : 0;
     const sidebarTotal = sidebarW ? sidebarW + SPLITTER_WIDTH : 0;
     const panelW = panel ? this.panelWidth(Math.max(PANEL_MIN, width - sidebarTotal)) : 0;
@@ -630,9 +610,7 @@ class MurshidWindow {
       fullscreen: this.win.isFullScreen(),
       htmlFullscreen: this.htmlFullscreen,
       activeId: this.activeTab?.id ?? null,
-      layoutMode: isArc ? 'arc' : 'chrome',
-      layoutChosen: this.ctx.settings?.get?.('layoutChosen') !== false,
-      sidebarCollapsed: Boolean(this.sidebarConstrained || this.ctx.settings?.get?.('sidebarCollapsed')),
+      layoutMode: isArc && !this.sidebarConstrained ? 'arc' : 'chrome',
       sidebar: this.sidebarGeometry,
       activeSpaceId: this.activeSpaceId,
       spaces: this.spaces?.snapshot() || null,

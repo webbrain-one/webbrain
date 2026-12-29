@@ -12,6 +12,18 @@
   <h1>{{rich:page.easel.heading}}</h1>
   <p class="lede">{{t:page.easel.lede}}</p>
 
+  <dialog id="easel-dialog" aria-labelledby="easel-prompt">
+    <form id="easel-form">
+      <label id="easel-prompt" for="easel-name">{{t:page.easel.new}}</label>
+      <input id="easel-name" type="text" maxlength="120" dir="auto" required autofocus autocomplete="off">
+      <p class="warn" role="alert" id="easel-name-error" hidden>{{t:page.easel.nameError}}</p>
+      <div>
+        <button class="button" id="easel-cancel" type="button">{{t:profiles.cancel}}</button>
+        <button class="button primary" id="easel-create" disabled>{{t:page.easel.create}}</button>
+      </div>
+    </form>
+  </dialog>
+  <p class="warn" role="alert" id="easel-title-error" hidden>{{t:page.easel.nameError}}</p>
   <div class="easel-toolbar">
     <select id="easel-select" aria-label="{{t:page.easel.title}}"></select>
     <input id="easel-title" type="text" dir="auto" maxlength="120" aria-label="{{t:page.easel.title}}">
