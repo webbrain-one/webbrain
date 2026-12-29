@@ -114,8 +114,12 @@ in the page's `<head>` like the theme bootstrap) reads and checks it before firs
 - Videos are not carried over. Neither is anything when backgrounds are turned off, or when the
   chat was opened some other way. The column then sits on a plain, slightly darker surround.
 
-The column itself stays solid, so answers are never drawn over the picture. Back still shows a new
-random photo on the new tab, as any new tab load does.
+With a background, the chat uses a single frosted layer behind the conversation. Messages and
+the composer have their own higher-contrast surfaces. The column floats inside the viewport on
+larger screens and fills the available space in narrow or short windows. Browsers that report
+reduced transparency, increased contrast or forced colours, or lack backdrop blur, get an opaque
+surface. Without a background the chat keeps the plain column. Back still shows a new random
+photo on the new tab, as any new tab load does.
 
 1. In the submit handler (no `await` before it, to keep the user gesture) the page
    writes `{id, tabId, text, mode, createdAt}` to extension storage key
