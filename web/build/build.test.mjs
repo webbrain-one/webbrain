@@ -188,12 +188,17 @@ test('homepage demo tabs match their scenes and type the commands shown in chat'
     const dict = JSON.parse(await readFile(new URL(file, import.meta.url), 'utf8'));
     const { html } = builder.applyTemplate(hero, dict, language);
     const scenes = html.split(/<div class="browser-mockup\b/).slice(1);
-    const tabs = [...html.matchAll(/data-scene="(\d+)" role="tab"[^>]*title="[^"]+">[^<]+<\/button>/g)];
+    const tabs = [...html.matchAll(/data-scene="(\d+)" role="tab"[^>]*title="[^"]+">([^<]+)<\/button>/g)];
+    const order = ['followup', 'form', 'products', 'video', 'record', 'screenshot', 'spacing'];
+    assert.deepEqual(tabs.map(tab => tab[2]), order.map(key => dict[`hero.mockup.tab.${key}`]), file);
     const ids = scenes.map(scene => scene.match(/data-scene="(\d+)"/)[1]);
+    assert.deepEqual(ids, order.map((_, i) => String(i)), file);
     assert.deepEqual(tabs.map(tab => tab[1]), ids, file);
+    assert.match(scenes[2], /page-products/);
     assert.match(scenes[3], /https:\/\/mytube\.dev\/watch\?/);
-    assert.match(scenes[5], /https:\/\/xoom\.dev\//);
-    for (const [i, command] of [[5, '/record'], [6, '/screenshot --full-page']]) {
+    assert.match(scenes[4], /https:\/\/xoom\.dev\//);
+    assert.match(scenes[6], /styles\.css/);
+    for (const [i, command] of [[4, '/record'], [5, '/screenshot --full-page']]) {
       const typed = scenes[i].match(/<code class="sp-typing"[^>]+--chars:(\d+)">([^<]+)<\/code>/);
       assert.equal(typed?.[2], command, file);
       assert.equal(Number(typed[1]), command.length, file);
