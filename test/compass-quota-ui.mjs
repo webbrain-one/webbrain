@@ -117,6 +117,59 @@ try {
         assert.deepEqual(errors, []); checks++;
         await page.close();
       }
+      // The new portal is a separate, grant-aware action; no sharing or
+      // subscription is required. Check against a mocked account URL and
+      // both new and rolled-back usage responses.
+      {
+        const page = await browser.newPage({ viewport: { width: 280, height: 1000 } });
+        const errors = []; page.on('pageerror', e => errors.push(e.message));
+        await page.goto(`${origin}/quota?build=${build}&locale=en&promo=off`);
+        await page.waitForFunction(() => window.ready);
+        const card = page.locator('#card');
+        const mountGrantCard = async accountUrl => page.evaluate(accountUrl => {
+          controller = makeController({ socialPromotion: false });
+          controller.mount(document.querySelector('#card'), {
+            code: 'webbrain_cloud_free_tier_exceeded',
+            account_url: accountUrl,
+            subscribe_url: 'https://buy.stripe.com/test',
+            usage: { ...usage, social_claim: { ...claim } },
+          }, { mode: 'act' });
+        }, accountUrl);
+        await page.evaluate(() => {
+          usage = { ...usage, grant_balance_usd: 0, grant_spent_usd: 0, promotional_balance_usd: 0 };
+          claim = { ...claim, eligible: false, status: 'redeemed', remaining_credit_usd: 0.5 };
+        });
+        await mountGrantCard('https://api.webbrain.one/account?client_reference_id=synthetic%26ref&other=do-not-forward');
+        const redeem = card.locator('.quota-redeem-promotion');
+        await redeem.waitFor();
+        assert.match(await card.locator('.quota-balance').textContent(), /Promotional credit: \$0\.00/);
+        assert.equal(await card.locator('.quota-share, .quota-claim').count(), 0);
+        await redeem.click();
+        assert.deepEqual(await page.evaluate(() => opened), ['https://api.webbrain.one/portal/promotions/redeem?client_reference_id=synthetic%26ref']);
+        assert.equal(await page.evaluate(() => continuations.length), 0);
+        await page.evaluate(() => { usage = { ...usage, grant_balance_usd: 5, promotional_balance_usd: 5.5 }; });
+        await card.locator('.quota-refresh').click();
+        await page.waitForFunction(() => /Promotional credit: \$5\.50/.test(document.querySelector('#card .quota-balance').textContent));
+        // No auto-resume and no sharing calls when a grant arrives.
+        assert.equal(await page.evaluate(() => continuations.length), 0);
+        assert.equal(await page.evaluate(() => requests.filter(r => r.path.startsWith('/promotions/social')).length), 0);
+        await page.evaluate(() => { delete usage.grant_balance_usd; delete usage.grant_spent_usd; usage.promotional_balance_usd = 0.5; });
+        await card.locator('.quota-refresh').click();
+        await redeem.waitFor({ state: 'hidden' });
+        assert.match(await card.locator('.quota-balance').textContent(), /Reward balance: \$0\.50/);
+        await page.evaluate(() => { usage = { ...usage, grant_balance_usd: 0, grant_spent_usd: 5, promotional_balance_usd: 0 }; });
+        for (const account of ['https://api.webbrain.one.example.org/account?client_reference_id=synthetic',
+          'https://user@api.webbrain.one/account?client_reference_id=synthetic',
+          'http://api.webbrain.one/account?client_reference_id=synthetic',
+          'https://api.webbrain.one/account?client_reference_id=synthetic&client_reference_id=other']) {
+          await mountGrantCard(account);
+          assert.equal(await card.locator('.quota-redeem-promotion').count(), 0);
+        }
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+        assert.deepEqual(errors, []);
+        checks += 14;
+        await page.close();
+      }
       for (const lang of locales) {
         const page = await browser.newPage({ viewport: { width: 280, height: 1000 }, timezoneId: 'Europe/Istanbul' });
         const errors = []; page.on('pageerror', e => errors.push(e.message));
