@@ -33,7 +33,6 @@
       <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></symbol>
       <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.5l-1.9-5.4L5 10.2l5.1-1.9z"/></symbol>
       <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4.2l2 2H18.5a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
-      <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18.5v-10M10 12.5h4"/></symbol>
     </defs>
   </svg>
 
@@ -84,9 +83,6 @@
     </div>
 
     <div id="strip">
-      <div id="strip-lead">
-        <img id="brand" src="../../assets/icons/murshid.svg" alt="" draggable="false">
-      </div>
       <div id="tabs" role="tablist" aria-label="Tabs" data-t-aria-label="ui.tabs"></div>
       <button id="new-tab" class="icon-button" title="New tab (Ctrl+T)" aria-label="New tab" data-t-title="ui.newTabTip" data-t-key="Ctrl+T" data-t-aria-label="ui.newTab"><svg><use href="#i-plus"/></svg></button>
       <div id="strip-fill"></div>
@@ -126,14 +122,6 @@
     <div id="sidebar-scroll">
       <section class="sb-section" data-workspace>
         <div class="sb-section-head">
-          <span id="fav-label"></span>
-          <button id="fav-add" class="sb-mini-btn" type="button"></button>
-        </div>
-        <div id="favorites-grid"></div>
-      </section>
-
-      <section class="sb-section" data-workspace>
-        <div class="sb-section-head">
           <span id="pinned-label"></span>
           <div class="sb-head-actions">
             <button id="folder-add" class="sb-mini-btn" type="button"></button>
@@ -153,19 +141,10 @@
         </div>
         <div id="today-list"></div>
       </section>
-
-      <section id="archive-drawer" class="sb-section" hidden>
-        <div class="sb-section-head">
-          <span id="archive-label"></span>
-        </div>
-        <input id="archive-filter" type="search" spellcheck="false">
-        <div id="archive-list"></div>
-      </section>
     </div>
 
     <div id="sidebar-foot" data-workspace>
       <div id="library-bar">
-        <button id="lib-archive" class="lib-btn" type="button"><svg><use href="#i-archive"/></svg><span id="lib-archive-label"></span></button>
         <button id="lib-easel" class="lib-btn" type="button"><span id="lib-easel-label"></span></button>
         <button id="lib-boost" class="lib-btn" type="button"><svg><use href="#i-spark"/></svg><span id="lib-boost-label"></span></button>
       </div>

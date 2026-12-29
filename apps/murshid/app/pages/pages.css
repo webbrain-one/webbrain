@@ -200,6 +200,19 @@ textarea { width: 100%; font-family: ui-monospace, "Cascadia Code", Consolas, mo
 #blood-version { color: var(--muted); font-weight: 400; }
 
 .easel-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+#recently-closed { padding: 0 0 16px; border-bottom: 1px solid var(--line); scroll-margin-top: 40px; }
+#recently-closed summary { cursor: pointer; font-weight: 600; }
+#closed-count { color: var(--muted); font-weight: 400; }
+#archive-filter { width: 100%; margin: 12px 0; }
+#archive-list { max-height: 42vh; overflow: auto; }
+#archive-list button {
+  width: 100%; padding: 10px; text-align: start; background: transparent; color: inherit;
+  font: inherit; border: 0; border-radius: 8px; cursor: pointer;
+}
+#archive-list button:hover, #archive-list button:focus-visible { background: var(--gold-soft); }
+#archive-list :is(span, small) { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#archive-list small { color: var(--muted); }
+
 #easel-dialog { background: var(--bg); color: inherit; border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
 #easel-dialog::backdrop { background: rgb(0 0 0 / 35%); }
 #easel-form { display: grid; gap: 16px; width: min(320px, 72vw); }

@@ -62,8 +62,7 @@ preference for the in-page overlay.
 
 - **One compact toolbar.** Tabs start underneath it. Click the sidebar icon
   to move them to the side or back. Murshid remembers the position per profile.
-  The sidebar includes Favorites, pinned links, folders, Recently Closed,
-  Boosts and Easels.
+  The sidebar includes pinned links, folders, open tabs, Boosts and Easels.
 - **Tabs, groups, sleeping & Peek.** Horizontal or vertical tabs with drag to
   reorder, `chrome.tabGroups` colored tab groups, reopen closed tabs,
   session capture/restore across restarts (`app/session-store.js`), automatic
@@ -180,9 +179,10 @@ are in `app/omnibox.js`, the history store in `app/history.js`.
 
 Click the toolbar's sidebar icon or use the Toggle Sidebar command. Both
 positions show the same tabs. Existing Spaces share one view within each
-profile. Their favorites, folders and pinned links remain available.
+profile. Saved favorites move to Pinned on first use. Existing pins keep their folders.
 
-- **Recently Closed** lets you search and reopen closed pages.
+- **History → Recently Closed** lets you search and reopen closed pages.
+  Clearing browsing history also clears this list.
   Automatic closing is off by default. Enable it in Settings to close
   eligible tabs after 24 hours of inactivity in either position.
   Active, pinned, favorite, audible, recording, loading, edited and
@@ -402,7 +402,7 @@ app/
   tab.js              one tab (WebContentsView), sleep/discard, Boost injection
   tab-sleep.js        30m freeze / 4h discard policy and keep-awake guards
   session-store.js    debounced atomic session capture/restore (murshid-session.json)
-  spaces.js           Favorites, pins, folders, recently closed tabs
+  spaces.js           Pins, folders, recently closed tabs
   boosts.js           per-host CSS/JS customization and Shadow DOM Element Zapper
   easels.js           local sticky/link/image/sketch canvas boards
   peek.js             floating Shift+Click link preview card and tab promotion

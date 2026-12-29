@@ -217,7 +217,7 @@ test('https-only upgrades public mainFrame requests, skips local/private/allowed
 });
 
 // ---------------------------------------------------------------------------
-// 4. Profile-wide favorites, folders, pins and opt-in auto-close
+// 4. Profile-wide folders, pins and opt-in auto-close
 // ---------------------------------------------------------------------------
 
 test('new profiles start horizontal with auto-close off and remember tab position', (t) => {
@@ -234,7 +234,36 @@ test('new profiles start horizontal with auto-close off and remember tab positio
   assert.equal(new Settings().get('layoutMode'), 'chrome');
 });
 
-test('spaces store manages spaces, folders, favorites, pinned home URLs, and 24h auto-archive', (t) => {
+test('legacy favorites migrate to pins once without moving existing folder entries', (t) => {
+  const { SpacesStore } = require('../app/spaces');
+  const dir = withTempDir(t);
+  const old = new SpacesStore({ userData: dir });
+  const folder = old.createFolder({ title: 'Reading' });
+  const pin = old.pinTab({ url: 'https://docs.example', title: 'Docs', folderId: folder.id });
+  const fav = { id: 'fav1', spaceId: 'default', url: 'https://mail.example', title: 'Mail', favicon: 'https://mail.example/icon' };
+  old.data.favorites = [fav, { ...fav, id: 'fav2' }, { ...fav, id: 'fav3', url: pin.homeUrl }];
+  old.flush();
+  const migrated = new SpacesStore({ userData: dir });
+  assert.equal(migrated.data.pinned.length, 2);
+  assert.deepEqual(migrated.data.pinned[0], pin);
+  const added = migrated.data.pinned[1];
+  assert.equal(added.homeUrl, fav.url);
+  assert.equal(added.title, fav.title);
+  assert.equal(added.favicon, fav.favicon);
+  assert.equal(added.folderId, null);
+  assert.equal(migrated.savedTabFlags('default', fav.url).pinned, true);
+  migrated.flush();
+  const again = new SpacesStore({ userData: dir });
+  assert.equal('favorites' in again.data, false);
+  assert.deepEqual(again.data.pinned, migrated.data.pinned);
+  again.archiveTab(fav);
+  again.clearArchive();
+  assert.deepEqual(again.getArchive(), []);
+  assert.equal(again.data.pinned.length, 2);
+  again.flush();
+});
+
+test('spaces store manages spaces, folders, pinned home URLs, and 24h auto-archive', (t) => {
   const dir = withTempDir(t);
   const { SpacesStore, ARCHIVE_AFTER_MS } = require('../app/spaces');
   let clock = 2_000_000_000;
@@ -247,8 +276,6 @@ test('spaces store manages spaces, folders, favorites, pinned home URLs, and 24h
   const folder = store.createFolder({ spaceId: work.id, title: 'Reading' });
   const pin = store.pinTab({ spaceId: work.id, url: 'https://docs.example', title: 'Docs', folderId: folder.id });
   assert.equal(pin.homeUrl, 'https://docs.example');
-  const fav = store.addFavorite({ spaceId: work.id, url: 'https://mail.example', title: 'Mail' });
-  assert.equal(fav.spaceId, work.id);
 
   // Explicit destinations move an existing pin without duplicating it.
   assert.equal(store.pinTab({ spaceId: work.id, url: pin.homeUrl }).folderId, folder.id);
@@ -271,7 +298,7 @@ test('spaces store manages spaces, folders, favorites, pinned home URLs, and 24h
     { id: 5, url: 'https://fresh-today.example', title: 'Fresh', spaceId: work.id, lastActiveAt: clock - 60_000 },
     { id: 6, url: 'https://draft.example', hasDirtyInput: true, spaceId: work.id, lastActiveAt: clock - ARCHIVE_AFTER_MS },
     { id: 7, url: pin.homeUrl, spaceId: work.id, lastActiveAt: clock - ARCHIVE_AFTER_MS },
-    { id: 8, url: fav.url, spaceId: work.id, lastActiveAt: clock - ARCHIVE_AFTER_MS },
+    { id: 8, url: pin.homeUrl, spaceId: 'default', lastActiveAt: clock - ARCHIVE_AFTER_MS },
   ];
   const expired = store.collectExpiredTodayTabs([{ incognito: false, appMode: false, activeTab: tabs[0], tabs }]);
   assert.equal(expired.length, 1);
@@ -282,9 +309,8 @@ test('spaces store manages spaces, folders, favorites, pinned home URLs, and 24h
   store.flush();
   const reloaded = new SpacesStore({ userData: dir, persist: true, now: () => clock });
   assert.equal(reloaded.snapshot().spaces.some((s) => s.id === work.id), true);
-  assert.deepEqual(reloaded.savedTabFlags(work.id, pin.homeUrl), { pinned: true, favorite: false });
-  assert.deepEqual(reloaded.savedTabFlags(work.id, fav.url), { pinned: false, favorite: true });
-  assert.deepEqual(reloaded.savedTabFlags('default', fav.url), { pinned: false, favorite: true });
+  assert.deepEqual(reloaded.savedTabFlags(work.id, pin.homeUrl), { pinned: true });
+  assert.equal(reloaded.savedTabFlags('default', pin.homeUrl).pinned, true);
   assert.equal(reloaded.getArchive()[0].url, 'https://old-today.example');
 });
 

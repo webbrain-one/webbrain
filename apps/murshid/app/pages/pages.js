@@ -253,11 +253,43 @@
   if (page === 'settings' && api) {
     setupPrivacy();
     const count = new Intl.NumberFormat(api.i18n?.locale || 'en');
+    const closed = $('recently-closed');
+    const filter = $('archive-filter');
+    let entries = [];
+    let visitCount = 0;
+    const renderClosed = () => {
+      const query = filter.value.trim().toLowerCase();
+      const matches = entries.filter(e => !query || e.title.toLowerCase().includes(query) || e.url.toLowerCase().includes(query));
+      $('closed-count').textContent = '(' + count.format(matches.length) + ')';
+      $('clear-history').disabled = !visitCount && !entries.length;
+      $('archive-list').replaceChildren(...matches.map(entry => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        const title = document.createElement('span');
+        title.dir = 'auto';
+        title.textContent = entry.title || entry.url;
+        const url = document.createElement('small');
+        url.dir = 'ltr';
+        url.textContent = entry.url;
+        button.append(title, url);
+        button.addEventListener('click', async () => {
+          button.disabled = true;
+          await api.restoreArchived(entry.id);
+          await refreshClosed();
+        });
+        return button;
+      }));
+    };
+    const refreshClosed = async () => {
+      entries = await api.recentlyClosed() || [];
+      renderClosed();
+    };
     const showHistoryCount = (n) => {
+      visitCount = n;
       $('history-count').textContent = n === 1
         ? t('page.settings.historyCountOne')
         : t('page.settings.historyCount', { count: count.format(n) });
-      $('clear-history').disabled = n === 0;
+      $('clear-history').disabled = !n && !entries.length;
     };
 
     const renderCustomLists = (list) => {
@@ -402,9 +434,28 @@
       if (historyCount != null) {
         $('history-row').hidden = false;
         showHistoryCount(historyCount);
+        closed.hidden = false;
+        filter.addEventListener('input', renderClosed);
+        closed.addEventListener('toggle', () => {
+          if (closed.open) {
+            refreshClosed();
+            filter.focus({ preventScroll: true });
+          } else {
+            filter.value = '';
+          }
+        });
+        window.addEventListener('focus', () => { if (closed.open) refreshClosed(); });
+        if (location.hash === '#recently-closed' || location.hash === '#history-row') {
+          closed.open = location.hash === '#recently-closed';
+          requestAnimationFrame(() => $('history-row').scrollIntoView({ block: 'center' }));
+        }
         $('clear-history').addEventListener('click', () => {
           if (!window.confirm(t('page.settings.clearHistoryConfirm'))) return;
-          api.clearHistory().then(showHistoryCount);
+          api.clearHistory().then(n => {
+            entries = [];
+            showHistoryCount(n);
+            renderClosed();
+          });
         });
       }
       const select = $('engine');

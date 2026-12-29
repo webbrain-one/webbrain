@@ -637,6 +637,14 @@ function continueFromChrome(w) {
   else w.addTab({ url });
 }
 
+function restoreArchived(w, id) {
+  const entry = w.spaces?.getArchive().find(item => item.id === id);
+  if (!entry || !/^(https?|file):/i.test(entry.url)) return false;
+  w.addTab({ url: entry.url, spaceId: entry.spaceId || w.activeSpaceId });
+  w.spaces.removeArchived(entry.id);
+  return true;
+}
+
 function installUiIpc() {
   const windowOf = (sender) => ctx.windows.find((w) => w.ui === sender
     || w.shield?.webContents === sender
@@ -790,26 +798,8 @@ function installUiIpc() {
         spaces?.removeFolder(String(args[0] || ''));
         ctx.refreshAllWindows();
         return null;
-      case 'addFavorite':
-        if (tab && /^https?:/i.test(tab.url || '')) {
-          spaces?.addFavorite({ spaceId: tab.spaceId, url: tab.url, title: tab.title, favicon: tab.favicon });
-          ctx.refreshAllWindows();
-        }
-        return null;
-      case 'removeFavorite':
-        spaces?.removeFavorite(String(args[0] || ''));
-        ctx.refreshAllWindows();
-        return null;
-      case 'restoreArchived': {
-        const id = String(args[0] || '');
-        const entry = spaces?.getArchive().find((a) => a.id === id);
-        if (entry) {
-          w.addTab({ url: entry.url, spaceId: entry.spaceId || w.activeSpaceId });
-          spaces.removeArchived(id);
-          ctx.refreshAllWindows();
-        }
-        return null;
-      }
+      case 'restoreArchived':
+        return restoreArchived(w, args[0]);
       case 'clearToday': {
         const targets = w.tabs.filter((t) => t !== w.activeTab);
         for (const t of targets) await w.closeTab(t);
@@ -1382,9 +1372,18 @@ function installPageIpc() {
           if (!w.win.isDestroyed() && w.activeTab !== candidate && !wc.isDestroyed()) content.removeChildView(view);
         }
       }
+      case 'recentlyClosed':
+      case 'restoreArchived': {
+        if (!tab || w.incognito || event.senderFrame !== event.sender.mainFrame || new URL(url).hostname !== 'settings') return null;
+        if (command === 'recentlyClosed') {
+          return w.spaces.getArchive().map(({ id, title, url }) => ({ id, title: String(title || ''), url }));
+        }
+        return w.activeTab === tab && restoreArchived(w, args[0]);
+      }
       case 'clearHistory':
         if (!tab || w.incognito || event.senderFrame !== event.sender.mainFrame || new URL(url).hostname !== 'settings') return null;
         ctx.history.clear();
+        w.spaces.clearArchive();
         ctx.omniboxPrefs.clear();
         return ctx.history.count();
       case 'navigate': {

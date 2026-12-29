@@ -97,18 +97,12 @@ const els = {
   findCount: $('find-count'),
   sidebar: $('sidebar'),
   sidebarSplitter: $('sidebar-splitter'),
-  favAdd: $('fav-add'),
-  favoritesGrid: $('favorites-grid'),
   folderAdd: $('folder-add'),
   pinAdd: $('pin-add'),
   pinnedList: $('pinned-list'),
   todayClear: $('today-clear'),
   sidebarNewTab: $('sidebar-new-tab'),
   todayList: $('today-list'),
-  archiveDrawer: $('archive-drawer'),
-  archiveFilter: $('archive-filter'),
-  archiveList: $('archive-list'),
-  libArchive: $('lib-archive'),
   libEasel: $('lib-easel'),
   libBoost: $('lib-boost'),
   panelHeader: $('panel-header'),
@@ -119,22 +113,16 @@ const els = {
 
 // Populate static localized text nodes.
 els.incognitoBadge.textContent = t('ui.incognito');
-$('fav-label').textContent = t('arc.favorites');
-els.favAdd.textContent = t('arc.add');
 $('pinned-label').textContent = t('arc.pinned');
 els.folderAdd.textContent = t('arc.folder');
 els.pinAdd.textContent = t('arc.pin');
-$('today-label').textContent = t('arc.today');
+$('today-label').textContent = t('ui.tabs');
 els.todayClear.textContent = t('arc.clearToday');
-$('archive-label').textContent = t('arc.archive');
-els.archiveFilter.placeholder = t('arc.archiveSearch');
-$('lib-archive-label').textContent = t('arc.archive');
 $('lib-easel-label').textContent = t('arc.easels');
 $('lib-boost-label').textContent = t('arc.boosts');
 
 let state = { tabs: [], activeId: null, panel: null, groups: [], layoutMode: 'chrome' };
 let editing = false; // the address bar holds what the user is typing
-let archiveOpen = false;
 const tabEls = new Map();
 
 const MURSHID_ICON = '../../assets/icons/murshid.svg';
@@ -510,38 +498,9 @@ function renderSidebar() {
   els.sidebarSplitter.style.insetInlineStart = `${sb.width}px`;
   els.sidebarSplitter.style.width = `${sb.splitter}px`;
 
-  const spacesData = state.spaces || { favorites: [], folders: [], pinned: [], archive: [] };
+  const spacesData = state.spaces || { folders: [], pinned: [] };
   const currentUrl = activeTab()?.url;
   const canSave = !state.incognito && /^https?:/i.test(currentUrl || '');
-
-  // Favorites grid
-  const favs = spacesData.favorites;
-  els.favAdd.disabled = !canSave || favs.some((f) => f.url === currentUrl);
-  els.favoritesGrid.replaceChildren(...favs.map((fav) => {
-    const tile = document.createElement('div');
-    tile.className = 'fav-tile';
-    tile.title = fav.title || fav.url;
-    if (fav.favicon) {
-      const img = document.createElement('img');
-      img.src = fav.favicon;
-      img.alt = '';
-      img.onerror = () => img.replaceWith(document.createTextNode((fav.title || '•')[0]));
-      tile.append(img);
-    } else {
-      tile.textContent = (fav.title || fav.url || '•').replace(/^https?:\/\//, '')[0]?.toUpperCase() || '•';
-    }
-    const del = document.createElement('span');
-    del.className = 'fav-del';
-    del.textContent = '×';
-    del.addEventListener('click', (e) => { e.stopPropagation(); api.invoke('removeFavorite', fav.id); });
-    tile.append(del);
-    tile.addEventListener('click', () => {
-      const open = state.tabs.find((tab) => tab.url === fav.url);
-      if (open) api.invoke('selectTab', open.id);
-      else api.invoke('navigate', fav.url, { kind: 'url', newTab: true });
-    });
-    return tile;
-  }));
 
   // Pinned & Folders
   const folders = spacesData.folders;
@@ -621,20 +580,6 @@ function renderSidebar() {
   }
   els.todayList.replaceChildren(todayFrag);
 
-  // Archive drawer
-  els.archiveDrawer.hidden = !archiveOpen || state.incognito;
-  els.libArchive.classList.toggle('active', archiveOpen);
-  if (archiveOpen) {
-    const q = els.archiveFilter.value.trim().toLowerCase();
-    const list = (spacesData.archive || [])
-      .filter((a) => !q || (a.title || '').toLowerCase().includes(q) || a.url.toLowerCase().includes(q))
-      .slice(0, 40);
-    els.archiveList.replaceChildren(...list.map((entry) => makeSidebarRow({
-      title: entry.title || entry.url,
-      favicon: entry.favicon,
-      onClick: () => api.invoke('restoreArchived', entry.id),
-    })));
-  }
 }
 
 function renderPanel() {
@@ -717,7 +662,6 @@ els.permBlock.addEventListener('click', () => {
   api.invoke('resolvePermission', perm.id, perm.kind === 'screen' ? -1 : 'block');
 });
 
-els.favAdd.addEventListener('click', () => api.invoke('addFavorite'));
 els.pinAdd.addEventListener('click', () => api.invoke('pinActiveTab'));
 els.folderAdd.addEventListener('click', () => {
   const used = new Set(state.spaces?.folders.map((f) => f.title));
@@ -728,17 +672,6 @@ els.folderAdd.addEventListener('click', () => {
 });
 els.todayClear.addEventListener('click', () => api.invoke('clearToday'));
 els.sidebarNewTab.addEventListener('click', () => api.invoke('newTab'));
-els.libArchive.addEventListener('click', () => {
-  archiveOpen = !archiveOpen;
-  renderSidebar();
-  if (archiveOpen) {
-    els.archiveFilter.focus({ preventScroll: true });
-    els.archiveDrawer.scrollIntoView({ block: 'start', container: 'nearest' });
-  } else {
-    els.todayList.querySelector('.active')?.scrollIntoView({ block: 'nearest', container: 'nearest' });
-  }
-});
-els.archiveFilter.addEventListener('input', () => renderSidebar());
 els.libEasel.addEventListener('click', () => api.invoke('openEasels'));
 els.libBoost.addEventListener('click', () => api.invoke('boostSite'));
 

@@ -16,7 +16,7 @@ const css = fs.readFileSync(path.join(ui, 'ui.css'), 'utf8');
 const rule = fs.readFileSync(path.join(ui, 'ui.js'), 'utf8').match(/^function updateNarrowTabs\(\) \{[\s\S]*?^\}/m)?.[0];
 
 const page = (bodyClass, dir) => `<!doctype html><html dir="${dir}"><head><style>${css}</style></head>
-<body class="${bodyClass}"><div id="chrome"><div id="strip"><div id="strip-lead"></div><div id="tabs"></div>
+<body class="${bodyClass}"><div id="chrome"><div id="strip"><div id="tabs"></div>
 <button id="new-tab" class="icon-button"></button><div id="strip-fill"></div></div></div>
 <script>
   const els = { tabs: document.getElementById('tabs') };
