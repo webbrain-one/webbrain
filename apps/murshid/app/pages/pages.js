@@ -711,11 +711,30 @@
     const create = $('easel-create');
     const notes = $('easel-notes');
     const notesText = $('easel-notes-text');
+    const notesError = $('easel-notes-error');
+    const notesDetails = notes.querySelector('details');
     const copyNotes = $('easel-copy-notes');
+    let revision = 0;
+    let unsaved = false;
     const showNotes = text => {
-      notesText.textContent = text || '';
-      notes.hidden = !notesText.textContent.trim();
+      if (unsaved || typeof text !== 'string') return;
+      notes.hidden = false;
+      if (!notesText.value.trim() && text.trim()) notesDetails.open = true;
+      if (notesText.value !== text) notesText.value = text;
+      copyNotes.hidden = !text.trim();
     };
+    const writeNotes = async () => {
+      const current = ++revision;
+      unsaved = true;
+      copyNotes.hidden = !notesText.value.trim();
+      const saved = await api.easelWriteNotes(notesText.value).catch(() => false);
+      if (revision !== current) return;
+      unsaved = !saved;
+      notesError.hidden = saved;
+      if (!saved) notesDetails.open = true;
+    };
+    notesText.addEventListener('input', writeNotes);
+    $('easel-notes-retry').addEventListener('click', writeNotes);
     const notesReady = api.easelWatchNotes?.(showNotes).then(showNotes).catch(() => {});
     const key = text => text.trim().normalize('NFKC').toLowerCase();
     const valid = (text, id) => key(text) && !/^(untitled|workspace)\s+easel$/.test(key(text)) &&
@@ -849,7 +868,7 @@
         const list = await api.easelList();
         if (!list.length) {
           await notesReady;
-          if (notes.hidden && !dialog.open) showNew();
+          if (!notesText.value.trim() && !dialog.open) showNew();
           return;
         }
         easel = await api.easelGet(list[0].id);
@@ -941,9 +960,9 @@
     };
     $('easel-add-note').addEventListener('click', () => addNote(''));
     copyNotes.addEventListener('click', () => {
-      if (notes.hidden) return;
-      if (activeEasel) addNote(notesText.textContent);
-      else showNew(notesText.textContent);
+      if (!notesText.value.trim()) return;
+      if (activeEasel) addNote(notesText.value);
+      else showNew(notesText.value);
     });
     $('easel-capture').addEventListener('click', async () => {
       if (!activeEasel) return;

@@ -458,6 +458,8 @@ module.exports = {
   'page.easel.new': 'لوحة جديدة',
   'page.easel.addNote': 'إضافة ملاحظة',
   'page.easel.newTabNotes': 'ملاحظات علامة التبويب الجديدة',
+  'page.easel.notesHint': 'تظهر التغييرات أيضًا في علامة التبويب الجديدة.',
+  'page.easel.notesError': 'تعذّر حفظ الملاحظات.',
   'page.easel.copyNotes': 'نسخ إلى اللوحة',
   'page.easel.captureTab': 'التقاط تبويب مفتوح',
   'page.easel.captureFailed': 'تعذر التقاط التبويب. افتح موقعًا في هذه النافذة وحاول مرة أخرى.',

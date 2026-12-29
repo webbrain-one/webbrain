@@ -1,6 +1,7 @@
 import variables from 'config/variables';
 import { memo, useState, useEffect } from 'react';
 import { useT } from 'contexts';
+import { NAMESPACE_PREFIX, rawStorage } from 'lib/storage-namespace';
 
 import { MdContentCopy, MdAssignment, MdPushPin, MdDownload } from 'react-icons/md';
 import { LuClipboardList } from 'react-icons/lu';
@@ -12,20 +13,34 @@ import { Textarea } from 'components/Form/Settings';
 import { saveFile } from 'utils/saveFile';
 import EventBus from 'utils/eventbus';
 
+const navbarFontSize = () => Number(((localStorage.getItem('zoomNavbar') || 100) / 100) * 1.2) + 'rem';
+
 const Notes = ({ notesRef, floatRef, position, xPosition, yPosition }) => {
   const t = useT();
   const [notes, setNotes] = useState(localStorage.getItem('notes') || '');
   const [showNotes, setShowNotes] = useState(localStorage.getItem('notesPinned') === 'true');
-  const [zoomFontSize, setZoomFontSize] = useState('1.2rem');
+  const [zoomFontSize, setZoomFontSize] = useState(navbarFontSize);
+
+  useEffect(() => {
+    if (!rawStorage || window.location.protocol !== 'chrome-extension:') return;
+    // Only Murshid writes from this extension document. Read the current value
+    // so a queued event cannot undo newer typing in this tab.
+    const easelUrl = new URL('/src/ui/murshid-notes.html', window.location.href).href;
+    const onStorage = (event) => {
+      if (event.storageArea === rawStorage && event.key === NAMESPACE_PREFIX + 'notes' && event.url === easelUrl) {
+        setNotes(localStorage.getItem('notes') || '');
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
 
   useEffect(() => {
     const handleRefresh = (data) => {
       if (data === 'navbar') {
-        setZoomFontSize(Number(((localStorage.getItem('zoomNavbar') || 100) / 100) * 1.2) + 'rem');
+        setZoomFontSize(navbarFontSize());
       }
     };
-
-    setZoomFontSize(Number(((localStorage.getItem('zoomNavbar') || 100) / 100) * 1.2) + 'rem');
 
     EventBus.on('refresh', handleRefresh);
     return () => {

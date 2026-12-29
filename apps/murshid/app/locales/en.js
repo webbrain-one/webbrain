@@ -474,6 +474,8 @@ module.exports = {
   'page.easel.new': 'New Easel',
   'page.easel.addNote': 'Add note',
   'page.easel.newTabNotes': 'New tab notes',
+  'page.easel.notesHint': 'Changes also appear on the new tab.',
+  'page.easel.notesError': 'Couldn’t save these notes.',
   'page.easel.copyNotes': 'Copy to board',
   'page.easel.captureTab': 'Capture open tab',
   'page.easel.captureFailed': 'Could not capture a tab. Open a website in this window and try again.',

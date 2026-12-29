@@ -343,7 +343,7 @@ test('boosts normalize hosts, build safe zap CSS, and persist across restarts', 
 });
 
 test('Easel notes require an owned, top-level Easel in the regular profile', () => {
-  const { watchEaselNotes } = loadWithElectron('../app/easel-notes.js', {
+  const { watchEaselNotes, writeEaselNotes } = loadWithElectron('../app/easel-notes.js', {
     WebContentsView: class { constructor() { assert.fail('unexpected notes reader'); } },
   });
   const ses = { isPersistent: () => true };
@@ -351,8 +351,12 @@ test('Easel notes require an owned, top-level Easel in the regular profile', () 
   const sender = { mainFrame: frame, session: ses, isDestroyed: () => false };
   const win = { tabs: [{ wc: sender }] };
   const ctx = { ses, webBrainId: 'test', windowForContents: () => win };
+  assert.equal(writeEaselNotes(ctx, { sender, senderFrame: frame }, 'unsubscribed'), false);
   const denied = (overrides = {}, senderFrame = frame) => {
-    assert.equal(watchEaselNotes({ ...ctx, ...overrides }, { sender, senderFrame }), '');
+    const profile = { ...ctx, ...overrides };
+    assert.equal(watchEaselNotes(profile, { sender, senderFrame }), null);
+    profile.easelNotes = { clients: new Map([[sender, senderFrame]]), write: () => assert.fail('unexpected write') };
+    assert.equal(writeEaselNotes(profile, { sender, senderFrame }, 'private'), false);
   };
   denied({ webBrainId: null });
   denied({ windowForContents: () => null });

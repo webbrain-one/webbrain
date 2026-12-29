@@ -13,6 +13,7 @@ module.exports = async function checkPages({ ctx, w, base, waitFor }) {
   await loaded('murshid://settings/');
   await waitFor(() => run("document.getElementById('language').options.length > 0"), 'settings loaded');
   assert.equal(await run('typeof window.murshid.easelWatchNotes'), 'undefined');
+  assert.equal(await run('typeof window.murshid.easelWriteNotes'), 'undefined');
   if (ctx.blood.engine) {
     await run("document.getElementById('blood-origin').value = 'https://example.com'");
     await run("document.querySelector('#blood-form button').click()");
@@ -66,7 +67,8 @@ module.exports = async function checkPages({ ctx, w, base, waitFor }) {
   })()`);
   await loaded('murshid://easel/');
   await waitFor(() => run("document.getElementById('easel-dialog').open"), 'empty profile asks for a board');
-  assert.equal(await run("document.getElementById('easel-notes').hidden"), true);
+  assert.equal(await run("document.querySelector('#easel-notes details').open"), false);
+  await click('easel-cancel');
   const newTab = w.addTab({ url: ctx.newTabUrl() });
   const source = expr => newTab.wc.executeJavaScript(expr);
   await waitFor(() => !newTab.wc.isLoading() && source('!!document.querySelector(".taskBoxInput")'), 'WebBrain new tab');
@@ -81,16 +83,55 @@ module.exports = async function checkPages({ ctx, w, base, waitFor }) {
     input.dispatchEvent(new Event('input', { bubbles: true }));
   })()`);
   const sample = 'İstanbul 🌍\n<b>plain text</b>';
-  const readNotes = () => run("document.getElementById('easel-notes-text').textContent");
+  const readNotes = () => run("document.getElementById('easel-notes-text').value");
+  const editShared = (...edits) => run(`(() => {
+    const input = document.getElementById('easel-notes-text');
+    input.focus();
+    for (const text of ${JSON.stringify(edits)}) {
+      input.value = text;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    input.setSelectionRange(1, 2);
+  })()`);
+  const newTabText = () => source('document.querySelector(".notesContainer textarea").value');
+  w.selectTab(settings);
+  await click('easel-notes-label');
+  await editShared('İlk not');
+  await waitFor(async () => await newTabText() === 'İlk not', 'start a note in Easel');
+  await editShared('');
+  await waitFor(async () => await newTabText() === '', 'Easel clears the open new tab');
+  assert.equal(await run("document.activeElement.id"), 'easel-notes-text');
+  w.selectTab(newTab);
   await typeNotes(sample);
   await waitFor(async () => await readNotes() === sample, 'live new tab note');
   assert.equal(await run("document.getElementById('easel-notes-text').childElementCount"), 0);
+  w.selectTab(settings);
+  await editShared('A', 'AB', 'ABC 東京');
+  await waitFor(async () => await newTabText() === 'ABC 東京', 'rapid Easel edits reach mounted Notes');
+  assert.equal(await source("localStorage.getItem('notes')"), 'ABC 東京');
+  assert.deepEqual(await run("[document.activeElement.selectionStart, document.activeElement.selectionEnd]"), [1, 2]);
+  const originalWrite = ctx.easelNotes.write;
+  try {
+    ctx.easelNotes.write = () => false;
+    await editShared('Unsaved draft');
+    await waitFor(() => run("!document.getElementById('easel-notes-error').hidden"), 'write failure shown');
+    await typeNotes('Changed while saving');
+    await waitFor(() => ctx.easelNotes.read() === 'Changed while saving', 'external change received');
+    assert.equal(await readNotes(), 'Unsaved draft', 'a failed save keeps the draft');
+  } finally {
+    ctx.easelNotes.write = originalWrite;
+  }
+  await click('easel-notes-retry');
+  await waitFor(async () => await newTabText() === 'Unsaved draft', 'retry saves the draft');
+  await waitFor(() => run("document.getElementById('easel-notes-error').hidden"), 'retry clears the warning');
+  await typeNotes(sample);
+  await waitFor(async () => await readNotes() === sample, 'new tab can still edit after a round trip');
   await w.closeTab(newTab);
   w.selectTab(settings);
   const reloaded = once(settings.wc, 'did-finish-load');
   settings.wc.reload();
   await reloaded;
-  await waitFor(() => !settings.wc.isLoading() && run("!document.getElementById('easel-notes').hidden"), 'note after reload');
+  await waitFor(async () => await readNotes() === sample, 'note after reload');
   assert.equal(await readNotes(), sample);
   assert.equal(await run("document.getElementById('easel-dialog').open"), false);
   assert.equal(ctx.easels.list().length, 0, 'viewing the note creates no board');
@@ -156,22 +197,30 @@ module.exports = async function checkPages({ ctx, w, base, waitFor }) {
   const reader = ctx.easelNotes;
   const sibling = w.addTab({ url: 'murshid://easel/', active: false });
   await waitFor(async () => !sibling.wc.isLoading() && await sibling.wc.executeJavaScript(
-    "document.getElementById('easel-notes-text')?.textContent") === sample, 'second Easel shows the same note');
+    "document.getElementById('easel-notes-text')?.value") === sample, 'second Easel shows the same note');
   assert.equal(reader.clients.size, 2, 'both Easels share the profile reader');
+  await editShared('No new tab open');
+  await waitFor(async () => await sibling.wc.executeJavaScript(
+    "document.getElementById('easel-notes-text').value") === 'No new tab open', 'edits propagate between Easels');
   await w.closeTab(sibling);
   await waitFor(() => reader.clients.size === 1, 'closing one Easel keeps the other subscribed');
   const other = w.addTab({ url: ctx.newTabUrl(), active: false });
   await waitFor(() => !other.wc.isLoading() && other.wc.executeJavaScript('!!document.querySelector(".taskBoxInput")'), 'another new tab');
+  assert.equal(await other.wc.executeJavaScript("localStorage.getItem('notes')"), 'No new tab open');
   await other.wc.executeJavaScript("['notes', 'notesEnabled', 'notesPinned'].forEach(key => localStorage.removeItem(key))");
-  await waitFor(() => run("document.getElementById('easel-notes').hidden"), 'cleared note disappears');
+  await waitFor(async () => await readNotes() === '', 'cleared note disappears');
+  assert.equal(await run("document.getElementById('easel-copy-notes').hidden"), true);
   assert.equal(second.items.length, 1);
   assert.equal(second.items[0].text, sample, 'clearing the scratchpad preserves an explicit copy');
   assert.equal(board.items.length, 3);
-  await w.closeTab(other);
   await w.closeTab(fixture);
+  await editShared('last', 'last edit');
   settings.load('http://127.0.0.1:1/');
   await loaded('murshid://error/');
-  assert.equal(ctx.easelNotes, null, 'leaving the last Easel releases the notes reader');
+  await waitFor(() => ctx.easelNotes === null, 'leaving the last Easel releases the notes reader');
+  assert.equal(await other.wc.executeJavaScript("localStorage.getItem('notes')"), 'last edit');
+  await other.wc.executeJavaScript("localStorage.removeItem('notes')");
+  await w.closeTab(other);
   await click('new-tab');
   await loaded(ctx.newTabUrl());
   await w.closeTab(settings);

@@ -48,7 +48,7 @@ const { SessionStore } = require('./session-store');
 const { SpacesStore } = require('./spaces');
 const { BoostsStore, ZAPPER_SCRIPT } = require('./boosts');
 const { EaselsStore } = require('./easels');
-const { watchEaselNotes } = require('./easel-notes');
+const { watchEaselNotes, writeEaselNotes } = require('./easel-notes');
 const { McpServer } = require('./mcp/server');
 const { Updates } = require('./updates');
 const { ProfileController, focusProfile } = require('./profile-controller');
@@ -1328,6 +1328,8 @@ function installPageIpc() {
         return true;
       case 'easelWatchNotes':
         return watchEaselNotes(ctx, event);
+      case 'easelWriteNotes':
+        return writeEaselNotes(ctx, event, args[0]);
       case 'easelList':
         return ctx.easels?.list() || [];
       case 'easelGet':
