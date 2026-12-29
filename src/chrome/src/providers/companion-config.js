@@ -11,7 +11,7 @@ export const COMPANION_LEGACY_BONSAI_MODEL = 'bonsai-2-27b';
 
 // The tray app's current release. Settings and the install page both link to
 // these files, so a new release only changes them here.
-export const WEBBRAIN_COMPANION_VERSION = '0.6.0';
+export const WEBBRAIN_COMPANION_VERSION = '0.7.0';
 export const WEBBRAIN_COMPANION_SITE_URL = 'https://webbrain.one/companion/#download';
 export const WEBBRAIN_COMPANION_DOWNLOAD_BASE = `https://github.com/webbrain-one/webbrain/releases/download/systray-v${WEBBRAIN_COMPANION_VERSION}/WebBrain-Companion-${WEBBRAIN_COMPANION_VERSION}-`;
 export const WEBBRAIN_COMPANION_DOWNLOADS = Object.freeze({

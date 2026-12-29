@@ -6,6 +6,17 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+## [58.2.0] - 2026-12-29
+
+### Added
+- **Local dictation with TinyASR** is the default for new voice setups in Chrome, Edge and Firefox. It detects the spoken language on the device and downloads the matching language pack on first use. Pick a language manually or clear downloaded models in speech settings. Audio stays in the browser.
+- **Companion 0.7.0** adds the same automatic language selection for native dictation on macOS and Windows. Whisper remains available in the extension through Companion and in the desktop app.
+
+### Fixed
+- Chrome and Edge can stop or cancel an in-page recording after the background service worker restarts. Closing the recording tab releases the microphone.
+- The extension checks whether Companion is busy before recording with Whisper. Companion prevents model installs from interrupting an enabled dictation shortcut.
+- On Apple Silicon, Companion uses the full Whisper processing window for final dictation longer than five seconds to reduce repeated and missing words.
+
 ## [58.1.0] - 2026-12-28
 
 ### Added
