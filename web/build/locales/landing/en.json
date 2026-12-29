@@ -1868,15 +1868,60 @@
         }
       ],
       "slug": "ai-research-assistant",
-      "featuredGuide": "trace-news-sources",
       "intent": "AI research assistant",
       "title": "An AI research assistant for papers, preprints and PDFs",
+      "headline": "Read papers. Check claims. Follow the evidence.",
       "metaTitle": "AI Research Assistant for Papers, PDFs & Citations | WebBrain",
-      "metaDescription": "Read papers, check retraction notices and get BibTeX in your browser. Compare WebBrain with Moonlight for PDF reading and Citeasy for citations.",
-      "lede": "Open a paper on arXiv or PubMed. Ask how the authors measured the result, look for corrections and get a citation for your notes. WebBrain works in the side panel with your choice of local or cloud model.",
+      "metaDescription": "Open a paper on arXiv or PubMed. Summarize it with /paper or search the literature by topic or author with /lit, right in your browser.",
+      "lede": "Open a paper on arXiv or PubMed. Summarize it with `/paper` or search the literature by topic or author with `/lit`, right in your browser.",
       "media": {
-        "type": "use-case",
-        "slug": "summarize-pubchem-compounds"
+        "type": "video",
+        "src": "/assets/pubmed-retraction.mp4",
+        "poster": "/assets/pubmed-retraction.jpg",
+        "caption": "[PubMed · PMID 9500320](https://pubmed.ncbi.nlm.nih.gov/9500320/) · `/paper --status` · 30 sec · English captions"
+      },
+      "commands": {
+        "title": "Try these commands",
+        "sites": "arXiv · PubMed",
+        "intro": "Open [Attention Is All You Need](https://arxiv.org/abs/1706.03762v7) on arXiv and paste a command into the WebBrain side panel.",
+        "note": "Check AI answers against the cited passages. Some sources only show the abstract.",
+        "sources": {
+          "title": "Where WebBrain looks for evidence",
+          "papers": "Paper text",
+          "search": "Literature search",
+          "notices": "Publication notices",
+          "code": "Code and data",
+          "privacy": "Even with a local model, WebBrain may send search terms and public paper IDs to research indexes."
+        },
+        "copy": "Copy",
+        "copied": "Copied",
+        "fallback": "Select the text to copy it",
+        "items": [
+          {
+            "command": "/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE",
+            "description": "Does the cited source support the claim? Check the original passage."
+          },
+          {
+            "command": "/paper --review",
+            "description": "Review the methods and look for weaknesses."
+          },
+          {
+            "command": "/paper --compare https://arxiv.org/abs/1705.03122v2",
+            "description": "Compare translation results with a second paper."
+          },
+          {
+            "command": "/paper --audit",
+            "description": "Check the linked code against the paper without running it."
+          },
+          {
+            "command": "/paper --replicate",
+            "description": "Find out which details you’d need to reproduce the results."
+          },
+          {
+            "command": "/lit vision transformers",
+            "description": "Find papers on vision transformers. To search by author, try `/lit --author Ashish Vaswani`."
+          }
+        ]
       },
       "steps": [
         {
@@ -1942,7 +1987,7 @@
           "a": "Yes. Select text on a page that provides a title, author and publication year. Choose More… → Copy & save to copy a citation draft. Check names, dates and formatting against the original before using it."
         },
         {
-          "q": "Which sites show the four extra paper actions?",
+          "q": "Which sites offer extra paper actions?",
           "a": "Look for them on individual papers on alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar and supported publisher sites. The page URL matters. Google Scholar results, trial records and ordinary PDFs have different menus."
         }
       ],

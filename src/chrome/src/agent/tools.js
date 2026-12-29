@@ -34,7 +34,7 @@ const DONE_OUTCOME_PROPERTY = {
 
 const ASK_INCOMPLETE_OUTCOME = {
   type: 'string', enum: ['partial', 'failed'],
-  description: 'Optional for Ask. Use partial for useful incomplete findings, including an observed access blocker. Use failed when no useful finding could be established.',
+  description: 'In Ask, omit outcome for a complete answer. Use partial for useful incomplete findings, including an observed access blocker. Use failed when no useful finding could be established.',
 };
 const DONE_REQUIRED = ['summary'];
 const DONE_REQUIRED_WITH_OUTCOME = ['summary', 'outcome'];
@@ -340,7 +340,7 @@ export const AGENT_TOOLS = [
     type: 'function',
     function: {
       name: 'read_pdf',
-      description: 'Extract text from a PDF document. Use this when the current tab URL ends in .pdf or content-type is application/pdf — clicks, scrolls, screenshots, get_accessibility_tree all silently no-op against Chrome\'s PDF viewer because it is a chrome-extension:// page our content scripts cannot inject into. read_pdf fetches the PDF binary and parses it directly with pdfjs-dist, returning per-page text plus a `hasExtractableText` flag. Default reads pages 1–50; for longer PDFs paginate with fromPage/toPage. If `hasExtractableText` is false, the PDF is a scanned image and text extraction returned empty — only a vision-capable model can read it. For local file:// URLs, Chrome requires the user to enable "Allow access to file URLs" at chrome://extensions for this extension; the tool returns a descriptive error explaining this if the toggle is off.',
+      description: 'Extract text from a PDF document. Use this when the current tab URL ends in .pdf or content-type is application/pdf — clicks, scrolls, screenshots, get_accessibility_tree all silently no-op against Chrome\'s PDF viewer because it is a chrome-extension:// page our content scripts cannot inject into. read_pdf fetches the PDF binary and parses it directly with pdfjs-dist, returning per-page text plus a `hasExtractableText` flag. For more text, repeat read_pdf with the exact continuationArgs while hasMore is true. A false hasExtractableText can indicate a scanned PDF requiring vision. For local file:// URLs, Chrome requires the user to enable "Allow access to file URLs" at chrome://extensions for this extension; the tool returns a descriptive error explaining this if the toggle is off.',
       parameters: {
         type: 'object',
         properties: {
@@ -351,6 +351,11 @@ export const AGENT_TOOLS = [
           fromPage: {
             type: 'number',
             description: '1-indexed first page to read. Default 1.',
+          },
+          pageOffset: {
+            type: 'integer',
+            minimum: 0,
+            description: 'Resume within fromPage at the normalized text offset supplied by continuationArgs. Omit on the first read.',
           },
           toPage: {
             type: 'number',
@@ -2208,7 +2213,7 @@ Available tools:
 - scroll: Scroll the page to see more content
 - extract_data: Extract tables, headings, or images
 - get_selection: Get highlighted text
-- done: Signal task completion
+- done: For a complete answer pass only {"summary":"the full answer"}. Omit outcome unless the result is partial or failed.
 
 ACCESSIBILITY TREE — read this carefully:
 - Output format is FLAT INDENTED TEXT. Each node is one line:

@@ -1,0 +1,196 @@
+// Only the runtime can install this projection, never tool arguments or page data.
+// The normal read_pdf gate, tool events and untrusted result wrapper still apply.
+export const PAPER_READER = Symbol('paperReader');
+
+const ARXIV_ID = /(?:\barxiv\s*:\s*|\barxiv\.org\/(?:pdf|abs)\/|\babs\/)(\d{4}\.\d{4,5}(?:v[1-9]\d*)?)(?![\w/])/gi;
+const BRACKET = /\[(\d{1,4})\]/g;
+const TABLE = /\b(?:table|tablo|tab\.?)\s+(\d+)\b/i;
+
+export function paperPdfUrl(url) {
+  try {
+    const u = new URL(url);
+    if (u.origin !== 'https://arxiv.org' || u.username || u.password) return '';
+    const id = /^\/(?:abs|html|pdf)\/(\d{4}\.\d{4,5}(?:v[1-9]\d*)?)(?:\.pdf)?\/?$/.exec(u.pathname)?.[1];
+    return id ? 'https://arxiv.org/pdf/' + id : '';
+  } catch { return ''; }
+}
+
+// Keep literal substrings and the reader's physical page numbers. A partial
+// read or a match is never a verdict about the claim.
+function passage(page, at, before, after) {
+  return { page: page.number, text: page.text.slice(Math.max(0, at - before), at + after) };
+}
+
+function references(pages) {
+  const records = new Map();
+  const body = [];
+  let inReferences = false;
+  for (const page of pages) {
+    const at = inReferences ? 0 : page.text.search(/\b(?:references|bibliography)\s+(?=\[\d+\])/i);
+    if (at < 0) { body.push(page); continue; }
+    if (at) body.push({ ...page, text: page.text.slice(0, at) });
+    inReferences = true;
+    const section = page.text.slice(at);
+    for (const entry of section.matchAll(/\[(\d{1,4})\][^\[]{1,1100}(?=\[|$)/g)) {
+      const ids = new Set(Array.from(entry[0].matchAll(ARXIV_ID), m => m[1]));
+      const id = ids.size === 1 ? [...ids][0] : '';
+      const number = entry[1];
+      records.set(number, records.has(number) ? null : { page: page.number, text: entry[0].trim(), id });
+    }
+  }
+  return { body, records };
+}
+
+function termsOf(text) {
+  return [...new Set(text.toLowerCase().match(/[\p{L}\d][\p{L}\d-]{2,}/gu) || [])].slice(0, 20);
+}
+
+// PDF.js joins columns with spaces. When a labelled row has a clear run
+// of measurements, isolate it from other methods in the same table. Keep
+// the caption and column names as a separate, literal excerpt.
+function tableRow(page, marker, values) {
+  if (!values) return null;
+  const before = page.text.slice(Math.max(0, marker.index - 1600), marker.index);
+  const caption = [...before.matchAll(/\b(?:table|tablo|tab\.?)\s+\d+[:.]\s/gi)].at(-1);
+  const label = before.match(/(?:^|\s)([\p{L}][\p{L}\d.+-]*(?:\s+[\p{L}][\p{L}\d.+-]*){0,5}\s*)$/u)?.[1];
+  if (!caption || !label) return null;
+  const prefix = before.slice(caption.index, before.length - label.length);
+  const header = prefix.split(/\[\d{1,4}\]\s*\d/)[0].trim().slice(0, 650);
+  return {
+    header: { page: page.number, text: header },
+    row: { page: page.number, text: label + marker[0] + values },
+  };
+}
+
+function findClaim(pages, focus) {
+  const { body, records } = references(pages);
+  const requested = focus.match(/\[(\d{1,4})\]/)?.[1];
+  const table = focus.match(TABLE)?.[1];
+  const terms = termsOf(focus.replace(TABLE, '').replace(BRACKET, ''));
+  let best;
+  for (const page of body) {
+    for (const marker of page.text.matchAll(BRACKET)) {
+      const number = marker[1];
+      if (requested && number !== requested) continue;
+      const reference = records.get(number);
+      const at = marker.index;
+      const local = page.text.slice(Math.max(0, at - 120), at + 110).toLowerCase();
+      const hits = terms.filter(t => local.includes(t)).length;
+      const caption = page.text.slice(Math.max(0, at - 1500), at + 850).match(TABLE)?.[1];
+      if (!requested && focus && !hits && !(table && caption === table)) continue;
+      const rowValues = page.text.slice(at + marker[0].length)
+        .match(/^(?:\s+\d+[.,]\d+){1,4}/)?.[0] || '';
+      const isolated = tableRow(page, marker, rowValues);
+      const rowStart = (isolated?.row.text || page.text.slice(Math.max(0, at - 45), at)).toLowerCase();
+      const matches = terms.filter(t => rowStart.includes(t)).length;
+      const measurements = rowValues.match(/[.,]/g)?.length || 0;
+      const score = hits * 2 + (caption && caption === table ? 15 : 0)
+        + matches * 8 + measurements * 3 + (reference?.id ? 2 : 0) + (reference?.id?.includes('v') ? 1 : 0);
+      if (!best || score > best.score) {
+        best = { score, number, reference, header: isolated?.header,
+          row: isolated?.row || passage(page, at, 1550, 700), local: isolated?.row.text || local };
+      }
+    }
+  }
+  return best;
+}
+
+// Rank source passages by method, conditions and nearby measurements. Keep
+// alternate rows too, including values that may contradict the first paper.
+function sourcePassages(pages, focus, claim) {
+  const terms = termsOf(focus + ' ' + claim.local);
+  const values = [...new Set(claim.local.match(/\d+\.\d+/g))].slice(0, 10);
+  const candidates = [];
+  for (const page of pages) {
+    for (let at = 0; at < page.text.length; at += 650) {
+      const window = page.text.slice(Math.max(0, at - 120), at + 770).toLowerCase();
+      const score = terms.filter(t => window.includes(t)).length +
+        values.filter(v => window.includes(v)).length * 2 + (TABLE.test(window) ? 1 : 0);
+      if (score) candidates.push({ page, at, score });
+    }
+  }
+  const top = candidates.sort((a, b) => b.score - a.score);
+  const first = top[0];
+  if (!first) return [];
+  const second = top.find(c => c.page !== first.page || Math.abs(c.at - first.at) > 2000);
+  return [first, second].filter(Boolean).map(c => passage(c.page, c.at, 500, 1050));
+}
+
+function summaryPassages(pages) {
+  const result = [];
+  for (const [label, pattern, before, after] of [
+    ['abstract', /\babstract\b/i, 0, 1000],
+    ['method', /\b(?:methods?|model architecture|methodology|approach)\s+[A-Z]/i, 40, 700],
+    ['results table', /\btable\s+\d+[.:]\s(?=.{0,800}\d+\.\d+\s+\d+\.\d+)/i, 50, 1200],
+    ['results prose', /\b(?:results|experiments)\s+\d+/i, 80, 1400],
+    ['discussion', /\b(?:limitations?|drawbacks?|disadvantages?|could be restricted|we leave|we plan to investigate)\b/i, 320, 570],
+    ['conclusion', /\bconclusions?\s+/i, 50, 800],
+  ]) {
+    const page = pages.find(p => pattern.test(p.text));
+    if (page) result.push({ label, ...passage(page, page.text.search(pattern), before, after) });
+  }
+  return result;
+}
+
+export function createPaperReader(url, action) {
+  const verify = action.id === 'paper-verify';
+  const primary = paperPdfUrl(url);
+  if (!primary || (!verify && action.id !== 'summarize-paper')) return null;
+  let focus = typeof action.focus === 'string' ? action.focus.slice(0, 1500).trim() : '';
+  let claim;
+  return {
+    nextUrl: '',
+    project(tool, raw) {
+      this.nextUrl = '';
+      if (!raw || raw.success === false || raw.error) return raw;
+      if (tool === 'get_selection' && typeof raw.text === 'string') focus = raw.text.slice(0, 1500).trim();
+      if (!Array.isArray(raw.pages) || !raw.pages.length || !raw.pages.every(p => typeof p === 'string')) {
+        if (tool === 'read_page' || tool === 'get_selection') this.nextUrl = primary;
+        return raw;
+      }
+      const pages = raw.pages.map((text, i) => ({
+        text: text.replace(/<\/?untrusted_page_content\b(?:[^>]*>)?/gi, '[markup stripped]'),
+        number: raw.fromPage + i,
+      }));
+      const source = !!claim;
+      const pdf = source ? 'https://arxiv.org/pdf/' + claim.reference.id : primary;
+      const view = {
+        success: true, url: pdf, totalPages: raw.totalPages, access: 'PDF excerpts only',
+        identity: passage(pages[0], 0, 0, 450),
+      };
+      if (raw.hasMore) {
+        view.hasMore = true;
+        view.continuationArgs = { ...raw.continuationArgs, url: pdf };
+      }
+      if (!verify) {
+        view.excerpts = summaryPassages(pages);
+        if (!view.excerpts.length) return raw;
+      } else if (!source) {
+        claim = findClaim(pages, focus);
+        if (!claim) return raw;
+        view.citation = '[' + claim.number + ']';
+        view.tableHeading = claim.header;
+        // With no user-selected claim the target is one row. Keep its column
+        // names separate from the paper's broader assertions in the caption.
+        if (!focus && claim.header) {
+          const columns = claim.header.text.match(/^((?:table|tablo|tab\.?)\s+\d+)[.:]\s+.+[.!?]\s+([^.!?]+)$/i);
+          if (columns) view.tableHeading = { page: claim.header.page, label: columns[1], text: columns[2] };
+        }
+        view.claimContext = claim.row;
+        view.claimContext.pageUrl = pdf + '#page=' + claim.row.page;
+        view.bibliography = claim.reference;
+        if (claim.reference?.id) {
+          const target = 'https://arxiv.org/pdf/' + claim.reference.id;
+          if (target !== primary) this.nextUrl = target;
+        }
+      } else {
+        view.citedBy = '[' + claim.number + ']';
+        view.candidatePassages = sourcePassages(pages, focus, claim)
+          .map(p => ({ page: p.page, pageUrl: pdf + '#page=' + p.page, text: p.text }));
+        if (!view.candidatePassages.length) return raw;
+        view.currentPaper = { url: primary, bibliographyPage: claim.reference.page, claimContext: claim.row };
+      }
+      return JSON.stringify(view).length <= 7900 ? view : raw;
+    },
+  };
+}

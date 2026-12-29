@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI изследователски асистент за статии, PDF и цитати | WebBrain</title>
-  <meta name="description" content="Четете научни статии, проверявайте оттегляния и вземайте BibTeX директно в браузъра си.">
+  <meta name="description" content="Отворете статия в arXiv или PubMed. Използвайте /paper за резюме или /lit за търсене на изследвания по тема или автор в браузъра.">
   <meta property="og:title" content="AI изследователски асистент за статии, PDF и цитати | WebBrain">
-  <meta property="og:description" content="Четете научни статии, проверявайте оттегляния и вземайте BibTeX директно в браузъра си.">
+  <meta property="og:description" content="Отворете статия в arXiv или PubMed. Използвайте /paper за резюме или /lit за търсене на изследвания по тема или автор в браузъра.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-research-assistant/bg/">
   <meta property="og:site_name" content="WebBrain">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI изследователски асистент за статии, PDF и цитати | WebBrain">
-  <meta name="twitter:description" content="Четете научни статии, проверявайте оттегляния и вземайте BibTeX директно в браузъра си.">
+  <meta name="twitter:description" content="Отворете статия в arXiv или PubMed. Използвайте /paper за резюме или /lit за търсене на изследвания по тема или автор в браузъра.">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -65,7 +65,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "Четете научни статии, проверявайте оттегляния и вземайте BibTeX директно в браузъра си.",
+      "description": "Отворете статия в arXiv или PubMed. Използвайте /paper за резюме или /lit за търсене на изследвания по тема или автор в браузъра.",
       "url": "https://webbrain.one/ai-research-assistant/bg/",
       "inLanguage": "bg-BG",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -103,7 +103,7 @@
         },
         {
           "@type": "Question",
-          "name": "Кои сайтове показват допълнителните действия?",
+          "name": "Кои сайтове предлагат допълнителни действия за научни статии?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar и други."
@@ -623,6 +623,102 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+/* Keep the PubMed recording at its original proportions, including its captions. */
+.landing-hero .media-frame video { aspect-ratio: 4 / 3; }
+.landing-hero .media-caption { font-size: 14px; }
+.landing-hero code, .command-sheet code {
+  font: 600 .94em var(--mono);
+  color: var(--accent-text);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.landing-hero .kicker { text-transform: none; font-size: 15px; letter-spacing: 0; }
+.landing-hero .btn { white-space: normal; overflow-wrap: anywhere; }
+.command-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 24px clamp(26px, 5vw, 76px);
+  padding: 40px 0;
+  border-top: 1px solid var(--border-strong);
+  scroll-margin-top: 80px;
+  overflow-wrap: anywhere;
+}
+.command-sheet h2 {
+  font-size: clamp(24px, 2.5vw, 32px);
+  letter-spacing: -.02em;
+  line-height: 1.22;
+}
+.command-sheet > div p { margin-top: 16px; }
+.command-sheet > div p:last-child { font-size: 15px; color: var(--text-dim); }
+.command-sheet a { text-decoration: underline; text-underline-offset: .2em; }
+.command-sources {
+  font-size: 14px;
+  border-top: 1px solid var(--border-strong);
+  padding-top: 18px;
+}
+.command-sources h3 { font-size: 17px; line-height: 1.35; }
+.command-sources dl { margin-block: 14px; }
+.command-sources dl > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  padding-block: 4px;
+}
+.command-sources dt { font-weight: 600; }
+.command-sources p { color: var(--text-dim); }
+/* Keep the examples before the reference list on narrow screens. */
+@media (min-width: 921px) {
+  .command-sheet { grid-template-rows: max-content 1fr; }
+  .command-sheet > ul { grid-area: 1 / 2 / span 2; }
+}
+.command-sheet li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 18px;
+  padding-block: 16px;
+}
+.command-sheet li:first-child { padding-top: 0; }
+.command-sheet li + li { border-top: 1px solid var(--border); }
+.command-sheet .example-prompt { display: contents; }
+.command-sheet .example-prompt p {
+  grid-column: 1;
+  font: 600 15px/1.55 var(--mono);
+  color: var(--accent-text);
+  text-align: start;
+  user-select: all;
+}
+[dir="rtl"] .command-sheet .example-prompt p { text-align: right; }
+.command-sheet button:not([hidden]) {
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 160px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--bg-card);
+  color: var(--text);
+  font: 600 14px/1.4 var(--font);
+  cursor: pointer;
+}
+.command-sheet button svg { flex: none; }
+.command-sheet button:hover { border-color: var(--accent-text); }
+.command-sheet :focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+@media (max-width: 920px) {
+  .command-sheet { grid-template-columns: minmax(0, 1fr); padding-block: 28px; }
+}
+@media (max-width: 540px) {
+  .command-sheet li { column-gap: 8px; }
+  .command-sheet li > p { grid-column: 1 / -1; }
+  .command-sheet button:not([hidden]) { grid-row: 2; max-width: 118px; padding-inline: 10px; }
+  .command-sheet .example-prompt p { align-self: center; font-size: 14px; }
+}
+
 .product-comparison { scroll-margin-top: 72px; }
 .product-comparison table {
   width: 100%; margin-block: 20px 12px; table-layout: fixed;
@@ -781,11 +877,11 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-hero" aria-labelledby="landing-title">
     <div>
       <p class="kicker">AI изследователски асистент</p>
-      <h1 id="landing-title">AI изследователски асистент за статии, препринти и PDF файлове</h1>
-      <p class="lede">Отворете статия в arXiv или PubMed. Попитайте как авторите са измерили резултата, потърсете корекции и вземете цитат за бележките си.</p>
+      <h1 id="landing-title">Четете статии. Проверявайте твърденията. Проследявайте доказателствата.</h1>
+      <p class="lede">Отворете статия в arXiv или PubMed. Използвайте <code>/paper</code> за резюме или <code>/lit</code> за търсене на изследвания по тема или автор в браузъра.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Добавете в Chrome — безплатно</a>
-        <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Звезда в GitHub</a>
+        <a class="btn btn-secondary" href="#commands">Изпробвайте командите</a>
       </div>
     <div class="hero-proof">
       <a class="hero-proof-cell" href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">
@@ -814,24 +910,91 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       </a>
     </div>
     </div>
-    <figure class="recording">
-      <video id="video" controls playsinline preload="none" width="1440" height="1080" poster="/assets/use-cases/summarize-pubchem-compounds.jpg"
-             aria-label="Потърсете кофеин в PubChem" aria-describedby="video-caption">
-        <source src="/assets/use-cases/en/summarize-pubchem-compounds.mp4" type="video/mp4">
-        <a href="/assets/use-cases/en/summarize-pubchem-compounds.mp4">Отворете видеото</a>
-      </video>
-      <figcaption>
-        <span class="recording-title">Потърсете кофеин в PubChem</span>
-        <details class="recording-notes">
-          <summary><span id="video-caption">30 сек · Английски разказ и субтитри</span><span>Транскрипт и заслуги</span></summary>
-          <p class="transcript">Какво е молекулното тегло на кофеина? Отворете записа му в PubChem.
-Изберете „Обобщи това съединение“ и проверете дали номерата на записа съвпадат.
-WebBrain посочва формулата и тегло от 194,19 грама на мол.
-Сравнете и двете стойности с оригиналния запис. Запазете мерните единици с числото.</p>
-          <p>Този редактиран преглед използва глас, генериран от AI. Музика „Switch“ от WebBrain, изрязана и миксирана под <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
-        </details>
-      </figcaption>
-    </figure>
+    <figure class="hero-media">
+        <div class="media-frame"><video controls preload="none" playsinline poster="/assets/pubmed-retraction.jpg" src="/assets/pubmed-retraction.mp4" aria-labelledby="video-caption"></video></div>
+        <figcaption id="video-caption" class="media-caption"><a href="https://pubmed.ncbi.nlm.nih.gov/9500320/" target="_blank" rel="noopener">PubMed · PMID 9500320</a> · <code>/paper --status</code> · 30 сек · Английски субтитри</figcaption>
+      </figure>
+  </section>
+
+  <section class="command-sheet" id="commands" aria-labelledby="commands-title">
+    <div>
+      <h2 id="commands-title">Изпробвайте командите</h2>
+      <p>Отворете <a href="https://arxiv.org/abs/1706.03762v7" target="_blank" rel="noopener">Attention Is All You Need</a> в arXiv и поставете команда в страничния панел на WebBrain.</p>
+      <p>Сравнете отговорите на ИИ с цитираните пасажи. Някои източници показват само резюмето.</p>
+    </div>
+    <ul>
+    <li>
+      <p>Подкрепя ли цитираният източник твърдението? Проверете оригиналния пасаж.</p>
+      <div class="example-prompt">
+      <p id="command-0" dir="ltr">/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE</p>
+      <button type="button" hidden aria-describedby="command-0" data-copied="Копирано" data-fallback="Изберете текста, за да го копирате">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">Копиране</span>
+      </button>
+    </div>
+    </li>
+    <li>
+      <p>Прегледайте методите и потърсете слаби места.</p>
+      <div class="example-prompt">
+      <p id="command-1" dir="ltr">/paper --review</p>
+      <button type="button" hidden aria-describedby="command-1" data-copied="Копирано" data-fallback="Изберете текста, за да го копирате">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">Копиране</span>
+      </button>
+    </div>
+    </li>
+    <li>
+      <p>Сравнете резултатите от превода с тези в друга статия.</p>
+      <div class="example-prompt">
+      <p id="command-2" dir="ltr">/paper --compare https://arxiv.org/abs/1705.03122v2</p>
+      <button type="button" hidden aria-describedby="command-2" data-copied="Копирано" data-fallback="Изберете текста, за да го копирате">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">Копиране</span>
+      </button>
+    </div>
+    </li>
+    <li>
+      <p>Съпоставете кода от връзката със статията, без да го изпълнявате.</p>
+      <div class="example-prompt">
+      <p id="command-3" dir="ltr">/paper --audit</p>
+      <button type="button" hidden aria-describedby="command-3" data-copied="Копирано" data-fallback="Изберете текста, за да го копирате">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">Копиране</span>
+      </button>
+    </div>
+    </li>
+    <li>
+      <p>Вижте какви подробности са нужни за възпроизвеждане на резултатите.</p>
+      <div class="example-prompt">
+      <p id="command-4" dir="ltr">/paper --replicate</p>
+      <button type="button" hidden aria-describedby="command-4" data-copied="Копирано" data-fallback="Изберете текста, за да го копирате">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">Копиране</span>
+      </button>
+    </div>
+    </li>
+    <li>
+      <p>Потърсете статии за Vision Transformer. За търсене по автор опитайте <code>/lit --author Ashish Vaswani</code>.</p>
+      <div class="example-prompt">
+      <p id="command-5" dir="ltr">/lit vision transformers</p>
+      <button type="button" hidden aria-describedby="command-5" data-copied="Копирано" data-fallback="Изберете текста, за да го копирате">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">Копиране</span>
+      </button>
+    </div>
+    </li>
+    </ul>
+    <aside class="command-sources" aria-labelledby="sources-title">
+      <h3 id="sources-title">Къде WebBrain търси доказателства</h3>
+      <dl>
+        <div><dt>Текст на статиите</dt><dd dir="ltr">arXiv, PubMed Central</dd></div>
+        <div><dt>Търсене на литература</dt><dd dir="ltr">OpenAlex, Semantic Scholar</dd></div>
+        <div><dt>Известия от издателя</dt><dd dir="ltr">OpenAlex, Crossref</dd></div>
+        <div><dt>Код и данни</dt><dd dir="ltr">GitHub, Hugging Face</dd></div>
+      </dl>
+      <p>Дори с локален модел WebBrain може да изпраща думи за търсене и публични идентификатори на статии до научни бази данни.</p>
+    </aside>
+    <script defer src="/assets/landing/copy-prompt.js"></script>
   </section>
 
 <section class="section voices-section" id="voices" lang="en" dir="ltr" aria-labelledby="voices-title">
@@ -881,17 +1044,9 @@ WebBrain посочва формулата и тегло от 194,19 грама 
     <div class="steps">
       <div class="step-card"><h3>Отворете статия</h3><p>Започнете от поддържано списание или препринт. Отворете <strong>Действия на страницата</strong> по всяко време.</p></div>
       <div class="step-card"><h3>Проверете резултата</h3><p>Разгънете <strong>Още действия за публикацията</strong>, за да сравните числа или създадете списък за възпроизвеждане.</p></div>
-      <div class="step-card"><h3>Преди да цитирате</h3><p>Използвайте <strong>Провери за оттегляне и статус</strong>, след това <strong>Вземи цитат и BibTeX</strong>.</p></div>
+      <div class="step-card"><h3>Преди да цитирате</h3><p>Използвайте <strong>Провери за оттегляне и корекции</strong>, след това <strong>Вземи цитат и BibTeX</strong>.</p></div>
     </div>
   </section>
-
-  <a class="guide-spotlight" href="/use-cases/trace-news-sources/bg/">
-    <img src="/assets/use-cases/trace-news-sources.webp" alt="" loading="lazy">
-    <span class="spotlight-copy">
-      <strong>Проследете новина до източника ѝ</strong>
-      <span>Гледайте 30-секундния преглед <span aria-hidden="true">→</span></span>
-    </span>
-  </a>
 
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">Какво прави</h2>
@@ -1048,7 +1203,7 @@ WebBrain посочва формулата и тегло от 194,19 грама 
         <div class="faq-a">Да — от Още… → Копиране и запазване.</div>
       </details>
       <details class="faq-item">
-        <summary>Кои сайтове показват допълнителните действия?</summary>
+        <summary>Кои сайтове предлагат допълнителни действия за научни статии?</summary>
         <div class="faq-a">alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar и други.</div>
       </details>
     </div>

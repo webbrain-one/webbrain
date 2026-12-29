@@ -1848,15 +1848,60 @@
         }
       ],
       "slug": "ai-research-assistant",
-      "featuredGuide": "trace-news-sources",
       "intent": "Asisten riset AI",
       "title": "Asisten riset AI untuk paper, pracetak, dan PDF",
+      "headline": "Baca artikel ilmiah. Uji klaimnya. Telusuri buktinya.",
       "metaTitle": "Asisten Riset AI untuk Paper, PDF & Kutipan | WebBrain",
-      "metaDescription": "Baca paper, periksa pemberitahuan penarikan, dan dapatkan BibTeX di peramban Anda. Bandingkan WebBrain dengan Moonlight untuk membaca PDF dan Citeasy untuk kutipan.",
-      "lede": "Buka paper di arXiv atau PubMed. Tanyakan bagaimana penulis mengukur hasilnya, cari koreksi, dan dapatkan kutipan untuk catatan Anda. WebBrain bekerja di panel samping dengan model lokal atau cloud pilihan Anda.",
+      "metaDescription": "Buka artikel di arXiv atau PubMed. Gunakan /paper untuk merangkumnya atau /lit untuk mencari penelitian berdasarkan topik atau penulis langsung di peramban.",
+      "lede": "Buka artikel di arXiv atau PubMed. Gunakan `/paper` untuk merangkumnya atau `/lit` untuk mencari penelitian berdasarkan topik atau penulis langsung di peramban.",
       "media": {
-        "type": "use-case",
-        "slug": "summarize-pubchem-compounds"
+        "type": "video",
+        "src": "/assets/pubmed-retraction.mp4",
+        "poster": "/assets/pubmed-retraction.jpg",
+        "caption": "[PubMed · PMID 9500320](https://pubmed.ncbi.nlm.nih.gov/9500320/) · `/paper --status` · 30 dtk · Takarir bahasa Inggris"
+      },
+      "commands": {
+        "title": "Coba perintah ini",
+        "sites": "arXiv · PubMed",
+        "intro": "Buka [Attention Is All You Need](https://arxiv.org/abs/1706.03762v7) di arXiv dan tempelkan perintah di panel samping WebBrain.",
+        "note": "Cocokkan jawaban AI dengan kutipan aslinya. Beberapa sumber hanya menampilkan abstrak.",
+        "sources": {
+          "title": "Tempat WebBrain mencari bukti",
+          "papers": "Teks artikel",
+          "search": "Pencarian literatur",
+          "notices": "Pemberitahuan penerbit",
+          "code": "Kode dan data",
+          "privacy": "Meski Anda memakai model lokal, WebBrain dapat mengirim istilah pencarian dan ID publik artikel ke layanan indeks ilmiah."
+        },
+        "copy": "Salin",
+        "copied": "Disalin",
+        "fallback": "Pilih teks untuk menyalinnya",
+        "items": [
+          {
+            "command": "/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE",
+            "description": "Apakah sumber yang dikutip mendukung klaim tersebut? Periksa teks aslinya."
+          },
+          {
+            "command": "/paper --review",
+            "description": "Tinjau metode penelitian dan cari kelemahannya."
+          },
+          {
+            "command": "/paper --compare https://arxiv.org/abs/1705.03122v2",
+            "description": "Bandingkan hasil terjemahan dengan hasil dalam artikel lain."
+          },
+          {
+            "command": "/paper --audit",
+            "description": "Cocokkan kode di tautan dengan isi artikel tanpa menjalankan kode."
+          },
+          {
+            "command": "/paper --replicate",
+            "description": "Cari tahu detail yang Anda perlukan untuk mereproduksi hasilnya."
+          },
+          {
+            "command": "/lit vision transformers",
+            "description": "Cari artikel tentang vision transformer. Untuk mencari berdasarkan penulis, coba `/lit --author Ashish Vaswani`."
+          }
+        ]
       },
       "steps": [
         {
@@ -1869,7 +1914,7 @@
         },
         {
           "title": "Sebelum Anda mengutipnya",
-          "body": "Gunakan **Check retraction & status**, lalu **Get citation & BibTeX**. Cocokkan judul, penulis, dan DOI dengan versi yang Anda baca."
+          "body": "Gunakan **Periksa pencabutan dan koreksi**, lalu **Dapatkan sitasi dan BibTeX**. Cocokkan judul, penulis, dan DOI dengan versi yang Anda baca."
         }
       ],
       "capabilities": [
@@ -1922,7 +1967,7 @@
           "a": "Bisa. Pilih teks di halaman yang menyediakan judul, penulis, dan tahun terbit. Pilih Lainnya… → Salin dan simpan untuk menyalin draf kutipan. Cocokkan nama, tanggal, dan formatnya dengan sumber aslinya sebelum dipakai."
         },
         {
-          "q": "Situs mana yang menampilkan empat tindakan tambahan untuk artikel ilmiah?",
+          "q": "Situs mana yang menampilkan tindakan tambahan untuk artikel ilmiah?",
           "a": "Buka halaman masing-masing artikel di alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar, atau situs penerbit yang didukung. Menu bergantung pada URL halaman. Hasil pencarian Google Scholar, catatan uji klinis, dan PDF biasa memiliki menu yang berbeda."
         }
       ],

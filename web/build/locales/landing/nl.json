@@ -1848,15 +1848,60 @@
         }
       ],
       "slug": "ai-research-assistant",
-      "featuredGuide": "trace-news-sources",
       "intent": "AI-onderzoeksassistent",
       "title": "Een AI-onderzoeksassistent voor papers, preprints en PDF's",
+      "headline": "Lees artikelen. Toets beweringen. Volg het bewijs.",
       "metaTitle": "AI-onderzoeksassistent voor papers, pdf's en citaten | WebBrain",
-      "metaDescription": "Lees papers, controleer intrekkingen en krijg BibTeX in je browser. Vergelijk WebBrain met Moonlight voor pdf-lezen en met Citeasy voor citaten.",
-      "lede": "Open een paper op arXiv of PubMed. Vraag hoe de auteurs het resultaat hebben gemeten, zoek naar correcties en maak een citaat voor je notities. WebBrain werkt in het zijpaneel met jouw keuze uit een lokaal of cloudmodel.",
+      "metaDescription": "Open een artikel op arXiv of PubMed. Vat het samen met /paper of zoek met /lit in je browser naar studies op onderwerp of auteur.",
+      "lede": "Open een artikel op arXiv of PubMed. Vat het samen met `/paper` of zoek met `/lit` in je browser naar studies op onderwerp of auteur.",
       "media": {
-        "type": "use-case",
-        "slug": "summarize-pubchem-compounds"
+        "type": "video",
+        "src": "/assets/pubmed-retraction.mp4",
+        "poster": "/assets/pubmed-retraction.jpg",
+        "caption": "[PubMed · PMID 9500320](https://pubmed.ncbi.nlm.nih.gov/9500320/) · `/paper --status` · 30 sec · Engelse ondertiteling"
+      },
+      "commands": {
+        "title": "Probeer de opdrachten",
+        "sites": "arXiv · PubMed",
+        "intro": "Open [Attention Is All You Need](https://arxiv.org/abs/1706.03762v7) op arXiv en plak een opdracht in het zijpaneel van WebBrain.",
+        "note": "Vergelijk de antwoorden van de AI met de geciteerde passages. Sommige bronnen tonen alleen de samenvatting.",
+        "sources": {
+          "title": "Waar WebBrain naar bewijs zoekt",
+          "papers": "Artikelteksten",
+          "search": "Literatuuronderzoek",
+          "notices": "Redactionele meldingen",
+          "code": "Code en gegevens",
+          "privacy": "Ook met een lokaal model kan WebBrain zoektermen en openbare artikel-ID’s naar wetenschappelijke databanken sturen."
+        },
+        "copy": "Kopiëren",
+        "copied": "Gekopieerd",
+        "fallback": "Selecteer de tekst om te kopiëren",
+        "items": [
+          {
+            "command": "/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE",
+            "description": "Ondersteunt de aangehaalde bron de bewering? Controleer de oorspronkelijke passage."
+          },
+          {
+            "command": "/paper --review",
+            "description": "Beoordeel de methoden en zoek naar zwakke punten."
+          },
+          {
+            "command": "/paper --compare https://arxiv.org/abs/1705.03122v2",
+            "description": "Vergelijk de vertaalresultaten met die van een tweede artikel."
+          },
+          {
+            "command": "/paper --audit",
+            "description": "Vergelijk de gelinkte code met het artikel zonder de code uit te voeren."
+          },
+          {
+            "command": "/paper --replicate",
+            "description": "Ga na welke gegevens je nodig hebt om de resultaten te reproduceren."
+          },
+          {
+            "command": "/lit vision transformers",
+            "description": "Zoek artikelen over vision transformers. Probeer `/lit --author Ashish Vaswani` om op auteur te zoeken."
+          }
+        ]
       },
       "steps": [
         {
@@ -1869,7 +1914,7 @@
         },
         {
           "title": "Voordat je het citeert",
-          "body": "Gebruik **Check retraction & status** en daarna **Get citation & BibTeX**. Controleer titel, auteurs en DOI tegen de versie die je las."
+          "body": "Gebruik **Intrekkingen en correcties controleren** en daarna **Bronvermelding en BibTeX ophalen**. Controleer titel, auteurs en DOI tegen de versie die je las."
         }
       ],
       "capabilities": [
@@ -1922,7 +1967,7 @@
           "a": "Ja. Selecteer tekst op een pagina met een titel, auteur en publicatiejaar. Kies Meer… → Kopiëren en opslaan om een citaatopzet te kopiëren. Controleer namen, datums en opmaak tegen het origineel voordat je het gebruikt."
         },
         {
-          "q": "Op welke sites vind ik de vier extra acties voor papers?",
+          "q": "Op welke sites vind ik de extra acties voor artikelen?",
           "a": "Je vindt ze op de pagina’s van afzonderlijke papers op alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar en ondersteunde uitgeverssites. De URL van de pagina bepaalt welk menu je ziet. Zoekresultaten van Google Scholar, registraties van klinische studies en gewone pdf’s hebben andere menu’s."
         }
       ],

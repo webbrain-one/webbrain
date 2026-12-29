@@ -11,6 +11,8 @@ for its available flags.
 |---------|--------------|
 | `/help` | Show the list of available commands |
 | `/prompts [search]` | Search, insert and manage saved prompts on this device |
+| `/paper [--option]` | [Read or check the paper in the current tab](#research-commands) |
+| `/lit <topic>` | [Search the literature](#research-commands) by topic or author |
 | `/ask` | Switch to Ask mode before sending |
 | `/act` | Switch to Act mode before sending |
 | `/dev` | Switch to Dev mode before sending |
@@ -49,6 +51,107 @@ for its available flags.
 | `/import --file [--replace]` | Choose a Settings snapshot JSON file and import it the same way |
 | `/profile` | Toggle profile auto-fill on/off without opening Settings |
 | `/vision` | Toggle vision mode (screenshot understanding) on the active provider |
+
+## Research commands
+
+Both commands run in read-only Ask mode. Use one option per message. Type
+`/paper --help` or `/lit --help` to see the options in the side panel.
+
+### Read an open paper
+
+Open the article or PDF in the tab you want WebBrain to read. You can use
+`/paper` even when a journal has no suggested paper actions.
+
+| Command | What to look for in the answer |
+|---------|--------------------------------|
+| `/paper` | Research question, method, headline results and limitations |
+| `/paper --review [focus]` | Main claim, numbers cross-checked against tables, and up to three concerns ranked by severity. Try `/paper --review sample size`. |
+| `/paper --verify [claim]` | Up to three claims checked against the cited versions, with a short quote and location where available |
+| `/paper --compare <URL>` | A comparison with a second paper, including which results share the same evaluation conditions |
+| `/paper --audit [URL]` | A check of the paper against a public repository you supply or the authors link. It covers the README and up to four source or configuration files. |
+| `/paper --replicate` | A reproduction checklist with missing settings and blockers. Neither this command nor `--audit` runs code or experiments. |
+| `/paper --baselines` | Reported results alongside the strongest comparable baselines, with units and differences |
+| `/paper --followups` | Later studies grouped by whether they tested the claim and what they found |
+| `/paper --reading-path` | Up to five other papers in reading order |
+| `/paper --related` | Related work and papers that cite this one |
+| `/paper --authors` | Author affiliations, profiles and publication metrics, including possible namesakes |
+| `/paper --code` | Links to code, datasets and demos |
+| `/paper --status` | Retractions, corrections and editorial notices. Check the publisher too, as index coverage varies. |
+| `/paper --cite` | A citation and BibTeX entry to check against the version you read |
+
+For `--compare` and `--audit`, use a public HTTP or HTTPS link. Remove
+credentials, tracking parameters and temporary access tokens. Keep identifiers
+that select the paper, such as an OpenReview forum ID.
+
+To compare just the text you saved, open **Page actions → Saved selections**,
+select two to six passages, and choose **Compare**. When every passage comes
+from a recognized paper or has a DOI, WebBrain requests a table of methods,
+populations or datasets, outcomes and limitations using only those excerpts.
+
+Without a typed claim, `/paper --verify` first looks for highlighted text,
+then falls back to a cited claim in the paper. No page number is needed.
+On arXiv, WebBrain looks for matching numbered citations in the PDF and
+checks the bibliography for an arXiv identifier. When it finds one clear
+match, it can request the cited PDF, preserving the version in the reference.
+It shows the model excerpts with page numbers. These are candidate passages,
+and a verdict still requires comparing the conditions and results.
+Scanned documents, missing references and ambiguous versions can leave the
+check inconclusive. You can also select a
+passage and choose **Verify this claim**. Both paths can read the surrounding
+page and consult public sources. If your chat is restricted to selected text,
+start a new conversation before using research commands.
+
+### Try a version-sensitive citation check
+
+1. Open [*Attention Is All You Need* v7](https://arxiv.org/abs/1706.03762v7).
+2. Send `/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE`
+3. Compare the [reported row](https://arxiv.org/pdf/1706.03762v7#page=8)
+   to [reference 9](https://arxiv.org/pdf/1706.03762v7#page=11). It specifies
+   [Gehring et al. v2, Table 2](https://arxiv.org/pdf/1705.03122v2#page=7),
+   which reports **26.36** for the eight-model ensemble.
+4. With that v2 PDF open, send `/paper --compare https://arxiv.org/pdf/1705.03122v3`.
+   [Table 2 in v3](https://arxiv.org/pdf/1705.03122v3#page=7) reports **26.43**
+   for the same benchmark. The earlier citation matches the version it names.
+
+The model can mark a claim **supported**, **partly supported**,
+**contradicted** or **unverified**. A matching title alone cannot establish
+the score. If the model cannot read the cited table, treat the figure as
+unverified and check the versioned PDF yourself.
+
+### Search by topic or author
+
+Start with a question such as `/lit How does beam width affect translation quality?`
+The side panel uses WebBrain's web-only chat for this search. It uses your
+terms without including an automatic snapshot of the current tab. Choose a
+model that supports web tools. For PDF-only results, open the PDF and run
+`/paper` to check the full text.
+
+For OpenAlex searches, WebBrain keeps the first author, title, year and
+DOI together. It labels records with a short abstract excerpt as
+**abstract-only**. Records without a usable abstract are **metadata-only**.
+A link to an open-access PDF does not mean the model has read it.
+
+| Command | What the prompt asks for |
+|---------|--------------------------|
+| `/lit <topic>` | Up to five works, their main contributions, where they agree or disagree, and open questions |
+| `/lit --author <name>` | Up to five works by one author. Affiliation, coauthors or an ORCID can help distinguish namesakes. |
+| `/lit --deep <topic>` | Up to three searches and eight works, with search terms, inclusion criteria, contrary findings and evidence gaps |
+| `/lit --draft <topic>` | A review draft of up to 300 words based on up to five works, with inline citations and linked references |
+
+These are targets for the model. Rate limits, paywalls, scanned pages and
+missing records can leave gaps. Look for the access level for each source,
+especially when only an abstract or metadata was available. Where shown,
+**Public sources opened** lists up to 40 distinct shareable links from
+successful reads. It leaves out local files and search URLs that include
+private query parameters. Copy the list as Markdown or as BibTeX URL entries.
+These entries do not infer missing authors or dates. For a full citation,
+use `/paper --cite` on the paper itself. Check each claim before citing it.
+
+Your [configured model provider](privacy-and-data-flow.md) can receive your
+prompt, selections and document text. Even with a local model, searches can
+send topics, author names, published titles or identifiers to public services
+such as OpenAlex and Semantic Scholar. Keep private drafts and confidential
+details out of search terms.
 
 ## Mark up a screenshot
 

@@ -878,7 +878,7 @@ const FEATURED_CASES = [
 ];
 
 function buildInteractiveCases(locale) {
-  const guides = useCaseLinks(locale.code).filter(link => link.sites);
+  const guides = useCaseLinks(locale.code, 'home');
   return guides.map(({ title, href, sites }) => `
     <li><a href="${escHtml(href)}">
       <strong>${escHtml(title)}</strong>
@@ -1055,7 +1055,7 @@ function applyTemplate(template, dict, locale, page = 'home', pageSlug = null) {
 // Identifiers, brand names, URLs and numbers are shared; comparison copy is
 // translated in every locale file under locales/landing/.
 const LANDING_NON_TRANSLATABLE = new Set(['slug', 'featuredGuide', 'offlineGuide', 'relatedSlugs',
-  'id', 'product', 'featureTools', 'chromeOnly', 'relatedGroup', 'type', 'src', 'poster', 'width', 'height', 'href']);
+  'id', 'product', 'featureTools', 'chromeOnly', 'relatedGroup', 'type', 'src', 'poster', 'width', 'height', 'href', 'command']);
 const USE_CASE_NON_TRANSLATABLE = new Set(['pr', 'slug', 'sourceUrl', 'date', 'duration']);
 
 /**
@@ -1156,6 +1156,7 @@ async function main() {
   const landingStyles = await readFile(LANDING_STYLES_PATH, 'utf8');
   const comparisonStyles = await readFile(path.join(BUILD_DIR, 'comparisons.css'), 'utf8');
   const exampleStyles = await readFile(path.join(BUILD_DIR, 'landing-examples.css'), 'utf8');
+  const commandStyles = await readFile(path.join(BUILD_DIR, 'landing-commands.css'), 'utf8');
   const useCasesStyles = await readFile(USE_CASES_STYLES_PATH, 'utf8');
   assertUseCaseAssets();
   // Landing + use-case translations: one JSON file per locale under
@@ -1280,6 +1281,7 @@ async function main() {
       apocalypse: { content: apocalypseContent, styles: apocalypseStyles },
       localeCode: locale.code,
       localeBcp47: locale.bcp47,
+      commandStyles,
       chrome: localeChrome,
       comparisonStyles,
       exampleStyles,
