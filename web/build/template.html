@@ -1119,7 +1119,7 @@
       flex-direction: column;
       flex-shrink: 0;
     }
-    /* Scene 5 has list-like extraction output, so keep the response aligned
+    /* The product demo has list-like extraction output, so keep the response aligned
        like real chat content instead of inheriting the centered hero text. */
     .scene-response-left .sp-msg.assistant { text-align: start; }
     .sp-header {
@@ -4666,39 +4666,39 @@
         </div>
       </div>
 
-      <!-- Scene 3: Dev mode — CSS spacing question answered in a code editor -->
-      <div class="browser-mockup" data-scene="2" aria-hidden="true" inert>
+      <!-- Scene 3: Product extraction (Act mode) -->
+      <div class="browser-mockup scene-response-left" data-scene="2" aria-hidden="true" inert>
         <div class="browser-bar">
           <div class="browser-dots"><span></span><span></span><span></span></div>
-          <div class="browser-url">{{t:hero.mockup.dev.url}}</div>
+          <div class="browser-url">{{t:hero.mockup.url}}</div>
         </div>
         <div class="browser-body">
-          <div class="browser-page page-landing">
-            <div class="pl-logo"><span class="pl-mark">⬢</span>{{t:hero.mockup.v2.brand}}</div>
-            <div class="pl-hero">
-              <div class="pl-headline">{{t-html:hero.mockup.v2.headline_html}}</div>
-              <div class="pl-buttons">
-                <span class="pl-btn primary"></span>
-                <span class="pl-btn"></span>
-              </div>
-            </div>
-            <div class="pl-grid">
-              <div class="pl-tile"></div>
-              <div class="pl-tile"></div>
-              <div class="pl-tile"></div>
+          <div class="browser-page page-products">
+            <h3>{{t:hero.mockup.page_title}}</h3>
+            <div class="pp-sub">{{t:hero.mockup.products.subtitle}}</div>
+            <div class="pp-grid">
+              <div class="pp-card"><div class="pp-thumb t1"></div><div class="pp-name">Widget Pro</div><div class="pp-price">$29.99</div></div>
+              <div class="pp-card"><div class="pp-thumb t2"></div><div class="pp-name">Super Gadget</div><div class="pp-price">$49.99</div></div>
+              <div class="pp-card"><div class="pp-thumb t3"></div><div class="pp-name">MegaTool X</div><div class="pp-price">$19.99</div></div>
+              <div class="pp-card"><div class="pp-thumb t4"></div><div class="pp-name">Nano Hub</div><div class="pp-price">$34.99</div></div>
+              <div class="pp-card"><div class="pp-thumb t5"></div><div class="pp-name">Flex Stand</div><div class="pp-price">$24.99</div></div>
+              <div class="pp-card"><div class="pp-thumb t6"></div><div class="pp-name">Prism Lamp</div><div class="pp-price">$59.99</div></div>
             </div>
           </div>
           <div class="side-panel">
             {{mockup_panel_header}}
             <div class="sp-messages">
-              <div class="sp-msg user">{{t:hero.mockup.dev.user_prompt}}</div>
+              <div class="sp-msg user">{{t:hero.mockup.user_prompt}}</div>
               <div class="sp-msg assistant">
-                <div class="step"><span class="check">&#10003;</span> {{t:hero.mockup.dev.step_inspect}}</div>
-                <div class="sp-code">
-                  <div class="sp-code-bar">styles.css</div>
-                  <div class="sp-code-body"><span>.feature-grid {</span><span class="del">-  gap: 10px;</span><span class="add">+  gap: 28px;</span><span class="add">+  margin-top: 32px;</span><span>}</span></div>
+                <div class="step"><span class="check">&#10003;</span> {{t:hero.mockup.step_reading}}</div>
+                <div class="step"><span class="check">&#10003;</span> {{t:hero.mockup.step_extracting}}</div>
+                <div style="margin-top:6px;">{{t-html:hero.mockup.result_html}}</div>
+                <div style="margin-top:4px; font-size:11px; color: var(--text-dim);">
+                  1. Widget Pro — $29.99<br>
+                  2. Super Gadget — $49.99<br>
+                  3. MegaTool X — $19.99<br>
+                  <span style="color:var(--accent2);">{{t:hero.mockup.result_more}}</span>
                 </div>
-                <div style="margin-top:6px;">{{t-html:hero.mockup.dev.result_html}}</div>
               </div>
             </div>
             {{mockup_panel_composer}}
@@ -4757,48 +4757,8 @@
         </div>
       </div>
 
-      <!-- Scene 5: Product extraction (Act mode) -->
-      <div class="browser-mockup scene-response-left" data-scene="4" aria-hidden="true" inert>
-        <div class="browser-bar">
-          <div class="browser-dots"><span></span><span></span><span></span></div>
-          <div class="browser-url">{{t:hero.mockup.url}}</div>
-        </div>
-        <div class="browser-body">
-          <div class="browser-page page-products">
-            <h3>{{t:hero.mockup.page_title}}</h3>
-            <div class="pp-sub">{{t:hero.mockup.products.subtitle}}</div>
-            <div class="pp-grid">
-              <div class="pp-card"><div class="pp-thumb t1"></div><div class="pp-name">Widget Pro</div><div class="pp-price">$29.99</div></div>
-              <div class="pp-card"><div class="pp-thumb t2"></div><div class="pp-name">Super Gadget</div><div class="pp-price">$49.99</div></div>
-              <div class="pp-card"><div class="pp-thumb t3"></div><div class="pp-name">MegaTool X</div><div class="pp-price">$19.99</div></div>
-              <div class="pp-card"><div class="pp-thumb t4"></div><div class="pp-name">Nano Hub</div><div class="pp-price">$34.99</div></div>
-              <div class="pp-card"><div class="pp-thumb t5"></div><div class="pp-name">Flex Stand</div><div class="pp-price">$24.99</div></div>
-              <div class="pp-card"><div class="pp-thumb t6"></div><div class="pp-name">Prism Lamp</div><div class="pp-price">$59.99</div></div>
-            </div>
-          </div>
-          <div class="side-panel">
-            {{mockup_panel_header}}
-            <div class="sp-messages">
-              <div class="sp-msg user">{{t:hero.mockup.user_prompt}}</div>
-              <div class="sp-msg assistant">
-                <div class="step"><span class="check">&#10003;</span> {{t:hero.mockup.step_reading}}</div>
-                <div class="step"><span class="check">&#10003;</span> {{t:hero.mockup.step_extracting}}</div>
-                <div style="margin-top:6px;">{{t-html:hero.mockup.result_html}}</div>
-                <div style="margin-top:4px; font-size:11px; color: var(--text-dim);">
-                  1. Widget Pro — $29.99<br>
-                  2. Super Gadget — $49.99<br>
-                  3. MegaTool X — $19.99<br>
-                  <span style="color:var(--accent2);">{{t:hero.mockup.result_more}}</span>
-                </div>
-              </div>
-            </div>
-            {{mockup_panel_composer}}
-          </div>
-        </div>
-      </div>
-
-      <!-- Scene 6: Start recording the current call tab. -->
-      <div class="browser-mockup scene-capture scene-record" data-scene="5" aria-hidden="true" inert>
+      <!-- Scene 5: Start recording the current call tab. -->
+      <div class="browser-mockup scene-capture scene-record" data-scene="4" aria-hidden="true" inert>
         <div class="browser-bar">
           <div class="browser-dots"><span></span><span></span><span></span></div>
           <div class="browser-url" dir="ltr">https://xoom.dev/meet/design-sync</div>
@@ -4843,8 +4803,8 @@
         </div>
       </div>
 
-      <!-- Scene 7: The page and its returned full-length preview share one source. -->
-      <div class="browser-mockup scene-capture scene-screenshot" data-scene="6" aria-hidden="true" inert>
+      <!-- Scene 6: The page and its returned full-length preview share one source. -->
+      <div class="browser-mockup scene-capture scene-screenshot" data-scene="5" aria-hidden="true" inert>
         <div class="browser-bar">
           <div class="browser-dots"><span></span><span></span><span></span></div>
           <div class="browser-url" dir="ltr">https://atlas.example.com/gobekli-tepe</div>
@@ -4873,6 +4833,46 @@
         </div>
       </div>
 
+      <!-- Scene 7: Dev mode — CSS spacing question answered in a code editor -->
+      <div class="browser-mockup" data-scene="6" aria-hidden="true" inert>
+        <div class="browser-bar">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-url">{{t:hero.mockup.dev.url}}</div>
+        </div>
+        <div class="browser-body">
+          <div class="browser-page page-landing">
+            <div class="pl-logo"><span class="pl-mark">⬢</span>{{t:hero.mockup.v2.brand}}</div>
+            <div class="pl-hero">
+              <div class="pl-headline">{{t-html:hero.mockup.v2.headline_html}}</div>
+              <div class="pl-buttons">
+                <span class="pl-btn primary"></span>
+                <span class="pl-btn"></span>
+              </div>
+            </div>
+            <div class="pl-grid">
+              <div class="pl-tile"></div>
+              <div class="pl-tile"></div>
+              <div class="pl-tile"></div>
+            </div>
+          </div>
+          <div class="side-panel">
+            {{mockup_panel_header}}
+            <div class="sp-messages">
+              <div class="sp-msg user">{{t:hero.mockup.dev.user_prompt}}</div>
+              <div class="sp-msg assistant">
+                <div class="step"><span class="check">&#10003;</span> {{t:hero.mockup.dev.step_inspect}}</div>
+                <div class="sp-code">
+                  <div class="sp-code-bar">styles.css</div>
+                  <div class="sp-code-body"><span>.feature-grid {</span><span class="del">-  gap: 10px;</span><span class="add">+  gap: 28px;</span><span class="add">+  margin-top: 32px;</span><span>}</span></div>
+                </div>
+                <div style="margin-top:6px;">{{t-html:hero.mockup.dev.result_html}}</div>
+              </div>
+            </div>
+            {{mockup_panel_composer}}
+          </div>
+        </div>
+      </div>
+
       </div>
       <button class="scene-arrow scene-arrow-next" type="button" data-scene-step="1" aria-label="{{t:hero.mockup.scene_next_aria}}" aria-controls="mockup-stack">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
@@ -4884,11 +4884,11 @@
     <div class="scene-nav" role="tablist" aria-label="{{t:hero.mockup.scene_nav_aria}}">
       <button class="scene-dot is-active" type="button" data-scene="0" role="tab" aria-selected="true" title="{{t:hero.mockup.scene_label.followup}}">{{t:hero.mockup.tab.followup}}</button>
       <button class="scene-dot" type="button" data-scene="1" role="tab" aria-selected="false" title="{{t:hero.mockup.scene_label.form}}">{{t:hero.mockup.tab.form}}</button>
-      <button class="scene-dot" type="button" data-scene="2" role="tab" aria-selected="false" title="{{t:hero.mockup.scene_label.spacing}}">{{t:hero.mockup.tab.spacing}}</button>
+      <button class="scene-dot" type="button" data-scene="2" role="tab" aria-selected="false" title="{{t:hero.mockup.scene_label.products}}">{{t:hero.mockup.tab.products}}</button>
       <button class="scene-dot" type="button" data-scene="3" role="tab" aria-selected="false" title="{{t:hero.mockup.scene_label.video}}">{{t:hero.mockup.tab.video}}</button>
-      <button class="scene-dot" type="button" data-scene="4" role="tab" aria-selected="false" title="{{t:hero.mockup.scene_label.products}}">{{t:hero.mockup.tab.products}}</button>
-      <button class="scene-dot" type="button" data-scene="5" role="tab" aria-selected="false" title="{{t:hero.mockup.scene_label.record}}">{{t:hero.mockup.tab.record}}</button>
-      <button class="scene-dot" type="button" data-scene="6" role="tab" aria-selected="false" title="{{t:hero.mockup.scene_label.screenshot}}">{{t:hero.mockup.tab.screenshot}}</button>
+      <button class="scene-dot" type="button" data-scene="4" role="tab" aria-selected="false" title="{{t:hero.mockup.scene_label.record}}">{{t:hero.mockup.tab.record}}</button>
+      <button class="scene-dot" type="button" data-scene="5" role="tab" aria-selected="false" title="{{t:hero.mockup.scene_label.screenshot}}">{{t:hero.mockup.tab.screenshot}}</button>
+      <button class="scene-dot" type="button" data-scene="6" role="tab" aria-selected="false" title="{{t:hero.mockup.scene_label.spacing}}">{{t:hero.mockup.tab.spacing}}</button>
     </div>
     </div>
   </div>
