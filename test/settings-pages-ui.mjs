@@ -210,6 +210,57 @@ async function testCompassPlan(browser, build) {
   console.log('PASS ' + build + ': Compass plan, free credit, paid and unavailable usage');
 }
 
+async function testCompassPromotionalCredit(browser, build) {
+  const device = '00000000-0000-4000-8000-000000000123';
+  for (const tier of ['free', 'paid']) {
+    const page = await browser.newPage({ viewport: { width: 520, height: 900 } });
+    try {
+      await page.addInitScript(stub, { build, lang: 'en', seed: {
+        providers: {}, activeProvider: 'webbrain_cloud', webbrainDeviceGuid: device,
+      } });
+      let state = { tier, weekly_limit_usd: tier === 'free' ? 0.5 : 10, weekly_used_usd: 0,
+        grant_balance_usd: 0, grant_spent_usd: 0, promotional_balance_usd: 0, promotional_spent_usd: 0,
+        next_reset_at: '2030-01-07T00:00:00Z' };
+      let calls = 0;
+      await page.route('https://api.webbrain.one/**', route => {
+        if (new URL(route.request().url()).pathname === '/usage') {
+          calls++;
+          assert.equal(route.request().headers()['x-webbrain-device-id'], device);
+          return route.fulfill({ json: state });
+        }
+        return route.fulfill({ json: { subscription_status: tier === 'paid' ? 'active' : null } });
+      });
+      await page.goto(origin + '/src/' + build + '/src/ui/settings.html#llm');
+      const card = page.locator('.provider-card[data-provider-id="webbrain_cloud"]');
+      const usage = card.locator('.compass-usage');
+      const redeem = usage.locator('.compass-usage-redeem');
+      await redeem.waitFor();
+      assert.equal(await redeem.getAttribute('href'), `https://api.webbrain.one/portal/promotions/redeem?client_reference_id=${device}`);
+      assert.equal(await redeem.getAttribute('rel'), 'noopener noreferrer');
+      assert.match(await usage.locator('.compass-promotional-credit').innerText(), /Promotional credit: \$0\.00/);
+      assert.equal(await usage.locator('.compass-usage-signup').count(), tier === 'free' ? 1 : 0);
+      // Simulate return from the portal with a mixed grant and legacy balance.
+      state = { ...state, grant_balance_usd: 5, promotional_balance_usd: 5.5,
+        social_claim: { remaining_credit_usd: 0.5 } };
+      const previousCalls = calls;
+      await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+      await page.waitForFunction(() => /\$5\.50/.test(document.querySelector('.compass-promotional-credit')?.textContent || ''));
+      assert.ok(calls > previousCalls, 'returning from account portal bypasses the usage cache');
+      assert.match(await usage.innerText(), /Promotional credit: \$5\.50/);
+      state = { ...state, grant_balance_usd: 4, grant_spent_usd: 1, promotional_balance_usd: 4.5, promotional_spent_usd: 1, weekly_used_usd: 1 };
+      await usage.locator('.compass-usage-refresh').click();
+      await page.waitForFunction(() => /\$4\.50/.test(document.querySelector('.compass-promotional-credit')?.textContent || ''));
+      // An old server response must hide the unavailable redemption route.
+      delete state.grant_balance_usd; delete state.grant_spent_usd;
+      state.promotional_balance_usd = 0.5;
+      await usage.locator('.compass-usage-refresh').click();
+      await redeem.waitFor({ state: 'hidden' });
+      assert.match(await usage.innerText(), /Promotional credit: \$0\.50/);
+    } finally { await page.close(); }
+  }
+  console.log('PASS ' + build + ': free and paid promotional credit, portal return/refresh, legacy response');
+}
+
 async function testCompanionDictationLanguage(browser, build) {
   const { page, errors } = await open(browser, build, 'settings.html#speech', {
     lang: 'tr', width: 390, seed: { dictationPermission: 'saved' },
@@ -415,6 +466,7 @@ try {
       await testCompanionDictationLanguage(browser, build);
       await testVoicePairing(browser, build);
       await testCompassPlan(browser, build);
+      await testCompassPromotionalCredit(browser, build);
       await testBridgeSetup(browser, build);
       // --- settings.html: tabs, moved controls, defaults ---
       for (const lang of ['en', 'tr', 'ar']) {

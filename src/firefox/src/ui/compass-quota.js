@@ -4,6 +4,47 @@ export function formatQuotaUsd(value, locale) {
     maximumFractionDigits: 6 }).format(Number(value) || 0);
 }
 
+// A zero grant balance is still a capability signal. Old deployments do not
+// expose either grant field, so never send those browsers to a missing route.
+export function supportsPromotionalRedemption(usage) {
+  return usage?.grant_balance_usd != null && usage?.grant_spent_usd != null
+    && Number.isFinite(Number(usage.grant_balance_usd))
+    && Number.isFinite(Number(usage.grant_spent_usd));
+}
+
+export function promotionalCreditBalance(usage, social = usage?.social_claim) {
+  // On new deployments promotional_balance_usd combines every grant and
+  // legacy social credit. Zero is authoritative too; never let a stale
+  // social-only remainder replace it. Older deployments retain their
+  // social-claim fallback and can refresh that claim independently.
+  const value = supportsPromotionalRedemption(usage)
+    ? usage.promotional_balance_usd
+    : (social?.remaining_credit_usd ?? usage?.promotional_balance_usd);
+  const amount = Number(value);
+  return Number.isFinite(amount) ? Math.max(0, amount) : 0;
+}
+
+const COMPASS_PORTAL_ORIGIN = 'https://api.webbrain.one';
+
+export function promotionalRedemptionUrl(deviceGuid) {
+  if (typeof deviceGuid !== 'string' || !deviceGuid.trim()) return null;
+  const url = new URL('/portal/promotions/redeem', COMPASS_PORTAL_ORIGIN);
+  url.searchParams.set('client_reference_id', deviceGuid);
+  return url.toString();
+}
+
+function promotionalRedemptionUrlFromAccount(accountUrl) {
+  try {
+    // Read only the existing account link's device reference. Never forward
+    // an unexpected endpoint, credentials, email, code or other parameters.
+    const account = new URL(accountUrl);
+    if (account.origin !== COMPASS_PORTAL_ORIGIN || account.pathname !== '/account'
+      || account.username || account.password) return null;
+    const ids = account.searchParams.getAll('client_reference_id');
+    return ids.length === 1 ? promotionalRedemptionUrl(ids[0]) : null;
+  } catch { return null; }
+}
+
 export function socialComposer(platform, text, shareUrl) {
   const encoded = encodeURIComponent(text);
   return platform === 'x' ? `https://x.com/intent/tweet?text=${encoded}`
@@ -13,7 +54,7 @@ export function socialComposer(platform, text, shareUrl) {
 
 // The $0.50 sharing reward (publish a post about WebBrain, claim credit) is
 // paused because it invited abuse. Its flow stays behind this switch so it can
-// return: while it is off the card offers only the subscription, never asks
+// return: while it is off the card never asks
 // /promotions/social for a share link and shows no claim status.
 export const SOCIAL_PROMOTION_ENABLED = false;
 
@@ -38,7 +79,7 @@ export function createQuotaController({ t, locale, request, openUrl, continueTas
       const node = el('button', text, cls);
       node.type = 'button'; node.dataset.bound = 'true'; node.addEventListener('click', fn); return node;
     };
-    const state = quota.usage || {};
+    const state = { ...(quota.usage || {}) };
     let social = state.social_claim;
     const info = el('div', t('quota.used'), 'subscribe-error-text');
     const balance = el('div', '', 'quota-balance');
@@ -66,6 +107,8 @@ export function createQuotaController({ t, locale, request, openUrl, continueTas
       ? button(t('quota.attach'), () => openUrl(quota.account_url), 'quota-attach')
       : null;
     actions.append(...[share, subscribe, attach].filter(Boolean));
+    const redemptionUrl = promotionalRedemptionUrlFromAccount(quota.account_url);
+    let redeem;
     const resume = button(t(context.retry ? 'sp.retry' : 'sp.continue_btn'), () => {
       // Reward telemetry: a paused offer has no reward to continue after.
       if (socialPromotion && social && !social.eligible) event('continuation_after_reward');
@@ -79,12 +122,23 @@ export function createQuotaController({ t, locale, request, openUrl, continueTas
     function renderState() {
       if (cards.get(host)?.refresh !== refresh) return;
       const base = state.base_weekly_allowance_usd ?? state.weekly_limit_usd ?? state.daily_limit_usd;
-      const credit = social?.remaining_credit_usd ?? state.promotional_balance_usd;
+      const credit = promotionalCreditBalance(state, social);
+      const redemptionAvailable = supportsPromotionalRedemption(state);
+      if (redemptionUrl && redemptionAvailable && !redeem) {
+        redeem = button(t('quota.redeemPromotion'), () => openUrl(redemptionUrl), 'quota-redeem-promotion');
+        actions.append(redeem);
+      }
+      if (redeem) redeem.hidden = !redemptionAvailable;
+      // Generic promotional credit is not a subscription or a social reward.
       // Credit a device already earned stays visible while the offer is paused.
-      // A remainder that formatQuotaUsd would print as $0.00 counts as none.
-      balance.textContent = base == null ? '' : socialPromotion || Math.round(Number(credit) * 1e6) > 0
-        ? t('quota.balance', { base: formatQuotaUsd(base, locale()), credit: formatQuotaUsd(credit, locale()) })
-        : t('quota.allowance', { base: formatQuotaUsd(base, locale()) });
+      const allowance = base == null ? '' : t('quota.allowance', { base: formatQuotaUsd(base, locale()) });
+      if (redemptionAvailable) {
+        balance.textContent = [allowance, t('quota.promoCredit', { credit: formatQuotaUsd(credit, locale()) })].filter(Boolean).join(' · ');
+      } else {
+        balance.textContent = base == null ? '' : socialPromotion || Math.round(credit * 1e6) > 0
+          ? t('quota.balance', { base: formatQuotaUsd(base, locale()), credit: formatQuotaUsd(credit, locale()) })
+          : allowance;
+      }
       const date = new Date(state.next_reset_at || social?.next_reset_at || '');
       reset.textContent = Number.isNaN(date.getTime()) ? '' : t('quota.reset', { time: date.toLocaleString(locale(), { timeZoneName: 'short' }) });
       if (socialPromotion) {
@@ -166,6 +220,11 @@ export function createQuotaController({ t, locale, request, openUrl, continueTas
           const nextUsage = await request('/usage');
           if (cards.get(host)?.refresh !== refresh || operations.version !== version || operations.submitting) return;
           social = nextUsage.social_claim;
+          // A rollback or legacy response must clear the capability marker and
+          // aggregate balance rather than retaining old snapshot fields.
+          for (const field of ['grant_balance_usd', 'grant_spent_usd', 'promotional_balance_usd']) {
+            delete state[field];
+          }
           Object.assign(state, nextUsage);
           status.textContent = nextUsage.tier !== 'free' ? t('quota.ready') : '';
           renderState();
