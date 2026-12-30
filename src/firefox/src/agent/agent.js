@@ -28260,9 +28260,10 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
   _plannerRepairMessages(plannerMessages) {
     const repair =
       '/no_think\n' +
-      'Planner output repair: the previous attempt did not return a parseable final JSON object. ' +
+      'Planner output repair: the previous output failed validation. ' +
       'Classify the original authoritative User task; this formatting instruction is not a new user request. ' +
       'Output exactly one JSON object matching the schema. ' +
+      'When providing steps, use objects with id, action and tools fields for each top-level step. Avoid plain strings. ' +
       'No prose, no markdown, no tool calls, and no reasoning text.';
     return this._plannerProtocolRepairMessages(plannerMessages, repair);
   }
