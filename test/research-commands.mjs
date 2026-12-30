@@ -62,6 +62,10 @@ test('paper commands reuse read-only actions and the exact paper version without
   assert.match(paper('').prompt, /same method and task/);
   assert.match(paper('').prompt, /Leave out baseline scores/);
   assert.match(paper('').prompt, /describe the access as partial/);
+  const summary = paper('', '', 'https://arxiv.org/abs/1706.03762v7');
+  assert.match(summary.prompt, /Cite each result inline with its PDF page/);
+  assert.match(summary.prompt, /Omit tool names and reading steps/);
+  assert.doesNotMatch(summary.prompt, /continuationArgs/);
   assert.match(paper('replicate').prompt, /checklist/);
   assert.match(paper('replicate').prompt, /Do not run code/);
   assert.match(paper('review', 'sample size').prompt, /sample size/);

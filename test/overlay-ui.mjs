@@ -624,6 +624,34 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     assert.deepEqual(errors, []);
   });
 
+  test(`${build}: floating paper excerpts remain visible on restore when an answer omits page numbers`, async t => {
+    const url = 'https://arxiv.org/pdf/1706.03762v7';
+    const evidencePages = [{ page: 1, label: 'abstract' }, { page: 8, label: 'results table' },
+      { page: 8, label: 'results prose' }, { page: 0, label: 'method' }, { page: 2, label: '<img>' }];
+    const sources = [{ url, evidencePages }, { url: 'javascript:alert(1)', evidencePages }];
+    const turn = { requestId: 'first', question: '/paper', answer: 'The table and the prose differ.', sources };
+    const { page, errors } = await createOverlayPage(t, true, {
+      openOverlay: true, requestId: turn.requestId, question: turn.question, lastAnswer: turn.answer, turns: [turn],
+    });
+    await page.clock.runFor(32);
+    const result = await page.evaluate(() => {
+      const root = window.overlayRoot;
+      const excerpts = root.querySelector('.wb-paper-excerpts');
+      return {
+        visible: !!excerpts?.getClientRects().length,
+        links: [...excerpts.querySelectorAll('a')].map(a => [a.textContent, a.href, a.rel, a.target]),
+        sources: [...root.querySelectorAll('details.wb-research-sources a')].map(a => a.href),
+      };
+    });
+    assert.equal(result.visible, true);
+    assert.deepEqual(result.links, [
+      ['abstract p. 1', url + '#page=1', 'noopener noreferrer', '_blank'],
+      ['results table, results prose p. 8', url + '#page=8', 'noopener noreferrer', '_blank'],
+    ]);
+    assert.deepEqual(result.sources, [url]);
+    assert.deepEqual(errors, []);
+  });
+
   test(`${build}: floating research fills missing DOI links from OpenAlex without counting them as full text`, async t => {
     const { page, errors, submit, body } = await openInlineChat(t);
     await submit('/lit vision transformers');

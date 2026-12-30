@@ -32,6 +32,28 @@ for (const build of ['chrome', 'firefox']) {
   const { Agent } = await import(new URL('agent/agent.js', base));
   const { compactRunUiData } = await import(new URL('run-ui-journal.js', base));
 
+  test(build + ' journal retains only the measured excerpt labels and pages through repeated compaction', () => {
+    const reader = createPaperReader(tabUrl, { id: 'summarize-paper' });
+    const result = pdf(['Abstract secret passage', 'Methods We tested a classifier.', 'Conclusion secret results.'], 4);
+    const { excerpts } = reader.project('read_pdf', result);
+    const compact = data => compactRunUiData('tool_result', data);
+    const event = { name: 'read_pdf', result, evidencePages: excerpts };
+    const slim = compact(event);
+    assert.deepEqual(slim, {
+      name: 'read_pdf', result: { success: true, totalPages: 6 },
+      evidencePages: [{ page: 4, label: 'abstract' }, { page: 5, label: 'method' }, { page: 6, label: 'conclusion' }],
+    });
+    assert.deepEqual(compact(slim), slim);
+    for (const change of [{ name: 'fetch_url' }, { result: { ...result, success: false } },
+      { result: { ...result, status: 404 } }, { result: { ...result, error: 'denied' } },
+      { result: { ...result, totalPages: undefined } }, { evidencePages: [
+        null, { label: 'abstract', page: 0 }, { label: 'abstract', page: '1' },
+        { label: 'method', page: 7 }, { label: 'secret passage', page: 2 },
+      ] }]) {
+      assert.equal(compact({ ...event, ...change }).evidencePages, undefined);
+    }
+  });
+
   test(build + ' journal keeps a measured PDF page through replay without storing PDF text', () => {
     const event = { name: 'read_pdf', result: paper, evidencePage: 3 };
     const slim = compactRunUiData('tool_result', event);
