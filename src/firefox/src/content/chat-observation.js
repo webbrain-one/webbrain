@@ -1512,7 +1512,69 @@
     return messages;
   };
 
+  // Observation only. An X route and its mounted rows can identify what we
+  // read, but they are not a recipient certificate for sending a DM.
+  const xRowOwners = new WeakMap();
+  const xRendered = node => visible(node) && !node.closest('[hidden],[inert],[aria-hidden="true"]')
+    && node.checkVisibility?.({ checkOpacity: true, checkVisibilityCSS: true }) !== false;
+
+  function readXChat(surface) {
+    if (surface.routes.size !== 1) return null;
+    const [route] = surface.routes.values();
+    const only = (scope, selector) => {
+      const matches = query(scope, selector).filter(xRendered);
+      return matches.length === 1 ? matches[0] : null;
+    };
+    const root = only(route, '[data-testid="dm-conversation-panel"]');
+    const log = only(root, '[role="log"][data-testid="dm-message-scroller"]');
+    const composer = only(root, '[data-testid="dm-composer-form"] textarea,textarea[data-testid="dm-composer-textarea"]');
+    if (!log || !composer || log.contains(composer) || log.getAttribute('aria-busy') === 'true') return null;
+    for (const node of [root, log, composer]) {
+      for (const ancestor of parentChain(node)) {
+        if (THREAD_ID_ATTRIBUTES.some(name => ancestor.hasAttribute(name) && attribute(ancestor, name) !== surface.id)) return null;
+      }
+    }
+
+    const messages = [];
+    const seen = new Set();
+    const rows = query(log, '[data-dm-message-row]').filter(xRendered);
+    for (const row of rows.slice(-MAX_ITEMS)) {
+      const id = attribute(row, 'data-dm-message-row');
+      const testId = attribute(row, 'data-testid');
+      if (!/^[a-zA-Z0-9_-]{1,128}$/.test(id) || seen.has(id)
+          || (testId.startsWith('message-') && testId !== 'message-' + id)) return null;
+      seen.add(id);
+      // During a client-side switch the URL can change before the old
+      // transcript unmounts. Never assign a retained bubble to the new chat.
+      const prior = xRowOwners.get(row);
+      if (prior?.id === id && prior.thread !== surface.id) return null;
+      xRowOwners.set(row, { id, thread: surface.id });
+
+      // A reply quote and its author are siblings of the actual article.
+      const article = only(row, '[role="article"][data-dm-message-focus-target]');
+      if (!article || article.closest('[data-dm-message-row]') !== row) continue;
+      const text = messageText(article);
+      if (!text) continue;
+      const labels = attribute(article, 'aria-labelledby').split(/\s+/);
+      const label = suffix => {
+        const key = labels.find(value => value.endsWith(suffix));
+        const node = key && row.getRootNode().getElementById(key);
+        return node && row.contains(node) ? compact(node.textContent) : '';
+      };
+      const column = article.closest('[data-message-content-column]');
+      const side = attribute(column, 'data-message-content-column');
+      const direction = side === 'received' ? 'incoming'
+        : row.classList.contains('justify-end') && attribute(row, 'data-send-status') === 'sent' ? 'outgoing' : 'unknown';
+      messages.push({ id, direction, text, author: label('-sender'), timestamp: label('-time') });
+    }
+    if (!messages.length) return null;
+    const header = only(root, '[data-testid="dm-conversation-username"]');
+    return { service: 'xchat', root, composer, id: 'xchat:' + surface.id,
+      name: compact(header?.innerText), messages };
+  }
+
   const collectMessages = (root, composer, nativeThread = null) => {
+    if (nativeThread?.service === 'xchat') return nativeThread.messages;
     if (nativeThread?.root === root) return nativeThread.service === 'whatsapp-self'
       ? collectWhatsappSelfMessages(nativeThread) : nativeThread.service === 'whatsapp'
         ? collectWhatsappContactMessages(nativeThread) : collectTelegramMessages(nativeThread);
@@ -1693,18 +1755,28 @@
   window.__wb_observe_chat_dom = (params = {}) => {
     try {
       const probe = params.probe && typeof params.probe === 'object' ? params.probe : {};
-      let { node: composer, ref: composerRef } = resolveComposer(probe, params);
-      if (params.observeVisibleComposer === true) {
+      const surface = window.__wbSiteInteractions?.xChatSurface?.();
+      const xChat = surface?.routes.size ? readXChat(surface) : null;
+      const xChatFailure = surface && {
+        success: false, schema: SCHEMA, reason: 'chat_root_unverified',
+        url: location.href,
+        error: 'Could not verify one active X conversation. Check the current screen or read the visible accessibility tree. If both the chat and its controls are missing and no screenshot is available, call inspect_viewport once if offered.',
+      };
+      if (surface?.ambiguous || (surface?.routes.size && !xChat)) return xChatFailure;
+      let { node: composer, ref: composerRef } = xChat
+        ? { node: xChat.composer, ref: '' } : resolveComposer(probe, params);
+      if (!xChat && params.observeVisibleComposer === true) {
         const editors = query(document, '[data-testid="conversation-compose-box-input"][contenteditable="true"],.input-message-input[contenteditable="true"],#editable-message-text[contenteditable="true"]').filter(visible);
         if (editors.length === 1) {
           composer = editors[0];
           composerRef = window.__wb_ax_ref?.(composer) || '';
         }
       }
-      const nativeThread = nativeChatThread(composer);
+      const nativeThread = xChat || nativeChatThread(composer);
       const root = activeRoot(composer, nativeThread) || (params.observeVisibleComposer === true && (composer?.closest('#main[data-testid="conversation-panel-wrapper"],#MiddleColumn,.chat,[data-chat-root],[data-conversation-root]')
         || composer?.closest('footer')?.closest('main,#main')));
       if (!composer || !root) {
+        if (surface) return xChatFailure;
         const telegramPreparation = composer && window.__wb_get_native_telegram_alias_preparation(composer);
         if (telegramPreparation) {
           let nativeTelegramRepair = { phase: 'open_profile_or_settings' };
@@ -1804,7 +1876,7 @@
           ? { nativeChatDeliveryProof: nativeThread.deliveryProof } : {}),
         ...(nativeThread?.service === 'whatsapp' ? { nativeChatMessageBaseline: whatsappMessageBaseline(nativeThread) } : {}),
         composer: {
-          available: !!composer && (nativeThread?.service === 'telegram' ? nativeThread.atLatest === true : (!!nativeThread || probe.composerAvailable !== false)),
+          available: !xChat && !!composer && (nativeThread?.service === 'telegram' ? nativeThread.atLatest === true : (!!nativeThread || probe.composerAvailable !== false)),
           ...(composerRef ? { ref: composerRef } : {}),
           empty: normalizeText(composerValue).length === 0,
         },
