@@ -67,6 +67,7 @@ test('paper commands reuse read-only actions and the exact paper version without
   assert.match(summary.prompt, /Omit tool names and reading steps/);
   assert.match(summary.prompt, /sourceLine verbatim/);
   assert.match(summary.prompt, /Keep each section and page separate/);
+  assert.match(paper('verify').prompt, /verify only the claim in that sentence/);
   assert.doesNotMatch(summary.prompt, /continuationArgs|full[- ]text|\[version\]/i);
   assert.match(paper('replicate').prompt, /checklist/);
   assert.match(paper('replicate').prompt, /Do not run code/);

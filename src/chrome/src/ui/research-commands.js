@@ -97,7 +97,8 @@ export function createResearchAction({ command, flag = '', input = '', pageInfo 
     if (!input) action.prompt += '\nIf nothing was selected and claimContext contains a table row, verify ONLY the values in that row. ' +
       'Start by copying claimContext.text exactly as the claim. Compare that same method with its cited version. The caption describes the whole table and is outside this check. ' +
       'Use the dataset heading immediately above each source row. Keep other methods and the authors’ own results out of the verdict. ' +
-      'If every value in the claim agrees under the same conditions, the row is supported even when a different method scores higher.';
+      'If every value in the claim agrees under the same conditions, the row is supported even when a different method scores higher.\n' +
+      'For prose with a citedSentence, quote it and verify only the claim in that sentence. Compare the subjects it names, even if neither is the current paper’s own method.';
   }
   return action;
 }

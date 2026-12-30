@@ -92,6 +92,21 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(reader.nextUrl, '');
   });
 
+  test(build + ' highlights the cited claim in prose without discarding other context', () => {
+    const sentence = 'The Raven method [42] outperformed Finch on recall.';
+    const text = 'Our method uses Breeze [9]. ' + sentence + ' We compare our method with Gale [7].';
+    const input = pdf([text, reference]);
+    const reader = createPaperReader(tabUrl, { id: 'paper-verify' });
+    const first = reader.project('read_pdf', input);
+    assert.equal(first.citedSentence, sentence);
+    assert.equal(first.claimContext.text, text);
+    assert.equal(reader.project('read_pdf', source).citedSentence, sentence);
+    const ambiguous = createPaperReader(tabUrl, { id: 'paper-verify' });
+    assert.equal(ambiguous.project('read_pdf', pdf([text + ' ' + sentence, reference])).citedSentence, undefined);
+    const selected = createPaperReader(tabUrl, { id: 'paper-verify', focus: 'Raven [42]' });
+    assert.equal(selected.project('read_pdf', input).citedSentence, undefined);
+  });
+
   test(build + ' uses the selection or a cited claim, and preserves direct-reader page numbers', () => {
     for (const selected of [focus, '']) {
       const reader = createPaperReader(pdfUrl + '.pdf#page=1', { id: 'paper-verify' });
