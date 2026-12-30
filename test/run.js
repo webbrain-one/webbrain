@@ -10,6 +10,7 @@ import { fixtureControlEffectReading, fixtureFollowStateReading, fixtureHomeInst
  */
 
 import { strict as assert } from 'node:assert';
+import { RESEARCH_COMMANDS } from '../src/chrome/src/ui/research-catalog.js';
 // The site's WebBrain for websites switch: the web tests check whichever side the build keeps.
 import { WEBSITES_LAUNCHED } from '../web/build/site-footer.mjs';
 import { applyLaunchBlocks } from '../web/build/build.mjs';
@@ -57,7 +58,8 @@ function loadSlashCommandRuntime(panelRel) {
   assert.notEqual(start, -1, `${panelRel}: slash command metadata missing`);
   assert.notEqual(end, -1, `${panelRel}: slash parser boundary missing`);
   const block = source.slice(start, end);
-  return Function('escapeHtml', 't', `${block}\nreturn { SLASH_COMMANDS, SLASH_HELP_OPTION, slashCommandOptions, slashCommandIsDiscoverable, slashOptionIsDiscoverable, slashOptionIsAvailable, findSlashCommand, parseSlashInvocation, slashInvocationIsOutOfBand, buildSlashCommandHelpHtml, buildSlashCommandDetailHtml, parseTrailingRunCaptureDirective, trailingRunCaptureUsage, sanitizeRunCaptureSaveAs, buildRunScreenshotFilenames, buildRunRecordingFilename };`)(
+  return Function('RESEARCH_COMMANDS', 'escapeHtml', 't', `${block}\nreturn { SLASH_COMMANDS, SLASH_HELP_OPTION, slashCommandOptions, slashCommandIsDiscoverable, slashOptionIsDiscoverable, slashOptionIsAvailable, findSlashCommand, parseSlashInvocation, slashInvocationIsOutOfBand, buildSlashCommandHelpHtml, buildSlashCommandDetailHtml, parseTrailingRunCaptureDirective, trailingRunCaptureUsage, sanitizeRunCaptureSaveAs, buildRunScreenshotFilenames, buildRunRecordingFilename };`)(
+    RESEARCH_COMMANDS,
     (value) => String(value),
     (key) => key,
   );
@@ -13854,7 +13856,9 @@ test('Firefox research opt-in requires native consent and stays off while consen
   assert.doesNotMatch(source.slice(start, end), /confirm\(/, 'checking the toggle must not open a dialog of its own');
   const { RESEARCH_DATA_COLLECTION } = await import(pathToFileURL(path.join(ROOT, 'src/firefox/src/trace/research-consent.js')).href);
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/firefox/manifest.json'), 'utf8'));
-  assert.deepEqual(RESEARCH_DATA_COLLECTION, manifest.browser_specific_settings.gecko.data_collection_permissions.optional);
+  // Browsing activity is requested separately when enabling a browser proxy.
+  assert.ok(!RESEARCH_DATA_COLLECTION.includes('browsingActivity'));
+  assert.deepEqual([...RESEARCH_DATA_COLLECTION, 'browsingActivity'], manifest.browser_specific_settings.gecko.data_collection_permissions.optional);
   for (const outcome of ['grant', 'deny', 'error', 'disable', 'detached']) {
     let settle;
     let reject;
@@ -51064,7 +51068,7 @@ test('settings organizes its sections in a sidebar while keeping profile and mem
     const { tabs, panels } = settingsTabsFixture(html);
     assert.deepEqual(tabs, [
       'display', 'llm', 'vision', 'speech', 'generative', 'decision', 'safesocial', 'permissions',
-      'budgets', 'memory', 'skills', 'captcha', 'cloudbridge', 'offline', 'advanced',
+      'budgets', 'memory', 'skills', 'captcha', 'cloudbridge', 'proxy', 'offline', 'advanced',
     ], `${label}: Settings sections`);
     assert.deepEqual(panels.map((panel) => panel.name), tabs, `${label}: one panel per section, in sidebar order`);
     assert.ok(panels.every((panel) => panel.search), `${label}: the search covers every section`);
@@ -51074,8 +51078,10 @@ test('settings organizes its sections in a sidebar while keeping profile and mem
     const nav = html.slice(html.indexOf('<nav class="tabs settings-nav"'), html.indexOf('</nav>'));
     assert.match(nav, /data-i18n="st\.nav\.models"><\/div>\s*(?:<button class="tab-btn tab-sub"[^>]*><\/button>\s*){6}<button class="tab-btn" type="button" data-tab="permissions"/,
       `${label}: the six model sections sit under Models`);
-    assert.match(nav, /data-i18n="st\.nav\.integrations"><\/div>\s*<button class="tab-btn tab-sub" type="button" data-tab="captcha"[^>]*><\/button>\s*<button class="tab-btn tab-sub" type="button" data-tab="cloudbridge"/,
-      `${label}: CAPTCHA and Bridge sit under Integrations`);
+    const integrations = nav.slice(nav.indexOf('data-i18n="st.nav.integrations"'), nav.indexOf('data-tab="offline"'));
+    assert.deepEqual([...integrations.matchAll(/class="tab-btn tab-sub" type="button" data-tab="(\w+)"/g)].map(match => match[1]),
+      ['captcha', 'cloudbridge', 'proxy'],
+      `${label}: CAPTCHA, Bridge and Proxies sit under Integrations`);
     assert.doesNotMatch(nav, /role="tab(?:list)?"/, `${label}: the sidebar is navigation, not a tab list`);
 
     const general = settingsPanelHtml(html, 'display');

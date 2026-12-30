@@ -2157,9 +2157,13 @@ export class ScheduledJobManager {
     try {
       await this._runJobAttempt(jobId, execution);
     } finally {
-      if (this._executions.get(jobId) === execution) {
-        this._executions.delete(jobId);
-        if (execution.rearmAfterRelease) await this._rearmPendingJob(jobId);
+      try {
+        if (execution.releaseProxy) await execution.releaseProxy();
+      } finally {
+        if (this._executions.get(jobId) === execution) {
+          this._executions.delete(jobId);
+          if (execution.rearmAfterRelease) await this._rearmPendingJob(jobId);
+        }
       }
     }
   }
@@ -2230,6 +2234,12 @@ export class ScheduledJobManager {
         : ownsTargetTab ? job.target?.tabId : null;
       await reserveTab(candidateTabId);
       if (execution.cancelled) { releaseReservation(); return; }
+      // A helper tab may start loading before its ID is known. Keep this
+      // lease through the agent's own lease for the resolved tab.
+      if (this.agent.browserProxy && job.target?.type === 'url' && ['act', 'dev'].includes(job.mode || 'act')) {
+        execution.releaseProxy = await this.agent.browserProxy.beginTask(candidateTabId, 'job:' + job.id);
+        if (execution.cancelled) { releaseReservation(); return; }
+      }
       tabId = await this._resolveTab(job, execution);
       execution.tabId = tabId;
       if (execution.cancelled) { releaseReservation(); return; }
@@ -2421,6 +2431,7 @@ export class ScheduledJobManager {
         [],
         {
           scheduledRun: true,
+          scheduledJobId: job.id,
           independentRun: true,
           scheduledResume: running.kind === 'resume',
           // One pending operation can represent a group of independent reads.

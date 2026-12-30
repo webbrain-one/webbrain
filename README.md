@@ -284,8 +284,12 @@ Type `/help` in the panel for full signatures and flags. The most useful ones:
 establish a baseline on the first check; `--keep` keeps the watch running and
 suppresses repeated alerts for the same stable event key.
 
-Full reference, including `/dangerously-skip-permissions` and the run-capture
-suffixes: [slash commands](docs/slash-commands.md).
+Open the floating chat with **Alt+Shift+W** and type `/` in either input to
+find a command. Use `/model` to search connected models and `/settings` to
+change quick preferences. Try `/progress` while a task runs. You can review
+plans, answer questions, grant or decline permissions and recover from
+errors right in the chat. See the [slash command reference](docs/slash-commands.md)
+for options, file transfers and run-capture suffixes.
 
 Choose **Mark up** on a screenshot to add arrows, highlights or opaque boxes
 and save a [separate PNG copy](docs/slash-commands.md#mark-up-a-screenshot).
@@ -483,6 +487,13 @@ no browser) and, with the extension attached, `browser_task` delegation to your
 real signed-in browser; the HTTP tools keep working on Firefox. Source:
 [`integrations/lmstudio-plugin/`](integrations/lmstudio-plugin/).
 
+**Browser proxies** — in Chrome or Firefox, open **Settings → Integrations
+→ Proxies** to choose [Byteful](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor)
+or [Swiftproxy](https://www.swiftproxy.net/?ref=webbrain). Proxies are off by
+default. You can set an exit country with your proxy credentials, test the
+exit IP and limit routing to selected sites or automation runs. While active,
+the proxy covers matching requests in **all regular windows**. See
+[proxy setup and privacy](docs/privacy-and-data-flow.md#browser-proxies).
 
 ## Sponsors
 

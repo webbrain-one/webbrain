@@ -218,6 +218,53 @@ can still contain sensitive information.
 in a selection-only Ask turn. The saved list is separate from chat history.
 Deleting an entry does not remove earlier chats or clipboard copies.
 
+### Browser proxies
+
+**Settings → Integrations → Proxies** offers two WebBrain sponsors,
+[Byteful](https://documentation.byteful.com/general/generating-residential-proxies)
+and [Swiftproxy](https://docs.swiftproxy.net/proxies/code-sample). The proxy is
+off by default. Opening Settings does not contact either provider.
+
+Use the port from your provider's dashboard. Enter your proxy username and
+password or leave both blank for browser sign-in. **Exit country** requires
+both fields and adds the provider's country code to the username. Availability
+depends on your plan. Byteful uses [TLS to the proxy](https://documentation.byteful.com/general/supported-protocols).
+**Swiftproxy uses HTTP, exposing proxy credentials in transit even for HTTPS
+destinations.** Both providers can see destination hosts and unencrypted HTTP
+content and may charge for traffic.
+
+Choose **Use Byteful** or **Use Swiftproxy** to enable one provider.
+
+- **Sites and subdomains** accepts comma-separated domains. Leave it blank for
+  all eligible HTTP and HTTPS requests, including external model calls. Private
+  windows, localhost and common private IP literals are excluded.
+- **Only while WebBrain runs an automation** activates the proxy during Act
+  and Dev runs. This includes the first page load when a matching scheduled
+  task opens a URL. Ask runs leave the proxy idle. Routing stops when the last matching run ends,
+  fails or is cancelled. Pick a saved workflow, scheduled task or open tab to
+  limit which runs activate the proxy. **Matching traffic in all regular
+  windows still uses it.** Closing the selected tab clears the setting.
+- **Test Connection** temporarily routes HTTPS requests to `api64.ipify.org`
+  through the chosen proxy even outside the site list or an automation. It
+  displays the exit IP, restores the previous route and leaves the selection
+  unchanged.
+
+Chrome uses a local proxy auto-configuration (PAC) script for site lists and
+connection tests. During either, unmatched requests go `DIRECT`, bypassing
+any system proxy. Firefox leaves unmatched requests on the existing route.
+
+**Turn off proxy** releases the override and clears the selection. WebBrain
+keeps selections with credentials or a specific tab in `storage.session`
+until you turn the proxy off or restart the browser. Other selections persist
+in `storage.local`. Chrome also stores the active rule without credentials
+in the regular profile. Firefox clears the selection if you revoke proxy
+access. Proxy settings stay out of configuration exports and Cloud Sync.
+
+Browsers can reuse proxy credentials after a test or after you turn the proxy
+off. WebBrain keeps a session-only fingerprint per provider and port to guard
+against that reuse. After signing in, use another provider-supported port or
+restart the browser to change country or credentials.
+
 ### LLM Provider Requests
 
 The user's message, the current page content (AX tree, screenshot, or extracted text), and the tool-call history are sent to the **configured LLM provider** on every turn.
@@ -894,7 +941,7 @@ security, abuse prevention, and debugging.
 
 The only outbound HTTP requests are:
 1. **WebBrain Compass model calls** to `https://api.webbrain.one/v1` (when WebBrain Compass is selected; the Help Improve WebBrain preference is sent with each request)
-2. **Other LLM provider API calls** (directly to URLs the user configured)
+2. **Other LLM provider API calls** to configured URLs, subject to [browser proxy settings](#browser-proxies)
 3. **CAPTCHA provider API calls** (only for enabled services, or an explicit balance test)
 4. **Content fetches** via `fetch_url` / `research_url` tools (to URLs the agent is asked to fetch)
    - In [Murshid's dual-engine preview](../apps/murshid/docs/engines.md), Blood can read approved HTTPS sites in guest mode. With **Use Chromium session** enabled per site, WebBrain can request signed-in HTML through Chromium. Applicable cookies go to the site. Blood processes the document offline. Private text, titles, URLs and links can reach your selected AI provider. Local MCP `research_read` always uses guest mode. **View with Blood** uses Chromium's cookie session for first-party requests on the selected origin. That origin’s entire `localStorage`, including tokens, drafts and preferences, syncs both ways with the live Blood window. When the original document is still open, Blood also receives a one-time copy of that tab’s `sessionStorage` and small, compatible IndexedDB databases for the same origin. Changes to these two copies stay in Blood. Site scripts can read and update the copied data. Actions in that window can change the signed-in account. Switching to Guest or navigating to another origin ends that access and discards the shared Blood process. Standalone Blood windows start as guests. Comparing the original Chromium tab uses an offline copy. Neither mode calls a model.
@@ -932,6 +979,9 @@ The only outbound HTTP requests are:
     empty, and an empty file shows nothing. Published markup is shown in a sandboxed frame
     under a restrictive Content Security Policy that cannot run scripts or load external
     subresources. See `docs/newtab.md` (WebBrain bulletin).
+13. **Proxy connection tests** send one `GET` to `https://api64.ipify.org/?format=json`
+    through the chosen proxy when you click **Test Connection**. The request
+    omits cookies and the referrer. The service sees the proxy's exit IP.
 
 The `webRequest` API shortcut observer is on by default and does not
 create outbound requests; it observes replay metadata for requests
@@ -1156,6 +1206,7 @@ CDP capture → JPEG/PNG data URL
 | Browser ↔ LLM provider | Enabled user memory prompt block and optional extractor input | HTTPS; user chose the provider |
 | Browser ↔ ChatGPT | Exact, user-approved research prompt; returned answer and links | Off-by-default setting; visible fixed-origin tab; per-prompt explicit consent; one-use authorization; result treated as untrusted |
 | Browser ↔ enabled CAPTCHA providers | Supplied page/challenge metadata, image/audio and optional proxy/cookie inputs | HTTPS; per-provider opt-in; fallback may contact several services |
+| Browser ↔ [proxy provider](#browser-proxies) | Destination hosts, plain HTTP traffic and optional proxy credentials | Opt-in. Byteful uses TLS. Swiftproxy uses unencrypted HTTP. |
 | Extension ↔ Offscreen document | Fetch proxy, recording, and optional local model requests | Same extension, same origin |
 | Service worker ↔ IndexedDB | Trace data | Browser sandbox; never transmitted |
 | Service worker ↔ `chrome.storage.local` | API keys, settings | Browser sandbox (plaintext) |
@@ -1180,6 +1231,7 @@ CDP capture → JPEG/PNG data URL
 | Research escalation | Off by default; when enabled, permits per-prompt consent requests for the visible ChatGPT helper flow |
 | Always allow API mutations / `/allow-api` | The persistent setting (on by default) allows write-method network egress without `/allow-api`; on a new install each host still gets the permission prompt. The per-conversation override waives those prompts |
 | CAPTCHA provider enabled checkboxes | Each controls whether that service participates in solving; a retained key alone does not enable it |
+| [Browser proxies](#browser-proxies) | Choose a provider, limit sites and automation runs, test the exit IP or turn routing off |
 | Cookie banners | Declines cookie-consent banners in tabs WebBrain acts in (default), on every website, or never. Bundled rules, no network requests; see `docs/cookie-banners.md` |
 
 ---

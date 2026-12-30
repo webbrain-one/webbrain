@@ -52,6 +52,7 @@
       <div class="tab-group-label" data-i18n="st.nav.integrations"></div>
       <button class="tab-btn tab-sub" type="button" data-tab="captcha" data-i18n="st.tab.captcha"></button>
       <button class="tab-btn tab-sub" type="button" data-tab="cloudbridge" data-i18n="st.tab.cloudbridge"></button>
+      <button class="tab-btn tab-sub" type="button" data-tab="proxy" data-i18n="st.tab.proxy"></button>
       <button class="tab-btn" type="button" data-tab="offline" data-i18n="st.tab.offline"></button>
       <button class="tab-btn" type="button" data-tab="advanced" data-i18n="st.tab.advanced"></button>
     </nav>
@@ -1276,6 +1277,68 @@
     </div>
   </section>
 
+  <section class="tab-panel" data-panel="proxy" data-search>
+    <h2 class="search-panel-heading"><button type="button" class="search-panel-link" data-search-tab="proxy" data-i18n="st.tab.proxy"></button></h2>
+    <div id="proxy-settings" data-search-scope>
+      <div class="provider-card" id="proxy-card">
+        <div class="proxy-header">
+          <h3 id="proxy-status" aria-live="polite"></h3>
+          <button type="button" class="btn-secondary" id="proxy-disable" data-i18n="st.proxy.disable" hidden></button>
+        </div>
+        <p class="setting-desc" data-i18n="st.proxy.scope"></p>
+        <p class="setting-desc" data-i18n="st.proxy.login"></p>
+        <p class="setting-desc" data-i18n="st.proxy.test_help"></p>
+        <p class="setting-desc" data-i18n="st.proxy.direct"></p>
+        <div id="proxy-error" role="alert"></div>
+        <template id="proxy-provider">
+          <form class="proxy-provider">
+            <div class="proxy-endpoint">
+              <h4>
+                <a dir="ltr" target="_blank" rel="noopener noreferrer sponsored"></a>
+                <span data-i18n="st.proxy.sponsor"></span>
+              </h4>
+              <code dir="ltr"></code>
+              <p class="setting-desc" data-i18n="st.proxy.http"></p>
+            </div>
+            <div class="proxy-fields">
+              <div class="field">
+                <label data-i18n="st.proxy.username"></label>
+                <input name="username" type="text" dir="ltr" autocomplete="off" spellcheck="false" maxlength="1024">
+              </div>
+              <div class="field">
+                <label data-i18n="st.proxy.password"></label>
+                <input name="password" type="password" dir="ltr" autocomplete="new-password" maxlength="1024">
+              </div>
+              <div class="field">
+                <label data-i18n="st.proxy.country"></label>
+                <select name="country"></select>
+              </div>
+              <div class="field">
+                <label data-i18n="st.proxy.port"></label>
+                <input name="port" type="number" dir="ltr" required min="1" max="65535" autocomplete="off">
+              </div>
+            </div>
+            <div class="field">
+              <label data-i18n="st.proxy.domains"></label>
+              <input name="domains" type="text" dir="ltr" autocomplete="off" spellcheck="false" maxlength="8192" placeholder="example.com, example.org">
+              <p class="setting-desc" data-i18n="st.proxy.sites_help"></p>
+            </div>
+            <div class="proxy-task">
+              <label><input name="taskOnly" type="checkbox"><span data-i18n="st.proxy.task"></span></label>
+                <select name="taskScope" data-i18n-aria-label="st.proxy.task" hidden></select>
+            </div>
+            <p class="setting-desc proxy-cache" data-i18n="st.proxy.cache" hidden></p>
+            <div class="proxy-actions">
+              <button type="submit" class="btn-primary" data-i18n="st.proxy.use" disabled></button>
+              <button type="button" class="btn-secondary" data-i18n="st.providers.test" disabled></button>
+              <output aria-live="polite"></output>
+            </div>
+          </form>
+        </template>
+      </div>
+    </div>
+  </section>
+
   <section class="tab-panel" data-panel="offline" data-search>
     <h2 class="search-panel-heading"><button type="button" class="search-panel-link" data-search-tab="offline" data-i18n="st.tab.offline"></button></h2>
     <div id="offline-settings" data-search-scope>
@@ -1643,5 +1706,6 @@
   <script src="safesocial-settings.js" type="module"></script>
   <script src="settings-presets-ui.js" type="module"></script>
   <script src="settings-cloud-bridge.js" type="module"></script>
+  <script src="proxy-settings.js" type="module"></script>
 </body>
 </html>

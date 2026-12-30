@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "WebBrain",
-  "version": "58.2.0",
+  "version": "58.2.1",
   "default_locale": "en",
   "description": "__MSG_extDescription__",
   "permissions": [
@@ -17,6 +17,8 @@
     "notifications",
     "webNavigation",
     "webRequest",
+    "proxy",
+    "webRequestAuthProvider",
     "debugger",
     "downloads",
     "alarms",

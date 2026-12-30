@@ -1,3 +1,5 @@
+import { openAlexReferences } from './network/literature-records.js';
+
 export const RUN_UI_EVENT_LIMIT = 256;
 export const RUN_UI_TEXT_DELTA_PERSIST_DELAY_MS = 200;
 export const RUN_UI_STREAM_TEXT_LIMIT = 100000;
@@ -133,10 +135,12 @@ export function compactRunUiData(type, data) {
       && Number.isSafeInteger(data.evidencePage) && data.evidencePage > 0 && data.evidencePage <= data.result.totalPages;
     const result = compactRunUiToolResult(data.result, data.name);
     if (located) result.totalPages = data.result.totalPages;
+    const references = data.name === 'fetch_url' ? openAlexReferences(data.result, data.openAlex) : [];
     return {
       name: data.name,
       ...(data.parallel === true && data.callId ? { parallel: true, callId: data.callId } : {}),
       ...(located ? { evidencePage: data.evidencePage } : {}),
+      ...(references.length ? { openAlex: references } : {}),
       result,
     };
   }

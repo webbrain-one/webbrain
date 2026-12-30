@@ -56,6 +56,12 @@ test('paper commands reuse read-only actions and the exact paper version without
     assert.doesNotMatch(JSON.stringify(action), /private-marker/);
   }
   assert.match(paper('').prompt, /verbatim/);
+  assert.match(paper('').prompt, /results prose \(value and page\).*table \(value and page\).*abstract \(value and page\).*verdict: discrepancy, agreement or insufficient evidence/);
+  assert.match(paper('').prompt, /even when the table and abstract agree/);
+  assert.match(paper('').prompt, /spaces around a decimal point/);
+  assert.match(paper('').prompt, /same method and task/);
+  assert.match(paper('').prompt, /Leave out baseline scores/);
+  assert.match(paper('').prompt, /describe the access as partial/);
   assert.match(paper('replicate').prompt, /checklist/);
   assert.match(paper('replicate').prompt, /Do not run code/);
   assert.match(paper('review', 'sample size').prompt, /sample size/);

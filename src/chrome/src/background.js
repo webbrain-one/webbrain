@@ -1,9 +1,13 @@
 import { createOverlayRuns } from './overlay-runs.js';
+import { createOverlayCommands } from './overlay-commands.js';
+import { createOverlayReview } from './overlay-review.js';
 import { dictationEngineFor } from './ui/dictation-audio.js';
 import { installVoiceCommands } from './voice-commands.js';
+import { createOverlayActions } from './overlay-actions.js';
 import { registerSelectionSaving } from './ui/saved-selections.js';
 import { getChatHistoryRecord } from './ui/chat-history-store.js';
 import { buildRecommendedActions, recommendedActionLimit } from './ui/recommended-actions.js';
+import { overlayResearchCommands } from './ui/research-catalog.js';
 import { resolveDecisionConfig, listDecisionModels, DECISION_SETTINGS_KEYS, BROWSER_DECISION_PREFERENCE_KEYS, browserDecisionRunOptions } from './agent/decision-config.js';
 import { resolveCurrentDecisionConfig } from './agent/decision-availability.js';
 import { d1Request } from './providers/d1.js';
@@ -97,6 +101,7 @@ import { testImageGenProvider } from './agent/fal-media.js';
 import { IMAGE_GEN_MODEL_KEY } from './agent/media-config.js';
 import { CAPTCHA_SETTINGS_KEYS, getCaptchaProviders } from './agent/captcha-provider-config.js';
 import { createCaptchaBridgeRegistration } from './agent/captcha-bridge-registration.js';
+import { createBrowserProxy } from './network/browser-proxy.js';
 import { createCookieBannerHost } from './agent/cookie-banner-host.js';
 import { getAdditionalCaptchaBalance } from './agent/captcha-additional-providers.js';
 import { getTwoCaptchaBalance } from './agent/two-captcha.js';
@@ -302,6 +307,7 @@ Promise.all([
   console.warn('[WebBrain] Apocalypse Mode startup work could not be restored:', error);
 });
 const agent = new Agent(providerManager);
+agent.browserProxy = createBrowserProxy(chrome);
 agent.strictSecretMode = false;
 agent.setStandaloneOfflineRagService(createOffscreenOfflineRetrievalService());
 // Every CDP pointer command first moves the tab's on-page Stop button out of
@@ -2884,31 +2890,42 @@ function handleGuardSupervisionResponse(msg, sender) {
   return agent.respondToGuardNotice(tabId, { requestId, choiceId, decision });
 }
 
-function launchDetachedRun(action, msg, sender) {
+function launchDetachedRun(action, msg, sender, overlay = false) {
   const tabId = msg.tabId || sender.tab?.id;
   if (!tabId) throw new Error('No tab ID');
   assertNoActiveTabRun(tabId);
   clearDetachedRunFailure(tabId);
   const requestId = String(msg.requestId || `req_${tabId}_${Date.now()}`);
   const entry = { requestId, promise: null, cancelled: false };
+  if (overlay) entry.overlay = true;
   detachedRunStarts.set(tabId, entry);
-  const task = Promise.resolve().then(() => {
+  const task = Promise.resolve().then(async () => {
     const detachedMessage = {
       ...msg,
       action,
       requestId,
       __detachedRunRequestId: requestId,
     };
-    // Only this in-memory message can carry the panel's capability through
+    // Only this in-memory message can carry a manual run's capability through
     // internal dispatch. Reconnect also uses continue_start, without the
     // manual marker. No previous decision follows a new request.
     const manualStart = (action === 'chat' && msg.action === 'chat_start')
       || (action === 'continue' && msg.action === 'continue_start' && msg.manualContinue === true && !msg.recoveryId);
-    if (manualStart && isGuardChoicePanel(sender)
+    if (((manualStart && isGuardChoicePanel(sender)) || (overlay && action === 'chat'))
         && Number.isSafeInteger(tabId) && tabId > 0 && validGuardChoiceId(msg.requestId)
         && !msg.standaloneChat && !msg.workflowId && !msg.contextMenuClaim && !msg.contextMenuClear
         && !msg.sourceGrounding && !msg.selectionAction) {
       entry.guardChoiceMessage = detachedMessage;
+    }
+    if (overlay && msg.overlayResearch) {
+      // Check persisted selection scope after a worker restart, while this
+      // request owns the run reservation and Stop can still cancel it.
+      if ((await agent.getConversationState(tabId)).sourceGrounding) {
+        throw new Error('Start a new chat to use research commands outside a text selection.');
+      }
+      if (msg.overlayResearch === 'paper' && (await chrome.tabs.get(tabId)).url !== sender.tab.url) {
+        throw new Error('The paper changed. Check the current tab and try again.');
+      }
     }
     assertDetachedRunStartNotCancelled(tabId, detachedMessage);
     return handleMessage(detachedMessage, sender);
@@ -3063,14 +3080,41 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
 const IN_PAGE_OVERLAY_SETTING_KEY = 'inPageOverlayEnabled';
 let inPageOverlayEnabled = true;
+const overlayReview = createOverlayReview({ api: chrome, agent, handleMessage, isOverlaySender });
 const activeOverlayTabs = new Set();
 const overlayStateByTab = new Map();
+function isOverlaySender(sender) {
+  return inPageOverlayEnabled && sender?.id === chrome.runtime.id && sender.frameId === 0
+    && canUseInPageOverlayUrl(sender.url);
+}
+const overlayCommands = createOverlayCommands({
+  review: (msg, sender) => overlayReview.open(msg, sender), session: chrome.storage.session,
+  handleMessage, agent, tabs: chrome.tabs, windows: chrome.windows, runtime: chrome.runtime,
+  storage: chrome.storage.local, states: overlayStateByTab, active: activeOverlayTabs,
+});
 const overlayRuns = createOverlayRuns({
   tabs: chrome.tabs, states: overlayStateByTab, active: activeOverlayTabs, agent,
+  isOverlaySender,
+  getOwner(tabId) {
+    const owner = detachedRunStarts.get(tabId);
+    const snapshot = runUiJournal.get(tabId);
+    return snapshot?.requestId === owner?.requestId && ['running', 'awaiting_plan'].includes(snapshot?.status)
+      ? owner : null;
+  },
+  planResolved(tabId, requestId, data) {
+    sendAgentUpdate(tabId, requestId, 'plan_resolved', data);
+  },
+  clarificationAnswered(tabId, data, answer) {
+    clearPlanReviewAttention(tabId, null, data.clarifyId);
+    if (data.submitConfirmation) recordFormCompletionMemoryCandidate(tabId, answer);
+    else if (data.promptKind === 'clarify' && !data.pendingReconciliation) {
+      recordClarificationMemoryCandidate(tabId, String(data.question || '').slice(0, 600), answer);
+    }
+  },
   assertIdle: assertNoActiveTabRun,
   panelVisible: windowId => !inPageOverlayEnabled || sidePanelPresence.isVisibleInWindow(windowId),
   launch(action, msg, sender) {
-    launchDetachedRun(action, msg, sender);
+    launchDetachedRun(action, msg, sender, true);
     return detachedRunStarts.get(msg.tabId).promise;
   },
 });
@@ -3094,14 +3138,22 @@ async function restoreOverlayAfterPanelClosed(windowId) {
       chrome.tabs.sendMessage(tabId, {
         type: 'WB_OVERLAY_RESUME',
         requestId: st.requestId,
+        prompts: overlayRuns.currentPrompts(tabId),
         question: st.question || '',
         mode: st.mode || 'auto',
         uiMode: st.uiMode || st.mode || 'auto',
         statusLabel: st.statusLabel || '',
-      }).catch(() => {});
+      }, { frameId: 0 }).catch(() => {});
     }
   }
 }
+const overlayActions = createOverlayActions({
+  agent, tabs: chrome.tabs, states: overlayStateByTab, isOverlaySender, assertIdle: assertNoActiveTabRun,
+  recorder: {
+    state: () => getRecordingStateFresh({ beforeFinalizeRecording: loadProvidersForRecordingFinalize }),
+    startTab: startTabRecording, startDisplay: startDisplayRecording, stop: stopTabRecording,
+  },
+});
 let activeOverlayDictationTab = null;
 let pendingOverlayDictationTab = null;
 let overlayDictationSeq = 0;
@@ -3593,14 +3645,31 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       .catch(() => sendResponse({ ok: false }));
     return true;
   }
+  if (msg.type === 'WB_OVERLAY_REVIEW') {
+    Promise.resolve(overlayReview.respond(msg, sender)).then(sendResponse, () => sendResponse({ ok: false }));
+    return true;
+  }
+  if (msg.type === 'WB_OVERLAY_COMMAND' || msg.type === 'WB_OVERLAY_SETTINGS' || msg.type === 'WB_OVERLAY_RESPOND') {
+    const result = isOverlaySender(sender)
+      ? msg.type === 'WB_OVERLAY_RESPOND' ? overlayRuns.respond(msg, sender) : overlayCommands(msg, sender)
+      : { ok: false };
+    Promise.resolve(result).then(sendResponse, error => sendResponse({ ok: false, error: error.message }));
+    return true;
+  }
+  if (msg.type === 'WB_OVERLAY_ACTION' || msg.type === 'WB_OVERLAY_ACTION_STATE') {
+    overlayActions(msg, sender).then(sendResponse, () => sendResponse({ ok: false, error: 'This action is unavailable.' }));
+    return true;
+  }
   if (msg.type === 'WB_OVERLAY_GET_STATE') {
     const tabId = sender?.tab?.id;
-    const state = tabId && sender.frameId === 0 ? overlayStateByTab.get(tabId) : null;
+    const state = overlayRuns.stateForSender(sender);
     const shouldOpenOverlay = state?.openOverlay === true && !state?.handedOffToSidePanel;
     if (state && shouldOpenOverlay) state.openOverlay = false;
     sendResponse({
       ok: true,
-      running: !!(tabId && activeOverlayTabs.has(tabId)),
+      running: !!(state && activeOverlayTabs.has(tabId)),
+      researchCommands: overlayResearchCommands(),
+      prompts: state ? overlayRuns.currentPrompts(tabId) : [],
       requestId: state?.requestId || null,
       question: state?.question || '',
       mode: state?.mode || 'auto',
@@ -3614,6 +3683,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           question: t.question || '',
           answer: t.answer || '',
           error: t.error || '',
+          ...(t.sources?.length ? { sources: t.sources } : {}),
         }))
         : [],
       openOverlay: shouldOpenOverlay,
@@ -4294,7 +4364,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 });
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  if (msg.target !== 'background') return;
+  if (msg.target !== 'background' || /^WB_OVERLAY_/.test(msg.type)) return;
 
   handleMessage(msg, sender)
     .then(sendResponse)
@@ -4382,6 +4452,7 @@ async function activeInBrowserModels() {
 }
 
 async function handleMessage(msg, sender) {
+  if (msg.action === 'browser_proxy') return agent.browserProxy.handle(msg, sender);
   if (msg.action === 'guard_supervision_response') return handleGuardSupervisionResponse(msg, sender);
   if (msg.action === 'failure_recovery_response') return handleFailureRecoveryResponse(msg, sender);
   if (['chat_start', 'chat', 'chat_stream'].includes(msg.action)) assertChatRequestInput(msg);
@@ -4986,10 +5057,23 @@ async function handleMessage(msg, sender) {
         if (isWorkflowRun) {
           const workflow = await savedWorkflowStore.get(String(msg.workflowId || ''));
           if (!workflow) throw new Error('Saved workflow not found.');
+          let values = msg.workflowParameters;
+          if (detachedRunStarts.get(tabId)?.overlay) {
+            // Preflight is an earlier read. Check it again before any step
+            // runs, even if a required input is used only in a later step.
+            if (msg.workflowHandle) values = overlayReview.redeem(msg, sender, workflow);
+            if (msg.workflowUpdatedAt !== workflow.updatedAt || !values
+                || Object.keys(values).length !== workflow.parameters.length
+                || workflow.parameters.some(({ id, required, sensitive }) => (sensitive && !msg.workflowHandle) || !Object.hasOwn(values, id)
+                  || typeof values[id] !== 'string' || values[id].length > 10000
+                  || (required && !values[id]))) {
+              throw new Error('Check the saved workflow and its inputs, then run it again.');
+            }
+          }
           const replay = await agent.replaySavedWorkflow(
             tabId,
             workflow,
-            msg.workflowParameters && typeof msg.workflowParameters === 'object' ? msg.workflowParameters : {},
+            values && typeof values === 'object' ? values : {},
             publishUpdate,
             runOptions,
           );
@@ -5015,6 +5099,7 @@ async function handleMessage(msg, sender) {
             result = await agent.processMessage(tabId, replay.prompt, publishUpdate, 'act', [], {
               ...runOptions,
               preserveRichTextToolbarAudit: true,
+              savedWorkflowId: workflow.id,
             });
           }
         } else {

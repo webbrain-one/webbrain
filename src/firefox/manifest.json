@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "WebBrain",
-  "version": "58.2.0",
+  "version": "58.2.1",
   "description": "Open-source AI browser agent — chat with pages, automate tasks, multi-provider LLM support.",
   "permissions": [
     "activeTab",
@@ -25,6 +25,7 @@
     "search",
     "<all_urls>"
   ],
+  "optional_permissions": ["proxy", "webRequestBlocking"],
   "chrome_url_overrides": {
     "newtab": "newtab/index.html"
   },
@@ -176,7 +177,7 @@
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": ["none"],
-        "optional": ["personallyIdentifyingInfo", "authenticationInfo", "personalCommunications", "websiteContent", "technicalAndInteraction"]
+        "optional": ["personallyIdentifyingInfo", "authenticationInfo", "personalCommunications", "websiteContent", "technicalAndInteraction", "browsingActivity"]
       }
     }
   },
