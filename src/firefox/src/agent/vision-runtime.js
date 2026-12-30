@@ -14,6 +14,7 @@
 //   4. Only the current frame, its patches and zooms stay in the request;
 //      older images become short placeholders (_visionPruneImages).
 
+import { isXChatConversationUrl } from './adapters.js';
 import { redactSystemOneText } from './systemone-evidence.js';
 import { finishVisualClick, inspectVisualFrame, registerVisualFrame, registerVisualPatch } from './visual-training.js';
 import { resolveVisionMode, normalizeVisionModeSetting } from './vision-mode.js';
@@ -329,6 +330,27 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
       nativeChatPage: this._visionNativeChatPage?.(tabId) === true,
       uploadHandoff: snapshot?.uploadHandoff?.active === true,
     });
+  };
+
+  // Whole-thread plans keep tree tools for coverage. If both readers miss
+  // X Chat, let the normal budgeted post-batch capture show the model why.
+  // Page text cannot request a capture. Only consecutive, single-tool reads
+  // of this conversation can arm and consume the fallback, once per run.
+  proto._visionXChatFallback = function (tabId, name, result) {
+    const run = this._visionRunSnapshots?.get(tabId);
+    if (!run || run.xChatCaptureAttempted) return '';
+    const pending = run.xChatReadMiss;
+    run.xChatReadMiss = '';
+    if (name === 'chat_observe' && result?.reason === 'chat_root_unverified'
+        && isXChatConversationUrl(result.url)) {
+      run.xChatReadMiss = result.url;
+    }
+    if (!pending || name !== 'get_accessibility_tree' || result?.xChatTranscriptMissing !== true
+        || this._lastAxScopes.get(tabId)?.pageUrl !== pending
+        || this._visionRunState(tabId).reason !== 'complete_thread_read'
+        || !this.autoScreenshot || this.autoScreenshot === 'off' || !this._canTakeAutoScreenshot(tabId)) return '';
+    run.xChatCaptureAttempted = true;
+    return pending;
   };
 
   proto._visionToolOptions = function _visionToolOptions(tabId, mode) {

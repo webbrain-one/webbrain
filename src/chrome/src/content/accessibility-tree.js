@@ -226,7 +226,27 @@
     return null;
   }
 
+  // X mounts the conversation in an open shadow tree under main. Only enter
+  // the route app, never an arbitrary widget or a floating chat on a timeline.
+  // Rediscover it on each read because X replaces hosts during SPA navigation.
+  function xChatSurface() {
+    if (!/^https:\/\/(?:www\.)?(?:x|twitter)\.com$/.test(location.origin)) return null;
+    const id = /^\/i\/chat\/([a-zA-Z0-9_-]{1,128})\/?$/.exec(location.pathname)?.[1];
+    if (!id) return null;
+    const routes = new Map();
+    for (const host of document.querySelectorAll('main, main *')) {
+      if (!host.shadowRoot || host.closest('[inert]')) continue;
+      for (const route of host.shadowRoot.querySelectorAll('[data-xchat-root="route"]')) {
+        if (route.closest('[inert]') || isHiddenTreeNode(route)) continue;
+        if (routes.size) return { id, routes: new Map(), ambiguous: true };
+        routes.set(host, route);
+      }
+    }
+    return { id, routes };
+  }
+
   window.__wbSiteInteractions = Object.freeze({
+    xChatSurface,
     selectors: () => currentSiteInteractionConfig().rules.map(([selector]) => selector),
     describe: getSiteInteractionDescriptor,
     isInteractive: (el) => !!getSiteInteractionDescriptor(el),
@@ -428,7 +448,7 @@
         const ids = labelledby.trim().split(/\s+/);
         const parts = [];
         for (const id of ids) {
-          const ref = document.getElementById(id);
+          const ref = (el.getRootNode?.() || document).getElementById(id);
           if (ref) {
             const t = (ref.innerText || ref.textContent || '').trim();
             if (t) parts.push(t);
@@ -450,7 +470,7 @@
 
     if (el.id) {
       try {
-        const byFor = document.querySelector(`label[for="${CSS.escape(el.id)}"]`);
+        const byFor = (el.getRootNode?.() || document).querySelector(`label[for="${CSS.escape(el.id)}"]`);
         if (byFor && byFor.textContent && byFor.textContent.trim()) {
           return byFor.textContent.trim();
         }
@@ -887,6 +907,7 @@
     // A subtree requested by ref includes offscreen nodes as before.
     if (opts.filter !== 'all' && !opts.refId && !isInViewport(el)) return false;
     if (opts.filter !== 'all' && !isVisible(el)) return false;
+    if (opts.xChat && opts.filter !== 'all' && isHiddenTreeNode(el)) return false;
 
     if (opts.filter === 'interactive') return isInteractive(el);
 
@@ -901,6 +922,7 @@
       if (isInteractive(el)) return true;
       if (/^h[1-6]$/.test(el.tagName.toLowerCase())) return true;
       if (USEFUL_NON_INTERACTIVE_ROLES.has(role)) return true;
+      if (opts.xChat && el.matches('[role="log"][data-testid="dm-message-scroller"],[role="article"][data-dm-message-focus-target]')) return true;
       return false;
     }
 
@@ -1270,40 +1292,32 @@
   }
 
   // ── Walker ─────────────────────────────────────────────────────────────
-  function nodeHasWalkableChildren(el) {
-    if (!el) return false;
-    if (el.children && el.children.length) return true;
-    try {
-      return !!(window.__wbSiteInteractions.shouldPierceShadowRoots()
-        && el.shadowRoot
-        && el.shadowRoot.children
-        && el.shadowRoot.children.length);
-    } catch {
-      return false;
+  function shadowChildren(el, opts) {
+    if (opts.xChat) {
+      const route = opts.xChat.routes.get(el);
+      return route ? [route] : [];
     }
+    if (window.__wbSiteInteractions.shouldPierceShadowRoots() && el.shadowRoot) return el.shadowRoot.children;
+    return [];
   }
 
-  function pushWalkableChildren(el, stack) {
+  function pushWalkableChildren(el, stack, opts) {
     for (const child of el.children || []) stack.push(child);
-    try {
-      if (window.__wbSiteInteractions.shouldPierceShadowRoots() && el.shadowRoot) {
-        for (const child of el.shadowRoot.children || []) stack.push(child);
-      }
-    } catch {}
+    for (const child of shadowChildren(el, opts)) stack.push(child);
   }
 
   // depthTruncated is form-relevant: set it only if an omitted descendant
   // would have been included. Decorative wrappers at the depth cap stay silent.
   function omittedDescendantWouldBeIncluded(el, opts) {
     const stack = [];
-    pushWalkableChildren(el, stack);
+    pushWalkableChildren(el, stack, opts);
     while (stack.length) {
       const node = stack.pop();
       if (!node || !node.tagName) continue;
       if (opts._skipPrioritySet && opts._skipPrioritySet.has(node)) continue;
       if (opts._skipOverlaySet && opts._skipOverlaySet.has(node)) continue;
       if (shouldInclude(node, opts)) return true;
-      pushWalkableChildren(node, stack);
+      pushWalkableChildren(node, stack, opts);
     }
     return false;
   }
@@ -1346,20 +1360,15 @@
       }
     }
 
-    if (nodeHasWalkableChildren(el) && depth < opts.maxDepth) {
+    const shadow = shadowChildren(el, opts);
+    if (!el.children?.length && !shadow.length) return;
+    if (depth < opts.maxDepth) {
       const nextDepth = included ? depth + 1 : depth;
       for (const child of el.children || []) {
         walk(child, nextDepth, opts, lines);
       }
-      // Bilibili's current comment system is a hierarchy of open custom-
-      // element shadow roots. Traverse it here so the comment editor and
-      // Publish/Reply buttons receive the same stable ref_ids as light DOM.
-      if (window.__wbSiteInteractions.shouldPierceShadowRoots() && el.shadowRoot) {
-        for (const child of el.shadowRoot.children || []) {
-          walk(child, nextDepth, opts, lines);
-        }
-      }
-    } else if (nodeHasWalkableChildren(el) && omittedDescendantWouldBeIncluded(el, opts)) {
+      for (const child of shadow) walk(child, nextDepth, opts, lines);
+    } else if (omittedDescendantWouldBeIncluded(el, opts)) {
       opts.depthTruncated = true;
     }
   }
@@ -1437,6 +1446,7 @@
     // composer dialog is completely absent from the tree output and the
     // model falls back to blind coordinate clicks.
     const overlayRoots = [document];
+    if (opts.xChat) overlayRoots.push(...opts.xChat.routes.values());
     if (window.__wbSiteInteractions.shouldPierceShadowRoots()) {
       const collectShadowRoots = (root, depth) => {
         if (depth > 4) return;
@@ -1961,10 +1971,18 @@
                           : 6000;
       const opts = {
         filter: effFilter,
+        xChat: xChatSurface(),
         _onIncluded: collectJevControl,
         maxDepth: maxDepth != null ? maxDepth : defaultDepth,
         refId: refId || null,
       };
+      if (opts.xChat && !refId && effFilter !== 'interactive') {
+        const scopes = opts.xChat.routes.size ? [...opts.xChat.routes.values()] : [document];
+        const row = '[role="log"][data-testid="dm-message-scroller"] :is([data-dm-message-row], [data-testid^="message-"])';
+        if (!scopes.some(scope => Array.from(scope.querySelectorAll(row)).some(el => isVisible(el) && !isHiddenTreeNode(el)))) {
+          conversationMetadata.xChatTranscriptMissing = true;
+        }
+      }
       const effMaxChars = maxChars != null ? maxChars : defaultChars;
       const baseTreeScope = {
         filter: effFilter,

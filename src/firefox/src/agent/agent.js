@@ -99,7 +99,7 @@ import { buildGithubStargazerProgressItems } from './observers/github-stargazers
 import { analyzeMastodonPage, isMastodonPageUrl, mastodonHandoffInstruction, mastodonPageLabels, mastodonProgressGuard, mastodonTaskDomains } from './observers/mastodon.js';
 import { PROGRESS_ACTIONS, isProgressActionAllowed, isProgressIntentActive, normalizeProgressAction, normalizeProgressIntent } from './progress-intent.js';
 import { classifyCompletionForm, completionDoneBlock, completionPlainFinalBlock, completionPlainFinalPartial, consumeCompletionObservation, consumeCompletionObservationResult, changedRunTab, createCompletionInvariantState, didCompletionActionExecute, hasUnconsumedCompletionObservation, hasUnconsumedCompletionObservationResult, isCompletionActionTool, publicationDetailResource, publicationReplyParent, publicationResourceRecordRoot, recordCompletionToolResult } from './completion-invariant.js';
-import { findLastGmailResultPage, getActiveAdapter, getAdapterWorkflowRouting, getCarouselNavigationPolicy, getCarouselNavigationTarget, getGmailResultCountPolicy, getGmailResultPageUrl, getMessageRecipientGuardPolicy, isGmailChatRoute, parseCarouselSlideCount, parseGmailPaginationRange, resolveAdapterWorkflowJob, UNIVERSAL_PREAMBLE } from './adapters.js';
+import { findLastGmailResultPage, getActiveAdapter, isXChatConversationUrl, getAdapterWorkflowRouting, getCarouselNavigationPolicy, getCarouselNavigationTarget, getGmailResultCountPolicy, getGmailResultPageUrl, getMessageRecipientGuardPolicy, isGmailChatRoute, parseCarouselSlideCount, parseGmailPaginationRange, resolveAdapterWorkflowJob, UNIVERSAL_PREAMBLE } from './adapters.js';
 import { formatAdapterWorkflowExecutionPolicy } from './adapter-workflow.js';
 import {
   invalidateWorkflowInventoryCompleteness,
@@ -176,6 +176,7 @@ import {
   PLANNER_ALIGNMENT_RESPONSE_JSON_SCHEMA,
   buildPlannerIntentMessages,
   buildReadScopeMessages,
+  PARTICIPANT_READ_SCOPE,
   PLANNER_RESPONSE_JSON_SCHEMA,
   PLANNER_INTENT_RESPONSE_JSON_SCHEMA,
   READ_SCOPE_RESPONSE_JSON_SCHEMA,
@@ -14056,16 +14057,23 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     if ([...(this._pageFeedbackRuns?.get(tabId)?.events.values() || [])].some(event => event.kind === 'navigation' && event.frameId === 0)) return;
     if (!navNotices || navNotices.length === 0) return;
     const last = navNotices[navNotices.length - 1];
+    // Visiting a participant's profile may be an intended step. Retire
+    // controls from the previous page without discarding the rest of the task.
+    const fromXChat = isXChatConversationUrl(last.before) && getActiveAdapter(last.after)?.name === 'twitter';
     const noticeText =
       `[NAVIGATION OCCURRED — the page changed as a side effect of your last action.\n` +
       `  Was on: ${last.before}\n` +
       `  Now on: ${last.after}\n` +
       `  Triggered by: ${last.viaTool}\n` +
       `\n` +
-      `The previous page is GONE. Any plan you had for that page no longer applies. ` +
-      `DO NOT continue executing steps from the previous page's plan — those elements no longer exist. ` +
-      `STOP, inspect the auto_screenshot/visual context that follows this notice if present, then re-read the page/tree and call get_interactive_elements if needed to decide whether this new page is what you wanted, ` +
-      `and re-plan from scratch. If this navigation was unintended, navigate back with \`navigate({url: "${last.before}"})\` and try a more specific click.]`;
+      (fromXChat
+        ? `The chat's refs and coordinates are stale. Inspect the new page before acting. Keep the user's goal and verified progress. ` +
+          `If this is an intended profile visit, verify the exact handle and result, then return to the chat for any remaining targets. `
+        : `The previous page is GONE. Any plan you had for that page no longer applies. ` +
+          `DO NOT continue executing steps from the previous page's plan — those elements no longer exist. ` +
+          `STOP, inspect the auto_screenshot/visual context that follows this notice if present, then re-read the page/tree and call get_interactive_elements if needed to decide whether this new page is what you wanted, ` +
+          `and re-plan from scratch. `) +
+      `If this navigation was unintended, navigate back with \`navigate({url: "${last.before}"})\` and try a more specific click.]`;
     messages.push({ role: 'user', content: noticeText });
     onUpdate('warning', { message: 'Page navigated unexpectedly — agent notified.' });
   }
@@ -19748,8 +19756,11 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     // Auto-screenshot after state change. Capture if either the main
     // provider supports images, or a dedicated vision model is configured
     // to describe them.
-    const captureAfterBatch = didStateChange
-      && this._advanceAutoScreenshotBurst(tabId, autoScreenshotToolName);
+    const singleRead = toolCalls.length === 1 && allowedToolNames.has('inspect_viewport');
+    const xChatFallback = this._visionXChatFallback(tabId,
+      singleRead ? toolCalls[0].function.name : '', cancellationState.active?.result);
+    const captureAfterBatch = !!xChatFallback || (didStateChange
+      && this._advanceAutoScreenshotBurst(tabId, autoScreenshotToolName));
     const visionRoute = captureAfterBatch ? await this._resolveVisionRoute(tabId, provider) : null;
     if (visionRoute?.provider) {
       const lastTs = this.lastAutoScreenshotTs.get(tabId) || 0;
@@ -19759,6 +19770,11 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         // The toolbar preflight's capture is deliberately NOT reused here: it
         // is taken before dispatch, so it would show the model the page as it
         // was *before* its own edit.
+        if (xChatFallback && (this._checkAbort(tabId) || this._hasPendingSteering(tabId)
+            || await this._currentUrl(tabId) !== xChatFallback)) {
+          this._persist(tabId);
+          return { action: 'continue' };
+        }
         const shot = await this._captureBudgetedAutoScreenshot(tabId, { onUpdate, messages });
         if (shot) {
           this._recordVisionRouteTrace(tabId, visionRoute, shot, 'auto_screenshot');
@@ -29337,7 +29353,11 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       : (typeof enriched?.webbrainUserAuthoredText === 'string' && enriched.webbrainUserAuthoredText.trim()
         ? enriched.webbrainUserAuthoredText
         : (typeof enriched?.content === 'string' ? enriched.content : this._messageText(enriched?.content)));
-    const fast = await this._jevClassify(tabId, 'Choose how much conversation content the user explicitly requests reading.', { complete_thread: 'Entire conversation/thread', current_message: 'Current message only', visible_page: 'Visible page', none: 'No reading required' }, { task: taskText, url: tabUrl, title: tabTitle });
+    const fast = await this._jevClassify(tabId,
+      'Choose how much conversation content the user explicitly requests reading. ' + PARTICIPANT_READ_SCOPE,
+      { complete_thread: 'Full conversation history', current_message: 'Current message only',
+        visible_page: 'Visible page or member list', none: 'No reading required' },
+      { task: taskText, url: tabUrl, title: tabTitle });
     if (fast) { this._armReadCompletenessFromPlan(tabId, { request_kind: 'execute', read_scope: fast }); return { proceed: true, readScope: fast }; }
     const messages = buildReadScopeMessages(enriched, tabUrl, tabTitle, historyDigest, {
       noThink: this._plannerPrefersNoThinkPrompt(provider),

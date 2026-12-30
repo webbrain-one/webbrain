@@ -5,6 +5,21 @@ observation requires a conversation identity, an available composer and a
 separate semantic transcript. Native adapters add specific, bounded DOM readers;
 they do not authenticate, authorize messages or establish resolution evidence.
 
+On an X Chat conversation route, the reader looks under `main` for a single
+open X Chat shadow tree. A visible conversation panel, message log and composer
+must agree. The reader uses the mounted message rows and their own sender
+labels, excluding quoted authors. It issues no composer reference or permission
+to send. Retained rows from a previously observed conversation are rejected
+when the route changes.
+
+Current group membership comes from the member list (`visible_page`). Finding
+everyone who posted requires history (`complete_thread`). The mounted rows of
+a virtualized chat can omit older messages. When both `chat_observe` and the
+next page tree miss the conversation, Vision Auto can use one budgeted
+screenshot of that same conversation during a full-thread read. An empty
+tree or a screenshot cannot satisfy whole-thread coverage. The browser
+regression in `test/native-x-chat.mjs` uses an intercepted synthetic page.
+
 Telegram WebA and WebK main conversations with numeric peer routes have native
 readers. WebA binds its header avatar's peer ID and transcript `data-list-key`
 (`peer_-1_thread`) to the route; WebK additionally checks the native header,
