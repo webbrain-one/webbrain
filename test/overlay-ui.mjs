@@ -501,6 +501,21 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     assert.deepEqual(errors, []);
   });
 
+  test(`${build}: floating citations keep title labels but show the exact DOI from a matching OpenAlex target`, async t => {
+    const { page, errors, submit } = await openInlineChat(t);
+    await submit('/lit vision transformers');
+    const url = 'https://doi.org/10.1109/cvpr52688.2022.01179';
+    const other = 'https://doi.org/10.1234/other';
+    const content = '[10.1109/CVPR.2022.01179](' + url + ') [Scaling](' + url + ') [10.1234/alias](' + other + ')';
+    const sources = [{ url, title: 'Scaling Vision Transformers', access: 'abstract-only' }];
+    await page.evaluate(reply => window.finish(reply), { ok: true, content, sources });
+    await page.clock.runFor(32);
+    const links = await page.evaluate(() => Array.from(window.overlayRoot.querySelectorAll('.wb-turn-block a'),
+      a => [a.textContent, a.href]));
+    assert.deepEqual(links, [['10.1109/cvpr52688.2022.01179', url], ['Scaling', url], ['10.1234/alias', other]]);
+    assert.deepEqual(errors, []);
+  });
+
   test(`${build}: plan review and clarification choices belong to the active floating chat`, async t => {
     const { page, send, errors, submit, focus, choose, messages, body, stage } = await openInlineChat(t);
     await submit('/act check this page');

@@ -5226,7 +5226,18 @@
     if (!Array.isArray(sources) || !sources.length) return;
     const list = document.createElement('ol');
     const references = document.createElement('ol');
-    const linked = new Set(Array.from(parent.querySelectorAll('.wb-turn-answer a'), a => a.href.toLowerCase()));
+    const linked = new Set();
+    for (const a of parent.querySelectorAll('.wb-turn-answer a')) {
+      const href = a.href.toLowerCase();
+      linked.add(href);
+      // A model can abbreviate a DOI in the link label while keeping the
+      // correct target. Only repair identifier labels backed by OpenAlex.
+      const label = a.textContent.trim();
+      if (!/^10\.\d{4,9}\/\S+$/i.test(label) || !href.startsWith('https://doi.org/')
+          || href === 'https://doi.org/' + label.toLowerCase()) continue;
+      const work = sources.find(row => row?.access && typeof row.url === 'string' && row.url.toLowerCase() === href);
+      if (work) a.textContent = work.url.slice('https://doi.org/'.length);
+    }
     for (const row of sources) {
       if (typeof row?.url !== 'string' || !/^https?:\/\/[^\s\\]+$/i.test(row.url)) continue;
       let url;
