@@ -153,6 +153,8 @@ test('literature search stays independent of the active tab and bounds each kind
     assert.match(action.prompt, /\[exact title\]\(exact DOI URL\)/);
     assert.match(action.prompt, /abstract_excerpt abstract-only/);
     assert.match(action.prompt, /metadata-only leads citation-only/);
+    assert.match(action.prompt, /HTTP 429\), switch directly to https:\/\/api\.crossref\.org/);
+    assert.match(action.prompt, /For Crossref results, link each exact title to the supplied DOI URL/);
     assert.match(action.prompt, /Never guess dates/);
     assert.match(action.prompt, /year and DOI against the SAME record/);
     assert.match(action.prompt, /verify once at https:\/\/api\.openalex\.org\/works\/<W-id>/);

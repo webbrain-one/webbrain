@@ -81,6 +81,50 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     ]) assert.equal(compact({ ...raw, ...changed }).openAlex, undefined);
   });
 
+  test(build + ' Crossref fallback keeps only complete metadata-only DOI references through replay', async t => {
+    const url = 'https://api.crossref.org/works?query.bibliographic=private-query&rows=5&select=DOI,title,author,URL,published';
+    const items = Array.from({ length: 5 }, (_, i) => ({
+      DOI: '10.1109/Access.2022.' + i, title: ['Speech recognition ' + i],
+      URL: 'https://elsewhere.org/private', published: { 'date-parts': [[2022, 8]] },
+      author: [{ given: 'First', family: 'Author', affiliation: [{ name: 'Private '.repeat(300) }] },
+        { name: 'Institute' }, { family: 'Third' }],
+    }));
+    const data = { status: 'ok', 'message-type': 'work-list', message: { 'total-results': 1234, items } };
+    t.mock.method(globalThis, 'fetch', async url => Object.defineProperty(Response.json(data), 'url', { value: String(url) }));
+    const load = (link = url) => fetchUrl(link, {}, { literatureSearch: true });
+    const compact = result => compactRunUiData('tool_result', { name: 'fetch_url', result });
+    const raw = await load();
+    assert.equal(raw.hasMore, false);
+    const view = JSON.parse(raw.json);
+    assert.equal(view.count, 1234);
+    assert.equal(view.results.length, 5);
+    assert.deepEqual(view.results[0], {
+      title: 'Speech recognition 0', publication_year: 2022, authors: [{ name: 'First Author' }, { name: 'Institute' }],
+      more_authors: 1, doi: 'https://doi.org/' + items[0].DOI, access: 'metadata-only',
+    });
+    assert.doesNotMatch(raw.json, /elsewhere|private/i);
+    const expected = items.map(work => ({ url: 'https://doi.org/' + work.DOI, title: work.title[0], access: 'metadata-only' }));
+    const event = compact(raw);
+    assert.deepEqual(event, { name: 'fetch_url', result: { success: true }, crossref: expected });
+    assert.deepEqual(compactRunUiData('tool_result', event), event);
+    const untrusted = [ ...expected, { ...expected[0], access: 'abstract-only' },
+      { ...expected[0], url: 'https://openalex.org/W123' }, { ...expected[0], url: 'https://doi.org/10.1109/test?key=private' } ];
+    assert.deepEqual(compactRunUiData('tool_result', { ...event, crossref: untrusted }), event);
+    assert.deepEqual(compact(await load(url.replace('query.bibliographic', 'query.author'))), event);
+    assert.equal(compact(await fetchUrl(url)).crossref, undefined);
+    for (const change of [
+      { status: 429 }, { error: 'denied' }, { success: false }, { truncated: true }, { hasMore: true }, { offset: 10 },
+      { url: url.replace('api.crossref.org', 'api.crossref.org.invalid') }, { url: url.replace('/works?', '/other?') },
+      { url: url.replace('query.bibliographic', 'unknown') }, { url: 'https://example.org/' },
+    ]) assert.equal(compact({ ...raw, ...change }).crossref, undefined);
+    for (const DOI of ['https://doi.org/10.1234/abc', '10.1234/../private', '10.1234/test#page=2', '10.1234/' + 'a'.repeat(257)]) {
+      items[0].DOI = DOI;
+      assert.deepEqual(compact(await load()).crossref, expected.slice(1));
+    }
+    data.status = 'failed';
+    assert.equal(compact(await load()).crossref, undefined);
+  });
+
   test(build + ' shows actual reads in a collapsible list with working copy actions after restore', async t => {
     const browser = await engine.launch();
     t.after(() => browser.close());
@@ -128,6 +172,9 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       log('tool_result', { name: 'done', result: { success: true, url: 'https://made-up.org/' } });
       answer.dataset.literatureSearch = 'true';
       for (let i = 0; i < 2; i++) log('tool_result', { name: 'fetch_url', result: { success: true }, openAlex: refs });
+      log('tool_result', { name: 'fetch_url', result: { success: true }, crossref: [
+        { url: 'https://doi.org/10.5220/0012396300003654', title: 'Speech recognition', access: 'metadata-only' },
+      ] });
       thread.innerHTML = thread.innerHTML;
     }, refs);
     const excerpts = page.locator('.paper-excerpts');
@@ -142,7 +189,12 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await records.locator('summary').press('Enter');
     assert.deepEqual(await records.locator('a').evaluateAll(links => links.map(a => a.href)), refs.map(r => r.url));
     assert.match(await records.innerText(), /A Survey on Vision Transformer.*abstract-only/);
-    const details = page.locator('details.research-sources:not(.openalex)');
+    const fallback = page.locator('details.research-sources.crossref');
+    assert.match(await fallback.locator('summary').innerText(), /Crossref \(1\)/);
+    await fallback.locator('summary').press('Enter');
+    assert.equal(await fallback.locator('a').getAttribute('href'), 'https://doi.org/10.5220/0012396300003654');
+    assert.match(await fallback.innerText(), /Speech recognition.*metadata-only/);
+    const details = page.locator('details.research-sources:not(.openalex,.crossref)');
     assert.match(await details.locator('summary').innerText(), /\(3\)/);
     await details.locator('summary').press('Enter');
     assert.deepEqual(await details.locator('a').allTextContents(), [

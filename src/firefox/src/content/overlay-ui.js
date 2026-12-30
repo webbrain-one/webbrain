@@ -5658,13 +5658,14 @@
   function appendResearchSources(parent, sources) {
     if (!Array.isArray(sources) || !sources.length) return;
     const list = document.createElement('ol');
-    const references = document.createElement('ol');
+    const openAlex = document.createElement('ol');
+    const crossref = document.createElement('ol');
     const linked = new Set();
     for (const a of parent.querySelectorAll('.wb-turn-answer a')) {
       const href = a.href.toLowerCase();
       linked.add(href);
       // A model can abbreviate a DOI in the link label while keeping the
-      // correct target. Only repair identifier labels backed by OpenAlex.
+      // correct target. Only repair labels backed by a retrieved record.
       const label = a.textContent.trim();
       if (!/^10\.\d{4,9}\/\S+$/i.test(label) || !href.startsWith('https://doi.org/')
           || href === 'https://doi.org/' + label.toLowerCase()) continue;
@@ -5677,10 +5678,13 @@
       try { url = new URL(row.url); } catch { continue; }
       if (url.username || url.password || url.port) continue;
       const item = document.createElement('li');
+      let destination = list;
       if (row.access) {
         if (!['abstract-only', 'metadata-only'].includes(row.access)
-            || !/^https:\/\/(?:doi\.org\/10\.\d{4,9}\/[-._;()/:a-z0-9]+|openalex\.org\/W\d+)$/i.test(url.href)
+            || !/^https:\/\/(?:doi\.org\/10\.\d{4,9}\/[-._;()/:a-z0-9]{1,256}|openalex\.org\/W\d+)$/i.test(url.href)
             || linked.has(url.href.toLowerCase())) continue;
+        if (row.index === 'Crossref' && (row.access !== 'metadata-only' || url.href !== row.url || url.hostname !== 'doi.org')) continue;
+        destination = row.index === 'Crossref' ? crossref : openAlex;
         linked.add(url.href.toLowerCase());
         if (row.title) item.append(row.title + ' — ');
       }
@@ -5689,9 +5693,9 @@
         appendExcerptLinks(parent, url, row.evidencePages);
       }
       if (row.access) item.append(' (' + row.access + ')');
-      (row.access ? references : list).appendChild(item);
+      destination.appendChild(item);
     }
-    for (const [items, label] of [[references, 'OpenAlex references'], [list, 'Public sources opened']]) {
+    for (const [items, label] of [[openAlex, 'OpenAlex references'], [crossref, 'Crossref references'], [list, 'Public sources opened']]) {
       if (!items.childElementCount) continue;
       const details = element('details', 'wb-research-sources');
       details.append(element('summary', '', label + ' (' + items.childElementCount + ')'), items);

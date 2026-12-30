@@ -151,8 +151,8 @@ When WebBrain extracts sections from an arXiv PDF, **PDF excerpts** links
 each section to its physical PDF page in floating chat and the side panel.
 Sections on the same page share a link. These links come from the PDF
 reader and remain available when the model omits page numbers. The list
-shows the excerpts supplied to the model. It does not certify a full read
-or verify the model’s interpretation.
+shows the excerpts supplied to the model. Only the listed pages contributed
+those excerpts. Use the links to check the model’s interpretation.
 
 For `--compare` and `--audit`, use a public HTTP or HTTPS link. Remove
 credentials, tracking parameters and temporary access tokens. Keep identifiers
@@ -168,7 +168,9 @@ then falls back to a cited claim in the paper. No page number is needed.
 On arXiv, WebBrain looks for matching numbered citations in the PDF and
 checks the bibliography for an arXiv identifier. When it finds one clear
 match, it can request the cited PDF, preserving the version in the reference.
-It shows the model excerpts with page numbers. These are candidate passages,
+For a citation in prose, WebBrain highlights the sentence containing the
+citation for the model when it can isolate that sentence. It also provides
+the surrounding text and page numbers. These are candidate passages,
 and a verdict still requires comparing the conditions and results.
 Scanned documents, missing references and ambiguous versions can leave the
 check inconclusive. You can also select a
@@ -208,6 +210,10 @@ In floating chat, expand **OpenAlex references** below the reply to find
 links missing from the answer. WebBrain uses the DOI returned by OpenAlex
 or links to the OpenAlex record when a usable DOI is unavailable.
 A link to an open-access PDF does not mean the model has read it.
+
+If OpenAlex is unavailable, `/lit` can search Crossref. These records are
+**metadata-only**. Expand **Crossref references** in floating chat to find
+DOI links that the answer omitted.
 
 | Command | What the prompt asks for |
 |---------|--------------------------|

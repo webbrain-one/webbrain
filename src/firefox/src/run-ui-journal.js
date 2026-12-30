@@ -1,4 +1,4 @@
-import { openAlexReferences } from './network/literature-records.js';
+import { literatureReferences } from './network/literature-records.js';
 import { validatedEvidencePages } from './agent/paper-evidence.js';
 
 export const RUN_UI_EVENT_LIMIT = 256;
@@ -137,13 +137,13 @@ export function compactRunUiData(type, data) {
     const result = compactRunUiToolResult(data.result, data.name);
     const evidencePages = validatedEvidencePages(data);
     if (located || evidencePages.length) result.totalPages = data.result.totalPages;
-    const references = data.name === 'fetch_url' ? openAlexReferences(data.result, data.openAlex) : [];
+    const references = data.name === 'fetch_url' ? literatureReferences(data) : {};
     return {
       name: data.name,
       ...(data.parallel === true && data.callId ? { parallel: true, callId: data.callId } : {}),
       ...(located ? { evidencePage: data.evidencePage } : {}),
       ...(evidencePages.length ? { evidencePages } : {}),
-      ...(references.length ? { openAlex: references } : {}),
+      ...references,
       result,
     };
   }
