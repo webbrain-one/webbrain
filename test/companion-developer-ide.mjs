@@ -63,7 +63,9 @@ test('Companion installs Pi Web only on opt-in and waits for an explicit open re
   const text = await region.innerText();
   assert.match(text, /for your account \(about 600 MB\)/);
   assert.match(text, /downloads a private copy of Node\.js and npm/);
-  assert.match(text, /local Pi settings and sessions/);
+  assert.match(text, /Models sync automatically under the WebBrain Companion provider/);
+  assert.match(text, /New chats use Compass by default when available/);
+  assert.match(text, /separate profile keeps your personal Pi settings and sessions unchanged/);
   assert.match(text, /read and edit files and run commands/);
   assert.match(text, /Other apps on this computer can reach Pi Web/);
   assert.match(text, /tray menu/);
@@ -74,7 +76,7 @@ test('Companion installs Pi Web only on opt-in and waits for an explicit open re
   assert.ok(await button('Cancel').isEnabled());
   assert.equal(await button('Open in browser').count(), 0);
   await update({ phase: 'ready' });
-  assert.match(await region.innerText(), /keeps Pi Web installed/);
+  assert.match(await region.innerText(), /keeps Pi Web installed and preserves its profile and sessions/);
   assert.match(await region.getByRole('status').innerText(), /Ready · 1\.2\.3/);
   assert.deepEqual(await posts(), ['enable']);
   await button('Open in browser').click();
@@ -96,6 +98,10 @@ test('Companion installs Pi Web only on opt-in and waits for an explicit open re
 
 test('Companion translates IDE errors, retries and cancels setup in Turkish', async t => {
   const { page, region, toggle, button, update, posts } = await settings(t, 'tr');
+  const text = await region.innerText();
+  assert.match(text, /WebBrain Companion sağlayıcısı altında otomatik olarak eşitlenir/);
+  assert.match(text, /Compass kullanılabiliyorsa yeni sohbetlerde varsayılan model olur/);
+  assert.match(text, /Kişisel Pi ayarların ve oturumların değişmez/);
   await page.evaluate(() => { window.failure = 'Developer IDE is busy'; });
   await toggle.click();
   await page.locator('#toast').waitFor();
@@ -104,6 +110,8 @@ test('Companion translates IDE errors, retries and cancels setup in Turkish', as
   await page.evaluate(() => { window.failure = ''; });
   await update({ enabled: true, phase: 'error', error: 'Could not install Pi Web' });
   assert.equal(await region.getByRole('alert').innerText(), 'Pi Web kurulamadı.');
+  await update({ error: 'Could not sync Companion models with Pi Web' });
+  assert.equal(await region.getByRole('alert').innerText(), 'Companion modelleri Pi Web ile eşitlenemedi.');
   await update({ error: '<img src=x> failed' });
   assert.equal(await region.getByRole('alert').innerText(), '<img src=x> failed');
   assert.equal(await region.locator('img').count(), 0);

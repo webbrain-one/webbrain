@@ -207,9 +207,10 @@
       language: "Language",
       ideTitle: "Developer IDE",
       ideEnable: "Enable Pi Web",
-      ideSetup: "Installs Pi Web for your account (about 600 MB) and adds it to the tray menu. If needed, Companion also downloads a private copy of Node.js and npm.",
-      ideAccess: "Pi Web uses your local Pi settings and sessions. Its agent can read and edit files and run commands. Other apps on this computer can reach Pi Web while it runs.",
-      ideTray: "Choose Developer IDE from the tray menu to open Pi Web in your browser. Turning it off keeps Pi Web installed and preserves your sessions.",
+      ideSetup: "Installs Pi Web for your account (about 600 MB) and adds it to the tray menu. Companion downloads a private copy of Node.js and npm if needed.",
+      ideModels: "Models sync automatically under the WebBrain Companion provider. New chats use Compass by default when available.",
+      ideAccess: "A separate profile keeps your personal Pi settings and sessions unchanged. The agent can read and edit files and run commands. Other apps on this computer can reach Pi Web while it runs.",
+      ideTray: "Open Developer IDE from the tray menu. Turning it off keeps Pi Web installed and preserves its profile and sessions.",
       ideStarting: "Starting Pi Web…",
       ideOpen: "Open in browser",
       ideError: "Pi Web is unavailable.",
@@ -470,9 +471,10 @@
       language: "Dil",
       ideTitle: "Developer IDE",
       ideEnable: "Pi Web’i etkinleştir",
-      ideSetup: "Pi Web yalnızca bu hesaba kurulur (yaklaşık 600 MB) ve sistem tepsisi menüsüne eklenir. Gerekirse Companion kendine özel bir Node.js ve npm kopyası da indirir.",
-      ideAccess: "Pi Web yerel Pi ayarlarını ve oturumlarını kullanır. Ajan dosyaları okuyup düzenleyebilir ve komut çalıştırabilir. Pi Web açıkken bu bilgisayardaki diğer uygulamalar da ona erişebilir.",
-      ideTray: "Pi Web’i tarayıcıda açmak için sistem tepsisi menüsünden Developer IDE’yi seç. Bu ayarı kapattığında Pi Web kurulu kalır ve oturumların korunur.",
+      ideSetup: "Pi Web bu hesaba kurulur (yaklaşık 600 MB) ve sistem tepsisi menüsüne eklenir. Gerekirse Companion kendi Node.js ve npm kopyasını indirir.",
+      ideModels: "Modeller WebBrain Companion sağlayıcısı altında otomatik olarak eşitlenir. Compass kullanılabiliyorsa yeni sohbetlerde varsayılan model olur.",
+      ideAccess: "Pi Web ayrı bir profil kullanır. Kişisel Pi ayarların ve oturumların değişmez. Ajan dosyaları okuyup düzenleyebilir ve komut çalıştırabilir. Pi Web açıkken bu bilgisayardaki diğer uygulamalar da ona erişebilir.",
+      ideTray: "Developer IDE’yi sistem tepsisi menüsünden açabilirsin. Bu ayarı kapattığında Pi Web kurulu kalır, profili ve oturumları korunur.",
       ideStarting: "Pi Web başlatılıyor…",
       ideOpen: "Tarayıcıda aç",
       ideError: "Pi Web kullanılamıyor.",
@@ -551,6 +553,7 @@
   const STEP_TR = [
     [/^Developer IDE needs Node\.js 22\.19 or later and npm$/, () => "Developer IDE için Node.js 22.19 veya üzeri ve npm gerekir."],
     [/^Could not install Pi Web$/, () => "Pi Web kurulamadı."],
+    [/^Could not sync Companion models with Pi Web$/, () => "Companion modelleri Pi Web ile eşitlenemedi."],
     [/^Could not start Pi Web$/, () => "Pi Web başlatılamadı."],
     [/^Could not open the browser$/, () => "Tarayıcı açılamadı."],
     [/^Pi Web stopped unexpectedly$/, () => "Pi Web beklenmedik şekilde durdu."],
@@ -1446,9 +1449,10 @@
     return `<section id="developer-ide" aria-labelledby="ide-heading">
       <h4 id="ide-heading">${t("ideTitle")}</h4>
       <div class="opts">
-        <label class="toggle"><input type="checkbox" data-change="developer-ide" aria-describedby="ide-help ide-access"
+        <label class="toggle"><input type="checkbox" data-change="developer-ide" aria-describedby="ide-help ide-models ide-access"
           ${enabled ? "checked" : ""} ${ui.ideBusy || phase === "stopping" ? "disabled" : ""}>${t("ideEnable")}</label>
         <p class="sheet-note" id="ide-help">${t(installed ? "ideTray" : "ideSetup")}</p>
+        <p class="sheet-note" id="ide-models">${t("ideModels")}</p>
         <p class="sheet-note" id="ide-access">${t("ideAccess")}</p>
         ${phase === "error" || ide.error ? `<div class="error-box" role="alert">${esc(goText(ide.error) || t("ideError"))}</div>` : ""}
         ${status || phase === "error" ? `<div class="ide-actions">

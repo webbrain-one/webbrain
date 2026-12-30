@@ -31,7 +31,7 @@ process.stdin.resume();
 require(process.argv[1]);
 `
 
-// Keep the desktop user's Pi profile and shell tools, without forwarding
+// Keep the desktop user's shell tools, without forwarding
 // Companion secrets, Node preloads or settings that broaden browser access.
 func serverEnv(node string) []string {
 	var env []string
@@ -40,7 +40,7 @@ func serverEnv(node string) []string {
 		"TEMP", "TMP", "TMPDIR", "APPDATA", "LOCALAPPDATA", "SystemRoot", "WINDIR", "COMSPEC", "PATHEXT",
 		"ProgramFiles", "ProgramFiles(x86)", "ProgramData", "HOMEDRIVE", "HOMEPATH", "SYSTEMDRIVE",
 		"XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_RUNTIME_DIR", "DISPLAY", "WAYLAND_DISPLAY",
-		"SSH_AUTH_SOCK", "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "PI_CODING_AGENT_DIR", "PI_WEB_PASSWORD",
+		"SSH_AUTH_SOCK", "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "PI_WEB_PASSWORD",
 	} {
 		if v, ok := os.LookupEnv(key); ok {
 			env = append(env, key+"="+v)
@@ -105,6 +105,12 @@ func (m *Manager) runServer(ctx context.Context, root string, reopen <-chan stru
 	if err != nil {
 		return err
 	}
+	// Keep sessions and Pi configuration in a dedicated, version-independent
+	// profile. Never write to or inherit the user's personal Pi directory.
+	var models catalog
+	if err := models.sync(ctx, m); err != nil {
+		return err
+	}
 	// Generate the destination locally. Never open a URL supplied by a process
 	// or another server already listening at the upstream default port.
 	listener, err := net.Listen("tcp4", "127.0.0.1:0")
@@ -118,7 +124,7 @@ func (m *Manager) runServer(ctx context.Context, root string, reopen <-chan stru
 	defer kill()
 	cmd := osutil.CommandContext(force, node, "-e", launch, entry, "--hostname", "127.0.0.1", "--port", port, "--no-open")
 	cmd.Dir = filepath.Dir(entry)
-	cmd.Env = serverEnv(node)
+	cmd.Env = append(serverEnv(node), "PI_CODING_AGENT_DIR="+m.profile)
 	out := &readyOutput{ready: make(chan struct{})}
 	cmd.Stdout = out
 	pipe, err := cmd.StdinPipe()
@@ -172,28 +178,39 @@ func (m *Manager) runServer(ctx context.Context, root string, reopen <-chan stru
 	if err := started(); err != nil {
 		return err
 	}
+	refresh := time.NewTicker(10 * time.Second)
+	defer refresh.Stop()
+	var syncErr, openErr error
 	for {
 		select {
 		case <-ctx.Done():
 			return ctx.Err()
 		case <-exited:
 			return errExit
+		case <-refresh.C:
+			syncErr = models.sync(ctx, m)
 		case <-reopen:
-			// An unresponsive page or a failed browser handoff must not
-			// terminate an existing session and its running tasks.
-			message := ""
+			// A failed refresh or browser handoff must not interrupt active work.
+			syncErr = models.sync(ctx, m)
+			openErr = nil
 			if !serving(ctx, url) || ctx.Err() != nil || m.browser(url) != nil {
-				message = errBrowser.Error()
+				openErr = errBrowser
 			}
-			m.mu.Lock()
-			changed := ctx.Err() == nil && m.state.Error != message
-			if changed {
-				m.state.Error = message
-			}
-			m.mu.Unlock()
-			if changed {
-				m.changed()
-			}
+		}
+		message := ""
+		if openErr != nil {
+			message = openErr.Error()
+		} else if syncErr != nil {
+			message = syncErr.Error()
+		}
+		m.mu.Lock()
+		changed := ctx.Err() == nil && m.state.Error != message
+		if changed {
+			m.state.Error = message
+		}
+		m.mu.Unlock()
+		if changed {
+			m.changed()
 		}
 	}
 }

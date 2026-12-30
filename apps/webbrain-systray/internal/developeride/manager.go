@@ -40,6 +40,8 @@ type Manager struct {
 	parent  context.Context
 	store   *settings.Store
 	root    string
+	profile string
+	models  ModelSource
 	changed func()
 	state   Status
 	active  *operation
@@ -48,9 +50,10 @@ type Manager struct {
 	browser func(string) error
 }
 
-func New(ctx context.Context, store *settings.Store, changed func()) *Manager {
+func New(ctx context.Context, store *settings.Store, changed func(), models ModelSource) *Manager {
 	root, _ := filepath.Abs(filepath.Join(paths.Runtimes(), "developer-ide"))
-	m := &Manager{parent: ctx, root: root, store: store, changed: changed, install: install, browser: osutil.OpenURL}
+	profile, _ := filepath.Abs(filepath.Join(paths.Data(), "developer-ide", "agent"))
+	m := &Manager{parent: ctx, root: root, profile: profile, models: models, store: store, changed: changed, install: install, browser: osutil.OpenURL}
 	m.serve = m.runServer
 	m.state = Status{Version: Version, Phase: "off", Enabled: store.Get().DeveloperIDE,
 		Available: (runtime.GOARCH == "amd64" || runtime.GOARCH == "arm64") && (runtime.GOOS == "darwin" || runtime.GOOS == "windows" || runtime.GOOS == "linux")}

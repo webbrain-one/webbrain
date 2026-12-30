@@ -128,8 +128,23 @@ func New(version string, store *settings.Store) *App {
 	a.Local = localmodel.NewManager(store, a.registerLocal, a.changed)
 	a.D1 = d1.NewManager(store, a.changed)
 	a.Speech = speech.New(a.ctx, a.changed)
-	a.IDE = developeride.New(a.ctx, store, a.changed)
+	a.IDE = developeride.New(a.ctx, store, a.changed, a.ideModels)
 	return a
+}
+
+// Use the same published catalog as a native /v1 client. A restart can
+// replace the listener during discovery. Never pair it with stale model IDs.
+func (a *App) ideModels(ctx context.Context) (int, []string, error) {
+	m := a.Proxy.Mgmt()
+	port := a.Proxy.Port()
+	if m == nil || port == 0 {
+		return 0, nil, errors.New("Companion proxy is offline")
+	}
+	ids, err := m.Models(ctx)
+	if m != a.Proxy.Mgmt() || port != a.Proxy.Port() {
+		return 0, nil, errors.New("Companion proxy restarted")
+	}
+	return port, ids, err
 }
 
 func (a *App) registerLocal(local []core.LocalUpstream) error {

@@ -161,12 +161,29 @@ verifies the Pi Web 0.26.1 archive and installs it under
 and npm are unavailable, it downloads a verified private Node.js 24.24.0
 runtime there. This works on x64 and arm64 builds for macOS, Windows and Linux.
 
-Pi Web uses your local Pi settings and sessions. Its coding agent can read
-and edit files and run commands as you. The server listens on a temporary
-`127.0.0.1` port even when Companion allows network clients. Other local
-apps can reach it. Pi Web requires a password if you set `PI_WEB_PASSWORD`
-in Companion's environment. Configure your model provider in Pi. Companion
-doesn't pass its API keys to the IDE.
+Open the model picker and look under **WebBrain Companion**. It lists
+the models published by Companion's local `/v1/models`, including active
+subscriptions and running local models. No extra login or API key is needed.
+Provider permissions, quotas and tool support still apply. Some models in
+the catalog, such as image generators, cannot run a coding session.
+
+When Companion serves **WebBrain Compass**, new chats default to `compass`.
+You can pick another model for a chat, including `compass-max`. Compass
+sharing requires a paid plan, **Serve WebBrain Compass** enabled and network
+sharing off. Enabling the IDE leaves those settings unchanged.
+
+Companion checks the catalog when you open the IDE and every 10 seconds
+while it runs. Pi Web caches a project's picker for up to a minute. Reload
+an already open tab after that if you still see the old list. Changes don't
+switch the model in an active chat.
+
+Companion keeps a separate Pi profile in `developer-ide/agent` under its
+data directory. Personal Pi settings and sessions stay separate. Companion
+manages the `webbrain-companion` provider in this profile and keeps account
+credentials in its own proxy. Pi Web's agent can read and edit files and run
+commands as you. Its server listens on a temporary `127.0.0.1` port even
+when Companion allows network clients. Other local apps can reach it.
+Set `PI_WEB_PASSWORD` in Companion's environment to require a password.
 
 ## Offline dictation
 

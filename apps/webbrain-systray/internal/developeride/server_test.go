@@ -3,12 +3,14 @@ package developeride
 import (
 	"context"
 	"crypto/rand"
+	"encoding/json"
 	"io"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -18,7 +20,7 @@ import (
 )
 
 func TestLaunchEnvironment(t *testing.T) {
-	for _, key := range []string{"NODE_OPTIONS", "NODE_PATH", "NPM_TOKEN", "PI_WEB_FRAME_ANCESTORS", "PI_WEB_ALLOWED_HOSTS", "PI_WEB_HOSTNAME", "WBC_HOME", "OPENAI_API_KEY", "PORT"} {
+	for _, key := range []string{"NODE_OPTIONS", "NODE_PATH", "NPM_TOKEN", "PI_WEB_FRAME_ANCESTORS", "PI_WEB_ALLOWED_HOSTS", "PI_WEB_HOSTNAME", "WBC_HOME", "OPENAI_API_KEY", "PI_CODING_AGENT_DIR", "PORT"} {
 		t.Setenv(key, "do-not-inherit")
 	}
 	t.Setenv("PI_WEB_PASSWORD", "protected")
@@ -95,7 +97,13 @@ func TestPiWebManagedSession(t *testing.T) {
 	}
 	ctx, cancel := context.WithTimeout(t.Context(), 4*time.Minute)
 	defer cancel()
-	m := New(ctx, store, func() {})
+	var swapped atomic.Bool
+	m := New(ctx, store, func() {}, func(ctx context.Context) (int, []string, error) {
+		if swapped.Load() {
+			return 8339, []string{"new-subscription"}, nil
+		}
+		return testModels(ctx)
+	})
 	defer m.Shutdown()
 	opened := make(chan string, 2)
 	var reject atomic.Bool
@@ -175,7 +183,7 @@ func TestPiWebManagedSession(t *testing.T) {
 	if serving(ctx, raw) || !store.Get().DeveloperIDE {
 		t.Fatal("stop did not release server and preserve opt-in")
 	}
-	m2 := New(ctx, store, func() {})
+	m2 := New(ctx, store, func() {}, testModels)
 	if m2.Status().Phase != "ready" || m2.Busy() {
 		t.Fatal("restart should only restore the launcher")
 	}
@@ -188,6 +196,48 @@ func TestPiWebManagedSession(t *testing.T) {
 	res.Body.Close()
 	if res.StatusCode != http.StatusOK || !strings.Contains(res.Header.Get("Content-Type"), "text/html") {
 		t.Fatalf("default IDE landing page unavailable: %d", res.StatusCode)
+	}
+	// Check the live Pi registry before and after the automatic refresh.
+	// Keep the same process and don't reopen the IDE or save Pi settings.
+	list := func() []string {
+		t.Helper()
+		res, err := client.Get(raw + "/api/models/enabled")
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer res.Body.Close()
+		var view struct {
+			Providers []struct {
+				ID     string
+				Models []struct{ ID string }
+			}
+		}
+		if err := json.NewDecoder(res.Body).Decode(&view); err != nil {
+			t.Fatal(err)
+		}
+		var ids []string
+		for _, p := range view.Providers {
+			if p.ID == providerID {
+				for _, model := range p.Models {
+					ids = append(ids, model.ID)
+				}
+			}
+		}
+		return ids
+	}
+	if ids := list(); !slices.Contains(ids, "compass") {
+		t.Fatalf("missing Compass in Pi registry: %v", ids)
+	}
+	swapped.Store(true)
+	deadline = time.Now().Add(20 * time.Second)
+	for ids := list(); !slices.Equal(ids, []string{"new-subscription"}); ids = list() {
+		if time.Now().After(deadline) {
+			t.Fatalf("Pi registry still stale: %v", ids)
+		}
+		time.Sleep(time.Second)
+	}
+	if _, err := os.Stat(os.Getenv("PI_CODING_AGENT_DIR")); !os.IsNotExist(err) {
+		t.Fatal("wrote to personal Pi profile")
 	}
 	do("disable")
 	wait("off")

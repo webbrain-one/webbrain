@@ -18,7 +18,7 @@ func testManager(t *testing.T) *Manager {
 	if err != nil {
 		t.Fatal(err)
 	}
-	m := New(t.Context(), store, func() {})
+	m := New(t.Context(), store, func() {}, testModels)
 	t.Cleanup(m.Shutdown)
 	m.install = func(context.Context, string) error { return nil }
 	return m
@@ -85,7 +85,7 @@ func TestRetryAndShutdown(t *testing.T) {
 	if m.Status().Error != errInstall.Error() {
 		t.Fatal("leaked diagnostics")
 	}
-	restore := New(t.Context(), m.store, func() {})
+	restore := New(t.Context(), m.store, func() {}, testModels)
 	if r := restore.Status(); !r.Enabled || r.Phase != "error" || restore.Busy() {
 		t.Fatal("missing install restarted without user action", r)
 	}
@@ -154,4 +154,8 @@ func TestStopDuringLaunchPreventsDelayedOpen(t *testing.T) {
 	if m.Status().Error != errExit.Error() || m.Busy() {
 		t.Fatal("unexpected exit missed")
 	}
+}
+
+func testModels(context.Context) (int, []string, error) {
+	return 8327, []string{"compass", "compass-max", "gpt-test"}, nil
 }
