@@ -23,6 +23,7 @@ test('Chrome and Firefox ship the same overlay run boundary', async () => {
 for (const build of ['chrome', 'firefox']) {
   const base = new URL('../src/' + build + '/src/', import.meta.url);
   const { createOverlayRuns } = await import(new URL('overlay-runs.js', base));
+  const { compactRunUiData } = await import(new URL('run-ui-journal.js', base));
   const { createResearchAction } = await import(new URL('ui/research-commands.js', base));
 
   function fixture({ fail = false, pending = null } = {}) {
@@ -74,6 +75,32 @@ for (const build of ['chrome', 'firefox']) {
     assert.doesNotMatch(JSON.stringify(f.states.get(7).turns), /private/);
     const lit = await f.runs.run(request('/lit vision', { requestId: 'new' }), sender);
     assert.equal(lit.sources, undefined);
+  });
+
+  test(build + ' paper summary keeps only measured excerpt locations across replay and retry', async () => {
+    const f = fixture({ fail: true });
+    const running = f.runs.run(request('/paper'), sender);
+    const pdf = 'https://arxiv.org/pdf/1706.03762v7';
+    const locations = [{ page: 1, label: 'abstract' }, { page: 8, label: 'results table' }, { page: 8, label: 'results prose' }];
+    function read(url, evidencePages, success = true) {
+      f.runs.update(7, 'initial', 'tool_call', { name: 'read_pdf', args: { url } });
+      const compact = event => compactRunUiData('tool_result', event);
+      f.runs.update(7, 'initial', 'tool_result', compact(compact({ name: 'read_pdf', evidencePages,
+        result: { success, totalPages: 12, pages: ['private PDF text'] } })));
+    }
+    read(pdf + '#page=12');
+    read(pdf, [...locations.map(row => ({ ...row, text: 'private quote' })), { page: 13, label: 'method' },
+      { page: 9, label: 'private label' }]);
+    read(pdf, locations);
+    read(pdf);
+    read(pdf + '?token=private', locations);
+    read('https://arxiv.org/pdf/1706.03762v6', locations, false);
+    const expected = [{ url: pdf, title: '', evidencePages: locations }];
+    assert.deepEqual((await running).sources, expected);
+    assert.deepEqual(f.messages.at(-1).sources, expected);
+    assert.deepEqual((await f.runs.run(retry, sender)).sources, expected);
+    assert.deepEqual(f.states.get(7).turns.at(-1).sources, expected);
+    assert.doesNotMatch(JSON.stringify(f.states.get(7).turns), /private/);
   });
 
   test(build + ' paper commands use the extension action and current tab, with no hidden text in the overlay transcript', async () => {

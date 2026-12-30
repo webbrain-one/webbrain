@@ -21130,9 +21130,14 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       }
 
       const paperView = runOptions[PAPER_READER]?.project(fnName, toolResult);
+      // A fallback returns the original tool result. Only the app-owned
+      // projection may supply measured locations to the source list.
+      const projected = paperView !== toolResult ? paperView : undefined;
       if (!toolResult?.done) {
-        const evidencePage = paperView?.claimContext?.page ?? paperView?.candidatePassages?.[0]?.page;
+        const evidencePage = projected?.claimContext?.page ?? projected?.candidatePassages?.[0]?.page;
+        const evidencePages = projected?.excerpts?.map(({ page, label }) => ({ page, label }));
         onUpdate('tool_result', { name: fnName, result: toolResult,
+          ...(evidencePages?.length ? { evidencePages } : {}),
           ...(Number.isInteger(evidencePage) ? { evidencePage } : {}) });
       }
       const _runIdForTool = this.currentRunId.get(tabId);

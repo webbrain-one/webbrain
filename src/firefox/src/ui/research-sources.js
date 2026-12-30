@@ -1,4 +1,5 @@
 import { formatBibliography, selectionSourceUrl } from './saved-selections.js';
+import { validatedEvidencePages } from '../agent/paper-evidence.js';
 
 // The model reports what the evidence means. This independent list only
 // records public links from successful reads, never links found in prose.
@@ -102,10 +103,12 @@ export function recordResearchRead(state, event, data, literature = false) {
   const page = data.evidencePage;
   const located = (data.name === 'read_pdf' || data.name === 'read_page')
     && Number.isInteger(page) && page >= 1 && page <= data.result.totalPages;
+  const evidencePages = literature ? [] : validatedEvidencePages(data);
   const existing = state.rows.find(item => !item.access && item.url.split('#')[0] === row.url);
-  if (existing && (!located || existing.url.includes('#'))) return;
+  if (existing && (existing.url.includes('#') || existing.evidencePages || (!located && !evidencePages.length))) return;
   if (!existing && state.rows.length >= 40) return;
-  if (located) row.url += '#page=' + page;
+  if (evidencePages.length) (existing || row).evidencePages = evidencePages;
+  else if (located) row.url += '#page=' + page;
   if (existing) existing.url = row.url;
   else state.rows.push(row);
   return [existing || row];
@@ -119,6 +122,28 @@ export function trackResearchRead(assistant, event, data, t) {
   const content = assistant.querySelector('.message-content');
   if (!content) return;
   for (const row of rows) appendResearchSource(content, row, t);
+}
+
+// Keep page jumps visible outside the collapsible bibliography, which should
+// still copy just one entry per paper even when several excerpts share a page.
+function appendExcerptLinks(details, row) {
+  const pages = new Map();
+  for (const { page, label } of row.evidencePages) {
+    if (!pages.has(page)) pages.set(page, []);
+    pages.get(page).push(label);
+  }
+  const line = document.createElement('div');
+  line.className = 'research-sources paper-excerpts';
+  line.textContent = 'PDF excerpts';
+  for (const [page, labels] of pages) {
+    const link = document.createElement('a');
+    link.href = row.url + '#page=' + page;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = labels.join(', ') + ' p. ' + page;
+    line.append(' · ', link);
+  }
+  details.before(line);
 }
 
 function appendResearchSource(content, row, t) {
@@ -143,6 +168,9 @@ function appendResearchSource(content, row, t) {
   const existing = [...list.querySelectorAll('a')].find(a => a.href.split('#')[0] === href.split('#')[0]);
   if (existing?.hash) return;
   if (!existing && list.childElementCount >= 40) return;
+  if (row.evidencePages && ![...content.querySelectorAll('.paper-excerpts a')].some(a => a.href.split('#')[0] === href)) {
+    appendExcerptLinks(details, row);
+  }
   if (existing) {
     existing.href = href;
     existing.textContent = href.replace(/^https?:\/\//, '');
