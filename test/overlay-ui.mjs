@@ -710,12 +710,9 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await press('Tab');
     assert.equal(await focused(), 'Send');
     await press('Tab');
-    assert.equal(await focused(), 'Slash commands');
-    await press('Tab');
     assert.equal(await focused(), 'Attach file or image');
     await press('Tab');
     assert.match(await focused(), /^Voice input/);
-    await press('Shift+Tab');
     await press('Shift+Tab');
     await press('Shift+Tab');
     await press('Shift+Tab');

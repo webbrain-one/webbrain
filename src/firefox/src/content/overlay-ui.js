@@ -2291,6 +2291,12 @@
         color: var(--wb-ink); font: 500 12px system-ui, sans-serif; cursor: pointer; padding: 5px 9px;
         box-shadow: inset 3px 0 0 #ef8841;
       }
+      .wb-permission-note {
+        display: block; margin: 3px 8px 0 auto; padding: 1px 2px; border: 0; background: transparent;
+        color: var(--wb-ink-muted); font: 400 11px system-ui, sans-serif; cursor: pointer;
+      }
+      .wb-permission-note:hover, .wb-permission-note:focus-visible { text-decoration: underline; }
+      .wb-permission-note[hidden] { display: none; }
       .wb-overlay-card .wb-header-actions button span { display: none; }
       .wb-overlay-card .wb-header-actions button { padding: 0; width: 32px; }
       .wb-approval { margin-top: 8px; }
@@ -2321,10 +2327,6 @@
         .wb-followup-row .wb-icon-btn { width: 22px; }
         .wb-bar-shell { column-gap: 4px; }
       }
-      .wb-icon-btn.wb-command-trigger {
-        font: 600 17px/1 var(--font-mono);
-        color: var(--wb-ink-dim);
-      }
       .wb-command-output, .wb-prompt-context { white-space: pre-wrap; overflow-wrap: anywhere; }
       .wb-command-controls, .wb-prompt-card .wb-recovery-actions {
         display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
@@ -2343,6 +2345,15 @@
       .wb-schedule {
         display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
         align-items: end; gap: 10px; width: 100%; color: var(--wb-ink-dim); font-size: 12px;
+      }
+      .wb-schedule-editor {
+        max-width: 600px; padding: 14px; box-sizing: border-box; border: 1px solid var(--wb-border);
+        border-radius: 12px; background: var(--wb-surface-subtle);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .wb-schedule-editor > button { grid-column: 1 / -1; justify-self: end; min-width: 110px; }
+      @media (max-width: 480px) {
+        .wb-schedule-editor { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
       .wb-schedule textarea { grid-column: 1 / -1; }
       .wb-schedule label { display: grid; gap: 5px; }
@@ -3592,6 +3603,7 @@
   function updateActionBadges(patch = {}) {
     Object.assign(actionState, patch);
     if (!ui) return;
+    for (const note of ui.permissionNotes) note.hidden = quickSettings?.permissionGate !== false;
     for (const list of ui.badges) {
       list.replaceChildren();
       const add = (label, hint, onClick) => {
@@ -3601,9 +3613,6 @@
       };
       if (actionState.recording && actionState.showBanner !== false) {
         add('● Stop recording', 'Stop recording', () => void stopRecording());
-      }
-      if (quickSettings?.permissionGate === false) {
-        add('Permissions off', 'Restore permission prompts', () => void loadQuickSettings({ key: 'permissionGate', value: true }));
       }
       if (actionState.allowApi) {
         add('API writes on', 'Use /reset to end API access for this conversation', () => {
@@ -3793,28 +3802,6 @@
     return true;
   }
 
-  function slashButton(input) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'wb-icon-btn wb-command-trigger';
-    button.title = 'Slash commands';
-    button.setAttribute('aria-label', button.title);
-    button.setAttribute('aria-haspopup', 'listbox');
-    button.textContent = '/';
-    button.addEventListener('click', () => {
-      if (pendingCommand) return;
-      if (activeRequestId && input.value.trim() && !input.value.trim().startsWith('/')) {
-        showDictationBar({ mode: 'error', text: 'Finish or clear your draft first.', autoHideMs: 3500 });
-        return;
-      }
-      if (slashMenuInput === input) { closeSlashMenu(); focusNoScroll(input); return; }
-      if (!input.value.trim()) input.value = '/';
-      focusNoScroll(input);
-      updateSlashMenu(input, true);
-    });
-    return button;
-  }
-
   function closeSlashMenu() {
     slashMenuInput?.setAttribute('aria-expanded', 'false');
     slashMenuInput?.removeAttribute('aria-activedescendant');
@@ -3889,7 +3876,7 @@
     });
   }
 
-  function updateSlashMenu(inputEl, showAll = false) {
+  function updateSlashMenu(inputEl) {
     if (!ui?.slashMenu || !inputEl) return;
     const raw = String(inputEl.value || '');
     const option = /^\s*(\/[a-z-]+)\s+(--[a-z-]*)$/i.exec(raw);
@@ -3907,11 +3894,10 @@
           acceptsPayload: spec ? !!spec.label : command.args.includes(value + ' <') || value === '--import' || command.value === '/watch',
         });
       }
-    } else if (showAll || /^\s*\/[a-z0-9-]*$/i.test(raw)) {
-      const query = showAll ? '/' : raw.trim().toLowerCase();
+    } else if (/^\s*\/[a-z0-9-]*$/i.test(raw)) {
+      const query = raw.trim().toLowerCase();
       const contains = [];
       for (const cmd of OVERLAY_SLASH_COMMANDS) {
-        if (showAll && raw.trim() && !raw.trim().startsWith('/') && !draftPrefixes.has(cmd.value)) continue;
         if (activeRequestId && !liveCommands.has(cmd.value)) {
           if (cmd.value === '/schedule' && cmd.value.startsWith(query)) {
             matches.push({ value: '/schedule --list', desc: 'Show scheduled tasks', runOnClick: true });
@@ -4397,7 +4383,7 @@
     const barGear = settingsTrigger('settings');
     const chatGear = settingsTrigger('settings');
     const barInputTools = element('div', 'wb-bar-input-tools');
-    barInputTools.append(slashButton(barInput), attachBtn, micBtn, barModel);
+    barInputTools.append(attachBtn, micBtn, barModel);
     barForm.append(barMark, barInput, modeSelectWrap, modePill, sendBtn, barInputTools, fileInput);
 
     const barUtilities = document.createElement('div');
@@ -4446,7 +4432,14 @@
     barRow.appendChild(barPrism);
     const badges = [element('div', 'wb-badges'), element('div', 'wb-badges')];
     for (const group of badges) group.hidden = true;
-    dock.append(badges[0], barRow);
+    const permissionNotes = [0, 1].map(() => {
+      const note = control('Restore permission prompts', 'wb-permission-note',
+        () => void loadQuickSettings({ key: 'permissionGate', value: true }));
+      note.textContent = 'Permissions off';
+      note.hidden = true;
+      return note;
+    });
+    dock.append(badges[0], barRow, permissionNotes[0]);
 
     // ── State 2: Thinking Capsule (open the conversation) ──
     const thinkingStack = document.createElement('div');
@@ -4620,14 +4613,14 @@
     const followupSend = document.createElement('button');
     followupSend.type = 'submit';
     followupSend.className = 'wb-send-btn wb-followup-send';
-    followupForm.append(followupInput, slashButton(followupInput), followupAttachBtn, followupMicBtn, chatModel, followupModeWrap, followupSend);
+    followupForm.append(followupInput, followupAttachBtn, followupMicBtn, chatModel, followupModeWrap, followupSend);
     for (const input of [barInput, followupInput]) {
       input.setAttribute('role', 'combobox');
       input.setAttribute('aria-controls', slashMenu.id);
       input.setAttribute('aria-autocomplete', 'list');
       input.setAttribute('aria-expanded', 'false');
     }
-    footer.append(followupAttachRow, followupForm);
+    footer.append(followupAttachRow, followupForm, permissionNotes[1]);
 
     const middle = element('div', 'wb-chat-middle');
     const options = element('section', 'wb-options');
@@ -4640,7 +4633,7 @@
 
     const compactBar = window.matchMedia(COMPACT_BAR);
     ui = {
-      barGear, chatGear, barModel, chatModel, options, middle, badges,
+      barGear, chatGear, barModel, chatModel, options, middle, badges, permissionNotes,
       triggers: [barGear, chatGear, barModel, chatModel],
       dock, dictationBar, dictationText, dictationActions,
       compactBar, attachRow, starterRow, resumeChip, barPrism, slashMenu, barForm, barInput, fileInput, attachBtn, micBtn,
@@ -5346,7 +5339,7 @@
       controls.append(form);
     }
     if (turn.schedule != null) {
-      const form = element('form', 'wb-schedule');
+      const form = element('form', 'wb-schedule wb-schedule-editor');
       const task = element('textarea');
       task.required = true;
       task.value = turn.schedule;
