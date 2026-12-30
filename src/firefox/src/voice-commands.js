@@ -15,17 +15,20 @@ export function validVoiceCommand(command) {
 
 // A different process can bind the same port after Companion quits. Never
 // send the pairing secret, and authenticate each reply before parsing it.
-export async function pollCommand(origin, secret, signal) {
+export async function pollCommand(origin, secret, signal, receipt = '') {
   if (!KEY.test(secret) || origin !== companionOrigin(origin)) throw Error('pairing');
+  if (receipt && !/^[a-f0-9]{32}:(ready|stopped)$/.test(receipt)) throw Error('review');
   const key = await crypto.subtle.importKey('raw', encoder.encode(secret), {
     name: 'HMAC', hash: 'SHA-256',
   }, false, ['sign', 'verify']);
   const nonce = hex(crypto.getRandomValues(new Uint8Array(16)));
-  const mac = await crypto.subtle.sign('HMAC', key, encoder.encode('poll:' + nonce));
+  const payload = 'poll:' + nonce + (receipt ? ':' + receipt : '');
+  const mac = await crypto.subtle.sign('HMAC', key, encoder.encode(payload));
   const response = await fetch(origin + '/v1/voice/commands', {
     headers: {
       'X-WebBrain-Client': 'extension',
       'X-WebBrain-Voice-Nonce': nonce,
+      ...(receipt ? { 'X-WebBrain-Voice-Review': receipt } : {}),
       'X-WebBrain-Voice-MAC': hex(new Uint8Array(mac)),
     },
     signal, credentials: 'omit', redirect: 'error', cache: 'no-store',
@@ -40,6 +43,9 @@ export async function pollCommand(origin, secret, signal) {
   )) throw Error('invalid response');
   const command = JSON.parse(raw);
   if (!validVoiceCommand(command)) throw Error('unsupported command');
+  if (command.review !== undefined && (command.review !== nonce || !['ask', 'act'].includes(command.type))) {
+    throw Error('invalid review');
+  }
   return command;
 }
 
@@ -66,19 +72,45 @@ export async function dispatchVoiceCommand(api, command, signal) {
       args: [command.type === 'scroll_up' ? -1 : 1],
     });
   }
-  await api.runtime.sendMessage({
+  return api.runtime.sendMessage({
     type: 'voice_review', tabId: tab.id, mode: command.type, text: command.text.trim(),
+    ...(command.review ? { waitForReview: true } : {}),
   });
+}
+
+// A Live Voice review can outlast a long poll. The next authenticated poll
+// acknowledges only this command, without forwarding any text or tab data.
+async function reviewReceipt(api, command, signal) {
+  const deadline = AbortSignal.any([signal, AbortSignal.timeout(180000)]);
+  const stopped = command.review + ':stopped';
+  let finish;
+  const interrupted = new Promise(resolve => { finish = () => resolve(null); });
+  deadline.addEventListener('abort', finish, { once: true });
+  try {
+    const response = await Promise.race([dispatchVoiceCommand(api, command, deadline), interrupted]);
+    return response?.reviewed === true && !deadline.aborted ? command.review + ':ready' : stopped;
+  } catch {
+    return stopped;
+  } finally {
+    deadline.removeEventListener('abort', finish);
+  }
 }
 
 export function installVoiceCommands(api) {
   let current, revision = 0;
   async function run(origin, secret, signal) {
     let delay = 1000;
+    let receipt = '';
     while (!signal.aborted) {
       const started = Date.now();
       try {
-        const command = await pollCommand(origin, secret, AbortSignal.any([signal, AbortSignal.timeout(25000)]));
+        const command = await pollCommand(origin, secret, AbortSignal.any([signal, AbortSignal.timeout(25000)]), receipt);
+        receipt = '';
+        if (command?.review && !signal.aborted) {
+          receipt = await reviewReceipt(api, command, signal);
+          delay = 1000;
+          continue;
+        }
         if (command && !signal.aborted) await dispatchVoiceCommand(api, command, signal);
         delay = 1000;
         if (Date.now() - started >= 500) continue;

@@ -365,13 +365,18 @@ API key. Keep it bound to loopback and check how the server handles audio.
 Both modes use macOS speech synthesis and voice processing for echo cancellation.
 If audio processing fails, the session ends. Speech from people or devices
 nearby can still be recognized. Use headphones when testing interruptions.
+In Mini mode, clearing or pausing also mutes replies that haven't started
+playing yet. Speak again after a short pause to start a fresh turn.
 
 **Try these commands in TinyASR mode**
 
 - “Open Calculator” and “open Notes then open Calendar” use fixed local app
   identifiers. Use “next tab”, “Ask …” and “Act …” with a paired browser.
-  Keep the intended browser window focused. Browser review and submission
-  still happen in the extension.
+  Keep the intended browser window focused and review each request in the
+  extension. Later tasks stay in the queue until the browser confirms the
+  review and is ready again. If you dismiss the dialog, switch tabs, lose
+  the connection or use an extension without review confirmations, check
+  the remaining queue and choose **Resume** when ready.
 - “Queue open Finder” holds a task. Say “queue open Notes”, “move two first”,
   “change two to open Calculator” or “drop two”. You can also edit the queue
   from the card. An edit needs fresh approval. After approving, return to the

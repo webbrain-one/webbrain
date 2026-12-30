@@ -25,6 +25,7 @@ type voiceSession struct {
 	// between two consecutive one-shot extension polls.
 	nextPoll  chan struct{}
 	pollUntil time.Time
+	review    *voiceReceiver // Live Ask/Act awaiting the paired panel's receipt
 	ctx       context.Context
 	stop      context.CancelFunc
 }
