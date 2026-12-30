@@ -203,6 +203,9 @@ for (const build of ['chrome', 'firefox']) {
       'Limitations We could not collect more data.', 'Conclusion We report an initial estimate.']);
     const result = reader.project('read_pdf', input);
     assert.equal(reader.ready, true);
+    assert.equal(result.access, 'partial (PDF excerpts only)');
+    assert.equal('totalPages' in result, false);
+    assert.equal(input.totalPages, 5);
     assert.ok(result.excerpts.some(p => p.page === 3 && p.text.includes('12.14')));
     assert.ok(result.excerpts.some(p => p.page === 4 && p.text.includes('could not')));
     assert.ok(result.excerpts.every(p => input.pages[p.page - 1].includes(p.text)));

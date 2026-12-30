@@ -269,7 +269,10 @@ export function createPaperReader(url, action) {
       const source = !!claim;
       const pdf = source ? 'https://arxiv.org/pdf/' + claim.reference.id : primary;
       const view = {
-        success: true, url: pdf, totalPages: raw.totalPages, access: 'PDF excerpts only',
+        success: true, url: pdf, access: 'partial (PDF excerpts only)',
+        // A summary covers selected passages even if the reader scanned all
+        // pages. Keep the document length on the raw result for UI validation.
+        ...(verify ? { totalPages: raw.totalPages } : {}),
         identity: passage(pages[0], 0, 0, 450),
       };
       if (raw.hasMore) {

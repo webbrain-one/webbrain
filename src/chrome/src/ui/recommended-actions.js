@@ -1023,13 +1023,15 @@ export function paperActionForCommand(url, id) {
       'For the same method and task under matching conditions, explicitly flag any differing values as a discrepancy. Never guess which is correct or fill blank cells. ' +
       'Leave out baseline scores, unrelated costs, rankings and margin calculations. Only attribute limitations to the authors when you can quote their words. ' +
       'If you used excerpts, describe the access as partial and say when a limitation was not found in the excerpts. ' +
-      'Cite each result inline with its PDF page. End with the version and the pages of the excerpts you used. ' +
-      'Omit tool names and reading steps. A document page count is not evidence of full-text access.';
+      'Cite each result inline with its PDF page. Omit tool names and reading steps.';
   }
   if (!detected) {
     action.prompt = 'First identify the document from the tab. Keep unpublished names, private URLs and draft text out of remote searches. ' + action.prompt;
   }
-  if (!action.group) action.prompt += ' ' + RESEARCH_EVIDENCE;
+  if (useExcerpts && id === 'summarize-paper') {
+    action.prompt += ' Link directly to the version read. For PDF excerpts, end with this source line, filling in the version and actual pages used: ' +
+      '"[version](PDF URL) — partial (PDF excerpts only), pp. …". For abstract-only or metadata access, say so. Flag missing evidence. Never invent details.';
+  } else if (!action.group) action.prompt += ' ' + RESEARCH_EVIDENCE;
   return withSourceQuotes(action);
 }
 
