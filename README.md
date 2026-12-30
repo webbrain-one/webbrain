@@ -483,6 +483,13 @@ no browser) and, with the extension attached, `browser_task` delegation to your
 real signed-in browser; the HTTP tools keep working on Firefox. Source:
 [`integrations/lmstudio-plugin/`](integrations/lmstudio-plugin/).
 
+**Browser proxies** — in Chrome or Firefox, open **Settings → Integrations
+→ Proxies** to choose [Byteful](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor)
+or [Swiftproxy](https://www.swiftproxy.net/?ref=webbrain). Proxies are off by
+default. You can set an exit country with your proxy credentials, test the
+exit IP and limit routing to selected sites or automation runs. While active,
+the proxy covers matching requests in **all regular windows**. See
+[proxy setup and privacy](docs/privacy-and-data-flow.md#browser-proxies).
 
 ## Sponsors
 

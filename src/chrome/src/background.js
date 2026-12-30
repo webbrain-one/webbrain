@@ -97,6 +97,7 @@ import { testImageGenProvider } from './agent/fal-media.js';
 import { IMAGE_GEN_MODEL_KEY } from './agent/media-config.js';
 import { CAPTCHA_SETTINGS_KEYS, getCaptchaProviders } from './agent/captcha-provider-config.js';
 import { createCaptchaBridgeRegistration } from './agent/captcha-bridge-registration.js';
+import { createBrowserProxy } from './network/browser-proxy.js';
 import { createCookieBannerHost } from './agent/cookie-banner-host.js';
 import { getAdditionalCaptchaBalance } from './agent/captcha-additional-providers.js';
 import { getTwoCaptchaBalance } from './agent/two-captcha.js';
@@ -302,6 +303,7 @@ Promise.all([
   console.warn('[WebBrain] Apocalypse Mode startup work could not be restored:', error);
 });
 const agent = new Agent(providerManager);
+agent.browserProxy = createBrowserProxy(chrome);
 agent.strictSecretMode = false;
 agent.setStandaloneOfflineRagService(createOffscreenOfflineRetrievalService());
 // Every CDP pointer command first moves the tab's on-page Stop button out of
@@ -4382,6 +4384,7 @@ async function activeInBrowserModels() {
 }
 
 async function handleMessage(msg, sender) {
+  if (msg.action === 'browser_proxy') return agent.browserProxy.handle(msg, sender);
   if (msg.action === 'guard_supervision_response') return handleGuardSupervisionResponse(msg, sender);
   if (msg.action === 'failure_recovery_response') return handleFailureRecoveryResponse(msg, sender);
   if (['chat_start', 'chat', 'chat_stream'].includes(msg.action)) assertChatRequestInput(msg);
@@ -5015,6 +5018,7 @@ async function handleMessage(msg, sender) {
             result = await agent.processMessage(tabId, replay.prompt, publishUpdate, 'act', [], {
               ...runOptions,
               preserveRichTextToolbarAudit: true,
+              savedWorkflowId: workflow.id,
             });
           }
         } else {

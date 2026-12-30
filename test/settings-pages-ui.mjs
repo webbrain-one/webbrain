@@ -1,6 +1,6 @@
 // Settings is one page, settings.html, with a sidebar of sections: General,
 // the models (LLM and the assistive models), Permissions & privacy, Budgets,
-// Memory, Skills, the integrations (CAPTCHA, Bridge), Offline and Advanced.
+// Memory, Skills, the integrations (CAPTCHA, Bridge, Proxies), Offline and Advanced.
 // providers.html and permissions.html only forward old links into it. This
 // drives the page in both builds with a stubbed extension API: the sections,
 // deep links from the old tabs and pages, the search across every section,
@@ -33,7 +33,7 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 
 const SETTINGS_TABS = [
   'display', 'llm', 'vision', 'speech', 'generative', 'decision', 'safesocial', 'permissions',
-  'budgets', 'memory', 'skills', 'captcha', 'cloudbridge', 'offline', 'advanced',
+  'budgets', 'memory', 'skills', 'captcha', 'cloudbridge', 'proxy', 'offline', 'advanced',
 ];
 // The sections that came over from the Providers page, and their main cards.
 const MODEL_CARDS = [['vision', '#vision-card'], ['speech', '#transcription-card'], ['generative', '#image-gen-card'], ['decision', '#system-one-card'], ['safesocial', '#safesocial-card']];
@@ -60,6 +60,9 @@ function stub({ build, lang, seed }) {
   save();
   window.testStore = data;
   window.testRequests = [];
+  // The browser's proxy selection survives reloading Settings independently of storage.local.
+  window.testProxyWrites = [];
+  let proxy = JSON.parse(sessionStorage.getItem('test-proxy') || 'null');
   const pick = keys => keys == null ? { ...data }
     : Object.fromEntries((Array.isArray(keys) ? keys : typeof keys === 'string' ? [keys] : Object.keys(keys))
       .map(k => [k, data[k] ?? (keys && typeof keys === 'object' && !Array.isArray(keys) ? keys[k] : undefined)]));
@@ -99,6 +102,21 @@ function stub({ build, lang, seed }) {
     if (msg.action === 'get_user_memory') return { ok: true, enabled: true, records: [] };
     if (msg.action === 'get_webgpu_vision_choice') return { ok: true, choice: 'auto', bonsaiReady: false };
     if (msg.action === 'profile_sync_state') return window.testProfileSyncState || {};
+    if (msg.action === 'list_saved_workflows') return { workflows: [{ id: 'a', name: 'Price check' }] };
+    if (msg.action === 'list_scheduled_jobs') return { jobs: [{ id: 'b', title: 'Daily deal' }] };
+    if (msg.target === 'background' && msg.action === 'browser_proxy') {
+      if (msg.selection && window.testDenyProxy) return { ok: false, error: 'denied' };
+      if (msg.test) return { ok: true, ip: '203.0.113.42' };
+      if (Object.hasOwn(msg, 'selection')) {
+        window.testProxyWrites.push(msg.selection);
+        if (msg.selection) {
+          const { password, keepPassword, domains, ...fields } = msg.selection;
+          proxy = { ...fields, domains: domains.split(/[,\s]+/).filter(Boolean), hasPassword: !!(password || keepPassword) };
+        } else proxy = null;
+        sessionStorage.setItem('test-proxy', JSON.stringify(proxy));
+      }
+      return { ok: true, selection: proxy, active: !!proxy && !proxy.taskOnly };
+    }
     if (msg.action === 'apocalypse_mode') {
       if (msg.command === 'enable') { data.testApocalypseEnabled = msg.enabled === true; save(); }
       return { enabled: data.testApocalypseEnabled === true, archives: [], installedCount: 0, totalBytes: 0, storage: { usage: 0 } };
@@ -120,12 +138,19 @@ function stub({ build, lang, seed }) {
       },
     },
     commands: { getAll: async () => [] },
-    tabs: { create: async () => ({}) },
-    // Firefox asks its own consent before research sharing can save.
+    tabs: {
+      create: async () => ({}),
+      query: async () => [
+        { id: 7, url: 'https://example.org/work' },
+        { id: 8, url: 'https://example.com/private', incognito: true },
+        { id: 9, url: 'about:blank' },
+      ],
+    },
+    // Firefox asks its own consent for research sharing and proxy use.
     permissions: {
       async request(permission) {
         (window.testPermissionRequests ||= []).push(permission);
-        return true;
+        return !window.testDenyProxy;
       },
     },
   };
@@ -443,6 +468,122 @@ async function testBridgeSetup(browser, build) {
   await page.close();
 }
 
+async function testProxySetup(browser, build) {
+  const { page, errors } = await open(browser, build, 'settings.html#proxy', { width: 390 });
+  const card = page.locator('#proxy-card');
+  const status = card.locator('#proxy-status');
+  const off = status.filter({ hasText: /WebBrain proxy is off/i });
+  const writes = () => page.evaluate(() => window.testProxyWrites);
+  const permissions = () => page.evaluate(() => window.testPermissionRequests || []);
+  await off.waitFor();
+  assert.equal(await activeTab(page), 'proxy');
+  assert.equal(await card.locator('[data-proxy-provider]').count(), 2);
+  assert.equal(await card.locator('img, svg, picture').count(), 0, 'proxy providers use text links only');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${build}: proxy settings fit a narrow window`);
+  await page.locator('[data-tab="display"]').click();
+  await page.locator('#input-general-search').fill('Swiftproxy');
+  await page.locator('[data-search-tab="proxy"]').click();
+  assert.equal(await activeTab(page), 'proxy');
+
+  const byteful = card.locator('[data-proxy-provider="byteful"]');
+  const swift = card.locator('[data-proxy-provider="swiftproxy"]');
+  assert.equal(await byteful.getByRole('link', { name: 'Byteful', exact: true }).getAttribute('href'),
+    'https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor');
+  assert.equal(await swift.getByRole('link', { name: 'Swiftproxy', exact: true }).getAttribute('href'),
+    'https://www.swiftproxy.net/?ref=webbrain');
+  const field = name => byteful.locator(`[name="${name}"]`);
+  const use = byteful.locator('button[type="submit"]');
+  const test = byteful.locator('button[type="button"]');
+  const output = byteful.locator('output');
+  const failure = byteful.locator('output.fail:not(:empty)');
+  assert.equal(await field('port').inputValue(), '8765');
+  await field('port').fill('65536');
+  await use.click();
+  assert.deepEqual(await permissions(), [], `${build}: opening, searching and invalid ports never request permission`);
+  assert.deepEqual(await writes(), []);
+  await field('port').fill('8766');
+  await page.evaluate(() => { window.testDenyProxy = true; });
+  await use.click();
+  await failure.filter({ hasText: 'Allow proxy access' }).waitFor();
+  assert.ok(await off.isVisible(), `${build}: failed activation leaves the proxy off`);
+  assert.deepEqual(await writes(), []);
+  await page.evaluate(() => { window.testDenyProxy = false; });
+
+  await field('country').selectOption('TR');
+  await test.click();
+  await failure.filter({ hasText: 'Country selection requires' }).waitFor();
+  await field('username').fill('fixture');
+  assert.equal(await field('password').getAttribute('type'), 'password');
+  await field('password').fill('test-only');
+  await field('domains').fill('https://example.org/path');
+  await use.click();
+  await failure.waitFor();
+  assert.deepEqual(await writes(), [], 'an invalid domain cannot silently enable all sites');
+  await field('domains').fill('example.org, example.com');
+  await test.click();
+  await output.filter({ hasText: 'Exit IP: 203.0.113.42' }).waitFor();
+  assert.deepEqual(await writes(), [], 'testing does not activate the proxy');
+  assert.ok(await off.isVisible());
+  if (build === 'firefox') assert.deepEqual((await permissions()).at(-1), {
+    permissions: ['proxy', 'webRequestBlocking'], data_collection: ['browsingActivity', 'websiteContent', 'authenticationInfo'],
+  });
+
+  await field('taskOnly').check();
+  assert.equal(await output.textContent(), '', 'editing the selection clears the stale IP result');
+  await field('taskScope').selectOption('tab:7');
+  assert.deepEqual(await field('taskScope').locator('option').allTextContents(),
+    ['Any automation tab', '#7 · example.org', 'Price check', 'Daily deal']);
+  await use.click();
+  const waiting = status.filter({ hasText: 'Byteful is waiting for an automation' });
+  await waiting.waitFor();
+  assert.deepEqual(await writes(), [{
+    id: 'byteful', port: 8766, username: 'fixture', password: 'test-only', country: 'TR',
+    domains: 'example.org, example.com', taskOnly: true, tabId: 7,
+  }]);
+  assert.equal(await field('password').inputValue(), '');
+  await page.reload();
+  await waiting.waitFor();
+  assert.deepEqual(await writes(), [], 'reopening Settings reads the selection without applying it again');
+  assert.equal(await field('username').inputValue(), 'fixture');
+  assert.equal(await field('password').inputValue(), '');
+  assert.equal(await field('password').getAttribute('placeholder'), 'Saved for this session');
+  assert.equal(await field('country').inputValue(), 'TR');
+  assert.equal(await field('domains').inputValue(), 'example.org, example.com');
+  assert.equal(await field('taskScope').inputValue(), 'tab:7');
+  for (const task of ['workflow:a', 'job:b']) {
+    await field('taskScope').selectOption(task);
+    await use.click();
+    await page.waitForFunction(id => window.testProxyWrites.at(-1)?.taskId === id, task);
+    assert.ok(!Object.hasOwn((await writes()).at(-1), 'tabId'));
+  }
+  await field('taskOnly').uncheck();
+  await use.click();
+  await status.filter({ hasText: /Byteful.*8766/ }).waitFor();
+  const updated = (await writes()).at(-1);
+  assert.equal(updated.keepPassword, true);
+  assert.equal(updated.password, '');
+  assert.equal(updated.taskOnly, false);
+  assert.ok(!Object.hasOwn(updated, 'tabId'));
+  assert.ok(!Object.hasOwn(updated, 'taskId'));
+
+  await swift.locator('button[type="submit"]').click();
+  await status.filter({ hasText: /Swiftproxy.*7878/ }).waitFor();
+  assert.deepEqual((await writes()).at(-1), {
+    id: 'swiftproxy', port: 7878, username: '', password: '', country: '', domains: '', taskOnly: false,
+  });
+  if (build === 'firefox') assert.deepEqual((await permissions()).at(-1), {
+    permissions: ['proxy'], data_collection: ['browsingActivity', 'websiteContent'],
+  });
+  assert.equal(await field('username').inputValue(), '', 'switching providers clears previous sign-in fields');
+  const granted = await permissions();
+  await page.locator('#proxy-disable').click();
+  await off.waitFor();
+  assert.equal((await writes()).at(-1), null);
+  assert.deepEqual(await permissions(), granted, 'disabling needs no new permission');
+  assert.deepEqual(errors, [], `${build}: proxy setup page errors`);
+  await page.close();
+}
+
 // Keys that resolved to nothing: i18n.js renders a missing key as the key itself.
 const untranslated = page => page.evaluate(() => {
   const missing = [];
@@ -468,6 +609,7 @@ try {
       await testCompassPlan(browser, build);
       await testCompassPromotionalCredit(browser, build);
       await testBridgeSetup(browser, build);
+      await testProxySetup(browser, build);
       // --- settings.html: tabs, moved controls, defaults ---
       for (const lang of ['en', 'tr', 'ar']) {
         const { page, errors } = await open(browser, build, 'settings.html', { lang });
