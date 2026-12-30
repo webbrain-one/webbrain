@@ -1,12 +1,14 @@
-function validWorkflowRun({ workflowId, workflowUpdatedAt, workflowParameters, text, displayQuestion, mode, attachments }) {
+function validWorkflowRun({ workflowId, workflowUpdatedAt, workflowParameters, workflowHandle, text, displayQuestion, mode, attachments }) {
   return mode === 'act' && !attachments?.length
     && typeof workflowId === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(workflowId)
     && text === '/workflow --run ' + workflowId && displayQuestion === text
     && Number.isFinite(workflowUpdatedAt) && workflowUpdatedAt > 0
-    && workflowParameters && typeof workflowParameters === 'object' && !Array.isArray(workflowParameters)
+    && (workflowHandle != null
+      ? typeof workflowHandle === 'string' && workflowHandle.length > 0 && workflowHandle.length <= 200 && workflowParameters == null
+      : workflowParameters && typeof workflowParameters === 'object' && !Array.isArray(workflowParameters)
     && Object.keys(workflowParameters).length <= 50
     && Object.entries(workflowParameters).every(([key, value]) =>
-      /^[A-Za-z0-9_-]{1,80}$/.test(key) && typeof value === 'string' && value.length <= 10000);
+      /^[A-Za-z0-9_-]{1,80}$/.test(key) && typeof value === 'string' && value.length <= 10000));
 }
 
 import { parseResearchCommand } from './ui/research-catalog.js';
@@ -212,7 +214,7 @@ export function createOverlayRuns({
     const requestId = msg.requestId;
     const attachments = Array.isArray(msg.attachments) ? msg.attachments.slice(0, 6) : [];
     const text = typeof msg.text === 'string' ? msg.text.trim() : '';
-    const { workflowId, workflowParameters, workflowUpdatedAt } = msg;
+    const { workflowId, workflowParameters, workflowUpdatedAt, workflowHandle } = msg;
     if (workflowId != null && (recovering || !validWorkflowRun(msg))) {
       return { ok: false, error: 'Use /workflow --run <id> without attachments.' };
     }
@@ -283,7 +285,7 @@ export function createOverlayRuns({
         }),
         ...(!recovering && !request && {
           text: text || 'Analyze the attached file(s).',
-          ...(workflowId ? { workflowId, workflowParameters, workflowUpdatedAt } : {}),
+          ...(workflowId ? { workflowId, workflowUpdatedAt, ...(workflowHandle ? { workflowHandle } : { workflowParameters }) } : {}),
           ...(msg.foreground === true ? { foreground: true } : {}),
           ...(attachments.length ? { attachments } : {}),
           ...(!workflowId && msg.recommendedAction && typeof msg.recommendedAction === 'object'

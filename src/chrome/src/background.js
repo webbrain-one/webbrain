@@ -1,7 +1,9 @@
 import { createOverlayRuns } from './overlay-runs.js';
 import { createOverlayCommands } from './overlay-commands.js';
+import { createOverlayReview } from './overlay-review.js';
 import { dictationEngineFor } from './ui/dictation-audio.js';
 import { installVoiceCommands } from './voice-commands.js';
+import { createOverlayActions } from './overlay-actions.js';
 import { registerSelectionSaving } from './ui/saved-selections.js';
 import { getChatHistoryRecord } from './ui/chat-history-store.js';
 import { buildRecommendedActions, recommendedActionLimit } from './ui/recommended-actions.js';
@@ -3076,6 +3078,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
 const IN_PAGE_OVERLAY_SETTING_KEY = 'inPageOverlayEnabled';
 let inPageOverlayEnabled = true;
+const overlayReview = createOverlayReview({ api: chrome, agent, handleMessage, isOverlaySender });
 const activeOverlayTabs = new Set();
 const overlayStateByTab = new Map();
 function isOverlaySender(sender) {
@@ -3083,6 +3086,7 @@ function isOverlaySender(sender) {
     && canUseInPageOverlayUrl(sender.url);
 }
 const overlayCommands = createOverlayCommands({
+  review: (msg, sender) => overlayReview.open(msg, sender), session: chrome.storage.session,
   handleMessage, agent, tabs: chrome.tabs, windows: chrome.windows, runtime: chrome.runtime,
   storage: chrome.storage.local, states: overlayStateByTab, active: activeOverlayTabs,
 });
@@ -3141,6 +3145,13 @@ async function restoreOverlayAfterPanelClosed(windowId) {
     }
   }
 }
+const overlayActions = createOverlayActions({
+  agent, tabs: chrome.tabs, states: overlayStateByTab, isOverlaySender, assertIdle: assertNoActiveTabRun,
+  recorder: {
+    state: () => getRecordingStateFresh({ beforeFinalizeRecording: loadProvidersForRecordingFinalize }),
+    startTab: startTabRecording, startDisplay: startDisplayRecording, stop: stopTabRecording,
+  },
+});
 let activeOverlayDictationTab = null;
 let pendingOverlayDictationTab = null;
 let overlayDictationSeq = 0;
@@ -3632,11 +3643,19 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       .catch(() => sendResponse({ ok: false }));
     return true;
   }
-  if (msg.type === 'WB_OVERLAY_COMMAND' || msg.type === 'WB_OVERLAY_RESPOND') {
+  if (msg.type === 'WB_OVERLAY_REVIEW') {
+    Promise.resolve(overlayReview.respond(msg, sender)).then(sendResponse, () => sendResponse({ ok: false }));
+    return true;
+  }
+  if (msg.type === 'WB_OVERLAY_COMMAND' || msg.type === 'WB_OVERLAY_SETTINGS' || msg.type === 'WB_OVERLAY_RESPOND') {
     const result = isOverlaySender(sender)
-      ? msg.type === 'WB_OVERLAY_COMMAND' ? overlayCommands(msg, sender) : overlayRuns.respond(msg, sender)
+      ? msg.type === 'WB_OVERLAY_RESPOND' ? overlayRuns.respond(msg, sender) : overlayCommands(msg, sender)
       : { ok: false };
     Promise.resolve(result).then(sendResponse, error => sendResponse({ ok: false, error: error.message }));
+    return true;
+  }
+  if (msg.type === 'WB_OVERLAY_ACTION' || msg.type === 'WB_OVERLAY_ACTION_STATE') {
+    overlayActions(msg, sender).then(sendResponse, () => sendResponse({ ok: false, error: 'This action is unavailable.' }));
     return true;
   }
   if (msg.type === 'WB_OVERLAY_GET_STATE') {
@@ -4343,7 +4362,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 });
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  if (msg.target !== 'background' || msg.type === 'WB_OVERLAY_COMMAND' || msg.type === 'WB_OVERLAY_RESPOND') return;
+  if (msg.target !== 'background' || /^WB_OVERLAY_/.test(msg.type)) return;
 
   handleMessage(msg, sender)
     .then(sendResponse)
@@ -5035,13 +5054,14 @@ async function handleMessage(msg, sender) {
         if (isWorkflowRun) {
           const workflow = await savedWorkflowStore.get(String(msg.workflowId || ''));
           if (!workflow) throw new Error('Saved workflow not found.');
+          let values = msg.workflowParameters;
           if (detachedRunStarts.get(tabId)?.overlay) {
             // Preflight is an earlier read. Check it again before any step
             // runs, even if a required input is used only in a later step.
-            const values = msg.workflowParameters;
+            if (msg.workflowHandle) values = overlayReview.redeem(msg, sender, workflow);
             if (msg.workflowUpdatedAt !== workflow.updatedAt || !values
                 || Object.keys(values).length !== workflow.parameters.length
-                || workflow.parameters.some(({ id, required, sensitive }) => sensitive || !Object.hasOwn(values, id)
+                || workflow.parameters.some(({ id, required, sensitive }) => (sensitive && !msg.workflowHandle) || !Object.hasOwn(values, id)
                   || typeof values[id] !== 'string' || values[id].length > 10000
                   || (required && !values[id]))) {
               throw new Error('Check the saved workflow and its inputs, then run it again.');
@@ -5050,7 +5070,7 @@ async function handleMessage(msg, sender) {
           const replay = await agent.replaySavedWorkflow(
             tabId,
             workflow,
-            msg.workflowParameters && typeof msg.workflowParameters === 'object' ? msg.workflowParameters : {},
+            values && typeof values === 'object' ? values : {},
             publishUpdate,
             runOptions,
           );

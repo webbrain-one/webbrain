@@ -5,13 +5,13 @@ import { createOverlayCommands } from '../src/chrome/src/overlay-commands.js';
 
 const sender = { frameId: 0, tab: { id: 7 }, documentId: 'doc' };
 
-function fixture(replies = {}) {
+function fixture(replies = {}, review) {
   const calls = [], opened = [], settings = {};
   const states = new Map(), active = new Set();
   const agent = { isRunning: () => false };
   const tabs = { get: async () => ({ active: true, url: 'https://example.org/', windowId: 2 }) };
   const command = createOverlayCommands({
-    agent, states, active, tabs,
+    agent, states, active, tabs, review,
     storage: {
       get: async key => ({ [key]: settings[key] }),
       set: async patch => Object.assign(settings, patch),
@@ -144,12 +144,14 @@ test('workflow preflight returns only the stored input descriptors and revision 
   assert.deepEqual(calls, [{ tabId: 7, action: 'get_saved_workflow', id: 'w1' }]);
 });
 
-test('a single sensitive input keeps the whole workflow form in the side panel', async () => {
+test('a single sensitive input keeps the whole workflow form in extension review', async () => {
+  const reviews = [];
   const { run, calls } = fixture({ get_saved_workflow: { workflow: {
     id: 'w1', name: 'Sign in', updatedAt: 123,
     parameters: [{ id: 'name' }, { id: 'password', sensitive: true, required: false }],
-  } } });
-  assert.deepEqual(await run('/workflow --run w1'), { ok: true, action: 'panel' });
+  } } }, (msg, from) => { reviews.push({ msg, from }); return { ok: true, workflowHandle: 'opaque' }; });
+  assert.deepEqual(await run('/workflow --run w1'), { ok: true, workflowHandle: 'opaque' });
+  assert.deepEqual(reviews, [{ msg: { text: '/workflow --run w1', requestId: 'cmd-1' }, from: sender }]);
   assert.deepEqual(calls, [{ tabId: 7, action: 'get_saved_workflow', id: 'w1' }]);
 });
 

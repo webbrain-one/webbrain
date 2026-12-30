@@ -1,7 +1,6 @@
 import { parseWatchSlashCommand, WATCH_COMMAND_USAGE } from './ui/watch-command.js';
 import { validateTaskArgs } from './agent/scheduler.js';
-import { visionProviderKind } from './providers/vision-capabilities.js';
-import { baseModelNameSniffedVision, isOpenRouterLingVisionModel } from './providers/provider-compatibility.js';
+import { overlaySettings, toggleVision } from './overlay-settings.js';
 
 const destructive = new Map([
   ['/scratchpad --clear', () => 'Clear the scratchpad for this conversation?'],
@@ -54,40 +53,29 @@ function scheduledTask(prompt, options) {
   return validateTaskArgs(job).ok ? job : null;
 }
 
-// Match the panel's effective vision state. Only send the changed field back
-// to the provider manager, and never return provider settings to the page.
-async function toggleVision(call) {
-  const { providers, active } = await call('get_providers', { includeSidepanelOnly: true });
-  const config = providers?.[active];
-  if (!config) return fail('Choose a provider first.');
-  const id = config.sourceProviderId || active;
-  let enabled;
-  if (id === 'ollama' || visionProviderKind(id, config)) {
-    enabled = config.visionMode === 'on' || (config.visionMode === 'auto' && config.visionDetection?.supportsVision === true);
-  } else if ([id, config.providerName].some(name => name?.toLowerCase() === 'openrouter')) {
-    const model = String(config.model || '');
-    enabled = config.visionMode === 'on' || (config.visionMode !== 'off'
-      && (config.supportsVision ?? (isOpenRouterLingVisionModel(model) || baseModelNameSniffedVision(model.toLowerCase()))));
-  } else {
-    enabled = !!config.supportsVision;
-    await call('update_provider', { providerId: active, config: { supportsVision: !enabled } });
-    return answer(enabled ? 'Vision off.' : 'Vision on.');
-  }
-  await call('update_provider', { providerId: active, config: { visionMode: enabled ? 'off' : 'on' } });
-  return answer(enabled ? 'Vision off.' : 'Vision on.');
-}
-
-export function createOverlayCommands({ handleMessage, agent, tabs, storage, states, active, windows, runtime }) {
+export function createOverlayCommands({ handleMessage, agent, tabs, storage, session, states, active, windows, runtime, review }) {
   const pending = new Map();
   tabs.onRemoved?.addListener(tabId => pending.delete(tabId));
 
   return async function overlayCommand(msg, sender) {
     const tabId = sender?.tab?.id;
     if (!Number.isInteger(tabId) || tabId <= 0 || sender.frameId !== 0
-        || msg?.type !== 'WB_OVERLAY_COMMAND' || typeof msg.text !== 'string'
+        || (sender.documentLifecycle && sender.documentLifecycle !== 'active')) return invalid();
+    if (msg?.type === 'WB_OVERLAY_SETTINGS') {
+      if (msg.change?.key === 'model' && (active.has(tabId) || agent.isRunning(tabId))) {
+        return fail('Wait for this task to finish before switching models.');
+      }
+      return overlaySettings({ call, storage, session, tabs, runtime }, msg.change);
+    }
+    if (msg?.type !== 'WB_OVERLAY_COMMAND' || typeof msg.text !== 'string'
         || typeof msg.requestId !== 'string' || !msg.requestId.trim() || msg.requestId.length > 200
         || states.get(tabId)?.turns?.some(turn => turn.requestId === msg.requestId)) return invalid();
     const text = msg.text.trim();
+    if (/^\/(?:import|dangerously-skip-permissions)(?:\s|$)|^\/export\s|^\/workflow\s+--(?:import|export)(?:\s|$)/i.test(text)) {
+      if (!review || msg.schedule !== undefined || msg.confirmationId !== undefined) return invalid();
+      if (active.has(tabId) || agent.isRunning(tabId)) return fail('Wait for the current task to finish.');
+      return review({ text, requestId: msg.requestId }, sender);
+    }
     const parsed = invocation(text);
     if (!parsed) return invalid();
     const { command, payload } = parsed;
@@ -192,7 +180,7 @@ export function createOverlayCommands({ handleMessage, agent, tabs, storage, sta
           // actions and targets in the background.
           const { id, name, updatedAt, parameters } = workflow;
           // Host pages may observe keyboard events from the in-page form.
-          if (parameters.some(param => param.sensitive)) return { ok: true, action: 'panel' };
+          if (parameters.some(param => param.sensitive)) return await review({ text, requestId: msg.requestId }, sender);
           return { ok: true, workflow: { id, name, updatedAt, parameters: parameters.map(
             ({ id, label, required, sensitive }) => ({ id, label, required, sensitive })) } };
         }

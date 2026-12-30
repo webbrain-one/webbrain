@@ -2666,6 +2666,37 @@ html[dir="rtl"] .language-picker-menu {
   outline: none;
 }
 
+/* Give the scheduler room to breathe inside the conversation. */
+.message.system:has(.schedule-composer:not(.workflow-parameter-form)) {
+  width: min(95%, 620px);
+}
+
+.message.system:has(.schedule-composer:not(.workflow-parameter-form)) .message-content {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.schedule-composer:not(.workflow-parameter-form) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+.schedule-composer:not(.workflow-parameter-form) > .schedule-field:has(.schedule-title),
+.schedule-composer:not(.workflow-parameter-form) > .schedule-field:has(.schedule-prompt),
+.schedule-composer:not(.workflow-parameter-form) > .schedule-row,
+.schedule-composer:not(.workflow-parameter-form) > .schedule-error,
+.schedule-composer:not(.workflow-parameter-form) > .schedule-form-actions {
+  grid-column: 1 / -1;
+}
+
+.schedule-composer:not(.workflow-parameter-form) .schedule-error:empty { display: none; }
+.schedule-composer:not(.workflow-parameter-form) .schedule-form-actions { margin-top: 4px; }
+
+@media (max-width: 360px) {
+  .schedule-composer:not(.workflow-parameter-form) { grid-template-columns: minmax(0, 1fr); }
+}
+
 .schedule-composer {
   margin-top: 8px;
   display: flex;

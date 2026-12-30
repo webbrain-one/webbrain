@@ -925,6 +925,8 @@ let selectionAskActionLocale = '';
 let selectionAskActionLabel = '';
 const SLASH_COMMANDS = [
   { value: '/help', usage: '/help', descriptionKey: 'sp.slash.help', action: 'show', outOfBand: true },
+  { value: '/settings', usage: '/settings', descriptionKey: 'sp.btn.settings', action: 'show', outOfBand: true },
+  { value: '/model', usage: '/model', descriptionKey: 'sp.provider_picker.none', action: 'show' },
   { value: '/prompts', usage: '/prompts [search]', descriptionKey: 'sp.slash.prompts', action: 'show', acceptsPayload: true },
   ...RESEARCH_COMMANDS,
   {
@@ -9988,18 +9990,16 @@ function toggledVisionProviderConfig(providerId, config) {
     const { supportsVision: _legacy, ...withoutLegacy } = config;
     return { enabled, config: { ...withoutLegacy, visionMode: enabled ? 'on' : 'off' } };
   }
-  if (String(providerId || '').trim().toLowerCase() === 'openrouter'
-    || String(config?.providerName || '').trim().toLowerCase() === 'openrouter') {
-    // OpenRouter exposes the tri-state vision selector, so the toggle flips
-    // visionMode (not the legacy boolean). Effective state mirrors the
-    // provider: explicit visionMode, then legacy supportsVision, then
-    // automatic model detection.
+  const router = String(providerId || '').trim().toLowerCase() === 'openrouter'
+    || String(config?.providerName || '').trim().toLowerCase() === 'openrouter';
+  if (router || providerId === 'webbrain_companion') {
+    // Both providers use visionMode. Companion drops the legacy boolean when saving.
     const model = String(config?.model || '');
     const visionEnabled = config.visionMode === 'on'
       || (config.visionMode !== 'off' && (
         config.supportsVision === true
         || (config.supportsVision == null && (
-          isOpenRouterLingVisionModel(model)
+          (router && isOpenRouterLingVisionModel(model))
           || baseModelNameSniffedVision(model.toLowerCase())
         ))
       ));
@@ -10101,6 +10101,17 @@ async function parseSlashCommands(text, tabId = currentTabId, options = {}) {
 
   if (command.value === '/help') {
     addPersistentSlashMessage(systemHtml(buildSlashCommandHelpHtml()));
+    return '';
+  }
+
+  if (command.value === '/settings') {
+    settingsBtn.click();
+    return '';
+  }
+
+  if (command.value === '/model') {
+    if (providerPickerBtn.disabled) await openProvidersSettingsPage();
+    else setProviderPickerOpen(true);
     return '';
   }
 
