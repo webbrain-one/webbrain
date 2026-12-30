@@ -106,7 +106,13 @@ for (const build of ['chrome', 'firefox']) {
   test(build + ' literature uses web-only Ask for the original draft and a recovery with no page data or new authority', async () => {
     const f = fixture({ fail: true });
     const text = '/lit --author Kai Han';
-    const first = await f.runs.run(request(text, { uiMode: 'auto' }), { ...sender, tab: { id: 7 } });
+    const running = f.runs.run(request(text, { uiMode: 'auto' }), { ...sender, tab: { id: 7 } });
+    const work = { url: 'https://doi.org/10.1109/tpami.2022.3152247', title: 'A Survey on Vision Transformer', access: 'abstract-only' };
+    for (const url of [work.url, work.url.toUpperCase(), 'https://doi.org.evil.org/10.1234/abcd']) {
+      f.runs.update(7, 'initial', 'tool_result', { name: 'fetch_url', result: { success: true }, openAlex: [{ ...work, url }] });
+    }
+    const first = await running;
+    assert.deepEqual(first.sources, [work]);
     assert.deepEqual(first.recovery, offer);
     const expected = createResearchAction({ command: 'lit', flag: 'author', input: 'Kai Han' });
     const policy = { tabId: 7, mode: 'ask', overlayResearch: 'lit', standaloneChat: true, standaloneWebTools: true };
@@ -121,6 +127,7 @@ for (const build of ['chrome', 'firefox']) {
     const result = await f.runs.run({ ...retry, mode: 'dev', text: 'Different task', tabId: 100,
       standaloneChat: false, research: 'paper', recommendedAction: { tool: 'read_page' } }, sender);
     assert.ok(result.ok);
+    assert.deepEqual(result.sources, [work]);
     assert.deepEqual(f.calls[1], { ...policy, action: 'continue', requestId: 'next' });
     assert.deepEqual(f.choices, [[7, 'live', 'retry', 'next']]);
     assert.equal(f.states.get(7).turns.length, 1);

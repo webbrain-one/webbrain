@@ -90,6 +90,50 @@ for (const build of ['chrome', 'firefox']) {
     assert.doesNotMatch(matched.tableHeading.text, /Evaluation/);
   });
 
+  test(build + ' bare verification preserves source headers, conflicting values and separate variants', () => {
+    const primary = pdf([
+      'Table 4: English-to-Italian and English-to-Spanish on test2021. Model F1 EN-IT EN-ES ' +
+      'Other [41] 7.71 Raven [42] 12.67 11.27 Raven Compact [42] 16.20 14.15',
+      reference,
+    ]);
+    const results = pdf([
+      'Corpus’22 English-Italian F1 Raven (tiny) 12.67 ' +
+      'Corpus’21 English-Italian F1 BlackRaven 12.67 Raven (base) 12.69 ' +
+      'Corpus’21 English-Spanish F1 Raven (base) 11.27 Table 8. Main results.',
+      'Corpus’21 English-Italian F1 Raven 16.20 Corpus’21 English-Spanish F1 Raven 14.15 Table 9. Compact models.',
+    ], 6);
+    const reader = createPaperReader(tabUrl, { id: 'paper-verify' });
+    assert.equal(reader.ready, false);
+    const unnumbered = { ...primary, fromPage: undefined };
+    assert.equal(reader.project('read_pdf', unnumbered), unnumbered);
+    assert.equal(reader.nextUrl, '');
+    const first = reader.project('read_pdf', primary);
+    assert.equal(reader.ready, false);
+    assert.equal(first.claimContext.text, 'Raven [42] 12.67 11.27');
+    const second = reader.project('read_pdf', results);
+    assert.equal(reader.ready, true);
+    assert.deepEqual(second.currentPaper.tableHeading, first.tableHeading);
+    assert.deepEqual(first.tableHeading.tasks, ['English-to-Italian', 'English-to-Spanish']);
+    assert.equal(first.tableHeading.year, '2021');
+    assert.deepEqual(second.candidatePassages.map(p => [p.page, p.heading, p.text, p.otherRow]), [
+      [6, 'Corpus’21 English-Italian F1', 'Raven (base) 12.69', undefined],
+      [6, 'Corpus’21 English-Spanish F1', 'Raven (base) 11.27', undefined],
+      [7, 'Corpus’21 English-Italian F1', 'Raven 16.20', 'Raven Compact [42]'],
+      [7, 'Corpus’21 English-Spanish F1', 'Raven 14.15', 'Raven Compact [42]'],
+    ]);
+    for (const p of second.candidatePassages) {
+      assert.equal(p.pageUrl, citedUrl + '#page=' + p.page);
+      for (const excerpt of [p.text, p.table, p.heading]) assert.ok(results.pages[p.page - 6].includes(excerpt));
+    }
+    reader.project('read_pdf', { success: false });
+    assert.equal(reader.ready, false);
+    const fallback = createPaperReader(tabUrl, { id: 'paper-verify' });
+    fallback.project('read_pdf', primary);
+    const partial = fallback.project('read_pdf', pdf(['Corpus’21 English-Italian F1 Raven 12.69 Other 11.27']));
+    assert.match(partial.candidatePassages[0].text, /Other 11.27/);
+    assert.equal(partial.candidatePassages[0].heading, undefined);
+  });
+
   test(build + ' never follows private URLs, unrelated IDs, missing or ambiguous reference records', () => {
     for (const url of ['https://arxiv.org.example.org/abs/2201.00005', 'https://user@arxiv.org/abs/2201.00005',
       'file:///paper.pdf', 'https://arxiv.org:8080/pdf/2201.00005', 'https://arxiv.org/search?q=2201.00005']) {
@@ -119,6 +163,7 @@ for (const build of ['chrome', 'firefox']) {
     const input = pdf(['Abstract Motivation.', 'Methods We tested models.', 'Table 3: Results. Raven 12.14 11.36',
       'Limitations We could not collect more data.', 'Conclusion We report an initial estimate.']);
     const result = reader.project('read_pdf', input);
+    assert.equal(reader.ready, true);
     assert.ok(result.excerpts.some(p => p.page === 3 && p.text.includes('12.14')));
     assert.ok(result.excerpts.some(p => p.page === 4 && p.text.includes('could not')));
     assert.ok(result.excerpts.every(p => input.pages[p.page - 1].includes(p.text)));
@@ -148,7 +193,8 @@ for (const build of ['chrome', 'firefox']) {
           return { action: 'continue' };
         };
         const allowed = new Set(scenario === 'disabled' ? ['read_page'] : ['read_page', 'read_pdf']);
-        await agent._maybeExecuteRecommendedActionFirstTool(1, { recommendedAction: action }, [], () => {}, {}, allowed);
+        const result = await agent._maybeExecuteRecommendedActionFirstTool(1, { recommendedAction: action }, [], () => {}, {}, allowed);
+        assert.equal(result?.paperAction, scenario === 'success' ? action.id : undefined, scenario);
         assert.deepEqual(urls, scenario === 'success' ? [pdfUrl, citedUrl]
           : ['denied', 'no-text'].includes(scenario) ? [pdfUrl] : [], scenario);
       }

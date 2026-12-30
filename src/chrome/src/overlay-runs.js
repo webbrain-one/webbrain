@@ -168,7 +168,7 @@ export function createOverlayRuns({
   function update(tabId, requestId, type, data) {
     const state = states.get(tabId);
     if (!state || state.requestId !== requestId || state.aborted || state.runSettled) return;
-    if (state.reads) recordResearchRead(state.reads, type, data);
+    if (state.reads) recordResearchRead(state.reads, type, data, state.research === 'lit');
     const prompts = state.prompts;
     if (type === 'upload_picker' && data?.pickerId && agent._pendingUploadPickers?.get(tabId)?.has(data.pickerId)) {
       prompts.set(type, { pickerId: data.pickerId, selector: data.selector });

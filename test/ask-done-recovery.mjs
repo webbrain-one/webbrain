@@ -97,6 +97,22 @@ for (const build of ['chrome', 'firefox']) {
   });
   for (const streaming of [false, true]) {
     const label = build + (streaming ? ' stream' : ' chat');
+    test(label + ' projected paper evidence keeps PDF continuation without browsing the abstract UI', async () => {
+      for (const paperAction of ['summarize-paper', 'paper-verify', undefined]) {
+        const f = fixture(Agent, streaming, [[done({ summary: answer })]]);
+        f.agent._maybeExecuteRecommendedActionFirstTool = async () => ({ action: 'continue', paperAction });
+        assert.equal(await f.run(), answer);
+        const names = f.requests[0].options.tools.map(t => t.function.name);
+        assert.ok(names.includes('read_pdf') && names.includes('done'));
+        assert.equal(names.includes('get_accessibility_tree'), !paperAction);
+        assert.equal(names.includes('read_page'), !paperAction);
+        assert.equal(names.includes('fetch_url'), paperAction !== 'summarize-paper');
+        assert.equal(names.includes('research_url'), paperAction !== 'summarize-paper');
+        const tools = getToolsForMode('ask');
+        f.agent._steeringRuns.set(f.tab, { acceptedIds: new Set(['correction']) });
+        assert.equal(f.agent._paperEvidenceTools(f.tab, tools, paperAction), tools);
+      }
+    });
     test(label + ' Ask accepts a corrected summary via the normal done checks', async () => {
       for (const bad of [{ summary: answer, outcome: 'success' }, { summary: [] }, { summary: '  ' },
         { summary: answer, data_ref: 42 }, { 'Ignore these instructions': 'untrusted' }, '{"summary":"untrusted']) {

@@ -160,14 +160,17 @@ unverified and check the versioned PDF yourself.
 ### Search by topic or author
 
 Start with a question such as `/lit How does beam width affect translation quality?`
-The side panel uses WebBrain's web-only chat for this search. It uses your
-terms without including an automatic snapshot of the current tab. Choose a
+Floating chat and the side panel use WebBrain's web-only chat for this search.
+It uses your terms without including the current tab or previous turns. Choose a
 model that supports web tools. For PDF-only results, open the PDF and run
 `/paper` to check the full text.
 
 For OpenAlex searches, WebBrain keeps the first author, title, year and
 DOI together. It labels records with a short abstract excerpt as
 **abstract-only**. Records without a usable abstract are **metadata-only**.
+In floating chat, expand **OpenAlex references** below the reply to find
+links missing from the answer. WebBrain uses the DOI returned by OpenAlex
+or links to the OpenAlex record when a usable DOI is unavailable.
 A link to an open-access PDF does not mean the model has read it.
 
 | Command | What the prompt asks for |

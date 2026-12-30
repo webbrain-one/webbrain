@@ -481,6 +481,26 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     assert.deepEqual(errors, []);
   });
 
+  test(`${build}: floating research fills missing DOI links from OpenAlex without counting them as full text`, async t => {
+    const { page, errors, submit, body } = await openInlineChat(t);
+    await submit('/lit vision transformers');
+    const doi = 'https://doi.org/10.1109/tpami.2022.3152247';
+    const cited = 'https://doi.org/10.1109/cvpr52688.2022.01179';
+    const sources = [
+      { url: doi, title: 'A Survey on Vision Transformer', access: 'abstract-only' },
+      { url: cited, title: 'Scaling Vision Transformers', access: 'metadata-only' },
+      { url: 'https://evil.org/10.1234/test', title: 'Unexpected record', access: 'metadata-only' },
+    ];
+    const content = 'Survey (doi:10.1109/tpami) and [Scaling](' + cited + ').';
+    await page.evaluate(reply => window.finish(reply), { ok: true, content, sources });
+    await page.clock.runFor(32);
+    assert.match(await body(), /OpenAlex references \(1\)/);
+    assert.doesNotMatch(await body(), /Public sources opened|Unexpected record/);
+    const links = await page.evaluate(() => Array.from(window.overlayRoot.querySelectorAll('.wb-turn-block a'), a => a.href));
+    assert.deepEqual(links, [cited, doi]);
+    assert.deepEqual(errors, []);
+  });
+
   test(`${build}: plan review and clarification choices belong to the active floating chat`, async t => {
     const { page, send, errors, submit, focus, choose, messages, body, stage } = await openInlineChat(t);
     await submit('/act check this page');

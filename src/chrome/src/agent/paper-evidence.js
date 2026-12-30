@@ -95,9 +95,57 @@ function findClaim(pages, focus) {
   return best;
 }
 
+function benchmarkScope(page, claim) {
+  const method = claim.row.text.match(/^([\p{L}][\p{L}\d.+-]*)\s+\[/u)?.[1];
+  const header = claim.header.text;
+  const years = header.match(/(?:19|20)\d{2}\b/g);
+  const tasks = header.match(/\b[A-Z][a-z]+-(?:to-)?[A-Z][a-z]+\b/g);
+  if (!method || years?.length !== 1 || !tasks || tasks.length !== claim.row.text.match(/\d+[.,]\d+/g)?.length) return null;
+  // Other named variants of this cited method may have their own source
+  // tables. Keep both, but label those tables with the literal variant.
+  const variants = [...page.text.matchAll(/\b([\p{L}][\p{L}\d.+-]{0,63})\s+([A-Za-z]{3,24})\s+\[(\d+)\]/gu)]
+    .filter(m => m[1] === method && m[3] === claim.number);
+  return { method, year: years[0], tasks, variants };
+}
+
+// A flattened benchmark table can repeat the same method under several
+// dataset/task headings. For an automatically chosen row, use the caption's
+// tasks and year to locate those sections, independent of the reported scores.
+// If any condition is missing or ambiguous, keep the wider excerpts instead.
+function benchmarkRows(pages, claim) {
+  const { method, year, tasks, variants } = claim.scope;
+  const metrics = claim.columns.text.split(/\s+/);
+  const matches = [];
+  const found = new Set();
+  for (const page of pages) {
+    const headings = [...page.text.matchAll(/\b[A-Z][A-Za-z]{1,14}['’-]?(\d{4}|\d{2})\s+([A-Z][a-z]+-(?:to-)?[A-Z][a-z]+)\s+([A-Z][A-Z0-9]{1,10})\b/g)];
+    for (const [index, heading] of headings.entries()) {
+      const task = tasks.find(t => t.replace('-to-', '-') === heading[2].replace('-to-', '-'));
+      if (!year.endsWith(heading[1]) || !task || !metrics.includes(heading[3])) continue;
+      const start = heading.index + heading[0].length;
+      const nearby = page.text.slice(start, start + 1600);
+      const caption = nearby.match(/\b(?:table|tablo|tab\.?)\s+\d+[.:]\s+[^.]{1,140}\./i);
+      const terms = termsOf(caption?.[0] || '');
+      const variant = variants.find(v => terms.includes(v[2].toLowerCase()) || terms.includes(v[2].toLowerCase() + 's'));
+      const section = nearby.slice(0, Math.min((headings[index + 1]?.index ?? Infinity) - start, caption?.index ?? Infinity));
+      for (const row of section.matchAll(/(?:^|\s)([\p{L}][\p{L}\d.+-]*)(?:\s+\([^)]{1,60}\))?\s+\d+[.,]\d+/gu)) {
+        if (row[1] !== method) continue;
+        if (!variant) found.add(task);
+        matches.push({ page: page.number, table: caption?.[0], heading: heading[0], text: row[0].trim(), otherRow: variant?.[0] });
+        if (matches.length > 8) return [];
+      }
+    }
+  }
+  return found.size === tasks.length ? matches : [];
+}
+
 // Rank source passages by method, conditions and nearby measurements. Keep
 // alternate rows too, including values that may contradict the first paper.
 function sourcePassages(pages, focus, claim) {
+  if (!focus && claim.scope) {
+    const rows = benchmarkRows(pages, claim);
+    if (rows.length) return rows;
+  }
   const terms = termsOf(focus + ' ' + claim.local);
   const values = [...new Set(claim.local.match(/\d+\.\d+/g))].slice(0, 10);
   const candidates = [];
@@ -140,14 +188,17 @@ export function createPaperReader(url, action) {
   let claim;
   return {
     nextUrl: '',
+    ready: false,
     project(tool, raw) {
       this.nextUrl = '';
+      this.ready = false;
       if (!raw || raw.success === false || raw.error) return raw;
       if (tool === 'get_selection' && typeof raw.text === 'string') focus = raw.text.slice(0, 1500).trim();
       if (!Array.isArray(raw.pages) || !raw.pages.length || !raw.pages.every(p => typeof p === 'string')) {
         if (tool === 'read_page' || tool === 'get_selection') this.nextUrl = primary;
         return raw;
       }
+      if (!Number.isInteger(raw.fromPage) || raw.fromPage < 1) return raw;
       const pages = raw.pages.map((text, i) => ({
         text: text.replace(/<\/?untrusted_page_content\b(?:[^>]*>)?/gi, '[markup stripped]'),
         number: raw.fromPage + i,
@@ -174,7 +225,15 @@ export function createPaperReader(url, action) {
         // names separate from the paper's broader assertions in the caption.
         if (!focus && claim.header) {
           const columns = claim.header.text.match(/^((?:table|tablo|tab\.?)\s+\d+)[.:]\s+.+[.!?]\s+([^.!?]+)$/i);
-          if (columns) view.tableHeading = { page: claim.header.page, label: columns[1], text: columns[2] };
+          if (columns) {
+            claim.columns = { page: claim.header.page, label: columns[1], text: columns[2] };
+            claim.scope = benchmarkScope(pages[claim.header.page - raw.fromPage], claim);
+            if (claim.scope) {
+              claim.columns.tasks = claim.scope.tasks;
+              claim.columns.year = claim.scope.year;
+            }
+            view.tableHeading = claim.columns;
+          }
         }
         view.claimContext = claim.row;
         view.claimContext.pageUrl = pdf + '#page=' + claim.row.page;
@@ -186,11 +245,13 @@ export function createPaperReader(url, action) {
       } else {
         view.citedBy = '[' + claim.number + ']';
         view.candidatePassages = sourcePassages(pages, focus, claim)
-          .map(p => ({ page: p.page, pageUrl: pdf + '#page=' + p.page, text: p.text }));
+          .map(p => ({ ...p, pageUrl: pdf + '#page=' + p.page }));
         if (!view.candidatePassages.length) return raw;
-        view.currentPaper = { url: primary, bibliographyPage: claim.reference.page, claimContext: claim.row };
+        view.currentPaper = { url: primary, bibliographyPage: claim.reference.page, tableHeading: claim.columns, claimContext: claim.row };
       }
-      return JSON.stringify(view).length <= 7900 ? view : raw;
+      if (JSON.stringify(view).length > 7900) return raw;
+      this.ready = !verify || source;
+      return view;
     },
   };
 }

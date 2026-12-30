@@ -72,7 +72,7 @@ export function sourceListText(links, style) {
 
 // Both interfaces derive links from successful tool events. Preserve only a
 // page number measured by the PDF reader, never a caller-provided fragment.
-export function recordResearchRead(state, event, data) {
+export function recordResearchRead(state, event, data, literature = false) {
   if (!readers.has(data?.name)) return;
   const id = data.callId || data.name;
   if (event === 'tool_call') {
@@ -83,30 +83,51 @@ export function recordResearchRead(state, event, data) {
   if (event !== 'tool_result') return;
   const row = researchSource(data.result, state.pending.get(id), data.name);
   state.pending.delete(id);
+  if (literature && data.name === 'fetch_url' && data.result?.success === true && !data.result.error
+      && Array.isArray(data.openAlex)) {
+    const added = [];
+    for (const work of data.openAlex.slice(0, 10)) {
+      if (state.rows.length >= 40) break;
+      if (!['abstract-only', 'metadata-only'].includes(work?.access)) continue;
+      const url = publicResearchUrl(work.url);
+      if (!/^https:\/\/(?:doi\.org\/10\.\d{4,9}\/[-._;()/:a-z0-9]+|openalex\.org\/W\d+)$/i.test(url)
+          || state.rows.some(item => item.url.toLowerCase() === url.toLowerCase())) continue;
+      const reference = { url, title: work.title, access: work.access };
+      state.rows.push(reference);
+      added.push(reference);
+    }
+    return added;
+  }
   if (!row) return;
   const page = data.evidencePage;
   const located = (data.name === 'read_pdf' || data.name === 'read_page')
     && Number.isInteger(page) && page >= 1 && page <= data.result.totalPages;
-  const existing = state.rows.find(item => item.url.split('#')[0] === row.url);
+  const existing = state.rows.find(item => !item.access && item.url.split('#')[0] === row.url);
   if (existing && (!located || existing.url.includes('#'))) return;
   if (!existing && state.rows.length >= 40) return;
   if (located) row.url += '#page=' + page;
   if (existing) existing.url = row.url;
   else state.rows.push(row);
-  return existing || row;
+  return [existing || row];
 }
 
 export function trackResearchRead(assistant, event, data, t) {
   if (assistant?.dataset.research !== 'true' || !readers.has(data.name)) return;
   if (!active.has(assistant)) startResearchSources(assistant);
-  const row = recordResearchRead(active.get(assistant), event, data);
-  if (!row) return;
+  const rows = recordResearchRead(active.get(assistant), event, data, assistant.dataset.literatureSearch === 'true');
+  if (!rows?.length) return;
   const content = assistant.querySelector('.message-content');
   if (!content) return;
-  let details = content.querySelector('details.research-sources');
+  for (const row of rows) appendResearchSource(content, row, t);
+}
+
+function appendResearchSource(content, row, t) {
+  const kind = row.access ? '.openalex' : ':not(.openalex)';
+  let details = content.querySelector('details.research-sources' + kind);
   if (!details) {
     details = document.createElement('details');
     details.className = 'research-sources';
+    if (row.access) details.classList.add('openalex');
     details.append(document.createElement('summary'), document.createElement('ol'));
     for (const style of ['markdown', 'bibtex']) {
       const button = document.createElement('button');
@@ -128,6 +149,7 @@ export function trackResearchRead(assistant, event, data, t) {
     return;
   }
   const item = document.createElement('li');
+  if (row.access && row.title) item.append(row.title + ' — ');
   const link = document.createElement('a');
   link.href = href;
   link.target = '_blank';
@@ -136,8 +158,10 @@ export function trackResearchRead(assistant, event, data, t) {
   link.dir = 'ltr';
   link.textContent = href.replace(/^https?:\/\//, '');
   item.append(link);
+  if (row.access) item.append(' (' + row.access + ')');
   list.append(item);
-  details.querySelector('summary').textContent = t('sp.research.sources') + ' (' + list.childElementCount + ')';
+  const label = row.access ? 'OpenAlex' : t('sp.research.sources');
+  details.querySelector('summary').textContent = label + ' (' + list.childElementCount + ')';
 }
 
 // Delegate to keep the controls working on restored conversations.

@@ -32,6 +32,77 @@ function pdfWindow(info, pages, endPage, partial, opts) {
   return result;
 }
 
+// Adjacent PDF.js runs can be parts of one value, e.g. a superscript.
+// Group by physical gaps within a line without reordering any text.
+function pdfRows(items, text) {
+  const rows = [];
+  let row = [];
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i];
+    if (row && text[i].trim()) {
+      const x = item.transform?.[4];
+      const prev = row.at(-1);
+      if (!Number.isFinite(x) || !(item.width > 0) || !(item.height > 0)
+          || item.transform[1] || item.transform[2] || item.dir === 'rtl' || (prev && x < prev.x)) {
+        row = null;
+      } else if (!prev || x - prev.end > item.height * 0.8) {
+        row.push({ x, end: x + item.width, height: item.height, first: i, last: i });
+      } else {
+        prev.end = Math.max(prev.end, x + item.width);
+        prev.last = i;
+      }
+    }
+    if (item?.hasEOL || i === items.length - 1) {
+      rows.push(row || []);
+      row = [];
+    }
+  }
+
+  return rows;
+}
+
+// PDF.js emits a wide space for both an ordinary column gap and a missing
+// value. Mark blanks only when a heading and a complete numeric row agree
+// on column centers. Leave prose and ambiguous spans untouched.
+function normalizedPageText(items) {
+  const text = items.map(item => typeof item?.str === 'string' ? item.str : '');
+  const rows = pdfRows(items, text);
+  const center = cell => (cell.x + cell.end) / 2;
+  const numeric = cell => /^\s*[+−-]?\d/.test(text[cell.first]);
+  for (let h = 0; h < rows.length - 2; h++) {
+    const heading = rows[h];
+    if (heading.length < 2 || heading.length > 16
+        || heading.some(cell => numeric(cell) || !/\p{L}/u.test(text[cell.first]))) continue;
+    const label = rows[h + 1][0];
+    if (!label) continue;
+    const columns = heading.filter(cell => cell.x > label.end);
+    if (columns.length < 2) continue;
+    const gaps = [];
+    let confirmed = false;
+    for (let r = h + 1; r < rows.length; r++) {
+      if (rows[r].length > columns.length + 1) break;
+      const [name, ...values] = rows[r];
+      if (!values.length || Math.abs(name.x - label.x) > label.height / 2
+          || numeric(name) || !values.every(numeric)) break;
+      const positions = values.map(value => columns.findIndex(col =>
+        Math.abs(center(value) - center(col)) <= col.height / 3));
+      if (positions.some((p, i) => p < 0 || (i && p <= positions[i - 1]))) break;
+      if (values.length === columns.length) confirmed = true;
+      else {
+        positions.push(columns.length);
+        for (let i = 0; i < positions.length; i++) {
+          const count = positions[i] - (positions[i - 1] ?? -1) - 1;
+          if (count) gaps.push({ index: rows[r][i].last, count });
+        }
+      }
+    }
+    if (confirmed) {
+      for (const { index, count } of gaps) text[index] += ' —'.repeat(count);
+    }
+  }
+  return text.join(' ').replace(/\s+/g, ' ').trim();
+}
+
 // Chrome supplies PDF.js from its offscreen document, Firefox from the
 // background page. Both use the same text normalization on each continuation.
 export async function extractPdfTextFromBytes(pdfjs, bytes, opts = {}) {
@@ -63,8 +134,7 @@ export async function extractPdfTextFromBytes(pdfjs, bytes, opts = {}) {
     const page = await pdf.getPage(pageNumber);
     try {
       const content = await page.getTextContent();
-      const text = content.items.map(item => typeof item?.str === 'string' ? item.str : '')
-        .join(' ').replace(/\s+/g, ' ').trim();
+      const text = normalizedPageText(content.items);
       observedChars += text.length;
       const offset = pageNumber === startPage ? pageOffset : 0;
       if (offset && (offset >= text.length || /[\uDC00-\uDFFF]/.test(text[offset]))) {

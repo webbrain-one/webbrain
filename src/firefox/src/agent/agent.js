@@ -27716,7 +27716,20 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       messages.push({ role: 'assistant', content: null, tool_calls: [pdfCall] });
       result = await execute(pdfCall);
     }
+    if (reader?.ready && result?.action === 'continue') {
+      return { ...result, paperAction: firstTool.id };
+    }
     return result;
+  }
+
+  // The PDF is the subject of this turn. Once the reader has supplied the
+  // excerpts, browsing the abstract's controls cannot fill gaps in the PDF.
+  // Keep PDF continuation and the evidence lookups needed by verification.
+  _paperEvidenceTools(tabId, tools, paperAction) {
+    if (!paperAction || this._steeringRuns.get(tabId)?.acceptedIds.size) return tools;
+    return tools.filter(({ function: { name } }) =>
+      name === 'read_pdf' || name === 'calculate' || name === 'done' ||
+      (paperAction === 'paper-verify' && (name === 'fetch_url' || name === 'research_url')));
   }
 
   _selectionRestorationFirstRead(enriched, allowedToolNames = null) {
@@ -53985,6 +53998,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       visionPromptActive = visionPromptNow;
       if (selectionOnly) tools = [];
       else if (standaloneChatRun) tools = this._standaloneChatTools(tools, runOptions);
+      else if (mode === 'ask') tools = this._paperEvidenceTools(tabId, tools, recommendedFirstTool?.paperAction);
       if (forceCompletionVerificationTurn) {
         const completionState = this.completionInvariants.get(tabId);
         if (!completionState?.verificationDebt && !completionState?.iframeFormVerificationDebt) {
@@ -55451,6 +55465,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       visionPromptActive = visionPromptNow;
       if (selectionOnly) tools = [];
       else if (standaloneChatRun) tools = this._standaloneChatTools(tools, runOptions);
+      else if (mode === 'ask') tools = this._paperEvidenceTools(tabId, tools, recommendedFirstTool?.paperAction);
       if (forceCompletionVerificationTurn) {
         const completionState = this.completionInvariants.get(tabId);
         if (!completionState?.verificationDebt && !completionState?.iframeFormVerificationDebt) {

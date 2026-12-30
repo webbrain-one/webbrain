@@ -5225,19 +5225,31 @@
   function appendResearchSources(parent, sources) {
     if (!Array.isArray(sources) || !sources.length) return;
     const list = document.createElement('ol');
+    const references = document.createElement('ol');
+    const linked = new Set(Array.from(parent.querySelectorAll('.wb-turn-answer a'), a => a.href.toLowerCase()));
     for (const row of sources) {
       if (typeof row?.url !== 'string' || !/^https?:\/\/[^\s\\]+$/i.test(row.url)) continue;
       let url;
       try { url = new URL(row.url); } catch { continue; }
       if (url.username || url.password || url.port) continue;
       const item = document.createElement('li');
+      if (row.access) {
+        if (!['abstract-only', 'metadata-only'].includes(row.access)
+            || !/^https:\/\/(?:doi\.org\/10\.\d{4,9}\/[-._;()/:a-z0-9]+|openalex\.org\/W\d+)$/i.test(url.href)
+            || linked.has(url.href.toLowerCase())) continue;
+        linked.add(url.href.toLowerCase());
+        if (row.title) item.append(row.title + ' — ');
+      }
       appendWebLink(item, url.href.replace(/^https?:\/\//i, ''), url.href);
-      list.appendChild(item);
+      if (row.access) item.append(' (' + row.access + ')');
+      (row.access ? references : list).appendChild(item);
     }
-    if (!list.childElementCount) return;
-    const details = element('details', 'wb-research-sources');
-    details.append(element('summary', '', 'Public sources opened (' + list.childElementCount + ')'), list);
-    parent.appendChild(details);
+    for (const [items, label] of [[references, 'OpenAlex references'], [list, 'Public sources opened']]) {
+      if (!items.childElementCount) continue;
+      const details = element('details', 'wb-research-sources');
+      details.append(element('summary', '', label + ' (' + items.childElementCount + ')'), items);
+      parent.appendChild(details);
+    }
   }
 
   function renderOverlayContent({ scrollToBottom = false } = {}) {
