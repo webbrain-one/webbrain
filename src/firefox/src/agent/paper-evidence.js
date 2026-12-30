@@ -119,6 +119,7 @@ function benchmarkRows(pages, claim) {
   const found = new Set();
   for (const page of pages) {
     const headings = [...page.text.matchAll(/\b[A-Z][A-Za-z]{1,14}['’-]?(\d{4}|\d{2})\s+([A-Z][a-z]+-(?:to-)?[A-Z][a-z]+)\s+([A-Z][A-Z0-9]{1,10})\b/g)];
+    const firstCaption = page.text.search(/\b(?:table|tablo|tab\.?)\s+\d+[.:]\s/i);
     for (const [index, heading] of headings.entries()) {
       const task = tasks.find(t => t.replace('-to-', '-') === heading[2].replace('-to-', '-'));
       if (!year.endsWith(heading[1]) || !task || !metrics.includes(heading[3])) continue;
@@ -130,8 +131,15 @@ function benchmarkRows(pages, claim) {
       const section = nearby.slice(0, Math.min((headings[index + 1]?.index ?? Infinity) - start, caption?.index ?? Infinity));
       for (const row of section.matchAll(/(?:^|\s)([\p{L}][\p{L}\d.+-]*)(?:\s+\([^)]{1,60}\))?\s+\d+[.,]\d+/gu)) {
         if (row[1] !== method) continue;
+        // A caption above the rows may belong to this table. In that case
+        // the next caption could name a different variant altogether.
+        if (!caption || firstCaption !== start + caption.index) return [];
+        // Keep a bare method only at the start of a section or after a
+        // previous measurement. A preceding word may be part of its name.
+        const before = section.slice(0, row.index).trimEnd();
+        if (before && !/(?:^|\s|±)\d+[.,]\d+$/.test(before)) return [];
         if (!variant) found.add(task);
-        matches.push({ page: page.number, table: caption?.[0], heading: heading[0], text: row[0].trim(), otherRow: variant?.[0] });
+        matches.push({ page: page.number, table: caption[0], heading: heading[0], text: row[0].trim(), otherRow: variant?.[0] });
         if (matches.length > 8) return [];
       }
     }

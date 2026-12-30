@@ -1015,9 +1015,11 @@ export function paperActionForCommand(url, id) {
   if (!action) return null;
   if (useExcerpts) action.runOptions.steps = ['Read the paper and check relevant PDF excerpts.', action.label];
   if (id === 'summarize-paper') {
-    action.prompt += ' Keep the summary under 250 words. Use the results table for exact values. Compare it to the results prose, explicitly flag discrepancies and cite each page. ' +
-      'Report the authors’ main results by dataset and metric. Keep blank cells empty. Omit baseline rankings and derived differences unless the same column and conditions are clear. ' +
-      'Only attribute limitations to the authors when you can quote their words. Otherwise label concerns as your own or say none were found in the excerpts.';
+    action.prompt += ' Keep the summary under 250 words. State the research question and method briefly. ' +
+      'For each main result report just the authors’ method, dataset, metric, exact table value and page. Keep blank cells empty. ' +
+      'Compare that value with the abstract and results prose for the same method and task. Flag discrepancies and cite each page without guessing which is correct. ' +
+      'Leave out baseline scores, rankings and margin calculations. Only attribute limitations to the authors when you can quote their words. ' +
+      'If you used excerpts, describe the access as partial and say when a limitation was not found in the excerpts.';
   }
   if (!detected) {
     action.prompt = 'First identify the document from the tab. Keep unpublished names, private URLs and draft text out of remote searches. ' + action.prompt;

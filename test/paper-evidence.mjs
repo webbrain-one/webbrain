@@ -132,6 +132,23 @@ for (const build of ['chrome', 'firefox']) {
     const partial = fallback.project('read_pdf', pdf(['Corpus’21 English-Italian F1 Raven 12.69 Other 11.27']));
     assert.match(partial.candidatePassages[0].text, /Other 11.27/);
     assert.equal(partial.candidatePassages[0].heading, undefined);
+    // Captions above the data must not shift the next table's label onto
+    // the preceding rows. A caption between two tables is ambiguous too.
+    const main = 'Corpus’21 English-Italian F1 Raven 12.67 Corpus’21 English-Spanish F1 Raven 11.27';
+    const compact = 'Corpus’21 English-Italian F1 Raven 16.20 Corpus’21 English-Spanish F1 Raven 14.15';
+    for (const page of [
+      'Table 8. Main results. ' + main + ' Table 9. Compact models. ' + compact,
+      main + ' Table 8. Main results. ' + compact,
+      'Corpus’21 English-Italian F1 Tiny Raven 14.25 Corpus’21 English-Spanish F1 Tiny Raven 19.99 Table 8. Main results.',
+      'Corpus’21 English-Italian F1 v1.0 Raven 14.25 Corpus’21 English-Spanish F1 v1.0 Raven 19.99 Table 8. Main results.',
+    ]) {
+      const ambiguous = createPaperReader(tabUrl, { id: 'paper-verify' });
+      ambiguous.project('read_pdf', primary);
+      const passages = ambiguous.project('read_pdf', pdf([page])).candidatePassages;
+      assert.equal(passages[0].text, page);
+      assert.equal(passages[0].otherRow, undefined);
+      assert.equal(passages[0].heading, undefined);
+    }
   });
 
   test(build + ' never follows private URLs, unrelated IDs, missing or ambiguous reference records', () => {
