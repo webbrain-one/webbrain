@@ -290,6 +290,11 @@ export function createPaperReader(url, action) {
           delete view.possibleDiscrepancies;
           pairs.pop();
         }
+        // A first-to-last range would imply coverage of pages we skipped.
+        // Give the model a literal citation without displacing any evidence.
+        const locations = view.excerpts.map(e => e.label + ' p. ' + e.page);
+        view.sourceLine = pdf + ' — ' + view.access + ', ' + locations.join(', ');
+        if (JSON.stringify(view).length > MAX_PROJECTION_CHARS) delete view.sourceLine;
       } else if (!source) {
         claim = findClaim(pages, focus);
         if (!claim) return raw;

@@ -229,6 +229,13 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(result.possibleDiscrepancies, undefined);
   });
 
+  test(build + ' summary cites only excerpt locations with the normalized version URL', () => {
+    const reader = createPaperReader(tabUrl, { id: 'summarize-paper' });
+    const input = pdf(['Abstract We measured recall.', 'No selected passage.', 'Conclusion We need more data.']);
+    const result = reader.project('read_pdf', input);
+    assert.equal(result.sourceLine, pdfUrl + ' — partial (PDF excerpts only), abstract p. 1, conclusion p. 3');
+  });
+
   test(build + ' summary pairs differing measurements as evidence without deciding the verdict', () => {
     const project = (summary, prose) => createPaperReader(tabUrl, { id: 'summarize-paper' })
       .project('read_pdf', pdf(['Abstract ' + summary, 'Table 3: Scores. West East 19.8 23.5',
