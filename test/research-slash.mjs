@@ -11,6 +11,7 @@ async function sidePanel(build) {
   const base = new URL(`../src/${build}/src/ui/`, import.meta.url);
   const source = (await readFile(new URL('sidepanel.js', base), 'utf8')).replace(/\r\n/g, '\n');
   const { createResearchAction } = await import(new URL('research-commands.js', base));
+  const { RESEARCH_COMMANDS } = await import(new URL('research-catalog.js', base));
   const { isResearchAction, startResearchSources } = await import(new URL('research-sources.js', base));
   const { t } = await import(new URL('recommended-actions-i18n.js', base));
   const { isClaimVerificationPrompt, normalizeSelectionSourceGrounding } = await import(new URL('../context-menu-storage.js', base));
@@ -41,6 +42,7 @@ async function sidePanel(build) {
   return (draft, getTab = async () => paper) => {
     const calls = [], messages = [], notices = [], help = [], reads = [];
     const context = vm.createContext({
+      RESEARCH_COMMANDS,
       createResearchAction, isClaimVerificationPrompt, normalizeSelectionSourceGrounding,
       currentTabId: 7, renderedTabId: 7, inputEl: { value: draft }, isProcessing: false,
       isStandaloneWindow: false, isTabChat: false, agentMode: 'dev', autoModeSelection: false,

@@ -5,11 +5,75 @@ Type `/help` in the panel to see complete usage signatures and flag
 descriptions. Typing a canonical command followed by a space opens autocomplete
 for its available flags.
 
+## Floating chat
+
+Open WebBrain with **Alt+Shift+W** on a supported webpage. Type `/` or click
+the **/** button in the command bar or the follow-up box. Use the arrow keys
+to browse, Tab to complete, and Enter to submit a complete command. Escape
+closes the suggestions. Type `/help` for a clickable list or try
+`/workflow --help` for one command. Start an option with `--` to see matches.
+
+Both inputs support the [research commands](#research-commands) in Ask mode.
+On an arXiv paper, try `/paper --verify` with a highlighted citation or type
+`/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE` on the
+[example paper](https://arxiv.org/abs/1706.03762v7). You can leave out the
+page number. Expand **Public sources opened** under the reply to jump to
+the matching PDF pages when WebBrain finds them.
+
+Use `/lit vision transformers` to search from either input without sharing
+the active page with the search. Remove attachments before running a
+research command. In a selection-only chat, start a new chat first.
+
+During a task, click **View chat** to see the conversation. You can use
+`/progress`, `/scratchpad`, `/memory`, `/schedule --list`, `/workflow`,
+`/teach` or `/help` without interrupting the task. A pending question stays
+open. Answer it in the card, review or edit a proposed plan, or choose a
+permission there. Errors appear alongside the reply. Use **Edit** to revise
+a request or **Retry** when WebBrain offers recovery.
+
+In floating chat, `/prompts` inserts a saved prompt for review, `/screenshot`
+attaches an image to the next draft and `/export` downloads this chat as
+Markdown. The schedule form targets the current tab. Run a saved workflow
+with `/workflow --run <id>`, fill in its inputs and select **Run workflow**.
+Use the side panel for managing saved prompts and run-capture suffixes.
+
+### Models and quick settings
+
+Click the model name or type `/model`. Search by model or provider, then
+select an entry to change WebBrain's active provider. Each configured
+provider uses its saved model. You can change that configuration under
+**Manage providers**. The Auto, Ask and Act controls keep their own selection.
+Finish the current task before switching models.
+
+Use the gear or `/settings` to open **Quick settings**. Change the theme,
+background blur, vision, verbose replies or profile without losing your draft.
+**All settings** opens the extension Settings page. Escape closes the picker
+or settings view first.
+
+### Confirmations and file transfers
+
+- `/allow-api` asks for confirmation in the chat. The grant ends on `/reset`.
+- In Chromium, confirm `/record` in the chat. If Chrome needs a capture grant,
+  open WebBrain from the toolbar or use `/record --full-screen` and choose the
+  tab. Use **Stop recording** or `/record --stop` to finish.
+- Settings and workflow transfers, trace exports, workflows with sensitive
+  inputs and `/dangerously-skip-permissions` open a WebBrain review window.
+  Check the site and details before confirming. Closing the window cancels
+  a pending choice. **Permissions off** restores permission prompts.
+- For private settings, type `/import` and paste JSON in the review window,
+  or use `/import --file`. A webpage can observe text typed or pasted into
+  the floating composer. Settings exports can contain plaintext API keys.
+
+The side panel is still available from its button and on restricted pages
+where WebBrain cannot show a floating chat.
+
 ## Reference
 
 | Command | What it does |
 |---------|--------------|
 | `/help` | Show the list of available commands |
+| `/model` | Choose a configured model or manage providers |
+| `/settings` | Open quick settings in floating chat or the Settings page from the side panel |
 | `/prompts [search]` | Search, insert and manage saved prompts on this device |
 | `/paper [--option]` | [Read or check the paper in the current tab](#research-commands) |
 | `/lit <topic>` | [Search the literature](#research-commands) by topic or author |
@@ -79,6 +143,10 @@ Open the article or PDF in the tab you want WebBrain to read. You can use
 | `/paper --status` | Retractions, corrections and editorial notices. Check the publisher too, as index coverage varies. |
 | `/paper --cite` | A citation and BibTeX entry to check against the version you read |
 
+For headline numbers, `/paper` asks the model to compare the results text,
+table and abstract under the same conditions. If the values differ, the
+summary should give each value and its page so you can check the source.
+
 For `--compare` and `--audit`, use a public HTTP or HTTPS link. Remove
 credentials, tracking parameters and temporary access tokens. Keep identifiers
 that select the paper, such as an OpenReview forum ID.
@@ -121,14 +189,17 @@ unverified and check the versioned PDF yourself.
 ### Search by topic or author
 
 Start with a question such as `/lit How does beam width affect translation quality?`
-The side panel uses WebBrain's web-only chat for this search. It uses your
-terms without including an automatic snapshot of the current tab. Choose a
+Floating chat and the side panel use WebBrain's web-only chat for this search.
+It uses your terms without including the current tab or previous turns. Choose a
 model that supports web tools. For PDF-only results, open the PDF and run
 `/paper` to check the full text.
 
 For OpenAlex searches, WebBrain keeps the first author, title, year and
 DOI together. It labels records with a short abstract excerpt as
 **abstract-only**. Records without a usable abstract are **metadata-only**.
+In floating chat, expand **OpenAlex references** below the reply to find
+links missing from the answer. WebBrain uses the DOI returned by OpenAlex
+or links to the OpenAlex record when a usable DOI is unavailable.
 A link to an open-access PDF does not mean the model has read it.
 
 | Command | What the prompt asks for |

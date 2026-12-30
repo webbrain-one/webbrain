@@ -30,12 +30,16 @@ export function publicResearchUrl(input) {
   }
 }
 
-export function startResearchSources(assistant, tabUrl) {
+export function createResearchReads(tabUrl) {
   let source = tabUrl;
   if (/^(?:chrome|moz)-extension:\/\/[^/]+\/src\/ui\/pdf-handler\.html\?/.test(source)) {
     source = new URL(source).searchParams.get('url');
   }
-  active.set(assistant, { source: publicResearchUrl(source), pending: new Map() });
+  return { source: publicResearchUrl(source), pending: new Map(), rows: [] };
+}
+
+export function startResearchSources(assistant, tabUrl) {
+  active.set(assistant, createResearchReads(tabUrl));
   assistant.dataset.research = 'true';
 }
 
@@ -66,25 +70,64 @@ export function sourceListText(links, style) {
   ].join('\n')).join('\n\n');
 }
 
-export function trackResearchRead(assistant, event, data, t) {
-  if (assistant?.dataset.research !== 'true' || !readers.has(data.name)) return;
-  if (!active.has(assistant)) startResearchSources(assistant);
-  const state = active.get(assistant);
+// Both interfaces derive links from successful tool events. Preserve only a
+// page number measured by the PDF reader, never a caller-provided fragment.
+export function recordResearchRead(state, event, data, literature = false) {
+  if (!readers.has(data?.name)) return;
   const id = data.callId || data.name;
   if (event === 'tool_call') {
     const url = data.args?.url;
     state.pending.set(id, url ? publicResearchUrl(url) : /^read_/.test(data.name) ? state.source : '');
     return;
   }
+  if (event !== 'tool_result') return;
   const row = researchSource(data.result, state.pending.get(id), data.name);
   state.pending.delete(id);
+  if (literature && data.name === 'fetch_url' && data.result?.success === true && !data.result.error
+      && Array.isArray(data.openAlex)) {
+    const added = [];
+    for (const work of data.openAlex.slice(0, 10)) {
+      if (state.rows.length >= 40) break;
+      if (!['abstract-only', 'metadata-only'].includes(work?.access)) continue;
+      const url = publicResearchUrl(work.url);
+      if (!/^https:\/\/(?:doi\.org\/10\.\d{4,9}\/[-._;()/:a-z0-9]+|openalex\.org\/W\d+)$/i.test(url)
+          || state.rows.some(item => item.url.toLowerCase() === url.toLowerCase())) continue;
+      const reference = { url, title: work.title, access: work.access };
+      state.rows.push(reference);
+      added.push(reference);
+    }
+    return added;
+  }
   if (!row) return;
+  const page = data.evidencePage;
+  const located = (data.name === 'read_pdf' || data.name === 'read_page')
+    && Number.isInteger(page) && page >= 1 && page <= data.result.totalPages;
+  const existing = state.rows.find(item => !item.access && item.url.split('#')[0] === row.url);
+  if (existing && (!located || existing.url.includes('#'))) return;
+  if (!existing && state.rows.length >= 40) return;
+  if (located) row.url += '#page=' + page;
+  if (existing) existing.url = row.url;
+  else state.rows.push(row);
+  return [existing || row];
+}
+
+export function trackResearchRead(assistant, event, data, t) {
+  if (assistant?.dataset.research !== 'true' || !readers.has(data.name)) return;
+  if (!active.has(assistant)) startResearchSources(assistant);
+  const rows = recordResearchRead(active.get(assistant), event, data, assistant.dataset.literatureSearch === 'true');
+  if (!rows?.length) return;
   const content = assistant.querySelector('.message-content');
   if (!content) return;
-  let details = content.querySelector('details.research-sources');
+  for (const row of rows) appendResearchSource(content, row, t);
+}
+
+function appendResearchSource(content, row, t) {
+  const kind = row.access ? '.openalex' : ':not(.openalex)';
+  let details = content.querySelector('details.research-sources' + kind);
   if (!details) {
     details = document.createElement('details');
     details.className = 'research-sources';
+    if (row.access) details.classList.add('openalex');
     details.append(document.createElement('summary'), document.createElement('ol'));
     for (const style of ['markdown', 'bibtex']) {
       const button = document.createElement('button');
@@ -96,21 +139,17 @@ export function trackResearchRead(assistant, event, data, t) {
     content.insertBefore(details, content.querySelector(':scope > .message-actions'));
   }
   const list = details.querySelector('ol');
-  // Only the reader's page number may set a fragment. Ignore URL fragments
-  // supplied by the model or by the page, including on subsequent rereads.
-  const page = data.evidencePage;
-  const located = (data.name === 'read_pdf' || data.name === 'read_page')
-    && Number.isInteger(page) && page >= 1 && page <= data.result.totalPages;
-  const existing = [...list.querySelectorAll('a')].find(a => a.href.split('#')[0] === row.url);
-  if (existing && (!located || existing.hash)) return;
+  const href = row.url;
+  const existing = [...list.querySelectorAll('a')].find(a => a.href.split('#')[0] === href.split('#')[0]);
+  if (existing?.hash) return;
   if (!existing && list.childElementCount >= 40) return;
-  const href = located ? row.url + '#page=' + page : row.url;
   if (existing) {
     existing.href = href;
     existing.textContent = href.replace(/^https?:\/\//, '');
     return;
   }
   const item = document.createElement('li');
+  if (row.access && row.title) item.append(row.title + ' — ');
   const link = document.createElement('a');
   link.href = href;
   link.target = '_blank';
@@ -119,8 +158,10 @@ export function trackResearchRead(assistant, event, data, t) {
   link.dir = 'ltr';
   link.textContent = href.replace(/^https?:\/\//, '');
   item.append(link);
+  if (row.access) item.append(' (' + row.access + ')');
   list.append(item);
-  details.querySelector('summary').textContent = t('sp.research.sources') + ' (' + list.childElementCount + ')';
+  const label = row.access ? 'OpenAlex' : t('sp.research.sources');
+  details.querySelector('summary').textContent = label + ' (' + list.childElementCount + ')';
 }
 
 // Delegate to keep the controls working on restored conversations.

@@ -45,6 +45,42 @@ test('successful reads preserve versioned links and filter failed, private or si
 });
 
 for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
+  const { compactRunUiData } = await import('../src/' + build + '/src/run-ui-journal.js');
+  const { fetchUrl } = await import('../src/' + build + '/src/network/network-tools.js');
+  const { ABSTRACT_FIELDS } = await import('../src/' + build + '/src/network/literature-records.js');
+  const doi = 'https://doi.org/10.1109/tpami.2022.3152247';
+  const refs = [
+    { url: doi, title: 'A Survey on Vision Transformer', access: 'abstract-only' },
+    { url: 'https://openalex.org/W102', title: 'Next work', access: 'metadata-only' },
+  ];
+
+  test(build + ' journal keeps only public references from complete OpenAlex literature records across replay', async t => {
+    const url = 'https://api.openalex.org/works?search=private-query&select=' + ABSTRACT_FIELDS;
+    const results = [
+      { id: 'https://openalex.org/W101', title: refs[0].title, doi,
+        abstract_inverted_index: { 'Private': [0], 'excerpt.': [1] },
+        open_access: { oa_url: 'https://elsewhere.org/file.pdf' } },
+      { id: refs[1].url, title: 'Next work https://tracker.org/?token=private', doi: 'https://doi.org.evil.org/10.1111/foo' },
+    ];
+    t.mock.method(globalThis, 'fetch', async () => Object.defineProperty(Response.json({ results }), 'url', { value: url }));
+    const raw = await fetchUrl(url, {}, { literatureSearch: true });
+    const compact = (result, name = 'fetch_url') => compactRunUiData('tool_result', { name, result });
+    const event = compact(raw);
+    assert.deepEqual(event.openAlex, refs);
+    assert.deepEqual(compactRunUiData('tool_result', event), event);
+    const saved = [...refs.map(row => ({ ...row, abstract_excerpt: 'private', oa_url: 'https://elsewhere.org/' })),
+      { ...refs[0], url: doi + '?token=private' }, { ...refs[1], url: 'https://openalex.org.evil.org/W102' }];
+    assert.deepEqual(compactRunUiData('tool_result', { ...event, openAlex: saved }), event);
+    assert.doesNotMatch(JSON.stringify(event), /private|excerpt|elsewhere|evil\.org|tracker/i);
+    assert.equal(compact(await fetchUrl(url)).openAlex, undefined, 'ordinary OpenAlex fetch');
+    assert.equal(compact(raw, 'research_url').openAlex, undefined);
+    for (const changed of [
+      { status: 429 }, { error: 'denied' }, { success: false }, { offset: 1 }, { hasMore: true },
+      { url: url.replace('api.openalex.org', 'api.openalex.org.evil.org') },
+      { url: url.replace('works?', 'works/W333?') }, { url: 'https://example.org/', openAlex: refs },
+    ]) assert.equal(compact({ ...raw, ...changed }).openAlex, undefined);
+  });
+
   test(build + ' shows actual reads in a collapsible list with working copy actions after restore', async t => {
     const browser = await engine.launch();
     t.after(() => browser.close());
@@ -58,7 +94,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       return route.fulfill({ contentType: path.endsWith('.css') ? 'text/css' : 'text/javascript', body: await read(build, path) });
     });
     await page.goto('https://panel.invalid/');
-    await page.evaluate(async () => {
+    await page.evaluate(async refs => {
       const { startResearchSources, trackResearchRead, installResearchSourceCopy } = await import('./research-sources.js');
       const answer = document.querySelector('#answer');
       const thread = document.querySelector('#thread');
@@ -80,9 +116,16 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       log('tool_result', { name: 'research_url', result: { success: true, url: 'https://arxiv.org/pdf/1705.03122v2' } });
       log('tool_result', { name: 'fetch_url', result: { success: true, url: 'https://site.org/?token=secret' } });
       log('tool_result', { name: 'done', result: { success: true, url: 'https://made-up.org/' } });
+      answer.dataset.literatureSearch = 'true';
+      for (let i = 0; i < 2; i++) log('tool_result', { name: 'fetch_url', result: { success: true }, openAlex: refs });
       thread.innerHTML = thread.innerHTML;
-    });
-    const details = page.locator('details.research-sources');
+    }, refs);
+    const records = page.locator('details.research-sources.openalex');
+    assert.match(await records.locator('summary').innerText(), /OpenAlex \(2\)/);
+    await records.locator('summary').press('Enter');
+    assert.deepEqual(await records.locator('a').evaluateAll(links => links.map(a => a.href)), refs.map(r => r.url));
+    assert.match(await records.innerText(), /A Survey on Vision Transformer.*abstract-only/);
+    const details = page.locator('details.research-sources:not(.openalex)');
     assert.match(await details.locator('summary').innerText(), /\(3\)/);
     await details.locator('summary').press('Enter');
     assert.deepEqual(await details.locator('a').allTextContents(), [

@@ -10,7 +10,7 @@ const browsers = ['chrome', 'firefox'];
 
 // 15 physical pages, about 40k of normalized text, with stable page and
 // line numbers. Use ASCII so the PDF offsets below count bytes.
-function makePdf(count) {
+function makePdf(count, pageContent) {
   const ids = Array.from({ length: count }, (_, index) => 4 + 2 * index);
   const objects = [
     '<< /Type /Catalog /Pages 2 0 R >>',
@@ -20,9 +20,9 @@ function makePdf(count) {
   for (const id of ids) {
     const lines = Array.from({ length: 48 }, (_, i) =>
       `(Page ${(id - 2) / 2} line ${i + 1}. Measurements under matched conditions.) Tj T*`).join('\n');
-    const text = `BT /F1 9 Tf 40 740 Td 13 TL\n${lines}\nET`;
+    const text = pageContent ?? `BT /F1 9 Tf 40 740 Td 13 TL\n${lines}\nET`;
     objects.push(
-      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents ${id + 1} 0 R >>`,
+      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Contents ${id + 1} 0 R >>`,
       `<< /Length ${text.length} >>\nstream\n${text}\nendstream`,
     );
   }
@@ -64,6 +64,49 @@ for (const browser of browsers) {
     assert.match(message, /^<untrusted_page_content id="/);
     return JSON.parse(agent._unwrapUntrusted(message));
   };
+
+  test(`${browser}: PDF.js preserves empty cells in aligned results, including a missing first score`, async () => {
+    const pdfjs = await import(new URL('vendor/pdfjs/index.mjs', base));
+    pdfjs.GlobalWorkerOptions.workerSrc = new URL('vendor/pdfjs/worker.mjs', base).href;
+    const cell = (x, y, text) => `1 0 0 1 ${x} ${y} Tm (${text}) Tj`;
+    const pdf = makePdf(1, [
+      'BT /F1 10 Tf',
+      cell(40, 730, 'Method'), cell(200, 730, 'West'), cell(260, 730, 'East'), cell(320, 730, 'Cost'),
+      cell(40, 715, 'Solo [1]'), cell(200, 715, '23.7'),
+      cell(40, 700, 'Team [2]'), cell(260, 700, '40.4'), cell(320, 700, '12.0'),
+      cell(40, 685, 'Pair [3]'), cell(200, 685, '26.3'), cell(260, 685, '41.2'), cell(320, 685, '10.0'),
+      cell(40, 670, 'Mixed [4]'), cell(200, 670, '27.0'), cell(320, 670, '15.0'),
+      // A value spanning two headings has no unambiguous column.
+      cell(40, 655, 'Combined'), cell(230, 655, '28.4'),
+      // No complete row confirms these headings.
+      cell(200, 625, 'West'), cell(260, 625, 'East'),
+      cell(40, 610, 'Other'), cell(260, 610, '19.3'),
+      cell(40, 595, 'More'), cell(260, 595, '21.3'),
+      'ET',
+    ].join('\n'));
+    const result = visible(await extractPdfTextFromBytes(pdfjs, pdf), { url });
+    assert.deepEqual(result.pages, [
+      'Method West East Cost Solo [1] 23.7 — — Team [2] — 40.4 12.0 Pair [3] 26.3 41.2 10.0 '
+      + 'Mixed [4] 27.0 — 15.0 Combined 28.4 West East Other 19.3 More 21.3',
+    ]);
+  });
+
+  test(`${browser}: PDF.js joins decimal digits across fonts only when the runs touch on one line`, async () => {
+    const pdfjs = await import(new URL('vendor/pdfjs/index.mjs', base));
+    pdfjs.GlobalWorkerOptions.workerSrc = new URL('vendor/pdfjs/worker.mjs', base).href;
+    const pdf = makePdf(1, [
+      'BT /F1 10 Tf 40 740 Td 14 TL',
+      '(83) Tj /F2 10 Tf (.) Tj /F1 10 Tf (60) Tj T*',
+      '(71) Tj /F2 10 Tf (.) Tj /F1 10 Tf (0) Tj T*',
+      // A sentence break, a wide gap before the dot and a new line.
+      '(12) Tj /F2 10 Tf (.) Tj /F1 10 Tf ( 30) Tj T*',
+      '(15) Tj /F2 10 Tf ( .) Tj /F1 10 Tf (2) Tj T*',
+      '(18) Tj /F2 10 Tf (.) Tj T* /F1 10 Tf (4) Tj',
+      'ET',
+    ].join('\n'));
+    const result = visible(await extractPdfTextFromBytes(pdfjs, pdf), { url });
+    assert.deepEqual(result.pages, ['83.60 71.0 12 . 30 15 . 2 18 . 4']);
+  });
 
   test(`${browser}: real PDF.js extraction of 15 pages survives both JSON budgets with no missing or duplicated pages`, async () => {
     const pdfjs = await import(new URL('vendor/pdfjs/index.mjs', base));
