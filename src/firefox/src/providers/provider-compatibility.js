@@ -256,6 +256,10 @@ const TEXT_ONLY_ROUTER_MODELS = new Map([
   // HaryAI routes all three Flash IDs to the same model. Apply the same
   // screenshot policy as Flatkey and Scrokroad. V4 Pro is text-only.
   ['haryai', new Set(['deepseek-v4.1-flash-1214', DEEPSEEK_DEFAULT_MODEL, DEEPSEEK_LEGACY_DEFAULT_MODEL, 'deepseek-v4-pro'])],
+  // MartLLM's public model list (/v1/models architecture.input_modalities)
+  // marks deepseek/deepseek-v4-flash as text only; the card's other
+  // suggestions take images.
+  ['martllm', new Set(['deepseek/deepseek-v4-flash'])],
   ['morse', new Set(['z-ai/glm-5.3', 'z-ai/glm-5.3-uncensored'])],
   ['voight', new Set(['z-ai/glm-4.7', 'openai/gpt-oss-20b', 'ornith/ornith-9b', 'mistralai/mistral-5-nano'])],
   ['worldrouter', new Set(['deepseek-v4-flash', 'deepseek-v4-pro', 'glm-5.3'])],
