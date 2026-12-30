@@ -231,6 +231,30 @@ func voiceItems(s Snapshot, act MenuActions, enable func() error, disable func()
 	}}, settings}
 }
 
+func developerItems(s Snapshot, act MenuActions, action func(string) error) []tray.Item {
+	ide := s.DeveloperIDE
+	if !ide.Available || !ide.Enabled {
+		return nil
+	}
+	openSettings := func() { act.OpenPanel("settings") }
+	switch ide.Phase {
+	case "installing", "starting", "stopping", "error":
+		return []tray.Item{{Title: i18n.T("ide_" + ide.Phase), OnClick: openSettings}}
+	}
+	run := func(op string) func() {
+		return func() {
+			if err := action(op); err != nil {
+				openSettings()
+			}
+		}
+	}
+	items := []tray.Item{{Title: "Developer IDE", Tooltip: "Pi Web", OnClick: run("open")}}
+	if ide.Phase == "running" {
+		items = append(items, tray.Item{Title: i18n.T("ide_stop"), OnClick: run("stop")})
+	}
+	return items
+}
+
 // Menu renders the tray menu from the current panel state.
 func (a *App) Menu(act MenuActions) []tray.Item {
 	s := a.Snapshot()
@@ -269,6 +293,7 @@ func (a *App) Menu(act MenuActions) []tray.Item {
 		items = append(items, tray.Item{Title: i18n.T("add"), OnClick: func() { act.OpenPanel("add") }})
 	}
 	items = append(items, compassItem(act, s))
+	items = append(items, developerItems(s, act, a.IDE.Action)...)
 	items = append(items, tray.Item{Separator: true})
 	if u := s.Update; u.Latest != "" && u.Supported {
 		switch u.State {

@@ -205,6 +205,15 @@
       showAllUsage: "Show all model usage on the main panel",
       startLogin: "Start at login",
       language: "Language",
+      ideTitle: "Developer IDE",
+      ideEnable: "Enable Pi Web",
+      ideSetup: "Installs Pi Web for your account (about 600 MB) and adds it to the tray menu. Companion downloads a private copy of Node.js and npm if needed.",
+      ideModels: "Models sync automatically under the WebBrain Companion provider. New chats use Compass by default when available.",
+      ideAccess: "A separate profile keeps your personal Pi settings and sessions unchanged. The agent can read and edit files and run commands. Other apps on this computer can reach Pi Web while it runs.",
+      ideTray: "Open Developer IDE from the tray menu. Turning it off keeps Pi Web installed and preserves its profile and sessions.",
+      ideStarting: "Starting Pi Web…",
+      ideOpen: "Open in browser",
+      ideError: "Pi Web is unavailable.",
       compassServeTitle: "WebBrain Compass",
       compassServe: "Serve WebBrain Compass to apps on this computer",
       compassServeHelp: "Adds compass and compass-max to the local endpoint, so a coding agent can use your weekly allowance. This computer only.",
@@ -460,6 +469,15 @@
       showAllUsage: "Ana panelde tüm model kullanımlarını göster",
       startLogin: "Oturum açılınca başlat",
       language: "Dil",
+      ideTitle: "Developer IDE",
+      ideEnable: "Pi Web’i etkinleştir",
+      ideSetup: "Pi Web bu hesaba kurulur (yaklaşık 600 MB) ve sistem tepsisi menüsüne eklenir. Gerekirse Companion kendi Node.js ve npm kopyasını indirir.",
+      ideModels: "Modeller WebBrain Companion sağlayıcısı altında otomatik olarak eşitlenir. Compass kullanılabiliyorsa yeni sohbetlerde varsayılan model olur.",
+      ideAccess: "Pi Web ayrı bir profil kullanır. Kişisel Pi ayarların ve oturumların değişmez. Ajan dosyaları okuyup düzenleyebilir ve komut çalıştırabilir. Pi Web açıkken bu bilgisayardaki diğer uygulamalar da ona erişebilir.",
+      ideTray: "Developer IDE’yi sistem tepsisi menüsünden açabilirsin. Bu ayarı kapattığında Pi Web kurulu kalır, profili ve oturumları korunur.",
+      ideStarting: "Pi Web başlatılıyor…",
+      ideOpen: "Tarayıcıda aç",
+      ideError: "Pi Web kullanılamıyor.",
       compassServeTitle: "WebBrain Compass",
       compassServe: "WebBrain Compass'ı bu bilgisayardaki uygulamalara sun",
       compassServeHelp: "Yerel uç noktaya compass ve compass-max ekler; bir kodlama ajanı haftalık kotanı kullanabilir. Yalnızca bu bilgisayar.",
@@ -533,6 +551,15 @@
   // Install steps, machine and runtime descriptions arrive from the companion in
   // English; Turkish gets a translation.
   const STEP_TR = [
+    [/^Developer IDE needs Node\.js 22\.19 or later and npm$/, () => "Developer IDE için Node.js 22.19 veya üzeri ve npm gerekir."],
+    [/^Could not install Pi Web$/, () => "Pi Web kurulamadı."],
+    [/^Could not sync Companion models with Pi Web$/, () => "Companion modelleri Pi Web ile eşitlenemedi."],
+    [/^Could not start Pi Web$/, () => "Pi Web başlatılamadı."],
+    [/^Could not open the browser$/, () => "Tarayıcı açılamadı."],
+    [/^Pi Web stopped unexpectedly$/, () => "Pi Web beklenmedik şekilde durdu."],
+    [/^Could not save Developer IDE settings$/, () => "Developer IDE ayarları kaydedilemedi."],
+    [/^Developer IDE is busy$/, () => "Developer IDE meşgul."],
+    [/^Enable Developer IDE first$/, () => "Önce Developer IDE’yi etkinleştir."],
     [/^Verifying (.+)$/, (m) => `${goText(m[1])} doğrulanıyor`],
     [/^(Bonsai .+) weights \((.+)\)$/, (m) => `${m[1]} ağırlıkları (${m[2]})`],
     [/^Vision projector \((.+)\)$/, (m) => `Görsel projektör (${m[1]})`],
@@ -666,6 +693,7 @@
     portDraft: null,   // a port typed in Settings but not applied yet
     welcomedLocal: false,
     compassBusy: false,
+    ideBusy: false,
   };
 
   async function api(method, path, body) {
@@ -1411,6 +1439,42 @@
       </div>`;
   }
 
+  function developerIDE(ide) {
+    if (!ide?.available) return "";
+    const { phase, enabled, version } = ide;
+    const status = { installing: "phase_installing", starting: "ideStarting", ready: "ready", running: "running", stopping: "stopping" }[phase];
+    const installed = ["ready", "starting", "running", "stopping"].includes(phase);
+    const canOpen = enabled && (phase === "ready" || phase === "running");
+    const button = (act, label, cls = "") => actButton(["ide-" + act, t(label), ui.ideBusy], cls);
+    return `<section id="developer-ide" aria-labelledby="ide-heading">
+      <h4 id="ide-heading">${t("ideTitle")}</h4>
+      <div class="opts">
+        <label class="toggle"><input type="checkbox" data-change="developer-ide" aria-describedby="ide-help ide-models ide-access"
+          ${enabled ? "checked" : ""} ${ui.ideBusy || phase === "stopping" ? "disabled" : ""}>${t("ideEnable")}</label>
+        <p class="sheet-note" id="ide-help">${t(installed ? "ideTray" : "ideSetup")}</p>
+        <p class="sheet-note" id="ide-models">${t("ideModels")}</p>
+        <p class="sheet-note" id="ide-access">${t("ideAccess")}</p>
+        ${phase === "error" || ide.error ? `<div class="error-box" role="alert">${esc(goText(ide.error) || t("ideError"))}</div>` : ""}
+        ${status || phase === "error" ? `<div class="ide-actions">
+          ${status ? `<span class="status-text" role="status"><span class="dot ${canOpen ? "on" : "busy"}"></span>${t(status)}${canOpen && version ? " · " + esc(version) : ""}</span>` : ""}
+          ${phase === "installing" ? button("disable", "cancel") : ""}
+          ${phase === "error" ? button("enable", "retry") : ""}
+          ${canOpen ? button("open", "ideOpen", "primary") : ""}
+          ${phase === "running" ? button("stop", "stop") : ""}
+        </div>` : ""}
+      </div>
+    </section>`;
+  }
+
+  async function changeIDE(action) {
+    if (ui.ideBusy || !state.developer_ide?.available) return;
+    ui.ideBusy = true;
+    renderSheet();
+    try { await api("POST", "/developer-ide/" + action); }
+    catch (e) { toast(goText(e.message)); }
+    finally { ui.ideBusy = false; renderSheet(); }
+  }
+
   function settingsSheet() {
     const s = state;
     const compassTier = s.compass && s.compass.tier ? s.compass.tier : "";
@@ -1434,6 +1498,7 @@
         <label class="toggle"><input type="checkbox" data-change="show-all-usage" ${s.show_all_usage ? "checked" : ""}>${t("showAllUsage")}</label>
         <label class="setting"><span>${t("language")}</span><select data-change="language"><option value="en" ${lang === "en" ? "selected" : ""}>English</option><option value="tr" ${lang === "tr" ? "selected" : ""}>Türkçe</option></select></label>
       </div>
+      ${developerIDE(s.developer_ide)}
       <h4>${t("otherDevices")}</h4>
       <div class="opts">
         <label class="toggle"><input type="checkbox" data-change="network" ${s.network ? "checked" : ""}>${t("networkToggle")}</label>
@@ -1614,6 +1679,8 @@
         setTimeout(() => { ui.compassBusy = false; reRender(); }, 15000);
         break;
       case "settings": openSheet({ view: "settings" }, "btn-settings"); break;
+      case "ide-enable": case "ide-disable": case "ide-open": case "ide-stop":
+        await changeIDE(act.slice(4)); break;
       case "pick": startLogin(el.dataset.id); break;
       case "scrim":
       case "sheet-close": closeSheet(); break;
@@ -1749,6 +1816,7 @@
     const v = el.type === "checkbox" ? el.checked : el.value;
     switch (el.dataset.change) {
       case "autostart": run(api("PATCH", "/settings", { autostart: v })); break;
+      case "developer-ide": changeIDE(v ? "enable" : "disable"); break;
       case "network": run(api("PATCH", "/settings", { network: v })); break;
       case "serve-compass": run(api("PATCH", "/settings", { serve_compass: v })); break;
       case "auto-update": run(api("PATCH", "/settings", { auto_update: v })); break;
