@@ -366,6 +366,9 @@ li.model .bar { grid-column: 1 / -1; margin: -2px 6px 9px 47px; }
 .seg:has(button:disabled) { opacity: .6; }
 
 .opts { display: grid; gap: 11px; }
+.ide-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ide-actions .status-text { flex: 1 1 104px; }
+#developer-ide .error-box { margin: 0; }
 .setting, .kv { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; align-items: center; column-gap: 10px; font-size: 13px; }
 .setting > span, .kv .k { color: var(--muted); }
 .setting select { justify-self: start; }
