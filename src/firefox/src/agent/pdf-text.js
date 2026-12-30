@@ -61,12 +61,32 @@ function pdfRows(items, text) {
   return rows;
 }
 
+// A decimal point can use a different math font. Join the three runs only
+// when they touch on the same baseline, before we insert word separators.
+function touches(left, right) {
+  const a = left.transform, b = right.transform;
+  const tolerance = left.height * 0.02;
+  return !left.hasEOL && left.dir === 'ltr' && right.dir === 'ltr'
+    && left.width > 0 && right.width > 0 && tolerance > 0
+    && a && b && !a[1] && !a[2] && !b[1] && !b[2]
+    && Math.abs(left.height - right.height) <= tolerance
+    && Math.abs(a[5] - b[5]) <= tolerance
+    && Math.abs(a[4] + left.width - b[4]) <= tolerance;
+}
+
 // PDF.js emits a wide space for both an ordinary column gap and a missing
 // value. Mark blanks only when a heading and a complete numeric row agree
 // on column centers. Leave prose and ambiguous spans untouched.
 function normalizedPageText(items) {
   const text = items.map(item => typeof item?.str === 'string' ? item.str : '');
   const rows = pdfRows(items, text);
+  for (let i = 1; i < text.length - 1; i++) {
+    if (text[i] !== '.' || !/^\d+$/.test(text[i - 1]) || !/^\d+$/.test(text[i + 1])) continue;
+    if (touches(items[i - 1], items[i]) && touches(items[i], items[i + 1])) {
+      text[i - 1] += '.' + text[i + 1];
+      text[i] = text[i + 1] = '';
+    }
+  }
   const center = cell => (cell.x + cell.end) / 2;
   const numeric = cell => /^\s*[+−-]?\d/.test(text[cell.first]);
   for (let h = 0; h < rows.length - 2; h++) {

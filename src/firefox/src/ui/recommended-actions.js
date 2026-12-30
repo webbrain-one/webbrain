@@ -1015,9 +1015,12 @@ export function paperActionForCommand(url, id) {
   if (useExcerpts) action.runOptions.steps = ['Read the paper and check relevant PDF excerpts.', action.label];
   if (id === 'summarize-paper') {
     action.prompt += ' Keep the summary under 250 words. State the research question and method briefly. ' +
-      'For each main result report just the authors’ method, dataset, metric, exact table value and page. Keep blank cells empty. ' +
-      'Compare that value with the abstract and results prose for the same method and task. Flag discrepancies and cite each page without guessing which is correct. ' +
-      'Leave out baseline scores, rankings and margin calculations. Only attribute limitations to the authors when you can quote their words. ' +
+      'Address any possibleDiscrepancies first. Check the conditions before calling them discrepancies. ' +
+      'For headline numbers give one comparison line per task for the authors’ main model or method. Use this format:\n' +
+      'Task, dataset and metric | results prose (value and page) | table (value and page) | abstract (value and page) | verdict: discrepancy, agreement or insufficient evidence.\n' +
+      'Check the prose even when the table and abstract agree. PDF math can insert spaces around a decimal point. ' +
+      'For the same method and task under matching conditions, explicitly flag any differing values as a discrepancy. Never guess which is correct or fill blank cells. ' +
+      'Leave out baseline scores, unrelated costs, rankings and margin calculations. Only attribute limitations to the authors when you can quote their words. ' +
       'If you used excerpts, describe the access as partial and say when a limitation was not found in the excerpts.';
   }
   if (!detected) {

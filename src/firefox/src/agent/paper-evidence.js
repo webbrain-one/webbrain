@@ -1,6 +1,7 @@
 // Only the runtime can install this projection, never tool arguments or page data.
 // The normal read_pdf gate, tool events and untrusted result wrapper still apply.
 export const PAPER_READER = Symbol('paperReader');
+const MAX_PROJECTION_CHARS = 7900;
 
 const ARXIV_ID = /(?:\barxiv\s*:\s*|\barxiv\.org\/(?:pdf|abs)\/|\babs\/)(\d{4}\.\d{4,5}(?:v[1-9]\d*)?)(?![\w/])/gi;
 const BRACKET = /\[(\d{1,4})\]/g;
@@ -78,8 +79,10 @@ function findClaim(pages, focus) {
       const hits = terms.filter(t => local.includes(t)).length;
       const caption = page.text.slice(Math.max(0, at - 1500), at + 850).match(TABLE)?.[1];
       if (!requested && focus && !hits && !(table && caption === table)) continue;
+      // A following cost such as 2.35 × 10¹⁸ is not another score. Never
+      // take just its mantissa or backtrack into a shorter decimal.
       const rowValues = page.text.slice(at + marker[0].length)
-        .match(/^(?:\s+\d+[.,]\d+){1,4}/)?.[0] || '';
+        .match(/^(?:\s+\d+[.,]\d+(?!\d|\s*[·×]\s*10\b)){1,4}/)?.[0] || '';
       const isolated = tableRow(page, marker, rowValues);
       const rowStart = (isolated?.row.text || page.text.slice(Math.max(0, at - 45), at)).toLowerCase();
       const matches = terms.filter(t => rowStart.includes(t)).length;
@@ -172,6 +175,38 @@ function sourcePassages(pages, focus, claim) {
   return [first, second].filter(Boolean).map(c => passage(c.page, c.at, 500, 1050));
 }
 
+// Surface a possible disagreement only when both passages use the same
+// context and measurement phrase. The model still has to check the method,
+// conditions and table. Do not silently pick a value from a repeated label.
+function measurementPhrases(section) {
+  const phrases = new Map();
+  if (!section) return phrases;
+  for (const match of section.text.matchAll(/\b((?:[\p{L}][\p{L}\d-]*\s+){3})(\d+\.\d+)\b/gu)) {
+    const before = section.text.slice(Math.max(0, match.index - 160), match.index);
+    const subject = before.split(/[.!?]\s+/).at(-1).replace(/^(?:abstract|results)\s+/i, '');
+    const topic = termsOf(subject).slice(0, 3);
+    if (topic.length < 3) continue;
+    const key = topic.join(' ') + ' ' + match[1].toLowerCase();
+    phrases.set(key, phrases.has(key) ? null : {
+      page: section.page, value: match[2], text: subject + match[0],
+    });
+  }
+  return phrases;
+}
+
+function possibleDiscrepancies(excerpts) {
+  const abstract = measurementPhrases(excerpts.find(p => p.label === 'abstract'));
+  const prose = measurementPhrases(excerpts.find(p => p.label === 'results prose'));
+  const pairs = [];
+  for (const [key, result] of prose) {
+    const summary = abstract.get(key);
+    if (!result || !summary || Number(result.value) === Number(summary.value)) continue;
+    pairs.push({ resultsProse: result, abstract: summary });
+    if (pairs.length === 2) break;
+  }
+  return pairs;
+}
+
 function summaryPassages(pages) {
   const result = [];
   for (const [label, pattern, before, after] of [
@@ -224,6 +259,14 @@ export function createPaperReader(url, action) {
       if (!verify) {
         view.excerpts = summaryPassages(pages);
         if (!view.excerpts.length) return raw;
+        const pairs = possibleDiscrepancies(view.excerpts);
+        // A comparison must never displace the original excerpts.
+        while (pairs.length) {
+          view.possibleDiscrepancies = pairs;
+          if (JSON.stringify(view).length <= MAX_PROJECTION_CHARS) break;
+          delete view.possibleDiscrepancies;
+          pairs.pop();
+        }
       } else if (!source) {
         claim = findClaim(pages, focus);
         if (!claim) return raw;
@@ -257,7 +300,7 @@ export function createPaperReader(url, action) {
         if (!view.candidatePassages.length) return raw;
         view.currentPaper = { url: primary, bibliographyPage: claim.reference.page, tableHeading: claim.columns, claimContext: claim.row };
       }
-      if (JSON.stringify(view).length > 7900) return raw;
+      if (JSON.stringify(view).length > MAX_PROJECTION_CHARS) return raw;
       this.ready = !verify || source;
       return view;
     },

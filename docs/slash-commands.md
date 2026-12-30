@@ -118,6 +118,10 @@ Open the article or PDF in the tab you want WebBrain to read. You can use
 | `/paper --status` | Retractions, corrections and editorial notices. Check the publisher too, as index coverage varies. |
 | `/paper --cite` | A citation and BibTeX entry to check against the version you read |
 
+For headline numbers, `/paper` asks the model to compare the results text,
+table and abstract under the same conditions. If the values differ, the
+summary should give each value and its page so you can check the source.
+
 For `--compare` and `--audit`, use a public HTTP or HTTPS link. Remove
 credentials, tracking parameters and temporary access tokens. Keep identifiers
 that select the paper, such as an OpenReview forum ID.

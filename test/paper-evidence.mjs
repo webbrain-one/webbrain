@@ -93,7 +93,7 @@ for (const build of ['chrome', 'firefox']) {
   test(build + ' bare verification preserves source headers, conflicting values and separate variants', () => {
     const primary = pdf([
       'Table 4: English-to-Italian and English-to-Spanish on test2021. Model F1 EN-IT EN-ES ' +
-      'Other [41] 7.71 Raven [42] 12.67 11.27 Raven Compact [42] 16.20 14.15',
+      'Other [41] 7.71 Raven [42] 12.67 11.27 2.35 × 10¹⁸ Raven Compact [42] 16.20 14.15 3.6 · 10 19',
       reference,
     ]);
     const results = pdf([
@@ -185,6 +185,46 @@ for (const build of ['chrome', 'firefox']) {
     assert.ok(result.excerpts.some(p => p.page === 4 && p.text.includes('could not')));
     assert.ok(result.excerpts.every(p => input.pages[p.page - 1].includes(p.text)));
     assert.equal(reader.nextUrl, '');
+  });
+
+  test(build + ' summary keeps results prose even when the table and abstract agree', () => {
+    const reader = createPaperReader(tabUrl, { id: 'summarize-paper' });
+    const input = pdf([
+      'Abstract Raven scores 83.6 on West and 71.2 on East.',
+      'Table 4: Test scores. Model West East Raven 83.6 71.2',
+      // PDF.js can split a typeset decimal into three text runs.
+      '5 Results 5.1 Test scores. Raven scores 83 . 6 on West and 71 . 0 on East.',
+    ], 3);
+    const result = reader.project('read_pdf', input);
+    assert.deepEqual(result.excerpts, [
+      { label: 'abstract', page: 3, text: input.pages[0] },
+      { label: 'results table', page: 4, text: input.pages[1] },
+      { label: 'results prose', page: 5, text: input.pages[2] },
+    ]);
+    assert.equal(result.possibleDiscrepancies, undefined);
+  });
+
+  test(build + ' summary pairs differing measurements as evidence without deciding the verdict', () => {
+    const project = (summary, prose) => createPaperReader(tabUrl, { id: 'summarize-paper' })
+      .project('read_pdf', pdf(['Abstract ' + summary, 'Table 3: Scores. West East 19.8 23.5',
+        '4 Results 4.1 Evaluation. ' + prose], 2));
+    const summary = 'On the East validation split, our method yields a recall score of 23.5';
+    const prose = 'On the East validation split, the final system reports a recall score of 23.2';
+    const result = project(summary, prose);
+    assert.deepEqual(result.possibleDiscrepancies, [{
+      resultsProse: { page: 4, value: '23.2', text: prose },
+      abstract: { page: 2, value: '23.5', text: summary },
+    }]);
+    assert.ok(JSON.stringify(result).length <= 7900);
+    for (const [a, b] of [
+      [summary, prose.replace('East', 'West')],
+      [summary, prose.replace('recall', 'precision')],
+      [summary, prose.replace('23.2', '23.50')],
+      [summary + '. ' + summary, prose],
+      [summary, prose + '. ' + prose],
+    ]) {
+      assert.equal(project(a, b).possibleDiscrepancies, undefined);
+    }
   });
 
   test(build + ' automatic reads use the batch gate, obey disabled tools, failed reads, cancellation and steering', async () => {
