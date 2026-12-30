@@ -18,7 +18,7 @@ import { getLocale, t, translationsForKey } from './i18n.js';
 import { COMPANION_DICTATION_LANGUAGES, dictationEngineFor, tinyLanguageName } from './dictation-audio.js';
 import { clearTinyModels, supportedLanguages } from '../tinyasr/client.js';
 import { escapeHtml } from './utils.js';
-import { formatQuotaUsd } from './compass-quota.js';
+import { formatQuotaUsd, promotionalCreditBalance, promotionalRedemptionUrl, supportsPromotionalRedemption } from './compass-quota.js';
 import { MEDIA_PROVIDERS, FAL_SELF_HOST_EXAMPLE, mediaProvider, validateMediaConfig, falVideoResolution } from '../agent/media-config.js';
 import { THEME_MODES, applyMode, loadMode, watch } from './theme.js';
 import { renderSkillMarkdown } from './skill-markdown.js';
@@ -119,7 +119,7 @@ const SUBSCRIPTION_GUIDE_PRODUCTS = Object.freeze({
 
 // Version shown in the subtitle. Kept here so it only needs one update per
 // release; the subtitle string itself is translated.
-const EXT_VERSION = '58.2.0';
+const EXT_VERSION = '58.3.0';
 
 const providersContainer = document.getElementById('providers');
 const generalSearchInput = document.getElementById('input-general-search');
@@ -3918,17 +3918,24 @@ async function refreshWebbrainPaymentNotice() {
   }
 }
 
-// The Compass card shows the weekly cloud allowance as a service of its own:
-// what is used, when it resets, and a sign-up link for more usage.
-async function refreshCompassUsage() {
+// The Compass card keeps the recurring allowance separate from redeemable
+// promotional credit. Revalidate on return from the account portal.
+async function refreshCompassUsage({ force = false } = {}) {
+  if (!refreshCompassUsage._focusBound && typeof window !== 'undefined') {
+    window.addEventListener('focus', () => { void refreshCompassUsage({ force: true }); });
+    refreshCompassUsage._focusBound = true;
+  }
   const slot = providersContainer.querySelector('.compass-usage');
   const deviceGuid = providersData.webbrain_cloud?.deviceGuid;
   if (!slot || !deviceGuid) return;
+  if (force) refreshCompassUsage._cache = null;
   const cached = refreshCompassUsage._cache;
   if (cached?.deviceGuid === deviceGuid && Date.now() - cached.fetchedAt < 30000) {
     renderCompassUsage(slot, cached.usage, deviceGuid);
     return;
   }
+  const generation = (refreshCompassUsage._generation || 0) + 1;
+  refreshCompassUsage._generation = generation;
   try {
     const response = await fetch('https://api.webbrain.one/usage', {
       headers: { 'X-WebBrain-Device-Id': deviceGuid, 'X-WebBrain-Client': 'extension' },
@@ -3936,22 +3943,28 @@ async function refreshCompassUsage() {
       credentials: 'omit',
       signal: AbortSignal.timeout(5000),
     });
-    if (!response.ok) return;
+    if (!response.ok) throw new Error('Usage unavailable');
     const usage = await response.json();
+    if (generation !== refreshCompassUsage._generation || providersData.webbrain_cloud?.deviceGuid !== deviceGuid) return;
     refreshCompassUsage._cache = { deviceGuid, usage, fetchedAt: Date.now() };
-    renderCompassUsage(slot, usage, deviceGuid);
+    renderCompassUsage(providersContainer.querySelector('.compass-usage'), usage, deviceGuid);
   } catch {
-    /* An unavailable usage report must not interrupt settings. */
+    // Keep old usage visible if a refresh fails, but say it could not update.
+    if (generation === refreshCompassUsage._generation && providersData.webbrain_cloud?.deviceGuid === deviceGuid) {
+      const status = providersContainer.querySelector('.compass-usage-refresh-status');
+      if (status) status.textContent = t('quota.unavailable');
+    }
   }
 }
 
 function renderCompassUsage(slot, usage, deviceGuid) {
-  if (!slot.isConnected) return;
-  const base = usage ? Number(usage.weekly_limit_usd) || Number(usage.base_weekly_allowance_usd) || 0 : 0;
-  const promoLeft = usage ? Math.max(0, Number(usage.promotional_balance_usd) || 0) : 0;
-  const promoSpent = usage ? Math.max(0, Number(usage.promotional_spent_usd) || 0) : 0;
+  if (!slot?.isConnected || !usage) return;
+  const base = Number(usage.weekly_limit_usd) || Number(usage.base_weekly_allowance_usd) || 0;
+  const promoLeft = promotionalCreditBalance(usage);
+  const promoSpent = Math.max(0, Number(usage.promotional_spent_usd) || 0);
   const capacity = base + promoLeft + promoSpent;
-  if (!(capacity > 0)) {
+  const redemptionUrl = supportsPromotionalRedemption(usage) ? promotionalRedemptionUrl(deviceGuid) : null;
+  if (!(capacity > 0) && !redemptionUrl) {
     slot.hidden = true;
     slot.removeAttribute('style');
     slot.replaceChildren();
@@ -3962,8 +3975,6 @@ function renderCompassUsage(slot, usage, deviceGuid) {
   // still counts toward the window.
   const baseSpent = Math.min(base, Math.max(0, (Number(usage.weekly_used_usd) || 0) - promoSpent));
   const left = Math.max(0, Math.min(100, Math.round(((base - baseSpent + promoLeft) / capacity) * 100)));
-  const line = document.createElement('p');
-  line.textContent = t('st.providers.compass_usage', { pct: left });
   const reset = new Date(usage.next_reset_at || '');
   const summary = document.createElement('div');
   if (usage.tier === 'free' && base > 0) {
@@ -3971,7 +3982,17 @@ function renderCompassUsage(slot, usage, deviceGuid) {
     allowance.textContent = t('st.providers.compass_free_credit', { amount: formatQuotaUsd(base, getLocale()) });
     summary.append(allowance);
   }
-  summary.append(line);
+  if (capacity > 0) {
+    const line = document.createElement('p');
+    line.textContent = t('st.providers.compass_usage', { pct: left });
+    summary.append(line);
+  }
+  if (redemptionUrl || Math.round(promoLeft * 1e6) > 0) {
+    const credit = document.createElement('p');
+    credit.className = 'compass-promotional-credit';
+    credit.textContent = t('quota.promoCredit', { credit: formatQuotaUsd(promoLeft, getLocale()) });
+    summary.append(credit);
+  }
   if (!Number.isNaN(reset.getTime())) {
     const resetLine = document.createElement('p');
     resetLine.textContent = t('st.providers.compass_resets', { time: reset.toLocaleString(getLocale(), { timeZoneName: 'short' }) });
@@ -3983,7 +4004,28 @@ function renderCompassUsage(slot, usage, deviceGuid) {
   signup.target = '_blank';
   signup.rel = 'noopener noreferrer';
   signup.textContent = t('st.providers.compass_signup');
-  slot.replaceChildren(summary, ...(usage.tier === 'free' ? [signup] : []));
+  const actions = document.createElement('div');
+  actions.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;';
+  if (usage.tier === 'free') actions.append(signup);
+  if (redemptionUrl) {
+    const redeem = document.createElement('a');
+    redeem.className = 'compass-usage-redeem';
+    redeem.href = redemptionUrl;
+    redeem.target = '_blank';
+    redeem.rel = 'noopener noreferrer';
+    redeem.textContent = t('quota.redeemPromotion');
+    redeem.style.cssText = 'color:var(--accent,#4A90D9);text-decoration:none;';
+    const refresh = document.createElement('button');
+    refresh.type = 'button';
+    refresh.className = 'btn-secondary compass-usage-refresh';
+    refresh.textContent = t('quota.refresh');
+    refresh.addEventListener('click', () => { void refreshCompassUsage({ force: true }); });
+    const status = document.createElement('span');
+    status.className = 'compass-usage-refresh-status';
+    status.setAttribute('role', 'status');
+    actions.append(redeem, refresh, status);
+  }
+  slot.replaceChildren(summary, ...(actions.childElementCount ? [actions] : []));
   slot.style.cssText = 'margin-top:10px;padding:12px;border-radius:6px;border:1px solid rgba(74,144,217,0.22);'
     + 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;font-size:12px;color:var(--text2);';
   signup.style.cssText = 'color:var(--accent,#4A90D9);text-decoration:none;white-space:nowrap;';

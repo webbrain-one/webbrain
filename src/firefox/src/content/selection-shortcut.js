@@ -62,7 +62,7 @@
   ]);
   const LOCALIZATION_KEYS = Object.freeze([
     'askSelection', 'askHighlightedText', 'openChat', 'summarize', 'explain', 'quiz',
-    'proofread', 'humanize', 'translate', 'translateTo', 'askAbout',
+    'proofread', 'humanize', 'verify', 'verifyPublicSources', 'translate', 'translateTo', 'askAbout',
     'askQuestion', 'sendQuestion', 'includePageContext', 'hideShortcut', 'sentManual', 'sendFailed',
     'languageStyle', 'standard', 'alternatives', 'dictionary', 'formal', 'casual',
     'clear', 'shorter', 'friendly', 'copyAnswer', 'answerCopied',
@@ -74,6 +74,8 @@
   // English copy for strings the card shows before the localization bundle
   // arrives (or when the background cannot be reached).
   const DEFAULT_STRINGS = Object.freeze({
+    verify: 'Verify this claim',
+    verifyPublicSources: 'Checks cited public sources',
     languageStyle: 'Style', standard: 'Standard', alternatives: 'Alternatives',
     dictionary: 'Dictionary', formal: 'Formal', casual: 'Casual', clear: 'Clearer',
     shorter: 'Shorter', friendly: 'Friendly', copyAnswer: 'Copy result', answerCopied: 'Copied',
@@ -459,7 +461,7 @@
     host.dir = localization.dir;
     shortcut.setAttribute('aria-label', strings.askHighlightedText);
     popup.setAttribute('aria-label', strings.askHighlightedText);
-    for (const action of ['summarize', 'quiz', 'humanize']) {
+    for (const action of ['summarize', 'quiz', 'humanize', 'verify']) {
       const label = shadow.querySelector(`[data-action="${action}"] .action-label`);
       if (label) label.textContent = strings[action];
     }
@@ -532,6 +534,7 @@
     return {
       text,
       href: location.href,
+      canVerify: !ancestor?.isContentEditable && !ancestor?.closest?.('[data-private], [data-sensitive]'),
       page: shortcutConfig ? Number(start?.closest('.pdf-page')?.dataset.pageNumber) || undefined : undefined,
       rect: serializeRect(rect),
       rects: (visibleRects.length ? visibleRects : [rect]).map(serializeRect),
@@ -609,8 +612,10 @@
           stroke-linecap:round; stroke-linejoin:round;
         }
         .action-label { min-width:0; }
-        .action:hover .action-icon { color:var(--accent-strong); }
-        .action:hover,.hide:hover { background:var(--hover); }
+        .action-note { display:block; margin-top:2px; color:var(--muted); font-size:12px; font-weight:400; }
+        .action:disabled { opacity:.5; cursor:default; }
+        .action:hover:not(:disabled) .action-icon { color:var(--accent-strong); }
+        .action:hover:not(:disabled),.hide:hover { background:var(--hover); }
         .question-wrap { position:relative; margin-top:8px; }
         textarea {
           display:block; width:100%; min-height:76px; max-height:150px; resize:vertical;
@@ -806,6 +811,16 @@
               </svg>
               <span class="action-label">Humanize</span>
             </button>
+            <button class="action" type="button" data-action="verify">
+              <svg class="action-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                <circle cx="8.5" cy="8.5" r="6"/>
+                <path d="m6 8.5 1.7 1.7 3.2-3.4M13 13l4.5 4.5"/>
+              </svg>
+              <span>
+                <span class="action-label">Verify this claim</span>
+                <span class="action-note" data-local-label="verifyPublicSources">Checks cited public sources</span>
+              </span>
+            </button>
           </div>
           <div class="question-wrap">
             <textarea maxlength="2000" rows="3" aria-label="Ask WebBrain a question" placeholder="Ask WebBrain…"></textarea>
@@ -922,6 +937,9 @@
         if (!event.isTrusted) return;
         submitSelection(button.dataset.action, '', interfaceLanguage);
       });
+    });
+    includePageContext.addEventListener('change', () => {
+      shadow.querySelector('[data-action="verify"]').disabled = !includePageContext.checked;
     });
     question.addEventListener('input', () => {
       sendButton.disabled = !question.value.trim();
@@ -1149,6 +1167,9 @@
     showLocalActions(false);
     popup.hidden = false;
     includePageContext.closest('.context-option').hidden = !!snapshot.fromTextField;
+    const verify = shadow.querySelector('[data-action="verify"]');
+    verify.hidden = !snapshot.canVerify;
+    verify.disabled = !includePageContext.checked;
     moreButton.setAttribute('aria-expanded', 'true');
     popup.style.visibility = 'hidden';
     positionPopup();
@@ -1675,6 +1696,8 @@
 
   async function submitSelection(action, customQuestion = '', language = '', extra = {}) {
     if (submitting || !snapshot?.text) return;
+    // This action reads the page and public sources. A selection-only turn has no tools.
+    if (action === 'verify' && (!snapshot.canVerify || !includePageContext?.checked || snapshot.href !== location.href)) return;
     if (action === 'custom' && !String(customQuestion || '').trim()) return;
     if (action === 'translate' && !isSupportedTranslationLanguage(language)) return;
     const request = {
@@ -1683,7 +1706,7 @@
       action,
       selectionText: snapshot.text,
       question: action === 'custom' ? String(customQuestion).trim() : undefined,
-      ...(action === 'custom' ? { includePageContext: !snapshot.fromTextField && includePageContext?.checked === true } : {}),
+      ...(action === 'custom' || action === 'verify' ? { includePageContext: !snapshot.fromTextField && includePageContext?.checked === true } : {}),
       // The earlier card answer a follow-up continues from; the background validates it.
       ...(action === 'custom' && extra.priorAnswer
         ? { priorAction: extra.priorAction, priorAnswer: extra.priorAnswer }

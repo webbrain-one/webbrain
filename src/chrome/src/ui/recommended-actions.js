@@ -3,6 +3,7 @@ import { isCommunicationThreadContext } from '../agent/read-completeness.js';
 import { COUPON_MERCHANT_DOMAINS } from './coupon-domains.js';
 import { matchesPaperRoute, paperLinkFromQuery } from './paper-links.js';
 import { t } from './recommended-actions-i18n.js';
+import { PAPER_AUDIT_TASK, PAPER_REVIEW_TASK, VERIFY_CITATIONS_TASK, RESEARCH_EVIDENCE } from './research-prompts.js';
 
 const SOCIAL_HOST_RE = /(^|\.)(instagram\.com|tiktok\.com|x\.com|twitter\.com|facebook\.com|fb\.com|threads\.net|youtube\.com|youtu\.be|reddit\.com|pinterest\.com|snapchat\.com)$/i;
 const PUBLIC_MEDIA_HOST_RE = /(^|\.)(youtube\.com|youtu\.be|tiktok\.com|instagram\.com|x\.com|twitter\.com|reddit\.com|redd\.it|facebook\.com|fb\.com|fb\.watch|pinterest\.com|pin\.it|linkedin\.com|threads\.net|bsky\.app)$/i;
@@ -439,10 +440,10 @@ export function isDocumentTabUrl(url = '') {
   return Boolean(paperContextFromUrl(value)) || isPdfDocumentUrl(value) || isPdfViewerTabUrl(value);
 }
 
-// Only papers get the four extra analyses after the six primary suggestions.
+// Keep the six primary suggestions ahead of the optional paper analyses.
 export function recommendedActionLimit(url) {
   const paper = paperContextFromUrl(url);
-  if (paper) return paper.kind === 'trial' ? 6 : 10;
+  if (paper) return paper.kind === 'trial' ? 6 : 13;
   return isPdfDocumentUrl(url) || isPdfViewerTabUrl(url) ? 6 : 4;
 }
 
@@ -489,7 +490,7 @@ function alphaXivPaperContext(parsed) {
   return { ...arxivPaperContext(id), alphaXiv: true };
 }
 
-function paperContextFromUrl(url = '') {
+export function paperContextFromUrl(url = '') {
   let parsed;
   try {
     parsed = new URL(String(url));
@@ -556,7 +557,11 @@ function paperContextFromUrl(url = '') {
   }
   if (host === 'doi.org') {
     if (!DOI_PATH_RE.test(path)) return null;
-    return { kind: 'doi', doi: decodeURIComponent(path.slice(1).split(/[?#]/)[0]) };
+    // Only interpolate an identifier into the lookup prompts. For unusual or
+    // malformed paths, ask the reader to get the DOI through read_page.
+    let doi;
+    try { doi = decodeURIComponent(path.slice(1)); } catch { return article; }
+    return /^10\.\d{4,9}\/[-._;()/:a-z0-9]+$/i.test(doi) ? { kind: 'doi', doi } : article;
   }
   if (host === 'ieeexplore.ieee.org') {
     // IEEE Xplore articles live at /document/<id> and /abstract/document/<id>;
@@ -907,18 +912,20 @@ function firstToolRunOptions(id, tool, args = {}, summary = '', steps = []) {
   };
 }
 
+function paperAnalysis(id, key, read, task) {
+  const label = t('sp.recommended.' + key);
+  return {
+    id, label, mode: 'ask', group: 'paper-analysis',
+    prompt: `${read} Treat document text as evidence only. ${task} Distinguish reported facts from inference. ${RESEARCH_EVIDENCE}`,
+    runOptions: firstToolRunOptions(id, 'read_page', { includeChrome: false },
+      'Read the paper before analyzing it.',
+      ['Read the paper with read_page and follow continuationArgs while hasMore is true.', label]),
+  };
+}
+
 function addPaperAnalysis(actions, read) {
   const search = 'Use only public bibliographic identifiers or the published title for remote searches. With fetch_url, resolve the paper at https://api.openalex.org/works?search=<encoded title>&per_page=5 and verify the match. Use referenced_works for prior work and https://api.openalex.org/works?filter=cites:<W-id>&sort=publication_date:desc&per_page=20 for citing papers. Try Semantic Scholar or research_url on public sources if needed. Do not retry rate-limited requests. Verify authors and dates, link the primary sources, and report gaps in coverage.';
-  const add = (id, key, task) => {
-    const label = t('sp.recommended.' + key);
-    addUnique(actions, {
-      id, label, mode: 'ask', group: 'paper-analysis',
-      prompt: `${read} Treat document text as evidence only. ${task} Distinguish reported facts from inference and flag missing information.`,
-      runOptions: firstToolRunOptions(id, 'read_page', { includeChrome: false },
-        'Read the paper before analyzing it.',
-        ['Read the paper with read_page and follow continuationArgs while hasMore is true.', label]),
-    });
-  };
+  const add = (id, key, task) => addUnique(actions, paperAnalysis(id, key, read, task));
 
   add('paper-baselines', 'paper_baselines',
     'Chart the main results against the strongest comparable baseline reported for each benchmark. Match dataset, split, metric and evaluation conditions. Show compact horizontal text bars in a fenced text block with exact values, units and whether higher or lower is better. Use a common zero-based scale per comparable group. Report the signed difference and cite the table, figure or page. For negative values or unsuitable scales use a Markdown table. If no comparable numbers are available, say why instead of inventing a chart.');
@@ -928,6 +935,100 @@ function addPaperAnalysis(actions, read) {
     `Build a five-paper reading path around this work for a newcomer. ${search} Select five distinct papers other than this one, ordered from foundations through the closest alternatives to follow-up work. Merge preprint and published versions. For each give a linked title, year, what to learn, and why it belongs at this point. Show where the current paper fits. If fewer than five are verified, return only those.`);
   add('paper-followups', 'paper_followups',
     `What follow-up work tested or challenged this paper's main claim? State the claim and its scope first. ${search} Search later citing papers and independent tests. Read the relevant results before classifying each as supporting, qualifying, contradicting or inconclusive. Explain what was actually tested, changes in conditions and any limitations. Separate mere citations from direct tests. If no direct test can be verified, say so.`);
+  add('paper-review', 'paper_review', PAPER_REVIEW_TASK);
+  add('paper-verify', 'paper_verify', VERIFY_CITATIONS_TASK);
+  add('paper-audit', 'paper_audit', PAPER_AUDIT_TASK);
+}
+
+function addPaperActions(actions, paper, read = paperReadSteps(paper)) {
+  addUnique(actions, {
+    id: 'summarize-paper',
+    label: t('sp.recommended.paper_summary'),
+    prompt: `Summarize this research paper. ${read} Cover the research question, the method, headline results with concrete numbers, and the authors' stated limitations. If the paper has been retracted or carries an editorial notice, say so up front. Do not modify anything.`,
+    mode: 'ask',
+    runOptions: firstToolRunOptions(
+      'summarize-paper',
+      'read_page',
+      { includeChrome: false },
+      'Read the paper before summarizing it.',
+      ['Call read_page with includeChrome:false; on a PDF tab it redirects to read_pdf.', 'While read_page returns hasMore:true, call it again with the exact returned continuationArgs until hasMore is false.', 'Summarize the research question, method, results, and limitations.'],
+    ),
+  });
+  addUnique(actions, {
+    id: 'paper-authors',
+    label: t('sp.recommended.paper_authors'),
+    prompt: `Give me information about the authors of this paper. ${read} Extract the author names and affiliations first. For each author's metrics, call fetch_url on https://api.openalex.org/authors?search=<author name>&per-page=5 and read summary_stats.h_index, cited_by_count, works_count, orcid, homepage and affiliations[].institution.display_name. Semantic Scholar is a secondary source (https://api.semanticscholar.org/graph/v1/author/search?query=<author name>&fields=name,hIndex,citationCount,affiliations,homepage) but is frequently rate-limited with HTTP 429: on a 429 do not repeat that call, keep the OpenAlex result and move on. Send at most two fetch_url calls per turn and never retry the same failing endpoint more than once. Then find each author's public social and profile pages: research_url on https://duckduckgo.com/html/?q=<author name> <affiliation> (linkedin OR twitter OR x.com OR "google scholar") and list every Google Scholar, X/Twitter, LinkedIn, homepage, ORCID and institutional link you actually find. When several same-name authors exist, match on affiliation and papers and label uncertain ones as possible matches. Report per author: affiliation, h-index and citations where found, research focus, notable work, and all profile links found. Do not sign in, follow, or message anyone.`,
+    mode: 'ask',
+    runOptions: firstToolRunOptions(
+      'paper-authors',
+      'read_page',
+      { includeChrome: false },
+      'Read the paper page before researching its authors.',
+      ['Call read_page with includeChrome:false and extract the author names and affiliations.', 'Get metrics from OpenAlex first and Semantic Scholar second; on a 429 keep OpenAlex and move on, and never repeat a failing endpoint.', 'research_url a search for each author to find and list their Google Scholar, X/Twitter, LinkedIn, homepage and ORCID links.'],
+    ),
+  });
+  addUnique(actions, {
+    id: 'paper-status',
+    label: t('sp.recommended.paper_status'),
+    prompt: `Check whether this paper has been retracted, corrected, or carries an editorial notice. ${read} Resolve it in OpenAlex with fetch_url on ${paper.kind === 'arxiv' ? `https://api.openalex.org/works/arXiv:${paper.bareId}?select=id,title,doi,type,is_retracted,is_paratext,pull_notice_works` : 'https://api.openalex.org/works/doi:<doi>?select=id,title,doi,type,is_retracted,is_paratext,pull_notice_works using the DOI shown on the page (or the .../works/arXiv:<id> form for a preprint)'}. Report it as retracted when is_retracted is true or the title begins with RETRACTED, and list the pull_notice_works (retractions, corrections, errata and expressions of concern) with their titles and links. Crossref is a secondary check for notices via fetch_url on https://api.crossref.org/works?filter=updates:<doi> (URL-encode the DOI), reading each update work's update-type (retraction, correction, erratum, expression of concern); you can narrow it with ,update-type:retraction. Crossref is often rate-limited (HTTP 429) and its coverage is incomplete, so never declare a paper clean from a single source. If OpenAlex has no matching record, say so instead of guessing. Do not modify anything.`,
+    mode: 'ask',
+  });
+  addUnique(actions, {
+    id: 'cite-paper',
+    label: t('sp.recommended.paper_cite'),
+    prompt: `Prepare how to cite this paper. ${read} Output a plain-text citation and a BibTeX entry. ${paper.kind === 'arxiv' ? `Fetch the official BibTeX with fetch_url on ${paper.bibtex}.` : paper.kind === 'doi' ? `Fetch BibTeX with fetch_url on https://doi.org/${paper.doi} using the header {"Accept":"application/x-bibtex"}.` : 'If the page shows a DOI, fetch BibTeX with fetch_url on https://doi.org/<doi> using the header {"Accept":"application/x-bibtex"}; otherwise build the BibTeX entry from visible metadata and say it was derived rather than fetched.'} Do not open export dialogs or modify the page.`,
+    mode: 'ask',
+  });
+  addUnique(actions, {
+    id: 'related-papers',
+    label: t('sp.recommended.paper_related'),
+    prompt: `Find research related to this paper. ${read} Call fetch_url on https://api.semanticscholar.org/graph/v1/paper/<id>/citations?fields=title,year,venue,citationCount,externalIds&limit=20 and on the same path with /references instead of /citations; for <id> use ${paper.kind === 'arxiv' ? `arXiv:${paper.bareId}` : paper.kind === 'doi' ? `DOI:${paper.doi}` : 'arXiv:<arXiv id> or DOI:<doi> from the page'}. Group the closest related work with links and one line each on how it relates. Do not open or modify anything.`,
+    mode: 'ask',
+  });
+  addUnique(actions, {
+    id: 'paper-code-data',
+    label: t('sp.recommended.paper_code'),
+    prompt: `Find code, data, and demos for this paper. ${read} First collect links already on this page, such as GitHub, Papers with Code, Hugging Face, or supplementary archives. ${paper.kind === 'arxiv' ? `Then call fetch_url on https://paperswithcode.com/api/v1/papers/?arxiv_id=${paper.bareId} and follow its repositories.` : 'Then, when the page shows an arXiv identifier, call fetch_url on https://paperswithcode.com/api/v1/papers/?arxiv_id=<arXiv id>.'} Verify each link belongs to this paper before reporting it, and summarize what each repository or dataset holds.`,
+    mode: 'ask',
+  });
+  if (paper.kind !== 'trial') addPaperAnalysis(actions, read);
+}
+
+// The slash command is an explicit request, including on reader tabs and
+// unrecognized journals. It must not turn every PDF into a paper suggestion.
+export function paperActionForCommand(url, id) {
+  const detected = paperContextFromUrl(url);
+  const paper = detected || { kind: isPdfDocumentUrl(url) ? 'pdf' : 'unknown' };
+  if (id === 'paper-compare') {
+    return paperAnalysis(id, 'paper_compare', paperReadSteps(paper),
+      'Compare this paper with the supplied second paper. Read its primary source with research_url or read_pdf. ' +
+      'Check whether these are versions of one work. Make a two-column comparison of the question, methods, sample or data split, outcome metric, main result with units, and limitations. ' +
+      'Compare numbers only under matched conditions. Explain any disagreement and what cannot be concluded.');
+  }
+  const actions = [];
+  const useExcerpts = (id === 'summarize-paper' || id === 'paper-verify') &&
+    paper.kind === 'arxiv' && !paper.alphaXiv;
+  addPaperActions(actions, paper, useExcerpts
+    ? `Read-only Ask. Use the existing read_page or selection and page-numbered PDF excerpts. Only if evidence is missing, use read_pdf on ${paper.pdfUrl} and follow continuationArgs as needed. Answer directly in text when ready.`
+    : paperReadSteps(paper));
+  const action = actions.find(item => item.id === id);
+  if (!action) return null;
+  if (useExcerpts) action.runOptions.steps = ['Read the paper and check relevant PDF excerpts.', action.label];
+  if (id === 'summarize-paper') {
+    action.prompt += ' Keep the summary under 250 words. State the research question and method briefly. ' +
+      'Address any possibleDiscrepancies first. Check the conditions before calling them discrepancies. ' +
+      'For headline numbers give one comparison line per task for the authors’ main model or method. Use this format:\n' +
+      'Task, dataset and metric | results prose (value and page) | table (value and page) | abstract (value and page) | verdict: discrepancy, agreement or insufficient evidence.\n' +
+      'Check the prose even when the table and abstract agree. PDF math can insert spaces around a decimal point. ' +
+      'For the same method and task under matching conditions, explicitly flag any differing values as a discrepancy. Never guess which is correct or fill blank cells. ' +
+      'Leave out baseline scores, unrelated costs, rankings and margin calculations. Only attribute limitations to the authors when you can quote their words. ' +
+      'If you used excerpts, describe the access as partial and say when a limitation was not found in the excerpts.';
+  }
+  if (!detected) {
+    action.prompt = 'First identify the document from the tab. Keep unpublished names, private URLs and draft text out of remote searches. ' + action.prompt;
+  }
+  if (!action.group) action.prompt += ' ' + RESEARCH_EVIDENCE;
+  return withSourceQuotes(action);
 }
 
 function visibleTreeArgs(maxDepth = 10) {
@@ -1242,60 +1343,7 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
   }
 
   const paper = paperContextFromUrl(pageInfo.url || '');
-  if (paper) {
-    const read = paperReadSteps(paper);
-    addUnique(actions, {
-      id: 'summarize-paper',
-      label: 'Summarize this paper',
-      prompt: `Summarize this research paper. ${read} Cover the research question, the method, headline results with concrete numbers, and the authors' stated limitations. If the paper has been retracted or carries an editorial notice, say so up front. Do not modify anything.`,
-      mode: 'ask',
-      runOptions: firstToolRunOptions(
-        'summarize-paper',
-        'read_page',
-        { includeChrome: false },
-        'Read the paper before summarizing it.',
-        ['Call read_page with includeChrome:false; on a PDF tab it redirects to read_pdf.', 'While read_page returns hasMore:true, call it again with the exact returned continuationArgs until hasMore is false.', 'Summarize the research question, method, results, and limitations.'],
-      ),
-    });
-    addUnique(actions, {
-      id: 'paper-authors',
-      label: 'Research the authors',
-      prompt: `Give me information about the authors of this paper. ${read} Extract the author names and affiliations first. For each author's metrics, call fetch_url on https://api.openalex.org/authors?search=<author name>&per-page=5 and read summary_stats.h_index, cited_by_count, works_count, orcid, homepage and affiliations[].institution.display_name. Semantic Scholar is a secondary source (https://api.semanticscholar.org/graph/v1/author/search?query=<author name>&fields=name,hIndex,citationCount,affiliations,homepage) but is frequently rate-limited with HTTP 429: on a 429 do not repeat that call, keep the OpenAlex result and move on. Send at most two fetch_url calls per turn and never retry the same failing endpoint more than once. Then find each author's public social and profile pages: research_url on https://duckduckgo.com/html/?q=<author name> <affiliation> (linkedin OR twitter OR x.com OR "google scholar") and list every Google Scholar, X/Twitter, LinkedIn, homepage, ORCID and institutional link you actually find. When several same-name authors exist, match on affiliation and papers and label uncertain ones as possible matches. Report per author: affiliation, h-index and citations where found, research focus, notable work, and all profile links found. Do not sign in, follow, or message anyone.`,
-      mode: 'ask',
-      runOptions: firstToolRunOptions(
-        'paper-authors',
-        'read_page',
-        { includeChrome: false },
-        'Read the paper page before researching its authors.',
-        ['Call read_page with includeChrome:false and extract the author names and affiliations.', 'Get metrics from OpenAlex first and Semantic Scholar second; on a 429 keep OpenAlex and move on, and never repeat a failing endpoint.', 'research_url a search for each author to find and list their Google Scholar, X/Twitter, LinkedIn, homepage and ORCID links.'],
-      ),
-    });
-    addUnique(actions, {
-      id: 'paper-status',
-      label: 'Check retraction & status',
-      prompt: `Check whether this paper has been retracted, corrected, or carries an editorial notice. ${read} Resolve it in OpenAlex with fetch_url on ${paper.kind === 'arxiv' ? `https://api.openalex.org/works/arXiv:${paper.bareId}?select=id,title,doi,type,is_retracted,is_paratext,pull_notice_works` : 'https://api.openalex.org/works/doi:<doi>?select=id,title,doi,type,is_retracted,is_paratext,pull_notice_works using the DOI shown on the page (or the .../works/arXiv:<id> form for a preprint)'}. Report it as retracted when is_retracted is true or the title begins with RETRACTED, and list the pull_notice_works (retractions, corrections, errata and expressions of concern) with their titles and links. Crossref is a secondary check for notices via fetch_url on https://api.crossref.org/works?filter=updates:<doi> (URL-encode the DOI), reading each update work's update-type (retraction, correction, erratum, expression of concern); you can narrow it with ,update-type:retraction. Crossref is often rate-limited (HTTP 429) and its coverage is incomplete, so never declare a paper clean from a single source. If OpenAlex has no matching record, say so instead of guessing. Do not modify anything.`,
-      mode: 'ask',
-    });
-    addUnique(actions, {
-      id: 'cite-paper',
-      label: 'Get citation & BibTeX',
-      prompt: `Prepare how to cite this paper. ${read} Output a plain-text citation and a BibTeX entry. ${paper.kind === 'arxiv' ? `Fetch the official BibTeX with fetch_url on ${paper.bibtex}.` : paper.kind === 'doi' ? `Fetch BibTeX with fetch_url on https://doi.org/${paper.doi} using the header {"Accept":"application/x-bibtex"}.` : 'If the page shows a DOI, fetch BibTeX with fetch_url on https://doi.org/<doi> using the header {"Accept":"application/x-bibtex"}; otherwise build the BibTeX entry from visible metadata and say it was derived rather than fetched.'} Do not open export dialogs or modify the page.`,
-      mode: 'ask',
-    });
-    addUnique(actions, {
-      id: 'related-papers',
-      label: 'Find related & citing papers',
-      prompt: `Find research related to this paper. ${read} Call fetch_url on https://api.semanticscholar.org/graph/v1/paper/<id>/citations?fields=title,year,venue,citationCount,externalIds&limit=20 and on the same path with /references instead of /citations; for <id> use ${paper.kind === 'arxiv' ? `arXiv:${paper.bareId}` : paper.kind === 'doi' ? `DOI:${paper.doi}` : 'arXiv:<arXiv id> or DOI:<doi> from the page'}. Group the closest related work with links and one line each on how it relates. Do not open or modify anything.`,
-      mode: 'ask',
-    });
-    addUnique(actions, {
-      id: 'paper-code-data',
-      label: 'Find code & datasets',
-      prompt: `Find code, data, and demos for this paper. ${read} First collect links already on this page, such as GitHub, Papers with Code, Hugging Face, or supplementary archives. ${paper.kind === 'arxiv' ? `Then call fetch_url on https://paperswithcode.com/api/v1/papers/?arxiv_id=${paper.bareId} and follow its repositories.` : 'Then, when the page shows an arXiv identifier, call fetch_url on https://paperswithcode.com/api/v1/papers/?arxiv_id=<arXiv id>.'} Verify each link belongs to this paper before reporting it, and summarize what each repository or dataset holds.`,
-      mode: 'ask',
-    });
-    if (paper.kind !== 'trial') addPaperAnalysis(actions, read);
-  }
+  if (paper) addPaperActions(actions, paper);
 
   if (!paper && isPdfDocumentUrl(pageInfo.url || '')) {
     addUnique(actions, {
@@ -2258,15 +2306,17 @@ return { found, loop: state.video?.loop === true, intervalSet: Boolean(state.tim
   // fill only a remaining slot and keep it after actions derived from the page.
   if (sharePageAction) addUnique(actions, sharePageAction);
 
-  // Short verbatim excerpts let the panel locate claims without guessing.
-  // Keep this out of unrelated tasks and the default provider prompt.
-  return actions.slice(0, Math.max(0, max)).map(action => {
-    if (!SOURCE_QUOTE_ACTIONS.has(action.id)) return action;
-    return {
-      ...action,
-      prompt: action.prompt + ' Support the key points with up to three short, distinctive, verbatim phrases from the page in double quotes. Preserve units and qualifiers. Link any external source used.',
-    };
-  });
+  return actions.slice(0, Math.max(0, max)).map(withSourceQuotes);
+}
+
+// Short verbatim excerpts let the panel locate claims without guessing.
+// Keep this out of unrelated tasks and the default provider prompt.
+function withSourceQuotes(action) {
+  if (!SOURCE_QUOTE_ACTIONS.has(action.id)) return action;
+  return {
+    ...action,
+    prompt: action.prompt + ' Support the key points with up to three short, distinctive, verbatim phrases from the page in double quotes. Preserve units and qualifiers. Link any external source used.',
+  };
 }
 
 /**

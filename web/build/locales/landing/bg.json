@@ -1848,15 +1848,60 @@
         }
       ],
       "slug": "ai-research-assistant",
-      "featuredGuide": "trace-news-sources",
       "intent": "AI изследователски асистент",
       "title": "AI изследователски асистент за статии, препринти и PDF файлове",
+      "headline": "Четете статии. Проверявайте твърденията. Проследявайте доказателствата.",
       "metaTitle": "AI изследователски асистент за статии, PDF и цитати | WebBrain",
-      "metaDescription": "Четете научни статии, проверявайте оттегляния и вземайте BibTeX директно в браузъра си.",
-      "lede": "Отворете статия в arXiv или PubMed. Попитайте как авторите са измерили резултата, потърсете корекции и вземете цитат за бележките си.",
+      "metaDescription": "Отворете статия в arXiv или PubMed. Използвайте /paper за резюме или /lit за търсене на изследвания по тема или автор в браузъра.",
+      "lede": "Отворете статия в arXiv или PubMed. Използвайте `/paper` за резюме или `/lit` за търсене на изследвания по тема или автор в браузъра.",
       "media": {
-        "type": "use-case",
-        "slug": "summarize-pubchem-compounds"
+        "type": "video",
+        "src": "/assets/pubmed-retraction.mp4",
+        "poster": "/assets/pubmed-retraction.jpg",
+        "caption": "[PubMed · PMID 9500320](https://pubmed.ncbi.nlm.nih.gov/9500320/) · `/paper --status` · 30 сек · Английски субтитри"
+      },
+      "commands": {
+        "title": "Изпробвайте командите",
+        "sites": "arXiv · PubMed",
+        "intro": "Отворете [Attention Is All You Need](https://arxiv.org/abs/1706.03762v7) в arXiv и поставете команда в страничния панел на WebBrain.",
+        "note": "Сравнете отговорите на ИИ с цитираните пасажи. Някои източници показват само резюмето.",
+        "sources": {
+          "title": "Къде WebBrain търси доказателства",
+          "papers": "Текст на статиите",
+          "search": "Търсене на литература",
+          "notices": "Известия от издателя",
+          "code": "Код и данни",
+          "privacy": "Дори с локален модел WebBrain може да изпраща думи за търсене и публични идентификатори на статии до научни бази данни."
+        },
+        "copy": "Копиране",
+        "copied": "Копирано",
+        "fallback": "Изберете текста, за да го копирате",
+        "items": [
+          {
+            "command": "/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE",
+            "description": "Подкрепя ли цитираният източник твърдението? Проверете оригиналния пасаж."
+          },
+          {
+            "command": "/paper --review",
+            "description": "Прегледайте методите и потърсете слаби места."
+          },
+          {
+            "command": "/paper --compare https://arxiv.org/abs/1705.03122v2",
+            "description": "Сравнете резултатите от превода с тези в друга статия."
+          },
+          {
+            "command": "/paper --audit",
+            "description": "Съпоставете кода от връзката със статията, без да го изпълнявате."
+          },
+          {
+            "command": "/paper --replicate",
+            "description": "Вижте какви подробности са нужни за възпроизвеждане на резултатите."
+          },
+          {
+            "command": "/lit vision transformers",
+            "description": "Потърсете статии за Vision Transformer. За търсене по автор опитайте `/lit --author Ashish Vaswani`."
+          }
+        ]
       },
       "steps": [
         {
@@ -1869,7 +1914,7 @@
         },
         {
           "title": "Преди да цитирате",
-          "body": "Използвайте **Провери за оттегляне и статус**, след това **Вземи цитат и BibTeX**."
+          "body": "Използвайте **Провери за оттегляне и корекции**, след това **Вземи цитат и BibTeX**."
         }
       ],
       "capabilities": [
@@ -1922,7 +1967,7 @@
           "a": "Да — от Още… → Копиране и запазване."
         },
         {
-          "q": "Кои сайтове показват допълнителните действия?",
+          "q": "Кои сайтове предлагат допълнителни действия за научни статии?",
           "a": "alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar и други."
         }
       ],

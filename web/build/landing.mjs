@@ -128,14 +128,43 @@ export function landingPathFor(slug, localeCode = null) {
   return localeCode && localeCode !== 'en' ? `/${slug}/${localeCode}/` : `/${slug}/`;
 }
 
-function renderPrompt(prompt, labels) {
+function renderPrompt(prompt, labels, commandId) {
   return `<div class="example-prompt">
-      <p>${esc(prompt)}</p>
-      <button type="button" hidden data-copied="${esc(labels.copied)}" data-fallback="${esc(labels.fallback)}">
+      <p${commandId ? ` id="${commandId}" dir="ltr"` : ''}>${esc(prompt)}</p>
+      <button type="button" hidden${commandId ? ` aria-describedby="${commandId}"` : ''} data-copied="${esc(labels.copied)}" data-fallback="${esc(labels.fallback)}">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
         <span aria-live="polite">${esc(labels.copy)}</span>
       </button>
     </div>`;
+}
+
+function renderCommands(commands, localizeHref) {
+  const sources = commands.sources;
+  const rows = commands.items.map(({ command, description }, i) => `<li>
+      <p>${inline(description, localizeHref)}</p>
+      ${renderPrompt(command, commands, `command-${i}`)}
+    </li>`).join('\n    ');
+  return `  <section class="command-sheet" id="commands" aria-labelledby="commands-title">
+    <div>
+      <h2 id="commands-title">${esc(commands.title)}</h2>
+      <p>${inline(commands.intro, localizeHref)}</p>
+      <p>${inline(commands.note, localizeHref)}</p>
+    </div>
+    <ul>
+    ${rows}
+    </ul>
+    <aside class="command-sources" aria-labelledby="sources-title">
+      <h3 id="sources-title">${esc(sources.title)}</h3>
+      <dl>
+        <div><dt>${esc(sources.papers)}</dt><dd dir="ltr">arXiv, PubMed Central</dd></div>
+        <div><dt>${esc(sources.search)}</dt><dd dir="ltr">OpenAlex, Semantic Scholar</dd></div>
+        <div><dt>${esc(sources.notices)}</dt><dd dir="ltr">OpenAlex, Crossref</dd></div>
+        <div><dt>${esc(sources.code)}</dt><dd dir="ltr">GitHub, Hugging Face</dd></div>
+      </dl>
+      <p>${esc(sources.privacy)}</p>
+    </aside>
+    <script defer src="/assets/landing/copy-prompt.js"></script>
+  </section>`;
 }
 
 function renderGroceries(example) {
@@ -236,14 +265,17 @@ function renderMedia(media, recordings, localizeHref) {
 }
 
 function renderHero(page, recordings, chrome, localizeHref) {
+  const secondary = page.commands
+    ? `<a class="btn btn-secondary" href="#commands">${esc(page.commands.title)}</a>`
+    : `<a class="btn btn-secondary" href="${GITHUB_URL}" target="_blank" rel="noopener">${esc(chrome.star_github)}</a>`;
   return `  <section class="landing-hero" aria-labelledby="landing-title"${page.chromeOnly ? ' data-chrome-only' : ''}>
     <div>
       <p class="kicker">${esc(page.intent)}</p>
-      <h1 id="landing-title">${esc(page.title)}</h1>
+      <h1 id="landing-title">${esc(page.headline || page.title)}</h1>
       <p class="lede">${inline(page.lede, localizeHref)}</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="${CHROME_STORE_URL}" target="_blank" rel="noopener noreferrer">{{t:hero.cta.install}}</a>
-        <a class="btn btn-secondary" href="${GITHUB_URL}" target="_blank" rel="noopener">${esc(chrome.star_github)}</a>
+        ${secondary}
       </div>
 {{hero_proof}}
     </div>
@@ -460,7 +492,7 @@ export function renderLandingShell(template, {
 export function renderLandingPages(template, data, styles, {
   origin, useCasePages = [], apocalypse,
   localeCode = 'en', localeBcp47 = 'en-US', chrome = ENGLISH_CHROME,
-  comparisonStyles, exampleStyles,
+  comparisonStyles, exampleStyles, commandStyles,
 }) {
   const missingChrome = LANDING_CHROME_KEYS.filter((key) => typeof chrome[key] !== 'string' || !chrome[key].trim());
   if (missingChrome.length) {
@@ -476,7 +508,7 @@ export function renderLandingPages(template, data, styles, {
     const offline = page.slug === 'apocalypse-mode';
     const ogImage = origin + (offline ? '/assets/landing/apocalypse-mode.webp' : '/og-image.png');
     const pageStyles = [styles, offline && apocalypse.styles, page.featureTools && '{{feature_tools_styles}}',
-      page.example && exampleStyles].filter(Boolean).join('\n');
+      page.example && exampleStyles, page.commands && commandStyles].filter(Boolean).join('\n');
     const closing = renderClosing({ ...data.closing, ...page.closing }, localizeHref);
     const apocalypseContent = offline ? fillChrome(apocalypse.content, chrome, localeCode)
       .replace('{{kit_title}}', esc(page.title))
@@ -491,6 +523,7 @@ export function renderLandingPages(template, data, styles, {
       '{{hero_proof}}',
     ] : [
       renderHero(page, recordings, chrome, localizeHref),
+      page.commands && renderCommands(page.commands, localizeHref),
       page.featureTools && '{{feature_tools}}',
       '{{voices}}',
       renderSteps(page, chrome, localizeHref),

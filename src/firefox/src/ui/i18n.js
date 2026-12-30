@@ -10,6 +10,7 @@ import { feedbackTranslations } from './feedback-copy.js';
 import { quotaTranslations } from './locales/compass-quota-copy.mjs';
 import { memcodeEnglish, memcodeTranslations } from './locales/memcode-copy.mjs';
 import { captchaEnglish, captchaTranslations } from './locales/captcha-copy.mjs';
+import { proxyEnglish, proxyTranslations } from './locales/proxy-copy.mjs';
 import { composerDeliveryTranslations } from './locales/composer-delivery-copy.mjs';
 import { settingsPresetsEnglish, settingsPresetsTranslations } from './locales/settings-presets-copy.mjs';
 import { settingsLayoutEnglish, settingsLayoutTranslations } from './locales/settings-layout-copy.mjs';
@@ -49,11 +50,13 @@ import ro from './locales/ro.js';
 import { providerGuideEnglish, providerGuideTranslations } from './locales/provider-guide-copy.mjs';
 import { inPageOverlayEnglish, inPageOverlayTranslations } from './locales/in-page-overlay-copy.mjs';
 import { setRecommendedActionsTranslator } from './recommended-actions-i18n.js';
+import { researchCopy } from './locales/research-copy.mjs';
 
 const DICTS = Object.fromEntries(Object.entries({ en, es, fr, tr, zh, ru, uk, ar, ja, ko, id, th, ms, tl, pl, he, hi, pt, vi, bn, fa, nl, de, az, bg, el, ka, ku, ro })
   .map(([code, dict]) => [code, {
     ...dict,
     ...dictationCopy(code),
+    ...researchCopy(code),
     ...feedbackTranslations[code],
     ...(composerDeliveryTranslations[code] || {}),
     ...(permissionSkipTranslations[code] || {}),
@@ -68,6 +71,7 @@ const DICTS = Object.fromEntries(Object.entries({ en, es, fr, tr, zh, ru, uk, ar
     ...safeSocialEnglish,
     ...responseShareEnglish,
     ...captchaEnglish,
+    ...proxyEnglish,
     ...settingsPresetsEnglish,
     ...settingsLayoutEnglish,
     ...decisionEnglish,
@@ -75,6 +79,7 @@ const DICTS = Object.fromEntries(Object.entries({ en, es, fr, tr, zh, ru, uk, ar
     ...onboardingModelsEnglish,
     ...(onboardingModelsTranslations[code] || {}),
     ...(captchaTranslations[code] || {}),
+    ...(proxyTranslations[code] || {}),
     ...(settingsPresetsTranslations[code] || {}),
     ...(settingsLayoutTranslations[code] || {}),
     ...(safeSocialTranslations[code] || {}),

@@ -17,7 +17,7 @@ for (const browser of ['chrome', 'firefox']) {
   const { RunUiJournal, runUiUpdatesForCurrentTask } = await import(new URL('run-ui-journal.js', base));
   const { runDetachedWithReconnect } = await import(new URL('run-reconnect.js', base));
   const { Agent } = await import(new URL('agent/agent.js', base));
-  const { createQuotaController, formatQuotaUsd, socialComposer, SOCIAL_PROMOTION_ENABLED } = await import(new URL('ui/compass-quota.js', base));
+  const { createQuotaController, formatQuotaUsd, socialComposer, SOCIAL_PROMOTION_ENABLED, promotionalCreditBalance, promotionalRedemptionUrl, supportsPromotionalRedemption } = await import(new URL('ui/compass-quota.js', base));
   const { quotaTranslations } = await import(new URL('ui/locales/compass-quota-copy.mjs', base));
   const payload = {
     error: { code: 'webbrain_cloud_free_tier_exceeded', message: 'Weekly quota exhausted.' },
@@ -90,7 +90,24 @@ for (const browser of ['chrome', 'firefox']) {
     for (const [code, copy] of Object.entries(quotaTranslations)) {
       assert.match(copy['quota.allowance'], /\{base\}/, code);
       assert.doesNotMatch(copy['quota.allowance'], /\{credit\}/, code);
+      assert.match(copy['quota.promoCredit'], /\{credit\}/, code);
+      assert.ok(copy['quota.redeemPromotion'].trim(), code);
     }
+  });
+  test(`${browser}: grant-aware balance preserves aggregate zero and legacy social fallback`, () => {
+    const aware = { grant_balance_usd: 0, grant_spent_usd: 0 };
+    assert.equal(supportsPromotionalRedemption(aware), true);
+    assert.equal(supportsPromotionalRedemption({ grant_balance_usd: 0 }), false);
+    assert.equal(supportsPromotionalRedemption({ grant_balance_usd: null, grant_spent_usd: 0 }), false);
+    assert.equal(promotionalCreditBalance({ ...aware, promotional_balance_usd: 5, social_claim: { remaining_credit_usd: 0 } }), 5);
+    assert.equal(promotionalCreditBalance({ ...aware, promotional_balance_usd: 5.5, social_claim: { remaining_credit_usd: 0.5 } }), 5.5);
+    assert.equal(promotionalCreditBalance({ ...aware, promotional_balance_usd: 0, social_claim: { remaining_credit_usd: 0.5 } }), 0);
+    assert.equal(promotionalCreditBalance({ social_claim: { remaining_credit_usd: 0.5 } }), 0.5);
+    const url = new URL(promotionalRedemptionUrl('device-id&other=param#test'));
+    assert.equal(url.origin, 'https://api.webbrain.one');
+    assert.equal(url.pathname, '/portal/promotions/redeem');
+    assert.deepEqual([...url.searchParams], [['client_reference_id', 'device-id&other=param#test']]);
+    assert.equal(promotionalRedemptionUrl(''), null);
   });
   test(`${browser}: the shipped quota card offers no reward and sends no reward telemetry`, async () => {
     const node = tag => ({

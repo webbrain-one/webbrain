@@ -99,12 +99,11 @@ text before asking WebBrain to read it.
   current document. Use **Check these claims** to ask for supporting quotes.
   A matching quote tells you where the words appear. Read the context before
   relying on the conclusion.
-- On research papers, including arXiv, alphaXiv and PubMed, expand **More
-  paper actions** in Suggested actions or **Page actions**. Compare results
-  against the strongest reported baselines, make a reproduction checklist,
-  build a five-paper reading path or look for later studies that tested the
-  main claim. These read-only prompts use the available text. Literature
-  searches can send a published title or identifier to public research indexes.
+- On arXiv, alphaXiv or PubMed, expand **More paper actions** or type
+  `/paper` to summarize the open paper. Try `/paper --verify` on a highlighted
+  citation or `/lit <topic>` to find related studies. Both commands use
+  read-only Ask mode. Searches can send terms and paper identifiers to public
+  indexes. [See all research options and check a citation across two paper versions](docs/slash-commands.md#research-commands).
 - **Explain an area** lets you crop a screenshot of the visible tab. Review
   the crop, edit the question and send it to a model that accepts images.
 - Select text and choose **More… → Copy & save**. You can copy the passage
@@ -285,8 +284,12 @@ Type `/help` in the panel for full signatures and flags. The most useful ones:
 establish a baseline on the first check; `--keep` keeps the watch running and
 suppresses repeated alerts for the same stable event key.
 
-Full reference, including `/dangerously-skip-permissions` and the run-capture
-suffixes: [slash commands](docs/slash-commands.md).
+Open the floating chat with **Alt+Shift+W** and type `/` in either input to
+find a command. Use `/model` to search connected models and `/settings` to
+change quick preferences. Try `/progress` while a task runs. You can review
+plans, answer questions, grant or decline permissions and recover from
+errors right in the chat. See the [slash command reference](docs/slash-commands.md)
+for options, file transfers and run-capture suffixes.
 
 Choose **Mark up** on a screenshot to add arrows, highlights or opaque boxes
 and save a [separate PNG copy](docs/slash-commands.md#mark-up-a-screenshot).
@@ -484,6 +487,13 @@ no browser) and, with the extension attached, `browser_task` delegation to your
 real signed-in browser; the HTTP tools keep working on Firefox. Source:
 [`integrations/lmstudio-plugin/`](integrations/lmstudio-plugin/).
 
+**Browser proxies** — in Chrome or Firefox, open **Settings → Integrations
+→ Proxies** to choose [Byteful](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor)
+or [Swiftproxy](https://www.swiftproxy.net/?ref=webbrain). Proxies are off by
+default. You can set an exit country with your proxy credentials, test the
+exit IP and limit routing to selected sites or automation runs. While active,
+the proxy covers matching requests in **all regular windows**. See
+[proxy setup and privacy](docs/privacy-and-data-flow.md#browser-proxies).
 
 ## Sponsors
 

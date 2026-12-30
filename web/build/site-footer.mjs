@@ -25,22 +25,31 @@ export const USE_CASES = existsSync(catalog) ? JSON.parse(readFileSync(catalog, 
 // The docs and blog build independently of the homepage. Keep their menus on
 // the same localized routes, including interactive guides without recordings.
 const menus = new Map();
-export function useCaseLinks(lang = 'en') {
-  if (menus.has(lang)) return menus.get(lang);
+export function useCaseLinks(lang = 'en', area = 'footer') {
+  if (menus.has(lang)) return menus.get(lang)[area];
   if (!USE_CASES.length) return [];
   const read = file => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'));
   const local = lang !== 'en';
   const suffix = local ? `${lang}/` : '';
   const demos = local ? read(`./locales/use-cases/${lang}.json`) : USE_CASES;
   const { pages } = read(local ? `./locales/landing/${lang}.json` : './landing.json');
-  const links = [
-    ...pages.filter(page => page.example).map(({ slug, title, example }) => ({
-      title, href: `/${slug}/${suffix}`, lang, sites: example.sites,
-    })),
-    ...demos.map(({ slug, title }) => ({ title, href: `/use-cases/${slug}/${suffix}`, lang })),
-  ];
+  const examples = pages.filter(page => page.example).map(({ slug, title, example }) => ({
+    title, href: `/${slug}/${suffix}`, lang, sites: example.sites,
+  }));
+  const links = {
+    home: [
+      ...examples.filter(link => link.sites),
+      ...pages.filter(page => page.commands).map(({ slug, headline, commands }) => ({
+        title: headline, href: `/${slug}/${suffix}`, lang, sites: commands.sites,
+      })),
+    ],
+    footer: [
+      ...examples,
+      ...demos.map(({ slug, title }) => ({ title, href: `/use-cases/${slug}/${suffix}`, lang })),
+    ],
+  };
   menus.set(lang, links);
-  return links;
+  return links[area];
 }
 
 // Whether the site shows WebBrain for websites: the homepage's "On your

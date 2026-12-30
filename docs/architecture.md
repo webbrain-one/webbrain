@@ -258,6 +258,34 @@ while trailing `/screenshot [--save-as <filename>]` saves before/after viewport
 captures in both browsers. The panel strips the suffix before agent dispatch,
 starts capture before `chat`, and finalizes it from the run's `finally` path.
 
+The in-page command bar and follow-up composer share the catalog in
+`content/overlay-ui.js`. The overlay handles drafts, help and mode prefixes
+locally. `overlay-commands.js` parses `WB_OVERLAY_COMMAND` independently and
+dispatches allowlisted operations for the sender's tab. A destructive command
+requires a short-lived confirmation tied to that document, command and run.
+Command results stay out of the agent transcript and public shares.
+
+`overlay-settings.js` projects the provider list into display names, model
+names and IDs. The overlay can request a specific preference change or open
+a known settings destination. `overlay-actions.js` binds inline approval of
+API writes and Chromium recording to the tab, document, conversation and
+original command. The recorder sends status to the originating tab.
+
+`overlay-review.js` opens an extension window for settings and workflow
+transfers, trace downloads, global permission changes and sensitive workflow
+inputs. The worker checks the originating page, the popup tab and its
+document before applying a choice. Sensitive workflow inputs reach the
+agent through a single-use reference bound to the saved workflow revision.
+Only that reference and the workflow ID and revision return to the overlay.
+
+`overlay-runs.js` tracks unresolved plan, clarification, guard and file
+requests for the live task. A top-frame script can restore those cards
+after navigation. `WB_OVERLAY_RESPOND` checks the document, run owner,
+request and pending card before passing a choice to the agent. The agent
+owns deadlines and consumes each reply. Explicit handoff suspends overlay
+responses until the panel closes. File contents and workflow inputs stay
+out of the overlay's restored turns.
+
 Settings transfer is also slash-driven. `/export --config` asks the background
 for an allowlisted, default-resolved `webbrain-config/1` snapshot, and
 `/import <json>` or `/import --file` validates that schema before merging it

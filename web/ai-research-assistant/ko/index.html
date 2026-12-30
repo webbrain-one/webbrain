@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>논문·PDF·인용을 위한 AI 리서치 어시스턴트 | WebBrain</title>
-  <meta name="description" content="브라우저에서 논문을 읽고, 철회 공지를 확인하고, BibTeX를 얻으세요. PDF 읽기는 Moonlight과, 인용은 Citeasy와 비교해 보세요.">
+  <meta name="description" content="arXiv나 PubMed에서 논문을 열고 브라우저에서 /paper 로 요약하거나 /lit 로 주제별 또는 저자별 논문을 검색하세요.">
   <meta property="og:title" content="논문·PDF·인용을 위한 AI 리서치 어시스턴트 | WebBrain">
-  <meta property="og:description" content="브라우저에서 논문을 읽고, 철회 공지를 확인하고, BibTeX를 얻으세요. PDF 읽기는 Moonlight과, 인용은 Citeasy와 비교해 보세요.">
+  <meta property="og:description" content="arXiv나 PubMed에서 논문을 열고 브라우저에서 /paper 로 요약하거나 /lit 로 주제별 또는 저자별 논문을 검색하세요.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-research-assistant/ko/">
   <meta property="og:site_name" content="WebBrain">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="논문·PDF·인용을 위한 AI 리서치 어시스턴트 | WebBrain">
-  <meta name="twitter:description" content="브라우저에서 논문을 읽고, 철회 공지를 확인하고, BibTeX를 얻으세요. PDF 읽기는 Moonlight과, 인용은 Citeasy와 비교해 보세요.">
+  <meta name="twitter:description" content="arXiv나 PubMed에서 논문을 열고 브라우저에서 /paper 로 요약하거나 /lit 로 주제별 또는 저자별 논문을 검색하세요.">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -65,7 +65,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "브라우저에서 논문을 읽고, 철회 공지를 확인하고, BibTeX를 얻으세요. PDF 읽기는 Moonlight과, 인용은 Citeasy와 비교해 보세요.",
+      "description": "arXiv나 PubMed에서 논문을 열고 브라우저에서 /paper 로 요약하거나 /lit 로 주제별 또는 저자별 논문을 검색하세요.",
       "url": "https://webbrain.one/ai-research-assistant/ko/",
       "inLanguage": "ko-KR",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -103,7 +103,7 @@
         },
         {
           "@type": "Question",
-          "name": "논문용 추가 기능 4가지는 어느 사이트에서 쓸 수 있나요?",
+          "name": "논문용 추가 기능은 어느 사이트에서 쓸 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar 및 지원되는 출판사 사이트에서 개별 논문을 열어 보세요. 메뉴는 페이지 URL에 따라 달라집니다. Google Scholar 검색 결과, 임상시험 등록 정보, 일반 PDF에는 각각 다른 메뉴가 표시됩니다."
@@ -623,6 +623,102 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+/* Keep the PubMed recording at its original proportions, including its captions. */
+.landing-hero .media-frame video { aspect-ratio: 4 / 3; }
+.landing-hero .media-caption { font-size: 14px; }
+.landing-hero code, .command-sheet code {
+  font: 600 .94em var(--mono);
+  color: var(--accent-text);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.landing-hero .kicker { text-transform: none; font-size: 15px; letter-spacing: 0; }
+.landing-hero .btn { white-space: normal; overflow-wrap: anywhere; }
+.command-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 24px clamp(26px, 5vw, 76px);
+  padding: 40px 0;
+  border-top: 1px solid var(--border-strong);
+  scroll-margin-top: 80px;
+  overflow-wrap: anywhere;
+}
+.command-sheet h2 {
+  font-size: clamp(24px, 2.5vw, 32px);
+  letter-spacing: -.02em;
+  line-height: 1.22;
+}
+.command-sheet > div p { margin-top: 16px; }
+.command-sheet > div p:last-child { font-size: 15px; color: var(--text-dim); }
+.command-sheet a { text-decoration: underline; text-underline-offset: .2em; }
+.command-sources {
+  font-size: 14px;
+  border-top: 1px solid var(--border-strong);
+  padding-top: 18px;
+}
+.command-sources h3 { font-size: 17px; line-height: 1.35; }
+.command-sources dl { margin-block: 14px; }
+.command-sources dl > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  padding-block: 4px;
+}
+.command-sources dt { font-weight: 600; }
+.command-sources p { color: var(--text-dim); }
+/* Keep the examples before the reference list on narrow screens. */
+@media (min-width: 921px) {
+  .command-sheet { grid-template-rows: max-content 1fr; }
+  .command-sheet > ul { grid-area: 1 / 2 / span 2; }
+}
+.command-sheet li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 18px;
+  padding-block: 16px;
+}
+.command-sheet li:first-child { padding-top: 0; }
+.command-sheet li + li { border-top: 1px solid var(--border); }
+.command-sheet .example-prompt { display: contents; }
+.command-sheet .example-prompt p {
+  grid-column: 1;
+  font: 600 15px/1.55 var(--mono);
+  color: var(--accent-text);
+  text-align: start;
+  user-select: all;
+}
+[dir="rtl"] .command-sheet .example-prompt p { text-align: right; }
+.command-sheet button:not([hidden]) {
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 160px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--bg-card);
+  color: var(--text);
+  font: 600 14px/1.4 var(--font);
+  cursor: pointer;
+}
+.command-sheet button svg { flex: none; }
+.command-sheet button:hover { border-color: var(--accent-text); }
+.command-sheet :focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+@media (max-width: 920px) {
+  .command-sheet { grid-template-columns: minmax(0, 1fr); padding-block: 28px; }
+}
+@media (max-width: 540px) {
+  .command-sheet li { column-gap: 8px; }
+  .command-sheet li > p { grid-column: 1 / -1; }
+  .command-sheet button:not([hidden]) { grid-row: 2; max-width: 118px; padding-inline: 10px; }
+  .command-sheet .example-prompt p { align-self: center; font-size: 14px; }
+}
+
 .product-comparison { scroll-margin-top: 72px; }
 .product-comparison table {
   width: 100%; margin-block: 20px 12px; table-layout: fixed;
@@ -781,11 +877,11 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-hero" aria-labelledby="landing-title">
     <div>
       <p class="kicker">AI 리서치 어시스턴트</p>
-      <h1 id="landing-title">논문, 프리프린트, PDF를 위한 AI 리서치 어시스턴트</h1>
-      <p class="lede">arXiv나 PubMed에서 논문을 여세요. 저자가 결과를 어떻게 측정했는지 묻고, 정정을 찾고, 메모용 인용문을 얻으세요. WebBrain은 사이드패널에서 로컬이든 클라우드든 당신이 고른 모델로 동작합니다.</p>
+      <h1 id="landing-title">논문을 읽고 주장을 검토하며 근거를 추적하세요.</h1>
+      <p class="lede">arXiv나 PubMed에서 논문을 열고 브라우저에서 <code>/paper</code> 로 요약하거나 <code>/lit</code> 로 주제별 또는 저자별 논문을 검색하세요.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">확장 설치</a>
-        <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub에서 별표 주기</a>
+        <a class="btn btn-secondary" href="#commands">명령어 사용해 보기</a>
       </div>
     <div class="hero-proof">
       <a class="hero-proof-cell" href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">
@@ -814,24 +910,91 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       </a>
     </div>
     </div>
-    <figure class="recording">
-      <video id="video" controls playsinline preload="none" width="1440" height="1080" poster="/assets/use-cases/summarize-pubchem-compounds.jpg"
-             aria-label="PubChem에서 카페인 조회하기" aria-describedby="video-caption">
-        <source src="/assets/use-cases/en/summarize-pubchem-compounds.mp4" type="video/mp4">
-        <a href="/assets/use-cases/en/summarize-pubchem-compounds.mp4">영상 열기</a>
-      </video>
-      <figcaption>
-        <span class="recording-title">PubChem에서 카페인 조회하기</span>
-        <details class="recording-notes">
-          <summary><span id="video-caption">30초 · 영어 내레이션 &amp; 자막</span><span>전사문 &amp; 크레딧</span></summary>
-          <p class="transcript">카페인 분자량은 얼마일까요? PubChem에서 기록을 여세요.
-“Summarize this compound”를 선택하고 기록 번호가 맞는지 확인하세요.
-WebBrain은 분자식과 194.19그램/몰의 분자량을 적습니다.
-두 값 모두 원문 기록과 비교하세요. 숫자에는 단위를 붙여 두세요.</p>
-          <p>이 편집된 안내 영상에는 AI 합성 음성이 사용되었습니다. 음악 “Switch” — WebBrain, 다음에 따라 편집 및 믹싱: <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
-        </details>
-      </figcaption>
-    </figure>
+    <figure class="hero-media">
+        <div class="media-frame"><video controls preload="none" playsinline poster="/assets/pubmed-retraction.jpg" src="/assets/pubmed-retraction.mp4" aria-labelledby="video-caption"></video></div>
+        <figcaption id="video-caption" class="media-caption"><a href="https://pubmed.ncbi.nlm.nih.gov/9500320/" target="_blank" rel="noopener">PubMed · PMID 9500320</a> · <code>/paper --status</code> · 30초 · 영어 자막</figcaption>
+      </figure>
+  </section>
+
+  <section class="command-sheet" id="commands" aria-labelledby="commands-title">
+    <div>
+      <h2 id="commands-title">명령어 사용해 보기</h2>
+      <p>arXiv에서 <a href="https://arxiv.org/abs/1706.03762v7" target="_blank" rel="noopener">Attention Is All You Need</a> 논문을 열고 WebBrain 사이드 패널에 명령어를 붙여넣으세요.</p>
+      <p>AI 답변을 인용된 원문과 대조하세요. 일부 출처는 초록만 제공합니다.</p>
+    </div>
+    <ul>
+    <li>
+      <p>인용한 출처가 주장을 뒷받침하나요? 원문에서 해당 부분을 확인하세요.</p>
+      <div class="example-prompt">
+      <p id="command-0" dir="ltr">/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE</p>
+      <button type="button" hidden aria-describedby="command-0" data-copied="복사됨" data-fallback="텍스트를 선택해 복사하세요">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">복사</span>
+      </button>
+    </div>
+    </li>
+    <li>
+      <p>연구 방법을 검토하고 취약점을 찾아보세요.</p>
+      <div class="example-prompt">
+      <p id="command-1" dir="ltr">/paper --review</p>
+      <button type="button" hidden aria-describedby="command-1" data-copied="복사됨" data-fallback="텍스트를 선택해 복사하세요">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">복사</span>
+      </button>
+    </div>
+    </li>
+    <li>
+      <p>다른 논문의 번역 결과와 비교하세요.</p>
+      <div class="example-prompt">
+      <p id="command-2" dir="ltr">/paper --compare https://arxiv.org/abs/1705.03122v2</p>
+      <button type="button" hidden aria-describedby="command-2" data-copied="복사됨" data-fallback="텍스트를 선택해 복사하세요">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">복사</span>
+      </button>
+    </div>
+    </li>
+    <li>
+      <p>링크된 코드를 실행하지 않고 논문 내용과 대조하세요.</p>
+      <div class="example-prompt">
+      <p id="command-3" dir="ltr">/paper --audit</p>
+      <button type="button" hidden aria-describedby="command-3" data-copied="복사됨" data-fallback="텍스트를 선택해 복사하세요">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">복사</span>
+      </button>
+    </div>
+    </li>
+    <li>
+      <p>결과를 재현하는 데 필요한 세부 정보를 확인하세요.</p>
+      <div class="example-prompt">
+      <p id="command-4" dir="ltr">/paper --replicate</p>
+      <button type="button" hidden aria-describedby="command-4" data-copied="복사됨" data-fallback="텍스트를 선택해 복사하세요">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">복사</span>
+      </button>
+    </div>
+    </li>
+    <li>
+      <p>비전 트랜스포머 논문을 찾아보세요. 저자별 검색에는 <code>/lit --author Ashish Vaswani</code> 명령어를 사용하세요.</p>
+      <div class="example-prompt">
+      <p id="command-5" dir="ltr">/lit vision transformers</p>
+      <button type="button" hidden aria-describedby="command-5" data-copied="복사됨" data-fallback="텍스트를 선택해 복사하세요">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">복사</span>
+      </button>
+    </div>
+    </li>
+    </ul>
+    <aside class="command-sources" aria-labelledby="sources-title">
+      <h3 id="sources-title">WebBrain이 근거를 찾는 곳</h3>
+      <dl>
+        <div><dt>논문 본문</dt><dd dir="ltr">arXiv, PubMed Central</dd></div>
+        <div><dt>문헌 검색</dt><dd dir="ltr">OpenAlex, Semantic Scholar</dd></div>
+        <div><dt>출판 공지</dt><dd dir="ltr">OpenAlex, Crossref</dd></div>
+        <div><dt>코드 및 데이터</dt><dd dir="ltr">GitHub, Hugging Face</dd></div>
+      </dl>
+      <p>로컬 모델을 사용해도 WebBrain은 검색어와 공개된 논문 식별자를 학술 색인 서비스에 전송할 수 있습니다.</p>
+    </aside>
+    <script defer src="/assets/landing/copy-prompt.js"></script>
   </section>
 
 <section class="section voices-section" id="voices" lang="en" dir="ltr" aria-labelledby="voices-title">
@@ -881,17 +1044,9 @@ WebBrain은 분자식과 194.19그램/몰의 분자량을 적습니다.
     <div class="steps">
       <div class="step-card"><h3>논문을 여세요</h3><p>지원되는 저널이나 프리프린트 페이지에서 시작하세요. 채팅 도중 사이드패널의 <strong>페이지 작업</strong>을 열면 논문 도구로 돌아올 수 있습니다.</p></div>
       <div class="step-card"><h3>결과 확인하기</h3><p>바로가기 6개 아래에서 <strong>논문 관련 작업 더 보기</strong> 메뉴를 펼치세요. 논문에 나온 수치를 비교하거나 재현에 필요한 정보 중 빠진 항목을 표시한 체크리스트를 만들 수 있습니다.</p></div>
-      <div class="step-card"><h3>인용하기 전에</h3><p><strong>Check retraction &amp; status</strong>를 쓴 뒤 <strong>Get citation &amp; BibTeX</strong>를 쓰세요. 제목, 저자, DOI를 당신이 읽은 버전과 대조해 확인하세요.</p></div>
+      <div class="step-card"><h3>인용하기 전에</h3><p><strong>철회 및 정정 확인</strong>을 선택한 후 <strong>인용 정보 및 BibTeX 가져오기</strong>를 선택하세요. 읽은 버전의 제목, 저자, DOI가 일치하는지 확인하세요.</p></div>
     </div>
   </section>
-
-  <a class="guide-spotlight" href="/use-cases/trace-news-sources/ko/">
-    <img src="/assets/use-cases/trace-news-sources.webp" alt="" loading="lazy">
-    <span class="spotlight-copy">
-      <strong>뉴스 기사를 출처까지 추적하기</strong>
-      <span>30초 안내 영상 보기 <span aria-hidden="true">→</span></span>
-    </span>
-  </a>
 
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">무엇을 할 수 있나요</h2>
@@ -1048,7 +1203,7 @@ WebBrain은 분자식과 194.19그램/몰의 분자량을 적습니다.
         <div class="faq-a">네. 제목, 저자, 출판 연도가 제공되는 페이지에서 텍스트를 선택하세요. 더보기… → 복사 및 저장을 고르면 인용문 초안이 복사됩니다. 쓰기 전에 이름, 날짜, 형식을 원문과 대조하세요.</div>
       </details>
       <details class="faq-item">
-        <summary>논문용 추가 기능 4가지는 어느 사이트에서 쓸 수 있나요?</summary>
+        <summary>논문용 추가 기능은 어느 사이트에서 쓸 수 있나요?</summary>
         <div class="faq-a">alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar 및 지원되는 출판사 사이트에서 개별 논문을 열어 보세요. 메뉴는 페이지 URL에 따라 달라집니다. Google Scholar 검색 결과, 임상시험 등록 정보, 일반 PDF에는 각각 다른 메뉴가 표시됩니다.</div>
       </details>
     </div>

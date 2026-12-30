@@ -31,6 +31,14 @@ const excludedFiles = new Set([
   'src/agent/smd-loader.js',
   'src/ui/newtab-handoff.js',
   'src/ui/tab-chat-backdrop.js',
+  // Safari has no WebExtensions proxy API.
+  'src/network/browser-proxy.js',
+  'src/network/proxy-routes.js',
+  'src/network/proxy-auth.js',
+  'src/network/proxy-permissions.js',
+  'src/network/proxy-providers.js',
+  'src/ui/proxy-control.js',
+  'src/ui/proxy-settings.js',
 ]);
 const sharedTemplates = new Set([
   'src/agent/skills.js', 'src/background.js', 'src/ui/sidepanel.js',
@@ -69,7 +77,7 @@ function safariLocale(source) {
 // lifetime keeps active runs and webRequest observers alive when the user
 // dismisses the toolbar popup.
 export function createSafariManifest(firefox) {
-  const { chrome_url_overrides, sidebar_action, ...manifest } = firefox;
+  const { chrome_url_overrides, sidebar_action, optional_permissions, ...manifest } = firefox;
   const { _execute_sidebar_action, _execute_browser_action, ...commands } = firefox.commands;
   const primaryActionCommand = _execute_browser_action || _execute_sidebar_action;
   return {
@@ -124,7 +132,7 @@ export function buildSafari({ rootDir = root, outDir = 'build' } = {}) {
   }).split('\0').filter(Boolean);
   const files = [
     ...list('--cached', '--', '.'),
-    ...list('--others', '--exclude-standard', '--', 'src/*.js'),
+    ...list('--others', '--exclude-standard', '--', 'src/*.js', 'src/ui/locales/*-copy.mjs'),
   ];
   assertSingleRootExtensionManifest(files, 'Safari resources');
   assertPackageRootGplLicense(readFileSync(path.join(source, 'LICENSE'), 'utf8'), 'Safari LICENSE');

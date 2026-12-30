@@ -16,6 +16,7 @@ function extract(source, name) {
 for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
   test(`${build}: slash outputs preserve the live conversation timeline`, async t => {
     const source = read(build, 'src/ui/sidepanel.js');
+    const { RESEARCH_COMMANDS } = await import(`../src/${build}/src/ui/research-catalog.js`);
     const metadataStart = source.indexOf('const SLASH_COMMANDS = [');
     const metadataEnd = source.indexOf('function showSlashInvocationError(', metadataStart);
     const visibilityStart = source.indexOf('const ASSISTANT_RENDERABLE_ELEMENT_SELECTOR =');
@@ -95,6 +96,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
               if (action === 'list_saved_workflows') return { ok: true, workflows: [] };
               throw new Error('Unexpected background request: ' + action);
             }
+            const RESEARCH_COMMANDS = ${JSON.stringify(RESEARCH_COMMANDS)};
             ${source.slice(metadataStart, metadataEnd)}
             ${source.slice(visibilityStart, observerEnd)}
             ${functions}

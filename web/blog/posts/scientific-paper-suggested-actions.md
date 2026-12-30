@@ -66,7 +66,7 @@ intro: |
 
 ## Suggested actions are context, not clutter
 
-When you start a chat, WebBrain uses the current tab to suggest actions. Recognized papers show six shortcuts and a collapsed **More paper actions** menu with four additional questions. During a conversation, open **Page actions** to find them again.
+When you start a chat, WebBrain uses the current tab to suggest actions. Recognized papers show six shortcuts and a collapsed **More paper actions** menu. During a conversation, open **Page actions** to find them again.
 
 That context-awareness is the subject of [issue #335](https://github.com/webbrain-one/webbrain/issues/335), and the scientific slice of it is now in the tree. A paper page is one of the most common places where "what would I do with this page?" has a rich answer, and the browser is already sitting on the only copy of the document.
 
@@ -86,7 +86,7 @@ WebBrain checks the tab URL before it reads the paper. The domain and the path b
 
 On **PLOS**, open the article or its printable PDF. Keep the `?id=10.1371/…` part of the address when sharing a link. It tells WebBrain which paper you mean. The menu also recognizes Oxford Academic abstract pages, MDPI articles with an X in the journal identifier, and both classic and Brazilian SciELO article links.
 
-If you opened a single figure on PMC or a supplementary file on PLOS, go back to the main article for all ten actions. A publisher may show only an abstract. WebBrain can work with the text you can access.
+If you opened a single figure on PMC or a supplementary file on PLOS, go back to the main article for the complete menu. A publisher may show only an abstract. WebBrain can work with the text you can access.
 
 Google Scholar search results and author profiles have separate suggestions. ClinicalTrials.gov study records retain the six original shortcuts. PubChem compound records and PDFs from unrelated sites have their own actions.
 
@@ -103,7 +103,15 @@ Google Scholar search results and author profiles have separate suggestions. Cli
 
 Researcher profile pages get **Summarize this researcher**: affiliation, areas, h-index and citation totals as shown, the most-cited papers, and the same OpenAlex/Scholar/X/LinkedIn profile links. A Google Scholar search page gets **Rank these search results**, which folds preprint/journal duplicates together and recommends what to read first.
 
-## Four more ways to check a paper
+## Check the evidence with /paper and /lit
+
+Open [Attention Is All You Need](https://arxiv.org/pdf/1706.03762v7) and type `/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE`. The paper reports 26.36 BLEU. The cited [second version of the source](https://arxiv.org/pdf/1705.03122v2#page=7) agrees. The [third version](https://arxiv.org/pdf/1705.03122v3#page=7) reports 26.43. Check the version in the bibliography before treating the difference as an error.
+
+You can also select a claim and choose **More → Verify this claim**. This sends the selection to your chosen model and lets it read the page and consult public sources. Look for the linked evidence and check whether the model could read the full text.
+
+Try `/paper --review` for a critique or `/paper --audit` to compare a paper with its public code. The audit reads files without running them. For a broader question, try `/lit attention in machine translation` or `/lit --author Ashish Vaswani`. Use `/paper --help` and `/lit --help` to see all options.
+
+## More ways to check a paper
 
 Expand **More paper actions** under the six shortcuts. Each option starts a read-only question.
 

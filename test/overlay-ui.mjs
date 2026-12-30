@@ -92,6 +92,8 @@ test('background canUseInPageOverlayUrl filters restricted browser and store URL
 });
 
 for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
+  const { RESEARCH_COMMANDS, overlayResearchCommands } = await import(`../src/${build}/src/ui/research-catalog.js`);
+
   test(`${build}: floating bar blur defaults to medium and round-trips in config`, async () => {
     const { createConfigExport, parseConfigImport } = await import(`../src/${build}/src/config-transfer.js`);
     const config = createConfigExport();
@@ -172,7 +174,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await page.waitForFunction(() => getComputedStyle(window.overlayRoot.querySelector('.wb-root'), '::after').opacity === '0');
   });
 
-  async function createOverlayPage(t, inPageOverlayEnabled) {
+  async function createOverlayPage(t, inPageOverlayEnabled, state = { openOverlay: true, lastAnswer: 'Previous answer' }) {
     const content = path.join(root, 'src', build, 'src/content');
     const browser = await engine.launch(engine === chromium && process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
       ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {});
@@ -183,7 +185,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await page.clock.install();
     await page.setContent('<body style="background:white"><input id="draft" value="Page draft"></body>');
     await page.focus('#draft');
-    await page.evaluate(enabled => {
+    await page.evaluate(({ enabled, build, state, researchCommands }) => {
       const attach = Element.prototype.attachShadow;
       Element.prototype.attachShadow = function (options) {
         const root = attach.call(this, options);
@@ -193,11 +195,13 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       window.browser = {
         storage: { local: { get: async () => ({ inPageOverlayEnabled: enabled }) } },
         runtime: {
+          ...(build === 'firefox' ? { getBrowserInfo: async () => ({ name: 'Firefox' }) } : {}),
           onMessage: { addListener(fn) { window.onOverlayMessage = fn; } },
-          sendMessage: async () => ({ ok: true, openOverlay: true, lastAnswer: 'Previous answer' }),
+          sendMessage: async msg => msg.type === 'WB_OVERLAY_GET_STATE'
+            ? { ok: true, ...state, researchCommands } : { ok: true },
         },
       };
-    }, inPageOverlayEnabled);
+    }, { enabled: inPageOverlayEnabled, build, state, researchCommands: overlayResearchCommands() });
     await page.addScriptTag({ path: path.join(content, 'completion-effects.js') });
     await page.addScriptTag({ path: path.join(content, 'overlay-ui.js') });
     const send = (type, data) => page.evaluate(msg => {
@@ -211,6 +215,508 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       return el?.getAttribute('aria-label') || el?.textContent || el?.className;
     });
     return { page, send, errors, press, focused };
+  }
+
+  async function openInlineChat(t) {
+    const { page, send, errors, press } = await createOverlayPage(t, true);
+    await send('WB_OVERLAY_DISMISS');
+    await send('WB_OVERLAY_CLEARED');
+    await page.evaluate(() => {
+      window.sent = [];
+      window.prefs = {
+        model: 'local', models: [{ id: 'local', label: 'Ollama', model: 'Qwen' }, { id: 'alt', label: 'Other', model: 'Example' }],
+        theme: 'system', blur: 'medium', profile: true, vision: true, verbose: false, permissionGate: true,
+      };
+      window.browser.runtime.sendMessage = async message => {
+        window.sent.push(message);
+        if (message.type === 'WB_OVERLAY_SETTINGS') {
+          if (message.change) window.prefs[message.change.key] = message.change.value;
+          return { ok: true, settings: structuredClone(window.prefs) };
+        }
+        if (message.type === 'WB_OVERLAY_ACTION') {
+          if (message.text === '/record --stop') return { ok: true, recording: false, content: 'Stopped.' };
+          if (!message.confirmationId) return { ok: false, confirm: 'Please confirm.', confirmationId: 'consent' };
+          return message.text.startsWith('/allow-api') ? { ok: true, content: 'Allowed.', allowApi: true }
+            : { ok: true, content: 'Recording.', recording: true };
+        }
+        if (message.type === 'WB_OVERLAY_RUN') return new Promise(resolve => { window.finish = resolve; });
+        if (message.type === 'WB_OVERLAY_COMMAND') {
+          if (message.text === '/progress') return { ok: true, content: 'Fixture task is on step 3.' };
+          if (message.text === '/scratchpad --clear') return message.confirmationId === 'test'
+            ? { ok: true, content: 'Scratchpad cleared.' }
+            : { ok: false, confirm: 'Clear the scratchpad?', confirmationId: 'test' };
+          if (message.schedule) return { ok: true, content: 'Schedule saved.' };
+          if (message.text === '/workflow --run restricted') return {
+            ok: true, workflowId: 'restricted', workflowHandle: 'opaque', workflowUpdatedAt: 1234,
+          };
+          if (/^\/(?:import|export|dangerously-skip-permissions|workflow --(?:import|export))/.test(message.text)) {
+            return { ok: true, content: 'Reviewed in WebBrain.' };
+          }
+          if (message.text === '/workflow --run pricing') return {
+            ok: true,
+            workflow: {
+              id: 'pricing', name: 'Price comparison', updatedAt: 1234,
+              parameters: [{ id: 'product', label: 'Product', required: true, sensitive: false }],
+            },
+          };
+          return { ok: false, error: 'Fixture scratchpad unavailable.' };
+        }
+        return { ok: true, matched: true };
+      };
+    });
+    await send('WB_OVERLAY_TOGGLE');
+    await page.clock.runFor(32);
+    const submit = async text => {
+      await page.keyboard.insertText(text);
+      await press('Enter');
+      await page.clock.runFor(50);
+    };
+    // The test holds the closed shadow root. Use a real keypress for trusted
+    // decisions, without giving the host page access to the controls.
+    const focus = selector => page.evaluate(selector => {
+      const target = window.overlayRoot.querySelector(selector);
+      if (!target?.offsetWidth || target.disabled) throw Error('Missing or inactive control: ' + selector);
+      target.focus();
+    }, selector);
+    const choose = async selector => { await focus(selector); await press('Enter'); };
+    const messages = type => page.evaluate(type => window.sent.filter(msg => msg.type === type), type);
+    const body = () => page.evaluate(() => window.__webbrainOverlayUi.getOverlayBodyText());
+    const stage = () => page.evaluate(() => window.__webbrainOverlayUi.getStage());
+    return { page, send, errors, press, submit, focus, choose, messages, body, stage };
+  }
+
+  test(`${build}: commands, reviews and errors stay out of the side panel`, async t => {
+    const { page, send, errors, press, submit, choose, messages, body, stage } = await openInlineChat(t);
+    // Keep discovery in sync when the side panel adds a command.
+    const panel = readFileSync(path.join(root, 'src', build, 'src/ui/sidepanel.js'), 'utf8');
+    const catalog = panel.match(/const SLASH_COMMANDS = (\[[\s\S]*?\n\]);/)[1];
+    const supported = new Function('RESEARCH_COMMANDS', 'return ' + catalog)(RESEARCH_COMMANDS)
+      .filter(command => !command.unsupported).map(command => command.value);
+    await page.keyboard.insertText('/');
+    const discovered = await page.evaluate(() => window.__webbrainOverlayUi.getSlashMenuItems());
+    assert.deepEqual(discovered.sort(), supported.sort());
+    await page.keyboard.insertText('rec');
+    assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getSlashMenuItems().includes('/record')), build === 'chrome');
+    await page.evaluate(() => window.overlayRoot.activeElement.select());
+    await page.keyboard.insertText('/scratchpad --ap');
+    await press('Tab');
+    assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getBarInputValue()), '/scratchpad --append ');
+    await page.evaluate(() => window.overlayRoot.activeElement.select());
+    await submit('/scratchpad --help');
+    assert.equal(await stage(), 'overlay');
+    assert.match(await body(), /--append/);
+    await submit('/no-such-command');
+    assert.match(await body(), /unknown|unrecognized/i);
+    await choose('[data-edit-prompt]');
+    assert.equal(await page.evaluate(() => window.overlayRoot.activeElement.value), '/no-such-command');
+    await page.evaluate(() => window.overlayRoot.activeElement.select());
+    await submit('/reset unexpected');
+    assert.match(await body(), /Usage: \/reset/);
+    assert.deepEqual(await messages('WB_OVERLAY_CLEAR'), [], 'invalid reset must leave the chat intact');
+    assert.deepEqual(await messages('WB_OVERLAY_COMMAND'), [], 'help and syntax errors are local');
+    await submit('/progress');
+    assert.match(await body(), /Fixture task is on step 3/);
+    await submit('/scratchpad');
+    assert.match(await body(), /Fixture scratchpad unavailable/);
+    const commands = await messages('WB_OVERLAY_COMMAND');
+    assert.deepEqual(commands.map(msg => msg.text), ['/progress', '/scratchpad']);
+    assert.ok(commands.every(msg => msg.requestId));
+    assert.notEqual(commands[0].requestId, commands[1].requestId);
+    assert.equal(await stage(), 'overlay');
+    assert.deepEqual(await messages('WB_OVERLAY_OPEN_SIDEPANEL'), []);
+
+    if (build === 'firefox') {
+      await submit('/record');
+      assert.equal(await stage(), 'overlay');
+      assert.equal(await page.evaluate(() => window.overlayRoot.querySelectorAll('[data-overlay-panel-command]').length), 0);
+      assert.deepEqual(await messages('WB_OVERLAY_OPEN_SIDEPANEL'), []);
+    }
+    for (const text of ['/import --file', '/import {"secret":"fixture-key"}', '/export --config',
+      '/export --traces --full', '/workflow --export w1', '/workflow --import --file', '/dangerously-skip-permissions']) {
+      await submit(text);
+      assert.equal(await stage(), 'overlay');
+      assert.equal((await messages('WB_OVERLAY_COMMAND')).at(-1).text, text);
+      assert.match(await body(), /Reviewed in WebBrain/);
+      assert.doesNotMatch(await body(), /fixture-key|Review in side panel/);
+    }
+    assert.deepEqual(await messages('WB_OVERLAY_RUN'), [], 'commands never become model prompts');
+    await submit('/workflow --run restricted');
+    const [run] = await messages('WB_OVERLAY_RUN');
+    assert.equal(run.workflowHandle, 'opaque');
+    assert.equal(run.workflowParameters, undefined);
+    assert.deepEqual(await messages('WB_OVERLAY_OPEN_SIDEPANEL'), []);
+    assert.deepEqual(errors, []);
+  });
+
+  test(`${build}: /model and /settings share both composers and preserve drafts and mode`, async t => {
+    const { page, press, choose, submit, messages, stage, errors } = await openInlineChat(t);
+    const field = selector => page.evaluate(selector => {
+      const el = window.overlayRoot.querySelector(selector);
+      return el && { text: el.textContent, value: el.value, expanded: el.getAttribute('aria-expanded') };
+    }, selector);
+    await submit('/model');
+    assert.equal(await stage(), 'bar');
+    assert.match((await field('.wb-model-results')).text, /Qwen/);
+    await page.keyboard.insertText('other');
+    assert.doesNotMatch((await field('.wb-model-results')).text, /Qwen/);
+    await press('Enter');
+    assert.equal((await field('.wb-bar-shell .wb-model-btn')).text, 'Example');
+    assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getMode()), 'auto');
+    await page.keyboard.insertText('Keep my draft');
+    await choose('.wb-bar-utilities .wb-settings-btn');
+    await choose('[data-setting="verbose"]');
+    assert.equal(await page.evaluate(() => window.prefs.verbose), true);
+    await press('Escape');
+    assert.equal((await field('.wb-bar-input')).value, 'Keep my draft');
+    await page.evaluate(() => window.overlayRoot.querySelector('.wb-bar-input').select());
+    await submit('/help');
+    await submit('/settings');
+    assert.equal(await stage(), 'overlay');
+    assert.match((await field('.wb-settings-drawer')).text, /Quick settings.*Example/);
+    await choose('[data-setting="vision"]');
+    assert.equal(await page.evaluate(() => window.prefs.vision), false);
+    await choose('[data-setting="model"]');
+    await choose('.wb-model-option');
+    assert.equal((await field('.wb-followup-row .wb-model-btn')).text, 'Qwen');
+    await choose('.wb-header-actions .wb-settings-btn');
+    await choose('[data-setting="all"]');
+    assert.deepEqual((await messages('WB_OVERLAY_SETTINGS')).at(-1).change, { key: 'open', value: 'settings' });
+    assert.deepEqual(await messages('WB_OVERLAY_RUN'), []);
+    assert.deepEqual(await messages('WB_OVERLAY_OPEN_SIDEPANEL'), []);
+    assert.deepEqual(errors, []);
+  });
+
+  test(`${build}: grant and recording consent require explicit inline decisions`, async t => {
+    const { page, submit, choose, messages, errors, body } = await openInlineChat(t);
+    const actions = () => messages('WB_OVERLAY_ACTION');
+    const confirm = '.wb-approval .wb-recovery-retry';
+    await submit('/allow-api');
+    await choose('.wb-approval .wb-action-pill');
+    assert.equal((await actions()).length, 1);
+    assert.match(await body(), /Cancelled/);
+    for (const text of build === 'chrome' ? ['/allow-api', '/record --full-screen'] : ['/allow-api']) {
+      await submit(text);
+      const request = (await actions()).at(-1);
+      assert.equal(request.text, text);
+      await page.evaluate(s => window.overlayRoot.querySelector(s).click(), confirm);
+      assert.deepEqual((await actions()).at(-1), request);
+      await choose(confirm);
+      assert.deepEqual((await actions()).at(-1), { ...request, confirmationId: 'consent' });
+    }
+    if (build === 'chrome') {
+      await choose('.wb-overlay-card [aria-label="Stop recording"]');
+      assert.equal((await actions()).at(-1).text, '/record --stop');
+    }
+    assert.deepEqual(await messages('WB_OVERLAY_OPEN_SIDEPANEL'), []);
+    assert.deepEqual(errors, []);
+  });
+
+  test(`${build}: confirm, schedule and supply workflow parameters in the floating chat`, async t => {
+    const { page, errors, submit, focus, choose, messages, body } = await openInlineChat(t);
+    const commands = () => messages('WB_OVERLAY_COMMAND');
+    await submit('/scratchpad --clear');
+    assert.match(await body(), /Clear the scratchpad\?/);
+    const [pending] = await commands();
+    assert.equal(pending.confirmationId, undefined);
+    await choose('.wb-command-controls button:last-child');
+    assert.deepEqual(await commands(), [pending, { ...pending, confirmationId: 'test' }]);
+    assert.match(await body(), /Scratchpad cleared/);
+
+    await submit('/schedule Compare prices');
+    assert.equal((await commands()).length, 2, 'opening the schedule editor must not schedule anything');
+    assert.equal(await page.evaluate(() => {
+      const form = window.overlayRoot.querySelector('.wb-schedule');
+      const [delay, repeat] = form.querySelectorAll('input[type=number]');
+      delay.value = '12';
+      repeat.value = '90';
+      form.querySelector('select').value = 'act';
+      return form.querySelector('textarea').value;
+    }), 'Compare prices');
+    await focus('.wb-schedule textarea');
+    await page.keyboard.press('End');
+    await page.keyboard.insertText(' today');
+    await choose('.wb-schedule button');
+    const scheduled = (await commands()).at(-1);
+    assert.equal(scheduled.text, '/schedule Compare prices today');
+    assert.deepEqual(scheduled.schedule, { mode: 'act', after_seconds: 720, interval_minutes: 90 });
+    assert.match(await body(), /Schedule saved/);
+
+    await submit('/workflow --run pricing');
+    assert.match(await body(), /Price comparison/);
+    await choose('.wb-workflow button');
+    assert.deepEqual(await messages('WB_OVERLAY_RUN'), [], 'a required parameter is still empty');
+    await focus('.wb-workflow input');
+    await page.keyboard.insertText('Desk lamp');
+    await choose('.wb-workflow button');
+    const [run] = await messages('WB_OVERLAY_RUN');
+    assert.equal(run.mode, 'act');
+    assert.equal(run.workflowId, 'pricing');
+    assert.equal(run.workflowUpdatedAt, 1234);
+    assert.deepEqual(run.workflowParameters, { product: 'Desk lamp' });
+    assert.doesNotMatch(run.text, /Desk lamp/);
+    await page.evaluate(() => window.finish({ ok: true, content: 'Workflow finished.' }));
+    assert.match(await body(), /Workflow finished/);
+    assert.doesNotMatch(await body(), /Desk lamp/);
+    assert.deepEqual(await messages('WB_OVERLAY_OPEN_SIDEPANEL'), []);
+    assert.deepEqual(errors, []);
+  });
+
+  test(`${build}: floating research commands run in Ask, retain the typed question and link PDF pages`, async t => {
+    const { page, send, errors, press, submit, focus, choose, messages, body, stage } = await openInlineChat(t);
+    const runs = () => messages('WB_OVERLAY_RUN');
+    const followup = () => focus('.wb-followup-row input[type=text]');
+    const complete = async (prefix, expected) => {
+      await page.keyboard.insertText(prefix);
+      await press('Tab');
+      assert.equal(await page.evaluate(() => window.overlayRoot.activeElement.value), expected);
+    };
+    await page.evaluate(() => window.__webbrainOverlayUi.setMode('act'));
+    await complete('/paper --ver', '/paper --verify ');
+    const claim = 'Table 2, ConvS2S Ensemble [9], EN-DE';
+    await submit(claim);
+    const [paper] = await runs();
+    assert.equal(paper.text, '/paper --verify ' + claim);
+    await send('WB_OVERLAY_AGENT_UPDATE', {
+      requestId: paper.requestId, eventType: 'clarify',
+      data: { clarifyId: 'paper-host', question: 'Read arxiv.org?', permission: { host: 'arxiv.org' },
+        options: ['once', 'always', 'deny'] },
+    });
+    await page.clock.runFor(32);
+    await choose('[data-clarify-option=once]');
+    assert.deepEqual(await messages('WB_OVERLAY_RESPOND'), [{
+      type: 'WB_OVERLAY_RESPOND', requestId: paper.requestId, action: 'clarify_response',
+      clarifyId: 'paper-host', answer: 'once', source: 'option',
+    }]);
+    const url = 'https://arxiv.org/pdf/1705.03122v2#page=7';
+    await send('WB_OVERLAY_RUN_COMPLETE', {
+      requestId: paper.requestId, ok: true, content: 'The score is supported.', sources: [{ url, title: 'Cited paper' }],
+    });
+    await page.clock.runFor(32);
+    assert.equal(await stage(), 'overlay');
+    assert.ok((await body()).includes(paper.text));
+    const links = () => page.evaluate(() => Array.from(window.overlayRoot.querySelectorAll('.wb-turn-block a'), a => a.href));
+    assert.deepEqual(await links(), [url]);
+
+    await followup();
+    await complete('/lit --au', '/lit --author ');
+    await submit('Kai Han');
+    await page.evaluate(() => window.finish({ ok: true, content: 'Author results' }));
+    for (const text of ['/lit vision transformers', '/paper --verify', '/paper']) {
+      await followup();
+      await submit(text);
+      await page.evaluate(() => window.finish({ ok: true, content: 'Done.' }));
+      await page.clock.runFor(32);
+    }
+    const requests = await runs();
+    assert.deepEqual(requests.map(r => r.text), [paper.text, '/lit --author Kai Han', '/lit vision transformers', '/paper --verify', '/paper']);
+    for (const request of requests) {
+      assert.equal(request.mode, 'ask');
+      assert.equal(request.research, true);
+      assert.equal(request.displayQuestion, request.text);
+      assert.equal(request.recommendedAction, undefined);
+      assert.equal(request.prompt, undefined);
+    }
+    assert.deepEqual(await links(), [url], 'the source belongs only to the original turn');
+    assert.deepEqual(await messages('WB_OVERLAY_COMMAND'), []);
+    assert.deepEqual(await messages('WB_OVERLAY_OPEN_SIDEPANEL'), []);
+    assert.deepEqual(errors, []);
+  });
+
+  test(`${build}: research help and invalid arguments stay in the floating composer`, async t => {
+    const { page, errors, submit, messages, body } = await openInlineChat(t);
+    for (const command of RESEARCH_COMMANDS) {
+      await page.keyboard.insertText(command.value + ' --');
+      const flags = await page.evaluate(() => window.__webbrainOverlayUi.getSlashMenuItems());
+      assert.deepEqual(flags.sort(), [...command.options.map(o => o.value), '--help'].sort());
+      await submit('help');
+      const help = await body();
+      for (const option of command.options) assert.ok(help.includes(option.value), option.value);
+    }
+    for (const text of ['/paper --unknown', '/paper --compare', '/paper --verify --review', '/lit', '/lit --author', '/lit --unknown topic']) {
+      await submit(text);
+      const latest = await page.evaluate(() => [...window.overlayRoot.querySelectorAll('.wb-turn-block')].at(-1).textContent);
+      assert.ok(latest.includes(text), text);
+      assert.match(latest, /Usage|--help|--draft/i);
+    }
+    const picker = await page.evaluateHandle(() => window.overlayRoot.querySelector('input[type=file]'));
+    await picker.asElement().setInputFiles({ name: 'draft.txt', mimeType: 'text/plain', buffer: Buffer.from('Private draft') });
+    await page.waitForFunction(() => window.overlayRoot.querySelector('.wb-attach-chip'));
+    await submit('/lit vision transformers');
+    assert.match(await body(), /Remove attachments/);
+    assert.deepEqual(await messages('WB_OVERLAY_RUN'), []);
+    assert.deepEqual(await messages('WB_OVERLAY_COMMAND'), []);
+    assert.deepEqual(await messages('WB_OVERLAY_OPEN_SIDEPANEL'), []);
+    assert.deepEqual(errors, []);
+  });
+
+  test(`${build}: floating research source links survive navigation`, async t => {
+    const url = 'https://arxiv.org/pdf/1706.03762v7#page=8';
+    const sources = [{ url }, { url: 'javascript:alert(1)' }, { url: 'https://user@invalid.example/' }];
+    const turn = { requestId: 'first', question: '/paper --verify', answer: 'Verified.', sources };
+    const { page, errors } = await createOverlayPage(t, true, {
+      openOverlay: true, requestId: turn.requestId, question: turn.question, lastAnswer: turn.answer, turns: [turn],
+    });
+    await page.clock.runFor(32);
+    assert.deepEqual(await page.evaluate(() => Array.from(window.overlayRoot.querySelectorAll('.wb-turn-block a'), a => a.href)), [url]);
+    assert.deepEqual(errors, []);
+  });
+
+  test(`${build}: floating research fills missing DOI links from OpenAlex without counting them as full text`, async t => {
+    const { page, errors, submit, body } = await openInlineChat(t);
+    await submit('/lit vision transformers');
+    const doi = 'https://doi.org/10.1109/tpami.2022.3152247';
+    const cited = 'https://doi.org/10.1109/cvpr52688.2022.01179';
+    const sources = [
+      { url: doi, title: 'A Survey on Vision Transformer', access: 'abstract-only' },
+      { url: cited, title: 'Scaling Vision Transformers', access: 'metadata-only' },
+      { url: 'https://evil.org/10.1234/test', title: 'Unexpected record', access: 'metadata-only' },
+    ];
+    const content = 'Survey (doi:10.1109/tpami) and [Scaling](' + cited + ').';
+    await page.evaluate(reply => window.finish(reply), { ok: true, content, sources });
+    await page.clock.runFor(32);
+    assert.match(await body(), /OpenAlex references \(1\)/);
+    assert.doesNotMatch(await body(), /Public sources opened|Unexpected record/);
+    const links = await page.evaluate(() => Array.from(window.overlayRoot.querySelectorAll('.wb-turn-block a'), a => a.href));
+    assert.deepEqual(links, [cited, doi]);
+    assert.deepEqual(errors, []);
+  });
+
+  test(`${build}: floating citations keep title labels but show the exact DOI from a matching OpenAlex target`, async t => {
+    const { page, errors, submit } = await openInlineChat(t);
+    await submit('/lit vision transformers');
+    const url = 'https://doi.org/10.1109/cvpr52688.2022.01179';
+    const other = 'https://doi.org/10.1234/other';
+    const content = '[10.1109/CVPR.2022.01179](' + url + ') [Scaling](' + url + ') [10.1234/alias](' + other + ')';
+    const sources = [{ url, title: 'Scaling Vision Transformers', access: 'abstract-only' }];
+    await page.evaluate(reply => window.finish(reply), { ok: true, content, sources });
+    await page.clock.runFor(32);
+    const links = await page.evaluate(() => Array.from(window.overlayRoot.querySelectorAll('.wb-turn-block a'),
+      a => [a.textContent, a.href]));
+    assert.deepEqual(links, [['10.1109/cvpr52688.2022.01179', url], ['Scaling', url], ['10.1234/alias', other]]);
+    assert.deepEqual(errors, []);
+  });
+
+  test(`${build}: plan review and clarification choices belong to the active floating chat`, async t => {
+    const { page, send, errors, submit, focus, choose, messages, body, stage } = await openInlineChat(t);
+    await submit('/act check this page');
+    const [{ requestId }] = await messages('WB_OVERLAY_RUN');
+    const update = async (eventType, data, id = requestId) => {
+      await send('WB_OVERLAY_AGENT_UPDATE', { eventType, data, requestId: id });
+      await page.clock.runFor(32); // Let the overlay's initial animation-frame autofocus settle.
+    };
+    const responses = () => messages('WB_OVERLAY_RESPOND');
+    const plan = { planId: 'plan-1', markdown: 'Review the pricing table.', timeoutSec: 0 };
+    await update('plan_review', plan, 'older-run');
+    await send('WB_OVERLAY_AGENT_UPDATE', { eventType: 'plan_review', data: plan });
+    assert.equal(await stage(), 'thinking');
+    await update('plan_review', plan);
+    assert.equal(await stage(), 'overlay');
+    assert.match(await body(), /Review the pricing table/);
+    const approval = '[data-plan-decision="approve"]';
+    await page.evaluate(selector => window.overlayRoot.querySelector(selector).click(), approval);
+    assert.deepEqual(await responses(), [], 'a synthetic click cannot approve a plan');
+    await choose(approval);
+    const [decision] = await responses();
+    assert.equal(decision.requestId, requestId);
+    assert.equal(decision.action, 'plan_response');
+    assert.equal(decision.planId, plan.planId);
+    assert.equal(decision.decision, 'approve');
+
+    await update('clarify', { promptKind: 'clarify', clarifyId: 'first', question: 'Which tier?', options: ['Team', 'Basic'] });
+    const stale = { promptKind: 'clarify', clarifyId: 'stale', question: 'Wrong run', options: ['Wrong'] };
+    await update('clarify', stale, 'older-run');
+    await send('WB_OVERLAY_AGENT_UPDATE', { eventType: 'clarify', data: stale });
+    assert.match(await body(), /Which tier/);
+    assert.doesNotMatch(await body(), /Wrong run/);
+    await choose('.wb-prompt-card [data-clarify-option]');
+    await update('clarify', { promptKind: 'clarify', clarifyId: 'second', question: 'What else?', options: [] });
+    await focus('.wb-prompt-card textarea');
+    await page.keyboard.insertText('Compare monthly prices');
+    await choose('[data-clarify-send]');
+    assert.deepEqual((await responses()).filter(msg => msg.action === 'clarify_response')
+      .map(({ requestId, clarifyId, answer, source }) => ({ requestId, clarifyId, answer, source })), [
+      { requestId, clarifyId: 'first', answer: 'Team', source: 'option' },
+      { requestId, clarifyId: 'second', answer: 'Compare monthly prices', source: 'text' },
+    ]);
+    await page.evaluate(() => window.finish({ ok: true, content: 'Comparison ready.' }));
+    await update('plan_review', { ...plan, markdown: 'Late review' });
+    assert.match(await body(), /Comparison ready/);
+    assert.doesNotMatch(await body(), /Late review/);
+    assert.deepEqual(await messages('WB_OVERLAY_OPEN_SIDEPANEL'), []);
+    assert.deepEqual(errors, []);
+  });
+
+  test(`${build}: checking live progress preserves a clarification draft and a partial answer survives an error`, async t => {
+    const { page, send, errors, submit, press, focus, messages, body, stage } = await openInlineChat(t);
+    await submit('/act compare annual prices');
+    const [{ requestId }] = await messages('WB_OVERLAY_RUN');
+    const update = (eventType, data) => send('WB_OVERLAY_AGENT_UPDATE', { requestId, eventType, data });
+    await update('text_delta', { content: 'Basic costs $20.' });
+    await update('clarify', { promptKind: 'clarify', clarifyId: 'tax', question: 'Include tax?' });
+    await page.clock.runFor(32);
+    const field = '.wb-prompt-card textarea';
+    await focus(field);
+    await page.keyboard.insertText('Yes');
+    await press('Shift+Enter');
+    await page.keyboard.insertText('Include fees too');
+    await focus('.wb-followup-row input[type=text]');
+    await submit('/progress');
+    assert.match(await page.evaluate(() => window.overlayRoot.querySelector('.wb-live-result')?.textContent), /Fixture task is on step 3/);
+    assert.deepEqual(await messages('WB_OVERLAY_ABORT'), []);
+    assert.deepEqual(await messages('WB_OVERLAY_RESPOND'), []);
+    assert.equal((await messages('WB_OVERLAY_RUN')).length, 1);
+    assert.match(await body(), /Include tax\?/);
+    await focus(field);
+    await press('Enter');
+    assert.deepEqual(await messages('WB_OVERLAY_RESPOND'), [{
+      type: 'WB_OVERLAY_RESPOND', requestId, action: 'clarify_response', clarifyId: 'tax',
+      source: 'text', answer: 'Yes\nInclude fees too',
+    }]);
+
+    await update('error', { message: 'Pricing service unavailable.' });
+    await page.evaluate(() => window.finish({ ok: false, error: 'Pricing service unavailable.' }));
+    assert.equal(await stage(), 'overlay');
+    assert.match(await body(), /Basic costs \$20/);
+    assert.equal(await page.evaluate(() => window.overlayRoot.querySelector('[role=alert] span')?.textContent),
+      'Pricing service unavailable.');
+    assert.deepEqual(await messages('WB_OVERLAY_OPEN_SIDEPANEL'), []);
+    assert.deepEqual(errors, []);
+  });
+
+  if (build === 'firefox') {
+    test('firefox: choose or cancel a requested file in the active floating chat', async t => {
+      const { page, send, errors, submit, choose, messages, body } = await openInlineChat(t);
+      await submit('/act upload a document');
+      const [{ requestId }] = await messages('WB_OVERLAY_RUN');
+      const prompt = async pickerId => {
+        await send('WB_OVERLAY_AGENT_UPDATE', {
+          eventType: 'upload_picker', requestId, data: { selector: '#document', pickerId },
+        });
+        await page.clock.runFor(32);
+      };
+      await prompt('first');
+      assert.match(await body(), /#document/);
+      await choose('.wb-prompt-card button:first-child');
+      await prompt('second');
+      const [picker] = await Promise.all([
+        page.waitForEvent('filechooser', { timeout: 3000 }),
+        choose('.wb-prompt-card button:last-child'),
+      ]);
+      const file = path.join(__dirname, 'fixtures/literal-calculation-correction.txt');
+      const bytes = readFileSync(file);
+      await picker.setFiles(file);
+      await page.waitForFunction(() => window.sent.some(msg => msg.pickerId === 'second'), null, { timeout: 3000 });
+      const [cancel, upload] = await messages('WB_OVERLAY_RESPOND');
+      assert.deepEqual(cancel, {
+        type: 'WB_OVERLAY_RESPOND', action: 'upload_picker_response', requestId, pickerId: 'first', cancelled: true,
+      });
+      assert.deepEqual(upload, {
+        type: 'WB_OVERLAY_RESPOND', action: 'upload_picker_response', requestId, pickerId: 'second',
+        name: path.basename(file), mimeType: 'text/plain', size: bytes.length, base64: bytes.toString('base64'),
+      });
+      assert.deepEqual(await messages('WB_OVERLAY_OPEN_SIDEPANEL'), []);
+      assert.deepEqual(errors, []);
+    });
   }
 
   test(`${build}: the floating bar has one mode stop between the prompt and Send`, async t => {
@@ -285,7 +791,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       // Media query change events run on the browser's rendering clock.
       await page.waitForFunction(width => {
         const root = window.overlayRoot;
-        return !!root.querySelector('.wb-bar-shell .wb-bar-utilities') === (width <= 640)
+        return !!root.querySelector('.wb-bar-shell .wb-bar-utilities') === (width <= 740)
           && root.querySelector('.wb-mode-pill').hidden === (width <= 400);
       }, width, { timeout: 3000 });
     };
@@ -941,7 +1447,7 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     assert.equal(keyLeak, 0, 'Typing in overlay input must not trigger host-page keydown listeners');
     await scrollPage.close();
 
-    // 4. Clicking Thinking Capsule status (e.g. auto_screenshot) / Steer hands off cleanly to Side Panel
+    // 4. Inspect the live run in the overlay, then explicitly hand it to the Side Panel.
     const createLongRunPage = async () => {
       const p = await browser.newPage({ viewport: { width: 1280, height: 800 } });
       await p.setContent(`
@@ -1063,8 +1569,13 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     assert.equal(labels.current, 'Inspecting page visuals…');
     assert.equal(labels.fallback, 'Running custom browser check…');
 
-    // Clicking the status label / Steer area opens Side Panel and hands off cleanly
-    await runPage.evaluate(() => window.__webbrainOverlayUi.clickThinkingStatus());
+    const openPanelFromRun = async page => {
+      await page.evaluate(() => window.__webbrainOverlayUi.clickThinkingStatus());
+      assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getStage()), 'overlay');
+      assert.equal(await page.evaluate(() => window.__wbSent.some(m => m.type === 'WB_OVERLAY_OPEN_SIDEPANEL')), false);
+      await page.evaluate(() => window.__webbrainOverlayUi.clickSidePanelButton());
+    };
+    await openPanelFromRun(runPage);
     await runPage.waitForTimeout(40);
     const afterHandoff = await runPage.evaluate(() => ({
       stage: window.__webbrainOverlayUi.getStage(),
@@ -1111,7 +1622,7 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     await resumePage.keyboard.press('Enter');
     await resumePage.waitForTimeout(30);
     const resumeReqId = await resumePage.evaluate(() => [...window.__wbPendingRuns.keys()][0]);
-    await resumePage.evaluate(() => window.__webbrainOverlayUi.clickThinkingStatus());
+    await openPanelFromRun(resumePage);
     await resumePage.waitForTimeout(40);
     assert.equal(await resumePage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'idle');
     // Events of a run owned by the Side Panel must not resurrect the overlay
@@ -1158,7 +1669,7 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     await lateRunPage.keyboard.press('Enter');
     await lateRunPage.waitForTimeout(30);
     const lateReqId = await lateRunPage.evaluate(() => [...window.__wbPendingRuns.keys()][0]);
-    await lateRunPage.evaluate(() => window.__webbrainOverlayUi.clickThinkingStatus());
+    await openPanelFromRun(lateRunPage);
     await lateRunPage.waitForTimeout(40);
     assert.equal(await lateRunPage.evaluate(() => window.__webbrainOverlayUi.getStage()), 'idle');
     await lateRunPage.evaluate((reqId) => {
@@ -1201,7 +1712,7 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
         utilities: [...row.querySelectorAll('.wb-bar-prism + .wb-bar-utilities button')]
           .map(button => button.getAttribute('aria-label').split(':')[0]),
       };
-    }), { sendAfterMode: true, utilities: ['Theme', 'Open full Side Panel', 'Close WebBrain bar'] });
+    }), { sendAfterMode: true, utilities: ['Quick settings', 'Open full Side Panel', 'Close WebBrain bar'] });
 
     // Initial prompt runs Bar -> Thinking -> Overlay with mode: 'auto'
     await inlinePage.keyboard.type('Summarize the announcement');
@@ -1229,7 +1740,7 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
         hints: !!dialog.querySelector('.wb-followup-hints'),
       };
     }), {
-      actions: ['Copy', 'Share', 'New chat', 'Side panel', 'Close'],
+      actions: ['Copy', 'Share', 'New chat', 'Quick settings', 'Side panel', 'Close'],
       question: 'Summarize the announcement',
       answer: 'First answer: WordPress plugin launched.',
       sendIcon: true,
@@ -1506,38 +2017,23 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     assert.equal(followupDraftHandoff.followupVal, '');
     assert.equal(followupDraftHandoff.msg.draftText, 'draft follow-up note');
 
-    // Re-open bar -> run quick answer -> open overlay, then send rich slash command (/help)
+    // Help opens inline. Its follow-up box can reset the conversation directly.
     await slashPage.evaluate(() => {
       for (const fn of window.__wbListeners) fn({ type: 'WB_OVERLAY_TOGGLE' }, {}, () => {});
     });
     await slashPage.keyboard.type('/help');
     await slashPage.keyboard.press('Enter');
     await slashPage.waitForTimeout(30);
-    const helpHandoff = await slashPage.evaluate(() => ({
+    const help = await slashPage.evaluate(() => ({
       stage: window.__webbrainOverlayUi.getStage(),
-      msg: window.__wbSent.filter((m) => m.type === 'WB_OVERLAY_OPEN_SIDEPANEL').at(-1),
+      body: window.__webbrainOverlayUi.getOverlayBodyText(),
+      handoffs: window.__wbSent.filter((m) => m.type === 'WB_OVERLAY_OPEN_SIDEPANEL').length,
     }));
-    assert.equal(helpHandoff.stage, 'idle');
-    assert.equal(helpHandoff.msg.commandText, '/help');
-    assert.equal(helpHandoff.msg.autoSubmit, true);
-
-    // Gesture-gated commands (/record and /import --file) hand off with autoSubmit: false
-    for (const gestureCmd of ['/record', '/import --file']) {
-      await slashPage.evaluate(() => {
-        for (const fn of window.__wbListeners) fn({ type: 'WB_OVERLAY_TOGGLE' }, {}, () => {});
-      });
-      await slashPage.keyboard.type(gestureCmd);
-      await slashPage.keyboard.press('Enter');
-      await slashPage.waitForTimeout(30);
-      const gestureHandoff = await slashPage.evaluate(() => window.__wbSent.filter((m) => m.type === 'WB_OVERLAY_OPEN_SIDEPANEL').at(-1));
-      assert.equal(gestureHandoff.commandText, gestureCmd);
-      assert.equal(gestureHandoff.autoSubmit, false, `${gestureCmd} requires fresh user gesture in Side Panel`);
-    }
+    assert.equal(help.stage, 'overlay');
+    assert.match(help.body, /\/progress/);
+    assert.equal(help.handoffs, 2, 'only the two explicit draft transfers should open the panel');
 
     // Local /reset clears conversation via WB_OVERLAY_CLEAR and returns to Command Bar
-    await slashPage.evaluate(() => {
-      for (const fn of window.__wbListeners) fn({ type: 'WB_OVERLAY_TOGGLE' }, {}, () => {});
-    });
     await slashPage.keyboard.type('/reset');
     await slashPage.keyboard.press('Enter');
     await slashPage.waitForTimeout(40);

@@ -1848,15 +1848,60 @@
         }
       ],
       "slug": "ai-research-assistant",
-      "featuredGuide": "trace-news-sources",
       "intent": "AI araştırma asistanı",
       "title": "Makaleler, ön baskılar ve PDF'ler için bir AI araştırma asistanı",
+      "headline": "Makaleyi okuyun. İddiayı sınayın. Kanıtın izini sürün.",
       "metaTitle": "Makaleler, PDF'ler ve Atıflar için AI Araştırma Asistanı | WebBrain",
-      "metaDescription": "Tarayıcınızda makaleleri okuyun, geri çekme bildirimlerini kontrol edin ve BibTeX alın. PDF okumada WebBrain'i Moonlight ile, atıflarda Citeasy ile karşılaştırın.",
-      "lede": "arXiv veya PubMed'de bir makale açın. Yazarların sonucu nasıl ölçtüğünü sorun, düzeltmeleri arayın ve notlarınız için atıf alın. WebBrain, tercih ettiğiniz yerel veya bulut modelle yan panelde çalışır.",
+      "metaDescription": "arXiv veya PubMed’de bir makale açın. Tarayıcınızın yan panelinde /paper ile özetini çıkarın, /lit ile konuya veya yazara göre literatürü tarayın.",
+      "lede": "arXiv veya PubMed’de bir makale açın. Tarayıcınızın yan panelinde `/paper` ile özetini çıkarın, `/lit` ile konuya veya yazara göre literatürü tarayın.",
       "media": {
-        "type": "use-case",
-        "slug": "summarize-pubchem-compounds"
+        "type": "video",
+        "src": "/assets/pubmed-retraction.mp4",
+        "poster": "/assets/pubmed-retraction.jpg",
+        "caption": "[PubMed · PMID 9500320](https://pubmed.ncbi.nlm.nih.gov/9500320/) · `/paper --status` · 30 sn · İngilizce altyazılar"
+      },
+      "commands": {
+        "title": "Komutları deneyin",
+        "sites": "arXiv · PubMed",
+        "intro": "arXiv’de [Attention Is All You Need](https://arxiv.org/abs/1706.03762v7) makalesini açın ve bir komutu WebBrain’in yan paneline yapıştırın.",
+        "note": "Yapay zekânın yanıtını atıf yaptığı bölümlerle karşılaştırın. Bazı kaynaklarda yalnızca özete erişilebilir.",
+        "sources": {
+          "title": "WebBrain kanıtları nerede arar?",
+          "papers": "Makale metni",
+          "search": "Literatür taraması",
+          "notices": "Yayın bildirimleri",
+          "code": "Kod ve veri",
+          "privacy": "Yerel bir model kullansanız bile WebBrain arama terimlerini ve herkese açık makale kimliklerini akademik dizinlere gönderebilir."
+        },
+        "copy": "Kopyala",
+        "copied": "Kopyalandı",
+        "fallback": "Kopyalamak için metni seçin",
+        "items": [
+          {
+            "command": "/paper --verify Table 2, ConvS2S Ensemble [9], EN-DE",
+            "description": "Atıf yapılan kaynak iddiayı destekliyor mu? İlgili bölümü asıl kaynaktan kontrol edin."
+          },
+          {
+            "command": "/paper --review",
+            "description": "Yöntemi değerlendirin ve olası zayıf noktaları belirleyin."
+          },
+          {
+            "command": "/paper --compare https://arxiv.org/abs/1705.03122v2",
+            "description": "Çeviri sonuçlarını ikinci bir makaledeki sonuçlarla karşılaştırın."
+          },
+          {
+            "command": "/paper --audit",
+            "description": "Makalede bağlantısı verilen kodu çalıştırmadan inceleyip yöntemle karşılaştırın."
+          },
+          {
+            "command": "/paper --replicate",
+            "description": "Sonuçları tekrarlamak için hangi bilgilere ihtiyaç duyacağınızı öğrenin."
+          },
+          {
+            "command": "/lit vision transformers",
+            "description": "Görüntü işleyen Transformer modelleri üzerine makale arayın. Yazara göre aramak için `/lit --author Ashish Vaswani` komutunu deneyin."
+          }
+        ]
       },
       "steps": [
         {
@@ -1868,8 +1913,8 @@
           "body": "Altı kısayolun altındaki **Diğer makale işlemleri** menüsünü açın. Makaledeki sayısal sonuçları karşılaştırın veya sonuçları tekrarlamak için hangi bilgilerin eksik olduğunu gösteren bir kontrol listesi hazırlayın."
         },
         {
-          "title": "Atıflamadan önce",
-          "body": "**Check retraction & status** ve ardından **Get citation & BibTeX** kullanın. Başlığı, yazarları ve DOI'yi okuduğunuz sürüme karşı doğrulayın."
+          "title": "Atıf yapmadan önce",
+          "body": "Önce **Düzeltme ve geri çekmeleri kontrol et**, ardından **Atıf ve BibTeX al** seçeneğini kullanın. Başlığı, yazarları ve DOI’yi okuduğunuz sürümle karşılaştırın."
         }
       ],
       "capabilities": [
@@ -1915,14 +1960,14 @@
         },
         {
           "q": "WebBrain geri çekmeleri nasıl kontrol eder?",
-          "a": "Desteklenen makalelerde durum eylemi, makale tanımlayıcısına bağlı bildirimleri arar. Boş bir arama, kaydın eksik veya tamamlanmamış olduğu anlamına gelebilir. Atıflamadan önce derginin sayfasını kontrol edin."
+          "a": "Desteklenen makalelerde durum eylemi, makale tanımlayıcısına bağlı bildirimleri arar. Boş bir arama, kaydın eksik veya tamamlanmamış olduğu anlamına gelebilir. Atıf yapmadan önce derginin sayfasını kontrol edin."
         },
         {
           "q": "APA, MLA veya BibTeX atfı kopyalayabilir miyim?",
           "a": "Evet. Başlık, yazar ve yayın yılı sunan bir sayfada metin seçin. Bir atıf taslağı kopyalamak için Daha fazla… → Kopyala ve kaydet yolunu izleyin. Kullanmadan önce adları, tarihleri ve biçimlendirmeyi orijinaline karşı kontrol edin."
         },
         {
-          "q": "Makale sayfalarındaki dört ek işlem hangi sitelerde kullanılabilir?",
+          "q": "Ek makale işlemleri hangi sitelerde kullanılabilir?",
           "a": "Bu işlemleri alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar ve desteklenen yayınevi sitelerinde tek bir makaleyi açtığınızda bulabilirsiniz. Menü sayfanın adresine göre değişir. Google Scholar sonuçlarında, klinik araştırma kayıtlarında ve standart PDF dosyalarında farklı menüler görünür."
         }
       ],

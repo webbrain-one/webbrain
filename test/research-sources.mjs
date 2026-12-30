@@ -1,0 +1,142 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { chromium, firefox } from 'playwright';
+import { researchSource, sourceListText } from '../src/chrome/src/ui/research-sources.js';
+import { researchCopy } from '../src/chrome/src/ui/locales/research-copy.mjs';
+import { LANGUAGES } from '../src/chrome/src/ui/i18n.js';
+
+const read = (build, path) => readFile(new URL('../src/' + build + '/src/ui/' + path, import.meta.url), 'utf8');
+
+test('research sources and complete language labels ship identically in both browsers', async () => {
+  for (const path of ['research-sources.js', 'locales/research-copy.mjs']) {
+    assert.equal(await read('chrome', path), await read('firefox', path));
+  }
+  const en = researchCopy('en');
+  for (const { code } of LANGUAGES) {
+    const labels = researchCopy(code);
+    assert.deepEqual(Object.keys(labels), Object.keys(en));
+    assert.ok(Object.values(labels).every(label => label?.trim()), code);
+    if (code !== 'en') assert.notEqual(labels['sp.recommended.paper_summary'], en['sp.recommended.paper_summary'], code);
+  }
+});
+
+test('successful reads preserve versioned links and filter failed, private or signed locations', () => {
+  const href = 'https://arxiv.org/pdf/1705.03122v2';
+  const result = { success: true, title: 'Paper https://example.org/?token=secret' };
+  assert.deepEqual(researchSource(result, href), { url: href, title: 'Paper' });
+  assert.equal(researchSource({ text: 'An article' }, href, 'read_page')?.url, href);
+  assert.equal(researchSource({ text: 'An error', success: false }, href, 'read_page'), null);
+  assert.equal(researchSource({ text: 'An error' }, href, 'fetch_url'), null);
+  for (const url of [
+    'https://user:password@site.org/paper', 'file:///private.pdf', 'https://site.org/secret?key=secret',
+    'http://127.0.0.1:8765/', 'http://router.local/', 'https://api.openalex.org/works?search=private',
+    'javascript:alert(1)', 'https://site.org/share/secret',
+  ]) {
+    assert.equal(researchSource({ ...result, url }, href), null, url);
+  }
+  for (const bad of [{ success: false }, { success: true, status: 429 }, { error: 'failed' }, {}]) {
+    assert.equal(researchSource(bad, href), null);
+  }
+  const entry = sourceListText([{ href, title: '100% {evil} \\input{foo}' }], 'bibtex');
+  assert.match(entry, /@misc\{webbrain1/);
+  assert.match(entry, /1705\.03122v2/);
+  assert.doesNotMatch(entry, /\\input|\{evil\}|year =|author =/);
+});
+
+for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
+  const { compactRunUiData } = await import('../src/' + build + '/src/run-ui-journal.js');
+  const { fetchUrl } = await import('../src/' + build + '/src/network/network-tools.js');
+  const { ABSTRACT_FIELDS } = await import('../src/' + build + '/src/network/literature-records.js');
+  const doi = 'https://doi.org/10.1109/tpami.2022.3152247';
+  const refs = [
+    { url: doi, title: 'A Survey on Vision Transformer', access: 'abstract-only' },
+    { url: 'https://openalex.org/W102', title: 'Next work', access: 'metadata-only' },
+  ];
+
+  test(build + ' journal keeps only public references from complete OpenAlex literature records across replay', async t => {
+    const url = 'https://api.openalex.org/works?search=private-query&select=' + ABSTRACT_FIELDS;
+    const results = [
+      { id: 'https://openalex.org/W101', title: refs[0].title, doi,
+        abstract_inverted_index: { 'Private': [0], 'excerpt.': [1] },
+        open_access: { oa_url: 'https://elsewhere.org/file.pdf' } },
+      { id: refs[1].url, title: 'Next work https://tracker.org/?token=private', doi: 'https://doi.org.evil.org/10.1111/foo' },
+    ];
+    t.mock.method(globalThis, 'fetch', async () => Object.defineProperty(Response.json({ results }), 'url', { value: url }));
+    const raw = await fetchUrl(url, {}, { literatureSearch: true });
+    const compact = (result, name = 'fetch_url') => compactRunUiData('tool_result', { name, result });
+    const event = compact(raw);
+    assert.deepEqual(event.openAlex, refs);
+    assert.deepEqual(compactRunUiData('tool_result', event), event);
+    const saved = [...refs.map(row => ({ ...row, abstract_excerpt: 'private', oa_url: 'https://elsewhere.org/' })),
+      { ...refs[0], url: doi + '?token=private' }, { ...refs[1], url: 'https://openalex.org.evil.org/W102' }];
+    assert.deepEqual(compactRunUiData('tool_result', { ...event, openAlex: saved }), event);
+    assert.doesNotMatch(JSON.stringify(event), /private|excerpt|elsewhere|evil\.org|tracker/i);
+    assert.equal(compact(await fetchUrl(url)).openAlex, undefined, 'ordinary OpenAlex fetch');
+    assert.equal(compact(raw, 'research_url').openAlex, undefined);
+    for (const changed of [
+      { status: 429 }, { error: 'denied' }, { success: false }, { offset: 1 }, { hasMore: true },
+      { url: url.replace('api.openalex.org', 'api.openalex.org.evil.org') },
+      { url: url.replace('works?', 'works/W333?') }, { url: 'https://example.org/', openAlex: refs },
+    ]) assert.equal(compact({ ...raw, ...changed }).openAlex, undefined);
+  });
+
+  test(build + ' shows actual reads in a collapsible list with working copy actions after restore', async t => {
+    const browser = await engine.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage({ viewport: { width: 320, height: 600 } });
+    page.setDefaultTimeout(4000);
+    await page.route('https://panel.invalid/**', async route => {
+      const path = new URL(route.request().url()).pathname.slice(1);
+      if (!path) return route.fulfill({ contentType: 'text/html', body:
+        '<link rel="stylesheet" href="page-actions.css"><div id="thread"><div id="answer"><div class="message-content"><p class="message-text">Result</p><div class="message-actions"></div></div></div></div>' });
+      if (!/^[\w-]+\.(js|css)$/.test(path)) return route.abort();
+      return route.fulfill({ contentType: path.endsWith('.css') ? 'text/css' : 'text/javascript', body: await read(build, path) });
+    });
+    await page.goto('https://panel.invalid/');
+    await page.evaluate(async refs => {
+      const { startResearchSources, trackResearchRead, installResearchSourceCopy } = await import('./research-sources.js');
+      const answer = document.querySelector('#answer');
+      const thread = document.querySelector('#thread');
+      const translate = key => key;
+      window.copies = [];
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText: async value => copies.push(value) } });
+      installResearchSourceCopy(thread, translate);
+      startResearchSources(answer, 'chrome-extension://id/src/ui/pdf-handler.html?url=https%3A%2F%2Farxiv.org%2Fpdf%2F1706.03762v7');
+      const log = (event, data) => trackResearchRead(answer, event, data, translate);
+      log('tool_call', { name: 'read_page', args: {} });
+      log('tool_result', { name: 'read_page', result: { text: 'An article' } });
+      for (const id of ['1', '2', '3']) {
+        log('tool_call', { name: 'read_pdf', callId: id, args: { url: 'https://arxiv.org/pdf/1705.03122v' + id } });
+      }
+      for (const id of ['3', '1', '2']) {
+        log('tool_result', { name: 'read_pdf', callId: id, evidencePage: id === '2' ? 7 : 333,
+          result: { success: id !== '1', title: '<img onerror="alert(1)">', totalPages: 15 } });
+      }
+      log('tool_result', { name: 'research_url', result: { success: true, url: 'https://arxiv.org/pdf/1705.03122v2' } });
+      log('tool_result', { name: 'fetch_url', result: { success: true, url: 'https://site.org/?token=secret' } });
+      log('tool_result', { name: 'done', result: { success: true, url: 'https://made-up.org/' } });
+      answer.dataset.literatureSearch = 'true';
+      for (let i = 0; i < 2; i++) log('tool_result', { name: 'fetch_url', result: { success: true }, openAlex: refs });
+      thread.innerHTML = thread.innerHTML;
+    }, refs);
+    const records = page.locator('details.research-sources.openalex');
+    assert.match(await records.locator('summary').innerText(), /OpenAlex \(2\)/);
+    await records.locator('summary').press('Enter');
+    assert.deepEqual(await records.locator('a').evaluateAll(links => links.map(a => a.href)), refs.map(r => r.url));
+    assert.match(await records.innerText(), /A Survey on Vision Transformer.*abstract-only/);
+    const details = page.locator('details.research-sources:not(.openalex)');
+    assert.match(await details.locator('summary').innerText(), /\(3\)/);
+    await details.locator('summary').press('Enter');
+    assert.deepEqual(await details.locator('a').allTextContents(), [
+      'arxiv.org/pdf/1706.03762v7', 'arxiv.org/pdf/1705.03122v3', 'arxiv.org/pdf/1705.03122v2#page=7',
+    ]);
+    assert.equal(await details.locator('img').count(), 0);
+    await details.locator('[data-source-copy="markdown"]').click();
+    await details.locator('[data-source-copy="bibtex"]').click();
+    const [md, bibtex] = await page.evaluate(() => copies);
+    assert.match(md, /1705\.03122v2/);
+    assert.equal(bibtex.match(/@misc/g).length, 3);
+    assert.doesNotMatch(md + bibtex, /secret|made-up|03122v1/);
+  });
+}
