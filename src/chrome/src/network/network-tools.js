@@ -57,6 +57,11 @@ function htmlToText(html) {
   // Insert newlines around block elements so paragraphs don't merge.
   s = s.replace(/<\/(p|div|h[1-6]|li|tr|br|article|section|header|footer)[^>]*>/gi, '\n');
   s = s.replace(/<br\s*\/?>/gi, '\n');
+  // A row's cells can have nothing between them in the source, so "3" and
+  // "15" would read as "315". Keep the row together and empty cells in
+  // place. Not a tab: the whitespace collapse below would swallow it.
+  s = s.replace(/(<t[dh]\b[^<>]*>)\s+/gi, '$1');
+  s = s.replace(/(?<!\s)\s*<\/t[dh]\s*>\s*(?=<t[dh]\b)/gi, ' | ');
   // Strip all remaining tags
   s = s.replace(/<[^>]+>/g, '');
   s = decodeEntities(s);

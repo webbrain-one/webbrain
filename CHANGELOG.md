@@ -8,6 +8,7 @@ This changelog was generated from the repository Git history and release tags. V
 
 ### Fixed
 - The MartLLM card no longer attaches screenshots to `deepseek/deepseek-v4-flash`, which MartLLM's model list marks as text-only, and its API key link opens MartLLM's key page instead of the docs. Chrome and Firefox.
+- `fetch_url` keeps table cells apart. Cells written next to each other in the HTML were joined, so a row `Milk`, `3`, `15` reached the model as `Milk315`. There is now a ` | ` between the cells of a row, and empty cells keep their place. Chrome, Firefox and the LM Studio plugin.
 
 ## [58.3.0] - 2026-12-30
 
