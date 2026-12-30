@@ -20,6 +20,7 @@ import (
 	"github.com/esokullu/webbrain-systray/internal/compass"
 	"github.com/esokullu/webbrain-systray/internal/core"
 	"github.com/esokullu/webbrain-systray/internal/d1"
+	"github.com/esokullu/webbrain-systray/internal/developeride"
 	"github.com/esokullu/webbrain-systray/internal/i18n"
 	"github.com/esokullu/webbrain-systray/internal/localmodel"
 	"github.com/esokullu/webbrain-systray/internal/logx"
@@ -45,6 +46,7 @@ type App struct {
 	Local     *localmodel.Manager
 	D1        *d1.Manager
 	Speech    *speech.Manager
+	IDE       *developeride.Manager
 	voice     voiceControl
 	restartMu sync.Mutex // serializes settings changes and their proxy restarts
 	queueMu   sync.Mutex // orders restarts requested by the panel before they run
@@ -126,6 +128,7 @@ func New(version string, store *settings.Store) *App {
 	a.Local = localmodel.NewManager(store, a.registerLocal, a.changed)
 	a.D1 = d1.NewManager(store, a.changed)
 	a.Speech = speech.New(a.ctx, a.changed)
+	a.IDE = developeride.New(a.ctx, store, a.changed)
 	return a
 }
 
@@ -340,6 +343,7 @@ func (a *App) Start() error {
 // Shutdown stops child servers and the proxy.
 func (a *App) Shutdown() {
 	a.cancel()
+	a.IDE.Shutdown()
 	a.Speech.CloseIdleWorker()
 	a.Local.BeginShutdown()
 	a.D1.BeginShutdown()

@@ -145,6 +145,29 @@ provide. The local model's ID is `bonsai-2.5-27b` for Bonsai or `lingloop` for
 LingLoop, whichever is selected in the panel. Existing clients can keep using
 `bonsai-2-27b` as a compatibility alias once 2.5 is running.
 
+## Developer IDE
+
+In **Settings → Developer IDE**, select **Enable Pi Web**. Companion installs
+[Pi Web](https://github.com/agegr/pi-web) for your account. Once it's ready,
+choose **Developer IDE** from the tray menu or **Open in browser** in Settings.
+Opening it again reuses the same server. **Stop Developer IDE** stops the
+server. Turning the setting off also removes the tray entry and keeps the
+installation and your Pi sessions. Restarting Companion restores the menu
+entry if enabled and leaves the server stopped.
+
+Installation needs about 600 MB for Pi Web and its dependencies. Companion
+verifies the Pi Web 0.26.1 archive and installs it under
+`runtimes/developer-ide` with npm lifecycle scripts disabled. If Node.js 22.19+
+and npm are unavailable, it downloads a verified private Node.js 24.24.0
+runtime there. This works on x64 and arm64 builds for macOS, Windows and Linux.
+
+Pi Web uses your local Pi settings and sessions. Its coding agent can read
+and edit files and run commands as you. The server listens on a temporary
+`127.0.0.1` port even when Companion allows network clients. Other local
+apps can reach it. Pi Web requires a password if you set `PI_WEB_PASSWORD`
+in Companion's environment. Configure your model provider in Pi. Companion
+doesn't pass its API keys to the IDE.
+
 ## Offline dictation
 
 TinyASR is the default for native dictation. Choose the engine in **Models
