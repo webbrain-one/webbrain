@@ -147,10 +147,12 @@ func (a *App) runLive(s *voiceSession, req liveStart, prefs settings.Settings, a
 		})
 
 		var gate speechGate
+		var captured int
 		frame := func(pcm []byte) error {
 			if gate.activity(pcm) {
-				l.onset()
+				l.onset(captured / minilive.PCMUnitBytes)
 			}
+			captured += len(pcm)
 			select {
 			case frames <- pcm:
 				return nil

@@ -57,6 +57,7 @@ type liveSession struct {
 	deferredReply   *time.Timer
 	miniSpoken      string
 	miniInterrupted bool
+	miniEarliest    int // first eligible input unit, or -1 until the user speaks again
 	recentSpeech    string
 	echoUntil       time.Time
 }
@@ -164,6 +165,7 @@ func (l *liveSession) cancelDeferredLocked() {
 
 func (l *liveSession) interruptLocked() {
 	l.miniInterrupted = true
+	l.miniEarliest = -1
 	l.cancelDeferredLocked()
 	if l.cancel != nil {
 		l.cancel()
@@ -172,7 +174,7 @@ func (l *liveSession) interruptLocked() {
 	l.speak("")
 }
 
-func (l *liveSession) onset() {
+func (l *liveSession) onset(unit int) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	if l.ctx.Err() != nil {
@@ -182,6 +184,11 @@ func (l *liveSession) onset() {
 	l.cancelDeferredLocked()
 	if time.Now().After(l.holdUntil) {
 		l.interruptLocked()
+		// Only a fresh local onset can rearm playback. A renewal while
+		// the same utterance is in progress must not undo Clear or Pause.
+		if !l.state.Paused {
+			l.miniEarliest = unit
+		}
 	}
 	l.holdUntil = time.Now().Add(900 * time.Millisecond)
 }
@@ -224,14 +231,14 @@ func (l *liveSession) propose(text string) bool {
 	return l.enqueueLocked(strings.TrimSpace(text), true)
 }
 
-// Mini emits cumulative spoken text over one or more audio units. Keep
-// an interrupted turn muted even if its final event arrives much later.
-func (l *liveSession) miniTurn() {
+// Mini emits cumulative spoken text over one or more audio units. Judge
+// the entire reply by its first unit, not by when the server sent a phrase.
+func (l *liveSession) miniTurn(unit int) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	l.cancelDeferredLocked()
 	l.miniSpoken = ""
-	l.miniInterrupted = false
+	l.miniInterrupted = l.miniEarliest < 0 || unit < l.miniEarliest || l.state.Paused
 }
 
 func (l *liveSession) miniSpeak(text string) {
@@ -240,6 +247,7 @@ func (l *liveSession) miniSpeak(text string) {
 	l.cancelDeferredLocked()
 	if text == "" {
 		l.miniInterrupted = true
+		l.miniEarliest = -1
 		l.speak("")
 		return
 	}

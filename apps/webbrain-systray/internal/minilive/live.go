@@ -35,7 +35,9 @@ const initMessage = `{
  }
 }`
 
-const pcmUnit = 16000 * 2
+// PCMUnitBytes is one second of 16 kHz mono PCM16. Capture and the server
+// count units from zero, even when several are awaiting inference.
+const PCMUnitBytes = 16000 * 2
 
 var (
 	errConnect = errors.New("could not connect to the local MiniCPM-o 5.5 realtime server")
@@ -49,23 +51,24 @@ type spokenStep struct {
 }
 
 type event struct {
-	Type     string          `json:"type"`
-	Reason   string          `json:"reason"`
-	FullText string          `json:"full_text"`
-	Steps    []spokenStep    `json:"steps"`
-	ID       string          `json:"tool_call_id"`
-	Error    json.RawMessage `json:"error"`
-	Call     struct {
+	Type      string          `json:"type"`
+	UnitIndex *int            `json:"unit_index"`
+	Reason    string          `json:"reason"`
+	FullText  string          `json:"full_text"`
+	Steps     []spokenStep    `json:"steps"`
+	ID        string          `json:"tool_call_id"`
+	Error     json.RawMessage `json:"error"`
+	Call      struct {
 		Name      string          `json:"name"`
 		Arguments json.RawMessage `json:"arguments"`
 	} `json:"call"`
 }
 
 // Run consumes PCM16 little-endian 16 kHz mono after ready. Callbacks must
-// return promptly. turn, when provided, announces a new spoken reply before
-// its first text. speak receives cumulative phrases, or "" to interrupt.
+// return promptly. turn, when provided, receives the input unit where a
+// spoken reply began. speak receives cumulative phrases, or "" to interrupt.
 // propose may only queue a task for review. No model response grants approval.
-func Run(ctx context.Context, port int, frames <-chan []byte, ready func(), speak func(string), propose func(string) bool, stop func(), turn ...func()) (err error) {
+func Run(ctx context.Context, port int, frames <-chan []byte, ready func(), speak func(string), propose func(string) bool, stop func(), turn ...func(int)) (err error) {
 	if port < 1 || port > 65535 || frames == nil || speak == nil || propose == nil || stop == nil {
 		return errConnect
 	}
@@ -129,12 +132,12 @@ func Run(ctx context.Context, port int, frames <-chan []byte, ready func(), spea
 
 	calls := make(map[string]bool)
 	var reply spokenTurn
-	var begin func()
+	var begin func(int)
 	if len(turn) != 0 {
 		begin = turn[0]
 	}
 	var sequence, pending int
-	pcm := make([]byte, 0, pcmUnit*2)
+	pcm := make([]byte, 0, PCMUnitBytes*2)
 	for {
 		select {
 		case <-ctx.Done():
@@ -143,11 +146,11 @@ func Run(ctx context.Context, port int, frames <-chan []byte, ready func(), spea
 			if !ok {
 				return send(map[string]string{"type": "session.close"})
 			}
-			if len(frame) == 0 || len(frame)%2 != 0 || len(frame) > pcmUnit {
+			if len(frame) == 0 || len(frame)%2 != 0 || len(frame) > PCMUnitBytes {
 				return errSession
 			}
 			pcm = append(pcm, frame...)
-			if len(pcm) < pcmUnit {
+			if len(pcm) < PCMUnitBytes {
 				continue
 			}
 			// Upstream queues input indefinitely. Never accumulate a backlog
@@ -156,27 +159,32 @@ func Run(ctx context.Context, port int, frames <-chan []byte, ready func(), spea
 				return errLag
 			}
 			sequence++
-			input := map[string]string{"input_id": "u" + strconv.Itoa(sequence), "audio_base64": floatAudio(pcm[:pcmUnit])}
+			input := map[string]string{"input_id": "u" + strconv.Itoa(sequence), "audio_base64": floatAudio(pcm[:PCMUnitBytes])}
 			if err := send(map[string]any{"type": "input.append", "input": input}); err != nil {
 				return err
 			}
 			pending++
-			pcm = append(pcm[:0], pcm[pcmUnit:]...)
+			pcm = append(pcm[:0], pcm[PCMUnitBytes:]...)
 		case e := <-events:
 			if ctx.Err() != nil {
 				return ctx.Err()
 			}
+			// Mini processes input in order. The oldest outstanding unit owns
+			// the reply, even if capture is several seconds ahead.
+			unit := sequence - pending
 			switch e.Type {
 			case "", "error", "session.closed":
 				return errSession
 			case "response.unit.committed":
-				if pending == 0 {
+				if pending == 0 || (e.UnitIndex != nil && *e.UnitIndex != unit) {
 					return errSession
 				}
 				pending--
 			case "response.spoken.delta", "response.spoken.end":
-				if pending > 0 {
-					if text := reply.update(e, begin); text != "" && ctx.Err() == nil {
+				// Late output from a committed unit must not change the
+				// active reply. Fall back to ordering for unindexed events.
+				if pending > 0 && (e.UnitIndex == nil || *e.UnitIndex == unit) {
+					if text := reply.update(e, unit, begin); text != "" && ctx.Err() == nil {
 						speak(text)
 					}
 				}
@@ -200,9 +208,15 @@ func Run(ctx context.Context, port int, frames <-chan []byte, ready func(), spea
 type spokenTurn struct {
 	text, sent string
 	invalid    bool
+	firstUnit  *int
 }
 
-func (s *spokenTurn) update(e event, begin func()) string {
+func (s *spokenTurn) update(e event, unit int, begin func(int)) string {
+	// Even a pending token belongs to this turn. Its first printable
+	// text might arrive after an interruption in a later audio unit.
+	if s.firstUnit == nil {
+		s.firstUnit = &unit
+	}
 	if e.Type == "response.spoken.end" {
 		switch e.Reason {
 		case "listen":
@@ -214,7 +228,7 @@ func (s *spokenTurn) update(e event, begin func()) string {
 			}
 			full := strings.TrimSpace(e.FullText)
 			if s.text == "" && begin != nil {
-				begin()
+				begin(*s.firstUnit)
 			}
 			// Never replay an already spoken prefix, including on a
 			// conflicting final transcript.
@@ -242,7 +256,7 @@ func (s *spokenTurn) update(e event, begin func()) string {
 				continue
 			}
 			if begin != nil {
-				begin()
+				begin(*s.firstUnit)
 			}
 		}
 		s.text = text

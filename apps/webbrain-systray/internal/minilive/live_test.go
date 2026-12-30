@@ -30,7 +30,7 @@ type fixture struct {
 	stops             int
 }
 
-func newFixture(t *testing.T, turn ...func()) *fixture {
+func newFixture(t *testing.T, turn ...func(int)) *fixture {
 	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 	f := &fixture{t: t, cancel: cancel, done: make(chan error, 1), frames: make(chan []byte, 10), ready: make(chan struct{})}
 	connected := make(chan *websocket.Conn, 1)
@@ -128,10 +128,10 @@ func TestRealtime(t *testing.T) {
 	// The middle frame straddles two units. Include both sample extrema
 	// to catch endianness, signedness, and normalization mistakes.
 	f.frames <- []byte{0, 128}
-	part := make([]byte, pcmUnit)
-	part[pcmUnit-2], part[pcmUnit-1] = 255, 127
+	part := make([]byte, PCMUnitBytes)
+	part[PCMUnitBytes-2], part[PCMUnitBytes-1] = 255, 127
 	f.frames <- part
-	f.frames <- make([]byte, pcmUnit-2)
+	f.frames <- make([]byte, PCMUnitBytes-2)
 	for i, want := range []float32{-1, 32767.0 / 32768} {
 		var msg struct {
 			Type  string
@@ -184,11 +184,11 @@ func TestRealtime(t *testing.T) {
 }
 
 func TestSpokenRepliesAcrossUnits(t *testing.T) {
-	turns := make(chan struct{}, 8)
-	f := newFixture(t, func() { turns <- struct{}{} })
+	turns := make(chan int, 8)
+	f := newFixture(t, func(unit int) { turns <- unit })
 	f.init()
 	nextUnit := func() {
-		f.frames <- make([]byte, pcmUnit)
+		f.frames <- make([]byte, PCMUnitBytes)
 		var input json.RawMessage
 		f.read(&input)
 	}
@@ -199,7 +199,10 @@ func TestSpokenRepliesAcrossUnits(t *testing.T) {
 	// The caller must be able to invalidate this reply on barge-in
 	// before the first complete phrase is available.
 	select {
-	case <-turns:
+	case unit := <-turns:
+		if unit != 0 {
+			t.Fatal("unexpected first unit", unit)
+		}
 	case <-time.After(2 * time.Second):
 		t.Fatal("missing turn start on first delta")
 	}
@@ -226,6 +229,35 @@ func TestSpokenRepliesAcrossUnits(t *testing.T) {
 	}
 }
 
+func TestDelayedSpokenUnits(t *testing.T) {
+	var turns []int
+	f := newFixture(t, func(unit int) { turns = append(turns, unit) })
+	f.init()
+	// Three units captured before the server produces any text.
+	for range 3 {
+		f.frames <- make([]byte, PCMUnitBytes)
+		var input json.RawMessage
+		f.read(&input)
+	}
+	f.send(json.RawMessage(`{"type":"response.spoken.delta","unit_index":0,"steps":[{"kind":"pending"}]}`))
+	f.send(json.RawMessage(`{"type":"response.spoken.end","unit_index":0,"reason":"slot_end"}`))
+	f.send(json.RawMessage(`{"type":"response.unit.committed","unit_index":0}`))
+	f.send(json.RawMessage(`{"type":"response.spoken.end","unit_index":1,"reason":"turn_eos","full_text":"Old."}`))
+	f.send(json.RawMessage(`{"type":"response.unit.committed","unit_index":1}`))
+	f.send(json.RawMessage(`{"type":"response.spoken.delta","unit_index":2,"steps":[{"kind":"text","text":"New"}]}`))
+	f.send(json.RawMessage(`{"type":"response.spoken.delta","unit_index":0,"steps":[{"kind":"text","text":" late."}]}`))
+	f.send(json.RawMessage(`{"type":"response.spoken.end","unit_index":0,"reason":"turn_eos","full_text":"Late."}`))
+	f.send(json.RawMessage(`{"type":"response.spoken.end","unit_index":2,"reason":"turn_eos","full_text":"New."}`))
+	f.send(json.RawMessage(`{"type":"response.tool_call.done","tool_call_id":"tc1","call":{"name":"unsupported","arguments":{}}}`))
+	var reply map[string]string
+	f.read(&reply)
+	close(f.frames)
+	f.expect(nil)
+	if !slices.Equal(turns, []int{0, 2}) || !slices.Equal(f.spoken, []string{"Old.", "New."}) {
+		t.Fatal(turns, f.spoken)
+	}
+}
+
 func TestIncompleteSpokenTurns(t *testing.T) {
 	var s spokenTurn
 	update := func(kind, text string) string {
@@ -239,7 +271,7 @@ func TestIncompleteSpokenTurns(t *testing.T) {
 		default:
 			e.Steps = []spokenStep{{Kind: kind, Text: text}}
 		}
-		return s.update(e, nil)
+		return s.update(e, 0, nil)
 	}
 	for _, tc := range []struct{ kind, text, want string }{
 		{"pending", "Never uttered.", ""},
@@ -287,7 +319,7 @@ func TestSessionFailures(t *testing.T) {
 	t.Run("duplicate call", func(t *testing.T) {
 		f := newFixture(t)
 		f.init()
-		f.frames <- make([]byte, pcmUnit)
+		f.frames <- make([]byte, PCMUnitBytes)
 		var input json.RawMessage
 		f.read(&input)
 		call := json.RawMessage(`{"type":"response.tool_call.done","tool_call_id":"tc1","call":{"name":"delegate_task","arguments":{"task":"Open Notes"}}}`)
@@ -314,7 +346,7 @@ func TestSessionFailures(t *testing.T) {
 		f := newFixture(t)
 		f.init()
 		for range 5 {
-			f.frames <- make([]byte, pcmUnit)
+			f.frames <- make([]byte, PCMUnitBytes)
 		}
 		for range 4 {
 			var msg json.RawMessage

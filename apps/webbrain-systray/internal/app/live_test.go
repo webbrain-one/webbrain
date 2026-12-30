@@ -158,7 +158,7 @@ func TestLiveWorkerInterruptAndStop(t *testing.T) {
 	case <-time.After(time.Second):
 		t.Fatal("no action")
 	}
-	l.onset()
+	l.onset(0)
 	select {
 	case <-canceled:
 	case <-time.After(time.Second):
@@ -206,7 +206,7 @@ func TestLiveDialogueOnlySpeaksAndRetainsCompletedPairs(t *testing.T) {
 	l.cancel = cancel
 	err := l.dialogue(ctx, "", "new", func(_ context.Context, _, _ string, _ []desktop.DialogTurn, delta func(string)) error {
 		delta("First.")
-		l.onset()
+		l.onset(0)
 		delta("Late.")
 		return nil
 	})
@@ -282,7 +282,10 @@ func TestLiveMiniReplyWaitsForQuiet(t *testing.T) {
 	l.miniSpeak("Old reply")
 	l.miniSpeak("")
 	l.miniSpeak("Stale")
-	l.miniTurn()
+	l.holdUntil = time.Time{}
+	l.onset(1)
+	l.holdUntil = time.Now().Add(30 * time.Millisecond)
+	l.miniTurn(1)
 	l.miniSpeak("Current reply")
 	select {
 	case s := <-replies:
@@ -301,7 +304,7 @@ func TestLiveMiniReplyWaitsForQuiet(t *testing.T) {
 	case <-time.After(time.Second):
 		t.Fatal("lost continuation")
 	}
-	l.onset()
+	l.onset(2)
 	l.miniSpeak("Current reply and the rest. Too late.")
 	if l.deferredReply != nil || len(replies) > 0 {
 		t.Fatal("interrupted turn restarted")
