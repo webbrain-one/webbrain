@@ -7,6 +7,7 @@ This changelog was generated from the repository Git history and release tags. V
 ## [Unreleased]
 
 ### Fixed
+- `fetch_url`, `read_page_source` and `read_downloaded_file` decode text by its declared charset (byte order mark, `Content-Type`, `<meta>` or XML declaration) instead of always as UTF-8. Pages in windows-1256, windows-1251, Shift_JIS, GBK and similar charsets reached the model as replacement characters. Chrome and Firefox.
 - The MartLLM card no longer attaches screenshots to `deepseek/deepseek-v4-flash`, which MartLLM's model list marks as text-only, and its API key link opens MartLLM's key page instead of the docs. Chrome and Firefox.
 
 ## [58.3.0] - 2026-12-30
