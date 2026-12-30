@@ -337,6 +337,8 @@
   "faq.category.models": "Model dan persediaan setempat",
   "faq.category.browsers": "Pelayar dan penggunaan harian",
   "faq.category.safety": "Keselamatan dan privasi",
+  "faq.why_install_webbrain.q": "Jika ChatGPT sudah boleh melakukan tugas dalam pelayar, mengapa saya perlu memasang WebBrain?",
+  "faq.why_install_webbrain.a_html": "WebBrain berfungsi dalam tab yang sudah anda gunakan untuk log masuk. Semasa membaca e-mel, gunakan panel sisi untuk meminta WebBrain menyemak cadangan waktu mesyuarat pada kalendar anda dan menyediakan draf balasan. Anda boleh mengikuti setiap langkah, menghentikan tugas pada bila-bila masa dan menyemak draf dalam peti masuk sebelum menghantarnya sendiri. <a href=\"/blog/why-install-webbrain-if-you-use-chatgpt\" hreflang=\"en\">Lihat contoh dalam bahasa Inggeris</a>",
   "faq.alt_claude.q": "Adakah WebBrain alternatif percuma kepada pemalam pelayar Claude?",
   "faq.alt_claude.a_html": "Ya. WebBrain menyediakan keupayaan ejen pelayar AI yang serupa — membaca halaman, mengekstrak data, mengklik butang, mengisi borang, dan mengautomatikkan aliran kerja berbilang langkah. Tidak seperti pemalam pelayar Claude berhak milik yang memerlukan langganan Claude Pro dan hanya berfungsi dengan model Anthropic, WebBrain adalah sepenuhnya percuma, sumber terbuka (lesen GPL-3.0-or-later) dan menyokong pelbagai pembekal LLM termasuk model tempatan yang berjalan sepenuhnya pada mesin anda.",
   "faq.cloud_subscription.q": "Berapakah harga langganan WebBrain Compass?",

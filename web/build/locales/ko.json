@@ -337,6 +337,8 @@
   "faq.category.models": "모델 및 로컬 설정",
   "faq.category.browsers": "브라우저 및 일상적인 사용",
   "faq.category.safety": "안전 및 개인정보 보호",
+  "faq.why_install_webbrain.q": "ChatGPT도 브라우저 작업을 할 수 있는데 왜 WebBrain을 설치해야 하나요?",
+  "faq.why_install_webbrain.a_html": "WebBrain은 이미 로그인한 탭에서 바로 작업합니다. 이메일을 읽다가 사이드바에서 메일에 제안된 회의 시간을 캘린더 일정과 비교하고 답장 초안을 작성해 달라고 요청해 보세요. 진행 과정을 지켜보다가 언제든 멈출 수 있고, 메일함에서 초안을 검토한 후 직접 보낼 수 있습니다. <a href=\"/blog/why-install-webbrain-if-you-use-chatgpt\" hreflang=\"en\">영어 예시 보기</a>",
   "faq.alt_claude.q": "WebBrain은 Claude 브라우저 플러그인의 무료 대안인가요?",
   "faq.alt_claude.a_html": "예. WebBrain은 비슷한 AI 브라우저 에이전트 기능을 제공합니다 — 페이지 읽기, 데이터 추출, 버튼 클릭, 양식 입력, 다단계 워크플로 자동화. Claude Pro 구독이 필요하고 Anthropic 모델만 지원하는 독점 Claude 플러그인과 달리, WebBrain은 완전 무료이고 오픈소스(GPL-3.0-or-later 라이선스)이며, 머신에서 완전히 실행되는 로컬 모델을 포함해 여러 LLM 프로바이더를 지원합니다.",
   "faq.cloud_subscription.q": "WebBrain Compass 구독료는 얼마인가요?",
