@@ -634,6 +634,17 @@ for (const browser of ['chrome', 'firefox']) {
       assert.equal(providers.providers.get('haryai').supportsVision, vision, `${browser}: resolve HaryAI vision for ${model}`);
     }
     await providers.updateProvider('haryai', { model: haryaiCard.model });
+    const martllmCard = providers.providers.get('martllm');
+    assert.equal(martllmCard.supportsVision, true, `${browser}: MartLLM's default model supports images`);
+    for (const [model, vision] of [
+      [martllmCard.model, true],
+      ['abliteration-ai/abliteration-abliterated-model-large-flash', true],
+      ['deepseek/deepseek-v4-flash', false],
+    ]) {
+      await providers.updateProvider('martllm', { apiKey: 'synthetic-martllm-key', model });
+      assert.equal(providers.providers.get('martllm').supportsVision, vision, `${browser}: resolve MartLLM vision for ${model}`);
+    }
+    await providers.updateProvider('martllm', { model: martllmCard.model });
     const scrokroadCard = providers.providers.get('scrokroad');
     assert.equal(scrokroadCard.supportsVision, false, `${browser}: Scrokroad's default model keeps vision off`);
     for (const [model, vision] of [
