@@ -1414,6 +1414,9 @@ async function showFirstInstallGuide(details) {
 
 // Initialize on install
 chrome.runtime.onInstalled.addListener(async (details) => {
+  if (details.reason === 'update') {
+    void refreshOpenTabOverlays().catch(() => {});
+  }
   await showFirstInstallGuide(details);
   await createContextMenus();
   await providerManager.load();
@@ -3285,6 +3288,22 @@ function injectInPageOverlay(tabId) {
   });
 }
 
+// An update invalidates the old content scripts without navigating their tabs.
+// Limit concurrent injections and let discarded tabs load the manifest normally.
+async function refreshOpenTabOverlays() {
+  const tabs = (await chrome.tabs.query({})).filter(tab =>
+    tab.id != null && !tab.discarded && canUseInPageOverlayUrl(tab.url));
+  async function refreshNext() {
+    while (tabs.length) {
+      const tab = tabs.pop();
+      try {
+        await injectInPageOverlay(tab.id);
+      } catch { /* The tab closed, navigated, or lacks site access. */ }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(4, tabs.length) }, refreshNext));
+}
+
 async function toggleInPageOverlay(tab) {
   if (!tab?.id) return;
   try {
@@ -3295,7 +3314,7 @@ async function toggleInPageOverlay(tab) {
   }
   try {
     await injectInPageOverlay(tab.id);
-    await chrome.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_TOGGLE' });
+    await chrome.tabs.sendMessage(tab.id, { type: 'WB_OVERLAY_TOGGLE', openOnly: true });
   } catch (err) {
     console.warn('[WebBrain] Could not toggle in-page overlay on tab:', err?.message || err);
   }

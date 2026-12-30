@@ -91,6 +91,27 @@ test('background canUseInPageOverlayUrl filters restricted browser and store URL
   }
 });
 
+test('updates refresh eligible tabs even when one injection fails', async () => {
+  for (const file of [chromeBgPath, firefoxBgPath]) {
+    const source = readFileSync(file, 'utf8');
+    assert.match(source, /if \(details.reason === 'update'\) \{\s+void refreshOpenTabOverlays\(\)/);
+    const filter = source.match(/function canUseInPageOverlayUrl\(url\)[\s\S]*?\n}/)[0];
+    const refresh = source.match(/async function refreshOpenTabOverlays\(\)[\s\S]*?\n}/)[0];
+    const run = new Function('chrome', 'browser', 'injectInPageOverlay',
+      `${filter}\n${refresh}\nreturn refreshOpenTabOverlays();`);
+    const tabs = Array.from({ length: 7 }, (_, id) => ({ id, url: 'https://example.org' }));
+    tabs[1].discarded = true;
+    tabs[2].url = 'chrome://settings';
+    const api = { tabs: { query: async () => tabs } };
+    const visited = [];
+    await run(api, api, async id => {
+      visited.push(id);
+      if (id === 6) throw new Error('Tab closed');
+    });
+    assert.deepEqual(visited.sort(), [0, 3, 4, 5, 6]);
+  }
+});
+
 for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
   const { RESEARCH_COMMANDS, overlayResearchCommands } = await import(`../src/${build}/src/ui/research-catalog.js`);
 
@@ -195,6 +216,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       window.browser = {
         storage: { local: { get: async () => ({ inPageOverlayEnabled: enabled }) } },
         runtime: {
+          id: 'test-extension',
           ...(build === 'firefox' ? { getBrowserInfo: async () => ({ name: 'Firefox' }) } : {}),
           onMessage: { addListener(fn) { window.onOverlayMessage = fn; } },
           sendMessage: async msg => msg.type === 'WB_OVERLAY_GET_STATE'
@@ -216,6 +238,47 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     });
     return { page, send, errors, press, focused };
   }
+
+  test(`${build}: a reloaded Float preserves the unsent draft and hands it off once`, async t => {
+    const { page, send, errors } = await createOverlayPage(t, true, {});
+    await send('WB_OVERLAY_TOGGLE');
+    await page.keyboard.type('Still editing');
+    await page.evaluate(() => {
+      browser.runtime.id = undefined;
+      browser.runtime.sendMessage = () => { throw new Error('Extension context invalidated.'); };
+      window.__webbrainOverlayUi.clickSidePanelButton();
+    });
+    assert.match(await page.evaluate(() => window.__webbrainOverlayUi.getDictationText()), /Reopen Float/);
+    await page.evaluate(() => {
+      const oldRoot = window.overlayRoot;
+      window.oldHost = oldRoot.host;
+      delete window.__webbrainOverlayUiInjected;
+      window.handoffs = [];
+      window.browser = {
+        ...browser,
+        dom: { openOrClosedShadowRoot: host => host === oldRoot.host ? oldRoot : null },
+        runtime: {
+          ...browser.runtime, id: 'test-extension',
+          sendMessage: async msg => {
+            if (msg.type === 'WB_OVERLAY_OPEN_SIDEPANEL') window.handoffs.push(msg);
+            return { ok: true };
+          },
+        },
+      };
+    });
+    const script = build === 'chrome' ? chromeOverlayPath : firefoxOverlayPath;
+    await page.addScriptTag({ path: script });
+    await page.addScriptTag({ path: script });
+    assert.equal(await page.evaluate(() => window.oldHost.isConnected), false);
+    assert.equal(await page.locator('#webbrain-overlay-host').count(), 1);
+    assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getStage()), 'bar');
+    await send('WB_OVERLAY_TOGGLE', { openOnly: true });
+    await page.evaluate(() => window.__webbrainOverlayUi.clickSidePanelButton());
+    assert.deepEqual(await page.evaluate(() => window.handoffs), [
+      { type: 'WB_OVERLAY_OPEN_SIDEPANEL', handoff: false, draftText: 'Still editing' },
+    ]);
+    assert.deepEqual(errors, []);
+  });
 
   async function openInlineChat(t) {
     const { page, send, errors, press } = await createOverlayPage(t, true);
