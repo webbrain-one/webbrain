@@ -5171,7 +5171,7 @@ async function handleMessage(msg, sender) {
         && ['status', 'probe', 'download', 'stop'].includes(msg.command);
       const fromSidepanel = page === api.runtime.getURL('src/ui/sidepanel.html')
         && ['status', 'probe', 'download', 'stop'].includes(msg.command);
-      if (page !== api.runtime.getURL('src/ui/settings.html') && !fromInstall && !fromSidepanel) return { success: false, error: 'D1 model controls are available only from the extension Settings page.' };
+      if (page !== api.runtime.getURL('src/ui/settings.html') && !fromInstall && !fromSidepanel) return { success: false, error: 'D1 model controls are available only from the extension Settings page or the onboarding wizard.' };
       try {
         await strictSecretModeReady;
         await visionModeReady;

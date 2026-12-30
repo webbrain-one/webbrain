@@ -287,8 +287,10 @@ each writes existing settings and reads its position back from them. The
 background accepts the local vision, D1, decision-fixture and SafeSocial
 controls (`enable_webgpu_vision`, `set_webgpu_vision_choice`, `d1_control`,
 `webgpu_decide_fixture`) only from `settings.html`;
-`set_webgpu_vision_choice` also accepts `apocalypse-mode.html`, and
-`d1_control` the install guide's status, probe, download and stop.
+`set_webgpu_vision_choice` also accepts `apocalypse-mode.html`;
+`enable_webgpu_vision` also accepts the onboarding wizard's Download click in
+`sidepanel.html`, and `d1_control` the install guide's and the wizard's
+status, probe, download and stop.
 
 ### Background Script (`src/chrome/src/background.js`)
 

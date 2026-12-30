@@ -42,7 +42,6 @@ export function d1WizardView(state = {}) {
 
 export function createD1WizardDownload({
   runtime,
-  translate = (key) => key,
   pollMs = 1500,
   onChange = null,
 } = {}) {
@@ -172,7 +171,6 @@ export function visionWizardView(state = {}) {
 
 export function createVisionWizardDownload({
   runtime,
-  translate = (key) => key,
   pollMs = 2000,
   onChange = null,
   // Chromium only: the vision host lives in the offscreen document.

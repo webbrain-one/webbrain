@@ -281,9 +281,12 @@ const pinCoachmarkDismissed = (async function initPinCoachmark() {
   if (!overlay) return;
 
   // The models step downloads D1, which Strict Secret Mode disables. Remove
-  // the step before the wizard counts its steps, so the rest of the flow is
-  // untouched.
-  if (stored.strictSecretMode === true) document.getElementById('ob-models')?.remove();
+  // the step and its progress dot before the wizard counts its steps, so the
+  // rest of the flow and the step indicator stay in step.
+  if (stored.strictSecretMode === true) {
+    document.getElementById('ob-models')?.remove();
+    document.querySelector('.ob-step-dot:last-child')?.remove();
+  }
 
   applyDOMTranslations(overlay);
   overlay.classList.remove('hidden');
@@ -334,9 +337,7 @@ const pinCoachmarkDismissed = (async function initPinCoachmark() {
   // never cancels them; the cards only start, pause and render progress.
   // The download click is the consent, like on the install guide.
   const modelDownloads = createWizardModelDownloads({
-    documentLike: document,
     runtime: chrome.runtime,
-    translate: t,
     onChange: () => renderModelCards(),
   });
   // The offscreen host pushes vision progress through storage; a poll while

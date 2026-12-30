@@ -5981,7 +5981,7 @@ async function handleMessage(msg, sender) {
         && ['status', 'probe', 'download', 'stop'].includes(msg.command);
       const fromSidepanel = page === api.runtime.getURL('src/ui/sidepanel.html')
         && ['status', 'probe', 'download', 'stop'].includes(msg.command);
-      if (page !== api.runtime.getURL('src/ui/settings.html') && !fromInstall && !fromSidepanel) return { success: false, error: 'D1 model controls are available only from the extension Settings page.' };
+      if (page !== api.runtime.getURL('src/ui/settings.html') && !fromInstall && !fromSidepanel) return { success: false, error: 'D1 model controls are available only from the extension Settings page or the onboarding wizard.' };
       try {
         // The guide's download names the chat model to download after D1.
         const chatModel = fromInstall && msg.command === 'download' && msg.chatModel != null ? String(msg.chatModel) : '';
@@ -6005,9 +6005,11 @@ async function handleMessage(msg, sender) {
         const result = msg.command === 'consent' ? { consented: true } : await d1Request(msg.command, { consentVersion: D1_CONSENT_VERSION });
         if (!fromInstall && !fromSidepanel) return { success: true, result };
         // The chat model waits for D1's download; the guide's reads of D1's
-        // status start it once D1's download is over.
+        // status start it once D1's download is over. The wizard's reads only
+        // look at the queue: a page that never queued a chat model must not
+        // advance one the install guide left behind.
         if (chatModel) await chatModelAfterD1.queue(chatModel);
-        const chatModelQueued = msg.command === 'status'
+        const chatModelQueued = fromInstall && msg.command === 'status'
           ? await chatModelAfterD1.advance().catch((error) => {
             console.warn('[WebBrain] The queued local chat-model download could not be checked:', error);
             return false;

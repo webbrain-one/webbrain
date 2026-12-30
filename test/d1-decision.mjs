@@ -330,7 +330,7 @@ for (const build of ['chrome', 'firefox']) {
       // The Pause is recorded before D1 stops, so no check sees the stop alone.
       assert.ok(branch.indexOf("if (fromInstall && msg.command === 'stop') await chatModelAfterD1.pause();")
         < branch.indexOf('await d1Request(msg.command'), 'the Pause is recorded before D1 is stopped');
-      assert.match(branch, /msg\.command === 'status'\s*\? await chatModelAfterD1\.advance\(\)/);
+      assert.match(branch, /fromInstall && msg\.command === 'status'\s*\? await chatModelAfterD1\.advance\(\)/, 'only the install guide\'s reads advance the queue');
       assert.match(branch, /result: \{ \.\.\.result, usedForDecisions: await d1UsedForDecisions\(api\), chatModelQueued \}/);
       assert.match(background, /chrome\.alarms\.onAlarm\.addListener\(\(alarm\) => \{\s*if \(alarm\?\.name !== CHAT_AFTER_D1_ALARM\) return;\s*chatModelAfterD1\.advance\(\)/);
       assert.match(background, /onStartError: \(error\) => \{\s*console\.warn\(/, 'a failed start is reported and retried');

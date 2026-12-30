@@ -162,9 +162,12 @@ if (globalThis.browser?.storage?.onChanged) {
   if (!overlay) return;
 
   // The models step downloads D1, which Strict Secret Mode disables. Remove
-  // the step before the wizard counts its steps, so the rest of the flow is
-  // untouched.
-  if (stored.strictSecretMode === true) document.getElementById('ob-models')?.remove();
+  // the step and its progress dot before the wizard counts its steps, so the
+  // rest of the flow and the step indicator stay in step.
+  if (stored.strictSecretMode === true) {
+    document.getElementById('ob-models')?.remove();
+    document.querySelector('.ob-step-dot:last-child')?.remove();
+  }
 
   if (isSafariWebExtension()) {
     overlay.querySelector('[data-i18n="ob.welcome.body"]').dataset.i18n = 'safari.capabilities';
@@ -219,9 +222,7 @@ if (globalThis.browser?.storage?.onChanged) {
   // transfer, so dismissing the wizard never cancels it; the card only
   // starts, pauses and renders progress. The download click is the consent.
   const modelDownloads = createWizardModelDownloads({
-    documentLike: document,
     runtime: browser.runtime,
-    translate: t,
     onChange: () => renderModelCards(),
   });
 

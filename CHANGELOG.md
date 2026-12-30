@@ -6,6 +6,9 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Added
+- The first-launch onboarding wizard gains an optional step that downloads WebBrain's on-device models: **D1**, the decision model, and — in Chrome, Edge and other Chromium browsers — **WebBrain VL 2 450M**, the visual model. One click starts the download and is your consent; the download runs in the background and continues after the wizard is closed, with pause and resume on the card. Chrome and Firefox.
+
 ## [58.2.0] - 2026-12-29
 
 ### Added

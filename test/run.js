@@ -48889,8 +48889,6 @@ test('onboarding wizard downloads the decision and visual models with one click 
     assert.ok(!v.statusKey || english[v.statusKey], `${status}: ${v.statusKey} should be translated`);
   }
 
-  const translate = (key, params = {}) => [key,
-    ...['progress', 'error', 'model'].filter((name) => String(english[key] || '').includes(`{${name}}`)).map((name) => params[name])].join('|');
   const settle = async () => { for (let i = 0; i < 6; i += 1) await new Promise((resolve) => setTimeout(resolve, 0)); };
   function fakeRuntime(responses) {
     const sent = [];
@@ -48915,7 +48913,7 @@ test('onboarding wizard downloads the decision and visual models with one click 
       start_webgpu_vision_download: () => { Object.assign(vision, { status: 'downloading', progress: 20 }); return { ok: true, started: true }; },
       pause_webgpu_vision_download: () => { Object.assign(vision, { status: 'paused', progress: 25 }); return { ok: true }; },
     });
-    const downloads = wizard.createWizardModelDownloads({ runtime, translate, pollMs: 60_000, offscreenAvailable: true });
+    const downloads = wizard.createWizardModelDownloads({ runtime, pollMs: 60_000, offscreenAvailable: true });
     assert.ok(downloads.vision, 'Chromium gets the vision card');
     await settle();
     await downloads.vision.start();
@@ -48940,7 +48938,7 @@ test('onboarding wizard downloads the decision and visual models with one click 
       'd1_control:download': () => { Object.assign(d1, { status: 'downloading', progress: 8 }); return { success: true, result: { started: true, ...d1 } }; },
       'd1_control:stop': () => { Object.assign(d1, { status: 'stopped', progress: 30 }); return { success: true, result: { stopped: true } }; },
     });
-    const downloads = wizard.createWizardModelDownloads({ runtime, translate, pollMs: 60_000 });
+    const downloads = wizard.createWizardModelDownloads({ runtime, pollMs: 60_000 });
     await settle();
     await downloads.d1.start();
     const d1Messages = runtime.sent.filter((m) => m.action === 'd1_control');
@@ -48962,7 +48960,7 @@ test('onboarding wizard downloads the decision and visual models with one click 
       'd1_control:status': { success: true, result: { status: 'idle' } },
       'd1_control:probe': { success: false, error: 'No WebGPU adapter' },
     });
-    const downloads = wizard.createWizardModelDownloads({ runtime, translate, pollMs: 60_000 });
+    const downloads = wizard.createWizardModelDownloads({ runtime, pollMs: 60_000 });
     await settle();
     await downloads.d1.start();
     assert.equal(downloads.d1.getState().status, 'unsupported');
@@ -48973,7 +48971,7 @@ test('onboarding wizard downloads the decision and visual models with one click 
   {
     // No offscreen host (Firefox): no vision card, the decision card stays.
     const runtime = fakeRuntime({ 'd1_control:status': { success: true, result: { status: 'idle' } } });
-    const downloads = wizard.createWizardModelDownloads({ runtime, translate, pollMs: 60_000, offscreenAvailable: false });
+    const downloads = wizard.createWizardModelDownloads({ runtime, pollMs: 60_000, offscreenAvailable: false });
     assert.equal(downloads.vision, null);
     assert.ok(downloads.d1);
     downloads.dispose();
@@ -48985,7 +48983,7 @@ test('onboarding wizard downloads the decision and visual models with one click 
     const panel = fs.readFileSync(path.join(ROOT, `src/${build}/src/ui/sidepanel.js`), 'utf8');
     const html = fs.readFileSync(path.join(ROOT, `src/${build}/src/ui/sidepanel.html`), 'utf8');
     assert.match(panel, /createWizardModelDownloads\(/, `${build}: wizard wiring`);
-    assert.match(panel, /strictSecretMode === true\) document\.getElementById\('ob-models'\)\?\.remove\(\)/, `${build}: strict mode removes the step`);
+    assert.match(panel, /strictSecretMode === true\) \{\s*document\.getElementById\('ob-models'\)\?\.remove\(\);\s*document\.querySelector\('\.ob-step-dot:last-child'\)\?\.remove\(\);/, `${build}: strict mode removes the step and its dot`);
     assert.match(panel, /const PROVIDER_STEP = 2;/, `${build}: the scan keeps its own step`);
     assert.match(panel, /if \(current === PROVIDER_STEP\) void scanLocalModels\(\)/, `${build}: the scan triggers on the provider step`);
     assert.match(html, /id="ob-model-d1"/, `${build}: the decision card`);
