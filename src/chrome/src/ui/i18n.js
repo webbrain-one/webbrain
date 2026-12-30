@@ -1,5 +1,6 @@
 import { dictationCopy } from './locales/dictation-copy.mjs';
 import { decisionEnglish, decisionTranslations } from './locales/decision-copy.mjs';
+import { onboardingModelsEnglish, onboardingModelsTranslations } from './locales/onboarding-models-copy.mjs';
 // Minimal i18n for WebBrain extension pages (sidepanel, settings, traces).
 // Reuse the page cache synchronously after the initial language choice.
 // Works identically in Chrome MV3 and Firefox MV2.
@@ -73,6 +74,8 @@ const DICTS = Object.fromEntries(Object.entries({ en, es, fr, tr, zh, ru, uk, ar
     ...settingsLayoutEnglish,
     ...decisionEnglish,
     ...(decisionTranslations[code] || {}),
+    ...onboardingModelsEnglish,
+    ...(onboardingModelsTranslations[code] || {}),
     ...(captchaTranslations[code] || {}),
     ...(settingsPresetsTranslations[code] || {}),
     ...(settingsLayoutTranslations[code] || {}),

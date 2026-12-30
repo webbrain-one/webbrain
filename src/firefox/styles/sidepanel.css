@@ -922,6 +922,83 @@ html[data-tab-chat-backdrop] #user-input {
   color: var(--accent) !important;
 }
 
+/* ── Onboarding: optional on-device model downloads ── */
+.ob-model-card {
+  width: 100%;
+  margin: 0 0 10px;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg-secondary));
+  text-align: left;
+}
+
+.ob-model-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ob-model-card-title {
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ob-model-button {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.ob-model-button:hover {
+  background: var(--accent-hover);
+}
+
+.ob-model-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.ob-model-progress {
+  position: relative;
+  height: 5px;
+  margin: 10px 0 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text-muted) 22%, var(--bg-secondary));
+  overflow: hidden;
+}
+
+.ob-model-progress i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--ob-model-progress, 0%);
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.ob-model-status {
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ob-model-status.is-error {
+  color: #ff6b7a;
+}
+
+/* ── Onboarding: local model scan ── */
 .ob-local-models {
   width: 100%;
   display: flex;

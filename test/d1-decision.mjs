@@ -310,11 +310,13 @@ for (const build of ['chrome', 'firefox']) {
   test(`${build}: the install guide may read, check, start and stop D1's download and leaves decision settings alone`, async () => {
     const background = await readFile(new URL(`../src/${build}/src/background.js`, import.meta.url), 'utf8');
     const branch = background.slice(background.indexOf("case 'd1_control':"), background.indexOf("case 'list_decision_models':"));
-    // From the guide: status, probe, download and stop only. Load, Unload,
-    // Remove and consent stay in Settings, and consent still gates a download.
+    // From the guide and the onboarding wizard: status, probe, download and
+    // stop only. Load, Unload, Remove and consent stay in Settings, and
+    // consent still gates a download.
     assert.match(branch, /page === api\.runtime\.getURL\('src\/ui\/install\.html'\)\s*&& \['status', 'probe', 'download', 'stop'\]\.includes\(msg\.command\)/);
     assert.match(branch, /const page = sender\.id === api\.runtime\.id \? String\(sender\.url \|\| ''\)\.split\(\/\[\?#\]\/\)\[0\] : '';/);
-    assert.match(branch, /if \(page !== api\.runtime\.getURL\('src\/ui\/settings\.html'\) && !fromInstall\) return \{ success: false/);
+    assert.match(branch, /const fromSidepanel = page === api\.runtime\.getURL\('src\/ui\/sidepanel\.html'\)\s*&& \['status', 'probe', 'download', 'stop'\]\.includes\(msg\.command\)/);
+    assert.match(branch, /if \(page !== api\.runtime\.getURL\('src\/ui\/settings\.html'\) && !fromInstall && !fromSidepanel\) return \{ success: false/);
     assert.match(branch, /if \(msg\.consent !== true \|\| msg\.consentVersion !== D1_CONSENT_VERSION\) throw/);
     if (build === 'chrome') {
       // The guide's download queues its chat model behind D1 in the
@@ -323,7 +325,7 @@ for (const build of ['chrome', 'firefox']) {
       // the queue and its status reads move it along.
       assert.match(branch, /const chatModel = fromInstall && msg\.command === 'download' && msg\.chatModel != null \? String\(msg\.chatModel\) : '';/);
       assert.match(branch, /if \(chatModel && !isSelectableWebgpuPreset\(chatModel\)\) throw new Error\('Unknown local chat model\.'\);/);
-      assert.match(branch, /if \(!fromInstall\) return \{ success: true, result \};/);
+      assert.match(branch, /if \(!fromInstall && !fromSidepanel\) return \{ success: true, result \};/);
       assert.match(branch, /if \(chatModel\) await chatModelAfterD1\.queue\(chatModel\);/);
       // The Pause is recorded before D1 stops, so no check sees the stop alone.
       assert.ok(branch.indexOf("if (fromInstall && msg.command === 'stop') await chatModelAfterD1.pause();")
@@ -334,7 +336,7 @@ for (const build of ['chrome', 'firefox']) {
       assert.match(background, /onStartError: \(error\) => \{\s*console\.warn\(/, 'a failed start is reported and retried');
     } else {
       // Firefox has no in-browser chat model to queue.
-      assert.match(branch, /result: fromInstall \? \{ \.\.\.result, usedForDecisions: await d1UsedForDecisions\(api\) \} : result/);
+      assert.match(branch, /result: \(fromInstall \|\| fromSidepanel\) \? \{ \.\.\.result, usedForDecisions: await d1UsedForDecisions\(api\) \} : result/);
     }
     assert.doesNotMatch(background, /adoptForDecisions|adoptD1ForDecisions/, 'the guide never writes decision settings');
     // The guide says whether D1 answers this profile's decisions now.

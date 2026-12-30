@@ -40,6 +40,7 @@ import { buildRecommendedActions, isDocumentTabUrl, recommendedActionLimit, shou
 import { createContextMenuPromptHandler } from './context-menu-prompts.js';
 import { createNewtabHandoff, NEWTAB_HANDOFF_TARGET_PANEL, NEWTAB_HANDOFF_TARGET_TAB_CHAT } from './newtab-handoff.js';
 import { isEdgeBrowser } from './install.js';
+import { createWizardModelDownloads, d1WizardView, visionWizardView } from './onboarding-downloads.js';
 import {
   formatSelectionPromptForDisplay,
   normalizeSelectionAction,
@@ -273,11 +274,16 @@ const pinCoachmarkDismissed = (async function initPinCoachmark() {
 (async function initOnboarding() {
   // Coachmark setup errors resolve as no-op so the model/safety wizard still runs.
   await pinCoachmarkDismissed.catch(() => {});
-  const stored = await chrome.storage.local.get(['onboardingComplete', 'helpImproveWebBrain']);
+  const stored = await chrome.storage.local.get(['onboardingComplete', 'helpImproveWebBrain', 'strictSecretMode']);
   if (stored.onboardingComplete) return;
 
   const overlay = document.getElementById('onboarding');
   if (!overlay) return;
+
+  // The models step downloads D1, which Strict Secret Mode disables. Remove
+  // the step before the wizard counts its steps, so the rest of the flow is
+  // untouched.
+  if (stored.strictSecretMode === true) document.getElementById('ob-models')?.remove();
 
   applyDOMTranslations(overlay);
   overlay.classList.remove('hidden');
@@ -300,6 +306,9 @@ const pinCoachmarkDismissed = (async function initPinCoachmark() {
   const localModelList = document.getElementById('ob-local-model-list');
   const companionHint = document.getElementById('ob-companion-hint');
   const totalSteps = steps.length;
+  // The provider scan runs when the wizard reaches the model-setup step.
+  // The optional model downloads live on the last step after it.
+  const PROVIDER_STEP = 2;
   const LOCAL_PROVIDER_ORDER = ['webbrain_companion', 'unsloth', 'local_openai_proxy', 'jan', 'osaurus', 'rapidmlx', 'dory2metal', 'lmstudio', 'ollama', 'ods', 'llamacpp', 'vllm', 'sglang', 'localai', 'gpt4all'];
   let current = 0;
   let scanGeneration = 0;
@@ -319,6 +328,69 @@ const pinCoachmarkDismissed = (async function initPinCoachmark() {
     });
   }
 
+  // ── Optional on-device model downloads (issue #3169) ─────────────────
+  // The decision model (D1) and — Chromium only — the visual model. The
+  // background/offscreen hosts own the transfers, so dismissing the wizard
+  // never cancels them; the cards only start, pause and render progress.
+  // The download click is the consent, like on the install guide.
+  const modelDownloads = createWizardModelDownloads({
+    documentLike: document,
+    runtime: chrome.runtime,
+    translate: t,
+    onChange: () => renderModelCards(),
+  });
+  // The offscreen host pushes vision progress through storage; a poll while
+  // busy is the fallback.
+  const onVisionDownloadState = (changes, area) => {
+    if (area !== 'local' || !changes.webgpuVisionDownloadState) return;
+    modelDownloads.vision?.refresh();
+  };
+  chrome.storage.onChanged.addListener(onVisionDownloadState);
+
+  function renderModelCards() {
+    renderModelCard('d1', modelDownloads.d1?.getState(), d1WizardView);
+    renderModelCard('vision', modelDownloads.vision?.getState(), visionWizardView);
+  }
+
+  function renderModelCard(kind, state, view) {
+    if (!state) return;
+    const v = view(state);
+    const label = document.getElementById(`ob-model-${kind}-label`);
+    if (label) label.textContent = t(v.labelKey);
+    const button = document.getElementById(`ob-model-${kind}-button`);
+    if (button) {
+      button.disabled = !v.action;
+      const working = ['checking', 'queued', 'loading'].includes(state.status);
+      if (working) button.setAttribute('aria-busy', 'true');
+      else button.removeAttribute('aria-busy');
+    }
+    const bar = document.getElementById(`ob-model-${kind}-progress`);
+    if (bar) {
+      bar.hidden = v.progress == null;
+      bar.setAttribute('aria-valuenow', String(v.progress ?? 0));
+      bar.style?.setProperty?.('--ob-model-progress', `${v.progress ?? 0}%`);
+    }
+    const status = document.getElementById(`ob-model-${kind}-status`);
+    if (status) {
+      status.textContent = v.statusKey
+        ? t(v.statusKey, { progress: v.progress ?? 0, error: state.error || '', ...(v.params || {}) })
+        : '';
+      status.classList?.toggle?.('is-error', v.isError === true);
+    }
+  }
+
+  document.getElementById('ob-model-d1-button')?.addEventListener('click', () => {
+    const action = d1WizardView(modelDownloads.d1?.getState() || {}).action;
+    if (action === 'pause') void modelDownloads.d1.pause();
+    else void modelDownloads.d1.start();
+  });
+  document.getElementById('ob-model-vision-button')?.addEventListener('click', () => {
+    if (!modelDownloads.vision) return;
+    const action = visionWizardView(modelDownloads.vision.getState()).action;
+    if (action === 'pause') void modelDownloads.vision.pause();
+    else void modelDownloads.vision.start();
+  });
+
   // On Edge the new tab cannot be handed back to the browser, so the gate always
   // shows the WebBrain page and the opt-out is inert. Hide it so onboarding does
   // not promise a switch that does nothing there.
@@ -329,6 +401,9 @@ const pinCoachmarkDismissed = (async function initPinCoachmark() {
     dismissed = true;
     scanGeneration += 1;
     chrome.storage.onChanged.removeListener(onProviderChange);
+    // The transfers themselves are background-owned and keep going; only the
+    // wizard's listener ends here.
+    chrome.storage.onChanged.removeListener(onVisionDownloadState);
     // The new tab is opt-in: it is on only if the box was left ticked on the way out.
     // The selection shortcut is on by default; unticking here turns it off from the start.
     await chrome.storage.local.set({
@@ -547,14 +622,14 @@ const pinCoachmarkDismissed = (async function initPinCoachmark() {
 
   function onProviderChange(changes, area) {
     if (dismissed || area !== 'local' || (!changes.providers && !changes.activeProvider)) return;
-    if (current === totalSteps - 1) void scanLocalModels();
+    if (current === PROVIDER_STEP) void scanLocalModels();
     else scanGeneration += 1;
   }
   chrome.storage.onChanged.addListener(onProviderChange);
 
   async function scanLocalModels() {
     const generation = ++scanGeneration;
-    const isCurrent = () => !dismissed && current === totalSteps - 1 && generation === scanGeneration;
+    const isCurrent = () => !dismissed && current === PROVIDER_STEP && generation === scanGeneration;
     cloudReady = false;
     readyProviderId = null;
     localModelChoices = [];
@@ -655,7 +730,8 @@ const pinCoachmarkDismissed = (async function initPinCoachmark() {
     card.setAttribute('aria-labelledby', steps[current].querySelector('h2').id);
     card.scrollTop = 0;
     card.focus({ preventScroll: true });
-    if (isLast) void scanLocalModels();
+    // The scan belongs to the provider step, which is no longer the last one.
+    if (current === PROVIDER_STEP) void scanLocalModels();
     else scanGeneration += 1;
   }
 
@@ -680,7 +756,7 @@ const pinCoachmarkDismissed = (async function initPinCoachmark() {
           return;
         }
         const ready = configuredActiveProvider(await sendToBackground('get_providers', { includeSidepanelOnly: true }));
-        if (dismissed || current !== totalSteps - 1 || generation !== scanGeneration) return;
+        if (dismissed || current !== PROVIDER_STEP || generation !== scanGeneration) return;
         if (ready?.id !== selected) {
           void scanLocalModels();
           return;

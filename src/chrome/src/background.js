@@ -5882,10 +5882,13 @@ async function handleMessage(msg, sender) {
       return await providerManager.testVisionProvider();
     }
     case 'enable_webgpu_vision': {
-      // Consent is recorded only from the Vision section of Settings.
-      const settingsUrl = chrome.runtime.getURL('src/ui/settings.html');
-      if (String(sender?.url || '').split(/[?#]/)[0] !== settingsUrl) {
-        return { ok: false, code: 'vision_consent_required', error: 'Local vision can only be enabled from Settings → Vision.' };
+      // Consent is recorded from the Vision section of Settings and from the
+      // onboarding wizard's Download click (the click is the consent, as in
+      // Settings).
+      const senderPage = String(sender?.url || '').split(/[?#]/)[0];
+      const allowedPages = ['src/ui/settings.html', 'src/ui/sidepanel.html'].map(page => chrome.runtime.getURL(page));
+      if (!allowedPages.includes(senderPage)) {
+        return { ok: false, code: 'vision_consent_required', error: 'Local vision can only be enabled from Settings → Vision or the onboarding wizard.' };
       }
       return await startExplicitVisionModelDownload();
     }
@@ -5971,11 +5974,14 @@ async function handleMessage(msg, sender) {
       const api = globalThis.browser || globalThis.chrome;
       const page = sender.id === api.runtime.id ? String(sender.url || '').split(/[?#]/)[0] : '';
       // The install guide downloads D1 before its local chat model: it reads
-      // D1's status, checks the GPU, and starts or stops that download. Every
-      // other control stays in Settings.
+      // D1's status, checks the GPU, and starts or stops that download. The
+      // onboarding wizard offers the same download from the sidepanel, with
+      // its click as the consent. Every other control stays in Settings.
       const fromInstall = page === api.runtime.getURL('src/ui/install.html')
         && ['status', 'probe', 'download', 'stop'].includes(msg.command);
-      if (page !== api.runtime.getURL('src/ui/settings.html') && !fromInstall) return { success: false, error: 'D1 model controls are available only from the extension Settings page.' };
+      const fromSidepanel = page === api.runtime.getURL('src/ui/sidepanel.html')
+        && ['status', 'probe', 'download', 'stop'].includes(msg.command);
+      if (page !== api.runtime.getURL('src/ui/settings.html') && !fromInstall && !fromSidepanel) return { success: false, error: 'D1 model controls are available only from the extension Settings page.' };
       try {
         // The guide's download names the chat model to download after D1.
         const chatModel = fromInstall && msg.command === 'download' && msg.chatModel != null ? String(msg.chatModel) : '';
@@ -5997,7 +6003,7 @@ async function handleMessage(msg, sender) {
         // before D1 stops, so no check sees the stop without it.
         if (fromInstall && msg.command === 'stop') await chatModelAfterD1.pause();
         const result = msg.command === 'consent' ? { consented: true } : await d1Request(msg.command, { consentVersion: D1_CONSENT_VERSION });
-        if (!fromInstall) return { success: true, result };
+        if (!fromInstall && !fromSidepanel) return { success: true, result };
         // The chat model waits for D1's download; the guide's reads of D1's
         // status start it once D1's download is over.
         if (chatModel) await chatModelAfterD1.queue(chatModel);
