@@ -150,7 +150,7 @@ const PROVIDERS = [
     requiresModel: true,
     suggestions: [],
   }),
-  provider('martllm', 'MartLLM', 'https://api.martllm.com/v1', 'deepseek/deepseek-v4-1-flash-1017-uncensored', 1000000, { apiKeyUrl: 'https://martllm.com/signup?ref=agent:webbrain&next=/dashboard/keys', supportsVision: true, suggestions: ['deepseek/deepseek-v4-1-flash-1017-uncensored', 'abliteration-ai/abliteration-abliterated-model-large-flash', 'deepseek/deepseek-v4-flash'] }),
+  provider('martllm', 'MartLLM', 'https://api.martllm.com/v1', 'deepseek/deepseek-v4-1-flash-1017-uncensored', 1000000, { apiKeyUrl: 'https://martllm.com/signup?next=/dashboard/keys', supportsVision: true, suggestions: ['deepseek/deepseek-v4-1-flash-1017-uncensored', 'abliteration-ai/abliteration-abliterated-model-large-flash', 'deepseek/deepseek-v4-flash'] }),
   provider('meganova', 'Meganova', 'https://api.meganova.ai/v1', 'meta-llama/Llama-3.3-70B-Instruct', 131072, { apiKeyUrl: 'https://docs.meganova.ai', inputCostPerMillionUsd: 0.1, outputCostPerMillionUsd: 0.3 }),
   provider('minimax-cn-coding-plan', 'MiniMax Token Plan (China)', 'https://api.minimaxi.com/v1', 'MiniMax-M3', 1000000, { category: 'cloud', apiKeyUrl: 'https://platform.minimaxi.com/docs/token-plan/intro', supportsVision: true, suggestions: ['MiniMax-M3', 'MiniMax-M3.1-Flash', 'MiniMax-M2.7'] }),
   provider('minimax-coding-plan', 'MiniMax Token Plan', 'https://api.minimax.io/v1', 'MiniMax-M3', 1000000, { category: 'cloud', apiKeyUrl: 'https://platform.minimax.io/docs/token-plan/intro', supportsVision: true, suggestions: ['MiniMax-M3', 'MiniMax-M3.1-Flash', 'MiniMax-M2.7'] }),
