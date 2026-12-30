@@ -259,6 +259,7 @@ export class OpenAICompatibleProvider extends BaseLLMProvider {
       headers['HTTP-Referer'] = this.config.siteUrl || 'https://github.com/webbrain-one/webbrain';
       headers['X-Title'] = 'WebBrain';
     }
+    if (providerName === 'trustedrouter') headers['X-Title'] = 'WebBrain';
     if (providerName === 'cloudflare') {
       const configuredGatewayId = String(this.config.gatewayId || '').trim();
       const gatewayId = configuredGatewayId

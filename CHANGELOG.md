@@ -6,6 +6,9 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Added
+- New provider card in Settings → Models → LLM: **TrustedRouter** (`https://api.trustedrouter.com/v1`), an OpenAI-compatible gateway that runs on attested hardware, listed under **Router** and **Private**. It defaults to `trustedrouter/zdr`, which only uses providers with a zero-data-retention policy. WebBrain skips screenshots for the default model and sends them to suggestions such as `z-ai/glm-5.3-flash`. Settings → Models → LLM now lists 172 built-in providers on Chromium and 171 on Firefox. Chrome and Firefox.
+
 ### Fixed
 - The MartLLM card no longer attaches screenshots to `deepseek/deepseek-v4-flash`, which MartLLM's model list marks as text-only, and its API key link opens MartLLM's key page instead of the docs. Chrome and Firefox.
 
