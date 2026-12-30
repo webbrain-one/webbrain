@@ -5637,6 +5637,24 @@
     }
   }
 
+  function appendExcerptLinks(parent, url, excerpts) {
+    const pages = new Map();
+    for (const entry of excerpts.slice(0, 6)) {
+      const { page, label } = entry || {};
+      if (!Number.isSafeInteger(page) || page < 1
+          || !['abstract', 'method', 'results table', 'results prose', 'discussion', 'conclusion'].includes(label)) continue;
+      if (!pages.has(page)) pages.set(page, new Set());
+      pages.get(page).add(label);
+    }
+    if (!pages.size) return;
+    const line = element('div', 'wb-research-sources wb-paper-excerpts', 'PDF excerpts');
+    for (const [page, labels] of pages) {
+      line.append(' · ');
+      appendWebLink(line, [...labels].join(', ') + ' p. ' + page, url.href + '#page=' + page);
+    }
+    parent.appendChild(line);
+  }
+
   function appendResearchSources(parent, sources) {
     if (!Array.isArray(sources) || !sources.length) return;
     const list = document.createElement('ol');
@@ -5667,6 +5685,9 @@
         if (row.title) item.append(row.title + ' — ');
       }
       appendWebLink(item, url.href.replace(/^https?:\/\//i, ''), url.href);
+      if (!row.access && !url.hash && Array.isArray(row.evidencePages)) {
+        appendExcerptLinks(parent, url, row.evidencePages);
+      }
       if (row.access) item.append(' (' + row.access + ')');
       (row.access ? references : list).appendChild(item);
     }
