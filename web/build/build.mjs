@@ -241,6 +241,7 @@ async function syncProviderIconAssets() {
 
 const FAQ_KEYS = [
   // Order matters — this is the rendered order in-page AND in JSON-LD.
+  'faq.why_install_webbrain',
   'faq.alt_claude',
   'faq.cloud_subscription',
   'faq.manage_subscription',
@@ -278,6 +279,7 @@ const FAQ_KEYS = [
 
 const FAQ_GROUPS = ['about', 'cloud', 'models', 'browsers', 'safety'];
 const FAQ_CATEGORY = {
+  'faq.why_install_webbrain': 'about',
   'faq.alt_claude': 'about',
   'faq.vs_frameworks': 'about',
   'faq.workflow_editor': 'about',
