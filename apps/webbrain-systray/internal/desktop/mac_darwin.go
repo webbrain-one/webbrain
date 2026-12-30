@@ -149,12 +149,16 @@ func (m *mac) close() {
 	runtime.UnlockOSThread()
 }
 
-func (m *mac) check() error {
+func (m *mac) check() error { return m.checkWindow(true) }
+
+// Live Voice also inspects native controls without capturing an image. Keep
+// all window and protected-focus checks, even for local-only observations.
+func (m *mac) checkWindow(capture bool) error {
 	pid, bundle := front()
 	if m.pid <= 0 || int(m.pid) == os.Getpid() || pid != m.pid || bundle != m.bundle || !permitted(bundle) {
 		return errChanged
 	}
-	if !trusted() || !canCapture() || secureInput() {
+	if !trusted() || (capture && !canCapture()) || secureInput() {
 		return errUnsafe
 	}
 	if m.app == 0 {

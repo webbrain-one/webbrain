@@ -28,6 +28,14 @@ go test -c -ldflags "-X github.com/esokullu/webbrain-systray/internal/tinyasr.pa
 WB_TEST_TINYASR_WAV=/path/to/speech.wav tinyasr-worker/target/release/recognition.test -test.run TestTinyASRRecording -test.v
 ```
 
+For a streaming check, supply a short recording of one sentence. The test
+feeds it twice in 20 ms frames with silence between turns, then checks
+file transcription with the same model. It never opens the microphone.
+
+```sh
+WB_TEST_TINYASR_LIVE_LANG=en WB_TEST_TINYASR_LIVE_WAV=/path/to/sentence.wav tinyasr-worker/target/release/recognition.test -test.run TestTinyASRLiveRecording -test.v
+```
+
 For packaging, set `TINYASR_WORKERS_DIR` to the directory containing the four macOS and Windows
 `<goos>-<goarch>/tinyasr-worker[.exe]` files. See the Companion workflow.
 When upgrading TinyASR, update the pinned ref in CI, run

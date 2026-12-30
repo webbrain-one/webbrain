@@ -33,6 +33,7 @@ type voiceReceiver struct {
 
 func (a *App) voiceRoutes(e *gin.Engine, panel *gin.RouterGroup) {
 	e.GET("/v1/voice/commands", access.Local, guardExtension, a.pollVoice)
+	a.liveRoutes(panel)
 	panel.PATCH("/voice/models", a.updateVoiceModels)
 	panel.POST("/voice/enable", func(c *gin.Context) {
 		if err := a.enableVoice(); err != nil {
@@ -88,7 +89,7 @@ func (a *App) updateVoiceModels(c *gin.Context) {
 	// Don't change who can receive a command between recording and review.
 	v := &a.voice
 	v.mu.Lock()
-	if v.phase == "recording" || v.phase == "processing" {
+	if (v.active != nil && v.active.live != nil) || v.phase == "recording" || v.phase == "processing" {
 		v.mu.Unlock()
 		fail(c, http.StatusConflict, errors.New("finish the current voice command first"))
 		return
@@ -115,6 +116,10 @@ func (a *App) updateVoiceModels(c *gin.Context) {
 func (a *App) setVoiceKey(key string) error {
 	v := &a.voice
 	v.mu.Lock()
+	if key != "" && v.active != nil && v.active.live != nil {
+		v.mu.Unlock()
+		return errors.New("end Live Voice before pairing")
+	}
 	_, err := a.Store.Update(func(s *settings.Settings) { s.VoiceKey = key })
 	if err == nil {
 		if v.receiver != nil {
@@ -165,6 +170,10 @@ func (a *App) pollVoice(c *gin.Context) {
 	v.nonces[nonce] = struct{}{}
 	r := &voiceReceiver{command: make(chan delivery), revoked: make(chan struct{})}
 	v.receiver = r
+	if s := v.active; s != nil && s.nextPoll != nil {
+		close(s.nextPoll)
+		s.nextPoll = nil
+	}
 	v.mu.Unlock()
 	defer func() {
 		v.mu.Lock()
@@ -183,6 +192,13 @@ func (a *App) pollVoice(c *gin.Context) {
 	case d := <-r.command:
 		v.mu.Lock()
 		allowed := v.receiver == r && v.active == d.session && d.session.ctx.Err() == nil && d.ctx.Err() == nil
+		if allowed && d.session.live != nil {
+			// Detach the spent receiver before waking the queue. The extension
+			// waits up to one second before polling again after a fast dispatch.
+			v.receiver = nil
+			d.session.nextPoll = make(chan struct{})
+			d.session.pollUntil = time.Now().Add(1500 * time.Millisecond)
+		}
 		v.mu.Unlock()
 		d.accepted <- allowed
 		if !allowed {
@@ -197,13 +213,25 @@ func (a *App) pollVoice(c *gin.Context) {
 }
 
 // A disconnected browser must not receive stale commands when it reconnects.
-// No endpoint accepts command text, and only a live authenticated poll can
-// receive a command from the native microphone.
+// Only a live authenticated poll can receive a command. Live Voice edits
+// are bound to an existing queue item and require separate approval.
 func (a *App) sendVoice(ctx context.Context, s *voiceSession, cmd voiceCommand) error {
 	v := &a.voice
 	v.mu.Lock()
 	r := v.receiver
+	wait, delay := s.nextPoll, time.Until(s.pollUntil)
 	v.mu.Unlock()
+	if r == nil && wait != nil && delay > 0 {
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-time.After(delay):
+		case <-wait:
+			v.mu.Lock()
+			r = v.receiver
+			v.mu.Unlock()
+		}
+	}
 	if r == nil {
 		return errors.New("no paired browser listening")
 	}

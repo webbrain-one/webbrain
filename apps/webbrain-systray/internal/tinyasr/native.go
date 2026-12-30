@@ -142,3 +142,43 @@ func (w *nativeWorker) decode(ctx context.Context, pcm []byte, code string) (str
 	}
 	return string(reply), nil
 }
+
+func (w *nativeWorker) openLive(ctx context.Context, code string) (liveSession, error) {
+	reply, err := w.request(ctx, 'S', []byte(code))
+	if err != nil || string(reply) != "listening" {
+		return nil, errRuntime
+	}
+	return w, nil
+}
+
+func (w *nativeWorker) push(ctx context.Context, pcm []byte) ([]LiveText, error) {
+	reply, err := w.request(ctx, 'P', pcm)
+	if err != nil {
+		return nil, err
+	}
+	return parseLiveReply(reply)
+}
+
+func parseLiveReply(reply []byte) ([]LiveText, error) {
+	var events []LiveText
+	for len(reply) > 0 {
+		if len(reply) < 5 || (reply[0] != 'C' && reply[0] != 'P') {
+			return nil, errRuntime
+		}
+		size := binary.LittleEndian.Uint32(reply[1:5])
+		if size > uint32(len(reply)-5) || !utf8.Valid(reply[5:5+size]) {
+			return nil, errRuntime
+		}
+		events = append(events, LiveText{Final: reply[0] == 'C', Text: string(reply[5 : 5+size])})
+		reply = reply[5+size:]
+	}
+	return events, nil
+}
+
+func (w *nativeWorker) end(ctx context.Context) error {
+	reply, err := w.request(ctx, 'E')
+	if err != nil || string(reply) != "ended" {
+		return errRuntime
+	}
+	return nil
+}

@@ -54,7 +54,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: apps/webbrain-systray/tinyasr-worker
+          sparse-checkout: |
+            apps/webbrain-systray/tinyasr-worker
+            apps/webbrain-systray/packaging/macos
           persist-credentials: false
       - name: Check out the pinned recognizer without model weights
         uses: actions/checkout@v4
@@ -77,10 +79,16 @@ jobs:
         run: |
           rustup toolchain install 1.90.0 --profile minimal --target ${{ matrix.target }}
           cargo +1.90.0 build --locked --release --target ${{ matrix.target }}
+      - name: Build universal macOS voice processing library
+        if: matrix.platform == 'darwin-arm64'
+        working-directory: apps/webbrain-systray
+        run: bash packaging/macos/build-live.sh tinyasr-worker/target/${{ matrix.target }}/release/LiveAudio.dylib
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.platform }}
-          path: apps/webbrain-systray/tinyasr-worker/target/${{ matrix.target }}/release/tinyasr-worker${{ runner.os == 'Windows' && '.exe' || '' }}
+          path: |
+            apps/webbrain-systray/tinyasr-worker/target/${{ matrix.target }}/release/tinyasr-worker${{ runner.os == 'Windows' && '.exe' || '' }}
+            apps/webbrain-systray/tinyasr-worker/target/${{ matrix.target }}/release/LiveAudio.dylib
           if-no-files-found: error
           retention-days: 1
 

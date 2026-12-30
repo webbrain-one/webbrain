@@ -188,3 +188,7 @@ func TestTinyASRRecording(t *testing.T) {
 	}
 	t.Log("recognized", len(first), "bytes as", e.last)
 }
+
+func (f *fakeDecoder) openLive(context.Context, string) (liveSession, error) {
+	return nil, errRuntime
+}

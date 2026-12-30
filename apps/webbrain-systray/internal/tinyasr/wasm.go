@@ -8,7 +8,6 @@ import (
 	"encoding/json"
 	"errors"
 	"math"
-
 	"strings"
 	"time"
 
@@ -39,7 +38,7 @@ func open(ctx context.Context) (*recognizer, error) {
 	rt := wazero.NewRuntimeWithConfig(ctx, wazero.NewRuntimeConfig().WithMemoryLimitPages(8192).WithCloseOnContextDone(true))
 	start := time.Now()
 	_, err := rt.NewHostModuleBuilder("env").NewFunctionBuilder().WithFunc(func() float64 {
-		return float64(time.Since(start)) / float64(time.Millisecond)
+		return time.Since(start).Seconds()
 	}).Export("now").Instantiate(ctx)
 	if err == nil {
 		var mod api.Module
@@ -134,6 +133,10 @@ func (c *call) selectModel(data []byte) error {
 	if c.model == 0 {
 		return errRuntime
 	}
+	return c.enableParagraphs()
+}
+
+func (c *call) enableParagraphs() error {
 	para := c.put(c.para)
 	rc := c.invoke("tinyasr_set_para", c.model, para, uint64(len(c.para)), 0, 0)
 	c.release(para, len(c.para))
@@ -166,31 +169,47 @@ func (c *call) transcribe(pcm uint64, n int, code string) (string, error) {
 	return strings.TrimSpace(text.String()), nil
 }
 
+type word struct {
+	Text string
+	Join bool
+}
+
+func appendWords(text *strings.Builder, words []word) {
+	for _, w := range words {
+		if text.Len() > 0 && !w.Join && !strings.HasSuffix(text.String(), "\n") && !strings.HasPrefix(w.Text, "\n") {
+			text.WriteByte(' ')
+		}
+		text.WriteString(w.Text)
+	}
+}
+
+func (c *call) readJSON(p uint32, out any) error {
+	memory := c.mod.Memory()
+	if p == 0 || p >= memory.Size() {
+		return errRuntime
+	}
+	buf, ok := memory.Read(p, min(memory.Size()-p, 1<<20))
+	if !ok {
+		return errRuntime
+	}
+	end := bytes.IndexByte(buf, 0)
+	if end < 0 || json.Unmarshal(buf[:end], out) != nil {
+		return errRuntime
+	}
+	return nil
+}
+
 func (c *call) drain(file uint64, text *strings.Builder) error {
 	for {
 		p := uint32(c.invoke("tinyasr_file_next", file))
 		if p == 0 {
 			return c.err
 		}
-		memory := c.mod.Memory()
-		buf, ok := memory.Read(p, min(memory.Size()-p, 1<<20))
-		if !ok {
-			return errRuntime
+		var words []word
+		if err := c.readJSON(p, &words); err != nil {
+			return err
 		}
-		end := bytes.IndexByte(buf, 0)
-		var words []struct {
-			Text string
-			Join bool
-		}
-		if end < 0 || json.Unmarshal(buf[:end], &words) != nil {
-			return errRuntime
-		}
-		for _, w := range words {
-			if text.Len() > 0 && !w.Join && !strings.HasSuffix(text.String(), "\n") && !strings.HasPrefix(w.Text, "\n") {
-				text.WriteByte(' ')
-			}
-			text.WriteString(w.Text)
-		}
+		appendWords(text, words)
 	}
 }
 
@@ -222,4 +241,69 @@ func (r *recognizer) decode(ctx context.Context, pcm []byte, code string) (strin
 	p := c.samples(pcm)
 	defer c.release(p, len(pcm)*2)
 	return c.transcribe(p, len(pcm)/2, code)
+}
+
+type wasmSession struct {
+	*recognizer
+	id uint64
+}
+
+func (r *recognizer) openLive(ctx context.Context, code string) (liveSession, error) {
+	c := call{recognizer: r, ctx: ctx}
+	// Don't accumulate all live speech for paragraph formatting at finish.
+	if c.invoke("tinyasr_set_para", c.model, 0, 0, 0, 0) != 1 {
+		return nil, errRuntime
+	}
+	lang := c.put([]byte(code + "\x00"))
+	// The WASM build needs a seconds clock and low-CPU mode to adapt its
+	// frequency of re-decoding the open sentence to the host's speed.
+	clock := c.invoke("tinyasr_clock")
+	id := c.invoke("tinyasr_session_new", c.model, lang, clock, 4, 1, 0, 0)
+	c.release(lang, len(code)+1)
+	if id == 0 || c.err != nil {
+		return nil, errRuntime
+	}
+	return &wasmSession{r, id}, nil
+}
+
+type wasmEvent struct {
+	Type              string
+	Words, Open, Tail []word
+}
+
+func (s *wasmSession) push(ctx context.Context, pcm []byte) ([]LiveText, error) {
+	c := call{recognizer: s.recognizer, ctx: ctx}
+	p := c.samples(pcm)
+	ptr := uint32(c.invoke("tinyasr_session_push", s.id, p, uint64(len(pcm)/2)))
+	var batch []wasmEvent
+	err := c.readJSON(ptr, &batch)
+	c.release(p, len(pcm)*2)
+	if err != nil || c.err != nil {
+		return nil, errRuntime
+	}
+	var events []LiveText
+	for _, event := range batch {
+		var text strings.Builder
+		switch event.Type {
+		case "partial":
+			appendWords(&text, event.Open)
+			appendWords(&text, event.Tail)
+		case "commit":
+			appendWords(&text, event.Words)
+		case "replace", "eou":
+			// A retrospective reformat and an end-of-turn confidence
+			// estimate are never new instructions.
+			continue
+		default:
+			return nil, errRuntime
+		}
+		events = append(events, LiveText{Text: text.String(), Final: event.Type == "commit"})
+	}
+	return events, nil
+}
+
+func (s *wasmSession) end(ctx context.Context) error {
+	c := call{recognizer: s.recognizer, ctx: ctx}
+	c.invoke("tinyasr_session_free", s.id)
+	return c.enableParagraphs()
 }

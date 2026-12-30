@@ -180,3 +180,65 @@ func TestTinyPendingSetupAndFailures(t *testing.T) {
 		}
 	}
 }
+
+func (e *testTiny) Live(context.Context, string, <-chan []byte, func(), func(tinyasr.LiveText), func(download.Progress)) error {
+	return errTiny
+}
+
+type liveTinyFixture struct{ testTiny }
+
+func (f *liveTinyFixture) Live(ctx context.Context, _ string, _ <-chan []byte, ready func(), emit func(LiveText), report func(download.Progress)) error {
+	report(download.Progress{Done: 4, Total: 10})
+	ready()
+	emit(LiveText{Text: "test"})
+	<-ctx.Done()
+	return ctx.Err()
+}
+
+func TestLiveTinyReservesSpeechUntilCancelled(t *testing.T) {
+	t.Setenv("WBC_HOME", t.TempDir())
+	for _, stop := range []string{"caller", "manager", "parent"} {
+		t.Run(stop, func(t *testing.T) {
+			parent, shutdown := context.WithCancel(t.Context())
+			defer shutdown()
+			ctx, cancel := context.WithCancel(t.Context())
+			defer cancel()
+			m := New(parent, func() {})
+			m.tiny = &liveTinyFixture{}
+			frames := make(chan []byte)
+			ready, done := make(chan struct{}), make(chan error, 1)
+			out := make(chan LiveText, 1)
+			go func() {
+				done <- m.LiveTiny(ctx, "en", frames, func() { close(ready) }, func(e LiveText) { out <- e })
+			}()
+			<-ready
+			if e := <-out; e.Text != "test" || e.Final {
+				t.Fatal(e)
+			}
+			if s := m.Status(); !s.TinyRunning || !s.Running || !m.Busy() || s.Progress.Done != 4 {
+				t.Fatal(s)
+			}
+			wav := NewWAV(4000)
+			for _, op := range []func() error{m.Install, m.Remove, m.RemoveTiny,
+				func() error { return m.LiveTiny(ctx, "tr", frames, nil, func(LiveText) {}) },
+				func() error { _, err := m.Native(settings.TinyASR).TranscribeCommand(ctx, wav); return err },
+				func() error { _, err := m.Transcribe(ctx, wav, "auto"); return err },
+			} {
+				if err := op(); err != ErrBusy {
+					t.Fatal("concurrent operation accepted", err)
+				}
+			}
+			switch stop {
+			case "caller":
+				cancel()
+			case "manager":
+				m.CancelTiny()
+			case "parent":
+				shutdown()
+			}
+			if err := <-done; err != context.Canceled || m.Busy() || m.Status().TinyError != "" {
+				t.Fatal(err, m.Status())
+			}
+		})
+	}
+}

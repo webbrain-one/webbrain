@@ -115,6 +115,45 @@
       voice_processing: "Working…",
       voice_ready: "Shortcut enabled",
       voice_starting: "Waiting for microphone access…",
+      liveTitle: "Live Voice",
+      liveNew: "Experimental",
+      liveSetup: "Set up Live Voice",
+      liveBack: "Back to speech settings",
+      liveMode: "Voice engine",
+      liveTiny: "TinyASR + Compass",
+      liveMini: "MiniCPM-o · Local server",
+      liveTinyHint: "TinyASR downloads the selected language on first use. Audio stays on this Mac. Companion sends unrecognized speech as text and up to three recent exchanges to WebBrain Compass. Replies use your weekly quota. Shortcuts like opening apps can run immediately.",
+      liveMiniHint: "Run your own MiniCPM-o 5.5 realtime server on this Mac. Companion sends continuous microphone audio to 127.0.0.1 on the port below. Only use a server you trust. Review and approve each proposed task.",
+      livePort: "Server port",
+      liveSharing: "Tasks may use your paired browser or desktop. Your existing approvals and model settings apply to commands and window sharing.",
+      liveConsent: "I agree to this sharing for this session. The microphone stays on until I end the session, even if I close this panel.",
+      liveStart: "Start listening",
+      liveShortcut: "Turn off the voice shortcut first.",
+      liveCompass: "Save WebBrain Compass as your command language model in speech settings first.",
+      liveBusy: "Wait for the current speech task to finish.",
+      liveStarting: "Getting ready…",
+      liveListening: "Listening",
+      livePaused: "Queue paused",
+      livePauseHint: "Pause cancels the current task and holds the queue. The microphone stays on.",
+      liveApprovalHint: "Approving a task pauses the queue. Return to the target window and choose {resume} on the floating card.",
+      liveResume: "Resume",
+      liveClear: "Stop and clear",
+      liveEnd: "End session",
+      liveHeard: "You",
+      liveReply: "Companion",
+      livePoints: "Selected controls",
+      livePointsHint: "Hold Option while hovering over a control. Use Option + Shift to select more.",
+      liveRunning: "In progress",
+      liveQueue: "Queue",
+      liveEmpty: "No tasks waiting",
+      liveHint: "Say “pause”, “resume” or “stop”. Try “queue …” to hold a task for review, then “drop 2”, “move 2 first” or “change 2 to …”.",
+      liveCards: "For a card, say “Checklist milk and eggs” or “Chart March 2 and April 4”.",
+      liveReview: "Needs approval",
+      liveApprove: "Approve",
+      liveEdit: "Edit",
+      liveSave: "Save for review",
+      liveFirst: "Move first",
+      liveDrop: "Remove",
       speechName: "Offline dictation",
       speechHint: "Speech recognition runs on this computer. Audio stays here.",
       speechEngine: "Dictation engine",
@@ -370,6 +409,45 @@
       voice_processing: "Çalışıyor…",
       voice_ready: "Kısayol açık",
       voice_starting: "Mikrofon izni bekleniyor…",
+      liveTitle: "Canlı Ses",
+      liveNew: "Deneysel",
+      liveSetup: "Canlı Ses’i ayarla",
+      liveBack: "Ses ayarlarına dön",
+      liveMode: "Ses motoru",
+      liveTiny: "TinyASR + Compass",
+      liveMini: "MiniCPM-o · Yerel sunucu",
+      liveTinyHint: "TinyASR seçtiğiniz dili ilk kullanımda indirir. Sesiniz bu Mac’te kalır. Companion, tanımadığı konuşmaların metnini ve en fazla son üç soru-cevap çiftini WebBrain Compass’a gönderir. Yanıtlar haftalık kotanızı kullanır. Uygulama açma gibi kısayollar hemen çalışabilir.",
+      liveMiniHint: "Kendi MiniCPM-o 5.5 gerçek zamanlı sunucunuzu bu Mac’te çalıştırın. Companion, mikrofon sesini aşağıdaki bağlantı noktasından 127.0.0.1’e sürekli gönderir. Yalnızca güvendiğiniz bir sunucu kullanın. Önerilen her görevi inceleyip onaylayın.",
+      livePort: "Sunucu portu",
+      liveSharing: "Görevler eşleştirdiğiniz tarayıcıyı veya masaüstünü kullanabilir. Komutlar ve pencere paylaşımı için mevcut onaylarınız ve model ayarlarınız geçerlidir.",
+      liveConsent: "Bu oturum için veri paylaşımını kabul ediyorum. Paneli kapatsam bile oturumu bitirene kadar mikrofon açık kalır.",
+      liveStart: "Dinlemeyi başlat",
+      liveShortcut: "Önce sesli komut kısayolunu kapatın.",
+      liveCompass: "Önce ses ayarlarında komutlar için dil modeli olarak WebBrain Compass’ı kaydedin.",
+      liveBusy: "Devam eden ses işleminin bitmesini bekleyin.",
+      liveStarting: "Hazırlanıyor…",
+      liveListening: "Dinliyor",
+      livePaused: "Sıra duraklatıldı",
+      livePauseHint: "Duraklatma, çalışan görevi iptal eder ve sırayı bekletir. Mikrofon açık kalır.",
+      liveApprovalHint: "Görevi onayladığınızda sıra duraklar. Hedef pencereye dönüp yüzen karttaki “{resume}” düğmesine basın.",
+      liveResume: "Sürdür",
+      liveClear: "Durdur ve temizle",
+      liveEnd: "Oturumu bitir",
+      liveHeard: "Siz",
+      liveReply: "Companion",
+      livePoints: "Seçili denetimler",
+      livePointsHint: "Option tuşunu basılı tutarak imleci bir denetimin üzerine getirin. Birden çok seçim için Option + Shift kullanın.",
+      liveRunning: "Devam ediyor",
+      liveQueue: "Görev sırası",
+      liveEmpty: "Bekleyen görev yok",
+      liveHint: "“Duraklat”, “devam et” veya “dur” deyin. Bir görevi incelemek için “ekle …” deyin. “Sil iki”, “iki öne al” veya “değiştir iki …” komutlarını deneyin.",
+      liveCards: "Kart açmak için “liste süt ve yumurta” veya “grafik mart 2 ve nisan 4” deyin.",
+      liveReview: "Onay bekliyor",
+      liveApprove: "Onayla",
+      liveEdit: "Düzenle",
+      liveSave: "İncelemek için kaydet",
+      liveFirst: "Başa al",
+      liveDrop: "Kaldır",
       speechName: "Çevrimdışı dikte",
       speechHint: "Konuşmanız bu bilgisayarda metne çevrilir. Sesiniz cihazınızda kalır.",
       speechEngine: "Dikte motoru",
@@ -545,6 +623,17 @@
     [/^recording cancelled at 60 seconds$/, () => "60 saniye dolduğu için kayıt iptal edildi."],
     [/^no speech detected$/, () => "Konuşma algılanmadı."],
     [/^speech engine is busy$/, () => "Konuşma motoru meşgul."],
+    [/^that Live Voice item is unavailable$/, () => "Bu görev artık sırada değil."],
+    [/^choose WebBrain Compass as the voice model first$/, () => t("liveCompass")],
+    [/^could not connect to the local MiniCPM-o 5.5 realtime server$/, () => "Yerel MiniCPM-o 5.5 gerçek zamanlı sunucusuna bağlanılamadı."],
+    [/^the local MiniCPM-o realtime session failed$/, () => "Yerel MiniCPM-o oturumu başarısız oldu."],
+    [/^the local MiniCPM-o server is falling behind live audio$/, () => "Yerel MiniCPM-o sunucusu ses akışına yetişemiyor."],
+    [/^Live Voice requires the macOS Companion app with LiveAudio installed$/, () => "Canlı Ses için LiveAudio içeren macOS Companion uygulaması gerekiyor."],
+    [/^Live Voice microphone disconnected$/, () => "Mikrofon bağlantısı kesildi."],
+    [/^Live Voice lost the microphone or echo cancellation/, () => "Mikrofon veya yankı giderme devre dışı kaldı. Ses aygıtlarını kontrol edip tekrar deneyin."],
+    [/^Live Voice could not keep up with the microphone/, () => "Canlı Ses mikrofon akışına yetişemedi. Companion’ın yerel sürümünü kullanın."],
+    [/^WebBrain Compass voice reply was incomplete$/, () => "WebBrain Compass’ın yanıtı yarıda kaldı."],
+    [/^no voice model selected$/, () => "Sesli komutlar için model seçilmedi."],
     [/^TinyASR could not identify the language/, () => "TinyASR dili algılayamadı. Biraz daha uzun konuşun."],
     [/^TinyASR could not transcribe\./, () => t("speechTinyFailed")],
     [/^TinyASR model download or verification failed\./, () => t("speechTinyDownload")],
@@ -996,6 +1085,7 @@
   }
 
   function speechInfo(S) {
+    if (state.voice?.live) return { dot: "busy", text: t("liveTitle") + " · " + t(state.voice.phase === "starting" ? "liveStarting" : "liveListening") };
     if (state.voice?.available && S.engine === "tinyasr" && !S.installing) return tinyInfo(S);
     return whisperInfo(S);
   }
@@ -1017,6 +1107,154 @@
 
   // Voice uses Compass directly, even when it is absent from the proxy's model list.
   const voiceCompass = "compass";
+  const liveAvailable = () => state.os === "darwin" && state.voice?.available && !state.voice.dictation_only;
+  const liveBlocked = (mode) => state.voice.enabled ? "liveShortcut"
+    : state.speech.installing || state.speech.running ? "liveBusy"
+    : mode === "tiny" && (state.voice.model ?? voiceCompass) !== voiceCompass ? "liveCompass" : "";
+
+  function liveSetup(s) {
+    const mini = s.mode === "mini";
+    const blocked = liveBlocked(s.mode);
+    return sheetHead(t("liveTitle"), t("liveNew")) + `
+      <div class="opts voice-models live-setup">
+        <label class="setting"><span>${t("liveMode")}</span>
+          <select data-change="live-mode" ${s.starting ? "disabled" : ""}>
+            <option value="tiny">${t("liveTiny")}</option>
+            <option value="mini" ${mini ? "selected" : ""}>${t("liveMini")}</option>
+          </select>
+        </label>
+        <label class="setting"><span>${t("language")}</span>
+          <select data-change="live-language" ${s.starting ? "disabled" : ""}>
+            <option value="en">English</option>
+            <option value="tr" ${s.language === "tr" ? "selected" : ""}>Türkçe</option>
+          </select>
+        </label>
+        <p id="live-data">${t(mini ? "liveMiniHint" : "liveTinyHint")}</p>
+        ${mini ? `<label class="setting"><span>${t("livePort")}</span>
+          <input type="number" id="live-port" min="1" max="65535" required value="${esc(s.port)}" ${s.starting ? "disabled" : ""}>
+        </label>` : ""}
+        <p id="live-sharing" class="sheet-note">${t("liveSharing")}</p>
+        ${blocked ? `<p role="status">${t(blocked)}</p>` : `
+          <label class="live-consent"><input type="checkbox" data-change="live-consent" aria-describedby="live-data live-sharing"
+            ${s.consent ? "checked" : ""} ${s.starting ? "disabled" : ""}><span>${t("liveConsent")}</span></label>`}
+        ${s.liveError || state.voice.error ? `<div role="alert" class="error-box">${esc(goText(s.liveError || state.voice.error))}</div>` : ""}
+      </div>
+      <div class="sheet-actions">
+        <button class="btn primary" data-act="live-start" ${blocked || !s.consent || s.starting ? "disabled" : ""}>${t(s.starting ? "liveStarting" : "liveStart")}</button>
+        <button class="btn quiet" data-act="live-back" ${s.starting ? "disabled" : ""}>${t("liveBack")}</button>
+      </div>`;
+  }
+
+  function livePanel(s) {
+    const live = s.live;
+    const starting = !live || state.voice.phase === "starting";
+    const button = (name, key, cls = "") => `<button class="btn small ${cls}" data-act="live-control" data-name="${name}">${t(key)}</button>`;
+    return sheetHead(t("liveTitle"), live ? t(live.mode === "mini" ? "liveMini" : "liveTiny") + " · " + (live.language === "tr" ? "Türkçe" : "English") : t("liveNew")) + `
+      <section class="live-session">
+        <div class="live-tools">
+          <div role="status"><span class="dot busy"></span> ${t(starting ? "liveStarting" : "liveListening")}${live?.paused ? " · " + t("livePaused") : ""}</div>
+          ${live ? button("end", "liveEnd", "danger") : `<button class="btn small danger" data-act="voice-disable">${t("liveEnd")}</button>`}
+        </div>
+        ${s.liveError ? `<div role="alert" class="error-box">${esc(goText(s.liveError))}</div>` : ""}
+        ${live ? `
+          <div id="live-transcript" class="status-block"></div>
+          <div class="live-tools"><strong>${t("liveQueue")}</strong>
+            ${live.paused ? button("resume", "liveResume", "primary") : button("pause", "pause")}
+            ${button("stop", "liveClear", "danger")}
+          </div>
+          <p class="sheet-note">${t("livePauseHint")}</p>
+          <div id="live-queue"></div>
+          ${live.mode === "tiny" ? `<p class="sheet-note">${t("liveHint")} ${t("liveCards")}</p>` : ""}
+          <h4>${t("livePoints")}</h4><ol id="live-points"></ol>
+          <p class="sheet-note">${t("livePointsHint")}</p>` : ""}
+      </section>`;
+  }
+
+  function liveJob(job, index, edit) {
+    const button = (name, key, cls = "") => `<button class="btn small ${cls}" data-act="live-control" data-name="${name}" data-id="${esc(job.id)}">${t(key)}</button>`;
+    return `<li>
+      ${edit?.id === job.id ? `
+        <input type="text" id="live-edit" aria-label="${t("liveEdit")}" value="${esc(edit.text)}" maxlength="500" autocomplete="off">
+        <div class="sheet-actions">${button("edit", "liveSave", "primary")}${button("cancel", "cancel")}</div>` : `
+        <div><span>${esc(job.text)}</span>${job.review ? ` <span class="sheet-note">· ${t("liveReview")}</span>` : ""}</div>
+        <div class="sheet-actions">
+          ${job.review ? button("approve", "liveApprove", "primary") : ""}
+          ${button("change", "liveEdit")}${index ? button("first", "liveFirst") : ""}${button("drop", "liveDrop", "danger")}
+        </div>`}
+    </li>`;
+  }
+
+  // Frequently changing text should never replace controls under the pointer
+  // or discard the user's draft. Only completed queue revisions get new IDs.
+  function updateLive(s) {
+    const live = s.live;
+    const transcript = document.getElementById("live-transcript");
+    if (!live || !transcript) return;
+    const line = (key, text) => `<p><strong>${t(key)}</strong> ${esc(text || "…")}</p>`;
+    swap(transcript, line("liveHeard", live.partial || live.heard) + line("liveReply", live.reply)
+      + (live.last ? `<p class="sheet-note">${esc(goText(live.last))}</p>` : ""));
+    swap(document.getElementById("live-points"), (live.points || []).map(label => `<li>${esc(label)}</li>`).join(""));
+    const jobs = live.pending || [];
+    if (!jobs.some(job => job.id === s.edit?.id)) delete s.edit;
+    const queue = document.getElementById("live-queue");
+    if (s.edit && editing(queue)) return;
+    const reviewHint = jobs.some(job => job.review) || (jobs.length && live.paused)
+      ? `<p class="sheet-note voice-sharing">${t("liveApprovalHint", { resume: (live.language === "tr" ? I18N.tr : I18N.en).liveResume })}</p>` : "";
+    swap(queue, (live.current ? line("liveRunning", live.current.text) : "") + reviewHint
+      + (jobs.length ? `<ol>${jobs.map((job, i) => liveJob(job, i, s.edit)).join("")}</ol>`
+        : `<p class="sheet-note">${t("liveEmpty")}</p>`));
+  }
+
+  // Session text is fetched only for the open speech sheet. Keep it out of
+  // shared state snapshots, browser storage and other panel views.
+  async function refreshLive(s) {
+    if (s.polling || s !== ui.sheet || s.view !== "speech" || !state.voice?.live || document.hidden) return;
+    clearTimeout(s.poll);
+    s.polling = true;
+    try {
+      const live = await api("GET", "/voice/live/state");
+      if (s !== ui.sheet || !state.voice.live) return;
+      if (live.id !== s.live?.id) delete s.edit;
+      s.live = live.id ? live : null;
+      renderSheet();
+    } catch (e) {
+      if (s === ui.sheet && state.voice.live) { s.liveError = e.message; renderSheet(); }
+    } finally {
+      s.polling = false;
+      if (s === ui.sheet && state.voice?.live) s.poll = setTimeout(() => refreshLive(s), 350);
+    }
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (ui.sheet?.view === "speech" && !document.hidden) refreshLive(ui.sheet);
+  });
+
+  async function liveControl(s, el) {
+    const { name, id } = el.dataset;
+    const live = s.live;
+    if (!live?.id || !state.voice.live) return;
+    const job = id && live.pending?.find(j => String(j.id) === id);
+    if (id && !job) return;
+    if (name === "change" || name === "cancel") {
+      s.edit = name === "change" ? { id: job.id, text: job.text } : null;
+      updateLive(s);
+      document.getElementById("live-edit")?.focus();
+      return;
+    }
+    const body = { id: live.id, action: name, job: job?.id };
+    if (name === "edit") {
+      if (s.edit?.id !== job.id || !s.edit.text.trim()) return;
+      body.text = s.edit.text.trim();
+    }
+    el.disabled = true;
+    delete s.liveError;
+    try {
+      await api("POST", "/voice/live/control", body);
+      if (name === "edit" && s.edit?.id === job.id) delete s.edit;
+    } catch (e) { s.liveError = e.message; }
+    el.disabled = false;
+    if (s === ui.sheet) { renderSheet(); refreshLive(s); }
+  }
+
   function voiceControls(V) {
     if (!V?.available) return "";
     const ready = !state.speech.installing && (state.speech.engine === "tinyasr" || state.speech.ready);
@@ -1106,6 +1344,8 @@
   }
 
   function speechSheet() {
+    if (liveAvailable() && state.voice.live) return livePanel(ui.sheet);
+    if (liveAvailable() && ui.sheet.mode) return liveSetup(ui.sheet);
     const S = state.speech;
     const cuda = speechCudaControls(S);
     const removable = !S.installing && !S.running && !state.voice?.enabled;
@@ -1120,7 +1360,10 @@
       + (S.has_files && removable ? (confirming("speech-remove")
         ? confirmRow(t(S.cuda_installed ? "speechRemoveAll" : "speechRemove"), "speech-remove", t("delete"))
         : `<div class="${cuda ? "sheet-foot" : "sheet-actions end"}"><button class="btn small danger" data-act="ask-speech-remove">${t("speechWhisperRemove")}</button></div>`) : "");
-    return sheetHead(t("speechName"), t("speechHint")) + engineChoice(S)
+    const live = liveAvailable() ? `<div class="live-offer">
+      <button class="btn small" data-act="live-setup">${t("liveSetup")}</button><span class="plan">${t("liveNew")}</span>
+    </div>` : "";
+    return sheetHead(t("speechName"), t("speechHint")) + live + engineChoice(S)
       + (tiny ? `<p class="sheet-note">${t("speechTinyHint")}</p>` + statusBlock(tinyInfo(S)) : whisper)
       + voiceControls(state.voice)
       + tinyRemove
@@ -1510,7 +1753,11 @@
 
   // Sheets in the same family share one window, so moving from "pick" to
   // "wait" does not replay the opening animation.
-  const sheetFamily = (s) => (["pick", "wait", "done", "error"].includes(s.view) ? "add" : s.view + ":" + (s.name || ""));
+  const sheetFamily = (s) => {
+    if (s.view === "speech" && state.voice?.live) return "live-session";
+    if (s.view === "speech" && s.mode) return "live-setup";
+    return ["pick", "wait", "done", "error"].includes(s.view) ? "add" : s.view + ":" + (s.name || "");
+  };
 
   function renderSheet() {
     const s = ui.sheet;
@@ -1521,7 +1768,11 @@
     }
     const family = sheetFamily(s);
     const sameView = $sheet.__family === family && $sheet.__view === s.view;
-    if (sameView && editing($sheet)) { pending = true; return; }
+    if (sameView && editing($sheet)) {
+      pending = true;
+      if (s.live) updateLive(s);
+      return;
+    }
     let html;
     switch (s.view) {
       case "account": html = accountSheet(s.name); break;
@@ -1544,6 +1795,10 @@
     $sheet.__family = family;
     $sheet.__view = s.view;
     swap(box, html);
+    if (family === "live-session") {
+      updateLive(s);
+      if (fresh) refreshLive(s);
+    }
     $app.inert = true;
     // A new sheet (or a new step of adding a subscription) takes focus itself,
     // so screen readers announce its title and Tab starts at its first control.
@@ -1657,6 +1912,31 @@
       case "local-quant": run(api("PATCH", "/local", { quant: el.dataset.quant })); break;
       case "ask-local-remove": ui.confirm = { type: "local-remove" }; reRender(); break;
       case "local-remove": ui.confirm = null; run(api("POST", "/local/remove", { format: state.local.format })); reRender(); break;
+      case "live-setup":
+        Object.assign(ui.sheet, { mode: "tiny", language: lang, port: "8000", consent: false });
+        renderSheet();
+        break;
+      case "live-back":
+        delete ui.sheet.mode;
+        delete ui.sheet.liveError;
+        renderSheet();
+        break;
+      case "live-start": {
+        const s = ui.sheet;
+        if (!s?.consent || s.starting || !liveAvailable() || liveBlocked(s.mode)) break;
+        if (s.mode === "mini" && !document.getElementById("live-port").reportValidity()) break;
+        s.starting = true;
+        s.consent = false;
+        delete s.liveError;
+        renderSheet();
+        try {
+          await api("POST", "/voice/live/start", { consent: true, mode: s.mode, language: s.language, port: s.mode === "mini" ? Number(s.port) : 8000 });
+        } catch (e) { s.liveError = e.message; }
+        s.starting = false;
+        if (s === ui.sheet) renderSheet();
+        break;
+      }
+      case "live-control": await liveControl(ui.sheet, el); break;
       case "voice-enable": run(api("POST", "/voice/enable")); break;
       case "voice-disable": run(api("POST", "/voice/disable")); break;
       case "voice-save": {
@@ -1768,6 +2048,18 @@
           throw error;
         }));
         break;
+      case "live-consent":
+        ui.sheet.consent = v;
+        renderSheet();
+        break;
+      case "live-mode":
+      case "live-language":
+        ui.sheet[el.dataset.change === "live-mode" ? "mode" : "language"] = v;
+        ui.sheet.consent = false;
+        delete ui.sheet.liveError;
+        el.blur();
+        renderSheet();
+        break;
       case "voice-model": {
         const field = el.dataset.id;
         delete ui.sheet.voiceSaveError;
@@ -1790,6 +2082,14 @@
 
   document.addEventListener("focusout", () => { if (pending) { pending = false; setTimeout(render, 0); } });
   document.addEventListener("input", (ev) => {
+    if (ev.target.id === "live-port") {
+      ui.sheet.port = ev.target.value;
+      ui.sheet.consent = false;
+      const consent = $sheet.querySelector('[data-change="live-consent"]');
+      if (consent) consent.checked = false;
+      $sheet.querySelector('[data-act="live-start"]').disabled = true;
+    }
+    if (ev.target.id === "live-edit" && ui.sheet?.edit) ui.sheet.edit.text = ev.target.value;
     if (ev.target.id === "paste-url" && ui.sheet) ui.sheet.pasteValue = ev.target.value;
     if (ev.target.id === "port-input") ui.portDraft = ev.target.value; // kept across live updates
   });
@@ -1803,6 +2103,12 @@
   // --- live state -----------------------------------------------------------------
   function applyState(s) {
     const firstState = !state;
+    if (ui.sheet?.view === "speech" && s.voice?.live !== state?.voice?.live) {
+      delete ui.sheet.live;
+      delete ui.sheet.edit;
+      delete ui.sheet.liveError;
+      ui.sheet.consent = false;
+    }
     state = s;
     if (state.local_context_setting === undefined) state.local_context_setting = s.local_context ?? 0;
     connected = true;

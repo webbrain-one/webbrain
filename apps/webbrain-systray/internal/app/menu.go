@@ -218,6 +218,9 @@ func voiceItems(s Snapshot, act MenuActions, enable func() error, disable func()
 	if s.Voice.Error != "" {
 		settings.Title = i18n.T(prefix + "issue")
 	}
+	if s.Voice.Live {
+		return []tray.Item{{Title: i18n.T("live_stop"), OnClick: disable}, settings}
+	}
 	if s.Voice.Enabled {
 		return []tray.Item{{Title: i18n.T(prefix + "stop"), OnClick: disable}, settings}
 	}
