@@ -207,16 +207,36 @@ function possibleDiscrepancies(excerpts) {
   return pairs;
 }
 
+const SUMMARY_SECTIONS = [
+  ['abstract', /\babstract\b/i, 0, 1000],
+  ['method', /\b(?:methods?|model architecture|methodology|approach)\s+[A-Z]/i, 40, 700],
+  ['results table', /\btable\s+\d+[.:]\s(?=.{0,800}\d+\.\d+\s+\d+\.\d+)/i, 50, 1200],
+  ['results prose', /\b(?:results|experiments)\s+\d+/i, 80, 1400],
+  ['discussion', /\b(?:limitations?|drawbacks?|disadvantages?|could be restricted|we leave|we plan to investigate)\b/i, 320, 570],
+  ['conclusion', /\bconclusions?\s+/i, 50, 800],
+];
+
+// Keep only locations measured by the reader. These events can be replayed
+// and compacted again, so never retain the excerpt text or an arbitrary label.
+export function validatedEvidencePages(data) {
+  const { name, result, evidencePages } = data || {};
+  if ((name !== 'read_pdf' && name !== 'read_page') || result?.success !== true
+      || result.error || Number(result.status) >= 400 || !Number.isSafeInteger(result.totalPages)
+      || !Array.isArray(evidencePages)) return [];
+  const pages = [];
+  for (const entry of evidencePages.slice(0, SUMMARY_SECTIONS.length)) {
+    const { page, label } = entry || {};
+    if (!Number.isSafeInteger(page) || page < 1 || page > result.totalPages
+        || !SUMMARY_SECTIONS.some(([kind]) => kind === label)
+        || pages.some(p => p.label === label)) continue;
+    pages.push({ page, label });
+  }
+  return pages;
+}
+
 function summaryPassages(pages) {
   const result = [];
-  for (const [label, pattern, before, after] of [
-    ['abstract', /\babstract\b/i, 0, 1000],
-    ['method', /\b(?:methods?|model architecture|methodology|approach)\s+[A-Z]/i, 40, 700],
-    ['results table', /\btable\s+\d+[.:]\s(?=.{0,800}\d+\.\d+\s+\d+\.\d+)/i, 50, 1200],
-    ['results prose', /\b(?:results|experiments)\s+\d+/i, 80, 1400],
-    ['discussion', /\b(?:limitations?|drawbacks?|disadvantages?|could be restricted|we leave|we plan to investigate)\b/i, 320, 570],
-    ['conclusion', /\bconclusions?\s+/i, 50, 800],
-  ]) {
+  for (const [label, pattern, before, after] of SUMMARY_SECTIONS) {
     const page = pages.find(p => pattern.test(p.text));
     if (page) result.push({ label, ...passage(page, page.text.search(pattern), before, after) });
   }
