@@ -1322,7 +1322,7 @@ export function normalizePlan(obj, opts = {}) {
   const steps = !questionWithReadScope && Array.isArray(obj.steps)
     ? obj.steps.slice(0, PLAN_STEP_LIMIT).map((step, i) => ({
       id: sanitizeText(step?.id || String(i + 1), 20) || String(i + 1),
-      action: sanitizeText(step?.action, 300),
+      action: sanitizeText(typeof step === 'string' ? step : step?.action, 300),
       tools: Array.isArray(step?.tools)
         ? step.tools.map((t) => sanitizeText(t, 40)).filter(Boolean).slice(0, PLAN_STEP_TOOL_LIMIT)
         : [],
