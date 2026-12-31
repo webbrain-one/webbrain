@@ -262,6 +262,21 @@ for (const browser of ['chrome', 'firefox']) {
   );
   assert.ok(providerIconUrl('voight').endsWith('/voight.svg'));
 
+  const builditomi = ADDITIONAL_PROVIDER_DEFAULTS.builditomi;
+  assert.equal(builditomi.type, 'openai', `${browser}: BuildItOmi must use the OpenAI-compatible adapter`);
+  assert.equal(builditomi.category, 'cloud');
+  assert.equal(builditomi.baseUrl, 'https://api.builditomi.com/v1', `${browser}: BuildItOmi endpoint changed`);
+  assert.equal(builditomi.model, 'arka-1.3-max');
+  assert.equal(builditomi.contextWindow, 262144);
+  assert.equal(builditomi.maxOutputTokens, 65536);
+  assert.equal(builditomi.enabled, false);
+  assert.equal(builditomi.apiKey, '');
+  assert.equal(builditomi.supportsVision, true);
+  assert.equal(builditomi.supportsTools, true);
+  assert.equal(builditomi.supportsAskStreaming, true);
+  assert.equal(builditomi.apiKeyUrl, 'https://arka.builditomi.com/keys');
+  assert.ok(providerIconUrl('builditomi').endsWith('/builditomi.svg'));
+
   const haryai = ADDITIONAL_PROVIDER_DEFAULTS.haryai;
   assert.equal(haryai.type, 'openai', `${browser}: HaryAI must use the OpenAI-compatible adapter`);
   assert.equal(haryai.category, 'router');
@@ -1030,6 +1045,25 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(voightRequests.at(-1).tool_choice, 'auto');
     assert.deepEqual(voightRequests.at(-1).tools, [morseTool]);
     assert.deepEqual(voightResult.toolCalls, [morseToolCall]);
+
+    await providers.updateProvider('builditomi', { apiKey: 'synthetic-builditomi-key' });
+    const builditomiProvider = providers.providers.get('builditomi');
+    const builditomiRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://api.builditomi.com/v1/chat/completions');
+      assert.equal(new Headers(options.headers).get('Authorization'), 'Bearer synthetic-builditomi-key');
+      const body = JSON.parse(options.body);
+      builditomiRequests.push(body);
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    const builditomiProbe = await providers.testProvider('builditomi');
+    assert.equal(builditomiProbe.ok, true, `${browser}: BuildItOmi connection probe must succeed`);
+    assert.equal(builditomiRequests.at(-1).model, 'arka-1.3-max');
+    const builditomiResult = await builditomiProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(builditomiRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(builditomiRequests.at(-1).tools, [morseTool]);
+    assert.deepEqual(builditomiResult.toolCalls, [morseToolCall]);
 
     await providers.updateProvider('haryai', { apiKey: 'synthetic-haryai-key' });
     const haryaiProvider = providers.providers.get('haryai');
