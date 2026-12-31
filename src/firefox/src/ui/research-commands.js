@@ -55,7 +55,7 @@ function literatureAction(flag, input) {
       LITERATURE_TASKS[kind], 'Merge preprint and published versions. Return fewer if necessary.',
       'Format each entry as [exact title](exact DOI URL) — first author et al. (year) — access. Give only the first author by name, adding et al. for coauthors. Use the record URL if DOI is absent.',
       'Check title, first author, year and DOI against the SAME record. If an OpenAlex record has a W-id but no authors, verify once at https://api.openalex.org/works/<W-id>?select=' + ABSTRACT_FIELDS + '. Mark unresolved authors unverified.',
-      'For Crossref results, link each exact title to the supplied DOI URL and label it metadata-only. Do not look up a W-id or infer findings from a title.',
+      'For Crossref results, link each exact title to the supplied DOI URL and label it metadata-only. Keep the published author order. In an author search, matched_author names the byline author that matches the query. Do not look up a W-id or infer findings from a title.',
       'Label each abstract_excerpt abstract-only and paraphrase only the contribution or result stated there. Keep metadata-only leads citation-only. A listed oa_url does not prove access.',
       'For deeper claims read primary HTML with fetch_url or research_url. For PDF-only leads suggest /paper. Never claim full text based on an abstract.',
       'Report publication years, indexes used and limitations of the search. Omit the search date unless explicitly provided by a tool. Never guess dates.',
