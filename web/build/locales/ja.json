@@ -337,6 +337,8 @@
   "faq.category.models": "モデルとローカル設定",
   "faq.category.browsers": "ブラウザーと日常的な使い方",
   "faq.category.safety": "安全性とプライバシー",
+  "faq.why_install_webbrain.q": "ChatGPT でブラウザー操作ができるのに、なぜ WebBrain をインストールするのですか？",
+  "faq.why_install_webbrain.a_html": "WebBrain はログイン済みのタブでそのまま作業できます。メールを読みながら、サイドバーで「候補日時をカレンダーと照らし合わせて、返信の下書きを作って」と頼めます。各手順を確認でき、いつでも停止できます。下書きはメール画面で見直してから自分で送信できます。 <a href=\"/blog/why-install-webbrain-if-you-use-chatgpt\" hreflang=\"en\">英語の使用例を見る</a>",
   "faq.alt_claude.q": "WebBrain は Claude のブラウザプラグインの無料代替ですか?",
   "faq.alt_claude.a_html": "はい。WebBrain は同様の AI ブラウザエージェント機能を提供します — ページを読み、データを抽出し、ボタンをクリックし、フォームを入力し、多段のワークフローを自動化します。Claude Pro のサブスクリプションが必要で Anthropic のモデルしか使えないプロプライエタリな Claude のプラグインと違い、WebBrain は完全無料・オープンソース (GPL-3.0-or-later ライセンス) で、ローカルマシン上で完全に動作するモデルも含め、複数の LLM プロバイダーに対応しています。",
   "faq.cloud_subscription.q": "WebBrain Compass のサブスクリプション料金はいくらですか？",

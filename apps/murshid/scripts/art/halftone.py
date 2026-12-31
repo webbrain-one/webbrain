@@ -4,7 +4,7 @@ paintings and photographs (listed, with their licences, in sources/README.md).
     pip install opencv-python-headless numpy pillow
     python scripts/art/halftone.py        (or: npm run art:pictures)
 
-Writes web/art/halftone/<slot>.webp: the hero, "The way" and the nine feature
+Writes web/art/halftone/<slot>.webp: the hero, "The way", Privacy and the nine feature
 cards. Each is a printer's dot screen whose dots grow with the light. The ink
 colour is written with the dot coverage as alpha, so the crimson and night
 grounds of the page show between the dots.
@@ -37,6 +37,7 @@ CRIMSON_INK = (42, 8, 12)
 SLOTS = {
     'hero': ('theologian-with-koran-osman-hamdi-1902.jpg', (0, 0, 1250, 1600), 1120, 100 / 128, 7.5),
     'way': ('dervish-vanmour-rijksmuseum-sk-a-2030.jpg', (0, 0, 1480, 2120), 1000, None, 6.5),
+    'privacy-young-woman-reading': ('young-woman-reading-osman-hamdi-1880.jpg', (0, 0, 1800, 1414), 1402, None, 6.5),
     'card-browse': ('public-scribe-osman-hamdi-1910.jpg', (0, 0, 1060, 662), 800, 16 / 10, 6.5),
     'card-ask': ('theologian-with-koran-osman-hamdi-1902.jpg', (0, 120, 960, 720), 800, 16 / 10, 6.5),
     'card-tray': ('dervishes-with-instruments-rijksmuseum-rp-f-00-6419.jpg', (520, 0, 1340, 512), 800, 16 / 10, 6.5),

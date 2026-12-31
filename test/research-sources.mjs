@@ -88,6 +88,9 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     page.setDefaultTimeout(4000);
     await page.route('https://panel.invalid/**', async route => {
       const path = new URL(route.request().url()).pathname.slice(1);
+      if (path === 'agent/paper-evidence.js') {
+        return route.fulfill({ contentType: 'text/javascript', body: await read(build, '../' + path) });
+      }
       if (!path) return route.fulfill({ contentType: 'text/html', body:
         '<link rel="stylesheet" href="page-actions.css"><div id="thread"><div id="answer"><div class="message-content"><p class="message-text">Result</p><div class="message-actions"></div></div></div></div>' });
       if (!/^[\w-]+\.(js|css)$/.test(path)) return route.abort();
@@ -106,6 +109,13 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       const log = (event, data) => trackResearchRead(answer, event, data, translate);
       log('tool_call', { name: 'read_page', args: {} });
       log('tool_result', { name: 'read_page', result: { text: 'An article' } });
+      // Upgrade an already-listed document without duplicating it on replay.
+      for (let i = 0; i < 2; i++) {
+        log('tool_call', { name: 'read_page', args: {} });
+        log('tool_result', { name: 'read_page', result: { success: true, totalPages: 10 },
+          evidencePages: [{ page: 1, label: 'abstract' }, { page: 8, label: 'results table' },
+            { page: 8, label: 'results prose' }, { page: 11, label: 'discussion' }] });
+      }
       for (const id of ['1', '2', '3']) {
         log('tool_call', { name: 'read_pdf', callId: id, args: { url: 'https://arxiv.org/pdf/1705.03122v' + id } });
       }
@@ -120,6 +130,13 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       for (let i = 0; i < 2; i++) log('tool_result', { name: 'fetch_url', result: { success: true }, openAlex: refs });
       thread.innerHTML = thread.innerHTML;
     }, refs);
+    const excerpts = page.locator('.paper-excerpts');
+    assert.equal(await excerpts.isVisible(), true);
+    assert.match(await excerpts.innerText(), /PDF excerpts/);
+    assert.deepEqual(await excerpts.locator('a').allTextContents(), ['abstract p. 1', 'results table, results prose p. 8']);
+    assert.deepEqual(await excerpts.locator('a').evaluateAll(links => links.map(a => a.href)), [
+      'https://arxiv.org/pdf/1706.03762v7#page=1', 'https://arxiv.org/pdf/1706.03762v7#page=8',
+    ]);
     const records = page.locator('details.research-sources.openalex');
     assert.match(await records.locator('summary').innerText(), /OpenAlex \(2\)/);
     await records.locator('summary').press('Enter');
@@ -136,6 +153,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await details.locator('[data-source-copy="bibtex"]').click();
     const [md, bibtex] = await page.evaluate(() => copies);
     assert.match(md, /1705\.03122v2/);
+    assert.doesNotMatch(md + bibtex, /#page=8/);
     assert.equal(bibtex.match(/@misc/g).length, 3);
     assert.doesNotMatch(md + bibtex, /secret|made-up|03122v1/);
   });

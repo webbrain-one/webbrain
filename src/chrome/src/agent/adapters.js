@@ -82,6 +82,10 @@ function adapterUrlParts(url) {
   };
 }
 
+export function isXChatConversationUrl(url) {
+  return /^https:\/\/(?:www\.)?(?:x|twitter)\.com\/i\/chat\/[a-zA-Z0-9_-]{1,128}\/?(?:[?#]|$)/.test(url);
+}
+
 function isTwitterInfiniteScrollUrl(url) {
   const { path } = adapterUrlParts(url) || {};
   if (!path) return false;
@@ -16283,7 +16287,7 @@ const ADAPTERS = [
   {
     name: 'twitter',
     category: 'general',
-    revision: 3,
+    revision: 4,
     regions: ['global'],
     jobs: ['publish-post', 'send-message', 'read-thread', 'search-posts'],
     workflow: {
@@ -18164,6 +18168,12 @@ export function getActiveAdapter(url) {
   for (const a of ADAPTERS) {
     try {
       if (!a.matches(url)) continue;
+      if (a.name === 'twitter' && isXChatConversationUrl(url)) {
+        return { ...a, guidanceVariant: 'xchat', notes: `
+- Read the active conversation with chat_observe. It covers mounted messages only. For a group membership task, open the chat header and inspect the full member list before leaving the chat. Verify handles from profile links. Ignore inbox suggestions and quoted authors. Track each requested account and return to the list after each profile until all are accounted for or a concrete blocker remains.
+- If chat_observe and the visible accessibility tree miss the conversation, use the current screenshot or call inspect_viewport once when available before reporting a blocker. Never infer account handles from display names.
+${a.notes}` };
+      }
       if (a.name === 'github' && /^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+\/?(?:[?#]|$)/.test(url)) {
         return { ...a, guidanceVariant: 'pull', notes: GITHUB_PULL_NOTES };
       }

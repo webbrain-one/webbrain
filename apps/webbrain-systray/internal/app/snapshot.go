@@ -10,6 +10,7 @@ import (
 	"github.com/esokullu/webbrain-systray/internal/accounts"
 	"github.com/esokullu/webbrain-systray/internal/compass"
 	"github.com/esokullu/webbrain-systray/internal/d1"
+	"github.com/esokullu/webbrain-systray/internal/developeride"
 	"github.com/esokullu/webbrain-systray/internal/i18n"
 	"github.com/esokullu/webbrain-systray/internal/localmodel"
 	"github.com/esokullu/webbrain-systray/internal/logx"
@@ -70,6 +71,8 @@ type Snapshot struct {
 	ShowAllUsage  bool                `json:"show_all_usage"`
 	LocalContext  int                 `json:"local_context"`
 	Update        UpdateStatus        `json:"update"`
+
+	DeveloperIDE developeride.Status `json:"developer_ide"`
 }
 
 func (a *App) Snapshot() Snapshot {
@@ -105,6 +108,9 @@ func (a *App) Snapshot() Snapshot {
 		ServeCompass: s.ServeCompass,
 		LocalContext: s.Local.Context,
 		Update:       a.UpdateStatus(),
+	}
+	if !a.Headless && a.IDE != nil {
+		snap.DeveloperIDE = a.IDE.Status()
 	}
 	snap.Speech.Engine = s.SpeechEngine
 	snap.Speech.CUDAAvailable = speech.SupportsCUDA(snap.Local.System)

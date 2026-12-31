@@ -337,6 +337,8 @@
   "faq.category.models": "Model û sazkirina herêmî",
   "faq.category.browsers": "Gerok û bikaranîna rojane",
   "faq.category.safety": "Ewlehî û nepenîtî",
+  "faq.why_install_webbrain.q": "Ger ChatGPT jixwe dikare di gerokê de karan bike, çima ez WebBrain saz bikim?",
+  "faq.why_install_webbrain.a_html": "WebBrain di wan hilpekînan de dixebite ku tu berê tê de ketiyî hesabê xwe. Dema ku tu e-nameyekê dixwînî, ji panela kêlekê ji WebBrain bixwaze ku demên pêşniyarkirî yên civînê bi salnameya te re bide ber hev û pêşnivîsa bersivê amade bike. Tu dikarî her gavê bişopînî, her dem kar rawestînî û berî ku tu bersivê bişînî, pêşnivîsê di e-nameya xwe de kontrol bikî. <a href=\"/blog/why-install-webbrain-if-you-use-chatgpt\" hreflang=\"en\">Mînakê bi îngilîzî bibîne</a>",
   "faq.alt_claude.q": "Ma WebBrain alternatîfek belaş e ji bo pêveka geroka Claude?",
   "faq.alt_claude.a_html": "Erê. WebBrain şiyanên nûnerê geroka AI yên wekhev pêşkêş dike — xwendina rûpelan, derxistina daneyan, klîkkirina bişkokan, dagirtina forman û otomasyona karên pir-gavî. Berevajî pêveka gerokê ya taybet a Claude ku abonetiyek Claude Pro hewce dike û tenê bi modelên Anthropic re dixebite, WebBrain bi tevahî belaş e, çavkanî-vekirî ye (lîsansa GPL-3.0-or-later) û gelek pêşkêşkerên LLM piştgirî dike tevî modelên herêmî yên ku bi tevahî li ser cîhaza te dixebitin.",
   "faq.cloud_subscription.q": "Abonetiya WebBrain Compass çiqas e?",

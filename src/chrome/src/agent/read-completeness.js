@@ -462,6 +462,7 @@ function accessibilityTreeState(state, args, result) {
 export function recordReadCompleteness(state, toolName, args = {}, result = null) {
   const current = state || createReadCompletenessState();
   if (!current.required || current.complete) return current;
+  if (current.adapterName === 'twitter' && result?.xChatTranscriptMissing) return current;
   if (toolName === 'get_accessibility_tree') return accessibilityTreeState(current, args, result);
   return current;
 }

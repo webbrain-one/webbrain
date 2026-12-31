@@ -217,6 +217,32 @@ for (const browser of ['chrome', 'firefox']) {
   );
   assert.ok(providerIconUrl('flatkey').endsWith('/flatkey.svg'));
 
+  const trustedrouter = ADDITIONAL_PROVIDER_DEFAULTS.trustedrouter;
+  assert.equal(trustedrouter.type, 'openai', `${browser}: TrustedRouter must use the OpenAI-compatible adapter`);
+  assert.equal(trustedrouter.category, 'router');
+  assert.equal(trustedrouter.baseUrl, 'https://api.trustedrouter.com/v1', `${browser}: TrustedRouter endpoint changed`);
+  assert.equal(trustedrouter.model, 'trustedrouter/zdr', `${browser}: TrustedRouter must default to zero-retention routing`);
+  assert.equal(trustedrouter.contextWindow, 1048576);
+  assert.equal(trustedrouter.enabled, false);
+  assert.equal(trustedrouter.apiKey, '');
+  assert.equal(trustedrouter.supportsVision, true);
+  assert.equal(trustedrouter.supportsTools, true);
+  assert.equal(trustedrouter.supportsAskStreaming, true);
+  assert.equal(trustedrouter.supportsStreamUsageOptions, false);
+  assert.equal(trustedrouter.apiKeyUrl, 'https://trustedrouter.com/console/api-keys');
+  assert.deepEqual(
+    ADDITIONAL_PROVIDER_UI.trustedrouter.suggestions,
+    [
+      'trustedrouter/zdr',
+      'trustedrouter/e2e',
+      'trustedrouter/auto',
+      'z-ai/glm-5.3-flash',
+      'moonshotai/kimi-k3.1-pro',
+      'anthropic/claude-haiku-5.5',
+    ],
+  );
+  assert.ok(providerIconUrl('trustedrouter').endsWith('/trustedrouter.svg'));
+
   const voight = ADDITIONAL_PROVIDER_DEFAULTS.voight;
   assert.equal(voight.type, 'openai', `${browser}: Voight must use the OpenAI-compatible adapter`);
   assert.equal(voight.category, 'router');
@@ -420,6 +446,7 @@ for (const browser of ['chrome', 'firefox']) {
     pathToFileURL(path.join(prefix, 'providers', 'provider-categories.js')).href
   );
   assert.deepEqual(providerCategories('nearai', ADDITIONAL_PROVIDER_DEFAULTS.nearai), ['router', 'private', 'uncensored']);
+  assert.deepEqual(providerCategories('trustedrouter', ADDITIONAL_PROVIDER_DEFAULTS.trustedrouter), ['router', 'private']);
   assert.deepEqual(providerCategories('venice', ADDITIONAL_PROVIDER_DEFAULTS.venice), ['router', 'private', 'uncensored']);
   assert.deepEqual(providerCategories('abliteration', ADDITIONAL_PROVIDER_DEFAULTS.abliteration), ['cloud', 'uncensored']);
   assert.deepEqual(providerCategories('privatemode-ai', ADDITIONAL_PROVIDER_DEFAULTS['privatemode-ai']), ['local', 'private']);
@@ -601,6 +628,21 @@ for (const browser of ['chrome', 'firefox']) {
       assert.equal(providers.providers.get('flatkey').supportsVision, vision, `${browser}: resolve Flatkey vision for ${model}`);
     }
     await providers.updateProvider('flatkey', { model: flatkeyCard.model });
+    const trustedrouterCard = providers.providers.get('trustedrouter');
+    assert.equal(trustedrouterCard.supportsVision, false, `${browser}: TrustedRouter's default model keeps vision off`);
+    for (const [model, vision] of [
+      [trustedrouterCard.model, false],
+      ['trustedrouter/e2e', false],
+      ['deepseek/deepseek-v4.1-flash-1214', false],
+      ['trustedrouter/auto', true],
+      ['z-ai/glm-5.3-flash', true],
+      ['moonshotai/kimi-k3.1-pro', true],
+      ['anthropic/claude-haiku-5.5', true],
+    ]) {
+      await providers.updateProvider('trustedrouter', { apiKey: 'synthetic-trustedrouter-key', model });
+      assert.equal(providers.providers.get('trustedrouter').supportsVision, vision, `${browser}: resolve TrustedRouter vision for ${model}`);
+    }
+    await providers.updateProvider('trustedrouter', { model: trustedrouterCard.model });
     const voightCard = providers.providers.get('voight');
     assert.equal(voightCard.supportsVision, true, `${browser}: Voight's default model supports images`);
     for (const [model, vision] of [
@@ -934,6 +976,40 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(flatkeyRequests.at(-1).tool_choice, 'auto');
     assert.deepEqual(flatkeyRequests.at(-1).tools, [morseTool]);
     assert.deepEqual(flatkeyResult.toolCalls, [morseToolCall]);
+
+    await providers.updateProvider('trustedrouter', { apiKey: 'synthetic-trustedrouter-key' });
+    const trustedrouterProvider = providers.providers.get('trustedrouter');
+    const trustedrouterRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://api.trustedrouter.com/v1/chat/completions');
+      const headers = new Headers(options.headers);
+      assert.equal(headers.get('Authorization'), 'Bearer synthetic-trustedrouter-key');
+      assert.equal(headers.get('X-Title'), 'WebBrain');
+      assert.equal(headers.get('HTTP-Referer'), null);
+      const body = JSON.parse(options.body);
+      trustedrouterRequests.push(body);
+      if (body.stream) {
+        return new Response('data: {"choices":[{"delta":{"content":"Ready"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n', {
+          headers: { 'Content-Type': 'text/event-stream' },
+        });
+      }
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    const trustedrouterProbe = await providers.testProvider('trustedrouter');
+    assert.equal(trustedrouterProbe.ok, true, `${browser}: TrustedRouter connection probe must succeed`);
+    assert.equal(trustedrouterRequests.at(-1).model, 'trustedrouter/zdr');
+    assert.equal(trustedrouterRequests.at(-1).max_tokens, 48);
+    const trustedrouterResult = await trustedrouterProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(trustedrouterRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(trustedrouterRequests.at(-1).tools, [morseTool]);
+    assert.deepEqual(trustedrouterResult.toolCalls, [morseToolCall]);
+    const trustedrouterChunks = [];
+    for await (const chunk of trustedrouterProvider.chatStream(morseMessages)) {
+      if (chunk.type === 'text') trustedrouterChunks.push(chunk.content);
+    }
+    assert.equal(trustedrouterRequests.at(-1).stream, true);
+    assert.equal(trustedrouterChunks.join(''), 'Ready');
 
     await providers.updateProvider('voight', { apiKey: 'synthetic-voight-key' });
     const voightProvider = providers.providers.get('voight');

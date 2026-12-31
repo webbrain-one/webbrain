@@ -1008,7 +1008,7 @@ export function paperActionForCommand(url, id) {
   const useExcerpts = (id === 'summarize-paper' || id === 'paper-verify') &&
     paper.kind === 'arxiv' && !paper.alphaXiv;
   addPaperActions(actions, paper, useExcerpts
-    ? `Read-only Ask. Use the existing read_page or selection and page-numbered PDF excerpts. Only if evidence is missing, use read_pdf on ${paper.pdfUrl} and follow continuationArgs as needed. Answer directly in text when ready.`
+    ? `Read-only Ask. Use the existing read_page or selection and page-numbered PDF excerpts. Only if evidence is missing, use read_pdf on ${paper.pdfUrl}. Answer directly in text when ready.`
     : paperReadSteps(paper));
   const action = actions.find(item => item.id === id);
   if (!action) return null;
@@ -1021,12 +1021,16 @@ export function paperActionForCommand(url, id) {
       'Check the prose even when the table and abstract agree. PDF math can insert spaces around a decimal point. ' +
       'For the same method and task under matching conditions, explicitly flag any differing values as a discrepancy. Never guess which is correct or fill blank cells. ' +
       'Leave out baseline scores, unrelated costs, rankings and margin calculations. Only attribute limitations to the authors when you can quote their words. ' +
-      'If you used excerpts, describe the access as partial and say when a limitation was not found in the excerpts.';
+      'If you used excerpts, describe the access as partial and say when a limitation was not found in the excerpts. ' +
+      'Cite each result inline with its PDF page. Omit tool names and reading steps.';
   }
   if (!detected) {
     action.prompt = 'First identify the document from the tab. Keep unpublished names, private URLs and draft text out of remote searches. ' + action.prompt;
   }
-  if (!action.group) action.prompt += ' ' + RESEARCH_EVIDENCE;
+  if (useExcerpts && id === 'summarize-paper') {
+    action.prompt += ' Link directly to the version read. For PDF excerpts, end with this source line, filling in the version and actual pages used: ' +
+      '"[version](PDF URL) — partial (PDF excerpts only), pp. …". For abstract-only or metadata access, say so. Flag missing evidence. Never invent details.';
+  } else if (!action.group) action.prompt += ' ' + RESEARCH_EVIDENCE;
   return withSourceQuotes(action);
 }
 

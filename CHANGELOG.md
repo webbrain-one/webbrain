@@ -9,10 +9,13 @@ This changelog was generated from the repository Git history and release tags. V
 ### Added
 
 - The first-launch onboarding wizard gains an optional step that downloads WebBrain's on-device models: **D1**, the decision model, and — in Chrome, Edge and other Chromium browsers — **WebBrain VL 2 450M**, the visual model. One click starts the download and is your consent; the download runs in the background and continues after the wizard is closed, with pause and resume on the card. Chrome and Firefox.
+- New provider card in Settings → Models → LLM: **TrustedRouter** (`https://api.trustedrouter.com/v1`), an OpenAI-compatible gateway that runs on attested hardware, listed under **Router** and **Private**. It defaults to `trustedrouter/zdr`, which only uses providers with a zero-data-retention policy. WebBrain skips screenshots for the default model and sends them to suggestions such as `z-ai/glm-5.3-flash`. Settings → Models → LLM now lists 172 built-in providers on Chromium and 171 on Firefox. Chrome and Firefox.
 
 ### Fixed
 
+- `fetch_url`, `read_page_source` and `read_downloaded_file` decode text by its declared charset (byte order mark, `Content-Type`, `<meta>` or XML declaration) instead of always as UTF-8. Pages in windows-1256, windows-1251, Shift_JIS, GBK and similar charsets reached the model as replacement characters. Chrome and Firefox.
 - The MartLLM card no longer attaches screenshots to `deepseek/deepseek-v4-flash`, which MartLLM's model list marks as text-only, and its API key link opens MartLLM's key page instead of the docs. Chrome and Firefox.
+- A video being made with OpenRouter, Comfy Router or Atlas Cloud is no longer lost when one read of its status or result fails for a passing reason, such as a dropped connection or HTTP 503. In a video made of scenes, that clip was submitted, and paid for, a second time. WebBrain now tries the read again, as it already did with fal.ai. Chrome and Firefox.
 
 ## [58.3.0] - 2026-12-30
 

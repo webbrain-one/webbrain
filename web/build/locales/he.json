@@ -337,6 +337,8 @@
   "faq.category.models": "מודלים והגדרה מקומית",
   "faq.category.browsers": "דפדפנים ושימוש יומיומי",
   "faq.category.safety": "אבטחה ופרטיות",
+  "faq.why_install_webbrain.q": "אם ChatGPT כבר יכול לבצע משימות בדפדפן, למה להתקין את WebBrain?",
+  "faq.why_install_webbrain.a_html": "WebBrain עובד בכרטיסיות שבהן כבר נכנסת לחשבונות שלך. בזמן קריאת הודעת דוא״ל אפשר לבקש ממנו דרך סרגל הצד להשוות את המועדים המוצעים לפגישה עם היומן שלך ולהכין טיוטת תשובה. אפשר לעקוב אחרי כל שלב, לעצור בכל רגע ולעבור על הטיוטה בתיבת הדואר לפני השליחה. <a href=\"/blog/why-install-webbrain-if-you-use-chatgpt\" hreflang=\"en\">לדוגמה באנגלית</a>",
   "faq.alt_claude.q": "האם WebBrain הוא חלופה חינמית לתוסף הדפדפן של Claude?",
   "faq.alt_claude.a_html": "כן. WebBrain מספק יכולות דומות של סוכן דפדפן חכם — קריאת דפים, חליצת נתונים, לחיצה על כפתורים, מילוי טפסים ואוטמט תהליכי עבודה מרובים שלבים. בניגוד לתוסף המסחרי של Claude שדורש מינוי Claude Pro ועובד רק עם מודלי Anthropic, WebBrain הוא בחינם לחלוטין, קוד פתוח (רישיון GPL-3.0-or-later) ותומך בספקי LLM רבים כולל מודלים מקומיים שפועלים לחלוטין על המכשיר שלך.",
   "faq.cloud_subscription.q": "כמה עולה מינוי WebBrain Compass?",

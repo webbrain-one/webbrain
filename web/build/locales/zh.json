@@ -337,6 +337,8 @@
   "faq.category.models": "模型与本地设置",
   "faq.category.browsers": "浏览器与日常使用",
   "faq.category.safety": "安全与隐私",
+  "faq.why_install_webbrain.q": "ChatGPT 已经能在浏览器里完成任务了，为什么还要安装 WebBrain？",
+  "faq.why_install_webbrain.a_html": "WebBrain 可以直接在你已登录的标签页中工作。阅读邮件时，你可以在侧边栏让它对照日历查看邮件里提议的会议时间，再起草一封回复。你可以查看每一步，随时叫停，最后在邮箱里核对草稿并亲自发送。 <a href=\"/blog/why-install-webbrain-if-you-use-chatgpt\" hreflang=\"en\">查看英文示例</a>",
   "faq.alt_claude.q": "WebBrain 是 Claude 浏览器插件的免费替代品吗?",
   "faq.alt_claude.a_html": "是的。WebBrain 提供类似的 AI 浏览器代理能力 —— 阅读页面、提取数据、点击按钮、填写表单并自动化多步骤工作流。与需要 Claude Pro 订阅且仅支持 Anthropic 模型的专有 Claude 插件不同,WebBrain 完全免费、开源(GPL-3.0-or-later 许可),并支持多个 LLM 提供商,包括完全在你的机器上运行的本地模型。",
   "faq.cloud_subscription.q": "WebBrain Compass 订阅多少钱？",

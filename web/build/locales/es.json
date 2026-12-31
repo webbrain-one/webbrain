@@ -337,6 +337,8 @@
   "faq.category.models": "Modelos y configuración local",
   "faq.category.browsers": "Navegadores y uso diario",
   "faq.category.safety": "Seguridad y privacidad",
+  "faq.why_install_webbrain.q": "Si ChatGPT ya puede hacer tareas en el navegador, ¿para qué instalar WebBrain?",
+  "faq.why_install_webbrain.a_html": "WebBrain trabaja en las pestañas donde ya has iniciado sesión. Mientras lees un correo, pídele desde el panel lateral que compare los horarios propuestos con tu calendario y redacte una respuesta. Puedes seguir cada paso, detener la tarea en cualquier momento y revisar el borrador en tu correo antes de enviarlo. <a href=\"/blog/why-install-webbrain-if-you-use-chatgpt\" hreflang=\"en\">Ver el ejemplo en inglés</a>",
   "faq.alt_claude.q": "¿Es WebBrain una alternativa gratuita al plugin de navegador de Claude?",
   "faq.alt_claude.a_html": "Sí. WebBrain ofrece capacidades de agente de navegador con IA similares: leer páginas, extraer datos, hacer clic, rellenar formularios y automatizar flujos de varios pasos. A diferencia del plugin propietario de Claude, que requiere una suscripción a Claude Pro y solo funciona con los modelos de Anthropic, WebBrain es totalmente gratuito, de código abierto (licencia GPL-3.0-or-later) y admite varios proveedores de LLM incluidos modelos locales que se ejecutan íntegramente en tu máquina.",
   "faq.cloud_subscription.q": "¿Cuánto cuesta una suscripción a WebBrain Compass?",

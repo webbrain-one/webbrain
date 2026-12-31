@@ -30,6 +30,12 @@
   const isMacPlatform = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
   const VOICE_SHORTCUT_HINT = isMacPlatform ? '⌃⇧Space' : 'Ctrl+Shift+Space';
   const VOICE_PUSH_TO_TALK_HOLD_MS = 350;
+  const runtimeId = api.runtime.id;
+  function contextExpired() {
+    try { return !!runtimeId && api.runtime.id !== runtimeId; }
+    catch { return true; }
+  }
+
   let host = null;
   let shadow = null;
   let rootEl = null;
@@ -2747,6 +2753,12 @@
   function startHostAttachObserver() {
     if (hostAttachObserver || !document.documentElement) return;
     hostAttachObserver = new MutationObserver(() => {
+      if (contextExpired()) {
+        stopHostAttachObserver();
+        stopHostThemeObserver();
+        brainAnim?.stop();
+        return;
+      }
       if (host && !host.isConnected && hostLayerNeeded()) showHostLayer();
     });
     hostAttachObserver.observe(document.documentElement, { childList: true });
@@ -2841,7 +2853,10 @@
         if (commandText && draftInput && !draftInput.value) draftInput.value = commandText;
         if (res?.manualRequired) showSidebarGestureHint();
         else if (activeDraftInput()) {
-          showDictationBar({ mode: 'error', text: res?.error || 'Could not open the side panel.', autoHideMs: 5200 });
+          const text = contextExpired() || /extension context invalidated/i.test(res?.error || '')
+            ? 'WebBrain restarted. Reopen Float from the toolbar and try again.'
+            : res?.error || 'Could not open the side panel.';
+          showDictationBar({ mode: 'error', text, autoHideMs: 5200 });
           focusNoScroll(activeDraftInput());
         }
         return;
@@ -5622,6 +5637,24 @@
     }
   }
 
+  function appendExcerptLinks(parent, url, excerpts) {
+    const pages = new Map();
+    for (const entry of excerpts.slice(0, 6)) {
+      const { page, label } = entry || {};
+      if (!Number.isSafeInteger(page) || page < 1
+          || !['abstract', 'method', 'results table', 'results prose', 'discussion', 'conclusion'].includes(label)) continue;
+      if (!pages.has(page)) pages.set(page, new Set());
+      pages.get(page).add(label);
+    }
+    if (!pages.size) return;
+    const line = element('div', 'wb-research-sources wb-paper-excerpts', 'PDF excerpts');
+    for (const [page, labels] of pages) {
+      line.append(' · ');
+      appendWebLink(line, [...labels].join(', ') + ' p. ' + page, url.href + '#page=' + page);
+    }
+    parent.appendChild(line);
+  }
+
   function appendResearchSources(parent, sources) {
     if (!Array.isArray(sources) || !sources.length) return;
     const list = document.createElement('ol');
@@ -5652,6 +5685,9 @@
         if (row.title) item.append(row.title + ' — ');
       }
       appendWebLink(item, url.href.replace(/^https?:\/\//i, ''), url.href);
+      if (!row.access && !url.hash && Array.isArray(row.evidencePages)) {
+        appendExcerptLinks(parent, url, row.evidencePages);
+      }
       if (row.access) item.append(' (' + row.access + ')');
       (row.access ? references : list).appendChild(item);
     }
@@ -5764,7 +5800,7 @@
     }
   }
 
-  function setStage(next) {
+  function setStage(next, { focus = true } = {}) {
     submitAfterRead = null;
     ensureSurface();
     clearTimeout(hideHostTimer);
@@ -5822,10 +5858,12 @@
       mountDictationBarForStage();
       renderAttachmentChips();
       void refreshSuggestedActions();
-      focusNoScroll(ui.barInput);
-      requestAnimationFrame(() => {
-        if (stage === 'bar') focusNoScroll(ui.barInput);
-      });
+      if (focus) {
+        focusNoScroll(ui.barInput);
+        requestAnimationFrame(() => {
+          if (stage === 'bar') focusNoScroll(ui.barInput);
+        });
+      }
     } else if (next === 'thinking') {
       ui.thinkingHandoff.textContent = 'View chat';
       brainAnim?.start();
@@ -6178,6 +6216,7 @@
   // AND Shadow DOM key containment so host-page shortcuts never hijack typing.
   for (const evtType of ['keydown', 'keyup', 'keypress']) {
     window.addEventListener(evtType, (e) => {
+      if (contextExpired()) return;
       if (evtType === 'keydown' && isVoiceShortcutChord(e)) {
         if (!inPageOverlayEnabledPref || !voiceInputEnabledPref || stage === 'thinking') return;
         e.preventDefault();
@@ -6352,6 +6391,7 @@
       hiddenForToolUse = false;
       if (stage === 'idle' && activeRequestId) showActiveConversation();
       else if (stage === 'idle') setStage('bar');
+      else if (msg.openOnly && (stage === 'bar' || stage === 'overlay')) focusNoScroll(activeDraftInput());
       else if (stage === 'overlay' && activeRequestId) retractInlineToThinking('Working…');
       else if (stage === 'bar' || stage === 'overlay') setStage('idle');
       else if (stage === 'thinking') showActiveConversation();
@@ -6405,6 +6445,41 @@
       return false;
     }
   });
+
+  // A new isolated world can inherit the previous extension's DOM. Copy only
+  // editable text, never commands or actions, and keep it inside closed roots.
+  async function replaceStaleOverlay() {
+    const previous = document.querySelector('div#webbrain-overlay-host[data-webbrain-overlay-host="true"]');
+    if (!previous) return;
+    // Wait for the saved preference before reopening anything.
+    try {
+      const prefs = await api.storage?.local?.get('inPageOverlayEnabled');
+      if (prefs?.inPageOverlayEnabled === false) inPageOverlayEnabledPref = false;
+    } catch { /* Use the preference loaded at startup. */ }
+    let oldShadow;
+    try {
+      oldShadow = api.dom?.openOrClosedShadowRoot?.(previous) || previous.openOrClosedShadowRoot;
+    } catch { /* Closed shadow access is unavailable on some browsers. */ }
+    const oldStage = oldShadow?.querySelector('.wb-root')?.getAttribute('data-stage');
+    const visible = oldStage ? oldStage === 'bar' || oldStage === 'overlay'
+      : previous.getAttribute('aria-hidden') === 'false';
+    const selector = oldStage === 'overlay' ? '.wb-followup-row input[type="text"]' : '.wb-bar-input';
+    const draft = oldShadow?.querySelector(selector)?.value || '';
+    const focused = document.activeElement === previous;
+
+    // Older builds can reattach a removed host via their MutationObserver.
+    previous.inert = true;
+    previous.style.setProperty('opacity', '0', 'important');
+    previous.removeAttribute('id');
+    previous.removeAttribute('data-webbrain-overlay-host');
+    previous.remove();
+    if (!inPageOverlayEnabledPref || (!visible && !draft)) return;
+    ensureSurface();
+    if (!ui.barInput.value) ui.barInput.value = draft;
+    if (visible && stage === 'idle') setStage('bar', { focus: focused });
+  }
+
+  void replaceStaleOverlay();
 
   // On page load (e.g. after navigation during an Act run), restore active overlay state if any.
   sendBg({ type: 'WB_OVERLAY_GET_STATE' }).then((state) => {

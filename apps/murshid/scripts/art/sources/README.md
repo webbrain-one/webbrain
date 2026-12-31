@@ -20,6 +20,12 @@ images listed below (downloaded 2026-12-18).
   (original 3508 × 2942). Crop 560, 0, 1810, 1600.
 - **Licence:** public domain. Commons tags: `PD-Art`, `PD-old-100-expired`.
 
+## young-woman-reading-osman-hamdi-1880.jpg
+
+- **What:** *Young Woman Reading* by Osman Hamdi Bey (c. 1880), used in Privacy.
+- **From:** <https://artvee.com/dl/young-woman-reading-3/> (1800 × 1414).
+- **Licence:** public domain.
+
 ## dervish-vanmour-rijksmuseum-sk-a-2030.jpg
 
 - **What:** *A Dervish* (*Een derwisj*): a Mevlevi dervish in a white robe,

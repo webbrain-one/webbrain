@@ -147,6 +147,13 @@ For headline numbers, `/paper` asks the model to compare the results text,
 table and abstract under the same conditions. If the values differ, the
 summary should give each value and its page so you can check the source.
 
+When WebBrain extracts sections from an arXiv PDF, **PDF excerpts** links
+each section to its physical PDF page in floating chat and the side panel.
+Sections on the same page share a link. These links come from the PDF
+reader and remain available when the model omits page numbers. The list
+shows the excerpts supplied to the model. It does not certify a full read
+or verify the model’s interpretation.
+
 For `--compare` and `--audit`, use a public HTTP or HTTPS link. Remove
 credentials, tracking parameters and temporary access tokens. Keep identifiers
 that select the paper, such as an OpenReview forum ID.

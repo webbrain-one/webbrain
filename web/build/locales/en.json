@@ -337,6 +337,8 @@
   "faq.category.models": "Models and local setup",
   "faq.category.browsers": "Browsers and everyday use",
   "faq.category.safety": "Safety and privacy",
+  "faq.why_install_webbrain.q": "Why install WebBrain if ChatGPT can already do browser tasks?",
+  "faq.why_install_webbrain.a_html": "WebBrain works in the tabs where you’re already signed in. With an email open, ask the sidebar to check the proposed meeting times against your calendar and draft a reply. You can watch each step, stop at any time, and review the draft in your inbox before sending it yourself. <a href=\"/blog/why-install-webbrain-if-you-use-chatgpt\">See the example</a>",
   "faq.alt_claude.q": "Is WebBrain a free alternative to Claude's browser plugin?",
   "faq.alt_claude.a_html": "Yes. WebBrain provides similar AI browser agent capabilities — reading pages, extracting data, clicking buttons, filling forms, and automating multi-step workflows. Unlike Claude's proprietary browser plugin which requires a Claude Pro subscription and only works with Anthropic's models, WebBrain is completely free, open-source (GPL-3.0-or-later license), and supports multiple LLM providers including local models that run entirely on your machine.",
   "faq.cloud_subscription.q": "How much is a WebBrain Compass subscription?",
