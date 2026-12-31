@@ -44,6 +44,10 @@
       "en": "Docs",
       "fa": "مستندات"
     },
+    "nav.os": {
+      "en": "Murshid OS",
+      "fa": "Murshid OS"
+    },
     "nav.github": {
       "en": "Murshid on GitHub",
       "fa": "Murshid در GitHub"
@@ -471,6 +475,10 @@
     "footer.arc": {
       "en": "For Arc users",
       "fa": "برای کاربران <span lang=\"en\">Arc</span>"
+    },
+    "footer.os": {
+      "en": "Murshid OS",
+      "fa": "Murshid OS"
     },
     "footer.docs": {
       "en": "Docs &amp; MCP",

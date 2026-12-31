@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en" data-hero="yellow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murshid OS — a minimal live Linux with Murshid, Hermes and Pi</title>
+<meta name="description" content="Murshid OS is a minimal Linux distribution that boots straight into the Murshid browser on Salik Desktop, with Hermes, Pi, Pi Web and WebBrain Companion ready. Live only, built for developers, open source.">
+<meta name="theme-color" content="#e2aa3a">
+<script>
+  try {
+    if (localStorage.getItem('murshid-hero') === 'red') {
+      document.documentElement.dataset.hero = 'red';
+      document.querySelector('meta[name="theme-color"]').content = '#9e1b2b';
+    }
+  } catch {}
+</script>
+<meta property="og:title" content="Murshid OS — a minimal live Linux that boots into the guide">
+<meta property="og:description" content="A minimal Linux that comes with the Murshid browser on Salik Desktop, plus Hermes, Pi, Pi Web and WebBrain Companion. Live only. Built for developers.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Murshid">
+<meta property="og:url" content="https://murshid.one/os/">
+<meta property="og:image" content="https://murshid.one/art/murshid-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://murshid.one/os/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .55 0"/>
+    </filter>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="../" aria-label="Murshid home">
+    <img src="../art/murshid-icon.svg" alt="" width="34" height="34">
+    <span lang="en">Murshid</span>
+    <span class="badge" title="Murshid OS is a development preview">OS 0.1</span>
+  </a>
+  <div class="nav-end">
+    <a class="nav-link" href="../arc/">For Arc users</a>
+    <a class="nav-link" href="../docs/">Docs</a>
+    <a class="nav-link" href="./" aria-current="page"><span lang="en">Murshid OS</span></a>
+    <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="Murshid on GitHub"><svg><use href="#i-github"/></svg></a>
+    <a class="button small" href="../#get"><span>Get Murshid</span></a>
+    <details class="lang" data-lang>
+      <summary aria-label="Language: English"><svg><use href="#i-globe"/></svg><span lang="en" data-lang-code>EN</span></summary>
+      <ul>
+        <li><a href="./" hreflang="en" lang="en" aria-current="page">English</a></li>
+        <li><a href="../tr/arc/" hreflang="tr" lang="tr">Türkçe</a></li>
+        <li><a href="../ar/arc/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li>
+        <li><a href="../fa/arc/" hreflang="fa" lang="fa" dir="rtl">فارسی</a></li>
+        <li><a href="../hi/arc/" hreflang="hi" lang="hi">हिन्दी</a></li>
+        <li><a href="../az/arc/" hreflang="az" lang="az">Azərbaycanca</a></li>
+        <li><a href="../he/arc/" hreflang="he" lang="he" dir="rtl">עברית</a></li>
+        <li><a href="../el/arc/" hreflang="el" lang="el">Ελληνικά</a></li>
+        <li><a href="../ru/arc/" hreflang="ru" lang="ru">Русский</a></li>
+        <li><a href="../uk/arc/" hreflang="uk" lang="uk">Українська</a></li>
+        <li><a href="../ku/arc/" hreflang="ku" lang="ku">Kurdî</a></li>
+        <li><a href="../bg/arc/" hreflang="bg" lang="bg">Български</a></li>
+        <li><a href="../ro/arc/" hreflang="ro" lang="ro">Română</a></li>
+        <li><a href="../ka/arc/" hreflang="ka" lang="ka">ქართული</a></li>
+      </ul>
+    </details>
+    <button class="hue" type="button" data-hue aria-pressed="false" aria-label="Show the top in red" title="Make the top red" data-to-red="Make the top red" data-to-yellow="Make the top yellow"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="subhero subhero-split" aria-labelledby="os-hero-title">
+  <div class="hero-grain" aria-hidden="true"><svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
+  <div class="hero-rays" aria-hidden="true"></div>
+  <div class="subhero-inner">
+    <p class="eyebrow">Murshid OS 0.1 · live image</p>
+    <h1 id="os-hero-title">A minimal Linux that boots straight into <em>the guide.</em></h1>
+    <p class="lede">Murshid OS is a small live Linux distribution. It starts into the <strong>Murshid browser</strong> on <strong>Salik Desktop</strong>, with <strong>Hermes</strong>, <strong>Pi</strong>, <strong>Pi Web</strong> and <strong>WebBrain Companion</strong> ready to use. <strong>Live only</strong>: nothing is installed, and nothing stays after shutdown.</p>
+    <div class="cta">
+      <a class="button" href="https://github.com/esokullu/murshid-os/blob/main/BUILD.md"><span>Build from source</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
+      <a class="button ghost" href="#inside">What is inside</a>
+    </div>
+  </div>
+  <figure class="subhero-art">
+    <div class="subhero-frame">
+      <img src="../art/os/hermes.png" width="1280" height="800" fetchpriority="high" decoding="async" alt="Murshid OS on first boot: the Salik Desktop top bar, the Murshid browser with one Hermes tab, and the Let’s set up your agent screen at the local Hermes address.">
+    </div>
+    <figcaption>First boot, offline · Hermes opens in the only tab</figcaption>
+  </figure>
+</section>
+
+<div class="border-band" aria-hidden="true"></div>
+
+<section class="compare-section" aria-labelledby="look-title">
+  <header class="section-head">
+    <p class="eyebrow">A look inside</p>
+    <h2 id="look-title">One session.<br><em>Four tools, one window.</em></h2>
+    <p>Everything opens in Murshid tabs. No setup wizard, no package manager, no installer screens. The system starts with the work already at hand.</p>
+  </header>
+
+  <div class="compare-grid">
+    <article class="compare-card">
+      <h3>Hermes agent</h3>
+      <p>Hermes 1.1.2 starts with the desktop and serves its Web app on <code>127.0.0.1:9120</code>. Pick a provider and chat in the first tab.</p>
+      <figure class="compare-shot">
+        <img src="../art/os/hermes.png" width="1280" height="800" loading="lazy" decoding="async" alt="Hermes setup screen inside the Murshid browser with a single Hermes tab on the desktop.">
+      </figure>
+    </article>
+
+    <article class="compare-card accent">
+      <h3>Pi &amp; Pi Web</h3>
+      <p>Pi 1.12.0 and Pi Web 0.26.1 come preinstalled. Run <code>pi</code> in the terminal or open <strong>Developer IDE</strong> from the Companion menu.</p>
+      <figure class="compare-shot">
+        <img src="../art/os/pi-web.png" width="1280" height="800" loading="lazy" decoding="async" alt="Pi Web open in a Murshid tab on Murshid OS, showing the Get Started screen with a starter project, an empty project and Open folder.">
+      </figure>
+    </article>
+
+    <article class="compare-card">
+      <h3>WebBrain Companion</h3>
+      <p>Connect existing AI plans, see weekly usage, and attach a Compass plan to this session. Local models install with a few clicks.</p>
+      <figure class="compare-shot">
+        <img src="../art/os/compass.png" width="1280" height="800" loading="lazy" decoding="async" alt="WebBrain Companion panel with the WebBrain Compass sign-in dialog, plan name, weekly usage and left quota.">
+      </figure>
+    </article>
+
+    <article class="compare-card accent">
+      <h3>Terminal &amp; desktop</h3>
+      <p>Salik Desktop is built on labwc, Waybar, foot, NetworkManager and PipeWire. Open a terminal with <kbd>Alt</kbd> + <kbd>T</kbd>.</p>
+      <figure class="compare-shot">
+        <img src="../art/os/terminal.png" width="1280" height="800" loading="lazy" decoding="async" alt="The foot terminal window floating over the Murshid browser on the Murshid OS desktop.">
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="carries" id="inside" aria-labelledby="inside-title">
+  <header class="section-head">
+    <p class="eyebrow">What comes with it</p>
+    <h2 id="inside-title">Small image.<br><em>Full developer kit.</em></h2>
+    <p>Murshid OS is opinionated today. It is made for developers first, and it is built to grow.</p>
+  </header>
+
+  <div class="cards">
+    <article class="card">
+      <p class="num">01 · Desktop</p>
+      <h3>Salik Desktop</h3>
+      <p class="card-text">A calm Wayland desktop: labwc windows, Waybar top bar, foot terminal, NetworkManager, PipeWire. <em>Sālik</em> means the traveler on the path — the Murshid shows the way.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">02 · Browser</p>
+      <h3>Murshid, already open</h3>
+      <p class="card-text">The Murshid browser fills the workspace. Chromium and Blood Browser stay inside, with the WebBrain extension preinstalled on both CPU types.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">03 · Agent</p>
+      <h3>Hermes 1.1.2</h3>
+      <p class="card-text">Hermes starts in parallel with the desktop. Its gateway listens only on the virtual machine’s <code>127.0.0.1</code>, and the first tab waits for it.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">04 · Coding</p>
+      <h3>Pi and Pi Web</h3>
+      <p class="card-text">Pi 1.12.0 and Pi Web 0.26.1 work without a network. Both share the Companion profile, so Compass Light can power them when the plan allows it.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">05 · Subscriptions</p>
+      <h3>One place for plans and models</h3>
+      <p class="card-text">WebBrain Companion connects your existing AI subscriptions, shows what is left each week, and helps you add a local model that fits your RAM.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">06 · Live only</p>
+      <h3>Clean at every boot</h3>
+      <p class="card-text">The system runs from a read-only SquashFS with a RAM layer on top. Power off, and the next boot is a new session with no old chats, cookies or keys.</p>
+    </article>
+  </div>
+</section>
+
+<section class="band-dark" aria-labelledby="safe-title">
+  <header class="section-head">
+    <p class="eyebrow gold">Why minimal</p>
+    <h2 id="safe-title">Less code.<br><em>Fewer places to hide.</em></h2>
+    <p>Even glibc has bugs — <a href="https://glibchit.com/" rel="noopener">glibchit.com</a> collects some of them as a reminder. Every package, service and saved file is one more line an attacker can reach. So Murshid OS keeps only what a developer needs to open a browser and start work.</p>
+  </header>
+
+  <div class="os-map" role="img" aria-label="Diagram: the live image is a read-only SquashFS, changes go to a RAM overlay, and power off discards the overlay so the next session starts clean.">
+    <svg viewBox="0 0 960 250" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="os-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 10 5 0 10Z" fill="#d9ae55"/>
+        </marker>
+      </defs>
+      <rect class="os-box" x="12" y="34" width="272" height="132" rx="10"/>
+      <text class="os-kicker" x="32" y="66">READ-ONLY</text>
+      <text class="os-title" x="32" y="98">SquashFS image</text>
+      <text class="os-text" x="32" y="126">Debian 13 base, browser,</text>
+      <text class="os-text" x="32" y="146">Hermes, Pi, Companion</text>
+
+      <rect class="os-box" x="344" y="34" width="272" height="132" rx="10"/>
+      <text class="os-kicker" x="364" y="66">TEMPORARY</text>
+      <text class="os-title" x="364" y="98">RAM overlay</text>
+      <text class="os-text" x="364" y="126">Chats, cookies, keys,</text>
+      <text class="os-text" x="364" y="146">project files</text>
+
+      <rect class="os-box os-box-gold" x="676" y="34" width="272" height="132" rx="10"/>
+      <text class="os-kicker" x="696" y="66">POWER OFF</text>
+      <text class="os-title" x="696" y="98">Clean session</text>
+      <text class="os-text" x="696" y="126">Overlay is gone.</text>
+      <text class="os-text" x="696" y="146">Next boot starts fresh.</text>
+
+      <path class="os-arrow" d="M288 100H338" marker-end="url(#os-arrow)"/>
+      <path class="os-arrow" d="M620 100H670" marker-end="url(#os-arrow)"/>
+      <text class="os-foot" x="480" y="216" text-anchor="middle">No writable system disk  ·  No persistent layer  ·  No swap or hibernate</text>
+    </svg>
+  </div>
+
+  <ul class="os-measures">
+    <li><strong>Non-root user.</strong> Automatic login has no administrator rights.</li>
+    <li><strong>Sandboxed browser.</strong> Chromium sandbox and Bubblewrap for Blood stay on.</li>
+    <li><strong>Local only.</strong> Hermes and Companion listen on <code>127.0.0.1</code> inside the machine.</li>
+    <li><strong>No gems.</strong> No shared folders, no shared clipboard, no baked-in keys or accounts.</li>
+  </ul>
+
+  <header class="section-head os-keys-head">
+    <p class="eyebrow gold">Muscle memory</p>
+    <h2 id="keys-title">The keys <em>you need.</em></h2>
+  </header>
+
+  <div class="shortcut-wrap">
+    <table class="kv-table">
+      <thead>
+        <tr>
+          <th>Action</th>
+          <th>Keys</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Open Hermes</td>
+          <td><kbd>Alt</kbd> + <kbd>H</kbd></td>
+          <td>Opens the default Hermes tab again. The top bar has a <strong>Hermes</strong> button too.</td>
+        </tr>
+        <tr>
+          <td>Open terminal</td>
+          <td><kbd>Alt</kbd> + <kbd>T</kbd></td>
+          <td>The terminal floats over the browser. Run <code>exit</code> to close it and return focus.</td>
+        </tr>
+        <tr>
+          <td>New browser window</td>
+          <td><kbd>Ctrl</kbd> + <kbd>N</kbd></td>
+          <td>Extra windows move, minimize and close like normal windows.</td>
+        </tr>
+        <tr>
+          <td>Show the desktop</td>
+          <td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>B</kbd></td>
+          <td>Minimizes other windows. The top-left <strong>Murshid OS</strong> logo does the same.</td>
+        </tr>
+        <tr>
+          <td>Developer IDE</td>
+          <td>Companion menu</td>
+          <td>Right-click the pink Companion icon, then choose <strong>Developer IDE</strong> to open Pi Web in a tab.</td>
+        </tr>
+        <tr>
+          <td>Switch agent profile</td>
+          <td>Companion menu</td>
+          <td>Right-click Companion, then pick a profile under <strong>Hermes agents</strong>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="honest-grid" aria-label="Built for developers">
+  <article class="honest-box">
+    <h3>Opinionated today</h3>
+    <p>Murshid OS makes one choice for you: a browser, an agent and a coding tool, booted in seconds. It ships for developers first, and the defaults are tuned for that work.</p>
+  </article>
+  <article class="honest-box">
+    <h3>Opening up next</h3>
+    <p>More developer agents and OpenClaw support are planned. The goal is a small live system where you pick your own agents without carrying the rest of a desktop distribution.</p>
+  </article>
+  <article class="honest-box">
+    <h3>Pull requests welcome</h3>
+    <p>Patches and build scripts live in the open. Try an image, find a gap, and send a PR to <a href="https://github.com/esokullu/murshid-os" rel="noopener">esokullu/murshid-os</a>.</p>
+  </article>
+  <article class="honest-box">
+    <h3>Two images</h3>
+    <p>One amd64 ISO boots from a USB stick or a CD. One ARM64 Fast image opens directly in UTM on Apple Silicon. Both build locally with Docker via <a href="https://github.com/esokullu/murshid-os/blob/main/BUILD.md" rel="noopener">build.sh</a>.</p>
+  </article>
+  <article class="honest-box">
+    <h3>Honest limits</h3>
+    <p>This is a 0.1 preview. Physical USB hardware and Secure Boot are not yet tested. A full shutdown clears the session, so export work you want to keep.</p>
+  </article>
+  <article class="honest-box">
+    <h3>Try it</h3>
+    <p><a href="https://github.com/esokullu/murshid-os" rel="noopener">Read the source and build guide →</a></p>
+    <p><a href="../#get">Get the Murshid browser for macOS, Windows or Linux →</a></p>
+  </article>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-mark" aria-hidden="true"><span class="arabic" lang="ar">مرشد</span></div>
+  <div class="footer-row">
+    <a class="brand" href="../"><img src="../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
+    <nav aria-label="Footer">
+      <a href="../">Home</a>
+      <a href="../arc/">For Arc users</a>
+      <a href="../docs/">Docs &amp; MCP</a>
+      <a href="https://github.com/esokullu/murshid-os" lang="en">Murshid OS</a>
+      <a href="https://webbrain.one" lang="en">WebBrain</a>
+      <a href="https://webbrain.one/privacy">Privacy</a>
+    </nav>
+    <p>GPL-3.0-or-later · A minimal live Linux with Murshid, Hermes, Pi and Companion</p>
+  </div>
+</footer>
+
+<script src="../site.js" defer></script>
+</body>
+</html>
