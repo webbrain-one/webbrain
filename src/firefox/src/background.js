@@ -5265,11 +5265,14 @@ async function handleMessage(msg, sender) {
       const api = globalThis.browser || globalThis.chrome;
       const page = sender.id === api.runtime.id ? String(sender.url || '').split(/[?#]/)[0] : '';
       // The install guide downloads D1 next to its local chat model: it reads
-      // D1's status, checks the GPU, and starts or stops that download. Every
-      // other control stays in Settings.
+      // D1's status, checks the GPU, and starts or stops that download. The
+      // onboarding wizard offers the same download from the sidepanel, with
+      // its click as the consent. Every other control stays in Settings.
       const fromInstall = page === api.runtime.getURL('src/ui/install.html')
         && ['status', 'probe', 'download', 'stop'].includes(msg.command);
-      if (page !== api.runtime.getURL('src/ui/settings.html') && !fromInstall) return { success: false, error: 'D1 model controls are available only from the extension Settings page.' };
+      const fromSidepanel = page === api.runtime.getURL('src/ui/sidepanel.html')
+        && ['status', 'probe', 'download', 'stop'].includes(msg.command);
+      if (page !== api.runtime.getURL('src/ui/settings.html') && !fromInstall && !fromSidepanel) return { success: false, error: 'D1 model controls are available only from the extension Settings page or the onboarding wizard.' };
       try {
         await strictSecretModeReady;
         await visionModeReady;
@@ -5285,8 +5288,8 @@ async function handleMessage(msg, sender) {
           await api.storage.local.set({ [D1_KEEP_LOADED_KEY]: false });
         }
         const result = msg.command === 'consent' ? { consented: true } : await d1Request(msg.command, { consentVersion: D1_CONSENT_VERSION });
-        // The guide says whether D1 answers this profile's decisions.
-        return { success: true, result: fromInstall ? { ...result, usedForDecisions: await d1UsedForDecisions(api) } : result };
+        // The guide and the wizard say whether D1 answers this profile's decisions.
+        return { success: true, result: (fromInstall || fromSidepanel) ? { ...result, usedForDecisions: await d1UsedForDecisions(api) } : result };
       } catch (error) { return { success: false, error: error.message }; }
     }
     case 'list_decision_models': {

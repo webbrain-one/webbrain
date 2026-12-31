@@ -47358,7 +47358,7 @@ test('sidepanel awaits onboarding completion persistence before hiding', async (
       const newTabCheckbox = checked === undefined ? null : { checked: !checked };
       const dismissal = vm.runInNewContext(`(${dismiss})()`, {
         [label === 'chrome' ? 'chrome' : 'browser']: api,
-        dismissed: false, scanGeneration: 0, onProviderChange() {},
+        dismissed: false, scanGeneration: 0, onProviderChange() {}, onVisionDownloadState() {},
         newTabCheckbox, selectionCheckbox,
         overlay: { classList: { add(value) { classes.push(value); } } },
       });
@@ -47403,8 +47403,8 @@ test('sidepanel onboarding makes Cloud improvement use an explicit persisted cho
 
     assert.match(html, /id="ob-help-improve"[\s\S]*?id="ob-help-improve-checkbox" aria-describedby="ob-help-improve-description">[\s\S]*?data-i18n="st\.display\.help_improve\.label"[\s\S]*?id="ob-help-improve-description"[\s\S]*?data-i18n-html="st\.display\.help_improve\.desc_html"/, `${label}: final onboarding step should expose the canonical Help Improve checkbox and disclosure`);
     const onboardingKeys = label === 'firefox'
-      ? "['onboardingComplete', 'helpImproveWebBrain', 'selectionShortcutEnabled']"
-      : "['onboardingComplete', 'helpImproveWebBrain']";
+      ? "['onboardingComplete', 'helpImproveWebBrain', 'selectionShortcutEnabled', 'strictSecretMode']"
+      : "['onboardingComplete', 'helpImproveWebBrain', 'strictSecretMode']";
     assert.ok(panel.includes(`storage.local.get(${onboardingKeys})`), `${label}: onboarding should hydrate completion and privacy state together`);
     assert.match(panel, /persistedHelpImprove = (?:isSafariWebExtension\(\) \? safariResearchEnabled\(\) : )?stored\.helpImproveWebBrain === true/, `${label}: onboarding should require a saved opt-in`);
     assert.match(panel, /await sendToBackground\('set_help_improve_preference', \{ enabled: requestedValue \}\);\s*persistedHelpImprove = requestedValue;\s*if \(cloudReady && !dismissed\) showCloudReady\(\);/, `${label}: a successful privacy retry should restore the current Cloud status without reviving a dismissed wizard`);
@@ -47805,7 +47805,7 @@ test('first install opens a browser-aware panel launcher without fake toolbar co
   assert.match(chromePanelHtml, /id="pin-coachmark-done"[\s\S]*?id="pin-coachmark-skip"/, 'chrome: pin coachmark should provide confirm and explicit skip actions');
   assert.doesNotMatch(firefoxPanelHtml, /id="pin-coachmark"/, 'firefox: sidebar should not point at a Chromium-only panel pin');
   assert.match(chromePanelJs, /sidePanel\?\.getLayout\?\.\(\)/, 'chrome: coachmark should read the real left/right side-panel layout when supported');
-  assert.match(chromePanelJs, /await pinCoachmarkDismissed\.catch\(\(\)\s*=>\s*\{\}\);[\s\S]*?storage\.local\.get\(\['onboardingComplete', 'helpImproveWebBrain'\]\)/, 'chrome: product onboarding should wait until the pin coachmark is dismissed before loading setup and privacy state');
+  assert.match(chromePanelJs, /await pinCoachmarkDismissed\.catch\(\(\)\s*=>\s*\{\}\);[\s\S]*?storage\.local\.get\(\['onboardingComplete', 'helpImproveWebBrain', 'strictSecretMode'\]\)/, 'chrome: product onboarding should wait until the pin coachmark is dismissed before loading setup and privacy state');
   assert.match(chromePanelJs, /initPinCoachmark[\s\S]*?catch\s*\{[\s\S]*?\}[\s\S]*?\}\)\(\)/, 'chrome: pin coachmark setup failures must not reject into onboarding');
   assert.match(chromePanelJs, /for \(const layer of backgroundLayers\) \{[\s\S]*?layer\.inert = true/, 'chrome: modal coachmark should make the rest of the panel inert');
   assert.match(chromePanelJs, /for \(const \[layer, wasInert\] of backgroundInertState\) \{[\s\S]*?layer\.inert = wasInert/, 'chrome: modal coachmark should restore prior inert state on dismissal');
@@ -48839,6 +48839,175 @@ test('chrome /record --full-screen shows the recording banner unless explicitly 
   assert.match(firefoxSlashList, /value: '\/record'[\s\S]*?unsupported: true/, 'firefox: canonical /record syntax should be recognized as unsupported');
   assert.match(firefoxPanel, /function slashCommandIsDiscoverable\(command\) \{[\s\S]*?command\?\.unsupported !== true/, 'firefox: unsupported recording should stay out of autocomplete and help');
   assert.match(firefoxPanel, /showComposerToast\(t\('sp\.slash\.unsupported'/, 'firefox: unsupported recording should show a local error');
+});
+
+test('onboarding wizard downloads the decision and visual models with one click each', async () => {
+  const wizard = await import(pathToFileURL(path.join(ROOT, 'src/chrome/src/ui/onboarding-downloads.js')).href);
+  const d1Config = await import(pathToFileURL(path.join(ROOT, 'src/chrome/src/providers/d1-config.js')).href);
+  const english = (await import(pathToFileURL(path.join(ROOT, 'src/chrome/src/ui/locales/en.js')).href)).default;
+  const copy = await import(pathToFileURL(path.join(ROOT, 'src/chrome/src/ui/locales/onboarding-models-copy.mjs')).href);
+  // One file for both builds, like install.js.
+  assert.equal(fs.readFileSync(path.join(ROOT, 'src/chrome/src/ui/onboarding-downloads.js'), 'utf8'),
+    fs.readFileSync(path.join(ROOT, 'src/firefox/src/ui/onboarding-downloads.js'), 'utf8'), 'onboarding-downloads.js stays identical in both builds');
+  assert.equal(fs.readFileSync(path.join(ROOT, 'src/chrome/src/ui/locales/onboarding-models-copy.mjs'), 'utf8'),
+    fs.readFileSync(path.join(ROOT, 'src/firefox/src/ui/locales/onboarding-models-copy.mjs'), 'utf8'), 'onboarding-models-copy.mjs stays identical in both builds');
+
+  // The copy module carries only the new headings; every locale block covers them.
+  const keys = Object.keys(copy.onboardingModelsEnglish);
+  assert.equal(keys.length, 7);
+  assert.ok(Object.keys(copy.onboardingModelsTranslations).length >= 23, 'the overlay covers the shipped locales');
+  for (const [code, dict] of Object.entries(copy.onboardingModelsTranslations)) {
+    for (const key of keys) assert.ok(dict[key], `${code}: ${key} missing`);
+  }
+
+  const normalizeVision = wizard.normalizeVisionReadiness;
+  assert.deepEqual(normalizeVision({}),
+    { status: 'needs-consent', progress: 0, consented: false, enabled: false, model: '', error: '' });
+  assert.equal(normalizeVision({ readiness: { consented: true, enabled: true, status: 'downloading', progress: 33.4 } }).progress, 33);
+  assert.equal(normalizeVision({ readiness: { consented: true, enabled: true, status: 'ready', progress: 120 } }).progress, 100);
+  assert.equal(normalizeVision({ readiness: { consented: true, enabled: true, status: 'paused' } }).status, 'paused');
+  assert.equal(normalizeVision({ readiness: { consented: true, enabled: false, status: 'paused' } }).status, 'needs-consent');
+  assert.equal(normalizeVision({ readiness: { consented: true, enabled: true, status: 'error', error: 'x'.repeat(600) } }).error.length, 500);
+  assert.equal(normalizeVision({ readiness: { consented: true, enabled: true, status: 'nonsense' } }).status, 'not-downloaded');
+
+  // Every card state lands on an existing translated key.
+  for (const [state, expected] of [
+    [{ status: 'needs-consent' }, ['st.vision.local.download_webbrain_vl', 'st.vision.local.status.needs_consent', 'enable']],
+    [{ status: 'downloading', progress: 40 }, ['install.local_model.pause', 'st.providers.webgpu_download.downloading', 'pause']],
+    [{ status: 'paused', progress: 40 }, ['install.local_model.resume', 'st.providers.webgpu_download.paused', 'start']],
+    [{ status: 'error' }, ['install.local_model.retry', 'st.providers.webgpu_download.error', 'start']],
+    [{ status: 'ready', model: 'webbrain-one/webbrain-vl-2-450M-onnx' }, ['install.local_model.download', 'st.vision.local.status.ready', null]],
+    [{ status: 'queued' }, ['install.local_model.pause', 'st.vision.local.status.preparing', null]],
+    [{ status: 'not-downloaded' }, ['st.vision.local.download_webbrain_vl', 'st.vision.local.status.not_downloaded', 'enable']],
+  ]) {
+    const v = wizard.visionWizardView(state);
+    assert.equal(v.labelKey, expected[0], state.status);
+    assert.equal(v.statusKey, expected[1], state.status);
+    assert.equal(v.action, expected[2], state.status);
+    assert.ok(english[v.statusKey], `${v.statusKey} should be translated`);
+    assert.ok(english[v.labelKey], `${v.labelKey} should be translated`);
+  }
+  // D1 reuses the install page's D1 view plus the shared button labels.
+  for (const status of ['idle', 'checking', 'downloading', 'paused', 'ready', 'saved', 'unsupported', 'error']) {
+    const v = wizard.d1WizardView({ status, usedForDecisions: status === 'ready' });
+    assert.ok(english[v.labelKey], `${status}: ${v.labelKey} should be translated`);
+    assert.ok(!v.statusKey || english[v.statusKey], `${status}: ${v.statusKey} should be translated`);
+  }
+
+  const settle = async () => { for (let i = 0; i < 6; i += 1) await new Promise((resolve) => setTimeout(resolve, 0)); };
+  function fakeRuntime(responses) {
+    const sent = [];
+    return {
+      sent,
+      async sendMessage(message) {
+        sent.push(message);
+        const key = message.action === 'd1_control' ? `d1_control:${message.command}` : message.action;
+        const reply = responses[key];
+        return typeof reply === 'function' ? reply(message) : reply;
+      },
+    };
+  }
+
+  {
+    // Visual model: the first click records consent and starts the download;
+    // Pause pauses; the next click resumes without enabling again.
+    const vision = { consented: false, enabled: false, status: 'disabled', progress: 0 };
+    const runtime = fakeRuntime({
+      get_webgpu_vision_choice: () => ({ ok: true, choice: 'auto', readiness: { ...vision } }),
+      enable_webgpu_vision: () => { Object.assign(vision, { consented: true, enabled: true, status: 'downloading', progress: 10 }); return { ok: true, started: true }; },
+      start_webgpu_vision_download: () => { Object.assign(vision, { status: 'downloading', progress: 20 }); return { ok: true, started: true }; },
+      pause_webgpu_vision_download: () => { Object.assign(vision, { status: 'paused', progress: 25 }); return { ok: true }; },
+    });
+    const downloads = wizard.createWizardModelDownloads({ runtime, pollMs: 60_000, offscreenAvailable: true });
+    assert.ok(downloads.vision, 'Chromium gets the vision card');
+    await settle();
+    await downloads.vision.start();
+    assert.equal(runtime.sent.filter((m) => m.action === 'enable_webgpu_vision').length, 1, 'the first click enables, recording consent');
+    assert.equal(runtime.sent.filter((m) => m.action === 'start_webgpu_vision_download').length, 0, 'no start before consent');
+    await downloads.vision.pause();
+    assert.equal(runtime.sent.filter((m) => m.action === 'pause_webgpu_vision_download').length, 1);
+    await downloads.vision.start();
+    assert.equal(runtime.sent.filter((m) => m.action === 'enable_webgpu_vision').length, 1, 'consent is recorded once');
+    assert.equal(runtime.sent.filter((m) => m.action === 'start_webgpu_vision_download').length, 1, 'the second click resumes');
+    assert.equal(downloads.vision.getState().status, 'downloading');
+    downloads.dispose();
+  }
+
+  {
+    // Decision model: the click probes the GPU, then downloads with consent;
+    // the wizard never queues a chat model.
+    const d1 = { status: 'idle' };
+    const runtime = fakeRuntime({
+      'd1_control:status': () => ({ success: true, result: { ...d1, usedForDecisions: d1.status === 'ready' } }),
+      'd1_control:probe': { success: true, result: { success: true } },
+      'd1_control:download': () => { Object.assign(d1, { status: 'downloading', progress: 8 }); return { success: true, result: { started: true, ...d1 } }; },
+      'd1_control:stop': () => { Object.assign(d1, { status: 'stopped', progress: 30 }); return { success: true, result: { stopped: true } }; },
+    });
+    const downloads = wizard.createWizardModelDownloads({ runtime, pollMs: 60_000 });
+    await settle();
+    await downloads.d1.start();
+    const d1Messages = runtime.sent.filter((m) => m.action === 'd1_control');
+    // The click probes, then downloads; start's final refresh reads status.
+    assert.deepEqual(d1Messages.map((m) => m.command), ['status', 'probe', 'download', 'status']);
+    const download = d1Messages.find((m) => m.command === 'download');
+    assert.equal(download.consent, true);
+    assert.equal(download.consentVersion, d1Config.D1_CONSENT_VERSION);
+    assert.equal('chatModel' in download, false, 'the wizard queues no chat model');
+    assert.equal(downloads.d1.getState().status, 'downloading');
+    await downloads.d1.pause();
+    assert.equal(downloads.d1.getState().status, 'paused');
+    downloads.dispose();
+  }
+
+  {
+    // No GPU D1 can use: the click says so without downloading.
+    const runtime = fakeRuntime({
+      'd1_control:status': { success: true, result: { status: 'idle' } },
+      'd1_control:probe': { success: false, error: 'No WebGPU adapter' },
+    });
+    const downloads = wizard.createWizardModelDownloads({ runtime, pollMs: 60_000 });
+    await settle();
+    await downloads.d1.start();
+    assert.equal(downloads.d1.getState().status, 'unsupported');
+    assert.equal(runtime.sent.filter((m) => m.action === 'd1_control' && m.command === 'download').length, 0);
+    downloads.dispose();
+  }
+
+  {
+    // No offscreen host (Firefox): no vision card, the decision card stays.
+    const runtime = fakeRuntime({ 'd1_control:status': { success: true, result: { status: 'idle' } } });
+    const downloads = wizard.createWizardModelDownloads({ runtime, pollMs: 60_000, offscreenAvailable: false });
+    assert.equal(downloads.vision, null);
+    assert.ok(downloads.d1);
+    downloads.dispose();
+  }
+
+  // The wizard pages carry the cards; Firefox omits the vision card, and
+  // Strict Secret Mode removes the step before the wizard counts its steps.
+  for (const build of ['chrome', 'firefox']) {
+    const panel = fs.readFileSync(path.join(ROOT, `src/${build}/src/ui/sidepanel.js`), 'utf8');
+    const html = fs.readFileSync(path.join(ROOT, `src/${build}/src/ui/sidepanel.html`), 'utf8');
+    assert.match(panel, /createWizardModelDownloads\(/, `${build}: wizard wiring`);
+    assert.match(panel, /strictSecretMode === true\) \{\s*document\.getElementById\('ob-models'\)\?\.remove\(\);\s*document\.querySelector\('\.ob-step-dot:last-child'\)\?\.remove\(\);/, `${build}: strict mode removes the step and its dot`);
+    assert.match(panel, /const PROVIDER_STEP = 2;/, `${build}: the scan keeps its own step`);
+    assert.match(panel, /if \(current === PROVIDER_STEP\) void scanLocalModels\(\)/, `${build}: the scan triggers on the provider step`);
+    assert.match(html, /id="ob-model-d1"/, `${build}: the decision card`);
+  }
+  const chromePanel = fs.readFileSync(path.join(ROOT, 'src/chrome/src/ui/sidepanel.js'), 'utf8');
+  const chromeHtml = fs.readFileSync(path.join(ROOT, 'src/chrome/src/ui/sidepanel.html'), 'utf8');
+  const firefoxHtml = fs.readFileSync(path.join(ROOT, 'src/firefox/src/ui/sidepanel.html'), 'utf8');
+  assert.match(chromePanel, /chrome\.storage\.onChanged\.removeListener\(onVisionDownloadState\)/, 'dismissal ends the vision listener');
+  assert.match(chromeHtml, /id="ob-model-vision"/, 'chrome: the visual card');
+  assert.doesNotMatch(fs.readFileSync(path.join(ROOT, 'src/firefox/src/ui/sidepanel.js'), 'utf8'), /onVisionDownloadState/, 'firefox registers no vision listener');
+  assert.doesNotMatch(firefoxHtml, /id="ob-model-vision"/, 'firefox: no visual card');
+  // The background lets the sidepanel start the downloads; the vision consent
+  // route accepts the wizard's click.
+  for (const build of ['chrome', 'firefox']) {
+    const background = fs.readFileSync(path.join(ROOT, `src/${build}/src/background.js`), 'utf8');
+    assert.match(background, /const fromSidepanel = page === api\.runtime\.getURL\('src\/ui\/sidepanel\.html'\)\s*&& \['status', 'probe', 'download', 'stop'\]\.includes\(msg\.command\)/);
+  }
+  const chromeBackground = fs.readFileSync(path.join(ROOT, 'src/chrome/src/background.js'), 'utf8');
+  assert.match(chromeBackground, /case 'enable_webgpu_vision':[\s\S]*?allowedPages[\s\S]*?'src\/ui\/sidepanel\.html'[\s\S]*?startExplicitVisionModelDownload/);
 });
 
 test('/screenshot --full-screen is a typed alias for --full-page in both browsers', () => {
@@ -73591,6 +73760,8 @@ test('WebGPU worker follows local text-generation and WebBrain VL vision contrac
     'full-page screenshots must preserve save-only behavior while exposing unavailable vision');
   assert.match(background, /case 'enable_webgpu_vision':[\s\S]*?src\/ui\/settings\.html[\s\S]*?startExplicitVisionModelDownload/,
     'only the Settings page, where the Vision section is, may record first-time local-vision consent');
+  assert.match(background, /case 'enable_webgpu_vision':[\s\S]*?allowedPages[\s\S]*?'src\/ui\/sidepanel\.html'[\s\S]*?startExplicitVisionModelDownload/,
+    'the onboarding wizard may also record first-time local-vision consent with its Download click');
   for (const [label, source] of [['chrome', chromeAgent], ['firefox', firefoxAgent]]) {
     assert.match(source, /VISION_SUB_CALL_TIMEOUT_MS = 90_000/,
       `${label}: dedicated vision timeout is missing`);
@@ -75917,7 +76088,7 @@ test('onboarding distinguishes Osaurus and Jan on their shared port in both brow
       const scan = Function('sendToBackground', 'LOCAL_PROVIDER_ORDER', `
         let localModelChoices = [];
         let scanGeneration = 0, cloudReady = false, readyProviderId = null, dismissed = false;
-        const totalSteps = 3, current = totalSteps - 1;
+        const PROVIDER_STEP = 2, totalSteps = 4, current = PROVIDER_STEP;
         const settingsBtn = {}, skipBtn = {}, providerBody = {};
         const providerList = { classList: { add() {} } }, localModels = providerList;
         const t = key => key, setProviderStatus = () => {}, setCompanionHintVisible = () => {};
