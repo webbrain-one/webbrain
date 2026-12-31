@@ -1,6 +1,6 @@
 # WordPress.org Listing Migration Plan & Inquiry Draft
 
-> Historical pre-submission planning and inquiry draft. The separate listing was submitted on December 23 under the slug `webbrain-ai-assistant-for-websites`. For the current 1.0.1 candidate and existing-submission follow-through, use the [release checklist](release-checklist.md). Do not submit a duplicate or modify Picment. The historical draft and package reference below are retained for context.
+> Historical pre-submission planning and inquiry draft. The separate listing was submitted on December 23 under the slug `webbrain-ai-assistant-for-websites`. For the current renamed 1.0.2 candidate (requested slug `murshid-ai`) and existing-submission follow-through, use the [release checklist](release-checklist.md). Do not submit a duplicate or modify Picment. The historical draft and package reference below are retained for context.
 
 ## Summary Recommendation
 

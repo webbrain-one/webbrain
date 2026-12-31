@@ -2,7 +2,7 @@
 /**
  * Frontend embed script loader, page targeting, exclusions, consent gate, and deduplication.
  *
- * @package WebBrain_AI_Assistant
+ * @package Murshid_AI
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Enqueues the official WebBrain embed.js or a local visitor consent gate.
  */
-class WebBrain_AI_Assistant_Embed {
+class Murshid_AI_Embed {
 
 	/**
 	 * Script handle for the official WebBrain embed script.
@@ -38,7 +38,7 @@ class WebBrain_AI_Assistant_Embed {
 	/**
 	 * Settings service.
 	 *
-	 * @var WebBrain_AI_Assistant_Settings
+	 * @var Murshid_AI_Settings
 	 */
 	private $settings;
 
@@ -59,9 +59,9 @@ class WebBrain_AI_Assistant_Embed {
 	/**
 	 * Constructor.
 	 *
-	 * @param WebBrain_AI_Assistant_Settings $settings Settings instance.
+	 * @param Murshid_AI_Settings $settings Settings instance.
 	 */
-	public function __construct( WebBrain_AI_Assistant_Settings $settings ) {
+	public function __construct( Murshid_AI_Settings $settings ) {
 		$this->settings = $settings;
 	}
 
@@ -100,7 +100,7 @@ class WebBrain_AI_Assistant_Embed {
 		}
 
 		$site_id = isset( $settings['site_id'] ) && is_string( $settings['site_id'] ) ? trim( $settings['site_id'] ) : '';
-		return WebBrain_AI_Assistant_Settings::is_valid_site_id( $site_id );
+		return Murshid_AI_Settings::is_valid_site_id( $site_id );
 	}
 
 	/**
@@ -227,7 +227,10 @@ class WebBrain_AI_Assistant_Embed {
 		 * @param bool                 $matches  Whether current page matches targeting settings.
 		 * @param array<string, mixed> $settings Current per-site plugin settings.
 		 */
-		return (bool) apply_filters( 'webbrain_ai_assistant_should_load', $matches, $settings );
+		// Retain the public filter for existing installations; do not silently break custom targeting.
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Legacy public compatibility hook.
+		$matches = apply_filters( 'webbrain_ai_assistant_should_load', $matches, $settings );
+		return (bool) apply_filters( 'murshid_ai_should_load', $matches, $settings );
 	}
 
 	/**
@@ -314,7 +317,7 @@ class WebBrain_AI_Assistant_Embed {
 		// Use null version so the official embed.js URL is loaded without a synthetic query string.
 		wp_register_script(
 			self::SCRIPT_HANDLE,
-			WEBBRAIN_AI_ASSISTANT_EMBED_URL,
+			MURSHID_AI_EMBED_URL,
 			array(),
 			null, // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 			$args
@@ -332,9 +335,9 @@ class WebBrain_AI_Assistant_Embed {
 	private function enqueue_consent_gate( $settings ) {
 		wp_enqueue_style(
 			self::GATE_STYLE_HANDLE,
-			WEBBRAIN_AI_ASSISTANT_URL . 'assets/css/consent-gate.css',
+			MURSHID_AI_URL . 'assets/css/consent-gate.css',
 			array(),
-			WEBBRAIN_AI_ASSISTANT_VERSION
+			MURSHID_AI_VERSION
 		);
 
 		// Load the consent API first when available, so a stored grant cannot
@@ -342,28 +345,28 @@ class WebBrain_AI_Assistant_Embed {
 		$dependencies = wp_script_is( 'wp-consent-api', 'registered' ) ? array( 'wp-consent-api' ) : array();
 		wp_enqueue_script(
 			self::GATE_SCRIPT_HANDLE,
-			WEBBRAIN_AI_ASSISTANT_URL . 'assets/js/consent-gate.js',
+			MURSHID_AI_URL . 'assets/js/consent-gate.js',
 			$dependencies,
-			WEBBRAIN_AI_ASSISTANT_VERSION . '-consent2',
+			MURSHID_AI_VERSION . '-consent2',
 			true
 		);
 
 		$custom_label = isset( $settings['visitor_consent_label'] ) ? trim( (string) $settings['visitor_consent_label'] ) : '';
-		$button_label = '' !== $custom_label ? $custom_label : __( 'Enable AI Assistant', 'webbrain-ai-assistant-for-websites' );
+		$button_label = '' !== $custom_label ? $custom_label : __( 'Enable AI Assistant', 'murshid-ai' );
 
 		$config = array(
-			'embedUrl'   => WEBBRAIN_AI_ASSISTANT_EMBED_URL,
+			'embedUrl'   => MURSHID_AI_EMBED_URL,
 			'siteId'     => (string) $settings['site_id'],
 			'category'   => (string) $settings['visitor_consent_category'],
 			'storageKey' => 'webbrain_ai_assistant_consent_v2_' . (string) $settings['site_id'] . '_' . (string) $settings['visitor_consent_category'],
 			'strings'    => array(
 				'toggleLabel' => $button_label,
-				'title'       => __( 'Load WebBrain AI Assistant?', 'webbrain-ai-assistant-for-websites' ),
-				'message'     => __( 'This assistant is provided by WebBrain (sites.webbrain.one). Loading it connects to WebBrain servers. When you ask a question, your message and relevant page content are sent to WebBrain and its configured AI provider. Chats may be saved by the site manager if enabled.', 'webbrain-ai-assistant-for-websites' ),
-				'acceptLabel' => __( 'Load Assistant', 'webbrain-ai-assistant-for-websites' ),
-				'cancelLabel' => __( 'Not now', 'webbrain-ai-assistant-for-websites' ),
-				'privacyText' => __( 'Privacy Policy', 'webbrain-ai-assistant-for-websites' ),
-				'privacyUrl'  => WEBBRAIN_AI_ASSISTANT_PRIVACY_URL,
+				'title'       => __( 'Load Murshid AI?', 'murshid-ai' ),
+				'message'     => __( 'This assistant is provided by WebBrain (sites.webbrain.one). Loading it connects to WebBrain servers. When you ask a question, your message and relevant page content are sent to WebBrain and its configured AI provider. Chats may be saved by the site manager if enabled.', 'murshid-ai' ),
+				'acceptLabel' => __( 'Load Assistant', 'murshid-ai' ),
+				'cancelLabel' => __( 'Not now', 'murshid-ai' ),
+				'privacyText' => __( 'Privacy Policy', 'murshid-ai' ),
+				'privacyUrl'  => MURSHID_AI_PRIVACY_URL,
 			),
 		);
 
@@ -392,7 +395,7 @@ class WebBrain_AI_Assistant_Embed {
 			$site_id  = isset( $settings['site_id'] ) ? (string) $settings['site_id'] : '';
 		}
 
-		if ( ! WebBrain_AI_Assistant_Settings::is_valid_site_id( $site_id ) ) {
+		if ( ! Murshid_AI_Settings::is_valid_site_id( $site_id ) ) {
 			return '';
 		}
 

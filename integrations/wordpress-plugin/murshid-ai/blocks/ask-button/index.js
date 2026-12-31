@@ -23,10 +23,10 @@
 				className: 'wp-block-webbrain-ai-assistant-ask-button',
 			} );
 
-			var label = attributes.label || __( 'Ask about this page', 'webbrain-ai-assistant-for-websites' );
+			var label = attributes.label || __( 'Ask about this page', 'murshid-ai' );
 			var question =
 				attributes.question ||
-				__( 'Summarize this page and explain its key points.', 'webbrain-ai-assistant-for-websites' );
+				__( 'Summarize this page and explain its key points.', 'murshid-ai' );
 
 			return el(
 				Fragment,
@@ -37,21 +37,21 @@
 					el(
 						PanelBody,
 						{
-							title: __( 'Ask Button Settings', 'webbrain-ai-assistant-for-websites' ),
+							title: __( 'Ask Button Settings', 'murshid-ai' ),
 							initialOpen: true,
 						},
 						el( TextControl, {
-							label: __( 'Button Label', 'webbrain-ai-assistant-for-websites' ),
+							label: __( 'Button Label', 'murshid-ai' ),
 							value: attributes.label,
 							onChange: function ( value ) {
 								setAttributes( { label: value } );
 							},
 						} ),
 						el( TextareaControl, {
-							label: __( 'Question to Ask', 'webbrain-ai-assistant-for-websites' ),
+							label: __( 'Question to Ask', 'murshid-ai' ),
 							help: __(
 								'Sent only when a visitor clicks the button. Uses WebBrain Ask mode (read-only).',
-								'webbrain-ai-assistant'
+								'murshid-ai'
 							),
 							value: attributes.question,
 							onChange: function ( value ) {
@@ -77,8 +77,8 @@
 						'p',
 						{ className: 'webbrain-ask-button-editor-note' },
 						__(
-							'Visible on the frontend when WebBrain is enabled in Settings → WebBrain.',
-							'webbrain-ai-assistant'
+							'Visible on the frontend when Murshid AI is enabled in Settings → Murshid AI.',
+							'murshid-ai'
 						)
 					)
 				)
