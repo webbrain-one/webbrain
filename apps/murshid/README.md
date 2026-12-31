@@ -633,8 +633,13 @@ in the top-level `web/` directory.
 3. Include the release files and `SHA256SUMS.txt` in `web/download/`. Git
    ignores this directory, so a fresh checkout lacks the downloads. Check
    the files against the checksums and `web/updates/stable.json`.
-4. Publish the contents of `apps/murshid/web/` to the Murshid project.
-   Verify the installer links, update feed and source commands on the live site.
+4. Publish the two OS ISOs and three UTM ZIPs as GitHub release assets.
+   Match their SHA-256 digests against `web/os/SHA256SUMS.txt` and update
+   the `/os/download/` redirect in `web/vercel.json` with the release tag.
+   Copies under `web/os/download/` are for local testing only.
+5. Publish the contents of `apps/murshid/web/` to the Murshid project.
+   Check the installer links, update feed, source commands, `/os/` and all
+   five OS download links before and after promotion.
 
 ### Download counts
 

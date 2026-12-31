@@ -1237,6 +1237,7 @@ section { position: relative; }
 .honest-box p { margin: 0; font-size: 15px; color: #4f3a2e; }
 
 /* /os/ diagram and safety list */
+#download .platform .button { padding-inline: 10px; font-size: 12px; text-align: center; }
 .os-map { max-width: 980px; margin: 40px auto 0; padding: 0 var(--gutter); }
 .os-map svg { width: 100%; height: auto; display: block; overflow: visible; }
 .os-map .os-box { fill: rgba(244, 234, 214, .05); stroke: rgba(217, 174, 85, .5); stroke-width: 1.5; }

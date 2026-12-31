@@ -57,14 +57,14 @@
   <div class="nav-end">
     <a class="nav-link" href="../arc/">For Arc users</a>
     <a class="nav-link" href="../docs/">Docs</a>
-    <a class="nav-link" href="./" aria-current="page"><span lang="en">Murshid OS</span></a>
-    <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="Murshid on GitHub"><svg><use href="#i-github"/></svg></a>
-    <a class="button small" href="../#get"><span>Get Murshid</span></a>
+    <a class="nav-link" href="../os/" aria-current="page"><span lang="en">Murshid OS</span></a>
+    <a class="icon-link" href="https://github.com/murshid-one/os" aria-label="Murshid OS on GitHub"><svg><use href="#i-github"/></svg></a>
+    <a class="button small" href="#download"><span>Get Murshid OS</span></a>
     <details class="lang" data-lang>
       <summary aria-label="Murshid OS is in English only. Language menu: other-language homepages."><svg><use href="#i-globe"/></svg><span lang="en" data-lang-code>EN</span></summary>
       <ul>
         <li class="lang-note" lang="en">Murshid OS is in English only. The links below open the Murshid homepage in other languages.</li>
-        <li><a href="./" hreflang="en" lang="en" aria-current="page">English (this page)</a></li>
+        <li><a href="../os/" hreflang="en" lang="en" aria-current="page">English (this page)</a></li>
         <li><a href="../tr/" hreflang="tr" lang="tr">Türkçe</a></li>
         <li><a href="../ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li>
         <li><a href="../fa/" hreflang="fa" lang="fa" dir="rtl">فارسی</a></li>
@@ -94,7 +94,7 @@
     <h1 id="os-hero-title">A minimal Linux that boots straight into <em>the guide.</em></h1>
     <p class="lede">Murshid OS is a small live Linux distribution. It starts into the <strong>Murshid browser</strong> on <strong>Salik Desktop</strong>, with <strong>Hermes</strong>, <strong>Pi</strong>, <strong>Pi Web</strong> and <strong>WebBrain Companion</strong> ready to use. A web-first system like Chrome OS, but with <strong>WebBrain</strong> built in. <strong>Live only</strong>: nothing is installed, and nothing stays after shutdown.</p>
     <div class="cta">
-      <a class="button" href="https://github.com/esokullu/murshid-os/blob/main/BUILD.md"><span>Build from source</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
+      <a class="button" href="#download"><span>Download Murshid OS</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="#inside">What is inside</a>
     </div>
   </div>
@@ -109,6 +109,43 @@
 </section>
 
 <div class="border-band" aria-hidden="true"></div>
+
+<section class="get" id="download" aria-labelledby="download-title">
+  <header class="section-head center">
+    <p class="eyebrow">Murshid OS 0.1 · developer preview</p>
+    <h2 id="download-title">Download <em>Murshid OS.</em></h2>
+    <p>Each image includes the Murshid 0.3.0 browser preview and WebBrain 58.4.0. Save your work elsewhere before shutting down. Each boot starts a fresh session.</p>
+  </header>
+  <div class="platforms">
+    <article class="platform">
+      <h3>Intel &amp; AMD</h3>
+      <p>Write the ISO to a USB drive and boot your PC from it.</p>
+      <div class="downloads">
+        <a class="button crimson" href="../os/download/murshid-os-0.1-amd64.iso" download>PC ISO · 1.17 GB</a>
+      </div>
+      <p class="fine">Writing the image erases the USB drive. Physical USB boot and Secure Boot are untested.</p>
+      <p class="fine"><a href="../os/download/murshid-os-0.1-amd64.utm.zip" download>UTM for x86-64 · 1.17 GB</a></p>
+    </article>
+    <article class="platform">
+      <h3>Apple Silicon</h3>
+      <p>On an M-series Mac, unzip the file and open it in <a href="https://mac.getutm.app/">UTM</a>.</p>
+      <div class="downloads">
+        <a class="button crimson" href="../os/download/murshid-os-0.1-arm64-fast.utm.zip" download>UTM Fast · 1.11 GB</a>
+      </div>
+      <p class="fine">The Fast image boots straight into Linux with 6 GB of memory allocated to the virtual machine.</p>
+    </article>
+    <article class="platform">
+      <h3>ARM64 UEFI</h3>
+      <p>Boot a virtual machine from the ISO with UEFI enabled.</p>
+      <div class="downloads">
+        <a class="button crimson" href="../os/download/murshid-os-0.1-arm64.iso" download>ARM64 ISO · 1.16 GB</a>
+      </div>
+      <p class="fine">For UTM, you can also download a virtual machine with this ISO already attached.</p>
+      <p class="fine"><a href="../os/download/murshid-os-0.1-arm64.utm.zip" download>UTM for ARM64 UEFI · 1.16 GB</a></p>
+    </article>
+  </div>
+  <p class="checksums"><a href="../os/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/murshid-one/os">Murshid OS on GitHub</a></p>
+</section>
 
 <section class="compare-section" aria-labelledby="look-title">
   <header class="section-head">
@@ -311,12 +348,12 @@
     <p>More developer agents and OpenClaw support are planned. The goal is a small live system where you pick your own agents without carrying the rest of a desktop distribution.</p>
   </article>
   <article class="honest-box">
-    <h3>Pull requests welcome</h3>
-    <p>Patches and build scripts live in the open. Try an image, find a gap, and send a PR to <a href="https://github.com/esokullu/murshid-os" rel="noopener">esokullu/murshid-os</a>.</p>
+    <h3>Contribute</h3>
+    <p>The project’s GitHub home is <a href="https://github.com/murshid-one/os">murshid-one/os</a>. The repository is coming soon.</p>
   </article>
   <article class="honest-box">
-    <h3>Two images</h3>
-    <p>One amd64 ISO boots from a USB stick or a CD. One ARM64 Fast image opens directly in UTM on Apple Silicon. Both build locally with Docker via <a href="https://github.com/esokullu/murshid-os/blob/main/BUILD.md" rel="noopener">build.sh</a>.</p>
+    <h3>Two architectures</h3>
+    <p>Choose amd64 for Intel and AMD PCs or ARM64 for Apple Silicon and other ARM virtual machines. You can build both locally with Docker.</p>
   </article>
   <article class="honest-box">
     <h3>Honest limits</h3>
@@ -324,7 +361,7 @@
   </article>
   <article class="honest-box">
     <h3>Try it</h3>
-    <p><a href="https://github.com/esokullu/murshid-os" rel="noopener">Read the source and build guide →</a></p>
+    <p><a href="#download">Download a live image or UTM bundle →</a></p>
     <p><a href="../#get">Get the Murshid browser for macOS, Windows or Linux →</a></p>
   </article>
 </section>
@@ -339,7 +376,7 @@
       <a href="../">Home</a>
       <a href="../arc/">For Arc users</a>
       <a href="../docs/">Docs &amp; MCP</a>
-      <a href="https://github.com/esokullu/murshid-os" lang="en">Murshid OS</a>
+      <a href="https://github.com/murshid-one/os" lang="en">Murshid OS on GitHub</a>
       <a href="https://webbrain.one" lang="en">WebBrain</a>
       <a href="https://webbrain.one/privacy">Privacy</a>
     </nav>

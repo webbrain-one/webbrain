@@ -1,7 +1,18 @@
 {
+  "redirects": [
+    {
+      "source": "/os/download/:file",
+      "destination": "https://github.com/esokullu/murshid-os/releases/download/v0.1.0-preview.1/:file",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/updates/:path*",
+      "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }]
+    },
+    {
+      "source": "/os/SHA256SUMS.txt",
       "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }]
     },
     {
