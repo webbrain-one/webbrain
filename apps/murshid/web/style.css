@@ -520,6 +520,12 @@ html:is(:lang(ka), :lang(hi), :lang(el)) .hero h1 { line-height: 1.12; }
   border-radius: 3px;
   box-shadow: 0 22px 44px -20px rgba(27, 18, 16, .6);
 }
+.lang-note {
+  padding: 8px 14px 6px;
+  max-width: 250px;
+  font: 12px/1.45 var(--sans);
+  color: rgba(74, 9, 18, .72);
+}
 .lang a {
   display: block;
   padding: 11px 14px;
