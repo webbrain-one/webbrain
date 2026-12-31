@@ -179,7 +179,11 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       await fixture(async ({ page, enter, snapshot }) => {
         await enter();
         await page.waitForFunction(() => document.querySelector('#ob-open-settings').textContent === 'Start');
+        assert.equal(await page.locator('.ob-step-dot:visible').count(), 3);
+        assert.equal(await page.locator('#ob-models').isVisible(), false);
+        assert.equal(await page.locator('#ob-next').isVisible(), false);
         const state = await snapshot();
+        assert.equal(state.phase, '2');
         assert.match(state.status, /OpenRouter QA/); assert.match(state.status, /gpt-5\.4-mini/);
         assert.doesNotMatch(state.text, /private-fixture-key|Using WebBrain Compass|No local model/);
         assert.equal(state.calls.filter(c => c.type === 'list_provider_models').length, 0);

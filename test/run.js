@@ -48983,12 +48983,14 @@ test('onboarding wizard downloads the decision and visual models with one click 
   }
 
   // The wizard pages carry the cards; Firefox omits the vision card, and
-  // Strict Secret Mode removes the step before the wizard counts its steps.
+  // Keep the download cards in the markup but exclude them from onboarding.
   for (const build of ['chrome', 'firefox']) {
     const panel = fs.readFileSync(path.join(ROOT, `src/${build}/src/ui/sidepanel.js`), 'utf8');
     const html = fs.readFileSync(path.join(ROOT, `src/${build}/src/ui/sidepanel.html`), 'utf8');
     assert.match(panel, /createWizardModelDownloads\(/, `${build}: wizard wiring`);
-    assert.match(panel, /strictSecretMode === true\) \{\s*document\.getElementById\('ob-models'\)\?\.remove\(\);\s*document\.querySelector\('\.ob-step-dot:last-child'\)\?\.remove\(\);/, `${build}: strict mode removes the step and its dot`);
+    assert.match(html, /id="ob-models" hidden>/, `${build}: the download step is hidden`);
+    assert.match(html, /class="ob-step-dot" hidden><\/span>\s*<\/div>/, `${build}: the last progress dot is hidden`);
+    assert.match(panel, /strictSecretMode === true\) \{\s*overlay\.querySelector\('#ob-models'\)\?\.setAttribute\('hidden', ''\);\s*overlay\.querySelector\('\.ob-step-dot:last-child'\)\?\.setAttribute\('hidden', ''\);/, `${build}: strict mode hides the step and its dot`);
     assert.match(panel, /const PROVIDER_STEP = 2;/, `${build}: the scan keeps its own step`);
     assert.match(panel, /if \(current === PROVIDER_STEP\) void scanLocalModels\(\)/, `${build}: the scan triggers on the provider step`);
     assert.match(html, /id="ob-model-d1"/, `${build}: the decision card`);

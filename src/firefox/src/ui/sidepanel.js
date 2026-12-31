@@ -165,12 +165,10 @@ if (globalThis.browser?.storage?.onChanged) {
   const overlay = document.getElementById('onboarding');
   if (!overlay) return;
 
-  // The models step downloads D1, which Strict Secret Mode disables. Remove
-  // the step and its progress dot before the wizard counts its steps, so the
-  // rest of the flow and the step indicator stay in step.
+  // Strict Secret Mode also disables the optional D1 download step.
   if (stored.strictSecretMode === true) {
-    document.getElementById('ob-models')?.remove();
-    document.querySelector('.ob-step-dot:last-child')?.remove();
+    overlay.querySelector('#ob-models')?.setAttribute('hidden', '');
+    overlay.querySelector('.ob-step-dot:last-child')?.setAttribute('hidden', '');
   }
 
   if (isSafariWebExtension()) {
@@ -181,8 +179,8 @@ if (globalThis.browser?.storage?.onChanged) {
   overlay.classList.remove('hidden');
 
   const card = overlay.querySelector('.ob-card');
-  const steps = overlay.querySelectorAll('.ob-step');
-  const dots = overlay.querySelectorAll('.ob-step-dot');
+  const steps = overlay.querySelectorAll('.ob-step:not([hidden])');
+  const dots = overlay.querySelectorAll('.ob-step-dot:not([hidden])');
   const nextBtn = document.getElementById('ob-next');
   const backBtn = document.getElementById('ob-back');
   const settingsBtn = document.getElementById('ob-open-settings');
@@ -198,7 +196,6 @@ if (globalThis.browser?.storage?.onChanged) {
   const companionHint = document.getElementById('ob-companion-hint');
   const totalSteps = steps.length;
   // The provider scan runs when the wizard reaches the model-setup step.
-  // The optional model downloads live on the last step after it.
   const PROVIDER_STEP = 2;
   const LOCAL_PROVIDER_ORDER = ['webbrain_companion', 'unsloth', 'local_openai_proxy', 'jan', 'osaurus', 'rapidmlx', 'dory2metal', 'lmstudio', 'ollama', 'ods', 'llamacpp', 'vllm', 'sglang', 'localai', 'gpt4all'];
   let current = 0;
@@ -225,7 +222,7 @@ if (globalThis.browser?.storage?.onChanged) {
   // offscreen host, which this build does not have. The background owns the
   // transfer, so dismissing the wizard never cancels it; the card only
   // starts, pauses and renders progress. The download click is the consent.
-  const modelDownloads = createWizardModelDownloads({
+  const modelDownloads = overlay.querySelector('#ob-models:not([hidden])') && createWizardModelDownloads({
     runtime: browser.runtime,
     onChange: () => renderModelCards(),
   });
@@ -263,7 +260,8 @@ if (globalThis.browser?.storage?.onChanged) {
   }
 
   document.getElementById('ob-model-d1-button')?.addEventListener('click', () => {
-    const action = d1WizardView(modelDownloads.d1?.getState() || {}).action;
+    if (!modelDownloads?.d1) return;
+    const action = d1WizardView(modelDownloads.d1.getState()).action;
     if (action === 'pause') void modelDownloads.d1.pause();
     else void modelDownloads.d1.start();
   });
@@ -601,7 +599,6 @@ if (globalThis.browser?.storage?.onChanged) {
     card.setAttribute('aria-labelledby', steps[current].querySelector('h2').id);
     card.scrollTop = 0;
     card.focus({ preventScroll: true });
-    // The scan belongs to the provider step, which is no longer the last one.
     if (current === PROVIDER_STEP) void scanLocalModels();
     else scanGeneration += 1;
   }
