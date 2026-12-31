@@ -284,20 +284,18 @@ const pinCoachmarkDismissed = (async function initPinCoachmark() {
   const overlay = document.getElementById('onboarding');
   if (!overlay) return;
 
-  // The models step downloads D1, which Strict Secret Mode disables. Remove
-  // the step and its progress dot before the wizard counts its steps, so the
-  // rest of the flow and the step indicator stay in step.
+  // Strict Secret Mode also disables the optional D1 download step.
   if (stored.strictSecretMode === true) {
-    document.getElementById('ob-models')?.remove();
-    document.querySelector('.ob-step-dot:last-child')?.remove();
+    overlay.querySelector('#ob-models')?.setAttribute('hidden', '');
+    overlay.querySelector('.ob-step-dot:last-child')?.setAttribute('hidden', '');
   }
 
   applyDOMTranslations(overlay);
   overlay.classList.remove('hidden');
 
   const card = overlay.querySelector('.ob-card');
-  const steps = overlay.querySelectorAll('.ob-step');
-  const dots = overlay.querySelectorAll('.ob-step-dot');
+  const steps = overlay.querySelectorAll('.ob-step:not([hidden])');
+  const dots = overlay.querySelectorAll('.ob-step-dot:not([hidden])');
   const nextBtn = document.getElementById('ob-next');
   const backBtn = document.getElementById('ob-back');
   const settingsBtn = document.getElementById('ob-open-settings');
@@ -314,7 +312,6 @@ const pinCoachmarkDismissed = (async function initPinCoachmark() {
   const companionHint = document.getElementById('ob-companion-hint');
   const totalSteps = steps.length;
   // The provider scan runs when the wizard reaches the model-setup step.
-  // The optional model downloads live on the last step after it.
   const PROVIDER_STEP = 2;
   const LOCAL_PROVIDER_ORDER = ['webbrain_companion', 'unsloth', 'local_openai_proxy', 'jan', 'osaurus', 'rapidmlx', 'dory2metal', 'lmstudio', 'ollama', 'ods', 'llamacpp', 'vllm', 'sglang', 'localai', 'gpt4all'];
   let current = 0;
@@ -340,7 +337,7 @@ const pinCoachmarkDismissed = (async function initPinCoachmark() {
   // background/offscreen hosts own the transfers, so dismissing the wizard
   // never cancels them; the cards only start, pause and render progress.
   // The download click is the consent, like on the install guide.
-  const modelDownloads = createWizardModelDownloads({
+  const modelDownloads = overlay.querySelector('#ob-models:not([hidden])') && createWizardModelDownloads({
     runtime: chrome.runtime,
     onChange: () => renderModelCards(),
   });
@@ -350,7 +347,7 @@ const pinCoachmarkDismissed = (async function initPinCoachmark() {
     if (area !== 'local' || !changes.webgpuVisionDownloadState) return;
     modelDownloads.vision?.refresh();
   };
-  chrome.storage.onChanged.addListener(onVisionDownloadState);
+  if (modelDownloads?.vision) chrome.storage.onChanged.addListener(onVisionDownloadState);
 
   function renderModelCards() {
     renderModelCard('d1', modelDownloads.d1?.getState(), d1WizardView);
@@ -385,12 +382,13 @@ const pinCoachmarkDismissed = (async function initPinCoachmark() {
   }
 
   document.getElementById('ob-model-d1-button')?.addEventListener('click', () => {
-    const action = d1WizardView(modelDownloads.d1?.getState() || {}).action;
+    if (!modelDownloads?.d1) return;
+    const action = d1WizardView(modelDownloads.d1.getState()).action;
     if (action === 'pause') void modelDownloads.d1.pause();
     else void modelDownloads.d1.start();
   });
   document.getElementById('ob-model-vision-button')?.addEventListener('click', () => {
-    if (!modelDownloads.vision) return;
+    if (!modelDownloads?.vision) return;
     const action = visionWizardView(modelDownloads.vision.getState()).action;
     if (action === 'pause') void modelDownloads.vision.pause();
     else void modelDownloads.vision.start();
@@ -735,7 +733,6 @@ const pinCoachmarkDismissed = (async function initPinCoachmark() {
     card.setAttribute('aria-labelledby', steps[current].querySelector('h2').id);
     card.scrollTop = 0;
     card.focus({ preventScroll: true });
-    // The scan belongs to the provider step, which is no longer the last one.
     if (current === PROVIDER_STEP) void scanLocalModels();
     else scanGeneration += 1;
   }
