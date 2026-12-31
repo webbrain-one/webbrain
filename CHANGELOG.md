@@ -10,6 +10,7 @@ This changelog was generated from the repository Git history and release tags. V
 
 - The first-launch onboarding wizard gains an optional step that downloads WebBrain's on-device models: **D1**, the decision model, and — in Chrome, Edge and other Chromium browsers — **WebBrain VL 2 450M**, the visual model. One click starts the download and is your consent; the download runs in the background and continues after the wizard is closed, with pause and resume on the card. Chrome and Firefox.
 - New provider card in Settings → Models → LLM: **TrustedRouter** (`https://api.trustedrouter.com/v1`), an OpenAI-compatible gateway that runs on attested hardware, listed under **Router** and **Private**. It defaults to `trustedrouter/zdr`, which only uses providers with a zero-data-retention policy. WebBrain skips screenshots for the default model and sends them to suggestions such as `z-ai/glm-5.3-flash`. Settings → Models → LLM now lists 172 built-in providers on Chromium and 171 on Firefox. Chrome and Firefox.
+- New provider card in Settings → Models → LLM: **QuickSilver Pro** (`https://api.quicksilverpro.io/v1`), an OpenAI-compatible gateway. It defaults to `deepseek-v4.1-flash-1214`. WebBrain skips screenshots for the default model and sends them to `qwen4-max`, `kimi-k3.1-pro` and `gpt-6.2-sol`. Settings → Models → LLM now lists 173 built-in providers on Chromium and 172 on Firefox. Chrome and Firefox.
 
 ### Fixed
 
