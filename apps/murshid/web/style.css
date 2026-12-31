@@ -520,6 +520,12 @@ html:is(:lang(ka), :lang(hi), :lang(el)) .hero h1 { line-height: 1.12; }
   border-radius: 3px;
   box-shadow: 0 22px 44px -20px rgba(27, 18, 16, .6);
 }
+.lang-note {
+  padding: 8px 14px 6px;
+  max-width: 250px;
+  font: 12px/1.45 var(--sans);
+  color: rgba(74, 9, 18, .72);
+}
 .lang a {
   display: block;
   padding: 11px 14px;
@@ -1230,6 +1236,23 @@ section { position: relative; }
 .honest-box h3 { margin: 0 0 8px; font: 500 24px/1.1 var(--display); color: var(--crimson-ink); }
 .honest-box p { margin: 0; font-size: 15px; color: #4f3a2e; }
 
+/* /os/ diagram and safety list */
+.os-map { max-width: 980px; margin: 40px auto 0; padding: 0 var(--gutter); }
+.os-map svg { width: 100%; height: auto; display: block; overflow: visible; }
+.os-map .os-box { fill: rgba(244, 234, 214, .05); stroke: rgba(217, 174, 85, .5); stroke-width: 1.5; }
+.os-map .os-box-gold { fill: rgba(217, 174, 85, .12); stroke: var(--gold); }
+.os-map .os-kicker { fill: var(--gold-hi); font: 600 12px var(--mono); letter-spacing: .18em; }
+.os-map .os-title { fill: var(--parchment); font: 500 26px var(--display); }
+.os-map .os-text { fill: rgba(244, 234, 214, .78); font: 400 14px var(--sans); }
+.os-map .os-foot { fill: rgba(244, 234, 214, .7); font: 500 13px var(--mono); letter-spacing: .08em; }
+.os-map .os-arrow { fill: none; stroke: var(--gold); stroke-width: 2; }
+.os-measures { list-style: none; max-width: 980px; margin: 30px auto 0; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
+.os-measures li { padding: 14px 16px; border-inline-start: 2px solid var(--gold); background: rgba(244, 234, 214, .05); color: rgba(244, 234, 214, .82); font-size: 15px; }
+.os-measures strong { color: var(--parchment); }
+.os-measures code { color: var(--gold-hi); font: 500 13px var(--mono); }
+.band-dark .section-head > p a { color: var(--gold-hi); text-underline-offset: 3px; }
+.os-keys-head { margin-top: clamp(48px, 6vw, 76px); }
+
 /* /docs/ layout */
 .docs-shell {
   max-width: var(--max);
@@ -1320,7 +1343,7 @@ section { position: relative; }
   .privacy-art { width: min(100%, 560px); margin: 0 auto; }
   .platforms { grid-template-columns: 1fr; }
   .platforms, .get-source { max-width: 640px; }
-  .compare-grid, .honest-grid, .docs-shell { grid-template-columns: 1fr; }
+  .compare-grid, .honest-grid, .docs-shell, .os-measures { grid-template-columns: 1fr; }
   .docs-toc { position: static; }
   .nav-link { display: none; }
   .footer-row { grid-template-columns: 1fr; }
