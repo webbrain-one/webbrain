@@ -2288,6 +2288,9 @@
       .wb-model-option[aria-pressed="true"] { background: var(--wb-accent-soft); }
       .wb-model-provider { margin-left: auto; font-size: 12px; max-width: 42%; color: var(--wb-ink-muted); }
       .wb-model-check { color: var(--wb-accent-bright); width: 15px; flex-shrink: 0; }
+      .wb-model-icon { width: 17px; height: 17px; flex-shrink: 0; border-radius: 4px; object-fit: contain; }
+      .wb-model-btn .wb-model-icon { width: 15px; height: 15px; }
+      .wb-setting .wb-model-icon { width: 16px; height: 16px; }
       .wb-model-results p, .wb-options-error { padding: 8px; font-size: 13px; color: var(--wb-ink-dim); }
       .wb-options-error { background: var(--wb-surface-subtle); border-left: 2px solid #d97706; }
       .wb-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
@@ -2608,6 +2611,31 @@
       .wb-research-sources a { color: inherit; text-decoration: underline; }
       .wb-turn-answer > :first-child { margin-top: 0; }
       .wb-turn-answer > :last-child { margin-bottom: 0; }
+      .wb-answer-actions {
+        display: flex;
+        gap: 6px;
+        margin-top: 7px;
+      }
+      .wb-answer-action {
+        border: 1px solid var(--wb-border);
+        border-radius: 7px;
+        background: transparent;
+        color: var(--wb-ink-muted);
+        font: 500 11.5px/1 inherit;
+        padding: 5px 11px;
+        cursor: pointer;
+      }
+      .wb-answer-action:hover {
+        color: var(--wb-ink);
+        background: var(--wb-surface-hover);
+        border-color: var(--wb-border-strong);
+      }
+      .wb-answer-action.is-copied { color: #2f9e44; border-color: #2f9e44; }
+      .wb-answer-action[aria-pressed="true"] {
+        color: var(--wb-accent-bright);
+        background: var(--wb-accent-soft);
+        border-color: transparent;
+      }
       .wb-turn-answer + .wb-error-banner,
       .wb-turn-answer + .wb-recovery,
       .wb-turn-block + .wb-prompt-card { margin-top: 12px; }
@@ -2680,6 +2708,22 @@
     path.setAttribute('d', WB_MARK_PATH);
     svg.appendChild(path);
     return svg;
+  }
+
+  // Provider marks come from the picker payload as a bare file name. The
+  // overlay is a content script, so it resolves the extension URL itself and
+  // only for a plain name under icons/providers/.
+  function providerIconEl(file, className) {
+    if (typeof file !== 'string' || !/^[a-z0-9][a-z0-9_.-]*\.(?:png|svg)$/i.test(file)) return null;
+    if (typeof api?.runtime?.getURL !== 'function') return null;
+    const img = document.createElement('img');
+    img.className = className;
+    img.src = api.runtime.getURL('icons/providers/' + file);
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    img.decoding = 'async';
+    img.draggable = false;
+    return img;
   }
 
   const SHARE_DESTINATIONS = Object.freeze([
@@ -3605,7 +3649,7 @@
     button.setAttribute('aria-haspopup', 'dialog');
     button.setAttribute('aria-expanded', 'false');
     if (model) {
-      button.append(element('span', '', 'Model'), makeIconSvg(13, [['path', { d: 'M6 9l6 6 6-6' }]]));
+      button.append(element('span', 'wb-model-label', 'Model'), makeIconSvg(13, [['path', { d: 'M6 9l6 6 6-6' }]]));
     } else {
       button.append(makeIconSvg(17, [
         ['path', { d: 'M10 2h4l.6 2.5 2 .9 2.2-1.2 2.9 4-1.7 1.9v3.8l1.7 1.9-2.9 4-2.2-1.2-2 .9L14 22h-4l-.6-2.5-2-.9-2.2 1.2-2.9-4L4 14v-4L2.3 8.2l2.9-4 2.2 1.2 2-.9z' }],
@@ -3649,6 +3693,18 @@
     return selected?.model || selected?.label || 'Model';
   }
 
+  // The composer chip names the model and shows its provider mark, like the
+  // panel's picker button. Unknown providers stay text-only.
+  function paintModelTrigger(btn) {
+    const selected = quickSettings?.models.find(entry => entry.id === quickSettings.model);
+    const label = currentModelLabel();
+    const icon = providerIconEl(selected?.icon, 'wb-model-icon');
+    btn.querySelector('.wb-model-icon')?.remove();
+    if (icon) btn.prepend(icon);
+    btn.querySelector('.wb-model-label').textContent = label;
+    btn.title = 'Choose model · ' + label;
+  }
+
   async function loadQuickSettings(change) {
     if (changingSettings) return;
     const version = ++settingsVersion;
@@ -3672,11 +3728,7 @@
     }
     if (change?.key === 'open') return closeOptions(true);
     quickSettings = result.settings;
-    const label = currentModelLabel();
-    for (const btn of [ui.barModel, ui.chatModel]) {
-      btn.firstChild.textContent = label;
-      btn.title = 'Choose model · ' + label;
-    }
+    for (const btn of [ui.barModel, ui.chatModel]) paintModelTrigger(btn);
     themePreference = ['light', 'dark'].includes(quickSettings.theme) ? quickSettings.theme : 'auto';
     inPageOverlayBlur = quickSettings.blur || 'medium';
     rootEl.setAttribute('data-bar-blur', inPageOverlayBlur);
@@ -3753,11 +3805,13 @@
       const renderMatches = () => {
         results.replaceChildren();
         const query = search.value.trim().toLowerCase();
-        for (const { id, model, label } of quickSettings.models) {
+        for (const { id, model, label, icon } of quickSettings.models) {
           if (!(model + ' ' + label).toLowerCase().includes(query)) continue;
           const selected = quickSettings.model === id;
           const option = control([model, label].filter(Boolean).join(' · '), 'wb-model-option', () => change('model', id));
           option.setAttribute('aria-pressed', String(selected));
+          const mark = providerIconEl(icon, 'wb-model-icon');
+          if (mark) option.append(mark);
           option.append(element('span', 'wb-model-check', selected ? '✓' : ''),
             element('span', 'wb-model-name', model || label), element('span', 'wb-model-provider', model ? label : ''));
           results.append(option);
@@ -3773,6 +3827,8 @@
     }
 
     const model = row('Model', 'model', () => openOptions('model'));
+    const modelIcon = providerIconEl(quickSettings.models.find(entry => entry.id === quickSettings.model)?.icon, 'wb-model-icon');
+    if (modelIcon) model.append(modelIcon);
     model.append(element('span', 'wb-setting-value', currentModelLabel() + '  ›'));
     for (const [key, label, choices] of [
       ['theme', 'Theme', ['system', 'light', 'dark']],
@@ -5699,6 +5755,45 @@
     }
   }
 
+  const copyRestoreTimers = new WeakMap();
+
+  // Copy and Share sit under the answer, as in the panel. The header icons act
+  // on the whole conversation; these act on one turn.
+  function appendAnswerActions(block, turn, isLastTurn) {
+    const text = String(turn.answer || '').trim();
+    if (!text || turn.command || turn.recovery) return;
+    const row = element('div', 'wb-answer-actions');
+    const copy = element('button', 'wb-answer-action', 'Copy');
+    copy.type = 'button';
+    copy.title = 'Copy this answer';
+    copy.addEventListener('click', event => {
+      if (!event.isTrusted || !copy.isConnected || stage !== 'overlay') return;
+      void navigator.clipboard?.writeText(text).then(() => {
+        clearTimeout(copyRestoreTimers.get(copy));
+        copy.textContent = 'Copied';
+        copy.classList.add('is-copied');
+        copyRestoreTimers.set(copy, setTimeout(() => {
+          copy.textContent = 'Copy';
+          copy.classList.remove('is-copied');
+        }, 1400));
+      }).catch(() => {});
+    });
+    row.append(copy);
+    if (isLastTurn && !activeRequestId && !pendingCommand) {
+      const share = element('button', 'wb-answer-action', 'Share');
+      share.type = 'button';
+      share.title = 'Create an unlisted share link for this response';
+      share.setAttribute('aria-pressed', String(shareViewOpen));
+      share.addEventListener('click', event => {
+        if (!event.isTrusted || !share.isConnected || stage !== 'overlay') return;
+        shareViewOpen = !shareViewOpen;
+        renderOverlayContent();
+      });
+      row.append(share);
+    }
+    block.append(row);
+  }
+
   function renderOverlayContent({ scrollToBottom = false } = {}) {
     if (!ui) return;
     liveTurnAnswerEl = null;
@@ -5772,6 +5867,7 @@
         }
         if (ansEl.hasChildNodes()) block.appendChild(ansEl);
         appendResearchSources(block, t.sources);
+        appendAnswerActions(block, t, i === turnsToRender.length - 1);
         appendRecovery(block, t);
         if (t.command) appendCommandControls(block, t);
         if (t.error) {

@@ -158,6 +158,7 @@
   },
   "web_accessible_resources": [
     "icons/icon128.png",
+    "icons/providers/*",
     "src/content/autoconsent-runtime.js",
     "vendor/autoconsent/autoconsent.esm.js",
     "vendor/pdfjs/index.mjs",

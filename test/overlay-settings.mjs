@@ -56,11 +56,11 @@ test('the floating picker exposes only configured model display fields and safe 
   const result = await read();
   assert.deepEqual(result, { ok: true, settings: {
     models: [
-      { id: 'webbrain_cloud', label: 'Compass Light', model: '' },
-      { id: 'webbrain_cloud_max', label: 'Compass', model: '' },
-      { id: 'ollama', label: 'Local', model: 'base' },
-      { id: 'copy', label: 'Local 2', model: 'image' },
-      { id: 'openrouter', label: 'openrouter', model: 'openai/gpt-4o' },
+      { id: 'webbrain_cloud', label: 'Compass Light', model: '', icon: 'webbrain_cloud.png' },
+      { id: 'webbrain_cloud_max', label: 'Compass', model: '', icon: 'webbrain_cloud.png' },
+      { id: 'ollama', label: 'Local', model: 'base', icon: 'ollama.svg' },
+      { id: 'copy', label: 'Local 2', model: 'image', icon: 'ollama.svg' },
+      { id: 'openrouter', label: 'openrouter', model: 'openai/gpt-4o', icon: 'openrouter.svg' },
     ],
     model: 'copy', vision: true, verbose: false, profile: false, blur: 'medium', theme: 'system', permissionGate: true,
   } });
@@ -136,3 +136,19 @@ for (const build of ['chrome', 'firefox']) {
     assert.deepEqual(opened, [true, 'settings']);
   });
 }
+
+test('the floating picker can load provider marks, and only bare icon names reach it', async () => {
+  const { providerIconFile } = await import('../src/chrome/src/ui/provider-icons.js');
+  assert.equal(providerIconFile('openai__duplicate'), '');
+  assert.equal(providerIconFile('openai'), 'openai.svg');
+  for (const build of ['chrome', 'firefox']) {
+    const manifest = JSON.parse(readFileSync(new URL(`../src/${build}/manifest.json`, import.meta.url), 'utf8'));
+    const accessible = manifest.web_accessible_resources
+      .flatMap(entry => (typeof entry === 'string' ? [entry] : entry.resources));
+    assert.ok(accessible.includes('icons/providers/*'), `${build}: provider icons must stay web-accessible for the overlay`);
+  }
+  const overlay = source('chrome', 'content/overlay-ui.js');
+  const helper = overlay.slice(overlay.indexOf('function providerIconEl('), overlay.indexOf('function providerIconEl(') + 700);
+  assert.match(helper, /\.\(\?:png\|svg\)\$\/i/, 'the overlay must reject anything but a bare icon file name');
+  assert.match(helper, /getURL\('icons\/providers\/' \+ file\)/);
+});

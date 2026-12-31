@@ -217,6 +217,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         storage: { local: { get: async () => ({ inPageOverlayEnabled: enabled }) } },
         runtime: {
           id: 'test-extension',
+          getURL: file => `chrome-extension://test-extension/${file}`,
           ...(build === 'firefox' ? { getBrowserInfo: async () => ({ name: 'Firefox' }) } : {}),
           onMessage: { addListener(fn) { window.onOverlayMessage = fn; } },
           sendMessage: async msg => msg.type === 'WB_OVERLAY_GET_STATE'
@@ -287,7 +288,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await page.evaluate(() => {
       window.sent = [];
       window.prefs = {
-        model: 'local', models: [{ id: 'local', label: 'Ollama', model: 'Qwen' }, { id: 'alt', label: 'Other', model: 'Example' }],
+        model: 'local', models: [{ id: 'local', label: 'Ollama', model: 'Qwen', icon: 'ollama.svg' }, { id: 'alt', label: 'Other', model: 'Example', icon: 'openrouter.svg' }],
         theme: 'system', blur: 'medium', profile: true, vision: true, verbose: false, permissionGate: true,
       };
       window.browser.runtime.sendMessage = async message => {
@@ -420,10 +421,15 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await submit('/model');
     assert.equal(await stage(), 'bar');
     assert.match((await field('.wb-model-results')).text, /Qwen/);
+    const iconSrc = selector => page.evaluate(selector =>
+      window.overlayRoot.querySelector(selector)?.querySelector('img')?.getAttribute('src') || '', selector);
     await page.keyboard.insertText('other');
     assert.doesNotMatch((await field('.wb-model-results')).text, /Qwen/);
+    assert.equal(await iconSrc('.wb-model-option'), 'chrome-extension://test-extension/icons/providers/openrouter.svg',
+      'model rows carry the provider mark, as in the panel picker');
     await press('Enter');
     assert.equal((await field('.wb-bar-shell .wb-model-btn')).text, 'Example');
+    assert.equal(await iconSrc('.wb-bar-shell .wb-model-btn'), 'chrome-extension://test-extension/icons/providers/openrouter.svg');
     assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getMode()), 'auto');
     await page.keyboard.insertText('Keep my draft');
     await choose('.wb-bar-utilities .wb-settings-btn');
@@ -436,16 +442,42 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await submit('/settings');
     assert.equal(await stage(), 'overlay');
     assert.match((await field('.wb-settings-drawer')).text, /Quick settings.*Example/);
+    assert.equal(await iconSrc('[data-setting="model"]'), 'chrome-extension://test-extension/icons/providers/openrouter.svg');
     await choose('[data-setting="vision"]');
     assert.equal(await page.evaluate(() => window.prefs.vision), false);
     await choose('[data-setting="model"]');
     await choose('.wb-model-option');
     assert.equal((await field('.wb-followup-row .wb-model-btn')).text, 'Qwen');
+    assert.equal(await iconSrc('.wb-followup-row .wb-model-btn'), 'chrome-extension://test-extension/icons/providers/ollama.svg');
     await choose('.wb-header-actions .wb-settings-btn');
     await choose('[data-setting="all"]');
     assert.deepEqual((await messages('WB_OVERLAY_SETTINGS')).at(-1).change, { key: 'open', value: 'settings' });
     assert.deepEqual(await messages('WB_OVERLAY_RUN'), []);
     assert.deepEqual(await messages('WB_OVERLAY_OPEN_SIDEPANEL'), []);
+    assert.deepEqual(errors, []);
+  });
+
+  test(`${build}: answers carry Copy and Share under the answer, with Share on the latest one`, async t => {
+    const { page, press, submit, focus, choose, body, stage, errors } = await openInlineChat(t);
+    const rowButtons = () => page.evaluate(() => [...window.overlayRoot.querySelectorAll('.wb-turn-block')]
+      .map(block => [...block.querySelectorAll('.wb-answer-actions button')].map(button => button.textContent)));
+    await submit('Compare the two plans');
+    await page.evaluate(() => window.finish({ ok: true, content: 'Plan A is cheaper over a year.' }));
+    await page.clock.runFor(60);
+    assert.equal(await stage(), 'overlay');
+    assert.deepEqual(await rowButtons(), [['Copy', 'Share']],
+      'an answer needs its own Copy and Share under it, not only in the card header');
+    await choose('.wb-turn-block .wb-answer-actions .wb-answer-action:last-child');
+    assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.isShareViewOpen()), true);
+    assert.match(await body(), /Share this response/);
+    await press('Escape');
+    assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.isShareViewOpen()), false);
+    await focus('.wb-followup-row input[type=text]');
+    await submit('Which one covers dental?');
+    await page.evaluate(() => window.finish({ ok: true, content: 'Plan B covers dental.' }));
+    await page.clock.runFor(60);
+    assert.deepEqual(await rowButtons(), [['Copy'], ['Copy', 'Share']],
+      'older answers keep Copy, while Share follows the latest answer');
     assert.deepEqual(errors, []);
   });
 
@@ -1827,6 +1859,7 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
           button.querySelector('svg') && button.getAttribute('aria-label')),
         question: dialog.querySelector('.wb-turn-question')?.textContent,
         answer: dialog.querySelector('.wb-turn-answer')?.textContent,
+        answerActions: [...dialog.querySelectorAll('.wb-answer-actions button')].map(button => button.textContent),
         sendIcon: !!dialog.querySelector('.wb-followup-send svg'),
         hints: !!dialog.querySelector('.wb-followup-hints'),
       };
@@ -1834,6 +1867,7 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
       actions: ['Copy', 'Share', 'New chat', 'Quick settings', 'Side panel', 'Close'],
       question: 'Summarize the announcement',
       answer: 'First answer: WordPress plugin launched.',
+      answerActions: ['Copy', 'Share'],
       sendIcon: true,
       hints: false,
     });
