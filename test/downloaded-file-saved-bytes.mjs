@@ -174,6 +174,16 @@ for (const [name, url, bytes, mime] of [
     assert.equal(requests, 0); assert.equal(reads, 0);
   });
 }
+test('Chrome and Firefox decode a downloaded page by its declared charset', async () => {
+  // windows-1256 bytes of مرحبا
+  const bytes = Buffer.concat([Buffer.from('<meta charset="windows-1256"><p>'), Buffer.from([0xe3, 0xd1, 0xcd, 0xc8, 0xc7]), Buffer.from('</p>')]);
+  await configure(bytes, 'fixture.html', 'text/html');
+  const chromeResult = await chromeNetwork.readDownloadedFile(19, context());
+  assert.ok(chromeResult.text?.endsWith('<p>مرحبا</p>'), JSON.stringify(chromeResult));
+  reset(); item.url = 'data:text/html;base64,' + bytes.toString('base64'); item.mime = 'text/html'; item.fileSize = bytes.length;
+  const firefoxResult = await firefoxNetwork.readDownloadedFile(19, { tabId: 71 });
+  assert.ok(firefoxResult.text?.endsWith('<p>مرحبا</p>'), JSON.stringify(firefoxResult));
+});
 test('Firefox large immutable text retains both byte and character bounds', async () => {
   reset(); item.url = 'data:text/plain;base64,' + Buffer.from('a'.repeat(80_000)).toString('base64'); item.fileSize = 80_000;
   const result = await firefoxNetwork.readDownloadedFile(19);
