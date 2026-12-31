@@ -78,6 +78,7 @@ export const PRIVATE_PROVIDER_IDS = new Set([
   'redpill',
   'dagon',
   'lebrel',
+  'trustedrouter',
   'unrestricted-sh',
   'lutheos',
   'lyber',

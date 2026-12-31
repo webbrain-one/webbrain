@@ -1,4 +1,4 @@
-import { createRequestDeadline, readResponseText, responseAbortError } from './response-body.js';
+import { createRequestDeadline, decodeDocumentText, readResponseText, responseAbortError } from './response-body.js';
 import { researchHighlights } from './research-highlights.js';
 import { literatureRecords } from './literature-records.js';
 import { prepareAuthenticatedDownload, createAuthenticatedDownloadJobs, createDiskDownloadStore } from './download-staging.js';
@@ -2023,11 +2023,11 @@ export function validatePageSourceResponseHeaders(headers, maxBytes = PAGE_SOURC
 }
 
 export async function readPageSourceResponseText(res, maxBytes = PAGE_SOURCE_BODY_MAX_BYTES, options = {}) {
-  return readResponseText(res, { ...options, maxBytes });
+  return readResponseText(res, { ...options, maxBytes, detectCharset: true });
 }
 
 async function readFetchResponseText(res, signal) {
-  const read = await readResponseText(res, { signal, maxBytes: FETCH_BODY_MAX_BYTES });
+  const read = await readResponseText(res, { signal, maxBytes: FETCH_BODY_MAX_BYTES, detectCharset: true });
   if (read.exceeded) {
     throw new Error(`fetch_url response exceeds ${FETCH_BODY_MAX_BYTES} bytes. Download the resource or request a smaller server-side result.`);
   }
@@ -2785,8 +2785,8 @@ function downloadedFileContent(item, payload, contentSource, savedFileVerified) 
     contentSource, savedFileVerified, sourceRefetched: false, bytesRead: bytes.length };
   if (downloadedFileIsText(item, ct)) {
     // Do not invent the full character count of a bounded byte prefix. A
-    // streaming decode also omits a partial UTF-8 character at its boundary.
-    const text = new TextDecoder().decode(bytes, { stream: payload.dataTruncated });
+    // streaming decode also omits a partial character at its boundary.
+    const text = decodeDocumentText(bytes, ct, { stream: payload.dataTruncated });
     return { ...common, contentType: ct || 'text/plain', text: text.slice(0, READ_FILE_TEXT_LIMIT),
       truncated: payload.dataTruncated || text.length > READ_FILE_TEXT_LIMIT,
       originalLength: payload.dataTruncated ? null : text.length, originalLengthKnown: !payload.dataTruncated };

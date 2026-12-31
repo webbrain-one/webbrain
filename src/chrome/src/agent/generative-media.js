@@ -15,7 +15,9 @@ const VIDEO_CLIP_CONCURRENCY = 3;
 // (Retry-After), and the longest such wait.
 const VIDEO_CLIP_RETRY_MS = 5000;
 const MAX_RETRY_WAIT_MS = 60000;
-// Downloads of a finished clip that may fail in a row for a passing reason.
+// Reads of a submitted job that may fail in a row for a passing reason: its
+// status, and the download of its finished clip.
+const STATUS_READ_ATTEMPTS = 5;
 const CLIP_DOWNLOAD_ATTEMPTS = 3;
 const FALLBACK_VIDEO_CLIP_SECONDS = 8;
 const STUDIO_ROUTER_API = 'https://api.studiorouter.com/v1';
@@ -107,6 +109,22 @@ function pollDelay(response, fallback) {
 // A failure that asking again would repeat: a request the provider refused (a
 // 4xx other than a timeout or rate limit, such as no credit left).
 const refusedStatus = status => status >= 400 && status < 500 && ![408, 429].includes(status);
+
+// Reads a submitted job's status or result; `take` turns the response into its
+// value. The job is paid for, so a read that fails for a passing reason (the
+// network, a gateway error, a rate limit) is tried again, waiting longer each
+// time, before the caller would give the job up and generate the clip again.
+async function readJob(read, take, { signal, pollMs, attempts = STATUS_READ_ATTEMPTS }) {
+  for (let attempt = 1; ; attempt++) {
+    try { return await take(await read()); }
+    catch (error) {
+      signal.throwIfAborted();
+      const passing = error instanceof TypeError || error?.status >= 500 || [408, 429].includes(error?.status);
+      if (!passing || attempt >= attempts) throw error;
+      await delay(error.retryAfterMs ?? Math.min(pollMs * 2 ** (attempt - 1), 15000), signal);
+    }
+  }
+}
 
 async function cancelRequest(url, init, fetchImpl) {
   if (!url) return;
@@ -505,8 +523,9 @@ function videoRequestBody(model, clip, shape) {
   return { model, prompt: clip.prompt, ...(clip.duration !== undefined ? { duration: clip.duration } : {}), ...shape };
 }
 
-// Submits one OpenRouter video job, polls it and returns the content response.
-async function openRouterVideoJob({ base, headers, request, signal, pollMs, body }) {
+// Submits one OpenRouter video job, polls it and returns its content, read by `take`.
+async function openRouterVideoJob({ base, headers, request, signal, pollMs, body, take }) {
+  const read = (url, value, attempts) => readJob(() => request(url, { headers }), value, { signal, pollMs, attempts });
   const res = await request(base, { method: 'POST', headers, body: JSON.stringify(body) });
   const queued = await jsonResponse(res, 'OpenRouter video submit');
   if (!/^[A-Za-z0-9_-]+$/.test(queued.id || '')) throw new Error('OpenRouter returned an invalid video job ID.');
@@ -515,10 +534,8 @@ async function openRouterVideoJob({ base, headers, request, signal, pollMs, body
   let waitMs = pollDelay(res, pollMs);
   while (true) {
     await delay(waitMs, signal);
-    const statusRes = await request(jobUrl, { headers });
-    const status = await jsonResponse(statusRes, 'OpenRouter video status');
-    waitMs = pollDelay(statusRes, pollMs);
-    if (status.status === 'completed') return request(`${jobUrl}/content?index=0`, { headers });
+    const status = await read(jobUrl, res => { waitMs = pollDelay(res, pollMs); return jsonResponse(res, 'OpenRouter video status'); });
+    if (status.status === 'completed') return read(`${jobUrl}/content?index=0`, res => take(res, 'OpenRouter video download'), CLIP_DOWNLOAD_ATTEMPTS);
     if (!['pending', 'in_progress'].includes(status.status)) throw new Error(`OpenRouter video generation ${status.status || 'returned an unknown status'}.`);
   }
 }
@@ -728,11 +745,11 @@ async function runOpenRouter({ text, media, config, video, fetchImpl, signal, ti
       return { url: await mediaResponse(res, 'OpenRouter generation'), model };
     });
   }
-  const job = (request, jobSignal, clip, shape) => openRouterVideoJob({ base, headers, request, signal: jobSignal, pollMs, body: videoRequestBody(model, clip, shape) });
+  const job = (request, jobSignal, clip, shape, take) => openRouterVideoJob({ base, headers, request, signal: jobSignal, pollMs, body: videoRequestBody(model, clip, shape), take });
   return runVideo({
     provider: 'openrouter', model, entry: target.entry, text, video, signal, onProgress, confirmVideoLength, retryDelayMs,
-    single: (clip, shape) => bounded(signal, async (request, jobSignal) => ({ url: await mediaResponse(await job(request, jobSignal, clip, shape), 'OpenRouter video download') })),
-    clip: (clip, shape, groupSignal) => bounded(groupSignal, async (request, jobSignal) => videoBytes(await job(request, jobSignal, clip, shape), 'OpenRouter video download')),
+    single: (clip, shape) => bounded(signal, async (request, jobSignal) => ({ url: await job(request, jobSignal, clip, shape, mediaResponse) })),
+    clip: (clip, shape, groupSignal) => bounded(groupSignal, (request, jobSignal) => job(request, jobSignal, clip, shape, videoBytes)),
   });
 }
 
@@ -828,6 +845,7 @@ async function comfyRouterJob({ model, apiKey, body, fetchImpl, signal, timeoutM
   };
   const base = `https://api.comfy.org/v2/models/${model}/requests`;
   const headers = { 'X-API-Key': apiKey, 'Content-Type': 'application/json' };
+  const read = (url, value, attempts) => readJob(() => request(url, { headers }), value, { signal: operation.signal, pollMs, attempts });
   let cancelUrl = '';
   let completed = false;
   try {
@@ -841,13 +859,13 @@ async function comfyRouterJob({ model, apiKey, body, fetchImpl, signal, timeoutM
     let waitMs = pollMs;
     while (true) {
       await delay(waitMs, operation.signal);
-      const res = await request(`${resultUrl}/status`, { headers });
-      const status = await jsonResponse(res, 'Comfy Router status');
-      waitMs = pollDelay(res, pollMs);
+      const status = await read(`${resultUrl}/status`, res => { waitMs = pollDelay(res, pollMs); return jsonResponse(res, 'Comfy Router status'); });
       if (status.status === 'COMPLETED') {
-        const result = await request(resultUrl, { headers });
-        if (result.status === 202) { waitMs = pollDelay(result, pollMs); continue; }
-        const url = await mediaResponse(result, 'Comfy Router generation');
+        const url = await read(resultUrl, res => {
+          waitMs = pollDelay(res, pollMs);
+          return res.status === 202 ? '' : mediaResponse(res, 'Comfy Router generation');
+        }, CLIP_DOWNLOAD_ATTEMPTS);
+        if (!url) continue;
         completed = true;
         return url;
       }
@@ -940,9 +958,8 @@ async function atlasCloudJob({ kind, model, apiKey, input, fetchImpl, signal, ti
     let emptyCompletions = 0;
     while (true) {
       await delay(waitMs, operation.signal);
-      const res = await request(resultUrl, { headers });
-      const { data } = await jsonResponse(res, 'Atlas Cloud status');
-      waitMs = pollDelay(res, pollMs);
+      const { data } = await readJob(() => request(resultUrl, { headers }),
+        res => { waitMs = pollDelay(res, pollMs); return jsonResponse(res, 'Atlas Cloud status'); }, { signal: operation.signal, pollMs });
       if (data?.status === 'completed' || data?.status === 'succeeded') {
         const url = safeMediaUrl(data.outputs?.[0]);
         if (url) return url;

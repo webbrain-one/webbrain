@@ -22,6 +22,7 @@ import { createTimeoutRing, updateTimeoutRing } from './timeout-ring.js';
 import { mountActivityBrain } from './activity-brain.js';
 import { createComposerModePins } from './composer-mode-pin.js';
 import { t, getLocale, setLocale, LANGUAGES, applyDOMTranslations, translationsForKey } from './i18n.js';
+import { createWizardModelDownloads, d1WizardView, visionWizardView } from './onboarding-downloads.js';
 import { bindScreenshotMarkup } from './screenshot-markup.js';
 import { CAPABILITY_LABEL, PERMISSION_GATE_SESSION_OFF_KEY, converterUploadNotice, uploadApprovalCard } from '../agent/permission-gate.js';
 import { sanitizeMarkdownLinks, linkifyPlainUrls } from './markdown-link.js';
@@ -158,11 +159,19 @@ if (globalThis.browser?.storage?.onChanged) {
 
 // ─── Onboarding (first-launch wizard) ───────────────────────────────
 (async function initOnboarding() {
-  const stored = await browser.storage.local.get(['onboardingComplete', 'helpImproveWebBrain', 'selectionShortcutEnabled']);
+  const stored = await browser.storage.local.get(['onboardingComplete', 'helpImproveWebBrain', 'selectionShortcutEnabled', 'strictSecretMode']);
   if (stored.onboardingComplete) return;
 
   const overlay = document.getElementById('onboarding');
   if (!overlay) return;
+
+  // The models step downloads D1, which Strict Secret Mode disables. Remove
+  // the step and its progress dot before the wizard counts its steps, so the
+  // rest of the flow and the step indicator stay in step.
+  if (stored.strictSecretMode === true) {
+    document.getElementById('ob-models')?.remove();
+    document.querySelector('.ob-step-dot:last-child')?.remove();
+  }
 
   if (isSafariWebExtension()) {
     overlay.querySelector('[data-i18n="ob.welcome.body"]').dataset.i18n = 'safari.capabilities';
@@ -188,6 +197,9 @@ if (globalThis.browser?.storage?.onChanged) {
   const localModelList = document.getElementById('ob-local-model-list');
   const companionHint = document.getElementById('ob-companion-hint');
   const totalSteps = steps.length;
+  // The provider scan runs when the wizard reaches the model-setup step.
+  // The optional model downloads live on the last step after it.
+  const PROVIDER_STEP = 2;
   const LOCAL_PROVIDER_ORDER = ['webbrain_companion', 'unsloth', 'local_openai_proxy', 'jan', 'osaurus', 'rapidmlx', 'dory2metal', 'lmstudio', 'ollama', 'ods', 'llamacpp', 'vllm', 'sglang', 'localai', 'gpt4all'];
   let current = 0;
   let scanGeneration = 0;
@@ -207,6 +219,54 @@ if (globalThis.browser?.storage?.onChanged) {
       helpImproveSavePromise = persistHelpImprovePreference();
     });
   }
+
+  // ── Optional on-device model downloads (issue #3169) ─────────────────
+  // Firefox gets the decision model only: the visual model runs in the
+  // offscreen host, which this build does not have. The background owns the
+  // transfer, so dismissing the wizard never cancels it; the card only
+  // starts, pauses and renders progress. The download click is the consent.
+  const modelDownloads = createWizardModelDownloads({
+    runtime: browser.runtime,
+    onChange: () => renderModelCards(),
+  });
+
+  function renderModelCards() {
+    renderModelCard('d1', modelDownloads.d1?.getState(), d1WizardView);
+    renderModelCard('vision', modelDownloads.vision?.getState(), visionWizardView);
+  }
+
+  function renderModelCard(kind, state, view) {
+    if (!state) return;
+    const v = view(state);
+    const label = document.getElementById(`ob-model-${kind}-label`);
+    if (label) label.textContent = t(v.labelKey);
+    const button = document.getElementById(`ob-model-${kind}-button`);
+    if (button) {
+      button.disabled = !v.action;
+      const working = ['checking', 'queued', 'loading'].includes(state.status);
+      if (working) button.setAttribute('aria-busy', 'true');
+      else button.removeAttribute('aria-busy');
+    }
+    const bar = document.getElementById(`ob-model-${kind}-progress`);
+    if (bar) {
+      bar.hidden = v.progress == null;
+      bar.setAttribute('aria-valuenow', String(v.progress ?? 0));
+      bar.style?.setProperty?.('--ob-model-progress', `${v.progress ?? 0}%`);
+    }
+    const status = document.getElementById(`ob-model-${kind}-status`);
+    if (status) {
+      status.textContent = v.statusKey
+        ? t(v.statusKey, { progress: v.progress ?? 0, error: state.error || '', ...(v.params || {}) })
+        : '';
+      status.classList?.toggle?.('is-error', v.isError === true);
+    }
+  }
+
+  document.getElementById('ob-model-d1-button')?.addEventListener('click', () => {
+    const action = d1WizardView(modelDownloads.d1?.getState() || {}).action;
+    if (action === 'pause') void modelDownloads.d1.pause();
+    else void modelDownloads.d1.start();
+  });
 
   async function dismissOnboarding() {
     if (dismissed) return;
@@ -433,14 +493,14 @@ if (globalThis.browser?.storage?.onChanged) {
 
   function onProviderChange(changes, area) {
     if (dismissed || area !== 'local' || (!changes.providers && !changes.activeProvider)) return;
-    if (current === totalSteps - 1) void scanLocalModels();
+    if (current === PROVIDER_STEP) void scanLocalModels();
     else scanGeneration += 1;
   }
   browser.storage.onChanged.addListener(onProviderChange);
 
   async function scanLocalModels() {
     const generation = ++scanGeneration;
-    const isCurrent = () => !dismissed && current === totalSteps - 1 && generation === scanGeneration;
+    const isCurrent = () => !dismissed && current === PROVIDER_STEP && generation === scanGeneration;
     cloudReady = false;
     readyProviderId = null;
     localModelChoices = [];
@@ -541,7 +601,8 @@ if (globalThis.browser?.storage?.onChanged) {
     card.setAttribute('aria-labelledby', steps[current].querySelector('h2').id);
     card.scrollTop = 0;
     card.focus({ preventScroll: true });
-    if (isLast) void scanLocalModels();
+    // The scan belongs to the provider step, which is no longer the last one.
+    if (current === PROVIDER_STEP) void scanLocalModels();
     else scanGeneration += 1;
   }
 
@@ -566,7 +627,7 @@ if (globalThis.browser?.storage?.onChanged) {
           return;
         }
         const ready = configuredActiveProvider(await sendToBackground('get_providers', { includeSidepanelOnly: true }));
-        if (dismissed || current !== totalSteps - 1 || generation !== scanGeneration) return;
+        if (dismissed || current !== PROVIDER_STEP || generation !== scanGeneration) return;
         if (ready?.id !== selected) {
           void scanLocalModels();
           return;
