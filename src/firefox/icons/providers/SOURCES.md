@@ -63,6 +63,7 @@ Most brand marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons)
 | notholy | [NotHoly official icon](https://notholy.com/favicon.svg) |
 | scrokroad | [Scrokroad official mark](https://scrokroad.com/icon.svg) |
 | bf16 | [bf16.ai official icon](https://bf16.ai/favicon.svg) |
+| builditomi | BuildItOmi official logo mark, supplied by BuildItOmi (black, white in dark mode) |
 | gmicloud | GMI Cloud official logo mark (the pixel mark from `gmi-cloud-logo.svg` on the GMI Cloud docs site, docs.gmicloud.ai; same mark as the gmicloud.ai favicon; black, white in dark mode) |
 | flatkey | Flatkey official logo mark (flatkey.ai/flatkey-mark.svg) |
 | trustedrouter | TrustedRouter official logo mark (trustedrouter.com/static/favicon.svg) |
