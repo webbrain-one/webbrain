@@ -125,6 +125,24 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     assert.equal(compact(await load()).crossref, undefined);
   });
 
+  test(build + ' Crossref author search preserves the matching byline author and the published order', async t => {
+    const url = 'https://api.crossref.org/works?query.author=Third%20Author&rows=5&select=DOI,title,author,URL,published';
+    const items = [{ DOI: '10.1109/Access.2022.1', title: ['Speech recognition'],
+      published: { 'date-parts': [[2022, 8]] },
+      author: [{ given: 'First', family: 'Lead' }, { given: 'Second', family: 'Co' },
+        { given: 'Third', family: 'Author' }, { given: 'Fourth', family: 'Last' }] }];
+    const data = { status: 'ok', 'message-type': 'work-list', message: { 'total-results': 1, items } };
+    t.mock.method(globalThis, 'fetch', async link => Object.defineProperty(Response.json(data), 'url', { value: String(link) }));
+    const load = query => fetchUrl(url.replace('Third%20Author', encodeURIComponent(query)), {}, { literatureSearch: true });
+    const row = JSON.parse((await load('Third Author')).json).results[0];
+    assert.deepEqual(row.authors, [{ name: 'First Lead' }, { name: 'Second Co' }]);
+    assert.equal(row.more_authors, 2);
+    assert.deepEqual(row.matched_author, { name: 'Third Author' });
+    assert.deepEqual(JSON.parse((await load('Author, Third')).json).results[0].matched_author, { name: 'Third Author' });
+    assert.equal(JSON.parse((await load('First Lead')).json).results[0].matched_author, undefined);
+    assert.equal(JSON.parse((await load('Someone Else')).json).results[0].matched_author, undefined);
+  });
+
   test(build + ' shows actual reads in a collapsible list with working copy actions after restore', async t => {
     const browser = await engine.launch();
     t.after(() => browser.close());

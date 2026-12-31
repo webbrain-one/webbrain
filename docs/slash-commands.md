@@ -212,8 +212,10 @@ or links to the OpenAlex record when a usable DOI is unavailable.
 A link to an open-access PDF does not mean the model has read it.
 
 If OpenAlex is unavailable, `/lit` can search Crossref. These records are
-**metadata-only**. Expand **Crossref references** in floating chat to find
-DOI links that the answer omitted.
+**metadata-only**. In an author search, the matching byline author appears as
+`matched_author` when they are not among the first two authors. Expand
+**Crossref references** in floating chat to find DOI links that the answer
+omitted.
 
 | Command | What the prompt asks for |
 |---------|--------------------------|
