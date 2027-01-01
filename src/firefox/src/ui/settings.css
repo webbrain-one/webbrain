@@ -189,6 +189,7 @@ h2:first-of-type { margin-top: 0; }
   font: inherit;
   font-size: 13px;
   outline: none;
+  text-overflow: ellipsis;
 }
 .settings-search input:focus {
   border-color: var(--accent);
@@ -1049,6 +1050,15 @@ button:active { transform: scale(0.97); }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+.setting-row select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: inherit;
+  cursor: pointer;
 }
 .setting-row.setting-row-muted {
   opacity: 0.58;

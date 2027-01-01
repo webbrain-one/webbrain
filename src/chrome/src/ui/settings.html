@@ -34,7 +34,7 @@
   <div class="settings-layout">
   <aside class="settings-sidebar">
     <div class="settings-search" id="settings-search">
-      <input type="search" id="input-general-search" autocomplete="off" spellcheck="false" data-i18n-placeholder="st.display.search.placeholder">
+      <input type="search" id="input-general-search" autocomplete="off" spellcheck="false" data-i18n-placeholder="st.display.search.placeholder" data-i18n-aria-label="st.display.search.placeholder">
     </div>
     <nav class="tabs settings-nav" data-i18n-aria-label="st.nav.label" data-default-tab="display" data-storage-key="webbrainSettingsTab" data-tab-aliases='{"providers":"llm","multimodal":"vision","apocalypse":"offline"}'>
       <button class="tab-btn active" type="button" data-tab="display" data-i18n="st.tab.display" aria-current="page"></button>
@@ -67,7 +67,7 @@
           <div class="setting-label" data-i18n="st.display.theme.label"></div>
           <div class="setting-desc" data-i18n="st.display.theme.desc"></div>
         </div>
-        <select id="select-theme" style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-family:inherit;cursor:pointer;">
+        <select id="select-theme" data-i18n-aria-label="st.display.theme.label">
           <option value="system" data-i18n="st.display.theme.system"></option>
           <option value="light" data-i18n="st.display.theme.light"></option>
           <option value="dark" data-i18n="st.display.theme.dark"></option>
@@ -78,7 +78,7 @@
           <div class="setting-label" data-i18n="st.display.agent_indicator.label"></div>
           <div class="setting-desc" data-i18n="st.display.agent_indicator.desc"></div>
         </div>
-        <select id="select-agent-indicator-style" data-i18n-aria-label="st.display.agent_indicator.label" style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-family:inherit;cursor:pointer;">
+        <select id="select-agent-indicator-style" data-i18n-aria-label="st.display.agent_indicator.label">
           <option value="random" data-i18n="st.display.agent_indicator.random"></option>
           <option value="circuit" data-i18n="st.display.agent_indicator.circuit"></option>
           <option value="aurora" data-i18n="st.display.agent_indicator.aurora"></option>
@@ -94,7 +94,7 @@
           <div class="setting-desc" data-i18n="st.display.download_directory.desc"></div>
         </div>
         <input class="setting-input" type="text" id="input-download-directory" autocomplete="off" spellcheck="false"
-               data-i18n-placeholder="st.display.download_directory.placeholder">
+               data-i18n-placeholder="st.display.download_directory.placeholder" data-i18n-aria-label="st.display.download_directory.label">
       </div>
       <div class="setting-row">
         <div class="setting-info">
@@ -259,15 +259,15 @@
               <span id="vision-detected-label"></span>
             </span>
           </label>
-          <input type="text" id="vision-base-url" placeholder="https://api.openai.com/v1">
+          <input type="text" id="vision-base-url" placeholder="https://api.openai.com/v1" data-i18n-aria-label="st.provider.field.api_base_url">
         </div>
         <div class="field">
           <label data-i18n="st.provider.field.api_key"></label>
-          <input type="password" id="vision-api-key" placeholder="sk-...">
+          <input type="password" id="vision-api-key" placeholder="sk-..." data-i18n-aria-label="st.provider.field.api_key">
         </div>
         <div class="field">
           <label data-i18n="st.provider.field.model"></label>
-          <input type="text" id="vision-model" placeholder="gpt-4o">
+          <input type="text" id="vision-model" placeholder="gpt-4o" data-i18n-aria-label="st.provider.field.model">
         </div>
         <div class="btn-row">
           <button class="btn-primary" id="btn-save-vision" data-i18n="st.vision.save"></button>
@@ -341,15 +341,15 @@
               <span id="transcription-detected-label"></span>
             </span>
           </label>
-          <input type="text" id="transcription-base-url" placeholder="https://api.openai.com/v1">
+          <input type="text" id="transcription-base-url" placeholder="https://api.openai.com/v1" data-i18n-aria-label="st.provider.field.api_base_url">
         </div>
         <div class="field">
           <label data-i18n="st.provider.field.api_key"></label>
-          <input type="password" id="transcription-api-key" placeholder="sk-...">
+          <input type="password" id="transcription-api-key" placeholder="sk-..." data-i18n-aria-label="st.provider.field.api_key">
         </div>
         <div class="field">
           <label data-i18n="st.provider.field.model"></label>
-          <input type="text" id="transcription-model" placeholder="whisper-1">
+          <input type="text" id="transcription-model" placeholder="whisper-1" data-i18n-aria-label="st.provider.field.model">
         </div>
         <div class="btn-row">
           <button class="btn-primary" id="btn-save-transcription" data-i18n="st.transcription.save"></button>
@@ -696,7 +696,7 @@
           <div class="setting-desc" data-i18n="st.display.clarify_timeout.desc"></div>
         </div>
         <input type="range" id="range-clarify-timeout" min="0" max="1205" value="60" step="5"
-               style="width:120px;accent-color:var(--accent);cursor:pointer;">
+               style="width:120px;accent-color:var(--accent);cursor:pointer;" data-i18n-aria-label="st.display.clarify_timeout.label">
       </div>
       <div class="setting-row">
         <div class="setting-info">
@@ -714,7 +714,7 @@
           <div class="setting-desc" data-i18n="st.display.max_steps.desc"></div>
         </div>
         <input type="range" id="range-max-steps" min="5" max="200" value="130" step="5"
-               style="width:120px;accent-color:var(--accent);cursor:pointer;">
+               style="width:120px;accent-color:var(--accent);cursor:pointer;" data-i18n-aria-label="st.display.max_steps.label">
       </div>
       <div class="setting-row">
         <div class="setting-info">
@@ -722,7 +722,7 @@
           <div class="setting-desc" data-i18n="st.display.request_timeout.desc"></div>
         </div>
         <input type="range" id="range-request-timeout" min="10" max="600" value="120" step="5"
-               style="width:120px;accent-color:var(--accent);cursor:pointer;">
+               style="width:120px;accent-color:var(--accent);cursor:pointer;" data-i18n-aria-label="st.display.request_timeout.label">
       </div>
     </div>
   </section>
@@ -734,9 +734,9 @@
         <h3 data-i18n="st.sync.title" style="margin:0 0 12px;font-size:14px;font-weight:600;"></h3>
         <div class="profile-sync-lede" data-i18n-html="st.sync.lede_html"></div>
         <div id="profile-sync-status" class="profile-sync-status"></div>
-        <div class="field profile-sync-stage" id="profile-sync-email-field"><label data-i18n="st.sync.email.label"></label><input type="email" id="profile-sync-email" autocomplete="email"></div>
-        <div class="field profile-sync-stage" id="profile-sync-password-field"><label data-i18n="st.sync.password.label"></label><input type="password" id="profile-sync-password" autocomplete="new-password" minlength="12"></div>
-        <div class="field profile-sync-stage" id="profile-sync-confirm-field"><label data-i18n="st.sync.confirm.label"></label><input type="password" id="profile-sync-confirm" autocomplete="new-password" minlength="12"></div>
+        <div class="field profile-sync-stage" id="profile-sync-email-field"><label data-i18n="st.sync.email.label"></label><input type="email" id="profile-sync-email" autocomplete="email" data-i18n-aria-label="st.sync.email.label"></div>
+        <div class="field profile-sync-stage" id="profile-sync-password-field"><label data-i18n="st.sync.password.label"></label><input type="password" id="profile-sync-password" autocomplete="new-password" minlength="12" data-i18n-aria-label="st.sync.password.label"></div>
+        <div class="field profile-sync-stage" id="profile-sync-confirm-field"><label data-i18n="st.sync.confirm.label"></label><input type="password" id="profile-sync-confirm" autocomplete="new-password" minlength="12" data-i18n-aria-label="st.sync.confirm.label"></div>
         <div class="btn-row profile-sync-actions">
           <button class="btn-primary" id="btn-profile-sync-auth" data-i18n="st.sync.action.auth"></button>
           <button class="btn-primary" id="btn-profile-sync-enable" data-i18n="st.sync.action.enable"></button>
@@ -775,7 +775,7 @@
           <textarea id="profile-text"
                     rows="8"
                     data-i18n-placeholder="st.profile.text.placeholder"
-                    style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px 12px;font-size:13px;font-family:inherit;line-height:1.5;outline:none;resize:vertical;"></textarea>
+                    style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px 12px;font-size:13px;font-family:inherit;line-height:1.5;outline:none;resize:vertical;" data-i18n-aria-label="st.profile.text.label"></textarea>
         </div>
         <div class="btn-row">
           <button class="btn-primary" id="btn-save-profile" data-i18n="st.profile.save"></button>
@@ -825,7 +825,7 @@
 
         <div class="field" data-depends-on="toggle-user-memory-enabled">
           <label data-i18n="st.memory.max_chars.label"></label>
-          <input type="number" id="input-user-memory-max-chars" min="0" max="10000" step="100">
+          <input type="number" id="input-user-memory-max-chars" min="0" max="10000" step="100" data-i18n-aria-label="st.memory.max_chars.label">
         </div>
 
         <div class="field">
@@ -844,7 +844,7 @@
           <textarea id="user-memory-import-text"
                     rows="4"
                     data-i18n-placeholder="st.memory.import.placeholder"
-                    style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px 12px;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.5;outline:none;resize:vertical;"></textarea>
+                    style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px 12px;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.5;outline:none;resize:vertical;" data-i18n-aria-label="st.memory.import.label"></textarea>
         </div>
         <div class="btn-row">
           <button class="btn-primary" id="btn-import-user-memory" data-i18n="st.memory.import.button"></button>
@@ -1304,24 +1304,24 @@
             <div class="proxy-fields">
               <div class="field">
                 <label data-i18n="st.proxy.username"></label>
-                <input name="username" type="text" dir="ltr" autocomplete="off" spellcheck="false" maxlength="1024">
+                <input name="username" type="text" dir="ltr" autocomplete="off" spellcheck="false" maxlength="1024" data-i18n-aria-label="st.proxy.username">
               </div>
               <div class="field">
                 <label data-i18n="st.proxy.password"></label>
-                <input name="password" type="password" dir="ltr" autocomplete="new-password" maxlength="1024">
+                <input name="password" type="password" dir="ltr" autocomplete="new-password" maxlength="1024" data-i18n-aria-label="st.proxy.password">
               </div>
               <div class="field">
                 <label data-i18n="st.proxy.country"></label>
-                <select name="country"></select>
+                <select name="country" data-i18n-aria-label="st.proxy.country"></select>
               </div>
               <div class="field">
                 <label data-i18n="st.proxy.port"></label>
-                <input name="port" type="number" dir="ltr" required min="1" max="65535" autocomplete="off">
+                <input name="port" type="number" dir="ltr" required min="1" max="65535" autocomplete="off" data-i18n-aria-label="st.proxy.port">
               </div>
             </div>
             <div class="field">
               <label data-i18n="st.proxy.domains"></label>
-              <input name="domains" type="text" dir="ltr" autocomplete="off" spellcheck="false" maxlength="8192" placeholder="example.com, example.org">
+              <input name="domains" type="text" dir="ltr" autocomplete="off" spellcheck="false" maxlength="8192" placeholder="example.com, example.org" data-i18n-aria-label="st.proxy.domains">
               <p class="setting-desc" data-i18n="st.proxy.sites_help"></p>
             </div>
             <div class="proxy-task">
@@ -1394,7 +1394,7 @@
           <div class="setting-label" data-i18n="st.display.plan_before_act.label"></div>
           <div class="setting-desc" data-i18n="st.display.plan_before_act.desc"></div>
         </div>
-        <select id="select-plan-before-act-mode">
+        <select id="select-plan-before-act-mode" data-i18n-aria-label="st.display.plan_before_act.label">
           <option value="try" data-i18n="st.display.plan_before_act.try"></option>
           <option value="off" data-i18n="st.display.plan_before_act.off"></option>
           <option value="strict" data-i18n="st.display.plan_before_act.strict"></option>
@@ -1405,7 +1405,7 @@
           <div class="setting-label" data-i18n="st.display.plan_review.label"></div>
           <div class="setting-desc" data-i18n="st.display.plan_review.desc"></div>
         </div>
-        <select id="select-plan-review-mode">
+        <select id="select-plan-review-mode" data-i18n-aria-label="st.display.plan_review.label">
           <option value="confidence" data-i18n="st.display.plan_review.confidence"></option>
           <option value="always" data-i18n="st.display.plan_review.always"></option>
           <option value="never" data-i18n="st.display.plan_review.never"></option>
@@ -1417,7 +1417,7 @@
           <div class="setting-desc" data-i18n="st.display.plan_review_threshold.desc"></div>
         </div>
         <input type="range" id="range-plan-review-confidence" min="50" max="99" value="75" step="1"
-               style="width:120px;accent-color:var(--accent);cursor:pointer;">
+               style="width:120px;accent-color:var(--accent);cursor:pointer;" data-i18n-aria-label="st.display.plan_review_threshold.label">
       </div>
       <h3 class="settings-group-heading" id="adv-group-vision" tabindex="-1" data-i18n="st.advanced.group.vision"></h3>
       <div class="setting-row">
@@ -1451,7 +1451,7 @@
           <div class="setting-label" data-i18n="st.display.auto_screenshot.label"></div>
           <div class="setting-desc" data-i18n="st.display.auto_screenshot.desc"></div>
         </div>
-        <select id="select-auto-screenshot" style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-family:inherit;cursor:pointer;">
+        <select id="select-auto-screenshot" data-i18n-aria-label="st.display.auto_screenshot.label">
           <option value="off" data-i18n="st.display.auto_screenshot.off"></option>
           <option value="navigation" data-i18n="st.display.auto_screenshot.navigation"></option>
           <option value="state_change" data-i18n="st.display.auto_screenshot.state_change"></option>
@@ -1465,7 +1465,7 @@
 
           <div class="field" style="margin-bottom:16px;">
             <label data-i18n="st.imageBudget.detail.label"></label>
-            <select id="select-image-detail">
+            <select id="select-image-detail" data-i18n-aria-label="st.imageBudget.detail.label">
               <option value="high" data-i18n="st.imageBudget.detail.high"></option>
               <option value="low" data-i18n="st.imageBudget.detail.low"></option>
               <option value="auto" selected data-i18n="st.imageBudget.detail.auto"></option>
@@ -1475,7 +1475,7 @@
 
           <div class="field" style="margin-bottom:16px;">
             <label data-i18n="st.imageBudget.maxPerTurn.label"></label>
-            <select id="select-max-screenshots">
+            <select id="select-max-screenshots" data-i18n-aria-label="st.imageBudget.maxPerTurn.label">
               <option value="0" data-i18n="st.imageBudget.maxPerTurn.unlimited"></option>
               <option value="1">1</option>
               <option value="2">2</option>
@@ -1488,7 +1488,7 @@
 
           <div class="field" style="margin-bottom:16px;">
             <label data-i18n="st.imageBudget.maxDimension.label"></label>
-            <select id="select-max-image-dimension">
+            <select id="select-max-image-dimension" data-i18n-aria-label="st.imageBudget.maxDimension.label">
               <option value="512">512px</option>
               <option value="768">768px</option>
               <option value="1024">1024px</option>

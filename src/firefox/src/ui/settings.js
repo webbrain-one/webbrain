@@ -3084,14 +3084,14 @@ function renderProviderCompatibilitySettings(id, config) {
           <div class="provider-compatibility-grid">
           <div class="field">
             <label>${escapeHtml(t('st.providers.compat.preset'))}</label>
-            <select data-provider="${id}" data-key="compat.preset" data-type="select">
+            <select aria-label="${escapeHtml(t('st.providers.compat.preset'))}" data-provider="${id}" data-key="compat.preset" data-type="select">
               ${options([['auto', valueLabel('auto')], ['openai', valueLabel('openai')], ['qwen', valueLabel('qwen')], ['deepseek', valueLabel('deepseek')], ['openrouter', valueLabel('openrouter')], ['custom', valueLabel('custom')]], compat.preset)}
             </select>
           </div>
           ${showOpenRouterRouting ? `
           <div class="field">
             <label>${escapeHtml(valueLabel('openrouter'))}</label>
-            <select data-provider="${id}" data-key="routingVariant" data-type="select"
+            <select aria-label="${escapeHtml(valueLabel('openrouter'))}" data-provider="${id}" data-key="routingVariant" data-type="select"
                     data-routing-explicit="${Object.hasOwn(config, 'routingVariant') ? 'true' : 'false'}">
               ${options(OPENROUTER_ROUTING_VARIANTS.map((value) => [value, prettyOpenRouterRoutingVariant(value)]), openRouterRoutingVariant(config))}
             </select>
@@ -3099,19 +3099,19 @@ function renderProviderCompatibilitySettings(id, config) {
           ` : ''}
           <div class="field">
             <label>${escapeHtml(t('st.providers.compat.reasoning'))}</label>
-            <select data-provider="${id}" data-key="compat.reasoningEffort" data-type="select">
+            <select aria-label="${escapeHtml(t('st.providers.compat.reasoning'))}" data-provider="${id}" data-key="compat.reasoningEffort" data-type="select">
               ${options([['auto', valueLabel('auto')], ['off', valueLabel('off')], ['minimal', valueLabel('minimal')], ['low', valueLabel('low')], ['medium', valueLabel('medium')], ['high', valueLabel('high')], ['xhigh', valueLabel('xhigh')], ['max', valueLabel('max')]], compat.reasoningEffort)}
             </select>
           </div>
           <div class="field">
             <label>${escapeHtml(t('st.providers.compat.system_role'))}</label>
-            <select data-provider="${id}" data-key="compat.systemPromptRole" data-type="select">
+            <select aria-label="${escapeHtml(t('st.providers.compat.system_role'))}" data-provider="${id}" data-key="compat.systemPromptRole" data-type="select">
               ${options([['auto', valueLabel('auto')], ['system', valueLabel('system')], ['developer', valueLabel('developer')]], compat.systemPromptRole)}
             </select>
           </div>
           <div class="field">
             <label>${escapeHtml(t('st.providers.compat.token_field'))}</label>
-            <select data-provider="${id}" data-key="compat.maxTokensField" data-type="select">
+            <select aria-label="${escapeHtml(t('st.providers.compat.token_field'))}" data-provider="${id}" data-key="compat.maxTokensField" data-type="select">
               ${options([['auto', valueLabel('auto')], ['max_tokens', 'max_tokens'], ['max_completion_tokens', 'max_completion_tokens']], compat.maxTokensField)}
             </select>
           </div>
@@ -3898,7 +3898,7 @@ function renderProviders() {
         fieldHTML += `
           <div class="field">
             <label>${escapeHtml(label)}</label>
-            <select data-provider="${id}" data-key="${field.key}" data-type="select"${tierChosenAttr}>${optionsHTML}</select>
+            <select aria-label="${escapeHtml(label)}" data-provider="${id}" data-key="${field.key}" data-type="select"${tierChosenAttr}>${optionsHTML}</select>
           </div>
         `;
         if (VISION_UI_PROVIDER_IDS.has(definitionId) && field.key === 'visionMode') {
@@ -3936,8 +3936,8 @@ function renderProviders() {
         fieldHTML += `
           <div class="field">
             <label>${escapeHtml(label)}</label>
-            <select class="model-select" data-model-for="${id}">${optionsHTML}</select>
-            <input type="text" data-provider="${id}" data-key="model"
+            <select aria-label="${escapeHtml(label)}" class="model-select" data-model-for="${id}">${optionsHTML}</select>
+            <input type="text" aria-label="${escapeHtml(label)}" data-provider="${id}" data-key="model"
                    value="${escapeHtml(effectiveVal)}" placeholder="${escapeHtml(placeholder)}"
                    style="${isCustom ? '' : 'display:none;'}margin-top:6px;">
           </div>
@@ -3975,7 +3975,7 @@ function renderProviders() {
         fieldHTML += `
           <div class="field">
             <label>${escapeHtml(label)}${apiKeyLink}</label>
-            <input type="${field.type}" data-provider="${id}" data-key="${field.key}" data-type="${field.type}" ${listAttr}${minAttr}${stepAttr}${manualAttr}
+            <input aria-label="${escapeHtml(label)}" type="${field.type}" data-provider="${id}" data-key="${field.key}" data-type="${field.type}" ${listAttr}${minAttr}${stepAttr}${manualAttr}
                    value="${escapeHtml(value)}" placeholder="${escapeHtml(placeholder)}">
             ${datalistHTML}
             ${loadBtnHTML}
@@ -4355,6 +4355,7 @@ function renderProviderFilterBar() {
   input.autocomplete = 'off';
   input.spellcheck = false;
   input.placeholder = t('st.providers.search.placeholder');
+  input.setAttribute('aria-label', input.placeholder);
   input.value = providerSearchQuery;
   let providerSearchComposing = false;
   const applyProviderSearchInput = () => {
