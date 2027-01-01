@@ -243,6 +243,25 @@ for (const browser of ['chrome', 'firefox']) {
   );
   assert.ok(providerIconUrl('trustedrouter').endsWith('/trustedrouter.svg'));
 
+  const quicksilverpro = ADDITIONAL_PROVIDER_DEFAULTS.quicksilverpro;
+  assert.equal(quicksilverpro.type, 'openai', `${browser}: QuickSilver Pro must use the OpenAI-compatible adapter`);
+  assert.equal(quicksilverpro.category, 'router');
+  assert.equal(quicksilverpro.baseUrl, 'https://api.quicksilverpro.io/v1', `${browser}: QuickSilver Pro endpoint changed`);
+  assert.equal(quicksilverpro.model, 'deepseek-v4.1-flash-1214');
+  assert.equal(quicksilverpro.contextWindow, 1048576);
+  assert.equal(quicksilverpro.enabled, false);
+  assert.equal(quicksilverpro.apiKey, '');
+  assert.equal(quicksilverpro.supportsVision, true);
+  assert.equal(quicksilverpro.supportsTools, true);
+  assert.equal(quicksilverpro.supportsAskStreaming, true);
+  assert.equal(quicksilverpro.supportsStreamUsageOptions, false);
+  assert.equal(quicksilverpro.apiKeyUrl, 'https://quicksilverpro.io/dashboard/');
+  assert.deepEqual(
+    ADDITIONAL_PROVIDER_UI.quicksilverpro.suggestions,
+    ['deepseek-v4.1-flash-1214', 'qwen4-max', 'kimi-k3.1-pro', 'gpt-6.2-sol'],
+  );
+  assert.ok(providerIconUrl('quicksilverpro').endsWith('/quicksilverpro.svg'));
+
   const voight = ADDITIONAL_PROVIDER_DEFAULTS.voight;
   assert.equal(voight.type, 'openai', `${browser}: Voight must use the OpenAI-compatible adapter`);
   assert.equal(voight.category, 'router');
@@ -658,6 +677,22 @@ for (const browser of ['chrome', 'firefox']) {
       assert.equal(providers.providers.get('trustedrouter').supportsVision, vision, `${browser}: resolve TrustedRouter vision for ${model}`);
     }
     await providers.updateProvider('trustedrouter', { model: trustedrouterCard.model });
+    const quicksilverproCard = providers.providers.get('quicksilverpro');
+    assert.equal(quicksilverproCard.supportsVision, false, `${browser}: QuickSilver Pro's default model keeps vision off`);
+    for (const [model, vision] of [
+      [quicksilverproCard.model, false],
+      ['qwen4-35b-a3b', false],
+      ['deepseek-v4-flash', false],
+      ['deepseek-v4-pro', false],
+      ['glm-5.3', false],
+      ['qwen4-max', true],
+      ['kimi-k3.1-pro', true],
+      ['gpt-6.2-sol', true],
+    ]) {
+      await providers.updateProvider('quicksilverpro', { apiKey: 'synthetic-quicksilverpro-key', model });
+      assert.equal(providers.providers.get('quicksilverpro').supportsVision, vision, `${browser}: resolve QuickSilver Pro vision for ${model}`);
+    }
+    await providers.updateProvider('quicksilverpro', { model: quicksilverproCard.model });
     const voightCard = providers.providers.get('voight');
     assert.equal(voightCard.supportsVision, true, `${browser}: Voight's default model supports images`);
     for (const [model, vision] of [
@@ -1025,6 +1060,26 @@ for (const browser of ['chrome', 'firefox']) {
     }
     assert.equal(trustedrouterRequests.at(-1).stream, true);
     assert.equal(trustedrouterChunks.join(''), 'Ready');
+
+    await providers.updateProvider('quicksilverpro', { apiKey: 'synthetic-quicksilverpro-key' });
+    const quicksilverproProvider = providers.providers.get('quicksilverpro');
+    const quicksilverproRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://api.quicksilverpro.io/v1/chat/completions');
+      assert.equal(new Headers(options.headers).get('Authorization'), 'Bearer synthetic-quicksilverpro-key');
+      const body = JSON.parse(options.body);
+      quicksilverproRequests.push(body);
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    const quicksilverproProbe = await providers.testProvider('quicksilverpro');
+    assert.equal(quicksilverproProbe.ok, true, `${browser}: QuickSilver Pro connection probe must succeed`);
+    assert.equal(quicksilverproRequests.at(-1).model, 'deepseek-v4.1-flash-1214');
+    assert.equal(quicksilverproRequests.at(-1).max_tokens, 48);
+    const quicksilverproResult = await quicksilverproProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(quicksilverproRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(quicksilverproRequests.at(-1).tools, [morseTool]);
+    assert.deepEqual(quicksilverproResult.toolCalls, [morseToolCall]);
 
     await providers.updateProvider('voight', { apiKey: 'synthetic-voight-key' });
     const voightProvider = providers.providers.get('voight');
