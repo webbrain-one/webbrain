@@ -475,13 +475,13 @@
       "en": "For Arc users",
       "ro": "Pentru utilizatorii de Arc"
     },
-    "footer.os": {
-      "en": "Murshid OS",
-      "ro": "Murshid OS"
-    },
     "footer.docs": {
       "en": "Docs &amp; MCP",
       "ro": "Documentație &amp; MCP"
+    },
+    "footer.os": {
+      "en": "Murshid OS",
+      "ro": "Murshid OS"
     },
     "footer.privacy": {
       "en": "Privacy",
@@ -1098,6 +1098,542 @@
     "docs.keys.r7": {
       "en": "Reopen last closed tab",
       "ro": "Redeschide ultima filă închisă"
+    },
+    "os.meta.title": {
+      "en": "Murshid OS — a minimal live Linux with Murshid, Hermes and Pi",
+      "ro": "Murshid OS — un Linux live minimal cu Murshid, Hermes și Pi"
+    },
+    "os.meta.description": {
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "ro": "Încercați Murshid OS 0.2.4 de pe USB sau în UTM. Alegeți un model sau un abonament pentru Hermes și Pi Web, sau instalați previzualizarea de dezvoltare pe un PC cu Intel sau AMD."
+    },
+    "os.meta.og.title": {
+      "en": "Murshid OS — a minimal live Linux that boots into the guide",
+      "ro": "Murshid OS — un Linux live minimal care pornește direct în ghid"
+    },
+    "os.meta.og.description": {
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "ro": "Încercați Murshid OS 0.2.4 de pe USB sau în UTM. Alegeți un model sau un abonament pentru Hermes și Pi Web, sau instalați previzualizarea de dezvoltare pe un PC cu Intel sau AMD."
+    },
+    "os.nav.badge.title": {
+      "en": "Murshid OS is a development preview",
+      "ro": "Murshid OS este o previzualizare de dezvoltare"
+    },
+    "os.nav.badge": {
+      "en": "OS 0.2.4",
+      "ro": "OS 0.2.4"
+    },
+    "os.nav.github": {
+      "en": "Murshid OS on GitHub",
+      "ro": "Murshid OS pe GitHub"
+    },
+    "os.nav.get": {
+      "en": "Get Murshid OS",
+      "ro": "Obțineți Murshid OS"
+    },
+    "os.hero.eyebrow": {
+      "en": "Murshid OS 0.2.4 · live image",
+      "ro": "Murshid OS 0.2.4 · imagine live"
+    },
+    "os.hero.title": {
+      "en": "A minimal Linux that boots straight into <em>the guide.</em>",
+      "ro": "Un Linux minimal care pornește direct în <em>ghid.</em>"
+    },
+    "os.hero.lede": {
+      "en": "Murshid OS opens the <strong>Murshid browser</strong> on <strong>Salik Desktop</strong>. Choose a language, set your keyboard and connect <strong>Hermes</strong> and <strong>Pi Web</strong> to your AI plan or a local model through <strong>WebBrain Companion</strong>.",
+      "ro": "Murshid OS deschide browserul <strong>Murshid</strong> pe <strong>Salik Desktop</strong>. Alegeți o limbă, configurați tastatura și conectați <strong>Hermes</strong> și <strong>Pi Web</strong> la planul dvs. de AI sau la un model local prin <strong>WebBrain Companion</strong>."
+    },
+    "os.hero.download": {
+      "en": "Download Murshid OS",
+      "ro": "Descărcați Murshid OS"
+    },
+    "os.hero.inside": {
+      "en": "What is inside",
+      "ro": "Ce conține"
+    },
+    "os.hero.alt": {
+      "en": "Murshid OS: the Salik Desktop top bar and the Murshid browser on the Wikipedia Mevlevi Order article, with Blood and 72% plan usage in the toolbar and a WebBrain summary panel beside the page.",
+      "ro": "Murshid OS: bara superioară Salik Desktop și browserul Murshid pe articolul Wikipedia despre ordinul Mevlevi, cu Blood și 72% utilizare a planului în bara de instrumente și un panou WebBrain lângă pagină."
+    },
+    "os.hero.caption": {
+      "en": "Wikipedia in Murshid, WebBrain beside the page",
+      "ro": "Wikipedia în Murshid, WebBrain lângă pagină"
+    },
+    "os.download.eyebrow": {
+      "en": "Murshid OS 0.2.4 · developer preview",
+      "ro": "Murshid OS 0.2.4 · previzualizare de dezvoltare"
+    },
+    "os.download.title": {
+      "en": "Download <em>Murshid OS.</em>",
+      "ro": "Descărcați <em>Murshid OS.</em>"
+    },
+    "os.download.lede": {
+      "en": "Try it from USB or in a virtual machine. Live sessions keep changes in memory, so save your work elsewhere before shutdown. On an Intel or AMD PC, you can also install to disk.",
+      "ro": "Încercați-l de pe USB sau într-o mașină virtuală. Sesiunile live păstrează modificările în memorie, așa că salvați-vă munca în altă parte înainte de oprire. Pe un PC cu Intel sau AMD, îl puteți instala și pe disc."
+    },
+    "os.platform.x86.title": {
+      "en": "Intel &amp; AMD",
+      "ro": "Intel &amp; AMD"
+    },
+    "os.platform.x86.text": {
+      "en": "Write the ISO to a USB drive and boot from it. This erases the USB drive.",
+      "ro": "Scrieți ISO pe un stick USB și porniți de pe el. Acest lucru șterge stickul USB."
+    },
+    "os.platform.x86.button": {
+      "en": "PC ISO · 1.66 GB",
+      "ro": "PC ISO · 1.66 GB"
+    },
+    "os.platform.x86.fine": {
+      "en": "For a live session, choose Fast USB boot. If it fails, try Compatibility mode.",
+      "ro": "Pentru o sesiune live, alegeți Fast USB boot. Dacă nu funcționează, încercați Compatibility mode."
+    },
+    "os.platform.x86.utm": {
+      "en": "UTM for x86-64 · 1.66 GB",
+      "ro": "UTM pentru x86-64 · 1.66 GB"
+    },
+    "os.platform.arm.title": {
+      "en": "Apple Silicon",
+      "ro": "Apple Silicon"
+    },
+    "os.platform.arm.text": {
+      "en": "On an M-series Mac, unzip the file and open it in <a href=\"https://mac.getutm.app/\">UTM</a>.",
+      "ro": "Pe un Mac cu seria M, dezarhivați fișierul și deschideți-l în <a href=\"https://mac.getutm.app/\">UTM</a>."
+    },
+    "os.platform.arm.button": {
+      "en": "UTM Fast · 1.21 GB",
+      "ro": "UTM Fast · 1.21 GB"
+    },
+    "os.platform.arm.fine": {
+      "en": "The Fast image boots straight into Linux with 6 GB of memory allocated to the virtual machine.",
+      "ro": "Imaginea Fast pornește direct în Linux cu 6 GB de memorie alocate mașinii virtuale."
+    },
+    "os.platform.uefi.title": {
+      "en": "ARM64 UEFI",
+      "ro": "ARM64 UEFI"
+    },
+    "os.platform.uefi.text": {
+      "en": "Boot a virtual machine from the ISO with UEFI enabled.",
+      "ro": "Porniți o mașină virtuală de pe ISO cu UEFI activat."
+    },
+    "os.platform.uefi.button": {
+      "en": "ARM64 ISO · 1.26 GB",
+      "ro": "ARM64 ISO · 1.26 GB"
+    },
+    "os.platform.uefi.fine": {
+      "en": "For UTM, you can also download a virtual machine with this ISO already attached.",
+      "ro": "Pentru UTM, puteți descărca și o mașină virtuală cu acest ISO deja atașat."
+    },
+    "os.platform.uefi.utm": {
+      "en": "UTM for ARM64 UEFI · 1.26 GB",
+      "ro": "UTM pentru ARM64 UEFI · 1.26 GB"
+    },
+    "os.checksums": {
+      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">Release notes and downloads on GitHub</a>",
+      "ro": "<a href=\"../os/SHA256SUMS.txt\">sume de control SHA-256</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">note de lansare și descărcări pe GitHub</a>"
+    },
+    "os.look.eyebrow": {
+      "en": "A look inside",
+      "ro": "O privire în interior"
+    },
+    "os.look.title": {
+      "en": "One session.<br><em>Four tools, one window.</em>",
+      "ro": "O sesiune.<br><em>Patru instrumente, o fereastră.</em>"
+    },
+    "os.look.lede": {
+      "en": "Welcome opens first. Set up your AI here or skip straight to browsing. Click <strong>Murshid OS</strong> in the top left to reopen Welcome in a new tab.",
+      "ro": "Welcome se deschide primul. Configurați AI aici sau mergeți direct la navigare. Faceți clic pe <strong>Murshid OS</strong> în stânga sus pentru a redeschide Welcome într-o filă nouă."
+    },
+    "os.card.hermes.title": {
+      "en": "Hermes agent",
+      "ro": "Agent Hermes"
+    },
+    "os.card.hermes.text": {
+      "en": "Open <strong>Hermes</strong> on the top bar. Choose <strong>Use this computer’s AI</strong> or sign in to Hermes. Switch agents in the same tab.",
+      "ro": "Deschideți <strong>Hermes</strong> din bara superioară. Alegeți <strong>Use this computer’s AI</strong> sau autentificați-vă în Hermes. Schimbați agenții în aceeași filă."
+    },
+    "os.card.hermes.alt": {
+      "en": "Hermes workspace inside the Murshid browser: the Dev Team group thread with Researcher, Builder and Reviewer at work, next to the bots list.",
+      "ro": "Spațiul de lucru Hermes în interiorul browserului Murshid: firul grupului Dev Team cu Researcher, Builder și Reviewer la lucru, lângă lista de roboți."
+    },
+    "os.card.pi.title": {
+      "en": "Pi &amp; Pi Web",
+      "ro": "Pi &amp; Pi Web"
+    },
+    "os.card.pi.text": {
+      "en": "Pi 1.12.0 and Pi Web 0.26.1 come preinstalled. Run <code>pi</code> in the terminal or click <strong>Pi Web</strong> on the top bar. Open project folders in Thunar.",
+      "ro": "Pi 1.12.0 și Pi Web 0.26.1 sunt preinstalate. Rulați <code>pi</code> în terminal sau faceți clic pe <strong>Pi Web</strong> din bara superioară. Deschideți folderele de proiecte în Thunar."
+    },
+    "os.card.pi.alt": {
+      "en": "Pi Web open in a Murshid tab on Murshid OS, showing the Get Started screen with a starter project, an empty project and Open folder.",
+      "ro": "Pi Web deschis într-o filă Murshid pe Murshid OS, afișând ecranul Get Started cu un proiect de start, un proiect gol și Open folder."
+    },
+    "os.card.compass.title": {
+      "en": "WebBrain Companion",
+      "ro": "WebBrain Companion"
+    },
+    "os.card.compass.text": {
+      "en": "Connect existing AI plans, see weekly usage, and attach a Compass plan to this session. Local models install with a few clicks.",
+      "ro": "Conectați planurile AI existente, vedeți utilizarea săptămânală și atașați un plan Compass la această sesiune. Modelele locale se instalează în câteva clicuri."
+    },
+    "os.card.compass.alt": {
+      "en": "WebBrain Companion panel with the WebBrain Compass sign-in dialog, plan name, weekly usage and left quota.",
+      "ro": "Panoul WebBrain Companion cu dialogul de autentificare WebBrain Compass, numele planului, utilizarea săptămânală și quota rămasă."
+    },
+    "os.card.terminal.title": {
+      "en": "Terminal &amp; desktop",
+      "ro": "Terminal &amp; desktop"
+    },
+    "os.card.terminal.text": {
+      "en": "Salik Desktop is built on labwc, Waybar, foot, NetworkManager and PipeWire. Open a terminal with <kbd>Alt</kbd> + <kbd>T</kbd>.",
+      "ro": "Salik Desktop este construit pe labwc, Waybar, foot, NetworkManager și PipeWire. Deschideți un terminal cu <kbd>Alt</kbd> + <kbd>T</kbd>."
+    },
+    "os.card.terminal.alt": {
+      "en": "The foot terminal window floating over the Murshid browser on the Murshid OS desktop.",
+      "ro": "Fereastra terminalului foot plutind peste browserul Murshid pe desktopul Murshid OS."
+    },
+    "os.inside.eyebrow": {
+      "en": "What comes with it",
+      "ro": "Ce vine cu el"
+    },
+    "os.inside.title": {
+      "en": "Small image.<br><em>Full developer kit.</em>",
+      "ro": "Imagine mică.<br><em>Kit complet de dezvoltare.</em>"
+    },
+    "os.inside.lede": {
+      "en": "Murshid OS is opinionated today. It is made for developers first, and it is built to grow.",
+      "ro": "Murshid OS este orientat astăzi. Este făcut pentru dezvoltatori mai întâi și este construit să crească."
+    },
+    "os.inside.01.num": {
+      "en": "01 · Desktop",
+      "ro": "01 · Desktop"
+    },
+    "os.inside.01.title": {
+      "en": "Salik Desktop",
+      "ro": "Salik Desktop"
+    },
+    "os.inside.01.text": {
+      "en": "A calm Wayland desktop: labwc windows, Waybar top bar, foot terminal, NetworkManager, PipeWire. <em>Sālik</em> means the traveler on the path — the Murshid shows the way.",
+      "ro": "Un desktop Wayland calm: ferestre labwc, bara superioară Waybar, terminal foot, NetworkManager, PipeWire. <em>Sālik</em> înseamnă călătorul pe drum — Murshid arată calea."
+    },
+    "os.inside.02.num": {
+      "en": "02 · Browser · core",
+      "ro": "02 · Browser · core"
+    },
+    "os.inside.02.title": {
+      "en": "Murshid, already open",
+      "ro": "Murshid, deja deschis"
+    },
+    "os.inside.02.text": {
+      "en": "The browser is the heart of the system. Murshid fills the desktop with Chromium and Blood Browser inside, the WebBrain extension preinstalled, Spaces, tabs and Boosts at hand. WebBrain can read the page in front of you and answer with your own AI plan or a local model.",
+      "ro": "Browserul este inima sistemului. Murshid umple desktopul cu Chromium și Blood Browser în interior, extensia WebBrain preinstalată, Spaces, file și Boosts la îndemână. WebBrain poate citi pagina din fața dvs. și poate răspunde cu planul dvs. de AI sau un model local."
+    },
+    "os.inside.03.num": {
+      "en": "03 · Agent",
+      "ro": "03 · Agent"
+    },
+    "os.inside.03.title": {
+      "en": "Hermes 1.1.2",
+      "ro": "Hermes 1.1.2"
+    },
+    "os.inside.03.text": {
+      "en": "When you choose this computer’s AI with an unconfigured default profile, new agents inherit the selected model. Profiles with their own provider keep their settings.",
+      "ro": "Când alegeți AI-ul acestui computer cu un profil implicit neconfigurat, agenții noi moștenesc modelul selectat. Profilurile cu propriul furnizor își păstrează setările."
+    },
+    "os.inside.04.num": {
+      "en": "04 · Coding",
+      "ro": "04 · Coding"
+    },
+    "os.inside.04.title": {
+      "en": "Pi and Pi Web",
+      "ro": "Pi și Pi Web"
+    },
+    "os.inside.04.text": {
+      "en": "Pi 1.12.0 and Pi Web 0.26.1 work without a network. Both share the Companion profile, so Compass Light can power them when the plan allows it.",
+      "ro": "Pi 1.12.0 și Pi Web 0.26.1 funcționează fără rețea. Amândoi împart profilul Companion, așa că Compass Light îi poate alimenta când planul permite."
+    },
+    "os.inside.05.num": {
+      "en": "05 · Subscriptions &amp; voice",
+      "ro": "05 · Subscriptions &amp; voice"
+    },
+    "os.inside.05.title": {
+      "en": "One place for plans and models",
+      "ro": "Un singur loc pentru planuri și modele"
+    },
+    "os.inside.05.text": {
+      "en": "WebBrain Companion connects your existing AI subscriptions and shows what is left each week. It also adds <strong>voice</strong>: talk to the desktop and let the Companion open apps, type and act for you.",
+      "ro": "WebBrain Companion conectează abonamentele AI existente și arată ce rămâne în fiecare săptămână. Adaugă și <strong>voice</strong>: vorbiți cu desktopul și lăsați Companion să deschidă aplicații, să tasteze și să acționeze pentru dvs."
+    },
+    "os.inside.06.num": {
+      "en": "06 · Local &amp; offline",
+      "ro": "06 · Local &amp; offline"
+    },
+    "os.inside.06.title": {
+      "en": "Download a model, work offline",
+      "ro": "Descărcați un model, lucrați offline"
+    },
+    "os.inside.06.text": {
+      "en": "Pick a local model that fits your machine, such as <bdi>Bonsai 2 27B</bdi>, from the Companion and install it with a few clicks. Then ask, summarize and code with no network at all. In a live session, shut down only after saving your work elsewhere.",
+      "ro": "Alegeți un model local potrivit pentru mașina dvs., cum ar fi <bdi>Bonsai 2 27B</bdi>, din Companion și instalați-l în câteva clicuri. Apoi întrebați, rezumați și codificați fără niciun acces la rețea. Într-o sesiune live, opriți numai după ce salvați munca în altă parte."
+    },
+    "os.safe.eyebrow": {
+      "en": "Why minimal",
+      "ro": "De ce minimal"
+    },
+    "os.safe.title": {
+      "en": "Less code.<br><em>Fewer places to hide.</em>",
+      "ro": "Mai puțin cod.<br><em>Mai puține locuri de ascuns.</em>"
+    },
+    "os.safe.lede": {
+      "en": "Even glibc has bugs — <a href=\"https://glibchit.com/\" rel=\"noopener\">glibchit.com</a> collects some of them as a reminder. Every package, service and saved file is one more line an attacker can reach. So Murshid OS keeps only what a developer needs to open a browser and start work.",
+      "ro": "Chiar și glibc are bug-uri — <a href=\"https://glibchit.com/\" rel=\"noopener\">glibchit.com</a> colectează unele dintre ele ca memento. Fiecare pachet, serviciu și fișier salvat este o linie în plus la care un atacator poate ajunge. Așa că Murshid OS păstrează doar ce are nevoie un dezvoltator pentru a deschide un browser și a începe munca."
+    },
+    "os.map.label": {
+      "en": "Diagram: the live image is a read-only SquashFS, changes go to a RAM overlay, and power off discards the overlay so the next session starts clean.",
+      "ro": "Diagramă: imaginea live este SquashFS doar-în-citire, modificările ajung într-un overlay RAM, iar oprirea aruncă overlay-ul, așa că sesiunea următoare pornește curată."
+    },
+    "os.map.1.kicker": {
+      "en": "READ-ONLY",
+      "ro": "DOAR-ÎN-CITIRE"
+    },
+    "os.map.1.title": {
+      "en": "SquashFS image",
+      "ro": "Imagine SquashFS"
+    },
+    "os.map.1.l1": {
+      "en": "Debian 13 base, browser,",
+      "ro": "Debian 13 base, browser,"
+    },
+    "os.map.1.l2": {
+      "en": "Hermes, Pi, Companion",
+      "ro": "Hermes, Pi, Companion"
+    },
+    "os.map.2.kicker": {
+      "en": "TEMPORARY",
+      "ro": "TEMPORAR"
+    },
+    "os.map.2.title": {
+      "en": "RAM overlay",
+      "ro": "Overlay RAM"
+    },
+    "os.map.2.l1": {
+      "en": "Chats, cookies, keys,",
+      "ro": "Chats, cookies, keys,"
+    },
+    "os.map.2.l2": {
+      "en": "project files",
+      "ro": "fișiere de proiect"
+    },
+    "os.map.3.kicker": {
+      "en": "POWER OFF",
+      "ro": "OPRIRE"
+    },
+    "os.map.3.title": {
+      "en": "Clean session",
+      "ro": "Sesiune curată"
+    },
+    "os.map.3.l1": {
+      "en": "Overlay is gone.",
+      "ro": "Overlay-ul a dispărut."
+    },
+    "os.map.3.l2": {
+      "en": "Next boot starts fresh.",
+      "ro": "Următorul boot pornește de la zero."
+    },
+    "os.map.foot": {
+      "en": "No writable system disk  ·  No persistent layer  ·  No swap or hibernate",
+      "ro": "Fără disc de sistem scriibil · Fără strat persistent · Fără swap sau hibernate"
+    },
+    "os.measures.1": {
+      "en": "<strong>Non-root user.</strong> Automatic login has no administrator rights.",
+      "ro": "<strong>Utilizator non-root.</strong> Autentificarea automată nu are drepturi de administrator."
+    },
+    "os.measures.2": {
+      "en": "<strong>Sandboxed browser.</strong> Chromium sandbox and Bubblewrap for Blood stay on.",
+      "ro": "<strong>Browser sandboxat.</strong> Sandboxul Chromium și Bubblewrap pentru Blood rămân active."
+    },
+    "os.measures.3": {
+      "en": "<strong>Local only.</strong> Hermes and Companion listen on <code>127.0.0.1</code> inside the machine.",
+      "ro": "<strong>Doar local.</strong> Hermes și Companion ascultă pe <code>127.0.0.1</code> în interiorul mașinii."
+    },
+    "os.measures.4": {
+      "en": "<strong>No gems.</strong> No shared folders, no shared clipboard, no baked-in keys or accounts.",
+      "ro": "<strong>Fără elemente încorporate.</strong> Nu sunt foldere partajate, clipboard partajat, chei sau conturi încorporate."
+    },
+    "os.keys.eyebrow": {
+      "en": "Muscle memory",
+      "ro": "Memorie musculară"
+    },
+    "os.keys.title": {
+      "en": "The keys <em>you need.</em>",
+      "ro": "Tastele <em>necesare.</em>"
+    },
+    "os.keys.th.action": {
+      "en": "Action",
+      "ro": "Action"
+    },
+    "os.keys.th.keys": {
+      "en": "Keys",
+      "ro": "Keys"
+    },
+    "os.keys.th.notes": {
+      "en": "Notes",
+      "ro": "Notes"
+    },
+    "os.keys.1.action": {
+      "en": "Open Hermes",
+      "ro": "Deschideți Hermes"
+    },
+    "os.keys.1.note": {
+      "en": "You can also select <strong>Hermes</strong> on the top bar.",
+      "ro": "Puteți alege și <strong>Hermes</strong> din bara superioară."
+    },
+    "os.keys.2.action": {
+      "en": "Open terminal",
+      "ro": "Deschideți terminalul"
+    },
+    "os.keys.2.note": {
+      "en": "Restore a minimized terminal from its icon on the top bar.",
+      "ro": "Restaurati un terminal redus de la icona lui din bara superioară."
+    },
+    "os.keys.3.action": {
+      "en": "New browser window",
+      "ro": "Fereastră nouă de browser"
+    },
+    "os.keys.3.note": {
+      "en": "Extra windows move, minimize and close like normal windows.",
+      "ro": "Ferestrele suplimentare se mișcă, se reduc și se închid ca ferestre normale."
+    },
+    "os.keys.4.action": {
+      "en": "Show the desktop",
+      "ro": "Afișați desktopul"
+    },
+    "os.keys.4.note": {
+      "en": "You can also right-click <strong>Murshid OS</strong> in the top left.",
+      "ro": "Puteți face clic dreapta și pe <strong>Murshid OS</strong> în stânga sus."
+    },
+    "os.keys.5.action": {
+      "en": "Open Pi Web",
+      "ro": "Deschideți Pi Web"
+    },
+    "os.keys.5.note": {
+      "en": "Opens the coding workspace in a browser tab.",
+      "ro": "Deschide spațiul de lucru de codificare într-o filă de browser."
+    },
+    "os.keys.6.action": {
+      "en": "Open files",
+      "ro": "Deschideți fișierele"
+    },
+    "os.keys.6.note": {
+      "en": "Opens your home folder in Thunar.",
+      "ro": "Deschide folderul dvs. de acasă în Thunar."
+    },
+    "os.keys.7.action": {
+      "en": "Switch keyboard layout",
+      "ro": "Schimbați aspectul tastaturii"
+    },
+    "os.keys.7.note": {
+      "en": "Cycles through layouts you have used. Choose more from the top bar.",
+      "ro": "Ciclați prin aspectele pe care le-ați folosit. Alegeți mai multe din bara superioară."
+    },
+    "os.keys.8.action": {
+      "en": "Show shortcuts",
+      "ro": "Afișați scurtăturile"
+    },
+    "os.keys.8.note": {
+      "en": "Press Esc to close the guide. Super is the Windows key on most PC keyboards.",
+      "ro": "Apăsați Esc pentru a închide ghidul. Super este tasta Windows pe majoritatea tastaturilor PC."
+    },
+    "os.keys.9.action": {
+      "en": "Switch agent profile",
+      "ro": "Schimbați profilul agentului"
+    },
+    "os.keys.9.keys": {
+      "en": "Companion menu",
+      "ro": "Companion menu"
+    },
+    "os.keys.9.note": {
+      "en": "Left-click the pink Companion icon, then pick a profile under <strong>Hermes agents</strong>.",
+      "ro": "Faceți clic stânga pe icona roz Companion, apoi alegeți un profil sub <strong>Hermes agents</strong>."
+    },
+    "os.honest.1.title": {
+      "en": "Install on an x64 PC",
+      "ro": "Instalați pe un PC x64"
+    },
+    "os.honest.1.text": {
+      "en": "Back up the target disk. Boot the USB drive and choose <strong>Install Murshid OS to disk</strong> on Welcome. Check the disk model and capacity before confirming. <strong>Erase disk deletes all data on that disk.</strong>",
+      "ro": "Faceți backup la discul țintă. Porniți de pe stickul USB și alegeți <strong>Install Murshid OS to disk</strong> în Welcome. Verificați modelul și capacitatea discului înainte de confirmare. <strong>Erase disk șterge toate datele de pe acel disc.</strong>"
+    },
+    "os.honest.2.title": {
+      "en": "Opening up next",
+      "ro": "Deschiderea de următorul"
+    },
+    "os.honest.2.text": {
+      "en": "More developer agents and OpenClaw support are planned. The goal is a small live system where you pick your own agents without carrying the rest of a desktop distribution.",
+      "ro": "Sunt planificate mai mulți agenți pentru dezvoltatori și suport OpenClaw. Obiectivul este un sistem live mic în care alegeți proprii agenți fără a purta restul unei distribuții de desktop."
+    },
+    "os.honest.3.title": {
+      "en": "Contribute",
+      "ro": "Contribuiți"
+    },
+    "os.honest.3.text": {
+      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">0.2.4 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
+      "ro": "Parcurgeți <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">codul sursă 0.2.4</a> sau <a href=\"https://github.com/murshid-one/os/issues\">raportați o problemă pe GitHub</a>."
+    },
+    "os.honest.4.title": {
+      "en": "Two architectures",
+      "ro": "Două arhitecturi"
+    },
+    "os.honest.4.text": {
+      "en": "Choose amd64 for Intel and AMD PCs or ARM64 for Apple Silicon and other ARM virtual machines. You can build both locally with Docker.",
+      "ro": "Alegeți amd64 pentru PC-urile cu Intel și AMD sau ARM64 pentru Apple Silicon și alte mașini virtuale ARM. Puteți construi ambele local cu Docker."
+    },
+    "os.honest.5.title": {
+      "en": "Honest limits",
+      "ro": "Limite oneste"
+    },
+    "os.honest.5.text": {
+      "en": "The x64 installer is experimental and uses unencrypted ext4. Secure Boot and dual boot are untested. Live session files and sign-ins do not transfer to the installed system.",
+      "ro": "Instalatorul x64 este experimental și folosește ext4 necriptat. Secure Boot și boot dual nu au fost testate. Fișierele și autentificările din sesiunea live nu se transferă în sistemul instalat."
+    },
+    "os.honest.6.title": {
+      "en": "Try it",
+      "ro": "Încercați-l"
+    },
+    "os.honest.6.text": {
+      "en": "<a href=\"#download\">Download a live image or UTM bundle →</a>",
+      "ro": "<a href=\"#download\">Descărcați o imagine live sau un pachet UTM →</a>"
+    },
+    "os.footer.nav": {
+      "en": "Footer",
+      "ro": "Footer"
+    },
+    "os.footer.home": {
+      "en": "Home",
+      "ro": "Home"
+    },
+    "os.footer.arc": {
+      "en": "For Arc users",
+      "ro": "Pentru utilizatorii de Arc"
+    },
+    "os.footer.docs": {
+      "en": "Docs &amp; MCP",
+      "ro": "Docs &amp; MCP"
+    },
+    "os.footer.github": {
+      "en": "Murshid OS on GitHub",
+      "ro": "Murshid OS pe GitHub"
+    },
+    "os.footer.webbrain": {
+      "en": "WebBrain",
+      "ro": "WebBrain"
+    },
+    "os.footer.privacy": {
+      "en": "Privacy",
+      "ro": "Privacy"
+    },
+    "os.footer.note": {
+      "en": "GPL-3.0-or-later · A minimal live Linux with Murshid, Hermes, Pi and Companion · Hermes (Nous Research) and Pi are separate third-party projects. Murshid OS is not affiliated with them.",
+      "ro": "GPL-3.0-or-later · Un Linux live minimal cu Murshid, Hermes, Pi și Companion · Hermes (Nous Research) și Pi sunt proiecte terțe separate. Murshid OS nu este afiliat cu ele."
     }
   }
 }

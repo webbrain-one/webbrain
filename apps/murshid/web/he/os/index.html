@@ -1,0 +1,445 @@
+<!doctype html>
+<!-- Written by scripts/i18n/build.mjs from web/os/index.html and scripts/i18n/he.json: edit those, then run npm run web:i18n. -->
+<html lang="he" dir="rtl" data-hero="yellow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murshid OS — לינוקס חי מינימלי עם Murshid, Hermes ו־Pi</title>
+<meta name="description" content="נסו את Murshid OS 0.2.4 מ־USB או ב־UTM. בחרו מודל או מנוי ל־Hermes ול־Pi Web, או התקינו את תצוגת המפתחים על מחשב Intel או AMD.">
+<meta name="theme-color" content="#e2aa3a">
+<script>
+  try {
+    if (localStorage.getItem('murshid-hero') === 'red') {
+      document.documentElement.dataset.hero = 'red';
+      document.querySelector('meta[name="theme-color"]').content = '#9e1b2b';
+    }
+  } catch {}
+</script>
+<meta property="og:title" content="Murshid OS — לינוקס חי מינימלי שמתניע ישירות למדריך">
+<meta property="og:description" content="נסו את Murshid OS 0.2.4 מ־USB או ב־UTM. בחרו מודל או מנוי ל־Hermes ול־Pi Web, או התקינו את תצוגת המפתחים על מחשב Intel או AMD.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Murshid">
+<meta property="og:url" content="https://murshid.one/he/os/">
+<meta property="og:image" content="https://murshid.one/art/murshid-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="tr" href="https://murshid.one/tr/os/">
+<link rel="alternate" hreflang="ar" href="https://murshid.one/ar/os/">
+<link rel="alternate" hreflang="fa" href="https://murshid.one/fa/os/">
+<link rel="alternate" hreflang="hi" href="https://murshid.one/hi/os/">
+<link rel="alternate" hreflang="az" href="https://murshid.one/az/os/">
+<link rel="alternate" hreflang="he" href="https://murshid.one/he/os/">
+<link rel="alternate" hreflang="el" href="https://murshid.one/el/os/">
+<link rel="alternate" hreflang="ru" href="https://murshid.one/ru/os/">
+<link rel="alternate" hreflang="uk" href="https://murshid.one/uk/os/">
+<link rel="alternate" hreflang="ku" href="https://murshid.one/ku/os/">
+<link rel="alternate" hreflang="bg" href="https://murshid.one/bg/os/">
+<link rel="alternate" hreflang="ro" href="https://murshid.one/ro/os/">
+<link rel="alternate" hreflang="ka" href="https://murshid.one/ka/os/">
+<link rel="alternate" hreflang="es" href="https://murshid.one/es/os/">
+<link rel="alternate" hreflang="fr" href="https://murshid.one/fr/os/">
+<link rel="alternate" hreflang="zh" href="https://murshid.one/zh/os/">
+<link rel="alternate" hreflang="ja" href="https://murshid.one/ja/os/">
+<link rel="alternate" hreflang="ko" href="https://murshid.one/ko/os/">
+<link rel="alternate" hreflang="id" href="https://murshid.one/id/os/">
+<link rel="alternate" hreflang="th" href="https://murshid.one/th/os/">
+<link rel="alternate" hreflang="ms" href="https://murshid.one/ms/os/">
+<link rel="alternate" hreflang="tl" href="https://murshid.one/tl/os/">
+<link rel="alternate" hreflang="pt" href="https://murshid.one/pt/os/">
+<link rel="alternate" hreflang="vi" href="https://murshid.one/vi/os/">
+<link rel="alternate" hreflang="bn" href="https://murshid.one/bn/os/">
+<link rel="alternate" hreflang="nl" href="https://murshid.one/nl/os/">
+<link rel="alternate" hreflang="de" href="https://murshid.one/de/os/">
+<link rel="canonical" href="https://murshid.one/he/os/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .55 0"/>
+    </filter>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">דלג לתוכן</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="../" aria-label="הדף הראשי של Murshid">
+    <img src="../../art/murshid-icon.svg" alt="" width="34" height="34">
+    <span lang="en">Murshid</span>
+    <span class="badge" title="Murshid OS הוא תצוגה בפיתוח">OS 0.2.4</span>
+  </a>
+  <div class="nav-end">
+    <a class="nav-link" href="../arc/">למשתמשי Arc</a>
+    <a class="nav-link" href="../docs/">תיעוד</a>
+    <a class="nav-link" href="../../os/" aria-current="page"><span lang="en">Murshid OS</span></a>
+    <a class="icon-link" href="https://github.com/murshid-one/os" aria-label="Murshid OS ב־GitHub"><svg><use href="#i-github"/></svg></a>
+    <a class="button small" href="#download"><span>קבלו את Murshid OS</span></a>
+    <details class="lang" data-lang>
+      <summary aria-label="שפה: עברית"><svg><use href="#i-globe"/></svg><span lang="en" data-lang-code>HE</span></summary>
+      <ul>
+        <li><a href="../../os/" hreflang="en" lang="en" data-lang-link="en">English</a></li>
+        <li><a href="../../tr/os/" hreflang="tr" lang="tr" data-lang-link="tr">Türkçe</a></li>
+        <li><a href="../../ar/os/" hreflang="ar" lang="ar" data-lang-link="ar" dir="rtl">العربية</a></li>
+        <li><a href="../../fa/os/" hreflang="fa" lang="fa" data-lang-link="fa" dir="rtl">فارسی</a></li>
+        <li><a href="../../hi/os/" hreflang="hi" lang="hi" data-lang-link="hi">हिन्दी</a></li>
+        <li><a href="../../az/os/" hreflang="az" lang="az" data-lang-link="az">Azərbaycanca</a></li>
+        <li><a href="./" hreflang="he" lang="he" data-lang-link="he" dir="rtl" aria-current="page">עברית</a></li>
+        <li><a href="../../el/os/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
+        <li><a href="../../ru/os/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
+        <li><a href="../../uk/os/" hreflang="uk" lang="uk" data-lang-link="uk">Українська</a></li>
+        <li><a href="../../ku/os/" hreflang="ku" lang="ku" data-lang-link="ku">Kurdî</a></li>
+        <li><a href="../../bg/os/" hreflang="bg" lang="bg" data-lang-link="bg">Български</a></li>
+        <li><a href="../../ro/os/" hreflang="ro" lang="ro" data-lang-link="ro">Română</a></li>
+        <li><a href="../../ka/os/" hreflang="ka" lang="ka" data-lang-link="ka">ქართული</a></li>
+        <li><a href="../../es/os/" hreflang="es" lang="es" data-lang-link="es">Español</a></li>
+        <li><a href="../../fr/os/" hreflang="fr" lang="fr" data-lang-link="fr">Français</a></li>
+        <li><a href="../../zh/os/" hreflang="zh" lang="zh" data-lang-link="zh">中文</a></li>
+        <li><a href="../../ja/os/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li>
+        <li><a href="../../ko/os/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li>
+        <li><a href="../../id/os/" hreflang="id" lang="id" data-lang-link="id">Bahasa Indonesia</a></li>
+        <li><a href="../../th/os/" hreflang="th" lang="th" data-lang-link="th">ไทย</a></li>
+        <li><a href="../../ms/os/" hreflang="ms" lang="ms" data-lang-link="ms">Bahasa Melayu</a></li>
+        <li><a href="../../tl/os/" hreflang="tl" lang="tl" data-lang-link="tl">Filipino</a></li>
+        <li><a href="../../pt/os/" hreflang="pt" lang="pt" data-lang-link="pt">Português</a></li>
+        <li><a href="../../vi/os/" hreflang="vi" lang="vi" data-lang-link="vi">Tiếng Việt</a></li>
+        <li><a href="../../bn/os/" hreflang="bn" lang="bn" data-lang-link="bn">বাংলা</a></li>
+        <li><a href="../../nl/os/" hreflang="nl" lang="nl" data-lang-link="nl">Nederlands</a></li>
+        <li><a href="../../de/os/" hreflang="de" lang="de" data-lang-link="de">Deutsch</a></li>
+      </ul>
+    </details>
+    <button class="hue" type="button" data-hue aria-pressed="false" aria-label="הצג את החלק העליון באדום" title="צבע את החלק העליון באדום" data-to-red="צבע את החלק העליון באדום" data-to-yellow="צבע את החלק העליון בצהוב"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="subhero subhero-split" aria-labelledby="os-hero-title">
+  <div class="hero-grain" aria-hidden="true"><svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
+  <div class="hero-rays" aria-hidden="true"></div>
+  <div class="subhero-inner">
+    <p class="eyebrow">Murshid OS 0.2.4 · תמונת חי</p>
+    <h1 id="os-hero-title">לינוקס מינימלי שמתניע ישירות <em>למדריך.</em></h1>
+    <p class="lede">Murshid OS פותח את <strong>דפדפן Murshid</strong> על <strong>Salik Desktop</strong>. בחרו שפה, הגדירו מקלדת וחברו את <strong>Hermes</strong> ואת <strong>Pi Web</strong> לתוכנית הבינה המלאכותית שלכם או למודל מקומי דרך <strong>WebBrain Companion</strong>.</p>
+    <div class="cta">
+      <a class="button" href="#download"><span>הורידו את Murshid OS</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
+      <a class="button ghost" href="#inside">מה יש בפנים</a>
+    </div>
+  </div>
+  <figure class="subhero-art">
+    <div class="subhero-frame">
+      <picture>
+        <img src="../../art/os/browser.png" width="1280" height="800" fetchpriority="high" decoding="async" alt="Murshid OS: סרגל העליון של Salik Desktop ודפדפן Murshid על מאמר Wikipedia על סדר המתלבי, עם Blood ושימוש של 72% מהמנוי בסרגל הכלים ולוח סיכום WebBrain ליד הדף.">
+      </picture>
+    </div>
+    <figcaption>Wikipedia ב־Murshid, WebBrain ליד הדף</figcaption>
+  </figure>
+</section>
+
+<div class="border-band" aria-hidden="true"></div>
+
+<section class="get" id="download" aria-labelledby="download-title">
+  <header class="section-head center">
+    <p class="eyebrow">Murshid OS 0.2.4 · תצוגת מפתחים</p>
+    <h2 id="download-title">הורידו את <em>Murshid OS.</em></h2>
+    <p>נסו מ־USB או במכונה וירטואלית. שינויים בהפעלה חיה נשארים בזיכרון, אז שמרו את העבודה במקום אחר לפני הכיבוי. במחשב Intel או AMD אפשר גם להתקין לדיסק.</p>
+  </header>
+  <div class="platforms">
+    <article class="platform">
+      <h3>Intel ו־AMD</h3>
+      <p>כתבו את ה־ISO לכונן USB והתניעו ממנו. זה מוחק את כונן ה־USB.</p>
+      <div class="downloads">
+        <a class="button crimson" href="../../os/download/murshid-os-0.2.4-amd64.iso" download>PC ISO · 1.66 GB</a>
+      </div>
+      <p class="fine">להפעלה חיה, בחרו Fast USB boot. אם זה נכשל, נסו Compatibility mode.</p>
+      <p class="fine"><a href="../../os/download/murshid-os-0.2.4-amd64.utm.zip" download>UTM ל־x86-64 · 1.66 GB</a></p>
+    </article>
+    <article class="platform">
+      <h3>Apple Silicon</h3>
+      <p>ב־Mac מסדרת M, חלצו את הקובץ ופתחו אותו ב־<a href="https://mac.getutm.app/">UTM</a>.</p>
+      <div class="downloads">
+        <a class="button crimson" href="../../os/download/murshid-os-0.2.4-arm64-fast.utm.zip" download>UTM Fast · 1.21 GB</a>
+      </div>
+      <p class="fine">תמונת Fast מתניעה ישירות ללינוקס עם 6 GB זיכרון שהוקצה למכונה הווירטואלית.</p>
+    </article>
+    <article class="platform">
+      <h3>ARM64 UEFI</h3>
+      <p>התניעו מכונה וירטואלית מה־ISO עם UEFI מופעל.</p>
+      <div class="downloads">
+        <a class="button crimson" href="../../os/download/murshid-os-0.2.4-arm64.iso" download>ARM64 ISO · 1.26 GB</a>
+      </div>
+      <p class="fine">ל־UTM, אפשר גם להוריד מכונה וירטואלית עם ה־ISO כבר מחובר.</p>
+      <p class="fine"><a href="../../os/download/murshid-os-0.2.4-arm64.utm.zip" download>UTM ל־ARM64 UEFI · 1.26 GB</a></p>
+    </article>
+  </div>
+  <p class="checksums"><a href="../../os/SHA256SUMS.txt">סכומי SHA-256</a> · <a href="https://github.com/murshid-one/os/releases/tag/v0.2.4">הערות שחרור והורדות ב־GitHub</a></p>
+</section>
+
+<section class="compare-section" aria-labelledby="look-title">
+  <header class="section-head">
+    <p class="eyebrow">מבט מבפנים</p>
+    <h2 id="look-title">הפעלה אחת.<br><em>ארבעה כלים, חלון אחד.</em></h2>
+    <p>Welcome נפתח קודם. הגדירו את הבינה המלאכותית כאן או דלגו ישירות לגלישה. לחצו על <strong>Murshid OS</strong> למעלה שמאלה כדי לפתוח מחדש את Welcome בלשונית חדשה.</p>
+  </header>
+
+  <div class="compare-grid">
+    <article class="compare-card">
+      <h3>סוכן Hermes</h3>
+      <p>פתחו את <strong>Hermes</strong> בסרגל העליון. בחרו <strong>השתמשו בבינה המלאכותית של המחשב הזה</strong> או היכנסו ל־Hermes. החליפו סוכנים באותה לשונית.</p>
+      <figure class="compare-shot">
+        <picture>
+          <img src="../../art/os/hermes.png" width="1280" height="800" loading="lazy" decoding="async" alt="סביבת Hermes בתוך דפדפן Murshid: שרשור קבוצת Dev Team עם Researcher, Builder ו־Reviewer בעבודה, ליד רשימת הבוטים.">
+        </picture>
+      </figure>
+    </article>
+
+    <article class="compare-card accent">
+      <h3>Pi ו־Pi Web</h3>
+      <p>Pi 1.12.0 ו־Pi Web 0.26.1 מותקנים מראש. הריצו <code>pi</code> בטרמינל או לחצו על <strong>Pi Web</strong> בסרגל העליון. פתחו תיקיות פרויקט ב־Thunar.</p>
+      <figure class="compare-shot">
+        <picture>
+          <img src="../../art/os/pi-web.png" width="1280" height="800" loading="lazy" decoding="async" alt="Pi Web פתוח בלשונית Murshid ב־Murshid OS, מציג מסך Get Started עם פרויקט התחלתי, פרויקט ריק ו־Open folder.">
+        </picture>
+      </figure>
+    </article>
+
+    <article class="compare-card">
+      <h3>WebBrain Companion</h3>
+      <p>חברו תוכניות בינה מלאכותית קיימות, ראו שימוש שבועי וצרפו תוכנית Compass להפעלה זו. מודלים מקומיים מתקינים בכמה לחיצות.</p>
+      <figure class="compare-shot">
+        <picture>
+          <img src="../../art/os/compass.png" width="1280" height="800" loading="lazy" decoding="async" alt="לוח WebBrain Companion עם דיאלוג הכניסה של WebBrain Compass, שם התוכנית, שימוש שבועי ומכסת שארית.">
+        </picture>
+      </figure>
+    </article>
+
+    <article class="compare-card accent">
+      <h3>טרמינל ושולחן עבודה</h3>
+      <p>Salik Desktop נבנה על labwc, Waybar, foot, NetworkManager ו־PipeWire. פתחו טרמינל עם <kbd>Alt</kbd> + <kbd>T</kbd>.</p>
+      <figure class="compare-shot">
+        <picture>
+          <img src="../../art/os/terminal.png" width="1280" height="800" loading="lazy" decoding="async" alt="חלון הטרמינל foot צף מעל דפדפן Murshid בשולחן העבודה של Murshid OS.">
+        </picture>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="carries" id="inside" aria-labelledby="inside-title">
+  <header class="section-head">
+    <p class="eyebrow">מה מגיע איתו</p>
+    <h2 id="inside-title">תמונה קטנה.<br><em>ערכת מפתחים מלאה.</em></h2>
+    <p>Murshid OS דעתני היום. הוא נועד קודם למפתחים, ונבנה כדי לגדול.</p>
+  </header>
+
+  <div class="cards">
+    <article class="card">
+      <p class="num">01 · שולחן עבודה</p>
+      <h3>Salik Desktop</h3>
+      <p class="card-text">שולחן עבודה שקט של Wayland: חלונות labwc, סרגל Waybar, טרמינל foot, NetworkManager ו־PipeWire. <em>Sālik</em> פירושו הנוסע בדרך — Murshid מראה את הדרך.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">02 · דפדפן · ליבה</p>
+      <h3>Murshid, כבר פתוח</h3>
+      <p class="card-text">הדפדפן הוא ליבת המערכת. Murshid ממלא את השולחן עבודה עם Chromium ו־Blood Browser בפנים, הרחבת WebBrain מותקנה מראש, ו־Spaces, לשוניות ו־Boosts ביד. WebBrain יכול לקרוא את הדף שלפניכם ולהשיב עם תוכנית הבינה המלאכותית שלכם או מודל מקומי.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">03 · סוכן</p>
+      <h3>Hermes 1.1.2</h3>
+      <p class="card-text">כשבוחרים את הבינה המלאכותית של המחשב הזה עם פרופיל ברירת מחדל שלא הוגדר, סוכנים חדשים יורשים את המודל שנבחר. פרופילים עם ספק משלהם שומרים את ההגדרות שלהם.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">04 · קוד</p>
+      <h3>Pi ו־Pi Web</h3>
+      <p class="card-text">Pi 1.12.0 ו־Pi Web 0.26.1 עובדים בלי רשת. שניהם חולקים את פרופיל Companion, אז Compass Light יכול להפעיל אותם כשלתוכנית יש הרשאה.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">05 · מנויים וקול</p>
+      <h3>מקום אחד למנויים ומודלים</h3>
+      <p class="card-text">WebBrain Companion מחבר מנויי בינה מלאכותית קיימים ומראה מה נשאר בכל שבוע. הוא מוסיף גם <strong>קול</strong>: דברו לשולחן העבודה ותנו ל־Companion לפתוח אפליקציות, להקליד ולפעול בשבילכם.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">06 · מקומי ו־offline</p>
+      <h3>הורידו מודל, עבדו בלי רשת</h3>
+      <p class="card-text">בחרו מודל מקומי שמתאים למכונתכם, כמו <bdi>Bonsai 2 27B</bdi>, מ־Companion והתקינו בכמה לחיצות. אז שאלו, סכמו וקדו בלי רשת כלל. בהפעלה חיה, כבו רק אחרי שמירת העבודה במקום אחר.</p>
+    </article>
+  </div>
+</section>
+
+<section class="band-dark" aria-labelledby="safe-title">
+  <header class="section-head">
+    <p class="eyebrow gold">למה מינימלי</p>
+    <h2 id="safe-title">פחות קוד.<br><em>פחות מקומות להתחבא.</em></h2>
+    <p>גם ל־glibc יש באגים — <a href="https://glibchit.com/" rel="noopener">glibchit.com</a> אוסף כמה מהם כתזכורת. כל חבילה, שירות וקובץ שנשמר הוא שורה נוספת שתוקף יכול להגיע אליה. לכן Murshid OS שומר רק מה שמפתח צריך כדי לפתוח דפדפן ולהתחיל עבודה.</p>
+  </header>
+
+  <div class="os-map" role="img" aria-label="תרשים: התמונה החיה היא SquashFS לקריאה בלבד, שינויים הולכים ל־RAM overlay, וכיבוי זורק את ה־overlay כך שההפעלה הבאה מתחילה נקי.">
+    <svg viewBox="0 0 960 250" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="os-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 10 5 0 10Z" fill="#d9ae55"/>
+        </marker>
+      </defs>
+      <rect class="os-box" x="12" y="34" width="272" height="132" rx="10"/>
+      <text class="os-kicker" x="32" y="66">קריאה בלבד</text>
+      <text class="os-title" x="32" y="98">תמונת SquashFS</text>
+      <text class="os-text" x="32" y="126">בסיס Debian 13, דפדפן,</text>
+      <text class="os-text" x="32" y="146">Hermes, Pi, Companion</text>
+
+      <rect class="os-box" x="344" y="34" width="272" height="132" rx="10"/>
+      <text class="os-kicker" x="364" y="66">זמני</text>
+      <text class="os-title" x="364" y="98">RAM overlay</text>
+      <text class="os-text" x="364" y="126">צ׳אטים, קוקיז, מפתחות,</text>
+      <text class="os-text" x="364" y="146">קובצי פרויקט</text>
+
+      <rect class="os-box os-box-gold" x="676" y="34" width="272" height="132" rx="10"/>
+      <text class="os-kicker" x="696" y="66">כיבוי</text>
+      <text class="os-title" x="696" y="98">הפעלה נקייה</text>
+      <text class="os-text" x="696" y="126">ה־overlay נעלם.</text>
+      <text class="os-text" x="696" y="146">ההתניעה הבאה מתחילה טרייה.</text>
+
+      <path class="os-arrow" d="M288 100H338" marker-end="url(#os-arrow)"/>
+      <path class="os-arrow" d="M620 100H670" marker-end="url(#os-arrow)"/>
+      <text class="os-foot" x="480" y="216" text-anchor="middle">אין דיסק מערכת לכתיבה · אין שכבה קבועה · אין swap או שינה</text>
+    </svg>
+  </div>
+
+  <ul class="os-measures">
+    <li><strong>משתמש שאינו root.</strong> כניסה אוטומטית בלי זכויות מנהל.</li>
+    <li><strong>דפדפן בחול.</strong> חול Chromium ו־Bubblewrap עבור Blood נשארים דלוקים.</li>
+    <li><strong>מקומי בלבד.</strong> Hermes ו־Companion מאזינים ב־<code>127.0.0.1</code> בתוך המכונה.</li>
+    <li><strong>אין gems.</strong> אין תיקיות משותפות, אין לוח גזירה משותף, אין מפתחות או חשבונות מובנים.</li>
+  </ul>
+
+  <header class="section-head os-keys-head">
+    <p class="eyebrow gold">זיכרון שרירים</p>
+    <h2 id="keys-title">המקשים <em>שצריך.</em></h2>
+  </header>
+
+  <div class="shortcut-wrap">
+    <table class="kv-table">
+      <thead>
+        <tr>
+          <th>פעולה</th>
+          <th>מקשים</th>
+          <th>הערות</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>פתחו את Hermes</td>
+          <td><kbd>Alt</kbd> + <kbd>H</kbd></td>
+          <td>אפשר גם לבחור <strong>Hermes</strong> בסרגל העליון.</td>
+        </tr>
+        <tr>
+          <td>פתחו טרמינל</td>
+          <td><kbd>Alt</kbd> + <kbd>T</kbd></td>
+          <td>שחזרו טרמינל מוקטן מהסמל שלו בסרגל העליון.</td>
+        </tr>
+        <tr>
+          <td>חלון דפדפן חדש</td>
+          <td><kbd>Ctrl</kbd> + <kbd>N</kbd></td>
+          <td>חלונות נוספים זזים, מתקטנים ונסגרים כמו חלונות רגילים.</td>
+        </tr>
+        <tr>
+          <td>הציגו את השולחן עבודה</td>
+          <td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>B</kbd></td>
+          <td>אפשר גם ללחוץ לחיצה ימנית על <strong>Murshid OS</strong> למעלה שמאלה.</td>
+        </tr>
+        <tr>
+          <td>פתחו את Pi Web</td>
+          <td><kbd>Alt</kbd> + <kbd>P</kbd></td>
+          <td>פותח את סביבת הקוד בלשונית דפדפן.</td>
+        </tr>
+        <tr>
+          <td>פתחו קבצים</td>
+          <td><kbd>Super</kbd> + <kbd>E</kbd></td>
+          <td>פותח את תיקיית הבית שלכם ב־Thunar.</td>
+        </tr>
+        <tr>
+          <td>החליפו פריסת מקלדת</td>
+          <td><kbd>Super</kbd> + <kbd>Space</kbd></td>
+          <td>מסתובב בין פריסות שכבר השתמשתם בהן. בחרו עוד מהסרגל העליון.</td>
+        </tr>
+        <tr>
+          <td>הציגו קיצורי מקלדת</td>
+          <td><kbd>Super</kbd> + <kbd>K</kbd></td>
+          <td>לחצו Esc כדי לסגור את המדריך. Super הוא מקש Windows ברוב מקלדות PC.</td>
+        </tr>
+        <tr>
+          <td>החליפו פרופיל סוכן</td>
+          <td>תפריט Companion</td>
+          <td>לחצו לחיצה שמאלית על סמל Companion הורוד, ואז בחרו פרופיל תחת <strong>Hermes agents</strong>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="honest-grid" aria-label="Built for developers">
+  <article class="honest-box">
+    <h3>התקנה על PC של x64</h3>
+    <p>גבהו את הדיסק היעד. התניעו מכונן ה־USB וב־Welcome בחרו <strong>התקנת Murshid OS לדיסק</strong>. בדקו את מודל הדיסק והקיבולת לפני אישור. <strong>מחיקת דיסק מוחקת את כל הנתונים בדיסק זה.</strong></p>
+  </article>
+  <article class="honest-box">
+    <h3>התרחבות הבאה</h3>
+    <p>סוכני מפתח נוספים ותמיכת OpenClaw מתוכננים. המטרה מערכת חיה קטנה שבה אתם בוחרים את הסוכנים שלכם בלי לשאת את שאר ההפצה.</p>
+  </article>
+  <article class="honest-box">
+    <h3>תרמו</h3>
+    <p>עיינו ב־<a href="https://github.com/murshid-one/os/tree/v0.2.4">קוד המקור 0.2.4</a> או <a href="https://github.com/murshid-one/os/issues">דווחו על בעיה ב־GitHub</a>.</p>
+  </article>
+  <article class="honest-box">
+    <h3>שתי ארכיטקטורות</h3>
+    <p>בחרו amd64 למחס Intel ו־AMD או ARM64 ל־Apple Silicon ולמכונות וירטואליות ARM אחרות. אפשר לבנות את שניהם מקומית עם Docker.</p>
+  </article>
+  <article class="honest-box">
+    <h3>מגבלות כנות</h3>
+    <p>מתקין x64 הוא ניסיוני ומשתמש ב־ext4 לא מוצפן. Secure Boot ו־dual boot לא נבדקו. קבצים והתחברויות מהפעלה חיה לא עוברים למערכת המותקנת.</p>
+  </article>
+  <article class="honest-box">
+    <h3>נסו את זה</h3>
+    <p><a href="#download">הורידו תמונה חיה או חבילת UTM →</a></p>
+    <p><a href="../#get">Get the Murshid browser for macOS, Windows or Linux →</a></p>
+  </article>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-mark" aria-hidden="true"><span class="arabic" lang="ar">مرشد</span></div>
+  <div class="footer-row">
+    <a class="brand" href="../"><img src="../../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
+    <nav aria-label="תחתית">
+      <a href="../">בית</a>
+      <a href="../arc/">למשתמשי Arc</a>
+      <a href="../docs/">תיעוד ו־MCP</a>
+      <a href="https://github.com/murshid-one/os" lang="en">Murshid OS ב־GitHub</a>
+      <a href="https://webbrain.one" lang="en">WebBrain</a>
+      <a href="https://webbrain.one/privacy">פרטיות</a>
+    </nav>
+    <p>GPL-3.0-or-later · לינוקס חי מינימלי עם Murshid, Hermes, Pi ו־Companion · Hermes (Nous Research) ו־Pi הם פרויקטים של צד שלישי נפרדים. Murshid OS אינו קשור אליהם.</p>
+  </div>
+</footer>
+
+<script src="../../site.js" defer></script>
+</body>
+</html>

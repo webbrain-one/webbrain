@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ko" data-hero="yellow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arc 사용자용 Murshid — Spaces, Command Bar &amp; Boosts, 오픈 소스</title>
+<meta name="description" content="데스크톱 Arc가 없나요? Murshid가 Spaces, Favorites, Pinned 폴더, 24시간 Auto-Archive, Boosts, Easels, Peek, WebBrain AI가 있는 ⌘T를 Windows, macOS, Linux에 제공합니다 — 오픈 소스.">
+<meta name="theme-color" content="#e2aa3a">
+<script>
+  try {
+    if (localStorage.getItem('murshid-hero') === 'red') {
+      document.documentElement.dataset.hero = 'red';
+      document.querySelector('meta[name="theme-color"]').content = '#9e1b2b';
+    }
+  } catch {}
+</script>
+<meta property="og:title" content="Arc 사용자용 Murshid — 워크플로를 유지하고, 오픈 소스">
+<meta property="og:description" content="macOS, Windows, Linux에서 ⌘T 안에 Spaces, Pinned Folders, 24h Auto-Archive, Peek, Boosts, Easels, WebBrain.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Murshid">
+<meta property="og:url" content="https://murshid.one/ko/arc/">
+<meta property="og:image" content="https://murshid.one/art/murshid-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://murshid.one/ko/arc/">
+<link rel="alternate" hreflang="en" href="https://murshid.one/arc/">
+<link rel="alternate" hreflang="tr" href="https://murshid.one/tr/arc/">
+<link rel="alternate" hreflang="ar" href="https://murshid.one/ar/arc/">
+<link rel="alternate" hreflang="fa" href="https://murshid.one/fa/arc/">
+<link rel="alternate" hreflang="hi" href="https://murshid.one/hi/arc/">
+<link rel="alternate" hreflang="az" href="https://murshid.one/az/arc/">
+<link rel="alternate" hreflang="he" href="https://murshid.one/he/arc/">
+<link rel="alternate" hreflang="el" href="https://murshid.one/el/arc/">
+<link rel="alternate" hreflang="ru" href="https://murshid.one/ru/arc/">
+<link rel="alternate" hreflang="uk" href="https://murshid.one/uk/arc/">
+<link rel="alternate" hreflang="ku" href="https://murshid.one/ku/arc/">
+<link rel="alternate" hreflang="bg" href="https://murshid.one/bg/arc/">
+<link rel="alternate" hreflang="ro" href="https://murshid.one/ro/arc/">
+<link rel="alternate" hreflang="ka" href="https://murshid.one/ka/arc/">
+<link rel="alternate" hreflang="es" href="https://murshid.one/es/arc/">
+<link rel="alternate" hreflang="fr" href="https://murshid.one/fr/arc/">
+<link rel="alternate" hreflang="zh" href="https://murshid.one/zh/arc/">
+<link rel="alternate" hreflang="ja" href="https://murshid.one/ja/arc/">
+<link rel="alternate" hreflang="ko" href="https://murshid.one/ko/arc/">
+<link rel="alternate" hreflang="id" href="https://murshid.one/id/arc/">
+<link rel="alternate" hreflang="th" href="https://murshid.one/th/arc/">
+<link rel="alternate" hreflang="ms" href="https://murshid.one/ms/arc/">
+<link rel="alternate" hreflang="tl" href="https://murshid.one/tl/arc/">
+<link rel="alternate" hreflang="pt" href="https://murshid.one/pt/arc/">
+<link rel="alternate" hreflang="vi" href="https://murshid.one/vi/arc/">
+<link rel="alternate" hreflang="bn" href="https://murshid.one/bn/arc/">
+<link rel="alternate" hreflang="nl" href="https://murshid.one/nl/arc/">
+<link rel="alternate" hreflang="de" href="https://murshid.one/de/arc/">
+<link rel="alternate" hreflang="x-default" href="https://murshid.one/arc/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .55 0"/>
+    </filter>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">콘텐츠로 건너뛰기</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="../" aria-label="Murshid 홈">
+    <img src="../../art/murshid-icon.svg" alt="" width="34" height="34">
+    <span lang="en">Murshid</span>
+    <span class="badge" title="Murshid은 개발 미리보기입니다">개발 미리보기</span>
+  </a>
+  <div class="nav-end">
+    <a class="nav-link" href="./" aria-current="page">Arc 사용자용</a>
+    <a class="nav-link" href="../docs/">Docs</a>
+    <a class="nav-link" href="../../os/">Murshid OS</a>
+    <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="GitHub에서 Murshid"><svg><use href="#i-github"/></svg></a>
+    <a class="button small" href="../#get"><span>Murshid 받기</span></a>
+    <details class="lang" data-lang>
+      <summary aria-label="언어: English"><svg><use href="#i-globe"/></svg><span lang="en" data-lang-code>KO</span></summary>
+      <ul>
+        <li><a href="../../arc/" hreflang="en" lang="en" data-lang-link="en">English</a></li>
+        <li><a href="../../tr/arc/" hreflang="tr" lang="tr" data-lang-link="tr">Türkçe</a></li>
+        <li><a href="../../ar/arc/" hreflang="ar" lang="ar" dir="rtl" data-lang-link="ar">العربية</a></li>
+        <li><a href="../../fa/arc/" hreflang="fa" lang="fa" dir="rtl" data-lang-link="fa">فارسی</a></li>
+        <li><a href="../../hi/arc/" hreflang="hi" lang="hi" data-lang-link="hi">हिन्दी</a></li>
+        <li><a href="../../az/arc/" hreflang="az" lang="az" data-lang-link="az">Azərbaycanca</a></li>
+        <li><a href="../../he/arc/" hreflang="he" lang="he" dir="rtl" data-lang-link="he">עברית</a></li>
+        <li><a href="../../el/arc/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
+        <li><a href="../../ru/arc/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
+        <li><a href="../../uk/arc/" hreflang="uk" lang="uk" data-lang-link="uk">Українська</a></li>
+        <li><a href="../../ku/arc/" hreflang="ku" lang="ku" data-lang-link="ku">Kurdî</a></li>
+        <li><a href="../../bg/arc/" hreflang="bg" lang="bg" data-lang-link="bg">Български</a></li>
+        <li><a href="../../ro/arc/" hreflang="ro" lang="ro" data-lang-link="ro">Română</a></li>
+        <li><a href="../../ka/arc/" hreflang="ka" lang="ka" data-lang-link="ka">ქართული</a></li>
+        <li><a href="../../es/arc/" hreflang="es" lang="es" data-lang-link="es">Español</a></li>
+        <li><a href="../../fr/arc/" hreflang="fr" lang="fr" data-lang-link="fr">Français</a></li>
+        <li><a href="../../zh/arc/" hreflang="zh" lang="zh" data-lang-link="zh">中文</a></li>
+        <li><a href="../../ja/arc/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li>
+        <li><a href="./" hreflang="ko" lang="ko" data-lang-link="ko" aria-current="page">한국어</a></li>
+        <li><a href="../../id/arc/" hreflang="id" lang="id" data-lang-link="id">Bahasa Indonesia</a></li>
+        <li><a href="../../th/arc/" hreflang="th" lang="th" data-lang-link="th">ไทย</a></li>
+        <li><a href="../../ms/arc/" hreflang="ms" lang="ms" data-lang-link="ms">Bahasa Melayu</a></li>
+        <li><a href="../../tl/arc/" hreflang="tl" lang="tl" data-lang-link="tl">Filipino</a></li>
+        <li><a href="../../pt/arc/" hreflang="pt" lang="pt" data-lang-link="pt">Português</a></li>
+        <li><a href="../../vi/arc/" hreflang="vi" lang="vi" data-lang-link="vi">Tiếng Việt</a></li>
+        <li><a href="../../bn/arc/" hreflang="bn" lang="bn" data-lang-link="bn">বাংলা</a></li>
+        <li><a href="../../nl/arc/" hreflang="nl" lang="nl" data-lang-link="nl">Nederlands</a></li>
+        <li><a href="../../de/arc/" hreflang="de" lang="de" data-lang-link="de">Deutsch</a></li>
+      </ul>
+    </details>
+    <button class="hue" type="button" data-hue aria-pressed="false" aria-label="상단을 빨간색으로 표시" title="상단을 빨간색으로 만들기" data-to-red="상단을 빨간색으로 만들기" data-to-yellow="상단을 노란색으로 만들기"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="subhero subhero-split" aria-labelledby="arc-hero-title">
+  <div class="hero-grain" aria-hidden="true"><svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
+  <div class="hero-rays" aria-hidden="true"></div>
+  <div class="subhero-inner">
+    <p class="eyebrow">Arc 사용자 환영</p>
+    <h1 id="arc-hero-title">Arc 워크플로를 유지하고,<br><em>열려 있고 살아 있게.</em></h1>
+    <p class="lede">Arc는 브라우저의 느낌을 보여 주었습니다 — 수직 Spaces, 고정된 홈 탭, 명령 바, Boosts, Easels — 그 후 데스크톱에서 떠났죠. Murshid는 그 차분하고 공간적인 작업 환경을 <strong>macOS, Windows 및 Linux</strong>에 <strong>GPL-3.0</strong>으로 가져오며, WebBrain 에이전트를 <code>⌘T</code>에 바로 엮었습니다.</p>
+    <div class="cta">
+      <a class="button" href="../#get"><span>Murshid 다운로드</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
+      <a class="button ghost" href="../docs/">Docs &amp; MCP 읽기</a>
+    </div>
+  </div>
+  <figure class="subhero-art">
+    <div class="subhero-frame">
+      <picture>
+        <source type="image/webp" srcset="../../art/screenshot/murshid-arc-cmd-1x.webp 1080w, ../../art/screenshot/murshid-arc-cmd-2x.webp 2160w" sizes="(max-width: 980px) calc(100vw - 48px), 620px">
+        <img src="../../art/screenshot/murshid-arc-cmd.jpg" width="1080" height="680" fetchpriority="high" decoding="async" alt="Work Space, Favorites, 고정된 Reading List 폴더, Today 탭, @summarize를 호출하는 ⌘T Command Bar와 Ask WebBrain 및 Run Agent가 있는 Arc Sidebar 모드의 Murshid.">
+      </picture>
+    </div>
+    <figcaption>Arc 모드의 ⌘T · Spaces, Pinned Folders &amp; Ask WebBrain</figcaption>
+  </figure>
+</section>
+
+<div class="border-band" aria-hidden="true"></div>
+
+<section class="compare-section" aria-labelledby="compare-title">
+  <header class="section-head">
+    <p class="eyebrow">교리는 없습니다</p>
+    <h2 id="compare-title">두 가지 레이아웃.<br><em>한 번의 클릭 차이.</em></h2>
+    <p>컴퓨터 앞에 앉은 모든 사람이 수직 사이드바를 원하는 것은 아닙니다. Murshid는 첫 실행 시 선호도를 묻고, 열린 탭을 닫지 않고 Classical Chrome과 Arc Sidebar 간에 깔끔하게 전환합니다.</p>
+  </header>
+
+  <div class="compare-grid">
+    <article class="compare-card">
+      <h3>Classical Chrome</h3>
+      <p>드래그 재정렬, 색상 탭 그룹, 음소거/고정 동작이 있는 익숙한 수평 탭 스트립으로 웹사이트에 최대 수직 높이를 제공합니다.</p>
+      <figure class="compare-shot">
+        <picture>
+          <source type="image/webp" srcset="../../art/screenshot/murshid-chrome-1x.webp 1080w, ../../art/screenshot/murshid-chrome-2x.webp 2160w" sizes="(max-width: 880px) calc(100vw - 64px), 560px">
+          <img src="../../art/screenshot/murshid-chrome.jpg" width="1080" height="680" loading="lazy" decoding="async" alt="수평 탭, 색상 Docs 탭 그룹, omnibox 도구 모음 아이콘, WebBrain pill, 문서 뷰포트가 있는 Classical Chrome 모드의 Murshid.">
+        </picture>
+      </figure>
+    </article>
+
+    <article class="compare-card accent">
+      <h3>Arc Sidebar</h3>
+      <p>Spaces, Favorites, Pinned URL &amp; Folders, 24시간 자동 아카이브가 있는 Today 탭, <code>⌘T</code> 명령 바를 담는 크기 조절 가능한 왼쪽(또는 RTL 오른쪽) 사이드바.</p>
+      <figure class="compare-shot">
+        <picture>
+          <source type="image/webp" srcset="../../art/screenshot/murshid-arc-1x.webp 1080w, ../../art/screenshot/murshid-arc-2x.webp 2160w" sizes="(max-width: 880px) calc(100vw - 64px), 560px">
+          <img src="../../art/screenshot/murshid-arc.jpg" width="1080" height="680" loading="lazy" decoding="async" alt="Work, Personal, Research Spaces, Favorites 그리드, 고정된 Reading List 폴더, Today 탭 그룹, Archive 버튼이 보이는 Arc Sidebar 모드의 Murshid.">
+        </picture>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="carries" aria-labelledby="transfer-title">
+  <header class="section-head">
+    <p class="eyebrow">이동하는 것들</p>
+    <h2 id="transfer-title">Arc를 사랑했던 모든 것,<br><em>로컬 에이전트까지.</em></h2>
+    <p>Electron &amp; Chromium에 바로 내장되어 탭이 빠르고, 로컬이며, 스크립트 가능합니다.</p>
+  </header>
+
+  <div class="cards">
+    <article class="card">
+      <p class="num">01 · Sidebar</p>
+      <h3>Spaces, Favorites &amp; Folders</h3>
+      <p class="card-text">아이콘 포인트가 있는 Work, Personal, Research를 분리하고, 공유 Favorites, 접을 수 있는 폴더, 홈 URL을 유지하는 Pinned 탭을 사용합니다.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">02 · Hygiene</p>
+      <h3>Today 탭 &amp; 24h Auto-Archive</h3>
+      <p class="card-text">24시간 동안 유휴인 고정 해제 탭은 검색 가능한 Archive 서랍으로 깔끔하게 이동합니다 — 활성, 미디어, 양식 미저장, 에이전트 탭은 안전합니다.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">03 · ⌘T + AI</p>
+      <h3>WebBrain을 실행하는 Command Bar</h3>
+      <p class="card-text"><code>⌘T</code>는 열린 탭(<code>%</code>), 동작(<code>&gt;</code>), Site Search(<code>Tab</code>)용 런처를 열고 — <code>@</code>, <code>?</code>, <code>/act</code>로 WebBrain에 묻거나 페이지를 조작합니다.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">04 · Quick look</p>
+      <h3>Shift+Click Peek 미리보기</h3>
+      <p class="card-text">탭 스택을 건드리지 않고 가운데 떠 있는 오버레이 안에서 링크를 훑어보세요. <code>Esc</code>를 눌러 닫거나 <code>Cmd/Ctrl+O</code>를 눌러 실제 탭으로 승격하세요.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">05 · Craft</p>
+      <h3>Boosts &amp; Element Zapper</h3>
+      <p class="card-text"><code>murshid://boost</code>에서 호스트별 CSS(및 선택적 JS)를 작성하거나, 격리된 Shadow-DOM zapper로 짜증나는 배너를 클릭해 영구히 숨기세요.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">06 · Canvas</p>
+      <h3>생각하는 Easels</h3>
+      <p class="card-text">사이드바에서 <code>murshid://easel</code>을 직접 열거나 <code>&gt;New easel</code>로 로컬에 스티커 노트, 링크, 스크린샷, 자유 드로잉을 수집하세요.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">07 · Memory</p>
+      <h3>Sleeping Tabs &amp; Session Restore</h3>
+      <p class="card-text">백그라운드 탭은 30분 후 동결되고 4시간 후 폐기되며, 원자 스냅샷이 재시작 후 창, 경계, Spaces, 탭 그룹을 복원합니다.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">08 · Privacy</p>
+      <h3>Adblock, Strict 모드 &amp; HTTPS-Only</h3>
+      <p class="card-text">내장된 EasyList, EasyPrivacy, uBlock Unbreak, 사용자 지정 필터 목록 — 메인 프레임 HTTPS 업그레이드, 비모달 권한 바, Incognito 창과 함께 제공합니다.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">09 · Extensible</p>
+      <h3>로컬 MCP + 내 AI 요금제</h3>
+      <p class="card-text">WebBrain Companion을 통해 Claude, ChatGPT, Gemini 또는 로컬 모델을 사용하거나, 선택형 로컬 소켓으로 Claude Code / Cursor에 연결하고 원클릭으로 중단하세요.</p>
+    </article>
+  </div>
+</section>
+
+<section class="band-dark" aria-labelledby="keys-title">
+  <header class="section-head">
+    <p class="eyebrow gold">근육 기억</p>
+    <h2 id="keys-title">단축키가 <em>이미 맞습니다.</em></h2>
+    <p>단축키는 먼저 웹 앱에 양보합니다(Notion이나 GitHub의 찾기·검색처럼) 그리고 처리되지 않았을 때만 Murshid를 실행합니다.</p>
+  </header>
+
+  <div class="shortcut-wrap">
+    <table class="kv-table">
+      <thead>
+        <tr>
+          <th>단축키</th>
+          <th>Classic / Arc 동작</th>
+          <th>Murshid에서</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><kbd>Cmd/Ctrl</kbd> + <kbd>T</kbd></td>
+          <td>Command Bar (Arc) / 새 탭 (Classic)</td>
+          <td>WebBrain에 직접 말하려면 <code>@</code>, <code>?</code>, <code>/ask</code>, <code>/act</code>를 입력하세요.</td>
+        </tr>
+        <tr>
+          <td><kbd>Cmd/Ctrl</kbd> + <kbd>S</kbd> / <kbd>\</kbd></td>
+          <td>Arc 사이드바 전환</td>
+          <td>Google Docs/Notion 등에서 저장을 먼저 캡처할 때 <code>Mod+S</code>를 양보합니다.</td>
+        </tr>
+        <tr>
+          <td><kbd>Cmd/Ctrl</kbd> + <kbd>K</kbd></td>
+          <td>Command Bar / Omnibox에 포커스</td>
+          <td>먼저 페이지 내 명령 팔레트에 양보하고, 처리되지 않았으면 Murshid에 포커스합니다.</td>
+        </tr>
+        <tr>
+          <td><kbd>Shift</kbd> + Click</td>
+          <td>Peek에서 링크 열기</td>
+          <td><kbd>Esc</kbd>로 미리보기 닫기; <kbd>Cmd/Ctrl</kbd> + <kbd>O</kbd>로 전체 탭으로 승격.</td>
+        </tr>
+        <tr>
+          <td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd></td>
+          <td>WebBrain 사이드 패널 전환</td>
+          <td>내 AI 요금제나 로컬 모델로 페이지, PDF, 화면을 읽습니다.</td>
+        </tr>
+        <tr>
+          <td><kbd>Cmd/Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd></td>
+          <td>새 Incognito 창</td>
+          <td>비영속 세션: 기록은 전혀 남지 않고, WebBrain &amp; MCP 에이전트에게서 숨깁니다.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="honest-grid" aria-label="Honest differences">
+  <article class="honest-box">
+    <h3>크로스 플랫폼 &amp; GPL-3.0</h3>
+    <p>Windows, macOS, Linux에서 제공됩니다. 필수 Arc 계정도, 클라우드 대기 명단도 없고, 모든 파일은 프로필에 로컬로 남습니다.</p>
+  </article>
+  <article class="honest-box">
+    <h3>DRM에 대해 투명하게</h3>
+    <p>클로즈드 소스 Chrome/macOS 래퍼와 달리, Murshid는 플랫폼 전용 WKWebView 해킹을 피합니다; 오픈 소스 Chromium 빌드는 아직 Widevine 암호화 동영상 스트림을 재생하지 못할 수 있습니다.</p>
+  </article>
+  <article class="honest-box">
+    <h3>시도해 볼 준비가 되셨나요?</h3>
+    <p><a href="../#get">설치 프로그램을 받거나 소스에서 클론 →</a></p>
+  </article>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-mark" aria-hidden="true"><span class="arabic" lang="ar">مرشد</span></div>
+  <div class="footer-row">
+    <a class="brand" href="../"><img src="../../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
+    <nav aria-label="Footer">
+      <a href="../">홈</a>
+      <a href="../docs/">Docs &amp; MCP</a>
+      <a href="../../os/">Murshid OS</a>
+      <a href="https://webbrain.one" lang="en">WebBrain</a>
+      <a href="https://webbrain.one/companion/" lang="en">Companion</a>
+      <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
+      <a href="https://webbrain.one/privacy">개인정보</a>
+    </nav>
+    <p>GPL-3.0-or-later · 듀얼 엔진, AI 네이티브 브라우저</p>
+  </div>
+</footer>
+
+<script src="../../site.js" defer></script>
+</body>
+</html>

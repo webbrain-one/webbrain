@@ -24,6 +24,7 @@
     "fonts": "node scripts/copy-fonts.mjs",
     "web": "node scripts/serve.mjs",
     "web:i18n": "node scripts/i18n/build.mjs",
+    "web:sitemap": "node scripts/i18n/sitemap.mjs",
     "adblock": "node scripts/build-adblock.mjs",
     "pack": "electron-builder --dir",
     "companion": "node scripts/fetch-companion.mjs",

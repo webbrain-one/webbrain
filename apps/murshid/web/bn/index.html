@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="bn" data-hero="yellow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murshid — দ্বি-ইঞ্জিন, AI-নেটিভ ব্রাউজার</title>
+<meta name="description" content="Chromium অথবা Blood Browser এ ব্রাউজ করুন। আপনার Chromium সেশনের মাধ্যমে WebBrain কোন সাইটগুলো পড়তে পারবে তা বেছে নিন।">
+<meta name="theme-color" content="#e2aa3a">
+<script>
+  // The top of the page is yellow unless this visitor chose red with the
+  // circle in the nav (site.js); set it before the first paint.
+  try {
+    if (localStorage.getItem('murshid-hero') === 'red') {
+      document.documentElement.dataset.hero = 'red';
+      document.querySelector('meta[name="theme-color"]').content = '#9e1b2b';
+    }
+  } catch {}
+</script>
+<meta property="og:title" content="Murshid — দ্বি-ইঞ্জিন, AI-নেটিভ ব্রাউজার">
+<meta property="og:description" content="Chromium অথবা Blood Browser এ ব্রাউজ করুন। আপনার Chromium সেশনের মাধ্যমে WebBrain কোন সাইটগুলো পড়তে পারবে তা বেছে নিন।">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Murshid">
+<meta property="og:url" content="https://murshid.one/bn/">
+<meta property="og:image" content="https://murshid.one/art/murshid-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Murshid">
+<meta property="og:locale" content="bn_BD">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Murshid — দ্বি-ইঞ্জিন, AI-নেটিভ ব্রাউজার">
+<meta name="twitter:description" content="Chromium অথবা Blood Browser এ ব্রাউজ করুন। আপনার Chromium সেশনের মাধ্যমে WebBrain কোন সাইটগুলো পড়তে পারবে তা বেছে নিন।">
+<meta name="twitter:image" content="https://murshid.one/art/murshid-social.png">
+<meta name="twitter:image:alt" content="Murshid">
+<link rel="canonical" href="https://murshid.one/bn/">
+<!-- the same page in each language (scripts/i18n/build.mjs writes the tr/, ar/, fa/, hi/, az/, he/, el/, ru/ and uk/ pages) -->
+<link rel="alternate" hreflang="en" href="https://murshid.one/">
+<link rel="alternate" hreflang="tr" href="https://murshid.one/tr/">
+<link rel="alternate" hreflang="ar" href="https://murshid.one/ar/">
+<link rel="alternate" hreflang="fa" href="https://murshid.one/fa/">
+<link rel="alternate" hreflang="hi" href="https://murshid.one/hi/">
+<link rel="alternate" hreflang="az" href="https://murshid.one/az/">
+<link rel="alternate" hreflang="he" href="https://murshid.one/he/">
+<link rel="alternate" hreflang="el" href="https://murshid.one/el/">
+<link rel="alternate" hreflang="ru" href="https://murshid.one/ru/">
+<link rel="alternate" hreflang="uk" href="https://murshid.one/uk/">
+<link rel="alternate" hreflang="ku" href="https://murshid.one/ku/">
+<link rel="alternate" hreflang="bg" href="https://murshid.one/bg/">
+<link rel="alternate" hreflang="ro" href="https://murshid.one/ro/">
+<link rel="alternate" hreflang="ka" href="https://murshid.one/ka/">
+<link rel="alternate" hreflang="es" href="https://murshid.one/es/">
+<link rel="alternate" hreflang="fr" href="https://murshid.one/fr/">
+<link rel="alternate" hreflang="zh" href="https://murshid.one/zh/">
+<link rel="alternate" hreflang="ja" href="https://murshid.one/ja/">
+<link rel="alternate" hreflang="ko" href="https://murshid.one/ko/">
+<link rel="alternate" hreflang="id" href="https://murshid.one/id/">
+<link rel="alternate" hreflang="th" href="https://murshid.one/th/">
+<link rel="alternate" hreflang="ms" href="https://murshid.one/ms/">
+<link rel="alternate" hreflang="tl" href="https://murshid.one/tl/">
+<link rel="alternate" hreflang="pt" href="https://murshid.one/pt/">
+<link rel="alternate" hreflang="vi" href="https://murshid.one/vi/">
+<link rel="alternate" hreflang="bn" href="https://murshid.one/bn/">
+<link rel="alternate" hreflang="nl" href="https://murshid.one/nl/">
+<link rel="alternate" hreflang="de" href="https://murshid.one/de/">
+<link rel="alternate" hreflang="x-default" href="https://murshid.one/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://157.230.3.9.sslip.io/js/pa-bjHnACahqEnYd2rajQW2D.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- the Ottoman ogee arch, in the units of whatever it frames -->
+    <clipPath id="arch-clip" clipPathUnits="objectBoundingBox">
+      <path d="M0 1 L0 .40 C0 .23 .16 .13 .34 .07 C.43 .04 .47 .03 .5 0 C.53 .03 .57 .04 .66 .07 C.84 .13 1 .23 1 .40 L1 1 Z"/>
+    </clipPath>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .55 0"/>
+    </filter>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">বিষয়বস্তুতে যান</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="Murshid হোম">
+    <img src="../art/murshid-icon.svg" alt="" width="34" height="34">
+    <span lang="en">Murshid</span>
+    <span class="badge" title="Murshid একটি ডেভেলপমেন্ট প্রিভিউ">Dev Preview</span>
+  </a>
+  <div class="nav-end">
+    <a class="nav-link" href="arc/">Arc ব্যবহারকারীদের জন্য</a>
+    <a class="nav-link" href="docs/">Docs</a>
+    <a class="nav-link" href="../os/">Murshid OS</a>
+    <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="GitHub এ Murshid"><svg><use href="#i-github"/></svg></a>
+    <a class="button small" href="#get"><span>Murshid নিন</span></a>
+    <details class="lang" data-lang>
+      <summary aria-label="ভাষা: English"><svg><use href="#i-globe"/></svg><span lang="en" data-lang-code>BN</span></summary>
+      <ul>
+        <li><a href="../" hreflang="en" lang="en" data-lang-link="en">English</a></li>
+        <li><a href="../tr/" hreflang="tr" lang="tr" data-lang-link="tr">Türkçe</a></li>
+        <li><a href="../ar/" hreflang="ar" lang="ar" dir="rtl" data-lang-link="ar">العربية</a></li>
+        <li><a href="../fa/" hreflang="fa" lang="fa" dir="rtl" data-lang-link="fa">فارسی</a></li>
+        <li><a href="../hi/" hreflang="hi" lang="hi" data-lang-link="hi">हिन्दी</a></li>
+        <li><a href="../az/" hreflang="az" lang="az" data-lang-link="az">Azərbaycanca</a></li>
+        <li><a href="../he/" hreflang="he" lang="he" dir="rtl" data-lang-link="he">עברית</a></li>
+        <li><a href="../el/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
+        <li><a href="../ru/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
+        <li><a href="../uk/" hreflang="uk" lang="uk" data-lang-link="uk">Українська</a></li>
+        <li><a href="../ku/" hreflang="ku" lang="ku" data-lang-link="ku">Kurdî</a></li>
+        <li><a href="../bg/" hreflang="bg" lang="bg" data-lang-link="bg">Български</a></li>
+        <li><a href="../ro/" hreflang="ro" lang="ro" data-lang-link="ro">Română</a></li>
+        <li><a href="../ka/" hreflang="ka" lang="ka" data-lang-link="ka">ქართული</a></li>
+        <li><a href="../es/" hreflang="es" lang="es" data-lang-link="es">Español</a></li>
+        <li><a href="../fr/" hreflang="fr" lang="fr" data-lang-link="fr">Français</a></li>
+        <li><a href="../zh/" hreflang="zh" lang="zh" data-lang-link="zh">中文</a></li>
+        <li><a href="../ja/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li>
+        <li><a href="../ko/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li>
+        <li><a href="../id/" hreflang="id" lang="id" data-lang-link="id">Bahasa Indonesia</a></li>
+        <li><a href="../th/" hreflang="th" lang="th" data-lang-link="th">ไทย</a></li>
+        <li><a href="../ms/" hreflang="ms" lang="ms" data-lang-link="ms">Bahasa Melayu</a></li>
+        <li><a href="../tl/" hreflang="tl" lang="tl" data-lang-link="tl">Filipino</a></li>
+        <li><a href="../pt/" hreflang="pt" lang="pt" data-lang-link="pt">Português</a></li>
+        <li><a href="../vi/" hreflang="vi" lang="vi" data-lang-link="vi">Tiếng Việt</a></li>
+        <li><a href="./" hreflang="bn" lang="bn" data-lang-link="bn" aria-current="page">বাংলা</a></li>
+        <li><a href="../nl/" hreflang="nl" lang="nl" data-lang-link="nl">Nederlands</a></li>
+        <li><a href="../de/" hreflang="de" lang="de" data-lang-link="de">Deutsch</a></li>
+      </ul>
+    </details>
+    <button class="hue" type="button" data-hue aria-pressed="false" aria-label="উপরে লাল রঙ দেখান" title="উপরে লাল করুন" data-to-red="উপরে লাল করুন" data-to-yellow="উপরে হলুদ করুন"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================================================================ HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-grain" aria-hidden="true"><svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
+  <div class="hero-rays" aria-hidden="true"></div>
+
+  <div class="hero-copy">
+    <h1 id="hero-title">দ্বি-ইঞ্জিন,<br>AI-নেটিভ<br>ব্রাউজার।</h1>
+    <p class="lede"><strong>Chromium</strong> এ পড়া চালিয়ে যান, WebBrain <strong>Blood Browser</strong> এ অন্যান্য উৎস যাচাই করছে।</p>
+    <div class="cta">
+      <a class="button" href="#get" data-get data-win="Windows এর জন্য ডাউনলোড করুন" data-mac="macOS এর জন্য ডাউনলোড করুন" data-linux="Linux এর জন্য ডাউনলোড করুন"><span>Murshid নিন</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
+      <a class="button ghost" href="docs/#engines">ইঞ্জিনগুলো কীভাবে কাজ করে</a>
+    </div>
+    <p class="preview-note"><a href="#get">Blood Apple Silicon এ macOS 15+ এবং Bubblewrap সহ Linux x64 এ অন্তর্ভুক্ত।</a></p>
+    <p class="hero-note">
+      <a href="arc/">Arc থেকে স্যুইচ করছেন?</a> · <a href="docs/#mcp">এজেন্টদের জন্য Local MCP</a>
+    </p>
+  </div>
+
+  <figure class="hero-art">
+    <div class="arch">
+      <img class="photo" src="../art/halftone/hero-yellow.webp" data-yellow="../art/halftone/hero-yellow.webp" data-red="../art/halftone/hero.webp" width="1120" height="1434" fetchpriority="high" alt="সাদা পাগড়ি পরা একজন উসমানীয় পণ্ডিত, হাতের উপর মাথা রেখে কোরআন পড়ছেন: 1902 সালে Osman Hamdi Bey এর চিত্রকর্মের হ্যালফটোন।">
+      <script>if (document.documentElement.dataset.hero === 'red') { const p = document.currentScript.previousElementSibling; p.src = p.dataset.red; }</script>
+    </div>
+    <svg class="arch-line" viewBox="0 0 100 128" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 128 L0 51.2 C0 29.4 16 16.6 34 9 C43 5.1 47 3.8 50 0 C53 3.8 57 5.1 66 9 C84 16.6 100 29.4 100 51.2 L100 128"/>
+      <path class="inner" d="M3 128 L3 52 C3 31.6 18 19.5 35 12.4 C43.4 8.9 47 7.6 50 4.6 C53 7.6 56.6 8.9 65 12.4 C82 19.5 97 31.6 97 52 L97 128"/>
+    </svg>
+    <span class="finial" aria-hidden="true"></span>
+    <figcaption><span class="arabic" lang="ar">مرشد</span><span>Mürşid · পথপ্রদর্শক</span></figcaption>
+  </figure>
+</section>
+
+<div class="border-band" aria-hidden="true"></div>
+
+<!-- ========================================================== SCREENSHOT -->
+<section class="shot" id="tour" aria-labelledby="shot-title">
+  <header class="shot-head">
+    <h2 id="shot-title">কাজে Murshid</h2>
+    <div class="tour-controls" hidden>
+      <button type="button" data-feature="blood" aria-pressed="false" data-detail="সেশন শেয়ারিংয়ের মাধ্যমে, আপনি যে সাইটগুলো বেছে নেন সেখানে WebBrain আপনার Chromium সাইন-ইন ব্যবহার করতে পারে। আপনি অতিথি হিসেবে ব্রাউজও করতে পারেন।">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C10 6 4 10 4 14a8 8 0 0 0 16 0C20 10 14 6 12 2ZM8 14q0 3 4 4"/></svg>
+        <span>Blood</span>
+      </button>
+      <button type="button" data-feature="usage" aria-pressed="false" data-detail="প্রতিটি AI পরিকল্পনার কতটুকু বাকি এবং সীমা কখন রিসেট হয় তা দেখতে গেজটি খুলুন।">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19a10 10 0 1 1 16 0M12 13l5-6"/><circle cx="12" cy="13" r="1.5"/></svg>
+        <span>সাবস্ক্রিপশন</span>
+      </button>
+      <button type="button" data-feature="profiles" aria-pressed="false" data-detail="কাজ ও ব্যক্তিগত ট্যাব, ইতিহাস এবং সাইন-ইন আলাদা রাখুন।">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>
+        <span>প্রোফাইল</span>
+      </button>
+      <button type="button" class="tour-play">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/><path d="M5 4h4v16H5zM15 4h4v16h-4z"/></svg>
+        <span>ট্যুর চালান</span>
+        <span>ট্যুর বিরতি দিন</span>
+      </button>
+    </div>
+  </header>
+  <figure>
+    <div class="shot-frame">
+      <picture>
+        <source type="image/avif" srcset="../art/screenshot/murshid-webbrain-1x.avif 1280w, ../art/screenshot/murshid-webbrain-2x.avif 2560w" sizes="(max-width: 1240px) calc(100vw - 32px), 1180px">
+        <source type="image/webp" srcset="../art/screenshot/murshid-webbrain-1x.webp 1280w, ../art/screenshot/murshid-webbrain-2x.webp 2560w" sizes="(max-width: 1240px) calc(100vw - 32px), 1180px">
+        <img src="../art/screenshot/murshid-webbrain.jpg" width="2560" height="1600" loading="lazy" decoding="async" alt="Murshid Wikipedia এর Mevlevi Order নিবন্ধ WebBrain সারাংশের পাশে দেখায়। টুলবারে Blood, 72% বাকি এবং Research প্রোফাইল দেখা যাচ্ছে।">
+      </picture>
+      <div class="tour-overlay">
+        <div class="tour-lens" aria-hidden="true"><div class="tour-strip"></div></div>
+        <div class="tour-copy" role="status" aria-atomic="true"></div>
+        <button class="tour-close" type="button" aria-label="সম্পূর্ণ স্ক্রিনশট দেখান">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+    </div>
+    <figcaption><span>macOS এ Murshid — নমুনা প্রোফাইল, ব্যবহারের তথ্য এবং WebBrain সারাংশ সহ।</span> <a href="https://en.wikipedia.org/wiki/Mevlevi_Order" dir="ltr">Wikipedia&nbsp;↗</a></figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================= CARRIES -->
+<section class="carries" id="carries" aria-labelledby="carries-title">
+  <header class="section-head">
+    <p class="eyebrow">পথপ্রদর্শক যা বহন করে</p>
+    <h2 id="carries-title">উৎস যাচাই করুন।<br><em>আপনার জায়গা ধরে রাখুন।</em></h2>
+    <p>Chromium এ সংবাদ গল্প পড়ছেন? WebBrain কে মূল প্রতিবেদনের বিপরীতে কোনো সংখ্যা যাচাই করতে বলুন। আপনি গল্পে থাকতে থাকতে Blood Browser আপনার অনুমোদিত পাবলিক সাইটে তা পড়তে পারে।</p>
+  </header>
+
+  <div class="cards">
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-browse.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#1 ব্রাউজ</p>
+      <h3>আপনার পছন্দের মতো ট্যাব</h3>
+      <p>ট্যাব উপরে রাখুন অথবা পাশে সরান। সম্পর্কিত পৃষ্ঠাগুলো গ্রুপ করুন এবং যেখানে ছেড়েছিলেন সেখান থেকে আবার শুরু করুন।</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-ask.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#2 জিজ্ঞাসা &amp; কাজ</p>
+      <h3>যেকোনো পৃষ্ঠায় সাহায্য পান</h3>
+      <p>WebBrain কে PDF এর সারাংশ করতে অথবা ফর্ম পূরণ করতে বলুন। এটি কাজ করতে দেখুন এবং এক ক্লিকে থামান।</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-tray.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#3 সাবস্ক্রিপশন</p>
+      <h3>আপনার বিদ্যমান AI পরিকল্পনা ব্যবহার করুন</h3>
+      <p>WebBrain Companion এর মাধ্যমে ChatGPT, Claude অথবা Gemini তে সাইন ইন করুন। টুলবারে আপনার পরিকল্পনার কতটুকু বাকি তা দেখা যাবে।</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-newtab.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#4 Command bar</p>
+      <h3>সেই ট্যাবটি আবার খুঁজুন</h3>
+      <p>খোলা ট্যাব খুঁজতে, ওয়েব অনুসন্ধান করতে অথবা WebBrain কে প্রশ্ন করতে কয়েকটি শব্দ টাইপ করুন।</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-local.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#5 Local AI</p>
+      <h3>আপনার কম্পিউটারে AI চালান</h3>
+      <p>WebBrain Companion আপনার কম্পিউটারের মেমরি যাচাই করে উপযুক্ত মডেল ইনস্টল করতে সাহায্য করে।</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-open.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#6 Open source</p>
+      <h3>Murshid কীভাবে কাজ করে দেখুন</h3>
+      <p>আপনার তথ্য Murshid কীভাবে পরিচালনা করে তা দেখতে কোড পড়ুন। এটি কোনো ব্যবহারের প্রতিবেদন পাঠায় না।</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-arc.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#7 Arc mode</p>
+      <h3>প্রতিটি প্রকল্পের জন্য একটি স্থান</h3>
+      <p class="card-text">প্রতিটি প্রকল্পের নিজস্ব রঙ এবং ট্যাব দিন। একটি বোর্ডে নোট, লিংক এবং স্কেচ সংগ্রহ করুন।</p>
+      <a class="card-link" href="arc/">স্বাগতম, Arc ব্যবহারকারীরা →</a>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-protection.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#8 সুরক্ষা</p>
+      <h3>আরও শান্ত ওয়েব</h3>
+      <p class="card-text">Murshid বিজ্ঞাপন ও ট্র্যাকার ব্লক করে। এটি মেমরি মুক্ত করতে আপনি ব্যবহার না করা ট্যাবগুলোও বিরতি দিতে পারে।</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-mcp.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#9 ডেভেলপারদের জন্য</p>
+      <h3>আপনার কোডিং টুল সংযুক্ত করুন</h3>
+      <p class="card-text">Claude Code অথবা Cursor এর মতো টুলগুলো আপনার পৃষ্ঠাগুলো পড়তে ও ক্লিক করতে পারবে কি না তা আপনি ঠিক করেন। ব্যক্তিগত ট্যাব নিষিদ্ধ থাকে।</p>
+      <a class="card-link" href="docs/#mcp">MCP সেট আপ করুন →</a>
+    </article>
+  </div>
+</section>
+
+<!-- ================================================================ WAY -->
+<section class="way" id="way" aria-labelledby="way-title">
+  <div class="way-art" aria-hidden="true">
+    <img class="photo" src="../art/halftone/way.webp" width="1000" height="1432" loading="lazy" alt="">
+  </div>
+  <div class="way-copy">
+    <p class="eyebrow gold">পথ</p>
+    <h2 id="way-title">অনুসন্ধানকারী জিজ্ঞাসা করে।<br>পথপ্রদর্শক দেখায়।<br><em>তারপর আপনারা একসাথে হাঁটেন।</em></h2>
+    <ol class="steps">
+      <li>
+        <span class="step-num">I</span>
+        <div>
+          <h3>জিজ্ঞাসা</h3>
+          <p>আপনার সামনের পৃষ্ঠা সম্পর্কে জিজ্ঞাসা করুন। WebBrain তা পড়ে — লেখা, টেবিল, ফর্ম, PDF, এমনকি শুধু স্ক্রিনে থাকা বিষয় — এবং পাশে উত্তর দেয়।</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-num">II</span>
+        <div>
+          <h3>পরিকল্পনা দেখুন</h3>
+          <p>যেকোনো ক্লিক বা টাইপিংয়ের জন্য, Plan before Act প্রথমে ধাপগুলো সাজিয়ে দেখায়। অনুমোদন করুন, পরিবর্তন করুন, অথবা থামান।</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-num">III</span>
+        <div>
+          <h3>হাঁটুন</h3>
+          <p>তারপর এটি আপনার আসল ট্যাবে, আপনার আসল সাইন-ইন দিয়ে কাজ করে। প্রতিটি চাল দৃশ্যমান, এবং যেকোনো মুহূর্তে আপনি নিয়ন্ত্রণ নিতে পারেন।</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- =============================================================== TRAY -->
+<section class="tray" id="tray" aria-labelledby="tray-title">
+  <div class="tray-inner">
+    <div>
+      <p class="eyebrow">সিস্টেম ট্রেতে</p>
+      <h2 id="tray-title">আপনি ইতিমধ্যে যে পরিকল্পনার জন্য অর্থ প্রদান করেন,<br><em>WebBrain এর জন্য ঢালা হয়েছে।</em></h2>
+      <p>Murshid শুরু হলে WebBrain Companion শুরু করে। ছোট ট্রে অ্যাপে একবার সাইন ইন করুন, এবং আপনার সাবস্ক্রিপশনগুলো একটি Local endpoint এ পরিণত হয় যা শুধু এই কম্পিউটারই পৌঁছাতে পারে, সাথে প্রতিটি পরিকল্পনার কতটুকু বাকি তা এক নজরে দেখা যায়।</p>
+    </div>
+    <ul class="providers" aria-label="Companion যা সেবা করে সাবস্ক্রিপশন">
+      <li>Claude</li><li>ChatGPT · Codex</li><li>Gemini · Antigravity</li><li>Grok</li><li>Kimi</li><li>Meta Muse</li><li>Devin</li><li class="local">Bonsai 2 27B · local</li><li class="local">d1 · local</li>
+    </ul>
+    <pre class="endpoint" aria-label="Companion endpoint"><code dir="ltr">http://127.0.0.1:8327/v1</code></pre>
+  </div>
+</section>
+
+<!-- ================================================================ GET -->
+<section class="get" id="get" aria-labelledby="get-title">
+  <header class="section-head center">
+    <p class="eyebrow">Murshid নিন</p>
+    <h2 id="get-title">পথপ্রদর্শক <em>সাথে নিন।</em></h2>
+    <p>Murshid একটি ডেভেলপমেন্ট প্রিভিউ। Windows, macOS এবং Linux এর ইনস্টলারগুলোতে WebBrain Companion অন্তর্ভুক্ত। WebBrain এবং এর নতুন ট্যাব পৃষ্ঠা পূর্ব-ইনস্টল করা থাকে।</p>
+  </header>
+  <div class="platforms">
+    <article class="platform" data-platform="win" data-you="আপনার সিস্টেম">
+      <h3>Windows</h3>
+      <p>10 এবং 11, x64। Arm64 সোর্স থেকে চালান।</p>
+      <div class="downloads">
+        <a class="button crimson download" href="../download/Murshid-0.2.1-windows-x64-setup.exe" download>ইনস্টলার ডাউনলোড করুন</a>
+      </div>
+      <span class="status">0.2.1 · x64 · 161 MB</span>
+      <p class="fine">এখনো কোড-সাইন করা হয়নি, তাই Windows SmartScreen এটি থামাতে পারে: <b>More info</b> বেছে নিন, তারপর <b>Run anyway</b>।</p>
+    </article>
+    <article class="platform" data-platform="mac" data-you="আপনার সিস্টেম">
+      <h3>macOS</h3>
+      <p>13 Ventura এবং পরবর্তী, Apple Silicon এবং Intel।</p>
+      <div class="downloads">
+        <a class="button crimson download" href="../download/Murshid-0.2.1-macos-universal.dmg" download>ইনস্টলার ডাউনলোড করুন</a>
+      </div>
+      <span class="status">0.2.1 · Apple Silicon এবং Intel · 312 MB</span>
+      <p class="fine">Developer ID দিয়ে সাইন করা। Apple এই অ্যাপটি notarize করেনি। macOS যদি এটি ব্লক করে, <b>System Settings &gt; Privacy &amp; Security</b> এ গিয়ে <b>Open Anyway</b> বেছে নিন।</p>
+    </article>
+    <article class="platform" data-platform="linux" data-you="আপনার সিস্টেম">
+      <h3>Linux</h3>
+      <p>x64। Arm64 সোর্স থেকে চালান।</p>
+      <div class="downloads">
+        <a class="button crimson download" href="../download/Murshid-0.2.1-linux-x86_64.AppImage" download lang="en">AppImage</a>
+        <a class="button crimson" href="../download/Murshid-0.2.1-linux-amd64.deb" download>.deb</a>
+      </div>
+      <span class="status">0.2.1 · x64 · 198 MB · 157 MB</span>
+      <p class="fine">AppImage: এটি executable করুন এবং চালান। Debian অথবা Ubuntu তে: <code>sudo apt install ./Murshid-0.2.1-linux-amd64.deb</code></p>
+    </article>
+  </div>
+  <p class="checksums"><a href="../download/SHA256SUMS.txt">SHA-256 checksums</a></p>
+  <div class="get-source" id="source">
+    <p class="source-note"><a href="docs/#engines">Blood Apple Silicon এ macOS 15+ এবং Bubblewrap সহ Linux x64 এ অন্তর্ভুক্ত।</a></p>
+    <div class="get-cta">
+      <a class="button crimson" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid"><svg><use href="#i-github"/></svg> <span>GitHub এ সোর্স</span></a>
+    </div>
+    <div class="terminal source-terminal" data-terminal>
+      <div class="terminal-tabs" role="tablist" aria-label="আপনার সিস্টেম">
+        <button role="tab" aria-selected="false" data-os="mac" lang="en">macOS</button>
+        <button role="tab" aria-selected="false" data-os="linux" lang="en">Linux</button>
+        <button role="tab" aria-selected="true" data-os="win" lang="en">Windows</button>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-head">
+          <span class="terminal-label">সোর্স থেকে চালান</span>
+          <label class="switch"><input type="checkbox" data-fast checked> <span>বাইনারি বাদ দিন</span></label>
+        </div>
+        <pre dir="ltr"><code data-cmd>git clone --depth 1 --filter=blob:none --sparse https://github.com/webbrain-one/webbrain.git
+cd webbrain; git sparse-checkout set apps/murshid src/chrome
+cd apps/murshid; npm install; npm start</code></pre>
+        <button class="copy" type="button" aria-label="কমান্ড কপি করুন" data-copied="কপি হয়েছে"><svg><use href="#i-copy"/></svg></button>
+        <p class="terminal-note" data-fast-note>শুধু সর্বশেষ commit, এবং শুধু <code>apps/murshid/</code> এবং এটি যে WebBrain extension লোড করে: কোনো ইতিহাস, release zip, ভিডিও অথবা test fixture নেই।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PRIVACY -->
+<section class="privacy" id="privacy" aria-labelledby="privacy-title">
+  <div class="privacy-inner">
+    <div class="section-head privacy-copy">
+      <p class="eyebrow gold">সতর্কভাবে গোপনীয়তা</p>
+      <h2 id="privacy-title">গোপনীয়<br><em>যেখানে গুরুত্বপূর্ণ।</em></h2>
+      <p>Murshid আপনার ইতিহাস, Spaces, Boosts এবং অনুমতিগুলো আপনার Local প্রোফাইলে রাখে। Incognito পৃষ্ঠাগুলো আপনার ইতিহাসে থাকে না। আপনি ডাউনলোড করা ফাইলগুলো আপনার ডিভাইসেই থাকে। Incognito তে WebBrain বন্ধ থাকে।</p>
+    </div>
+    <div class="privacy-art" aria-hidden="true">
+      <img src="../art/halftone/privacy-young-woman-reading.webp" width="1402" height="1101" loading="lazy" alt="">
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-mark" aria-hidden="true"><span class="arabic" lang="ar">مرشد</span></div>
+  <div class="footer-row">
+    <a class="brand" href="#top"><img src="../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
+    <nav aria-label="ফুটার">
+      <a href="arc/">Arc ব্যবহারকারীদের জন্য</a>
+      <a href="docs/">Docs &amp; MCP</a>
+      <a href="../os/">Murshid OS</a>
+      <a href="https://webbrain.one" lang="en">WebBrain</a>
+      <a href="https://webbrain.one/companion/" lang="en">Companion</a>
+      <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
+      <a href="https://webbrain.one/privacy">গোপনীয়তা</a>
+    </nav>
+    <p>GPL-3.0-or-later · Fonts SIL Open Font License এর অধীনে · <span>পাবলিক-ডোমেইন কাজের পর ছবি: Osman Hamdi Bey এর <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) এবং <i>Public Scribe</i> (1910); Vanmour সিরিজের একজন Mevlevi দরভিশ (1700–37); এবং কনস্টান্টিনোপলে Mevlevi দরভিশদের ছবি, আনুমানিক 1870–1910, যার একটিতে Sébah &amp; Joaillier। দরভিশ এবং ছবিগুলো Rijksmuseum এ রয়েছে। গোপনীয়তার চিত্র: Osman Hamdi Bey এর <i>Young Woman Reading</i>, Artvee এর মাধ্যমে।</span></p>
+  </div>
+</footer>
+
+<script src="../site.js" defer></script>
+</body>
+</html>

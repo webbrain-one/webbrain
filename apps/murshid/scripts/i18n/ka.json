@@ -475,13 +475,13 @@
       "en": "For Arc users",
       "ka": "Arc-ის მომხმარებლებისთვის"
     },
-    "footer.os": {
-      "en": "Murshid OS",
-      "ka": "Murshid OS"
-    },
     "footer.docs": {
       "en": "Docs &amp; MCP",
       "ka": "დოკუმენტაცია &amp; MCP"
+    },
+    "footer.os": {
+      "en": "Murshid OS",
+      "ka": "Murshid OS"
     },
     "footer.privacy": {
       "en": "Privacy",
@@ -1098,6 +1098,542 @@
     "docs.keys.r7": {
       "en": "Reopen last closed tab",
       "ka": "ბოლო დახურული ჩანართის ხელახლა გახსნა"
+    },
+    "os.meta.title": {
+      "en": "Murshid OS — a minimal live Linux with Murshid, Hermes and Pi",
+      "ka": "Murshid OS — მინიმალური live Linux Murshid, Hermes და Pi-ით"
+    },
+    "os.meta.description": {
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "ka": "სცადეთ Murshid OS 0.2.4 USB-დან ან UTM-ში. აირჩიეთ მოდელი ან გამოწერა Hermes და Pi Web-ისთვის, ან დააინსტალირეთ დეველოპმენტის წინასწარი ვერსია Intel ან AMD კომპიუტერზე."
+    },
+    "os.meta.og.title": {
+      "en": "Murshid OS — a minimal live Linux that boots into the guide",
+      "ka": "Murshid OS — მინიმალური live Linux, რომელიც გზამკვლევში იხსნება"
+    },
+    "os.meta.og.description": {
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "ka": "სცადეთ Murshid OS 0.2.4 USB-დან ან UTM-ში. აირჩიეთ მოდელი ან გამოწერა Hermes და Pi Web-ისთვის, ან დააინსტალირეთ დეველოპმენტის წინასწარი ვერსია Intel ან AMD კომპიუტერზე."
+    },
+    "os.nav.badge.title": {
+      "en": "Murshid OS is a development preview",
+      "ka": "Murshid OS არის დეველოპმენტის წინასწარი ვერსია"
+    },
+    "os.nav.badge": {
+      "en": "OS 0.2.4",
+      "ka": "OS 0.2.4"
+    },
+    "os.nav.github": {
+      "en": "Murshid OS on GitHub",
+      "ka": "Murshid OS GitHub-ზე"
+    },
+    "os.nav.get": {
+      "en": "Get Murshid OS",
+      "ka": "Murshid OS-ის მოპოვება"
+    },
+    "os.hero.eyebrow": {
+      "en": "Murshid OS 0.2.4 · live image",
+      "ka": "Murshid OS 0.2.4 · live იმიჯი"
+    },
+    "os.hero.title": {
+      "en": "A minimal Linux that boots straight into <em>the guide.</em>",
+      "ka": "მინიმალური Linux, რომელიც პირდაპირ <em>გზამკვლევში</em> იხსნება."
+    },
+    "os.hero.lede": {
+      "en": "Murshid OS opens the <strong>Murshid browser</strong> on <strong>Salik Desktop</strong>. Choose a language, set your keyboard and connect <strong>Hermes</strong> and <strong>Pi Web</strong> to your AI plan or a local model through <strong>WebBrain Companion</strong>.",
+      "ka": "Murshid OS ხსნის <strong>Murshid ბრაუზერს</strong> <strong>Salik Desktop</strong>-ზე. აირჩიეთ ენა, დააყენეთ კლავიატურა და დააკავშირეთ <strong>Hermes</strong> და <strong>Pi Web</strong> თქვენს AI გეგმასთან ან ლოკალურ მოდელთან <strong>WebBrain Companion</strong>-ის მეშვეობით."
+    },
+    "os.hero.download": {
+      "en": "Download Murshid OS",
+      "ka": "Murshid OS-ის ჩამოტვირთვა"
+    },
+    "os.hero.inside": {
+      "en": "What is inside",
+      "ka": "რა არის შიგნით"
+    },
+    "os.hero.alt": {
+      "en": "Murshid OS: the Salik Desktop top bar and the Murshid browser on the Wikipedia Mevlevi Order article, with Blood and 72% plan usage in the toolbar and a WebBrain summary panel beside the page.",
+      "ka": "Murshid OS: Salik Desktop-ის ზედა ზოლი და Murshid ბრაუზერი ვიკიპედიის მევლევის ორდენის სტატიაზე, Blood და გეგმის გამოყენების 72% ხელსაწყოთა ზოლში და WebBrain-ის შეჯამების პანელი გვერდით."
+    },
+    "os.hero.caption": {
+      "en": "Wikipedia in Murshid, WebBrain beside the page",
+      "ka": "ვიკიპედია Murshid-ში, WebBrain გვერდით"
+    },
+    "os.download.eyebrow": {
+      "en": "Murshid OS 0.2.4 · developer preview",
+      "ka": "Murshid OS 0.2.4 · დეველოპმენტის წინასწარი ვერსია"
+    },
+    "os.download.title": {
+      "en": "Download <em>Murshid OS.</em>",
+      "ka": "ჩამოტვირთეთ <em>Murshid OS.</em>"
+    },
+    "os.download.lede": {
+      "en": "Try it from USB or in a virtual machine. Live sessions keep changes in memory, so save your work elsewhere before shutdown. On an Intel or AMD PC, you can also install to disk.",
+      "ka": "სცადეთ USB-დან ან ვირტუალურ მანქანაში. Live სესიებში ცვლილებები რჩება მეხსიერებაში, ასე რომ შეინახეთ სამუშაო სხვაგან გამორთვამდე. Intel ან AMD კომპიუტერზე ასევე შეგიძლიათ დააინსტალიროთ დისკზე."
+    },
+    "os.platform.x86.title": {
+      "en": "Intel &amp; AMD",
+      "ka": "Intel &amp; AMD"
+    },
+    "os.platform.x86.text": {
+      "en": "Write the ISO to a USB drive and boot from it. This erases the USB drive.",
+      "ka": "ჩაწერეთ ISO USB დრაივზე და ჩატვირთეთ მისგან. ეს წაშლის USB დრაივს."
+    },
+    "os.platform.x86.button": {
+      "en": "PC ISO · 1.66 GB",
+      "ka": "PC ISO · 1.66 GB"
+    },
+    "os.platform.x86.fine": {
+      "en": "For a live session, choose Fast USB boot. If it fails, try Compatibility mode.",
+      "ka": "Live სესიისთვის აირჩიეთ Fast USB boot. თუ ვერ მოხერხდა, სცადეთ Compatibility mode."
+    },
+    "os.platform.x86.utm": {
+      "en": "UTM for x86-64 · 1.66 GB",
+      "ka": "UTM x86-64-ისთვის · 1.66 GB"
+    },
+    "os.platform.arm.title": {
+      "en": "Apple Silicon",
+      "ka": "Apple Silicon"
+    },
+    "os.platform.arm.text": {
+      "en": "On an M-series Mac, unzip the file and open it in <a href=\"https://mac.getutm.app/\">UTM</a>.",
+      "ka": "M სერიის Mac-ზე გახსენით ფაილი და გახსენით <a href=\"https://mac.getutm.app/\">UTM</a>-ში."
+    },
+    "os.platform.arm.button": {
+      "en": "UTM Fast · 1.21 GB",
+      "ka": "UTM Fast · 1.21 GB"
+    },
+    "os.platform.arm.fine": {
+      "en": "The Fast image boots straight into Linux with 6 GB of memory allocated to the virtual machine.",
+      "ka": "Fast იმიჯი პირდაპირ Linux-ში იხსნება ვირტუალურ მანქანასთვის გამოყოფილი 6 GB მეხსიერებით."
+    },
+    "os.platform.uefi.title": {
+      "en": "ARM64 UEFI",
+      "ka": "ARM64 UEFI"
+    },
+    "os.platform.uefi.text": {
+      "en": "Boot a virtual machine from the ISO with UEFI enabled.",
+      "ka": "ჩატვირთეთ ვირტუალური მანქანა ISO-დან UEFI ჩართული."
+    },
+    "os.platform.uefi.button": {
+      "en": "ARM64 ISO · 1.26 GB",
+      "ka": "ARM64 ISO · 1.26 GB"
+    },
+    "os.platform.uefi.fine": {
+      "en": "For UTM, you can also download a virtual machine with this ISO already attached.",
+      "ka": "UTM-ისთვის ასევე შეგიძლიათ ჩამოტვირთოთ ვირტუალური მანქანა, რომელსაც ეს ISO უკვე მიმაგრებული აქვს."
+    },
+    "os.platform.uefi.utm": {
+      "en": "UTM for ARM64 UEFI · 1.26 GB",
+      "ka": "UTM ARM64 UEFI-თვის · 1.26 GB"
+    },
+    "os.checksums": {
+      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">Release notes and downloads on GitHub</a>",
+      "ka": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 საკონტროლო ჯამები</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">გამოცემის შენიშვნები და ჩამოტვირთვები GitHub-ზე</a>"
+    },
+    "os.look.eyebrow": {
+      "en": "A look inside",
+      "ka": "შიგნით შეხედვა"
+    },
+    "os.look.title": {
+      "en": "One session.<br><em>Four tools, one window.</em>",
+      "ka": "ერთი სესია.<br><em>ოთხი ინსტრუმენტი, ერთი ფანჯარა.</em>"
+    },
+    "os.look.lede": {
+      "en": "Welcome opens first. Set up your AI here or skip straight to browsing. Click <strong>Murshid OS</strong> in the top left to reopen Welcome in a new tab.",
+      "ka": "პირველად Welcome იხსნება. დააყენეთ AI აქ ან გადახტეთ პირდაპირ დათვალიერებაზე. ხელახლა გახსენით Welcome ახალ ჩანართში ზედა მარცხნივ <strong>Murshid OS</strong>-ის დაწკაპუნებით."
+    },
+    "os.card.hermes.title": {
+      "en": "Hermes agent",
+      "ka": "Hermes აგენტი"
+    },
+    "os.card.hermes.text": {
+      "en": "Open <strong>Hermes</strong> on the top bar. Choose <strong>Use this computer’s AI</strong> or sign in to Hermes. Switch agents in the same tab.",
+      "ka": "გახსენით <strong>Hermes</strong> ზედა ზოლში. აირჩიეთ <strong>Use this computer’s AI</strong> ან შედით Hermes-ში. აგენტები შეცვალეთ იმავე ჩანართში."
+    },
+    "os.card.hermes.alt": {
+      "en": "Hermes workspace inside the Murshid browser: the Dev Team group thread with Researcher, Builder and Reviewer at work, next to the bots list.",
+      "ka": "Hermes-ის სამუშაო სივრცე Murshid ბრაუზერში: Dev Team ჯგუფის ძაფი Researcher, Builder და Reviewer-ის მუშაობით, ბოტების სიის გვერდით."
+    },
+    "os.card.pi.title": {
+      "en": "Pi &amp; Pi Web",
+      "ka": "Pi &amp; Pi Web"
+    },
+    "os.card.pi.text": {
+      "en": "Pi 1.12.0 and Pi Web 0.26.1 come preinstalled. Run <code>pi</code> in the terminal or click <strong>Pi Web</strong> on the top bar. Open project folders in Thunar.",
+      "ka": "Pi 1.12.0 და Pi Web 0.26.1 წინასწარაა დაყენებული. გაუშვით <code>pi</code> ტერმინალში ან დააწკაპუნეთ <strong>Pi Web</strong> ზედა ზოლზე. პროექტის საქაღალდეები გახსენით Thunar-ში."
+    },
+    "os.card.pi.alt": {
+      "en": "Pi Web open in a Murshid tab on Murshid OS, showing the Get Started screen with a starter project, an empty project and Open folder.",
+      "ka": "Pi Web ღიაა Murshid-ის ჩანართში Murshid OS-ზე, Get Started ეკრანით დამწყები პროექტით, ცარიელი პროექტით და Open folder-ით."
+    },
+    "os.card.compass.title": {
+      "en": "WebBrain Companion",
+      "ka": "WebBrain Companion"
+    },
+    "os.card.compass.text": {
+      "en": "Connect existing AI plans, see weekly usage, and attach a Compass plan to this session. Local models install with a few clicks.",
+      "ka": "დააკავშირეთ არსებული AI გეგმები, ნახეთ კვირის გამოყენება და მიამაგრეთ Compass გეგმა ამ სესიას. ლოკალური მოდელები რამდენიმე დაწკაპუნებით ინსტალირდება."
+    },
+    "os.card.compass.alt": {
+      "en": "WebBrain Companion panel with the WebBrain Compass sign-in dialog, plan name, weekly usage and left quota.",
+      "ka": "WebBrain Companion-ის პანელი WebBrain Compass-ის შესვლის დიალოგით, გეგმის სახელით, კვირის გამოყენებით და დარჩენილი კვოტით."
+    },
+    "os.card.terminal.title": {
+      "en": "Terminal &amp; desktop",
+      "ka": "ტერმინალი და დესკტოპი"
+    },
+    "os.card.terminal.text": {
+      "en": "Salik Desktop is built on labwc, Waybar, foot, NetworkManager and PipeWire. Open a terminal with <kbd>Alt</kbd> + <kbd>T</kbd>.",
+      "ka": "Salik Desktop აგებულია labwc, Waybar, foot, NetworkManager და PipeWire-ზე. გახსენით ტერმინალი <kbd>Alt</kbd> + <kbd>T</kbd>-ით."
+    },
+    "os.card.terminal.alt": {
+      "en": "The foot terminal window floating over the Murshid browser on the Murshid OS desktop.",
+      "ka": "foot-ის ტერმინალის ფანჯარა Murshid ბრაუზერის თავზე Murshid OS-ის დესკტოპზე."
+    },
+    "os.inside.eyebrow": {
+      "en": "What comes with it",
+      "ka": "რა შედის მასში"
+    },
+    "os.inside.title": {
+      "en": "Small image.<br><em>Full developer kit.</em>",
+      "ka": "პატარა იმიჯი.<br><em>სრული დეველოპერის ნაკრები.</em>"
+    },
+    "os.inside.lede": {
+      "en": "Murshid OS is opinionated today. It is made for developers first, and it is built to grow.",
+      "ka": "Murshid OS დღეს მკაფიოდ არის განსაზღვრული. ის პირველ რიგში დეველოპერებისთვისაა შექმნილი და აშენებულია ზრდისთვის."
+    },
+    "os.inside.01.num": {
+      "en": "01 · Desktop",
+      "ka": "01 · დესკტოპი"
+    },
+    "os.inside.01.title": {
+      "en": "Salik Desktop",
+      "ka": "Salik Desktop"
+    },
+    "os.inside.01.text": {
+      "en": "A calm Wayland desktop: labwc windows, Waybar top bar, foot terminal, NetworkManager, PipeWire. <em>Sālik</em> means the traveler on the path — the Murshid shows the way.",
+      "ka": "მშვიდი Wayland დესკტოპი: labwc ფანჯრები, Waybar-ის ზედა ზოლი, foot ტერმინალი, NetworkManager, PipeWire. <em>Sālik</em> ნიშნავს გზაზე მგზავრს — Murshid აჩვენებს გზას."
+    },
+    "os.inside.02.num": {
+      "en": "02 · Browser · core",
+      "ka": "02 · ბრაუზერი · ბირთვი"
+    },
+    "os.inside.02.title": {
+      "en": "Murshid, already open",
+      "ka": "Murshid, უკვე ღია"
+    },
+    "os.inside.02.text": {
+      "en": "The browser is the heart of the system. Murshid fills the desktop with Chromium and Blood Browser inside, the WebBrain extension preinstalled, Spaces, tabs and Boosts at hand. WebBrain can read the page in front of you and answer with your own AI plan or a local model.",
+      "ka": "ბრაუზერი სისტემის გულია. Murshid ავსებს დესკტოპს Chromium და Blood Browser-ის შიგნით, წინასწარ დაყენებული WebBrain გაფართოებით, Spaces, ჩანართებით და Boosts ხელმისაწვდომით. WebBrain-ს შეუძლია წაიკითხოს თქვენს წინ არსებული გვერდი და უპასუხოს თქვენი საკუთარი AI გეგმით ან ლოკალური მოდელით."
+    },
+    "os.inside.03.num": {
+      "en": "03 · Agent",
+      "ka": "03 · აგენტი"
+    },
+    "os.inside.03.title": {
+      "en": "Hermes 1.1.2",
+      "ka": "Hermes 1.1.2"
+    },
+    "os.inside.03.text": {
+      "en": "When you choose this computer’s AI with an unconfigured default profile, new agents inherit the selected model. Profiles with their own provider keep their settings.",
+      "ka": "როცა აირჩევთ ამ კომპიუტერის AI დაუკონფიგურაციო 기본 პროფილით, ახალი აგენტები იღებენ არჩეულ მოდელს. საკუთარი პროვაიდერით პროფილები ინარჩუნებენ თავიანთ პარამეტრებს."
+    },
+    "os.inside.04.num": {
+      "en": "04 · Coding",
+      "ka": "04 · კოდირება"
+    },
+    "os.inside.04.title": {
+      "en": "Pi and Pi Web",
+      "ka": "Pi და Pi Web"
+    },
+    "os.inside.04.text": {
+      "en": "Pi 1.12.0 and Pi Web 0.26.1 work without a network. Both share the Companion profile, so Compass Light can power them when the plan allows it.",
+      "ka": "Pi 1.12.0 და Pi Web 0.26.1 მუშაობენ ქსელის გარეშე. ორივე იყენებს Companion-ის პროფილს, ამიტომ Compass Light-ს შეუძლია მათი ჩაშენება, როცა გეგმა იძლევა საშუალებას."
+    },
+    "os.inside.05.num": {
+      "en": "05 · Subscriptions &amp; voice",
+      "ka": "05 · გამოწერები და ხმა"
+    },
+    "os.inside.05.title": {
+      "en": "One place for plans and models",
+      "ka": "ერთი ადგილი გეგმებისა და მოდელებისთვის"
+    },
+    "os.inside.05.text": {
+      "en": "WebBrain Companion connects your existing AI subscriptions and shows what is left each week. It also adds <strong>voice</strong>: talk to the desktop and let the Companion open apps, type and act for you.",
+      "ka": "WebBrain Companion აერთებს თქვენს არსებულ AI გამოწერებს და აჩვენებს, რა რჩება კვირაში. ის ასევე ამატებს <strong>ხმას</strong>: ესაუბრეთ დესკტოპს და მიეცით Companion-ს აპების გახსნა, დაწერა და მოქმედება თქვენთვის."
+    },
+    "os.inside.06.num": {
+      "en": "06 · Local &amp; offline",
+      "ka": "06 · ლოკალური და ოფლაინი"
+    },
+    "os.inside.06.title": {
+      "en": "Download a model, work offline",
+      "ka": "ჩამოტვირთეთ მოდელი, იმუშავეთ ოფლაინ"
+    },
+    "os.inside.06.text": {
+      "en": "Pick a local model that fits your machine, such as <bdi>Bonsai 2 27B</bdi>, from the Companion and install it with a few clicks. Then ask, summarize and code with no network at all. In a live session, shut down only after saving your work elsewhere.",
+      "ka": "აირჩიეთ ლოკალური მოდელი, რომელიც ერგება თქვენს მანქანას, მაგ., <bdi>Bonsai 2 27B</bdi>, Companion-დან და დააინსტალირეთ რამდენიმე დაწკაპუნებით. შემდეგ ჰკითხეთ, შეაჯამეთ და კოდი სრულიად ქსელის გარეშე. Live სესიაში გამორთეთ მხოლოდ სამუშაოს სხვაგან შენახვის შემდეგ."
+    },
+    "os.safe.eyebrow": {
+      "en": "Why minimal",
+      "ka": "რატომ მინიმალური"
+    },
+    "os.safe.title": {
+      "en": "Less code.<br><em>Fewer places to hide.</em>",
+      "ka": "ნაკლები კოდი.<br><em>ნაკლები ადგილი დასამალად.</em>"
+    },
+    "os.safe.lede": {
+      "en": "Even glibc has bugs — <a href=\"https://glibchit.com/\" rel=\"noopener\">glibchit.com</a> collects some of them as a reminder. Every package, service and saved file is one more line an attacker can reach. So Murshid OS keeps only what a developer needs to open a browser and start work.",
+      "ka": "მაშინაც კი glibc-ს აქვს ხარვეზები — <a href=\"https://glibchit.com/\" rel=\"noopener\">glibchit.com</a> აგროვებს ზოგიერთ მათგანს შეხსენებად. ყოველი პაკეტი, სერვისი და შენახული ფაილი კიდევ ერთი ხაზია, რომელსაც თავდამსხმელი აღწევს. ამიტომ Murshid OS ინახავს მხოლოდ იმას, რაც დეველოპერს სჭირდება ბრაუზერის გასახსნელად და სამუშაოს დასაწყებად."
+    },
+    "os.map.label": {
+      "en": "Diagram: the live image is a read-only SquashFS, changes go to a RAM overlay, and power off discards the overlay so the next session starts clean.",
+      "ka": "დიაგრამა: live იმიჯი არის მხოლოდ-წაკითხვის SquashFS, ცვლილებები მიდიან RAM overlay-ში, და გამორთვა შლის overlay-ს, ამიტომ შემდეგი სესია სუფთად იწყება."
+    },
+    "os.map.1.kicker": {
+      "en": "READ-ONLY",
+      "ka": "READ-ONLY"
+    },
+    "os.map.1.title": {
+      "en": "SquashFS image",
+      "ka": "SquashFS იმიჯი"
+    },
+    "os.map.1.l1": {
+      "en": "Debian 13 base, browser,",
+      "ka": "Debian 13 ბაზა, ბრაუზერი,"
+    },
+    "os.map.1.l2": {
+      "en": "Hermes, Pi, Companion",
+      "ka": "Hermes, Pi, Companion"
+    },
+    "os.map.2.kicker": {
+      "en": "TEMPORARY",
+      "ka": "TEMPORARY"
+    },
+    "os.map.2.title": {
+      "en": "RAM overlay",
+      "ka": "RAM overlay"
+    },
+    "os.map.2.l1": {
+      "en": "Chats, cookies, keys,",
+      "ka": "ჩატები, cookies, გასაღებები,"
+    },
+    "os.map.2.l2": {
+      "en": "project files",
+      "ka": "პროექტის ფაილები"
+    },
+    "os.map.3.kicker": {
+      "en": "POWER OFF",
+      "ka": "POWER OFF"
+    },
+    "os.map.3.title": {
+      "en": "Clean session",
+      "ka": "სუფთა სესია"
+    },
+    "os.map.3.l1": {
+      "en": "Overlay is gone.",
+      "ka": "Overlay აღარ არის."
+    },
+    "os.map.3.l2": {
+      "en": "Next boot starts fresh.",
+      "ka": "შემდეგი ჩატვირთვა ახალი იწყება."
+    },
+    "os.map.foot": {
+      "en": "No writable system disk  ·  No persistent layer  ·  No swap or hibernate",
+      "ka": "ჩაწერადი სისტემის დისკი არ არის · მუდმივი ფენა არ არის · swap ან hibernate არ არის"
+    },
+    "os.measures.1": {
+      "en": "<strong>Non-root user.</strong> Automatic login has no administrator rights.",
+      "ka": "<strong>არა-root მომხმარებელი.</strong> ავტომატური შესვლას არ აქვს ადმინისტრატორის უფლებები."
+    },
+    "os.measures.2": {
+      "en": "<strong>Sandboxed browser.</strong> Chromium sandbox and Bubblewrap for Blood stay on.",
+      "ka": "<strong>იზოლირებული ბრაუზერი.</strong> Chromium sandbox და Blood-ისთვის Bubblewrap ჩართული რჩება."
+    },
+    "os.measures.3": {
+      "en": "<strong>Local only.</strong> Hermes and Companion listen on <code>127.0.0.1</code> inside the machine.",
+      "ka": "<strong>მხოლოდ ლოკალურად.</strong> Hermes და Companion უსმენენ <code>127.0.0.1</code>-ზე მანქანის შიგნით."
+    },
+    "os.measures.4": {
+      "en": "<strong>No gems.</strong> No shared folders, no shared clipboard, no baked-in keys or accounts.",
+      "ka": "<strong>გემები არ არის.</strong> გაზიარებული საქაღალდეები, გაზიარებული clipboard, ჩაშენებული გასაღებები ან ანგარიშები არ არის."
+    },
+    "os.keys.eyebrow": {
+      "en": "Muscle memory",
+      "ka": "კუნთების მეხსიერება"
+    },
+    "os.keys.title": {
+      "en": "The keys <em>you need.</em>",
+      "ka": "გასაღებები <em>თქვენი საჭიროებისთვის.</em>"
+    },
+    "os.keys.th.action": {
+      "en": "Action",
+      "ka": "ქმედება"
+    },
+    "os.keys.th.keys": {
+      "en": "Keys",
+      "ka": "გასაღებები"
+    },
+    "os.keys.th.notes": {
+      "en": "Notes",
+      "ka": "შენიშვნები"
+    },
+    "os.keys.1.action": {
+      "en": "Open Hermes",
+      "ka": "Hermes-ის გახსნა"
+    },
+    "os.keys.1.note": {
+      "en": "You can also select <strong>Hermes</strong> on the top bar.",
+      "ka": "შეგიძლიათ ასევე აირჩიოთ <strong>Hermes</strong> ზედა ზოლში."
+    },
+    "os.keys.2.action": {
+      "en": "Open terminal",
+      "ka": "ტერმინალის გახსნა"
+    },
+    "os.keys.2.note": {
+      "en": "Restore a minimized terminal from its icon on the top bar.",
+      "ka": "აღადგინეთ მინიმიზებული ტერმინალი მისი ხატულით ზედა ზოლზე."
+    },
+    "os.keys.3.action": {
+      "en": "New browser window",
+      "ka": "ახალი ბრაუზერის ფანჯარა"
+    },
+    "os.keys.3.note": {
+      "en": "Extra windows move, minimize and close like normal windows.",
+      "ka": "დამატებითი ფანჯრები მოძრაობენ, მინიმიზირდებიან და იხურებიან ჩვეულებრივი ფანჯრების მსგავსად."
+    },
+    "os.keys.4.action": {
+      "en": "Show the desktop",
+      "ka": "დესკტოპის ჩვენება"
+    },
+    "os.keys.4.note": {
+      "en": "You can also right-click <strong>Murshid OS</strong> in the top left.",
+      "ka": "შეგიძლიათ ასევე დააწკაპუნოთ მარჯვენა ღილაკით <strong>Murshid OS</strong>-ზე ზედა მარცხნივ."
+    },
+    "os.keys.5.action": {
+      "en": "Open Pi Web",
+      "ka": "Pi Web-ის გახსნა"
+    },
+    "os.keys.5.note": {
+      "en": "Opens the coding workspace in a browser tab.",
+      "ka": "ხსნის კოდირების სამუშაო სივრცეს ბრაუზერის ჩანართში."
+    },
+    "os.keys.6.action": {
+      "en": "Open files",
+      "ka": "ფაილების გახსნა"
+    },
+    "os.keys.6.note": {
+      "en": "Opens your home folder in Thunar.",
+      "ka": "ხსნის თქვენს home საქაღალდეს Thunar-ში."
+    },
+    "os.keys.7.action": {
+      "en": "Switch keyboard layout",
+      "ka": "კლავიატურის განლაგების შეცვლა"
+    },
+    "os.keys.7.note": {
+      "en": "Cycles through layouts you have used. Choose more from the top bar.",
+      "ka": "ციკლურად გადის თქვენ მიერ გამოყენებულ განლაგებებში. მეტი აირჩიეთ ზედა ზოლიდან."
+    },
+    "os.keys.8.action": {
+      "en": "Show shortcuts",
+      "ka": "მალსახოვების ჩვენება"
+    },
+    "os.keys.8.note": {
+      "en": "Press Esc to close the guide. Super is the Windows key on most PC keyboards.",
+      "ka": "დააჭირეთ Esc გზამკვლევის გასახურებლად. Super არის Windows კლავიში უმეტეს PC კლავიატურებზე."
+    },
+    "os.keys.9.action": {
+      "en": "Switch agent profile",
+      "ka": "აგენტის პროფილის შეცვლა"
+    },
+    "os.keys.9.keys": {
+      "en": "Companion menu",
+      "ka": "Companion მენიუ"
+    },
+    "os.keys.9.note": {
+      "en": "Left-click the pink Companion icon, then pick a profile under <strong>Hermes agents</strong>.",
+      "ka": "დააწკაპუნეთ მარცხნივ ვარდისფერ Companion-ის ხატულაზე, შემდეგ აირჩიეთ პროფილი <strong>Hermes agents</strong>-ქვეშ."
+    },
+    "os.honest.1.title": {
+      "en": "Install on an x64 PC",
+      "ka": "დააინსტალირეთ x64 PC-ზე"
+    },
+    "os.honest.1.text": {
+      "en": "Back up the target disk. Boot the USB drive and choose <strong>Install Murshid OS to disk</strong> on Welcome. Check the disk model and capacity before confirming. <strong>Erase disk deletes all data on that disk.</strong>",
+      "ka": "შეინახეთ სამიზნის დისკის ასლი. ჩატვირთეთ USB დრაივი და აირჩიეთ <strong>Install Murshid OS to disk</strong> Welcome-ზე. შეამოწმეთ დისკის მოდელი და მოცულობა დადასტურებამდე. <strong>Erase disk წაშლის ყველა მონაცემს იმ დისკზე.</strong>"
+    },
+    "os.honest.2.title": {
+      "en": "Opening up next",
+      "ka": "შემდეგი გახსნა"
+    },
+    "os.honest.2.text": {
+      "en": "More developer agents and OpenClaw support are planned. The goal is a small live system where you pick your own agents without carrying the rest of a desktop distribution.",
+      "ka": "მეტი დეველოპერის აგენტები და OpenClaw-ის მხარდაჭერა იგეგმება. მიზანი პატარა live სისტემაა, სადაც აირჩევთ საკუთარ აგენტებს დესკტოპის დისტრიბუციის დანარჩენის ტარების გარეშე."
+    },
+    "os.honest.3.title": {
+      "en": "Contribute",
+      "ka": "წვლილი"
+    },
+    "os.honest.3.text": {
+      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">0.2.4 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
+      "ka": "დაათვალიერეთ <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">0.2.4 წყარო</a> ან <a href=\"https://github.com/murshid-one/os/issues\">შეატყობეთ პრობლემა GitHub-ზე</a>."
+    },
+    "os.honest.4.title": {
+      "en": "Two architectures",
+      "ka": "ორი არქიტექტურა"
+    },
+    "os.honest.4.text": {
+      "en": "Choose amd64 for Intel and AMD PCs or ARM64 for Apple Silicon and other ARM virtual machines. You can build both locally with Docker.",
+      "ka": "აირჩიეთ amd64 Intel და AMD PC-ებისთვის ან ARM64 Apple Silicon და სხვა ARM ვირტუალური მანქანებისთვის. ორივე ადგილობრივად აშენებულია Docker-ით."
+    },
+    "os.honest.5.title": {
+      "en": "Honest limits",
+      "ka": "გულწრფელი შეზღუდვები"
+    },
+    "os.honest.5.text": {
+      "en": "The x64 installer is experimental and uses unencrypted ext4. Secure Boot and dual boot are untested. Live session files and sign-ins do not transfer to the installed system.",
+      "ka": "x64 ინსტალატორი ექსპერიმენტულია და იყენებს დაუშიფრულ ext4-ს. Secure Boot და dual boot არ არის დაპატარიღებული. Live სესიის ფაილები და შესვლის სესიები არ გადადიან დაინსტალირებულ სისტემაში."
+    },
+    "os.honest.6.title": {
+      "en": "Try it",
+      "ka": "სცადეთ"
+    },
+    "os.honest.6.text": {
+      "en": "<a href=\"#download\">Download a live image or UTM bundle →</a>",
+      "ka": "<a href=\"#download\">ჩამოტვირთეთ live იმიჯი ან UTM bundle →</a>"
+    },
+    "os.footer.nav": {
+      "en": "Footer",
+      "ka": "ქვედა კოლონტიტული"
+    },
+    "os.footer.home": {
+      "en": "Home",
+      "ka": "მთავარი"
+    },
+    "os.footer.arc": {
+      "en": "For Arc users",
+      "ka": "Arc-ის მომხმარებლებისთვის"
+    },
+    "os.footer.docs": {
+      "en": "Docs &amp; MCP",
+      "ka": "დოკუმენტაცია &amp; MCP"
+    },
+    "os.footer.github": {
+      "en": "Murshid OS on GitHub",
+      "ka": "Murshid OS GitHub-ზე"
+    },
+    "os.footer.webbrain": {
+      "en": "WebBrain",
+      "ka": "WebBrain"
+    },
+    "os.footer.privacy": {
+      "en": "Privacy",
+      "ka": "კონფიდენციალურობა"
+    },
+    "os.footer.note": {
+      "en": "GPL-3.0-or-later · A minimal live Linux with Murshid, Hermes, Pi and Companion · Hermes (Nous Research) and Pi are separate third-party projects. Murshid OS is not affiliated with them.",
+      "ka": "GPL-3.0-or-later · მინიმალური live Linux Murshid, Hermes, Pi და Companion-ით · Hermes (Nous Research) და Pi ცალკეული მესამე მხარის პროექტებია. Murshid OS არ არის მათთან დაკავშირებული."
     }
   }
 }
