@@ -51,6 +51,7 @@ import { providerGuideEnglish, providerGuideTranslations } from './locales/provi
 import { inPageOverlayEnglish, inPageOverlayTranslations } from './locales/in-page-overlay-copy.mjs';
 import { setRecommendedActionsTranslator } from './recommended-actions-i18n.js';
 import { researchCopy } from './locales/research-copy.mjs';
+import { failureRecoveryEnglish, failureRecoveryTranslations } from './locales/failure-recovery-copy.mjs';
 
 const DICTS = Object.fromEntries(Object.entries({ en, es, fr, tr, zh, ru, uk, ar, ja, ko, id, th, ms, tl, pl, he, hi, pt, vi, bn, fa, nl, de, az, bg, el, ka, ku, ro })
   .map(([code, dict]) => [code, {
@@ -61,6 +62,8 @@ const DICTS = Object.fromEntries(Object.entries({ en, es, fr, tr, zh, ru, uk, ar
     ...(composerDeliveryTranslations[code] || {}),
     ...(permissionSkipTranslations[code] || {}),
     ...(flashcardTranslations[code] || {}),
+    ...failureRecoveryEnglish,
+    ...(failureRecoveryTranslations[code] || {}),
     ...(cloudBridgeTranslations[code] || {}),
     ...quotaTranslations[code],
     'sp.subscribe.allowance_used': quotaTranslations[code]['quota.used'],

@@ -5,6 +5,13 @@ import vm from 'node:vm';
 import { chromium, firefox } from 'playwright';
 
 const read = (build, file) => fs.readFileSync(new URL(`../src/${build}/${file}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+const copy = async (build, locale) => {
+  const base = (await import(`../src/${build}/src/ui/locales/${locale}.js`)).default;
+  const { failureRecoveryEnglish, failureRecoveryTranslations } = await import(`../src/${build}/src/ui/locales/failure-recovery-copy.mjs`);
+  return { ...base, ...failureRecoveryEnglish, ...failureRecoveryTranslations[locale] };
+};
+const translator = dict => `const COPY = ${JSON.stringify(Object.fromEntries(Object.entries(dict).filter(([key]) => /^sp\.re(?:try|covery)/.test(key))))};
+        function t(key) { return COPY[key] ?? key; }`;
 function extract(source, name) {
   const start = source.search(new RegExp(`^(?:async )?function ${name}\\(`, 'm'));
   assert.ok(start >= 0, `Missing function: ${name}`);
@@ -27,7 +34,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         var processingTabs = new Set(), calls = [], settleRetry;
         function sameTabId(a, b) { return Number(a) === Number(b); }
         function isConversationClearInProgress() { return false; }
-        function t() { return 'Retry'; }
+        ${translator(await copy(build, 'en'))}
         function scrollToBottom() {}
         function schedulePersist() {}
         function formatErrorMessage(error) { return error.message || String(error); }
@@ -52,7 +59,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       assert.deepEqual(await page.locator('.failure-recovery-action').allTextContents(), ['Give up', 'Retry']);
       const billing = await page.evaluate(() => {
         const card = createFailureRecoveryCard({ recoveryId: 'billing', retryMode: null,
-          message: 'Check your billing.', diagnostics: 'insufficient_quota' });
+          message: 'Check your billing.', diagnostics: 'insufficient_quota' }, { t });
         return { actions: card.querySelectorAll('button').length, details: card.querySelector('details')?.textContent };
       });
       assert.equal(billing.actions, 0);
@@ -153,7 +160,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
             var offer = { recoveryId: 'one-offer', stage: 'inference', message: ${JSON.stringify(friendly)} };
             function sameTabId(a, b) { return Number(a) === Number(b); }
             function isConversationClearInProgress() { return false; }
-            function t(key) { return key === 'sp.retry' ? 'Retry' : key; }
+            ${translator(await copy(build, 'en'))}
             function scrollToBottom() {}
             function schedulePersist() {}
             function scheduleMathRender() {}
@@ -310,7 +317,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         var processingTabs = new Set([7]);
         function sameTabId(a, b) { return Number(a) === Number(b); }
         function isConversationClearInProgress() { return false; }
-        function t() { return 'Retry'; }
+        ${translator(await copy(build, 'en'))}
         function scrollToBottom() {}
         function schedulePersist() {}
         function formatErrorMessage(error) { return error.message; }
@@ -409,5 +416,24 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     context.isProcessing = true;
     assert.equal(await context.continueAgent({ failureRecoveryId: 'opaque-offer' }), false);
     assert.equal(context.localRunRequestIds.size, 0);
+  });
+}
+
+for (const build of ['chrome', 'firefox']) {
+  test(`${build}: recovery text follows the interface language`, async () => {
+    const { failureRecoveryMessage } = await import(`../src/${build}/src/ui/failure-recovery.js`);
+    const { interactionStopNotice } = await import(`../src/${build}/src/ui/locales/failure-recovery-copy.mjs`);
+    const en = await copy(build, 'en'), fr = await copy(build, 'fr');
+    for (const key of Object.keys(en).filter(key => key.startsWith('sp.recovery.'))) assert.ok(fr[key] && fr[key] !== en[key], key);
+    const loop = { stage: 'browser_interaction', code: 'interaction_loop', message: en['sp.recovery.code.interaction_loop'] };
+    assert.equal(failureRecoveryMessage(loop, key => en[key]), loop.message);
+    assert.equal(failureRecoveryMessage(loop, key => fr[key]), fr['sp.recovery.code.interaction_loop']);
+    // Any other message from the agent is kept as sent.
+    assert.equal(failureRecoveryMessage({ stage: 'model', message: 'Quota reached.' }, key => fr[key]), 'Quota reached.');
+    assert.match(interactionStopNotice('fr-FR', 'stopped', 'Stopped: loop'), /^Arr\u00eat\u00e9/);
+    for (const locale of ['en', 'de', 'constructor', undefined]) assert.equal(interactionStopNotice(locale, 'stopped', 'Stopped: loop'), 'Stopped: loop');
+    // The agent sends the same fixed English text the panel translates.
+    const agent = read(build, 'src/agent/agent.js');
+    for (const code of ['interaction_loop', 'context_window_exceeded', 'empty_response']) assert.ok(agent.includes(en[`sp.recovery.code.${code}`]), code);
   });
 }

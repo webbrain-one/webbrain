@@ -215,6 +215,7 @@ import { guardAdvisory, guardEntry, guardOutcome, isHardGuardClass, withGuardAdv
 import { UNVERIFIED_STEP_CONTENT_LIMIT, UNVERIFIED_STEP_PROMPT_KIND, clipUnverifiedStepContent, normalizeUnverifiedStepConfirmation } from './unverified-step.js';
 import { leanSkipsGuard, normalizeLeanModeSetting, resolveLeanMode } from './lean-mode.js';
 import { askReadBarrierNotice } from '../ui/locales/ask-read-barrier-copy.mjs';
+import { interactionStopNotice } from '../ui/locales/failure-recovery-copy.mjs';
 import { RESPONSE_CUT_OFF_NOTICE, cutOffPartialFromError, emptyOutputFailureMessage, modelOutputDiagnostics, outputLimitedAnswer, outputLimitNotice, outputWasCutOff } from './model-output-diagnostics.js';
 import { stepLimitUserMessage, terminalGuardUserMessage } from './terminal-messages.js';
 import { buildCustomSkillsPrompt, buildSkillLoaderDefinition, buildSkillToolDefinitions, buildSkillToolRegistry, getEligibleCustomSkills, getEligibleSkillCatalog, normalizeCustomSkills } from './skills.js';
@@ -31038,13 +31039,15 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       this._persist(tabId);
       return { content, status };
     }
+    const stopLocale = this.responseLanguagePolicies.get(tabId)?.framing_locale || runOptions?.locale;
     const finalResponse = recovered
       ? [
-        'I could not complete the browser action because it became stuck repeating an interaction. The recovered result below is chat-only; do not assume it was saved, submitted, or sent.',
+        interactionStopNotice(stopLocale, 'recovered',
+          'I could not complete the browser action because it became stuck repeating an interaction. The recovered result below is chat-only; do not assume it was saved, submitted, or sent.'),
         '',
         recovered,
       ].join('\n')
-      : stopMessage;
+      : interactionStopNotice(stopLocale, 'stopped', stopMessage);
     messages.push({ role: 'assistant', content: finalResponse });
     onUpdate('text', { content: finalResponse, replace: true });
     if (runOptions?.cloudRun !== true) this._offerFailureRecovery(tabId, {
