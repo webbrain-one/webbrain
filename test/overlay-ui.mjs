@@ -672,6 +672,22 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     assert.deepEqual(errors, []);
   });
 
+  test(`${build}: floating chat adds Crossref links for plain DOI text and skips already linked records`, async t => {
+    const { page, errors, submit, body } = await openInlineChat(t);
+    await submit('/lit self supervised speech recognition');
+    const work = { url: 'https://doi.org/10.5220/0012396300003654', title: 'Speech recognition', index: 'Crossref', access: 'metadata-only' };
+    const cited = 'https://doi.org/10.1109/Access.2022.3225198';
+    const sources = [work, { ...work, url: cited }, { ...work, url: 'https://openalex.org/W123' },
+      { ...work, url: 'https://doi.org/10.1109/extra', access: 'abstract-only' }];
+    const content = 'Speech recognition – DOI 10.5220/0012396300003654 and [other work](' + cited + ')';
+    await page.evaluate(reply => window.finish(reply), { ok: true, content, sources });
+    await page.clock.runFor(32);
+    assert.match(await body(), /Crossref references \(1\)/);
+    assert.doesNotMatch(await body(), /OpenAlex references|Public sources opened/);
+    assert.deepEqual(await page.evaluate(() => [...window.overlayRoot.querySelectorAll('.wb-research-sources a')].map(a => a.href)), [work.url]);
+    assert.deepEqual(errors, []);
+  });
+
   test(`${build}: floating citations keep title labels but show the exact DOI from a matching OpenAlex target`, async t => {
     const { page, errors, submit } = await openInlineChat(t);
     await submit('/lit vision transformers');

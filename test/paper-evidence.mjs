@@ -92,6 +92,21 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(reader.nextUrl, '');
   });
 
+  test(build + ' highlights the cited claim in prose without discarding other context', () => {
+    const sentence = 'The Raven method [42] outperformed Finch on recall.';
+    const text = 'Our method uses Breeze [9]. ' + sentence + ' We compare our method with Gale [7].';
+    const input = pdf([text, reference]);
+    const reader = createPaperReader(tabUrl, { id: 'paper-verify' });
+    const first = reader.project('read_pdf', input);
+    assert.equal(first.citedSentence, sentence);
+    assert.equal(first.claimContext.text, text);
+    assert.equal(reader.project('read_pdf', source).citedSentence, sentence);
+    const ambiguous = createPaperReader(tabUrl, { id: 'paper-verify' });
+    assert.equal(ambiguous.project('read_pdf', pdf([text + ' ' + sentence, reference])).citedSentence, undefined);
+    const selected = createPaperReader(tabUrl, { id: 'paper-verify', focus: 'Raven [42]' });
+    assert.equal(selected.project('read_pdf', input).citedSentence, undefined);
+  });
+
   test(build + ' uses the selection or a cited claim, and preserves direct-reader page numbers', () => {
     for (const selected of [focus, '']) {
       const reader = createPaperReader(pdfUrl + '.pdf#page=1', { id: 'paper-verify' });
@@ -227,6 +242,13 @@ for (const build of ['chrome', 'firefox']) {
       { label: 'results prose', page: 5, text: input.pages[2] },
     ]);
     assert.equal(result.possibleDiscrepancies, undefined);
+  });
+
+  test(build + ' summary cites only excerpt locations with the normalized version URL', () => {
+    const reader = createPaperReader(tabUrl, { id: 'summarize-paper' });
+    const input = pdf(['Abstract We measured recall.', 'No selected passage.', 'Conclusion We need more data.']);
+    const result = reader.project('read_pdf', input);
+    assert.equal(result.sourceLine, pdfUrl + ' — partial (PDF excerpts only), abstract p. 1, conclusion p. 3');
   });
 
   test(build + ' summary pairs differing measurements as evidence without deciding the verdict', () => {

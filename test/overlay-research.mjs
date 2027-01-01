@@ -130,6 +130,20 @@ for (const build of ['chrome', 'firefox']) {
     }
   });
 
+  test(build + ' literature retains Crossref metadata after an OpenAlex rate limit and a retry', async () => {
+    const f = fixture({ fail: true });
+    const running = f.runs.run(request('/lit self supervised speech recognition'), sender);
+    const work = { url: 'https://doi.org/10.5220/0012396300003654', title: 'Speech recognition', access: 'metadata-only' };
+    const read = data => f.runs.update(7, 'initial', 'tool_result', { name: 'fetch_url', ...data });
+    read({ result: { status: 429, success: false }, openAlex: [work] });
+    read({ result: { success: true }, crossref: [work, work, { ...work, url: 'https://openalex.org/W1' },
+      { ...work, url: 'https://doi.org/10.1122/else', access: 'abstract-only' }] });
+    const expected = [{ ...work, index: 'Crossref' }];
+    assert.deepEqual((await running).sources, expected);
+    assert.deepEqual((await f.runs.run(retry, sender)).sources, expected);
+    assert.deepEqual(f.states.get(7).turns.at(-1).sources, expected);
+  });
+
   test(build + ' literature uses web-only Ask for the original draft and a recovery with no page data or new authority', async () => {
     const f = fixture({ fail: true });
     const text = '/lit --author Kai Han';

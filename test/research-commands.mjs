@@ -65,8 +65,10 @@ test('paper commands reuse read-only actions and the exact paper version without
   const summary = paper('', '', 'https://arxiv.org/abs/1706.03762v7');
   assert.match(summary.prompt, /Cite each result inline with its PDF page/);
   assert.match(summary.prompt, /Omit tool names and reading steps/);
-  assert.match(summary.prompt, /partial \(PDF excerpts only\), pp\./);
-  assert.doesNotMatch(summary.prompt, /continuationArgs|full[- ]text/i);
+  assert.match(summary.prompt, /sourceLine verbatim/);
+  assert.match(summary.prompt, /Keep each section and page separate/);
+  assert.match(paper('verify').prompt, /verify only the claim in that sentence/);
+  assert.doesNotMatch(summary.prompt, /continuationArgs|full[- ]text|\[version\]/i);
   assert.match(paper('replicate').prompt, /checklist/);
   assert.match(paper('replicate').prompt, /Do not run code/);
   assert.match(paper('review', 'sample size').prompt, /sample size/);
@@ -151,6 +153,8 @@ test('literature search stays independent of the active tab and bounds each kind
     assert.match(action.prompt, /\[exact title\]\(exact DOI URL\)/);
     assert.match(action.prompt, /abstract_excerpt abstract-only/);
     assert.match(action.prompt, /metadata-only leads citation-only/);
+    assert.match(action.prompt, /HTTP 429\), switch directly to https:\/\/api\.crossref\.org/);
+    assert.match(action.prompt, /For Crossref results, link each exact title to the supplied DOI URL/);
     assert.match(action.prompt, /Never guess dates/);
     assert.match(action.prompt, /year and DOI against the SAME record/);
     assert.match(action.prompt, /verify once at https:\/\/api\.openalex\.org\/works\/<W-id>/);
