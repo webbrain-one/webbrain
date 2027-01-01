@@ -1,8 +1,13 @@
 {
   "redirects": [
     {
+      "source": "/os/download/murshid-os-0.1-:file",
+      "destination": "https://github.com/murshid-one/os/releases/download/v0.1.0-preview.1/murshid-os-0.1-:file",
+      "permanent": false
+    },
+    {
       "source": "/os/download/:file",
-      "destination": "https://github.com/esokullu/murshid-os/releases/download/v0.1.0-preview.1/:file",
+      "destination": "https://github.com/murshid-one/os/releases/download/v0.2.3/:file",
       "permanent": false
     }
   ],
