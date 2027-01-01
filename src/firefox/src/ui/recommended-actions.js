@@ -1028,8 +1028,9 @@ export function paperActionForCommand(url, id) {
     action.prompt = 'First identify the document from the tab. Keep unpublished names, private URLs and draft text out of remote searches. ' + action.prompt;
   }
   if (useExcerpts && id === 'summarize-paper') {
-    action.prompt += ' Link directly to the version read. For PDF excerpts, end with this source line, filling in the version and actual pages used: ' +
-      '"[version](PDF URL) — partial (PDF excerpts only), pp. …". For abstract-only or metadata access, say so. Flag missing evidence. Never invent details.';
+    action.prompt += ' Link directly to the version read. For supplied PDF excerpts, copy the reader’s sourceLine verbatim as the final line when present. ' +
+      'Keep each section and page separate. Never turn skipped pages into a continuous range. ' +
+      'For abstract-only or metadata access, say so. Flag missing evidence. Never invent details.';
   } else if (!action.group) action.prompt += ' ' + RESEARCH_EVIDENCE;
   return withSourceQuotes(action);
 }
