@@ -1,0 +1,1103 @@
+{
+  "lang": "id",
+  "dir": "ltr",
+  "locale": "id_ID",
+  "strings": {
+    "meta.title": {
+      "en": "Murshid — A dual-engine, AI-native browser",
+      "id": "Murshid — Browser AI-native dengan dua mesin"
+    },
+    "meta.description": {
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "id": "Jelajahi di Chromium atau Blood Browser. Pilih situs mana yang dapat dibaca WebBrain dengan sesi Chromium Anda."
+    },
+    "meta.og.title": {
+      "en": "Murshid — A dual-engine, AI-native browser",
+      "id": "Murshid — Browser AI-native dengan dua mesin"
+    },
+    "meta.og.description": {
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "id": "Jelajahi di Chromium atau Blood Browser. Pilih situs mana yang dapat dibaca WebBrain dengan sesi Chromium Anda."
+    },
+    "nav.skip": {
+      "en": "Skip to content",
+      "id": "Lewati ke konten"
+    },
+    "nav.home": {
+      "en": "Murshid home",
+      "id": "Beranda Murshid"
+    },
+    "nav.badge.title": {
+      "en": "Murshid is a development preview",
+      "id": "Murshid adalah pratinjau pengembangan"
+    },
+    "nav.badge": {
+      "en": "Dev Preview",
+      "id": "Pratinjau Dev"
+    },
+    "nav.arc": {
+      "en": "For Arc users",
+      "id": "Untuk pengguna Arc"
+    },
+    "nav.docs": {
+      "en": "Docs",
+      "id": "Docs"
+    },
+    "nav.os": {
+      "en": "Murshid OS",
+      "id": "Murshid OS"
+    },
+    "nav.github": {
+      "en": "Murshid on GitHub",
+      "id": "Murshid di GitHub"
+    },
+    "nav.get": {
+      "en": "Get Murshid",
+      "id": "Dapatkan Murshid"
+    },
+    "lang.label": {
+      "en": "Language: English",
+      "id": "Bahasa: Inggris"
+    },
+    "hue.label": {
+      "en": "Show the top in red",
+      "id": "Tampilkan bagian atas dalam warna merah"
+    },
+    "hue.to-red": {
+      "en": "Make the top red",
+      "id": "Jadikan bagian atas merah"
+    },
+    "hue.to-yellow": {
+      "en": "Make the top yellow",
+      "id": "Jadikan bagian atas kuning"
+    },
+    "hero.title": {
+      "en": "A dual-engine,<br>AI-native<br>browser.",
+      "id": "Browser dua mesin,<br>AI-native<br>."
+    },
+    "hero.lede": {
+      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>.",
+      "id": "Terus membaca di <strong>Chromium</strong> sambil WebBrain memeriksa sumber lain di <strong>Blood Browser</strong>."
+    },
+    "hero.get.win": {
+      "en": "Download for Windows",
+      "id": "Unduh untuk Windows"
+    },
+    "hero.get.mac": {
+      "en": "Download for macOS",
+      "id": "Unduh untuk macOS"
+    },
+    "hero.get.linux": {
+      "en": "Download for Linux",
+      "id": "Unduh untuk Linux"
+    },
+    "hero.get": {
+      "en": "Get Murshid",
+      "id": "Dapatkan Murshid"
+    },
+    "hero.meet": {
+      "en": "How the engines work",
+      "id": "Cara kerja mesin-mesin tersebut"
+    },
+    "engines.preview": {
+      "en": "Blood is included on Apple Silicon with macOS 15+ and on Linux x64 with Bubblewrap.",
+      "id": "Blood disertakan pada Apple Silicon dengan macOS 15+ dan pada Linux x64 dengan Bubblewrap."
+    },
+    "hero.arcLink": {
+      "en": "Switching from Arc?",
+      "id": "Berpindah dari Arc?"
+    },
+    "hero.mcpLink": {
+      "en": "Local MCP for agents",
+      "id": "MCP lokal untuk agen"
+    },
+    "hero.alt": {
+      "en": "An Ottoman scholar in a white turban, his head on his hand, reading the Quran: a halftone after Osman Hamdi Bey's painting of 1902.",
+      "id": "Seorang sarjana Ottoman berturban putih, kepalanya bersandar di tangan, membaca Al-Qur'an: reproduksi halftone setelah lukisan Osman Hamdi Bey tahun 1902."
+    },
+    "hero.caption": {
+      "en": "Mürşid · the guide",
+      "id": "Mürşid · sang pemandu"
+    },
+    "shot.title": {
+      "en": "Murshid at work",
+      "id": "Murshid sedang bekerja"
+    },
+    "shot.bloodDetail": {
+      "en": "With session sharing, WebBrain can use your Chromium sign-in on sites you choose. You can also browse as a guest.",
+      "id": "Dengan berbagi sesi, WebBrain dapat memakai login Chromium Anda di situs yang Anda pilih. Anda juga dapat menjelajah sebagai tamu."
+    },
+    "shot.blood": {
+      "en": "Blood",
+      "id": "Blood"
+    },
+    "shot.usageDetail": {
+      "en": "Open the gauge to see how much of each AI plan is left and when its limits reset.",
+      "id": "Buka pengukur untuk melihat sisa setiap rencana AI dan kapan batasnya direset."
+    },
+    "shot.usage": {
+      "en": "Subscriptions",
+      "id": "Langganan"
+    },
+    "shot.profilesDetail": {
+      "en": "Keep work and personal tabs, history and sign-ins separate.",
+      "id": "Pisahkan tab, riwayat, dan login pekerjaan dan pribadi."
+    },
+    "shot.profiles": {
+      "en": "Profiles",
+      "id": "Profil"
+    },
+    "shot.play": {
+      "en": "Play tour",
+      "id": "Putar tur"
+    },
+    "shot.pause": {
+      "en": "Pause tour",
+      "id": "Jeda tur"
+    },
+    "shot.alt": {
+      "en": "Murshid shows Wikipedia’s Mevlevi Order article beside a WebBrain summary. The toolbar shows Blood, 72% remaining and the Research profile.",
+      "id": "Murshid menampilkan artikel Wikipedia tentang Ordo Mevlevi di samping ringkasan WebBrain. Toolbar menampilkan Blood, sisa 72%, dan profil Research."
+    },
+    "shot.close": {
+      "en": "Show full screenshot",
+      "id": "Tampilkan tangkapan layar penuh"
+    },
+    "shot.caption": {
+      "en": "Murshid on macOS with a sample profile, usage data and WebBrain summary.",
+      "id": "Murshid di macOS dengan profil contoh, data penggunaan, dan ringkasan WebBrain."
+    },
+    "carries.eyebrow": {
+      "en": "What the guide carries",
+      "id": "Yang dibawa sang pemandu"
+    },
+    "carries.title": {
+      "en": "Check the source.<br><em>Keep your place.</em>",
+      "id": "Periksa sumbernya.<br><em>Tetap di tempat Anda.</em>"
+    },
+    "carries.lede": {
+      "en": "Reading a news story in Chromium? Ask WebBrain to check a figure against the original report. Blood Browser can read it on a public site you approve while you stay on the article.",
+      "id": "Sedang membaca berita di Chromium? Minta WebBrain memeriksa angka terhadap laporan asli. Blood Browser dapat membacanya di situs publik yang Anda setujui sementara Anda tetap di artikel."
+    },
+    "card1.num": {
+      "en": "#1 Browse",
+      "id": "#1 Jelajahi"
+    },
+    "card1.title": {
+      "en": "Tabs your way",
+      "id": "Tab sesuai keinginan Anda"
+    },
+    "card1.text": {
+      "en": "Keep tabs across the top or move them to the side. Group related pages and pick up where you left off.",
+      "id": "Simpan tab di bagian atas atau pindahkan ke samping. Kelompokkan halaman terkait dan lanjutkan dari tempat Anda berhenti."
+    },
+    "card2.num": {
+      "en": "#2 Ask &amp; act",
+      "id": "#2 Tanya &amp; bertindak"
+    },
+    "card2.title": {
+      "en": "Get help on any page",
+      "id": "Dapatkan bantuan di halaman apa pun"
+    },
+    "card2.text": {
+      "en": "Ask WebBrain to summarize a PDF or fill out a form. Watch it work and stop it with one click.",
+      "id": "Minta WebBrain meringkas PDF atau mengisi formulir. Saksikan saat bekerja dan hentikan dengan satu klik."
+    },
+    "card3.num": {
+      "en": "#3 Subscriptions",
+      "id": "#3 Langganan"
+    },
+    "card3.title": {
+      "en": "Use your existing AI plan",
+      "id": "Gunakan rencana AI yang sudah Anda punya"
+    },
+    "card3.text": {
+      "en": "Sign in to ChatGPT, Claude or Gemini through WebBrain Companion. The toolbar shows how much of your plan is left.",
+      "id": "Masuk ke ChatGPT, Claude, atau Gemini melalui WebBrain Companion. Toolbar menampilkan sisa rencana Anda."
+    },
+    "card4.num": {
+      "en": "#4 Command bar",
+      "id": "#4 Bilah perintah"
+    },
+    "card4.title": {
+      "en": "Find that tab again",
+      "id": "Temukan tab itu lagi"
+    },
+    "card4.text": {
+      "en": "Type a few words to find an open tab, search the web or ask WebBrain a question.",
+      "id": "Ketik beberapa kata untuk menemukan tab terbuka, mencari web, atau mengajukan pertanyaan ke WebBrain."
+    },
+    "card5.num": {
+      "en": "#5 Local AI",
+      "id": "#5 AI lokal"
+    },
+    "card5.title": {
+      "en": "Run AI on your computer",
+      "id": "Jalankan AI di komputer Anda"
+    },
+    "card5.text": {
+      "en": "WebBrain Companion checks your computer’s memory and helps you install a model that fits.",
+      "id": "WebBrain Companion memeriksa memori komputer Anda dan membantu Anda memasang model yang cocok."
+    },
+    "card6.num": {
+      "en": "#6 Open source",
+      "id": "#6 Sumber terbuka"
+    },
+    "card6.title": {
+      "en": "See how Murshid works",
+      "id": "Lihat cara Murshid bekerja"
+    },
+    "card6.text": {
+      "en": "Read the code to see how Murshid handles your data. It sends no usage reports.",
+      "id": "Baca kodenya untuk melihat cara Murshid menangani data Anda. Ia tidak mengirim laporan penggunaan."
+    },
+    "card7.num": {
+      "en": "#7 Arc mode",
+      "id": "#7 Mode Arc"
+    },
+    "card7.title": {
+      "en": "A space for each project",
+      "id": "Satu ruang untuk setiap proyek"
+    },
+    "card7.text": {
+      "en": "Give each project its own color and tabs. Collect notes, links and sketches on one board.",
+      "id": "Berikan setiap proyek warna dan tab sendiri. Kumpulkan catatan, tautan, dan sketsa di satu papan."
+    },
+    "card7.link": {
+      "en": "Welcome, Arc users →",
+      "id": "Selamat datang, pengguna Arc →"
+    },
+    "card8.num": {
+      "en": "#8 Protection",
+      "id": "#8 Perlindungan"
+    },
+    "card8.title": {
+      "en": "A quieter web",
+      "id": "Web yang lebih tenang"
+    },
+    "card8.text": {
+      "en": "Murshid blocks ads and trackers. It can also pause tabs you’re not using to free up memory.",
+      "id": "Murshid memblokir iklan dan pelacak. Ia juga dapat menjeda tab yang tidak Anda gunakan untuk mengosongkan memori."
+    },
+    "card9.num": {
+      "en": "#9 For developers",
+      "id": "#9 Untuk pengembang"
+    },
+    "card9.title": {
+      "en": "Connect your coding tools",
+      "id": "Hubungkan alat coding Anda"
+    },
+    "card9.text": {
+      "en": "You decide whether tools like Claude Code or Cursor can read and click through your pages. Private tabs stay off limits.",
+      "id": "Anda yang memutuskan apakah alat seperti Claude Code atau Cursor dapat membaca dan mengklik melalui halaman Anda. Tab pribadi tetap tidak boleh diakses."
+    },
+    "card9.link": {
+      "en": "Set up MCP →",
+      "id": "Atur MCP →"
+    },
+    "way.eyebrow": {
+      "en": "The way",
+      "id": "Jalan yang ditempuh"
+    },
+    "way.title": {
+      "en": "The seeker asks.<br>The guide shows.<br><em>Then you walk together.</em>",
+      "id": "Pencari bertanya.<br>Pemandu menunjukkan.<br><em>Lalu Anda berjalan bersama.</em>"
+    },
+    "way.step1.num": {
+      "en": "I",
+      "id": "I"
+    },
+    "way.step1.title": {
+      "en": "Ask",
+      "id": "Tanya"
+    },
+    "way.step1.text": {
+      "en": "Ask about the page in front of you. WebBrain reads it — text, tables, forms, PDFs, even what is only on screen — and answers beside it.",
+      "id": "Tanyakan tentang halaman di depan Anda. WebBrain membacanya — teks, tabel, formulir, PDF, bahkan yang hanya di layar — dan menjawab di sampingnya."
+    },
+    "way.step2.num": {
+      "en": "II",
+      "id": "II"
+    },
+    "way.step2.title": {
+      "en": "See the plan",
+      "id": "Lihat rencana"
+    },
+    "way.step2.text": {
+      "en": "For anything that clicks or types, Plan before Act lays out the steps first. Approve them, change them, or stop.",
+      "id": "Untuk apa pun yang mengklik atau mengetik, Plan before Act menampilkan langkah-langkahnya terlebih dahulu. Setujui, ubah, atau hentikan."
+    },
+    "way.step3.num": {
+      "en": "III",
+      "id": "III"
+    },
+    "way.step3.title": {
+      "en": "Walk",
+      "id": "Berjalan"
+    },
+    "way.step3.text": {
+      "en": "Then it works in your real tabs, with your real sign-ins. Every move is visible, and you can take the wheel at any moment.",
+      "id": "Lalu ia bekerja di tab nyata Anda, dengan login nyata Anda. Setiap gerakan terlihat, dan Anda dapat mengambil kendali kapan pun."
+    },
+    "tray.eyebrow": {
+      "en": "In the system tray",
+      "id": "Di system tray"
+    },
+    "tray.title": {
+      "en": "The plans you already pay for,<br><em>poured for WebBrain.</em>",
+      "id": "Rencana yang sudah Anda bayar,<br><em>disalurkan untuk WebBrain.</em>"
+    },
+    "tray.text": {
+      "en": "Murshid starts WebBrain Companion when it starts. Sign in once in the small tray app, and your subscriptions become one local endpoint that only this computer can reach, with a glance at how much of each plan is left.",
+      "id": "Murshid memulai WebBrain Companion saat ia dimulai. Masuk sekali di aplikasi tray kecil, dan langganan Anda menjadi satu endpoint lokal yang hanya dapat dijangkau komputer ini, dengan sekilas sisa setiap rencana."
+    },
+    "tray.providers": {
+      "en": "Subscriptions the Companion serves",
+      "id": "Langganan yang dilayani Companion"
+    },
+    "tray.local.bonsai": {
+      "en": "Bonsai 2 27B · local",
+      "id": "Bonsai 2 27B · lokal"
+    },
+    "tray.local.d1": {
+      "en": "d1 · local",
+      "id": "d1 · lokal"
+    },
+    "tray.endpoint": {
+      "en": "Companion endpoint",
+      "id": "Endpoint Companion"
+    },
+    "get.eyebrow": {
+      "en": "Get Murshid",
+      "id": "Dapatkan Murshid"
+    },
+    "get.title": {
+      "en": "Take the guide <em>with you.</em>",
+      "id": "Bawa sang pemandu <em>bersama Anda.</em>"
+    },
+    "get.lede": {
+      "en": "Murshid is a development preview. Windows, macOS and Linux have installers with WebBrain Companion included. WebBrain and its new tab page come preinstalled.",
+      "id": "Murshid adalah pratinjau pengembangan. Windows, macOS, dan Linux memiliki installer dengan WebBrain Companion disertakan. WebBrain dan halaman tab baru disediakan terinstal."
+    },
+    "get.yours": {
+      "en": "Your system",
+      "id": "Sistem Anda"
+    },
+    "get.win.req": {
+      "en": "10 and 11, x64. Arm64 runs from source.",
+      "id": "10 dan 11, x64. Arm64 berjalan dari source."
+    },
+    "get.download": {
+      "en": "Download installer",
+      "id": "Unduh installer"
+    },
+    "get.win.status": {
+      "en": "0.2.1 · x64 · 161 MB",
+      "id": "0.2.1 · x64 · 161 MB"
+    },
+    "get.win.fine": {
+      "en": "Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.",
+      "id": "Belum ditandatangani kode, jadi Windows SmartScreen dapat menghalangkannya: pilih <b>More info</b>, lalu <b>Run anyway</b>."
+    },
+    "get.mac.req": {
+      "en": "13 Ventura and later, Apple Silicon and Intel.",
+      "id": "13 Ventura dan lebih baru, Apple Silicon dan Intel."
+    },
+    "get.mac.status": {
+      "en": "0.2.1 · Apple Silicon and Intel · 312 MB",
+      "id": "0.2.1 · Apple Silicon dan Intel · 312 MB"
+    },
+    "get.mac.fine": {
+      "en": "Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.",
+      "id": "Ditandatangani dengan Developer ID. Apple belum menotarisasi aplikasi ini. Jika macOS menghalanginya, buka <b>System Settings &gt; Privacy &amp; Security</b> dan pilih <b>Open Anyway</b>."
+    },
+    "get.linux.req": {
+      "en": "x64. Arm64 runs from source.",
+      "id": "x64. Arm64 berjalan dari source."
+    },
+    "get.linux.status": {
+      "en": "0.2.1 · x64 · 198 MB · 157 MB",
+      "id": "0.2.1 · x64 · 198 MB · 157 MB"
+    },
+    "get.linux.fine": {
+      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.2.1-linux-amd64.deb</code>",
+      "id": "AppImage: buat dapat dieksekusi dan jalankan. Di Debian atau Ubuntu: <code>sudo apt install ./Murshid-0.2.1-linux-amd64.deb</code>"
+    },
+    "get.checksums": {
+      "en": "SHA-256 checksums",
+      "id": "Checksum SHA-256"
+    },
+    "get.source": {
+      "en": "Source on GitHub",
+      "id": "Source di GitHub"
+    },
+    "hero.terminal.system": {
+      "en": "Your system",
+      "id": "Sistem Anda"
+    },
+    "hero.terminal.label": {
+      "en": "Run from source",
+      "id": "Jalankan dari source"
+    },
+    "hero.terminal.fast": {
+      "en": "Exclude binaries",
+      "id": "Kecualikan binary"
+    },
+    "hero.terminal.copy": {
+      "en": "Copy commands",
+      "id": "Salin perintah"
+    },
+    "hero.terminal.copied": {
+      "en": "Copied",
+      "id": "Disalin"
+    },
+    "hero.terminal.note": {
+      "en": "Only the latest commit, and only <code>apps/murshid/</code> and the WebBrain extension it loads: no history, release zips, videos or test fixtures.",
+      "id": "Hanya commit terbaru, dan hanya <code>apps/murshid/</code> serta ekstensi WebBrain yang dimuatnya: tanpa riwayat, zip rilis, video, atau fixture pengujian."
+    },
+    "privacy.eyebrow": {
+      "en": "Privacy, thoughtfully",
+      "id": "Privasi, dengan pertimbangan"
+    },
+    "privacy.title": {
+      "en": "Private<br><em>where it matters.</em>",
+      "id": "Privat<br><em>di mana penting.</em>"
+    },
+    "privacy.text": {
+      "en": "Murshid keeps your history, Spaces, Boosts and permissions in your local profile. Incognito pages stay out of your history. Files you download stay on your device. WebBrain is off in Incognito.",
+      "id": "Murshid menyimpan riwayat, Spaces, Boosts, dan izin Anda di profil lokal. Halaman Incognito tetap di luar riwayat Anda. File yang Anda unduh tetap di perangkat Anda. WebBrain mati di Incognito."
+    },
+    "footer.nav": {
+      "en": "Footer",
+      "id": "Footer"
+    },
+    "footer.arc": {
+      "en": "For Arc users",
+      "id": "Untuk pengguna Arc"
+    },
+    "footer.docs": {
+      "en": "Docs &amp; MCP",
+      "id": "Docs &amp; MCP"
+    },
+    "footer.os": {
+      "en": "Murshid OS",
+      "id": "Murshid OS"
+    },
+    "footer.privacy": {
+      "en": "Privacy",
+      "id": "Privasi"
+    },
+    "footer.credits": {
+      "en": "GPL-3.0-or-later · Fonts under the SIL Open Font License · <span>Pictures after public-domain works: Osman Hamdi Bey's <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) and <i>Public Scribe</i> (1910); a Mevlevi dervish of the Vanmour series (1700–37); and photographs of Mevlevi dervishes in Constantinople, about 1870–1910, one by Sébah &amp; Joaillier. The dervish and the photographs are in the Rijksmuseum. Privacy illustration: Osman Hamdi Bey's <i>Young Woman Reading</i>, via Artvee.</span>",
+      "id": "GPL-3.0-or-later · Font di bawah SIL Open Font License · <span>Gambar berdasarkan karya public-domain: <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906), dan <i>Public Scribe</i> (1910) karya Osman Hamdi Bey; seorang dervis Mevlevi dari seri Vanmour (1700–37); dan foto-foto dervis Mevlevi di Konstantinopel, sekitar 1870–1910, salah satunya karya Sébah &amp; Joaillier. Dervis dan foto-foto tersebut ada di Rijksmuseum. Ilustrasi privasi: <i>Young Woman Reading</i> karya Osman Hamdi Bey, via Artvee.</span>"
+    },
+    "arc.meta.title": {
+      "en": "Murshid for Arc users — Spaces, Command Bar &amp; Boosts, open source",
+      "id": "Murshid untuk pengguna Arc — Spaces, Command Bar &amp; Boosts, sumber terbuka"
+    },
+    "arc.meta.description": {
+      "en": "Missing desktop Arc? Murshid brings Spaces, Favorites, Pinned folders, 24-hour Auto-Archive, Boosts, Easels, Peek, and ⌘T with WebBrain AI to Windows, macOS and Linux — open source.",
+      "id": "Rindu Arc desktop? Murshid menghadirkan Spaces, Favorites, folder Pinned, 24-hour Auto-Archive, Boosts, Easels, Peek, dan ⌘T dengan WebBrain AI ke Windows, macOS, dan Linux — sumber terbuka."
+    },
+    "arc.meta.og.title": {
+      "en": "Murshid for Arc users — keep the workflow, open source",
+      "id": "Murshid untuk pengguna Arc — pertahankan workflow, sumber terbuka"
+    },
+    "arc.meta.og.description": {
+      "en": "Spaces, Pinned Folders, 24h Auto-Archive, Peek, Boosts, Easels, and WebBrain inside ⌘T — on macOS, Windows and Linux.",
+      "id": "Spaces, Pinned Folders, 24h Auto-Archive, Peek, Boosts, Easels, dan WebBrain di dalam ⌘T — di macOS, Windows, dan Linux."
+    },
+    "arc.hero.eyebrow": {
+      "en": "Welcome, Arc users",
+      "id": "Selamat datang, pengguna Arc"
+    },
+    "arc.hero.title": {
+      "en": "Keep the Arc workflow,<br><em>open &amp; alive.</em>",
+      "id": "Pertahankan workflow Arc,<br><em>terbuka &amp; hidup.</em>"
+    },
+    "arc.hero.lede": {
+      "en": "Arc showed what a browser could feel like — vertical spaces, pinned home tabs, command bar, Boosts and Easels — then moved away from desktop. Murshid brings that calm, spatial workspace to <strong>macOS, Windows and Linux</strong> under <strong>GPL-3.0</strong>, with the WebBrain agent woven straight into <code>⌘T</code>.",
+      "id": "Arc menunjukkan seperti apa rasa browser — ruang vertikal, tab beranda yang disematkan, command bar, Boosts, dan Easels — lalu menjauh dari desktop. Murshid menghadirkan ruang kerja yang tenang dan spasial itu ke <strong>macOS, Windows, dan Linux</strong> di bawah <strong>GPL-3.0</strong>, dengan agen WebBrain terjalin langsung ke <code>⌘T</code>."
+    },
+    "arc.hero.cta": {
+      "en": "Download Murshid",
+      "id": "Unduh Murshid"
+    },
+    "arc.hero.docs": {
+      "en": "Read Docs &amp; MCP",
+      "id": "Baca Docs &amp; MCP"
+    },
+    "arc.hero.shotAlt": {
+      "en": "Murshid in Arc Sidebar mode with Work Space, Favorites, Pinned Reading List folder, Today tabs, and ⌘T Command Bar invoking @summarize with Ask WebBrain and Run Agent.",
+      "id": "Murshid dalam mode Arc Sidebar dengan Work Space, Favorites, folder Pinned Reading List, tab Today, dan ⌘T Command Bar yang memanggil @summarize dengan Ask WebBrain dan Run Agent."
+    },
+    "arc.hero.caption": {
+      "en": "⌘T in Arc mode · Spaces, Pinned Folders &amp; Ask WebBrain",
+      "id": "⌘T dalam mode Arc · Spaces, Pinned Folders &amp; Ask WebBrain"
+    },
+    "arc.compare.eyebrow": {
+      "en": "No dogma",
+      "id": "Tanpa dogma"
+    },
+    "arc.compare.title": {
+      "en": "Two layouts.<br><em>One click apart.</em>",
+      "id": "Dua tata letak.<br><em>Satu klik saja.</em>"
+    },
+    "arc.compare.lede": {
+      "en": "Not everyone sitting at your computer wants a vertical sidebar. Murshid asks your preference on first launch, and switches cleanly between Classical Chrome and Arc Sidebar without closing your tabs.",
+      "id": "Tidak semua orang di depan komputer menginginkan sidebar vertikal. Murshid meminta preferensi Anda pada peluncuran pertama, dan beralih dengan bersih antara Classical Chrome dan Arc Sidebar tanpa menutup tab Anda."
+    },
+    "arc.compare.chrome.title": {
+      "en": "Classical Chrome",
+      "id": "Classical Chrome"
+    },
+    "arc.compare.chrome.text": {
+      "en": "Familiar horizontal tab strip with drag reorder, colored tab groups, mute/pin actions, and maximum vertical height for websites.",
+      "id": "Baris tab horizontal yang familiar dengan pengurutan seret, grup tab berwarna, aksi mute/pin, dan tinggi vertikal maksimum untuk situs web."
+    },
+    "arc.compare.chrome.alt": {
+      "en": "Murshid running in Classical Chrome mode with horizontal tabs, a colored Docs tab group, omnibox toolbar icons, WebBrain pill, and documentation viewport.",
+      "id": "Murshid berjalan dalam mode Classical Chrome dengan tab horizontal, grup tab Docs berwarna, ikon toolbar omnibox, pil WebBrain, dan viewport dokumentasi."
+    },
+    "arc.compare.arc.title": {
+      "en": "Arc Sidebar",
+      "id": "Arc Sidebar"
+    },
+    "arc.compare.arc.text": {
+      "en": "Resizable left (or RTL right) sidebar holding Spaces, Favorites, Pinned URLs &amp; Folders, Today tabs with 24h auto-archive, and a <code>⌘T</code> command bar.",
+      "id": "Sidebar kiri (atau kanan RTL) yang dapat diubah ukurannya berisi Spaces, Favorites, URL &amp; Folder Pinned, tab Today dengan auto-archive 24 jam, dan command bar <code>⌘T</code>."
+    },
+    "arc.compare.arc.alt": {
+      "en": "Murshid running in Arc Sidebar mode showing Work, Personal and Research Spaces, Favorites grid, Reading List pinned folder, Today tab group, and Archive button.",
+      "id": "Murshid berjalan dalam mode Arc Sidebar menampilkan Space Work, Personal, dan Research, grid Favorites, folder pinned Reading List, grup tab Today, dan tombol Archive."
+    },
+    "arc.features.eyebrow": {
+      "en": "What moves over",
+      "id": "Yang berpindah"
+    },
+    "arc.features.title": {
+      "en": "Everything you loved about Arc,<br><em>plus a local agent.</em>",
+      "id": "Semua yang Anda sukai dari Arc,<br><em>plus agen lokal.</em>"
+    },
+    "arc.features.lede": {
+      "en": "Built straight into Electron &amp; Chromium so tabs stay fast, local, and scriptable.",
+      "id": "Dibangun langsung ke Electron &amp; Chromium agar tab tetap cepat, lokal, dan dapat discript."
+    },
+    "arc.f1.num": {
+      "en": "01 · Sidebar",
+      "id": "01 · Sidebar"
+    },
+    "arc.f1.title": {
+      "en": "Spaces, Favorites &amp; Folders",
+      "id": "Spaces, Favorites &amp; Folders"
+    },
+    "arc.f1.text": {
+      "en": "Separate Work, Personal and Research with icon accents, shared Favorites, collapsible folders, and Pinned tabs that keep their home URL.",
+      "id": "Pisahkan Work, Personal, dan Research dengan aksen ikon, Favorites bersama, folder yang dapat dilipat, dan tab Pinned yang mempertahankan URL beranda mereka."
+    },
+    "arc.f2.num": {
+      "en": "02 · Hygiene",
+      "id": "02 · Hygiene"
+    },
+    "arc.f2.title": {
+      "en": "Today tabs &amp; 24h Auto-Archive",
+      "id": "Tab Today &amp; 24h Auto-Archive"
+    },
+    "arc.f2.text": {
+      "en": "Unpinned tabs idle for 24 hours drift neatly into a searchable Archive drawer — while active, media, form-dirty and agent tabs stay safe.",
+      "id": "Tab yang tidak disematkan dan idle selama 24 jam bergeser rapi ke laci Archive yang dapat dicari — sementara tab aktif, media, form-dirty, dan agen tetap aman."
+    },
+    "arc.f3.num": {
+      "en": "03 · ⌘T + AI",
+      "id": "03 · ⌘T + AI"
+    },
+    "arc.f3.title": {
+      "en": "Command Bar that runs WebBrain",
+      "id": "Command Bar yang menjalankan WebBrain"
+    },
+    "arc.f3.text": {
+      "en": "<code>⌘T</code> opens a launcher for open tabs (<code>%</code>), actions (<code>&gt;</code>) and Site Search (<code>Tab</code>) — plus <code>@</code>, <code>?</code> and <code>/act</code> to ask or drive your page with WebBrain.",
+      "id": "<code>⌘T</code> membuka launcher untuk tab terbuka (<code>%</code>), aksi (<code>&gt;</code>), dan Site Search (<code>Tab</code>) — plus <code>@</code>, <code>?</code>, dan <code>/act</code> untuk bertanya atau mengendalikan halaman Anda dengan WebBrain."
+    },
+    "arc.f4.num": {
+      "en": "04 · Quick look",
+      "id": "04 · Quick look"
+    },
+    "arc.f4.title": {
+      "en": "Peek previews on Shift+Click",
+      "id": "Pratinjau Peek dengan Shift+Click"
+    },
+    "arc.f4.text": {
+      "en": "Glance at links inside a centered floating overlay without dirtying your tab stack. Press <code>Esc</code> to drop it or <code>Cmd/Ctrl+O</code> to promote to a real tab.",
+      "id": "Sekilas melihat tautan di overlay melayang yang terpusat tanpa mengotori tumpukan tab Anda. Tekan <code>Esc</code> untuk menutupnya atau <code>Cmd/Ctrl+O</code> untuk mempromosikannya menjadi tab nyata."
+    },
+    "arc.f5.num": {
+      "en": "05 · Craft",
+      "id": "05 · Craft"
+    },
+    "arc.f5.title": {
+      "en": "Boosts &amp; Element Zapper",
+      "id": "Boosts &amp; Element Zapper"
+    },
+    "arc.f5.text": {
+      "en": "Write per-host CSS (and optional JS) in <code>murshid://boost</code> or click any irritating banner with the isolated Shadow-DOM zapper to hide it forever.",
+      "id": "Tulis CSS per-host (dan JS opsional) di <code>murshid://boost</code> atau klik banner yang menyebalkan dengan zapper Shadow-DOM terisolasi untuk menyembunyikannya selamanya."
+    },
+    "arc.f6.num": {
+      "en": "06 · Canvas",
+      "id": "06 · Canvas"
+    },
+    "arc.f6.title": {
+      "en": "Easels for thinking",
+      "id": "Easels untuk berpikir"
+    },
+    "arc.f6.text": {
+      "en": "Open <code>murshid://easel</code> directly from the sidebar or <code>&gt;New easel</code> to collect sticky notes, links, screenshots and freehand strokes locally.",
+      "id": "Buka <code>murshid://easel</code> langsung dari sidebar atau <code>&gt;New easel</code> untuk mengumpulkan catatan sticky, tautan, tangkapan layar, dan goresan bebas secara lokal."
+    },
+    "arc.f7.num": {
+      "en": "07 · Memory",
+      "id": "07 · Memory"
+    },
+    "arc.f7.title": {
+      "en": "Sleeping Tabs &amp; Session Restore",
+      "id": "Sleeping Tabs &amp; Session Restore"
+    },
+    "arc.f7.text": {
+      "en": "Background tabs freeze at 30 minutes and discard at 4 hours, while atomic snapshots restore windows, bounds, Spaces and tab groups across restarts.",
+      "id": "Tab latar membeku setelah 30 menit dan dibuang setelah 4 jam, sementara snapshot atomik memulihkan jendela, bounds, Spaces, dan grup tab di seluruh restart."
+    },
+    "arc.f8.num": {
+      "en": "08 · Privacy",
+      "id": "08 · Privasi"
+    },
+    "arc.f8.title": {
+      "en": "Adblock, Strict mode &amp; HTTPS-Only",
+      "id": "Adblock, mode Strict &amp; HTTPS-Only"
+    },
+    "arc.f8.text": {
+      "en": "EasyList, EasyPrivacy, uBlock Unbreak and custom filter lists built in — paired with main-frame HTTPS upgrades, non-modal permission bar and Incognito windows.",
+      "id": "EasyList, EasyPrivacy, uBlock Unbreak, dan daftar filter kustom disertakan — dipasangkan dengan peningkatan HTTPS frame utama, bilah izin non-modal, dan jendela Incognito."
+    },
+    "arc.f9.num": {
+      "en": "09 · Extensible",
+      "id": "09 · Extensible"
+    },
+    "arc.f9.title": {
+      "en": "Local MCP + Your AI Plans",
+      "id": "MCP lokal + Rencana AI Anda"
+    },
+    "arc.f9.text": {
+      "en": "Use Claude, ChatGPT, Gemini or local models via WebBrain Companion, or connect Claude Code / Cursor over an opt-in local socket with one-click Stop.",
+      "id": "Gunakan Claude, ChatGPT, Gemini, atau model lokal melalui WebBrain Companion, atau hubungkan Claude Code / Cursor melalui socket lokal opsional dengan Stop satu klik."
+    },
+    "arc.keys.eyebrow": {
+      "en": "Muscle memory",
+      "id": "Memori otot"
+    },
+    "arc.keys.title": {
+      "en": "The shortcuts <em>already fit.</em>",
+      "id": "Shortcutnya <em>sudah cocok.</em>"
+    },
+    "arc.keys.lede": {
+      "en": "Shortcuts yield to web apps first (like Find and Search in Notion or GitHub) and trigger Murshid only if unhandled.",
+      "id": "Shortcut mengalah ke aplikasi web terlebih dahulu (seperti Find dan Search di Notion atau GitHub) dan memicu Murshid hanya jika tidak ditangani."
+    },
+    "arc.keys.colKey": {
+      "en": "Shortcut",
+      "id": "Shortcut"
+    },
+    "arc.keys.colArc": {
+      "en": "Classic / Arc Action",
+      "id": "Aksi Classic / Arc"
+    },
+    "arc.keys.colExtra": {
+      "en": "In Murshid",
+      "id": "Di Murshid"
+    },
+    "arc.keys.k1.action": {
+      "en": "Command Bar (Arc) / New Tab (Classic)",
+      "id": "Command Bar (Arc) / Tab Baru (Classic)"
+    },
+    "arc.keys.k1.extra": {
+      "en": "Type <code>@</code>, <code>?</code>, <code>/ask</code>, or <code>/act</code> to talk straight to WebBrain.",
+      "id": "Ketik <code>@</code>, <code>?</code>, <code>/ask</code>, atau <code>/act</code> untuk berbicara langsung ke WebBrain."
+    },
+    "arc.keys.k2.action": {
+      "en": "Toggle Arc sidebar",
+      "id": "Aktif/nonaktifkan sidebar Arc"
+    },
+    "arc.keys.k2.extra": {
+      "en": "Yields <code>Mod+S</code> to pages like Google Docs/Notion when they capture Save first.",
+      "id": "Mengalah <code>Mod+S</code> ke halaman seperti Google Docs/Notion saat mereka menangkap Save terlebih dahulu."
+    },
+    "arc.keys.k3.action": {
+      "en": "Focus Command Bar / Omnibox",
+      "id": "Fokus Command Bar / Omnibox"
+    },
+    "arc.keys.k3.extra": {
+      "en": "Yields to in-page command palettes first; focuses Murshid if unhandled.",
+      "id": "Mengalah ke palet perintah dalam halaman terlebih dahulu; fokus Murshid jika tidak ditangani."
+    },
+    "arc.keys.k4.action": {
+      "en": "Open link in Peek",
+      "id": "Buka tautan di Peek"
+    },
+    "arc.keys.k4.extra": {
+      "en": "<kbd>Esc</kbd> closes preview; <kbd>Cmd/Ctrl</kbd> + <kbd>O</kbd> promotes to a full tab.",
+      "id": "<kbd>Esc</kbd> menutup pratinjau; <kbd>Cmd/Ctrl</kbd> + <kbd>O</kbd> mempromosikannya ke tab penuh."
+    },
+    "arc.keys.k5.action": {
+      "en": "Toggle WebBrain Side Panel",
+      "id": "Aktif/nonaktifkan panel samping WebBrain"
+    },
+    "arc.keys.k5.extra": {
+      "en": "Reads pages, PDFs, or screens using your own AI plans or local models.",
+      "id": "Membaca halaman, PDF, atau layar menggunakan rencana AI Anda sendiri atau model lokal."
+    },
+    "arc.keys.k6.action": {
+      "en": "New Incognito Window",
+      "id": "Jendela Incognito baru"
+    },
+    "arc.keys.k6.extra": {
+      "en": "Non-persistent session: zero history written, hidden from WebBrain &amp; MCP agents.",
+      "id": "Sesi non-persisten: riwayat nol ditulis, disembunyikan dari agen WebBrain &amp; MCP."
+    },
+    "arc.honest1.title": {
+      "en": "Cross-platform &amp; GPL-3.0",
+      "id": "Multiplatform &amp; GPL-3.0"
+    },
+    "arc.honest1.text": {
+      "en": "Ships on Windows, macOS and Linux. No mandatory Arc account, no cloud waitlist, and every file stays locally in your profile.",
+      "id": "Tersedia di Windows, macOS, dan Linux. Tanpa akun Arc wajib, tanpa waitlist cloud, dan setiap file tetap lokal di profil Anda."
+    },
+    "arc.honest2.title": {
+      "en": "Transparent on DRM",
+      "id": "Transparan soal DRM"
+    },
+    "arc.honest2.text": {
+      "en": "Unlike closed-source Chrome/macOS wrappers, Murshid avoids platform-only WKWebView hacks; open-source Chromium builds may not play Widevine-encrypted video streams yet.",
+      "id": "Berbeda dengan wrapper Chrome/macOS sumber tertutup, Murshid menghindari hack khusus platform WKWebView; build Chromium sumber terbuka mungkin belum dapat memutar stream video terenkripsi Widevine."
+    },
+    "arc.honest3.title": {
+      "en": "Ready to try?",
+      "id": "Siap mencoba?"
+    },
+    "arc.honest3.link": {
+      "en": "Grab an installer or clone from source →",
+      "id": "Ambil installer atau clone dari source →"
+    },
+    "footer.home": {
+      "en": "Home",
+      "id": "Beranda"
+    },
+    "footer.short": {
+      "en": "GPL-3.0-or-later · A dual-engine, AI-native browser",
+      "id": "GPL-3.0-or-later · Browser AI-native dengan dua mesin"
+    },
+    "docs.meta.title": {
+      "en": "Murshid Docs — Chromium, Blood Browser, WebBrain &amp; MCP",
+      "id": "Murshid Docs — Chromium, Blood Browser, WebBrain &amp; MCP"
+    },
+    "docs.meta.description": {
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "id": "Jelajahi di Chromium atau Blood Browser. Pilih situs mana yang dapat dibaca WebBrain dengan sesi Chromium Anda."
+    },
+    "docs.meta.og.title": {
+      "en": "Murshid Docs &amp; Agent Guide",
+      "id": "Murshid Docs &amp; Panduan Agen"
+    },
+    "docs.meta.og.description": {
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "id": "Jelajahi di Chromium atau Blood Browser. Pilih situs mana yang dapat dibaca WebBrain dengan sesi Chromium Anda."
+    },
+    "docs.hero.eyebrow": {
+      "en": "Reference &amp; Agents",
+      "id": "Referensi &amp; Agen"
+    },
+    "docs.hero.title": {
+      "en": "Inside <em>Murshid.</em>",
+      "id": "Di dalam <em>Murshid.</em>"
+    },
+    "docs.hero.lede": {
+      "en": "Browse in <strong>Chromium</strong> or <strong>Blood Browser</strong>. Choose which sites WebBrain can read with your Chromium session.",
+      "id": "Jelajahi di <strong>Chromium</strong> atau <strong>Blood Browser</strong>. Pilih situs mana yang dapat dibaca WebBrain dengan sesi Chromium Anda."
+    },
+    "docs.hero.ctaMcp": {
+      "en": "Local MCP setup",
+      "id": "Pengaturan MCP lokal"
+    },
+    "docs.hero.ctaArc": {
+      "en": "Switching from Arc?",
+      "id": "Berpindah dari Arc?"
+    },
+    "docs.toc.title": {
+      "en": "Contents",
+      "id": "Daftar isi"
+    },
+    "docs.toc.layouts": {
+      "en": "Chrome &amp; Arc layouts",
+      "id": "Tata letak Chrome &amp; Arc"
+    },
+    "docs.toc.command": {
+      "en": "Command bar &amp; WebBrain",
+      "id": "Command bar &amp; WebBrain"
+    },
+    "docs.toc.tabs": {
+      "en": "Tabs, Sleep, Peek &amp; Boosts",
+      "id": "Tab, Sleep, Peek &amp; Boosts"
+    },
+    "docs.toc.privacy": {
+      "en": "Adblock, HTTPS-Only &amp; Privacy",
+      "id": "Adblock, HTTPS-Only &amp; Privasi"
+    },
+    "docs.toc.mcp": {
+      "en": "External Agents (Local MCP)",
+      "id": "Agen Eksternal (MCP lokal)"
+    },
+    "docs.toc.shortcuts": {
+      "en": "Keyboard shortcuts",
+      "id": "Shortcut keyboard"
+    },
+    "engines.chromium": {
+      "en": "Sign in to a trusted site in a regular Chromium tab.",
+      "id": "Masuk ke situs tepercaya di tab Chromium biasa."
+    },
+    "engines.view": {
+      "en": "Click <strong>Blood</strong> to keep browsing with that site's Chromium cookies and <code>localStorage</code>. Changes sync both ways. Signing out in one engine can sign you out of both. Some sites may still ask you to sign in. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "id": "Klik <strong>Blood</strong> untuk terus menjelajah dengan cookie Chromium dan <code>localStorage</code> situs tersebut. Perubahan tersinkron dua arah. Keluar di satu mesin dapat membuat Anda keluar dari keduanya. Beberapa situs mungkin tetap meminta Anda masuk. Klik <strong>Chromium</strong> untuk beralih ke <strong>Guest</strong>. Situs lain dan jendela Blood baru mulai sebagai tamu. <strong>Tab snapshot</strong> menampilkan salinan lokal halaman asli."
+    },
+    "engines.copies": {
+      "en": "When the window opens, Blood also copies the original tab’s <code>sessionStorage</code> and compatible <code>IndexedDB</code> databases. Changes to these copies stay in Blood.",
+      "id": "Saat jendela dibuka, Blood juga menyalin <code>sessionStorage</code> dan database <code>IndexedDB</code> yang kompatibel dari tab asli. Perubahan pada salinan ini tetap di Blood."
+    },
+    "engines.platforms": {
+      "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
+      "id": "Mesin eksperimental ini belum diaudit keamanan. Gunakan hanya situs tepercaya. Ia memerlukan macOS 15+ di Apple silicon atau Linux x64 atau arm64 dengan Bubblewrap."
+    },
+    "engines.add": {
+      "en": "In <code>murshid://settings</code>, add <code>https://example.com</code> under Background research. Select Test to see the title and character count.",
+      "id": "Di <code>murshid://settings</code>, tambahkan <code>https://example.com</code> di bawah Background research. Pilih Test untuk melihat judul dan jumlah karakter."
+    },
+    "engines.session": {
+      "en": "Optionally turn on <strong>Use Chromium session</strong> for a site. Chromium sends its cookies with the request and Blood reads the returned HTML offline. Private content may reach your AI provider. Local MCP reads stay signed out.",
+      "id": "Opsional, aktifkan <strong>Use Chromium session</strong> untuk sebuah situs. Chromium mengirim cookie-nya dengan permintaan dan Blood membaca HTML yang dikembalikan secara offline. Konten privat mungkin mencapai penyedia AI Anda. Pembacaan MCP lokal tetap keluar."
+    },
+    "engines.ask": {
+      "en": "From a different tab, try <code>/ask Use research_url to read https://example.com/ and tell me which engine you used.</code>",
+      "id": "Dari tab lain, coba <code>/ask Use research_url to read https://example.com/ and tell me which engine you used.</code>"
+    },
+    "engines.stop": {
+      "en": "Select the stop button next to <strong>Blood</strong> in the address bar to cancel all current Blood reads.",
+      "id": "Pilih tombol berhenti di samping <strong>Blood</strong> di bilah alamat untuk membatalkan semua pembacaan Blood saat ini."
+    },
+    "engines.route": {
+      "en": "WebBrain can use Blood for <code>research_url</code> on that exact HTTPS site. Approved local MCP clients can use <code>research_read</code>. Leave out query strings and fragments. Remove the site to stop reads and revoke access.",
+      "id": "WebBrain dapat memakai Blood untuk <code>research_url</code> di situs HTTPS tepat itu. Klien MCP lokal yang disetujui dapat memakai <code>research_read</code>. Jangan sertakan query string dan fragment. Hapus situs untuk menghentikan pembacaan dan mencabut akses."
+    },
+    "engines.failure": {
+      "en": "Other WebBrain research uses Chromium. If a Blood read fails, Murshid reports the failure without retrying with your session.",
+      "id": "Penelitian WebBrain lain memakai Chromium. Jika pembacaan Blood gagal, Murshid melaporkan kegagalan tanpa mencoba lagi dengan sesi Anda."
+    },
+    "docs.chrome.title": {
+      "en": "Continue from Chrome",
+      "id": "Lanjutkan dari Chrome"
+    },
+    "docs.chrome.start": {
+      "en": "In Chrome, right-click WebBrain and choose Murshid if available. Drag your selection into Murshid or save the list and open it there.",
+      "id": "Di Chrome, klik kanan WebBrain dan pilih Murshid jika tersedia. Seret pilihan Anda ke Murshid atau simpan daftar dan buka di sana."
+    },
+    "docs.chrome.sites": {
+      "en": "Choose the sites you want to open. In Murshid, choose “Continue from Chrome” on first launch or in Settings. Keep Chrome open for site approvals.",
+      "id": "Pilih situs yang ingin Anda buka. Di Murshid, pilih “Continue from Chrome” pada peluncuran pertama atau di Settings. Biarkan Chrome terbuka untuk persetujuan situs."
+    },
+    "docs.chrome.privacy": {
+      "en": "Only the selected HTTPS site addresses travel between browsers. Private tabs, page paths, cookies and saved sign-ins stay in Chrome. Keep any saved list private.",
+      "id": "Hanya alamat situs HTTPS yang dipilih yang berpindah antar browser. Tab privat, path halaman, cookie, dan login tersimpan tetap di Chrome. Jaga daftar tersimpan tetap privat."
+    },
+    "docs.layouts.num": {
+      "en": "01 · Arrangement",
+      "id": "01 · Tata letak"
+    },
+    "docs.layouts.title": {
+      "en": "Classic Chrome or Arc Sidebar",
+      "id": "Classic Chrome atau Arc Sidebar"
+    },
+    "docs.layouts.p1": {
+      "en": "On first launch Murshid asks which arrangement fits you best, and lets you switch anytime with one click inside <code>murshid://settings</code>, the View menu, or <code>&gt;</code> command bar without closing open tabs.",
+      "id": "Pada peluncuran pertama Murshid bertanya tata letak mana yang paling cocok untuk Anda, dan membiarkan Anda beralih kapan pun dengan satu klik di dalam <code>murshid://settings</code>, menu View, atau command bar <code>&gt;</code> tanpa menutup tab terbuka."
+    },
+    "docs.layouts.li1": {
+      "en": "<strong>Classical Chrome:</strong> horizontal tab strip, colored tab groups, and docked WebBrain side panel.",
+      "id": "<strong>Classical Chrome:</strong> baris tab horizontal, grup tab berwarna, dan panel samping WebBrain yang didok."
+    },
+    "docs.layouts.li2": {
+      "en": "<strong>Arc Sidebar:</strong> resizable vertical rail with Spaces, Favorites, Pinned URLs &amp; collapsible Folders, Today tabs, and <strong>24-hour Auto-Archive</strong> (skipping active, audible, recording, form-dirty, or agent tabs).",
+      "id": "<strong>Arc Sidebar:</strong> rel vertikal yang dapat diubah ukurannya dengan Spaces, Favorites, URL Pinned &amp; Folder yang dapat dilipat, tab Today, dan <strong>24-hour Auto-Archive</strong> (melewati tab aktif, audible, recording, form-dirty, atau agen)."
+    },
+    "docs.command.num": {
+      "en": "02 · ⌘T + Omnibox",
+      "id": "02 · ⌘T + Omnibox"
+    },
+    "docs.command.title": {
+      "en": "Search, commands &amp; WebBrain in one bar",
+      "id": "Pencarian, perintah &amp; WebBrain dalam satu bar"
+    },
+    "docs.command.p1": {
+      "en": "Press <code>Cmd/Ctrl+L</code> or <code>Cmd/Ctrl+K</code> anywhere — and in Arc Sidebar mode, <code>Cmd/Ctrl+T</code> opens the command bar directly.",
+      "id": "Tekan <code>Cmd/Ctrl+L</code> atau <code>Cmd/Ctrl+K</code> di mana pun — dan dalam mode Arc Sidebar, <code>Cmd/Ctrl+T</code> membuka command bar langsung."
+    },
+    "docs.command.li1": {
+      "en": "<strong>WebBrain Ask &amp; Act:</strong> start with <code>@</code>, <code>?</code>, <code>/ask</code>, or <code>/act</code> (or pick <strong>Ask WebBrain</strong> on multi-word queries) to hand prompts directly to the WebBrain panel beside your page.",
+      "id": "<strong>WebBrain Ask &amp; Act:</strong> mulai dengan <code>@</code>, <code>?</code>, <code>/ask</code>, atau <code>/act</code> (atau pilih <strong>Ask WebBrain</strong> pada query multi-kata) untuk menyerahkan prompt langsung ke panel WebBrain di samping halaman Anda."
+    },
+    "docs.command.li2": {
+      "en": "<strong>Site Search on Tab:</strong> type <code>yt</code>, <code>gh</code>, <code>wiki</code>, <code>mdn</code>, <code>npm</code>, <code>reddit</code>, <code>g</code>, or <code>ddg</code> and press <kbd>Tab</kbd>.",
+      "id": "<strong>Site Search on Tab:</strong> ketik <code>yt</code>, <code>gh</code>, <code>wiki</code>, <code>mdn</code>, <code>npm</code>, <code>reddit</code>, <code>g</code>, atau <code>ddg</code> lalu tekan <kbd>Tab</kbd>."
+    },
+    "docs.command.li3": {
+      "en": "<strong>Quick modes:</strong> prefix <code>&gt;</code> for browser actions (Switch layout, Boost site, New Easel, Sleep tab) or <code>%</code> to filter open tabs. Frequent picks rise over time with local-only ranking.",
+      "id": "<strong>Quick modes:</strong> awali dengan <code>&gt;</code> untuk aksi browser (Switch layout, Boost site, New Easel, Sleep tab) atau <code>%</code> untuk menyaring tab terbuka. Pilihan yang sering digunakan naik seiring waktu dengan peringkat lokal saja."
+    },
+    "docs.tabs.num": {
+      "en": "03 · Tabs &amp; Canvas",
+      "id": "03 · Tab &amp; Canvas"
+    },
+    "docs.tabs.title": {
+      "en": "Sleeping Tabs, Peek, Boosts &amp; Easels",
+      "id": "Sleeping Tabs, Peek, Boosts &amp; Easels"
+    },
+    "docs.tabs.li1": {
+      "en": "<strong>Tab Sleeping &amp; Discarding:</strong> idle background tabs freeze at 30 minutes and discard their renderer at 4 hours, waking automatically on click (pinned, favorite, media, dirty-form, and agent-controlled tabs stay awake).",
+      "id": "<strong>Tab Sleeping &amp; Discarding:</strong> tab latar idle membeku setelah 30 menit dan membuang renderer setelah 4 jam, bangun otomatis saat diklik (tab pinned, favorite, media, dirty-form, dan terkendali agen tetap terjaga)."
+    },
+    "docs.tabs.li2": {
+      "en": "<strong>Session Restore:</strong> debounced atomic snapshots restore windows, bounds, tab groups, and Spaces after restarts (excluding Incognito and app windows).",
+      "id": "<strong>Session Restore:</strong> snapshot atomik yang di-debounce memulihkan jendela, bounds, grup tab, dan Spaces setelah restart (tidak termasuk Incognito dan jendela aplikasi)."
+    },
+    "docs.tabs.li3": {
+      "en": "<strong>Peek (<code>Shift+Click</code>):</strong> opens links in a floating preview sheet; press <kbd>Esc</kbd> to dismiss or <kbd>Cmd/Ctrl+O</kbd> to promote to a full tab.",
+      "id": "<strong>Peek (<code>Shift+Click</code>):</strong> membuka tautan di lembar pratinjau melayang; tekan <kbd>Esc</kbd> untuk menutup atau <kbd>Cmd/Ctrl+O</kbd> untuk mempromosikannya ke tab penuh."
+    },
+    "docs.tabs.li4": {
+      "en": "<strong>Boosts &amp; Easels:</strong> restyle hosts with CSS/JS + closed Shadow-DOM Element Zapper in <code>murshid://boost</code>, and keep local sticky notes, links, captured images, and sketches in <code>murshid://easel</code>.",
+      "id": "<strong>Boosts &amp; Easels:</strong> restyle host dengan CSS/JS + Element Zapper Shadow-DOM tertutup di <code>murshid://boost</code>, dan simpan catatan sticky lokal, tautan, gambar tangkapan, dan sketsa di <code>murshid://easel</code>."
+    },
+    "docs.privacy.num": {
+      "en": "04 · Protection",
+      "id": "04 · Perlindungan"
+    },
+    "docs.privacy.title": {
+      "en": "Adblock modes, HTTPS-Only &amp; Incognito",
+      "id": "Mode Adblock, HTTPS-Only &amp; Incognito"
+    },
+    "docs.privacy.li1": {
+      "en": "<strong>Ad Blocking:</strong> bundled EasyList, EasyPrivacy &amp; uBlock Unbreak with a per-site toolbar shield, <strong>Strict</strong> telemetry blocking mode, custom filter lines, and external filter-list URLs.",
+      "id": "<strong>Ad Blocking:</strong> EasyList, EasyPrivacy &amp; uBlock Unbreak disertakan dengan perisai toolbar per situs, mode <strong>Strict</strong> pemblokiran telemetri, baris filter kustom, dan URL daftar filter eksternal."
+    },
+    "docs.privacy.li2": {
+      "en": "<strong>HTTPS-Only Mode:</strong> automatically upgrades top-level HTTP requests (skipping <code>localhost</code> / private subnets), catches downgrade redirect loops, and warns with a one-click <em>Continue to HTTP site</em> option.",
+      "id": "<strong>HTTPS-Only Mode:</strong> otomatis meningkatkan permintaan HTTP tingkat atas (melewati <code>localhost</code> / subnet privat), menangkap loop redirect downgrade, dan memperingatkan dengan opsi satu klik <em>Continue to HTTP site</em>."
+    },
+    "docs.privacy.li3": {
+      "en": "<strong>Non-modal Permissions &amp; Incognito:</strong> prompts appear in a slim top bar and persist per origin; Incognito windows (<kbd>Cmd/Ctrl+Shift+N</kbd>) use an isolated non-persistent session with zero history written.",
+      "id": "<strong>Non-modal Permissions &amp; Incognito:</strong> prompt muncul di bilah atas ramping dan bertahan per origin; jendela Incognito (<kbd>Cmd/Ctrl+Shift+N</kbd>) memakai sesi terisolasi non-persisten dengan riwayat nol ditulis."
+    },
+    "docs.mcp.num": {
+      "en": "05 · Agents",
+      "id": "05 · Agen"
+    },
+    "docs.mcp.title": {
+      "en": "Local MCP for External Agents",
+      "id": "MCP lokal untuk Agen Eksternal"
+    },
+    "docs.mcp.p1": {
+      "en": "Murshid can act as a local MCP server (off by default) so tools like Claude Code, Claude Desktop, Cursor, or Codex can read pages, capture screenshots, and dispatch trusted input events alongside you — without opening any TCP port.",
+      "id": "Murshid dapat berperan sebagai server MCP lokal (nonaktif secara default) agar alat seperti Claude Code, Claude Desktop, Cursor, atau Codex dapat membaca halaman, mengambil tangkapan layar, dan mengirim event input tepercaya bersama Anda — tanpa membuka port TCP apa pun."
+    },
+    "docs.mcp.setupTitle": {
+      "en": "Connect via stdio bridge",
+      "id": "Hubungkan melalui bridge stdio"
+    },
+    "docs.mcp.setupText": {
+      "en": "Turn on <strong>External Agents (MCP)</strong> in <code>murshid://settings</code> and copy the generated snippet into your MCP client config:",
+      "id": "Aktifkan <strong>External Agents (MCP)</strong> di <code>murshid://settings</code> dan salin snippet yang dihasilkan ke konfigurasi klien MCP Anda:"
+    },
+    "docs.mcp.transportText": {
+      "en": "<code>--mcp</code> bridges JSON-RPC 2.0 over stdin/stdout to your running Murshid instance via a private Unix domain socket (<code>&lt;profile&gt;/mcp.sock</code>, mode <code>0600</code>) on macOS/Linux or a local named pipe on Windows.",
+      "id": "<code>--mcp</code> menjembatani JSON-RPC 2.0 melalui stdin/stdout ke instance Murshid yang berjalan melalui socket domain Unix privat (<code>&lt;profile&gt;/mcp.sock</code>, mode <code>0600</code>) di macOS/Linux atau named pipe lokal di Windows."
+    },
+    "docs.mcp.guardTitle": {
+      "en": "Built-in safety guardrails",
+      "id": "Penjaga keamanan bawaan"
+    },
+    "docs.mcp.g1": {
+      "en": "<strong>Per-client approval:</strong> new agent clients require an inline confirmation prompt before running any tool, revocable in Settings.",
+      "id": "<strong>Per-client approval:</strong> klien agen baru memerlukan prompt konfirmasi inline sebelum menjalankan alat apa pun, dapat dicabut di Settings."
+    },
+    "docs.mcp.g2": {
+      "en": "<strong>Private &amp; internal isolation:</strong> Incognito windows, non-persistent sessions, and internal URLs (<code>murshid://</code>, <code>file://</code>, <code>chrome://</code>, <code>chrome-extension://</code>) are completely blocked.",
+      "id": "<strong>Private &amp; internal isolation:</strong> jendela Incognito, sesi non-persisten, dan URL internal (<code>murshid://</code>, <code>file://</code>, <code>chrome://</code>, <code>chrome-extension://</code>) sepenuhnya diblokir."
+    },
+    "docs.mcp.g3": {
+      "en": "<strong>Credential redaction &amp; gating:</strong> password inputs are masked in DOM snapshots and blurred in screenshots, auth/cookie headers are stripped from network logs, and <code>page_eval</code> / <code>history_search</code> require explicit opt-in toggles.",
+      "id": "<strong>Credential redaction &amp; gating:</strong> input password disamarkan di snapshot DOM dan diburamkan di tangkapan layar, header auth/cookie dibuang dari log jaringan, dan <code>page_eval</code> / <code>history_search</code> memerlukan toggle opt-in eksplisit."
+    },
+    "docs.mcp.g4": {
+      "en": "<strong>Visible Stop control:</strong> mutating actions raise a floating <em>“&lt;Agent&gt; is using Murshid”</em> pill with an immediate <strong>Stop</strong> button.",
+      "id": "<strong>Visible Stop control:</strong> aksi yang mengubah data menampilkan pil melayang <em>“&lt;Agent&gt; is using Murshid”</em> dengan tombol <strong>Stop</strong> segera."
+    },
+    "docs.mcp.toolsTitle": {
+      "en": "Exposed MCP tools (20)",
+      "id": "Alat MCP yang terekspos (20)"
+    },
+    "docs.keys.num": {
+      "en": "06 · Reference",
+      "id": "06 · Referensi"
+    },
+    "docs.keys.title": {
+      "en": "Keyboard shortcuts",
+      "id": "Shortcut keyboard"
+    },
+    "docs.keys.p1": {
+      "en": "Find (<kbd>Mod+F</kbd>), Command Palette (<kbd>Mod+K</kbd>), and Save/Sidebar (<kbd>Mod+S</kbd>) yield to web applications first and execute in Murshid when unhandled.",
+      "id": "Find (<kbd>Mod+F</kbd>), Command Palette (<kbd>Mod+K</kbd>), dan Save/Sidebar (<kbd>Mod+S</kbd>) mengalah ke aplikasi web terlebih dahulu dan berjalan di Murshid saat tidak ditangani."
+    },
+    "docs.keys.colKey": {
+      "en": "Keys",
+      "id": "Tombol"
+    },
+    "docs.keys.colAction": {
+      "en": "Action",
+      "id": "Aksi"
+    },
+    "docs.keys.r1": {
+      "en": "Command Bar (Arc) or New Tab (Classic Chrome)",
+      "id": "Command Bar (Arc) atau Tab Baru (Classic Chrome)"
+    },
+    "docs.keys.r2": {
+      "en": "Focus address / command bar (<code>@</code>, <code>/act</code>, <code>&gt;</code>, <code>%</code>)",
+      "id": "Fokus alamat / command bar (<code>@</code>, <code>/act</code>, <code>&gt;</code>, <code>%</code>)"
+    },
+    "docs.keys.r3": {
+      "en": "Toggle Arc sidebar (when Arc arrangement is active)",
+      "id": "Aktif/nonaktifkan sidebar Arc (saat tata letak Arc aktif)"
+    },
+    "docs.keys.r4": {
+      "en": "Open link in Peek preview (<kbd>Esc</kbd> closes, <kbd>Cmd/Ctrl+O</kbd> promotes)",
+      "id": "Buka tautan di pratinjau Peek (<kbd>Esc</kbd> menutup, <kbd>Cmd/Ctrl+O</kbd> mempromosikan)"
+    },
+    "docs.keys.r5": {
+      "en": "Toggle WebBrain side panel",
+      "id": "Aktif/nonaktifkan panel samping WebBrain"
+    },
+    "docs.keys.r6": {
+      "en": "Open Incognito window",
+      "id": "Buka jendela Incognito"
+    },
+    "docs.keys.r7": {
+      "en": "Reopen last closed tab",
+      "id": "Buka kembali tab terakhir yang ditutup"
+    }
+  }
+}

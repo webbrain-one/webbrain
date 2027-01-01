@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const web = resolve(here, '..', '..', 'web');
-const LANGS = ['tr', 'ar', 'fa', 'hi', 'az', 'he', 'el', 'ru', 'uk', 'ku', 'bg', 'ro', 'ka'];
+const LANGS = ['tr', 'ar', 'fa', 'hi', 'az', 'he', 'el', 'ru', 'uk', 'ku', 'bg', 'ro', 'ka', 'es', 'fr', 'zh', 'ja', 'ko', 'id', 'th', 'ms', 'tl', 'pt', 'vi', 'bn', 'nl', 'de'];
 const PAGES = [
   { src: 'index.html', slug: '', depth: 0 },
   { src: 'arc/index.html', slug: 'arc/', depth: 1 },
@@ -198,6 +198,7 @@ const SCRIPT_CHECKS = {
   he: [[/[؀-ۿ]/, 'Arabic script (Hebrew uses Hebrew letters)']],
   hi: [], az: [], el: [], ru: [], uk: [],
   ku: [], bg: [], ro: [], ka: [],
+  es: [], fr: [], zh: [], ja: [], ko: [], id: [], th: [], ms: [], tl: [], pt: [], vi: [], bn: [], nl: [], de: [],
 };
 
 const pageSources = PAGES.map((spec) => ({ ...spec, html: readFileSync(resolve(web, spec.src), 'utf8') }));

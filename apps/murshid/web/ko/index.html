@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ko" data-hero="yellow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murshid — 듀얼 엔진, AI 네이티브 브라우저</title>
+<meta name="description" content="Chromium 또는 Blood Browser에서 탐색하세요. Chromium 세션으로 WebBrain이 읽을 수 있는 사이트를 선택하세요.">
+<meta name="theme-color" content="#e2aa3a">
+<script>
+  // The top of the page is yellow unless this visitor chose red with the
+  // circle in the nav (site.js); set it before the first paint.
+  try {
+    if (localStorage.getItem('murshid-hero') === 'red') {
+      document.documentElement.dataset.hero = 'red';
+      document.querySelector('meta[name="theme-color"]').content = '#9e1b2b';
+    }
+  } catch {}
+</script>
+<meta property="og:title" content="Murshid — 듀얼 엔진, AI 네이티브 브라우저">
+<meta property="og:description" content="Chromium 또는 Blood Browser에서 탐색하세요. Chromium 세션으로 WebBrain이 읽을 수 있는 사이트를 선택하세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Murshid">
+<meta property="og:url" content="https://murshid.one/ko/">
+<meta property="og:image" content="https://murshid.one/art/murshid-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Murshid">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Murshid — 듀얼 엔진, AI 네이티브 브라우저">
+<meta name="twitter:description" content="Chromium 또는 Blood Browser에서 탐색하세요. Chromium 세션으로 WebBrain이 읽을 수 있는 사이트를 선택하세요.">
+<meta name="twitter:image" content="https://murshid.one/art/murshid-social.png">
+<meta name="twitter:image:alt" content="Murshid">
+<link rel="canonical" href="https://murshid.one/ko/">
+<!-- the same page in each language (scripts/i18n/build.mjs writes the tr/, ar/, fa/, hi/, az/, he/, el/, ru/ and uk/ pages) -->
+<link rel="alternate" hreflang="en" href="https://murshid.one/">
+<link rel="alternate" hreflang="tr" href="https://murshid.one/tr/">
+<link rel="alternate" hreflang="ar" href="https://murshid.one/ar/">
+<link rel="alternate" hreflang="fa" href="https://murshid.one/fa/">
+<link rel="alternate" hreflang="hi" href="https://murshid.one/hi/">
+<link rel="alternate" hreflang="az" href="https://murshid.one/az/">
+<link rel="alternate" hreflang="he" href="https://murshid.one/he/">
+<link rel="alternate" hreflang="el" href="https://murshid.one/el/">
+<link rel="alternate" hreflang="ru" href="https://murshid.one/ru/">
+<link rel="alternate" hreflang="uk" href="https://murshid.one/uk/">
+<link rel="alternate" hreflang="ku" href="https://murshid.one/ku/">
+<link rel="alternate" hreflang="bg" href="https://murshid.one/bg/">
+<link rel="alternate" hreflang="ro" href="https://murshid.one/ro/">
+<link rel="alternate" hreflang="ka" href="https://murshid.one/ka/">
+<link rel="alternate" hreflang="es" href="https://murshid.one/es/">
+<link rel="alternate" hreflang="fr" href="https://murshid.one/fr/">
+<link rel="alternate" hreflang="zh" href="https://murshid.one/zh/">
+<link rel="alternate" hreflang="ja" href="https://murshid.one/ja/">
+<link rel="alternate" hreflang="ko" href="https://murshid.one/ko/">
+<link rel="alternate" hreflang="id" href="https://murshid.one/id/">
+<link rel="alternate" hreflang="th" href="https://murshid.one/th/">
+<link rel="alternate" hreflang="ms" href="https://murshid.one/ms/">
+<link rel="alternate" hreflang="tl" href="https://murshid.one/tl/">
+<link rel="alternate" hreflang="pt" href="https://murshid.one/pt/">
+<link rel="alternate" hreflang="vi" href="https://murshid.one/vi/">
+<link rel="alternate" hreflang="bn" href="https://murshid.one/bn/">
+<link rel="alternate" hreflang="nl" href="https://murshid.one/nl/">
+<link rel="alternate" hreflang="de" href="https://murshid.one/de/">
+<link rel="alternate" hreflang="x-default" href="https://murshid.one/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://157.230.3.9.sslip.io/js/pa-bjHnACahqEnYd2rajQW2D.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- the Ottoman ogee arch, in the units of whatever it frames -->
+    <clipPath id="arch-clip" clipPathUnits="objectBoundingBox">
+      <path d="M0 1 L0 .40 C0 .23 .16 .13 .34 .07 C.43 .04 .47 .03 .5 0 C.53 .03 .57 .04 .66 .07 C.84 .13 1 .23 1 .40 L1 1 Z"/>
+    </clipPath>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .55 0"/>
+    </filter>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">콘텐츠로 건너뛰기</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="Murshid 홈">
+    <img src="../art/murshid-icon.svg" alt="" width="34" height="34">
+    <span lang="en">Murshid</span>
+    <span class="badge" title="Murshid은 개발 미리보기입니다">개발 미리보기</span>
+  </a>
+  <div class="nav-end">
+    <a class="nav-link" href="arc/">Arc 사용자용</a>
+    <a class="nav-link" href="docs/">Docs</a>
+    <a class="nav-link" href="../os/">Murshid OS</a>
+    <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="GitHub에서 Murshid"><svg><use href="#i-github"/></svg></a>
+    <a class="button small" href="#get"><span>Murshid 받기</span></a>
+    <details class="lang" data-lang>
+      <summary aria-label="언어: English"><svg><use href="#i-globe"/></svg><span lang="en" data-lang-code>KO</span></summary>
+      <ul>
+        <li><a href="../" hreflang="en" lang="en" data-lang-link="en">English</a></li>
+        <li><a href="../tr/" hreflang="tr" lang="tr" data-lang-link="tr">Türkçe</a></li>
+        <li><a href="../ar/" hreflang="ar" lang="ar" dir="rtl" data-lang-link="ar">العربية</a></li>
+        <li><a href="../fa/" hreflang="fa" lang="fa" dir="rtl" data-lang-link="fa">فارسی</a></li>
+        <li><a href="../hi/" hreflang="hi" lang="hi" data-lang-link="hi">हिन्दी</a></li>
+        <li><a href="../az/" hreflang="az" lang="az" data-lang-link="az">Azərbaycanca</a></li>
+        <li><a href="../he/" hreflang="he" lang="he" dir="rtl" data-lang-link="he">עברית</a></li>
+        <li><a href="../el/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
+        <li><a href="../ru/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
+        <li><a href="../uk/" hreflang="uk" lang="uk" data-lang-link="uk">Українська</a></li>
+        <li><a href="../ku/" hreflang="ku" lang="ku" data-lang-link="ku">Kurdî</a></li>
+        <li><a href="../bg/" hreflang="bg" lang="bg" data-lang-link="bg">Български</a></li>
+        <li><a href="../ro/" hreflang="ro" lang="ro" data-lang-link="ro">Română</a></li>
+        <li><a href="../ka/" hreflang="ka" lang="ka" data-lang-link="ka">ქართული</a></li>
+        <li><a href="../es/" hreflang="es" lang="es" data-lang-link="es">Español</a></li>
+        <li><a href="../fr/" hreflang="fr" lang="fr" data-lang-link="fr">Français</a></li>
+        <li><a href="../zh/" hreflang="zh" lang="zh" data-lang-link="zh">中文</a></li>
+        <li><a href="../ja/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li>
+        <li><a href="./" hreflang="ko" lang="ko" data-lang-link="ko" aria-current="page">한국어</a></li>
+        <li><a href="../id/" hreflang="id" lang="id" data-lang-link="id">Bahasa Indonesia</a></li>
+        <li><a href="../th/" hreflang="th" lang="th" data-lang-link="th">ไทย</a></li>
+        <li><a href="../ms/" hreflang="ms" lang="ms" data-lang-link="ms">Bahasa Melayu</a></li>
+        <li><a href="../tl/" hreflang="tl" lang="tl" data-lang-link="tl">Filipino</a></li>
+        <li><a href="../pt/" hreflang="pt" lang="pt" data-lang-link="pt">Português</a></li>
+        <li><a href="../vi/" hreflang="vi" lang="vi" data-lang-link="vi">Tiếng Việt</a></li>
+        <li><a href="../bn/" hreflang="bn" lang="bn" data-lang-link="bn">বাংলা</a></li>
+        <li><a href="../nl/" hreflang="nl" lang="nl" data-lang-link="nl">Nederlands</a></li>
+        <li><a href="../de/" hreflang="de" lang="de" data-lang-link="de">Deutsch</a></li>
+      </ul>
+    </details>
+    <button class="hue" type="button" data-hue aria-pressed="false" aria-label="상단을 빨간색으로 표시" title="상단을 빨간색으로 만들기" data-to-red="상단을 빨간색으로 만들기" data-to-yellow="상단을 노란색으로 만들기"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================================================================ HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-grain" aria-hidden="true"><svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
+  <div class="hero-rays" aria-hidden="true"></div>
+
+  <div class="hero-copy">
+    <h1 id="hero-title">듀얼 엔진,<br>AI 네이티브<br>브라우저.</h1>
+    <p class="lede"><strong>Chromium</strong>에서 계속 읽으면서 WebBrain이 <strong>Blood Browser</strong>에서 다른 출처를 확인합니다.</p>
+    <div class="cta">
+      <a class="button" href="#get" data-get data-win="Windows용 다운로드" data-mac="macOS용 다운로드" data-linux="Linux용 다운로드"><span>Murshid 받기</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
+      <a class="button ghost" href="docs/#engines">엔진 작동 방식</a>
+    </div>
+    <p class="preview-note"><a href="#get">Blood는 Apple Silicon에서 macOS 15 이상, Bubblewrap이 있는 Linux x64에서 포함됩니다.</a></p>
+    <p class="hero-note">
+      <a href="arc/">Arc에서 전환 중인가요?</a> · <a href="docs/#mcp">에이전트용 로컬 MCP</a>
+    </p>
+  </div>
+
+  <figure class="hero-art">
+    <div class="arch">
+      <img class="photo" src="../art/halftone/hero-yellow.webp" data-yellow="../art/halftone/hero-yellow.webp" data-red="../art/halftone/hero.webp" width="1120" height="1434" fetchpriority="high" alt="흰색 터번을 쓴 오스만 학자가 손에 머리를 괴고 코란을 읽고 있는 모습: 1902년 Osman Hamdi Bey의 그림을 바탕으로 한 할프톤.">
+      <script>if (document.documentElement.dataset.hero === 'red') { const p = document.currentScript.previousElementSibling; p.src = p.dataset.red; }</script>
+    </div>
+    <svg class="arch-line" viewBox="0 0 100 128" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 128 L0 51.2 C0 29.4 16 16.6 34 9 C43 5.1 47 3.8 50 0 C53 3.8 57 5.1 66 9 C84 16.6 100 29.4 100 51.2 L100 128"/>
+      <path class="inner" d="M3 128 L3 52 C3 31.6 18 19.5 35 12.4 C43.4 8.9 47 7.6 50 4.6 C53 7.6 56.6 8.9 65 12.4 C82 19.5 97 31.6 97 52 L97 128"/>
+    </svg>
+    <span class="finial" aria-hidden="true"></span>
+    <figcaption><span class="arabic" lang="ar">مرشد</span><span>Mürşid · 안내자</span></figcaption>
+  </figure>
+</section>
+
+<div class="border-band" aria-hidden="true"></div>
+
+<!-- ========================================================== SCREENSHOT -->
+<section class="shot" id="tour" aria-labelledby="shot-title">
+  <header class="shot-head">
+    <h2 id="shot-title">Murshid 작업 중</h2>
+    <div class="tour-controls" hidden>
+      <button type="button" data-feature="blood" aria-pressed="false" data-detail="세션 공유를 통해 WebBrain이 선택한 사이트에서 Chromium 로그인을 사용할 수 있습니다. 게스트로도 탐색할 수 있습니다.">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C10 6 4 10 4 14a8 8 0 0 0 16 0C20 10 14 6 12 2ZM8 14q0 3 4 4"/></svg>
+        <span>Blood</span>
+      </button>
+      <button type="button" data-feature="usage" aria-pressed="false" data-detail="게이지를 열어 각 AI 요금제의 남은 양과 한도 초기화 시점을 확인하세요.">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19a10 10 0 1 1 16 0M12 13l5-6"/><circle cx="12" cy="13" r="1.5"/></svg>
+        <span>구독</span>
+      </button>
+      <button type="button" data-feature="profiles" aria-pressed="false" data-detail="업무와 개인 탭, 기록, 로그인을 분리해 두세요.">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>
+        <span>프로필</span>
+      </button>
+      <button type="button" class="tour-play">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/><path d="M5 4h4v16H5zM15 4h4v16h-4z"/></svg>
+        <span>투어 재생</span>
+        <span>투어 일시정지</span>
+      </button>
+    </div>
+  </header>
+  <figure>
+    <div class="shot-frame">
+      <picture>
+        <source type="image/avif" srcset="../art/screenshot/murshid-webbrain-1x.avif 1280w, ../art/screenshot/murshid-webbrain-2x.avif 2560w" sizes="(max-width: 1240px) calc(100vw - 32px), 1180px">
+        <source type="image/webp" srcset="../art/screenshot/murshid-webbrain-1x.webp 1280w, ../art/screenshot/murshid-webbrain-2x.webp 2560w" sizes="(max-width: 1240px) calc(100vw - 32px), 1180px">
+        <img src="../art/screenshot/murshid-webbrain.jpg" width="2560" height="1600" loading="lazy" decoding="async" alt="Murshid가 Wikipedia의 Mevlevi Order 기사와 WebBrain 요약을 함께 표시합니다. 도구 모음에는 Blood, 남은 72%, Research 프로필이 표시됩니다.">
+      </picture>
+      <div class="tour-overlay">
+        <div class="tour-lens" aria-hidden="true"><div class="tour-strip"></div></div>
+        <div class="tour-copy" role="status" aria-atomic="true"></div>
+        <button class="tour-close" type="button" aria-label="전체 스크린샷 보기">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+    </div>
+    <figcaption><span>샘플 프로필, 사용량 데이터, WebBrain 요약이 있는 macOS의 Murshid.</span> <a href="https://en.wikipedia.org/wiki/Mevlevi_Order" dir="ltr">Wikipedia&nbsp;↗</a></figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================= CARRIES -->
+<section class="carries" id="carries" aria-labelledby="carries-title">
+  <header class="section-head">
+    <p class="eyebrow">안내자가 맡은 것</p>
+    <h2 id="carries-title">출처를 확인하세요.<br><em>자리도 지키세요.</em></h2>
+    <p>Chromium에서 뉴스 기사를 읽고 계신가요? WebBrain에게 원본 보고서와 수치를 대조하게 하세요. 승인한 공개 사이트에서 Blood Browser가 읽을 수 있으며, 당신은 기사에 머물 수 있습니다.</p>
+  </header>
+
+  <div class="cards">
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-browse.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#1 탐색</p>
+      <h3>탭은 내 방식대로</h3>
+      <p>탭을 상단에 두거나 옆으로 옮기세요. 관련 페이지를 그룹으로 묶고 중단한 지점부터 계속하세요.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-ask.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#2 Ask &amp; act</p>
+      <h3>어떤 페이지에서든 도움 받기</h3>
+      <p>WebBrain에게 PDF 요약이나 양식 작성 대행을 요청하세요. 작업을 지켜보고 한 번의 클릭으로 중단하세요.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-tray.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#3 구독</p>
+      <h3>기존 AI 요금제 사용</h3>
+      <p>WebBrain Companion을 통해 ChatGPT, Claude 또는 Gemini에 로그인하세요. 도구 모음에 요금제 남은 양이 표시됩니다.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-newtab.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#4 Command bar</p>
+      <h3>그 탭 다시 찾기</h3>
+      <p>몇 단어를 입력해 열린 탭을 찾거나 웹을 검색하거나 WebBrain에 질문하세요.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-local.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#5 로컬 AI</p>
+      <h3>내 컴퓨터에서 AI 실행</h3>
+      <p>WebBrain Companion이 컴퓨터의 메모리를 확인하고 맞는 모델 설치를 돕습니다.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-open.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#6 오픈 소스</p>
+      <h3>Murshid 작동 방식 보기</h3>
+      <p>코드를 읽고 Murshid가 데이터를 어떻게 다루는지 확인하세요. 사용량 보고서는 전송하지 않습니다.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-arc.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#7 Arc 모드</p>
+      <h3>프로젝트마다 공간</h3>
+      <p class="card-text">각 프로젝트에 고유한 색상과 탭을 부여하세요. 메모, 링크, 스케치를 한 보드에 모아 두세요.</p>
+      <a class="card-link" href="arc/">Arc 사용자 환영 →</a>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-protection.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#8 보호</p>
+      <h3>조용한 웹</h3>
+      <p class="card-text">Murshid는 광고와 트래커를 차단합니다. 사용하지 않는 탭을 일시정지해 메모리를 확보할 수도 있습니다.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-mcp.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#9 개발자용</p>
+      <h3>코딩 도구 연결</h3>
+      <p class="card-text">Claude Code나 Cursor 같은 도구가 페이지를 읽고 클릭할 수 있는지 직접 결정하세요. 개인 탭은 제한됩니다.</p>
+      <a class="card-link" href="docs/#mcp">MCP 설정 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- ================================================================ WAY -->
+<section class="way" id="way" aria-labelledby="way-title">
+  <div class="way-art" aria-hidden="true">
+    <img class="photo" src="../art/halftone/way.webp" width="1000" height="1432" loading="lazy" alt="">
+  </div>
+  <div class="way-copy">
+    <p class="eyebrow gold">길</p>
+    <h2 id="way-title">구도자가 묻습니다.<br>안내자가 보여 줍니다.<br><em>그러면 함께 걸어갑니다.</em></h2>
+    <ol class="steps">
+      <li>
+        <span class="step-num">I</span>
+        <div>
+          <h3>묻기</h3>
+          <p>앞에 있는 페이지에 대해 물어보세요. WebBrain은 텍스트, 표, 양식, PDF, 화면에만 있는 내용까지 읽고 그 옆에서 답합니다.</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-num">II</span>
+        <div>
+          <h3>계획 보기</h3>
+          <p>클릭하거나 입력하는 모든 작업은 Plan before Act가 먼저 단계를 제시합니다. 승인하거나, 변경하거나, 중단하세요.</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-num">III</span>
+        <div>
+          <h3>걷기</h3>
+          <p>그러면 실제 탭에서 실제 로그인으로 작업합니다. 모든 동작이 보이고, 언제든 수동을 직접 잡을 수 있습니다.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- =============================================================== TRAY -->
+<section class="tray" id="tray" aria-labelledby="tray-title">
+  <div class="tray-inner">
+    <div>
+      <p class="eyebrow">시스템 트레이에서</p>
+      <h2 id="tray-title">이미 내는 요금제,<br><em>WebBrain에 붓다.</em></h2>
+      <p>Murshid가 시작되면 WebBrain Companion도 시작됩니다. 작은 트레이 앱에서 한 번 로그인하면 구독이 이 컴퓨터에서만 접근할 수 있는 하나의 로컬 엔드포인트가 되며, 각 요금제 남은 양을 한눈에 볼 수 있습니다.</p>
+    </div>
+    <ul class="providers" aria-label="Companion이 제공하는 구독">
+      <li>Claude</li><li>ChatGPT · Codex</li><li>Gemini · Antigravity</li><li>Grok</li><li>Kimi</li><li>Meta Muse</li><li>Devin</li><li class="local">Bonsai 2 27B · local</li><li class="local">d1 · local</li>
+    </ul>
+    <pre class="endpoint" aria-label="Companion 엔드포인트"><code dir="ltr">http://127.0.0.1:8327/v1</code></pre>
+  </div>
+</section>
+
+<!-- ================================================================ GET -->
+<section class="get" id="get" aria-labelledby="get-title">
+  <header class="section-head center">
+    <p class="eyebrow">Murshid 받기</p>
+    <h2 id="get-title">안내자를 <em>함께 데려가세요.</em></h2>
+    <p>Murshid는 개발 미리보기입니다. Windows, macOS, Linux에는 WebBrain Companion이 포함된 설치 프로그램이 있습니다. WebBrain과 새 탭 페이지는 미리 설치되어 있습니다.</p>
+  </header>
+  <div class="platforms">
+    <article class="platform" data-platform="win" data-you="내 시스템">
+      <h3>Windows</h3>
+      <p>10 및 11, x64. Arm64는 소스에서 실행합니다.</p>
+      <div class="downloads">
+        <a class="button crimson download" href="../download/Murshid-0.2.1-windows-x64-setup.exe" download>설치 프로그램 다운로드</a>
+      </div>
+      <span class="status">0.2.1 · x64 · 161 MB</span>
+      <p class="fine">아직 코드 서명이 없어 Windows SmartScreen이 차단할 수 있습니다: <b>More info</b>를 선택한 뒤 <b>Run anyway</b>를 선택하세요.</p>
+    </article>
+    <article class="platform" data-platform="mac" data-you="내 시스템">
+      <h3>macOS</h3>
+      <p>13 Ventura 이상, Apple Silicon 및 Intel.</p>
+      <div class="downloads">
+        <a class="button crimson download" href="../download/Murshid-0.2.1-macos-universal.dmg" download>설치 프로그램 다운로드</a>
+      </div>
+      <span class="status">0.2.1 · Apple Silicon 및 Intel · 312 MB</span>
+      <p class="fine">Developer ID로 서명했습니다. Apple이 이 앱을 공증하지 않았습니다. macOS가 차단하면 <b>System Settings &gt; Privacy &amp; Security</b>로 가서 <b>Open Anyway</b>를 선택하세요.</p>
+    </article>
+    <article class="platform" data-platform="linux" data-you="내 시스템">
+      <h3>Linux</h3>
+      <p>x64. Arm64는 소스에서 실행합니다.</p>
+      <div class="downloads">
+        <a class="button crimson download" href="../download/Murshid-0.2.1-linux-x86_64.AppImage" download lang="en">AppImage</a>
+        <a class="button crimson" href="../download/Murshid-0.2.1-linux-amd64.deb" download>.deb</a>
+      </div>
+      <span class="status">0.2.1 · x64 · 198 MB · 157 MB</span>
+      <p class="fine">AppImage: 실행 가능하게 만든 뒤 실행하세요. Debian 또는 Ubuntu에서는: <code>sudo apt install ./Murshid-0.2.1-linux-amd64.deb</code></p>
+    </article>
+  </div>
+  <p class="checksums"><a href="../download/SHA256SUMS.txt">SHA-256 체크섬</a></p>
+  <div class="get-source" id="source">
+    <p class="source-note"><a href="docs/#engines">Blood는 Apple Silicon에서 macOS 15 이상, Bubblewrap이 있는 Linux x64에서 포함됩니다.</a></p>
+    <div class="get-cta">
+      <a class="button crimson" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid"><svg><use href="#i-github"/></svg> <span>GitHub에서 소스</span></a>
+    </div>
+    <div class="terminal source-terminal" data-terminal>
+      <div class="terminal-tabs" role="tablist" aria-label="내 시스템">
+        <button role="tab" aria-selected="false" data-os="mac" lang="en">macOS</button>
+        <button role="tab" aria-selected="false" data-os="linux" lang="en">Linux</button>
+        <button role="tab" aria-selected="true" data-os="win" lang="en">Windows</button>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-head">
+          <span class="terminal-label">소스에서 실행</span>
+          <label class="switch"><input type="checkbox" data-fast checked> <span>바이너리 제외</span></label>
+        </div>
+        <pre dir="ltr"><code data-cmd>git clone --depth 1 --filter=blob:none --sparse https://github.com/webbrain-one/webbrain.git
+cd webbrain; git sparse-checkout set apps/murshid src/chrome
+cd apps/murshid; npm install; npm start</code></pre>
+        <button class="copy" type="button" aria-label="명령 복사" data-copied="복사됨"><svg><use href="#i-copy"/></svg></button>
+        <p class="terminal-note" data-fast-note>최신 커밋만, 그리고 <code>apps/murshid/</code>와 로드하는 WebBrain 확장만: 기록, 릴리스 zip, 동영상, 테스트 픽스처 없음.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PRIVACY -->
+<section class="privacy" id="privacy" aria-labelledby="privacy-title">
+  <div class="privacy-inner">
+    <div class="section-head privacy-copy">
+      <p class="eyebrow gold">신중하게 다루는 개인정보</p>
+      <h2 id="privacy-title">중요한 곳에서는<br><em>개인적으로.</em></h2>
+      <p>Murshid는 기록, Spaces, Boosts, 권한을 로컬 프로필에 보관합니다. Incognito 페이지는 기록에 남지 않습니다. 다운로드한 파일은 내 기기에 남습니다. Incognito에서는 WebBrain이 꺼집니다.</p>
+    </div>
+    <div class="privacy-art" aria-hidden="true">
+      <img src="../art/halftone/privacy-young-woman-reading.webp" width="1402" height="1101" loading="lazy" alt="">
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-mark" aria-hidden="true"><span class="arabic" lang="ar">مرشد</span></div>
+  <div class="footer-row">
+    <a class="brand" href="#top"><img src="../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
+    <nav aria-label="Footer">
+      <a href="arc/">Arc 사용자용</a>
+      <a href="docs/">Docs &amp; MCP</a>
+      <a href="../os/">Murshid OS</a>
+      <a href="https://webbrain.one" lang="en">WebBrain</a>
+      <a href="https://webbrain.one/companion/" lang="en">Companion</a>
+      <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
+      <a href="https://webbrain.one/privacy">개인정보</a>
+    </nav>
+    <p>GPL-3.0-or-later · Fonts under the SIL Open Font License · <span>공용 도메인 작품을 바탕으로 한 그림: Osman Hamdi Bey의 <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906), <i>Public Scribe</i> (1910); Vanmour 시리즈의 Mevlevi 수피 한 명; 약 1870–1910년 콘스탄티노플의 Mevlevi 수피 사진들, 그중 하나는 Sébah &amp; Joaillier 촬영. 수피와 사진은 Rijksmuseum에 있습니다. 개인정보 일러스트: Artvee를 통해 Osman Hamdi Bey의 <i>Young Woman Reading</i>.</span></p>
+  </div>
+</footer>
+
+<script src="../site.js" defer></script>
+</body>
+</html>

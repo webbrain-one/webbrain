@@ -1,0 +1,1103 @@
+{
+  "lang": "zh",
+  "dir": "ltr",
+  "locale": "zh_CN",
+  "strings": {
+    "meta.title": {
+      "en": "Murshid — A dual-engine, AI-native browser",
+      "zh": "Murshid — 双引擎、AI 原生浏览器"
+    },
+    "meta.description": {
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "zh": "在 Chromium 或 Blood Browser 中浏览。选择 WebBrain 可用你的 Chromium 会话读取哪些网站。"
+    },
+    "meta.og.title": {
+      "en": "Murshid — A dual-engine, AI-native browser",
+      "zh": "Murshid — 双引擎、AI 原生浏览器"
+    },
+    "meta.og.description": {
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "zh": "在 Chromium 或 Blood Browser 中浏览。选择 WebBrain 可用你的 Chromium 会话读取哪些网站。"
+    },
+    "nav.skip": {
+      "en": "Skip to content",
+      "zh": "跳到内容"
+    },
+    "nav.home": {
+      "en": "Murshid home",
+      "zh": "Murshid 主页"
+    },
+    "nav.badge.title": {
+      "en": "Murshid is a development preview",
+      "zh": "Murshid 处于开发预览阶段"
+    },
+    "nav.badge": {
+      "en": "Dev Preview",
+      "zh": "开发预览"
+    },
+    "nav.arc": {
+      "en": "For Arc users",
+      "zh": "Arc 用户专区"
+    },
+    "nav.docs": {
+      "en": "Docs",
+      "zh": "文档"
+    },
+    "nav.os": {
+      "en": "Murshid OS",
+      "zh": "Murshid OS"
+    },
+    "nav.github": {
+      "en": "Murshid on GitHub",
+      "zh": "GitHub 上的 Murshid"
+    },
+    "nav.get": {
+      "en": "Get Murshid",
+      "zh": "获取 Murshid"
+    },
+    "lang.label": {
+      "en": "Language: English",
+      "zh": "语言：English"
+    },
+    "hue.label": {
+      "en": "Show the top in red",
+      "zh": "将顶部显示为红色"
+    },
+    "hue.to-red": {
+      "en": "Make the top red",
+      "zh": "将顶部变红"
+    },
+    "hue.to-yellow": {
+      "en": "Make the top yellow",
+      "zh": "将顶部变黄"
+    },
+    "hero.title": {
+      "en": "A dual-engine,<br>AI-native<br>browser.",
+      "zh": "双引擎，<br>AI 原生<br>浏览器。"
+    },
+    "hero.lede": {
+      "en": "Keep reading in <strong>Chromium</strong> while WebBrain checks other sources in <strong>Blood Browser</strong>.",
+      "zh": "在 <strong>Chromium</strong> 中继续阅读，同时 WebBrain 在 <strong>Blood Browser</strong> 中核查其他来源。"
+    },
+    "hero.get.win": {
+      "en": "Download for Windows",
+      "zh": "下载 Windows 版"
+    },
+    "hero.get.mac": {
+      "en": "Download for macOS",
+      "zh": "下载 macOS 版"
+    },
+    "hero.get.linux": {
+      "en": "Download for Linux",
+      "zh": "下载 Linux 版"
+    },
+    "hero.get": {
+      "en": "Get Murshid",
+      "zh": "获取 Murshid"
+    },
+    "hero.meet": {
+      "en": "How the engines work",
+      "zh": "引擎的工作方式"
+    },
+    "engines.preview": {
+      "en": "Blood is included on Apple Silicon with macOS 15+ and on Linux x64 with Bubblewrap.",
+      "zh": "Blood 已包含在 macOS 15+ 的 Apple Silicon 以及带 Bubblewrap 的 Linux x64 上。"
+    },
+    "hero.arcLink": {
+      "en": "Switching from Arc?",
+      "zh": "从 Arc 切换过来？"
+    },
+    "hero.mcpLink": {
+      "en": "Local MCP for agents",
+      "zh": "供智能体的本地 MCP"
+    },
+    "hero.alt": {
+      "en": "An Ottoman scholar in a white turban, his head on his hand, reading the Quran: a halftone after Osman Hamdi Bey's painting of 1902.",
+      "zh": "一位身穿白色头巾的奥斯曼学者，手托着头阅读《古兰经》：1902 年 Osman Hamdi Bey 画作的半调复制。"
+    },
+    "hero.caption": {
+      "en": "Mürşid · the guide",
+      "zh": "Mürşid · 向导"
+    },
+    "shot.title": {
+      "en": "Murshid at work",
+      "zh": "Murshid 工作中的样子"
+    },
+    "shot.bloodDetail": {
+      "en": "With session sharing, WebBrain can use your Chromium sign-in on sites you choose. You can also browse as a guest.",
+      "zh": "通过会话共享，WebBrain 可在你选择的网站上使用你的 Chromium 登录状态。你也可以以访客身份浏览。"
+    },
+    "shot.blood": {
+      "en": "Blood",
+      "zh": "Blood"
+    },
+    "shot.usageDetail": {
+      "en": "Open the gauge to see how much of each AI plan is left and when its limits reset.",
+      "zh": "打开仪表即可查看每个 AI 套餐还剩多少以及限制何时重置。"
+    },
+    "shot.usage": {
+      "en": "Subscriptions",
+      "zh": "订阅"
+    },
+    "shot.profilesDetail": {
+      "en": "Keep work and personal tabs, history and sign-ins separate.",
+      "zh": "让工作与个人标签页、历史记录和登录状态彼此分离。"
+    },
+    "shot.profiles": {
+      "en": "Profiles",
+      "zh": "配置文件"
+    },
+    "shot.play": {
+      "en": "Play tour",
+      "zh": "播放导览"
+    },
+    "shot.pause": {
+      "en": "Pause tour",
+      "zh": "暂停导览"
+    },
+    "shot.alt": {
+      "en": "Murshid shows Wikipedia’s Mevlevi Order article beside a WebBrain summary. The toolbar shows Blood, 72% remaining and the Research profile.",
+      "zh": "Murshid 在 WebBrain 摘要旁显示 Wikipedia 的 Mevlevi Order 文章。工具栏显示 Blood、剩余 72% 以及 Research 配置文件。"
+    },
+    "shot.close": {
+      "en": "Show full screenshot",
+      "zh": "显示完整截图"
+    },
+    "shot.caption": {
+      "en": "Murshid on macOS with a sample profile, usage data and WebBrain summary.",
+      "zh": "macOS 上的 Murshid，含示例配置文件、使用数据和 WebBrain 摘要。"
+    },
+    "carries.eyebrow": {
+      "en": "What the guide carries",
+      "zh": "向导所承载的"
+    },
+    "carries.title": {
+      "en": "Check the source.<br><em>Keep your place.</em>",
+      "zh": "核查来源。<br><em>保留你的位置。</em>"
+    },
+    "carries.lede": {
+      "en": "Reading a news story in Chromium? Ask WebBrain to check a figure against the original report. Blood Browser can read it on a public site you approve while you stay on the article.",
+      "zh": "在 Chromium 中阅读新闻？你可以让 WebBrain 对照原始报道核查某个数字。Blood Browser 可在你批准的公开网站上读取，而你仍留在文章中。"
+    },
+    "card1.num": {
+      "en": "#1 Browse",
+      "zh": "#1 浏览"
+    },
+    "card1.title": {
+      "en": "Tabs your way",
+      "zh": "按你喜欢的方式使用标签页"
+    },
+    "card1.text": {
+      "en": "Keep tabs across the top or move them to the side. Group related pages and pick up where you left off.",
+      "zh": "将标签页保留在顶部或移到侧边。将相关页面分组，并从离开的地方继续。"
+    },
+    "card2.num": {
+      "en": "#2 Ask &amp; act",
+      "zh": "#2 Ask &amp; act"
+    },
+    "card2.title": {
+      "en": "Get help on any page",
+      "zh": "在任何页面获得帮助"
+    },
+    "card2.text": {
+      "en": "Ask WebBrain to summarize a PDF or fill out a form. Watch it work and stop it with one click.",
+      "zh": "让 WebBrain 摘要一份 PDF 或填写一份表单。观看它工作，并用一键停止它。"
+    },
+    "card3.num": {
+      "en": "#3 Subscriptions",
+      "zh": "#3 订阅"
+    },
+    "card3.title": {
+      "en": "Use your existing AI plan",
+      "zh": "使用你现有的 AI 套餐"
+    },
+    "card3.text": {
+      "en": "Sign in to ChatGPT, Claude or Gemini through WebBrain Companion. The toolbar shows how much of your plan is left.",
+      "zh": "通过 WebBrain Companion 登录 ChatGPT、Claude 或 Gemini。工具栏会显示你的套餐还剩多少。"
+    },
+    "card4.num": {
+      "en": "#4 Command bar",
+      "zh": "#4 命令栏"
+    },
+    "card4.title": {
+      "en": "Find that tab again",
+      "zh": "再次找到那个标签页"
+    },
+    "card4.text": {
+      "en": "Type a few words to find an open tab, search the web or ask WebBrain a question.",
+      "zh": "输入几个词即可找到打开的标签页、搜索网络或向 WebBrain 提问。"
+    },
+    "card5.num": {
+      "en": "#5 Local AI",
+      "zh": "#5 本地 AI"
+    },
+    "card5.title": {
+      "en": "Run AI on your computer",
+      "zh": "在你的电脑上运行 AI"
+    },
+    "card5.text": {
+      "en": "WebBrain Companion checks your computer’s memory and helps you install a model that fits.",
+      "zh": "WebBrain Companion 会检查你的电脑内存，并帮你安装合适的模型。"
+    },
+    "card6.num": {
+      "en": "#6 Open source",
+      "zh": "#6 开源"
+    },
+    "card6.title": {
+      "en": "See how Murshid works",
+      "zh": "了解 Murshid 的工作原理"
+    },
+    "card6.text": {
+      "en": "Read the code to see how Murshid handles your data. It sends no usage reports.",
+      "zh": "阅读代码，了解 Murshid 如何处理你的数据。它不会发送任何使用报告。"
+    },
+    "card7.num": {
+      "en": "#7 Arc mode",
+      "zh": "#7 Arc 模式"
+    },
+    "card7.title": {
+      "en": "A space for each project",
+      "zh": "每个项目都有自己的空间"
+    },
+    "card7.text": {
+      "en": "Give each project its own color and tabs. Collect notes, links and sketches on one board.",
+      "zh": "为每个项目指定自己的颜色和标签页。将笔记、链接和草图收集在一个板上。"
+    },
+    "card7.link": {
+      "en": "Welcome, Arc users →",
+      "zh": "欢迎，Arc 用户 →"
+    },
+    "card8.num": {
+      "en": "#8 Protection",
+      "zh": "#8 保护"
+    },
+    "card8.title": {
+      "en": "A quieter web",
+      "zh": "更安静的网络"
+    },
+    "card8.text": {
+      "en": "Murshid blocks ads and trackers. It can also pause tabs you’re not using to free up memory.",
+      "zh": "Murshid 会屏蔽广告和追踪器。它还能暂停你未使用的标签页以释放内存。"
+    },
+    "card9.num": {
+      "en": "#9 For developers",
+      "zh": "#9 开发者"
+    },
+    "card9.title": {
+      "en": "Connect your coding tools",
+      "zh": "连接你的编程工具"
+    },
+    "card9.text": {
+      "en": "You decide whether tools like Claude Code or Cursor can read and click through your pages. Private tabs stay off limits.",
+      "zh": "由你决定 Claude Code 或 Cursor 等工具能否读取并操作你的页面。私人标签页始终禁止访问。"
+    },
+    "card9.link": {
+      "en": "Set up MCP →",
+      "zh": "设置 MCP →"
+    },
+    "way.eyebrow": {
+      "en": "The way",
+      "zh": "方法"
+    },
+    "way.title": {
+      "en": "The seeker asks.<br>The guide shows.<br><em>Then you walk together.</em>",
+      "zh": "求者提问。<br>向导展示。<br><em>然后你们一起前行。</em>"
+    },
+    "way.step1.num": {
+      "en": "I",
+      "zh": "I"
+    },
+    "way.step1.title": {
+      "en": "Ask",
+      "zh": "提问"
+    },
+    "way.step1.text": {
+      "en": "Ask about the page in front of you. WebBrain reads it — text, tables, forms, PDFs, even what is only on screen — and answers beside it.",
+      "zh": "询问你面前的页面。WebBrain 会读取它——文本、表格、表单、PDF，甚至仅显示在屏幕上的内容——并在旁边给出回答。"
+    },
+    "way.step2.num": {
+      "en": "II",
+      "zh": "II"
+    },
+    "way.step2.title": {
+      "en": "See the plan",
+      "zh": "查看计划"
+    },
+    "way.step2.text": {
+      "en": "For anything that clicks or types, Plan before Act lays out the steps first. Approve them, change them, or stop.",
+      "zh": "对于任何点击或输入操作，Plan before Act 会先列出步骤。批准它们、修改它们或停止。"
+    },
+    "way.step3.num": {
+      "en": "III",
+      "zh": "III"
+    },
+    "way.step3.title": {
+      "en": "Walk",
+      "zh": "前行"
+    },
+    "way.step3.text": {
+      "en": "Then it works in your real tabs, with your real sign-ins. Every move is visible, and you can take the wheel at any moment.",
+      "zh": "然后它会在你的真实标签页中、以你的真实登录状态工作。每个动作都可见，你随时可以接管。"
+    },
+    "tray.eyebrow": {
+      "en": "In the system tray",
+      "zh": "系统托盘中"
+    },
+    "tray.title": {
+      "en": "The plans you already pay for,<br><em>poured for WebBrain.</em>",
+      "zh": "你已付费的套餐，<br><em>为 WebBrain 倾注。</em>"
+    },
+    "tray.text": {
+      "en": "Murshid starts WebBrain Companion when it starts. Sign in once in the small tray app, and your subscriptions become one local endpoint that only this computer can reach, with a glance at how much of each plan is left.",
+      "zh": "Murshid 启动时启动 WebBrain Companion。在小托盘应用中登录一次，你的订阅便成为一个仅这台电脑可访问的本地端点，并可一瞥每个套餐的剩余量。"
+    },
+    "tray.providers": {
+      "en": "Subscriptions the Companion serves",
+      "zh": "Companion 提供的订阅"
+    },
+    "tray.local.bonsai": {
+      "en": "Bonsai 2 27B · local",
+      "zh": "Bonsai 2 27B · 本地"
+    },
+    "tray.local.d1": {
+      "en": "d1 · local",
+      "zh": "d1 · 本地"
+    },
+    "tray.endpoint": {
+      "en": "Companion endpoint",
+      "zh": "Companion 端点"
+    },
+    "get.eyebrow": {
+      "en": "Get Murshid",
+      "zh": "获取 Murshid"
+    },
+    "get.title": {
+      "en": "Take the guide <em>with you.</em>",
+      "zh": "随身携带<em>向导。</em>"
+    },
+    "get.lede": {
+      "en": "Murshid is a development preview. Windows, macOS and Linux have installers with WebBrain Companion included. WebBrain and its new tab page come preinstalled.",
+      "zh": "Murshid 处于开发预览阶段。Windows、macOS 和 Linux 均有内置 WebBrain Companion 的安装程序。WebBrain 及其新标签页预装。"
+    },
+    "get.yours": {
+      "en": "Your system",
+      "zh": "你的系统"
+    },
+    "get.win.req": {
+      "en": "10 and 11, x64. Arm64 runs from source.",
+      "zh": "10 和 11，x64。Arm64 可从源码运行。"
+    },
+    "get.download": {
+      "en": "Download installer",
+      "zh": "下载安装程序"
+    },
+    "get.win.status": {
+      "en": "0.2.1 · x64 · 161 MB",
+      "zh": "0.2.1 · x64 · 161 MB"
+    },
+    "get.win.fine": {
+      "en": "Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.",
+      "zh": "尚未代码签名，因此 Windows SmartScreen 可能阻止它：选择 <b>More info</b>，然后选择 <b>Run anyway</b>。"
+    },
+    "get.mac.req": {
+      "en": "13 Ventura and later, Apple Silicon and Intel.",
+      "zh": "13 Ventura 及以后版本，Apple Silicon 和 Intel。"
+    },
+    "get.mac.status": {
+      "en": "0.2.1 · Apple Silicon and Intel · 312 MB",
+      "zh": "0.2.1 · Apple Silicon 和 Intel · 312 MB"
+    },
+    "get.mac.fine": {
+      "en": "Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.",
+      "zh": "使用 Developer ID 签名。Apple 尚未对本应用进行公证。若 macOS 阻止它，请前往 <b>System Settings &gt; Privacy &amp; Security</b> 并选择 <b>Open Anyway</b>。"
+    },
+    "get.linux.req": {
+      "en": "x64. Arm64 runs from source.",
+      "zh": "x64。Arm64 可从源码运行。"
+    },
+    "get.linux.status": {
+      "en": "0.2.1 · x64 · 198 MB · 157 MB",
+      "zh": "0.2.1 · x64 · 198 MB · 157 MB"
+    },
+    "get.linux.fine": {
+      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.2.1-linux-amd64.deb</code>",
+      "zh": "AppImage：将其设为可执行并运行。在 Debian 或 Ubuntu 上：<code>sudo apt install ./Murshid-0.2.1-linux-amd64.deb</code>"
+    },
+    "get.checksums": {
+      "en": "SHA-256 checksums",
+      "zh": "SHA-256 校验和"
+    },
+    "get.source": {
+      "en": "Source on GitHub",
+      "zh": "GitHub 上的源码"
+    },
+    "hero.terminal.system": {
+      "en": "Your system",
+      "zh": "你的系统"
+    },
+    "hero.terminal.label": {
+      "en": "Run from source",
+      "zh": "从源码运行"
+    },
+    "hero.terminal.fast": {
+      "en": "Exclude binaries",
+      "zh": "排除二进制文件"
+    },
+    "hero.terminal.copy": {
+      "en": "Copy commands",
+      "zh": "复制命令"
+    },
+    "hero.terminal.copied": {
+      "en": "Copied",
+      "zh": "已复制"
+    },
+    "hero.terminal.note": {
+      "en": "Only the latest commit, and only <code>apps/murshid/</code> and the WebBrain extension it loads: no history, release zips, videos or test fixtures.",
+      "zh": "仅最新提交，且仅 <code>apps/murshid/</code> 及其加载的 WebBrain 扩展：无历史、发布压缩包、视频或测试夹具。"
+    },
+    "privacy.eyebrow": {
+      "en": "Privacy, thoughtfully",
+      "zh": "用心保护隐私"
+    },
+    "privacy.title": {
+      "en": "Private<br><em>where it matters.</em>",
+      "zh": "在关键处<br><em>保持私密。</em>"
+    },
+    "privacy.text": {
+      "en": "Murshid keeps your history, Spaces, Boosts and permissions in your local profile. Incognito pages stay out of your history. Files you download stay on your device. WebBrain is off in Incognito.",
+      "zh": "Murshid 将你的历史记录、Spaces、Boosts 和权限保存在本地配置文件中。无痕页面不会进入你的历史记录。下载的文件保留在你的设备上。无痕模式下 WebBrain 关闭。"
+    },
+    "footer.nav": {
+      "en": "Footer",
+      "zh": "页脚"
+    },
+    "footer.arc": {
+      "en": "For Arc users",
+      "zh": "Arc 用户专区"
+    },
+    "footer.docs": {
+      "en": "Docs &amp; MCP",
+      "zh": "文档 &amp; MCP"
+    },
+    "footer.os": {
+      "en": "Murshid OS",
+      "zh": "Murshid OS"
+    },
+    "footer.privacy": {
+      "en": "Privacy",
+      "zh": "隐私"
+    },
+    "footer.credits": {
+      "en": "GPL-3.0-or-later · Fonts under the SIL Open Font License · <span>Pictures after public-domain works: Osman Hamdi Bey's <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) and <i>Public Scribe</i> (1910); a Mevlevi dervish of the Vanmour series (1700–37); and photographs of Mevlevi dervishes in Constantinople, about 1870–1910, one by Sébah &amp; Joaillier. The dervish and the photographs are in the Rijksmuseum. Privacy illustration: Osman Hamdi Bey's <i>Young Woman Reading</i>, via Artvee.</span>",
+      "zh": "GPL-3.0-or-later · 字体采用 SIL Open Font License · <span>图片取自公有领域作品：Osman Hamdi Bey 的 <i>Islamic Theologian</i>（1902）、<i>The Tortoise Trainer</i>（1906）和 <i>Public Scribe</i>（1910）；Vanmour 系列中的一位 Mevlevi 德鲁伊（1700–37）；以及约 1870–1910 年君士坦丁堡 Mevlevi 德鲁伊的照片，其中一张由 Sébah &amp; Joaillier 拍摄。德鲁伊和照片均藏于 Rijksmuseum。隐私插图：Osman Hamdi Bey 的 <i>Young Woman Reading</i>，经 Artvee 转载。</span>"
+    },
+    "arc.meta.title": {
+      "en": "Murshid for Arc users — Spaces, Command Bar &amp; Boosts, open source",
+      "zh": "Murshid 面向 Arc 用户 — Spaces、Command Bar &amp; Boosts，开源"
+    },
+    "arc.meta.description": {
+      "en": "Missing desktop Arc? Murshid brings Spaces, Favorites, Pinned folders, 24-hour Auto-Archive, Boosts, Easels, Peek, and ⌘T with WebBrain AI to Windows, macOS and Linux — open source.",
+      "zh": "缺少桌面版 Arc？Murshid 将 Spaces、Favorites、Pinned 文件夹、24 小时 Auto-Archive、Boosts、Easels、Peek 以及带 WebBrain AI 的 ⌘T 带到 Windows、macOS 和 Linux——开源。"
+    },
+    "arc.meta.og.title": {
+      "en": "Murshid for Arc users — keep the workflow, open source",
+      "zh": "Murshid 面向 Arc 用户 — 保留工作流程，开源"
+    },
+    "arc.meta.og.description": {
+      "en": "Spaces, Pinned Folders, 24h Auto-Archive, Peek, Boosts, Easels, and WebBrain inside ⌘T — on macOS, Windows and Linux.",
+      "zh": "Spaces、Pinned Folders、24h Auto-Archive、Peek、Boosts、Easels 以及 ⌘T 中的 WebBrain——适用于 macOS、Windows 和 Linux。"
+    },
+    "arc.hero.eyebrow": {
+      "en": "Welcome, Arc users",
+      "zh": "欢迎，Arc 用户"
+    },
+    "arc.hero.title": {
+      "en": "Keep the Arc workflow,<br><em>open &amp; alive.</em>",
+      "zh": "保留 Arc 工作流程，<br><em>开放 &amp; 活力。</em>"
+    },
+    "arc.hero.lede": {
+      "en": "Arc showed what a browser could feel like — vertical spaces, pinned home tabs, command bar, Boosts and Easels — then moved away from desktop. Murshid brings that calm, spatial workspace to <strong>macOS, Windows and Linux</strong> under <strong>GPL-3.0</strong>, with the WebBrain agent woven straight into <code>⌘T</code>.",
+      "zh": "Arc 展示了浏览器可以是什么感觉——垂直 Spaces、置顶主页标签页、命令栏、Boosts 和 Easels——然后离开了桌面。Murshid 以 <strong>GPL-3.0</strong> 将这种平静、空间化的工作区带到 <strong>macOS、Windows 和 Linux</strong>，并将 WebBrain 智能体直接编入 <code>⌘T</code>。"
+    },
+    "arc.hero.cta": {
+      "en": "Download Murshid",
+      "zh": "下载 Murshid"
+    },
+    "arc.hero.docs": {
+      "en": "Read Docs &amp; MCP",
+      "zh": "阅读文档 &amp; MCP"
+    },
+    "arc.hero.shotAlt": {
+      "en": "Murshid in Arc Sidebar mode with Work Space, Favorites, Pinned Reading List folder, Today tabs, and ⌘T Command Bar invoking @summarize with Ask WebBrain and Run Agent.",
+      "zh": "Murshid 的 Arc Sidebar 模式，含 Work Space、Favorites、Pinned Reading List 文件夹、Today 标签页，以及调用 @summarize 的 ⌘T Command Bar，含 Ask WebBrain 和 Run Agent。"
+    },
+    "arc.hero.caption": {
+      "en": "⌘T in Arc mode · Spaces, Pinned Folders &amp; Ask WebBrain",
+      "zh": "Arc 模式中的 ⌘T · Spaces、Pinned Folders &amp; Ask WebBrain"
+    },
+    "arc.compare.eyebrow": {
+      "en": "No dogma",
+      "zh": "无教条"
+    },
+    "arc.compare.title": {
+      "en": "Two layouts.<br><em>One click apart.</em>",
+      "zh": "两种布局。<br><em>一次点击之隔。</em>"
+    },
+    "arc.compare.lede": {
+      "en": "Not everyone sitting at your computer wants a vertical sidebar. Murshid asks your preference on first launch, and switches cleanly between Classical Chrome and Arc Sidebar without closing your tabs.",
+      "zh": "并非坐在电脑前的人都想要垂直侧边栏。Murshid 在首次启动时询问你的偏好，并在不关闭标签页的情况下在 Classical Chrome 和 Arc Sidebar 之间干净切换。"
+    },
+    "arc.compare.chrome.title": {
+      "en": "Classical Chrome",
+      "zh": "Classical Chrome"
+    },
+    "arc.compare.chrome.text": {
+      "en": "Familiar horizontal tab strip with drag reorder, colored tab groups, mute/pin actions, and maximum vertical height for websites.",
+      "zh": "熟悉的水平标签页条，支持拖动重排、彩色标签页组、静音/置顶操作，并为网站提供最大垂直高度。"
+    },
+    "arc.compare.chrome.alt": {
+      "en": "Murshid running in Classical Chrome mode with horizontal tabs, a colored Docs tab group, omnibox toolbar icons, WebBrain pill, and documentation viewport.",
+      "zh": "Murshid 的 Classical Chrome 模式，含水平标签页、彩色 Docs 标签页组、全能框工具栏图标、WebBrain 胶囊和文档视口。"
+    },
+    "arc.compare.arc.title": {
+      "en": "Arc Sidebar",
+      "zh": "Arc Sidebar"
+    },
+    "arc.compare.arc.text": {
+      "en": "Resizable left (or RTL right) sidebar holding Spaces, Favorites, Pinned URLs &amp; Folders, Today tabs with 24h auto-archive, and a <code>⌘T</code> command bar.",
+      "zh": "可调整大小的左侧（或 RTL 右侧）侧边栏，含 Spaces、Favorites、Pinned URLs &amp; Folders、带 24h 自动归档的 Today 标签页，以及 <code>⌘T</code> 命令栏。"
+    },
+    "arc.compare.arc.alt": {
+      "en": "Murshid running in Arc Sidebar mode showing Work, Personal and Research Spaces, Favorites grid, Reading List pinned folder, Today tab group, and Archive button.",
+      "zh": "Murshid 的 Arc Sidebar 模式，显示 Work、Personal 和 Research Spaces、Favorites 网格、Reading List 置顶文件夹、Today 标签页组和 Archive 按钮。"
+    },
+    "arc.features.eyebrow": {
+      "en": "What moves over",
+      "zh": "迁移的内容"
+    },
+    "arc.features.title": {
+      "en": "Everything you loved about Arc,<br><em>plus a local agent.</em>",
+      "zh": "你喜爱 Arc 的一切，<br><em>再加一个本地智能体。</em>"
+    },
+    "arc.features.lede": {
+      "en": "Built straight into Electron &amp; Chromium so tabs stay fast, local, and scriptable.",
+      "zh": "直接内置于 Electron &amp; Chromium，使标签页保持快速、本地和可脚本化。"
+    },
+    "arc.f1.num": {
+      "en": "01 · Sidebar",
+      "zh": "01 · Sidebar"
+    },
+    "arc.f1.title": {
+      "en": "Spaces, Favorites &amp; Folders",
+      "zh": "Spaces、Favorites &amp; Folders"
+    },
+    "arc.f1.text": {
+      "en": "Separate Work, Personal and Research with icon accents, shared Favorites, collapsible folders, and Pinned tabs that keep their home URL.",
+      "zh": "以图标点缀区分 Work、Personal 和 Research，共享 Favorites、可折叠文件夹，以及保留其主页 URL 的 Pinned 标签页。"
+    },
+    "arc.f2.num": {
+      "en": "02 · Hygiene",
+      "zh": "02 · Hygiene"
+    },
+    "arc.f2.title": {
+      "en": "Today tabs &amp; 24h Auto-Archive",
+      "zh": "Today 标签页 &amp; 24h Auto-Archive"
+    },
+    "arc.f2.text": {
+      "en": "Unpinned tabs idle for 24 hours drift neatly into a searchable Archive drawer — while active, media, form-dirty and agent tabs stay safe.",
+      "zh": "未置顶标签页空闲 24 小时后整齐进入可搜索的 Archive 抽屉——活跃、媒体、表单未提交和智能体标签页保持安全。"
+    },
+    "arc.f3.num": {
+      "en": "03 · ⌘T + AI",
+      "zh": "03 · ⌘T + AI"
+    },
+    "arc.f3.title": {
+      "en": "Command Bar that runs WebBrain",
+      "zh": "运行 WebBrain 的命令栏"
+    },
+    "arc.f3.text": {
+      "en": "<code>⌘T</code> opens a launcher for open tabs (<code>%</code>), actions (<code>&gt;</code>) and Site Search (<code>Tab</code>) — plus <code>@</code>, <code>?</code> and <code>/act</code> to ask or drive your page with WebBrain.",
+      "zh": "<code>⌘T</code> 打开启动器，用于打开的标签页（<code>%</code>）、操作（<code>&gt;</code>）和 Site Search（<code>Tab</code>）——外加 <code>@</code>、<code>?</code> 和 <code>/act</code>，可向 WebBrain 提问或驱动你的页面。"
+    },
+    "arc.f4.num": {
+      "en": "04 · Quick look",
+      "zh": "04 · Quick look"
+    },
+    "arc.f4.title": {
+      "en": "Peek previews on Shift+Click",
+      "zh": "Shift+Click 的 Peek 预览"
+    },
+    "arc.f4.text": {
+      "en": "Glance at links inside a centered floating overlay without dirtying your tab stack. Press <code>Esc</code> to drop it or <code>Cmd/Ctrl+O</code> to promote to a real tab.",
+      "zh": "在居中的浮动覆盖层中浏览链接，无需弄脏你的标签页堆栈。按 <code>Esc</code> 关闭，或按 <code>Cmd/Ctrl+O</code> 提升为真实标签页。"
+    },
+    "arc.f5.num": {
+      "en": "05 · Craft",
+      "zh": "05 · Craft"
+    },
+    "arc.f5.title": {
+      "en": "Boosts &amp; Element Zapper",
+      "zh": "Boosts &amp; Element Zapper"
+    },
+    "arc.f5.text": {
+      "en": "Write per-host CSS (and optional JS) in <code>murshid://boost</code> or click any irritating banner with the isolated Shadow-DOM zapper to hide it forever.",
+      "zh": "在 <code>murshid://boost</code> 中编写按主机的 CSS（及可选 JS），或点击任何恼人的横幅，使用隔离的 Shadow-DOM zapper 永久隐藏它。"
+    },
+    "arc.f6.num": {
+      "en": "06 · Canvas",
+      "zh": "06 · Canvas"
+    },
+    "arc.f6.title": {
+      "en": "Easels for thinking",
+      "zh": "用于思考的 Easels"
+    },
+    "arc.f6.text": {
+      "en": "Open <code>murshid://easel</code> directly from the sidebar or <code>&gt;New easel</code> to collect sticky notes, links, screenshots and freehand strokes locally.",
+      "zh": "直接从侧边栏打开 <code>murshid://easel</code> 或 <code>&gt;New easel</code>，本地收集便笺、链接、截图和手绘笔触。"
+    },
+    "arc.f7.num": {
+      "en": "07 · Memory",
+      "zh": "07 · Memory"
+    },
+    "arc.f7.title": {
+      "en": "Sleeping Tabs &amp; Session Restore",
+      "zh": "Sleeping Tabs &amp; Session Restore"
+    },
+    "arc.f7.text": {
+      "en": "Background tabs freeze at 30 minutes and discard at 4 hours, while atomic snapshots restore windows, bounds, Spaces and tab groups across restarts.",
+      "zh": "后台标签页在 30 分钟冻结、4 小时后丢弃，而原子快照在重启后恢复窗口、边界、Spaces 和标签页组。"
+    },
+    "arc.f8.num": {
+      "en": "08 · Privacy",
+      "zh": "08 · Privacy"
+    },
+    "arc.f8.title": {
+      "en": "Adblock, Strict mode &amp; HTTPS-Only",
+      "zh": "Adblock、Strict mode &amp; HTTPS-Only"
+    },
+    "arc.f8.text": {
+      "en": "EasyList, EasyPrivacy, uBlock Unbreak and custom filter lists built in — paired with main-frame HTTPS upgrades, non-modal permission bar and Incognito windows.",
+      "zh": "内置 EasyList、EasyPrivacy、uBlock Unbreak 和自定义过滤列表——并辅以主框架 HTTPS 升级、非模态权限栏和 Incognito 窗口。"
+    },
+    "arc.f9.num": {
+      "en": "09 · Extensible",
+      "zh": "09 · Extensible"
+    },
+    "arc.f9.title": {
+      "en": "Local MCP + Your AI Plans",
+      "zh": "Local MCP + 你的 AI 套餐"
+    },
+    "arc.f9.text": {
+      "en": "Use Claude, ChatGPT, Gemini or local models via WebBrain Companion, or connect Claude Code / Cursor over an opt-in local socket with one-click Stop.",
+      "zh": "通过 WebBrain Companion 使用 Claude、ChatGPT、Gemini 或本地模型，或通过需选择加入的本地套接字连接 Claude Code / Cursor，一键即可停止。"
+    },
+    "arc.keys.eyebrow": {
+      "en": "Muscle memory",
+      "zh": "肌肉记忆"
+    },
+    "arc.keys.title": {
+      "en": "The shortcuts <em>already fit.</em>",
+      "zh": "快捷键<em>已经适配。</em>"
+    },
+    "arc.keys.lede": {
+      "en": "Shortcuts yield to web apps first (like Find and Search in Notion or GitHub) and trigger Murshid only if unhandled.",
+      "zh": "快捷键优先让位于网络应用（如 Notion 或 GitHub 中的 Find 和 Search），仅在未处理时触发 Murshid。"
+    },
+    "arc.keys.colKey": {
+      "en": "Shortcut",
+      "zh": "快捷键"
+    },
+    "arc.keys.colArc": {
+      "en": "Classic / Arc Action",
+      "zh": "Classic / Arc 操作"
+    },
+    "arc.keys.colExtra": {
+      "en": "In Murshid",
+      "zh": "在 Murshid 中"
+    },
+    "arc.keys.k1.action": {
+      "en": "Command Bar (Arc) / New Tab (Classic)",
+      "zh": "命令栏（Arc）/ 新标签页（Classic）"
+    },
+    "arc.keys.k1.extra": {
+      "en": "Type <code>@</code>, <code>?</code>, <code>/ask</code>, or <code>/act</code> to talk straight to WebBrain.",
+      "zh": "输入 <code>@</code>、<code>?</code>、<code>/ask</code> 或 <code>/act</code> 直接与 WebBrain 对话。"
+    },
+    "arc.keys.k2.action": {
+      "en": "Toggle Arc sidebar",
+      "zh": "切换 Arc 侧边栏"
+    },
+    "arc.keys.k2.extra": {
+      "en": "Yields <code>Mod+S</code> to pages like Google Docs/Notion when they capture Save first.",
+      "zh": "当 Google Docs/Notion 等页面优先捕获 Save 时，将 <code>Mod+S</code> 让位于它们。"
+    },
+    "arc.keys.k3.action": {
+      "en": "Focus Command Bar / Omnibox",
+      "zh": "聚焦命令栏 / 全能框"
+    },
+    "arc.keys.k3.extra": {
+      "en": "Yields to in-page command palettes first; focuses Murshid if unhandled.",
+      "zh": "优先让位于页内命令面板；若未处理则聚焦 Murshid。"
+    },
+    "arc.keys.k4.action": {
+      "en": "Open link in Peek",
+      "zh": "在 Peek 中打开链接"
+    },
+    "arc.keys.k4.extra": {
+      "en": "<kbd>Esc</kbd> closes preview; <kbd>Cmd/Ctrl</kbd> + <kbd>O</kbd> promotes to a full tab.",
+      "zh": "<kbd>Esc</kbd> 关闭预览；<kbd>Cmd/Ctrl</kbd> + <kbd>O</kbd> 提升为完整标签页。"
+    },
+    "arc.keys.k5.action": {
+      "en": "Toggle WebBrain Side Panel",
+      "zh": "切换 WebBrain 侧边面板"
+    },
+    "arc.keys.k5.extra": {
+      "en": "Reads pages, PDFs, or screens using your own AI plans or local models.",
+      "zh": "使用你自己的 AI 套餐或本地模型读取页面、PDF 或屏幕。"
+    },
+    "arc.keys.k6.action": {
+      "en": "New Incognito Window",
+      "zh": "新建无痕窗口"
+    },
+    "arc.keys.k6.extra": {
+      "en": "Non-persistent session: zero history written, hidden from WebBrain &amp; MCP agents.",
+      "zh": "非持久会话：不写入历史记录，并对 WebBrain &amp; MCP 智能体隐藏。"
+    },
+    "arc.honest1.title": {
+      "en": "Cross-platform &amp; GPL-3.0",
+      "zh": "跨平台 &amp; GPL-3.0"
+    },
+    "arc.honest1.text": {
+      "en": "Ships on Windows, macOS and Linux. No mandatory Arc account, no cloud waitlist, and every file stays locally in your profile.",
+      "zh": "适用于 Windows、macOS 和 Linux。无需强制 Arc 帐户，无云端等待名单，所有文件均保留在你的本地配置文件中。"
+    },
+    "arc.honest2.title": {
+      "en": "Transparent on DRM",
+      "zh": "关于 DRM 的透明说明"
+    },
+    "arc.honest2.text": {
+      "en": "Unlike closed-source Chrome/macOS wrappers, Murshid avoids platform-only WKWebView hacks; open-source Chromium builds may not play Widevine-encrypted video streams yet.",
+      "zh": "与闭源 Chrome/macOS 封装不同，Murshid 避免仅平台的 WKWebView hack；开源 Chromium 构建目前可能无法播放 Widevine 加密的视频流。"
+    },
+    "arc.honest3.title": {
+      "en": "Ready to try?",
+      "zh": "准备试试？"
+    },
+    "arc.honest3.link": {
+      "en": "Grab an installer or clone from source →",
+      "zh": "获取安装程序或从源码克隆 →"
+    },
+    "footer.home": {
+      "en": "Home",
+      "zh": "主页"
+    },
+    "footer.short": {
+      "en": "GPL-3.0-or-later · A dual-engine, AI-native browser",
+      "zh": "GPL-3.0-or-later · 双引擎、AI 原生浏览器"
+    },
+    "docs.meta.title": {
+      "en": "Murshid Docs — Chromium, Blood Browser, WebBrain &amp; MCP",
+      "zh": "Murshid 文档 — Chromium、Blood Browser、WebBrain &amp; MCP"
+    },
+    "docs.meta.description": {
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "zh": "在 Chromium 或 Blood Browser 中浏览。选择 WebBrain 可用你的 Chromium 会话读取哪些网站。"
+    },
+    "docs.meta.og.title": {
+      "en": "Murshid Docs &amp; Agent Guide",
+      "zh": "Murshid 文档 &amp; 智能体指南"
+    },
+    "docs.meta.og.description": {
+      "en": "Browse in Chromium or Blood Browser. Choose which sites WebBrain can read with your Chromium session.",
+      "zh": "在 Chromium 或 Blood Browser 中浏览。选择 WebBrain 可用你的 Chromium 会话读取哪些网站。"
+    },
+    "docs.hero.eyebrow": {
+      "en": "Reference &amp; Agents",
+      "zh": "参考 &amp; 智能体"
+    },
+    "docs.hero.title": {
+      "en": "Inside <em>Murshid.</em>",
+      "zh": "深入<em>Murshid。</em>"
+    },
+    "docs.hero.lede": {
+      "en": "Browse in <strong>Chromium</strong> or <strong>Blood Browser</strong>. Choose which sites WebBrain can read with your Chromium session.",
+      "zh": "在 <strong>Chromium</strong> 或 <strong>Blood Browser</strong> 中浏览。选择 WebBrain 可用你的 Chromium 会话读取哪些网站。"
+    },
+    "docs.hero.ctaMcp": {
+      "en": "Local MCP setup",
+      "zh": "本地 MCP 设置"
+    },
+    "docs.hero.ctaArc": {
+      "en": "Switching from Arc?",
+      "zh": "从 Arc 切换过来？"
+    },
+    "docs.toc.title": {
+      "en": "Contents",
+      "zh": "目录"
+    },
+    "docs.toc.layouts": {
+      "en": "Chrome &amp; Arc layouts",
+      "zh": "Chrome &amp; Arc 布局"
+    },
+    "docs.toc.command": {
+      "en": "Command bar &amp; WebBrain",
+      "zh": "命令栏 &amp; WebBrain"
+    },
+    "docs.toc.tabs": {
+      "en": "Tabs, Sleep, Peek &amp; Boosts",
+      "zh": "标签页、Sleep、Peek &amp; Boosts"
+    },
+    "docs.toc.privacy": {
+      "en": "Adblock, HTTPS-Only &amp; Privacy",
+      "zh": "Adblock、HTTPS-Only &amp; 隐私"
+    },
+    "docs.toc.mcp": {
+      "en": "External Agents (Local MCP)",
+      "zh": "外部智能体（本地 MCP）"
+    },
+    "docs.toc.shortcuts": {
+      "en": "Keyboard shortcuts",
+      "zh": "键盘快捷键"
+    },
+    "engines.chromium": {
+      "en": "Sign in to a trusted site in a regular Chromium tab.",
+      "zh": "在普通 Chromium 标签页中登录可信网站。"
+    },
+    "engines.view": {
+      "en": "Click <strong>Blood</strong> to keep browsing with that site's Chromium cookies and <code>localStorage</code>. Changes sync both ways. Signing out in one engine can sign you out of both. Some sites may still ask you to sign in. Click <strong>Chromium</strong> to switch to <strong>Guest</strong>. Other sites and new Blood windows start as guests. <strong>Tab snapshot</strong> shows a local copy of the original page.",
+      "zh": "点击 <strong>Blood</strong> 可继续浏览，使用该网站的 Chromium cookies 和 <code>localStorage</code>。更改双向同步。在一个引擎中退出可能导致两个引擎都退出。某些网站仍可能要求你登录。点击 <strong>Chromium</strong> 切换到 <strong>Guest</strong>。其他网站和新的 Blood 窗口以访客身份开始。<strong>Tab snapshot</strong> 显示原始页面的本地副本。"
+    },
+    "engines.copies": {
+      "en": "When the window opens, Blood also copies the original tab’s <code>sessionStorage</code> and compatible <code>IndexedDB</code> databases. Changes to these copies stay in Blood.",
+      "zh": "窗口打开时，Blood 还会复制原始标签页的 <code>sessionStorage</code> 和兼容的 <code>IndexedDB</code> 数据库。对这些副本的更改保留在 Blood 中。"
+    },
+    "engines.platforms": {
+      "en": "This experimental engine has not had a security audit. Use only trusted sites. It requires macOS 15+ on Apple silicon or Linux x64 or arm64 with Bubblewrap.",
+      "zh": "此实验引擎尚未通过安全审计。仅使用可信网站。需要 Apple Silicon 上的 macOS 15+，或带 Bubblewrap 的 Linux x64 或 arm64。"
+    },
+    "engines.add": {
+      "en": "In <code>murshid://settings</code>, add <code>https://example.com</code> under Background research. Select Test to see the title and character count.",
+      "zh": "在 <code>murshid://settings</code> 中，在 Background research 下添加 <code>https://example.com</code>。选择 Test 查看标题和字符数。"
+    },
+    "engines.session": {
+      "en": "Optionally turn on <strong>Use Chromium session</strong> for a site. Chromium sends its cookies with the request and Blood reads the returned HTML offline. Private content may reach your AI provider. Local MCP reads stay signed out.",
+      "zh": "可选择为某网站开启 <strong>Use Chromium session</strong>。Chromium 会随请求发送其 cookies，Blood 离线读取返回的 HTML。私人内容可能送达你的 AI 提供商。本地 MCP 读取保持未登录。"
+    },
+    "engines.ask": {
+      "en": "From a different tab, try <code>/ask Use research_url to read https://example.com/ and tell me which engine you used.</code>",
+      "zh": "从不同标签页试试 <code>/ask Use research_url to read https://example.com/ and tell me which engine you used.</code>"
+    },
+    "engines.stop": {
+      "en": "Select the stop button next to <strong>Blood</strong> in the address bar to cancel all current Blood reads.",
+      "zh": "选择地址栏中 <strong>Blood</strong> 旁的停止按钮，取消所有当前 Blood 读取。"
+    },
+    "engines.route": {
+      "en": "WebBrain can use Blood for <code>research_url</code> on that exact HTTPS site. Approved local MCP clients can use <code>research_read</code>. Leave out query strings and fragments. Remove the site to stop reads and revoke access.",
+      "zh": "WebBrain 可在该确切 HTTPS 网站上使用 Blood 进行 <code>research_url</code>。已批准的本地 MCP 客户端可使用 <code>research_read</code>。不要包含查询字符串和片段。移除网站即可停止读取并撤销访问。"
+    },
+    "engines.failure": {
+      "en": "Other WebBrain research uses Chromium. If a Blood read fails, Murshid reports the failure without retrying with your session.",
+      "zh": "其他 WebBrain 研究使用 Chromium。若 Blood 读取失败，Murshid 会报告失败，而不会使用你的会话重试。"
+    },
+    "docs.chrome.title": {
+      "en": "Continue from Chrome",
+      "zh": "从 Chrome 继续"
+    },
+    "docs.chrome.start": {
+      "en": "In Chrome, right-click WebBrain and choose Murshid if available. Drag your selection into Murshid or save the list and open it there.",
+      "zh": "在 Chrome 中，右键 WebBrain 并在可用时选择 Murshid。将你的选择拖入 Murshid，或保存列表并在那里打开。"
+    },
+    "docs.chrome.sites": {
+      "en": "Choose the sites you want to open. In Murshid, choose “Continue from Chrome” on first launch or in Settings. Keep Chrome open for site approvals.",
+      "zh": "选择你想要打开的网站。在 Murshid 中，首次启动或在 Settings 中选择“Continue from Chrome”。保留 Chrome 打开以批准网站。"
+    },
+    "docs.chrome.privacy": {
+      "en": "Only the selected HTTPS site addresses travel between browsers. Private tabs, page paths, cookies and saved sign-ins stay in Chrome. Keep any saved list private.",
+      "zh": "仅所选 HTTPS 网站地址在浏览器之间传输。私人标签页、页面路径、cookies 和已保存的登录状态保留在 Chrome。保存的列表请保密。"
+    },
+    "docs.layouts.num": {
+      "en": "01 · Arrangement",
+      "zh": "01 · 布局"
+    },
+    "docs.layouts.title": {
+      "en": "Classic Chrome or Arc Sidebar",
+      "zh": "Classic Chrome 或 Arc Sidebar"
+    },
+    "docs.layouts.p1": {
+      "en": "On first launch Murshid asks which arrangement fits you best, and lets you switch anytime with one click inside <code>murshid://settings</code>, the View menu, or <code>&gt;</code> command bar without closing open tabs.",
+      "zh": "首次启动时 Murshid 会询问最适合你的布局，并让你通过 <code>murshid://settings</code>、View 菜单或 <code>&gt;</code> 命令栏一键随时切换，而不关闭打开的标签页。"
+    },
+    "docs.layouts.li1": {
+      "en": "<strong>Classical Chrome:</strong> horizontal tab strip, colored tab groups, and docked WebBrain side panel.",
+      "zh": "<strong>Classical Chrome:</strong> 水平标签页条、彩色标签页组和停靠的 WebBrain 侧边面板。"
+    },
+    "docs.layouts.li2": {
+      "en": "<strong>Arc Sidebar:</strong> resizable vertical rail with Spaces, Favorites, Pinned URLs &amp; collapsible Folders, Today tabs, and <strong>24-hour Auto-Archive</strong> (skipping active, audible, recording, form-dirty, or agent tabs).",
+      "zh": "<strong>Arc Sidebar:</strong> 可调整大小的垂直栏，含 Spaces、Favorites、Pinned URLs &amp; 可折叠 Folders、Today 标签页，以及 <strong>24-hour Auto-Archive</strong>（跳过活跃、有声、录制中、表单未提交或智能体标签页）。"
+    },
+    "docs.command.num": {
+      "en": "02 · ⌘T + Omnibox",
+      "zh": "02 · ⌘T + Omnibox"
+    },
+    "docs.command.title": {
+      "en": "Search, commands &amp; WebBrain in one bar",
+      "zh": "搜索、命令 &amp; WebBrain 在一个栏中"
+    },
+    "docs.command.p1": {
+      "en": "Press <code>Cmd/Ctrl+L</code> or <code>Cmd/Ctrl+K</code> anywhere — and in Arc Sidebar mode, <code>Cmd/Ctrl+T</code> opens the command bar directly.",
+      "zh": "在任何地方按 <code>Cmd/Ctrl+L</code> 或 <code>Cmd/Ctrl+K</code>——在 Arc Sidebar 模式下，<code>Cmd/Ctrl+T</code> 直接打开命令栏。"
+    },
+    "docs.command.li1": {
+      "en": "<strong>WebBrain Ask &amp; Act:</strong> start with <code>@</code>, <code>?</code>, <code>/ask</code>, or <code>/act</code> (or pick <strong>Ask WebBrain</strong> on multi-word queries) to hand prompts directly to the WebBrain panel beside your page.",
+      "zh": "<strong>WebBrain Ask &amp; Act:</strong> 用 <code>@</code>、<code>?</code>、<code>/ask</code> 或 <code>/act</code> 开头（或在多词查询中选择 <strong>Ask WebBrain</strong>），将提示直接交给页面旁的 WebBrain 面板。"
+    },
+    "docs.command.li2": {
+      "en": "<strong>Site Search on Tab:</strong> type <code>yt</code>, <code>gh</code>, <code>wiki</code>, <code>mdn</code>, <code>npm</code>, <code>reddit</code>, <code>g</code>, or <code>ddg</code> and press <kbd>Tab</kbd>.",
+      "zh": "<strong>Site Search on Tab:</strong> 输入 <code>yt</code>、<code>gh</code>、<code>wiki</code>、<code>mdn</code>、<code>npm</code>、<code>reddit</code>、<code>g</code> 或 <code>ddg</code> 并按 <kbd>Tab</kbd>。"
+    },
+    "docs.command.li3": {
+      "en": "<strong>Quick modes:</strong> prefix <code>&gt;</code> for browser actions (Switch layout, Boost site, New Easel, Sleep tab) or <code>%</code> to filter open tabs. Frequent picks rise over time with local-only ranking.",
+      "zh": "<strong>Quick modes:</strong> 前缀 <code>&gt;</code> 用于浏览器操作（Switch layout、Boost site、New Easel、Sleep tab），或用 <code>%</code> 过滤打开的标签页。常用选项会随时间上升，仅本地排序。"
+    },
+    "docs.tabs.num": {
+      "en": "03 · Tabs &amp; Canvas",
+      "zh": "03 · 标签页 &amp; 画布"
+    },
+    "docs.tabs.title": {
+      "en": "Sleeping Tabs, Peek, Boosts &amp; Easels",
+      "zh": "Sleeping Tabs、Peek、Boosts &amp; Easels"
+    },
+    "docs.tabs.li1": {
+      "en": "<strong>Tab Sleeping &amp; Discarding:</strong> idle background tabs freeze at 30 minutes and discard their renderer at 4 hours, waking automatically on click (pinned, favorite, media, dirty-form, and agent-controlled tabs stay awake).",
+      "zh": "<strong>Tab Sleeping &amp; Discarding:</strong> 空闲后台标签页在 30 分钟冻结、4 小时后丢弃其渲染器，点击时自动唤醒（置顶、收藏、媒体、未提交表单和智能体控制的标签页保持唤醒）。"
+    },
+    "docs.tabs.li2": {
+      "en": "<strong>Session Restore:</strong> debounced atomic snapshots restore windows, bounds, tab groups, and Spaces after restarts (excluding Incognito and app windows).",
+      "zh": "<strong>Session Restore:</strong> 防抖原子快照在重启后恢复窗口、边界、标签页组和 Spaces（不含 Incognito 和应用窗口）。"
+    },
+    "docs.tabs.li3": {
+      "en": "<strong>Peek (<code>Shift+Click</code>):</strong> opens links in a floating preview sheet; press <kbd>Esc</kbd> to dismiss or <kbd>Cmd/Ctrl+O</kbd> to promote to a full tab.",
+      "zh": "<strong>Peek (<code>Shift+Click</code>):</strong> 在浮动预览表中打开链接；按 <kbd>Esc</kbd> 关闭，或按 <kbd>Cmd/Ctrl+O</kbd> 提升为完整标签页。"
+    },
+    "docs.tabs.li4": {
+      "en": "<strong>Boosts &amp; Easels:</strong> restyle hosts with CSS/JS + closed Shadow-DOM Element Zapper in <code>murshid://boost</code>, and keep local sticky notes, links, captured images, and sketches in <code>murshid://easel</code>.",
+      "zh": "<strong>Boosts &amp; Easels:</strong> 在 <code>murshid://boost</code> 中用 CSS/JS + 已关闭 Shadow-DOM Element Zapper 重新美化主机，并在 <code>murshid://easel</code> 中保留本地便笺、链接、捕获的图像和草图。"
+    },
+    "docs.privacy.num": {
+      "en": "04 · Protection",
+      "zh": "04 · 保护"
+    },
+    "docs.privacy.title": {
+      "en": "Adblock modes, HTTPS-Only &amp; Incognito",
+      "zh": "Adblock 模式、HTTPS-Only &amp; Incognito"
+    },
+    "docs.privacy.li1": {
+      "en": "<strong>Ad Blocking:</strong> bundled EasyList, EasyPrivacy &amp; uBlock Unbreak with a per-site toolbar shield, <strong>Strict</strong> telemetry blocking mode, custom filter lines, and external filter-list URLs.",
+      "zh": "<strong>Ad Blocking:</strong> 内置 EasyList、EasyPrivacy &amp; uBlock Unbreak，含按站点工具栏盾牌、<strong>Strict</strong> 遥测屏蔽模式、自定义过滤行和外部过滤列表 URL。"
+    },
+    "docs.privacy.li2": {
+      "en": "<strong>HTTPS-Only Mode:</strong> automatically upgrades top-level HTTP requests (skipping <code>localhost</code> / private subnets), catches downgrade redirect loops, and warns with a one-click <em>Continue to HTTP site</em> option.",
+      "zh": "<strong>HTTPS-Only Mode:</strong> 自动升级顶层 HTTP 请求（跳过 <code>localhost</code> / 私有子网），捕获降级重定向循环，并以一键 <em>Continue to HTTP site</em> 选项警告。"
+    },
+    "docs.privacy.li3": {
+      "en": "<strong>Non-modal Permissions &amp; Incognito:</strong> prompts appear in a slim top bar and persist per origin; Incognito windows (<kbd>Cmd/Ctrl+Shift+N</kbd>) use an isolated non-persistent session with zero history written.",
+      "zh": "<strong>Non-modal Permissions &amp; Incognito:</strong> 提示显示在纤细顶部栏并按来源持久保存；Incognito 窗口（<kbd>Cmd/Ctrl+Shift+N</kbd>）使用隔离的非持久会话，不写入历史记录。"
+    },
+    "docs.mcp.num": {
+      "en": "05 · Agents",
+      "zh": "05 · 智能体"
+    },
+    "docs.mcp.title": {
+      "en": "Local MCP for External Agents",
+      "zh": "外部智能体的本地 MCP"
+    },
+    "docs.mcp.p1": {
+      "en": "Murshid can act as a local MCP server (off by default) so tools like Claude Code, Claude Desktop, Cursor, or Codex can read pages, capture screenshots, and dispatch trusted input events alongside you — without opening any TCP port.",
+      "zh": "Murshid 可充当本地 MCP 服务器（默认关闭），使 Claude Code、Claude Desktop、Cursor 或 Codex 能读取页面、捕获截图并与你一起分发可信输入事件——无需打开任何 TCP 端口。"
+    },
+    "docs.mcp.setupTitle": {
+      "en": "Connect via stdio bridge",
+      "zh": "通过 stdio 桥连接"
+    },
+    "docs.mcp.setupText": {
+      "en": "Turn on <strong>External Agents (MCP)</strong> in <code>murshid://settings</code> and copy the generated snippet into your MCP client config:",
+      "zh": "在 <code>murshid://settings</code> 中开启 <strong>External Agents (MCP)</strong>，并将生成的片段复制到你的 MCP 客户端配置："
+    },
+    "docs.mcp.transportText": {
+      "en": "<code>--mcp</code> bridges JSON-RPC 2.0 over stdin/stdout to your running Murshid instance via a private Unix domain socket (<code>&lt;profile&gt;/mcp.sock</code>, mode <code>0600</code>) on macOS/Linux or a local named pipe on Windows.",
+      "zh": "<code>--mcp</code> 通过私有 Unix 域套接字（<code>&lt;profile&gt;/mcp.sock</code>，模式 <code>0600</code>）在 macOS/Linux 上，或 Windows 上本地命名管道，将 JSON-RPC 2.0 经 stdin/stdout 桥接到正在运行的 Murshid 实例。"
+    },
+    "docs.mcp.guardTitle": {
+      "en": "Built-in safety guardrails",
+      "zh": "内置安全护栏"
+    },
+    "docs.mcp.g1": {
+      "en": "<strong>Per-client approval:</strong> new agent clients require an inline confirmation prompt before running any tool, revocable in Settings.",
+      "zh": "<strong>Per-client approval:</strong> 新智能体客户端在运行任何工具前需要内联确认提示，可在 Settings 中撤销。"
+    },
+    "docs.mcp.g2": {
+      "en": "<strong>Private &amp; internal isolation:</strong> Incognito windows, non-persistent sessions, and internal URLs (<code>murshid://</code>, <code>file://</code>, <code>chrome://</code>, <code>chrome-extension://</code>) are completely blocked.",
+      "zh": "<strong>Private &amp; internal isolation:</strong> Incognito 窗口、非持久会话以及内部 URL（<code>murshid://</code>、<code>file://</code>、<code>chrome://</code>、<code>chrome-extension://</code>）被完全屏蔽。"
+    },
+    "docs.mcp.g3": {
+      "en": "<strong>Credential redaction &amp; gating:</strong> password inputs are masked in DOM snapshots and blurred in screenshots, auth/cookie headers are stripped from network logs, and <code>page_eval</code> / <code>history_search</code> require explicit opt-in toggles.",
+      "zh": "<strong>Credential redaction &amp; gating:</strong> 密码输入在 DOM 快照中被遮蔽、在截图中被模糊，auth/cookie 头从网络日志中剥离，且 <code>page_eval</code> / <code>history_search</code> 需要明确选择加入的开关。"
+    },
+    "docs.mcp.g4": {
+      "en": "<strong>Visible Stop control:</strong> mutating actions raise a floating <em>“&lt;Agent&gt; is using Murshid”</em> pill with an immediate <strong>Stop</strong> button.",
+      "zh": "<strong>Visible Stop control:</strong> 修改性操作会弹出浮动的 <em>“&lt;Agent&gt; is using Murshid”</em> 胶囊，附带立即生效的 <strong>Stop</strong> 按钮。"
+    },
+    "docs.mcp.toolsTitle": {
+      "en": "Exposed MCP tools (20)",
+      "zh": "已公开的 MCP 工具（20）"
+    },
+    "docs.keys.num": {
+      "en": "06 · Reference",
+      "zh": "06 · 参考"
+    },
+    "docs.keys.title": {
+      "en": "Keyboard shortcuts",
+      "zh": "键盘快捷键"
+    },
+    "docs.keys.p1": {
+      "en": "Find (<kbd>Mod+F</kbd>), Command Palette (<kbd>Mod+K</kbd>), and Save/Sidebar (<kbd>Mod+S</kbd>) yield to web applications first and execute in Murshid when unhandled.",
+      "zh": "Find（<kbd>Mod+F</kbd>）、Command Palette（<kbd>Mod+K</kbd>）和 Save/Sidebar（<kbd>Mod+S</kbd>）优先让位于网络应用，在 Murshid 未处理时执行。"
+    },
+    "docs.keys.colKey": {
+      "en": "Keys",
+      "zh": "按键"
+    },
+    "docs.keys.colAction": {
+      "en": "Action",
+      "zh": "操作"
+    },
+    "docs.keys.r1": {
+      "en": "Command Bar (Arc) or New Tab (Classic Chrome)",
+      "zh": "命令栏（Arc）或新标签页（Classic Chrome）"
+    },
+    "docs.keys.r2": {
+      "en": "Focus address / command bar (<code>@</code>, <code>/act</code>, <code>&gt;</code>, <code>%</code>)",
+      "zh": "聚焦地址 / 命令栏（<code>@</code>、<code>/act</code>、<code>&gt;</code>、<code>%</code>）"
+    },
+    "docs.keys.r3": {
+      "en": "Toggle Arc sidebar (when Arc arrangement is active)",
+      "zh": "切换 Arc 侧边栏（当 Arc 布局激活时）"
+    },
+    "docs.keys.r4": {
+      "en": "Open link in Peek preview (<kbd>Esc</kbd> closes, <kbd>Cmd/Ctrl+O</kbd> promotes)",
+      "zh": "在 Peek 预览中打开链接（<kbd>Esc</kbd> 关闭，<kbd>Cmd/Ctrl+O</kbd> 提升）"
+    },
+    "docs.keys.r5": {
+      "en": "Toggle WebBrain side panel",
+      "zh": "切换 WebBrain 侧边面板"
+    },
+    "docs.keys.r6": {
+      "en": "Open Incognito window",
+      "zh": "打开无痕窗口"
+    },
+    "docs.keys.r7": {
+      "en": "Reopen last closed tab",
+      "zh": "重新打开上次关闭的标签页"
+    }
+  }
+}

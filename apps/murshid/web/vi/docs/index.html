@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="vi" data-hero="yellow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tài liệu Murshid — Chromium, Blood Browser, WebBrain &amp; MCP</title>
+<meta name="description" content="Duyệt web bằng Chromium hoặc Blood Browser. Chọn những trang web nào WebBrain được đọc bằng phiên Chromium của bạn.">
+<meta name="theme-color" content="#e2aa3a">
+<script>
+  try {
+    if (localStorage.getItem('murshid-hero') === 'red') {
+      document.documentElement.dataset.hero = 'red';
+      document.querySelector('meta[name="theme-color"]').content = '#9e1b2b';
+    }
+  } catch {}
+</script>
+<meta property="og:title" content="Tài liệu Murshid &amp; Hướng dẫn tác nhân">
+<meta property="og:description" content="Duyệt web bằng Chromium hoặc Blood Browser. Chọn những trang web nào WebBrain được đọc bằng phiên Chromium của bạn.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Murshid">
+<meta property="og:url" content="https://murshid.one/vi/docs/">
+<meta property="og:image" content="https://murshid.one/art/murshid-social.png">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://murshid.one/vi/docs/">
+<link rel="alternate" hreflang="en" href="https://murshid.one/docs/">
+<link rel="alternate" hreflang="tr" href="https://murshid.one/tr/docs/">
+<link rel="alternate" hreflang="ar" href="https://murshid.one/ar/docs/">
+<link rel="alternate" hreflang="fa" href="https://murshid.one/fa/docs/">
+<link rel="alternate" hreflang="hi" href="https://murshid.one/hi/docs/">
+<link rel="alternate" hreflang="az" href="https://murshid.one/az/docs/">
+<link rel="alternate" hreflang="he" href="https://murshid.one/he/docs/">
+<link rel="alternate" hreflang="el" href="https://murshid.one/el/docs/">
+<link rel="alternate" hreflang="ru" href="https://murshid.one/ru/docs/">
+<link rel="alternate" hreflang="uk" href="https://murshid.one/uk/docs/">
+<link rel="alternate" hreflang="ku" href="https://murshid.one/ku/docs/">
+<link rel="alternate" hreflang="bg" href="https://murshid.one/bg/docs/">
+<link rel="alternate" hreflang="ro" href="https://murshid.one/ro/docs/">
+<link rel="alternate" hreflang="ka" href="https://murshid.one/ka/docs/">
+<link rel="alternate" hreflang="es" href="https://murshid.one/es/docs/">
+<link rel="alternate" hreflang="fr" href="https://murshid.one/fr/docs/">
+<link rel="alternate" hreflang="zh" href="https://murshid.one/zh/docs/">
+<link rel="alternate" hreflang="ja" href="https://murshid.one/ja/docs/">
+<link rel="alternate" hreflang="ko" href="https://murshid.one/ko/docs/">
+<link rel="alternate" hreflang="id" href="https://murshid.one/id/docs/">
+<link rel="alternate" hreflang="th" href="https://murshid.one/th/docs/">
+<link rel="alternate" hreflang="ms" href="https://murshid.one/ms/docs/">
+<link rel="alternate" hreflang="tl" href="https://murshid.one/tl/docs/">
+<link rel="alternate" hreflang="pt" href="https://murshid.one/pt/docs/">
+<link rel="alternate" hreflang="vi" href="https://murshid.one/vi/docs/">
+<link rel="alternate" hreflang="bn" href="https://murshid.one/bn/docs/">
+<link rel="alternate" hreflang="nl" href="https://murshid.one/nl/docs/">
+<link rel="alternate" hreflang="de" href="https://murshid.one/de/docs/">
+<link rel="alternate" hreflang="x-default" href="https://murshid.one/docs/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .55 0"/>
+    </filter>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Chuyển đến nội dung</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="../" aria-label="Trang chủ Murshid">
+    <img src="../../art/murshid-icon.svg" alt="" width="34" height="34">
+    <span lang="en">Murshid</span>
+    <span class="badge" title="Murshid đang ở bản xem trước phát triển">Bản xem trước phát triển</span>
+  </a>
+  <div class="nav-end">
+    <a class="nav-link" href="../arc/">Dành cho người dùng Arc</a>
+    <a class="nav-link" href="./" aria-current="page">Tài liệu</a>
+    <a class="nav-link" href="../../os/">Murshid OS</a>
+    <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="Murshid trên GitHub"><svg><use href="#i-github"/></svg></a>
+    <a class="button small" href="../#get"><span>Lấy Murshid</span></a>
+    <details class="lang" data-lang>
+      <summary aria-label="Ngôn ngữ: Tiếng Anh"><svg><use href="#i-globe"/></svg><span lang="en" data-lang-code>VI</span></summary>
+      <ul>
+        <li><a href="../../docs/" hreflang="en" lang="en" data-lang-link="en">English</a></li>
+        <li><a href="../../tr/docs/" hreflang="tr" lang="tr" data-lang-link="tr">Türkçe</a></li>
+        <li><a href="../../ar/docs/" hreflang="ar" lang="ar" dir="rtl" data-lang-link="ar">العربية</a></li>
+        <li><a href="../../fa/docs/" hreflang="fa" lang="fa" dir="rtl" data-lang-link="fa">فارسی</a></li>
+        <li><a href="../../hi/docs/" hreflang="hi" lang="hi" data-lang-link="hi">हिन्दी</a></li>
+        <li><a href="../../az/docs/" hreflang="az" lang="az" data-lang-link="az">Azərbaycanca</a></li>
+        <li><a href="../../he/docs/" hreflang="he" lang="he" dir="rtl" data-lang-link="he">עברית</a></li>
+        <li><a href="../../el/docs/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
+        <li><a href="../../ru/docs/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
+        <li><a href="../../uk/docs/" hreflang="uk" lang="uk" data-lang-link="uk">Українська</a></li>
+        <li><a href="../../ku/docs/" hreflang="ku" lang="ku" data-lang-link="ku">Kurdî</a></li>
+        <li><a href="../../bg/docs/" hreflang="bg" lang="bg" data-lang-link="bg">Български</a></li>
+        <li><a href="../../ro/docs/" hreflang="ro" lang="ro" data-lang-link="ro">Română</a></li>
+        <li><a href="../../ka/docs/" hreflang="ka" lang="ka" data-lang-link="ka">ქართული</a></li>
+        <li><a href="../../es/docs/" hreflang="es" lang="es" data-lang-link="es">Español</a></li>
+        <li><a href="../../fr/docs/" hreflang="fr" lang="fr" data-lang-link="fr">Français</a></li>
+        <li><a href="../../zh/docs/" hreflang="zh" lang="zh" data-lang-link="zh">中文</a></li>
+        <li><a href="../../ja/docs/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li>
+        <li><a href="../../ko/docs/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li>
+        <li><a href="../../id/docs/" hreflang="id" lang="id" data-lang-link="id">Bahasa Indonesia</a></li>
+        <li><a href="../../th/docs/" hreflang="th" lang="th" data-lang-link="th">ไทย</a></li>
+        <li><a href="../../ms/docs/" hreflang="ms" lang="ms" data-lang-link="ms">Bahasa Melayu</a></li>
+        <li><a href="../../tl/docs/" hreflang="tl" lang="tl" data-lang-link="tl">Filipino</a></li>
+        <li><a href="../../pt/docs/" hreflang="pt" lang="pt" data-lang-link="pt">Português</a></li>
+        <li><a href="./" hreflang="vi" lang="vi" data-lang-link="vi" aria-current="page">Tiếng Việt</a></li>
+        <li><a href="../../bn/docs/" hreflang="bn" lang="bn" data-lang-link="bn">বাংলা</a></li>
+        <li><a href="../../nl/docs/" hreflang="nl" lang="nl" data-lang-link="nl">Nederlands</a></li>
+        <li><a href="../../de/docs/" hreflang="de" lang="de" data-lang-link="de">Deutsch</a></li>
+      </ul>
+    </details>
+    <button class="hue" type="button" data-hue aria-pressed="false" aria-label="Hiển thị phần trên cùng bằng màu đỏ" title="Đổi phần trên cùng sang màu đỏ" data-to-red="Đổi phần trên cùng sang màu đỏ" data-to-yellow="Đổi phần trên cùng sang màu vàng"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="subhero" aria-labelledby="docs-hero-title">
+  <div class="hero-grain" aria-hidden="true"><svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
+  <div class="hero-rays" aria-hidden="true"></div>
+  <div class="subhero-inner">
+    <p class="eyebrow">Tham khảo &amp; Tác nhân</p>
+    <h1 id="docs-hero-title">Bên trong <em>Murshid.</em></h1>
+    <p class="lede">Duyệt web bằng <strong>Chromium</strong> hoặc <strong>Blood Browser</strong>. Chọn những trang web nào WebBrain được đọc bằng phiên Chromium của bạn.</p>
+    <div class="cta">
+      <a class="button" href="#mcp"><span>Thiết lập MCP cục bộ</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
+      <a class="button ghost" href="../arc/">Chuyển từ Arc?</a>
+    </div>
+  </div>
+</section>
+
+<div class="border-band" aria-hidden="true"></div>
+
+<div class="docs-shell">
+  <aside class="docs-toc" aria-label="Documentation sections">
+    <h2>Mục lục</h2>
+    <ul>
+      <li><a href="#engines">Cách các động cơ hoạt động</a></li>
+      <li><a href="#layouts">Bố cục Chrome &amp; Arc</a></li>
+      <li><a href="#command-bar">Thanh lệnh &amp; WebBrain</a></li>
+      <li><a href="#tabs">Tab, Ngủ, Peek &amp; Boosts</a></li>
+      <li><a href="#privacy">Adblock, HTTPS-Only &amp; Riêng tư</a></li>
+      <li><a href="#mcp">Tác nhân bên ngoài (MCP cục bộ)</a></li>
+      <li><a href="#shortcuts">Phím tắt bàn phím</a></li>
+    </ul>
+  </aside>
+
+  <div class="docs-main">
+    <section class="doc-card" id="engines">
+      <h2>Cách các động cơ hoạt động</h2>
+      <p><a href="../#get">Blood được bao gồm trên Apple Silicon với macOS 15 trở lên và trên Linux x64 với Bubblewrap.</a></p>
+      <h3 lang="en">Chromium</h3>
+      <p>Đăng nhập vào một trang đáng tin cậy trong một tab Chromium thường.</p>
+      <h3 lang="en">Blood Browser</h3>
+      <p id="view-with-blood">Nhấp <strong>Blood</strong> để tiếp tục duyệt với cookie Chromium và <code>localStorage</code> của trang đó. Thay đổi đồng bộ hai chiều. Đăng xuất ở một động cơ có thể đăng xuất ở cả hai. Một số trang vẫn có thể yêu cầu đăng nhập. Nhấp <strong>Chromium</strong> để chuyển sang <strong>Guest</strong>. Các trang khác và cửa sổ Blood mới bắt đầu với tư cách khách. <strong>Tab snapshot</strong> hiển thị bản sao cục bộ của trang gốc.</p>
+      <p>Khi cửa sổ mở, Blood cũng sao chép <code>sessionStorage</code> và cơ sở dữ liệu <code>IndexedDB</code> tương thích của tab gốc. Thay đổi các bản sao này giữ trong Blood.</p>
+      <p>Động cơ thử nghiệm này chưa qua kiểm tra bảo mật. Chỉ dùng trang đáng tin cậy. Nó cần macOS 15+ trên Apple silicon hoặc Linux x64 hoặc arm64 với Bubblewrap.</p>
+      <ol>
+        <li>Trong <code>murshid://settings</code>, thêm <code>https://example.com</code> dưới Background research. Chọn Test để xem tiêu đề và số ký tự.</li>
+        <li id="session-sharing">Tùy chọn bật <strong>Use Chromium session</strong> cho một trang. Chromium gửi cookie của nó kèm yêu cầu và Blood đọc HTML trả về ngoại tuyến. Nội dung riêng tư có thể tới nhà cung cấp AI của bạn. Đọc MCP cục bộ vẫn ở trạng thái chưa đăng nhập.</li>
+        <li>Từ một tab khác, thử <code>/ask Use research_url to read https://example.com/ and tell me which engine you used.</code></li>
+        <li>Chọn nút dừng bên cạnh <strong>Blood</strong> trong thanh địa chỉ để hủy tất cả lượt đọc Blood hiện tại.</li>
+        <li>WebBrain có thể dùng Blood cho <code>research_url</code> trên đúng trang HTTPS đó. Client MCP cục bộ được phê duyệt có thể dùng <code>research_read</code>. Bỏ chuỗi truy vấn và phần fragment. Xóa trang để dừng đọc và thu hồi quyền truy cập.</li>
+      </ol>
+      <p>Nghiên cứu WebBrain khác dùng Chromium. Nếu lượt đọc Blood thất bại, Murshid báo thất bại mà không thử lại bằng phiên của bạn.</p>
+    </section>
+
+    <section class="doc-card" id="continue-from-chrome">
+      <h2>Tiếp tục từ Chrome</h2>
+      <p>Trong Chrome, nhấp chuột phải WebBrain và chọn Murshid nếu có. Kéo lựa chọn của bạn vào Murshid hoặc lưu danh sách và mở nó ở đó.</p>
+      <p>Chọn các trang bạn muốn mở. Trong Murshid, chọn “Continue from Chrome” ở lần khởi động đầu hoặc trong Settings. Giữ Chrome mở để phê duyệt trang.</p>
+      <p>Chỉ địa chỉ trang HTTPS đã chọn di chuyển giữa các trình duyệt. Tab riêng tư, đường dẫn trang, cookie và đăng nhập đã lưu vẫn ở Chrome. Giữ bất kỳ danh sách đã lưu nào ở riêng tư.</p>
+    </section>
+
+    <section class="doc-card" id="layouts">
+      <p class="num">01 · Bố trí</p>
+      <h2>Classic Chrome hoặc Arc Sidebar</h2>
+      <p>Ở lần khởi động đầu Murshid hỏi bố trí nào phù hợp bạn nhất, và cho bạn chuyển bất cứ lúc nào bằng một cú nhấp trong <code>murshid://settings</code>, menu View hoặc thanh lệnh <code>&gt;</code> mà không đóng tab đang mở.</p>
+      <ul>
+        <li><strong>Classical Chrome:</strong> dải tab ngang, nhóm tab có màu và bảng bên WebBrain gắn chặt.</li>
+        <li><strong>Arc Sidebar:</strong> đường ray dọc có thể thay đổi kích thước với Spaces, Favorites, URL Pinned &amp; Thư mục thu gọn được, tab Today và <strong>24-hour Auto-Archive</strong> (bỏ qua tab đang hoạt động, có âm thanh, ghi hình, biểu mẫu chưa lưu hoặc tab của tác nhân).</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="command-bar">
+      <p class="num">02 · ⌘T + Omnibox</p>
+      <h2>Tìm kiếm, lệnh &amp; WebBrain trong một thanh</h2>
+      <p>Nhấn <code>Cmd/Ctrl+L</code> hoặc <code>Cmd/Ctrl+K</code> ở bất kỳ đâu — và ở chế độ Arc Sidebar, <code>Cmd/Ctrl+T</code> mở thanh lệnh trực tiếp.</p>
+      <ul>
+        <li><strong>WebBrain Ask &amp; Act:</strong> bắt đầu bằng <code>@</code>, <code>?</code>, <code>/ask</code> hoặc <code>/act</code> (hoặc chọn <strong>Ask WebBrain</strong> với truy vấn nhiều từ) để chuyển prompt trực tiếp tới bảng WebBrain bên cạnh trang của bạn.</li>
+        <li><strong>Site Search on Tab:</strong> nhập <code>yt</code>, <code>gh</code>, <code>wiki</code>, <code>mdn</code>, <code>npm</code>, <code>reddit</code>, <code>g</code> hoặc <code>ddg</code> và nhấn <kbd>Tab</kbd>.</li>
+        <li><strong>Chế độ nhanh:</strong> tiền tố <code>&gt;</code> cho hành động trình duyệt (Chuyển bố cục, Boost site, New Easel, Ngủ tab) hoặc <code>%</code> để lọc tab đang mở. Lựa chọn thường xuyên nổi lên theo thời gian với xếp hạng chỉ cục bộ.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="tabs">
+      <p class="num">03 · Tab &amp; Canvas</p>
+      <h2>Tab ngủ, Peek, Boosts &amp; Easels</h2>
+      <ul>
+        <li><strong>Tab Sleeping &amp; Discarding:</strong> tab nền không hoạt động đóng băng sau 30 phút và loại bỏ trình hiển thị sau 4 giờ, thức dậy tự động khi nhấp (tab đã ghim, yêu thích, đa phương tiện, biểu mẫu chưa lưu và do tác nhân kiểm soát vẫn thức).</li>
+        <li><strong>Session Restore:</strong> ảnh chụp nguyên tử có debounce khôi phục cửa sổ, giới hạn, nhóm tab và Spaces sau khởi động lại (trừ Incognito và cửa sổ ứng dụng).</li>
+        <li><strong>Peek (<code>Shift+Click</code>):</strong> mở liên kết trong tờ xem trước nổi; nhấn <kbd>Esc</kbd> để đóng hoặc <kbd>Cmd/Ctrl+O</kbd> để chuyển thành tab đầy đủ.</li>
+        <li><strong>Boosts &amp; Easels:</strong> làm lại phong cách host bằng CSS/JS + Element Zapper Shadow-DOM đóng trong <code>murshid://boost</code>, và giữ ghi chú dính cục bộ, liên kết, hình ảnh chụp và phác thảo trong <code>murshid://easel</code>.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="privacy">
+      <p class="num">04 · Bảo vệ</p>
+      <h2>Chế độ Adblock, HTTPS-Only &amp; Incognito</h2>
+      <ul>
+        <li><strong>Ad Blocking:</strong> EasyList, EasyPrivacy &amp; uBlock Unbreak tích hợp sẵn với khiên thanh công cụ theo từng trang, chế độ chặn telemetry <strong>Strict</strong>, dòng lọc tùy chỉnh và URL danh sách lọc bên ngoài.</li>
+        <li><strong>HTTPS-Only Mode:</strong> tự động nâng cấp yêu cầu HTTP cấp cao (bỏ qua <code>localhost</code> / mạng nội bộ), bắt vòng lặp chuyển hướng hạ cấp, và cảnh báo với tùy chọn một cú nhấp <em>Continue to HTTP site</em>.</li>
+        <li><strong>Non-modal Permissions &amp; Incognito:</strong> nhắc xuất hiện trong thanh trên mỏng và lưu theo từng nguồn gốc; cửa sổ Incognito (<kbd>Cmd/Ctrl+Shift+N</kbd>) dùng phiên riêng biệt không bền với lịch sử ghi bằng không.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="mcp">
+      <p class="num">05 · Tác nhân</p>
+      <h2>MCP cục bộ cho tác nhân bên ngoài</h2>
+      <p>Murshid có thể đóng vai trò máy chủ MCP cục bộ (tắt theo mặc định) để các công cụ như Claude Code, Claude Desktop, Cursor hoặc Codex đọc trang, chụp ảnh màn hình và gửi sự kiện nhập đáng tin cậy cùng bạn — mà không mở cổng TCP nào.</p>
+
+      <h3>Kết nối qua cầu stdio</h3>
+      <p>Bật <strong>External Agents (MCP)</strong> trong <code>murshid://settings</code> và sao chép đoạn đã tạo vào cấu hình client MCP của bạn:</p>
+      <pre class="code-block"><code>{
+  "mcpServers": {
+    "murshid": {
+      "command": "/path/to/Murshid",
+      "args": ["--mcp"]
+    }
+  }
+}</code></pre>
+      <p><code>--mcp</code> cầu nối JSON-RPC 2.0 qua stdin/stdout tới phiên Murshid đang chạy qua ổ cắm miền Unix riêng (<code>&lt;profile&gt;/mcp.sock</code>, chế độ <code>0600</code>) trên macOS/Linux hoặc ống tên cục bộ trên Windows.</p>
+
+      <h3>Hàng rào an toàn tích hợp sẵn</h3>
+      <ul>
+        <li><strong>Phê duyệt theo từng client:</strong> client tác nhân mới cần xác nhận trực tuyến trước khi chạy bất kỳ công cụ nào, có thể thu hồi trong Settings.</li>
+        <li><strong>Cách ly riêng tư &amp; nội bộ:</strong> cửa sổ Incognito, phiên không bền và URL nội bộ (<code>murshid://</code>, <code>file://</code>, <code>chrome://</code>, <code>chrome-extension://</code>) bị chặn hoàn toàn.</li>
+        <li><strong>Che giấu &amp; kiểm soát thông tin đăng nhập:</strong> ô mật khẩu bị che trong ảnh chụp DOM và làm mờ trong ảnh chụp màn hình, tiêu đề auth/cookie bị loại khỏi nhật ký mạng, và <code>page_eval</code> / <code>history_search</code> cần bật tự nguyện rõ ràng.</li>
+        <li><strong>Điều khiển Stop hiển thị:</strong> hành động thay đổi đưa lên viên nổi <em>“&lt;Agent&gt; is using Murshid”</em> với nút <strong>Stop</strong> ngay lập tức.</li>
+      </ul>
+
+      <h3>Công cụ MCP được phơi bày (20)</h3>
+      <ul class="tool-pills">
+        <li>tabs_list</li><li>tab_open</li><li>tab_focus</li><li>tab_close</li><li>tab_move</li><li>group_create</li>
+        <li>research_read</li><li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
+        <li>page_screenshot</li><li>page_console</li><li>page_network</li><li>page_batch</li><li>permissions_pending</li>
+        <li>page_eval</li><li>history_search</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="shortcuts">
+      <p class="num">06 · Tham khảo</p>
+      <h2>Phím tắt bàn phím</h2>
+      <p>Find (<kbd>Mod+F</kbd>), Command Palette (<kbd>Mod+K</kbd>) và Save/Sidebar (<kbd>Mod+S</kbd>) nhường cho ứng dụng web trước và thực thi trong Murshid khi chưa được xử lý.</p>
+      <table class="kv-table">
+        <thead>
+          <tr>
+            <th>Phím</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>T</kbd></td><td>Command Bar (Arc) hoặc Tab mới (Classic Chrome)</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>L</kbd> / <kbd>K</kbd></td><td>Tập trung địa chỉ / thanh lệnh (<code>@</code>, <code>/act</code>, <code>&gt;</code>, <code>%</code>)</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>S</kbd> / <kbd>\</kbd></td><td>Bật/tắt thanh bên Arc (khi bố trí Arc đang hoạt động)</td></tr>
+          <tr><td><kbd>Shift</kbd> + Click</td><td>Mở liên kết trong bản xem trước Peek (<kbd>Esc</kbd> đóng, <kbd>Cmd/Ctrl+O</kbd> chuyển)</td></tr>
+          <tr><td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd></td><td>Bật/tắt bảng bên WebBrain</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd></td><td>Mở cửa sổ Incognito</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd></td><td>Mở lại tab vừa đóng</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-mark" aria-hidden="true"><span class="arabic" lang="ar">مرشد</span></div>
+  <div class="footer-row">
+    <a class="brand" href="../"><img src="../../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
+    <nav aria-label="Chân trang">
+      <a href="../">Trang chủ</a>
+      <a href="../arc/">Dành cho người dùng Arc</a>
+      <a href="../../os/">Murshid OS</a>
+      <a href="https://webbrain.one" lang="en">WebBrain</a>
+      <a href="https://webbrain.one/companion/" lang="en">Companion</a>
+      <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
+      <a href="https://webbrain.one/privacy">Riêng tư</a>
+    </nav>
+    <p>GPL-3.0-or-later · Trình duyệt song động cơ, gốc AI</p>
+  </div>
+</footer>
+
+<script src="../../site.js" defer></script>
+</body>
+</html>

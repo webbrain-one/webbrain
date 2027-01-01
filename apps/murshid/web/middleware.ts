@@ -19,7 +19,12 @@ const DEFAULT_ENDPOINT = 'https://api.webbrain.one/v1/murshid/downloads';
 // Murshid is deployed separately and has fewer translations than WebBrain.
 const languages: Record<string, string> = {
   AZ: 'az', GR: 'el', BG: 'bg', RO: 'ro', GE: 'ka', TR: 'tr', IR: 'fa', IL: 'he', IN: 'hi', RU: 'ru', UA: 'uk',
+  FR: 'fr', DE: 'de', AT: 'de', NL: 'nl', CN: 'zh', JP: 'ja', KR: 'ko', ID: 'id', TH: 'th', MY: 'ms',
+  PH: 'tl', BR: 'pt', PT: 'pt', VN: 'vi', BD: 'bn',
 };
+for (const country of 'ES MX AR BO CL CO CR CU DO EC GT HN NI PA PE PR PY SV UY VE'.split(' ')) {
+  languages[country] = 'es';
+}
 for (const country of 'AE BH DZ EG IQ JO KW LB LY MA OM PS QA SA SD SY TN YE'.split(' ')) {
   languages[country] = 'ar';
 }

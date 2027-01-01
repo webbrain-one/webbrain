@@ -510,7 +510,11 @@ html:is(:lang(ka), :lang(hi), :lang(el)) .hero h1 { line-height: 1.12; }
   top: calc(100% + 4px);
   inset-inline-end: -8px;
   z-index: 20;
-  min-width: 176px;
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(62vh, 520px);
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0;
   padding: 6px;
   list-style: none;
@@ -519,16 +523,22 @@ html:is(:lang(ka), :lang(hi), :lang(el)) .hero h1 { line-height: 1.12; }
   border: 1px solid rgba(74, 9, 18, .18);
   border-radius: 3px;
   box-shadow: 0 22px 44px -20px rgba(27, 18, 16, .6);
+  scrollbar-width: thin;
 }
 .lang-note {
+  grid-column: 1 / -1;
   padding: 8px 14px 6px;
-  max-width: 250px;
+  max-width: none;
   font: 12px/1.45 var(--sans);
   color: rgba(74, 9, 18, .72);
 }
 .lang a {
   display: block;
-  padding: 11px 14px;
+  padding: 9px 12px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   border-inline-start: 2px solid transparent;
   font: 500 15px/1.25 var(--sans);
   text-align: left;
