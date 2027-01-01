@@ -6,6 +6,8 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+## [59.0.0] - 2027-01-01
+
 ### Added
 
 - New provider card in Settings → Models → LLM: **BuildItOmi (Arka API)** (`https://api.builditomi.com/v1`), the direct API of the maker of the Arka models. It defaults to `arka-1.3-max` with 262,144 tokens of context, screenshots, tool calls and Ask streaming. Settings → Models → LLM now lists 173 built-in providers on Chromium and 172 on Firefox. Chrome and Firefox.
@@ -13,6 +15,19 @@ This changelog was generated from the repository Git history and release tags. V
 - New provider card in Settings → Models → LLM: **TrustedRouter** (`https://api.trustedrouter.com/v1`), an OpenAI-compatible gateway that runs on attested hardware, listed under **Router** and **Private**. It defaults to `trustedrouter/zdr`, which only uses providers with a zero-data-retention policy. WebBrain skips screenshots for the default model and sends them to suggestions such as `z-ai/glm-5.3-flash`. Settings → Models → LLM now lists 172 built-in providers on Chromium and 171 on Firefox. Chrome and Firefox.
 - New provider card in Settings → Models → LLM: **QuickSilver Pro** (`https://api.quicksilverpro.io/v1`), an OpenAI-compatible gateway. It defaults to `deepseek-v4.1-flash-1214`. WebBrain skips screenshots for the default model and sends them to `qwen4-max`, `kimi-k3.1-pro` and `gpt-6.2-sol`. Settings → Models → LLM now lists 174 built-in providers on Chromium and 173 on Firefox. Chrome and Firefox.
 - Generate images and videos with **loopling** under Settings → Models → Generative in Chrome and Firefox (`nano-banana-3` for images and `happywan` for video by default). WebBrain checks clip length, aspect ratio and resolution against the public model list before generating, submits each clip with one idempotency key so a lost response does not create a second one, and waits for a video until the deadline loopling gives it.
+- Companion has opt-in **Live Voice** and interruptible desktop tasks.
+- Companion settings and tray have an opt-in **Pi Web Developer IDE**. Companion models sync into Pi Web, and new chats prefer Compass.
+- Companion has a native tray on Linux, with Hermes agents and GNOME AppIndicator setup.
+- The Murshid site has a **Murshid OS** page that leads with the browser and adds voice, offline models and credits, with verified OS images and UTM bundles. **Murshid OS 0.2.3** downloads are published with a refreshed setup and shortcut guide.
+
+### Changed
+
+- The WordPress integration is renamed to **Murshid AI**, and its legacy settings are deleted on uninstall.
+- Paper summaries show the measured pages of a PDF excerpt and keep them on replay. The model's PDF excerpt view is labelled as partial and page counts stay out of summaries. Nonconsecutive excerpts carry a literal citation, and unfocused paper verification points to the cited sentence in a prose passage. Chrome and Firefox.
+- Copy and Share sit under floating answers, and the model picker there shows provider marks. The follow-up row and ask bar controls are tightened so the input keeps room. Chrome and Firefox.
+- A single **Escape** during a floating run dismisses a page's open menus without stopping the run. Chrome and Firefox.
+- The onboarding model downloads step is hidden in Strict Secret Mode, which disables the downloads. Chrome and Firefox.
+- Bumped the WebBrain extension version to 59.0.0 across Chrome, Firefox, package metadata and architecture references.
 
 ### Fixed
 
@@ -20,6 +35,11 @@ This changelog was generated from the repository Git history and release tags. V
 - The MartLLM card no longer attaches screenshots to `deepseek/deepseek-v4-flash`, which MartLLM's model list marks as text-only, and its API key link opens MartLLM's key page instead of the docs. Chrome and Firefox.
 - A video being made with OpenRouter, Comfy Router or Atlas Cloud is no longer lost when one read of its status or result fails for a passing reason, such as a dropped connection or HTTP 503. In a video made of scenes, that clip was submitted, and paid for, a second time. WebBrain now tries the read again, as it already did with fal.ai. Chrome and Firefox.
 - `fetch_url` keeps table cells apart. Cells written next to each other in the HTML were joined, so a row `Milk`, `3`, `15` reached the model as `Milk315`. There is now a ` | ` between the cells of a row, and empty cells keep their place. Chrome, Firefox and the LM Studio plugin.
+- Float and its Side Panel handoff are restored after an extension update. Chrome and Firefox.
+- X Chat observation is fixed, and participant tasks are kept across profile visits.
+- Planner steps returned as plain strings are normalized before the task runs. Chrome and Firefox.
+- In Live Voice, delayed Mini replies stay muted until a new speech turn, and the queue waits for signed browser review receipts before advancing.
+- Literature search restores missing DOI links from Crossref when it falls back. Author searches keep the queried author: the Crossref fallback kept only the first two byline authors and dropped an author matched later, so the record now carries `matched_author` without changing the published author order, as the OpenAlex view already does. Chrome and Firefox.
 
 ## [58.3.0] - 2026-12-30
 
