@@ -1104,24 +1104,24 @@
       "vi": "Murshid OS — Linux live tối giản với Murshid, Hermes và Pi"
     },
     "os.meta.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "vi": "Thử Murshid OS 0.2.3 từ USB hoặc trong UTM. Chọn model hoặc gói đăng ký cho Hermes và Pi Web, hoặc cài bản xem trước dành cho nhà phát triển trên PC Intel hoặc AMD."
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "vi": "Thử Murshid OS 0.2.4 từ USB hoặc trong UTM. Chọn model hoặc gói đăng ký cho Hermes và Pi Web, hoặc cài bản xem trước dành cho nhà phát triển trên PC Intel hoặc AMD."
     },
     "os.meta.og.title": {
       "en": "Murshid OS — a minimal live Linux that boots into the guide",
       "vi": "Murshid OS — Linux live tối giản khởi động thẳng vào hướng dẫn"
     },
     "os.meta.og.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "vi": "Thử Murshid OS 0.2.3 từ USB hoặc trong UTM. Chọn model hoặc gói đăng ký cho Hermes và Pi Web, hoặc cài bản xem trước dành cho nhà phát triển trên PC Intel hoặc AMD."
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "vi": "Thử Murshid OS 0.2.4 từ USB hoặc trong UTM. Chọn model hoặc gói đăng ký cho Hermes và Pi Web, hoặc cài bản xem trước dành cho nhà phát triển trên PC Intel hoặc AMD."
     },
     "os.nav.badge.title": {
       "en": "Murshid OS is a development preview",
       "vi": "Murshid OS đang ở bản xem trước phát triển"
     },
     "os.nav.badge": {
-      "en": "OS 0.2.3",
-      "vi": "OS 0.2.3"
+      "en": "OS 0.2.4",
+      "vi": "OS 0.2.4"
     },
     "os.nav.github": {
       "en": "Murshid OS on GitHub",
@@ -1132,8 +1132,8 @@
       "vi": "Lấy Murshid OS"
     },
     "os.hero.eyebrow": {
-      "en": "Murshid OS 0.2.3 · live image",
-      "vi": "Murshid OS 0.2.3 · hình ảnh live"
+      "en": "Murshid OS 0.2.4 · live image",
+      "vi": "Murshid OS 0.2.4 · hình ảnh live"
     },
     "os.hero.title": {
       "en": "A minimal Linux that boots straight into <em>the guide.</em>",
@@ -1160,8 +1160,8 @@
       "vi": "Wikipedia trong Murshid, WebBrain bên cạnh trang"
     },
     "os.download.eyebrow": {
-      "en": "Murshid OS 0.2.3 · developer preview",
-      "vi": "Murshid OS 0.2.3 · bản xem trước dành cho nhà phát triển"
+      "en": "Murshid OS 0.2.4 · developer preview",
+      "vi": "Murshid OS 0.2.4 · bản xem trước dành cho nhà phát triển"
     },
     "os.download.title": {
       "en": "Download <em>Murshid OS.</em>",
@@ -1228,8 +1228,8 @@
       "vi": "UTM cho ARM64 UEFI · 1.26 GB"
     },
     "os.checksums": {
-      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Release notes and downloads on GitHub</a>",
-      "vi": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Ghi chú phát hành và tải xuống trên GitHub</a>"
+      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">Release notes and downloads on GitHub</a>",
+      "vi": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">Ghi chú phát hành và tải xuống trên GitHub</a>"
     },
     "os.look.eyebrow": {
       "en": "A look inside",
@@ -1576,8 +1576,8 @@
       "vi": "Đóng góp"
     },
     "os.honest.3.text": {
-      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
-      "vi": "Xem <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">mã nguồn 0.2.3</a> hoặc <a href=\"https://github.com/murshid-one/os/issues\">báo cáo lỗi trên GitHub</a>."
+      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">0.2.4 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
+      "vi": "Xem <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">mã nguồn 0.2.4</a> hoặc <a href=\"https://github.com/murshid-one/os/issues\">báo cáo lỗi trên GitHub</a>."
     },
     "os.honest.4.title": {
       "en": "Two architectures",

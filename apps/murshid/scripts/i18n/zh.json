@@ -1104,24 +1104,24 @@
       "zh": "Murshid OS — 一个最小的实时 Linux，内置 Murshid、Hermes 和 Pi"
     },
     "os.meta.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "zh": "从 USB 或在 UTM 中试用 Murshid OS 0.2.3。为 Hermes 和 Pi Web 选择模型或订阅，或在 Intel 或 AMD PC 上安装开发者预览版。"
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "zh": "从 USB 或在 UTM 中试用 Murshid OS 0.2.4。为 Hermes 和 Pi Web 选择模型或订阅，或在 Intel 或 AMD PC 上安装开发者预览版。"
     },
     "os.meta.og.title": {
       "en": "Murshid OS — a minimal live Linux that boots into the guide",
       "zh": "Murshid OS — 一个启动即进入向导的最小实时 Linux"
     },
     "os.meta.og.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "zh": "从 USB 或在 UTM 中试用 Murshid OS 0.2.3。为 Hermes 和 Pi Web 选择模型或订阅，或在 Intel 或 AMD PC 上安装开发者预览版。"
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "zh": "从 USB 或在 UTM 中试用 Murshid OS 0.2.4。为 Hermes 和 Pi Web 选择模型或订阅，或在 Intel 或 AMD PC 上安装开发者预览版。"
     },
     "os.nav.badge.title": {
       "en": "Murshid OS is a development preview",
       "zh": "Murshid OS 处于开发预览阶段"
     },
     "os.nav.badge": {
-      "en": "OS 0.2.3",
-      "zh": "OS 0.2.3"
+      "en": "OS 0.2.4",
+      "zh": "OS 0.2.4"
     },
     "os.nav.github": {
       "en": "Murshid OS on GitHub",
@@ -1132,8 +1132,8 @@
       "zh": "获取 Murshid OS"
     },
     "os.hero.eyebrow": {
-      "en": "Murshid OS 0.2.3 · live image",
-      "zh": "Murshid OS 0.2.3 · 实时镜像"
+      "en": "Murshid OS 0.2.4 · live image",
+      "zh": "Murshid OS 0.2.4 · 实时镜像"
     },
     "os.hero.title": {
       "en": "A minimal Linux that boots straight into <em>the guide.</em>",
@@ -1160,8 +1160,8 @@
       "zh": "Murshid 中的 Wikipedia，页面旁的 WebBrain"
     },
     "os.download.eyebrow": {
-      "en": "Murshid OS 0.2.3 · developer preview",
-      "zh": "Murshid OS 0.2.3 · 开发者预览"
+      "en": "Murshid OS 0.2.4 · developer preview",
+      "zh": "Murshid OS 0.2.4 · 开发者预览"
     },
     "os.download.title": {
       "en": "Download <em>Murshid OS.</em>",
@@ -1228,8 +1228,8 @@
       "zh": "ARM64 UEFI 的 UTM · 1.26 GB"
     },
     "os.checksums": {
-      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Release notes and downloads on GitHub</a>",
-      "zh": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 校验和</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">GitHub 上的发行说明和下载</a>"
+      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">Release notes and downloads on GitHub</a>",
+      "zh": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 校验和</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">GitHub 上的发行说明和下载</a>"
     },
     "os.look.eyebrow": {
       "en": "A look inside",
@@ -1576,8 +1576,8 @@
       "zh": "贡献"
     },
     "os.honest.3.text": {
-      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
-      "zh": "浏览 <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 源码</a> 或在 GitHub 上 <a href=\"https://github.com/murshid-one/os/issues\">报告问题</a>。"
+      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">0.2.4 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
+      "zh": "浏览 <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">0.2.4 源码</a> 或在 GitHub 上 <a href=\"https://github.com/murshid-one/os/issues\">报告问题</a>。"
     },
     "os.honest.4.title": {
       "en": "Two architectures",

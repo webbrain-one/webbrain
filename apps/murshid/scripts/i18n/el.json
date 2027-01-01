@@ -1104,24 +1104,24 @@
       "el": "Murshid OS — ένα ελάχιστο ζωντανό Linux με Murshid, Hermes και Pi"
     },
     "os.meta.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "el": "Δοκιμάστε το Murshid OS 0.2.3 από USB ή στο UTM. Επιλέξτε ένα μοντέλο ή συνδρομή για Hermes και Pi Web, ή εγκαταστήστε την προεπισκόπηση για προγραμματιστές σε έναν υπολογιστή Intel ή AMD."
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "el": "Δοκιμάστε το Murshid OS 0.2.4 από USB ή στο UTM. Επιλέξτε ένα μοντέλο ή συνδρομή για Hermes και Pi Web, ή εγκαταστήστε την προεπισκόπηση για προγραμματιστές σε έναν υπολογιστή Intel ή AMD."
     },
     "os.meta.og.title": {
       "en": "Murshid OS — a minimal live Linux that boots into the guide",
       "el": "Murshid OS — ένα ελάχιστο ζωντανό Linux που εκκινεί απευθείας στον οδηγό"
     },
     "os.meta.og.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "el": "Δοκιμάστε το Murshid OS 0.2.3 από USB ή στο UTM. Επιλέξτε ένα μοντέλο ή συνδρομή για Hermes και Pi Web, ή εγκαταστήστε την προεπισκόπηση για προγραμματιστές σε έναν υπολογιστή Intel ή AMD."
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "el": "Δοκιμάστε το Murshid OS 0.2.4 από USB ή στο UTM. Επιλέξτε ένα μοντέλο ή συνδρομή για Hermes και Pi Web, ή εγκαταστήστε την προεπισκόπηση για προγραμματιστές σε έναν υπολογιστή Intel ή AMD."
     },
     "os.nav.badge.title": {
       "en": "Murshid OS is a development preview",
       "el": "Το Murshid OS είναι αναπτυξιακή προεπισκόπηση"
     },
     "os.nav.badge": {
-      "en": "OS 0.2.3",
-      "el": "OS 0.2.3"
+      "en": "OS 0.2.4",
+      "el": "OS 0.2.4"
     },
     "os.nav.github": {
       "en": "Murshid OS on GitHub",
@@ -1132,8 +1132,8 @@
       "el": "Αποκτήστε το Murshid OS"
     },
     "os.hero.eyebrow": {
-      "en": "Murshid OS 0.2.3 · live image",
-      "el": "Murshid OS 0.2.3 · ζωντανή εικόνα"
+      "en": "Murshid OS 0.2.4 · live image",
+      "el": "Murshid OS 0.2.4 · ζωντανή εικόνα"
     },
     "os.hero.title": {
       "en": "A minimal Linux that boots straight into <em>the guide.</em>",
@@ -1160,8 +1160,8 @@
       "el": "Wikipedia στο Murshid, WebBrain δίπλα στη σελίδα"
     },
     "os.download.eyebrow": {
-      "en": "Murshid OS 0.2.3 · developer preview",
-      "el": "Murshid OS 0.2.3 · προεπισκόπηση για προγραμματιστές"
+      "en": "Murshid OS 0.2.4 · developer preview",
+      "el": "Murshid OS 0.2.4 · προεπισκόπηση για προγραμματιστές"
     },
     "os.download.title": {
       "en": "Download <em>Murshid OS.</em>",
@@ -1228,8 +1228,8 @@
       "el": "UTM για ARM64 UEFI · 1.26 GB"
     },
     "os.checksums": {
-      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Release notes and downloads on GitHub</a>",
-      "el": "<a href=\"../os/SHA256SUMS.txt\">Αθροίσματα ελέγχου SHA-256</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Σημειώσεις έκδοσης και λήψεις στο GitHub</a>"
+      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">Release notes and downloads on GitHub</a>",
+      "el": "<a href=\"../os/SHA256SUMS.txt\">Αθροίσματα ελέγχου SHA-256</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">Σημειώσεις έκδοσης και λήψεις στο GitHub</a>"
     },
     "os.look.eyebrow": {
       "en": "A look inside",
@@ -1576,8 +1576,8 @@
       "el": "Συμμετοχή"
     },
     "os.honest.3.text": {
-      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
-      "el": "Περιηγηθείτε στον <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">κώδικα 0.2.3</a> ή <a href=\"https://github.com/murshid-one/os/issues\">αναφέρετε ένα ζήτημα στο GitHub</a>."
+      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">0.2.4 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
+      "el": "Περιηγηθείτε στον <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">κώδικα 0.2.4</a> ή <a href=\"https://github.com/murshid-one/os/issues\">αναφέρετε ένα ζήτημα στο GitHub</a>."
     },
     "os.honest.4.title": {
       "en": "Two architectures",

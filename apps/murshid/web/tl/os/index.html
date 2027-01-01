@@ -1,10 +1,11 @@
 <!doctype html>
+<!-- Written by scripts/i18n/build.mjs from web/os/index.html and scripts/i18n/tl.json: edit those, then run npm run web:i18n. -->
 <html lang="tl" data-hero="yellow">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Murshid OS — isang minimal live Linux na may Murshid, Hermes at Pi</title>
-<meta name="description" content="Subukan ang Murshid OS 0.2.3 mula sa USB o sa UTM. Piliin ang model o subscription para sa Hermes at Pi Web, o i-install ang developer preview sa PC na Intel o AMD.">
+<meta name="description" content="Subukan ang Murshid OS 0.2.4 mula sa USB o sa UTM. Piliin ang model o subscription para sa Hermes at Pi Web, o i-install ang developer preview sa PC na Intel o AMD.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   try {
@@ -15,7 +16,7 @@
   } catch {}
 </script>
 <meta property="og:title" content="Murshid OS — isang minimal live Linux na nag-boot mismo sa gabay">
-<meta property="og:description" content="Subukan ang Murshid OS 0.2.3 mula sa USB o sa UTM. Piliin ang model o subscription para sa Hermes at Pi Web, o i-install ang developer preview sa PC na Intel o AMD.">
+<meta property="og:description" content="Subukan ang Murshid OS 0.2.4 mula sa USB o sa UTM. Piliin ang model o subscription para sa Hermes at Pi Web, o i-install ang developer preview sa PC na Intel o AMD.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/tl/os/">
@@ -79,7 +80,7 @@
   <a class="brand" href="../" aria-label="Home ng Murshid">
     <img src="../../art/murshid-icon.svg" alt="" width="34" height="34">
     <span lang="en">Murshid</span>
-    <span class="badge" title="Ang Murshid OS ay development preview">OS 0.2.3</span>
+    <span class="badge" title="Ang Murshid OS ay development preview">OS 0.2.4</span>
   </a>
   <div class="nav-end">
     <a class="nav-link" href="../arc/">Para sa mga user ng Arc</a>
@@ -130,7 +131,7 @@
   <div class="hero-grain" aria-hidden="true"><svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
   <div class="hero-rays" aria-hidden="true"></div>
   <div class="subhero-inner">
-    <p class="eyebrow">Murshid OS 0.2.3 · live image</p>
+    <p class="eyebrow">Murshid OS 0.2.4 · live image</p>
     <h1 id="os-hero-title">Isang minimal Linux na nag-boot mismo sa <em>gabay.</em></h1>
     <p class="lede">Binubuksan ng Murshid OS ang <strong>Murshid browser</strong> sa <strong>Salik Desktop</strong>. Piliin ang wika, i-set ang iyong keyboard at ikonekta ang <strong>Hermes</strong> at <strong>Pi Web</strong> sa iyong AI plan o sa isang local model sa pamamagitan ng <strong>WebBrain Companion</strong>.</p>
     <div class="cta">
@@ -152,7 +153,7 @@
 
 <section class="get" id="download" aria-labelledby="download-title">
   <header class="section-head center">
-    <p class="eyebrow">Murshid OS 0.2.3 · developer preview</p>
+    <p class="eyebrow">Murshid OS 0.2.4 · developer preview</p>
     <h2 id="download-title">I-download ang <em>Murshid OS.</em></h2>
     <p>Subukan ito mula sa USB o sa virtual machine. Ang live session ay nagpapanatili ng mga pagbabago sa memorya, kaya i-save ang trabaho mo sa ibang lugar bago ang shutdown. Sa PC na Intel o AMD, maaari ka ring i-install sa disk.</p>
   </header>
@@ -161,16 +162,16 @@
       <h3>Intel &amp; AMD</h3>
       <p>Isulat ang ISO sa USB drive at mag-boot mula doon. Ipapabura nito ang USB drive.</p>
       <div class="downloads">
-        <a class="button crimson" href="../../os/download/murshid-os-0.2.3-amd64.iso" download>PC ISO · 1.66 GB</a>
+        <a class="button crimson" href="../../os/download/murshid-os-0.2.4-amd64.iso" download>PC ISO · 1.66 GB</a>
       </div>
       <p class="fine">Para sa live session, piliin ang Fast USB boot. Kung mabigo ito, subukan ang Compatibility mode.</p>
-      <p class="fine"><a href="../../os/download/murshid-os-0.2.3-amd64.utm.zip" download>UTM para sa x86-64 · 1.66 GB</a></p>
+      <p class="fine"><a href="../../os/download/murshid-os-0.2.4-amd64.utm.zip" download>UTM para sa x86-64 · 1.66 GB</a></p>
     </article>
     <article class="platform">
       <h3>Apple Silicon</h3>
       <p>Sa M-series na Mac, i-unzip ang file at buksan ito sa <a href="https://mac.getutm.app/">UTM</a>.</p>
       <div class="downloads">
-        <a class="button crimson" href="../../os/download/murshid-os-0.2.3-arm64-fast.utm.zip" download>UTM Fast · 1.21 GB</a>
+        <a class="button crimson" href="../../os/download/murshid-os-0.2.4-arm64-fast.utm.zip" download>UTM Fast · 1.21 GB</a>
       </div>
       <p class="fine">Ang Fast image ay nag-boot mismo sa Linux na may 6 GB ng memorya na nakatalaga sa virtual machine.</p>
     </article>
@@ -178,13 +179,13 @@
       <h3>ARM64 UEFI</h3>
       <p>Mag-boot ng virtual machine mula sa ISO na may UEFI enabled.</p>
       <div class="downloads">
-        <a class="button crimson" href="../../os/download/murshid-os-0.2.3-arm64.iso" download>ARM64 ISO · 1.26 GB</a>
+        <a class="button crimson" href="../../os/download/murshid-os-0.2.4-arm64.iso" download>ARM64 ISO · 1.26 GB</a>
       </div>
       <p class="fine">Para sa UTM, maaari ka ring mag-download ng virtual machine na may nakakabit na ang ISO na ito.</p>
-      <p class="fine"><a href="../../os/download/murshid-os-0.2.3-arm64.utm.zip" download>UTM para sa ARM64 UEFI · 1.26 GB</a></p>
+      <p class="fine"><a href="../../os/download/murshid-os-0.2.4-arm64.utm.zip" download>UTM para sa ARM64 UEFI · 1.26 GB</a></p>
     </article>
   </div>
-  <p class="checksums"><a href="../../os/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/murshid-one/os/releases/tag/v0.2.3">Release notes at mga download sa GitHub</a></p>
+  <p class="checksums"><a href="../../os/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/murshid-one/os/releases/tag/v0.2.4">Release notes at mga download sa GitHub</a></p>
 </section>
 
 <section class="compare-section" aria-labelledby="look-title">
@@ -404,7 +405,7 @@
   </article>
   <article class="honest-box">
     <h3>Makontribiyut</h3>
-    <p>Tingnan ang <a href="https://github.com/murshid-one/os/tree/v0.2.3">0.2.3 source code</a> o <a href="https://github.com/murshid-one/os/issues">i-report ang issue sa GitHub</a>.</p>
+    <p>Tingnan ang <a href="https://github.com/murshid-one/os/tree/v0.2.4">0.2.4 source code</a> o <a href="https://github.com/murshid-one/os/issues">i-report ang issue sa GitHub</a>.</p>
   </article>
   <article class="honest-box">
     <h3>Dalawang architecture</h3>

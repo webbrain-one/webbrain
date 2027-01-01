@@ -1104,24 +1104,24 @@
       "tl": "Murshid OS — isang minimal live Linux na may Murshid, Hermes at Pi"
     },
     "os.meta.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "tl": "Subukan ang Murshid OS 0.2.3 mula sa USB o sa UTM. Piliin ang model o subscription para sa Hermes at Pi Web, o i-install ang developer preview sa PC na Intel o AMD."
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "tl": "Subukan ang Murshid OS 0.2.4 mula sa USB o sa UTM. Piliin ang model o subscription para sa Hermes at Pi Web, o i-install ang developer preview sa PC na Intel o AMD."
     },
     "os.meta.og.title": {
       "en": "Murshid OS — a minimal live Linux that boots into the guide",
       "tl": "Murshid OS — isang minimal live Linux na nag-boot mismo sa gabay"
     },
     "os.meta.og.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "tl": "Subukan ang Murshid OS 0.2.3 mula sa USB o sa UTM. Piliin ang model o subscription para sa Hermes at Pi Web, o i-install ang developer preview sa PC na Intel o AMD."
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "tl": "Subukan ang Murshid OS 0.2.4 mula sa USB o sa UTM. Piliin ang model o subscription para sa Hermes at Pi Web, o i-install ang developer preview sa PC na Intel o AMD."
     },
     "os.nav.badge.title": {
       "en": "Murshid OS is a development preview",
       "tl": "Ang Murshid OS ay development preview"
     },
     "os.nav.badge": {
-      "en": "OS 0.2.3",
-      "tl": "OS 0.2.3"
+      "en": "OS 0.2.4",
+      "tl": "OS 0.2.4"
     },
     "os.nav.github": {
       "en": "Murshid OS on GitHub",
@@ -1132,8 +1132,8 @@
       "tl": "Kuhanan ang Murshid OS"
     },
     "os.hero.eyebrow": {
-      "en": "Murshid OS 0.2.3 · live image",
-      "tl": "Murshid OS 0.2.3 · live image"
+      "en": "Murshid OS 0.2.4 · live image",
+      "tl": "Murshid OS 0.2.4 · live image"
     },
     "os.hero.title": {
       "en": "A minimal Linux that boots straight into <em>the guide.</em>",
@@ -1160,8 +1160,8 @@
       "tl": "Wikipedia sa Murshid, WebBrain sa tabi ng page"
     },
     "os.download.eyebrow": {
-      "en": "Murshid OS 0.2.3 · developer preview",
-      "tl": "Murshid OS 0.2.3 · developer preview"
+      "en": "Murshid OS 0.2.4 · developer preview",
+      "tl": "Murshid OS 0.2.4 · developer preview"
     },
     "os.download.title": {
       "en": "Download <em>Murshid OS.</em>",
@@ -1228,8 +1228,8 @@
       "tl": "UTM para sa ARM64 UEFI · 1.26 GB"
     },
     "os.checksums": {
-      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Release notes and downloads on GitHub</a>",
-      "tl": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Release notes at mga download sa GitHub</a>"
+      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">Release notes and downloads on GitHub</a>",
+      "tl": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">Release notes at mga download sa GitHub</a>"
     },
     "os.look.eyebrow": {
       "en": "A look inside",
@@ -1576,8 +1576,8 @@
       "tl": "Makontribiyut"
     },
     "os.honest.3.text": {
-      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
-      "tl": "Tingnan ang <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 source code</a> o <a href=\"https://github.com/murshid-one/os/issues\">i-report ang issue sa GitHub</a>."
+      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">0.2.4 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
+      "tl": "Tingnan ang <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">0.2.4 source code</a> o <a href=\"https://github.com/murshid-one/os/issues\">i-report ang issue sa GitHub</a>."
     },
     "os.honest.4.title": {
       "en": "Two architectures",

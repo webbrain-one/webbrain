@@ -1104,24 +1104,24 @@
       "th": "Murshid OS — Linux แบบ live ขั้นต่ำ พร้อม Murshid, Hermes และ Pi"
     },
     "os.meta.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "th": "ลอง Murshid OS 0.2.3 จาก USB หรือใน UTM เลือกโมเดลหรือสมาชิกรายเดือนสำหรับ Hermes และ Pi Web หรือติดตั้งตัวอย่างระหว่างพัฒนาใน PC Intel หรือ AMD"
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "th": "ลอง Murshid OS 0.2.4 จาก USB หรือใน UTM เลือกโมเดลหรือสมาชิกรายเดือนสำหรับ Hermes และ Pi Web หรือติดตั้งตัวอย่างระหว่างพัฒนาใน PC Intel หรือ AMD"
     },
     "os.meta.og.title": {
       "en": "Murshid OS — a minimal live Linux that boots into the guide",
       "th": "Murshid OS — Linux แบบ live ขั้นต่ำที่บูตเข้าสู่ผู้แนะนำโดยตรง"
     },
     "os.meta.og.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "th": "ลอง Murshid OS 0.2.3 จาก USB หรือใน UTM เลือกโมเดลหรือสมาชิกรายเดือนสำหรับ Hermes และ Pi Web หรือติดตั้งตัวอย่างระหว่างพัฒนาใน PC Intel หรือ AMD"
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "th": "ลอง Murshid OS 0.2.4 จาก USB หรือใน UTM เลือกโมเดลหรือสมาชิกรายเดือนสำหรับ Hermes และ Pi Web หรือติดตั้งตัวอย่างระหว่างพัฒนาใน PC Intel หรือ AMD"
     },
     "os.nav.badge.title": {
       "en": "Murshid OS is a development preview",
       "th": "Murshid OS เป็นตัวอย่างระหว่างพัฒนา"
     },
     "os.nav.badge": {
-      "en": "OS 0.2.3",
-      "th": "OS 0.2.3"
+      "en": "OS 0.2.4",
+      "th": "OS 0.2.4"
     },
     "os.nav.github": {
       "en": "Murshid OS on GitHub",
@@ -1132,8 +1132,8 @@
       "th": "รับ Murshid OS"
     },
     "os.hero.eyebrow": {
-      "en": "Murshid OS 0.2.3 · live image",
-      "th": "Murshid OS 0.2.3 · ภาพ live"
+      "en": "Murshid OS 0.2.4 · live image",
+      "th": "Murshid OS 0.2.4 · ภาพ live"
     },
     "os.hero.title": {
       "en": "A minimal Linux that boots straight into <em>the guide.</em>",
@@ -1160,8 +1160,8 @@
       "th": "Wikipedia ใน Murshid, WebBrain ข้างหน้าเพจ"
     },
     "os.download.eyebrow": {
-      "en": "Murshid OS 0.2.3 · developer preview",
-      "th": "Murshid OS 0.2.3 · ตัวอย่างระหว่างพัฒนา"
+      "en": "Murshid OS 0.2.4 · developer preview",
+      "th": "Murshid OS 0.2.4 · ตัวอย่างระหว่างพัฒนา"
     },
     "os.download.title": {
       "en": "Download <em>Murshid OS.</em>",
@@ -1228,8 +1228,8 @@
       "th": "UTM สำหรับ ARM64 UEFI · 1.26 GB"
     },
     "os.checksums": {
-      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Release notes and downloads on GitHub</a>",
-      "th": "<a href=\"../os/SHA256SUMS.txt\">เช็คซัม SHA-256</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">บันทึกการเผยแพร่และดาวน์โหลดบน GitHub</a>"
+      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">Release notes and downloads on GitHub</a>",
+      "th": "<a href=\"../os/SHA256SUMS.txt\">เช็คซัม SHA-256</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">บันทึกการเผยแพร่และดาวน์โหลดบน GitHub</a>"
     },
     "os.look.eyebrow": {
       "en": "A look inside",
@@ -1576,8 +1576,8 @@
       "th": "ร่วมพัฒนา"
     },
     "os.honest.3.text": {
-      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
-      "th": "เรียกดู <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">ซอร์สโค้ด 0.2.3</a> หรือ <a href=\"https://github.com/murshid-one/os/issues\">รายงานปัญหาใน GitHub</a>"
+      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">0.2.4 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
+      "th": "เรียกดู <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">ซอร์สโค้ด 0.2.4</a> หรือ <a href=\"https://github.com/murshid-one/os/issues\">รายงานปัญหาใน GitHub</a>"
     },
     "os.honest.4.title": {
       "en": "Two architectures",

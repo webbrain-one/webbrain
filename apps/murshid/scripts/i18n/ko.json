@@ -1104,24 +1104,24 @@
       "ko": "Murshid OS — Murshid, Hermes, Pi를 갖춘 최소 라이브 Linux"
     },
     "os.meta.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "ko": "USB에서 또는 UTM에서 Murshid OS 0.2.3을 사용해 보세요. Hermes와 Pi Web에 모델이나 구독을 선택하거나 Intel 또는 AMD PC에 개발자 미리보기를 설치하세요."
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "ko": "USB에서 또는 UTM에서 Murshid OS 0.2.4을 사용해 보세요. Hermes와 Pi Web에 모델이나 구독을 선택하거나 Intel 또는 AMD PC에 개발자 미리보기를 설치하세요."
     },
     "os.meta.og.title": {
       "en": "Murshid OS — a minimal live Linux that boots into the guide",
       "ko": "Murshid OS — 가이드로 바로 부팅되는 최소 라이브 Linux"
     },
     "os.meta.og.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "ko": "USB에서 또는 UTM에서 Murshid OS 0.2.3을 사용해 보세요. Hermes와 Pi Web에 모델이나 구독을 선택하거나 Intel 또는 AMD PC에 개발자 미리보기를 설치하세요."
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "ko": "USB에서 또는 UTM에서 Murshid OS 0.2.4을 사용해 보세요. Hermes와 Pi Web에 모델이나 구독을 선택하거나 Intel 또는 AMD PC에 개발자 미리보기를 설치하세요."
     },
     "os.nav.badge.title": {
       "en": "Murshid OS is a development preview",
       "ko": "Murshid OS는 개발 미리보기입니다"
     },
     "os.nav.badge": {
-      "en": "OS 0.2.3",
-      "ko": "OS 0.2.3"
+      "en": "OS 0.2.4",
+      "ko": "OS 0.2.4"
     },
     "os.nav.github": {
       "en": "Murshid OS on GitHub",
@@ -1132,8 +1132,8 @@
       "ko": "Murshid OS 받기"
     },
     "os.hero.eyebrow": {
-      "en": "Murshid OS 0.2.3 · live image",
-      "ko": "Murshid OS 0.2.3 · 라이브 이미지"
+      "en": "Murshid OS 0.2.4 · live image",
+      "ko": "Murshid OS 0.2.4 · 라이브 이미지"
     },
     "os.hero.title": {
       "en": "A minimal Linux that boots straight into <em>the guide.</em>",
@@ -1160,8 +1160,8 @@
       "ko": "Murshid의 Wikipedia, 페이지 옆의 WebBrain"
     },
     "os.download.eyebrow": {
-      "en": "Murshid OS 0.2.3 · developer preview",
-      "ko": "Murshid OS 0.2.3 · 개발자 미리보기"
+      "en": "Murshid OS 0.2.4 · developer preview",
+      "ko": "Murshid OS 0.2.4 · 개발자 미리보기"
     },
     "os.download.title": {
       "en": "Download <em>Murshid OS.</em>",
@@ -1228,8 +1228,8 @@
       "ko": "ARM64 UEFI용 UTM · 1.26 GB"
     },
     "os.checksums": {
-      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Release notes and downloads on GitHub</a>",
-      "ko": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 체크섬</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">GitHub의 릴리스 노트와 다운로드</a>"
+      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">Release notes and downloads on GitHub</a>",
+      "ko": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 체크섬</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">GitHub의 릴리스 노트와 다운로드</a>"
     },
     "os.look.eyebrow": {
       "en": "A look inside",
@@ -1576,8 +1576,8 @@
       "ko": "기여"
     },
     "os.honest.3.text": {
-      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
-      "ko": "<a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 소스 코드</a>를 둘러보거나 GitHub에서 <a href=\"https://github.com/murshid-one/os/issues\">문제를 보고</a>하세요."
+      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">0.2.4 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
+      "ko": "<a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">0.2.4 소스 코드</a>를 둘러보거나 GitHub에서 <a href=\"https://github.com/murshid-one/os/issues\">문제를 보고</a>하세요."
     },
     "os.honest.4.title": {
       "en": "Two architectures",

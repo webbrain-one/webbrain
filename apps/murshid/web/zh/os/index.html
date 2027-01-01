@@ -1,10 +1,11 @@
 <!doctype html>
+<!-- Written by scripts/i18n/build.mjs from web/os/index.html and scripts/i18n/zh.json: edit those, then run npm run web:i18n. -->
 <html lang="zh" data-hero="yellow">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Murshid OS — 一个最小的实时 Linux，内置 Murshid、Hermes 和 Pi</title>
-<meta name="description" content="从 USB 或在 UTM 中试用 Murshid OS 0.2.3。为 Hermes 和 Pi Web 选择模型或订阅，或在 Intel 或 AMD PC 上安装开发者预览版。">
+<meta name="description" content="从 USB 或在 UTM 中试用 Murshid OS 0.2.4。为 Hermes 和 Pi Web 选择模型或订阅，或在 Intel 或 AMD PC 上安装开发者预览版。">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   try {
@@ -15,7 +16,7 @@
   } catch {}
 </script>
 <meta property="og:title" content="Murshid OS — 一个启动即进入向导的最小实时 Linux">
-<meta property="og:description" content="从 USB 或在 UTM 中试用 Murshid OS 0.2.3。为 Hermes 和 Pi Web 选择模型或订阅，或在 Intel 或 AMD PC 上安装开发者预览版。">
+<meta property="og:description" content="从 USB 或在 UTM 中试用 Murshid OS 0.2.4。为 Hermes 和 Pi Web 选择模型或订阅，或在 Intel 或 AMD PC 上安装开发者预览版。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/zh/os/">
@@ -79,7 +80,7 @@
   <a class="brand" href="../" aria-label="Murshid 主页">
     <img src="../../art/murshid-icon.svg" alt="" width="34" height="34">
     <span lang="en">Murshid</span>
-    <span class="badge" title="Murshid OS 处于开发预览阶段">OS 0.2.3</span>
+    <span class="badge" title="Murshid OS 处于开发预览阶段">OS 0.2.4</span>
   </a>
   <div class="nav-end">
     <a class="nav-link" href="../arc/">Arc 用户专区</a>
@@ -130,7 +131,7 @@
   <div class="hero-grain" aria-hidden="true"><svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
   <div class="hero-rays" aria-hidden="true"></div>
   <div class="subhero-inner">
-    <p class="eyebrow">Murshid OS 0.2.3 · 实时镜像</p>
+    <p class="eyebrow">Murshid OS 0.2.4 · 实时镜像</p>
     <h1 id="os-hero-title">一个启动即直达<em>向导的</em>最小 Linux。</h1>
     <p class="lede">Murshid OS 在 <strong>Salik Desktop</strong> 上打开 <strong>Murshid 浏览器</strong>。选择语言，设置键盘，并通过 <strong>WebBrain Companion</strong> 将 <strong>Hermes</strong> 和 <strong>Pi Web</strong> 连接到你的 AI 套餐或本地模型。</p>
     <div class="cta">
@@ -152,7 +153,7 @@
 
 <section class="get" id="download" aria-labelledby="download-title">
   <header class="section-head center">
-    <p class="eyebrow">Murshid OS 0.2.3 · 开发者预览</p>
+    <p class="eyebrow">Murshid OS 0.2.4 · 开发者预览</p>
     <h2 id="download-title">下载<em>Murshid OS。</em></h2>
     <p>从 USB 或虚拟机中试用。实时会话的更改保留在内存中，因此在关机前请把工作保存在其他地方。在 Intel 或 AMD PC 上，你也可以安装到磁盘。</p>
   </header>
@@ -161,16 +162,16 @@
       <h3>Intel &amp; AMD</h3>
       <p>将 ISO 写入 USB 驱动器并从中启动。这会擦除该 USB 驱动器。</p>
       <div class="downloads">
-        <a class="button crimson" href="../../os/download/murshid-os-0.2.3-amd64.iso" download>PC ISO · 1.66 GB</a>
+        <a class="button crimson" href="../../os/download/murshid-os-0.2.4-amd64.iso" download>PC ISO · 1.66 GB</a>
       </div>
       <p class="fine">对于实时会话，请选择 Fast USB boot。如果失败，请尝试 Compatibility mode。</p>
-      <p class="fine"><a href="../../os/download/murshid-os-0.2.3-amd64.utm.zip" download>x86-64 的 UTM · 1.66 GB</a></p>
+      <p class="fine"><a href="../../os/download/murshid-os-0.2.4-amd64.utm.zip" download>x86-64 的 UTM · 1.66 GB</a></p>
     </article>
     <article class="platform">
       <h3>Apple Silicon</h3>
       <p>在 M 系列 Mac 上，解压文件并在 <a href="https://mac.getutm.app/">UTM</a> 中打开它。</p>
       <div class="downloads">
-        <a class="button crimson" href="../../os/download/murshid-os-0.2.3-arm64-fast.utm.zip" download>UTM Fast · 1.21 GB</a>
+        <a class="button crimson" href="../../os/download/murshid-os-0.2.4-arm64-fast.utm.zip" download>UTM Fast · 1.21 GB</a>
       </div>
       <p class="fine">Fast 镜像直接启动到 Linux，并为虚拟机分配 6 GB 内存。</p>
     </article>
@@ -178,13 +179,13 @@
       <h3>ARM64 UEFI</h3>
       <p>启用 UEFI 后从 ISO 启动虚拟机。</p>
       <div class="downloads">
-        <a class="button crimson" href="../../os/download/murshid-os-0.2.3-arm64.iso" download>ARM64 ISO · 1.26 GB</a>
+        <a class="button crimson" href="../../os/download/murshid-os-0.2.4-arm64.iso" download>ARM64 ISO · 1.26 GB</a>
       </div>
       <p class="fine">对于 UTM，你也可以下载已附加此 ISO 的虚拟机。</p>
-      <p class="fine"><a href="../../os/download/murshid-os-0.2.3-arm64.utm.zip" download>ARM64 UEFI 的 UTM · 1.26 GB</a></p>
+      <p class="fine"><a href="../../os/download/murshid-os-0.2.4-arm64.utm.zip" download>ARM64 UEFI 的 UTM · 1.26 GB</a></p>
     </article>
   </div>
-  <p class="checksums"><a href="../../os/SHA256SUMS.txt">SHA-256 校验和</a> · <a href="https://github.com/murshid-one/os/releases/tag/v0.2.3">GitHub 上的发行说明和下载</a></p>
+  <p class="checksums"><a href="../../os/SHA256SUMS.txt">SHA-256 校验和</a> · <a href="https://github.com/murshid-one/os/releases/tag/v0.2.4">GitHub 上的发行说明和下载</a></p>
 </section>
 
 <section class="compare-section" aria-labelledby="look-title">
@@ -404,7 +405,7 @@
   </article>
   <article class="honest-box">
     <h3>贡献</h3>
-    <p>浏览 <a href="https://github.com/murshid-one/os/tree/v0.2.3">0.2.3 源码</a> 或在 GitHub 上 <a href="https://github.com/murshid-one/os/issues">报告问题</a>。</p>
+    <p>浏览 <a href="https://github.com/murshid-one/os/tree/v0.2.4">0.2.4 源码</a> 或在 GitHub 上 <a href="https://github.com/murshid-one/os/issues">报告问题</a>。</p>
   </article>
   <article class="honest-box">
     <h3>两种架构</h3>

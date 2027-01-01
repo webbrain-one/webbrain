@@ -1104,24 +1104,24 @@
       "ru": "Murshid OS — минимальный live Linux с Murshid, Hermes и Pi"
     },
     "os.meta.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "ru": "Попробуйте Murshid OS 0.2.3 с USB или в UTM. Выберите модель или подписку для Hermes и Pi Web либо установите предварительную версию для разработчиков на ПК Intel или AMD."
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "ru": "Попробуйте Murshid OS 0.2.4 с USB или в UTM. Выберите модель или подписку для Hermes и Pi Web либо установите предварительную версию для разработчиков на ПК Intel или AMD."
     },
     "os.meta.og.title": {
       "en": "Murshid OS — a minimal live Linux that boots into the guide",
       "ru": "Murshid OS — минимальный live Linux, который загружается сразу в руководство"
     },
     "os.meta.og.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "ru": "Попробуйте Murshid OS 0.2.3 с USB или в UTM. Выберите модель или подписку для Hermes и Pi Web либо установите предварительную версию для разработчиков на ПК Intel или AMD."
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "ru": "Попробуйте Murshid OS 0.2.4 с USB или в UTM. Выберите модель или подписку для Hermes и Pi Web либо установите предварительную версию для разработчиков на ПК Intel или AMD."
     },
     "os.nav.badge.title": {
       "en": "Murshid OS is a development preview",
       "ru": "Murshid OS — предварительная версия в разработке"
     },
     "os.nav.badge": {
-      "en": "OS 0.2.3",
-      "ru": "OS 0.2.3"
+      "en": "OS 0.2.4",
+      "ru": "OS 0.2.4"
     },
     "os.nav.github": {
       "en": "Murshid OS on GitHub",
@@ -1132,8 +1132,8 @@
       "ru": "Получить Murshid OS"
     },
     "os.hero.eyebrow": {
-      "en": "Murshid OS 0.2.3 · live image",
-      "ru": "Murshid OS 0.2.3 · live-образ"
+      "en": "Murshid OS 0.2.4 · live image",
+      "ru": "Murshid OS 0.2.4 · live-образ"
     },
     "os.hero.title": {
       "en": "A minimal Linux that boots straight into <em>the guide.</em>",
@@ -1160,8 +1160,8 @@
       "ru": "Wikipedia в Murshid, WebBrain рядом со страницей"
     },
     "os.download.eyebrow": {
-      "en": "Murshid OS 0.2.3 · developer preview",
-      "ru": "Murshid OS 0.2.3 · предварительная версия для разработчиков"
+      "en": "Murshid OS 0.2.4 · developer preview",
+      "ru": "Murshid OS 0.2.4 · предварительная версия для разработчиков"
     },
     "os.download.title": {
       "en": "Download <em>Murshid OS.</em>",
@@ -1228,8 +1228,8 @@
       "ru": "UTM для ARM64 UEFI · 1.26 GB"
     },
     "os.checksums": {
-      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Release notes and downloads on GitHub</a>",
-      "ru": "<a href=\"../os/SHA256SUMS.txt\">Контрольные суммы SHA-256</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Примечания к выпуску и загрузки на GitHub</a>"
+      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">Release notes and downloads on GitHub</a>",
+      "ru": "<a href=\"../os/SHA256SUMS.txt\">Контрольные суммы SHA-256</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">Примечания к выпуску и загрузки на GitHub</a>"
     },
     "os.look.eyebrow": {
       "en": "A look inside",
@@ -1576,8 +1576,8 @@
       "ru": "Участвовать"
     },
     "os.honest.3.text": {
-      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
-      "ru": "Просмотрите <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">исходный код 0.2.3</a> или <a href=\"https://github.com/murshid-one/os/issues\">сообщите о проблеме на GitHub</a>."
+      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">0.2.4 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
+      "ru": "Просмотрите <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">исходный код 0.2.4</a> или <a href=\"https://github.com/murshid-one/os/issues\">сообщите о проблеме на GitHub</a>."
     },
     "os.honest.4.title": {
       "en": "Two architectures",

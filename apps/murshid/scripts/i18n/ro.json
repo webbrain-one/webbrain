@@ -1104,24 +1104,24 @@
       "ro": "Murshid OS — un Linux live minimal cu Murshid, Hermes și Pi"
     },
     "os.meta.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "ro": "Încercați Murshid OS 0.2.3 de pe USB sau în UTM. Alegeți un model sau un abonament pentru Hermes și Pi Web, sau instalați previzualizarea de dezvoltare pe un PC cu Intel sau AMD."
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "ro": "Încercați Murshid OS 0.2.4 de pe USB sau în UTM. Alegeți un model sau un abonament pentru Hermes și Pi Web, sau instalați previzualizarea de dezvoltare pe un PC cu Intel sau AMD."
     },
     "os.meta.og.title": {
       "en": "Murshid OS — a minimal live Linux that boots into the guide",
       "ro": "Murshid OS — un Linux live minimal care pornește direct în ghid"
     },
     "os.meta.og.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "ro": "Încercați Murshid OS 0.2.3 de pe USB sau în UTM. Alegeți un model sau un abonament pentru Hermes și Pi Web, sau instalați previzualizarea de dezvoltare pe un PC cu Intel sau AMD."
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "ro": "Încercați Murshid OS 0.2.4 de pe USB sau în UTM. Alegeți un model sau un abonament pentru Hermes și Pi Web, sau instalați previzualizarea de dezvoltare pe un PC cu Intel sau AMD."
     },
     "os.nav.badge.title": {
       "en": "Murshid OS is a development preview",
       "ro": "Murshid OS este o previzualizare de dezvoltare"
     },
     "os.nav.badge": {
-      "en": "OS 0.2.3",
-      "ro": "OS 0.2.3"
+      "en": "OS 0.2.4",
+      "ro": "OS 0.2.4"
     },
     "os.nav.github": {
       "en": "Murshid OS on GitHub",
@@ -1132,8 +1132,8 @@
       "ro": "Obțineți Murshid OS"
     },
     "os.hero.eyebrow": {
-      "en": "Murshid OS 0.2.3 · live image",
-      "ro": "Murshid OS 0.2.3 · imagine live"
+      "en": "Murshid OS 0.2.4 · live image",
+      "ro": "Murshid OS 0.2.4 · imagine live"
     },
     "os.hero.title": {
       "en": "A minimal Linux that boots straight into <em>the guide.</em>",
@@ -1160,8 +1160,8 @@
       "ro": "Wikipedia în Murshid, WebBrain lângă pagină"
     },
     "os.download.eyebrow": {
-      "en": "Murshid OS 0.2.3 · developer preview",
-      "ro": "Murshid OS 0.2.3 · previzualizare de dezvoltare"
+      "en": "Murshid OS 0.2.4 · developer preview",
+      "ro": "Murshid OS 0.2.4 · previzualizare de dezvoltare"
     },
     "os.download.title": {
       "en": "Download <em>Murshid OS.</em>",
@@ -1228,8 +1228,8 @@
       "ro": "UTM pentru ARM64 UEFI · 1.26 GB"
     },
     "os.checksums": {
-      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Release notes and downloads on GitHub</a>",
-      "ro": "<a href=\"../os/SHA256SUMS.txt\">sume de control SHA-256</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">note de lansare și descărcări pe GitHub</a>"
+      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">Release notes and downloads on GitHub</a>",
+      "ro": "<a href=\"../os/SHA256SUMS.txt\">sume de control SHA-256</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">note de lansare și descărcări pe GitHub</a>"
     },
     "os.look.eyebrow": {
       "en": "A look inside",
@@ -1576,8 +1576,8 @@
       "ro": "Contribuiți"
     },
     "os.honest.3.text": {
-      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
-      "ro": "Parcurgeți <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">codul sursă 0.2.3</a> sau <a href=\"https://github.com/murshid-one/os/issues\">raportați o problemă pe GitHub</a>."
+      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">0.2.4 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
+      "ro": "Parcurgeți <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">codul sursă 0.2.4</a> sau <a href=\"https://github.com/murshid-one/os/issues\">raportați o problemă pe GitHub</a>."
     },
     "os.honest.4.title": {
       "en": "Two architectures",

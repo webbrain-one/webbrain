@@ -1104,24 +1104,24 @@
       "ja": "Murshid OS — Murshid、Hermes、Pi を備えた最小のライブ Linux"
     },
     "os.meta.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "ja": "USB から、または UTM で Murshid OS 0.2.3 を試す。Hermes と Pi Web にモデルやサブスクリプションを選ぶか、Intel または AMD PC に開発者プレビューをインストールする。"
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "ja": "USB から、または UTM で Murshid OS 0.2.4 を試す。Hermes と Pi Web にモデルやサブスクリプションを選ぶか、Intel または AMD PC に開発者プレビューをインストールする。"
     },
     "os.meta.og.title": {
       "en": "Murshid OS — a minimal live Linux that boots into the guide",
       "ja": "Murshid OS — ガイドへ直接起動する最小のライブ Linux"
     },
     "os.meta.og.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "ja": "USB から、または UTM で Murshid OS 0.2.3 を試す。Hermes と Pi Web にモデルやサブスクリプションを選ぶか、Intel または AMD PC に開発者プレビューをインストールする。"
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "ja": "USB から、または UTM で Murshid OS 0.2.4 を試す。Hermes と Pi Web にモデルやサブスクリプションを選ぶか、Intel または AMD PC に開発者プレビューをインストールする。"
     },
     "os.nav.badge.title": {
       "en": "Murshid OS is a development preview",
       "ja": "Murshid OS は開発プレビューです"
     },
     "os.nav.badge": {
-      "en": "OS 0.2.3",
-      "ja": "OS 0.2.3"
+      "en": "OS 0.2.4",
+      "ja": "OS 0.2.4"
     },
     "os.nav.github": {
       "en": "Murshid OS on GitHub",
@@ -1132,8 +1132,8 @@
       "ja": "Murshid OS を入手"
     },
     "os.hero.eyebrow": {
-      "en": "Murshid OS 0.2.3 · live image",
-      "ja": "Murshid OS 0.2.3 · ライブイメージ"
+      "en": "Murshid OS 0.2.4 · live image",
+      "ja": "Murshid OS 0.2.4 · ライブイメージ"
     },
     "os.hero.title": {
       "en": "A minimal Linux that boots straight into <em>the guide.</em>",
@@ -1160,8 +1160,8 @@
       "ja": "Murshid の Wikipedia、ページ横の WebBrain"
     },
     "os.download.eyebrow": {
-      "en": "Murshid OS 0.2.3 · developer preview",
-      "ja": "Murshid OS 0.2.3 · 開発者プレビュー"
+      "en": "Murshid OS 0.2.4 · developer preview",
+      "ja": "Murshid OS 0.2.4 · 開発者プレビュー"
     },
     "os.download.title": {
       "en": "Download <em>Murshid OS.</em>",
@@ -1228,8 +1228,8 @@
       "ja": "ARM64 UEFI 用 UTM · 1.26 GB"
     },
     "os.checksums": {
-      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Release notes and downloads on GitHub</a>",
-      "ja": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 チェックサム</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">GitHub のリリースノートとダウンロード</a>"
+      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">Release notes and downloads on GitHub</a>",
+      "ja": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 チェックサム</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">GitHub のリリースノートとダウンロード</a>"
     },
     "os.look.eyebrow": {
       "en": "A look inside",
@@ -1576,8 +1576,8 @@
       "ja": "貢献"
     },
     "os.honest.3.text": {
-      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
-      "ja": "<a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 のソース</a> を閲覧するか、GitHub で <a href=\"https://github.com/murshid-one/os/issues\">問題を報告</a> してください。"
+      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">0.2.4 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
+      "ja": "<a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">0.2.4 のソース</a> を閲覧するか、GitHub で <a href=\"https://github.com/murshid-one/os/issues\">問題を報告</a> してください。"
     },
     "os.honest.4.title": {
       "en": "Two architectures",

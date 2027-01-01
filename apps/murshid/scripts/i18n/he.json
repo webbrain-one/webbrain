@@ -1104,24 +1104,24 @@
       "he": "Murshid OS — לינוקס חי מינימלי עם Murshid, Hermes ו־Pi"
     },
     "os.meta.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "he": "נסו את Murshid OS 0.2.3 מ־USB או ב־UTM. בחרו מודל או מנוי ל־Hermes ול־Pi Web, או התקינו את תצוגת המפתחים על מחשב Intel או AMD."
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "he": "נסו את Murshid OS 0.2.4 מ־USB או ב־UTM. בחרו מודל או מנוי ל־Hermes ול־Pi Web, או התקינו את תצוגת המפתחים על מחשב Intel או AMD."
     },
     "os.meta.og.title": {
       "en": "Murshid OS — a minimal live Linux that boots into the guide",
       "he": "Murshid OS — לינוקס חי מינימלי שמתניע ישירות למדריך"
     },
     "os.meta.og.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "he": "נסו את Murshid OS 0.2.3 מ־USB או ב־UTM. בחרו מודל או מנוי ל־Hermes ול־Pi Web, או התקינו את תצוגת המפתחים על מחשב Intel או AMD."
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "he": "נסו את Murshid OS 0.2.4 מ־USB או ב־UTM. בחרו מודל או מנוי ל־Hermes ול־Pi Web, או התקינו את תצוגת המפתחים על מחשב Intel או AMD."
     },
     "os.nav.badge.title": {
       "en": "Murshid OS is a development preview",
       "he": "Murshid OS הוא תצוגה בפיתוח"
     },
     "os.nav.badge": {
-      "en": "OS 0.2.3",
-      "he": "OS 0.2.3"
+      "en": "OS 0.2.4",
+      "he": "OS 0.2.4"
     },
     "os.nav.github": {
       "en": "Murshid OS on GitHub",
@@ -1132,8 +1132,8 @@
       "he": "קבלו את Murshid OS"
     },
     "os.hero.eyebrow": {
-      "en": "Murshid OS 0.2.3 · live image",
-      "he": "Murshid OS 0.2.3 · תמונת חי"
+      "en": "Murshid OS 0.2.4 · live image",
+      "he": "Murshid OS 0.2.4 · תמונת חי"
     },
     "os.hero.title": {
       "en": "A minimal Linux that boots straight into <em>the guide.</em>",
@@ -1160,8 +1160,8 @@
       "he": "Wikipedia ב־Murshid, WebBrain ליד הדף"
     },
     "os.download.eyebrow": {
-      "en": "Murshid OS 0.2.3 · developer preview",
-      "he": "Murshid OS 0.2.3 · תצוגת מפתחים"
+      "en": "Murshid OS 0.2.4 · developer preview",
+      "he": "Murshid OS 0.2.4 · תצוגת מפתחים"
     },
     "os.download.title": {
       "en": "Download <em>Murshid OS.</em>",
@@ -1228,8 +1228,8 @@
       "he": "UTM ל־ARM64 UEFI · 1.26 GB"
     },
     "os.checksums": {
-      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Release notes and downloads on GitHub</a>",
-      "he": "<a href=\"../os/SHA256SUMS.txt\">סכומי SHA-256</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">הערות שחרור והורדות ב־GitHub</a>"
+      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">Release notes and downloads on GitHub</a>",
+      "he": "<a href=\"../os/SHA256SUMS.txt\">סכומי SHA-256</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">הערות שחרור והורדות ב־GitHub</a>"
     },
     "os.look.eyebrow": {
       "en": "A look inside",
@@ -1576,8 +1576,8 @@
       "he": "תרמו"
     },
     "os.honest.3.text": {
-      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
-      "he": "עיינו ב־<a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">קוד המקור 0.2.3</a> או <a href=\"https://github.com/murshid-one/os/issues\">דווחו על בעיה ב־GitHub</a>."
+      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">0.2.4 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
+      "he": "עיינו ב־<a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">קוד המקור 0.2.4</a> או <a href=\"https://github.com/murshid-one/os/issues\">דווחו על בעיה ב־GitHub</a>."
     },
     "os.honest.4.title": {
       "en": "Two architectures",

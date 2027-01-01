@@ -1105,24 +1105,24 @@
       "fa": "Murshid OS — لینوکس زنده‌ی کمینه با Murshid، Hermes و Pi"
     },
     "os.meta.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "fa": "Murshid OS 0.2.3 را از USB یا در UTM امتحان کنید. برای Hermes و Pi Web یک مدل یا اشتراک انتخاب کنید، یا پیش‌نمایش توسعه‌دهنده را روی رایانه‌ی Intel یا AMD نصب کنید."
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "fa": "Murshid OS 0.2.4 را از USB یا در UTM امتحان کنید. برای Hermes و Pi Web یک مدل یا اشتراک انتخاب کنید، یا پیش‌نمایش توسعه‌دهنده را روی رایانه‌ی Intel یا AMD نصب کنید."
     },
     "os.meta.og.title": {
       "en": "Murshid OS — a minimal live Linux that boots into the guide",
       "fa": "Murshid OS — لینوکس زنده‌ی کمینه که مستقیم به راهنما می‌رود"
     },
     "os.meta.og.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "fa": "Murshid OS 0.2.3 را از USB یا در UTM امتحان کنید. برای Hermes و Pi Web یک مدل یا اشتراک انتخاب کنید، یا پیش‌نمایش توسعه‌دهنده را روی رایانه‌ی Intel یا AMD نصب کنید."
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "fa": "Murshid OS 0.2.4 را از USB یا در UTM امتحان کنید. برای Hermes و Pi Web یک مدل یا اشتراک انتخاب کنید، یا پیش‌نمایش توسعه‌دهنده را روی رایانه‌ی Intel یا AMD نصب کنید."
     },
     "os.nav.badge.title": {
       "en": "Murshid OS is a development preview",
       "fa": "Murshid OS پیش‌نمایشی برای توسعه است"
     },
     "os.nav.badge": {
-      "en": "OS 0.2.3",
-      "fa": "OS 0.2.3"
+      "en": "OS 0.2.4",
+      "fa": "OS 0.2.4"
     },
     "os.nav.github": {
       "en": "Murshid OS on GitHub",
@@ -1133,8 +1133,8 @@
       "fa": "دریافت Murshid OS"
     },
     "os.hero.eyebrow": {
-      "en": "Murshid OS 0.2.3 · live image",
-      "fa": "Murshid OS 0.2.3 · تصویر زنده"
+      "en": "Murshid OS 0.2.4 · live image",
+      "fa": "Murshid OS 0.2.4 · تصویر زنده"
     },
     "os.hero.title": {
       "en": "A minimal Linux that boots straight into <em>the guide.</em>",
@@ -1161,8 +1161,8 @@
       "fa": "ویکی‌پدیا در Murshid، WebBrain کنار صفحه"
     },
     "os.download.eyebrow": {
-      "en": "Murshid OS 0.2.3 · developer preview",
-      "fa": "Murshid OS 0.2.3 · پیش‌نمایش توسعه‌دهنده"
+      "en": "Murshid OS 0.2.4 · developer preview",
+      "fa": "Murshid OS 0.2.4 · پیش‌نمایش توسعه‌دهنده"
     },
     "os.download.title": {
       "en": "Download <em>Murshid OS.</em>",
@@ -1229,8 +1229,8 @@
       "fa": "UTM برای ARM64 UEFI · 1.26 GB"
     },
     "os.checksums": {
-      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Release notes and downloads on GitHub</a>",
-      "fa": "<a href=\"../os/SHA256SUMS.txt\">مجموع‌های بررسی SHA-256</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">یادداشت‌های انتشار و دانلودها در GitHub</a>"
+      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">Release notes and downloads on GitHub</a>",
+      "fa": "<a href=\"../os/SHA256SUMS.txt\">مجموع‌های بررسی SHA-256</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">یادداشت‌های انتشار و دانلودها در GitHub</a>"
     },
     "os.look.eyebrow": {
       "en": "A look inside",
@@ -1577,8 +1577,8 @@
       "fa": "مشارکت کنید"
     },
     "os.honest.3.text": {
-      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
-      "fa": "<a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">کد منبع 0.2.3</a> را مرور کنید یا در GitHub <a href=\"https://github.com/murshid-one/os/issues\">مشکل گزارش دهید</a>."
+      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">0.2.4 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
+      "fa": "<a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">کد منبع 0.2.4</a> را مرور کنید یا در GitHub <a href=\"https://github.com/murshid-one/os/issues\">مشکل گزارش دهید</a>."
     },
     "os.honest.4.title": {
       "en": "Two architectures",

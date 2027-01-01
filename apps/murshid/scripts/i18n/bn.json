@@ -1104,24 +1104,24 @@
       "bn": "Murshid OS — Murshid, Hermes এবং Pi সহ একটি ন্যূনতম live Linux"
     },
     "os.meta.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "bn": "USB থেকে অথবা UTM এ Murshid OS 0.2.3 চেষ্টা করুন। Hermes এবং Pi Web এর জন্য একটি মডেল অথবা সাবস্ক্রিপশন বেছে নিন, অথবা Intel অথবা AMD PC তে ডেভেলপার প্রিভিউ ইনস্টল করুন।"
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "bn": "USB থেকে অথবা UTM এ Murshid OS 0.2.4 চেষ্টা করুন। Hermes এবং Pi Web এর জন্য একটি মডেল অথবা সাবস্ক্রিপশন বেছে নিন, অথবা Intel অথবা AMD PC তে ডেভেলপার প্রিভিউ ইনস্টল করুন।"
     },
     "os.meta.og.title": {
       "en": "Murshid OS — a minimal live Linux that boots into the guide",
       "bn": "Murshid OS — পথপ্রদর্শকের দিকে সরাসরি বুট করা একটি ন্যূনতম live Linux"
     },
     "os.meta.og.description": {
-      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
-      "bn": "USB থেকে অথবা UTM এ Murshid OS 0.2.3 চেষ্টা করুন। Hermes এবং Pi Web এর জন্য একটি মডেল অথবা সাবস্ক্রিপশন বেছে নিন, অথবা Intel অথবা AMD PC তে ডেভেলপার প্রিভিউ ইনস্টল করুন।"
+      "en": "Try Murshid OS 0.2.4 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "bn": "USB থেকে অথবা UTM এ Murshid OS 0.2.4 চেষ্টা করুন। Hermes এবং Pi Web এর জন্য একটি মডেল অথবা সাবস্ক্রিপশন বেছে নিন, অথবা Intel অথবা AMD PC তে ডেভেলপার প্রিভিউ ইনস্টল করুন।"
     },
     "os.nav.badge.title": {
       "en": "Murshid OS is a development preview",
       "bn": "Murshid OS একটি ডেভেলপমেন্ট প্রিভিউ"
     },
     "os.nav.badge": {
-      "en": "OS 0.2.3",
-      "bn": "OS 0.2.3"
+      "en": "OS 0.2.4",
+      "bn": "OS 0.2.4"
     },
     "os.nav.github": {
       "en": "Murshid OS on GitHub",
@@ -1132,8 +1132,8 @@
       "bn": "Murshid OS নিন"
     },
     "os.hero.eyebrow": {
-      "en": "Murshid OS 0.2.3 · live image",
-      "bn": "Murshid OS 0.2.3 · live image"
+      "en": "Murshid OS 0.2.4 · live image",
+      "bn": "Murshid OS 0.2.4 · live image"
     },
     "os.hero.title": {
       "en": "A minimal Linux that boots straight into <em>the guide.</em>",
@@ -1160,8 +1160,8 @@
       "bn": "Murshid এ Wikipedia, পৃষ্ঠার পাশে WebBrain"
     },
     "os.download.eyebrow": {
-      "en": "Murshid OS 0.2.3 · developer preview",
-      "bn": "Murshid OS 0.2.3 · ডেভেলপার প্রিভিউ"
+      "en": "Murshid OS 0.2.4 · developer preview",
+      "bn": "Murshid OS 0.2.4 · ডেভেলপার প্রিভিউ"
     },
     "os.download.title": {
       "en": "Download <em>Murshid OS.</em>",
@@ -1228,8 +1228,8 @@
       "bn": "ARM64 UEFI এর জন্য UTM · 1.26 GB"
     },
     "os.checksums": {
-      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Release notes and downloads on GitHub</a>",
-      "bn": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">GitHub এ রিলিজ নোট ও ডাউনলোড</a>"
+      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">Release notes and downloads on GitHub</a>",
+      "bn": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.4\">GitHub এ রিলিজ নোট ও ডাউনলোড</a>"
     },
     "os.look.eyebrow": {
       "en": "A look inside",
@@ -1576,8 +1576,8 @@
       "bn": "অংশ নিন"
     },
     "os.honest.3.text": {
-      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
-      "bn": "<a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 সোর্স কোড</a> ব্রাউজ করুন অথবা GitHub এ <a href=\"https://github.com/murshid-one/os/issues\">সমস্যা রিপোর্ট করুন</a>।"
+      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">0.2.4 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
+      "bn": "<a href=\"https://github.com/murshid-one/os/tree/v0.2.4\">0.2.4 সোর্স কোড</a> ব্রাউজ করুন অথবা GitHub এ <a href=\"https://github.com/murshid-one/os/issues\">সমস্যা রিপোর্ট করুন</a>।"
     },
     "os.honest.4.title": {
       "en": "Two architectures",
