@@ -16,6 +16,7 @@ This changelog was generated from the repository Git history and release tags. V
 - `fetch_url`, `read_page_source` and `read_downloaded_file` decode text by its declared charset (byte order mark, `Content-Type`, `<meta>` or XML declaration) instead of always as UTF-8. Pages in windows-1256, windows-1251, Shift_JIS, GBK and similar charsets reached the model as replacement characters. Chrome and Firefox.
 - The MartLLM card no longer attaches screenshots to `deepseek/deepseek-v4-flash`, which MartLLM's model list marks as text-only, and its API key link opens MartLLM's key page instead of the docs. Chrome and Firefox.
 - A video being made with OpenRouter, Comfy Router or Atlas Cloud is no longer lost when one read of its status or result fails for a passing reason, such as a dropped connection or HTTP 503. In a video made of scenes, that clip was submitted, and paid for, a second time. WebBrain now tries the read again, as it already did with fal.ai. Chrome and Firefox.
+- `fetch_url` keeps table cells apart. Cells written next to each other in the HTML were joined, so a row `Milk`, `3`, `15` reached the model as `Milk315`. There is now a ` | ` between the cells of a row, and empty cells keep their place. Chrome, Firefox and the LM Studio plugin.
 
 ## [58.3.0] - 2026-12-30
 

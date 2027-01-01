@@ -15,7 +15,7 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "test": "npm run build && node --test test/browserTask.test.mjs test/urlGuard.test.mjs test/toolParameters.test.mjs test/safeFetch.test.mjs test/privateNetworkSetting.test.mjs",
+    "test": "npm run build && node --test test/browserTask.test.mjs test/urlGuard.test.mjs test/toolParameters.test.mjs test/safeFetch.test.mjs test/htmlToText.test.mjs test/privateNetworkSetting.test.mjs",
     "clean": "rm -rf dist"
   },
   "keywords": [

@@ -23972,6 +23972,42 @@ test('fetchUrl provides bounded pagination, literal search, and safe range metad
   }
 });
 
+test('fetch_url keeps table cells apart in Chrome and Firefox', async () => {
+  const previousFetch = globalThis.fetch;
+  const cases = [
+    ['cells on one source line',
+      '<table><tr><th>Item</th><th>Qty</th><th>Price</th></tr><tr><td>Milk</td><td>3</td><td>15</td></tr></table>',
+      'Item | Qty | Price\nMilk | 3 | 15'],
+    ['the same row laid out over several source lines',
+      '<table>\n<tr>\n  <td>\n    Milk\n  </td>\n  <td class="n">3\n</td>\n  <td>15</td>\n</tr>\n</table>',
+      'Milk | 3 | 15'],
+    ['empty cells hold their column',
+      '<table><tr><td></td><th>Q1</th><th>Q2</th></tr><tr><th>North</th><td> </td><td>7</td></tr></table>',
+      '| Q1 | Q2\nNorth | | 7'],
+    ['colspan and a nested table',
+      '<table><tr><td colspan="2">Total</td><td>18</td></tr><tr><td>A</td><td><table><tr><td>x</td><td>y</td></tr></table></td><td>B</td></tr></table>',
+      'Total | 18\nA | x | y\n| B'],
+    ['a lone cell, thead and escaped tags get no separator',
+      '<table><thead><tr><th>Only</th></tr></thead></table><p>one</p><p>a &lt;/td&gt;&lt;td&gt; b</p>',
+      'Only\none\na </td><td> b'],
+  ];
+  try {
+    for (const [label, fetchUrl] of [['chrome', fetchUrlCh], ['firefox', fetchUrlFx]]) {
+      for (const [name, html, expected] of cases) {
+        globalThis.fetch = async () => new Response(html, { headers: { 'content-type': 'text/html' } });
+        const result = await fetchUrl('https://example.com/table');
+        assert.equal(result.text, expected, `${label}: ${name}`);
+      }
+    }
+  } finally {
+    if (previousFetch === undefined) {
+      delete globalThis.fetch;
+    } else {
+      globalThis.fetch = previousFetch;
+    }
+  }
+});
+
 test('fetchUrl reuses captured same-origin API replay body and safe headers', async () => {
   const previousFetch = globalThis.fetch;
   const previousReplay = globalThis.__webbrainApiRequestReplay;

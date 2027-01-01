@@ -8,6 +8,7 @@
  *   - drops <script>, <style>, <noscript>, <svg>, comments outright
  *   - inserts \n at the close of common block elements so paragraphs
  *     don't merge into a single line
+ *   - separates the cells of a table row with " | "
  *   - decodes the most common named entities + numeric escapes
  *   - collapses runs of whitespace, preserves paragraph breaks
  *
@@ -76,6 +77,12 @@ export function htmlToText(html: string): HtmlToTextResult {
     "\n",
   );
   s = s.replace(/<br\s*\/?>/gi, "\n");
+
+  // A row's cells can have nothing between them in the source, so "3" and
+  // "15" would read as "315". Keep the row together and empty cells in
+  // place. Not a tab: the whitespace collapse below would swallow it.
+  s = s.replace(/(<t[dh]\b[^<>]*>)\s+/gi, "$1");
+  s = s.replace(/(?<!\s)\s*<\/t[dh]\s*>\s*(?=<t[dh]\b)/gi, " | ");
 
   // Remove every other tag entirely.
   s = s.replace(/<[^>]+>/g, "");
