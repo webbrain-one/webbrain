@@ -1273,22 +1273,22 @@ returns the live list without a key, and the
 [models page](https://trustedrouter.com/models) shows prices.
 
 In WebBrain, open **Settings → Models → LLM → TrustedRouter**, paste your API
-key, keep the default `trustedrouter/zdr` model, then click **Test
-Connection**. Ask streaming and tool calls use the existing OpenAI-compatible
+key, keep the default `trustedrouter/confidential` model, then click
+**Test Connection**. Ask streaming and tool calls use the existing OpenAI-compatible
 path.
 
 The model you pick decides what the company running it may keep:
 
-- `trustedrouter/zdr` (default) only uses providers whose policy is zero data
-  retention.
-- `trustedrouter/e2e` only uses providers that run the model in confidential
-  hardware, with end-to-end encryption to them.
+- `trustedrouter/confidential` (default) only uses providers that run the model in
+  confidential hardware, with end-to-end encryption to them. It usually costs more
+  than `trustedrouter/auto`. If no such provider is available, the request fails
+  instead of going to another one.
 - `trustedrouter/auto` and named models such as `z-ai/glm-5.3-flash` can use any
   provider that serves them, and that provider's own retention terms apply.
 
-The first two try DeepSeek V4.1 Flash first and fall back to other models, so the
+The default tries DeepSeek V4.1 Flash first and falls back to other models, so the
 price per token varies and the card ships without a cost estimate. WebBrain skips
-screenshots for both, and for `deepseek/deepseek-v4.1-flash-1214`, the same as for
+screenshots for it, and for `deepseek/deepseek-v4.1-flash-1214`, the same as for
 this model on Flatkey, HaryAI and Scrokroad. For tasks that need screenshots,
 choose `z-ai/glm-5.3-flash`, `moonshotai/kimi-k3.1-pro` or
 `anthropic/claude-haiku-5.5`, or set a dedicated vision model. The card probes

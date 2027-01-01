@@ -264,9 +264,9 @@ const TEXT_ONLY_ROUTER_MODELS = new Map([
   // deepseek-v4.1-flash-1214 and qwen4-35b-a3b accept images but misread the
   // short code in the vision connection test. The others are text-only models.
   ['quicksilverpro', new Set(['deepseek-v4.1-flash-1214', 'qwen4-35b-a3b', 'deepseek-v4-flash', 'deepseek-v4-pro', 'glm-5.3'])],
-  // Both aliases try deepseek/deepseek-v4.1-flash-1214 first, so they follow
+  // These aliases try deepseek/deepseek-v4.1-flash-1214 first, so they follow
   // the same screenshot policy as Flatkey, HaryAI and Scrokroad.
-  ['trustedrouter', new Set(['trustedrouter/zdr', 'trustedrouter/e2e', 'deepseek/deepseek-v4.1-flash-1214'])],
+  ['trustedrouter', new Set(['trustedrouter/confidential', 'trustedrouter/zdr', 'trustedrouter/e2e', 'deepseek/deepseek-v4.1-flash-1214'])],
   ['voight', new Set(['z-ai/glm-4.7', 'openai/gpt-oss-20b', 'ornith/ornith-9b', 'mistralai/mistral-5-nano'])],
   ['worldrouter', new Set(['deepseek-v4-flash', 'deepseek-v4-pro', 'glm-5.3'])],
   ['impact-relay', new Set([

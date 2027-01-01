@@ -6,6 +6,10 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Changed
+
+- The **TrustedRouter** card now defaults to `trustedrouter/confidential`, which only uses providers that run the model in confidential hardware, so its **Private** label no longer rests on a retention policy. Chrome and Firefox.
+
 ## [59.0.0] - 2027-01-01
 
 ### Added

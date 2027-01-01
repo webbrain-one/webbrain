@@ -221,7 +221,7 @@ for (const browser of ['chrome', 'firefox']) {
   assert.equal(trustedrouter.type, 'openai', `${browser}: TrustedRouter must use the OpenAI-compatible adapter`);
   assert.equal(trustedrouter.category, 'router');
   assert.equal(trustedrouter.baseUrl, 'https://api.trustedrouter.com/v1', `${browser}: TrustedRouter endpoint changed`);
-  assert.equal(trustedrouter.model, 'trustedrouter/zdr', `${browser}: TrustedRouter must default to zero-retention routing`);
+  assert.equal(trustedrouter.model, 'trustedrouter/confidential', `${browser}: TrustedRouter must default to confidential routing`);
   assert.equal(trustedrouter.contextWindow, 1048576);
   assert.equal(trustedrouter.enabled, false);
   assert.equal(trustedrouter.apiKey, '');
@@ -233,8 +233,7 @@ for (const browser of ['chrome', 'firefox']) {
   assert.deepEqual(
     ADDITIONAL_PROVIDER_UI.trustedrouter.suggestions,
     [
-      'trustedrouter/zdr',
-      'trustedrouter/e2e',
+      'trustedrouter/confidential',
       'trustedrouter/auto',
       'z-ai/glm-5.3-flash',
       'moonshotai/kimi-k3.1-pro',
@@ -666,6 +665,7 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(trustedrouterCard.supportsVision, false, `${browser}: TrustedRouter's default model keeps vision off`);
     for (const [model, vision] of [
       [trustedrouterCard.model, false],
+      ['trustedrouter/zdr', false],
       ['trustedrouter/e2e', false],
       ['deepseek/deepseek-v4.1-flash-1214', false],
       ['trustedrouter/auto', true],
@@ -1048,7 +1048,7 @@ for (const browser of ['chrome', 'firefox']) {
     };
     const trustedrouterProbe = await providers.testProvider('trustedrouter');
     assert.equal(trustedrouterProbe.ok, true, `${browser}: TrustedRouter connection probe must succeed`);
-    assert.equal(trustedrouterRequests.at(-1).model, 'trustedrouter/zdr');
+    assert.equal(trustedrouterRequests.at(-1).model, 'trustedrouter/confidential');
     assert.equal(trustedrouterRequests.at(-1).max_tokens, 48);
     const trustedrouterResult = await trustedrouterProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
     assert.equal(trustedrouterRequests.at(-1).tool_choice, 'auto');
