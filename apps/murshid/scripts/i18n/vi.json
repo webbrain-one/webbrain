@@ -1098,6 +1098,542 @@
     "docs.keys.r7": {
       "en": "Reopen last closed tab",
       "vi": "Mở lại tab vừa đóng"
+    },
+    "os.meta.title": {
+      "en": "Murshid OS — a minimal live Linux with Murshid, Hermes and Pi",
+      "vi": "Murshid OS — Linux live tối giản với Murshid, Hermes và Pi"
+    },
+    "os.meta.description": {
+      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "vi": "Thử Murshid OS 0.2.3 từ USB hoặc trong UTM. Chọn model hoặc gói đăng ký cho Hermes và Pi Web, hoặc cài bản xem trước dành cho nhà phát triển trên PC Intel hoặc AMD."
+    },
+    "os.meta.og.title": {
+      "en": "Murshid OS — a minimal live Linux that boots into the guide",
+      "vi": "Murshid OS — Linux live tối giản khởi động thẳng vào hướng dẫn"
+    },
+    "os.meta.og.description": {
+      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "vi": "Thử Murshid OS 0.2.3 từ USB hoặc trong UTM. Chọn model hoặc gói đăng ký cho Hermes và Pi Web, hoặc cài bản xem trước dành cho nhà phát triển trên PC Intel hoặc AMD."
+    },
+    "os.nav.badge.title": {
+      "en": "Murshid OS is a development preview",
+      "vi": "Murshid OS đang ở bản xem trước phát triển"
+    },
+    "os.nav.badge": {
+      "en": "OS 0.2.3",
+      "vi": "OS 0.2.3"
+    },
+    "os.nav.github": {
+      "en": "Murshid OS on GitHub",
+      "vi": "Murshid OS trên GitHub"
+    },
+    "os.nav.get": {
+      "en": "Get Murshid OS",
+      "vi": "Lấy Murshid OS"
+    },
+    "os.hero.eyebrow": {
+      "en": "Murshid OS 0.2.3 · live image",
+      "vi": "Murshid OS 0.2.3 · hình ảnh live"
+    },
+    "os.hero.title": {
+      "en": "A minimal Linux that boots straight into <em>the guide.</em>",
+      "vi": "Một Linux tối giản khởi động thẳng vào <em>hướng dẫn.</em>"
+    },
+    "os.hero.lede": {
+      "en": "Murshid OS opens the <strong>Murshid browser</strong> on <strong>Salik Desktop</strong>. Choose a language, set your keyboard and connect <strong>Hermes</strong> and <strong>Pi Web</strong> to your AI plan or a local model through <strong>WebBrain Companion</strong>.",
+      "vi": "Murshid OS mở <strong>trình duyệt Murshid</strong> trên <strong>Salik Desktop</strong>. Chọn ngôn ngữ, đặt bàn phím của bạn và kết nối <strong>Hermes</strong> và <strong>Pi Web</strong> với gói AI hoặc model cục bộ của bạn qua <strong>WebBrain Companion</strong>."
+    },
+    "os.hero.download": {
+      "en": "Download Murshid OS",
+      "vi": "Tải Murshid OS"
+    },
+    "os.hero.inside": {
+      "en": "What is inside",
+      "vi": "Bên trong có gì"
+    },
+    "os.hero.alt": {
+      "en": "Murshid OS: the Salik Desktop top bar and the Murshid browser on the Wikipedia Mevlevi Order article, with Blood and 72% plan usage in the toolbar and a WebBrain summary panel beside the page.",
+      "vi": "Murshid OS: thanh trên cùng của Salik Desktop và trình duyệt Murshid trên bài viết Wikipedia về Hội dòng Mevlevi, với Blood và mức sử dụng gói 72% trên thanh công cụ cùng một panel tóm tắt WebBrain bên cạnh trang."
+    },
+    "os.hero.caption": {
+      "en": "Wikipedia in Murshid, WebBrain beside the page",
+      "vi": "Wikipedia trong Murshid, WebBrain bên cạnh trang"
+    },
+    "os.download.eyebrow": {
+      "en": "Murshid OS 0.2.3 · developer preview",
+      "vi": "Murshid OS 0.2.3 · bản xem trước dành cho nhà phát triển"
+    },
+    "os.download.title": {
+      "en": "Download <em>Murshid OS.</em>",
+      "vi": "Tải <em>Murshid OS.</em>"
+    },
+    "os.download.lede": {
+      "en": "Try it from USB or in a virtual machine. Live sessions keep changes in memory, so save your work elsewhere before shutdown. On an Intel or AMD PC, you can also install to disk.",
+      "vi": "Thử từ USB hoặc trong máy ảo. Phiên live giữ thay đổi trong bộ nhớ, vì vậy hãy lưu công việc của bạn ở nơi khác trước khi tắt máy. Trên PC Intel hoặc AMD, bạn cũng có thể cài vào đĩa."
+    },
+    "os.platform.x86.title": {
+      "en": "Intel &amp; AMD",
+      "vi": "Intel &amp; AMD"
+    },
+    "os.platform.x86.text": {
+      "en": "Write the ISO to a USB drive and boot from it. This erases the USB drive.",
+      "vi": "Ghi ISO vào ổ USB và khởi động từ đó. Việc này sẽ xóa ổ USB."
+    },
+    "os.platform.x86.button": {
+      "en": "PC ISO · 1.66 GB",
+      "vi": "PC ISO · 1.66 GB"
+    },
+    "os.platform.x86.fine": {
+      "en": "For a live session, choose Fast USB boot. If it fails, try Compatibility mode.",
+      "vi": "Đối với phiên live, chọn Fast USB boot. Nếu không thành công, hãy thử Compatibility mode."
+    },
+    "os.platform.x86.utm": {
+      "en": "UTM for x86-64 · 1.66 GB",
+      "vi": "UTM cho x86-64 · 1.66 GB"
+    },
+    "os.platform.arm.title": {
+      "en": "Apple Silicon",
+      "vi": "Apple Silicon"
+    },
+    "os.platform.arm.text": {
+      "en": "On an M-series Mac, unzip the file and open it in <a href=\"https://mac.getutm.app/\">UTM</a>.",
+      "vi": "Trên Mac dòng M, giải nén file và mở trong <a href=\"https://mac.getutm.app/\">UTM</a>."
+    },
+    "os.platform.arm.button": {
+      "en": "UTM Fast · 1.21 GB",
+      "vi": "UTM Fast · 1.21 GB"
+    },
+    "os.platform.arm.fine": {
+      "en": "The Fast image boots straight into Linux with 6 GB of memory allocated to the virtual machine.",
+      "vi": "Hình ảnh Fast khởi động thẳng vào Linux với 6 GB bộ nhớ được cấp cho máy ảo."
+    },
+    "os.platform.uefi.title": {
+      "en": "ARM64 UEFI",
+      "vi": "ARM64 UEFI"
+    },
+    "os.platform.uefi.text": {
+      "en": "Boot a virtual machine from the ISO with UEFI enabled.",
+      "vi": "Khởi động máy ảo từ ISO với UEFI đã bật."
+    },
+    "os.platform.uefi.button": {
+      "en": "ARM64 ISO · 1.26 GB",
+      "vi": "ARM64 ISO · 1.26 GB"
+    },
+    "os.platform.uefi.fine": {
+      "en": "For UTM, you can also download a virtual machine with this ISO already attached.",
+      "vi": "Đối với UTM, bạn cũng có thể tải máy ảo đã gắn sẵn ISO này."
+    },
+    "os.platform.uefi.utm": {
+      "en": "UTM for ARM64 UEFI · 1.26 GB",
+      "vi": "UTM cho ARM64 UEFI · 1.26 GB"
+    },
+    "os.checksums": {
+      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Release notes and downloads on GitHub</a>",
+      "vi": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Ghi chú phát hành và tải xuống trên GitHub</a>"
+    },
+    "os.look.eyebrow": {
+      "en": "A look inside",
+      "vi": "Một cái nhìn bên trong"
+    },
+    "os.look.title": {
+      "en": "One session.<br><em>Four tools, one window.</em>",
+      "vi": "Một phiên.<br><em>Bốn công cụ, một cửa sổ.</em>"
+    },
+    "os.look.lede": {
+      "en": "Welcome opens first. Set up your AI here or skip straight to browsing. Click <strong>Murshid OS</strong> in the top left to reopen Welcome in a new tab.",
+      "vi": "Welcome mở trước. Thiết lập AI của bạn ở đây hoặc chuyển thẳng đến duyệt web. Nhấp <strong>Murshid OS</strong> ở góc trên bên trái để mở lại Welcome trong tab mới."
+    },
+    "os.card.hermes.title": {
+      "en": "Hermes agent",
+      "vi": "Agent Hermes"
+    },
+    "os.card.hermes.text": {
+      "en": "Open <strong>Hermes</strong> on the top bar. Choose <strong>Use this computer’s AI</strong> or sign in to Hermes. Switch agents in the same tab.",
+      "vi": "Mở <strong>Hermes</strong> trên thanh trên cùng. Chọn <strong>Use this computer’s AI</strong> hoặc đăng nhập vào Hermes. Chuyển agent trong cùng một tab."
+    },
+    "os.card.hermes.alt": {
+      "en": "Hermes workspace inside the Murshid browser: the Dev Team group thread with Researcher, Builder and Reviewer at work, next to the bots list.",
+      "vi": "Không gian làm việc Hermes bên trong trình duyệt Murshid: luồng nhóm Dev Team với Researcher, Builder và Reviewer đang làm việc, bên cạnh danh sách bots."
+    },
+    "os.card.pi.title": {
+      "en": "Pi &amp; Pi Web",
+      "vi": "Pi &amp; Pi Web"
+    },
+    "os.card.pi.text": {
+      "en": "Pi 1.12.0 and Pi Web 0.26.1 come preinstalled. Run <code>pi</code> in the terminal or click <strong>Pi Web</strong> on the top bar. Open project folders in Thunar.",
+      "vi": "Pi 1.12.0 và Pi Web 0.26.1 đã được cài sẵn. Chạy <code>pi</code> trong terminal hoặc nhấp <strong>Pi Web</strong> trên thanh trên cùng. Mở thư mục dự án trong Thunar."
+    },
+    "os.card.pi.alt": {
+      "en": "Pi Web open in a Murshid tab on Murshid OS, showing the Get Started screen with a starter project, an empty project and Open folder.",
+      "vi": "Pi Web đang mở trong một tab Murshid trên Murshid OS, hiển thị màn hình Get Started với một dự án khởi đầu, một dự án trống và Open folder."
+    },
+    "os.card.compass.title": {
+      "en": "WebBrain Companion",
+      "vi": "WebBrain Companion"
+    },
+    "os.card.compass.text": {
+      "en": "Connect existing AI plans, see weekly usage, and attach a Compass plan to this session. Local models install with a few clicks.",
+      "vi": "Kết nối các gói AI hiện có, xem mức sử dụng hàng tuần và gắn một gói Compass vào phiên này. Model cục bộ cài trong vài lần nhấp."
+    },
+    "os.card.compass.alt": {
+      "en": "WebBrain Companion panel with the WebBrain Compass sign-in dialog, plan name, weekly usage and left quota.",
+      "vi": "Panel WebBrain Companion với hộp thoại đăng nhập WebBrain Compass, tên gói, mức sử dụng hàng tuần và quota còn lại."
+    },
+    "os.card.terminal.title": {
+      "en": "Terminal &amp; desktop",
+      "vi": "Terminal &amp; máy tính để bàn"
+    },
+    "os.card.terminal.text": {
+      "en": "Salik Desktop is built on labwc, Waybar, foot, NetworkManager and PipeWire. Open a terminal with <kbd>Alt</kbd> + <kbd>T</kbd>.",
+      "vi": "Salik Desktop được xây trên labwc, Waybar, foot, NetworkManager và PipeWire. Mở terminal bằng <kbd>Alt</kbd> + <kbd>T</kbd>."
+    },
+    "os.card.terminal.alt": {
+      "en": "The foot terminal window floating over the Murshid browser on the Murshid OS desktop.",
+      "vi": "Cửa sổ terminal foot nổi trên trình duyệt Murshid trên máy tính để bàn Murshid OS."
+    },
+    "os.inside.eyebrow": {
+      "en": "What comes with it",
+      "vi": "Có gì đi kèm"
+    },
+    "os.inside.title": {
+      "en": "Small image.<br><em>Full developer kit.</em>",
+      "vi": "Hình ảnh nhỏ.<br><em>Bộ công cụ nhà phát triển đầy đủ.</em>"
+    },
+    "os.inside.lede": {
+      "en": "Murshid OS is opinionated today. It is made for developers first, and it is built to grow.",
+      "vi": "Murshid OS hôm nay có định hướng rõ ràng. Nó được làm trước hết cho nhà phát triển, và được xây để phát triển."
+    },
+    "os.inside.01.num": {
+      "en": "01 · Desktop",
+      "vi": "01 · Máy tính để bàn"
+    },
+    "os.inside.01.title": {
+      "en": "Salik Desktop",
+      "vi": "Salik Desktop"
+    },
+    "os.inside.01.text": {
+      "en": "A calm Wayland desktop: labwc windows, Waybar top bar, foot terminal, NetworkManager, PipeWire. <em>Sālik</em> means the traveler on the path — the Murshid shows the way.",
+      "vi": "Một máy tính để bàn Wayland yên tĩnh: cửa sổ labwc, thanh trên cùng Waybar, terminal foot, NetworkManager, PipeWire. <em>Sālik</em> có nghĩa là người lữ hành trên con đường — Murshid chỉ đường."
+    },
+    "os.inside.02.num": {
+      "en": "02 · Browser · core",
+      "vi": "02 · Trình duyệt · lõi"
+    },
+    "os.inside.02.title": {
+      "en": "Murshid, already open",
+      "vi": "Murshid, đã mở"
+    },
+    "os.inside.02.text": {
+      "en": "The browser is the heart of the system. Murshid fills the desktop with Chromium and Blood Browser inside, the WebBrain extension preinstalled, Spaces, tabs and Boosts at hand. WebBrain can read the page in front of you and answer with your own AI plan or a local model.",
+      "vi": "Trình duyệt là trái tim của hệ thống. Murshid lấp đầy máy tính để bàn với Chromium và Blood Browser bên trong, tiện ích mở rộng WebBrain đã cài sẵn, Spaces, tab và Boosts trong tầm tay. WebBrain có thể đọc trang trước mặt bạn và trả lời bằng gói AI của riêng bạn hoặc một model cục bộ."
+    },
+    "os.inside.03.num": {
+      "en": "03 · Agent",
+      "vi": "03 · Agent"
+    },
+    "os.inside.03.title": {
+      "en": "Hermes 1.1.2",
+      "vi": "Hermes 1.1.2"
+    },
+    "os.inside.03.text": {
+      "en": "When you choose this computer’s AI with an unconfigured default profile, new agents inherit the selected model. Profiles with their own provider keep their settings.",
+      "vi": "Khi bạn chọn AI của máy này với hồ sơ mặc định chưa được cấu hình, các agent mới sẽ thừa hưởng model đã chọn. Các hồ sơ có nhà cung cấp riêng giữ nguyên cài đặt của chúng."
+    },
+    "os.inside.04.num": {
+      "en": "04 · Coding",
+      "vi": "04 · Lập trình"
+    },
+    "os.inside.04.title": {
+      "en": "Pi and Pi Web",
+      "vi": "Pi và Pi Web"
+    },
+    "os.inside.04.text": {
+      "en": "Pi 1.12.0 and Pi Web 0.26.1 work without a network. Both share the Companion profile, so Compass Light can power them when the plan allows it.",
+      "vi": "Pi 1.12.0 và Pi Web 0.26.1 hoạt động không cần mạng. Cả hai dùng chung hồ sơ Companion, nên Compass Light có thể cấp nguồn cho chúng khi gói cho phép."
+    },
+    "os.inside.05.num": {
+      "en": "05 · Subscriptions &amp; voice",
+      "vi": "05 · Đăng ký &amp; giọng nói"
+    },
+    "os.inside.05.title": {
+      "en": "One place for plans and models",
+      "vi": "Một nơi cho các gói và model"
+    },
+    "os.inside.05.text": {
+      "en": "WebBrain Companion connects your existing AI subscriptions and shows what is left each week. It also adds <strong>voice</strong>: talk to the desktop and let the Companion open apps, type and act for you.",
+      "vi": "WebBrain Companion kết nối các đăng ký AI hiện có và cho biết còn bao nhiêu mỗi tuần. Nó cũng thêm <strong>voice</strong>: nói với máy tính để bàn và để Companion mở ứng dụng, nhập và hành động thay bạn."
+    },
+    "os.inside.06.num": {
+      "en": "06 · Local &amp; offline",
+      "vi": "06 · Cục bộ &amp; ngoại tuyến"
+    },
+    "os.inside.06.title": {
+      "en": "Download a model, work offline",
+      "vi": "Tải model, làm việc ngoại tuyến"
+    },
+    "os.inside.06.text": {
+      "en": "Pick a local model that fits your machine, such as <bdi>Bonsai 2 27B</bdi>, from the Companion and install it with a few clicks. Then ask, summarize and code with no network at all. In a live session, shut down only after saving your work elsewhere.",
+      "vi": "Chọn model cục bộ phù hợp với máy của bạn, ví dụ <bdi>Bonsai 2 27B</bdi>, từ Companion và cài trong vài lần nhấp. Sau đó hỏi, tóm tắt và lập trình mà không cần mạng. Trong phiên live, chỉ tắt máy sau khi đã lưu công việc ở nơi khác."
+    },
+    "os.safe.eyebrow": {
+      "en": "Why minimal",
+      "vi": "Vì sao tối giản"
+    },
+    "os.safe.title": {
+      "en": "Less code.<br><em>Fewer places to hide.</em>",
+      "vi": "Ít mã hơn.<br><em>Ít nơi để ẩn hơn.</em>"
+    },
+    "os.safe.lede": {
+      "en": "Even glibc has bugs — <a href=\"https://glibchit.com/\" rel=\"noopener\">glibchit.com</a> collects some of them as a reminder. Every package, service and saved file is one more line an attacker can reach. So Murshid OS keeps only what a developer needs to open a browser and start work.",
+      "vi": "Ngay cả glibc cũng có lỗi — <a href=\"https://glibchit.com/\" rel=\"noopener\">glibchit.com</a> tổng hợp một số lỗi như lời nhắc. Mỗi gói, dịch vụ và file đã lưu là thêm một dòng mà kẻ tấn công có thể chạm tới. Vì vậy Murshid OS chỉ giữ những gì nhà phát triển cần để mở trình duyệt và bắt đầu làm việc."
+    },
+    "os.map.label": {
+      "en": "Diagram: the live image is a read-only SquashFS, changes go to a RAM overlay, and power off discards the overlay so the next session starts clean.",
+      "vi": "Sơ đồ: hình ảnh live là SquashFS chỉ đọc, thay đổi đi vào overlay RAM, và tắt nguồn sẽ xóa overlay để phiên tiếp theo bắt đầu sạch."
+    },
+    "os.map.1.kicker": {
+      "en": "READ-ONLY",
+      "vi": "READ-ONLY"
+    },
+    "os.map.1.title": {
+      "en": "SquashFS image",
+      "vi": "Hình ảnh SquashFS"
+    },
+    "os.map.1.l1": {
+      "en": "Debian 13 base, browser,",
+      "vi": "Cơ sở Debian 13, trình duyệt,"
+    },
+    "os.map.1.l2": {
+      "en": "Hermes, Pi, Companion",
+      "vi": "Hermes, Pi, Companion"
+    },
+    "os.map.2.kicker": {
+      "en": "TEMPORARY",
+      "vi": "TEMPORARY"
+    },
+    "os.map.2.title": {
+      "en": "RAM overlay",
+      "vi": "Overlay RAM"
+    },
+    "os.map.2.l1": {
+      "en": "Chats, cookies, keys,",
+      "vi": "Cuộc trò chuyện, cookie, khóa,"
+    },
+    "os.map.2.l2": {
+      "en": "project files",
+      "vi": "file dự án"
+    },
+    "os.map.3.kicker": {
+      "en": "POWER OFF",
+      "vi": "POWER OFF"
+    },
+    "os.map.3.title": {
+      "en": "Clean session",
+      "vi": "Phiên sạch"
+    },
+    "os.map.3.l1": {
+      "en": "Overlay is gone.",
+      "vi": "Overlay đã biến mất."
+    },
+    "os.map.3.l2": {
+      "en": "Next boot starts fresh.",
+      "vi": "Lần khởi động tiếp theo bắt đầu mới."
+    },
+    "os.map.foot": {
+      "en": "No writable system disk  ·  No persistent layer  ·  No swap or hibernate",
+      "vi": "Không đĩa hệ thống ghi được  ·  Không lớp bền bỉ  ·  Không swap hay ngủ đông"
+    },
+    "os.measures.1": {
+      "en": "<strong>Non-root user.</strong> Automatic login has no administrator rights.",
+      "vi": "<strong>Người dùng non-root.</strong> Đăng nhập tự động không có quyền quản trị."
+    },
+    "os.measures.2": {
+      "en": "<strong>Sandboxed browser.</strong> Chromium sandbox and Bubblewrap for Blood stay on.",
+      "vi": "<strong>Trình duyệt trong sandbox.</strong> Sandbox Chromium và Bubblewrap cho Blood vẫn bật."
+    },
+    "os.measures.3": {
+      "en": "<strong>Local only.</strong> Hermes and Companion listen on <code>127.0.0.1</code> inside the machine.",
+      "vi": "<strong>Chỉ cục bộ.</strong> Hermes và Companion lắng nghe tại <code>127.0.0.1</code> bên trong máy."
+    },
+    "os.measures.4": {
+      "en": "<strong>No gems.</strong> No shared folders, no shared clipboard, no baked-in keys or accounts.",
+      "vi": "<strong>No gems.</strong> Không thư mục dùng chung, không clipboard dùng chung, không khóa hay tài khoản đã cài sẵn."
+    },
+    "os.keys.eyebrow": {
+      "en": "Muscle memory",
+      "vi": "Nhớ cơ bắp"
+    },
+    "os.keys.title": {
+      "en": "The keys <em>you need.</em>",
+      "vi": "Các phím <em>bạn cần.</em>"
+    },
+    "os.keys.th.action": {
+      "en": "Action",
+      "vi": "Hành động"
+    },
+    "os.keys.th.keys": {
+      "en": "Keys",
+      "vi": "Phím"
+    },
+    "os.keys.th.notes": {
+      "en": "Notes",
+      "vi": "Ghi chú"
+    },
+    "os.keys.1.action": {
+      "en": "Open Hermes",
+      "vi": "Mở Hermes"
+    },
+    "os.keys.1.note": {
+      "en": "You can also select <strong>Hermes</strong> on the top bar.",
+      "vi": "Bạn cũng có thể chọn <strong>Hermes</strong> trên thanh trên cùng."
+    },
+    "os.keys.2.action": {
+      "en": "Open terminal",
+      "vi": "Mở terminal"
+    },
+    "os.keys.2.note": {
+      "en": "Restore a minimized terminal from its icon on the top bar.",
+      "vi": "Khôi phục terminal đã thu nhỏ từ biểu tượng của nó trên thanh trên cùng."
+    },
+    "os.keys.3.action": {
+      "en": "New browser window",
+      "vi": "Cửa sổ trình duyệt mới"
+    },
+    "os.keys.3.note": {
+      "en": "Extra windows move, minimize and close like normal windows.",
+      "vi": "Các cửa sổ phụ di chuyển, thu nhỏ và đóng như cửa sổ thường."
+    },
+    "os.keys.4.action": {
+      "en": "Show the desktop",
+      "vi": "Hiện màn hình để bàn"
+    },
+    "os.keys.4.note": {
+      "en": "You can also right-click <strong>Murshid OS</strong> in the top left.",
+      "vi": "Bạn cũng có thể chuột phải vào <strong>Murshid OS</strong> ở góc trên bên trái."
+    },
+    "os.keys.5.action": {
+      "en": "Open Pi Web",
+      "vi": "Mở Pi Web"
+    },
+    "os.keys.5.note": {
+      "en": "Opens the coding workspace in a browser tab.",
+      "vi": "Mở không gian làm việc lập trình trong một tab trình duyệt."
+    },
+    "os.keys.6.action": {
+      "en": "Open files",
+      "vi": "Mở file"
+    },
+    "os.keys.6.note": {
+      "en": "Opens your home folder in Thunar.",
+      "vi": "Mở thư mục home của bạn trong Thunar."
+    },
+    "os.keys.7.action": {
+      "en": "Switch keyboard layout",
+      "vi": "Chuyển bố cục bàn phím"
+    },
+    "os.keys.7.note": {
+      "en": "Cycles through layouts you have used. Choose more from the top bar.",
+      "vi": "Đi vòng qua các bố cục bạn đã dùng. Chọn thêm từ thanh trên cùng."
+    },
+    "os.keys.8.action": {
+      "en": "Show shortcuts",
+      "vi": "Hiện phím tắt"
+    },
+    "os.keys.8.note": {
+      "en": "Press Esc to close the guide. Super is the Windows key on most PC keyboards.",
+      "vi": "Nhấn Esc để đóng hướng dẫn. Super là phím Windows trên hầu hết bàn phím PC."
+    },
+    "os.keys.9.action": {
+      "en": "Switch agent profile",
+      "vi": "Chuyển hồ sơ agent"
+    },
+    "os.keys.9.keys": {
+      "en": "Companion menu",
+      "vi": "Menu Companion"
+    },
+    "os.keys.9.note": {
+      "en": "Left-click the pink Companion icon, then pick a profile under <strong>Hermes agents</strong>.",
+      "vi": "Nhấp chuột trái vào biểu tượng Companion màu hồng, rồi chọn hồ sơ dưới <strong>Hermes agents</strong>."
+    },
+    "os.honest.1.title": {
+      "en": "Install on an x64 PC",
+      "vi": "Cài trên PC x64"
+    },
+    "os.honest.1.text": {
+      "en": "Back up the target disk. Boot the USB drive and choose <strong>Install Murshid OS to disk</strong> on Welcome. Check the disk model and capacity before confirming. <strong>Erase disk deletes all data on that disk.</strong>",
+      "vi": "Sao lưu đĩa đích. Khởi động ổ USB và chọn <strong>Install Murshid OS to disk</strong> trong Welcome. Kiểm tra model và dung lượng đĩa trước khi xác nhận. <strong>Erase disk deletes all data on that disk.</strong>"
+    },
+    "os.honest.2.title": {
+      "en": "Opening up next",
+      "vi": "Mở rộng tiếp theo"
+    },
+    "os.honest.2.text": {
+      "en": "More developer agents and OpenClaw support are planned. The goal is a small live system where you pick your own agents without carrying the rest of a desktop distribution.",
+      "vi": "Thêm agent nhà phát triển và hỗ trợ OpenClaw đang được lên kế hoạch. Mục tiêu là một hệ thống live nhỏ nơi bạn chọn agent của riêng mình mà không mang theo phần còn lại của một bản phân phối máy tính để bàn."
+    },
+    "os.honest.3.title": {
+      "en": "Contribute",
+      "vi": "Đóng góp"
+    },
+    "os.honest.3.text": {
+      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
+      "vi": "Xem <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">mã nguồn 0.2.3</a> hoặc <a href=\"https://github.com/murshid-one/os/issues\">báo cáo lỗi trên GitHub</a>."
+    },
+    "os.honest.4.title": {
+      "en": "Two architectures",
+      "vi": "Hai kiến trúc"
+    },
+    "os.honest.4.text": {
+      "en": "Choose amd64 for Intel and AMD PCs or ARM64 for Apple Silicon and other ARM virtual machines. You can build both locally with Docker.",
+      "vi": "Chọn amd64 cho PC Intel và AMD hoặc ARM64 cho Apple Silicon và các máy ảo ARM khác. Bạn có thể build cả hai cục bộ bằng Docker."
+    },
+    "os.honest.5.title": {
+      "en": "Honest limits",
+      "vi": "Giới hạn trung thực"
+    },
+    "os.honest.5.text": {
+      "en": "The x64 installer is experimental and uses unencrypted ext4. Secure Boot and dual boot are untested. Live session files and sign-ins do not transfer to the installed system.",
+      "vi": "Bộ cài x64 đang thử nghiệm và dùng ext4 chưa mã hóa. Secure Boot và khởi động kép chưa được kiểm tra. File và đăng nhập của phiên live không chuyển sang hệ thống đã cài."
+    },
+    "os.honest.6.title": {
+      "en": "Try it",
+      "vi": "Thử đi"
+    },
+    "os.honest.6.text": {
+      "en": "<a href=\"#download\">Download a live image or UTM bundle →</a>",
+      "vi": "<a href=\"#download\">Tải hình ảnh live hoặc gói UTM →</a>"
+    },
+    "os.footer.nav": {
+      "en": "Footer",
+      "vi": "Footer"
+    },
+    "os.footer.home": {
+      "en": "Home",
+      "vi": "Trang chủ"
+    },
+    "os.footer.arc": {
+      "en": "For Arc users",
+      "vi": "Dành cho người dùng Arc"
+    },
+    "os.footer.docs": {
+      "en": "Docs &amp; MCP",
+      "vi": "Docs &amp; MCP"
+    },
+    "os.footer.github": {
+      "en": "Murshid OS on GitHub",
+      "vi": "Murshid OS trên GitHub"
+    },
+    "os.footer.webbrain": {
+      "en": "WebBrain",
+      "vi": "WebBrain"
+    },
+    "os.footer.privacy": {
+      "en": "Privacy",
+      "vi": "Quyền riêng tư"
+    },
+    "os.footer.note": {
+      "en": "GPL-3.0-or-later · A minimal live Linux with Murshid, Hermes, Pi and Companion · Hermes (Nous Research) and Pi are separate third-party projects. Murshid OS is not affiliated with them.",
+      "vi": "GPL-3.0-or-later · Một Linux live tối giản với Murshid, Hermes, Pi và Companion · Hermes (Nous Research) và Pi là các dự án bên thứ ba riêng biệt. Murshid OS không liên kết với chúng."
     }
   }
 }

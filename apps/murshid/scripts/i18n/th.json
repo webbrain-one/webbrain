@@ -1098,6 +1098,542 @@
     "docs.keys.r7": {
       "en": "Reopen last closed tab",
       "th": "เปิดแท็บที่ปิดล่าสุดอีกครั้ง"
+    },
+    "os.meta.title": {
+      "en": "Murshid OS — a minimal live Linux with Murshid, Hermes and Pi",
+      "th": "Murshid OS — Linux แบบ live ขั้นต่ำ พร้อม Murshid, Hermes และ Pi"
+    },
+    "os.meta.description": {
+      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "th": "ลอง Murshid OS 0.2.3 จาก USB หรือใน UTM เลือกโมเดลหรือสมาชิกรายเดือนสำหรับ Hermes และ Pi Web หรือติดตั้งตัวอย่างระหว่างพัฒนาใน PC Intel หรือ AMD"
+    },
+    "os.meta.og.title": {
+      "en": "Murshid OS — a minimal live Linux that boots into the guide",
+      "th": "Murshid OS — Linux แบบ live ขั้นต่ำที่บูตเข้าสู่ผู้แนะนำโดยตรง"
+    },
+    "os.meta.og.description": {
+      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "th": "ลอง Murshid OS 0.2.3 จาก USB หรือใน UTM เลือกโมเดลหรือสมาชิกรายเดือนสำหรับ Hermes และ Pi Web หรือติดตั้งตัวอย่างระหว่างพัฒนาใน PC Intel หรือ AMD"
+    },
+    "os.nav.badge.title": {
+      "en": "Murshid OS is a development preview",
+      "th": "Murshid OS เป็นตัวอย่างระหว่างพัฒนา"
+    },
+    "os.nav.badge": {
+      "en": "OS 0.2.3",
+      "th": "OS 0.2.3"
+    },
+    "os.nav.github": {
+      "en": "Murshid OS on GitHub",
+      "th": "Murshid OS บน GitHub"
+    },
+    "os.nav.get": {
+      "en": "Get Murshid OS",
+      "th": "รับ Murshid OS"
+    },
+    "os.hero.eyebrow": {
+      "en": "Murshid OS 0.2.3 · live image",
+      "th": "Murshid OS 0.2.3 · ภาพ live"
+    },
+    "os.hero.title": {
+      "en": "A minimal Linux that boots straight into <em>the guide.</em>",
+      "th": "Linux ขั้นต่ำที่บูตเข้าสู่<em>ผู้แนะนำ</em>โดยตรง"
+    },
+    "os.hero.lede": {
+      "en": "Murshid OS opens the <strong>Murshid browser</strong> on <strong>Salik Desktop</strong>. Choose a language, set your keyboard and connect <strong>Hermes</strong> and <strong>Pi Web</strong> to your AI plan or a local model through <strong>WebBrain Companion</strong>.",
+      "th": "Murshid OS เปิด <strong>เบราวเซอร์ Murshid</strong> บน <strong>Salik Desktop</strong> เลือกภาษา ตั้งแป้นพิมพ์ของคุณ และเชื่อม <strong>Hermes</strong> และ <strong>Pi Web</strong> กับแผน AI ของคุณหรือโมเดลในเครื่องผ่าน <strong>WebBrain Companion</strong>"
+    },
+    "os.hero.download": {
+      "en": "Download Murshid OS",
+      "th": "ดาวน์โหลด Murshid OS"
+    },
+    "os.hero.inside": {
+      "en": "What is inside",
+      "th": "สิ่งที่อยู่ภายใน"
+    },
+    "os.hero.alt": {
+      "en": "Murshid OS: the Salik Desktop top bar and the Murshid browser on the Wikipedia Mevlevi Order article, with Blood and 72% plan usage in the toolbar and a WebBrain summary panel beside the page.",
+      "th": "Murshid OS: แถบด้านบนของ Salik Desktop และเบราวเซอร์ Murshid บนบทความ Wikipedia เรื่องอนึ่งมัรวิ  พร้อม Blood และค่าใช้แผน 72% ในแถบเครื่องมือ และแผงสรุป WebBrain ข้างหน้าเพจ"
+    },
+    "os.hero.caption": {
+      "en": "Wikipedia in Murshid, WebBrain beside the page",
+      "th": "Wikipedia ใน Murshid, WebBrain ข้างหน้าเพจ"
+    },
+    "os.download.eyebrow": {
+      "en": "Murshid OS 0.2.3 · developer preview",
+      "th": "Murshid OS 0.2.3 · ตัวอย่างระหว่างพัฒนา"
+    },
+    "os.download.title": {
+      "en": "Download <em>Murshid OS.</em>",
+      "th": "ดาวน์โหลด <em>Murshid OS</em>"
+    },
+    "os.download.lede": {
+      "en": "Try it from USB or in a virtual machine. Live sessions keep changes in memory, so save your work elsewhere before shutdown. On an Intel or AMD PC, you can also install to disk.",
+      "th": "ลองจาก USB หรือในเครื่องเสมือน เซสชัน live เก็บการเปลี่ยนแปลงไว้ในหน่วยความจำ ดังนั้นควรบันทึกงานของคุณไว้ที่อื่นก่อนปิดเครื่อง ใน PC Intel หรือ AMD คุณติดตั้งลงดิสก์ได้ด้วย"
+    },
+    "os.platform.x86.title": {
+      "en": "Intel &amp; AMD",
+      "th": "Intel &amp; AMD"
+    },
+    "os.platform.x86.text": {
+      "en": "Write the ISO to a USB drive and boot from it. This erases the USB drive.",
+      "th": "เขียน ISO ลงไดรฟ์ USB แล้วบูตจากนั้น ซึ่งจะลบไดรฟ์ USB"
+    },
+    "os.platform.x86.button": {
+      "en": "PC ISO · 1.66 GB",
+      "th": "PC ISO · 1.66 GB"
+    },
+    "os.platform.x86.fine": {
+      "en": "For a live session, choose Fast USB boot. If it fails, try Compatibility mode.",
+      "th": "สำหรับเซสชัน live ให้เลือก Fast USB boot หากใช้ไม่ได้ ให้ลอง Compatibility mode"
+    },
+    "os.platform.x86.utm": {
+      "en": "UTM for x86-64 · 1.66 GB",
+      "th": "UTM สำหรับ x86-64 · 1.66 GB"
+    },
+    "os.platform.arm.title": {
+      "en": "Apple Silicon",
+      "th": "Apple Silicon"
+    },
+    "os.platform.arm.text": {
+      "en": "On an M-series Mac, unzip the file and open it in <a href=\"https://mac.getutm.app/\">UTM</a>.",
+      "th": "บน Mac รุ่น M ให้แตกไฟล์แล้วเปิดใน <a href=\"https://mac.getutm.app/\">UTM</a>"
+    },
+    "os.platform.arm.button": {
+      "en": "UTM Fast · 1.21 GB",
+      "th": "UTM Fast · 1.21 GB"
+    },
+    "os.platform.arm.fine": {
+      "en": "The Fast image boots straight into Linux with 6 GB of memory allocated to the virtual machine.",
+      "th": "ภาพ Fast บูตเข้าสู่ Linux โดยตรง พร้อมหน่วยความจำ 6 GB ที่จัดสรรให้เครื่องเสมือน"
+    },
+    "os.platform.uefi.title": {
+      "en": "ARM64 UEFI",
+      "th": "ARM64 UEFI"
+    },
+    "os.platform.uefi.text": {
+      "en": "Boot a virtual machine from the ISO with UEFI enabled.",
+      "th": "บูตเครื่องเสมือนจาก ISO โดยเปิด UEFI"
+    },
+    "os.platform.uefi.button": {
+      "en": "ARM64 ISO · 1.26 GB",
+      "th": "ARM64 ISO · 1.26 GB"
+    },
+    "os.platform.uefi.fine": {
+      "en": "For UTM, you can also download a virtual machine with this ISO already attached.",
+      "th": "สำหรับ UTM คุณสามารถดาวน์โหลดเครื่องเสมือนที่มี ISO นี้แนบไว้แล้วด้วย"
+    },
+    "os.platform.uefi.utm": {
+      "en": "UTM for ARM64 UEFI · 1.26 GB",
+      "th": "UTM สำหรับ ARM64 UEFI · 1.26 GB"
+    },
+    "os.checksums": {
+      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Release notes and downloads on GitHub</a>",
+      "th": "<a href=\"../os/SHA256SUMS.txt\">เช็คซัม SHA-256</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">บันทึกการเผยแพร่และดาวน์โหลดบน GitHub</a>"
+    },
+    "os.look.eyebrow": {
+      "en": "A look inside",
+      "th": "ส่องดูภายใน"
+    },
+    "os.look.title": {
+      "en": "One session.<br><em>Four tools, one window.</em>",
+      "th": "หนึ่งเซสชัน.<br><em>สี่เครื่องมือ หนึ่งหน้าต่าง</em>"
+    },
+    "os.look.lede": {
+      "en": "Welcome opens first. Set up your AI here or skip straight to browsing. Click <strong>Murshid OS</strong> in the top left to reopen Welcome in a new tab.",
+      "th": "Welcome เปิดขึ้นก่อน ตั้งค่า AI ของคุณที่นี่หรือข้ามไปท่องเว็บเลย คลิก <strong>Murshid OS</strong> ที่มุมซ้ายบนเพื่อเปิด Welcome อีกครั้งในแท็บใหม่"
+    },
+    "os.card.hermes.title": {
+      "en": "Hermes agent",
+      "th": "เอเจนต์ Hermes"
+    },
+    "os.card.hermes.text": {
+      "en": "Open <strong>Hermes</strong> on the top bar. Choose <strong>Use this computer’s AI</strong> or sign in to Hermes. Switch agents in the same tab.",
+      "th": "เปิด <strong>Hermes</strong> บนแถบด้านบน เลือก <strong>Use this computer’s AI</strong> หรือลงชื่อเข้าใช้ Hermes สลับเอเจนต์ในแท็บเดียวกัน"
+    },
+    "os.card.hermes.alt": {
+      "en": "Hermes workspace inside the Murshid browser: the Dev Team group thread with Researcher, Builder and Reviewer at work, next to the bots list.",
+      "th": "พื้นที่ทำงาน Hermes ในเบราวเซอร์ Murshid: กระทู้กลุ่ม Dev Team พร้อม Researcher, Builder และ Reviewer กำลังทำงาน ข้างรายการบอท"
+    },
+    "os.card.pi.title": {
+      "en": "Pi &amp; Pi Web",
+      "th": "Pi &amp; Pi Web"
+    },
+    "os.card.pi.text": {
+      "en": "Pi 1.12.0 and Pi Web 0.26.1 come preinstalled. Run <code>pi</code> in the terminal or click <strong>Pi Web</strong> on the top bar. Open project folders in Thunar.",
+      "th": "Pi 1.12.0 และ Pi Web 0.26.1 ติดตั้งไว้ล่วงหน้า รัน <code>pi</code> ในเทอร์มินัลหรือคลิก <strong>Pi Web</strong> บนแถบด้านบน เปิดโฟลเดอร์โปรเจกต์ใน Thunar"
+    },
+    "os.card.pi.alt": {
+      "en": "Pi Web open in a Murshid tab on Murshid OS, showing the Get Started screen with a starter project, an empty project and Open folder.",
+      "th": "Pi Web เปิดในแท็บ Murshid บน Murshid OS แสดงหน้าจอ Get Started พร้อมโปรเจกต์เริ่มต้น โปรเจกต์ว่าง และ Open folder"
+    },
+    "os.card.compass.title": {
+      "en": "WebBrain Companion",
+      "th": "WebBrain Companion"
+    },
+    "os.card.compass.text": {
+      "en": "Connect existing AI plans, see weekly usage, and attach a Compass plan to this session. Local models install with a few clicks.",
+      "th": "เชื่อมแผน AI ที่มีอยู่ ดูการใช้รายสัปดาห์ และแนบแผน Compass กับเซสชันนี้ โมเดลในเครื่องติดตั้งได้ในไม่กี่คลิก"
+    },
+    "os.card.compass.alt": {
+      "en": "WebBrain Companion panel with the WebBrain Compass sign-in dialog, plan name, weekly usage and left quota.",
+      "th": "แผง WebBrain Companion พร้อมกล่องโต้ตอบลงชื่อเข้าใช้ WebBrain Compass ชื่อแผน การใช้รายสัปดาห์ และโควตาที่เหลือ"
+    },
+    "os.card.terminal.title": {
+      "en": "Terminal &amp; desktop",
+      "th": "เทอร์มินัลและเดสก์ท็อป"
+    },
+    "os.card.terminal.text": {
+      "en": "Salik Desktop is built on labwc, Waybar, foot, NetworkManager and PipeWire. Open a terminal with <kbd>Alt</kbd> + <kbd>T</kbd>.",
+      "th": "Salik Desktop สร้างบน labwc, Waybar, foot, NetworkManager และ PipeWire เปิดเทอร์มินัลด้วย <kbd>Alt</kbd> + <kbd>T</kbd>"
+    },
+    "os.card.terminal.alt": {
+      "en": "The foot terminal window floating over the Murshid browser on the Murshid OS desktop.",
+      "th": "หน้าต่างเทอร์มินัล foot ลอยอยู่เหนือเบราวเซอร์ Murshid บนเดสก์ท็อป Murshid OS"
+    },
+    "os.inside.eyebrow": {
+      "en": "What comes with it",
+      "th": "สิ่งที่มาพร้อม"
+    },
+    "os.inside.title": {
+      "en": "Small image.<br><em>Full developer kit.</em>",
+      "th": "ภาพเล็ก.<br><em>ชุดนักพัฒนาครบ</em>"
+    },
+    "os.inside.lede": {
+      "en": "Murshid OS is opinionated today. It is made for developers first, and it is built to grow.",
+      "th": "Murshid OS มีจุดยืนชัดเจนในวันนี้ สร้างเพื่อนักพัฒนาก่อน และสร้างมาเพื่อเติบโต"
+    },
+    "os.inside.01.num": {
+      "en": "01 · Desktop",
+      "th": "01 · เดสก์ท็อป"
+    },
+    "os.inside.01.title": {
+      "en": "Salik Desktop",
+      "th": "Salik Desktop"
+    },
+    "os.inside.01.text": {
+      "en": "A calm Wayland desktop: labwc windows, Waybar top bar, foot terminal, NetworkManager, PipeWire. <em>Sālik</em> means the traveler on the path — the Murshid shows the way.",
+      "th": "เดสก์ท็อป Wayland ที่สงบ: หน้าต่าง labwc แถบด้านบน Waybar เทอร์มินัล foot, NetworkManager, PipeWire <em>Sālik</em> หมายถึงผู้เดินทางบนเส้นทาง — Murshid แสดงทาง"
+    },
+    "os.inside.02.num": {
+      "en": "02 · Browser · core",
+      "th": "02 · เบราวเซอร์ · แกนหลัก"
+    },
+    "os.inside.02.title": {
+      "en": "Murshid, already open",
+      "th": "Murshid เปิดอยู่แล้ว"
+    },
+    "os.inside.02.text": {
+      "en": "The browser is the heart of the system. Murshid fills the desktop with Chromium and Blood Browser inside, the WebBrain extension preinstalled, Spaces, tabs and Boosts at hand. WebBrain can read the page in front of you and answer with your own AI plan or a local model.",
+      "th": "เบราวเซอร์คือหัวใจของระบบ Murshid เติมเดสก์ท็อปด้วย Chromium และ Blood Browser ภายใน ส่วนขยาย WebBrain ติดตั้งไว้ล่วงหน้า Spaces แท็บ และ Boosts พร้อมใช้ WebBrain อ่านหน้าเพจที่อยู่ตรงหน้าและตอบด้วยแผน AI ของคุณเองหรือโมเดลในเครื่อง"
+    },
+    "os.inside.03.num": {
+      "en": "03 · Agent",
+      "th": "03 · เอเจนต์"
+    },
+    "os.inside.03.title": {
+      "en": "Hermes 1.1.2",
+      "th": "Hermes 1.1.2"
+    },
+    "os.inside.03.text": {
+      "en": "When you choose this computer’s AI with an unconfigured default profile, new agents inherit the selected model. Profiles with their own provider keep their settings.",
+      "th": "เมื่อคุณเลือก AI ของคอมพิวเตอร์นี้ด้วยโปรไฟล์เริ่มต้นที่ยังไม่ตั้งค่า เอเจนต์ใหม่จะสืบทอดโมเดลที่เลือก โปรไฟล์ที่มีผู้ให้บริการของตนเองจะคงค่าของตนไว้"
+    },
+    "os.inside.04.num": {
+      "en": "04 · Coding",
+      "th": "04 · โค้ดดิ้ง"
+    },
+    "os.inside.04.title": {
+      "en": "Pi and Pi Web",
+      "th": "Pi และ Pi Web"
+    },
+    "os.inside.04.text": {
+      "en": "Pi 1.12.0 and Pi Web 0.26.1 work without a network. Both share the Companion profile, so Compass Light can power them when the plan allows it.",
+      "th": "Pi 1.12.0 และ Pi Web 0.26.1 ทำงานโดยไม่ต้องใช้เครือข่าย ทั้งคู่ใช้โปรไฟล์ Companion ร่วมกัน ดังนั้น Compass Light จึงขับเคลื่อนทั้งคู่เมื่อแผนอนุญาต"
+    },
+    "os.inside.05.num": {
+      "en": "05 · Subscriptions &amp; voice",
+      "th": "05 · สมาชิกรายเดือนและเสียง"
+    },
+    "os.inside.05.title": {
+      "en": "One place for plans and models",
+      "th": "ที่เดียวสำหรับแผนและโมเดล"
+    },
+    "os.inside.05.text": {
+      "en": "WebBrain Companion connects your existing AI subscriptions and shows what is left each week. It also adds <strong>voice</strong>: talk to the desktop and let the Companion open apps, type and act for you.",
+      "th": "WebBrain Companion เชื่อมสมาชิกรายเดือน AI ที่มีอยู่ และแสดงว่ายังเหลือเท่าใดในแต่ละสัปดาห์ นอกจากนี้ยังเพิ่ม <strong>เสียง</strong>: พูดกับเดสก์ท็อป และให้ Companion เปิดแอป พิมพ์ และดำเนินการแทนคุณ"
+    },
+    "os.inside.06.num": {
+      "en": "06 · Local &amp; offline",
+      "th": "06 · ในเครื่องและออฟไลน์"
+    },
+    "os.inside.06.title": {
+      "en": "Download a model, work offline",
+      "th": "ดาวน์โหลดโมเดล ทำงานออฟไลน์"
+    },
+    "os.inside.06.text": {
+      "en": "Pick a local model that fits your machine, such as <bdi>Bonsai 2 27B</bdi>, from the Companion and install it with a few clicks. Then ask, summarize and code with no network at all. In a live session, shut down only after saving your work elsewhere.",
+      "th": "เลือกโมเดลในเครื่องที่เหมาะกับเครื่องของคุณ เช่น <bdi>Bonsai 2 27B</bdi> จาก Companion แล้วติดตั้งในไม่กี่คลิก จากนั้นถาม สรุป และเขียนโค้ดโดยไม่ใช้เครือข่ายเลย ในเซสชัน live ให้ปิดเครื่องหลังจากบันทึกงานไว้ที่อื่นเท่านั้น"
+    },
+    "os.safe.eyebrow": {
+      "en": "Why minimal",
+      "th": "ทำไมจึงขั้นต่ำ"
+    },
+    "os.safe.title": {
+      "en": "Less code.<br><em>Fewer places to hide.</em>",
+      "th": "โค้ดน้อยลง.<br><em>ที่ซ่อนน้อยลง</em>"
+    },
+    "os.safe.lede": {
+      "en": "Even glibc has bugs — <a href=\"https://glibchit.com/\" rel=\"noopener\">glibchit.com</a> collects some of them as a reminder. Every package, service and saved file is one more line an attacker can reach. So Murshid OS keeps only what a developer needs to open a browser and start work.",
+      "th": "แม้ glibc ก็มีบั๊ก — <a href=\"https://glibchit.com/\" rel=\"noopener\">glibchit.com</a> รวบรวมบางตัวไว้เป็นคำเตือน ทุกแพ็กเกจ บริการ และไฟล์ที่บันทึกคือบรรทัดหนึ่งที่ผู้โจมตีเข้าถึงได้อีก ดังนั้น Murshid OS จึงเก็บเฉพาะสิ่งที่นักพัฒนาต้องการเพื่อเปิดเบราวเซอร์และเริ่มงานเท่านั้น"
+    },
+    "os.map.label": {
+      "en": "Diagram: the live image is a read-only SquashFS, changes go to a RAM overlay, and power off discards the overlay so the next session starts clean.",
+      "th": "แผนภาพ: ภาพ live เป็น SquashFS อ่านอย่างเดียว การเปลี่ยนแปลงไป overlay RAM และการปิดเครื่องจะทิ้ง overlay ดังนั้นเซสชันถัดไปจึงเริ่มสะอาด"
+    },
+    "os.map.1.kicker": {
+      "en": "READ-ONLY",
+      "th": "READ-ONLY"
+    },
+    "os.map.1.title": {
+      "en": "SquashFS image",
+      "th": "ภาพ SquashFS"
+    },
+    "os.map.1.l1": {
+      "en": "Debian 13 base, browser,",
+      "th": "ฐาน Debian 13, เบราวเซอร์,"
+    },
+    "os.map.1.l2": {
+      "en": "Hermes, Pi, Companion",
+      "th": "Hermes, Pi, Companion"
+    },
+    "os.map.2.kicker": {
+      "en": "TEMPORARY",
+      "th": "TEMPORARY"
+    },
+    "os.map.2.title": {
+      "en": "RAM overlay",
+      "th": "Overlay RAM"
+    },
+    "os.map.2.l1": {
+      "en": "Chats, cookies, keys,",
+      "th": "แชต คุกกี้ กุญแจ,"
+    },
+    "os.map.2.l2": {
+      "en": "project files",
+      "th": "ไฟล์โปรเจกต์"
+    },
+    "os.map.3.kicker": {
+      "en": "POWER OFF",
+      "th": "POWER OFF"
+    },
+    "os.map.3.title": {
+      "en": "Clean session",
+      "th": "เซสชันสะอาด"
+    },
+    "os.map.3.l1": {
+      "en": "Overlay is gone.",
+      "th": "Overlay หายไป"
+    },
+    "os.map.3.l2": {
+      "en": "Next boot starts fresh.",
+      "th": "บูตครั้งต่อไปเริ่มใหม่"
+    },
+    "os.map.foot": {
+      "en": "No writable system disk  ·  No persistent layer  ·  No swap or hibernate",
+      "th": "ไม่มีดิสก์ระบบที่เขียนได้  ·  ไม่มีชั้นถาวร  ·  ไม่มี swap หรือ hibernate"
+    },
+    "os.measures.1": {
+      "en": "<strong>Non-root user.</strong> Automatic login has no administrator rights.",
+      "th": "<strong>ผู้ใช้ที่ไม่ใช่ root</strong> การลงชื่อเข้าใช้อัตโนมัติไม่มีสิทธิ์ผู้ดูแลระบบ"
+    },
+    "os.measures.2": {
+      "en": "<strong>Sandboxed browser.</strong> Chromium sandbox and Bubblewrap for Blood stay on.",
+      "th": "<strong>เบราวเซอร์ใน sandbox</strong> sandbox ของ Chromium และ Bubblewrap สำหรับ Blood ยังเปิดอยู่"
+    },
+    "os.measures.3": {
+      "en": "<strong>Local only.</strong> Hermes and Companion listen on <code>127.0.0.1</code> inside the machine.",
+      "th": "<strong>เฉพาะในเครื่อง</strong> Hermes และ Companion ฟังที่ <code>127.0.0.1</code> ภายในเครื่อง"
+    },
+    "os.measures.4": {
+      "en": "<strong>No gems.</strong> No shared folders, no shared clipboard, no baked-in keys or accounts.",
+      "th": "<strong>ไม่มี gem</strong> ไม่มีโฟลเดอร์ร่วม ไม่มีคลิปบอร์ดร่วม และไม่มีกุญแจหรือบัญชีฝังไว้"
+    },
+    "os.keys.eyebrow": {
+      "en": "Muscle memory",
+      "th": "ความจำกล้ามเนื้อ"
+    },
+    "os.keys.title": {
+      "en": "The keys <em>you need.</em>",
+      "th": "ปุ่ม<em>ที่คุณต้องการ</em>"
+    },
+    "os.keys.th.action": {
+      "en": "Action",
+      "th": "การดำเนินการ"
+    },
+    "os.keys.th.keys": {
+      "en": "Keys",
+      "th": "ปุ่ม"
+    },
+    "os.keys.th.notes": {
+      "en": "Notes",
+      "th": "หมายเหตุ"
+    },
+    "os.keys.1.action": {
+      "en": "Open Hermes",
+      "th": "เปิด Hermes"
+    },
+    "os.keys.1.note": {
+      "en": "You can also select <strong>Hermes</strong> on the top bar.",
+      "th": "คุณยังเลือก <strong>Hermes</strong> บนแถบด้านบนได้ด้วย"
+    },
+    "os.keys.2.action": {
+      "en": "Open terminal",
+      "th": "เปิดเทอร์มินัล"
+    },
+    "os.keys.2.note": {
+      "en": "Restore a minimized terminal from its icon on the top bar.",
+      "th": "กู้เทอร์มินัลที่ย่อเล็กจากไอคอนบนแถบด้านบน"
+    },
+    "os.keys.3.action": {
+      "en": "New browser window",
+      "th": "หน้าต่างเบราวเซอร์ใหม่"
+    },
+    "os.keys.3.note": {
+      "en": "Extra windows move, minimize and close like normal windows.",
+      "th": "หน้าต่างเพิ่มเติมเลื่อน ย่อ และปิดได้เหมือนหน้าต่างปกติ"
+    },
+    "os.keys.4.action": {
+      "en": "Show the desktop",
+      "th": "แสดงเดสก์ท็อป"
+    },
+    "os.keys.4.note": {
+      "en": "You can also right-click <strong>Murshid OS</strong> in the top left.",
+      "th": "คุณยังคลิกขวา <strong>Murshid OS</strong> ที่มุมซ้ายบนได้ด้วย"
+    },
+    "os.keys.5.action": {
+      "en": "Open Pi Web",
+      "th": "เปิด Pi Web"
+    },
+    "os.keys.5.note": {
+      "en": "Opens the coding workspace in a browser tab.",
+      "th": "เปิดพื้นที่ทำงานเขียนโค้ดในแท็บเบราวเซอร์"
+    },
+    "os.keys.6.action": {
+      "en": "Open files",
+      "th": "เปิดไฟล์"
+    },
+    "os.keys.6.note": {
+      "en": "Opens your home folder in Thunar.",
+      "th": "เปิดโฟลเดอร์ home ของคุณใน Thunar"
+    },
+    "os.keys.7.action": {
+      "en": "Switch keyboard layout",
+      "th": "สลับรูปแบบแป้นพิมพ์"
+    },
+    "os.keys.7.note": {
+      "en": "Cycles through layouts you have used. Choose more from the top bar.",
+      "th": "วนเลือกรูปแบบที่คุณใช้มาก่อน เลือกเพิ่มจากแถบด้านบน"
+    },
+    "os.keys.8.action": {
+      "en": "Show shortcuts",
+      "th": "แสดงทางลัด"
+    },
+    "os.keys.8.note": {
+      "en": "Press Esc to close the guide. Super is the Windows key on most PC keyboards.",
+      "th": "กด Esc เพื่อปิดคู่มือ Super คือปุ่ม Windows บนแป้นพิมพ์ PC ส่วนใหญ่"
+    },
+    "os.keys.9.action": {
+      "en": "Switch agent profile",
+      "th": "สลับโปรไฟล์เอเจนต์"
+    },
+    "os.keys.9.keys": {
+      "en": "Companion menu",
+      "th": "เมนู Companion"
+    },
+    "os.keys.9.note": {
+      "en": "Left-click the pink Companion icon, then pick a profile under <strong>Hermes agents</strong>.",
+      "th": "คลิกซ้ายไอคอน Companion สีชมพู แล้วเลือกโปรไฟล์ใต้ <strong>Hermes agents</strong>"
+    },
+    "os.honest.1.title": {
+      "en": "Install on an x64 PC",
+      "th": "ติดตั้งใน PC x64"
+    },
+    "os.honest.1.text": {
+      "en": "Back up the target disk. Boot the USB drive and choose <strong>Install Murshid OS to disk</strong> on Welcome. Check the disk model and capacity before confirming. <strong>Erase disk deletes all data on that disk.</strong>",
+      "th": "สำรองดิสก์เป้าหมาย บูตจากไดรฟ์ USB แล้วเลือก <strong>Install Murshid OS to disk</strong> ใน Welcome ตรวจสอบรุ่นและความจุของดิสก์ก่อนยืนยัน <strong>Erase disk จะลบข้อมูลทั้งหมดในดิสก์นั้น</strong>"
+    },
+    "os.honest.2.title": {
+      "en": "Opening up next",
+      "th": "กำลังเปิดกว้างต่อไป"
+    },
+    "os.honest.2.text": {
+      "en": "More developer agents and OpenClaw support are planned. The goal is a small live system where you pick your own agents without carrying the rest of a desktop distribution.",
+      "th": "กำลังวางแผนเอเจนต์นักพัฒนาเพิ่มเติมและการรองรับ OpenClaw เป้าหมายคือระบบ live ขนาดเล็กที่คุณเลือกเอเจนต์เองโดยไม่ต้องพกส่วนอื่นของระบบปฏิบัติการเดสก์ท็อป"
+    },
+    "os.honest.3.title": {
+      "en": "Contribute",
+      "th": "ร่วมพัฒนา"
+    },
+    "os.honest.3.text": {
+      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
+      "th": "เรียกดู <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">ซอร์สโค้ด 0.2.3</a> หรือ <a href=\"https://github.com/murshid-one/os/issues\">รายงานปัญหาใน GitHub</a>"
+    },
+    "os.honest.4.title": {
+      "en": "Two architectures",
+      "th": "สองสถาปัตยกรรม"
+    },
+    "os.honest.4.text": {
+      "en": "Choose amd64 for Intel and AMD PCs or ARM64 for Apple Silicon and other ARM virtual machines. You can build both locally with Docker.",
+      "th": "เลือก amd64 สำหรับ PC Intel และ AMD หรือ ARM64 สำหรับ Apple Silicon และเครื่องเสมือน ARM อื่น ๆ คุณสามารถสร้างทั้งคู่ในเครื่องด้วย Docker"
+    },
+    "os.honest.5.title": {
+      "en": "Honest limits",
+      "th": "ขีดจำกัดที่ซื่อสัตย์"
+    },
+    "os.honest.5.text": {
+      "en": "The x64 installer is experimental and uses unencrypted ext4. Secure Boot and dual boot are untested. Live session files and sign-ins do not transfer to the installed system.",
+      "th": "ตัวติดตั้ง x64 ยังเป็นแบบทดลองและใช้ ext4 ที่ไม่เข้ารหัส Secure Boot และ dual boot ยังไม่ทดสอบ ไฟล์และข้อมูลลงชื่อเข้าใช้ของเซสชัน live จะไม่ถูกโอนไปยังระบบที่ติดตั้ง"
+    },
+    "os.honest.6.title": {
+      "en": "Try it",
+      "th": "ลองดู"
+    },
+    "os.honest.6.text": {
+      "en": "<a href=\"#download\">Download a live image or UTM bundle →</a>",
+      "th": "<a href=\"#download\">ดาวน์โหลดภาพ live หรือแพ็กเกจ UTM →</a>"
+    },
+    "os.footer.nav": {
+      "en": "Footer",
+      "th": "Footer"
+    },
+    "os.footer.home": {
+      "en": "Home",
+      "th": "หน้าแรก"
+    },
+    "os.footer.arc": {
+      "en": "For Arc users",
+      "th": "สำหรับผู้ใช้ Arc"
+    },
+    "os.footer.docs": {
+      "en": "Docs &amp; MCP",
+      "th": "Docs &amp; MCP"
+    },
+    "os.footer.github": {
+      "en": "Murshid OS on GitHub",
+      "th": "Murshid OS บน GitHub"
+    },
+    "os.footer.webbrain": {
+      "en": "WebBrain",
+      "th": "WebBrain"
+    },
+    "os.footer.privacy": {
+      "en": "Privacy",
+      "th": "ความเป็นส่วนตัว"
+    },
+    "os.footer.note": {
+      "en": "GPL-3.0-or-later · A minimal live Linux with Murshid, Hermes, Pi and Companion · Hermes (Nous Research) and Pi are separate third-party projects. Murshid OS is not affiliated with them.",
+      "th": "GPL-3.0-or-later · Linux แบบ live ขั้นต่ำพร้อม Murshid, Hermes, Pi และ Companion · Hermes (Nous Research) และ Pi เป็นโครงการบุคคลที่สามแยกกัน Murshid OS ไม่มีความเกี่ยวข้องกับพวกเขา"
     }
   }
 }

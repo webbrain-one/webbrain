@@ -1098,6 +1098,542 @@
     "docs.keys.r7": {
       "en": "Reopen last closed tab",
       "ms": "Buka semula tab terakhir ditutup"
+    },
+    "os.meta.title": {
+      "en": "Murshid OS — a minimal live Linux with Murshid, Hermes and Pi",
+      "ms": "Murshid OS — Linux live minimal dengan Murshid, Hermes dan Pi"
+    },
+    "os.meta.description": {
+      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "ms": "Cuba Murshid OS 0.2.3 dari USB atau dalam UTM. Pilih model atau langganan untuk Hermes dan Pi Web, atau pasang pratonton pembangunan pada PC Intel atau AMD."
+    },
+    "os.meta.og.title": {
+      "en": "Murshid OS — a minimal live Linux that boots into the guide",
+      "ms": "Murshid OS — Linux live minimal yang boot terus ke panduan"
+    },
+    "os.meta.og.description": {
+      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "ms": "Cuba Murshid OS 0.2.3 dari USB atau dalam UTM. Pilih model atau langganan untuk Hermes dan Pi Web, atau pasang pratonton pembangunan pada PC Intel atau AMD."
+    },
+    "os.nav.badge.title": {
+      "en": "Murshid OS is a development preview",
+      "ms": "Murshid OS ialah pratonton pembangunan"
+    },
+    "os.nav.badge": {
+      "en": "OS 0.2.3",
+      "ms": "OS 0.2.3"
+    },
+    "os.nav.github": {
+      "en": "Murshid OS on GitHub",
+      "ms": "Murshid OS di GitHub"
+    },
+    "os.nav.get": {
+      "en": "Get Murshid OS",
+      "ms": "Dapatkan Murshid OS"
+    },
+    "os.hero.eyebrow": {
+      "en": "Murshid OS 0.2.3 · live image",
+      "ms": "Murshid OS 0.2.3 · imej live"
+    },
+    "os.hero.title": {
+      "en": "A minimal Linux that boots straight into <em>the guide.</em>",
+      "ms": "Linux minimal yang boot terus ke <em>pemandu.</em>"
+    },
+    "os.hero.lede": {
+      "en": "Murshid OS opens the <strong>Murshid browser</strong> on <strong>Salik Desktop</strong>. Choose a language, set your keyboard and connect <strong>Hermes</strong> and <strong>Pi Web</strong> to your AI plan or a local model through <strong>WebBrain Companion</strong>.",
+      "ms": "Murshid OS membuka <strong>pelayar Murshid</strong> pada <strong>Salik Desktop</strong>. Pilih bahasa, tetapkan papan kekunci anda dan sambungkan <strong>Hermes</strong> dan <strong>Pi Web</strong> ke pelan AI anda atau model setempat melalui <strong>WebBrain Companion</strong>."
+    },
+    "os.hero.download": {
+      "en": "Download Murshid OS",
+      "ms": "Muat turun Murshid OS"
+    },
+    "os.hero.inside": {
+      "en": "What is inside",
+      "ms": "Apa yang di dalamnya"
+    },
+    "os.hero.alt": {
+      "en": "Murshid OS: the Salik Desktop top bar and the Murshid browser on the Wikipedia Mevlevi Order article, with Blood and 72% plan usage in the toolbar and a WebBrain summary panel beside the page.",
+      "ms": "Murshid OS: bar atas Salik Desktop dan pelayar Murshid pada artikel Wikipedia tentang Ordo Mevlevi, dengan Blood dan baki penggunaan pelan 72% di bar alat serta panel ringkasan WebBrain di sebelah halaman."
+    },
+    "os.hero.caption": {
+      "en": "Wikipedia in Murshid, WebBrain beside the page",
+      "ms": "Wikipedia dalam Murshid, WebBrain di sebelah halaman"
+    },
+    "os.download.eyebrow": {
+      "en": "Murshid OS 0.2.3 · developer preview",
+      "ms": "Murshid OS 0.2.3 · pratonton pembangunan"
+    },
+    "os.download.title": {
+      "en": "Download <em>Murshid OS.</em>",
+      "ms": "Muat turun <em>Murshid OS.</em>"
+    },
+    "os.download.lede": {
+      "en": "Try it from USB or in a virtual machine. Live sessions keep changes in memory, so save your work elsewhere before shutdown. On an Intel or AMD PC, you can also install to disk.",
+      "ms": "Cuba dari USB atau dalam mesin maya. Sesi live menyimpan perubahan dalam memori, jadi simpan kerja anda di tempat lain sebelum penutupan. Pada PC Intel atau AMD, anda juga boleh memasang ke cakera."
+    },
+    "os.platform.x86.title": {
+      "en": "Intel &amp; AMD",
+      "ms": "Intel &amp; AMD"
+    },
+    "os.platform.x86.text": {
+      "en": "Write the ISO to a USB drive and boot from it. This erases the USB drive.",
+      "ms": "Tulis ISO ke pemacu USB dan boot daripadanya. Ini akan memadam pemacu USB."
+    },
+    "os.platform.x86.button": {
+      "en": "PC ISO · 1.66 GB",
+      "ms": "PC ISO · 1.66 GB"
+    },
+    "os.platform.x86.fine": {
+      "en": "For a live session, choose Fast USB boot. If it fails, try Compatibility mode.",
+      "ms": "Untuk sesi live, pilih Fast USB boot. Jika gagal, cuba Compatibility mode."
+    },
+    "os.platform.x86.utm": {
+      "en": "UTM for x86-64 · 1.66 GB",
+      "ms": "UTM untuk x86-64 · 1.66 GB"
+    },
+    "os.platform.arm.title": {
+      "en": "Apple Silicon",
+      "ms": "Apple Silicon"
+    },
+    "os.platform.arm.text": {
+      "en": "On an M-series Mac, unzip the file and open it in <a href=\"https://mac.getutm.app/\">UTM</a>.",
+      "ms": "Pada Mac siri M, unzip fail dan buka dalam <a href=\"https://mac.getutm.app/\">UTM</a>."
+    },
+    "os.platform.arm.button": {
+      "en": "UTM Fast · 1.21 GB",
+      "ms": "UTM Fast · 1.21 GB"
+    },
+    "os.platform.arm.fine": {
+      "en": "The Fast image boots straight into Linux with 6 GB of memory allocated to the virtual machine.",
+      "ms": "Imej Fast boot terus ke Linux dengan 6 GB memori diperuntukkan kepada mesin maya."
+    },
+    "os.platform.uefi.title": {
+      "en": "ARM64 UEFI",
+      "ms": "ARM64 UEFI"
+    },
+    "os.platform.uefi.text": {
+      "en": "Boot a virtual machine from the ISO with UEFI enabled.",
+      "ms": "Boot mesin maya dari ISO dengan UEFI diaktifkan."
+    },
+    "os.platform.uefi.button": {
+      "en": "ARM64 ISO · 1.26 GB",
+      "ms": "ARM64 ISO · 1.26 GB"
+    },
+    "os.platform.uefi.fine": {
+      "en": "For UTM, you can also download a virtual machine with this ISO already attached.",
+      "ms": "Untuk UTM, anda juga boleh memuat turun mesin maya dengan ISO ini sudah dilampirkan."
+    },
+    "os.platform.uefi.utm": {
+      "en": "UTM for ARM64 UEFI · 1.26 GB",
+      "ms": "UTM untuk ARM64 UEFI · 1.26 GB"
+    },
+    "os.checksums": {
+      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Release notes and downloads on GitHub</a>",
+      "ms": "<a href=\"../os/SHA256SUMS.txt\">Checksum SHA-256</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Catatan keluaran dan muat turun di GitHub</a>"
+    },
+    "os.look.eyebrow": {
+      "en": "A look inside",
+      "ms": "Jejak ke dalam"
+    },
+    "os.look.title": {
+      "en": "One session.<br><em>Four tools, one window.</em>",
+      "ms": "Satu sesi.<br><em>Empat alat, satu tetingkap.</em>"
+    },
+    "os.look.lede": {
+      "en": "Welcome opens first. Set up your AI here or skip straight to browsing. Click <strong>Murshid OS</strong> in the top left to reopen Welcome in a new tab.",
+      "ms": "Welcome dibuka dahulu. Tetapkan AI anda di sini atau terus ke menyemak imbas. Klik <strong>Murshid OS</strong> di kiri atas untuk membuka Welcome semula dalam tab baharu."
+    },
+    "os.card.hermes.title": {
+      "en": "Hermes agent",
+      "ms": "Agen Hermes"
+    },
+    "os.card.hermes.text": {
+      "en": "Open <strong>Hermes</strong> on the top bar. Choose <strong>Use this computer’s AI</strong> or sign in to Hermes. Switch agents in the same tab.",
+      "ms": "Buka <strong>Hermes</strong> pada bar atas. Pilih <strong>Use this computer’s AI</strong> atau log masuk ke Hermes. Tukar agen dalam tab yang sama."
+    },
+    "os.card.hermes.alt": {
+      "en": "Hermes workspace inside the Murshid browser: the Dev Team group thread with Researcher, Builder and Reviewer at work, next to the bots list.",
+      "ms": "Ruang kerja Hermes di dalam pelayar Murshid: ulir kumpulan Dev Team dengan Researcher, Builder dan Reviewer sedang bekerja, di sebelah senarai bot."
+    },
+    "os.card.pi.title": {
+      "en": "Pi &amp; Pi Web",
+      "ms": "Pi &amp; Pi Web"
+    },
+    "os.card.pi.text": {
+      "en": "Pi 1.12.0 and Pi Web 0.26.1 come preinstalled. Run <code>pi</code> in the terminal or click <strong>Pi Web</strong> on the top bar. Open project folders in Thunar.",
+      "ms": "Pi 1.12.0 dan Pi Web 0.26.1 dipasang awal. Jalankan <code>pi</code> dalam terminal atau klik <strong>Pi Web</strong> pada bar atas. Buka folder projek dalam Thunar."
+    },
+    "os.card.pi.alt": {
+      "en": "Pi Web open in a Murshid tab on Murshid OS, showing the Get Started screen with a starter project, an empty project and Open folder.",
+      "ms": "Pi Web dibuka dalam tab Murshid pada Murshid OS, menunjukkan skrin Get Started dengan projek permulaan, projek kosong dan Open folder."
+    },
+    "os.card.compass.title": {
+      "en": "WebBrain Companion",
+      "ms": "WebBrain Companion"
+    },
+    "os.card.compass.text": {
+      "en": "Connect existing AI plans, see weekly usage, and attach a Compass plan to this session. Local models install with a few clicks.",
+      "ms": "Sambungkan pelan AI sedia ada, lihat penggunaan mingguan, dan lampirkan pelan Compass ke sesi ini. Model setempat dipasang dengan beberapa klik."
+    },
+    "os.card.compass.alt": {
+      "en": "WebBrain Companion panel with the WebBrain Compass sign-in dialog, plan name, weekly usage and left quota.",
+      "ms": "Panel WebBrain Companion dengan dialog log masuk WebBrain Compass, nama pelan, penggunaan mingguan dan kuota baki."
+    },
+    "os.card.terminal.title": {
+      "en": "Terminal &amp; desktop",
+      "ms": "Terminal &amp; desktop"
+    },
+    "os.card.terminal.text": {
+      "en": "Salik Desktop is built on labwc, Waybar, foot, NetworkManager and PipeWire. Open a terminal with <kbd>Alt</kbd> + <kbd>T</kbd>.",
+      "ms": "Salik Desktop dibina atas labwc, Waybar, foot, NetworkManager dan PipeWire. Buka terminal dengan <kbd>Alt</kbd> + <kbd>T</kbd>."
+    },
+    "os.card.terminal.alt": {
+      "en": "The foot terminal window floating over the Murshid browser on the Murshid OS desktop.",
+      "ms": "Tetingkap terminal foot terapung di atas pelayar Murshid pada desktop Murshid OS."
+    },
+    "os.inside.eyebrow": {
+      "en": "What comes with it",
+      "ms": "Apa yang disertakan"
+    },
+    "os.inside.title": {
+      "en": "Small image.<br><em>Full developer kit.</em>",
+      "ms": "Imej kecil.<br><em>Kit pembangun penuh.</em>"
+    },
+    "os.inside.lede": {
+      "en": "Murshid OS is opinionated today. It is made for developers first, and it is built to grow.",
+      "ms": "Murshid OS berpendirian hari ini. Ia dibuat untuk pembangun dahulu, dan dibina untuk berkembang."
+    },
+    "os.inside.01.num": {
+      "en": "01 · Desktop",
+      "ms": "01 · Desktop"
+    },
+    "os.inside.01.title": {
+      "en": "Salik Desktop",
+      "ms": "Salik Desktop"
+    },
+    "os.inside.01.text": {
+      "en": "A calm Wayland desktop: labwc windows, Waybar top bar, foot terminal, NetworkManager, PipeWire. <em>Sālik</em> means the traveler on the path — the Murshid shows the way.",
+      "ms": "Desktop Wayland yang tenang: tetingkap labwc, bar atas Waybar, terminal foot, NetworkManager, PipeWire. <em>Sālik</em> bermaksud pengembara di jalan — Murshid menunjukkan jalannya."
+    },
+    "os.inside.02.num": {
+      "en": "02 · Browser · core",
+      "ms": "02 · Pelayar · teras"
+    },
+    "os.inside.02.title": {
+      "en": "Murshid, already open",
+      "ms": "Murshid, sudah dibuka"
+    },
+    "os.inside.02.text": {
+      "en": "The browser is the heart of the system. Murshid fills the desktop with Chromium and Blood Browser inside, the WebBrain extension preinstalled, Spaces, tabs and Boosts at hand. WebBrain can read the page in front of you and answer with your own AI plan or a local model.",
+      "ms": "Pelayar ialah jantung sistem. Murshid memenuhi desktop dengan Chromium dan Blood Browser di dalamnya, pelanjutan WebBrain dipasang awal, Spaces, tab dan Boosts di tangan. WebBrain boleh membaca halaman di depan anda dan menjawab dengan pelan AI anda sendiri atau model setempat."
+    },
+    "os.inside.03.num": {
+      "en": "03 · Agent",
+      "ms": "03 · Agen"
+    },
+    "os.inside.03.title": {
+      "en": "Hermes 1.1.2",
+      "ms": "Hermes 1.1.2"
+    },
+    "os.inside.03.text": {
+      "en": "When you choose this computer’s AI with an unconfigured default profile, new agents inherit the selected model. Profiles with their own provider keep their settings.",
+      "ms": "Apabila anda memilih AI komputer ini dengan profil lalai yang belum dikonfigurasi, agen baharu mewarisi model yang dipilih. Profil dengan penyedia sendiri mengekalkan tetapan mereka."
+    },
+    "os.inside.04.num": {
+      "en": "04 · Coding",
+      "ms": "04 · Coding"
+    },
+    "os.inside.04.title": {
+      "en": "Pi and Pi Web",
+      "ms": "Pi dan Pi Web"
+    },
+    "os.inside.04.text": {
+      "en": "Pi 1.12.0 and Pi Web 0.26.1 work without a network. Both share the Companion profile, so Compass Light can power them when the plan allows it.",
+      "ms": "Pi 1.12.0 dan Pi Web 0.26.1 berfungsi tanpa rangkaian. Kedua-duanya berkongsi profil Companion, jadi Compass Light boleh menguasakan mereka apabila pelan membenarkannya."
+    },
+    "os.inside.05.num": {
+      "en": "05 · Subscriptions &amp; voice",
+      "ms": "05 · Langganan &amp; suara"
+    },
+    "os.inside.05.title": {
+      "en": "One place for plans and models",
+      "ms": "Satu tempat untuk pelan dan model"
+    },
+    "os.inside.05.text": {
+      "en": "WebBrain Companion connects your existing AI subscriptions and shows what is left each week. It also adds <strong>voice</strong>: talk to the desktop and let the Companion open apps, type and act for you.",
+      "ms": "WebBrain Companion menyambungkan langganan AI sedia ada dan menunjukkan baki setiap minggu. Ia juga menambah <strong>suara</strong>: bercakap dengan desktop dan biarkan Companion membuka aplikasi, menaip dan bertindak untuk anda."
+    },
+    "os.inside.06.num": {
+      "en": "06 · Local &amp; offline",
+      "ms": "06 · Setempat &amp; luar talian"
+    },
+    "os.inside.06.title": {
+      "en": "Download a model, work offline",
+      "ms": "Muat turun model, kerja luar talian"
+    },
+    "os.inside.06.text": {
+      "en": "Pick a local model that fits your machine, such as <bdi>Bonsai 2 27B</bdi>, from the Companion and install it with a few clicks. Then ask, summarize and code with no network at all. In a live session, shut down only after saving your work elsewhere.",
+      "ms": "Pilih model setempat yang sesuai dengan mesin anda, seperti <bdi>Bonsai 2 27B</bdi>, dari Companion dan pasang dengan beberapa klik. Kemudian tanya, rangkum dan coding tanpa rangkaian langsung. Dalam sesi live, tutup hanya selepas menyimpan kerja anda di tempat lain."
+    },
+    "os.safe.eyebrow": {
+      "en": "Why minimal",
+      "ms": "Kenapa minimal"
+    },
+    "os.safe.title": {
+      "en": "Less code.<br><em>Fewer places to hide.</em>",
+      "ms": "Kod lebih sedikit.<br><em>Tempat sorok lebih sedikit.</em>"
+    },
+    "os.safe.lede": {
+      "en": "Even glibc has bugs — <a href=\"https://glibchit.com/\" rel=\"noopener\">glibchit.com</a> collects some of them as a reminder. Every package, service and saved file is one more line an attacker can reach. So Murshid OS keeps only what a developer needs to open a browser and start work.",
+      "ms": "Walaupun glibc mempunyai bug — <a href=\"https://glibchit.com/\" rel=\"noopener\">glibchit.com</a> mengumpul sesetengah daripadanya sebagai peringatan. Setiap pakej, perkhidmatan dan fail tersimpan ialah satu lagi baris yang boleh dicapai penyerang. Jadi Murshid OS hanya menyimpan apa yang pembangun perlukan untuk membuka pelayar dan memulakan kerja."
+    },
+    "os.map.label": {
+      "en": "Diagram: the live image is a read-only SquashFS, changes go to a RAM overlay, and power off discards the overlay so the next session starts clean.",
+      "ms": "Gambar rajah: imej live ialah SquashFS baca-saja, perubahan pergi ke overlay RAM, dan power off membuang overlay supaya sesi berikutnya bermula bersih."
+    },
+    "os.map.1.kicker": {
+      "en": "READ-ONLY",
+      "ms": "READ-ONLY"
+    },
+    "os.map.1.title": {
+      "en": "SquashFS image",
+      "ms": "Imej SquashFS"
+    },
+    "os.map.1.l1": {
+      "en": "Debian 13 base, browser,",
+      "ms": "Asas Debian 13, pelayar,"
+    },
+    "os.map.1.l2": {
+      "en": "Hermes, Pi, Companion",
+      "ms": "Hermes, Pi, Companion"
+    },
+    "os.map.2.kicker": {
+      "en": "TEMPORARY",
+      "ms": "TEMPORARY"
+    },
+    "os.map.2.title": {
+      "en": "RAM overlay",
+      "ms": "Overlay RAM"
+    },
+    "os.map.2.l1": {
+      "en": "Chats, cookies, keys,",
+      "ms": "Sembang, cookie, kunci,"
+    },
+    "os.map.2.l2": {
+      "en": "project files",
+      "ms": "fail projek"
+    },
+    "os.map.3.kicker": {
+      "en": "POWER OFF",
+      "ms": "POWER OFF"
+    },
+    "os.map.3.title": {
+      "en": "Clean session",
+      "ms": "Sesi bersih"
+    },
+    "os.map.3.l1": {
+      "en": "Overlay is gone.",
+      "ms": "Overlay hilang."
+    },
+    "os.map.3.l2": {
+      "en": "Next boot starts fresh.",
+      "ms": "Boot berikutnya bermula segar."
+    },
+    "os.map.foot": {
+      "en": "No writable system disk  ·  No persistent layer  ·  No swap or hibernate",
+      "ms": "Tiada cakera sistem boleh ditulis  ·  Tiada lapisan kekal  ·  Tiada swap atau hibernate"
+    },
+    "os.measures.1": {
+      "en": "<strong>Non-root user.</strong> Automatic login has no administrator rights.",
+      "ms": "<strong>Pengguna bukan root.</strong> Log masuk automatik tiada hak pentadbir."
+    },
+    "os.measures.2": {
+      "en": "<strong>Sandboxed browser.</strong> Chromium sandbox and Bubblewrap for Blood stay on.",
+      "ms": "<strong>Pelayar ter-sandbox.</strong> Sandbox Chromium dan Bubblewrap untuk Blood kekal aktif."
+    },
+    "os.measures.3": {
+      "en": "<strong>Local only.</strong> Hermes and Companion listen on <code>127.0.0.1</code> inside the machine.",
+      "ms": "<strong>Hanya setempat.</strong> Hermes dan Companion mendengar pada <code>127.0.0.1</code> di dalam mesin."
+    },
+    "os.measures.4": {
+      "en": "<strong>No gems.</strong> No shared folders, no shared clipboard, no baked-in keys or accounts.",
+      "ms": "<strong>Tiada gem.</strong> Tiada folder bersama, tiada clipboard bersama, tiada kunci atau akaun terbina."
+    },
+    "os.keys.eyebrow": {
+      "en": "Muscle memory",
+      "ms": "Ingatan otot"
+    },
+    "os.keys.title": {
+      "en": "The keys <em>you need.</em>",
+      "ms": "Kunci <em>yang anda perlukan.</em>"
+    },
+    "os.keys.th.action": {
+      "en": "Action",
+      "ms": "Tindakan"
+    },
+    "os.keys.th.keys": {
+      "en": "Keys",
+      "ms": "Kunci"
+    },
+    "os.keys.th.notes": {
+      "en": "Notes",
+      "ms": "Nota"
+    },
+    "os.keys.1.action": {
+      "en": "Open Hermes",
+      "ms": "Buka Hermes"
+    },
+    "os.keys.1.note": {
+      "en": "You can also select <strong>Hermes</strong> on the top bar.",
+      "ms": "Anda juga boleh pilih <strong>Hermes</strong> pada bar atas."
+    },
+    "os.keys.2.action": {
+      "en": "Open terminal",
+      "ms": "Buka terminal"
+    },
+    "os.keys.2.note": {
+      "en": "Restore a minimized terminal from its icon on the top bar.",
+      "ms": "Pulihkan terminal yang diminimumkan dari ikonnya pada bar atas."
+    },
+    "os.keys.3.action": {
+      "en": "New browser window",
+      "ms": "Tetingkap pelayar baharu"
+    },
+    "os.keys.3.note": {
+      "en": "Extra windows move, minimize and close like normal windows.",
+      "ms": "Tetingkap tambahan bergerak, diminimumkan dan ditutup seperti tetingkap biasa."
+    },
+    "os.keys.4.action": {
+      "en": "Show the desktop",
+      "ms": "Tunjukkan desktop"
+    },
+    "os.keys.4.note": {
+      "en": "You can also right-click <strong>Murshid OS</strong> in the top left.",
+      "ms": "Anda juga boleh klik kanan <strong>Murshid OS</strong> di kiri atas."
+    },
+    "os.keys.5.action": {
+      "en": "Open Pi Web",
+      "ms": "Buka Pi Web"
+    },
+    "os.keys.5.note": {
+      "en": "Opens the coding workspace in a browser tab.",
+      "ms": "Membuka ruang kerja coding dalam tab pelayar."
+    },
+    "os.keys.6.action": {
+      "en": "Open files",
+      "ms": "Buka fail"
+    },
+    "os.keys.6.note": {
+      "en": "Opens your home folder in Thunar.",
+      "ms": "Membuka folder home anda dalam Thunar."
+    },
+    "os.keys.7.action": {
+      "en": "Switch keyboard layout",
+      "ms": "Tukar susun papan kekunci"
+    },
+    "os.keys.7.note": {
+      "en": "Cycles through layouts you have used. Choose more from the top bar.",
+      "ms": "Bergerak antara susun yang pernah anda gunakan. Pilih lebih banyak dari bar atas."
+    },
+    "os.keys.8.action": {
+      "en": "Show shortcuts",
+      "ms": "Tunjukkan jalan pintas"
+    },
+    "os.keys.8.note": {
+      "en": "Press Esc to close the guide. Super is the Windows key on most PC keyboards.",
+      "ms": "Tekan Esc untuk menutup panduan. Super ialah kekunci Windows pada kebanyakan papan kekunci PC."
+    },
+    "os.keys.9.action": {
+      "en": "Switch agent profile",
+      "ms": "Tukar profil agen"
+    },
+    "os.keys.9.keys": {
+      "en": "Companion menu",
+      "ms": "Menu Companion"
+    },
+    "os.keys.9.note": {
+      "en": "Left-click the pink Companion icon, then pick a profile under <strong>Hermes agents</strong>.",
+      "ms": "Klik kiri ikon Companion merah jambu, kemudian pilih profil di bawah <strong>Hermes agents</strong>."
+    },
+    "os.honest.1.title": {
+      "en": "Install on an x64 PC",
+      "ms": "Pasang pada PC x64"
+    },
+    "os.honest.1.text": {
+      "en": "Back up the target disk. Boot the USB drive and choose <strong>Install Murshid OS to disk</strong> on Welcome. Check the disk model and capacity before confirming. <strong>Erase disk deletes all data on that disk.</strong>",
+      "ms": "Sandarkan cakera sasaran. Boot pemacu USB dan pilih <strong>Install Murshid OS to disk</strong> pada Welcome. Semak model dan kapasiti cakera sebelum mengesahkan. <strong>Erase disk memadam semua data pada cakera itu.</strong>"
+    },
+    "os.honest.2.title": {
+      "en": "Opening up next",
+      "ms": "Membuka diri seterusnya"
+    },
+    "os.honest.2.text": {
+      "en": "More developer agents and OpenClaw support are planned. The goal is a small live system where you pick your own agents without carrying the rest of a desktop distribution.",
+      "ms": "Agen pembangun dan sokongan OpenClaw lagi dirancang. Matlamatnya ialah sistem live kecil di mana anda memilih agen sendiri tanpa membawa selebihnya daripada pengedaran desktop."
+    },
+    "os.honest.3.title": {
+      "en": "Contribute",
+      "ms": "Sumbang"
+    },
+    "os.honest.3.text": {
+      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
+      "ms": "Jelajah <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">kod sumber 0.2.3</a> atau <a href=\"https://github.com/murshid-one/os/issues\">laporkan isu di GitHub</a>."
+    },
+    "os.honest.4.title": {
+      "en": "Two architectures",
+      "ms": "Dua seni bina"
+    },
+    "os.honest.4.text": {
+      "en": "Choose amd64 for Intel and AMD PCs or ARM64 for Apple Silicon and other ARM virtual machines. You can build both locally with Docker.",
+      "ms": "Pilih amd64 untuk PC Intel dan AMD atau ARM64 untuk Apple Silicon dan mesin maya ARM lain. Anda boleh bina kedua-duanya setempat dengan Docker."
+    },
+    "os.honest.5.title": {
+      "en": "Honest limits",
+      "ms": "Had yang jujur"
+    },
+    "os.honest.5.text": {
+      "en": "The x64 installer is experimental and uses unencrypted ext4. Secure Boot and dual boot are untested. Live session files and sign-ins do not transfer to the installed system.",
+      "ms": "Pemasang x64 masih eksperimental dan menggunakan ext4 tanpa enkripsi. Secure Boot dan dual boot belum diuji. Fail dan log masuk sesi live tidak berpindah ke sistem yang dipasang."
+    },
+    "os.honest.6.title": {
+      "en": "Try it",
+      "ms": "Cuba"
+    },
+    "os.honest.6.text": {
+      "en": "<a href=\"#download\">Download a live image or UTM bundle →</a>",
+      "ms": "<a href=\"#download\">Muat turun imej live atau bungkusan UTM →</a>"
+    },
+    "os.footer.nav": {
+      "en": "Footer",
+      "ms": "Footer"
+    },
+    "os.footer.home": {
+      "en": "Home",
+      "ms": "Utama"
+    },
+    "os.footer.arc": {
+      "en": "For Arc users",
+      "ms": "Untuk pengguna Arc"
+    },
+    "os.footer.docs": {
+      "en": "Docs &amp; MCP",
+      "ms": "Docs &amp; MCP"
+    },
+    "os.footer.github": {
+      "en": "Murshid OS on GitHub",
+      "ms": "Murshid OS di GitHub"
+    },
+    "os.footer.webbrain": {
+      "en": "WebBrain",
+      "ms": "WebBrain"
+    },
+    "os.footer.privacy": {
+      "en": "Privacy",
+      "ms": "Privasi"
+    },
+    "os.footer.note": {
+      "en": "GPL-3.0-or-later · A minimal live Linux with Murshid, Hermes, Pi and Companion · Hermes (Nous Research) and Pi are separate third-party projects. Murshid OS is not affiliated with them.",
+      "ms": "GPL-3.0-or-later · Linux live minimal dengan Murshid, Hermes, Pi dan Companion · Hermes (Nous Research) dan Pi ialah projek pihak ketiga berasingan. Murshid OS tidak berafiliasi dengan mereka."
     }
   }
 }

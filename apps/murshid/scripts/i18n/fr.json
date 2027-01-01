@@ -1098,6 +1098,542 @@
     "docs.keys.r7": {
       "en": "Reopen last closed tab",
       "fr": "Rouvrir le dernier onglet fermé"
+    },
+    "os.meta.title": {
+      "en": "Murshid OS — a minimal live Linux with Murshid, Hermes and Pi",
+      "fr": "Murshid OS — un Linux live minimal avec Murshid, Hermes et Pi"
+    },
+    "os.meta.description": {
+      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "fr": "Essayez Murshid OS 0.2.3 depuis une clé USB ou dans UTM. Choisissez un modèle ou un abonnement pour Hermes et Pi Web, ou installez l’aperçu de développement sur un PC Intel ou AMD."
+    },
+    "os.meta.og.title": {
+      "en": "Murshid OS — a minimal live Linux that boots into the guide",
+      "fr": "Murshid OS — un Linux live minimal qui démarre dans le guide"
+    },
+    "os.meta.og.description": {
+      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "fr": "Essayez Murshid OS 0.2.3 depuis une clé USB ou dans UTM. Choisissez un modèle ou un abonnement pour Hermes et Pi Web, ou installez l’aperçu de développement sur un PC Intel ou AMD."
+    },
+    "os.nav.badge.title": {
+      "en": "Murshid OS is a development preview",
+      "fr": "Murshid OS est une version de développement"
+    },
+    "os.nav.badge": {
+      "en": "OS 0.2.3",
+      "fr": "OS 0.2.3"
+    },
+    "os.nav.github": {
+      "en": "Murshid OS on GitHub",
+      "fr": "Murshid OS sur GitHub"
+    },
+    "os.nav.get": {
+      "en": "Get Murshid OS",
+      "fr": "Obtenir Murshid OS"
+    },
+    "os.hero.eyebrow": {
+      "en": "Murshid OS 0.2.3 · live image",
+      "fr": "Murshid OS 0.2.3 · image live"
+    },
+    "os.hero.title": {
+      "en": "A minimal Linux that boots straight into <em>the guide.</em>",
+      "fr": "Un Linux minimal qui démarre directement dans <em>le guide.</em>"
+    },
+    "os.hero.lede": {
+      "en": "Murshid OS opens the <strong>Murshid browser</strong> on <strong>Salik Desktop</strong>. Choose a language, set your keyboard and connect <strong>Hermes</strong> and <strong>Pi Web</strong> to your AI plan or a local model through <strong>WebBrain Companion</strong>.",
+      "fr": "Murshid OS ouvre le <strong>navigateur Murshid</strong> sur <strong>Salik Desktop</strong>. Choisissez une langue, réglez votre clavier et connectez <strong>Hermes</strong> et <strong>Pi Web</strong> à votre forfait IA ou à un modèle local via <strong>WebBrain Companion</strong>."
+    },
+    "os.hero.download": {
+      "en": "Download Murshid OS",
+      "fr": "Télécharger Murshid OS"
+    },
+    "os.hero.inside": {
+      "en": "What is inside",
+      "fr": "Ce qu’il y a dedans"
+    },
+    "os.hero.alt": {
+      "en": "Murshid OS: the Salik Desktop top bar and the Murshid browser on the Wikipedia Mevlevi Order article, with Blood and 72% plan usage in the toolbar and a WebBrain summary panel beside the page.",
+      "fr": "Murshid OS : la barre supérieure de Salik Desktop et le navigateur Murshid sur l’article Wikipédia de l’ordre mevlevi, avec Blood et 72 % d’utilisation du forfait dans la barre d’outils et un panneau de résumé WebBrain à côté de la page."
+    },
+    "os.hero.caption": {
+      "en": "Wikipedia in Murshid, WebBrain beside the page",
+      "fr": "Wikipedia dans Murshid, WebBrain à côté de la page"
+    },
+    "os.download.eyebrow": {
+      "en": "Murshid OS 0.2.3 · developer preview",
+      "fr": "Murshid OS 0.2.3 · aperçu de développement"
+    },
+    "os.download.title": {
+      "en": "Download <em>Murshid OS.</em>",
+      "fr": "Téléchargez <em>Murshid OS.</em>"
+    },
+    "os.download.lede": {
+      "en": "Try it from USB or in a virtual machine. Live sessions keep changes in memory, so save your work elsewhere before shutdown. On an Intel or AMD PC, you can also install to disk.",
+      "fr": "Essayez-le depuis une clé USB ou dans une machine virtuelle. Les sessions live gardent les modifications en mémoire, alors enregistrez votre travail ailleurs avant l’arrêt. Sur un PC Intel ou AMD, vous pouvez aussi installer sur disque."
+    },
+    "os.platform.x86.title": {
+      "en": "Intel &amp; AMD",
+      "fr": "Intel &amp; AMD"
+    },
+    "os.platform.x86.text": {
+      "en": "Write the ISO to a USB drive and boot from it. This erases the USB drive.",
+      "fr": "Écrivez l’ISO sur une clé USB et démarrez depuis celle-ci. Cela efface la clé USB."
+    },
+    "os.platform.x86.button": {
+      "en": "PC ISO · 1.66 GB",
+      "fr": "PC ISO · 1.66 GB"
+    },
+    "os.platform.x86.fine": {
+      "en": "For a live session, choose Fast USB boot. If it fails, try Compatibility mode.",
+      "fr": "Pour une session live, choisissez Fast USB boot. Si cela échoue, essayez Compatibility mode."
+    },
+    "os.platform.x86.utm": {
+      "en": "UTM for x86-64 · 1.66 GB",
+      "fr": "UTM pour x86-64 · 1.66 GB"
+    },
+    "os.platform.arm.title": {
+      "en": "Apple Silicon",
+      "fr": "Apple Silicon"
+    },
+    "os.platform.arm.text": {
+      "en": "On an M-series Mac, unzip the file and open it in <a href=\"https://mac.getutm.app/\">UTM</a>.",
+      "fr": "Sur un Mac M-series, décompressez le fichier et ouvrez-le dans <a href=\"https://mac.getutm.app/\">UTM</a>."
+    },
+    "os.platform.arm.button": {
+      "en": "UTM Fast · 1.21 GB",
+      "fr": "UTM Fast · 1.21 GB"
+    },
+    "os.platform.arm.fine": {
+      "en": "The Fast image boots straight into Linux with 6 GB of memory allocated to the virtual machine.",
+      "fr": "L’image Fast démarre directement dans Linux avec 6 GB de mémoire alloués à la machine virtuelle."
+    },
+    "os.platform.uefi.title": {
+      "en": "ARM64 UEFI",
+      "fr": "ARM64 UEFI"
+    },
+    "os.platform.uefi.text": {
+      "en": "Boot a virtual machine from the ISO with UEFI enabled.",
+      "fr": "Démarrez une machine virtuelle depuis l’ISO avec UEFI activé."
+    },
+    "os.platform.uefi.button": {
+      "en": "ARM64 ISO · 1.26 GB",
+      "fr": "ARM64 ISO · 1.26 GB"
+    },
+    "os.platform.uefi.fine": {
+      "en": "For UTM, you can also download a virtual machine with this ISO already attached.",
+      "fr": "Pour UTM, vous pouvez aussi télécharger une machine virtuelle avec cette ISO déjà attachée."
+    },
+    "os.platform.uefi.utm": {
+      "en": "UTM for ARM64 UEFI · 1.26 GB",
+      "fr": "UTM pour ARM64 UEFI · 1.26 GB"
+    },
+    "os.checksums": {
+      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Release notes and downloads on GitHub</a>",
+      "fr": "<a href=\"../os/SHA256SUMS.txt\">Sums de contrôle SHA-256</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Notes de version et téléchargements sur GitHub</a>"
+    },
+    "os.look.eyebrow": {
+      "en": "A look inside",
+      "fr": "Un coup d’œil dedans"
+    },
+    "os.look.title": {
+      "en": "One session.<br><em>Four tools, one window.</em>",
+      "fr": "Une session.<br><em>Quatre outils, une fenêtre.</em>"
+    },
+    "os.look.lede": {
+      "en": "Welcome opens first. Set up your AI here or skip straight to browsing. Click <strong>Murshid OS</strong> in the top left to reopen Welcome in a new tab.",
+      "fr": "Welcome s’ouvre d’abord. Configurez votre IA ici ou passez directement à la navigation. Cliquez sur <strong>Murshid OS</strong> en haut à gauche pour rouvrir Welcome dans un nouvel onglet."
+    },
+    "os.card.hermes.title": {
+      "en": "Hermes agent",
+      "fr": "Agent Hermes"
+    },
+    "os.card.hermes.text": {
+      "en": "Open <strong>Hermes</strong> on the top bar. Choose <strong>Use this computer’s AI</strong> or sign in to Hermes. Switch agents in the same tab.",
+      "fr": "Ouvrez <strong>Hermes</strong> dans la barre supérieure. Choisissez <strong>Use this computer’s AI</strong> ou connectez-vous à Hermes. Basculez d’un agent à l’autre dans le même onglet."
+    },
+    "os.card.hermes.alt": {
+      "en": "Hermes workspace inside the Murshid browser: the Dev Team group thread with Researcher, Builder and Reviewer at work, next to the bots list.",
+      "fr": "Espace de travail Hermes dans le navigateur Murshid : le fil du groupe Dev Team avec Researcher, Builder et Reviewer au travail, à côté de la liste des bots."
+    },
+    "os.card.pi.title": {
+      "en": "Pi &amp; Pi Web",
+      "fr": "Pi &amp; Pi Web"
+    },
+    "os.card.pi.text": {
+      "en": "Pi 1.12.0 and Pi Web 0.26.1 come preinstalled. Run <code>pi</code> in the terminal or click <strong>Pi Web</strong> on the top bar. Open project folders in Thunar.",
+      "fr": "Pi 1.12.0 et Pi Web 0.26.1 sont préinstallés. Lancez <code>pi</code> dans le terminal ou cliquez sur <strong>Pi Web</strong> dans la barre supérieure. Ouvrez les dossiers de projet dans Thunar."
+    },
+    "os.card.pi.alt": {
+      "en": "Pi Web open in a Murshid tab on Murshid OS, showing the Get Started screen with a starter project, an empty project and Open folder.",
+      "fr": "Pi Web ouvert dans un onglet Murshid sur Murshid OS, affichant l’écran Get Started avec un projet de démarrage, un projet vide et Open folder."
+    },
+    "os.card.compass.title": {
+      "en": "WebBrain Companion",
+      "fr": "WebBrain Companion"
+    },
+    "os.card.compass.text": {
+      "en": "Connect existing AI plans, see weekly usage, and attach a Compass plan to this session. Local models install with a few clicks.",
+      "fr": "Connectez des forfaits IA existants, voyez l’utilisation hebdomadaire et attachez un forfait Compass à cette session. Les modèles locaux s’installent en quelques clics."
+    },
+    "os.card.compass.alt": {
+      "en": "WebBrain Companion panel with the WebBrain Compass sign-in dialog, plan name, weekly usage and left quota.",
+      "fr": "Panneau WebBrain Companion avec la boîte de dialogue de connexion WebBrain Compass, le nom du forfait, l’utilisation hebdomadaire et le quota restant."
+    },
+    "os.card.terminal.title": {
+      "en": "Terminal &amp; desktop",
+      "fr": "Terminal et bureau"
+    },
+    "os.card.terminal.text": {
+      "en": "Salik Desktop is built on labwc, Waybar, foot, NetworkManager and PipeWire. Open a terminal with <kbd>Alt</kbd> + <kbd>T</kbd>.",
+      "fr": "Salik Desktop repose sur labwc, Waybar, foot, NetworkManager et PipeWire. Ouvrez un terminal avec <kbd>Alt</kbd> + <kbd>T</kbd>."
+    },
+    "os.card.terminal.alt": {
+      "en": "The foot terminal window floating over the Murshid browser on the Murshid OS desktop.",
+      "fr": "La fenêtre du terminal foot flottant au-dessus du navigateur Murshid sur le bureau Murshid OS."
+    },
+    "os.inside.eyebrow": {
+      "en": "What comes with it",
+      "fr": "Ce qu’il inclut"
+    },
+    "os.inside.title": {
+      "en": "Small image.<br><em>Full developer kit.</em>",
+      "fr": "Petite image.<br><em>Kit complet de développeur.</em>"
+    },
+    "os.inside.lede": {
+      "en": "Murshid OS is opinionated today. It is made for developers first, and it is built to grow.",
+      "fr": "Murshid OS est opiné aujourd’hui. Il est fait d’abord pour les développeurs et conçu pour grandir."
+    },
+    "os.inside.01.num": {
+      "en": "01 · Desktop",
+      "fr": "01 · Bureau"
+    },
+    "os.inside.01.title": {
+      "en": "Salik Desktop",
+      "fr": "Salik Desktop"
+    },
+    "os.inside.01.text": {
+      "en": "A calm Wayland desktop: labwc windows, Waybar top bar, foot terminal, NetworkManager, PipeWire. <em>Sālik</em> means the traveler on the path — the Murshid shows the way.",
+      "fr": "Un bureau Wayland calme : fenêtres labwc, barre supérieure Waybar, terminal foot, NetworkManager, PipeWire. <em>Sālik</em> signifie le voyageur sur le chemin — Murshid montre la voie."
+    },
+    "os.inside.02.num": {
+      "en": "02 · Browser · core",
+      "fr": "02 · Navigateur · cœur"
+    },
+    "os.inside.02.title": {
+      "en": "Murshid, already open",
+      "fr": "Murshid, déjà ouvert"
+    },
+    "os.inside.02.text": {
+      "en": "The browser is the heart of the system. Murshid fills the desktop with Chromium and Blood Browser inside, the WebBrain extension preinstalled, Spaces, tabs and Boosts at hand. WebBrain can read the page in front of you and answer with your own AI plan or a local model.",
+      "fr": "Le navigateur est le cœur du système. Murshid remplit le bureau avec Chromium et Blood Browser à l’intérieur, l’extension WebBrain préinstallée, Spaces, onglets et Boosts à portée de main. WebBrain peut lire la page devant vous et répondre avec votre propre forfait IA ou un modèle local."
+    },
+    "os.inside.03.num": {
+      "en": "03 · Agent",
+      "fr": "03 · Agent"
+    },
+    "os.inside.03.title": {
+      "en": "Hermes 1.1.2",
+      "fr": "Hermes 1.1.2"
+    },
+    "os.inside.03.text": {
+      "en": "When you choose this computer’s AI with an unconfigured default profile, new agents inherit the selected model. Profiles with their own provider keep their settings.",
+      "fr": "Quand vous choisissez l’IA de cet ordinateur avec un profil par défaut non configuré, les nouveaux agents héritent du modèle sélectionné. Les profils avec leur propre fournisseur conservent leurs réglages."
+    },
+    "os.inside.04.num": {
+      "en": "04 · Coding",
+      "fr": "04 · Codage"
+    },
+    "os.inside.04.title": {
+      "en": "Pi and Pi Web",
+      "fr": "Pi et Pi Web"
+    },
+    "os.inside.04.text": {
+      "en": "Pi 1.12.0 and Pi Web 0.26.1 work without a network. Both share the Companion profile, so Compass Light can power them when the plan allows it.",
+      "fr": "Pi 1.12.0 et Pi Web 0.26.1 fonctionnent sans réseau. Les deux partagent le profil Companion, donc Compass Light peut les alimenter quand le forfait le permet."
+    },
+    "os.inside.05.num": {
+      "en": "05 · Subscriptions &amp; voice",
+      "fr": "05 · Abonnements et voix"
+    },
+    "os.inside.05.title": {
+      "en": "One place for plans and models",
+      "fr": "Un endroit pour forfaits et modèles"
+    },
+    "os.inside.05.text": {
+      "en": "WebBrain Companion connects your existing AI subscriptions and shows what is left each week. It also adds <strong>voice</strong>: talk to the desktop and let the Companion open apps, type and act for you.",
+      "fr": "WebBrain Companion connecte vos abonnements IA existants et montre ce qu’il reste chaque semaine. Il ajoute aussi la <strong>voix</strong> : parlez au bureau et laissez Companion ouvrir des applications, taper et agir pour vous."
+    },
+    "os.inside.06.num": {
+      "en": "06 · Local &amp; offline",
+      "fr": "06 · Local et hors ligne"
+    },
+    "os.inside.06.title": {
+      "en": "Download a model, work offline",
+      "fr": "Téléchargez un modèle, travaillez hors ligne"
+    },
+    "os.inside.06.text": {
+      "en": "Pick a local model that fits your machine, such as <bdi>Bonsai 2 27B</bdi>, from the Companion and install it with a few clicks. Then ask, summarize and code with no network at all. In a live session, shut down only after saving your work elsewhere.",
+      "fr": "Choisissez un modèle local adapté à votre machine, comme <bdi>Bonsai 2 27B</bdi>, depuis Companion et installez-le en quelques clics. Puis demandez, résumez et codez sans aucun réseau. Dans une session live, arrêtez seulement après avoir enregistré votre travail ailleurs."
+    },
+    "os.safe.eyebrow": {
+      "en": "Why minimal",
+      "fr": "Pourquoi minimal"
+    },
+    "os.safe.title": {
+      "en": "Less code.<br><em>Fewer places to hide.</em>",
+      "fr": "Moins de code.<br><em>Moins d’endroits pour se cacher.</em>"
+    },
+    "os.safe.lede": {
+      "en": "Even glibc has bugs — <a href=\"https://glibchit.com/\" rel=\"noopener\">glibchit.com</a> collects some of them as a reminder. Every package, service and saved file is one more line an attacker can reach. So Murshid OS keeps only what a developer needs to open a browser and start work.",
+      "fr": "Même glibc a des failles — <a href=\"https://glibchit.com/\" rel=\"noopener\">glibchit.com</a> en recense certaines comme rappel. Chaque paquet, service et fichier enregistré est une ligne de plus à laquelle un attaquant peut accéder. Donc Murshid OS ne garde que ce qu’un développeur a besoin pour ouvrir un navigateur et commencer à travailler."
+    },
+    "os.map.label": {
+      "en": "Diagram: the live image is a read-only SquashFS, changes go to a RAM overlay, and power off discards the overlay so the next session starts clean.",
+      "fr": "Diagramme : l’image live est un SquashFS en lecture seule, les modifications vont dans un overlay RAM, et l’extinction rejette l’overlay, donc la session suivante démarre propre."
+    },
+    "os.map.1.kicker": {
+      "en": "READ-ONLY",
+      "fr": "READ-ONLY"
+    },
+    "os.map.1.title": {
+      "en": "SquashFS image",
+      "fr": "Image SquashFS"
+    },
+    "os.map.1.l1": {
+      "en": "Debian 13 base, browser,",
+      "fr": "Base Debian 13, navigateur,"
+    },
+    "os.map.1.l2": {
+      "en": "Hermes, Pi, Companion",
+      "fr": "Hermes, Pi, Companion"
+    },
+    "os.map.2.kicker": {
+      "en": "TEMPORARY",
+      "fr": "TEMPORARY"
+    },
+    "os.map.2.title": {
+      "en": "RAM overlay",
+      "fr": "Overlay RAM"
+    },
+    "os.map.2.l1": {
+      "en": "Chats, cookies, keys,",
+      "fr": "Chats, cookies, clés,"
+    },
+    "os.map.2.l2": {
+      "en": "project files",
+      "fr": "fichiers de projet"
+    },
+    "os.map.3.kicker": {
+      "en": "POWER OFF",
+      "fr": "POWER OFF"
+    },
+    "os.map.3.title": {
+      "en": "Clean session",
+      "fr": "Session propre"
+    },
+    "os.map.3.l1": {
+      "en": "Overlay is gone.",
+      "fr": "L’overlay est parti."
+    },
+    "os.map.3.l2": {
+      "en": "Next boot starts fresh.",
+      "fr": "Le prochain démarrage part de zéro."
+    },
+    "os.map.foot": {
+      "en": "No writable system disk  ·  No persistent layer  ·  No swap or hibernate",
+      "fr": "Aucun disque système inscriptible · Aucune couche persistante · Pas de swap ni d’hibernation"
+    },
+    "os.measures.1": {
+      "en": "<strong>Non-root user.</strong> Automatic login has no administrator rights.",
+      "fr": "<strong>Utilisateur non-root.</strong> La connexion automatique n’a pas de droits d’administrateur."
+    },
+    "os.measures.2": {
+      "en": "<strong>Sandboxed browser.</strong> Chromium sandbox and Bubblewrap for Blood stay on.",
+      "fr": "<strong>Navigateur sandboxé.</strong> Le sandbox Chromium et Bubblewrap pour Blood restent activés."
+    },
+    "os.measures.3": {
+      "en": "<strong>Local only.</strong> Hermes and Companion listen on <code>127.0.0.1</code> inside the machine.",
+      "fr": "<strong>Local uniquement.</strong> Hermes et Companion écoutent sur <code>127.0.0.1</code> dans la machine."
+    },
+    "os.measures.4": {
+      "en": "<strong>No gems.</strong> No shared folders, no shared clipboard, no baked-in keys or accounts.",
+      "fr": "<strong>Pas de gems.</strong> Pas de dossiers partagés, pas de presse-papiers partagé, pas de clés ou comptes intégrés."
+    },
+    "os.keys.eyebrow": {
+      "en": "Muscle memory",
+      "fr": "Mémoire musculaire"
+    },
+    "os.keys.title": {
+      "en": "The keys <em>you need.</em>",
+      "fr": "Les touches <em>dont vous avez besoin.</em>"
+    },
+    "os.keys.th.action": {
+      "en": "Action",
+      "fr": "Action"
+    },
+    "os.keys.th.keys": {
+      "en": "Keys",
+      "fr": "Touches"
+    },
+    "os.keys.th.notes": {
+      "en": "Notes",
+      "fr": "Notes"
+    },
+    "os.keys.1.action": {
+      "en": "Open Hermes",
+      "fr": "Ouvrir Hermes"
+    },
+    "os.keys.1.note": {
+      "en": "You can also select <strong>Hermes</strong> on the top bar.",
+      "fr": "Vous pouvez aussi sélectionner <strong>Hermes</strong> dans la barre supérieure."
+    },
+    "os.keys.2.action": {
+      "en": "Open terminal",
+      "fr": "Ouvrir le terminal"
+    },
+    "os.keys.2.note": {
+      "en": "Restore a minimized terminal from its icon on the top bar.",
+      "fr": "Restaurez un terminal minimisé depuis son icône dans la barre supérieure."
+    },
+    "os.keys.3.action": {
+      "en": "New browser window",
+      "fr": "Nouvelle fenêtre du navigateur"
+    },
+    "os.keys.3.note": {
+      "en": "Extra windows move, minimize and close like normal windows.",
+      "fr": "Les fenêtres supplémentaires se déplacent, se minimisent et se ferment comme des fenêtres normales."
+    },
+    "os.keys.4.action": {
+      "en": "Show the desktop",
+      "fr": "Afficher le bureau"
+    },
+    "os.keys.4.note": {
+      "en": "You can also right-click <strong>Murshid OS</strong> in the top left.",
+      "fr": "Vous pouvez aussi cliquer avec le bouton droit sur <strong>Murshid OS</strong> en haut à gauche."
+    },
+    "os.keys.5.action": {
+      "en": "Open Pi Web",
+      "fr": "Ouvrir Pi Web"
+    },
+    "os.keys.5.note": {
+      "en": "Opens the coding workspace in a browser tab.",
+      "fr": "Ouvre l’espace de travail de codage dans un onglet du navigateur."
+    },
+    "os.keys.6.action": {
+      "en": "Open files",
+      "fr": "Ouvrir les fichiers"
+    },
+    "os.keys.6.note": {
+      "en": "Opens your home folder in Thunar.",
+      "fr": "Ouvre votre dossier personnel dans Thunar."
+    },
+    "os.keys.7.action": {
+      "en": "Switch keyboard layout",
+      "fr": "Changer la disposition du clavier"
+    },
+    "os.keys.7.note": {
+      "en": "Cycles through layouts you have used. Choose more from the top bar.",
+      "fr": "Parcourt les dispositions que vous avez utilisées. Choisissez-en plus depuis la barre supérieure."
+    },
+    "os.keys.8.action": {
+      "en": "Show shortcuts",
+      "fr": "Afficher les raccourcis"
+    },
+    "os.keys.8.note": {
+      "en": "Press Esc to close the guide. Super is the Windows key on most PC keyboards.",
+      "fr": "Appuyez sur Esc pour fermer le guide. Super est la touche Windows sur la plupart des claviers PC."
+    },
+    "os.keys.9.action": {
+      "en": "Switch agent profile",
+      "fr": "Changer de profil d’agent"
+    },
+    "os.keys.9.keys": {
+      "en": "Companion menu",
+      "fr": "Menu Companion"
+    },
+    "os.keys.9.note": {
+      "en": "Left-click the pink Companion icon, then pick a profile under <strong>Hermes agents</strong>.",
+      "fr": "Cliquez avec le bouton gauche sur l’icône rose de Companion, puis choisissez un profil sous <strong>Hermes agents</strong>."
+    },
+    "os.honest.1.title": {
+      "en": "Install on an x64 PC",
+      "fr": "Installer sur un PC x64"
+    },
+    "os.honest.1.text": {
+      "en": "Back up the target disk. Boot the USB drive and choose <strong>Install Murshid OS to disk</strong> on Welcome. Check the disk model and capacity before confirming. <strong>Erase disk deletes all data on that disk.</strong>",
+      "fr": "Sauvegardez le disque cible. Démarrez depuis la clé USB et choisissez <strong>Install Murshid OS to disk</strong> dans Welcome. Vérifiez le modèle et la capacité du disque avant de confirmer. <strong>Erase disk supprime toutes les données de ce disque.</strong>"
+    },
+    "os.honest.2.title": {
+      "en": "Opening up next",
+      "fr": "Ouverture à venir"
+    },
+    "os.honest.2.text": {
+      "en": "More developer agents and OpenClaw support are planned. The goal is a small live system where you pick your own agents without carrying the rest of a desktop distribution.",
+      "fr": "Plus d’agents de développement et le support OpenClaw sont prévus. L’objectif est un petit système live où vous choisissez vos propres agents sans emporter le reste d’une distribution de bureau."
+    },
+    "os.honest.3.title": {
+      "en": "Contribute",
+      "fr": "Contribuer"
+    },
+    "os.honest.3.text": {
+      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
+      "fr": "Parcourez le <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">code source 0.2.3</a> ou <a href=\"https://github.com/murshid-one/os/issues\">signalez un problème sur GitHub</a>."
+    },
+    "os.honest.4.title": {
+      "en": "Two architectures",
+      "fr": "Deux architectures"
+    },
+    "os.honest.4.text": {
+      "en": "Choose amd64 for Intel and AMD PCs or ARM64 for Apple Silicon and other ARM virtual machines. You can build both locally with Docker.",
+      "fr": "Choisissez amd64 pour les PC Intel et AMD ou ARM64 pour Apple Silicon et autres machines virtuelles ARM. Vous pouvez compiler les deux localement avec Docker."
+    },
+    "os.honest.5.title": {
+      "en": "Honest limits",
+      "fr": "Limites honnêtes"
+    },
+    "os.honest.5.text": {
+      "en": "The x64 installer is experimental and uses unencrypted ext4. Secure Boot and dual boot are untested. Live session files and sign-ins do not transfer to the installed system.",
+      "fr": "L’installateur x64 est expérimental et utilise ext4 non chiffré. Secure Boot et dual boot ne sont pas testés. Les fichiers et connexions des sessions live ne sont pas transférés vers le système installé."
+    },
+    "os.honest.6.title": {
+      "en": "Try it",
+      "fr": "Essayez-le"
+    },
+    "os.honest.6.text": {
+      "en": "<a href=\"#download\">Download a live image or UTM bundle →</a>",
+      "fr": "<a href=\"#download\">Téléchargez une image live ou un bundle UTM →</a>"
+    },
+    "os.footer.nav": {
+      "en": "Footer",
+      "fr": "Pied de page"
+    },
+    "os.footer.home": {
+      "en": "Home",
+      "fr": "Accueil"
+    },
+    "os.footer.arc": {
+      "en": "For Arc users",
+      "fr": "Pour les utilisateurs d’Arc"
+    },
+    "os.footer.docs": {
+      "en": "Docs &amp; MCP",
+      "fr": "Docs &amp; MCP"
+    },
+    "os.footer.github": {
+      "en": "Murshid OS on GitHub",
+      "fr": "Murshid OS sur GitHub"
+    },
+    "os.footer.webbrain": {
+      "en": "WebBrain",
+      "fr": "WebBrain"
+    },
+    "os.footer.privacy": {
+      "en": "Privacy",
+      "fr": "Confidentialité"
+    },
+    "os.footer.note": {
+      "en": "GPL-3.0-or-later · A minimal live Linux with Murshid, Hermes, Pi and Companion · Hermes (Nous Research) and Pi are separate third-party projects. Murshid OS is not affiliated with them.",
+      "fr": "GPL-3.0-or-later · Un Linux live minimal avec Murshid, Hermes, Pi et Companion · Hermes (Nous Research) et Pi sont des projets tiers indépendants. Murshid OS n’est pas affilié à eux."
     }
   }
 }

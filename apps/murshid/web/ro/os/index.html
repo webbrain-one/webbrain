@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ro" data-hero="yellow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murshid OS — un Linux live minimal cu Murshid, Hermes și Pi</title>
+<meta name="description" content="Încercați Murshid OS 0.2.3 de pe USB sau în UTM. Alegeți un model sau un abonament pentru Hermes și Pi Web, sau instalați previzualizarea de dezvoltare pe un PC cu Intel sau AMD.">
+<meta name="theme-color" content="#e2aa3a">
+<script>
+  try {
+    if (localStorage.getItem('murshid-hero') === 'red') {
+      document.documentElement.dataset.hero = 'red';
+      document.querySelector('meta[name="theme-color"]').content = '#9e1b2b';
+    }
+  } catch {}
+</script>
+<meta property="og:title" content="Murshid OS — un Linux live minimal care pornește direct în ghid">
+<meta property="og:description" content="Încercați Murshid OS 0.2.3 de pe USB sau în UTM. Alegeți un model sau un abonament pentru Hermes și Pi Web, sau instalați previzualizarea de dezvoltare pe un PC cu Intel sau AMD.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Murshid">
+<meta property="og:url" content="https://murshid.one/ro/os/">
+<meta property="og:image" content="https://murshid.one/art/murshid-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="tr" href="https://murshid.one/tr/os/">
+<link rel="alternate" hreflang="ar" href="https://murshid.one/ar/os/">
+<link rel="alternate" hreflang="fa" href="https://murshid.one/fa/os/">
+<link rel="alternate" hreflang="hi" href="https://murshid.one/hi/os/">
+<link rel="alternate" hreflang="az" href="https://murshid.one/az/os/">
+<link rel="alternate" hreflang="he" href="https://murshid.one/he/os/">
+<link rel="alternate" hreflang="el" href="https://murshid.one/el/os/">
+<link rel="alternate" hreflang="ru" href="https://murshid.one/ru/os/">
+<link rel="alternate" hreflang="uk" href="https://murshid.one/uk/os/">
+<link rel="alternate" hreflang="ku" href="https://murshid.one/ku/os/">
+<link rel="alternate" hreflang="bg" href="https://murshid.one/bg/os/">
+<link rel="alternate" hreflang="ro" href="https://murshid.one/ro/os/">
+<link rel="alternate" hreflang="ka" href="https://murshid.one/ka/os/">
+<link rel="alternate" hreflang="es" href="https://murshid.one/es/os/">
+<link rel="alternate" hreflang="fr" href="https://murshid.one/fr/os/">
+<link rel="alternate" hreflang="zh" href="https://murshid.one/zh/os/">
+<link rel="alternate" hreflang="ja" href="https://murshid.one/ja/os/">
+<link rel="alternate" hreflang="ko" href="https://murshid.one/ko/os/">
+<link rel="alternate" hreflang="id" href="https://murshid.one/id/os/">
+<link rel="alternate" hreflang="th" href="https://murshid.one/th/os/">
+<link rel="alternate" hreflang="ms" href="https://murshid.one/ms/os/">
+<link rel="alternate" hreflang="tl" href="https://murshid.one/tl/os/">
+<link rel="alternate" hreflang="pt" href="https://murshid.one/pt/os/">
+<link rel="alternate" hreflang="vi" href="https://murshid.one/vi/os/">
+<link rel="alternate" hreflang="bn" href="https://murshid.one/bn/os/">
+<link rel="alternate" hreflang="nl" href="https://murshid.one/nl/os/">
+<link rel="alternate" hreflang="de" href="https://murshid.one/de/os/">
+<link rel="canonical" href="https://murshid.one/ro/os/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .55 0"/>
+    </filter>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Sari la conținut</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="../" aria-label="Pagina principală Murshid">
+    <img src="../../art/murshid-icon.svg" alt="" width="34" height="34">
+    <span lang="en">Murshid</span>
+    <span class="badge" title="Murshid OS este o previzualizare de dezvoltare">OS 0.2.3</span>
+  </a>
+  <div class="nav-end">
+    <a class="nav-link" href="../arc/">Pentru utilizatorii de Arc</a>
+    <a class="nav-link" href="../docs/">Documentație</a>
+    <a class="nav-link" href="../../os/" aria-current="page"><span lang="en">Murshid OS</span></a>
+    <a class="icon-link" href="https://github.com/murshid-one/os" aria-label="Murshid OS pe GitHub"><svg><use href="#i-github"/></svg></a>
+    <a class="button small" href="#download"><span>Obțineți Murshid OS</span></a>
+    <details class="lang" data-lang>
+      <summary aria-label="Limbă: Română"><svg><use href="#i-globe"/></svg><span lang="en" data-lang-code>RO</span></summary>
+      <ul>
+        <li><a href="../../os/" hreflang="en" lang="en" data-lang-link="en">English</a></li>
+        <li><a href="../../tr/os/" hreflang="tr" lang="tr" data-lang-link="tr">Türkçe</a></li>
+        <li><a href="../../ar/os/" hreflang="ar" lang="ar" data-lang-link="ar" dir="rtl">العربية</a></li>
+        <li><a href="../../fa/os/" hreflang="fa" lang="fa" data-lang-link="fa" dir="rtl">فارسی</a></li>
+        <li><a href="../../hi/os/" hreflang="hi" lang="hi" data-lang-link="hi">हिन्दी</a></li>
+        <li><a href="../../az/os/" hreflang="az" lang="az" data-lang-link="az">Azərbaycanca</a></li>
+        <li><a href="../../he/os/" hreflang="he" lang="he" data-lang-link="he" dir="rtl">עברית</a></li>
+        <li><a href="../../el/os/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
+        <li><a href="../../ru/os/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
+        <li><a href="../../uk/os/" hreflang="uk" lang="uk" data-lang-link="uk">Українська</a></li>
+        <li><a href="../../ku/os/" hreflang="ku" lang="ku" data-lang-link="ku">Kurdî</a></li>
+        <li><a href="../../bg/os/" hreflang="bg" lang="bg" data-lang-link="bg">Български</a></li>
+        <li><a href="./" hreflang="ro" lang="ro" data-lang-link="ro" aria-current="page">Română</a></li>
+        <li><a href="../../ka/os/" hreflang="ka" lang="ka" data-lang-link="ka">ქართული</a></li>
+        <li><a href="../../es/os/" hreflang="es" lang="es" data-lang-link="es">Español</a></li>
+        <li><a href="../../fr/os/" hreflang="fr" lang="fr" data-lang-link="fr">Français</a></li>
+        <li><a href="../../zh/os/" hreflang="zh" lang="zh" data-lang-link="zh">中文</a></li>
+        <li><a href="../../ja/os/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li>
+        <li><a href="../../ko/os/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li>
+        <li><a href="../../id/os/" hreflang="id" lang="id" data-lang-link="id">Bahasa Indonesia</a></li>
+        <li><a href="../../th/os/" hreflang="th" lang="th" data-lang-link="th">ไทย</a></li>
+        <li><a href="../../ms/os/" hreflang="ms" lang="ms" data-lang-link="ms">Bahasa Melayu</a></li>
+        <li><a href="../../tl/os/" hreflang="tl" lang="tl" data-lang-link="tl">Filipino</a></li>
+        <li><a href="../../pt/os/" hreflang="pt" lang="pt" data-lang-link="pt">Português</a></li>
+        <li><a href="../../vi/os/" hreflang="vi" lang="vi" data-lang-link="vi">Tiếng Việt</a></li>
+        <li><a href="../../bn/os/" hreflang="bn" lang="bn" data-lang-link="bn">বাংলা</a></li>
+        <li><a href="../../nl/os/" hreflang="nl" lang="nl" data-lang-link="nl">Nederlands</a></li>
+        <li><a href="../../de/os/" hreflang="de" lang="de" data-lang-link="de">Deutsch</a></li>
+      </ul>
+    </details>
+    <button class="hue" type="button" data-hue aria-pressed="false" aria-label="Arată partea de sus în roșu" title="Fă partea de sus roșie" data-to-red="Fă partea de sus roșie" data-to-yellow="Fă partea de sus galbenă"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="subhero subhero-split" aria-labelledby="os-hero-title">
+  <div class="hero-grain" aria-hidden="true"><svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
+  <div class="hero-rays" aria-hidden="true"></div>
+  <div class="subhero-inner">
+    <p class="eyebrow">Murshid OS 0.2.3 · imagine live</p>
+    <h1 id="os-hero-title">Un Linux minimal care pornește direct în <em>ghid.</em></h1>
+    <p class="lede">Murshid OS deschide browserul <strong>Murshid</strong> pe <strong>Salik Desktop</strong>. Alegeți o limbă, configurați tastatura și conectați <strong>Hermes</strong> și <strong>Pi Web</strong> la planul dvs. de AI sau la un model local prin <strong>WebBrain Companion</strong>.</p>
+    <div class="cta">
+      <a class="button" href="#download"><span>Descărcați Murshid OS</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
+      <a class="button ghost" href="#inside">Ce conține</a>
+    </div>
+  </div>
+  <figure class="subhero-art">
+    <div class="subhero-frame">
+      <picture>
+        <img src="../../art/os/browser.png" width="1280" height="800" fetchpriority="high" decoding="async" alt="Murshid OS: bara superioară Salik Desktop și browserul Murshid pe articolul Wikipedia despre ordinul Mevlevi, cu Blood și 72% utilizare a planului în bara de instrumente și un panou WebBrain lângă pagină.">
+      </picture>
+    </div>
+    <figcaption>Wikipedia în Murshid, WebBrain lângă pagină</figcaption>
+  </figure>
+</section>
+
+<div class="border-band" aria-hidden="true"></div>
+
+<section class="get" id="download" aria-labelledby="download-title">
+  <header class="section-head center">
+    <p class="eyebrow">Murshid OS 0.2.3 · previzualizare de dezvoltare</p>
+    <h2 id="download-title">Descărcați <em>Murshid OS.</em></h2>
+    <p>Încercați-l de pe USB sau într-o mașină virtuală. Sesiunile live păstrează modificările în memorie, așa că salvați-vă munca în altă parte înainte de oprire. Pe un PC cu Intel sau AMD, îl puteți instala și pe disc.</p>
+  </header>
+  <div class="platforms">
+    <article class="platform">
+      <h3>Intel &amp; AMD</h3>
+      <p>Scrieți ISO pe un stick USB și porniți de pe el. Acest lucru șterge stickul USB.</p>
+      <div class="downloads">
+        <a class="button crimson" href="../../os/download/murshid-os-0.2.3-amd64.iso" download>PC ISO · 1.66 GB</a>
+      </div>
+      <p class="fine">Pentru o sesiune live, alegeți Fast USB boot. Dacă nu funcționează, încercați Compatibility mode.</p>
+      <p class="fine"><a href="../../os/download/murshid-os-0.2.3-amd64.utm.zip" download>UTM pentru x86-64 · 1.66 GB</a></p>
+    </article>
+    <article class="platform">
+      <h3>Apple Silicon</h3>
+      <p>Pe un Mac cu seria M, dezarhivați fișierul și deschideți-l în <a href="https://mac.getutm.app/">UTM</a>.</p>
+      <div class="downloads">
+        <a class="button crimson" href="../../os/download/murshid-os-0.2.3-arm64-fast.utm.zip" download>UTM Fast · 1.21 GB</a>
+      </div>
+      <p class="fine">Imaginea Fast pornește direct în Linux cu 6 GB de memorie alocate mașinii virtuale.</p>
+    </article>
+    <article class="platform">
+      <h3>ARM64 UEFI</h3>
+      <p>Porniți o mașină virtuală de pe ISO cu UEFI activat.</p>
+      <div class="downloads">
+        <a class="button crimson" href="../../os/download/murshid-os-0.2.3-arm64.iso" download>ARM64 ISO · 1.26 GB</a>
+      </div>
+      <p class="fine">Pentru UTM, puteți descărca și o mașină virtuală cu acest ISO deja atașat.</p>
+      <p class="fine"><a href="../../os/download/murshid-os-0.2.3-arm64.utm.zip" download>UTM pentru ARM64 UEFI · 1.26 GB</a></p>
+    </article>
+  </div>
+  <p class="checksums"><a href="../../os/SHA256SUMS.txt">sume de control SHA-256</a> · <a href="https://github.com/murshid-one/os/releases/tag/v0.2.3">note de lansare și descărcări pe GitHub</a></p>
+</section>
+
+<section class="compare-section" aria-labelledby="look-title">
+  <header class="section-head">
+    <p class="eyebrow">O privire în interior</p>
+    <h2 id="look-title">O sesiune.<br><em>Patru instrumente, o fereastră.</em></h2>
+    <p>Welcome se deschide primul. Configurați AI aici sau mergeți direct la navigare. Faceți clic pe <strong>Murshid OS</strong> în stânga sus pentru a redeschide Welcome într-o filă nouă.</p>
+  </header>
+
+  <div class="compare-grid">
+    <article class="compare-card">
+      <h3>Agent Hermes</h3>
+      <p>Deschideți <strong>Hermes</strong> din bara superioară. Alegeți <strong>Use this computer’s AI</strong> sau autentificați-vă în Hermes. Schimbați agenții în aceeași filă.</p>
+      <figure class="compare-shot">
+        <picture>
+          <img src="../../art/os/hermes.png" width="1280" height="800" loading="lazy" decoding="async" alt="Spațiul de lucru Hermes în interiorul browserului Murshid: firul grupului Dev Team cu Researcher, Builder și Reviewer la lucru, lângă lista de roboți.">
+        </picture>
+      </figure>
+    </article>
+
+    <article class="compare-card accent">
+      <h3>Pi &amp; Pi Web</h3>
+      <p>Pi 1.12.0 și Pi Web 0.26.1 sunt preinstalate. Rulați <code>pi</code> în terminal sau faceți clic pe <strong>Pi Web</strong> din bara superioară. Deschideți folderele de proiecte în Thunar.</p>
+      <figure class="compare-shot">
+        <picture>
+          <img src="../../art/os/pi-web.png" width="1280" height="800" loading="lazy" decoding="async" alt="Pi Web deschis într-o filă Murshid pe Murshid OS, afișând ecranul Get Started cu un proiect de start, un proiect gol și Open folder.">
+        </picture>
+      </figure>
+    </article>
+
+    <article class="compare-card">
+      <h3>WebBrain Companion</h3>
+      <p>Conectați planurile AI existente, vedeți utilizarea săptămânală și atașați un plan Compass la această sesiune. Modelele locale se instalează în câteva clicuri.</p>
+      <figure class="compare-shot">
+        <picture>
+          <img src="../../art/os/compass.png" width="1280" height="800" loading="lazy" decoding="async" alt="Panoul WebBrain Companion cu dialogul de autentificare WebBrain Compass, numele planului, utilizarea săptămânală și quota rămasă.">
+        </picture>
+      </figure>
+    </article>
+
+    <article class="compare-card accent">
+      <h3>Terminal &amp; desktop</h3>
+      <p>Salik Desktop este construit pe labwc, Waybar, foot, NetworkManager și PipeWire. Deschideți un terminal cu <kbd>Alt</kbd> + <kbd>T</kbd>.</p>
+      <figure class="compare-shot">
+        <picture>
+          <img src="../../art/os/terminal.png" width="1280" height="800" loading="lazy" decoding="async" alt="Fereastra terminalului foot plutind peste browserul Murshid pe desktopul Murshid OS.">
+        </picture>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="carries" id="inside" aria-labelledby="inside-title">
+  <header class="section-head">
+    <p class="eyebrow">Ce vine cu el</p>
+    <h2 id="inside-title">Imagine mică.<br><em>Kit complet de dezvoltare.</em></h2>
+    <p>Murshid OS este orientat astăzi. Este făcut pentru dezvoltatori mai întâi și este construit să crească.</p>
+  </header>
+
+  <div class="cards">
+    <article class="card">
+      <p class="num">01 · Desktop</p>
+      <h3>Salik Desktop</h3>
+      <p class="card-text">Un desktop Wayland calm: ferestre labwc, bara superioară Waybar, terminal foot, NetworkManager, PipeWire. <em>Sālik</em> înseamnă călătorul pe drum — Murshid arată calea.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">02 · Browser · core</p>
+      <h3>Murshid, deja deschis</h3>
+      <p class="card-text">Browserul este inima sistemului. Murshid umple desktopul cu Chromium și Blood Browser în interior, extensia WebBrain preinstalată, Spaces, file și Boosts la îndemână. WebBrain poate citi pagina din fața dvs. și poate răspunde cu planul dvs. de AI sau un model local.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">03 · Agent</p>
+      <h3>Hermes 1.1.2</h3>
+      <p class="card-text">Când alegeți AI-ul acestui computer cu un profil implicit neconfigurat, agenții noi moștenesc modelul selectat. Profilurile cu propriul furnizor își păstrează setările.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">04 · Coding</p>
+      <h3>Pi și Pi Web</h3>
+      <p class="card-text">Pi 1.12.0 și Pi Web 0.26.1 funcționează fără rețea. Amândoi împart profilul Companion, așa că Compass Light îi poate alimenta când planul permite.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">05 · Subscriptions &amp; voice</p>
+      <h3>Un singur loc pentru planuri și modele</h3>
+      <p class="card-text">WebBrain Companion conectează abonamentele AI existente și arată ce rămâne în fiecare săptămână. Adaugă și <strong>voice</strong>: vorbiți cu desktopul și lăsați Companion să deschidă aplicații, să tasteze și să acționeze pentru dvs.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">06 · Local &amp; offline</p>
+      <h3>Descărcați un model, lucrați offline</h3>
+      <p class="card-text">Alegeți un model local potrivit pentru mașina dvs., cum ar fi <bdi>Bonsai 2 27B</bdi>, din Companion și instalați-l în câteva clicuri. Apoi întrebați, rezumați și codificați fără niciun acces la rețea. Într-o sesiune live, opriți numai după ce salvați munca în altă parte.</p>
+    </article>
+  </div>
+</section>
+
+<section class="band-dark" aria-labelledby="safe-title">
+  <header class="section-head">
+    <p class="eyebrow gold">De ce minimal</p>
+    <h2 id="safe-title">Mai puțin cod.<br><em>Mai puține locuri de ascuns.</em></h2>
+    <p>Chiar și glibc are bug-uri — <a href="https://glibchit.com/" rel="noopener">glibchit.com</a> colectează unele dintre ele ca memento. Fiecare pachet, serviciu și fișier salvat este o linie în plus la care un atacator poate ajunge. Așa că Murshid OS păstrează doar ce are nevoie un dezvoltator pentru a deschide un browser și a începe munca.</p>
+  </header>
+
+  <div class="os-map" role="img" aria-label="Diagramă: imaginea live este SquashFS doar-în-citire, modificările ajung într-un overlay RAM, iar oprirea aruncă overlay-ul, așa că sesiunea următoare pornește curată.">
+    <svg viewBox="0 0 960 250" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="os-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 10 5 0 10Z" fill="#d9ae55"/>
+        </marker>
+      </defs>
+      <rect class="os-box" x="12" y="34" width="272" height="132" rx="10"/>
+      <text class="os-kicker" x="32" y="66">DOAR-ÎN-CITIRE</text>
+      <text class="os-title" x="32" y="98">Imagine SquashFS</text>
+      <text class="os-text" x="32" y="126">Debian 13 base, browser,</text>
+      <text class="os-text" x="32" y="146">Hermes, Pi, Companion</text>
+
+      <rect class="os-box" x="344" y="34" width="272" height="132" rx="10"/>
+      <text class="os-kicker" x="364" y="66">TEMPORAR</text>
+      <text class="os-title" x="364" y="98">Overlay RAM</text>
+      <text class="os-text" x="364" y="126">Chats, cookies, keys,</text>
+      <text class="os-text" x="364" y="146">fișiere de proiect</text>
+
+      <rect class="os-box os-box-gold" x="676" y="34" width="272" height="132" rx="10"/>
+      <text class="os-kicker" x="696" y="66">OPRIRE</text>
+      <text class="os-title" x="696" y="98">Sesiune curată</text>
+      <text class="os-text" x="696" y="126">Overlay-ul a dispărut.</text>
+      <text class="os-text" x="696" y="146">Următorul boot pornește de la zero.</text>
+
+      <path class="os-arrow" d="M288 100H338" marker-end="url(#os-arrow)"/>
+      <path class="os-arrow" d="M620 100H670" marker-end="url(#os-arrow)"/>
+      <text class="os-foot" x="480" y="216" text-anchor="middle">Fără disc de sistem scriibil · Fără strat persistent · Fără swap sau hibernate</text>
+    </svg>
+  </div>
+
+  <ul class="os-measures">
+    <li><strong>Utilizator non-root.</strong> Autentificarea automată nu are drepturi de administrator.</li>
+    <li><strong>Browser sandboxat.</strong> Sandboxul Chromium și Bubblewrap pentru Blood rămân active.</li>
+    <li><strong>Doar local.</strong> Hermes și Companion ascultă pe <code>127.0.0.1</code> în interiorul mașinii.</li>
+    <li><strong>Fără elemente încorporate.</strong> Nu sunt foldere partajate, clipboard partajat, chei sau conturi încorporate.</li>
+  </ul>
+
+  <header class="section-head os-keys-head">
+    <p class="eyebrow gold">Memorie musculară</p>
+    <h2 id="keys-title">Tastele <em>necesare.</em></h2>
+  </header>
+
+  <div class="shortcut-wrap">
+    <table class="kv-table">
+      <thead>
+        <tr>
+          <th>Action</th>
+          <th>Keys</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Deschideți Hermes</td>
+          <td><kbd>Alt</kbd> + <kbd>H</kbd></td>
+          <td>Puteți alege și <strong>Hermes</strong> din bara superioară.</td>
+        </tr>
+        <tr>
+          <td>Deschideți terminalul</td>
+          <td><kbd>Alt</kbd> + <kbd>T</kbd></td>
+          <td>Restaurati un terminal redus de la icona lui din bara superioară.</td>
+        </tr>
+        <tr>
+          <td>Fereastră nouă de browser</td>
+          <td><kbd>Ctrl</kbd> + <kbd>N</kbd></td>
+          <td>Ferestrele suplimentare se mișcă, se reduc și se închid ca ferestre normale.</td>
+        </tr>
+        <tr>
+          <td>Afișați desktopul</td>
+          <td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>B</kbd></td>
+          <td>Puteți face clic dreapta și pe <strong>Murshid OS</strong> în stânga sus.</td>
+        </tr>
+        <tr>
+          <td>Deschideți Pi Web</td>
+          <td><kbd>Alt</kbd> + <kbd>P</kbd></td>
+          <td>Deschide spațiul de lucru de codificare într-o filă de browser.</td>
+        </tr>
+        <tr>
+          <td>Deschideți fișierele</td>
+          <td><kbd>Super</kbd> + <kbd>E</kbd></td>
+          <td>Deschide folderul dvs. de acasă în Thunar.</td>
+        </tr>
+        <tr>
+          <td>Schimbați aspectul tastaturii</td>
+          <td><kbd>Super</kbd> + <kbd>Space</kbd></td>
+          <td>Ciclați prin aspectele pe care le-ați folosit. Alegeți mai multe din bara superioară.</td>
+        </tr>
+        <tr>
+          <td>Afișați scurtăturile</td>
+          <td><kbd>Super</kbd> + <kbd>K</kbd></td>
+          <td>Apăsați Esc pentru a închide ghidul. Super este tasta Windows pe majoritatea tastaturilor PC.</td>
+        </tr>
+        <tr>
+          <td>Schimbați profilul agentului</td>
+          <td>Companion menu</td>
+          <td>Faceți clic stânga pe icona roz Companion, apoi alegeți un profil sub <strong>Hermes agents</strong>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="honest-grid" aria-label="Built for developers">
+  <article class="honest-box">
+    <h3>Instalați pe un PC x64</h3>
+    <p>Faceți backup la discul țintă. Porniți de pe stickul USB și alegeți <strong>Install Murshid OS to disk</strong> în Welcome. Verificați modelul și capacitatea discului înainte de confirmare. <strong>Erase disk șterge toate datele de pe acel disc.</strong></p>
+  </article>
+  <article class="honest-box">
+    <h3>Deschiderea de următorul</h3>
+    <p>Sunt planificate mai mulți agenți pentru dezvoltatori și suport OpenClaw. Obiectivul este un sistem live mic în care alegeți proprii agenți fără a purta restul unei distribuții de desktop.</p>
+  </article>
+  <article class="honest-box">
+    <h3>Contribuiți</h3>
+    <p>Parcurgeți <a href="https://github.com/murshid-one/os/tree/v0.2.3">codul sursă 0.2.3</a> sau <a href="https://github.com/murshid-one/os/issues">raportați o problemă pe GitHub</a>.</p>
+  </article>
+  <article class="honest-box">
+    <h3>Două arhitecturi</h3>
+    <p>Alegeți amd64 pentru PC-urile cu Intel și AMD sau ARM64 pentru Apple Silicon și alte mașini virtuale ARM. Puteți construi ambele local cu Docker.</p>
+  </article>
+  <article class="honest-box">
+    <h3>Limite oneste</h3>
+    <p>Instalatorul x64 este experimental și folosește ext4 necriptat. Secure Boot și boot dual nu au fost testate. Fișierele și autentificările din sesiunea live nu se transferă în sistemul instalat.</p>
+  </article>
+  <article class="honest-box">
+    <h3>Încercați-l</h3>
+    <p><a href="#download">Descărcați o imagine live sau un pachet UTM →</a></p>
+    <p><a href="../#get">Get the Murshid browser for macOS, Windows or Linux →</a></p>
+  </article>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-mark" aria-hidden="true"><span class="arabic" lang="ar">مرشد</span></div>
+  <div class="footer-row">
+    <a class="brand" href="../"><img src="../../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
+    <nav aria-label="Footer">
+      <a href="../">Home</a>
+      <a href="../arc/">Pentru utilizatorii de Arc</a>
+      <a href="../docs/">Docs &amp; MCP</a>
+      <a href="https://github.com/murshid-one/os" lang="en">Murshid OS pe GitHub</a>
+      <a href="https://webbrain.one" lang="en">WebBrain</a>
+      <a href="https://webbrain.one/privacy">Privacy</a>
+    </nav>
+    <p>GPL-3.0-or-later · Un Linux live minimal cu Murshid, Hermes, Pi și Companion · Hermes (Nous Research) și Pi sunt proiecte terțe separate. Murshid OS nu este afiliat cu ele.</p>
+  </div>
+</footer>
+
+<script src="../../site.js" defer></script>
+</body>
+</html>

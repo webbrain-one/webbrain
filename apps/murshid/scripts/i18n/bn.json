@@ -1098,6 +1098,542 @@
     "docs.keys.r7": {
       "en": "Reopen last closed tab",
       "bn": "শেষ বন্ধ করা ট্যাব পুনরায় খুলুন"
+    },
+    "os.meta.title": {
+      "en": "Murshid OS — a minimal live Linux with Murshid, Hermes and Pi",
+      "bn": "Murshid OS — Murshid, Hermes এবং Pi সহ একটি ন্যূনতম live Linux"
+    },
+    "os.meta.description": {
+      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "bn": "USB থেকে অথবা UTM এ Murshid OS 0.2.3 চেষ্টা করুন। Hermes এবং Pi Web এর জন্য একটি মডেল অথবা সাবস্ক্রিপশন বেছে নিন, অথবা Intel অথবা AMD PC তে ডেভেলপার প্রিভিউ ইনস্টল করুন।"
+    },
+    "os.meta.og.title": {
+      "en": "Murshid OS — a minimal live Linux that boots into the guide",
+      "bn": "Murshid OS — পথপ্রদর্শকের দিকে সরাসরি বুট করা একটি ন্যূনতম live Linux"
+    },
+    "os.meta.og.description": {
+      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "bn": "USB থেকে অথবা UTM এ Murshid OS 0.2.3 চেষ্টা করুন। Hermes এবং Pi Web এর জন্য একটি মডেল অথবা সাবস্ক্রিপশন বেছে নিন, অথবা Intel অথবা AMD PC তে ডেভেলপার প্রিভিউ ইনস্টল করুন।"
+    },
+    "os.nav.badge.title": {
+      "en": "Murshid OS is a development preview",
+      "bn": "Murshid OS একটি ডেভেলপমেন্ট প্রিভিউ"
+    },
+    "os.nav.badge": {
+      "en": "OS 0.2.3",
+      "bn": "OS 0.2.3"
+    },
+    "os.nav.github": {
+      "en": "Murshid OS on GitHub",
+      "bn": "GitHub এ Murshid OS"
+    },
+    "os.nav.get": {
+      "en": "Get Murshid OS",
+      "bn": "Murshid OS নিন"
+    },
+    "os.hero.eyebrow": {
+      "en": "Murshid OS 0.2.3 · live image",
+      "bn": "Murshid OS 0.2.3 · live image"
+    },
+    "os.hero.title": {
+      "en": "A minimal Linux that boots straight into <em>the guide.</em>",
+      "bn": "একটি ন্যূনতম Linux, যা সরাসরি <em>পথপ্রদর্শকের দিকে বুট করে।</em>"
+    },
+    "os.hero.lede": {
+      "en": "Murshid OS opens the <strong>Murshid browser</strong> on <strong>Salik Desktop</strong>. Choose a language, set your keyboard and connect <strong>Hermes</strong> and <strong>Pi Web</strong> to your AI plan or a local model through <strong>WebBrain Companion</strong>.",
+      "bn": "Murshid OS <strong>Salik Desktop</strong> এ <strong>Murshid ব্রাউজার</strong> খোলে। ভাষা বেছে নিন, আপনার কীবোর্ড সেট করুন এবং <strong>WebBrain Companion</strong> এর মাধ্যমে <strong>Hermes</strong> এবং <strong>Pi Web</strong> কে আপনার AI পরিকল্পনা অথবা একটি Local মডেলের সাথে সংযুক্ত করুন।"
+    },
+    "os.hero.download": {
+      "en": "Download Murshid OS",
+      "bn": "Murshid OS ডাউনলোড করুন"
+    },
+    "os.hero.inside": {
+      "en": "What is inside",
+      "bn": "ভেতরে কী আছে"
+    },
+    "os.hero.alt": {
+      "en": "Murshid OS: the Salik Desktop top bar and the Murshid browser on the Wikipedia Mevlevi Order article, with Blood and 72% plan usage in the toolbar and a WebBrain summary panel beside the page.",
+      "bn": "Murshid OS: Salik Desktop এর টপ বার এবং Wikipedia এর Mevlevi Order নিবন্ধে Murshid ব্রাউজার, টুলবারে Blood এবং 72% পরিকল্পনা ব্যবহার, এবং পৃষ্ঠার পাশে একটি WebBrain সারাংশ প্যানেল।"
+    },
+    "os.hero.caption": {
+      "en": "Wikipedia in Murshid, WebBrain beside the page",
+      "bn": "Murshid এ Wikipedia, পৃষ্ঠার পাশে WebBrain"
+    },
+    "os.download.eyebrow": {
+      "en": "Murshid OS 0.2.3 · developer preview",
+      "bn": "Murshid OS 0.2.3 · ডেভেলপার প্রিভিউ"
+    },
+    "os.download.title": {
+      "en": "Download <em>Murshid OS.</em>",
+      "bn": "<em>Murshid OS</em> ডাউনলোড করুন।"
+    },
+    "os.download.lede": {
+      "en": "Try it from USB or in a virtual machine. Live sessions keep changes in memory, so save your work elsewhere before shutdown. On an Intel or AMD PC, you can also install to disk.",
+      "bn": "USB থেকে অথবা একটি ভার্চুয়াল মেশিনে চেষ্টা করুন। Live সেশনে পরিবর্তন মেমরিতে থাকে, তাই শাটডাউনের আগে আপনার কাজ অন্য কোথাও সংরক্ষণ করুন। Intel অথবা AMD PC তে আপনি ডিস্কে ইনস্টলও করতে পারেন।"
+    },
+    "os.platform.x86.title": {
+      "en": "Intel &amp; AMD",
+      "bn": "Intel &amp; AMD"
+    },
+    "os.platform.x86.text": {
+      "en": "Write the ISO to a USB drive and boot from it. This erases the USB drive.",
+      "bn": "ISO টি একটি USB ড্রাইভে লিখুন এবং সেখান থেকে বুট করুন। এটি USB ড্রাইভ মুছে ফেলে।"
+    },
+    "os.platform.x86.button": {
+      "en": "PC ISO · 1.66 GB",
+      "bn": "PC ISO · 1.66 GB"
+    },
+    "os.platform.x86.fine": {
+      "en": "For a live session, choose Fast USB boot. If it fails, try Compatibility mode.",
+      "bn": "Live সেশনের জন্য Fast USB boot বেছে নিন। যদি তা ব্যর্থ হয়, Compatibility mode চেষ্টা করুন।"
+    },
+    "os.platform.x86.utm": {
+      "en": "UTM for x86-64 · 1.66 GB",
+      "bn": "x86-64 এর জন্য UTM · 1.66 GB"
+    },
+    "os.platform.arm.title": {
+      "en": "Apple Silicon",
+      "bn": "Apple Silicon"
+    },
+    "os.platform.arm.text": {
+      "en": "On an M-series Mac, unzip the file and open it in <a href=\"https://mac.getutm.app/\">UTM</a>.",
+      "bn": "M-সিরিজ Mac এ, ফাইলটি আনজিপ করুন এবং <a href=\"https://mac.getutm.app/\">UTM</a> এ খুলুন।"
+    },
+    "os.platform.arm.button": {
+      "en": "UTM Fast · 1.21 GB",
+      "bn": "UTM Fast · 1.21 GB"
+    },
+    "os.platform.arm.fine": {
+      "en": "The Fast image boots straight into Linux with 6 GB of memory allocated to the virtual machine.",
+      "bn": "Fast image সরাসরি Linux এ বুট হয়, ভার্চুয়াল মেশিনে 6 GB মেমরি বরাদ্দ করা হয়েছে।"
+    },
+    "os.platform.uefi.title": {
+      "en": "ARM64 UEFI",
+      "bn": "ARM64 UEFI"
+    },
+    "os.platform.uefi.text": {
+      "en": "Boot a virtual machine from the ISO with UEFI enabled.",
+      "bn": "UEFI সক্রিয় করে ISO থেকে একটি ভার্চুয়াল মেশিন বুট করুন।"
+    },
+    "os.platform.uefi.button": {
+      "en": "ARM64 ISO · 1.26 GB",
+      "bn": "ARM64 ISO · 1.26 GB"
+    },
+    "os.platform.uefi.fine": {
+      "en": "For UTM, you can also download a virtual machine with this ISO already attached.",
+      "bn": "UTM এর জন্য, এই ISO ইতিমধ্যে সংযুক্ত একটি ভার্চুয়াল মেশিনও ডাউনলোড করতে পারেন।"
+    },
+    "os.platform.uefi.utm": {
+      "en": "UTM for ARM64 UEFI · 1.26 GB",
+      "bn": "ARM64 UEFI এর জন্য UTM · 1.26 GB"
+    },
+    "os.checksums": {
+      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Release notes and downloads on GitHub</a>",
+      "bn": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">GitHub এ রিলিজ নোট ও ডাউনলোড</a>"
+    },
+    "os.look.eyebrow": {
+      "en": "A look inside",
+      "bn": "ভেতরে একটি ঝলক"
+    },
+    "os.look.title": {
+      "en": "One session.<br><em>Four tools, one window.</em>",
+      "bn": "একটি সেশন।<br><em>চারটি টুল, একটি উইন্ডো।</em>"
+    },
+    "os.look.lede": {
+      "en": "Welcome opens first. Set up your AI here or skip straight to browsing. Click <strong>Murshid OS</strong> in the top left to reopen Welcome in a new tab.",
+      "bn": "প্রথমে Welcome খোলে। এখানে আপনার AI সেট আপ করুন অথবা সরাসরি ব্রাউজিংয়ে যান। উপরে বামে <strong>Murshid OS</strong> এ ক্লিক করে একটি নতুন ট্যাবে Welcome আবার খুলুন।"
+    },
+    "os.card.hermes.title": {
+      "en": "Hermes agent",
+      "bn": "Hermes agent"
+    },
+    "os.card.hermes.text": {
+      "en": "Open <strong>Hermes</strong> on the top bar. Choose <strong>Use this computer’s AI</strong> or sign in to Hermes. Switch agents in the same tab.",
+      "bn": "টপ বারে <strong>Hermes</strong> খুলুন। <strong>Use this computer’s AI</strong> বেছে নিন অথবা Hermes এ সাইন ইন করুন। একই ট্যাবে agent বদলান।"
+    },
+    "os.card.hermes.alt": {
+      "en": "Hermes workspace inside the Murshid browser: the Dev Team group thread with Researcher, Builder and Reviewer at work, next to the bots list.",
+      "bn": "Murshid ব্রাউজারের ভেতরে Hermes workspace: Researcher, Builder এবং Reviewer কাজ করছে এমন Dev Team গ্রুপ থ্রেড, পাশে bots তালিকা।"
+    },
+    "os.card.pi.title": {
+      "en": "Pi &amp; Pi Web",
+      "bn": "Pi &amp; Pi Web"
+    },
+    "os.card.pi.text": {
+      "en": "Pi 1.12.0 and Pi Web 0.26.1 come preinstalled. Run <code>pi</code> in the terminal or click <strong>Pi Web</strong> on the top bar. Open project folders in Thunar.",
+      "bn": "Pi 1.12.0 এবং Pi Web 0.26.1 পূর্ব-ইনস্টল করা থাকে। টার্মিনালে <code>pi</code> চালান অথবা টপ বারে <strong>Pi Web</strong> এ ক্লিক করুন। Thunar এ প্রকল্প ফোল্ডার খুলুন।"
+    },
+    "os.card.pi.alt": {
+      "en": "Pi Web open in a Murshid tab on Murshid OS, showing the Get Started screen with a starter project, an empty project and Open folder.",
+      "bn": "Murshid OS এ একটি Murshid ট্যাবে খোলা Pi Web, Get Started স্ক্রিন দেখাচ্ছে যাতে একটি স্টার্টার প্রকল্প, একটি খালি প্রকল্প এবং Open folder আছে।"
+    },
+    "os.card.compass.title": {
+      "en": "WebBrain Companion",
+      "bn": "WebBrain Companion"
+    },
+    "os.card.compass.text": {
+      "en": "Connect existing AI plans, see weekly usage, and attach a Compass plan to this session. Local models install with a few clicks.",
+      "bn": "বিদ্যমান AI পরিকল্পনা সংযুক্ত করুন, সাপ্তাহিক ব্যবহার দেখুন, এবং এই সেশনে একটি Compass পরিকল্পনা যুক্ত করুন। Local মডেল কয়েকটি ক্লিকে ইনস্টল হয়।"
+    },
+    "os.card.compass.alt": {
+      "en": "WebBrain Companion panel with the WebBrain Compass sign-in dialog, plan name, weekly usage and left quota.",
+      "bn": "WebBrain Compass সাইন-ইন সংলাপ, পরিকল্পনার নাম, সাপ্তাহিক ব্যবহার এবং বাকি কোটা সহ WebBrain Companion প্যানেল।"
+    },
+    "os.card.terminal.title": {
+      "en": "Terminal &amp; desktop",
+      "bn": "টার্মিনাল &amp; ডেস্কটপ"
+    },
+    "os.card.terminal.text": {
+      "en": "Salik Desktop is built on labwc, Waybar, foot, NetworkManager and PipeWire. Open a terminal with <kbd>Alt</kbd> + <kbd>T</kbd>.",
+      "bn": "Salik Desktop labwc, Waybar, foot, NetworkManager এবং PipeWire এর উপর নির্মিত। <kbd>Alt</kbd> + <kbd>T</kbd> দিয়ে টার্মিনাল খুলুন।"
+    },
+    "os.card.terminal.alt": {
+      "en": "The foot terminal window floating over the Murshid browser on the Murshid OS desktop.",
+      "bn": "Murshid OS ডেস্কটপে Murshid ব্রাউজারের উপর ভাসমান foot টার্মিনাল উইন্ডো।"
+    },
+    "os.inside.eyebrow": {
+      "en": "What comes with it",
+      "bn": "সাথে কী আসে"
+    },
+    "os.inside.title": {
+      "en": "Small image.<br><em>Full developer kit.</em>",
+      "bn": "ছোট image।<br><em>সম্পূর্ণ ডেভেলপার কিট।</em>"
+    },
+    "os.inside.lede": {
+      "en": "Murshid OS is opinionated today. It is made for developers first, and it is built to grow.",
+      "bn": "Murshid OS আজ মতামতপ্রবণ। এটি প্রথমে ডেভেলপারদের জন্য তৈরি, এবং এটি বেড়ে ওঠার জন্য নির্মিত।"
+    },
+    "os.inside.01.num": {
+      "en": "01 · Desktop",
+      "bn": "01 · ডেস্কটপ"
+    },
+    "os.inside.01.title": {
+      "en": "Salik Desktop",
+      "bn": "Salik Desktop"
+    },
+    "os.inside.01.text": {
+      "en": "A calm Wayland desktop: labwc windows, Waybar top bar, foot terminal, NetworkManager, PipeWire. <em>Sālik</em> means the traveler on the path — the Murshid shows the way.",
+      "bn": "একটি শান্ত Wayland ডেস্কটপ: labwc উইন্ডো, Waybar টপ বার, foot টার্মিনাল, NetworkManager, PipeWire। <em>Sālik</em> অর্থ পথের উপর যাত্রী — Murshid পথ দেখায়।"
+    },
+    "os.inside.02.num": {
+      "en": "02 · Browser · core",
+      "bn": "02 · ব্রাউজার · মূল"
+    },
+    "os.inside.02.title": {
+      "en": "Murshid, already open",
+      "bn": "Murshid, ইতিমধ্যে খোলা"
+    },
+    "os.inside.02.text": {
+      "en": "The browser is the heart of the system. Murshid fills the desktop with Chromium and Blood Browser inside, the WebBrain extension preinstalled, Spaces, tabs and Boosts at hand. WebBrain can read the page in front of you and answer with your own AI plan or a local model.",
+      "bn": "ব্রাউজারই সিস্টেমের হৃৎপিণ্ড। Murshid ভেতরে Chromium এবং Blood Browser সহ ডেস্কটপ ভরিয়ে দেয়, WebBrain extension পূর্ব-ইনস্টল করা, Spaces, ট্যাব এবং Boosts হাতের কাছে। WebBrain আপনার সামনের পৃষ্ঠা পড়তে পারে এবং আপনার নিজের AI পরিকল্পনা অথবা একটি Local মডেল দিয়ে উত্তর দিতে পারে।"
+    },
+    "os.inside.03.num": {
+      "en": "03 · Agent",
+      "bn": "03 · Agent"
+    },
+    "os.inside.03.title": {
+      "en": "Hermes 1.1.2",
+      "bn": "Hermes 1.1.2"
+    },
+    "os.inside.03.text": {
+      "en": "When you choose this computer’s AI with an unconfigured default profile, new agents inherit the selected model. Profiles with their own provider keep their settings.",
+      "bn": "আপনি যখন অসংকল্পিত ডিফল্ট প্রোফাইলের সাথে এই কম্পিউটারের AI বেছে নেন, নতুন agent বেছে নেওয়া মডেল উত্তরাধিকার সূত্রে পায়। নিজস্ব provider থাকা প্রোফাইল তাদের সেটিংস ধরে রাখে।"
+    },
+    "os.inside.04.num": {
+      "en": "04 · Coding",
+      "bn": "04 · কোডিং"
+    },
+    "os.inside.04.title": {
+      "en": "Pi and Pi Web",
+      "bn": "Pi এবং Pi Web"
+    },
+    "os.inside.04.text": {
+      "en": "Pi 1.12.0 and Pi Web 0.26.1 work without a network. Both share the Companion profile, so Compass Light can power them when the plan allows it.",
+      "bn": "Pi 1.12.0 এবং Pi Web 0.26.1 নেটওয়ার্ক ছাড়াই কাজ করে। দুটিই Companion প্রোফাইল শেয়ার করে, তাই পরিকল্পনা অনুমতি দিলে Compass Light তাদের চালাতে পারে।"
+    },
+    "os.inside.05.num": {
+      "en": "05 · Subscriptions &amp; voice",
+      "bn": "05 · সাবস্ক্রিপশন &amp; ভয়েস"
+    },
+    "os.inside.05.title": {
+      "en": "One place for plans and models",
+      "bn": "পরিকল্পনা ও মডেলের জন্য একটি জায়গা"
+    },
+    "os.inside.05.text": {
+      "en": "WebBrain Companion connects your existing AI subscriptions and shows what is left each week. It also adds <strong>voice</strong>: talk to the desktop and let the Companion open apps, type and act for you.",
+      "bn": "WebBrain Companion আপনার বিদ্যমান AI সাবস্ক্রিপশন সংযুক্ত করে এবং প্রতি সপ্তাহে কতটুকু বাকি তা দেখায়। এটি <strong>ভয়েস</strong>ও যোগ করে: ডেস্কটপের সাথে কথা বলুন এবং Companion আপনার জন্য অ্যাপ খুলুক, টাইপ করুক এবং কাজ করুক।"
+    },
+    "os.inside.06.num": {
+      "en": "06 · Local &amp; offline",
+      "bn": "06 · Local &amp; offline"
+    },
+    "os.inside.06.title": {
+      "en": "Download a model, work offline",
+      "bn": "মডেল ডাউনলোড করুন, offline কাজ করুন"
+    },
+    "os.inside.06.text": {
+      "en": "Pick a local model that fits your machine, such as <bdi>Bonsai 2 27B</bdi>, from the Companion and install it with a few clicks. Then ask, summarize and code with no network at all. In a live session, shut down only after saving your work elsewhere.",
+      "bn": "Companion থেকে আপনার মেশিনের উপযুক্ত একটি Local মডেল বেছে নিন, যেমন <bdi>Bonsai 2 27B</bdi>, এবং কয়েকটি ক্লিকে ইনস্টল করুন। তারপর কোনো নেটওয়ার্ক ছাড়াই জিজ্ঞাসা করুন, সারাংশ করুন এবং কোড করুন। Live সেশনে, আপনার কাজ অন্য কোথাও সংরক্ষণের পরই শাটডাউন করুন।"
+    },
+    "os.safe.eyebrow": {
+      "en": "Why minimal",
+      "bn": "কেন ন্যূনতম"
+    },
+    "os.safe.title": {
+      "en": "Less code.<br><em>Fewer places to hide.</em>",
+      "bn": "কম কোড।<br><em>লুকানোর কম জায়গা।</em>"
+    },
+    "os.safe.lede": {
+      "en": "Even glibc has bugs — <a href=\"https://glibchit.com/\" rel=\"noopener\">glibchit.com</a> collects some of them as a reminder. Every package, service and saved file is one more line an attacker can reach. So Murshid OS keeps only what a developer needs to open a browser and start work.",
+      "bn": "glibc এরও বাগ আছে — <a href=\"https://glibchit.com/\" rel=\"noopener\">glibchit.com</a> কিছু সংগ্রহ করে স্মরণ রাখার জন্য। প্রতিটি প্যাকেজ, সেবা এবং সংরক্ষিত ফাইল আক্রমণকারীর পৌঁছানোর আরেকটি লাইন। তাই Murshid OS শুধু ব্রাউজার খুলতে এবং কাজ শুরু করতে ডেভেলপারকে যা দরকার তা রাখে।"
+    },
+    "os.map.label": {
+      "en": "Diagram: the live image is a read-only SquashFS, changes go to a RAM overlay, and power off discards the overlay so the next session starts clean.",
+      "bn": "ডায়াগ্রাম: live image একটি read-only SquashFS, পরিবর্তন RAM overlay তে যায়, এবং পাওয়ার অফ overlay বাতিল করে যাতে পরের সেশন পরিষ্কারভাবে শুরু হয়।"
+    },
+    "os.map.1.kicker": {
+      "en": "READ-ONLY",
+      "bn": "READ-ONLY"
+    },
+    "os.map.1.title": {
+      "en": "SquashFS image",
+      "bn": "SquashFS image"
+    },
+    "os.map.1.l1": {
+      "en": "Debian 13 base, browser,",
+      "bn": "Debian 13 বেস, ব্রাউজার,"
+    },
+    "os.map.1.l2": {
+      "en": "Hermes, Pi, Companion",
+      "bn": "Hermes, Pi, Companion"
+    },
+    "os.map.2.kicker": {
+      "en": "TEMPORARY",
+      "bn": "TEMPORARY"
+    },
+    "os.map.2.title": {
+      "en": "RAM overlay",
+      "bn": "RAM overlay"
+    },
+    "os.map.2.l1": {
+      "en": "Chats, cookies, keys,",
+      "bn": "চ্যাট, cookies, keys,"
+    },
+    "os.map.2.l2": {
+      "en": "project files",
+      "bn": "প্রকল্প ফাইল"
+    },
+    "os.map.3.kicker": {
+      "en": "POWER OFF",
+      "bn": "POWER OFF"
+    },
+    "os.map.3.title": {
+      "en": "Clean session",
+      "bn": "পরিষ্কার সেশন"
+    },
+    "os.map.3.l1": {
+      "en": "Overlay is gone.",
+      "bn": "Overlay চলে গেছে।"
+    },
+    "os.map.3.l2": {
+      "en": "Next boot starts fresh.",
+      "bn": "পরের বুট নতুনভাবে শুরু হয়।"
+    },
+    "os.map.foot": {
+      "en": "No writable system disk  ·  No persistent layer  ·  No swap or hibernate",
+      "bn": "লেখাযোগ্য সিস্টেম ডিস্ক নেই  ·  স্থায়ী স্তর নেই  ·  swap অথবা hibernate নেই"
+    },
+    "os.measures.1": {
+      "en": "<strong>Non-root user.</strong> Automatic login has no administrator rights.",
+      "bn": "<strong>Non-root user।</strong> স্বয়ংক্রিয় লগইনে কোনো প্রশাসক অধিকার নেই।"
+    },
+    "os.measures.2": {
+      "en": "<strong>Sandboxed browser.</strong> Chromium sandbox and Bubblewrap for Blood stay on.",
+      "bn": "<strong>Sandboxed browser।</strong> Chromium sandbox এবং Blood এর জন্য Bubblewrap চালু থাকে।"
+    },
+    "os.measures.3": {
+      "en": "<strong>Local only.</strong> Hermes and Companion listen on <code>127.0.0.1</code> inside the machine.",
+      "bn": "<strong>শুধু Local।</strong> Hermes এবং Companion মেশিনের ভেতরে <code>127.0.0.1</code> তে শোনে।"
+    },
+    "os.measures.4": {
+      "en": "<strong>No gems.</strong> No shared folders, no shared clipboard, no baked-in keys or accounts.",
+      "bn": "<strong>কোনো gems নেই।</strong> শেয়ার করা ফোল্ডার, শেয়ার করা clipboard, বেক করা keys অথবা অ্যাকাউন্ট নেই।"
+    },
+    "os.keys.eyebrow": {
+      "en": "Muscle memory",
+      "bn": "পেশী স্মৃতি"
+    },
+    "os.keys.title": {
+      "en": "The keys <em>you need.</em>",
+      "bn": "আপনার দরকারের <em>কীগুলো।</em>"
+    },
+    "os.keys.th.action": {
+      "en": "Action",
+      "bn": "অ্যাকশন"
+    },
+    "os.keys.th.keys": {
+      "en": "Keys",
+      "bn": "কী"
+    },
+    "os.keys.th.notes": {
+      "en": "Notes",
+      "bn": "নোট"
+    },
+    "os.keys.1.action": {
+      "en": "Open Hermes",
+      "bn": "Hermes খুলুন"
+    },
+    "os.keys.1.note": {
+      "en": "You can also select <strong>Hermes</strong> on the top bar.",
+      "bn": "আপনি টপ বারে <strong>Hermes</strong> ও বেছে নিতে পারেন।"
+    },
+    "os.keys.2.action": {
+      "en": "Open terminal",
+      "bn": "টার্মিনাল খুলুন"
+    },
+    "os.keys.2.note": {
+      "en": "Restore a minimized terminal from its icon on the top bar.",
+      "bn": "টপ বারের আইকন থেকে ছোট করা টার্মিনাল পুনরুদ্ধার করুন।"
+    },
+    "os.keys.3.action": {
+      "en": "New browser window",
+      "bn": "নতুন ব্রাউজার উইন্ডো"
+    },
+    "os.keys.3.note": {
+      "en": "Extra windows move, minimize and close like normal windows.",
+      "bn": "অতিরিক্ত উইন্ডো স্বাভাবিক উইন্ডোর মতো সরানো, ছোট করা এবং বন্ধ করা যায়।"
+    },
+    "os.keys.4.action": {
+      "en": "Show the desktop",
+      "bn": "ডেস্কটপ দেখান"
+    },
+    "os.keys.4.note": {
+      "en": "You can also right-click <strong>Murshid OS</strong> in the top left.",
+      "bn": "আপনি উপরে বামে <strong>Murshid OS</strong> এ ডান-ক্লিকও করতে পারেন।"
+    },
+    "os.keys.5.action": {
+      "en": "Open Pi Web",
+      "bn": "Pi Web খুলুন"
+    },
+    "os.keys.5.note": {
+      "en": "Opens the coding workspace in a browser tab.",
+      "bn": "ব্রাউজার ট্যাবে কোডিং workspace খোলে।"
+    },
+    "os.keys.6.action": {
+      "en": "Open files",
+      "bn": "ফাইল খুলুন"
+    },
+    "os.keys.6.note": {
+      "en": "Opens your home folder in Thunar.",
+      "bn": "Thunar এ আপনার হোম ফোল্ডার খোলে।"
+    },
+    "os.keys.7.action": {
+      "en": "Switch keyboard layout",
+      "bn": "কীবোর্ড লেআউট বদলান"
+    },
+    "os.keys.7.note": {
+      "en": "Cycles through layouts you have used. Choose more from the top bar.",
+      "bn": "আপনি যে লেআউটগুলো ব্যবহার করেছেন সেগুলোর মধ্যে ঘুরে। টপ বার থেকে আরও বেছে নিন।"
+    },
+    "os.keys.8.action": {
+      "en": "Show shortcuts",
+      "bn": "শর্টকাট দেখান"
+    },
+    "os.keys.8.note": {
+      "en": "Press Esc to close the guide. Super is the Windows key on most PC keyboards.",
+      "bn": "গাইড বন্ধ করতে Esc চাপুন। Super হলো বেশিরভাগ PC কীবোর্ডে Windows কী।"
+    },
+    "os.keys.9.action": {
+      "en": "Switch agent profile",
+      "bn": "agent প্রোফাইল বদলান"
+    },
+    "os.keys.9.keys": {
+      "en": "Companion menu",
+      "bn": "Companion মেনু"
+    },
+    "os.keys.9.note": {
+      "en": "Left-click the pink Companion icon, then pick a profile under <strong>Hermes agents</strong>.",
+      "bn": "গোলাপি Companion আইকনে বাম-ক্লিক করুন, তারপর <strong>Hermes agents</strong> এর অধীনে একটি প্রোফাইল বেছে নিন।"
+    },
+    "os.honest.1.title": {
+      "en": "Install on an x64 PC",
+      "bn": "x64 PC তে ইনস্টল করুন"
+    },
+    "os.honest.1.text": {
+      "en": "Back up the target disk. Boot the USB drive and choose <strong>Install Murshid OS to disk</strong> on Welcome. Check the disk model and capacity before confirming. <strong>Erase disk deletes all data on that disk.</strong>",
+      "bn": "টার্গেট ডিস্কের ব্যাক আপ করুন। USB ড্রাইভ বুট করুন এবং Welcome তে <strong>Install Murshid OS to disk</strong> বেছে নিন। নিশ্চিত করার আগে ডিস্কের মডেল ও ধারণক্ষমতা যাচাই করুন। <strong>Erase disk সেই ডিস্কের সব তথ্য মুছে ফেলে।</strong>"
+    },
+    "os.honest.2.title": {
+      "en": "Opening up next",
+      "bn": "পরের দিকে খোলা হচ্ছে"
+    },
+    "os.honest.2.text": {
+      "en": "More developer agents and OpenClaw support are planned. The goal is a small live system where you pick your own agents without carrying the rest of a desktop distribution.",
+      "bn": "আরও ডেভেলপার agent এবং OpenClaw সাপোর্ট পরিকল্পনায় আছে। লক্ষ্য একটি ছোট live সিস্টেম যেখানে আপনি নিজের agent বেছে নিতে পারেন, ডেস্কটপ ডিস্ট্রিবিউশনের বাকি অংশ বহন না করে।"
+    },
+    "os.honest.3.title": {
+      "en": "Contribute",
+      "bn": "অংশ নিন"
+    },
+    "os.honest.3.text": {
+      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
+      "bn": "<a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 সোর্স কোড</a> ব্রাউজ করুন অথবা GitHub এ <a href=\"https://github.com/murshid-one/os/issues\">সমস্যা রিপোর্ট করুন</a>।"
+    },
+    "os.honest.4.title": {
+      "en": "Two architectures",
+      "bn": "দুটি আর্কিটেকচার"
+    },
+    "os.honest.4.text": {
+      "en": "Choose amd64 for Intel and AMD PCs or ARM64 for Apple Silicon and other ARM virtual machines. You can build both locally with Docker.",
+      "bn": "Intel এবং AMD PC এর জন্য amd64 অথবা Apple Silicon এবং অন্যান্য ARM ভার্চুয়াল মেশিনের জন্য ARM64 বেছে নিন। Docker দিয়ে দুটিই Local ভাবে বিল্ড করা যায়।"
+    },
+    "os.honest.5.title": {
+      "en": "Honest limits",
+      "bn": "সৎ সীমাবদ্ধতা"
+    },
+    "os.honest.5.text": {
+      "en": "The x64 installer is experimental and uses unencrypted ext4. Secure Boot and dual boot are untested. Live session files and sign-ins do not transfer to the installed system.",
+      "bn": "x64 ইনস্টলার পরীক্ষামূলক এবং অসংরক্ষিত ext4 ব্যবহার করে। Secure Boot এবং dual boot পরীক্ষা করা হয়নি। Live সেশনের ফাইল ও সাইন-ইন ইনস্টল করা সিস্টেমে স্থানান্তরিত হয় না।"
+    },
+    "os.honest.6.title": {
+      "en": "Try it",
+      "bn": "চেষ্টা করুন"
+    },
+    "os.honest.6.text": {
+      "en": "<a href=\"#download\">Download a live image or UTM bundle →</a>",
+      "bn": "<a href=\"#download\">live image অথবা UTM bundle ডাউনলোড করুন →</a>"
+    },
+    "os.footer.nav": {
+      "en": "Footer",
+      "bn": "ফুটার"
+    },
+    "os.footer.home": {
+      "en": "Home",
+      "bn": "হোম"
+    },
+    "os.footer.arc": {
+      "en": "For Arc users",
+      "bn": "Arc ব্যবহারকারীদের জন্য"
+    },
+    "os.footer.docs": {
+      "en": "Docs &amp; MCP",
+      "bn": "Docs &amp; MCP"
+    },
+    "os.footer.github": {
+      "en": "Murshid OS on GitHub",
+      "bn": "GitHub এ Murshid OS"
+    },
+    "os.footer.webbrain": {
+      "en": "WebBrain",
+      "bn": "WebBrain"
+    },
+    "os.footer.privacy": {
+      "en": "Privacy",
+      "bn": "গোপনীয়তা"
+    },
+    "os.footer.note": {
+      "en": "GPL-3.0-or-later · A minimal live Linux with Murshid, Hermes, Pi and Companion · Hermes (Nous Research) and Pi are separate third-party projects. Murshid OS is not affiliated with them.",
+      "bn": "GPL-3.0-or-later · Murshid, Hermes, Pi এবং Companion সহ একটি ন্যূনতম live Linux · Hermes (Nous Research) এবং Pi আলাদা তৃতীয়-পক্ষ প্রকল্প। Murshid OS তাদের সাথে সম্পর্কিত নয়।"
     }
   }
 }

@@ -1098,6 +1098,542 @@
     "docs.keys.r7": {
       "en": "Reopen last closed tab",
       "tl": "Buksan muli ang huling saradong tab"
+    },
+    "os.meta.title": {
+      "en": "Murshid OS — a minimal live Linux with Murshid, Hermes and Pi",
+      "tl": "Murshid OS — isang minimal live Linux na may Murshid, Hermes at Pi"
+    },
+    "os.meta.description": {
+      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "tl": "Subukan ang Murshid OS 0.2.3 mula sa USB o sa UTM. Piliin ang model o subscription para sa Hermes at Pi Web, o i-install ang developer preview sa PC na Intel o AMD."
+    },
+    "os.meta.og.title": {
+      "en": "Murshid OS — a minimal live Linux that boots into the guide",
+      "tl": "Murshid OS — isang minimal live Linux na nag-boot mismo sa gabay"
+    },
+    "os.meta.og.description": {
+      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "tl": "Subukan ang Murshid OS 0.2.3 mula sa USB o sa UTM. Piliin ang model o subscription para sa Hermes at Pi Web, o i-install ang developer preview sa PC na Intel o AMD."
+    },
+    "os.nav.badge.title": {
+      "en": "Murshid OS is a development preview",
+      "tl": "Ang Murshid OS ay development preview"
+    },
+    "os.nav.badge": {
+      "en": "OS 0.2.3",
+      "tl": "OS 0.2.3"
+    },
+    "os.nav.github": {
+      "en": "Murshid OS on GitHub",
+      "tl": "Murshid OS sa GitHub"
+    },
+    "os.nav.get": {
+      "en": "Get Murshid OS",
+      "tl": "Kuhanan ang Murshid OS"
+    },
+    "os.hero.eyebrow": {
+      "en": "Murshid OS 0.2.3 · live image",
+      "tl": "Murshid OS 0.2.3 · live image"
+    },
+    "os.hero.title": {
+      "en": "A minimal Linux that boots straight into <em>the guide.</em>",
+      "tl": "Isang minimal Linux na nag-boot mismo sa <em>gabay.</em>"
+    },
+    "os.hero.lede": {
+      "en": "Murshid OS opens the <strong>Murshid browser</strong> on <strong>Salik Desktop</strong>. Choose a language, set your keyboard and connect <strong>Hermes</strong> and <strong>Pi Web</strong> to your AI plan or a local model through <strong>WebBrain Companion</strong>.",
+      "tl": "Binubuksan ng Murshid OS ang <strong>Murshid browser</strong> sa <strong>Salik Desktop</strong>. Piliin ang wika, i-set ang iyong keyboard at ikonekta ang <strong>Hermes</strong> at <strong>Pi Web</strong> sa iyong AI plan o sa isang local model sa pamamagitan ng <strong>WebBrain Companion</strong>."
+    },
+    "os.hero.download": {
+      "en": "Download Murshid OS",
+      "tl": "I-download ang Murshid OS"
+    },
+    "os.hero.inside": {
+      "en": "What is inside",
+      "tl": "Ano ang nasa loob"
+    },
+    "os.hero.alt": {
+      "en": "Murshid OS: the Salik Desktop top bar and the Murshid browser on the Wikipedia Mevlevi Order article, with Blood and 72% plan usage in the toolbar and a WebBrain summary panel beside the page.",
+      "tl": "Murshid OS: ang Salik Desktop top bar at ang Murshid browser sa artikulo ng Wikipedia tungkol sa Mevlevi Order, na may Blood at 72% plan usage sa toolbar at isang WebBrain summary panel sa tabi ng page."
+    },
+    "os.hero.caption": {
+      "en": "Wikipedia in Murshid, WebBrain beside the page",
+      "tl": "Wikipedia sa Murshid, WebBrain sa tabi ng page"
+    },
+    "os.download.eyebrow": {
+      "en": "Murshid OS 0.2.3 · developer preview",
+      "tl": "Murshid OS 0.2.3 · developer preview"
+    },
+    "os.download.title": {
+      "en": "Download <em>Murshid OS.</em>",
+      "tl": "I-download ang <em>Murshid OS.</em>"
+    },
+    "os.download.lede": {
+      "en": "Try it from USB or in a virtual machine. Live sessions keep changes in memory, so save your work elsewhere before shutdown. On an Intel or AMD PC, you can also install to disk.",
+      "tl": "Subukan ito mula sa USB o sa virtual machine. Ang live session ay nagpapanatili ng mga pagbabago sa memorya, kaya i-save ang trabaho mo sa ibang lugar bago ang shutdown. Sa PC na Intel o AMD, maaari ka ring i-install sa disk."
+    },
+    "os.platform.x86.title": {
+      "en": "Intel &amp; AMD",
+      "tl": "Intel &amp; AMD"
+    },
+    "os.platform.x86.text": {
+      "en": "Write the ISO to a USB drive and boot from it. This erases the USB drive.",
+      "tl": "Isulat ang ISO sa USB drive at mag-boot mula doon. Ipapabura nito ang USB drive."
+    },
+    "os.platform.x86.button": {
+      "en": "PC ISO · 1.66 GB",
+      "tl": "PC ISO · 1.66 GB"
+    },
+    "os.platform.x86.fine": {
+      "en": "For a live session, choose Fast USB boot. If it fails, try Compatibility mode.",
+      "tl": "Para sa live session, piliin ang Fast USB boot. Kung mabigo ito, subukan ang Compatibility mode."
+    },
+    "os.platform.x86.utm": {
+      "en": "UTM for x86-64 · 1.66 GB",
+      "tl": "UTM para sa x86-64 · 1.66 GB"
+    },
+    "os.platform.arm.title": {
+      "en": "Apple Silicon",
+      "tl": "Apple Silicon"
+    },
+    "os.platform.arm.text": {
+      "en": "On an M-series Mac, unzip the file and open it in <a href=\"https://mac.getutm.app/\">UTM</a>.",
+      "tl": "Sa M-series na Mac, i-unzip ang file at buksan ito sa <a href=\"https://mac.getutm.app/\">UTM</a>."
+    },
+    "os.platform.arm.button": {
+      "en": "UTM Fast · 1.21 GB",
+      "tl": "UTM Fast · 1.21 GB"
+    },
+    "os.platform.arm.fine": {
+      "en": "The Fast image boots straight into Linux with 6 GB of memory allocated to the virtual machine.",
+      "tl": "Ang Fast image ay nag-boot mismo sa Linux na may 6 GB ng memorya na nakatalaga sa virtual machine."
+    },
+    "os.platform.uefi.title": {
+      "en": "ARM64 UEFI",
+      "tl": "ARM64 UEFI"
+    },
+    "os.platform.uefi.text": {
+      "en": "Boot a virtual machine from the ISO with UEFI enabled.",
+      "tl": "Mag-boot ng virtual machine mula sa ISO na may UEFI enabled."
+    },
+    "os.platform.uefi.button": {
+      "en": "ARM64 ISO · 1.26 GB",
+      "tl": "ARM64 ISO · 1.26 GB"
+    },
+    "os.platform.uefi.fine": {
+      "en": "For UTM, you can also download a virtual machine with this ISO already attached.",
+      "tl": "Para sa UTM, maaari ka ring mag-download ng virtual machine na may nakakabit na ang ISO na ito."
+    },
+    "os.platform.uefi.utm": {
+      "en": "UTM for ARM64 UEFI · 1.26 GB",
+      "tl": "UTM para sa ARM64 UEFI · 1.26 GB"
+    },
+    "os.checksums": {
+      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Release notes and downloads on GitHub</a>",
+      "tl": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Release notes at mga download sa GitHub</a>"
+    },
+    "os.look.eyebrow": {
+      "en": "A look inside",
+      "tl": "Isang pagtingin sa loob"
+    },
+    "os.look.title": {
+      "en": "One session.<br><em>Four tools, one window.</em>",
+      "tl": "Isang session.<br><em>Apat na tool, isang window.</em>"
+    },
+    "os.look.lede": {
+      "en": "Welcome opens first. Set up your AI here or skip straight to browsing. Click <strong>Murshid OS</strong> in the top left to reopen Welcome in a new tab.",
+      "tl": "Bubuksan muna ang Welcome. I-setup ang iyong AI dito o tumuloy mismo sa pag-browse. I-click ang <strong>Murshid OS</strong> sa kaliwang itaas para muling buksan ang Welcome sa bagong tab."
+    },
+    "os.card.hermes.title": {
+      "en": "Hermes agent",
+      "tl": "Hermes agent"
+    },
+    "os.card.hermes.text": {
+      "en": "Open <strong>Hermes</strong> on the top bar. Choose <strong>Use this computer’s AI</strong> or sign in to Hermes. Switch agents in the same tab.",
+      "tl": "Buksan ang <strong>Hermes</strong> sa top bar. Piliin ang <strong>Use this computer’s AI</strong> o mag-sign in sa Hermes. Palitan ang mga agent sa iisang tab."
+    },
+    "os.card.hermes.alt": {
+      "en": "Hermes workspace inside the Murshid browser: the Dev Team group thread with Researcher, Builder and Reviewer at work, next to the bots list.",
+      "tl": "Hermes workspace sa loob ng Murshid browser: ang Dev Team group thread na may Researcher, Builder at Reviewer na nagtatrabaho, sa tabi ng listahan ng bots."
+    },
+    "os.card.pi.title": {
+      "en": "Pi &amp; Pi Web",
+      "tl": "Pi &amp; Pi Web"
+    },
+    "os.card.pi.text": {
+      "en": "Pi 1.12.0 and Pi Web 0.26.1 come preinstalled. Run <code>pi</code> in the terminal or click <strong>Pi Web</strong> on the top bar. Open project folders in Thunar.",
+      "tl": "Kasama na ang Pi 1.12.0 at Pi Web 0.26.1. Patakbuhin ang <code>pi</code> sa terminal o i-click ang <strong>Pi Web</strong> sa top bar. Buksan ang mga project folder sa Thunar."
+    },
+    "os.card.pi.alt": {
+      "en": "Pi Web open in a Murshid tab on Murshid OS, showing the Get Started screen with a starter project, an empty project and Open folder.",
+      "tl": "Pi Web na bukas sa isang Murshid tab sa Murshid OS, na nagpapakita ng Get Started screen na may starter project, isang walang laman na project at Open folder."
+    },
+    "os.card.compass.title": {
+      "en": "WebBrain Companion",
+      "tl": "WebBrain Companion"
+    },
+    "os.card.compass.text": {
+      "en": "Connect existing AI plans, see weekly usage, and attach a Compass plan to this session. Local models install with a few clicks.",
+      "tl": "Ikonekta ang umiiral na AI plans, tingnan ang weekly usage, at ikabit ang isang Compass plan sa session na ito. Ang mga local model ay naka-install sa ilang click."
+    },
+    "os.card.compass.alt": {
+      "en": "WebBrain Companion panel with the WebBrain Compass sign-in dialog, plan name, weekly usage and left quota.",
+      "tl": "WebBrain Companion panel na may WebBrain Compass sign-in dialog, plan name, weekly usage at natirang quota."
+    },
+    "os.card.terminal.title": {
+      "en": "Terminal &amp; desktop",
+      "tl": "Terminal &amp; desktop"
+    },
+    "os.card.terminal.text": {
+      "en": "Salik Desktop is built on labwc, Waybar, foot, NetworkManager and PipeWire. Open a terminal with <kbd>Alt</kbd> + <kbd>T</kbd>.",
+      "tl": "Ang Salik Desktop ay batay sa labwc, Waybar, foot, NetworkManager at PipeWire. Buksan ang terminal gamit ang <kbd>Alt</kbd> + <kbd>T</kbd>."
+    },
+    "os.card.terminal.alt": {
+      "en": "The foot terminal window floating over the Murshid browser on the Murshid OS desktop.",
+      "tl": "Ang foot terminal window na lumulutang sa ibabaw ng Murshid browser sa desktop ng Murshid OS."
+    },
+    "os.inside.eyebrow": {
+      "en": "What comes with it",
+      "tl": "Ano ang kasama nito"
+    },
+    "os.inside.title": {
+      "en": "Small image.<br><em>Full developer kit.</em>",
+      "tl": "Maliit na image.<br><em>Buong developer kit.</em>"
+    },
+    "os.inside.lede": {
+      "en": "Murshid OS is opinionated today. It is made for developers first, and it is built to grow.",
+      "tl": "Ang Murshid OS ay may malinaw na direksyon ngayon. Ginawa ito para muna sa mga developer, at ginawa ito upang lumago."
+    },
+    "os.inside.01.num": {
+      "en": "01 · Desktop",
+      "tl": "01 · Desktop"
+    },
+    "os.inside.01.title": {
+      "en": "Salik Desktop",
+      "tl": "Salik Desktop"
+    },
+    "os.inside.01.text": {
+      "en": "A calm Wayland desktop: labwc windows, Waybar top bar, foot terminal, NetworkManager, PipeWire. <em>Sālik</em> means the traveler on the path — the Murshid shows the way.",
+      "tl": "Isang kalmadong Wayland desktop: labwc windows, Waybar top bar, foot terminal, NetworkManager, PipeWire. Ang <em>Sālik</em> ay nangangahulugang ang manlalakbay sa landas — ipinakikita ng Murshid ang daan."
+    },
+    "os.inside.02.num": {
+      "en": "02 · Browser · core",
+      "tl": "02 · Browser · core"
+    },
+    "os.inside.02.title": {
+      "en": "Murshid, already open",
+      "tl": "Murshid, bukas na"
+    },
+    "os.inside.02.text": {
+      "en": "The browser is the heart of the system. Murshid fills the desktop with Chromium and Blood Browser inside, the WebBrain extension preinstalled, Spaces, tabs and Boosts at hand. WebBrain can read the page in front of you and answer with your own AI plan or a local model.",
+      "tl": "Ang browser ang puso ng system. Ang Murshid ay nagpupuno sa desktop na may Chromium at Blood Browser sa loob, ang WebBrain extension na preinstalled, at Spaces, tabs at Boosts sa abot ng kamay. Nababasa ng WebBrain ang page na nasa harap mo at sumasagot gamit ang iyong sariling AI plan o isang local model."
+    },
+    "os.inside.03.num": {
+      "en": "03 · Agent",
+      "tl": "03 · Agent"
+    },
+    "os.inside.03.title": {
+      "en": "Hermes 1.1.2",
+      "tl": "Hermes 1.1.2"
+    },
+    "os.inside.03.text": {
+      "en": "When you choose this computer’s AI with an unconfigured default profile, new agents inherit the selected model. Profiles with their own provider keep their settings.",
+      "tl": "Kapag pipiliin mo ang AI ng computer na ito na may hindi pa nakakonfigure na default profile, ang mga bagong agent ay magmamana ng napiling model. Ang mga profile na may sariling provider ay nagpapanatili ng kanilang settings."
+    },
+    "os.inside.04.num": {
+      "en": "04 · Coding",
+      "tl": "04 · Coding"
+    },
+    "os.inside.04.title": {
+      "en": "Pi and Pi Web",
+      "tl": "Pi at Pi Web"
+    },
+    "os.inside.04.text": {
+      "en": "Pi 1.12.0 and Pi Web 0.26.1 work without a network. Both share the Companion profile, so Compass Light can power them when the plan allows it.",
+      "tl": "Gumagana ang Pi 1.12.0 at Pi Web 0.26.1 nang walang network. Magkakabahagi sila ng Companion profile, kaya ang Compass Light ay makakapagpapatakbo sa kanila kapag pinahihintulot ng plan."
+    },
+    "os.inside.05.num": {
+      "en": "05 · Subscriptions &amp; voice",
+      "tl": "05 · Subscriptions &amp; voice"
+    },
+    "os.inside.05.title": {
+      "en": "One place for plans and models",
+      "tl": "Isang lugar para sa mga plan at model"
+    },
+    "os.inside.05.text": {
+      "en": "WebBrain Companion connects your existing AI subscriptions and shows what is left each week. It also adds <strong>voice</strong>: talk to the desktop and let the Companion open apps, type and act for you.",
+      "tl": "Dinadugtong ng WebBrain Companion ang iyong umiiral na AI subscriptions at ipinapakita kung magkano pa ang natitira bawat linggo. Nagdadagdag din ito ng <strong>voice</strong>: makipag-usap sa desktop at hayaang buksan ng Companion ang mga app, mag-type at kumilos para sa iyo."
+    },
+    "os.inside.06.num": {
+      "en": "06 · Local &amp; offline",
+      "tl": "06 · Local &amp; offline"
+    },
+    "os.inside.06.title": {
+      "en": "Download a model, work offline",
+      "tl": "I-download ang model, magtrabaho nang offline"
+    },
+    "os.inside.06.text": {
+      "en": "Pick a local model that fits your machine, such as <bdi>Bonsai 2 27B</bdi>, from the Companion and install it with a few clicks. Then ask, summarize and code with no network at all. In a live session, shut down only after saving your work elsewhere.",
+      "tl": "Piliin ang local model na bagay sa iyong machine, tulad ng <bdi>Bonsai 2 27B</bdi>, mula sa Companion at i-install ito sa ilang click. Pagkatapos ay magtanong, magbuod at mag-code nang walang network. Sa live session, mag-shutdown lamang pagkatapos i-save ang trabaho mo sa ibang lugar."
+    },
+    "os.safe.eyebrow": {
+      "en": "Why minimal",
+      "tl": "Bakit minimal"
+    },
+    "os.safe.title": {
+      "en": "Less code.<br><em>Fewer places to hide.</em>",
+      "tl": "Mas kaunting code.<br><em>Mas kaunting lugar upang tago.</em>"
+    },
+    "os.safe.lede": {
+      "en": "Even glibc has bugs — <a href=\"https://glibchit.com/\" rel=\"noopener\">glibchit.com</a> collects some of them as a reminder. Every package, service and saved file is one more line an attacker can reach. So Murshid OS keeps only what a developer needs to open a browser and start work.",
+      "tl": "Kahit ang glibc ay may mga bug — ang <a href=\"https://glibchit.com/\" rel=\"noopener\">glibchit.com</a> ay nagtitipon ng ilan bilang paalala. Bawat package, service at saved file ay isang linyang mapapaabot ng attacker. Kaya ang Murshid OS ay nagpapanatili lamang ng kailangan ng developer upang buksan ang browser at magsimulang magtrabaho."
+    },
+    "os.map.label": {
+      "en": "Diagram: the live image is a read-only SquashFS, changes go to a RAM overlay, and power off discards the overlay so the next session starts clean.",
+      "tl": "Diagram: ang live image ay read-only SquashFS, ang mga pagbabago ay napupunta sa RAM overlay, at ang power off ay nagtatanggal ng overlay kaya ang susunod na session ay nagsisimula nang malinis."
+    },
+    "os.map.1.kicker": {
+      "en": "READ-ONLY",
+      "tl": "READ-ONLY"
+    },
+    "os.map.1.title": {
+      "en": "SquashFS image",
+      "tl": "SquashFS image"
+    },
+    "os.map.1.l1": {
+      "en": "Debian 13 base, browser,",
+      "tl": "Debian 13 base, browser,"
+    },
+    "os.map.1.l2": {
+      "en": "Hermes, Pi, Companion",
+      "tl": "Hermes, Pi, Companion"
+    },
+    "os.map.2.kicker": {
+      "en": "TEMPORARY",
+      "tl": "TEMPORARY"
+    },
+    "os.map.2.title": {
+      "en": "RAM overlay",
+      "tl": "RAM overlay"
+    },
+    "os.map.2.l1": {
+      "en": "Chats, cookies, keys,",
+      "tl": "Chats, cookies, keys,"
+    },
+    "os.map.2.l2": {
+      "en": "project files",
+      "tl": "project files"
+    },
+    "os.map.3.kicker": {
+      "en": "POWER OFF",
+      "tl": "POWER OFF"
+    },
+    "os.map.3.title": {
+      "en": "Clean session",
+      "tl": "Clean session"
+    },
+    "os.map.3.l1": {
+      "en": "Overlay is gone.",
+      "tl": "Naalis na ang overlay."
+    },
+    "os.map.3.l2": {
+      "en": "Next boot starts fresh.",
+      "tl": "Ang susunod na boot ay nagsisimula nang bago."
+    },
+    "os.map.foot": {
+      "en": "No writable system disk  ·  No persistent layer  ·  No swap or hibernate",
+      "tl": "Walang writable system disk  ·  Walang persistent layer  ·  Walang swap o hibernate"
+    },
+    "os.measures.1": {
+      "en": "<strong>Non-root user.</strong> Automatic login has no administrator rights.",
+      "tl": "<strong>Non-root user.</strong> Ang automatic login ay walang administrator rights."
+    },
+    "os.measures.2": {
+      "en": "<strong>Sandboxed browser.</strong> Chromium sandbox and Bubblewrap for Blood stay on.",
+      "tl": "<strong>Sandboxed browser.</strong> Ang Chromium sandbox at Bubblewrap para sa Blood ay naka-on."
+    },
+    "os.measures.3": {
+      "en": "<strong>Local only.</strong> Hermes and Companion listen on <code>127.0.0.1</code> inside the machine.",
+      "tl": "<strong>Local only.</strong> Ang Hermes at Companion ay nakikinig sa <code>127.0.0.1</code> sa loob ng machine."
+    },
+    "os.measures.4": {
+      "en": "<strong>No gems.</strong> No shared folders, no shared clipboard, no baked-in keys or accounts.",
+      "tl": "<strong>No gems.</strong> Walang shared folders, walang shared clipboard, walang baked-in keys o accounts."
+    },
+    "os.keys.eyebrow": {
+      "en": "Muscle memory",
+      "tl": "Muscle memory"
+    },
+    "os.keys.title": {
+      "en": "The keys <em>you need.</em>",
+      "tl": "Ang mga key na <em>kailangan mo.</em>"
+    },
+    "os.keys.th.action": {
+      "en": "Action",
+      "tl": "Action"
+    },
+    "os.keys.th.keys": {
+      "en": "Keys",
+      "tl": "Keys"
+    },
+    "os.keys.th.notes": {
+      "en": "Notes",
+      "tl": "Notes"
+    },
+    "os.keys.1.action": {
+      "en": "Open Hermes",
+      "tl": "Buksan ang Hermes"
+    },
+    "os.keys.1.note": {
+      "en": "You can also select <strong>Hermes</strong> on the top bar.",
+      "tl": "Maaari ka ring piliin ang <strong>Hermes</strong> sa top bar."
+    },
+    "os.keys.2.action": {
+      "en": "Open terminal",
+      "tl": "Buksan ang terminal"
+    },
+    "os.keys.2.note": {
+      "en": "Restore a minimized terminal from its icon on the top bar.",
+      "tl": "Ibalik ang minimisadong terminal mula sa icon nito sa top bar."
+    },
+    "os.keys.3.action": {
+      "en": "New browser window",
+      "tl": "Bagong browser window"
+    },
+    "os.keys.3.note": {
+      "en": "Extra windows move, minimize and close like normal windows.",
+      "tl": "Ang mga extra window ay gumagalaw, nagmiminimize at nagsasara tulad ng normal na window."
+    },
+    "os.keys.4.action": {
+      "en": "Show the desktop",
+      "tl": "Ipakita ang desktop"
+    },
+    "os.keys.4.note": {
+      "en": "You can also right-click <strong>Murshid OS</strong> in the top left.",
+      "tl": "Maaari ka ring mag-right-click sa <strong>Murshid OS</strong> sa kaliwang itaas."
+    },
+    "os.keys.5.action": {
+      "en": "Open Pi Web",
+      "tl": "Buksan ang Pi Web"
+    },
+    "os.keys.5.note": {
+      "en": "Opens the coding workspace in a browser tab.",
+      "tl": "Binubuksan ang coding workspace sa isang browser tab."
+    },
+    "os.keys.6.action": {
+      "en": "Open files",
+      "tl": "Buksan ang files"
+    },
+    "os.keys.6.note": {
+      "en": "Opens your home folder in Thunar.",
+      "tl": "Binubuksan ang home folder mo sa Thunar."
+    },
+    "os.keys.7.action": {
+      "en": "Switch keyboard layout",
+      "tl": "Palitan ang keyboard layout"
+    },
+    "os.keys.7.note": {
+      "en": "Cycles through layouts you have used. Choose more from the top bar.",
+      "tl": "Nagbibikol sa mga layout na ginamit mo na. Piliin ang iba pa mula sa top bar."
+    },
+    "os.keys.8.action": {
+      "en": "Show shortcuts",
+      "tl": "Ipakita ang shortcuts"
+    },
+    "os.keys.8.note": {
+      "en": "Press Esc to close the guide. Super is the Windows key on most PC keyboards.",
+      "tl": "Pindutin ang Esc para isara ang gabay. Ang Super ay ang Windows key sa karamihan ng PC keyboards."
+    },
+    "os.keys.9.action": {
+      "en": "Switch agent profile",
+      "tl": "Palitan ang agent profile"
+    },
+    "os.keys.9.keys": {
+      "en": "Companion menu",
+      "tl": "Companion menu"
+    },
+    "os.keys.9.note": {
+      "en": "Left-click the pink Companion icon, then pick a profile under <strong>Hermes agents</strong>.",
+      "tl": "Left-click ang pink na Companion icon, pagkatapos piliin ang profile sa ilalim ng <strong>Hermes agents</strong>."
+    },
+    "os.honest.1.title": {
+      "en": "Install on an x64 PC",
+      "tl": "I-install sa x64 PC"
+    },
+    "os.honest.1.text": {
+      "en": "Back up the target disk. Boot the USB drive and choose <strong>Install Murshid OS to disk</strong> on Welcome. Check the disk model and capacity before confirming. <strong>Erase disk deletes all data on that disk.</strong>",
+      "tl": "I-back up ang target disk. I-boot ang USB drive at piliin ang <strong>Install Murshid OS to disk</strong> sa Welcome. Tingnan ang disk model at capacity bago kumpirmahin. Ang <strong>Erase disk deletes all data on that disk.</strong>"
+    },
+    "os.honest.2.title": {
+      "en": "Opening up next",
+      "tl": "Pagbubukas sa susunod"
+    },
+    "os.honest.2.text": {
+      "en": "More developer agents and OpenClaw support are planned. The goal is a small live system where you pick your own agents without carrying the rest of a desktop distribution.",
+      "tl": "Naplano ang mas maraming developer agent at OpenClaw support. Ang layunin ay isang maliit na live system kung saan pipiliin mo ang sariling mga agent nang hindi dala ang buong desktop distribution."
+    },
+    "os.honest.3.title": {
+      "en": "Contribute",
+      "tl": "Makontribiyut"
+    },
+    "os.honest.3.text": {
+      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
+      "tl": "Tingnan ang <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 source code</a> o <a href=\"https://github.com/murshid-one/os/issues\">i-report ang issue sa GitHub</a>."
+    },
+    "os.honest.4.title": {
+      "en": "Two architectures",
+      "tl": "Dalawang architecture"
+    },
+    "os.honest.4.text": {
+      "en": "Choose amd64 for Intel and AMD PCs or ARM64 for Apple Silicon and other ARM virtual machines. You can build both locally with Docker.",
+      "tl": "Piliin ang amd64 para sa Intel at AMD PC o ARM64 para sa Apple Silicon at ibang ARM virtual machine. Maaari kang mag-build ng pareho nang local gamit ang Docker."
+    },
+    "os.honest.5.title": {
+      "en": "Honest limits",
+      "tl": "Tapat na mga limit"
+    },
+    "os.honest.5.text": {
+      "en": "The x64 installer is experimental and uses unencrypted ext4. Secure Boot and dual boot are untested. Live session files and sign-ins do not transfer to the installed system.",
+      "tl": "Ang x64 installer ay experimental at gumagamit ng unencrypted ext4. Hindi pa nasubok ang Secure Boot at dual boot. Ang live session files at sign-ins ay hindi naglilipat sa installed system."
+    },
+    "os.honest.6.title": {
+      "en": "Try it",
+      "tl": "Subukan ito"
+    },
+    "os.honest.6.text": {
+      "en": "<a href=\"#download\">Download a live image or UTM bundle →</a>",
+      "tl": "<a href=\"#download\">I-download ang live image o UTM bundle →</a>"
+    },
+    "os.footer.nav": {
+      "en": "Footer",
+      "tl": "Footer"
+    },
+    "os.footer.home": {
+      "en": "Home",
+      "tl": "Home"
+    },
+    "os.footer.arc": {
+      "en": "For Arc users",
+      "tl": "Para sa mga user ng Arc"
+    },
+    "os.footer.docs": {
+      "en": "Docs &amp; MCP",
+      "tl": "Docs &amp; MCP"
+    },
+    "os.footer.github": {
+      "en": "Murshid OS on GitHub",
+      "tl": "Murshid OS sa GitHub"
+    },
+    "os.footer.webbrain": {
+      "en": "WebBrain",
+      "tl": "WebBrain"
+    },
+    "os.footer.privacy": {
+      "en": "Privacy",
+      "tl": "Privacy"
+    },
+    "os.footer.note": {
+      "en": "GPL-3.0-or-later · A minimal live Linux with Murshid, Hermes, Pi and Companion · Hermes (Nous Research) and Pi are separate third-party projects. Murshid OS is not affiliated with them.",
+      "tl": "GPL-3.0-or-later · Isang minimal live Linux na may Murshid, Hermes, Pi at Companion · Ang Hermes (Nous Research) at Pi ay magkahiwalay na third-party projects. Ang Murshid OS ay walang kaugnayan sa kanila."
     }
   }
 }

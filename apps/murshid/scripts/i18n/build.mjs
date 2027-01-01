@@ -28,6 +28,7 @@ const PAGES = [
   { src: 'index.html', slug: '', depth: 0 },
   { src: 'arc/index.html', slug: 'arc/', depth: 1 },
   { src: 'docs/index.html', slug: 'docs/', depth: 1 },
+  { src: 'os/index.html', slug: 'os/', depth: 1 },
 ];
 const SITE = 'https://murshid.one/';
 const mode = process.argv[2] || 'write';

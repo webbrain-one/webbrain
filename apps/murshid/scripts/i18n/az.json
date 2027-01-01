@@ -475,13 +475,13 @@
       "en": "For Arc users",
       "az": "Arc istifadəçiləri üçün"
     },
-    "footer.os": {
-      "en": "Murshid OS",
-      "az": "Murshid OS"
-    },
     "footer.docs": {
       "en": "Docs &amp; MCP",
       "az": "Sənədlər və MCP"
+    },
+    "footer.os": {
+      "en": "Murshid OS",
+      "az": "Murshid OS"
     },
     "footer.privacy": {
       "en": "Privacy",
@@ -1098,6 +1098,542 @@
     "docs.keys.r7": {
       "en": "Reopen last closed tab",
       "az": "Son bağlanmış vərəqi bərpa et"
+    },
+    "os.meta.title": {
+      "en": "Murshid OS — a minimal live Linux with Murshid, Hermes and Pi",
+      "az": "Murshid OS — Murshid, Hermes və Pi ilə minimal canlı Linux"
+    },
+    "os.meta.description": {
+      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "az": "Murshid OS 0.2.3-i USB-dən və ya UTM-də sınayın. Hermes və Pi Web üçün model və ya abunəlik seçin, və ya Intel və ya AMD PC-də tərtibatçı önizləməsini quraşdırın."
+    },
+    "os.meta.og.title": {
+      "en": "Murshid OS — a minimal live Linux that boots into the guide",
+      "az": "Murshid OS — rəhbərə birbaşa açılən minimal canlı Linux"
+    },
+    "os.meta.og.description": {
+      "en": "Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.",
+      "az": "Murshid OS 0.2.3-i USB-dən və ya UTM-də sınayın. Hermes və Pi Web üçün model və ya abunəlik seçin, və ya Intel və ya AMD PC-də tərtibatçı önizləməsini quraşdırın."
+    },
+    "os.nav.badge.title": {
+      "en": "Murshid OS is a development preview",
+      "az": "Murshid OS tərtibatçı önizləməsidir"
+    },
+    "os.nav.badge": {
+      "en": "OS 0.2.3",
+      "az": "OS 0.2.3"
+    },
+    "os.nav.github": {
+      "en": "Murshid OS on GitHub",
+      "az": "Murshid OS GitHub-da"
+    },
+    "os.nav.get": {
+      "en": "Get Murshid OS",
+      "az": "Murshid OS əldə edin"
+    },
+    "os.hero.eyebrow": {
+      "en": "Murshid OS 0.2.3 · live image",
+      "az": "Murshid OS 0.2.3 · canlı şəkil"
+    },
+    "os.hero.title": {
+      "en": "A minimal Linux that boots straight into <em>the guide.</em>",
+      "az": "Birbaşa <em>rəhbərə</em> açılən minimal Linux."
+    },
+    "os.hero.lede": {
+      "en": "Murshid OS opens the <strong>Murshid browser</strong> on <strong>Salik Desktop</strong>. Choose a language, set your keyboard and connect <strong>Hermes</strong> and <strong>Pi Web</strong> to your AI plan or a local model through <strong>WebBrain Companion</strong>.",
+      "az": "Murshid OS <strong>Salik Desktop</strong>-də <strong>Murshid brauzerini</strong> açır. Dil seçin, klaviaturanı təyin edin və <strong>Hermes</strong> ilə <strong>Pi Web</strong>-i <strong>WebBrain Companion</strong> vasitəsilə AI planınıza və ya yerli modelə birləşdirin."
+    },
+    "os.hero.download": {
+      "en": "Download Murshid OS",
+      "az": "Murshid OS-ni yükləyin"
+    },
+    "os.hero.inside": {
+      "en": "What is inside",
+      "az": "İçində nə var"
+    },
+    "os.hero.alt": {
+      "en": "Murshid OS: the Salik Desktop top bar and the Murshid browser on the Wikipedia Mevlevi Order article, with Blood and 72% plan usage in the toolbar and a WebBrain summary panel beside the page.",
+      "az": "Murshid OS: Salik Desktop yuxarı paneli və Wikipedia Mevlevi Order məqaləsində Murshid brauzeri, alət çubuğunda Blood və 72% plan istifadəsi, səifənin yanında WebBrain xülasə paneli."
+    },
+    "os.hero.caption": {
+      "en": "Wikipedia in Murshid, WebBrain beside the page",
+      "az": "Murshid-də Wikipedia, səifənin yanında WebBrain"
+    },
+    "os.download.eyebrow": {
+      "en": "Murshid OS 0.2.3 · developer preview",
+      "az": "Murshid OS 0.2.3 · tərtibatçı önizləməsi"
+    },
+    "os.download.title": {
+      "en": "Download <em>Murshid OS.</em>",
+      "az": "<em>Murshid OS</em> yükləyin."
+    },
+    "os.download.lede": {
+      "en": "Try it from USB or in a virtual machine. Live sessions keep changes in memory, so save your work elsewhere before shutdown. On an Intel or AMD PC, you can also install to disk.",
+      "az": "USB-dən və ya virtual maşında sınayın. Canlı sessiyanın dəyişiklikləri yaddaşda qalır, ona görə söndürməzdən əvvəl işinizi başqa yerə yadda saxlayın. Intel və ya AMD PC-də diska da quraşdıra bilərsiniz."
+    },
+    "os.platform.x86.title": {
+      "en": "Intel &amp; AMD",
+      "az": "Intel və AMD"
+    },
+    "os.platform.x86.text": {
+      "en": "Write the ISO to a USB drive and boot from it. This erases the USB drive.",
+      "az": "ISO faylını USB yaddaşına yazın və ondan açılsın. Bu USB yaddaşını silir."
+    },
+    "os.platform.x86.button": {
+      "en": "PC ISO · 1.66 GB",
+      "az": "PC ISO · 1.66 GB"
+    },
+    "os.platform.x86.fine": {
+      "en": "For a live session, choose Fast USB boot. If it fails, try Compatibility mode.",
+      "az": "Canlı sessiya üçün Fast USB açılışını seçin. Əgər uğursuz olarsa, Compatibility rejimini sınayın."
+    },
+    "os.platform.x86.utm": {
+      "en": "UTM for x86-64 · 1.66 GB",
+      "az": "x86-64 üçün UTM · 1.66 GB"
+    },
+    "os.platform.arm.title": {
+      "en": "Apple Silicon",
+      "az": "Apple Silicon"
+    },
+    "os.platform.arm.text": {
+      "en": "On an M-series Mac, unzip the file and open it in <a href=\"https://mac.getutm.app/\">UTM</a>.",
+      "az": "M-seriyalı Mac-də faylı açın (unzip) və <a href=\"https://mac.getutm.app/\">UTM</a>-də açın."
+    },
+    "os.platform.arm.button": {
+      "en": "UTM Fast · 1.21 GB",
+      "az": "UTM Fast · 1.21 GB"
+    },
+    "os.platform.arm.fine": {
+      "en": "The Fast image boots straight into Linux with 6 GB of memory allocated to the virtual machine.",
+      "az": "Fast şəkil birbaşa Linux-a açılır, virtual maşına 6 GB yaddaş ayrılır."
+    },
+    "os.platform.uefi.title": {
+      "en": "ARM64 UEFI",
+      "az": "ARM64 UEFI"
+    },
+    "os.platform.uefi.text": {
+      "en": "Boot a virtual machine from the ISO with UEFI enabled.",
+      "az": "UEFI açıq olmaqla ISO-dan virtual maşın açılsın."
+    },
+    "os.platform.uefi.button": {
+      "en": "ARM64 ISO · 1.26 GB",
+      "az": "ARM64 ISO · 1.26 GB"
+    },
+    "os.platform.uefi.fine": {
+      "en": "For UTM, you can also download a virtual machine with this ISO already attached.",
+      "az": "UTM üçün bu ISO artıq qoşulmuş virtual maşını da yükləyə bilərsiniz."
+    },
+    "os.platform.uefi.utm": {
+      "en": "UTM for ARM64 UEFI · 1.26 GB",
+      "az": "ARM64 UEFI üçün UTM · 1.26 GB"
+    },
+    "os.checksums": {
+      "en": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 checksums</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">Release notes and downloads on GitHub</a>",
+      "az": "<a href=\"../os/SHA256SUMS.txt\">SHA-256 yoxlamalar</a> · <a href=\"https://github.com/murshid-one/os/releases/tag/v0.2.3\">GitHub-da buraxılış qeydləri və yükləmələr</a>"
+    },
+    "os.look.eyebrow": {
+      "en": "A look inside",
+      "az": "İçə baxış"
+    },
+    "os.look.title": {
+      "en": "One session.<br><em>Four tools, one window.</em>",
+      "az": "Bir sessiya.<br><em>Dörd alət, bir pəncərə.</em>"
+    },
+    "os.look.lede": {
+      "en": "Welcome opens first. Set up your AI here or skip straight to browsing. Click <strong>Murshid OS</strong> in the top left to reopen Welcome in a new tab.",
+      "az": "Welcome ilk açılır. AI-ı burada təyin edin və ya birbaşa brauzinqə keçin. Welcome-u yeni nişanda yenidən açmaq üçün yuxarı solda <strong>Murshid OS</strong>-ə klik edin."
+    },
+    "os.card.hermes.title": {
+      "en": "Hermes agent",
+      "az": "Hermes agent"
+    },
+    "os.card.hermes.text": {
+      "en": "Open <strong>Hermes</strong> on the top bar. Choose <strong>Use this computer’s AI</strong> or sign in to Hermes. Switch agents in the same tab.",
+      "az": "Yuxarı paneldə <strong>Hermes</strong>-i açın. <strong>Bu kompüterin AI-dən istifadə edin</strong> seçin və ya Hermes-də daxil olun. Eyni nişanda agentləri dəyişin."
+    },
+    "os.card.hermes.alt": {
+      "en": "Hermes workspace inside the Murshid browser: the Dev Team group thread with Researcher, Builder and Reviewer at work, next to the bots list.",
+      "az": "Murshid brauzerində Hermes workspace: Dev Team qrup söhbəti, Researcher, Builder və Reviewer iş başında, yanında botlar siyahısı."
+    },
+    "os.card.pi.title": {
+      "en": "Pi &amp; Pi Web",
+      "az": "Pi və Pi Web"
+    },
+    "os.card.pi.text": {
+      "en": "Pi 1.12.0 and Pi Web 0.26.1 come preinstalled. Run <code>pi</code> in the terminal or click <strong>Pi Web</strong> on the top bar. Open project folders in Thunar.",
+      "az": "Pi 1.12.0 və Pi Web 0.26.1 əvvəlcədən quraşdırılıb. Terminalda <code>pi</code> işə salın və ya yuxarı paneldə <strong>Pi Web</strong>-ə klik edin. Layihə qovluqlarını Thunar-da açın."
+    },
+    "os.card.pi.alt": {
+      "en": "Pi Web open in a Murshid tab on Murshid OS, showing the Get Started screen with a starter project, an empty project and Open folder.",
+      "az": "Murshid OS-də Murshid nişanda açıq Pi Web, Get Started ekranını göstərir: başlanğıc layihə, boş layihə və Open folder."
+    },
+    "os.card.compass.title": {
+      "en": "WebBrain Companion",
+      "az": "WebBrain Companion"
+    },
+    "os.card.compass.text": {
+      "en": "Connect existing AI plans, see weekly usage, and attach a Compass plan to this session. Local models install with a few clicks.",
+      "az": "Mövcud AI planlarını birləşdirin, həftəlik istifadəyə baxın və bu sessiyaya Compass planı bağlayın. Yerli modellər bir neçə kliklə quraşdırılır."
+    },
+    "os.card.compass.alt": {
+      "en": "WebBrain Companion panel with the WebBrain Compass sign-in dialog, plan name, weekly usage and left quota.",
+      "az": "WebBrain Companion paneli, WebBrain Compass giriş dialoqu, plan adı, həftəlik istifadə və qalan kvota ilə."
+    },
+    "os.card.terminal.title": {
+      "en": "Terminal &amp; desktop",
+      "az": "Terminal və masaüstü"
+    },
+    "os.card.terminal.text": {
+      "en": "Salik Desktop is built on labwc, Waybar, foot, NetworkManager and PipeWire. Open a terminal with <kbd>Alt</kbd> + <kbd>T</kbd>.",
+      "az": "Salik Desktop labwc, Waybar, foot, NetworkManager və PipeWire üzərində qurulub. Terminalı <kbd>Alt</kbd> + <kbd>T</kbd> ilə açın."
+    },
+    "os.card.terminal.alt": {
+      "en": "The foot terminal window floating over the Murshid browser on the Murshid OS desktop.",
+      "az": "Murshid OS masaüstündə Murshid brauzerinin üzərində üzən foot terminal pəncərəsi."
+    },
+    "os.inside.eyebrow": {
+      "en": "What comes with it",
+      "az": "İlə nə gəlir"
+    },
+    "os.inside.title": {
+      "en": "Small image.<br><em>Full developer kit.</em>",
+      "az": "Kiçik şəkil.<br><em>Tam tərtibatçı dəsti.</em>"
+    },
+    "os.inside.lede": {
+      "en": "Murshid OS is opinionated today. It is made for developers first, and it is built to grow.",
+      "az": "Murshid OS bu gün müəyyən olunub. Əvvəlcə tərtibatçılar üçün hazırlanır və böyüməyə hazırdır."
+    },
+    "os.inside.01.num": {
+      "en": "01 · Desktop",
+      "az": "01 · Masaüstü"
+    },
+    "os.inside.01.title": {
+      "en": "Salik Desktop",
+      "az": "Salik Desktop"
+    },
+    "os.inside.01.text": {
+      "en": "A calm Wayland desktop: labwc windows, Waybar top bar, foot terminal, NetworkManager, PipeWire. <em>Sālik</em> means the traveler on the path — the Murshid shows the way.",
+      "az": "Sakit Wayland masaüstü: labwc pəncərələri, Waybar yuxarı paneli, foot terminalı, NetworkManager, PipeWire. <em>Sālik</em> yol üzərindəki səyahətçini bildirir — Murshid yolu göstərir."
+    },
+    "os.inside.02.num": {
+      "en": "02 · Browser · core",
+      "az": "02 · Brauzer · əsas"
+    },
+    "os.inside.02.title": {
+      "en": "Murshid, already open",
+      "az": "Murshid, artıq açıq"
+    },
+    "os.inside.02.text": {
+      "en": "The browser is the heart of the system. Murshid fills the desktop with Chromium and Blood Browser inside, the WebBrain extension preinstalled, Spaces, tabs and Boosts at hand. WebBrain can read the page in front of you and answer with your own AI plan or a local model.",
+      "az": "Brauzer sistemin qəlbidir. Murshid masaüstünü doldurur: içində Chromium və Blood Browser, əvvəlcədən quraşdırılmış WebBrain əlavəsi, Spaces, nişanlar və Boosts əldədir. WebBrain qarşınızdakı səifəni oxuya və öz AI planınız və ya yerli model ilə cavab verə bilər."
+    },
+    "os.inside.03.num": {
+      "en": "03 · Agent",
+      "az": "03 · Agent"
+    },
+    "os.inside.03.title": {
+      "en": "Hermes 1.1.2",
+      "az": "Hermes 1.1.2"
+    },
+    "os.inside.03.text": {
+      "en": "When you choose this computer’s AI with an unconfigured default profile, new agents inherit the selected model. Profiles with their own provider keep their settings.",
+      "az": "Təyin edilməmiş standart profil ilə bu kompüterin AI-ni seçəndə yeni agentlər seçilmiş modeli miras alırlar. Öz provayderi olan profillər öz parametrlərini saxlayırlar."
+    },
+    "os.inside.04.num": {
+      "en": "04 · Coding",
+      "az": "04 · Kodlaşdırma"
+    },
+    "os.inside.04.title": {
+      "en": "Pi and Pi Web",
+      "az": "Pi və Pi Web"
+    },
+    "os.inside.04.text": {
+      "en": "Pi 1.12.0 and Pi Web 0.26.1 work without a network. Both share the Companion profile, so Compass Light can power them when the plan allows it.",
+      "az": "Pi 1.12.0 və Pi Web 0.26.1 şəbəkə olmadan işləyir. İkisi də Companion profilini paylaşır, ona görə Compass Light plan icazə verəndə onları işə sala bilər."
+    },
+    "os.inside.05.num": {
+      "en": "05 · Subscriptions &amp; voice",
+      "az": "05 · Abunəliklər və səs"
+    },
+    "os.inside.05.title": {
+      "en": "One place for plans and models",
+      "az": "Planlar və modellər üçün bir yer"
+    },
+    "os.inside.05.text": {
+      "en": "WebBrain Companion connects your existing AI subscriptions and shows what is left each week. It also adds <strong>voice</strong>: talk to the desktop and let the Companion open apps, type and act for you.",
+      "az": "WebBrain Companion mövcud AI abunəliklərini birləşdirir və hər həftə nə qaldığını göstərir. O həm də <strong>səs</strong> əlavə edir: masaüstünə danışın və Companion sizin üçün tətbiqləri açsın, yazsın və hərəkət etsin."
+    },
+    "os.inside.06.num": {
+      "en": "06 · Local &amp; offline",
+      "az": "06 · Yerli və offline"
+    },
+    "os.inside.06.title": {
+      "en": "Download a model, work offline",
+      "az": "Model yükləyin, offline işləyin"
+    },
+    "os.inside.06.text": {
+      "en": "Pick a local model that fits your machine, such as <bdi>Bonsai 2 27B</bdi>, from the Companion and install it with a few clicks. Then ask, summarize and code with no network at all. In a live session, shut down only after saving your work elsewhere.",
+      "az": "Companion-dan maşınına uyğun yerli model seçin, məsələn <bdi>Bonsai 2 27B</bdi>, və bir neçə kliklə quraşdırın. Sonra heç bir şəbəkə olmadan soruşun, xülasə edin və kodlayın. Canlı sessiyada işinizi başqa yerə yadda saxladıqdan sonra söndürün."
+    },
+    "os.safe.eyebrow": {
+      "en": "Why minimal",
+      "az": "Niyə minimal"
+    },
+    "os.safe.title": {
+      "en": "Less code.<br><em>Fewer places to hide.</em>",
+      "az": "Az kod.<br><em>Gizlənə bilən az yer.</em>"
+    },
+    "os.safe.lede": {
+      "en": "Even glibc has bugs — <a href=\"https://glibchit.com/\" rel=\"noopener\">glibchit.com</a> collects some of them as a reminder. Every package, service and saved file is one more line an attacker can reach. So Murshid OS keeps only what a developer needs to open a browser and start work.",
+      "az": "Hətta glibc-nin də xətaları var — <a href=\"https://glibchit.com/\" rel=\"noopener\">glibchit.com</a> xatırlatma kimi bəzilərini toplayır. Hər paketin, xidmətin və yadda saxlanmış faylın bir daha sətri hücumçu üçün əldədir. Ona görə Murshid OS yalnız brauzer açmaq və işə başlamaq üçün tərtibatçıya lazım olanı saxlayır."
+    },
+    "os.map.label": {
+      "en": "Diagram: the live image is a read-only SquashFS, changes go to a RAM overlay, and power off discards the overlay so the next session starts clean.",
+      "az": "Diaqram: canlı şəkil yalnız-oxunən SquashFS-dir, dəyişikliklər RAM overlay-ə gedir və söndürmə overlay-i atır, belə ki növbəti sessiya təmiz başlayır."
+    },
+    "os.map.1.kicker": {
+      "en": "READ-ONLY",
+      "az": "YALNIZ-OXUNƏN"
+    },
+    "os.map.1.title": {
+      "en": "SquashFS image",
+      "az": "SquashFS şəkil"
+    },
+    "os.map.1.l1": {
+      "en": "Debian 13 base, browser,",
+      "az": "Debian 13 əsas, brauzer,"
+    },
+    "os.map.1.l2": {
+      "en": "Hermes, Pi, Companion",
+      "az": "Hermes, Pi, Companion"
+    },
+    "os.map.2.kicker": {
+      "en": "TEMPORARY",
+      "az": "MÜVəQQəTİ"
+    },
+    "os.map.2.title": {
+      "en": "RAM overlay",
+      "az": "RAM overlay"
+    },
+    "os.map.2.l1": {
+      "en": "Chats, cookies, keys,",
+      "az": "Söhbətlər, cookie-lər, açarlar,"
+    },
+    "os.map.2.l2": {
+      "en": "project files",
+      "az": "layihə faylları"
+    },
+    "os.map.3.kicker": {
+      "en": "POWER OFF",
+      "az": "SÖNDÜRMə"
+    },
+    "os.map.3.title": {
+      "en": "Clean session",
+      "az": "Təmiz sessiya"
+    },
+    "os.map.3.l1": {
+      "en": "Overlay is gone.",
+      "az": "Overlay getdi."
+    },
+    "os.map.3.l2": {
+      "en": "Next boot starts fresh.",
+      "az": "Növbəti açılış təzə başlayır."
+    },
+    "os.map.foot": {
+      "en": "No writable system disk  ·  No persistent layer  ·  No swap or hibernate",
+      "az": "Yazılan sistem diski yox  ·  Davamlı qat yox  ·  Swap və ya qışlama yox"
+    },
+    "os.measures.1": {
+      "en": "<strong>Non-root user.</strong> Automatic login has no administrator rights.",
+      "az": "<strong>Root olmayan istifadəçi.</strong> Avtomatik girişin administrator hüququ yoxdur."
+    },
+    "os.measures.2": {
+      "en": "<strong>Sandboxed browser.</strong> Chromium sandbox and Bubblewrap for Blood stay on.",
+      "az": "<strong>Sandboxlanmış brauzer.</strong> Chromium sandbox və Blood üçün Bubblewrap açıq qalır."
+    },
+    "os.measures.3": {
+      "en": "<strong>Local only.</strong> Hermes and Companion listen on <code>127.0.0.1</code> inside the machine.",
+      "az": "<strong>Yalnız yerli.</strong> Hermes və Companion maşının içində <code>127.0.0.1</code> ünvanında dinləyirlər."
+    },
+    "os.measures.4": {
+      "en": "<strong>No gems.</strong> No shared folders, no shared clipboard, no baked-in keys or accounts.",
+      "az": "<strong>Gem yoxdur.</strong> Ortak qovluq yox, ortak clipboard yox, daxili açar və ya hesab yox."
+    },
+    "os.keys.eyebrow": {
+      "en": "Muscle memory",
+      "az": "Əzələ yaddaşı"
+    },
+    "os.keys.title": {
+      "en": "The keys <em>you need.</em>",
+      "az": "İhtiyacınız olan <em>klavişlər.</em>"
+    },
+    "os.keys.th.action": {
+      "en": "Action",
+      "az": "Hərəkət"
+    },
+    "os.keys.th.keys": {
+      "en": "Keys",
+      "az": "Klavişlər"
+    },
+    "os.keys.th.notes": {
+      "en": "Notes",
+      "az": "Qeydlər"
+    },
+    "os.keys.1.action": {
+      "en": "Open Hermes",
+      "az": "Hermes açın"
+    },
+    "os.keys.1.note": {
+      "en": "You can also select <strong>Hermes</strong> on the top bar.",
+      "az": "Yuxarı paneldə <strong>Hermes</strong>-i də seçə bilərsiniz."
+    },
+    "os.keys.2.action": {
+      "en": "Open terminal",
+      "az": "Terminal açın"
+    },
+    "os.keys.2.note": {
+      "en": "Restore a minimized terminal from its icon on the top bar.",
+      "az": "Yuxarı paneldəki ikonundan kiçildilmiş terminalı bərpa edin."
+    },
+    "os.keys.3.action": {
+      "en": "New browser window",
+      "az": "Yeni brauzer pəncərəsi"
+    },
+    "os.keys.3.note": {
+      "en": "Extra windows move, minimize and close like normal windows.",
+      "az": "Əlavə pəncərələr adi pəncərələr kimi hərəkət edir, kiçilir və bağlanır."
+    },
+    "os.keys.4.action": {
+      "en": "Show the desktop",
+      "az": "Masaüstünü göstərin"
+    },
+    "os.keys.4.note": {
+      "en": "You can also right-click <strong>Murshid OS</strong> in the top left.",
+      "az": "Yuxarı solda <strong>Murshid OS</strong>-ə sağ klik də edə bilərsiniz."
+    },
+    "os.keys.5.action": {
+      "en": "Open Pi Web",
+      "az": "Pi Web açın"
+    },
+    "os.keys.5.note": {
+      "en": "Opens the coding workspace in a browser tab.",
+      "az": "Kodlaşdırma workspace-i brauzer nişanda açılır."
+    },
+    "os.keys.6.action": {
+      "en": "Open files",
+      "az": "Faylları açın"
+    },
+    "os.keys.6.note": {
+      "en": "Opens your home folder in Thunar.",
+      "az": "Ev qovluğunuzu Thunar-da açır."
+    },
+    "os.keys.7.action": {
+      "en": "Switch keyboard layout",
+      "az": "Klaviatura düzülüşünü dəyişin"
+    },
+    "os.keys.7.note": {
+      "en": "Cycles through layouts you have used. Choose more from the top bar.",
+      "az": "İstifadə etdiyiniz düzülüşlər arasında keçir. Daha çoxunu yuxarı paneldən seçin."
+    },
+    "os.keys.8.action": {
+      "en": "Show shortcuts",
+      "az": "Qısayolları göstərin"
+    },
+    "os.keys.8.note": {
+      "en": "Press Esc to close the guide. Super is the Windows key on most PC keyboards.",
+      "az": "Bələdçini bağlamaq üçün Esc basın. Super əksər PC klaviaturalarında Windows klavişidir."
+    },
+    "os.keys.9.action": {
+      "en": "Switch agent profile",
+      "az": "Agent profilini dəyişin"
+    },
+    "os.keys.9.keys": {
+      "en": "Companion menu",
+      "az": "Companion menyusu"
+    },
+    "os.keys.9.note": {
+      "en": "Left-click the pink Companion icon, then pick a profile under <strong>Hermes agents</strong>.",
+      "az": "Çəhrayı Companion ikonuna sol klik edin, sonra <strong>Hermes agents</strong> altında profil seçin."
+    },
+    "os.honest.1.title": {
+      "en": "Install on an x64 PC",
+      "az": "x64 PC-də quraşdırın"
+    },
+    "os.honest.1.text": {
+      "en": "Back up the target disk. Boot the USB drive and choose <strong>Install Murshid OS to disk</strong> on Welcome. Check the disk model and capacity before confirming. <strong>Erase disk deletes all data on that disk.</strong>",
+      "az": "Hədəf diski ehtiyatlayın. USB yaddaşından açılsın və Welcome-də <strong>Diskə Murshid OS quraşdırın</strong> seçin. Təsdiqdən əvvəl diskin modelinə və tutumuna baxın. <strong>Disk silmək həmin diskin bütün məlumatını silir.</strong>"
+    },
+    "os.honest.2.title": {
+      "en": "Opening up next",
+      "az": "Gələcəkdə genişlənmə"
+    },
+    "os.honest.2.text": {
+      "en": "More developer agents and OpenClaw support are planned. The goal is a small live system where you pick your own agents without carrying the rest of a desktop distribution.",
+      "az": "Daha çox tərtibatçı agentləri və OpenClaw dəstəyi planlaşdırılır. Məqsəd öz agentlərinizi seçə bildiyiniz kiçik canlı sistemdir, masaüstü distribyutionun qalanını daşımadan."
+    },
+    "os.honest.3.title": {
+      "en": "Contribute",
+      "az": "İştirak edin"
+    },
+    "os.honest.3.text": {
+      "en": "Browse the <a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 source code</a> or <a href=\"https://github.com/murshid-one/os/issues\">report an issue on GitHub</a>.",
+      "az": "<a href=\"https://github.com/murshid-one/os/tree/v0.2.3\">0.2.3 mənbə koduna</a> baxın və ya GitHub-da <a href=\"https://github.com/murshid-one/os/issues\">problem bildirsin</a>."
+    },
+    "os.honest.4.title": {
+      "en": "Two architectures",
+      "az": "İki arxitektura"
+    },
+    "os.honest.4.text": {
+      "en": "Choose amd64 for Intel and AMD PCs or ARM64 for Apple Silicon and other ARM virtual machines. You can build both locally with Docker.",
+      "az": "Intel və AMD PC üçün amd64 və ya Apple Silicon və digər ARM virtual maşınları üçün ARM64 seçin. Docker ilə ikisini də yerli inşa edə bilərsiniz."
+    },
+    "os.honest.5.title": {
+      "en": "Honest limits",
+      "az": "Dürüst məhdudiyyətlər"
+    },
+    "os.honest.5.text": {
+      "en": "The x64 installer is experimental and uses unencrypted ext4. Secure Boot and dual boot are untested. Live session files and sign-ins do not transfer to the installed system.",
+      "az": "x64 quraşdırıcısı təcrübəvi və şifrələnməmiş ext4 istifadə edir. Secure Boot və dual boot sınaqdan keçirilməyib. Canlı sessiya faylları və girişlər quraşdırılmış sistemə keçmir."
+    },
+    "os.honest.6.title": {
+      "en": "Try it",
+      "az": "Sınayın"
+    },
+    "os.honest.6.text": {
+      "en": "<a href=\"#download\">Download a live image or UTM bundle →</a>",
+      "az": "<a href=\"#download\">Canlı şəkil və ya UTM dəstəsini yükləyin →</a>"
+    },
+    "os.footer.nav": {
+      "en": "Footer",
+      "az": "Altlıq"
+    },
+    "os.footer.home": {
+      "en": "Home",
+      "az": "Ana səhifə"
+    },
+    "os.footer.arc": {
+      "en": "For Arc users",
+      "az": "Arc istifadəçiləri üçün"
+    },
+    "os.footer.docs": {
+      "en": "Docs &amp; MCP",
+      "az": "Sənədlər və MCP"
+    },
+    "os.footer.github": {
+      "en": "Murshid OS on GitHub",
+      "az": "Murshid OS GitHub-da"
+    },
+    "os.footer.webbrain": {
+      "en": "WebBrain",
+      "az": "WebBrain"
+    },
+    "os.footer.privacy": {
+      "en": "Privacy",
+      "az": "Məxfilik"
+    },
+    "os.footer.note": {
+      "en": "GPL-3.0-or-later · A minimal live Linux with Murshid, Hermes, Pi and Companion · Hermes (Nous Research) and Pi are separate third-party projects. Murshid OS is not affiliated with them.",
+      "az": "GPL-3.0-or-later · Murshid, Hermes, Pi və Companion ilə minimal canlı Linux · Hermes (Nous Research) və Pi ayrı üçüncü tərəf layihələridir. Murshid OS onların təmsilçisi deyil."
     }
   }
 }
