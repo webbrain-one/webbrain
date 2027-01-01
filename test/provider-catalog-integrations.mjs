@@ -221,7 +221,7 @@ for (const browser of ['chrome', 'firefox']) {
   assert.equal(trustedrouter.type, 'openai', `${browser}: TrustedRouter must use the OpenAI-compatible adapter`);
   assert.equal(trustedrouter.category, 'router');
   assert.equal(trustedrouter.baseUrl, 'https://api.trustedrouter.com/v1', `${browser}: TrustedRouter endpoint changed`);
-  assert.equal(trustedrouter.model, 'trustedrouter/confidential', `${browser}: TrustedRouter must default to confidential routing`);
+  assert.equal(trustedrouter.model, 'z-ai/glm-5.3-flash', `${browser}: TrustedRouter must default to a low-cost vision model`);
   assert.equal(trustedrouter.contextWindow, 1048576);
   assert.equal(trustedrouter.enabled, false);
   assert.equal(trustedrouter.apiKey, '');
@@ -233,9 +233,9 @@ for (const browser of ['chrome', 'firefox']) {
   assert.deepEqual(
     ADDITIONAL_PROVIDER_UI.trustedrouter.suggestions,
     [
+      'z-ai/glm-5.3-flash',
       'trustedrouter/confidential',
       'trustedrouter/auto',
-      'z-ai/glm-5.3-flash',
       'moonshotai/kimi-k3.1-pro',
       'anthropic/claude-haiku-5.5',
     ],
@@ -479,7 +479,7 @@ for (const browser of ['chrome', 'firefox']) {
     pathToFileURL(path.join(prefix, 'providers', 'provider-categories.js')).href
   );
   assert.deepEqual(providerCategories('nearai', ADDITIONAL_PROVIDER_DEFAULTS.nearai), ['router', 'private', 'uncensored']);
-  assert.deepEqual(providerCategories('trustedrouter', ADDITIONAL_PROVIDER_DEFAULTS.trustedrouter), ['router', 'private']);
+  assert.deepEqual(providerCategories('trustedrouter', ADDITIONAL_PROVIDER_DEFAULTS.trustedrouter), ['router']);
   assert.deepEqual(providerCategories('venice', ADDITIONAL_PROVIDER_DEFAULTS.venice), ['router', 'private', 'uncensored']);
   assert.deepEqual(providerCategories('abliteration', ADDITIONAL_PROVIDER_DEFAULTS.abliteration), ['cloud', 'uncensored']);
   assert.deepEqual(providerCategories('privatemode-ai', ADDITIONAL_PROVIDER_DEFAULTS['privatemode-ai']), ['local', 'private']);
@@ -662,9 +662,10 @@ for (const browser of ['chrome', 'firefox']) {
     }
     await providers.updateProvider('flatkey', { model: flatkeyCard.model });
     const trustedrouterCard = providers.providers.get('trustedrouter');
-    assert.equal(trustedrouterCard.supportsVision, false, `${browser}: TrustedRouter's default model keeps vision off`);
+    assert.equal(trustedrouterCard.supportsVision, true, `${browser}: TrustedRouter's default model reads screenshots`);
     for (const [model, vision] of [
-      [trustedrouterCard.model, false],
+      [trustedrouterCard.model, true],
+      ['trustedrouter/confidential', false],
       ['trustedrouter/zdr', false],
       ['trustedrouter/e2e', false],
       ['deepseek/deepseek-v4.1-flash-1214', false],
@@ -1048,7 +1049,7 @@ for (const browser of ['chrome', 'firefox']) {
     };
     const trustedrouterProbe = await providers.testProvider('trustedrouter');
     assert.equal(trustedrouterProbe.ok, true, `${browser}: TrustedRouter connection probe must succeed`);
-    assert.equal(trustedrouterRequests.at(-1).model, 'trustedrouter/confidential');
+    assert.equal(trustedrouterRequests.at(-1).model, 'z-ai/glm-5.3-flash');
     assert.equal(trustedrouterRequests.at(-1).max_tokens, 48);
     const trustedrouterResult = await trustedrouterProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
     assert.equal(trustedrouterRequests.at(-1).tool_choice, 'auto');
