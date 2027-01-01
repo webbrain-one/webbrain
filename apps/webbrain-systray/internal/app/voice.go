@@ -20,8 +20,14 @@ import (
 // The microphone is only armed for the current process, never by polling,
 // by a remote model, by a browser message, or on Companion startup.
 type voiceSession struct {
-	ctx  context.Context
-	stop context.CancelFunc
+	live *liveSession
+	// Guarded by voiceControl.mu. Only the Live worker may wait briefly
+	// between two consecutive one-shot extension polls.
+	nextPoll  chan struct{}
+	pollUntil time.Time
+	review    *voiceReceiver // Live Ask/Act awaiting the paired panel's receipt
+	ctx       context.Context
+	stop      context.CancelFunc
 }
 
 type voiceControl struct {
@@ -37,6 +43,7 @@ type voiceControl struct {
 const windowsDictation = runtime.GOOS == "windows" && (runtime.GOARCH == "amd64" || runtime.GOARCH == "arm64")
 
 type voiceStatus struct {
+	Live          bool   `json:"live,omitempty"`
 	DictationOnly bool   `json:"dictation_only,omitempty"`
 	Model         string `json:"model"`
 	VisionModel   string `json:"vision_model"`
@@ -53,6 +60,7 @@ func (a *App) voiceStatus() voiceStatus {
 	defer v.mu.Unlock()
 	settings := a.Store.Get()
 	return voiceStatus{
+		Live:  v.active != nil && v.active.live != nil,
 		Model: settings.VoiceModel, VisionModel: settings.VoiceVisionModel,
 		Available:     (runtime.GOOS == "darwin" || windowsDictation) && !a.Headless,
 		DictationOnly: windowsDictation,
@@ -66,6 +74,11 @@ func (a *App) disableVoice() {
 	v.mu.Lock()
 	if v.active != nil {
 		v.active.stop()
+		// Keep the reservation until the audio graph and recognizer exit.
+		if v.active.live != nil {
+			v.mu.Unlock()
+			return
+		}
 	}
 	v.active = nil
 	v.phase = ""
@@ -181,6 +194,10 @@ func (a *App) voicePhase(s *voiceSession, phase string, err error) {
 	v.mu.Lock()
 	if v.active == s {
 		if s.ctx.Err() != nil {
+			if s.live != nil && phase != "" {
+				v.mu.Unlock()
+				return
+			}
 			v.active = nil
 			phase = ""
 		}

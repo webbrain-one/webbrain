@@ -68,23 +68,24 @@ async function probe({ address, sample, secret }) {
     const { pollCommand } = await import('/src/voice-commands.js');
     const { installVoiceReview } = await import('/src/ui/voice-review.js');
     const command = await pollCommand(address, secret, signal);
-    let receive, approved, activate;
+    let receive, approved, activate, changed, available = true, canAct = true;
+    let approve = (...args) => { approved = args.join(' '); };
     const api = {
       runtime: { id: 'fixture', onMessage: { addListener: fn => { receive = fn; } } },
-      storage: { onChanged: { addListener() {} } },
+      storage: { onChanged: { addListener: fn => { changed = fn; } } },
       tabs: {
         onActivated: { addListener: fn => { activate = fn; } },
         onUpdated: { addListener() {} },
         query: async () => [{ id: 42 }],
       },
     };
-    installVoiceReview({ api, t: key => key, tabId: () => 42, available: () => true,
-      approve: (...args) => { approved = args.join(' '); } });
+    installVoiceReview({ api, t: key => key, tabId: () => 42, available: () => available,
+      canAct: async () => canAct, approve: (...args) => approve(...args) });
     const msg = { type: 'voice_review', text: command.text, mode: command.type, tabId: 42 };
     const dialog = () => document.querySelector('dialog.voice-review');
     receive(msg, { id: 'fixture', tab: {} });
     if (dialog()) throw Error('unexpected review from content script');
-    receive(msg, { id: 'fixture' });
+    if (receive(msg, { id: 'fixture' }) !== undefined) throw Error('legacy review claimed response channel');
     if (!dialog()?.open || approved) throw Error('missing voice review');
     const closed = new Promise(resolve => dialog().addEventListener('close', resolve, { once: true }));
     activate();
@@ -104,8 +105,114 @@ async function probe({ address, sample, secret }) {
     await original;
     if (approved || !dialog()?.open || send.disabled) throw Error('sent superseded voice request');
     api.tabs.query = query;
+    const legacyClosed = new Promise(resolve => dialog().addEventListener('close', resolve, { once: true }));
     await dialog().querySelector('button:last-child').onclick();
+    await legacyClosed;
     if (approved !== '42 ask Özetle lütfen') throw Error('wrong approved request');
+
+    const live = { ...msg, waitForReview: true };
+    const sender = { id: 'fixture' };
+    const ignore = (message, source = sender) => {
+      let replied = false;
+      if (receive(message, source, () => { replied = true; }) !== undefined || replied || dialog()) {
+        throw Error('ineligible panel claimed a voice review');
+      }
+    };
+    ignore(live, { ...sender, tab: {} });
+    ignore({ ...live, text: '/dev' });
+    ignore({ ...live, tabId: 43 });
+    available = false;
+    ignore(live);
+    available = true;
+    const open = (mode = 'ask') => {
+      const replies = [];
+      let finish;
+      const result = new Promise(resolve => { finish = resolve; });
+      const waiting = receive({ ...live, mode }, sender, reply => {
+        replies.push(reply);
+        finish(dialog() ? undefined : reply.reviewed);
+      });
+      const review = dialog();
+      if (waiting !== true || !review?.open) throw Error('missing live voice review');
+      const closed = new Promise(resolve => review.addEventListener('close', resolve, { once: true }));
+      return {
+        replies, closed, send: () => review.querySelector('button:last-child').onclick(),
+        cancel: () => review.querySelector('button').click(),
+        async expect(expected) {
+          const timeout = new Promise(resolve => setTimeout(resolve, 3000));
+          if (await Promise.race([result, timeout]) !== expected || replies.length !== 1
+              || replies[0].reviewed !== expected || dialog()) throw Error('incorrect voice review response');
+        },
+      };
+    };
+
+    // The native close event can come before or after the submit promise.
+    let accept, calls = 0;
+    approve = () => { ++calls; return new Promise(resolve => { accept = resolve; }); };
+    const first = open();
+    first.send();
+    first.send();
+    await first.closed;
+    if (calls !== 1 || first.replies.length) throw Error('duplicate submission or early review receipt');
+    ignore(live);
+    accept(true);
+    await first.expect(true);
+    approve = () => true;
+    const second = open('act');
+    await second.send();
+    if (second.replies.length) throw Error('replied before native close');
+    await second.expect(true);
+
+    const cancelled = open();
+    cancelled.cancel();
+    await cancelled.expect(false);
+    canAct = false;
+    const denied = open('act');
+    await denied.send();
+    await denied.expect(false);
+    canAct = true;
+
+    // An expired review cannot submit when its pending tab lookup resumes.
+    let expire, expired;
+    const timer = window.setTimeout;
+    try {
+      window.setTimeout = (fn, ms) => {
+        if (ms !== 60000) return timer(fn, ms);
+        expire = fn;
+        return 0;
+      };
+      expired = open();
+    } finally { window.setTimeout = timer; }
+    api.tabs.query = () => new Promise(resolve => { finishQuery = resolve; });
+    approve = () => { ++calls; return true; };
+    const delayed = expired.send();
+    expire();
+    await expired.expect(false);
+    finishQuery([{ id: 42 }]);
+    await delayed;
+    if (calls !== 1) throw Error('expired review was submitted');
+    api.tabs.query = query;
+
+    approve = () => false;
+    const rejected = open();
+    await rejected.send();
+    await rejected.expect(false);
+    approve = () => { throw Error('submission failed'); };
+    const failed = open();
+    await failed.send();
+    await failed.expect(false);
+    for (const invalidate of [activate, () => changed({ voicePairingKey: {} }),
+      () => { available = false; }, () => { api.tabs.query = async () => [{ id: 43 }]; }]) {
+      approve = () => new Promise(resolve => { accept = resolve; });
+      const stale = open();
+      stale.send();
+      await stale.closed;
+      invalidate();
+      accept(true);
+      await stale.expect(false);
+      available = true;
+      api.tabs.query = query;
+    }
   }
   return Math.round(performance.now() - start);
 }

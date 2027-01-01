@@ -151,6 +151,12 @@ func (m *mac) act(ctx context.Context, f frame, a action) error {
 	if pid, bundle := front(); pid != m.pid || bundle != m.bundle || secureInput() {
 		return errChanged
 	}
+	return dispatchTarget(t, a)
+}
+
+// Both the vision agent and local Voice commands must resolve, review and
+// recheck their own targets before reaching this narrow native dispatcher.
+func dispatchTarget(t target, a action) error {
 	var status int32
 	switch t.operation {
 	case "AXSelectedText":

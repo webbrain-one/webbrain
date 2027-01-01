@@ -405,13 +405,70 @@ browser extension without registering a system-wide OS shortcut.
   The prompt may reach the selected model when you submit it.
 - The extension receives commands over an authenticated loopback-only long
   poll. Polls and replies are signed with HMAC-SHA256 using a new nonce each
-  time. Only a live poll can receive a command. There is no history or queue.
+  time. Only a live poll can receive a command. Push-to-talk keeps no queue.
 
 With Whisper on Apple Silicon, enabling the shortcut or starting a recording prepares
 the installed Whisper model in the background. The worker releases its
 memory after two idle minutes. Commands of up to five seconds use a shorter
 audio window with automatic language detection. Empty or looping results
 get one retry at full size. Longer voice commands use the full window.
+
+### Live Voice on macOS (experimental)
+
+The shortcut above remains the default. For a hands-free session, turn off
+the shortcut, open **Local models → Offline dictation → Set up Live Voice**,
+choose English or Turkish, review the data sharing notice and select **Start
+listening**. A floating card shows when the microphone is open. Closing the
+settings panel leaves the session running. **End** on the card or **End Live
+Voice** in the menu bar closes the microphone and discards the session, queue,
+selected controls and cards. Live Voice never starts automatically.
+
+| Mode | What runs where |
+| --- | --- |
+| TinyASR + Compass | TinyASR downloads the chosen language pack on first use and recognizes speech locally. Provisional words can interrupt a reply but only a final sentence can trigger an action. Exact shortcuts and queue controls run locally. Other spoken requests can send text to WebBrain Compass for classification or conversation. Conversational requests include up to three complete recent exchanges and use the weekly Compass allowance. |
+| MiniCPM-o 5.5 | Run your own trusted [realtime server](https://huggingface.co/openbmb/MiniCPM-o-5_5#realtime-server) on this Mac. Companion connects to `ws://127.0.0.1:8000/v1/realtime` by default. It sends continuous microphone audio in one-second units, with no images. The local model can converse, interrupt and propose tasks. Each proposal waits for your approval. Companion then uses its existing browser bridge and command or vision models. No MiniCPM weights or runtime are bundled. |
+
+Mini mode uses the audio-only `map.realtime` protocol with function calling.
+The port is configurable. The client requires a loopback server without an
+API key. Keep it bound to loopback and check how the server handles audio.
+Both modes use macOS speech synthesis and voice processing for echo cancellation.
+If audio processing fails, the session ends. Speech from people or devices
+nearby can still be recognized. Use headphones when testing interruptions.
+In Mini mode, clearing or pausing also mutes replies that haven't started
+playing yet. Speak again after a short pause to start a fresh turn.
+
+**Try these commands in TinyASR mode**
+
+- “Open Calculator” and “open Notes then open Calendar” use fixed local app
+  identifiers. Use “next tab”, “Ask …” and “Act …” with a paired browser.
+  Keep the intended browser window focused and review each request in the
+  extension. Later tasks stay in the queue until the browser confirms the
+  review and is ready again. If you dismiss the dialog, switch tabs, lose
+  the connection or use an extension without review confirmations, check
+  the remaining queue and choose **Resume** when ready.
+- “Queue open Finder” holds a task. Say “queue open Notes”, “move two first”,
+  “change two to open Calculator” or “drop two”. You can also edit the queue
+  from the card. An edit needs fresh approval. After approving, return to the
+  target window and press **Resume** on the floating card.
+- **Pause** cancels the current task and holds pending work. **Stop and clear**
+  cancels and removes pending work. Both leave the microphone open. You can
+  say “pause”, “resume” or “stop”. Starting to speak interrupts playback and
+  in-progress work. An interruption cannot undo an action already handed to
+  macOS or the browser. Companion never automatically retries such actions.
+- Hold **Option** over a control. Add another with **Option + Shift** and say
+  “check these”. Review the ordered actions. See [native targeting and
+  review](internal/desktop/README.md#point-to-native-controls-in-live-voice)
+  for limits and permissions. If vision is needed, review each screenshot
+  before it goes to the selected vision provider.
+- “Checklist milk and eggs” opens a checkable desktop list. “Chart March 2
+  and April 4” shows a comparison. Each card accepts up to eight items and
+  replaces the previous result. Try “liste süt ve yumurta” or “grafik mart
+  2 ve nisan 4” in Turkish.
+
+The queue holds at most 12 pending items. A failed action pauses remaining
+work. The recognizer and audio queues are bounded and stop on sustained lag.
+Use the packaged native worker for real-time speech. The development
+WebAssembly fallback can be slower than real time.
 
 ### Natural voice requests
 
@@ -648,8 +705,22 @@ This directory is a standalone app, imported from
 as a source snapshot. Its Go module and packages are independent of the WebBrain
 extension.
 
-Go 1.26+. Everything is pure Go (`CGO_ENABLED=0`), so every platform builds from
-any host:
+Use Go 1.26+ and `CGO_ENABLED=0` to cross-compile Companion. The release
+workflow also builds the [native TinyASR worker](tinyasr-worker/README.md)
+and universal `Contents/Frameworks/LiveAudio.dylib` on macOS. Local Mac
+packaging builds the library with Xcode Command Line Tools. A plain Go
+binary lacks the Live Voice audio bridge.
+
+To check the native speech buffer and interruption path silently on macOS,
+run the following in `apps/webbrain-systray` with an English system voice
+installed. The test uses a simulated player and never opens the microphone.
+
+```sh
+xcrun clang -fobjc-arc -fblocks -framework Cocoa -framework AVFoundation -framework AudioToolbox packaging/macos/LiveAudioTest.m -o /tmp/wb-live-audio-test
+/tmp/wb-live-audio-test
+```
+
+Build or run Companion from the repository root.
 
 ```bash
 cd apps/webbrain-systray                       # from the WebBrain repository root

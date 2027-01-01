@@ -21,3 +21,8 @@ func Listen(_ func() float64, _ func(), _ func()) *VoiceHUD { return &VoiceHUD{}
 func (*VoiceHUD) Transcribing(func())                       {}
 func (*VoiceHUD) SentToBrowser()                            {}
 func (*VoiceHUD) Finish(error)                              {}
+
+type liveTarget struct{}
+
+func WatchPoints(context.Context, func([]Point)) error                { return errUnavailable }
+func runNative(context.Context, string, []liveCommand, []Point) error { return errUnavailable }

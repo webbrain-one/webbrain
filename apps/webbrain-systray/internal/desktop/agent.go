@@ -56,7 +56,7 @@ type pilot interface {
 	close()
 }
 
-// Run must be called on a worker goroutine by the local tray shortcut only.
+// Run must be called on a worker goroutine by the local shortcut or Live Voice.
 // port is the live Companion proxy's own listening port, never a user URL.
 func Run(ctx context.Context, task string, port int, model, deviceID string) error {
 	if !running.CompareAndSwap(false, true) {
