@@ -97,6 +97,9 @@ func signature(items []Item) string {
 		for _, it := range list {
 			b = append(b, it.Title...)
 			b = append(b, '|')
+			// Profiles with the same display name can have different IDs.
+			b = append(b, it.Tooltip...)
+			b = append(b, '|')
 			if it.Disabled {
 				b = append(b, 'd')
 			}

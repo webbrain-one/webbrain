@@ -10,6 +10,7 @@ import (
 	"io/fs"
 	"net/http"
 	"net/url"
+	"runtime"
 	"strings"
 	"time"
 
@@ -180,6 +181,9 @@ func (a *App) routes(e *gin.Engine) {
 	api := e.Group("/companion/api", a.guardPanel)
 	a.speechRoutes(e, api)
 	a.voiceRoutes(e, api)
+	if runtime.GOOS == "linux" && !a.Headless {
+		a.linuxTrayRoutes(api)
+	}
 	// The IDE may run commands with the user's privileges. Only expose fixed
 	// actions to the local authenticated panel. No package, URL or command
 	// arguments can be supplied by the caller.

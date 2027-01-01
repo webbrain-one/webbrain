@@ -11,6 +11,7 @@ import (
 	"github.com/esokullu/webbrain-systray/internal/compass"
 	"github.com/esokullu/webbrain-systray/internal/d1"
 	"github.com/esokullu/webbrain-systray/internal/developeride"
+	"github.com/esokullu/webbrain-systray/internal/gnometray"
 	"github.com/esokullu/webbrain-systray/internal/i18n"
 	"github.com/esokullu/webbrain-systray/internal/localmodel"
 	"github.com/esokullu/webbrain-systray/internal/logx"
@@ -37,15 +38,18 @@ type Snapshot struct {
 	// Network: other devices may connect (with the API key) at NetworkURLs.
 	Network     bool     `json:"network"`
 	NetworkURLs []string `json:"network_urls,omitempty"`
+	// Only the private Companion panel needs to know if the install guide applies.
+	GNOMETray         bool `json:"gnome_tray,omitempty"`
+	ShowHermesInstall bool `json:"show_hermes_install,omitempty"`
 	// TrayHidden: macOS reports the menu bar icon as not visible (a full
 	// menu bar hides it behind the notch).
 	TrayHidden bool `json:"tray_hidden"`
 	// Translocated: macOS runs the app from a temporary copy because it was
 	// not moved to Applications; start at login would point at that copy.
-	Translocated  bool                `json:"translocated"`
-	Endpoints     []Endpoint          `json:"endpoints"`
-	Accounts      []accounts.Account  `json:"accounts"`
-	AccountsError string              `json:"accounts_error,omitempty"`
+	Translocated  bool               `json:"translocated"`
+	Endpoints     []Endpoint         `json:"endpoints"`
+	Accounts      []accounts.Account `json:"accounts"`
+	AccountsError string             `json:"accounts_error,omitempty"`
 	// Compass is WebBrain's own cloud service, tracked with this machine's
 	// device id; its subscribe and account links carry that id.
 	Compass          compass.State `json:"compass"`
@@ -53,24 +57,24 @@ type Snapshot struct {
 	CompassAccount   string        `json:"compass_account_url,omitempty"`
 	// ServeCompass is the saved switch; the panel offers it only on a paid plan
 	// with network access off.
-	ServeCompass bool `json:"serve_compass,omitempty"`
-	Providers     []accounts.Provider `json:"providers"`
-	Logins        []login             `json:"logins"`
-	Models        []string            `json:"models"`
-	Local         localmodel.Status   `json:"local"`
-	Voice         voiceStatus         `json:"voice"`
-	Speech        speech.Status       `json:"speech"`
-	Decision      d1.Status           `json:"decision"`
-	Autostart     bool                `json:"autostart"`
-	Language      string              `json:"language"`
-	Notice        string              `json:"notice,omitempty"`
-	LogPath       string              `json:"log_path"`
-	OS            string              `json:"os"`
-	QuotaBusy     bool                `json:"quota_busy"`
-	Welcomed      bool                `json:"welcomed"`
-	ShowAllUsage  bool                `json:"show_all_usage"`
-	LocalContext  int                 `json:"local_context"`
-	Update        UpdateStatus        `json:"update"`
+	ServeCompass bool                `json:"serve_compass,omitempty"`
+	Providers    []accounts.Provider `json:"providers"`
+	Logins       []login             `json:"logins"`
+	Models       []string            `json:"models"`
+	Local        localmodel.Status   `json:"local"`
+	Voice        voiceStatus         `json:"voice"`
+	Speech       speech.Status       `json:"speech"`
+	Decision     d1.Status           `json:"decision"`
+	Autostart    bool                `json:"autostart"`
+	Language     string              `json:"language"`
+	Notice       string              `json:"notice,omitempty"`
+	LogPath      string              `json:"log_path"`
+	OS           string              `json:"os"`
+	QuotaBusy    bool                `json:"quota_busy"`
+	Welcomed     bool                `json:"welcomed"`
+	ShowAllUsage bool                `json:"show_all_usage"`
+	LocalContext int                 `json:"local_context"`
+	Update       UpdateStatus        `json:"update"`
 
 	DeveloperIDE developeride.Status `json:"developer_ide"`
 }
@@ -88,6 +92,7 @@ func (a *App) Snapshot() Snapshot {
 		APIKey:        s.APIKey,
 		Network:       s.Network && a.Proxy.Host() == "0.0.0.0",
 		TrayHidden:    tray.Hidden(),
+		GNOMETray:     runtime.GOOS == "linux" && !a.Headless && gnometray.Desktop(),
 		Translocated:  osutil.Translocated(),
 		Endpoints: []Endpoint{
 			{ID: "openai", Label: "OpenAI", URL: base + "/v1", Hint: "/v1/chat/completions · /v1/responses · /v1/models"},
@@ -131,6 +136,7 @@ func (a *App) Snapshot() Snapshot {
 	snap.Models = append([]string(nil), a.models...)
 	snap.Notice = a.notice
 	snap.QuotaBusy = a.quotaBusy
+	snap.ShowHermesInstall = a.hermes.offerInstall()
 	for _, l := range a.logins {
 		snap.Logins = append(snap.Logins, *l)
 	}

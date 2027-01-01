@@ -202,6 +202,9 @@
       testing: "Deciding…",
       testResult: "Answer {choice} with {p}% confidence in {ms} ms.",
       settings: "Settings",
+      advanced: "Advanced",
+      installHermes: "Install Hermes…",
+      installHermesHint: "Follow the installation guide to see your local Hermes agents in the tray menu.",
       showAllUsage: "Show all model usage on the main panel",
       startLogin: "Start at login",
       language: "Language",
@@ -250,6 +253,24 @@
       updPage: "Download page",
       quit: "Quit WebBrain Companion",
       quitConfirm: "WebBrain loses access to your subscriptions until you open the companion again.",
+      trayInstall: "GNOME needs AppIndicator to show the Companion menu. GNOME will ask you to confirm the installation.",
+      trayEnable: "AppIndicator is installed but inactive. Enable it to show the Companion menu in GNOME.",
+      trayUnzip: "Installation failed. Install the unzip package with your system software manager, then try again.",
+      trayManual: "GNOME isn’t showing the tray. Check AppIndicator in Extensions. You can always reopen Companion from your apps.",
+      trayExtension: "AppIndicator on GNOME Extensions",
+      trayInstallBtn: "Install AppIndicator",
+      trayEnableBtn: "Enable AppIndicator",
+      trayCheck: "Check again",
+      trayWaiting: "Waiting for GNOME…",
+      trayReady: "The Companion menu is available.",
+      agentTitle: "Create a Hermes agent",
+      agentHint: "Uses your current Hermes sign-in. Start with a lowercase letter or number. You can also use - and _.",
+      agentName: "Agent name",
+      agentCreate: "Create agent",
+      agentBusy: "Creating agent…",
+      agentFailed: "Couldn’t create this agent. Check the name and your Hermes installation.",
+      agentCreated: "Agent created. The tray menu will update automatically.",
+      ideLinux: "Open Pi Web from the tray menu. Turning it off keeps Pi Web installed and preserves its profile and sessions.",
       trayHidden: "macOS is hiding the WebBrain Companion icon because the menu bar is full. You can always come back here by opening WebBrain Companion again. To make room, hide menu bar icons you don't use in System Settings, Menu Bar.",
       translocated: "WebBrain Companion is running from a temporary copy that macOS made because the app wasn't moved to Applications. Quit it, move it to your Applications folder and open it from there; starting at login needs that.",
       pickTitle: "Add a subscription",
@@ -466,6 +487,9 @@
       testing: "Karar veriliyor…",
       testResult: "Yanıt {choice}, %{p} güvenle, {ms} ms.",
       settings: "Ayarlar",
+      advanced: "Gelişmiş",
+      installHermes: "Hermes’i kur…",
+      installHermesHint: "Yerel botlarınızı menüde görmek için Hermes kurulum kılavuzunu izleyin.",
       showAllUsage: "Ana panelde tüm model kullanımlarını göster",
       startLogin: "Oturum açılınca başlat",
       language: "Dil",
@@ -514,6 +538,24 @@
       updPage: "İndirme sayfası",
       quit: "WebBrain Companion'dan çık",
       quitConfirm: "Yeniden açana kadar WebBrain aboneliklerine erişemez.",
+      trayInstall: "GNOME’da Companion menüsünü göstermek için AppIndicator gerekiyor. GNOME kurulumu onaylamanı isteyecek.",
+      trayEnable: "AppIndicator kurulu ama kapalı. GNOME’da Companion menüsünü görmek için etkinleştir.",
+      trayUnzip: "Kurulum başarısız oldu. Sisteminin paket yöneticisinden unzip paketini kurup tekrar dene.",
+      trayManual: "GNOME sistem tepsisini göstermiyor. Uzantılar’da AppIndicator’ı kontrol et. Companion’ı uygulamalardan tekrar açabilirsin.",
+      trayExtension: "GNOME Uzantıları’nda AppIndicator",
+      trayInstallBtn: "AppIndicator’ı kur",
+      trayEnableBtn: "AppIndicator’ı etkinleştir",
+      trayCheck: "Tekrar kontrol et",
+      trayWaiting: "GNOME bekleniyor…",
+      trayReady: "Companion menüsü hazır.",
+      agentTitle: "Hermes botu oluştur",
+      agentHint: "Mevcut Hermes oturumunu kullanır. Küçük harf veya rakamla başla. - ve _ kullanabilirsin.",
+      agentName: "Bot adı",
+      agentCreate: "Bot oluştur",
+      agentBusy: "Bot oluşturuluyor…",
+      agentFailed: "Bot oluşturulamadı. Adı ve Hermes kurulumunu kontrol et.",
+      agentCreated: "Bot oluşturuldu. Tepsi menüsü kendiliğinden güncellenecek.",
+      ideLinux: "Pi Web’i sistem tepsisi menüsünden açabilirsin. Kapattığında Pi Web kurulu kalır, profili ve oturumları korunur.",
       trayHidden: "Menü çubuğu dolu olduğu için macOS, WebBrain Companion simgesini gizliyor. Bu panele her zaman WebBrain Companion'ı yeniden açarak dönebilirsin. Yer açmak için kullanmadığın simgeleri Sistem Ayarları, Menü Çubuğu bölümünden gizle.",
       translocated: "WebBrain Companion, Uygulamalar klasörüne taşınmadığı için macOS'un oluşturduğu geçici bir kopyadan çalışıyor. Uygulamadan çık, Uygulamalar klasörüne taşı ve oradan aç; oturum açılınca başlatma için bu gerekli.",
       pickTitle: "Abonelik ekle",
@@ -694,6 +736,7 @@
     welcomedLocal: false,
     compassBusy: false,
     ideBusy: false,
+    trayState: "", trayBusy: false, agentBusy: false,
   };
 
   async function api(method, path, body) {
@@ -813,10 +856,31 @@
     </header>`;
   }
 
+  async function checkTray(action = "") {
+    if (!state?.gnome_tray || ui.trayBusy) return;
+    ui.trayBusy = true;
+    if (action) render();
+    try {
+      const result = action ? await api("POST", "/tray/gnome/" + action) : await api("GET", "/tray/gnome");
+      ui.trayState = result.state;
+      if (action && result.state === "ready") toast(t("trayReady"));
+    } catch (_) { ui.trayState = "manual"; }
+    finally { ui.trayBusy = false; render(); }
+  }
+
   function banners() {
     const list = [];
     if (state.notice) list.push(esc(state.notice));
     if (state.translocated) list.push(t("translocated"));
+    if (state.gnome_tray && ui.trayState && ui.trayState !== "ready") {
+      const manual = ui.trayState === "manual", install = ui.trayState === "install" || ui.trayState === "unzip";
+      const copy = t(ui.trayState === "unzip" ? "trayUnzip" : manual ? "trayManual" : install ? "trayInstall" : "trayEnable");
+      const label = t(manual ? "trayCheck" : install ? "trayInstallBtn" : "trayEnableBtn");
+      list.push(copy + `<span class="tray-actions">
+        <button class="btn small" data-act="tray-setup" ${ui.trayBusy ? "disabled" : ""}>${ui.trayBusy ? t("trayWaiting") : label}</button>
+        ${manual ? `<button class="btn small quiet" data-act="tray-guide">${t("trayExtension")}</button>` : ""}
+        </span>`);
+    }
     if (state.tray_hidden) list.push(t("trayHidden"));
     if (ui.portNote) list.push(esc(ui.portNote));
     return list.map((x) => `<p class="notice">${x}</p>`).join("");
@@ -1451,7 +1515,7 @@
       <div class="opts">
         <label class="toggle"><input type="checkbox" data-change="developer-ide" aria-describedby="ide-help ide-models ide-access"
           ${enabled ? "checked" : ""} ${ui.ideBusy || phase === "stopping" ? "disabled" : ""}>${t("ideEnable")}</label>
-        <p class="sheet-note" id="ide-help">${t(installed ? "ideTray" : "ideSetup")}</p>
+        <p class="sheet-note" id="ide-help">${t(installed ? (state.os === "linux" ? "ideLinux" : "ideTray") : "ideSetup")}</p>
         <p class="sheet-note" id="ide-models">${t("ideModels")}</p>
         <p class="sheet-note" id="ide-access">${t("ideAccess")}</p>
         ${phase === "error" || ide.error ? `<div class="error-box" role="alert">${esc(goText(ide.error) || t("ideError"))}</div>` : ""}
@@ -1520,6 +1584,13 @@
         ${ui.showModels && models.length ? `<ul class="chips">${models.map((m) => `<li><button data-act="copy" data-text="${esc(m)}" title="${t("copy")}">${esc(m)}</button></li>`).join("")}</ul>` : ""}
       </div>
       ${updateSection(s)}
+      ${s.show_hermes_install ? `<details class="advanced" data-key="advanced" ${ui.sheet.advanced ? "open" : ""}>
+        <summary id="settings-advanced">${t("advanced")}</summary>
+        <div class="opts">
+          <p class="sheet-note">${t("installHermesHint")}</p>
+          <div><button class="btn small" data-act="install-hermes">${t("installHermes")}</button></div>
+        </div>
+      </details>` : ""}
       <div class="sheet-foot">
         <button class="link" data-act="logs">${t("logFile")}</button>
         <span>${esc(t("version", { v: s.version }))}</span>
@@ -1594,6 +1665,15 @@
       case "local": html = localSheet(); break;
       case "speech": html = speechSheet(); break;
       case "decision": html = decisionSheet(); break;
+      case "hermes-create":
+        html = sheetHead(t("agentTitle"), t("agentHint")) + `
+          <label for="agent-name">${t("agentName")}</label>
+          <input id="agent-name" type="text" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false"
+            value="${esc(s.draft || "")}" ${ui.agentBusy ? "disabled" : ""}>
+          ${s.error ? `<p class="error-box" role="alert">${t("agentFailed")}</p>` : ""}
+          <div class="sheet-actions"><button class="btn primary" data-act="agent-create" ${ui.agentBusy ? "disabled" : ""}>
+          ${t(ui.agentBusy ? "agentBusy" : "agentCreate")}</button></div>`;
+        break;
       case "settings": html = settingsSheet(); break;
       default: html = addSheet(s);
     }
@@ -1793,6 +1873,27 @@
         break;
       }
       case "logs": run(api("POST", "/open", { target: "logs" })); break;
+      case "tray-setup": checkTray(ui.trayState === "manual" ? "" : ui.trayState === "enable" ? "enable" : "install"); break;
+      case "tray-guide": run(api("POST", "/open", { target: "url", url: "https://extensions.gnome.org/extension/615/appindicator-support/" })); break;
+      case "agent-create": {
+        const sheet = ui.sheet;
+        if (ui.agentBusy || sheet?.view !== "hermes-create") return;
+        const input = document.getElementById("agent-name");
+        const name = input.value;
+        input.blur();
+        if (!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(name) || name === "default") {
+          sheet.error = true; render(); document.getElementById("agent-name").focus(); return;
+        }
+        ui.agentBusy = true; sheet.error = false; render();
+        try {
+          await api("POST", "/hermes/create", { name });
+          if (ui.sheet === sheet) closeSheet();
+          toast(t("agentCreated"));
+        } catch (_) { sheet.error = true; }
+        finally { ui.agentBusy = false; render(); }
+        break;
+      }
+      case "install-hermes": run(api("POST", "/open", { target: "url", url: "https://hermesagent.com/docs/getting-started/installation" })); break;
       case "update-check": run(api("POST", "/update/check")); break;
       case "update-install": run(api("POST", "/update/install")); break;
       case "update-page": run(api("POST", "/open", { target: "url", url: (state.update && state.update.page) || "https://github.com/webbrain-one/webbrain/releases" })); break;
@@ -1854,14 +1955,17 @@
     if (!(d instanceof HTMLDetailsElement) || !d.dataset.key || !ui.sheet) return;
     if (d.dataset.key === "paste") ui.sheet.paste = d.open;
     if (d.dataset.key === "sheet-more") ui.sheet.more = d.open;
+    if (d.dataset.key === "advanced") ui.sheet.advanced = d.open;
   }, true);
 
   document.addEventListener("focusout", () => { if (pending) { pending = false; setTimeout(render, 0); } });
   document.addEventListener("input", (ev) => {
+    if (ev.target.id === "agent-name" && ui.sheet) ui.sheet.draft = ev.target.value;
     if (ev.target.id === "paste-url" && ui.sheet) ui.sheet.pasteValue = ev.target.value;
     if (ev.target.id === "port-input") ui.portDraft = ev.target.value; // kept across live updates
   });
   document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter" && ev.target.id === "agent-name") { ev.preventDefault(); document.querySelector('[data-act="agent-create"]').click(); return; }
     if (ev.key === "Enter" && ev.target.id === "port-input") { ev.preventDefault(); document.querySelector('[data-act="port"]').click(); return; }
     if (ev.key !== "Escape") return;
     if (ui.confirm) { ui.confirm = null; reRender(); }
@@ -1902,7 +2006,8 @@
     $app.innerHTML = `<header class="top"><img src="static/logo-64.png" alt="" width="34" height="34"><h1>WebBrain Companion</h1></header><p class="empty">${msg}</p>`;
   };
   function openView(view) {
-    if (view === "voice-models") openSheet({ view: "speech" }, "row-speech");
+    if (view === "hermes-create" && state.os === "linux") openSheet({ view }, "btn-settings");
+    else if (view === "voice-models") openSheet({ view: "speech" }, "row-speech");
     else if (view === "add") openSheet({ view: "pick" }, "btn-add");
     else if (view === "settings") openSheet({ view: "settings" }, "btn-settings");
     else if (view === "compass") openSheet({ view: "compass" }, "row-compass");
@@ -1941,6 +2046,8 @@
   api("GET", "/state").then((s) => {
     applyState(s);
     openView(pendingView);
+    checkTray();
+    window.addEventListener("focus", () => { if (ui.trayState && ui.trayState !== "unzip") checkTray(); });
     listen();
   }).catch((e) => fallback(`${esc(e.message)}. ${t("tokenMissing")}`));
   setInterval(() => { if (state) render(); }, 30000); // keep countdowns fresh
