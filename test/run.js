@@ -5052,6 +5052,58 @@ test('email adapters require complete thread context with Chrome/Firefox parity'
   }
 });
 
+// Trace 1798803997422: the draft stayed unsent because the model read the
+// account's pre-filled signature ("--" plus a link) as a body that did not match
+// the text it was asked to write, and never wrote the body at all.
+test('mail adapters read a pre-filled signature block as expected draft content', () => {
+  for (const url of [
+    'https://outlook.live.com/mail/0/inbox',
+    'https://mail.yahoo.com/d/folders/1',
+    'https://mail.proton.me/u/0/inbox',
+    'https://app.fastmail.com/mail/Inbox',
+    'https://mail.zoho.com/zm/#mail/folder/inbox',
+    'https://mail.yandex.com/?uid=1#message/123',
+  ]) {
+    for (const lookup of [getActiveAdapter, getActiveAdapterFx]) {
+      const notes = String(lookup(url)?.notes || '');
+      assert.match(notes, /pre-filled with the account's saved signature/i, `${url}: names the signature block`);
+      assert.match(notes, /Write the requested text above it/i, `${url}: writes above the signature`);
+      assert.match(notes, /never a reason to leave the draft unwritten/i, `${url}: the block is not a blocker`);
+    }
+  }
+});
+
+test('Gmail carries the signature and second-draft rules on compose routes only', () => {
+  const composing = [
+    'https://mail.google.com/mail/u/0/#inbox?compose=new',
+    'https://mail.google.com/mail/u/0/#inbox/FMfcgzQjhmxWPHZZsjRNDffFbMlmsKsx?compose=GTvVlcSDXXfgqJJmzscGMBNBHbMGPtXw',
+    'https://mail.google.com/mail/u/0/#inbox?component=reply&authuser=0&compose=GTvVlcSDXXfgq',
+  ];
+  for (const lookup of [getActiveAdapter, getActiveAdapterFx]) {
+    const inboxUrl = 'https://mail.google.com/mail/u/0/#inbox';
+    const baseNotes = String(lookup(inboxUrl)?.notes || '');
+    for (const url of [inboxUrl, 'https://mail.google.com/mail/u/0/#drafts']) {
+      const adapter = lookup(url);
+      assert.equal(adapter?.name, 'gmail', url);
+      assert.equal(adapter?.guidanceVariant, undefined, `${url}: not a compose view`);
+      assert.doesNotMatch(adapter?.notes || '', /saved signature/i, `${url}: ordinary Gmail notes keep their prompt budget`);
+    }
+    for (const url of composing) {
+      const adapter = lookup(url);
+      const notes = String(adapter?.notes || '');
+      assert.equal(adapter?.name, 'gmail', url);
+      assert.equal(adapter?.guidanceVariant, 'compose', `${url}: compose window is a distinct guidance view`);
+      assert.equal(adapter?.revision, 6, `${url}: the job contract itself did not change`);
+      assert.deepEqual(adapter?.jobs, lookup(inboxUrl)?.jobs, `${url}: compose guidance keeps the Gmail jobs`);
+      assert.ok(notes.startsWith(baseNotes.trim()), `${url}: compose guidance extends the Gmail notes`);
+      assert.match(notes, /pre-filled with the account's saved signature/i, url);
+      assert.match(notes, /Write the requested text above it/i, url);
+      assert.match(notes, /Do not click Compose while a compose window is already open/i, url);
+      assert.match(notes, /second empty draft/i, url);
+    }
+  }
+});
+
 test('matches google search across TLDs and includes udm=14, without hijacking other google apps', () => {
   assert.equal(getActiveAdapter('https://www.google.com/search?q=test')?.name, 'google-search');
   assert.equal(getActiveAdapter('https://google.co.uk/search?q=test')?.name, 'google-search');
