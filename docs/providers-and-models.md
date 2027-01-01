@@ -395,10 +395,11 @@ incomplete delivery; hosted clips without a measured length stay unverified.
 A measured video may be a quarter second shorter than its target, and a tenth
 of a second more for each further clip it is made of (0.95 s for eight clips),
 since each clip ends on its own frame.
-A fal.ai request that is being made is not given up for a passing failure: a
-status or result read that fails with a network error, 5xx, 408 or 429 is tried
-again (five status reads, three result reads, waiting longer each time), and so
-is the download of a finished clip (three tries). When a clip fails for good,
+A fal.ai, OpenRouter, Comfy Router or Atlas Cloud request that is being made is
+not given up for a passing failure: a status or result read that fails with a
+network error, 5xx, 408 or 429 is tried again (five status reads, three result
+reads, waiting longer each time), and so is the download of a finished clip
+(three tries). When a clip fails for good,
 the clips still being made are cancelled and the finished ones are kept for 30
 minutes in the extension's IndexedDB (`webbrain_kept_video_clips`, at most
 160 MB together, oldest dropped first), so they outlive the background worker
@@ -547,11 +548,11 @@ times the standard rate.
 
 ### Extended provider catalog
 
-WebBrain also ships 135 disabled-by-default provider cards. Most are sourced
+WebBrain also ships 136 disabled-by-default provider cards. Most are sourced
 from the OpenCode provider catalog snapshot at commit
 `62e4641235d7847dadc60da37cca8a023dd54fc1`; provider-specific additions use
 their official API documentation. Together with the original cards,
-Settings → Models → LLM lists **171 built-in providers on Chromium** and **170
+Settings → Models → LLM lists **172 built-in providers on Chromium** and **171
 on Firefox**. The difference is the Chromium-only in-browser WebGPU runtime.
 
 **Inception (`inception`):** The [direct Mercury API and dashboard](https://docs.inceptionlabs.ai/support/wind-down) remain available through December 28, 2026. After that, `https://api.inceptionlabs.ai/v1` will stop serving requests. Save any needed records from the dashboard before the shutdown. WebBrain does not change saved provider settings or custom endpoints automatically.
@@ -567,7 +568,7 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 | `api-route`, `302ai`, `abacus`, `abliteration`, `aihubmix`, `alibaba-coding-plan`, `alibaba-coding-plan-cn`, `atlara`, `atlascloud`, `azure-cognitive-services`, `bailing`, `baseten`, `berget`, `cerebras`, `cheaperinference`, `chutes`, `clarifai`, `cloudferro-sherlock`, `cohere`, `colibri`, `cortecs`, `deepinfra`, `digitalocean`, `dinference`, `drun`, `evroc`, `fastrouter`, `flatkey`, `friendli` |
 | `freebuff2api`, `gmicloud`, `google-vertex`, `google-vertex-anthropic`, `greenpt`, `haryai`, `helicone`, `hopscotch`, `iflowcn`, `impact-relay`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `kunavo`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`       |
 | `nano-gpt`, `nearai`, `nebius`, `niceai`, `nova`, `novita-ai`, `ollama-cloud`, `opencode`, `opencode-go`, `opper`, `orcarouter`, `ovhcloud`, `perplexity`, `perplexity-agent`, `poe`, `pollinations`, `privatemode-ai`, `qihang-ai`, `qiniu-ai`, `requesty`, `runcrate`, `scaleway`, `siliconflow`, `siliconflow-cn`, `stackit`        |
-| `stepfun`, `straitly`, `submodel`, `synthetic`, `tencent-coding-plan`, `upstage`, `v0`, `venice`, `vercel`, `vivgrid`, `voight`, `vultr`, `wandb`, `worldrouter`, `xiaomi`, `xindu`, `zai-coding-plan`, `zenmux`, `zhipuai`, `zhipuai-coding-plan`                                                                                                        |
+| `stepfun`, `straitly`, `submodel`, `synthetic`, `tencent-coding-plan`, `trustedrouter`, `upstage`, `v0`, `venice`, `vercel`, `vivgrid`, `voight`, `vultr`, `wandb`, `worldrouter`, `xiaomi`, `xindu`, `zai-coding-plan`, `zenmux`, `zhipuai`, `zhipuai-coding-plan`                                                                                                        |
 | `cloudgpu`                                                                                                                                                                                                                                                                                                                     |
 | `standardcompute`                                                                                                                                                                                                                                                                                                              |
 | `openllm`                                                                                                                                                                                                                                                                                                                      |
@@ -1257,6 +1258,45 @@ context and, when enabled, screenshots leave the browser and are sent to
 HaryAI and the upstream model provider. See the
 [privacy policy](https://haryai.com/en/legal/privacy).
 
+#### TrustedRouter
+
+[TrustedRouter](https://trustedrouter.com) is an OpenAI-compatible gateway with
+one key for models from many providers. Its gateway runs on attested hardware,
+which you can check on the [trust page](https://trustedrouter.com/trust). The
+endpoint is `https://api.trustedrouter.com/v1`, with a Bearer key from the
+[API keys page](https://trustedrouter.com/console/api-keys). Model IDs carry a
+vendor prefix, as on OpenRouter; `GET https://api.trustedrouter.com/v1/models`
+returns the live list without a key, and the
+[models page](https://trustedrouter.com/models) shows prices.
+
+In WebBrain, open **Settings → Models → LLM → TrustedRouter**, paste your API
+key, keep the default `trustedrouter/zdr` model, then click **Test
+Connection**. Ask streaming and tool calls use the existing OpenAI-compatible
+path.
+
+The model you pick decides what the company running it may keep:
+
+- `trustedrouter/zdr` (default) only uses providers whose policy is zero data
+  retention.
+- `trustedrouter/e2e` only uses providers that run the model in confidential
+  hardware, with end-to-end encryption to them.
+- `trustedrouter/auto` and named models such as `z-ai/glm-5.3-flash` can use any
+  provider that serves them, and that provider's own retention terms apply.
+
+The first two try DeepSeek V4.1 Flash first and fall back to other models, so the
+price per token varies and the card ships without a cost estimate. WebBrain skips
+screenshots for both, and for `deepseek/deepseek-v4.1-flash-1214`, the same as for
+this model on Flatkey, HaryAI and Scrokroad. For tasks that need screenshots,
+choose `z-ai/glm-5.3-flash`, `moonshotai/kimi-k3.1-pro` or
+`anthropic/claude-haiku-5.5`, or set a dedicated vision model. The card probes
+with 48 output tokens instead of 5, because DeepSeek reasons before it answers.
+
+This is an **opt-in cloud provider**, not local inference. Prompts, page
+context and, when enabled, screenshots leave the browser and are sent to
+TrustedRouter and the company running the model. Requests also carry
+`X-Title: WebBrain`, one of the two headers WebBrain sends to OpenRouter. See
+the [privacy policy](https://trustedrouter.com/privacy).
+
 #### Private and Uncensored providers
 
 WebBrain classifies providers by primary topology (`local`, `cloud`, `router`)
@@ -1267,7 +1307,7 @@ plus **Private** and **Uncensored** capability traits in Settings → Models →
   `localai`, `gpt4all`, `unsloth`, `webgpu`, `strata`) as well as hardware-attested TEE,
   encrypted proxy, and explicit zero-data-retention / no-logs endpoints
   (`privatemode-ai`, `maple`, `nearai`, `venice`, `phala`, `redpill`, `dagon`,
-  `lebrel`, `unrestricted-sh`, `lutheos`, `lyber`, `silkcompute`,
+  `lebrel`, `trustedrouter`, `unrestricted-sh`, `lutheos`, `lyber`, `silkcompute`,
   `experientiallabs`, `heabsy`, `morse`, `nodecode`, `notholy`, `bf16`).
 - **Uncensored** covers abliterated / low-refusal providers and gateways,
   including existing cards (`abliteration`, `nano-gpt`, `nearai`, `venice`) and

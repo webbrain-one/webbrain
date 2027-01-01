@@ -313,6 +313,9 @@ li.model .bar { grid-column: 1 / -1; margin: -2px 6px 9px 47px; }
 .sheet .sub { display: block; white-space: normal; margin: 3px 0 0; font-size: 12.5px; }
 .badge.big { width: 38px; height: 38px; border-radius: 11px; font-size: 14px; }
 .sheet h4 { font: 620 14px/1.2 var(--display); margin: 20px 0 10px; }
+.advanced { margin-top: 16px; }
+.advanced summary { font: 620 14px/1.2 var(--display); cursor: pointer; padding: 4px 0; }
+.advanced .opts { margin-top: 6px; }
 .sheet-note { margin: 0; font-size: 12.5px; color: var(--muted); }
 .sheet-note.warn { color: var(--low); margin-bottom: 12px; }
 .sheet-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
@@ -366,6 +369,9 @@ li.model .bar { grid-column: 1 / -1; margin: -2px 6px 9px 47px; }
 .seg:has(button:disabled) { opacity: .6; }
 
 .opts { display: grid; gap: 11px; }
+.ide-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ide-actions .status-text { flex: 1 1 104px; }
+#developer-ide .error-box { margin: 0; }
 .setting, .kv { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; align-items: center; column-gap: 10px; font-size: 13px; }
 .setting > span, .kv .k { color: var(--muted); }
 .setting select { justify-self: start; }
@@ -473,3 +479,6 @@ details.more .providers { margin-top: 6px; }
   .kv .btn, .kv .kv-actions, .setting select { justify-self: start; }
   li.model .bar { margin-left: 6px; }
 }
+
+.tray-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+#agent-name { display: block; width: 100%; margin: 6px 0 12px; }

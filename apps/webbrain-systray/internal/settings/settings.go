@@ -89,6 +89,8 @@ type Settings struct {
 	Language            string   `json:"language,omitempty"`
 	Local               Local    `json:"local"`
 	Decision            Decision `json:"decision"`
+	// DeveloperIDE is opt-in. Persist access to the launcher, never a running server.
+	DeveloperIDE bool `json:"developer_ide,omitempty"`
 	// Welcomed is set after the first panel opening so it is not repeated.
 	Welcomed     bool `json:"welcomed"`
 	ShowAllUsage bool `json:"show_all_usage,omitempty"`

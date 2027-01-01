@@ -6,21 +6,32 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Added
+
+- The first-launch onboarding wizard gains an optional step that downloads WebBrain's on-device models: **D1**, the decision model, and — in Chrome, Edge and other Chromium browsers — **WebBrain VL 2 450M**, the visual model. One click starts the download and is your consent; the download runs in the background and continues after the wizard is closed, with pause and resume on the card. Chrome and Firefox.
+- New provider card in Settings → Models → LLM: **TrustedRouter** (`https://api.trustedrouter.com/v1`), an OpenAI-compatible gateway that runs on attested hardware, listed under **Router** and **Private**. It defaults to `trustedrouter/zdr`, which only uses providers with a zero-data-retention policy. WebBrain skips screenshots for the default model and sends them to suggestions such as `z-ai/glm-5.3-flash`. Settings → Models → LLM now lists 172 built-in providers on Chromium and 171 on Firefox. Chrome and Firefox.
+
 ### Fixed
+
+- `fetch_url`, `read_page_source` and `read_downloaded_file` decode text by its declared charset (byte order mark, `Content-Type`, `<meta>` or XML declaration) instead of always as UTF-8. Pages in windows-1256, windows-1251, Shift_JIS, GBK and similar charsets reached the model as replacement characters. Chrome and Firefox.
 - The MartLLM card no longer attaches screenshots to `deepseek/deepseek-v4-flash`, which MartLLM's model list marks as text-only, and its API key link opens MartLLM's key page instead of the docs. Chrome and Firefox.
+- A video being made with OpenRouter, Comfy Router or Atlas Cloud is no longer lost when one read of its status or result fails for a passing reason, such as a dropped connection or HTTP 503. In a video made of scenes, that clip was submitted, and paid for, a second time. WebBrain now tries the read again, as it already did with fal.ai. Chrome and Firefox.
 
 ## [58.3.0] - 2026-12-30
 
 ### Changed
+
 - Bumped the WebBrain extension version to 58.3.0 across Chrome, Firefox, package metadata and architecture references.
 
 ## [58.2.0] - 2026-12-29
 
 ### Added
+
 - **Local dictation with TinyASR** is the default for new voice setups in Chrome, Edge and Firefox. It detects the spoken language on the device and downloads the matching language pack on first use. Pick a language manually or clear downloaded models in speech settings. Audio stays in the browser.
 - **Companion 0.7.0** adds the same automatic language selection for native dictation on macOS and Windows. Whisper remains available in the extension through Companion and in the desktop app.
 
 ### Fixed
+
 - Chrome and Edge can stop or cancel an in-page recording after the background service worker restarts. Closing the recording tab releases the microphone.
 - The extension checks whether Companion is busy before recording with Whisper. Companion prevents model installs from interrupting an enabled dictation shortcut.
 - On Apple Silicon, Companion uses the full Whisper processing window for final dictation longer than five seconds to reduce repeated and missing words.
@@ -28,6 +39,7 @@ This changelog was generated from the repository Git history and release tags. V
 ## [58.1.0] - 2026-12-28
 
 ### Added
+
 - New provider card in Settings → Models → LLM: **Colibri (Local)** (`http://127.0.0.1:8000/v1`), an OpenAI-compatible server for the colibri mixture-of-experts engine, listed under **Local**. Colibri runs very large GGUF models on ordinary computers by keeping each model's active expert in memory and reading the rest from disk on demand. It serves whichever model you launch, so you type the served model name into WebBrain; local use needs no API key. Settings → Models → LLM now lists 171 built-in providers on Chromium and 170 on Firefox.
 - **Murshid 0.2.0 published.** The Murshid site, engine availability notes and stable updater feed are updated for 0.2.0. Blood Browser is included for Apple Silicon on macOS 15 or later and for Linux x64 with Bubblewrap. Windows, Intel Macs and older macOS versions use Chromium. Linux arm64 runs from source.
 - **Murshid privacy levels.** Each profile can choose Standard, Enhanced or Strict in **Settings → Privacy and Security** (`murshid://settings/#privacy`). Enhanced and Strict limit cross-site HTTP cookies and extra UA hints, and Strict also denies location, notifications and hardware access requests that reach the policy. A single site can use Standard for this session or Standard in this profile with an exact-origin exception, without changing other profiles. Changing the level leaves cookies, stored data, tabs, bookmarks and MCP settings in place, and the controls apply to the Chromium session only. Blood Browser keeps its own permissions and networking. Measurements and compatibility notes are published under `apps/murshid/docs/privacy/`.
@@ -38,15 +50,18 @@ This changelog was generated from the repository Git history and release tags. V
 - **Blog:** added SenseNova-Decision-4B architecture coverage.
 
 ### Changed
+
 - The floating bar mode picker is a single Tab stop. Auto, Ask and Act sit in one radio group immediately after the prompt, arrow keys select a mode, and Tab moves to Send. Last answer aligns with the utility controls and uses an upward arrow. Chrome and Firefox.
 - The floating bar separates prompt and send controls from utilities, and the overlay conversation dialog and New Tab page are refreshed. Chrome and Firefox.
 
 ### Fixed
+
 - Murshid keeps the submitted address visible in the address bar while a tab is navigating. A delayed omnibox selection no longer restores the previous URL, and the submitted value is held until its matching toolbar state arrives.
 
 ## [58.0.0] - 2026-12-28
 
 ### Added
+
 - **Murshid 0.1.13 runs Chromium and Blood Browser side by side.** Click **Blood** in the address bar, choose **View with Blood** from a page's context menu, or open a **New Blood window** from the browser menu to follow links, type, scroll and navigate in a separate Blood window. No model is needed. For background research, add a trusted HTTPS site in **Settings → Background research**; Blood renders approved public pages there without opening tabs or sharing your Chromium cookies. Local MCP reads via `research_read` always use guest mode.
 - **View with Blood can use your Chromium session on the site you opened.** For cookie based logins you can usually keep browsing without signing in again. **Use Chromium session** is enabled separately for each site in Background research, and only first-party requests on that site use it. Click **Chromium** beside the address to reload as a **Guest**. Leaving the shared site starts a fresh guest window that carries over only the visited addresses, new Blood windows and other sites use guest mode, and the site's `localStorage` is kept in sync between Blood and Chromium while sharing is on. The site's own `Authorization` header reaches only same-origin Fetch and XHR requests; it is never added to document navigations or synthesized from storage. Every Murshid homepage now features session sharing and View with Blood at the top, in all 14 website locales.
 - **Murshid native profiles.** Murshid 0.1.13 adds independent browser profiles with separate per-profile MCP connections. The original user data and existing agent connections stay in place, additional profiles launch in separate Electron processes, and archive and restore stay reversible. Legacy profiles are left untouched, profile metadata is created only on first change, and a failed restore or a stale menu selection recovers through the profile picker instead of stranding the window.
@@ -64,10 +79,12 @@ This changelog was generated from the repository Git history and release tags. V
 - **Blog:** added the WebBrain Voice launch post, a Lightpanda vs Blood Browser comparison, an outlook on 2027 GPU scarcity and metered subscriptions, Agent-Venus-35BA3B architecture coverage, and the WebBrain Ambassador program launch.
 
 ### Changed
+
 - First-time Companion users are now told to choose the WebBrain Companion provider in WebBrain, instead of pasting the Local OpenAI-compatible Proxy address.
 - The homepage metadata now builds from the current version, and the retired five-language claim is gone.
 
 ### Fixed
+
 - Voice review stays open when you edit during the active tab check in Chrome and Firefox, instead of closing on the edit.
 - Unsaved Companion voice model choices are kept after a failed save, and the saved voice pairing label in Settings refreshes when the language changes.
 - Language selection now applies before waiting on browser storage, and listeners are notified only after the current choice persists.
@@ -75,23 +92,28 @@ This changelog was generated from the repository Git history and release tags. V
 ## [57.0.10] - 2026-12-26
 
 ### Fixed
+
 - When a microphone request moves from the page to the side panel, WebBrain preserves the latest draft and keeps the permission prompt tied to that request. Dismissing the request prevents recording from starting on a later visit.
 - Settings and installation links now download [Companion 0.6.0](https://github.com/webbrain-one/webbrain/releases/tag/systray-v0.6.0), with local dictation in supported macOS and Windows editors and optional zsh and PowerShell integrations.
 
 ### Added
+
 - New provider card in Settings → Models → LLM: **Flatkey** (`https://router.flatkey.ai/v1`), an OpenAI-compatible gateway for DeepSeek, Qwen, GLM, Kimi, MiniMax and Gemini. It defaults to `deepseek-v4-1-flash-1214` with 1,000,000 tokens of context. The card's vision switch is on for models such as `qwen3.8-max` and `qwen3.8-flash`; WebBrain automatically skips images for the default model, which misreads the vision connection test, and for `deepseek-v4-flash`, `deepseek-v4-pro` and `glm-5.3`, which are text-only. Settings → Models → LLM now lists 166 built-in providers on Chromium and 165 on Firefox. Chrome and Firefox.
 - The Scrokroad card now suggests `glm-5.4-uncensored` in Chrome and Firefox. The default model is unchanged.
 
 ### Changed
+
 - The **NotHoly** provider card now defaults to `notholy-vector` (NotHoly Vector Flash 1214). `notholy-wisp` is deprecated in NotHoly's model list and is no longer suggested. Cached input costs $0.027 per million tokens. Existing model selections are preserved. Chrome and Firefox.
 
 ## [57.0.9] - 2026-12-24
 
 ### Added
+
 - New provider card in Settings → Models → LLM: **GMI Cloud** (`https://api.gmi-serving.com/v1`), a GPU cloud with OpenAI-compatible model serving. It defaults to `zai-org/GLM-5.3-Flash` with 1,048,576 tokens of context, vision on (automatically skipping images for `deepseek-ai/DeepSeek-V4-Flash` and `zai-org/GLM-5.3`, which GMI's catalog lists as text-only), and the default model's token rates for cost tracking. Settings → Models → LLM now lists 165 built-in providers on Chromium and 164 on Firefox. Chrome and Firefox.
 - Generate images and videos with **Studio Router** under Settings → Models → Generative in Chrome and Firefox (`muse-image-2` for images and `muse-video-2` for video by default). WebBrain checks clip length, aspect ratio and resolution against the model's public catalog entry before generating, and submits each clip with one idempotency key so a lost response does not create a second job.
 
 ### Fixed
+
 - The in-page overlay now shows why a task stopped. You can inspect technical details, retry from the current state or give up without opening the side panel. Retry explains any one-time change to page monitoring or the publication audit.
 - Follow-up answers stream in the same conversation. Clearing the conversation also removes its on-page copy. Stopping a run during startup cancels the pending request.
 - Opening the side panel preserves the overlay draft. When Firefox needs a toolbar click to open its sidebar, WebBrain shows the shortcut and keeps the draft editable.
@@ -99,6 +121,7 @@ This changelog was generated from the repository Git history and release tags. V
 ## [57.0.8] - 2026-12-24
 
 ### Added
+
 - **Prismatic Liquid Glass overlay aesthetic**: harmonized luminous prismatic rim and frosted glass styling across all three in-page stages (Floating Command Bar, Thinking Capsule, and Editorial Answer Overlay) in both Warm Cream Light and Dark Indigo Dark themes, with pointer-reactive shimmer and `prefers-reduced-motion` support.
 - **Toolbar icon right-click Side Panel shortcut**: added an **Open Side Panel** / **Open Sidebar** context-menu action directly on the WebBrain toolbar button in Chrome and Firefox (excluded on Safari).
 - **Smart `Auto` mode & inline multi-turn Answer Overlay**: defaulted the in-page overlay to WebBrain's `Auto` router with synchronized `[Auto | Ask | Act]` (Command Bar) and upward `Auto ▾` (Answer Overlay) mode selectors; `Auto`/`Ask` follow-ups stay inline inside the open dialog with live Markdown streaming, hairline-separated multi-turn history, and an inline **Stop** button, while explicit `Act`/`Dev` runs or `Auto` escalations automatically retract to the Thinking Capsule so the live page stays unobstructed and re-open the overlay on completion.
@@ -106,20 +129,24 @@ This changelog was generated from the repository Git history and release tags. V
 - **Hybrid slash commands, upward autocomplete, and Side Panel draft handoff**: added an upward-opening `/` autocomplete menu (`↑`/`↓`/`Tab`/`Enter`/`Esc`) in both the Command Bar and Answer Overlay; `/ask`, `/act`, `/dev`, `/plan`, and `/reset` run directly inside the overlay, while rich commands (`/help`, `/prompts`, `/schedule`, `/watch`, `/workflow`, `/teach`, `/screenshot`, `/export`, `/memory`, `/scratchpad`, `/btw`, `/print`, `/verbose`, `/vision`, `/profile`, `/progress`, `/compact`, etc.) hydrate `overlayTurns` and auto-execute in the Side Panel with single-consumption deduplication (`consumedOverlayHandoffIds`). Gesture-gated commands (`/record`, `/import --file`, `/workflow --import --file`) pre-fill the Side Panel composer ready for one Enter, and unsent drafts carry over when clicking **Side panel ↗** (opening Side Panel slash autocomplete when starting with `/`).
 
 ### Fixed
+
 - **Cross-navigation mode & turn preservation**: `WB_OVERLAY_GET_STATE` now restores the user's selected `uiMode` (`auto` / `ask` / `act`) and `turns` after multi-page `Act` navigations instead of silently resetting follow-ups to `Ask`.
 - **Overlay UI polish**: stacked `.wb-turn-inline-status` cleanly on its own line below the user turn pill, fixed active `.is-on` highlighting on the Command Bar `[Auto | Ask | Act]` segmented control, prevented upward slash/mode menus from clipping on short Answer Overlay cards, and scoped closed Shadow DOM slash-menu keyboard navigation and outside-click dismissal.
 
 ## [57.0.4] - 2026-12-24
 
 ### Added
+
 - **Unified `Ctrl+Shift+Space` voice shortcut across webpages and Companion**: pressing `Ctrl+Shift+Space` on any webpage opens the in-page floating overlay and starts WebBrain's microphone (tap to toggle, or hold for ≥350 ms and release to transcribe like push-to-talk). On macOS, WebBrain Companion automatically yields `Control+Shift+Space` when a supported WebBrain extension browser (Chrome, Chromium, Firefox, Murshid, Brave, Arc, Edge, Vivaldi, Opera, Zen, Helium, or Dia) is frontmost and reclaims it immediately outside the browser without interrupting active recordings; Safari retains Companion's shortcut.
 - **Browser-level `overlay-voice` command & Firefox `Alt+Shift+W` overlay parity**: Firefox maps `Alt+Shift+W` to `_execute_browser_action` (opening the in-page floating overlay on webpages and falling back to the sidebar on restricted pages or when disabled) and binds `overlay-voice` to `Ctrl+Shift+Space` (`MacCtrl+Shift+Space` on macOS); Chrome exposes `overlay-voice` in `chrome://extensions/shortcuts` without exceeding the 4-default-shortcut limit.
 - **Onboarding & shortcut documentation**: documented `Alt+Shift+W` and the unified `Ctrl+Shift+Space` voice workflow across Chrome/Firefox install onboarding pages, Settings → Speech, Companion panel hints, `README.md`, `apps/webbrain-systray/README.md`, `docs/privacy-and-data-flow.md`, and all 11 localized `/docs/*/shortcuts/` pages.
 
 ### Changed
+
 - **Wider floating Command Bar**: expanded `.wb-command-dock` from `696px` to `min(860px, calc(100% - 28px))` so 4 contextual suggested action pills fit cleanly on one row on desktop viewports.
 
 ### Fixed
+
 - **Tab-scoped offscreen dictation ownership**: Chrome's background and offscreen dictation host now scope `stop` / `cancel` strictly to the owning tab, notify a previously recording tab with `cancelled` when another tab starts dictation, clean up pending dictation on tab removal, and handle cancellation silently without error toasts.
 - **Firefox root-absolute overlay injection**: updated Firefox `tabs.executeScript` / `scripting.executeScript` calls to use `/src/content/overlay-ui.js` so already-open tabs inject cleanly from `src/background.html`.
 - **Portable Playwright overlay tests**: removed the hardcoded macOS Chrome executable path from `test/overlay-ui.mjs`.
@@ -127,6 +154,7 @@ This changelog was generated from the repository Git history and release tags. V
 ## [57.0.3] - 2026-12-24
 
 ### Added
+
 - **In-page floating Overlay UI (Chrome and Firefox)**: clicking the WebBrain toolbar icon on normal webpages now opens a compact floating Command Bar at the bottom of the page (instead of opening the Side Panel first), retracts into a minimal Thinking Capsule while WebBrain works, and presents the answer in a centered page-top Editorial Overlay card with safe Markdown rendering, Copy, New, inline follow-up, and Side Panel handoff. Restricted browser, store, extension, and PDF tabs continue to open the native Side Panel synchronously.
 - **Active host-page theme adaptation**: the in-page overlay samples the active webpage's canvas luminance (Warm Cream Light Glass on light pages, Dark Indigo Glass on dark pages), observes live page theme changes, and provides an icon toggle (`Auto` / `Dark` / `Cream`) on the Command Bar.
 - **Full Side Panel parity in the Command Bar**: renders all contextual Side Panel suggested actions (`buildRecommendedActions` with `recommendedActionLimit`), including upward-opening menus for `Download this video` format options, `Share this…` outlets, and `More paper actions`, plus file/image attachments (picker, drag-and-drop, clipboard paste).
@@ -136,25 +164,30 @@ This changelog was generated from the repository Git history and release tags. V
 - **Settings opt-out**: added **Settings → General → In-page floating overlay** (`inPageOverlayEnabled`, enabled by default and included in config export/import) so users can revert the toolbar icon to always open the Side Panel directly.
 
 ### Changed
+
 - **Scroll and viewport stability**: promoted the closed Shadow DOM overlay host into the browser Top Layer (`popover="manual"` with `!important` viewport lock), kept the Command Bar open across page scrolls and clicks, contained keyboard typing so host-page shortcuts cannot hijack keys, and hid the overlay cleanly during vision screenshot captures.
 
 ## [56.1.0] - 2026-12-23
 
 ### Changed
+
 - In Vision mode, WebBrain can check a distinctive part of a subject line or message in the intended field. It still checks recipients and amounts exactly, investigates visible errors and honors requests to review the full text.
 - A fresh confirmation tied to the action, such as “Message sent”, can confirm a submission on screen.
 
 ### Fixed
+
 - Chrome and Firefox now tell the model how much text went to the editor and how much appears in a clipped preview. A short preview alone no longer calls for retyping the message. Existing verification warnings remain visible.
 
 ## [56.0.1] - 2026-12-23
 
 ### Fixed
+
 - Parallel tool calls from Chat Completions streams that omit the tool-call index, or reuse it, are no longer merged into one call in Chrome and Firefox, and OpenRouter reasoning is replayed after them.
 
 ## [56.0.0] - 2026-12-22
 
 ### Added
+
 - **Near-live offline Whisper previews**: Chrome and Firefox show a provisional transcript centered above the composer while you speak to offline Whisper in Companion. Unconfirmed audio stays in order, only the final transcript is appended to the draft, and Stop cancels a pending preview and prioritizes the full recording. (#808, #821)
 - **Faster Companion Whisper on Windows**: Companion adds optional CUDA support for Windows x64 with an NVIDIA driver supporting CUDA 12.4 or newer (736 MB bundle, Install CUDA support under Models → Offline dictation; removing it keeps the CPU runtime), an isolated worker that keeps the model loaded across previews and finals and unloads after two idle minutes, adaptive CPU threads and shorter processing windows with a full-window retry on empty or looping output, a Settings → Speech language choice for Companion dictation (Auto by default), early Auto language detection shared within one recording at 85% confidence or better, and a first preview after 1.3 seconds when CUDA is confirmed instead of the usual 2.5 seconds on CPU. (#820, #821)
 - **Natural macOS voice commands and reviewed app switching**: exact shortcuts still run locally, while unrecognized multilingual commands go to the selected language model and explicit Ask, Act, and Desktop requests go straight to their review flows. Companion can switch between reviewed macOS apps and windows, rechecks ambiguous switches, gives each running app its own discovery timeout, and distinguishes browser delivery in the HUD; scrolling a verified scroll bar and focusing a uniquely matched open window can run automatically, while button presses, selections, text changes, and notes carried between windows need approval. (#811, #812)
@@ -164,10 +197,12 @@ This changelog was generated from the repository Git history and release tags. V
 - **Language menus and Murshid hero**: the homepage and both side panels list languages in two columns without flag images, and the Murshid site hero background gains a subtle 3D tensor hover effect. (#806, #3546)
 
 ### Changed
+
 - **Compass is the default voice model**: metered WebBrain Compass voice commands are now the default for language and vision and use the weekly allowance, including on Free, while the dedicated voice endpoint cannot serve arbitrary chat and does not enable the paid **Serve WebBrain Compass** option for other apps. (#812)
 - **Companion 0.5.0 and Murshid 0.1.12**: released for macOS voice support. (#807)
 
 ### Fixed
+
 - **X and Bluesky action checks and list progress**: Follow and Unfollow now count as consequential profile actions separate from publishing, profile menus and conversation openers stay preparatory, and a planned private Send click or Enter is classified only after the recipient, native editor, and draft are verified and rechecked before dispatch, with a delivery receipt still required. Repeated actions preserve list progress: untouched accounts stay pending on a partial outcome instead of failing in a blanket update, pasted whole-list follow counts are reconciled to the rows in the task, and refused vision clicks are matched to the same nearby mark across incidental updates such as Tab focus. Chrome and Firefox. (#816)
 - **Offline transcripts from stdin**: restored Companion transcripts when `whisper-cli` reads audio from stdin. (#818)
 - **Saved pairing key display**: a saved Companion voice pairing key now shows masked in Settings. Chrome and Firefox. (#810)
@@ -175,6 +210,7 @@ This changelog was generated from the repository Git history and release tags. V
 ## [55.0.0] - 2026-12-20
 
 ### Added
+
 - **Voice dictation & live Compass streaming**: Chrome and Firefox now support dictation using configured speech services or Compass, streaming live transcripts while speaking, and preconnecting consented live dictation sessions to reduce startup latency. (#795, #796, #805)
 - **Offline Whisper dictation in Companion**: WebBrain Companion can install and run offline Whisper locally, offered as an offline dictation option in Chrome, Firefox, and Murshid. (#797, #798)
 - **macOS voice commands & desktop control**: added macOS push-to-talk and authenticated Companion voice commands, reviewed Companion voice requests with tab control in Chrome and Firefox, reviewed single-window desktop control for macOS voice commands, and bundled the voice-enabled Companion with microphone entitlements in Murshid for Mac. (#799, #800, #801, #802)
@@ -182,16 +218,19 @@ This changelog was generated from the repository Git history and release tags. V
 - **Blog**: added Nemotron 3.5 Decision 8B architecture coverage. (#803)
 
 ### Fixed
+
 - Aligned the assistant-message **Copy** and **Share** buttons, with **Show on page**, on a single footer row in Chrome and Firefox. Share floated while Copy was a block, so the two could land on different lines.
 - Response sharing is now opt-in in Chrome and Firefox: the share dialog's page, prompt, trace, and screenshot options start unchecked, and the screenshot preview stays hidden until you include it.
 
 ### Changed
+
 - Enabled image input on the Scrokroad card in Chrome and Firefox for the models that read WebBrain's vision connection test. The other listed models, including the default, keep vision off.
 - Lowered the Scrokroad card's default output limit from 131,072 to 32,768 tokens in Chrome and Firefox, so each request reserves less prepaid credit. Very long answers can be cut at that limit; it can be changed in Settings.
 
 ## [54.0.0] - 2026-12-20
 
 ### Added
+
 - Added an opt-in NiceAI card under Settings → Models → LLM in Chrome and Firefox. It uses OpenAI-compatible Chat Completions at `https://api.niceai.dev/v1` and defaults to `gpt-6.2-sol`.
 - Xindu users can load models for their key's group and use text chat through the Responses API in Chrome and Firefox.
 - New provider card in Settings → Models → LLM: **bf16.ai** (`https://api.bf16.ai/v1`), an OpenAI-compatible gateway for uncensored open-weight models, listed under **Private** and **Uncensored**. It defaults to `deepseek/deepseek-v4.1-flash-uncensored` with 1,048,576 tokens of context, a 131,072 output cap, vision on (automatically skipping images for text-only `zai-org/glm-5.3-uncensored`), and the default model's token rates for cost tracking. Settings → Models → LLM now lists 164 built-in providers on Chromium and 163 on Firefox. Chrome and Firefox.
@@ -199,6 +238,7 @@ This changelog was generated from the repository Git history and release tags. V
 ## [53.0.0] - 2026-12-19
 
 ### Added
+
 - **Page actions & source-aware reading tools**: added a **Page actions** menu beside History in the Chrome and Firefox side panel with **Walk me through this page** (stepping through headings or PDF pages), **Explain an area** (cropping a visible-tab region into a draft for image-capable models), **Show on page** / **Check these claims** (locating exact unique passages on the current document), **Preview a link** with local **Saved links** collection (up to 100 public links, Markdown export), **Saved selections** cross-page comparison (2–6 passages in a selection-only chat) and citation drafts (**Copy references** in APA, MLA, BibTeX, and Markdown plus **In-text citation**), and PDF **Back to page** navigation with figure/table/bracketed-reference lookup in PDFs up to 100 pages. Chrome and Firefox.
 - **Screenshot markup editor**: added **Mark up** on screenshot previews with **Arrow**, **Highlight**, and **Cover** tools, keyboard arrow-key drawing and `Ctrl+Z` / `Cmd+Z` undo, and **Save PNG copy** (capped at 16 million pixels and 16,384 pixels per side) while leaving chat attachments and original screenshots unchanged. Chrome and Firefox.
 - **Selection card language tools**: inline selection cards now offer **Alternatives** and **Dictionary** views for translations, writing-style rewrites (**Standard**, **Formal**, **Casual**, **Clearer**, **Shorter**, **Friendly**) with per-card cached reuse and **Copy result**, and selection support inside ordinary non-private text inputs and textareas (excluding credential, sign-in, payment, autocomplete, and masked fields). Chrome and Firefox.
@@ -207,11 +247,13 @@ This changelog was generated from the repository Git history and release tags. V
 - **Website comparison guides & docs**: added localized comparison sections across all 22 landing locales for Moonlight, Citeasy, DeepL, CocoCut, Mendeley, Google Scholar, Scribbr, Scrnli, and Monica on a shared landing renderer, updated the reading and PubChem guides, and refreshed Byteful and Swiftproxy sponsor banners in the READMEs.
 
 ### Changed
+
 - **Help Improve WebBrain is now opt-in**: disabled **Help Improve WebBrain** by default across Chrome, Firefox, and Murshid, requiring explicit `true` consent during onboarding or in Settings → Advanced. Restoring a settings backup cannot grant consent, disabling sharing discards pending outbox records locally without uploading, and the privacy policy and localized website and store disclosures were updated to match.
 - **Unmasked visual training & whole-page sensitive exclusion**: eligible visual-training captures are now stored unmasked (`masked: false`, 1 MiB WebP frame budget) instead of repainting controls, while skipping captures whole whenever a password, PIN, authentication code, payment detail, or private conversation is detected anywhere in the light DOM, reachable closed shadow roots (including inside readable iframes across realms), readable same-origin/`srcdoc` embedded documents, `contenteditable` labels, `aria-labelledby`, or `autocomplete` attributes.
 - **Murshid 0.1.11 published**: published Murshid 0.1.11 (bundled with WebBrain 52.0.0 and Companion 0.4.0) for Windows, Linux, and macOS Universal on `murshid.one` and the stable update feed, with updated feature illustrations and localized download pages.
 
 ### Fixed
+
 - **Chrome Dev-mode `execute_js` syntax error**: terminated trailing single-line comments (such as `//# sourceURL=webbrain-dev-execute.js`) with a newline in `_executeDevJavaScript`, `CDPClient.evaluateFunction`, and `callFunctionOn` so `Runtime.callFunctionOn`'s closing parenthesis is no longer commented out (`SyntaxError: Unexpected end of input`, issue #3528).
 - **Visual training pixel-freshness guards**: tracked attribute and `characterData` mutations across all inspected trees and `pointermove` events in a paint counter, prevented stale canvas borrowing on live self-painting surfaces (canvas, video, embed, running animations, animated GIF/WebP/APNG, SVG SMIL) and writable-field DOM steps, and marked the Wikipedia suggestion-dropdown live case advisory.
 - **Murshid 0.1.11 fixes**: fixed private browsing isolation, prompt handling, workspace tab pinning/auto-archive data loss (preserving folder assignments on existing pins and skipping dirty-input or saved pinned/favorite tabs), Windows MCP behavior, dropped characters during native MCP typing, mobile download routing, and page layout.
@@ -219,17 +261,20 @@ This changelog was generated from the repository Git history and release tags. V
 ## [52.0.0] - 2026-12-17
 
 ### Added
+
 - Generate images and videos with **Yir** under Settings → Models → Generative in Chrome and Firefox (`alibaba/z-image-turbo` for images and `google/veo-3.1-lite-generate-001` for video by default). WebBrain requests a quote from `gateway.yir.ai` before generation, caps spending at the quoted amount, plans 1080p Veo Lite scenes in 8-second clips before quoting, and checks duration and resolution for the default video model.
 - **Murshid 0.1.10** desktop browser adds an optional Arc Sidebar workspace mode (Spaces, Favorites, Pinned URLs & Folders, 24-hour Auto-Archive, Boosts & Shadow-DOM Zapper, and Easels), WebBrain agent invocation from the `⌘T` / Command Bar (`@`, `?`, `/ask`, `/act`) alongside Site Search and tab/action filtering, Tab Sleeping/Discarding with atomic session restoration, Shift+Click Peek preview, HTTPS-Only main-frame upgrades with downgrade-loop guards, Adblock Strict mode, an inline persistent per-origin permission bar, and an opt-in local Unix-socket / named-pipe MCP server (`--mcp` stdio bridge) with per-client approval, password redaction, and private-tab isolation.
 - Localized all search-intent landing pages (including `/apocalypse-mode/`) and video use-case walkthroughs across all 22 website languages with a header language switcher, `hreflang` alternates, sitemap entries, and middleware routing.
 - Added the V51 Vision-Mode benchmark suite (`test/bench/`) across 32 Turn-1 routing cases, 24 multi-turn visual recovery scenarios, and 12 live Playwright episodes, and published the V51 Vision-Mode benchmark blog post and RTX 5090 telemetry archive.
 
 ### Changed
+
 - **Help Improve WebBrain** masked training captures now redraw standard canonical interface labels on masked screenshots, render masked form fields with focus rings and fixed-dimension write indicators for verified edits without exposing input values or text lengths, and clarify the sharing notice across all 23 extension locales.
 - Removed the preview build disclaimer from landing and use-case pages, and updated `llms.txt` to be general-purpose while preserving the MCP section.
 - Updated `vite` from 7.3.7 to 7.3.8 in `newtab/`.
 
 ### Fixed
+
 - **Ask mode** now recognizes `done({ summary, outcome: 'partial' | 'failed' })` replies and keeps read-only Ask answers through passive child-frame DOM churn while keeping navigations, unknown-source updates, style/base/link edits, and Act mode strict. Answer dependencies are revalidated against bounded background read receipts, detached `fetch_url` / `research_url` receipts are no longer misclassified as live-tab claims, redirect destinations are verified, and active-task turns, planner clarifications, and recent drafts are preserved during context compaction and emergency trimming. Chrome and Firefox.
 - Visual training frame scans now skip captions for clipped, transparent, or occluded labels (accounting for paint order, stacking wrappers, flex/grid `z-index`, clipping, and pseudo-element bounds) and detach the idle selection-shortcut host so stale surfaces do not block capture. Chrome and Firefox.
 - Fixed Arc navigation, tab discard, and session restoration in Murshid 0.1.10.
@@ -238,12 +283,14 @@ This changelog was generated from the repository Git history and release tags. V
 ## [51.2.0] - 2026-12-16
 
 ### Added
+
 - Turn a page into interactive flashcards and switch between the deck and a table without losing your place.
 - [Apocalypse Mode](https://webbrain.one/apocalypse-mode/) now has a dedicated page showing what to download before going offline and how to use the saved resources. Selected landing pages also link to relevant demos and everyday browser tools.
 - Explore four featured WebBrain demos in a homepage carousel. Swipe, use the arrow keys or select a cover to switch demos. Watch each recording on the homepage or open the step-by-step guide. The footer’s **Use cases** menu links to all the guides.
 - The homepage now groups three core features under a panoramic cave painting. Open the video downloader, full-page screenshot, screen recorder and form autofill guides directly, or expand the technical details.
 
 ### Fixed
+
 - Full-page screenshots now capture scrollable chat panels and restart a tile when content moves during capture.
 - With **Help Improve WebBrain** enabled, the extension can verify more masked examples of typing after a coordinate click and following a link after a partial screen update. It checks the selected control and the resulting page before recording a successful navigation.
 - Public documentation that mentions “Signing Key” no longer triggers the sign-in filter. Sign-in controls and fields that ask for signing keys remain excluded.
@@ -252,6 +299,7 @@ This changelog was generated from the repository Git history and release tags. V
 ## [51.1.0] - 2026-12-15
 
 ### Added
+
 - New **Keyboard shortcuts** guide page on the docs site (`/docs/shortcuts/`), mirroring the shortcuts the READMEs document: focus the input, start `/ask`, `/act` or `/dev`, stop a run, and stop a recording. It ships in every docs language (`/docs/<lang>/shortcuts/` for zh, hi, fr, es, de, ar, tr, nl, id, tl) with matching hreflang alternates, and a **Keyboard shortcuts** link is now injected into the sidebar of every guide page so it is reachable throughout the docs. Added to the sitemap.
 - Stripe dashboard suggestions now cover coupons, pricing, payment recovery, and customer retention. Suggestions account for the selected Stripe account and test mode.
 - The **WebBrain for websites** page (`/websites/`) is now localized. Its copy moved from inline English into `websites.*` locale keys, and the page is generated per language with hreflang alternates, sitemap entries, and Vercel rewrites. Full translations ship for Turkish, French, Simplified Chinese, Hindi, Portuguese (and Vietnamese, Bengali, Persian for the headline copy); the remaining locales fall back to English until translated.
@@ -259,6 +307,7 @@ This changelog was generated from the repository Git history and release tags. V
 - New provider card in Settings → Models → LLM: **NotHoly** (`https://api.notholy.com/v1`), an OpenAI-compatible API for abliterated open-weight models, listed under **Private** and **Uncensored**. It defaults to `notholy-wisp` with 1,048,576 tokens of context, a 131,072 output cap, vision on and the default model's token rates for cost tracking. Settings → Models → LLM now lists 159 built-in providers on Chromium and 158 on Firefox. Chrome and Firefox.
 
 ### Changed
+
 - With **Help Improve WebBrain** on, local browsers can share masked screenshots from selected agent actions across model providers without a webbrain.cloud login. Existing settings are preserved. Firefox also checks its optional data permissions. Masking may miss personal details.
 - The agent keeps the selected control on dense pages and masks ordinary form fields. Sensitive pages, private tabs, and ordinary browsing remain excluded from visual sharing.
 - Store submission scripts now build Chrome, Edge, and Firefox packages from the committed source and include a matching Firefox review archive.
@@ -266,15 +315,18 @@ This changelog was generated from the repository Git history and release tags. V
 - Shortened the README (English + the fr/hi/ja/tr/zh-CN translations): the dense "Pick a model" detail, the extra feature bullets, and the MCP/bridge walkthrough are now collapsible, and the long "Known issues" Firefox paragraph is replaced by a short "Browser parity" note. The stale, now-mostly-wrong Firefox text (it predates BiDi) is replaced by a new, accurate **[Firefox parity](docs/firefox-parity.md)** card linked from the Documentation table.
 
 ### Fixed
+
 - The `/websites/` pages had no way to switch language. Added a header language switcher to every localized websites page (`/websites/`, `/websites/tr/`, `/websites/fr/`, `/websites/zh/`) offering exactly the languages that have a translated websites page, with the current one marked.
 
 ## [51.0.0] - 2026-12-14
 
 ### Changed
+
 - First-run onboarding uses the browser interface language when supported. An existing language choice takes precedence.
 - Optional visual capture runs separately from DOM actions. Verified frames can be reused for eligible interactions.
 
 ### Added
+
 - Suggested actions now cover a **programmers** vertical: on package pages (npm, PyPI, crates.io, docs.rs, pkg.go.dev, RubyGems, Packagist) the panel offers **Summarize this library**, **Check versions & vulnerabilities** (latest version plus security advisories from the free GitHub Advisory Database, via a GET so it works in read-only Ask mode), and **Find usage examples**; a Stack Overflow / Stack Exchange question gets **Explain this Q&A** with the top-voted answer from the Stack Exchange API; a GitHub issue gets **Summarize this issue & repro** and a GitHub Actions run gets **Explain this failed build**; and any page whose text looks like a stack trace gets **Explain this error**. All are read-only Ask actions that name the exact free JSON endpoint, so a local model can run them, and they never install, run, comment, or re-run anything. Issue #335. Chrome and Firefox.
 - Suggested actions now cover a **students** vertical: on learning platforms (Khan Academy, Coursera, edX, MIT OpenCourseWare, Brilliant, Udacity) and Wikipedia articles the panel offers **Explain this simply** (plain language, an analogy, prerequisite terms, key takeaways), **Make flashcards** (10-15 Q&A pairs, basics to harder), and **Quiz me** (questions plus a separate answer key); on learning-management systems (Google Classroom, Canvas/Instructure, Schoology, D2L/Brightspace, Blackboard) it offers **Summarize due work & grades** and **Build a study plan** from the visible deadlines; and on a lecture video it adds **Flashcards from this lecture** using the transcript. All are read-only Ask actions that never submit, click, or change a page. Issue #335. Chrome and Firefox.
 - Suggested actions now cover a **legal** vertical: on court opinions and case-law pages (CourtListener, Google Scholar Case Law, Cornell LII, Justia, Justia Supreme Court, supremecourt.gov, uscourts.gov) the panel offers **Summarize this case** (parties and posture, questions, holding and reasoning, dissent, disposition), **Find precedent & similar cases** (case-law search via CourtListener and Scholar), and **Extract key citations**; a CourtListener docket gets **Summarize the docket & deadlines**; statutes and regulations (eCFR, Cornell LII, EUR-Lex, legislation.gov.uk, Legifrance) get **Summarize this statute & current text**; and legislature bills (congress.gov) get **Summarize this bill & status**. All are read-only Ask actions that never file, sign, or change a page, and they carry a "not legal advice" disclaimer. The free CourtListener JSON API now needs a token, so precedent uses the browser's rendered search instead. Issue #335. Chrome and Firefox.
@@ -289,37 +341,45 @@ This changelog was generated from the repository Git history and release tags. V
 - Suggested actions now cover a **Stripe** vertical — an agentic co-pilot for the payments dashboard (dashboard.stripe.com), not just generic email drafts. On the dashboard/billing settings it offers **Optimize billing to reduce churn** (Smart Retries, renewal and failed-card emails, dunning intervals, Customer Portal cancellation prevention), **Find churned-customer emails** (a win-back list with plan, amount and churn date), and **Add a new product**; on a product, **Add a coupon / promo code**, **Update this product's price** (archive the old immutable price, create the new, set default) and **Create a payment link**; on a customer or subscription, **Draft a dunning / win-back email** (loose/friendly or strict/formal tone), **Offer a discount to prevent churn** and **Extend trial or pause subscription**; on an invoice, **Follow up on an overdue invoice** and **Void or write off the invoice**. Read and draft flows are read-only Ask; guided changes run in Act mode and always show the exact change and wait for approval before anything is created, saved, charged or credited. Stripe marketing pages and lookalike hosts get no actions. Issue #335. Chrome and Firefox.
 
 ### Fixed
+
 - On Microsoft Edge, WebBrain's new tab could leave the tab showing "This page has been blocked by Microsoft Edge" (`ERR_BLOCKED_BY_CLIENT`) instead of a new tab. When the new tab was not opted in, the gate handed the tab to `chrome-search://local-ntp/local-ntp.html`, a privileged scheme Edge refuses to navigate to. Edge has no in-extension way back to its own new tab (that scheme is blocked, and `edge://newtab/` re-triggers the override), so the gate now stops redirecting on Edge and always shows the WebBrain new tab there â€” the same treatment as Firefox. Edge users change it in `edge://settings/startHome`. Chrome and Edge.
 
 ## [50.10.1] - 2026-12-14
 
 ### Added
+
 - Chrome and Edge now show the extension description in all 23 languages supported by WebBrain. English remains the fallback. The Chrome Web Store can now recognize each language for separate listing descriptions.
 
 ## [50.10.0] - 2026-12-14
 
 ### Added
+
 - Use **Check retraction & status** on a scientific paper to look for retractions, corrections and expressions of concern. The side panel now recognizes more research pages, including APA PsycNet records, Connected Papers and ClinicalTrials.gov.
 
 ### Fixed
+
 - The SVG icon in WebBrain's hidden Stop button could interrupt visual scans on eligible Compass profiles. The scanner now checks HTML elements for closed shadow roots and continues to mask SVG graphics. Existing Help Improve settings stay unchanged.
 
 ## [50.9.0] - 2026-12-14
 
 ### Added
+
 - Suggested actions now recognize **scientific papers**: on arXiv (abstract, PDF and HTML pages, including papers opened in WebBrain's own PDF viewer), bioRxiv/medRxiv, PubMed, Europe PMC, Semantic Scholar, OpenReview, ResearchGate, DOIs and major publisher sites (Nature, Science, ScienceDirect, Springer, PLOS, MDPI, ACM, IEEE, Cell, Lancet, NEJM, BMJ, Wiley, Taylor & Francis, SAGE, OUP, Cambridge, Hindawi, Copernicus), the side panel offers **Summarize this paper**, **Research the authors**, **Get citation & BibTeX**, **Find related & citing papers** and **Find code & datasets**. The author action reads the author list from the page or PDF, then pulls h-index, citation counts, ORCID and affiliations from the public OpenAlex author API first and Semantic Scholar second Ã¢â‚¬â€ Semantic Scholar's free pool is often rate-limited (HTTP 429), so it keeps the OpenAlex result and moves on instead of retrying and stalling Ã¢â‚¬â€ and it searches each author's public social and profile pages (Google Scholar, X/Twitter, LinkedIn, homepage, ORCID) and lists the links it actually finds, with clearly-labeled name-match uncertainty. Google Scholar profile pages get **Summarize this researcher**, Scholar result pages get **Rank these search results**, and any other open PDF gets **Summarize this PDF**. PDF tabs answer no page scraping Ã¢â‚¬â€ Chrome shows them in WebBrain's viewer and Firefox's pdf.js blocks content scripts Ã¢â‚¬â€ so the panel now falls back to the tab URL and title for document tabs, and the paper actions read them through `read_pdf`; a PDF served through WebBrain's viewer without a `.pdf` filename is still recognized as a PDF, and document tabs get a fifth pill slot so all five paper actions are reachable. Issue #335. Chrome and Firefox.
 
 ### Changed
+
 - On eligible Compass profiles, Help Improve WebBrain also covers masked screenshots before and after selected clicks, the action and its outcome. Masking can miss personal details. Upgrading preserves the existing preference and does not enroll a profile in the pilot.
 
 ## [50.7.1] - 2026-12-14
 
 ### Changed
+
 - When the only request is to merge a pull request, WebBrain can report a conflict as soon as GitHub shows both a conflict and a disabled merge button. It keeps requests to wait, investigate or fix conflicts on the full path.
 - A split decision between one direct action and a short plan can use a smaller initial planning budget. Review and repair still apply.
 - The agent now identifies partial page and file reads when summarizing what it verified.
 
 ### Fixed
+
 - GitHub guidance now follows navigation from the pull request list to a conversation. Chrome and Firefox keep reading the merge panel after scrolling when the fixed header matches the original.
 - Jev can use a fresh visual observation after a startup resize during provider loading or a page stylesheet change. User intervention still takes priority.
 - The side panel's lightning-bolt popover no longer runs off the edge of a narrow panel, where its first words were cut off. The popover was anchored to the bolt, which sits 127px in from the edge because the permission, mic and send buttons follow it, so below a panel width of about 400px the box overflowed. It now anchors to the composer toolbar instead, like the permission popover. Chrome and Firefox.
@@ -327,9 +387,11 @@ This changelog was generated from the repository Git history and release tags. V
 ## [50.6.0] - 2026-12-13
 
 ### Added
+
 - The side panel's lightning-bolt popover now carries a **Subscribe to WebBrain Compass** link whenever the bolt is grey because no managed Compass provider is selected. It is a real accent-colored, underlined link, so one click opens this browser's device-bound subscribe page in a new tab. The link sits to the side of the bolt, so a plain hover closed the box on the way to it and it was effectively unclickable: the popover is now pinned open while the pointer is over the switch or the popover, and for a short grace period after it leaves. No link appears under Strict Secret mode or offline, which a subscription does not settle. Chrome and Firefox.
 
 ### Changed
+
 - In Try mode, a simple request such as merging one PR can use the shorter intent check. Conditional work keeps a plan. A follow-up to delete the merged branch still checks the target and requires fresh authorization.
 - Chrome and Firefox now read GitHub's merge panel directly, including its check status and the location of off-screen controls. A matching panel can show the result while the PR header is catching up.
 - Chrome and Firefox share repeated reads within a single page observation and can wake after a click changes its own toggle or panel. GitHub PR actions can now report a matching result directly from the page.
@@ -337,27 +399,32 @@ This changelog was generated from the repository Git history and release tags. V
 - Short follow-ups to completed actions can skip a full Ask turn when the decision model is off. Concurrent caption checks share work. Companion and Gemini can use shorter descriptions on repeated Vision requests.
 
 ### Fixed
+
 - A viewport resize at startup could disable Jev for a visual task before the browser had chosen a mode. Traces now show why the browser decision model was selected or skipped.
 
 ## [50.5.1] - 2026-12-13
 
 ### Added
+
 - Local Vision click metrics and a paired benchmark for comparing named click marks with coordinate targeting.
 
 ## [50.5.0] - 2026-12-13
 
 ### Added
+
 - WebBrain Companion can serve **WebBrain Compass** to programs on this computer. On a paid Compass plan the panel gains **Serve WebBrain Compass to apps on this computer**; it registers `compass` and `compass-max` on the same local endpoint as the subscriptions, forwards the device ID and a `X-WebBrain-Client: companion` marker, and stays loopback-only with network access off. The service answers free-tier tray traffic with `webbrain_cloud_companion_paid_required`, so the switch is a paid-plan feature rather than a client-side hint. The companion page, the DeepSeek Harness guide and a new **Coding agents** guide document the pairing and the settings for OpenCode, Goose, Kilo Code, Aider and Pi; Codex and Claude Code speak other protocols and are documented as not yet supported. Companion and website.
 - Vision mode can click a named control by its mark instead of aiming at coordinates. The main model gets a short text key beside the untouched screenshot, up to 24 controls with an id (`f1:3`), role, label and position, and `click_at({mark})` clicks that control's centre; no labels are painted over the image. Sensitive controls, unnamed controls and names repeated within a role are left off the key, password screens, Strict Secret mode and screenshot redaction stay on coordinates alone, and the key lasts for the current request only. Just before dispatch WebBrain checks the role and full accessible name under the pointer again, and a stale mark is refused with a fresh frame rather than clicking whatever moved underneath. Chrome and Firefox.
 - A follow-up turn now tells the model what changed since the previous turn, but only when it did: five minutes or more elapsed, a different configured text provider or model, and the age of the last page observation in this conversation, with a warning that earlier page state may be stale once that reaches five minutes. The history is kept outside the provider messages, travels with the saved conversation, and is dropped when the conversation is replaced or cleared; selection-only and standalone chat turns do not get it. Chrome and Firefox.
 
 ### Changed
+
 - Auto mode no longer caches an "unclear" verdict as a settled routing decision, and a check that exhausts its reasoning budget is no longer read as a read-only answer. Inconclusive checks now go to a native confirmation card instead of spending more executor turns, routine Compass decisions run at lower reasoning effort, and accessibility-tree reads that have not changed are not resent. The 85% action-confidence threshold and the submission safeguards are unchanged. Chrome and Firefox.
 - Single-target runs finish sooner. The checks that read a click's effect get a short head start while the main turn is still finishing, a vision wait that asks for a transition ends when the click it followed navigates or closes its dialog instead of sleeping out its seconds, and a one-click task can end on a compact completion check that may only propose "done". That proposal counts only when the success status, alert or heading it quotes appears word for word in the live page text. Chrome and Firefox.
 - The front page gains a new MCP section and new action cards, the hero demo tab labels are shortened in twelve locales, and the docs gain a DeepSeek Harness guide with a matching blog post on pairing a Compass plan with a coding agent: what Companion serves, what Compass is and is not good for as a harness model, and that coding and browsing spend the same weekly allowance. Website.
 - The blog gains tag pills and tag archive pages, with the Qwen and LFM tag spelling variants merged into single archive pages, and the docs template is more compact. Website.
 
 ### Fixed
+
 - A paused scheduled task no longer resumes on its old approval. The saved plan is bound to the original task and the live page (address, title, heading, canonical link, account and revision), the page is reread before anything acts, and a resumed compact completion needs separate fresh evidence for its prerequisites and its outcome. Independent reads are checkpointed together, repeated vision requests are shortened, and task-relevant controls rank higher in the vision shortlist; confidence thresholds are unchanged. Chrome and Firefox.
 - Vision shortlists on crowded screens no longer crowd out the page's own controls. A few distinct, labelled actions from a toolbar or a page header or footer are now kept in the candidate pool and the marked shortlist ahead of the ranked remainder, instead of losing to labelled content controls. Chrome and Firefox.
 - The website chat widget and the extension no longer show two selection menus at once. The extension now publishes whether its selection shortcut is on, the widget hides its selection bar while it is, and turning the shortcut off removes the extension menu straight away. Chrome, Firefox and the website widget.
@@ -365,6 +432,7 @@ This changelog was generated from the repository Git history and release tags. V
 ## [50.2.0] - 2026-12-13
 
 ### Added
+
 - The last onboarding step now also offers the in-page **selection shortcut** as a checkbox next to the new tab choice, ticked by default; unticking it turns the floating WebBrain button off from the very first page, and Settings Ã¢â€ â€™ General still changes it later. Chrome and Firefox.
 - **Settings Ã¢â€ â€™ General Ã¢â€ â€™ Agent activity effect** gains an **Off** choice: no edge effect at all while WebBrain works on a tab. The agent cursor, target ring and the Stop button stay, so a run is still interruptible at a glance. The choice applies to a running task at once and is included in settings export and import. Chrome and Firefox.
 - Firefox onboarding now notes that new tabs open a WebBrain page and where to switch back to Firefox's own page, and Settings Ã¢â€ â€™ General shows the new tab switch always on and **disabled**, linking straight to Firefox's own control (Home Ã¢â€ â€™ New windows and tabs): Firefox cannot hand a tab to its own new tab page, so the switch that works lives in Firefox, not in WebBrain. Firefox.
@@ -376,6 +444,7 @@ This changelog was generated from the repository Git history and release tags. V
 - The WebBrain Compass card in Settings Ã¢â€ â€™ Models Ã¢â€ â€™ LLM now shows your plan with a link to its details, the free allowance amount and the weekly reset time on the free tier, and keeps the sign-up link only while you are on that tier. Chrome and Firefox.
 
 ### Changed
+
 - **Safari** removes the optional Phonr calling integration and unused new tab resources. The toolbar and General settings explain how Act can send messages through signed-in websites. Installing WebBrain no longer opens a tab, the selection shortcut is opt-in, and social sites no longer load the media recorder automatically.
 - The **Nodecode** card in Settings Ã¢â€ â€™ Models Ã¢â€ â€™ LLM now also appears under **Private** (memory-only zero data retention), enables vision, requests streaming usage for cost tracking and seeds Cyber v1's list rates ($0.33 input, $0.009 cached input, $1.32 output per 1M tokens) with a 131,072-token output cap. Chrome and Firefox.
 - The side panel's lightning control now follows the browser-decision feature selected in Settings Ã¢â€ â€™ Models Ã¢â€ â€™ Decision, is greyed out unless a managed WebBrain Compass provider is selected, and is drawn as a narrower bolt beside the permission, mic and send icons. Chrome and Firefox.
@@ -383,6 +452,7 @@ This changelog was generated from the repository Git history and release tags. V
 - The website gains an ambassadors page and twelve search-intent landing pages with panel-visible demo videos, and site footers link the Desktop page throughout. Website.
 
 ### Fixed
+
 - In the Chrome side panel, Escape no longer stops a running task when it is only cancelling an IME composition or closing the provider or language picker, and typing `/` with AltGr (Ctrl+Alt) no longer triggers the Ctrl+/ shortcut, which swallowed the `/` so slash commands couldn't be typed on those layouts. Firefox already had these guards. Chrome.
 - When your message names a value for every text field on a form, the decision model can now approve the whole form in one decision and fill it in one batch, provided each value matches the field you named; ordinary form decisions keep their established prompts, and a partial or uncertain mapping is still confirmed again. Chrome and Firefox.
 - Values verified in controlled text fields now carry into later steps of the same form batch instead of being dropped between steps. Chrome and Firefox.
@@ -403,15 +473,18 @@ This changelog was generated from the repository Git history and release tags. V
 ## [50.1.3] - 2026-12-06
 
 ### Added
+
 - The lightning control in the Chrome side panel and Firefox sidebar lets users enable the decision model for browser steps with a managed WebBrain provider.
 
 ### Fixed
+
 - Decision routing resumes after navigation and can type directly into a focused editor on split-pane pages.
 - Foreground actions get priority when remote decision requests queue up. An HTTP 429 response pauses further decision requests for five seconds.
 
 ## [50.1.2] - 2026-12-04
 
 ### Fixed
+
 - Parallel research preserves completed reads when a run stops. Guidance for reading multiple sources survives an intervening accessibility-tree read or a retry by the main model.
 - The accessibility-tree router only offers controls included in the decision request and removes query strings and fragments from links in the page excerpt.
 
@@ -425,12 +498,14 @@ This changelog was generated from the repository Git history and release tags. V
 ## [50.1.0] - 2026-12-02
 
 ### Why 50.0.0's Initial Vision Routing Fell Short Ã¢â‚¬â€ and What Changed
+
 - Live Bluesky Act traces on `50.0.x` exposed fundamental limitations in regressing raw pixel `(x, y)` / normalized `box` coordinates from unannotated viewport screenshots in Stage-1:
   - **Low zero-shot `box` confidence (`0.27Ã¢â‚¬â€œ0.61`) and provider lock-in:** Asking a small fast decision model to localize exact UI pixel boxes without candidate anchors produced low box confidence even when the right action (`click_at`) was clear, and excluded non-`box` image-capable decision models (on-device WebGPU **Compass VLD** / **D1**, TypeSafe `jev-1.13.0`, OpenRouter vision models, and local VLM servers).
   - **Unconstrained `wait` loops and Stage-1/Stage-2 amnesia:** When thresholds were lowered, Stage-1 fell into consecutive `wait` loops (7Ã¢â‚¬â€œ11 repeated `wait(1)` steps ending in `loop_stopped` or manual cancellation) because passive SPA DOM churn (`passive_dom`) kept firing, Stage-1 did not see tool calls already executed by the Stage-2 LLM, `click_at` bound to an older keyframe ID hit `stale_area` refusals after small screen patches, and Stage-1 re-evaluated identical unchanged `screenVersion` states.
   - **Unused deterministic browser geometry:** Even in Vision Mode, WebBrain already extracts interactive DOM control rectangles in ~50 ms; bypassing that geometry forced a decision model to guess pixel coordinates instead of selecting from a closed candidate setÃ¢â‚¬â€what decision models do best (`choice` / `noul` / `score`).
 
 ### Added
+
 - **Model-Agnostic Offscreen Set-of-Mark (SoM) + Visual State Stage-1 Vision Architecture (Chrome and Firefox):** Replaces pixel-`box` coordinate guessing with deterministic DOM grounding + closed-set `choice` routing across **every** image-capable decision provider (`jev-1.14.0` and Compass `typesafe_assets`, on-device WebGPU `Compass VLD` / `D1` via `webgpu_images`, OpenRouter, and local VLMs via `image_url`), with no `box` primitive required:
   - **Deterministic DOM Candidate Collector ([vision-dom-probe.js](src/chrome/src/agent/vision-dom-probe.js), `listCandidates: true`):** Self-contained isolated-world probe (zero page DOM mutation) that walks `document` and open shadow roots, scopes automatically to the topmost visible blocking modal/dialog when open, filters out hidden, `disabled`, `aria-hidden`, `inert`, `pointer-events: none`, and offscreen controls, runs `elementFromPoint` hit-testing to drop occluded targets, deduplicates nested wrappers, prioritizes and caps up to 24 visible interactive targets (`button`, `textbox`, `link`, `tab`, `checkbox`, `select`, `control`) in visual reading order with exact CSS bounding rects and centers `(cx, cy)`, flags sensitive controls (`password`, `otp`, `cc-*`), masks inline email/phone patterns, never reads field values, and emits boolean-only `hasModal`, `hasPasswordField`, `focusedKind`, and `focusedEmpty` metadata.
   - **Offscreen Set-of-Mark Overlay Renderer ([vision-encoder.js](src/chrome/src/agent/vision-encoder.js), `renderSetOfMarkOverlay`):** Draws alternating high-contrast outlines and corner number pills (`[1]..[N]`) onto a fresh temporary canvas copy (`OffscreenCanvas` in Chrome MV3, `<canvas>` in Firefox MV2) without mutating the clean Stage-2 frame canvas, clamping output dimensions to `[280, 1568]` px for TypeSafe `assets` while keeping `candidateToVisionPoint` mapped accurately against the `VisionSession` frame geometry.
@@ -439,11 +514,13 @@ This changelog was generated from the repository Git history and release tags. V
   - **Privacy-Safe SoM Trace Telemetry ([trace/privacy.js](src/chrome/src/trace/privacy.js)):** Allowlists bounded/closed-set Vision SoM diagnostics (`somUsed`, `candidateCount`, `candidateId`, `screenState`, `actionChoice`, `actionConfidence`, `httpStatus`, `errorCode`) while continuing to strip URLs, prompts, and raw page content.
 
 ### Changed
+
 - **Restored Conservative Legacy Box Safety Constants ([decision-vision.js](src/chrome/src/agent/decision-vision.js)):** Restored `VISION_BOX_CLICK_CONFIDENCE` (`0.90`), `VISION_BOX_ZOOM_MIN_CONFIDENCE` (`0.65`), `VISION_ACTION_CONFIDENCE` (`0.85`), and `VISION_KEY_CONFIDENCE` (`0.90`), and removed unconstrained `wait` from legacy `buildV50VisionDecisionRequest`.
 
 ## [50.0.0] - 2026-12-02
 
 ### Added
+
 - **Decision-First V50 Agent Architecture & WebBrain Compass `jev-1.14.0` Support (Chrome and Firefox):** Restructures routine execution steps from an LLM-every-step loop into a two-stage decision-first pipeline (`docs/v50-decision-first-architecture.md`) paired with parallel read-only tool execution:
   - **Provider-Agnostic Decision Capabilities & Routing (`decision-config.js`, `systemone-judge.js`, `completion-runtime.js`):** Upgrades WebBrain Compass to managed `jev-1.14.0` (`AUTO_COMPASS_FEATURES` with `done`, `semantic`, `browser`, `classifications`), adds TypeSafe `assets` image transport (`TypeSafe-Danger-Zone-Images: true`, `[280, 1568]` px static PNG/JPEG), 128 KB Long-Context mode (`TypeSafe-Danger-Zone-Long-Context: true`), normalized provider capability flags (`choice`, `noul`, `score`, `box`, `images`, `longContext`, `imageProtocol`, `maxTextBytes`), and normalized Compass `/v1/decisions` URL resolution.
   - **Hybrid Accessibility-Tree Stage-1 Router (`decision-router.js`, `accessibility-tree.js`):** Expands Stage-1 AX snapshots up to 64 interactive controls with visible links, scroll state, open-dialog awareness, text excerpt, auto-pagination (`read_next_page`), cached/literal form filling (`set_field` / `type_ax` / `browser_batch`), and 8 typed `stage2` escalation routes (`llm_compose_values`, `llm_research_plan`, `llm_synthesize_answer`, `llm_dev_or_code`, `llm_complex_ui`, `llm_clarify_or_guard`, `llm_low_confidence`, `llm_coordinate_target`).
@@ -453,19 +530,23 @@ This changelog was generated from the repository Git history and release tags. V
 ## [49.4.2] - 2026-12-09
 
 ### Changed
+
 - The Safari Web Extension manifest now ships the name **"WebBrain Ã¢â‚¬â€œ AI Browser Agent"** to match the App Store Connect product name; Chrome and Firefox keep plain "WebBrain", and the Safari toolbar item tooltip is unchanged. Safari.
 
 ## [49.4.1] - 2026-12-09
 
 ### Added
+
 - **WebBrain for Safari.** The Firefox MV2 extension now builds to a Safari Web Extension (`npm run build:safari`, `npm run build:safari:zip` produces the App Store Connect upload). Ask and Act are ported whole: the side panel becomes a toolbar popover, and every AI network call Ã¢â‚¬â€ chat, streaming, decision, generative media, OAuth token refresh, and provider model discovery Ã¢â‚¬â€ is gated at the transport boundary behind a per-origin consent the user grants in a dialog before a run or later in Settings Ã¢â€ â€™ Advanced Ã¢â€ â€™ AI data access. Safari lacks `tabs.captureTab`, so screenshots fall back to `captureVisibleTab` with a before/after viewport check that discards pixels when the tab, its document, or pinch-zoom changes mid-capture, plus zoom-aware CSS-region cropping. Missing Safari APIs degrade cleanly: the downloads API is replaced by a native anchor download for the screenshot Save button and by explicit tool errors elsewhere, `sidebarAction`/badges/notifications/`openOptionsPage`/`webRequest` header access and tab detach/attach are guarded, and the research-retention opt-in moves to extension-local storage that synced or imported provider settings cannot turn on by itself. Manifest keys Safari rejects (`match_about_blank`, `match_origin_as_fallback`, `world`, `open_in_tab`) are stripped at build time.
 
 ## [49.4.0] - 2026-12-02
 
 ### Added
+
 - Two new provider cards in Settings Ã¢â€ â€™ Models Ã¢â€ â€™ LLM: **LLMTR** (`https://llmtr.com/v1`), a prepaid OpenAI-compatible gateway for Qwen, MiniMax, Mistral, Gemini and other model IDs, which defaults to `qwen/qwen3.8-flash` with 1,000,000 tokens of context and vision on; and **Morse** (`https://inference.trymorse.ai/v1`, `deepseek-ai/deepseek-v4.1-flash-uncensored`, 1,048,576 context, 65,536 output cap), listed under both the Private and Uncensored filters because every Morse model runs with zero data retention. Settings Ã¢â€ â€™ Models Ã¢â€ â€™ LLM now lists 153 built-in providers on Chromium and 152 on Firefox. Chrome and Firefox.
 
 ### Fixed
+
 - Anthropic, Claude subscription and Vertex Claude requests carry prompt-cache breakpoints (end of the system prompt and end of the history), so an agent run reads its repeated prefix at the cache price instead of the full input price. Bedrock adds `cachePoint` blocks after the system prompt and at the end of the last message for the Claude models AWS lists for explicit caching, matched on the documented model IDs and their regional and global inference prefixes: Opus 4.5 through 4.8 (including `claude-opus-4-6-v1`) and Opus 5 and 5.5, Sonnet 4.5, 4.6, 5 and 5.5, Haiku 4.5 and 5.5, and Fable and Mythos 5, dated or versioned suffixes included. Anthropic-compatible servers on a custom base URL are not changed, and a configured request body that already places `cache_control` is kept as is. Chrome and Firefox.
 - Opening the model picker re-reads the Compass weekly allowance, so a run that spent the allowance no longer leaves the older percentage on the Compass rows. A live 402 sets both rows to 0 and drops allowance reports that were already in flight; a 402 restored from an earlier run's history is left to its own fresh report, since it may predate the weekly reset. Chrome and Firefox.
 - Morse tool calls carry the assistant's reasoning back to `inference.trymorse.ai` and `api.trymorse.ai`, which those endpoints require when a tool result is returned. The `z-ai/glm-5.3` and `z-ai/glm-5.3-uncensored` routes accept text only, so they no longer take images on a card saved with vision on. Chrome and Firefox.
@@ -474,6 +555,7 @@ This changelog was generated from the repository Git history and release tags. V
 ## [49.3.0] - 2026-11-29
 
 ### Added
+
 - Settings Ã¢â€ â€™ Models Ã¢â€ â€™ LLM gains **Private** and **Uncensored** filters alongside Local, Cloud and Router. Private covers on-device runtimes, hardware-attested TEEs and endpoints that promise no data retention; Uncensored covers abliterated and low-refusal models. A provider can sit in more than one group, so `nearai` appears under Router, Private and Uncensored. Chrome and Firefox.
 - 26 new provider cards: **Onomeo** (vision, eight images per request), **TeamoRouter** (1,000,000-token context), **Strata (Local)**, **Maple Proxy**, and 22 opt-in providers from the Private and Uncensored groups: Bitcoin.com AI, Dagon Inference, Experiential Labs, Heabsy, Lebrel, Lutheos, Lyber, MartLLM, Nodecode, OpenUncensored, Phala Private Inference, RedPill, Refuseless, RouterHub, Silk Compute, UncensoredAI, UncensoredLabs, UncensoredLLM.ai, Unlid, Unquant AI, Unrestrictable and unrestricted.sh. Settings Ã¢â€ â€™ Models Ã¢â€ â€™ LLM now lists 151 built-in providers on Chromium and 150 on Firefox. Chrome and Firefox.
 - Settings Ã¢â€ â€™ Integrations Ã¢â€ â€™ Bridge has client presets for Cloud, MCP, LM Studio, OpenCode, DeepSeek Harness, Claude Code, Cursor and Custom. Each shows the install command, the pairing-key command and the tool to check the connection, with copy buttons; the chosen client stays selected. Chrome and Firefox.
@@ -482,12 +564,14 @@ This changelog was generated from the repository Git history and release tags. V
 - The website chat widget (embed 1.0.4) shows "This site's owner can review saved chats" when the site saves transcripts, and attaches a chat id and turn id to each saved question. Site owners can also hide the floating launcher.
 
 ### Changed
+
 - WebBrain Companion download links point to 0.2.1, which runs Bonsai 2.5 27B. The extension keeps an existing local model choice, upgrades the old `bonsai-2-27b` ID to `bonsai-2.5-27b` when available and stops listing the old ID alongside the new one. Chrome and Firefox.
 - The homepage adds Google Workspace and MCP logos, a Scott DeVaney testimonial and refreshed browser demo panels. The openfal post is now a product introduction, and Research links to openfal with a refreshed SafeSocial visual. The Firefox minimum is listed as version 140+.
 - Docs now spell out where Profile Auto-fill text is stored and which provider receives it, and explain how to install the DeepSeek Harness bundle through Desktop Add.
 - Murshid's header drops the Browser, The way, Companion and Get it links.
 
 ### Fixed
+
 - A permission card waiting for an answer stays on the side panel when provider settings reload during a run, including when the live prompt stops projecting after a provider identity change. Upload approval cards keep their data. Chrome and Firefox.
 - TeamoRouter's context window matches its documented 1,000,000 tokens. Chrome and Firefox.
 - The bundled Transformers and ONNX runtime loads from files inside the extension instead of a CDN, so the local inference runtime works offline. Chrome and Firefox.
@@ -496,13 +580,15 @@ This changelog was generated from the repository Git history and release tags. V
 - Website previews stop after a repeated page read and answer from the result instead of running every scheduled step and printing "Completed all scheduled inspection steps for this turn."
 
 ### Removed
+
 - The **Toggle Dark Mode** action in Google Docs suggested actions, along with its section in the Google Workspace guide. Chrome and Firefox.
 
 ## [49.2.0] - 2026-11-21
 
 ### Added
+
 - Murshid 0.1.6 embeds WebBrain Companion 0.2.0 (and WebBrain 49.1.2+): the installers now ship the tray app inside Murshid (one install, no separate download), and `npm run dist` fetches the Companion release into `vendor/companion` before packaging. The toolbar gains a quota button next to WebBrain's showing the least remaining usage window across your existing subscriptions, with each subscription's windows and reset times in its menu; the Companion stays accessible from the system tray as before. The Windows uninstaller stops the embedded companion first. WebBrain Companion's Windows setup keeps its x64 and Arm64 builds under distinct names so a single architecture can be extracted from it.
-- WebBrain Compass, the cloud service at api.webbrain.one, now shows as a separate service with its weekly quota and a sign-up link in all three places: Murshid's quota button (using the extension's device id, handed over through the bridge), the WebBrain Companion tray menu and panel, and the WebBrain extension (the Compass rows in the model picker show the allowance left, and the Compass card in Settings lists remaining weekly usage as a percentage with a *Sign up for more usage* link). Murshid also hands that device id to the companion, so its sign-up and billing pages cover the account the extension's cloud requests use; a standalone companion shows the weekly quota without checkout links. Chrome and Firefox.
+- WebBrain Compass, the cloud service at api.webbrain.one, now shows as a separate service with its weekly quota and a sign-up link in all three places: Murshid's quota button (using the extension's device id, handed over through the bridge), the WebBrain Companion tray menu and panel, and the WebBrain extension (the Compass rows in the model picker show the allowance left, and the Compass card in Settings lists remaining weekly usage as a percentage with a _Sign up for more usage_ link). Murshid also hands that device id to the companion, so its sign-up and billing pages cover the account the extension's cloud requests use; a standalone companion shows the weekly quota without checkout links. Chrome and Firefox.
 - The Windows companion setup replaces an existing executable before renaming the new build and stops with a clear message if it cannot, so installing over a running copy no longer reports success while leaving the old version in place.
 - Context-aware Google Workspace suggested actions and canvas reading across Google Docs, Sheets, Slides, Forms, and Drive, plus a new [Google Workspace guide](web/docs/google-workspace/index.html) linked from the website homepage. Docs, Sheets, and Slides read through same-origin `/mobilebasic`, `/gviz/tq?tqx=out:csv` (preserving the active `gid` tab) or `/htmlview`, and `/htmlpresent` endpoints with `DOCS_modelChunk` canvas fallback; untitled files surface an `Act` drafting action first, and Google Docs includes a `Dev`-mode Toggle Dark Mode action. Chrome and Firefox.
 - **Rapid-MLX (Local)** inference provider (`http://127.0.0.1:8000/v1`) for Apple Silicon Macs with optional API key, `/v1/models` discovery, Ask streaming, and its official logo mark, plus test coverage verifying that every built-in provider has an icon mapping and asset. Chrome and Firefox.
@@ -510,11 +596,13 @@ This changelog was generated from the repository Git history and release tags. V
 - Frontier model support: the **Gemini 4** family (`gemini-4-carbon`, `gemini-4-argon`, `gemini-4-neon`, and `gemini-4-hydrogen` across Google Gemini, Google Vertex AI, and OpenRouter with 1,048,576 context, 65,536 synchronous output cap, Lean mode strong-model recognition, and OpenRouter replay identity), **GPT-6.2** (`gpt-6.2-sol` and `gpt-6.2-astra` on OpenAI and OpenRouter with 1,050,000 context, 128,000 max output, Responses API routing, default temperature enforcement, and `low` minimum reasoning effort), and updated model suggestions for **Claude 5.5** on Google Vertex AI (Anthropic) and OpenRouter, **DeepSeek** (`deepseek-v4.1-flash-1017`), and **MiniMax** (`MiniMax-M3.1-Flash`). Chrome and Firefox.
 
 ### Changed
+
 - WebBrain Companion download links now point to version 0.2.0.
 - AIGROW's model picker suggestions now focus on Claude routes (`claude-haiku-5.5`, `claude-sonnet-5.5`, `claude-opus-5.5`) that honor **Max output (tokens)**, and Grok 4.7 on AIGROW defaults to a 500,000-token context window unless overridden. Chrome and Firefox.
-- Featured Mozilla's Developer Spotlight on the website and blog (adding *Featured in Firefox* alongside *Featured in Chrome* on the homepage), and updated the website FAQs to clarify that WebBrain starts with hosted Compass by default while local models (`llama.cpp` or Ollama) can be configured for offline, on-device use.
+- Featured Mozilla's Developer Spotlight on the website and blog (adding _Featured in Firefox_ alongside _Featured in Chrome_ on the homepage), and updated the website FAQs to clarify that WebBrain starts with hosted Compass by default while local models (`llama.cpp` or Ollama) can be configured for offline, on-device use.
 
 ### Fixed
+
 - Google Vertex AI OpenAI-compatible endpoints now receive Gemini 4 mandatory reasoning normalization (`low` minimum reasoning effort, stripped sampling overrides, and the 65,536 synchronous output cap), and the Anthropic adapter recognizes both hyphenated (`-5-5`) and dotted (`-5.5`) Claude 5.5 model IDs. Chrome and Firefox.
 - OpenLLM no longer warns about a missing API key when its base URL points to a local loopback `http://` daemon (such as `http://127.0.0.1:8787/v1`). Chrome and Firefox.
 - Google Docs and Slides page reading now honors `includeChrome` before falling back to `DOCS_modelChunk` and labels `DOCS_modelChunk` output as an initial page-load snapshot (pointing to `/mobilebasic` or `/htmlpresent` for current saved text). Chrome and Firefox.
@@ -523,49 +611,60 @@ This changelog was generated from the repository Git history and release tags. V
 ## [49.1.2] - 2026-11-17
 
 ### Added
+
 - When repeated guard refusals stop a run, the side panel shows a notice that links to Agent supervision settings, so you can loosen the checks and try again. The notice changes no setting by itself, and site permissions still apply. Chrome and Firefox.
 
 ### Changed
+
 - WebBrain Companion download links now point to version 0.1.5. Its quota summary uses the healthiest scoped pool, so one exhausted model group no longer makes the whole plan look empty.
 - The blog index uses a three-column layout with 24 posts per page, and the Research page lists Qwen3.8-27B-Perplexing-Pegasus-Heretic.
 
 ### Fixed
+
 - In API-first tasks, a successful JSON `fetch_url` read now counts as preparation instead of an idle observation. A run that is still loading a schema, the current user, a taxonomy or existing content is no longer stopped by the observation limit before it can write. Up to eight distinct GET endpoints count per run; rereads, failed requests and non-JSON responses still count toward the limit. Chrome and Firefox.
 - Large native editor forms, such as the WordPress Classic Editor, now keep their full set of controls and labels in the action context instead of dropping fields at the 256-node limit. Chrome and Firefox.
 
 ## [49.1.0] - 2026-11-15
 
 ### Added
+
 - The PDF toolbar now has a native-viewer switch and a one-click control to disable the extension's PDF viewer.
 - The vision stability check now measures changes in the target's cells, with added coverage for that geometry.
 - Added a release-pack smoke check and documented the MCP server's 0.1.2+ pairing fallback.
 
 ### Changed
+
 - The CLI entry point now runs from an extracted tarball with its declared dependencies isolated.
 
 ### Fixed
+
 - Falling back to the browser's native PDF viewer from the explicit viewer no longer triggers MIME re-interception.
 
 ## [49.0.1] - 2026-11-14
 
 ### Added
+
 - Added Abliteration.ai to the LLM provider catalog in Chrome and Firefox. Its image limit is respected in vision mode and Ask requests, with a clear error when attachments leave insufficient room.
 
 ### Changed
+
 - WebBrain Companion download links now point to version 0.1.4.
 - The websites page shows Gmail and Grok as examples of embedded AI, and the Settings walkthrough reflects the unified Settings interface.
 
 ## [49.0.0] - 2026-11-14
 
 ### Added
+
 - Settings Ã¢â€ â€™ General Ã¢â€ â€™ Agent supervision has a fourth position, **Unsupervised**: Fast with Enforce action guards off, for runs where you accept that the model decides by itself whether to send, retry, delete or publish. Permission prompts and site permissions still apply. Chrome and Firefox.
 
 ### Changed
+
 - fal.ai videos are made at 480p by default, which costs less than 720p. **Settings Ã¢â€ â€™ Models Ã¢â€ â€™ Generative** has a **Video resolution** choice (480p or 720p) for fal.ai. A request that names a resolution still wins, and a model that does not offer the chosen resolution makes the video at its own default.
 - The side panel's **MoreÃ¢â‚¬Â¦** and **Manage site permissions** open Settings Ã¢â€ â€™ Models Ã¢â€ â€™ LLM and Settings Ã¢â€ â€™ Permissions & privacy directly instead of going through the forwarding pages.
 - The user guide, FAQ, repository docs and their translations describe the one-page Settings layout, with new screenshots.
 
 ### Fixed
+
 - In Auto mode, an action asked for in another language, such as the Turkish "Bu sayfadaki bÃƒÂ¼ltene kaydol." ("Sign up for the newsletter on this page."), is handed from Ask to Act again. The model's check had answered "act", but it explained the request before its answer, and WebBrain discarded that reply and refused the hand-off. Traces now show each of these run-mode checks: the answer, whether the decision model, the main model or an earlier answer gave it, and why an answer did not count. Content traces add a short excerpt of the model's reply with your own words masked.
 - Settings labels that were broken in three languages: German "Planung versuchen", French "Diffuser les rÃƒÂ©ponses en mode Ask" and its description, and Hindi "Ã Â¤Â®Ã Â¥Ë†Ã Â¤Â¨Ã Â¥ÂÃ Â¤Â¯Ã Â¥ÂÃ Â¤â€¦Ã Â¤Â²" for manual archive updates in Apocalypse Mode.
 - In vision mode, each click now tells the model which control it clicked (for example the Delete button), so it can confirm an action it took after the screenshot of that step has left its memory. Before, a run that had deleted the right post could end as partial because the model could no longer show what it had clicked. The name is shortened to one line and treated as page content. A name that holds an e-mail address is left out, and so is a phone number when screenshot redaction is on.
@@ -595,6 +694,7 @@ This changelog was generated from the repository Git history and release tags. V
 ## [48.1.0] - 2026-11-12
 
 ### Changed
+
 - Settings is one wider page with a sidebar. The Providers and Permissions pages are now sections of it: the models (LLM, Vision, Speech, Generative, Decision, SafeSocial) sit under **Models**, and CAPTCHA and Bridge under **Integrations**. The search box tops the sidebar and searches every section. Below 880px the sidebar becomes a scrolling strip.
 - **Permissions & privacy** holds the permission prompts and site permissions together with screenshot redaction, strict secret handling and local network access, which moved there from Advanced. Firefox's trusted automation card moved from Advanced to Bridge.
 - A new **Offline** section shows Apocalypse Mode's archive status and opens Apocalypse Mode, which keeps its own switch and downloads. Its link left the Settings header.
@@ -604,44 +704,54 @@ This changelog was generated from the repository Git history and release tags. V
 ## [48.0.0] - 2026-11-12
 
 ### Added
+
 - Murshid 0.1.3 checks for application updates at startup and daily, with an Updates page, menu entry and toolbar notification. Signed macOS builds can download a verified update and restart to install it; Windows and Linux open their platform's published installer. Automatic checks can be disabled in Settings. All ten interface languages are supported. Older Murshid versions require one manual installation to gain update support.
 - Murshid 0.1.4 for macOS, Windows and Linux adds a shield next to the address bar: it shows whether ads and trackers are blocked on the site in the tab, and one click allows them there (for sites that refuse to work with a blocker) or blocks them again. The universal macOS build bundles WebBrain 47.1.1 and WebBrain Companion 0.1.2 for Apple Silicon and Intel.
 - Settings Ã¢â€ â€™ General has three combined switches: **Agent supervision** (Thorough, Balanced, Fast), **Image quality** (Economy, Balanced, Sharp) and **Completion alerts** (All, Quiet, Off). Each one sets a group of existing settings together and shows **Custom** when those settings were fine-tuned in Advanced. Nothing new is stored and an upgrade changes no setting. No switch turns action guards off or changes permission prompts.
 
 ### Changed
+
 - Settings Ã¢â€ â€™ Advanced is sorted under headings. The planning controls, Auto-screenshot and the image budget moved there from General and Budgets, next to the other settings the combined switches stand for.
 - A setting that only matters while another is on is greyed out with it: the scheduled-task confirmation, and the user-memory learning and prompt-size options.
 - Config export and import now include the image budget (image detail, screenshots per turn, maximum image dimension).
 
 ### Fixed
+
 - A profile that never moved the plan-review slider now uses the 75% threshold Settings shows. The background had been falling back to 90%, so plans scored between 75% and 90% stopped for review when they should have run.
 
 ### Removed
+
 - The **Screenshot Fallback** switch in Settings Ã¢â€ â€™ Advanced. Nothing read the setting, so it had no effect.
 
 ## [47.1.1] - 2026-11-10
 
 ### Added
+
 - Advanced settings now include **Enforce action guards**, enabled by default. Turning it off lets the model decide whether to send, retry, delete or publish without the corresponding recipient and action checks. This setting is separate from Lean mode, takes effect on the next run, and is included in settings transfers and traces. Site permissions, explicit submit confirmation, Stop and run budgets still apply. Chrome and Firefox.
 
 ### Changed
+
 - Murshid 0.1.2 for macOS bundles WebBrain 47.1.1 and WebBrain Companion 0.1.2, with Apple Silicon and Intel support in one universal installer.
 
 ### Fixed
+
 - WhatsApp recipient checks now accept full international phone numbers starting with `+` or `00`, ask for a country code when only local digits are supplied, and bind sends to the verified contact. A verified new or empty conversation can receive its first message without requiring an existing message as a baseline. Chrome and Firefox.
 - The agent cursor responds immediately when reduced-motion preferences change, stopping a running glide, click effect or resting animation and restoring the appropriate animation when motion is enabled again. Chrome and Firefox.
 
 ## [47.1.0] - 2026-11-10
 
 ### Added
+
 - Murshid blocks ads and trackers by default, with Ghostery's adblocker library and EasyList, EasyPrivacy and uBlock's Unbreak list. The lists ship with Murshid, so blocking works offline from the first run, and are updated at most once a day. Turn it off in Settings, or for one site from the Ã¢â€¹Â® menu. Murshid's own pages and WebBrain's requests and side panel are never filtered, and WebBrain still sees blocked requests through `chrome.webRequest`.
 - Added Standard Compute to the extended provider catalog in Chrome and Firefox. It is disabled by default and can be configured with your API key.
 
 ### Changed
+
 - WebBrain Companion and the Local OpenAI-compatible Proxy now default to the Full prompt and tool tier. A tier saved automatically by older settings no longer overrides that default; an explicitly chosen tier still applies. Lean mode's Auto setting recognizes supported strong models relayed through these providers, including Gemini Flash from generation 3 onward, excluding Flash-Lite. Other local runtimes retain their existing defaults. Chrome and Firefox.
 - The agent activity effect is chosen randomly for each run by default. You can still select a fixed effect in Settings. Chrome and Firefox.
 
 ### Fixed
+
 - Sign-in password guard: instead of refusing, WebBrain now asks on a card ("Type this into a sign-in password field on <site>?", with the text masked, or hidden under strict secret handling) before typing a sign-in password you never gave. The card names the field's own site, including a sign-in frame from another site. "Type it" types that text into that field and accepts it on that site for the rest of the run; "Don't type it" keeps the refusal, and unattended runs still refuse. A login you saved yourself with /memory --add (or edited in Settings) counts as given, while notes WebBrain captured automatically do not. A lone password field with no sign-in around it, such as a "Password" with "Submit", asks once before a made-up value goes in, a Wi-Fi or other network key is typed unasked, and sign-in forms stay guarded, including web-component and form-less logins, re-authentication prompts and forms that mark their password field new-password. Chrome and Firefox.
 - PDF reads now validate the requested URL and the server's resolved address before processing the document, including Chrome's offscreen extraction and browser PDF viewer URLs. Local and private network addresses require local network access to be enabled; cloud metadata and link-local addresses remain blocked. Redirects are rejected, and cookies are sent only when the PDF shares the active tab's registrable domain. Reads bypass the HTTP cache so repeated reads can still verify the response address. Chrome and Firefox.
 - When asked to reply to a named sender in Gmail, WebBrain can open the message's Reply composer instead of getting blocked and falling back to a new thread. Sending still requires the recipient check. Chrome and Firefox.
@@ -655,6 +765,7 @@ This changelog was generated from the repository Git history and release tags. V
 ## [47.0.0] - 2026-11-08
 
 ### Added
+
 - Murshid, the Chromium browser with WebBrain built in, now has desktop packaging for Windows, macOS and Linux with Companion bundled. Its address bar completes addresses and searches, suggests history and open tabs, and lets you switch to an existing tab.
 - Murshid and its website are available in Turkish, Arabic, Persian, Hindi, Azerbaijani, Hebrew, Greek, Russian and Ukrainian alongside English, including right-to-left layouts where needed.
 - Murshid offers temporary browser sessions in Settings. The change takes effect after restarting; WebBrain is unavailable in temporary sessions because Electron requires a persistent session to load extensions.
@@ -662,9 +773,11 @@ This changelog was generated from the repository Git history and release tags. V
 - Added French, Spanish, German, Arabic, Turkish, Dutch, Indonesian and Filipino user guide sets.
 
 ### Changed
+
 - WebBrain Companion can run Compass VLD v6 2B natively as its local decision model, with the older d1 model retained as an alternative and fallback.
 
 ### Fixed
+
 - Murshid handles authenticated downloads, offers a save dialog for image downloads and resume for interrupted downloads, keeps the address bar in sync with navigation, and honors a page's request to confirm before closing. WebBrain's security checks receive response addresses inside Murshid as well.
 - In vision mode, a click that lands on the backdrop around an open dialog, or on an empty area of it, now says so instead of reporting a plain success. A model aiming at a composer's Post button clicked the dialog's backdrop ten times without noticing. Chrome and Firefox.
 - In vision mode, repeated clicks that keep missing the same spot are caught even while a video or animation elsewhere on the page keeps changing the screen, and points a few pixels apart count as the same spot. Chrome and Firefox.
@@ -686,9 +799,11 @@ This changelog was generated from the repository Git history and release tags. V
 ## [46.1.3] - 2026-11-06
 
 ### Added
+
 - Added a full-page new-tab Ask experience and Hindi user documentation.
 
 ### Fixed
+
 - Replies cut off by the model's output limit retain their partial text, show a localized notice asking you to request the rest, and end as partial rather than successful. This applies to streaming and non-streaming answers in Chrome and Firefox, without automatically retrying the request or replaying browser actions.
 - WhatsApp contacts with an emoji in their name can be messaged. WhatsApp draws a name's emoji as an image, and WebBrain's contact check required a name with no images, so it never confirmed such a contact and blocked the Contact info panel's Close button, the step it asked the agent to take. Attach, Send and every other action in that chat stayed blocked. Chrome and Firefox.
 - On WhatsApp with no chat open, the agent can open a chat from the chat list. A row click used to wait for a model to read the row's text, and with that model slow or unavailable every row stayed blocked, so the agent could not reach the chat it was asked to message. Chrome and Firefox.
@@ -698,14 +813,17 @@ This changelog was generated from the repository Git history and release tags. V
 ## [46.1.0] - 2026-11-05
 
 ### Added
+
 - A Japanese README is now available with localized UI labels.
 
 ### Changed
+
 - `@webbrain/mcp-server` is versioned 0.1.2 so it can be published. The npm registry still has 0.1.0, which predates the bridge pairing key, the bot-memory transport and the relay of WebBrain's own confirmation cards (an unverified step, who receives a message, a deletion, a shorter video, reading a downloaded file). Apps that bundle that older bridge showed those cards as "this version of the WebBrain bridge does not pass the details through", with only Deny, and declined them after a minute. 0.1.2 prints each card's question and choices. 0.1.1 was only ever a tarball vendored by webbrain.me, so the version skips it.
 - `/import` now merges a Settings snapshot into your current Settings instead of replacing them. Only the settings in the file change and providers merge by ID, so a file that carries a single model or provider no longer resets everything else (other providers and API keys, profile, memory, custom skills, permissions) to defaults. `/import --replace`, with inline JSON or `--file`, restores a full snapshot as before: settings missing from the file return to their defaults and providers it does not name are removed. A merge never takes the platform-managed WebBrain Compass providers from a file. `/help` and the slash autocomplete list the new flag, and its description and the "Merged N Settings values" confirmation are localized in 23 languages. Both builds.
 - Compass can select its decision model on the server without the extension rejecting the returned model name. Chrome and Firefox.
 
 ### Fixed
+
 - Automatic mode accepts a quote of your request for an Ask-to-Act or Dev hand-off even when the model changes its capitalization, quotation marks, whitespace or trailing punctuation. A refused hand-off now tells the model why it was refused and when it cannot retry; paraphrases and words not in your request still do not qualify. Chrome and Firefox.
 - WebBrain Companion now explains when the selected model has exhausted its provider quota or has no available credentials, including the reset time when available. Ask answers that require a complete conversation read are held until the completeness checks pass, so a draft answer no longer appears and disappears while unread pages are checked. Chrome and Firefox.
 - MCP clients receive the question and choices for recipient, deletion, unverified-step, video-length and downloaded-file confirmations, along with question deadlines where applicable. Clarification options are encoded as a JSON list so commas in an option are preserved.
@@ -713,6 +831,7 @@ This changelog was generated from the repository Git history and release tags. V
 ## [46.0.0] - 2026-11-03
 
 ### Added
+
 - Compass VLD v6 2B (`webbrain-one/webbrain-compass-vld-v6-2b-onnx`, an LFM3-VL fine-tune) is now the default WebGPU in-browser model for chat, screenshots, and local decisions. A dedicated runtime (`compass-vld-v6-runtime.js`) ports Lfm3VlImageProcessor (smart resize to multiples of 32, Pillow-compatible bicubic resize, fused normalization, 16Ãƒâ€”16 patches grouped 2Ãƒâ€”2), executes chunked prefill image slices, and scores decision probe options by Yes-minus-No margin. Files are pinned with SHA-256 and localized across 23 languages. Compass VLD Tiny v5 stays selectable and keeps working where already downloaded. Chrome and Firefox.
 - Clarify card digit shortcuts: every answer on a clarify, permission, or confirmation card now carries its number in a small square at the button's right edge, and typing that digit picks it. A digit acts as a shortcut only when no other control has focus or when the active input/composer field is empty, keeping ordinary typing intact. Key shortcuts are announced through `aria-keyshortcuts` while numbers stay out of accessible button names, and the help panel's shortcut list is updated in all 23 languages. Chrome and Firefox.
 - WebBrain for websites embed widget: the standalone widget site owners add with `<script src=".../embed.js">` now lives and builds in-repo under `embed/`. It shares the extension's accessibility tree, content script, activity indicator, activity brain, markdown renderer, and calculator, paired with a dedicated widget runtime, agent loop, and exported tool specifications (`tools.json`). Versioned at 1.0.1 with automated headless and browser test coverage.
@@ -720,30 +839,36 @@ This changelog was generated from the repository Git history and release tags. V
 - Extended provider catalog: added **Atlas Cloud** (`https://api.atlascloud.ai/v1`) and **Runcrate** (`https://api.runcrate.ai/v1`, defaulting to DeepSeek-V4.1-Flash) as OpenAI-compatible providers in the extended catalog. Both builds.
 
 ### Fixed
+
 - Asking WebBrain to post on X no longer stops at the Post button. On `x.com/compose/post` that button sits beside the composer, so the recipient guard's probe read it as a message send, and a public post names no recipient, so the guard refused the click as `recipient_identity_unavailable`, which no approval can clear. The X adapter already marked that route as a public composer that binds no recipient, but only `upload_file` honored the mark. Clicks, Enter and field submits honor it now across interactive runs and saved workflow replay, on all of X's compose routes (posts, articles and their drafts). Scripts, frame clicks and drags are still refused there, a send already bound to a recipient keeps its check, and X direct messages (`/i/chat/<id>` and `/messages/...`) are unchanged. What a post contains is still checked by the publication contract and audit. Both builds.
 
 ## [45.0.4] - 2026-10-30
 
 ### Fixed
+
 - Chrome Web Store review: the bundled PDF.js is now the upstream modern build, unmodified from pdfjs-dist 5.7.284, instead of the legacy build. The legacy build bundled core-js, whose old Internet Explorer fallback (an ActiveX object or a hidden iframe written with `document.write`) the store rejected as obfuscated code. A short `vendor/pdfjs/compat.mjs` adds the few newer JavaScript methods the modern build needs, only when the browser lacks them, so reading and viewing PDFs keeps working on Chrome 128+ and Firefox 140+. Both builds.
 - Submission zips built on a machine with `core.autocrlf=true` keep their LF line endings, so vendored files in the zip match their upstream bytes.
 
 ## [45.0.3] - 2026-10-29
 
 ### Fixed
+
 - Side panel answers show bullet and numbered lists, nested by indentation, and `---` rules as lists and dividers instead of literal `*`, `-` and `---` lines. Each list item gets its own emphasis, so a `*` bullet no longer pairs with an asterisk in another item, and saved history keeps the lists as Markdown that renders the same way. Both builds.
 - Faster steps on long pages: the page snapshot taken before every model call, which binds the visible controls the model may act on, scanned the page's main landmark once for every control and read every ancestor's style again for each element. On a GitHub README page this took 3.4 to 4.5 s per step, about 30 s of a 100 s Summarize this page run. The landmark is now scanned once per snapshot, about 12 times faster in testing on that page, with the same snapshot. Both builds.
 
 ## [45.0.2] - 2026-10-29
 
 ### Added
-- WebBrain Companion updates itself from 0.1.3 on. Every six hours it checks GitHub for a newer Companion release, downloads it, and installs it only when the package matches the release's SHA256SUMS. It installs once nothing has used it for ten minutes, then restarts in the background. *Settings, Updates* turns automatic installs off, *Update now* in the tray menu or the panel installs at once, and `webbrain-companion --update` updates from the command line (`--headless` copies only report new versions). See `webbrain-systray/README.md`.
+
+- WebBrain Companion updates itself from 0.1.3 on. Every six hours it checks GitHub for a newer Companion release, downloads it, and installs it only when the package matches the release's SHA256SUMS. It installs once nothing has used it for ten minutes, then restarts in the background. _Settings, Updates_ turns automatic installs off, _Update now_ in the tray menu or the panel installs at once, and `webbrain-companion --update` updates from the command line (`--headless` copies only report new versions). See `webbrain-systray/README.md`.
 
 ### Changed
+
 - Shorter planner requests: the planner and the intent check now ask for one-line JSON, include the Instagram carousel, Gmail count and CMS recipe rules only on turns that involve those sites or an enabled CMS recipe, and send the latest request, the page address and the prior request once each instead of two or three times.
 - WebBrain Companion planning: planner and classifier calls now ask for no thinking (`reasoning_effort: "none"`). Companion maps it per model (off where the model allows it, the lowest level where it cannot, dropped for models without thinking), and its local Bonsai 2 model now accepts it, so planning there no longer runs at the model's default xhigh reasoning.
 
 ### Fixed
+
 - Side panel math: inline formulas written between single dollar signs, such as `$\rightarrow$`, `$W \cdot S \cdot H$` or `$O(n^2)$`, now render with KaTeX instead of showing the raw TeX. A `$...$` span renders only when it reads as TeX (a command, `^`, `_` or braces, or a single letter), so prices such as $5 to $10 stay text, and saved history keeps each formula as its TeX source. Both builds.
 - **Summarize this page** on a long page no longer stops after eight `read_page` windows and returns its summary as partial. Each further window of the same page that adds unread text is now progress through the page and does not count toward the eight-observation delivery checkpoint, which had cut off the read of a 43,000-character GitHub README just as it reached the end. The first window of each page, rereads and other observations still count, and a run gets at most 16 uncounted windows. Both builds.
 - WebBrain Companion: its local Bonsai 2 model no longer fails a request that asks for `high` reasoning effort, which clients such as Cline, Kilo and Open WebUI send. Bonsai 2's chat template accepts only `low`, `medium` and `xhigh`, so Companion now declares just those, and its proxy sends `high` as `medium`, the nearest declared level.
@@ -751,15 +876,18 @@ This changelog was generated from the repository Git history and release tags. V
 ## [45.0.1] - 2026-10-29
 
 ### Added
+
 - New tab Companion invitation: An invitation card under the task box on the New Tab page (occupying the slot when there is no active bulletin to display) invites users to install WebBrain Companion. The card showcases the supported plan marks (Claude Max, ChatGPT Pro, Google AI Pro, SuperGrok, Kimi), localized text across all 23 languages, and a direct link to the Companion page. It respects responsive widths down to mobile viewports, stays permanently hidden once dismissed or when a Companion provider with a configured model is present, and honors reduced motion preferences. Both builds.
 
 ### Fixed
+
 - Side panel queued messages: Messages queued while a run was active no longer remain stranded if you switch tabs before the run finishes. Previously, the end-of-run queue drain gave up while the panel rendered another tab, leaving queued messages stuck in an un-sent state upon your return. The panel now drains the tab's queue when returning to the tab (on tab reactivation and when the panel becomes visible again), prevents queued messages from leaking into a hidden panel's composer, and requests a drain when a finishing run hands back corrections. Both builds.
 - Vision mode file attachments: The vision Act prompt now explicitly explains how file attachments work (clicking the page's file upload control once to trigger the file-chooser guard handoff to `upload_file`). Site-specific notes for X, Bluesky, GitHub, Instagram, Hugging Face, Greenhouse, and Workday now instruct vision models to click the upload control once rather than advising the user to attach files manually. Both builds.
 
 ## [45.0.0] - 2026-10-29
 
 ### Added
+
 - Settings Ã¢â€ â€™ General Ã¢â€ â€™ **Agent activity effect** chooses how a tab looks while WebBrain works on it: **Neural circuit**, the new default, where circuit traces grow in from the edges and signals run along them toward each element WebBrain acts on; **Aurora**, a soft purple band that drifts around the frame; **Scan**, corner brackets with a slow scanning beam; **Gears**, meshing cog trains turning in the corners; or **Classic glow**, the pulsing border used until now. Every style lets clicks, typing and scrolling through to the page, is hidden while WebBrain takes a screenshot, and holds still when your system asks to reduce motion. A new choice applies to a running task at once and is included in settings export and import. Chrome and Firefox.
 - Extended provider catalog: Added **Opper** (an EU-hosted OpenAI-compatible AI gateway offering 700+ models from 50+ providers), **API Route**, and **Cheaper Inference** cards with full Chrome and Firefox parity.
 - CAPTCHA providers: Added **Solvecha** as a supported CAPTCHA solver provider with schema verification and fallback integration.
@@ -768,18 +896,21 @@ This changelog was generated from the repository Git history and release tags. V
 - WebBrain Companion: Simplified card layout showing Title, Model, and Share queries at top level, with connection and parameter knobs under a collapsible Details section and automated preferred model selection when collapsed.
 
 ### Changed
+
 - Settings Ã¢â€ â€™ Advanced Ã¢â€ â€™ **Vision mode** now carries a monochrome Tesla mark and is explained as "Tesla" mode: on, Act runs work from screenshots alone, like a Tesla driving on cameras; Off works more like Waymo and reads the page's accessibility tree too. The setting, its values and saved configurations are unchanged. Chrome and Firefox.
 - The agent cursor no longer disappears three seconds after an action. It now keeps one, smaller size: it glides from target to target, presses once with a ripple when WebBrain clicks, and between actions stays where it last acted, slowly fading in and out until the task ends. The ring around the target still fades after a moment. Chrome and Firefox.
 - Guarded actions: Allow explicit user approval and confirmation overrides on guarded actions and form submissions.
 - Quota card: Paused the Compass $0.50 sharing reward promo.
 
 ### Fixed
+
 - Vision mode no longer makes the page flicker in Chrome. Each screenshot made Chrome redraw the tab shrunk into its top-left corner for a moment, several times after every action; WebBrain now captures the tab as it is on screen and crops and scales the image itself. Only a `zoom` that needs more detail than the screen has, as most do on a display at 100% scaling, still re-renders the page for its capture. Right-to-left pages wider than the window are now captured as they appear rather than as a blank frame.
 - While the screen settles after an action, WebBrain's border, cursor and Stop button now disappear once and come back after the last screenshot, instead of blinking around each one, and the Stop button keeps its layout afterwards. Chrome and Firefox.
 - Screenshots outside vision mode no longer make the page flicker in Chrome either. Automatic screenshots (after each navigation by default), the **screenshot** and **inspect_viewport** tools and the screenshot crop of **download_social_media** redrew the tab shrunk into its top-left corner for a moment: on retina displays, and on any display when the image budget scales the screenshot down. They now capture the tab as it is on screen and crop and scale the image in WebBrain; image sizes, coordinates and redaction are unchanged. A right-to-left page wider than the window, which came out blank, is now captured as shown.
 - Keeping a stalled screenshot from permanently hiding the page UI by bounding indicator hide requests by capture deadline and abort signal.
 
 ### Security
+
 - File upload binding: `upload_file` approvals are bound to the exact local file path and display the resolved file name, local path, and download source in the permission card; host-wide upload grants no longer approve arbitrary local files.
 - Download tools scope: `list_downloads` and `read_downloaded_file` are restricted to files downloaded during the current conversation session, requiring explicit user confirmation before accessing other files.
 - Frame origin authorization: Coordinate clicks, untargeted text typing, and key dispatches are resolved and charged to the specific receiving document and frame origin, preventing cross-origin target confusion.
@@ -790,33 +921,39 @@ This changelog was generated from the repository Git history and release tags. V
 ## [44.0.0] - 2026-10-27
 
 ### Added
+
 - Vision mode: Act runs whose model takes images now see the page as screenshots and act with the mouse and keyboard at coordinates, in Chrome and Firefox. It is the default for image-capable models; Settings Ã¢â€ â€™ Advanced Ã¢â€ â€™ **Vision mode** offers **Auto** and **Off**, and a saved On or true reads as Auto. A run starts from a full frame; after each action WebBrain sends only what changed on screen, a new frame when most of the screen changed, or the note "no visible change". The new tools are `click_at`, `scroll_at`, `hover_at`, `drag_at`, `zoom`, `take_screenshot` and `wait`, and `type_text` types into the focused field. Ask, Dev, text-only models, whole-conversation reads, the WhatsApp Web and Telegram contact checks, and site workflows that need the element inventory keep the accessibility tree. See `docs/vision-mode.md`.
 - Vision screenshots are sized for the provider that receives them. The **Vision screenshot size** setting offers Economy, Balanced and Sharp; each provider gets the largest image it accepts without shrinking it, and the per-provider grid keeps patches exact. Retina displays and browser zoom are divided out of the capture so a point the model reads maps back to the same CSS pixel. Models that point in 0..1000 coordinates, such as Gemini, Qwen3-VL, GLM-4.xV and InternVL, are handled as such, and the image format is WebP except where the provider or local server needs JPEG.
 - Vision mode in Firefox reproduces what a person's pointer does: a click places the caret or selects a word, a double or triple click selects as it does in the browser, a wheel goes to the nearest scroller that can move, a drag moves native sliders and runs HTML5 drag and drop, a CSS-only hover menu opens, pointer capture is kept, and same-origin frames receive the point in their own coordinates. With **Firefox trusted automation** on and the companion reporting point input, a left click and a hover go out as trusted input instead. Chrome sends trusted CDP pointer events at the point. A click that would open a native file chooser is refused in both builds.
 
 ### Changed
+
 - A vision run keeps only the current screen, its patches and its zooms in the model's request; older images become short placeholders. A local change that is too small to send accumulates until it is sent rather than being lost. Navigation, a viewport resize or a change of device pixel ratio starts a new full frame, and points read from an earlier screen or from an area that has since changed are refused before any input goes out.
 - Vision steps are quicker. The settle wait ends on micro changes such as a caret or clock instead of waiting its full time, page feedback no longer reads the accessibility tree, an unchanged screen is not sent again before a decision, and a zoom taken after an action of its batch stays usable. The installed Chrome fixture's four steps went from about 15 seconds to about 7.5 seconds.
 - A vision decision survives automatic page churn while the pixels around its point still match what the model saw, and a person's input, a navigation or another document still cancels it. Typing and key presses right after a click are checked by whether the clicked point took focus, so a page reacting to that focus no longer blocks them.
 
 ### Fixed
+
 - Every hard guard works on coordinate clicks. A click or drag can no longer delete, commit a corrected change or press a disabled control without the same binding, confirmation and re-check at dispatch that a ref or selector click gets. The submit probe reads points inside open shadow roots and treats plain content as a non-submit target; a repeated click on a control, a drag that would click a control or cross a frame it cannot inspect, and a wheel over a focused number field are refused. Deletions, whole-thread reads and protected messaging pages keep the tree path where their checks need it.
 - Loop detection now judges a vision action by whether the screen changed, so repeating a click after a visible change is progress and repeating it on an unchanged screen still stops the run. A drag opens completion verification, `take_screenshot` verifies nothing until the screen after its batch is actually captured, and a pending CAPTCHA gate gets WebBrain's own root tree read before the next action. A refused point stops the rest of its batch, and vision tool, capture and encoding failures become tool results or notes instead of ending the run.
 - Chrome screenshots under browser zoom and on retina displays now cover the whole viewport and keep points in the right place. The legacy auto-screenshot clip now starts at the scroll offset, so scrolled pages are no longer captured blank, and it divides out the device pixel ratio instead of capturing at twice the intended scale.
 - Firefox: **download_social_media** saves media instead of stopping with "An unexpected error occurred", and after WebBrain is updated or reloaded, actions in tabs that were already open no longer fail because WebBrain could not load its page scripts into them again. Firefox looks up a script the background page injects from the background page's own folder, not from the extension's root, so every such injection named a file that does not exist. They now name the file from the root.
 
 ### Tests
+
 - Vision mode has unit and run-loop coverage in both builds for sizing, diffs, sessions, tool surfaces, prompts, stale points, page churn, viewport resizes, guard behaviour and tree fallback. Chromium tests cover the real capture and dispatch path at device pixel ratios 1, 2 and 3 and at browser zoom, including a scrolled page and a `target=_blank` link. Installed-extension fixtures cover a form submitted at a vision point, a named and a vague deletion, and a canvas counter that needs ten clicks. Firefox input is tested in a real headless Firefox, including CSS hover, native range inputs, pointer capture, scaled frames and trusted input through the companion.
 
 ## [42.4.0] - 2026-10-24
 
 ### Added
+
 - Cookie banners: Act and Dev runs decline cookie-consent banners automatically before the model looks at the page, so a banner no longer costs a step and the agent no longer accepts tracking to get past one. It uses DuckDuckGo's autoconsent rules, bundled locally (MPL-2.0) with a documented regular-expression security patch with no network requests, plus WebBrain's own rules for banners those miss (Efilli sites such as n11.com, migros.com.tr, teknosa.com and koton.com; hepsiburada.com; mediamarkt.com.tr) and autoconsent's reject-only heuristic for cookie popups no rule knows, with a WebBrain rule that does the same for Turkish banners until the heuristic reads Turkish. Settings Ã¢â€ â€™ Advanced Ã¢â€ â€™ **Cookie banners** can also turn it on for every website, or off. It never runs in CAPTCHA or bot-challenge frames, and banners it has no rule for still get the existing prompt guidance. See `docs/cookie-banners.md`.
 - Compass VLD Tiny v5, a new in-browser model for Chrome: one 2.2 GB WebGPU download that chats, reads screenshots and answers WebBrain's quick decision questions on your device, with no network once it is downloaded. It is WebBrain's fine-tune of MiniCPM-V-4.7-1B and the new default local model: the first-install guide's **Download local models** button downloads it, instead of D1 and Ternary Bonsai 2 2B Vision, and Apocalypse Mode's Text Model card and Providers Ã¢â€ â€™ WebGPU list it first. Once, on the first start after the update, a WebGPU provider that was never set up moves to it when Compass Tiny v2.1, the previous default, was never downloaded on that device. Its files are fetched at a fixed revision and each is checked against a pinned size and SHA-256 before it is used; a dropped connection retries that file. Compass Tiny v2.1 and Ternary Bonsai 2 2B Vision stay available.
 - WebBrain Companion: a separate desktop app for using your existing model subscriptions or a local model from WebBrain. Its provider card connects to the app on this computer without an API key; load and select a model, save, and test the connection before activating it. The Providers page includes setup guidance and a download link. See `docs/providers-and-models.md` and `webbrain-systray/README.md`.
 - Longer generated videos with an OpenRouter video model: WebBrain can split a request into scenes, generate the clips and join compatible clips into one MP4 without re-encoding. It checks the requested clip length, shape and resolution against the model's supported options before generation. Videos are limited to 120 seconds and 24 clips; a request estimated above that length asks whether to make the shorter version before generating anything, and an unattended run generates nothing. Clips that cannot be joined safely stay available in order, and WebBrain reports the actual length and clip count.
 
 ### Changed
+
 - The side panel's model menu now calls the standard managed provider **Compass Light** and the larger tier **Compass**. The Providers page calls the managed card **WebBrain Compass**, puts it and Companion first, and labels Companion **Your Existing Subscription** with setup guidance in your language. The subscription summary appears while its card is collapsed.
 - Decision models, Auto (Chrome): once Compass VLD Tiny v5 is downloaded, it checks whether tasks and scheduled runs are finished, before a downloaded D1 and in place of WebBrain Cloud's decision model, which still answers what a request asks for. While you chat with another in-browser model, or another in-browser model reads screenshots for a chat model that cannot see them, it leaves those checks to a downloaded D1, or else to your chat model, because loading it would unload the model you are using. As with D1, a "finished" from it is confirmed by the chat model. On d1's synthetic test, through the extension, it answered 120 of 126 questions correctly and called none of the 48 unfinished views finished; D1 answered 92 and called one finished. **In-browser chat model** under On can be chosen again and uses it. Ternary Bonsai 2 2B Vision no longer answers decisions, and a saved selection of it now uses Compass VLD Tiny v5. Firefox is unchanged.
 - In-browser vision (Chrome): Auto now uses Compass VLD Tiny v5 once it is downloaded, and Ternary Bonsai 2 2B Vision when only that one is. Providers Ã¢â€ â€™ Vision and Apocalypse Mode's Vision Model card offer Compass VLD Tiny v5 as a choice.
@@ -824,6 +961,7 @@ This changelog was generated from the repository Git history and release tags. V
 - The spinning ring next to "ThinkingÃ¢â‚¬Â¦" in the side panel is now a small WebBrain brain drawn as a neural circuit: a signal keeps tracing the W, and the brain's outline lights up as it passes. It moves only while WebBrain is working and the panel is visible, follows the light and dark themes, and holds still when your system asks to reduce motion.
 
 ### Fixed
+
 - Auto now recognizes requests to create images, videos or audio with a configured generative provider and hands them to Act, where those tools are available. It no longer answers a request for the media itself with only a script, storyboard or rendering code. If generation is not configured or the current tier cannot use it, WebBrain explains the setup or tier requirement.
 - Results produced while the side panel is hidden, including a generated video that finishes in another tab, reappear when you return. The hidden panel used to acknowledge run events before saving the chat, so reopening it could lose the result and its preview. Chrome and Firefox.
 - Providers Ã¢â€ â€™ Decision accepts a local decision server on another machine on your network, such as `http://192.168.1.51:8091`. **Load available models** and **Test** used to stop with "Decision endpoints require HTTPS outside localhost." for any address but this computer's. Private addresses (10.x, 172.16Ã¢â‚¬â€œ31.x, 192.168.x, Tailscale's 100.64Ã¢â‚¬â€œ127.x, link-local, IPv6 unique-local) and `.local`, `.home.arpa` and `.internal` names now work over plain HTTP; public addresses still need HTTPS. In Chrome, decision requests to such a server go through the same offscreen proxy as chat models on your network. Vision and speech endpoints already accepted these addresses.
@@ -834,28 +972,33 @@ This changelog was generated from the repository Git history and release tags. V
 ## [42.3.1] - 2026-10-20
 
 ### Changed
+
 - The green or red dot that shows whether your chat model answers now sits on the corner of the composer's engine icon, inside the model menu button. It used to sit after the menu's arrow, where it looked like part of the menu but did nothing when clicked; clicking it now opens the model menu. Screen readers hear the connection status, or that it is being checked, as the button's description.
 - Lean mode now only turns off WebBrain's checks of the model's work. A lean Act run keeps its tier's tools and prompt, with one added note asking the model to check its own work. Before, it also cut the tools to a short list with no way to download a file, so a lean run could not attach a file it first had to download, such as release assets on GitHub, and it had no batching, WebMCP, research escalation or CAPTCHA solver. The Settings description no longer mentions fewer tools or a shorter prompt.
 
 ## [42.3.0] - 2026-10-20
 
 ### Changed
+
 - Settings Ã¢â€ â€™ Skills now opens with your enabled skills, followed by the packaged skills you can enable. The form for importing a skill from a URL or pasting its text stays closed until you click **Add skill** (or **Edit** on an enabled skill), and closes again after you add or save a skill or click **Cancel**.
 - The Apocalypse Mode button at the top of Settings now looks like the Providers and Support buttons beside it: a plain line icon instead of the yellow Ã¢ËœÂ¢, and no yellow outline while Apocalypse Mode is on. Hovering it still shows whether Apocalypse Mode is on.
 - The first-install guide's **Download local models** button now downloads D1 first and Ternary Bonsai 2 2B Vision after it, and the progress bar follows whichever is downloading. Bonsai follows even if you close the guide while D1 downloads, and if this GPU can't run D1, or D1's download stops, Bonsai starts anyway. Once D1 is downloaded, Auto uses it to check whether tasks and scheduled runs are finished even while WebBrain Cloud is your chat provider, so the guide no longer asks you to choose it in Settings. WebBrain Cloud's decision model still answers what a request asks for, and, as with any D1 answer, a "finished" from D1 is confirmed by the chat model. Chrome; the Auto change applies to Firefox too.
 - Act and Dev start working sooner. When Auto sends a message to Act or Dev and is sure it is a short, direct task, such as opening a page, searching, filling in and submitting one form, or sending one message, Try planning now skips the full plan and runs only the intent check. Auto asks this in the same decision-model request that picks the mode, so it adds no request. Tasks with several goals, many items, several sites, a schedule, or risky steps such as payments, bookings, deletions, sign-ins or messages to several people still get a plan, and so does every Act and Dev turn with Strict planning or with plan review set to always ask. Plans are also quicker to write: an English plan no longer repeats itself in a second, "localized" copy, other languages get that copy only when you read the plan (a question, a plan-only answer or a plan shown for review), the intent check no longer lists steps for work it is about to do, and a plan that needs neither the scratchpad nor a progress ledger no longer fills in their fields.
 
 ### Fixed
+
 - Settings search no longer looks as if its results belong to the tab you searched from. Searching "budget" on the CAPTCHA tab showed the Budgets settings while CAPTCHA was still highlighted. While a search shows its results, which can come from General, Budgets, CAPTCHA and Advanced, no tab is highlighted now, and the tab name above each group of results opens that tab.
 
 ## [42.2.0] - 2026-10-20
 
 ### Added
+
 - Mode picker in the composer's "!" menu: Auto stays the default, and you can choose Ask, Act or Dev there to keep that mode for the rest of the chat when Auto picks wrong. The "!" button then shows the mode (for example "Ã¢Å¡Â  Act"), and a new chat starts in Auto again. The Hindi and Bengali names for Act, which read as "law", are corrected.
 - Automatic mode selection: WebBrain now picks Ask, Act or Dev for each message, and the Ask, Act and Dev buttons are gone. It stays read-only unless your message asks it to do something in the browser. With a decision model configured (WebBrain Cloud includes one), the choice is made while the page is being read, so a message waits at most a quarter of a second longer. Without one, or when the decision model is unsure, the message starts in Ask; if it needs clicking, typing or opening pages, the model hands it over to Act, quoting your words. That hand-off counts only when your words, read again without the page, also ask for an action; the same message then restarts in Act with the usual plan review and permission prompts. Page content can never switch a message into Act, and right-click and selection prompts stay in Ask. Start a message with /ask, /act or /dev, or press Ctrl+Shift+A, X or D, to choose the mode for that message yourself. Text you selected on the page and the standalone window always stay in Ask.
 - New tab page: WebBrain now provides a new tab with a clock, quick links, bundled backgrounds and a WebBrain box (Ask, Act or Search). Ask and Act both run in the side panel straight away (Act shows a warning that it starts working immediately; Plan before Act still applies). Based on Mue (BSD-3-Clause), with all of Mue's network calls and telemetry removed. Adds the `search` permission. See `docs/newtab.md`. The new tab is opt-in: the last onboarding step has a "Use WebBrain as my new tab page" checkbox (ticked by default, next to Help Improve WebBrain) and Settings Ã¢â€ â€™ General has the same switch; when it is off, new tabs go to the browser's own new tab page. On Firefox the new tab stays on and has no switch in WebBrain, because Firefox cannot hand a tab to its own new tab page; change it in Firefox's settings.
 
 ### Changed
+
 - Settings is reorganized. Its tabs are now General, Budgets, Memory, Skills, CAPTCHA, Bridge and Advanced. The providers and the assistive models moved to a new Providers page with LLM, Vision, Speech, Generative, Decision and SafeSocial tabs; open it from **MoreÃ¢â‚¬Â¦** in the side panel's model menu or from the Providers link at the top of Settings. Site permissions moved to their own page, opened with **Manage site permissions** in the Ã¢Å¡Â  menu next to the microphone. Advanced is now a tab instead of a drawer inside General, and the CAPTCHA solvers have a tab of their own. The new Budgets tab holds the cloud cost allowances, the question timeout and what happens when it runs out, Max Agent Steps, the LLM request timeout and the image budget. Screenshot redaction moved to Advanced. Language and UI zoom are chosen in the side panel only. The search box looks through General, Budgets, CAPTCHA and Advanced at once. Old links to the moved tabs open the new pages.
 - Auto-screenshot now defaults to On navigation instead of On state change. A value already saved is kept, including one restored from an older configuration export, which records the old default.
 - Record traces and Record full request details are now one switch: traces are recorded with their full request details, or not at all. An install that recorded traces without full details starts recording them after the update.
@@ -863,6 +1006,7 @@ This changelog was generated from the repository Git history and release tags. V
 - Selecting text on a page now shows a small bar, **Translate | Explain | Proofread | MoreÃ¢â‚¬Â¦**, instead of the single `?` button. Translate, Explain and Proofread answer in a card next to the selection: Translate shows the detected source language, the original text and a target-language picker, and every card has an "Ask a follow-up" box that, once the answer is there, continues in the side panel with the card's answer as context. **MoreÃ¢â‚¬Â¦** opens the same popup the `?` button opened (Summarize, Quiz me, Humanize, a question box and Hide this; Translate, Explain and Proofread are on the bar, so they are not repeated there). A card sends the selected text to your configured model provider, like any other selection action; selections over 4,000 characters go to the side panel instead of a card. A card answer that reaches the model's output limit says it was cut off and offers to continue in the side panel, which picks up from the unfinished text instead of starting over (a side-panel reply that is cut off again says so, including when an OpenAI Responses model reports the limit as an error, in which case the text it wrote is kept and the call still counts toward your cloud-cost allowance), and closing or redoing a card, or reloading or leaving the page, cancels the request it no longer needs. Chrome and Firefox.
 
 ### Fixed
+
 - WhatsApp: sending something to a contact no longer stalls at the chat. Asked to download a video from X and send it to a contact on WhatsApp, WebBrain clicked the contact's chat in the list and nothing happened: WhatsApp's chat rows are grid cells that ignore a click sent by a script, and Chrome's automatic real-mouse retry left grid cells out. A row like that now gets the retry, like any other list row. Once the chat was open, WebBrain blocked every message action until it had confirmed who the chat is with, but it only told the model to read the page again and retry, so the model clicked Attach and the chat row over and over, then gave up. The block now names the exact control to click: the contact name in the chat header, then the Close button of the Contact info panel it opens. Clicking another chat in the list was blocked too, which left no way to reach the right chat. A chat-list row now always opens its chat, and in a request that names the person, the contact check follows the chat WebBrain opens until the check starts, so it confirms that person rather than whichever chat was open; a request for the open chat itself keeps its check on that chat, and one run still confirms one chat. With Lean mode on, WhatsApp Web and Telegram Web also offer `chat_observe` and `chat_send`, which these checks and the plan rely on. Chrome and Firefox; the real-mouse retry is Chrome's.
 - Automatic mode: correcting or adding to a request while WebBrain is still reading no longer keeps the task stuck in Ask. When you wrote Ã¢â‚¬Å“download thisÃ¢â‚¬Â and then Ã¢â‚¬Å“and then send it to Defne on WhatsApp!Ã¢â‚¬Â, WebBrain asked for Act quoting both messages, and the check accepted only words from the latest message, and refused any hand-off after a correction anyway. It answered that you should switch to Act, which the side panel no longer offers. Your corrections now count as your own words, and they carry into the Act run, which applies them before it does anything.
 - Chrome: sending a follow-up or a selection action to WebBrain while the side panel is already open no longer closes it. Each side panel now tells the background whether it is on screen, and the background skips re-opening a panel that is already showing and hands it the prompt directly A panel that was open while the background restarted tells the new worker about itself at once instead of after a delay, so a request in that moment does not close it. The same holds for actions chosen on a selection in WebBrain's PDF viewer, where a panel that was closed is opened once rather than twice. A side panel that the browser moves to another window (its tab dragged out) now reports its new window, so an action in that window no longer closes it and an action in the old window opens a panel again. The PDF viewer keeps its own window up to date the same way, so a viewer tab dragged to another window reports where it is now, taking the new window from the tab-attached event rather than from a lookup a quick click could outrun. A card answer whose request is the one to reach the cloud cost allowance now says so under the answer instead of showing it as an ordinary success. The room a card leaves for the prompt in a small context window is now estimated as a worst case (a token per ASCII character, four for anything else), so dense text such as minified code or hashes on a 4k local model is reported as too long for the model instead of being sent a request the backend rejects. Continuing a cut-off Proofread in the side panel no longer asks for the whole corrected version again alongside the request for only the remainder. Continuing a cut-off card answer, or asking a follow-up, in the side panel now sizes the reply to what the model's context window leaves, so a small local model is not sent a request it rejects; when nothing fits it says the selection is too long for the model instead of failing. A card answer is now held to a fixed 64,000-character limit that is enforced when it is produced and when the card receives it, so a follow-up or a continuation carries exactly what the card shows instead of an answer silently shortened by a token-ratio estimate; a longer one is cut and offered to the side panel. A selection too long for the model's context window is reported as an error in the card instead of being offered as a continuation the side panel would refuse as well. Continuing a long cut-off answer on a small-context model now sends the side panel only the end of it, and a follow-up question about a long card answer only the start of it, trimmed to what the model's window leaves beside the selection and the question, instead of the whole text, which left no room to reply and was refused as too long. WebBrain's own system prompt is now counted at the pace of prose rather than the worst case when this is estimated, so a 4k local model can continue or ask a follow-up about a moderately long answer from a short selection. A side-panel reply that reaches the cloud cost allowance (including a cut-off OpenAI Responses reply that is recovered) now says so under the reply instead of leaving the next continuation to fail unexplained.
@@ -879,9 +1023,11 @@ This changelog was generated from the repository Git history and release tags. V
 ## [40.8.0] - 2026-10-16
 
 ### Added
+
 - `browser_batch` runs predictable browser actions in order in one model round trip on Chrome and Firefox. Mid allows up to 6 actions and Full up to 10; Dev inherits its provider tier. Each action keeps its normal permission and verification checks, and failures or submits stop the remaining work for a fresh turn. A final page read can follow navigation. Ask and Compact keep their existing tool surface; an internal `browserBatchEnabled` switch disables batching.
 
 ### Fixed
+
 - X: typing a post into X's compose window no longer fails, and no longer ends with "Stopped because the page kept changing". Before typing into X's editor, WebBrain clicks it once with a real mouse click. X answers that click by drawing its bold/italic bubble right where the click landed, over the middle of the empty editor, while its timeline behind the compose window keeps updating. WebBrain took those changes as the page changing under it, and since it checks what lies under the middle of an element to be sure it still has the right one, the bubble also made it lose the editor: it refused to type, and choosing Retry met the same bubble. That click now counts as part of the typing, and from then on the typing is checked against the editor itself rather than against what covers its middle. Each step puts the focus back in the editor, and the text is sent only to the editor itself; if the page moves the focus elsewhere just before the text goes out, nothing is typed. This also closes an older gap on pages where nothing covers the editor: if a page moved the focus into an iframe just before WebBrain's text went out, the text was typed into that iframe. When the bubble is still there from an earlier attempt and the editor still has the focus, WebBrain types into it, or presses keys in it, without clicking it again; clicking a control whose middle is covered is still refused. Your own clicking or typing, a changed reply setting, a replaced editor or a compose window that stops accepting input still stop it before any text is sent. Separately, the agent then tried the selector `[data-testid="tweetTextarea_0"]`, which on X names both the compose box and the hidden one on the timeline behind it. That can never be typed into safely, but because the timeline kept updating, each such decision was thrown away as out of date without an answer, the agent saw the same page and decided the same again, and after five rounds the run blamed the page. Such a call now answers for itself, saying the selector matches more than one element and to use the box the agent observed, and it no longer counts as the page changing. Still not fixed: in Chrome, typing by a selector that names only the compose box is refused while the timeline keeps updating, because finding the box by selector scrolls the page before the call has been checked. That refusal now says that the page changed and to type into the box the agent observed, which works, instead of saying that WebBrain could not attach to the tab, which usually means DevTools is open. The click and the retry without a click are Chrome's way of typing; the selector answer and typing into a focused editor whose middle is covered apply in Chrome and Firefox.
 - When the model provider rate-limits WebBrain (HTTP 429, or Anthropic's 529 "overloaded"), the step is now waited out and retried up to three times (about 5, 15 and 30 seconds, or longer if the provider asks), also when the limit arrives in the middle of a response, as OpenRouter and WebBrain Cloud report it, and for Anthropic (including Vertex), Azure OpenAI, AWS Bedrock and llama.cpp, whose limits ended Act runs at once. An answer you already saw part of is never generated again. A message such as "Rate limit exceeded" is no longer mistaken for an over-long conversation, so WebBrain no longer trims your conversation and asks you to start a new one. Older context is trimmed only when one request alone exceeds the provider's per-minute token limit, and then right away and only once; if the provider does not state its limit, one shortened retry is tried, and the conversation is shortened only if that retry succeeds. Each wait is lengthened at random by up to 20% so several runs do not retry at the same moment, and never comes sooner than the provider asks. An OpenAI "insufficient_quota" billing error now fails at once instead of being retried, and traces label rate limits as rate limiting even when the message mentions a quota.
 - The local vision fallback now also runs when an OpenAI-compatible provider such as Ollama or LM Studio rejects a screenshot as unsupported. The rejection's status was read from the wrong field, so the fallback never started.
@@ -971,7 +1117,7 @@ This changelog was generated from the repository Git history and release tags. V
 - A follow-up such as "just give me the 15 hotel names" is no longer turned into a fixed hotel plan by matching English or Turkish words. The planner reads the narrowing in any language, and the plan you review is the one that runs; an edited plan takes its expected items only from its own expected-items line.
 - Accounts you leave out of a GitHub follow task ("everyone except alice") are now read from your request by the intent model in any language, instead of by an English "except" parser. Ledger rows saved by older WebBrain versions are reused for a task only when that task's classified intent covers them, instead of when its English words matched.
 - A message your request did not clearly ask to send, or did not say who should get, is no longer blocked with an instruction to ask you that no answer could satisfy. The same "Send to Ã¢â‚¬Â¦?" card now shows the message text and why WebBrain is asking. A correction you send while either card is open now applies the correction instead of stopping the run.
-- A request that only asks for arithmetic ("calculate 12 * 7 + 0.5 and report the exact result", or a mid-run "new task: calculate ...") is now recognized in any language by a model reading it, instead of by an English grammar with a few Turkish, German and French words; a request worded differently, or written in Chinese or Japanese, used to run as an ordinary browser task. When the request also says how the answer must end (a marker or code), the model writes that down with the text copied exactly from your request; any other required format is checked by the model that checks the finished task.
+- A request that only asks for arithmetic ("calculate 12 \* 7 + 0.5 and report the exact result", or a mid-run "new task: calculate ...") is now recognized in any language by a model reading it, instead of by an English grammar with a few Turkish, German and French words; a request worded differently, or written in Chinese or Japanese, used to run as an ordinary browser task. When the request also says how the answer must end (a marker or code), the model writes that down with the text copied exactly from your request; any other required format is checked by the model that checks the finished task.
 - A collected value that only says it is missing ("unknown", "bilinmiyor", "Ã¤Â¸ÂÃ¦ËœÂ", "Ã¢â‚¬â€") no longer lets a list of expected items count as complete, in any language: a model reads the short required values once when the task reports success. Before, only a few English words were caught.
 - Progress lists and requested workflow fields take only WebBrain's own action and field names, which the models are given. A model that writes another word for an action ("scrape", "collect emails") is told the names to use, like a wrong status, instead of English synonyms being mapped and other words silently ignored.
 - Page wording in other languages no longer changes what WebBrain does in these places, because they now read the page's structure instead of English words: Gmail result counting reads "1Ã¢â‚¬â€œ50 de 2.345", "51Ã¢â‚¬â€œ100 ÄÂ¸ÄÂ· 175" or "Ã§Â¬Â¬ 1-50 Ã¥Â°ÂÃ¯Â¼Å’Ã¥â€¦Â± 2,345 Ã¥Â°Â" by their numbers; an Instagram carousel's slide count is read from the shape of its labels ("Diapositiva 3 de 16", "3/16"), and its Next button, when needed, by a model in any language; a carousel that goes back and forth is caught by the slide numbers it reaches, whatever its buttons say; ChatGPT research is checked for log-in, stop and send through ChatGPT's own markers; and when a long page is trimmed for the model, the buttons beside a text box (a Send in any language) are kept first.
@@ -981,14 +1127,17 @@ This changelog was generated from the repository Git history and release tags. V
 ## [40.3.0] - 2026-10-12
 
 ### Changed
+
 - Record the version published under tag `v40.3.0`; subsequent development changes are listed under Unreleased.
 
 ## [40.2.2] - 2026-10-12
 
 ### Changed
+
 - Record the then-current development version from `package.json` and both browser manifests; this entry does not certify a published release.
 
 ### Fixed
+
 - Retain conversation-only Ask replies through automatic iframe changes, with bounded retries for page-dependent answers and prompt cancellation for mid-run corrections.
 - Recover discovered hidden file inputs through their visible widgets, and certify native disclosure and authored interactive controls without weakening target or user-intervention checks.
 - Verify saved releases, generated message drafts and metadata edits against task-bound evidence and exact fresh readback; preserve completed submission progress in failure messages.
@@ -1006,12 +1155,14 @@ This changelog was generated from the repository Git history and release tags. V
 The complete dated audit, including earlier failures, tracked effects and verification limits, is copied in the [40.2.0 appendix at the end of this changelog](#appendix-4020-quality-audit). A standalone copy is available in [the audit report](docs/quality-audit-2026-10-07.md).
 
 ### Added
+
 - Added bounded exact decimal arithmetic through a read-only `calculate` tool.
 - Added native Telegram observation and delivery verification, with isolated installed-extension regression tests for generated conversations.
 - Added native WhatsApp one-to-one contact observation and opaque-ID delivery proof from a freshly verified contact drawer and retained pre-send transcript nodes.
 - Added a full-suite Node coverage command and optional live-model browser checks.
 
 ### Fixed
+
 - Share concurrent cold UI snapshot reads so service-worker restart and continuation cannot discard saved events or progress; preserve clear/new-run invalidation.
 - Reject injected URL parameters in the disposable workflow QA server without changing valid fixtures or weakening replay checks.
 - Keep Enter-dispatch uncertainty truthful when reusing an owned chat draft, without weakening pending-send or duplicate-send guards.
@@ -1093,6 +1244,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [40.1.1] - 2026-10-11
 
 ### Changed
+
 - fix(ci): patch-release meta test covers sharded pipeline
 - fix(ci): release-workflow meta test covers sharded suite
 - ci: compose npm test from shards, fixtures on tail job
@@ -1185,23 +1337,27 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [40.0.8] - 2026-10-07
 
 ### Added
+
 - Added upstream regression coverage for trusted field preparation and dialog control labels.
 
 ## [40.0.7] - 2026-10-07
 
 ### Fixed
+
 - Tightened passive page feedback for dialogs, external control labels and tool-free responses.
 - Distinguished unchanged trusted editor preparation from an uncertain dispatched text write.
 
 ## [40.0.6] - 2026-10-07
 
 ### Fixed
+
 - Preserved recipient approval across Continue and reported missing draft or delivery evidence as a technical blocker instead of repeatedly asking for the same approval.
 - Updated WhatsApp composer, outgoing message, and recipient-bound dispatch checks for the current web client.
 
 ## [40.0.5] - 2026-10-07
 
 ### Fixed
+
 - Kept browser actions progressing when unrelated page updates arrive during observation and dispatch.
 - Tracked finite collection reads so previously unseen ranges advance the task without allowing repeated reads to reset progress.
 - Preserved photo download bindings across harmless page updates and prevented browser feedback from starving task progress.
@@ -1210,32 +1366,38 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [40.0.2] - 2026-10-07
 
 ### Fixed
+
 - Improved recovery and progress tracking after the page feedback monitoring rollout.
 
 ## [40.0.1] - 2026-10-07
 
 ### Changed
+
 - Updated the release artwork and refreshed the 40.0.0 release materials.
 
 ## [40.0.0] - 2026-10-07
 
 ### Added
+
 - Added page feedback monitoring across forms, navigation, frames, accessibility state, and browser automation, with consent based trace snapshots for GitHub feedback drafts.
 - Added decision model verification for task completion using fresh, run scoped page evidence and safer handling of cost limits in scheduled jobs.
 - Added Ling 3.1 Flash planner benchmarks and a historical planner comparison panel for Ling and Nex.
 
 ### Changed
+
 - Improved recovery from rate limited browser inference without replaying completed tool actions.
 - Improved Firefox BiDi and CDP action attribution, stale page feedback fencing, and WebMCP registration recovery.
 - Added a Turkish README translation and refreshed planner benchmark materials.
 
 ### Fixed
+
 - Fixed page feedback attribution and monitoring for keyboard actions, shadow DOM, forms, redirects, stylesheets, frames, and animated page changes.
 - Fixed completion evidence freshness and scope so unrelated or stale page changes cannot satisfy a run.
 
 ## [39.2.2] - 2026-10-10
 
 ### Changed
+
 - test(feedback): wait safely for asynchronous submission result
 - fix(captcha): resolve Firefox bridge script from extension root
 - fix(captcha): persist bridge registration across restarts
@@ -1244,6 +1406,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [39.2.1] - 2026-10-10
 
 ### Changed
+
 - chore: bump version to 39.2.0
 - fix(captcha): preserve callback completion and retries
 - feat(providers): add Claude Sonnet 5.5 and Haiku 5.5 support to Anthropic provider
@@ -1253,6 +1416,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [39.2.0] - 2026-10-10
 
 ### Fixed
+
 - Preserve CAPTCHA completion callbacks for widgets rendered during page load in Chrome and Firefox.
 - Prevent callback retries from replaying response-field events or replacing a successful field application.
 - Install the Firefox callback bridge in the detected inherited-origin descendant frame.
@@ -1260,6 +1424,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [39.1.4] - 2026-10-09
 
 ### Changed
+
 - Complete release locale coverage and requested local provider label
 - Remove retired CAPTCHA locale keys required by release checks
 - Match local WebGPU bundle to its native runtime factory
@@ -1317,27 +1482,32 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [39.2.0-preview] - 2026-10-07
 
 ### Added
+
 - Added generative media creation with fal.ai, OpenRouter, and Comfy providers, including video support and safer provider handling.
 - Added optional MemCode OAuth recall and controls for steering active runs, including queued follow-ups and localized Bridge settings.
 - Added GPT-6.1 Sol and Claude Opus 5.5 provider support, plus Ling and Nex planner comparison tools.
 
 ### Changed
+
 - Improved completion verification with fresh page evidence, run-scoped results, and clearer handling of cost limits in scheduled jobs.
 - Improved steering recovery and authorization, including final-step corrections and LinkedIn message inspection.
 - Updated Turkish documentation and refreshed media and planner benchmark materials.
 
 ### Fixed
+
 - Fixed media generation tool visibility when providers are not configured and corrected service-worker imports for media providers.
 - Improved recovery from superseded planner recommendations and recognition of localized LinkedIn previews.
 
 ## [39.0.0] - 2026-10-06
 
 ### Added
+
 - Added optional steering for active chat runs. While a run is active, Send / Enter queues follow-ups per tab and Steer / Alt+Enter sends a correction to that same run; queued messages also have a Steer action. Corrections are accepted from the chat panel only for the matching run request ID, consumed as user messages at model/tool boundaries, skip the remaining tool calls in the current batch, preserve mode and permission checks, disable the JEV fast-path once steering is accepted, and requeue via journal event if the run ends first.
 - Added frozen Ling 3.0 Flash VL benchmark against Nex-N2.5 and MiniMax M3, with comparison blog post, verification artifacts, and reporting script (`test/llm/report-ling30-comparison.mjs`).
 - Added `chat_steer` background handling, steering toasts/queue UI, `sp.steer.*` locales across all languages, and `test/chat-steering.mjs` + `test/chat-steering-ui.mjs` coverage wired into `test:runtime-lifecycle` and new `test:chat-steering`.
 
 ### Changed
+
 - Extended the social publication contract and audit prompts with chronological `steering_messageN` sources so later corrections or cancellations supersede the initiating request and earlier revisions.
 - Documented active-run steering in `docs/architecture.md`.
 - Bumped `proxy-addr` 2.0.7 Ã¢â€ â€™ 2.0.8 in `/mcp-server` and `multidict` 6.7.1 Ã¢â€ â€™ 6.9.1 in docs vision-model sources.
@@ -1345,6 +1515,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [38.0.15] - 2026-10-05
 
 ### Changed
+
 - Include separately approved reductions in quota reassessment
 - Document the approved fifty-cent Compass transition rollout
 - Clarify completed UTC weeks in quota rollout validation
@@ -1370,6 +1541,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [38.0.14] - 2026-10-04
 
 ### Changed
+
 - Fix /btw fork orphaned tools, reload reset, and prompt loss
 - docs: add 38.1.0 changelog
 - Fork /btw conversations
@@ -1381,12 +1553,14 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [38.1.0] - 2026-10-04
 
 ### Added
+
 - Added `/btw` side conversations, including prompt forwarding, handoff recovery, independent window coordination, and the ability to fork a conversation.
 - Added opt-in Cloud Bridge browser registration and approval, with documented security controls and Firefox bridge support.
 - Added OpenRouter capability overrides for native tool use and vision, including support for the auto-only Muse Spark tool-choice mode.
 - Added opt-in MemCode OAuth recall.
 
 ### Changed
+
 - Isolated keyed Cloud conversations and reset task roots independently to prevent cross-conversation state leakage.
 - Kept Muse Spark classifier reasoning within output budgets.
 - Updated browser billing recovery notices and their regression coverage.
@@ -1395,6 +1569,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [38.0.13] - 2026-10-01
 
 ### Changed
+
 - version up
 - fix(captcha): align provider contracts and recover interrupted signup
 - Share opt-in provider diagnostic traces
@@ -1415,6 +1590,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [38.0.1] - 2026-09-30
 
 ### Changed
+
 - chore: bump version 37.0.1 Ã¢â€ â€™ 38.0.0
 - Use Sanity HTTP publish identity and preserve document revision guards
 - Narrow CMS adapter injection to supported editor routes
@@ -1522,6 +1698,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [37.0.1] - 2026-09-29
 
 ### Changed
+
 - Link workflow editor from workflow docs
 - Remove WebBrain Cloud footer link
 - Hide WebBrain Cloud homepage panel
@@ -1675,7 +1852,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - fix(content): prove non-sends in recipient probe, reliable text-click locator, content-script self-heal, candidate cache
 - [ImgBot] Optimize images
 - Respect hidden assigned slots in click candidates
-- Fix _hasVisibleBox shadow host aria-hidden traversal
+- Fix \_hasVisibleBox shadow host aria-hidden traversal
 - Support X group DM recipient binding
 - Stabilize X message history baselines
 - Harden message metadata and X history proofs
@@ -1794,6 +1971,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [36.6.2] - 2026-09-16
 
 ### Changed
+
 - 36.6.1
 - feat(providers): add NEAR AI Cloud
 - Create Spanish README for WebBrain project
@@ -1844,6 +2022,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [36.3.2] - 2026-09-15
 
 ### Changed
+
 - bugfix
 - 36.3.0
 - fix(research): retain model text before local search rewrites
@@ -1937,6 +2116,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [36.0.4] - 2026-09-10
 
 ### Changed
+
 - fix: bind Bluesky detail cards when the route names the author by DID
 - 36.0.3
 - fixes
@@ -1946,6 +2126,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [36.0.1] - 2026-09-09
 
 ### Changed
+
 - Install Playwright Chromium in workflow
 - fix: harden run recovery and cancellation for v36.0.0
 - 35.0.2
@@ -2072,7 +2253,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - fix(agent): include multilingual conjunctions in coordinated publication target scans
 - fix: harden large tab-chat image persistence
 - fix(agent): support coordinated payload clauses and skip clock colons in body extraction
-- fix(agent): pair quotation delimiters and support nested quotation styles in _maskQuotedPayload
+- fix(agent): pair quotation delimiters and support nested quotation styles in \_maskQuotedPayload
 - fix(agent): recognize Portuguese 'no' destination preposition
 - fix(agent): restrict per-type attachment counts to generic phrases and fix delimiter character class
 - fix(agent): scan full clause before explicit social URLs and fix multi-embed exclusion predicate
@@ -2209,6 +2390,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [36.0.0] - 2026-09-09
 
 ### Fixed
+
 - Required a durable recovery checkpoint before sending consequential browser actions. Storage failures stop the run before dispatch; uncertain action results retain their checkpoint instead of being treated as safely replayable.
 - Made cancellation persist for the lifetime of a run and propagate through provider requests and page-action deadlines. Stop during setup, nested publication checks, or streaming no longer disappears before the owning run can observe it; scheduled cancellation, pause, and deletion also invalidate in-flight startup.
 - Completed outstanding tool results before saving cancellation, preserving completed responses and distinguishing uncertain actions from calls that were never dispatched. Subsequent model requests now retain valid tool-call history in both normal and streaming runs.
@@ -2222,11 +2404,13 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Preserved successful, cancelled, and failed terminal outcomes on the final allowed agent step instead of replacing them with a step-limit event and an incorrect Continue button.
 
 ### Tests
+
 - Added Chrome/Firefox regressions for cancellation, durable action checkpoints, scheduled recovery, tab-switch races, streaming cleanup, network response limits, and final-step outcomes, plus native Chromium/Firefox rich-text editing checks.
 
 ## [35.0.0] - 2026-09-09
 
 ### Added
+
 - Added a cross-browser WebBrain PDF viewer fallback. Top-level and embedded PDFs can be routed through a selectable WebBrain viewer with page-navigation controls; scanned pages get an OCR fallback, and the feature is gated behind an opt-in setting (native PDF-handler opt-in is honored). Chrome parses PDFs in an offscreen document, retries the PDF.js import, and recognizes the extension's own handler tabs without a HEAD probe; Firefox adds hardened OCR trust and fallback/lifecycle handling. PDF `read_page` requests are auto-routed to the viewer, with page rotation, text-layer scaling, and page tracking corrected.
 - Added a durable, safe support-chat workflow. A state kernel persists support workflow state, exposes guarded observe and send tools for active conversations, makes resume scheduling durable, and discloses bounded workflow deltas; a failed or proven-undelivered send no longer wedges the workflow, and resident conversations restore state.
 - Added the Pollinations AI provider, with resolvable, vision-capable model suggestions.
@@ -2235,11 +2419,13 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Published a WebBrain Compass Tiny comparison benchmark and blog post with routing benchmark artifacts, plus WebBrain VL-2 and VL-3 vision benchmark outputs (web).
 
 ### Changed
+
 - Updated the README to acknowledge contributors.
 - Removed Qwen3.5-9B from the compact-model comparison and the Chrome/Firefox rows from the Browser AI Plugins comparison (web).
 - Bumped the MCP server's `hono` dependency.
 
 ### Fixed
+
 - Hardened social publication across the board: publication intent parsing (multilingual conjunctions and prepositions, per-clause and per-destination bodies, exact NFC bodies through link verification, proper-name and colon scope), media intent (typed, negative, and alternative attachments; per-format bounds; exclusions; GIF typing), destination handling (source-only platform rejection, coordinated multi-platform publish, reply-resource canonicalization and thread binding), and terminal evidence (verified posts, permalink verification after XHR publish, single-page-app publish evidence, shared commit-field identity, byte-exact Git paths, multi-line commit messages). Scope exit is governed by verb commands rather than prefixes.
 - Fixed message recipient-guard roles: authorized recipient role changes come strictly from user clarification, negation and conflicting role authorizations are rejected, grouped role labels apply across coordinate recipient lists, Gmail display aliases are preserved for clarification matching, and verified LinkedIn navigation is allowed through the recipient guard.
 - Fixed a Gmail draft-reply deadlock between the send and read guards, limited result counting to top-level thread containers, matched replacements to compatible observed slots, and fell back to independently observed candidates on expected-recipient mismatch.
@@ -2250,6 +2436,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Hardened PDF handler host readiness, sender gate, handler URLs, double-response guard, large-PDF rendering and selection gesture scope, OCR trust, and fallback viewer lifecycle.
 
 ### Tests
+
 - Added `test:pdf-read`, `test:pdf-selection`, and `test:social-contract` (plus a DOM variant) suites; covered PDF handler tab routing in the Chrome e2e and isolated the tool-execution error-page expectation to Chrome < 152.
 - Updated extended-catalog fixtures and the built-in model table after adding Pollinations, and published compact benchmark comparison artifacts plus VL-2/VL-3 vision outputs.
 - Expanded selection-scope-restoration coverage across early exits and accept protocol-only tool errors in webmcp tests.
@@ -2257,11 +2444,13 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [34.1.6] - 2026-09-04
 
 ### Changed
+
 - Packaged the current extension fixes for browser stores.
 
 ## [34.1.4] - 2026-09-03
 
 ### Changed
+
 - ui: use a globe for the language switcher and group the header prefs
 - ui: make the sidepanel language switcher a plain header icon
 - version up
@@ -2270,6 +2459,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [34.1.2] - 2026-09-02
 
 ### Changed
+
 - Return only known fields from a failed OTP open
 - Fail closed on ungated OTP opens and Gmail list routes
 - fix: abort source-bound helper tabs when sidebar Stop is pressed
@@ -2291,6 +2481,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [34.1.1] - 2026-09-02
 
 ### Changed
+
 - docs: added
 - dist: rebuild submission zips for v34.1.0
 - chore: release v34.1.0
@@ -2733,34 +2924,41 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [34.1.0] - 2026-09-01
 
 ### Added
+
 - Refined the sidepanel empty conversation state and consolidated conversation controls.
 
 ### Changed
+
 - Renamed the managed provider to **WebBrain Compass** (branding update).
 - Updated Compass provider label migration to match the new Compass naming.
 - Kept Compass name unlocalized to preserve consistent display across locales.
 
 ### Fixed
+
 - Scoped Zen migrations and model normalization to avoid unintended side effects.
 - Improved selected-text localization and run details.
 
 ### Tests
+
 - Updated/added LLM/vision benchmark fixtures and snapshots used by the test suite (including OpenRouter-related scenarios).
 
 ## [33.6.0] - 2026-08-28
 
 ### Added
+
 - Added OpenRouter routing variant controls, including support for encoding **Exacto** as an OpenRouter model variant
 - Added WebBrain Compass Tiny v2.1 (`webbrain-one/webbrain-compass-tiny-v2.1`, ~1.87 GB) with a 32k context window as the sole exposed Chromium WebGPU text model
 - Added runtime support for LFM2.5 text/VL and Nanbeige ONNX exports in the underlying WebGPU worker
 
 ### Changed
+
 - Restored the **default compact activity history** behavior
 - Restored the Chromium WebGPU text provider in Settings and the normal chat provider picker with direct download controls and standalone operation outside Apocalypse Mode
 - Preserved OpenRouter model variants when routing, and synced routing after loaded model selection (Chrome + Firefox)
 - Updated provider compatibility handling for DeepSeek support
 
 ### Fixed
+
 - Fixed LFM2.5-VL downloads selecting FP32 artifacts, failing to mount the
   corresponding external ONNX data, and probing LiquidAI's nonexistent legacy
   processor filename; retries now discard obsolete wrong-precision cache
@@ -2772,22 +2970,26 @@ The complete dated audit, including earlier failures, tracked effects and verifi
   - Fixed background-tab completion verification and post-navigation completion recovery
 
 ### Tests
+
 - Added/updated OpenRouter routing and DeepSeek-related benchmark fixtures/snapshots (including DeepSeek V4 Flash Vision)
 
 ## [33.5.0] - 2026-08-27
 
 ### Added
+
 - Added versioned site-workflow contracts for high-evidence GitHub, Product Hunt, Microsoft Forms, Gmail, LinkedIn, YouTube, 12306, Douyin, NaukriGulf, Greenhouse, and Workday tasks (Chrome + Firefox)
 - Added semantic planner routing through app-owned `site_job` IDs and content-free adapter/job/revision trace metadata
 - Added content-free `adapter_match` trace metadata for notes-only and structured adapters, plus live-UI-verified AdSense and SofaScore guidance without promoting either to a workflow contract
 
 ### Changed
+
 - Redesigned the sidebar loading and thinking UI with clearer live activity updates and a toggleable compact activity history (Chrome + Firefox)
 - Localized the new activity statuses and improved screen-reader announcements across all supported languages
 - Tightened selected site-workflow completion: live-URL binding survives trusted continuation only on the same adapter/job, the executor receives the app-owned stages/evidence contract, submission success needs job-bound terminal evidence (including paid/ticket-issued transaction state and recipient-bound sent confirmation), and ledger-backed workflows need exact reconciliation against an app-owned inventory rather than model-created rows
 - Bounded form-workflow inventory v1: exhaustive root reads must not be depth-truncated on includable descendants, skipped required rows cannot prove success (optional `required: false` rows may skip), and checkbox/Next actions stale completeness until a fresh root read
 
 ### Fixed
+
 - Compact selected-workflow prompts now inject a brief execution contract and a shorter `progress_update.workflowReconciliation` schema; Mid/Full keep the full contract
 - YouTube `update-metadata` verification matches AX-truncated values via prefix plus `value_len`/`value_fp` after the same NFKC normalization used by verification, and values that equal the accessible name
 - AX inventory `value=` tokens escape backslash then quote, and inventory readback restores the app-owned string
@@ -2805,6 +3007,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [33.4.1] - 2026-08-27
 
 ### Changed
+
 - Fix selected-text chat actions
 - Update social proof artwork
 - Fix attention favicon flashing on dynamic sites
@@ -2812,12 +3015,15 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [33.4.0] - 2026-08-27
 
 ### Added
+
 - Added Qwen3.8 and GLM-5.3 Flash benchmarks (OpenRouter) to the benchmark suite
 
 ### Changed
+
 - Kept MCP naming consistent across docs (Chrome + Firefox)
 
 ### Fixed
+
 - Fixed scheduled planner fallback notice timing issues (race + placement), improving reliability of fallback guidance
 - Bound recurring planner notices to the latest run to prevent stale notices from showing
 - Hardened planner fallback and action pipelines against late mutations:
@@ -2835,20 +3041,24 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Kept MCP naming consistent across docs (Chrome + Firefox)
 
 ### Tests
+
 - Added/updated benchmark fixtures and result snapshots for Qwen3.8 Flash and GLM-5.3 Flash (OpenRouter)
 
 ## [33.3.0] - 2026-08-26
 
 ### Added
+
 - Immediate broader context option for selection (Chrome + Firefox)
 
 ### Changed
+
 - Simplified selection grounding controls and refined scope/provider guidance
 - Updated selection context controls to improve how selection scope is exposed and recovered
 - Added EasyCLIProxy subscription guide
 - Added Unsloth provider icon and improved Unsloth model listing (resident models only)
 
 ### Fixed
+
 - Preserved private workflow compilation during trace handling
 - Prevented selection scope restore races by rejecting busy restore and disabling scope restore while busy
 - Improved selection scope recovery messaging and disclosure of full selection scope restore
@@ -2858,32 +3068,39 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Fixed busy scope restore race conditions in chat selection context continuity
 
 ### Tests
+
 - Added/updated vision benchmark fixtures and expectations used by the test suite
 
 ## [33.2.1] - 2026-08-23
 
 ### Changed
+
 - fix: keep ordinary clarification independent of research
 - fix: diagnose empty model responses
 
 ## [33.2.0] - 2026-08-23
 
 ### Added
+
 - Session lineage navigation in Traces (Chrome + Firefox)
 
 ### Changed
+
 - Support optional local API keys for providers (Chrome + Firefox)
 - Improve release-context handling in the AI changelog step (prevents missing/incorrect context during release generation)
 
 ### Fixed
+
 - Treat seeded local API key sentinels as empty (Chrome + Firefox)
 
 ### Tests
+
 - Added/updated vision benchmark fixtures and expectations used by the test suite
 
 ## [33.1.7] - 2026-08-23
 
 ### Changed
+
 - fix(settings): treat seeded local API key sentinels as empty
 - feat(trace): add session lineage navigation
 - feat(providers): support optional local API keys
@@ -2891,6 +3108,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [33.1.6] - 2026-08-23
 
 ### Changed
+
 - mark tech post
 - Version up
 - feat(web): use real brand icons on homepage
@@ -2977,6 +3195,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [33.1.1] - 2026-08-22
 
 ### Changed
+
 - Reconcile planner expected-item placeholders with classifier and concrete progress rows, preserving one ordered canonical row per repeated-task target across Chrome, Firefox, and restored sessions.
 - 33.1.0
 - Add WebBrain VL 2 benchmark blog posts
@@ -3015,11 +3234,13 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [33.1.0] - 2026-08-22
 
 ### Changed
+
 - Switched to WebBrain VL 2 450M as the local vision fallback.
 
 ## [33.0.8] - 2026-08-20
 
 ### Changed
+
 - Changed the Chrome local vision fallback to the fine-tuned `webbrain-one/webbrain-vl-2-450M-onnx` release, with renewed opt-in consent and a versioned ready marker so older caches cannot be mistaken for the new model.
 - Added a consent-gated, durable WebBrain Compass terminal-runtime outbox so executed terminal tool results survive provider-trace export gaps and can be joined through stable de-identified references.
 - fix: resume vision downloads and organize settings
@@ -3032,6 +3253,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [33.0.7] - 2026-08-20
 
 ### Changed
+
 - feat: make research escalation explicit opt-in
 - fix: close research escalation consent races
 - fix: bound actionable discovery resets
@@ -3050,21 +3272,25 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [33.0.6] - 2026-08-20
 
 ### Changed
+
 - Packaged the current extension fixes for browser stores.
 
 ## [33.0.5] - 2026-08-20
 
 ### Changed
+
 - fix: prevent duplicate extension manifests
 
 ## [33.0.4] - 2026-08-20
 
 ### Changed
+
 - Packaged the current extension fixes for browser stores.
 
 ## [33.0.3] - 2026-08-20
 
 ### Changed
+
 - test: keep Wikipedia translation assertion with its call
 - fix(offline): skip personal non-English tasks and prefer the selected source language
 - fix(offline): keep prior-turn language for Wikipedia follow-ups
@@ -3079,6 +3305,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [33.0.2] - 2026-08-20
 
 ### Changed
+
 - Keep Clarify open while typing
 - Handle streamed WebBrain quota limits
 - Address WebBrain Plus review feedback
@@ -3088,6 +3315,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [33.0.1] - 2026-08-20
 
 ### Changed
+
 - test: allow GPL licensing checks after version bumps
 - web: make the Downloads FAQ a full-block link and publish the GPL 33 note
 - fix(chrome): stop sibling status polls from migrating Bonsai
@@ -3162,6 +3390,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [33.0.0] - 2026-08-20
 
 ### Changed
+
 - License WebBrain 33.0.0 and later under GPL-3.0-or-later because the distributed extension bundles and integrates the GPL-licensed Xapian/libzim WebAssembly runtime; releases before 33.0.0 remain MIT-licensed.
 - Remove baked-in copy from onboarding-only screenshots so localized HTML captions do not overlap the artwork; Chrome Web Store screenshots remain separate and unchanged.
 - Increase the size and contrast of the `Alt+Shift+W` onboarding shortcut hint.
@@ -3169,6 +3398,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [32.2.3] - 2026-08-19
 
 ### Changed
+
 - feat(offline-rag): keep adult CPR off baby queries and measure it
 - fix(offline-rag): keep the field guide when encyclopedia passages outrank it
 - fix(offline-rag): stop discarding the Wikipedia article that answers the question
@@ -3178,6 +3408,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [32.2.2] - 2026-08-18
 
 ### Changed
+
 - dist: rebuild submission zips for v32.2.1
 - chore(vendor): drop the unreachable ONNX jsep runtime
 - feat(offline-rag): answer with a labelled caveat when offline evidence misses
@@ -3375,9 +3606,11 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [32.2.1] - 2026-08-18
 
 ### Added
+
 - Added comprehensive offline remote downloads and data sources documentation (`docs/remote-downloads.md`).
 
 ### Fixed
+
 - Fixed Emergency text pack and multilingual semantic search model download state broadcasting to the shared download tracker in Apocalypse Mode.
 - Fixed progress calculation and display sync on the Emergency text pack card.
 - Fixed data-i18n translation keys for corpus and semantic model descriptions.
@@ -3385,14 +3618,17 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [32.2.0] - 2026-08-18
 
 ### Added
+
 - Added a "Ask WebBrain a Question" bubble with improved opacity and lifecycle handling.
 - Added markdown table rendering for assistant responses, preserving tables after headings and across conversation history.
 - Added Apocalypse Mode basic and full kit downloads with a built-in communication reader, size estimates, and i18n translations.
 
 ### Changed
+
 - Improved Instagram carousel handling by no longer treating editor arrows and current-slide labels as carousel failures.
 
 ### Fixed
+
 - Fixed markdown tables being removed after headings and in conversation history.
 - Fixed offline RAG PR review findings and standalone chat routing.
 - Fixed selection quote follow-up action lifecycle and hardening.
@@ -3408,42 +3644,51 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Fixed SPA same-url navigation history handling.
 
 ### Tests
+
 - Added offline RAG documentation and FAQ entries.
 
 ## [32.1.1] - 2026-08-18
 
 ### Added
+
 - Added offline RAG support with emergency corpus, SQLite FTS5 search, multilingual semantic reranking, and local text citation readers.
 - Added selection quote follow-up action for Ask WebBrain.
 
 ### Fixed
+
 - Fixed offline RAG lifecycle recovery, SQLite SAH pool database cleanup on cancellation, and multilingual emergency query routing.
 
 ### Tests
+
 - Added test coverage for offline RAG emergency corpus recovery, lock bypass, and multilingual query detection.
 
 ## [32.1.0] - 2026-08-16
 
 ### Added
+
 - Added a `/print` slash command that prints either the current page or the user's active selection without losing the selected scope.
 - Added independently configurable duplicate provider cards in Settings, with one additional instance per eligible provider and preserved provider-specific behavior across Chrome and Firefox.
 - Added click-to-reveal message metadata, including system-timezone sent times and verbose model completion details.
 
 ### Changed
+
 - Refined the homepage story and Apocalypse Mode showcase, including offline equation rendering and more compact handling of small Wikipedia images.
 
 ### Fixed
+
 - Duplicate provider cards now open completely blank instead of copying credentials, endpoints, models, costs, compatibility overrides, or other settings from the source provider; suggestion-backed model controls also remain visibly blank until configured.
 - Kept duplicate-provider creation, removal, draft preservation, active-provider fallback, reload validation, and local model/vision behavior independent and reliable.
 - Improved message metadata accuracy, streaming/restoration behavior, keyboard accessibility, compact one-line presentation, and local-timezone formatting without a separate info icon.
 - Kept the offline Wikipedia library reachable from Apocalypse Mode and hardened archive history navigation and offline answer generation.
 
 ### Tests
+
 - Added mirrored Chrome and Firefox regressions for blank provider duplication, duplicate lifecycle behavior, message metadata rendering and keyboard operation, `/print` selection handling, and Apocalypse Mode reliability.
 
 ## [32.0.0] - 2026-08-14
 
 ### Added
+
 - Added opt-in Apocalypse Mode for downloading or importing Wikipedia Kiwix/ZIM archives and searching them locally when the built-in Wikipedia skill cannot reach its online source.
 - Added an on-device archive manager, available from the Ã¢ËœÂ¢ Apocalypse Mode link beside Support in the Settings header, with expanded language choices, full-text archives with an optional images toggle, background download progress, storage estimates, update checks, removal controls, and reauthorization for external archive files.
 - Added browser-native ZIM parsing and search, including Zstandard-compressed clusters, without uploading archive contents.
@@ -3451,6 +3696,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Localized the Apocalypse Mode interface across all supported Chrome and Firefox locales.
 
 ### Fixed
+
 - Prevented direct-message sends on protected messaging routes unless the planner carries the user-authorized recipient and a read-only pre-dispatch probe verifies one unique, exact active-conversation header identity. Pronoun follow-ups resolve to a named recipient only from unique authentic prior-user context, otherwise they clarify; generic pronouns never silently mean the open thread. Active-conversation requests are pinned to that identity before any page tool runs; ordinary conversation text never counts as recipient evidence, structurally verified search/navigation fields stay distinct from composer submission, and alternate or ambiguous editable composers plus unresolved or distant controls and dispatch paths that cannot bind to the verified recipientÃ¢â‚¬â€including attachment injection that may auto-sendÃ¢â‚¬â€fail closed. Structurally verified conversation rows in the separate left rail remain selectable so the agent can recover from an initially wrong thread, while nested row actions and their span/SVG descendants remain blocked; verified Enter sends are limited to one keypress. Send-capable field edits, clicks, accessibility clicks, and Enter presses carry a one-use action/composer/identity binding that is revalidated at the actual click or key dispatch point; protected accessibility clicks never issue a second no-progress fallback click. Saved workflows that could dispatch on a protected messaging route stop before replay and direct the user to a normal Act task, where fresh structured recipient authorization is available. The first enforced adapter is Douyin chat, with Chrome/Firefox parity.
 - Isolated browser-managed archive storage per download so reinstalling the same archive cannot corrupt another record.
 - Required explicit Apocalypse Mode opt-in before catalog or Metalink network access.
@@ -3460,12 +3706,14 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Routed local vision progress through the service worker, probed WebGPU before automatic selection, restored the prior vision provider after automatic preload failures, preserved later local-vision opt-outs, and refreshed the Settings controls after cross-tab changes.
 
 ### Tests
+
 - Added planner, adapter-routing, active-conversation pinning, recipient-normalization, exact-match, mismatch, missing-authorization, inconclusive-probe, alternate-dispatch, and non-message regressions for the direct-message recipient guard in both browser builds.
 - Added mirrored Chrome and Firefox regression coverage for ZIM validation and search, archive downloads and imports, opt-in network gates, recovery races, external-file permissions, and retry behavior.
 
 ## [31.0.1] - 2026-08-14
 
 ### Changed
+
 - blog: announce WebGPU vision and correct EXL3 date
 - i18n: localize local vision fallback
 - dist: rebuild submission zips for v31.0.0
@@ -3511,11 +3759,13 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [31.0.0] - 2026-08-14
 
 ### Added
+
 - Added a one-click, Chrome-only in-browser vision fallback powered by WebGPU, using LiquidAI's LFM2.5-VL-450M ONNX model as a dedicated screenshot-description sidecar rather than a general planning provider.
 
 ## [30.0.7] - 2026-08-14
 
 ### Changed
+
 - fix(memory): validate extraction confidence defaults
 - fix(actions): preserve Messenger thread routes
 - fix(session): recompute recent boundary after filtering
@@ -3530,12 +3780,14 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Added Product Hunt
 
 ### Fixed
+
 - Keep ordinary and forced-recovery answers in the trusted user-request language while allowing explicit translation targets, user-edited plan targets, multilingual deliverables, and source-faithful quotations to use their requested languages.
 - Shrink the response-language instruction on ordinary turns from about 150 tokens to about 40, stop repeating it in the `done` tool schema when the system prompt already carries it, and keep an explicitly empty planner deliverable list instead of discarding it as malformed. Translation, multilingual, approved-plan-override, and forced-delivery turns keep the full wording.
 
 ## [30.0.5] - 2026-08-13
 
 ### Changed
+
 - bugfixes
 - Handle nested opaque iframe origins
 - Fix agent safety and reliability regressions
@@ -3544,6 +3796,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [30.0.3] - 2026-08-13
 
 ### Changed
+
 - feat: add local OpenAI-compatible proxy provider
 - fix: recognize localized Gmail expansion controls
 - Preserve hidden prompts for restored retries
@@ -3552,11 +3805,13 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [30.0.2] - 2026-08-13
 
 ### Changed
+
 - Packaged the current extension fixes for browser stores.
 
 ## [30.0.1] - 2026-08-12
 
 ### Changed
+
 - fix: disambiguate nested Gmail label routes
 - fix: reject Gmail list routes with hex names
 - fix: bind tree pagination to content revisions
@@ -3583,17 +3838,20 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [30.0.0] - 2026-08-12
 
 ### Changed
+
 - Expanded the side panel into a standalone window.
 
 ## [29.0.2] - 2026-08-12
 
 ### Changed
+
 - dist: rebuild submission zips for v29.0.1
 - fix: make store submission code reviewable
 
 ## [29.0.1] - 2026-08-11
 
 ### Changed
+
 - dist: rebuild submission zips for v29.0.0
 - fix: refine settings control order
 - docs: add 29.0.0 changelog
@@ -3603,16 +3861,19 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [29.0.0] - 2026-08-12
 
 ### Changed
+
 - Reorganized Settings to surface frequently used controls and group advanced options more clearly.
 
 ## [28.2.3] - 2026-08-11
 
 ### Changed
+
 - Add active provider filter
 
 ## [28.2.2] - 2026-08-11
 
 ### Changed
+
 - fix streaming multipart offscreen uploads
 - fix transcription runtime fallback transport
 - fix chrome multipart offscreen fallback
@@ -3626,6 +3887,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [28.2.1] - 2026-08-11
 
 ### Changed
+
 - version up
 - fix: hide localized context menu instructions
 - blog: publish EXL3 + SparkInfer on Blackwell lite post
@@ -3646,15 +3908,18 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [28.2.0] - 2026-08-11
 
 ### Changed
+
 - Localized the selection shortcut and native context-menu items across all 23 supported interface languages in Chrome and Firefox, including action names, translation targets, status messages, right-to-left layout, and live language changes.
 - Localized shortcut-generated prompts so responses follow the active interface language without exposing model-only language instructions in the visible conversation.
 
 ### Fixed
+
 - Smoothed the effects of bounded run memory by showing a replay-gap notice only once per run, even as acknowledged event boundaries advance, while continuing to restore completed output after side-panel reconnects.
 
 ## [28.1.5] - 2026-08-11
 
 ### Changed
+
 - fix: defer download intent normalization
 - fix: recover planner localization and download intent
 - test(onboarding): cover install guide transition
@@ -3664,6 +3929,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [28.1.4] - 2026-08-11
 
 ### Changed
+
 - version up
 - fix: harden runtime mode recovery and trace diagnostics
 - Apply suggestions from code review
@@ -3672,11 +3938,13 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [28.1.2] - 2026-08-11
 
 ### Changed
+
 - fix: preserve rich-text editor appends
 
 ## [28.1.1] - 2026-08-11
 
 ### Changed
+
 - version up
 - fix: enforce complete thread read coverage
 - Fix restored compact tool details
@@ -3771,53 +4039,64 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [28.1.0] - 2026-08-11
 
 ### Fixed
+
 - Required complete communication-thread requests to read every page or expanded message before finishing, with multilingual intent handling and deterministic recovery across Chrome and Firefox.
 - Restored compact tool-step **Details** controls after side-panel transcripts reload, including synchronized accessible expanded state in both browser builds.
 
 ### Tests
+
 - Added mirrored coverage for complete-thread classification and pagination, premature-completion guards, bounded read windows, trace metadata, and restored compact detail toggles.
 
 ## [27.1.5] - 2026-08-08
 
 ### Changed
+
 - Updated the LM Studio plugin for the current browser-delegation protocol.
 - Added model-bound vision capability detection for llama.cpp, LM Studio, and LocalAI, with Auto / Force on / Off settings and fail-closed Chrome/Firefox request routing.
 
 ### Fixed
+
 - Hid empty assistant placeholders until response content is ready to render.
 
 ## [27.1.4] - 2026-08-08
 
 ### Fixed
+
 - Kept timed-out plan reviews visible and added an explicit retry path.
 
 ## [27.1.3] - 2026-08-08
 
 ### Fixed
+
 - Corrected assistant response bubble width in the side panel.
 
 ## [27.1.2] - 2026-08-08
 
 ### Changed
+
 - Expanded MCP setup and usage documentation.
 
 ### Fixed
+
 - Reported API-mutation grants in the transcript and removed stale authorization presentation.
 
 ## [27.1.1] - 2026-08-08
 
 ### Changed
+
 - Hardened CI integration and release security checks for the 27.1 series.
 
 ## [27.1.0] - 2026-08-08
 
 ### Added
+
 - Added a value-free teacher mode (`/teach --start <name>` / `/teach --end`) that records a user's demonstrated clicks, field completions, checkbox/radio toggles, Enter submissions, and navigations into a tab-scoped session. The capture code never reads field values Ã¢â‚¬â€ only semantic identity Ã¢â‚¬â€ and every field action becomes a runtime parameter at the capture boundary. The session persists across navigation and compiles into the same `webbrain-workflow/1` format as successful runs. Automated runs are blocked while a teacher session is active for a tab.
 - Added an interactive saved workflow manager (`/workflow`) to list, run, rename, export, and delete saved workflows in Chrome and Firefox.
 - Added user-approved workflow locator healing: when a saved workflow target no longer matches uniquely, up to five independently replayable semantic candidates are presented for explicit single-selection. Approved replacements are applied atomically against the workflow's previous `updatedAt` value, so a concurrent edit wins instead of being overwritten; concurrent edits, unattended answers, and duplicate candidates can never authorize a healing.
 - Added a WebBrain MCP server introduction blog post covering setup for Claude Code, OpenCode, Codex, and Cursor, the loopback security model, and how WebBrain MCP differs from headless browser tools.
 
 ### Changed
+
 - Excluded WebBrain Compass from per-run cost limits and metered dedicated vision provider costs separately, so vision-heavy WebBrain Compass work does not count against the local/router cost allowance (Chrome and Firefox parity).
 - Merged Cloud Bridge (MCP/LM Studio browser delegation) settings into Settings Ã¢â€ â€™ General Ã¢â€ â€™ Advanced Ã¢â€ â€™ Cloud bridge, with synchronized setup guidance and the three bridge ports (MCP `17374`, LM Studio `17375`, WebBrain Cloud `17373`).
 - Hardened screenshot and attachment handling: staged screenshots persist durably until delivery is confirmed at every call site, the per-turn screenshot budget charges only when a model actually receives the capture (vision description or attachment), redaction binds to capture time and scopes to rendered frames, and a child frame URL that cannot identify exactly one descriptor fails closed instead of risking mis-paired redaction regions.
@@ -3827,6 +4106,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Allowed automatic i18n for AMO links and updated slash-command documentation across locales.
 
 ### Fixed
+
 - Stopped sending automatic screenshots to text-only Ollama models by resolving the selected model's native `/api/show` vision capability before each run, with model- and case-sensitive-endpoint-bound caching, cancellable three-second metadata reads, legacy metadata fallbacks, live localized Auto / Force on / Off status, and Chrome/Firefox parity.
 - Fixed a screenshot redaction fail-open path: the deferred full-page redaction now refuses the send when the snapshot had regions but `_redactScreenshotDataUrl` returned the bytes unchanged.
 - Fixed `mergeRedactionFrameRegions` to return `null` under `requireCompleteFrameCoverage` when an object/embed subdocument or unpaired child frame has no DOM descriptor, instead of reporting the snapshot as complete.
@@ -3837,6 +4117,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Preserved screenshots and attachments through terminal delivery, reconnect, and workflow replay, including cancelled-before-validation and unknown-delivery cases.
 
 ### Tests
+
 - Added mirrored Chrome/Firefox coverage for teacher mode: value-free demonstration capture, session store normalization, automated-run rejection, Enter-as-submit semantics, and cross-browser slash-command wiring.
 - Added mirrored coverage for the saved workflow manager, user-approved locator healing, atomic healing persistence with concurrent-update rejection, and workflow run-claim lifecycle.
 - Added mirrored coverage for screenshot redaction fail-closed behavior, staged attachment recovery, viewport budget charging, full-page capture refusals, Cloud Bridge settings placement, and the WebBrain Compass cost-limit exclusion.
@@ -3845,61 +4126,74 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [27.0.0] - 2026-08-07
 
 ### Added
+
 - Added the WebBrain MCP server so Claude Code, Codex, Cursor, OpenClaw, and other MCP clients can delegate Ask or Act tasks to an already-authenticated Chromium session through the local browser bridge, with tools for connection checks, status polling, clarification responses, and aborting runs.
 - Updated the LM Studio plugin with the same authenticated-browser delegation through `browser_task`, `browser_status`, `browser_respond`, and `browser_abort`, while retaining its standalone `fetch_url` and `research_url` tools.
 - Added a default-off persistent setting for API mutations and strict JSON Schema output support for WebBrain Cloud runs.
 
 ### Changed
+
 - Hardened local bridge task handling across MCP and LM Studio with bounded command and run deadlines, resumable status polling, disconnect recovery, explicit run aborts, and actionable connection diagnostics.
 - Improved Act follow-up routing and planner continuity so completed-step summaries remain available to later turns, and localized tool-completion status labels across Chrome and Firefox.
 
 ### Fixed
+
 - Kept Ask-mode bridge runs read-only, rejected web-page WebSocket origins, preserved active runs across bridge disconnects, and prevented temporary API authorization or timeout state from leaking into later requests.
 - Tightened WebBrain Cloud structured-output validation, secret redaction, public-URL handling, scheduled-job scoping, and run-ID generation without discarding valid schema-shaped results.
 - Made iframe form automation fail closed on ambiguous targets and improved promoted-frame navigation, submission, and persisted-value verification in Chrome and Firefox.
 
 ### Tests
+
 - Added MCP and LM Studio bridge suites covering connection handshakes, concurrent commands, polling, timeouts, clarification, aborts, disconnect recovery, and clean shutdown.
 - Expanded WebBrain Cloud smoke scenarios and mirrored Chrome/Firefox regressions for structured output, privacy boundaries, iframe recovery, Act follow-ups, and localized completion states.
 
 ## [26.2.0] - 2026-08-06
 
 ### Changed
+
 - Repaired minor release workflow ordering to ensure consistent build/publish sequencing.
 - Rebuilt distribution zips for Chrome/Edge/Firefox to match the corrected release workflow.
 
 ### Fixed
+
 - Fixed minor release workflow ordering issues that could lead to out-of-order release artifacts.
 
 ### Tests
+
 - Updated `test/run.js` to align with the corrected minor release workflow behavior.
 
 ## [26.1.0] - 2026-08-05
 
 ### Added
+
 - Added a Chrome and Firefox rich-text editor safety system that identifies formatting controls before text entry, uses visual confirmation when available, and requires a corrected, verified editor-body edit before a run can complete.
 
 ### Changed
+
 - Unified toolbar classification across content scripts, DevTools Protocol targeting, iframe dispatch, and recovery so the same control is judged consistently through navigation and extension reinjection.
 - Bounded safety captures within the configured per-turn screenshot budget while reserving the first guarded edit for structural or visual inspection.
 
 ### Fixed
+
 - Prevented ordinary toolbar searches, compact composers, trusted focused fields, and labelled controls from being mistaken for formatting targets without supporting editor evidence.
 - Kept recovery obligations attached to the correct editor, route, and frame across rerenders and navigation while preserving distinct live sibling frames.
 - Failed closed on ambiguous cross-frame responses, conflicting geometry claims, and page-owned classifier substitutions without stranding a run in unrecoverable toolbar debt.
 
 ### Tests
+
 - Expanded mirrored Chrome/Firefox regression and vision-probe coverage for toolbar variants, shadow DOM, nested iframes, navigation, screenshot limits, recovery deduplication, and verified corrected edits.
 
 ## [26.0.11] - 2026-08-05
 
 ### Changed
+
 - Routed advice and drafting follow-ups through response-only handling when trusted conversation context is sufficient, even while Act mode is selected.
 - Closed built-in tool schemas and made the runtime mode authoritative during execute tasks.
 - Kept Turkish deasciification opt-in and instruction-only, with skill instructions loadable only from the enabled catalog after explicit conversion intent.
 - Bounded Chrome and Firefox conversation, chat, and run-replay session snapshots so live work can continue safely when recovery persistence is unavailable.
 
 ### Fixed
+
 - Rejected undeclared tool arguments and mixed click targets before dispatch with structured `invalid_tool_arguments` / `noDispatch` results.
 - Suppressed planner-shaped JSON beside tool calls, retried planner-shaped terminals once, and replaced raw execute-protocol failures with a user-facing unverified-completion message.
 - Prevented unknown required form values from being represented by empty focus, clear, or write actions.
@@ -3909,20 +4203,23 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Retried quota failures with compact snapshots, marked unrecoverable runs non-durable, warned once, and prevented consequential action replay after connection loss without deleting other tab/session data.
 
 ### Tests
-- Added mirrored Chrome/Firefox coverage for closed schemas, disabled skill arguments, Act/planner enforcement, nested errors, Copy deduplication, replay boundaries, multi-tab quota exhaustion, attachment/screenshot compaction, and fail-closed reconnect durability.
 
+- Added mirrored Chrome/Firefox coverage for closed schemas, disabled skill arguments, Act/planner enforcement, nested errors, Copy deduplication, replay boundaries, multi-tab quota exhaustion, attachment/screenshot compaction, and fail-closed reconnect durability.
 
 ## [26.0.10] - 2026-08-04
 
 ### Added
+
 - Added a rich-text toolbar safety preflight that stops the agent from typing document text into an editor's formatting controls (font size, font family, style preset, colour, link). The target is scored structurally, confirmed against an annotated screenshot where a vision model is available, and blocked before dispatch; the run cannot report success until the edit is redone in the editor body and verified.
 
 ### Changed
+
 - Text-entry tools now report verification as a positive proof only. `type_text`, `set_field`, and `iframe_type` mark an edit `verified` when the field's final value proves it landed and stay silent otherwise, instead of reporting an unproven edit as refuted. Masked inputs, `maxlength` truncation, framework-reformatted fields, and whitespace-normalising rich-text bodies no longer register as failed actions.
 - `iframe_type` now binds its dispatch to a single resolved frame when a toolbar recovery is pending, and reports the candidate frame URLs so a `urlFilter` can disambiguate them. Ordinary calls keep the previous all-frames behaviour, so pages with repeated same-origin frames continue to work unchanged.
 - Moved the toolbar heuristic into one shared module used by both browser builds and by the DevTools Protocol probe, so an element scores the same whichever dispatch route reaches it.
 
 ### Fixed
+
 - Fixed the toolbar preflight taking a screenshot that was then discarded, which cost an extra capture and vision call on every guarded edit.
 - Fixed the toolbar preflight treating `[role="toolbar"]` ancestry as evidence on its own. An ordinary labelled field in an app toolbar scored high enough to escalate, so with no vision model available the guard blocked prose typed into it and held the run open on a recovery that could never be discharged. A control now also needs a formatting label, a numeric preset value, or a toolbar whose editor body resolves.
 - Fixed the append verification rescanning a field's full contents at every candidate position with arbitrary-precision arithmetic, which could stall a page holding a large rich-text document.
@@ -3933,17 +4230,20 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Fixed navigation and extension-recovery paths duplicating one semantic editor obligation or reinjecting `content.js` without its toolbar classifier. Child-frame scope survives navigation while live sibling frames remain distinct.
 
 ### Tests
+
 - Added mirrored Chrome/Firefox coverage for the verification contract, the `iframe_type` fallback, the toolbar heuristic's false positives, and the recovery contract, and pinned the heuristic to a single implementation across both builds and the DevTools Protocol probe.
 - Added mirrored Chrome/Firefox coverage for the debt and state maps agreeing across a navigation, in both directions: an obligation that loses its ref stays dischargeable, and a debt nothing can discharge is dropped with its state.
 
 ## [26.0.0] - 2026-07-26
 
 ### Added
+
 - Added non-blocking local browser runs: regular Chrome and Firefox tasks stay pinned to their original tab without activating it or stealing window focus, while `/foreground [prompt]` provides a one-run compatibility escape hatch for sites that must render visually in the foreground.
 - Added offline converters for exported traces in Agent Trajectory Interchange Format (ATIF) and OpenTelemetry Protocol (OTLP), with documentation and regression coverage.
 - Added an accessible in-panel **New conversation** confirmation that works when Vivaldi Web Panels suppress native browser dialogs.
 
 ### Changed
+
 - Rebuilt CAPTCHA handling around frame-aware challenge detection and targeted response injection for reCAPTCHA, hCaptcha, and Turnstile, including branded-dialog and ancestor-loader recognition, cross-frame verification, manual-completion recovery, explicit gate abandonment, and fail-closed handling for ambiguous or conflicting candidates.
 - Isolated selected-text context from independent, scheduled, cloud, and saved-workflow runs while preserving grounded follow-ups, attachments, compaction, and shortcuts within the originating selection conversation.
 - Extended the rapid duplicate-submit guard to Firefox and made acknowledged resubmits re-arm the protection window in both browsers.
@@ -3952,6 +4252,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Extracted shared loop-detection, image-budget, and text tool-call parsing helpers without changing their browser parity.
 
 ### Fixed
+
 - Rejected blank Chrome full-page captures, improved background screenshot compatibility, and verified inactive Firefox tabs before declaring a run complete.
 - Fixed CapSolver key migration so valid saved `CAP-` keys enable solving consistently while malformed keys remain disabled.
 - Fixed selection-scoped history, workflow, attachment, and navigation paths that could leak context into unrelated runs.
@@ -3959,11 +4260,13 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Fixed the full-screen recording message so it matches whether the recording indicator is actually visible.
 
 ### Tests
+
 - Added mirrored Chrome/Firefox regression coverage for background runs, inactive-tab capture, CAPTCHA gating and injection, selection-scope isolation, duplicate-submit protection, trace conversion, and the updated UI flows.
 
 ## [25.9.0] - 2026-07-25
 
 ### Added
+
 - Added 76 new LLM providers (icons, docs, and README updates across English, French, and Chinese) alongside interactive Ask-mode streaming support for the expanded provider list.
 - Added a `/watch` slash command with conditional scheduler polling, alerts on distinct successful events, dedupe-aware helper-tab cleanup, transient-failure tolerance, and locale/docs coverage.
 - Added reCAPTCHA Enterprise support to the Chrome CapSolver agent tool, including v3/Enterprise widget and script detection across DOM, URL, and iframe paths, an `isEnterprise` schema field, and clearer parameter-vs-dispatch error triage.
@@ -3971,6 +4274,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Published workflow export/import format documentation.
 
 ### Changed
+
 - Centralized text sanitization and shared UI utilities and standardized provider message logic across Chrome and Firefox, including a Firefox utils dedup follow-up.
 - Hardened interactive Ask streaming: traced the streaming run lifecycle, preserved trace ordering, redacted JSON-shaped streaming secrets, and fixed duplicate normalized streamed answers.
 - Hardened chat/run clearing and cancellation: kept the composer locked while clearing, bounded unavailable stop-state probes, waited for stopped/local/direct run followers before clearing, suppressed updates from cleared runs, guarded the Stop fallback and stopped runs until a terminal state, scoped New Chat aborts to their originating tab, discarded queued prompts before clearing, stopped active runs before starting new chats, and cancelled schedules once active runs settle.
@@ -3978,6 +4282,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Disabled the mode-pill animation for `prefers-reduced-motion`.
 
 ### Fixed
+
 - Fixed detached side panel window routing in Chrome.
 - Recovered workflow replay from a start-scope mismatch.
 - Parsed action parameters with `URL.searchParams` to preserve decoded characters.
@@ -3985,14 +4290,17 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Fixed store submission automation.
 
 ### Tests
+
 - Added mirrored Chrome/Firefox coverage for CapSolver Enterprise version/edition/action detection and error triage, `/watch` polling and dedupe behavior, and the centralized UI/text-sanitization utilities.
 
 ## [25.8.0] - 2026-07-23
 
 ### Added
+
 - Added Inkling planner benchmark (OpenRouter default, Chrome thinkingmachines/inkling frozen fixtures) and published the corresponding benchmark docs/blog page.
 
 ### Changed
+
 - Improved sidepanel UI polish for picker controls and the language menu.
 - Added new UI locales for **de** and **nl**, including flag assets, and updated locale ordering/initialization to match expected dropdown behavior in both **Chrome and Firefox**.
 - Updated provider/model documentation and synced docs with recent streaming requirements (including explicit Mistral stream usage guidance).
@@ -4000,23 +4308,27 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Rebuilt distribution zips for Chrome/Edge/Firefox.
 
 ### Fixed
+
 - Fixed locale dropdown initialization and ordering issues (including missing locale pieces for **nl**/**de**).
 - Avoided retrying terminal Ask stream errors to prevent incorrect fallback behavior.
 - Corrected provider streaming usage handling for Mistral Ask (ensuring required usage/stream events are used as documented).
 - Preserved provider-specific streaming compatibility rules (e.g., keeping Alibaba Ask non-streaming where required).
 
 ### Tests
+
 - Added Inkling planner benchmark result fixtures to the test suite (Chrome thinkingmachines/inkling frozen set).
 
 ## [25.7.12] - 2026-07-23
 
 ### Changed
+
 - Expanded interactive Ask streaming from GPT-5.6 to documented streaming- and function-calling-capable official OpenAI models, while keeping GPT-5.5 Pro and other unsupported variants non-streaming.
 - Routed Responses-only GPT-5 Pro variants through the Responses API and retained Chat Completions streaming for other supported OpenAI models.
 - Enabled interactive Ask streaming for Anthropic, Azure OpenAI, Gemini, DeepSeek, xAI, Mistral, Nvidia NIM, Groq, Together AI, Fireworks, z.ai, OpenRouter, WebBrain Compass, llama.cpp, Ollama, LM Studio, Jan, vLLM, SGLang, and LocalAI with provider-specific terminal-event validation.
 - Generalized the Advanced streaming control and made safe transport/protocol fallback silent: the affected generation retries non-streaming once, then streaming stays disabled for the rest of that run.
 
 ### Fixed
+
 - Treat premature official OpenAI Chat Completions stream EOF as an interrupted generation, clearing partial text and retrying once through the non-streaming path.
 - Normalized GPT-5 Pro reasoning effort to its supported `high` value.
 - Propagated explicit Chat Completions, Anthropic, and Azure in-stream API error events instead of accepting a later terminal sentinel as success; HTTP/API errors never trigger the silent fallback.
@@ -4032,6 +4344,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Rebuilt restored streams from the background-owned UI journal without duplicating deltas, losing Markdown structure, or leaving an unfinished stream in its incremental render state.
 
 ### Tests
+
 - Added mirrored Chrome/Firefox coverage for OpenAI streaming capability detection, GPT-5.4 Pro routing, Chat Completions completion sentinels, and transport fallback.
 - Added mirrored capability, terminal-event, malformed-frame, explicit-error, content-filter, and silent one-time fallback coverage for the newly enabled providers.
 - Added mirrored regression coverage for persisted streamed text, reconnect replay, restored finalization, and journal size limits.
@@ -4039,14 +4352,17 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [25.7.11] - 2026-07-23
 
 ### Fixed
+
 - Ranked provider Settings search results by exact provider name/ID, then prefix, then substring matches while preserving the configured provider order for ties.
 
 ### Tests
+
 - Added Chrome and Firefox provider-search ranking coverage.
 
 ## [25.7.10] - 2026-07-23
 
 ### Fixed
+
 - Rendered streamed assistant output as Markdown while deltas arrive and finalized the same message when the terminal response is received.
 - Replaced rejected or corrected streamed terminal content instead of appending a duplicate response.
 - Finalized restored streamed responses consistently after reconnect.
@@ -4054,79 +4370,98 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [25.7.9] - 2026-07-23
 
 ### Changed
+
 - Refined reading-first navigation so new questions remain visible while long responses grow, explicit reader positions are preserved, and restored chats return to the latest turn.
 - Added floating **Follow response**, **Jump to latest**, and **Back to question** controls for clipped long replies.
 
 ### Fixed
+
 - Kept Continue bars, plan/clarification prompts, store-review prompts, new questions, and slash-command output visible when they require attention.
 - Resumed live follow after an explicit jump to the response edge without overriding deliberate reading positions.
 
 ## [25.7.8] - 2026-07-23
 
 ### Added
+
 - Added reading-first navigation for long replies across Ask, Act, and Dev modes in Chrome and Firefox.
 
 ### Removed
+
 - Removed the packaged Chrome Web Store release skill, its privileged upload/publish routing, setup UI, dashboard adapter, protected-page exception, and previously seeded local skill records.
 
 ### Fixed
+
 - Kept blocking prompts and slash-command output visible without losing live follow when a run resumes.
 - Kept the navigation control available whenever response content extends below the viewport.
 
 ### Tests
+
 - Added mirrored long-reply navigation, localization, restored-turn, and instant auto-follow regression coverage.
 
 ## [25.7.6] - 2026-07-22
 
 ### Added
+
 - Added portable saved workflow JSON export and import commands with Chrome and Firefox parity.
 
 ### Changed
+
 - Updated the official OpenAI model picker to list current dated model variants.
 - Portable workflow imports are normalized, size-bounded, assigned fresh local identity, and rejected when unsafe or over the saved-workflow limits.
 
 ### Tests
+
 - Added mirrored portable workflow parsing, file transfer, redaction, fresh-identity, and account-limit coverage.
 
 ## [25.7.0] - 2026-07-22
 
 ### Added
+
 - Added safe saved workflow schema and UI support for saving and managing traced runs (Chrome and Firefox parity).
 
 ### Changed
+
 - Updated workflow replay to use the new safe saved workflow schema, improving reliability and reducing brittle replay behavior (Chrome and Firefox parity).
 - Updated documentation for privacy/data flow and security model to reflect saved workflow/replay behavior.
 
 ### Fixed
+
 - Guarded workflow replay by page scope to prevent cross-page/brittle replays.
 - Rejected brittle selector replay during saved workflow replay to avoid incorrect actions.
 - Improved workflow replay safety by replaying saved actions in a more controlled manner.
 - Closed workflow gaps for save, replay, and telemetry to ensure consistent end-to-end behavior (Chrome and Firefox parity).
 
 ### Tests
+
 - Updated test runner (`test/run.js`) to align with the saved workflow/replay changes.
 
 ## [25.6.0] - 2026-07-22
 
 ### Added
+
 - Added Ask-only OpenAI Responses streaming for interactive Ask-mode chats (Chrome and Firefox parity).
 
 ### Changed
+
 - Updated planner benchmark coverage by adding Nanbeige 4.2 planner benchmark results to the repo.
 
 ### Fixed
+
 - Improved structured plan review/editor stability by preserving editor scroll position across input and keeping step editing scroll stable (Chrome and Firefox parity).
 
 ### Tests
+
 - Added Nanbeige 4.2 planner benchmark fixtures/results to the test suite.
 
 ## [25.5.0] - 2026-07-22
 
 ### Added
+
 - Added a default-on Advanced setting to disable OpenAI Ask response streaming immediately and return new chats to the established non-streaming provider path.
 - Improved plan review with structured, in-place editing (Chrome and Firefox parity).
 
 ### Changed
+
 - Official OpenAI Responses calls now stream visible text for interactive Ask-mode chats while retaining the detached `chat_start` lifecycle, reconnect journal, and image/text attachment handling.
 - Tool calls and assistant-history persistence remain buffered until `response.completed`; Act, Dev, scheduled, cloud, and Continue runs remain on `provider.chat()`.
 - Drag-and-drop reordering of planner steps.
@@ -4137,6 +4472,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Stripped canonical plan tool suffixes for cleaner plan tool display.
 
 ### Fixed
+
 - Interrupted OpenAI Ask transports now clear their partial visible text, open a per-run circuit breaker, and retry through `provider.chat()` without accepting incomplete tool calls or persisting an incomplete assistant turn; terminal HTTP, API, and `response.incomplete` errors propagate without a duplicate fallback request.
 - Live Ask text deltas remain immediate while durable reconnect snapshots are coalesced on a short trailing interval, avoiding a full journal clone and `storage.session` write for every SSE chunk; terminal updates and tool checkpoints still flush immediately.
 - Fixed plan review scroll behavior and the run label during plan review/editing.
@@ -4144,30 +4480,37 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Captured plan editor scroll before input to prevent scroll jumps.
 
 ### Tests
+
 - Added mirrored Chrome/Firefox coverage for streaming scope, attachment delivery, terminal tool-call gating, coalesced reconnect persistence, detached lifecycle wiring, the kill switch, and transport-only non-streaming fallback.
 - Updated test runner (`test/run.js`) to align with the new plan editor/review behaviors.
 
 ## [25.4.2] - 2026-07-22
 
 ### Added
+
 - Added a default-disabled packaged Chrome Web Store release skill with trusted status, ZIP upload, and publish tools backed by the official v2 API in Chrome and Firefox.
 - Added skill-scoped setup for user-owned Google OAuth credentials, publisher/item IDs, and an explicitly selected local release ZIP.
 
 ### Changed
+
 - Added a Chrome Web Store dashboard adapter that routes enabled runs to the release skill instead of protected DOM controls.
 
 ### Fixed
+
 - Added an always-on Chrome protected-page guard for the Chrome Web Store Developer Dashboard so DOM tools fail immediately and non-retryably instead of entering wait/read retry loops.
 
 ### Security
+
 - Kept OAuth tokens and release ZIP bytes in extension-local storage and out of model prompts, tool arguments, traces, and tool results; upload and publish remain behind consequential-action permission and submission gates.
 
 ## [25.4.0] - 2026-07-21
 
 ### Added
+
 - Added round-trip automatic progress policy to improve completion reliability across the full submit Ã¢â€ â€™ completion Ã¢â€ â€™ evidence loop.
 
 ### Changed
+
 - Updated OpenAI model invocation to use `gpt-5.4-nano-2026-03-17` with `max_completion_tokens`.
 - Preserved reviewed submit requirements across continuations to keep validation consistent when a run resumes.
 - Hardened submit completion evidence requirements (including final-form completion evidence) to reduce false positives.
@@ -4175,31 +4518,37 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Updated Chrome and Firefox builds to reflect the above completion/submit policy changes for parity.
 
 ### Fixed
+
 - Prevented completion guard loops and stopped stale calls after completion-page blocks.
 - Tightened completion success evidence to avoid accepting incomplete or uncertain outcomes.
 - Improved handling of validation failures so they remain blocking for completion.
 - Fixed CI/release robustness issues related to changelog prompt parsing and release-context substitution.
 
 ### Tests
+
 - Added/expanded CI grading and E2E coverage to diagnose Gnippets HTTP failures and validate cloud E2E control requests.
 - Added CI robustness improvements for unattended runs (disabling action prompts) and tightened grading inputs (e.g., accepting camelCase final URLs in CI grading).
 
 ## [25.3.0] - 2026-07-21
 
 ### Added
+
 - Added initial release note scaffolding for WebBrain.
 
 ### Changed
+
 - Updated OpenAI model usage to **gpt-5.4-nano-2026-03-17** and switched to `max_completion_tokens` for completion limits.
 - Switched WebBrain Compass provider integration from **GitHub Models** to direct **OpenAI API** calls (using `OPENAI_SECRET` via curl), improving consistency across providers.
 - Updated Chrome and Firefox builds to reflect the provider/model changes and associated configuration/UI updates.
 
 ### Fixed
+
 - Resolved model-parameter compatibility issues by ensuring `max_completion_tokens` is used where required (avoids deprecated `max_tokens` errors).
 - Corrected prior provider model ID handling during the transition away from GitHub Models.
 - Improved release/changelog generation robustness by avoiding YAML parsing issues in the release prompt pipeline.
 
 ### Tests
+
 - Added/expanded CI grading and E2E infrastructure coverage to better diagnose HTTP failures and validate cloud E2E control requests.
 - Added CI robustness improvements for unattended runs (disabling action prompts) and tightened grading inputs (e.g., accepting camelCase final URLs).
 
@@ -4212,20 +4561,24 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ### Fixed
 
 ### Tests
+
 - Comprehensive test suite established for validating core functionality and browser compatibility.
 
 ## [25.0.0] - 2026-07-19
 
 ### Added
+
 - Added runtime completion invariants in Chrome and Firefox that track consequential actions, require a fresh successful observation before accepting a success claim, and preserve verification obligations across batched calls, trusted continuations, restored runs, and scheduled tasks.
 - Added localized permission education after repeated action prompts, with an onboarding note and a safe action that inserts `/dangerously-skip-permissions` for the specific pending prompt without overwriting an existing draft.
 - Added a permanent, fully localized **Tweet about WebBrain** recommended action that opens X's visible composer, publishes reviewed language-specific copy without asking the model to write or translate it, then verifies and reports the post URL when available.
 
 ### Changed
+
 - Action runs now reject plan-only, empty-step, promise-only, and premature terminal replies and continue into execution; explicitly requested plans and Markdown plus honest structured blockers remain valid results.
 - Completion enforcement now distinguishes real dispatch from preflight failures, accepts only model-visible state observations, self-verifies successful scheduler writes, and preserves the intended Compact Dev and managed-cloud execution boundaries.
 
 ### Fixed
+
 - Prevented stale tool calls from running after a rejected `done`, cleared rejected streamed plan text before recovery, preserved terminal obligation and session metadata, and rejected stale or same-batch completion evidence.
 - Repaired high-confidence double-escaped assistant Markdown returned by OpenAI-compatible backends without rewriting legitimate code, paths, or escape-sequence examples.
 - Hardened accessibility actions with document- and SPA-route-scoped refs, fresh-target and visibility checks, canonical accessible names, iframe dispatch tracking, and safer guarded-click progress detection, preventing stale clicks and false agent stops.
@@ -4233,71 +4586,86 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Corrected false completion blocks for denied, skipped, or pre-dispatch actions; pre-existing targets; input and CAPTCHA preflight failures; screenshots not visible to the model; observed non-success outcomes; and self-verified scheduled tasks.
 
 ### Tests
+
 - Expanded mirrored Chrome and Firefox regression coverage for plan-to-execution handoffs, completion-invariant state and recovery, permission education and tab scoping, assistant-text repair, accessibility refs and field verification, and exact localized WebBrain post copy.
 
 ## [24.4.0] - 2026-07-18
 
 ### Changed
+
 - Add guarded CDP click fallback + full screenshot bugfix
 
 ## [24.3.1] - 2026-07-18
 
 ### Changed
+
 - Chrome `click_ax` stays synthetic-first and may issue one guarded CDP trusted-click fallback only after no observable progress on safe generic targets (visibility, hit-test, interactive-descendant, form/download/mutating/stateful exclusions).
 - Trusted-click progress proof ignores whole-page text churn and blur-only focus loss; safety vetoes skip automatic retry without rewriting working clicks to failure.
 
 ### Fixed
+
 - Removed invalid CDP `Input.enable` usage; trusted mouse events dispatch directly.
 - Observation windows for fallback candidates poll progressively so slower SPA handlers can still prove progress before a second click.
 
 ### Tests
+
 - Added unit and fixture coverage for eligibility gates, one-shot fallback accounting, network/beacon vetoes, and post-CDP target-state verification.
 
 ## [24.3.0] - 2026-07-17
 
 ### Changed
+
 - Replaced the first-install fake toolbar walkthrough with a real **Open Side Panel** action in Chromium and **Open Sidebar** action in Firefox.
 - Added an accessible Chromium first-open coachmark that points to the browser's actual side-panel pin, mirrors its arrow for left-side layouts such as Vivaldi, and clearly distinguishes that pin from the toolbar icon it adds.
 - Kept Firefox guidance aligned with its native Extensions menu and refreshed the install flow across all 16 supported locales.
 - Report the browser-resolved absolute path after WebBrain screenshots, recordings, transcripts, and run captures finish saving, including configured subfolders and uniquified filenames.
 
 ### Fixed
+
 - Removed non-interactive toolbar and extension-menu illustrations that looked clickable but could not complete setup.
 - Sequenced the Chromium pin coachmark before the existing model and safety onboarding so first-time setup has one clear action at a time.
 - Kept keyboard focus inside the pin coachmark while it is open and added an explicit **Skip this step** exit so first-run setup cannot strand the user.
 - Prevented early install-page clicks from disappearing, kept first-open tabs in the normal WebBrain panel group, and replaced premature success styling with browser-specific recovery guidance.
 
 ### Tests
+
 - Added Chrome and Firefox coverage for real panel opening, first-install coachmark state, modal focus handling, explicit dismissal paths, left/right arrow layout, native Firefox wording, responsive behavior, reduced motion, and locale parity.
 
 ## [24.2.0] - 2026-07-17
 
 ### Changed
+
 - Add Kimi provider support
 
 ## [24.1.0] - 2026-07-16
 
 ### Changed
+
 - import/export configs
 
 ## [24.0.2] - 2026-07-16
 
 ### Added
+
 - Added `/export --config` to download a portable JSON snapshot of settings and `/import <json>` or `/import --file` to restore one in Chrome and Firefox.
 - Included provider, vision, transcription, and CAPTCHA API keys in configuration snapshots, with an explicit plaintext-secret warning before export and import.
 
 ### Changed
+
 - Limited configuration snapshots to settings-backed state, excluding device-bound sync identifiers and tokens, conversations, traces, jobs, and usage counters.
 
 ### Tests
+
 - Added mirrored coverage for configuration schema completeness, round trips, validation failures, file selection, slash-command routing, and background import/export handlers.
 
 ## [24.0.1] - 2026-07-16
 
 ### Added
+
 - Added hidden trailing `/record [--save-as <filename>]` and `/screenshot [--save-as <filename>]` prompt suffixes. Recording now wraps a Chrome run and saves automatically; screenshot capture saves timestamped or custom-named before/after PNGs in Chrome and Firefox. The suffixes remain intentionally absent from `/help` and autocomplete.
 
 ### Fixed
+
 - Kept agent-created reference tabs in the background so Chrome and Firefox runs remain visibly attached to their original tab.
 - Detected Firefox-protected Mozilla domains before blocked DOM or network reads, used one active-tab screenshot fallback where possible, and stopped equivalent non-retryable attempts instead of looping.
 - Treated Responses streams that end without `response.completed` as incomplete instead of persisting partial output as a successful turn.
@@ -4307,12 +4675,14 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Rebuilt the Chrome, Edge, and Firefox 24.0.1 archives from the final source tree.
 
 ### Tests
+
 - Added regression coverage for background tab ownership, Firefox restricted-domain handling, bounded read retries, premature Responses stream termination, and compatibility JSON draft persistence.
 - Added mirrored parser, filename sanitization, lifecycle ordering, Downloads saving, Chrome recorder identity, and Firefox unsupported-recording coverage for hidden run capture.
 
 ## [24.0.0] - 2026-07-16
 
 ### Added
+
 - First-class **GPT-5.6** support for official OpenAI: default model `gpt-5.6-terra`, UI suggestions for Terra / Sol / Luna, and a **1,050,000**-token context window for the `gpt-5.6*` family.
 - Official OpenAI GPT-5.6 routes through the **Responses API** (`/v1/responses`) with encrypted reasoning replay (`response_items`), function-call conversion, streaming, and usage normalization. Older models and custom/proxy base URLs stay on Chat Completions.
 - **Advanced model compatibility** settings on every provider card: preset (Auto / OpenAI / Qwen / DeepSeek / OpenRouter / Custom), reasoning effort, system vs developer role, max-token field, and safe custom request-body JSON.
@@ -4320,138 +4690,169 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Documented the release in `WHATS_NEW_IN_V24.md` at the repository root.
 
 ### Changed
+
 - OpenAI-compatible request building is centralized so compatibility presets apply consistently without mutating stored chat history.
 - OpenAI default cost metadata migrates safely when upgrading from earlier shipped defaults.
 
 ### Tests
+
 - Added / retained coverage for Responses routing, reasoning replay, streaming, provider-compatibility merges, GPT-5.6 context windows, and default-model migration.
 
 ## [23.3.6] - 2026-07-15
 
 ### Added
+
 - Added a default-on **Help Improve WebBrain** control at the bottom of the visible Settings Ã¢â€ â€™ General area in Chrome and Firefox. WebBrain Compass requests now send the current choice as `X-WebBrain-Help-Improve: 1` or `0`; local-model and bring-your-own API requests never receive that header.
 
 ### Changed
+
 - Updated the public privacy policy and developer data-flow documentation to disclose selected WebBrain Compass interaction retention and model-improvement use, the future-interaction opt-out, a 12-month raw-data limit, and a five-year limit for de-identified datasets.
 - Added opaque per-conversation WebBrain Compass session grouping across main, planner, compaction, intent, memory, and vision generations, with permanent opt-out tainting and no collection metadata on local or bring-your-own providers.
 - Added encrypted, compressed, text-and-tool-only Cloud improvement storage with image omission, authenticated session browsing, de-identified JSONL export, 12-month pruning, and isolated OpenRouter logging/no-logging key routing.
 
 ### Tests
+
 - Added mirrored coverage for the default-on UI, persistence and live provider reload, Cloud-only request headers, locale completeness, and privacy-policy retention language.
 
 ## [23.3.3] - 2026-07-15
 
 ### Changed
+
 - Clarify timeout slider semantics: **0 = Instant** (always auto-select the first option), **1Ã¢â‚¬â€œ1200s = wait then auto-select**, and **above 1200s (slider max / Off) = wait indefinitely**. Existing stored `0` (old Off) migrates once to Off.
 - Instant clarify auto-selects use `source=auto` and tell the agent to continue (intentional unattended policy, e.g. headless); only waited `source=timeout` keeps the non-confirmation warning.
 
 ### Tests
+
 - Updated Chrome and Firefox clarify-timeout coverage for Instant / Off slider endpoints, one-shot semantics migration, and Instant vs waited-timeout agent notes.
 
 ## [23.3.2] - 2026-07-15
 
 ### Added
+
 - Added a configurable clarify auto-timeout (default 60s, 0Ã¢â‚¬â€œ1200s under Settings Ã¢â€ â€™ General Ã¢â€ â€™ Advanced) for Chrome and Firefox. Unanswered `clarify` prompts auto-select the first option (or a timeout marker when options are empty); permission and form-submit confirmations stay untimed.
 
 ### Changed
+
 - Documented that timeout auto-selects are not real user confirmations in the `clarify` tool schema and system prompts, and kept timeout answers out of user-memory extraction.
 
 ### Fixed
+
 - Cleared scheduled-job `needs_user_input` / `pendingClarify` on clarify auto-timeout without replaying a start-of-run `running` event that could orphan the original assistant bubble.
 - Restarted clarify countdown metadata after sidepanel restore/rebind so closed panels do not leave stale open cards.
 
 ### Tests
+
 - Added Chrome and Firefox regression coverage for clarify timeout settings, schema/prompt guidance, scheduler wait-state cleanup, restore countdown metadata, and memory exclusion of timeout sources.
 
 ## [23.3.1] - 2026-07-15
 
 ### Changed
+
 - Added bounded canonical semantic intents to the shared on-demand skill catalog so the planner and `load_skill` can route multilingual requests without literal keyword matching or an extra embedding call.
 - Let approved Act plans activate validated skill IDs before execution, with Dev inheriting Act-compatible skills, Ask limited to explicitly compatible skills, and Compact remaining skill-free.
 - Added recording and exporting WebBrain versions to new traces, conversation Markdown, trace Markdown, and Traces-page JSON while labeling legacy recording versions unavailable.
 
 ### Fixed
+
 - Redirected single-media browser download attempts to an eligible inactive FreeSkillz skill, including exact-permalink discovery on feeds and profiles, while preserving browser fallback only after a real server failure or unavailable skill.
 - Prevented the agent path from saving split or unverifiably muxed MSE audio/video buffers or presenting ffmpeg and login advice as a successful result.
 
 ### Tests
+
 - Added Chrome and Firefox coverage for intent normalization and catalog isolation, planner activation and rejection, multilingual routing metadata, inactive-skill redirects, strict MSE refusal, and versioned current and legacy exports.
 
 ## [23.3.0] - 2026-07-15
 
 ### Changed
+
 - Load browser skills on demand
 
 ## [23.2.2] - 2026-07-15
 
 ### Changed
+
 - Made enabled skills available on demand: Mid/Full Ask, Act, and Dev runs receive a small eligible name/summary catalog, full instructions and compatible tools load only for the current relevant run, and Compact exposes no skill surface.
 - Added optional prompt-stripped `webbrain-skill` metadata for capped summaries and explicit Ask/Act compatibility while preserving existing skill storage and `webbrain-tools` manifests.
 
 ### Fixed
+
 - Replaced ambiguous Content-Disposition filename matching in Chrome and Firefox public-media downloads with a bounded single-pass parameter parser that preserves RFC 5987 precedence and fails closed on malformed quoted values.
 
 ### Tests
+
 - Added mirrored coverage for skill catalog eligibility, activation isolation and reset, strict-secret ordering, recommended-action preactivation, and adversarial Content-Disposition filename parsing.
 
 ## [23.2.0] - 2026-07-14
 
 ### Added
+
 - Added an opt-in packaged Litterbox temporary file-share skill for Chrome and Firefox, available from Settings with explicit `clarify` confirmation, public-link and absolute-expiry warnings, blocked-file preflight checks, browser-specific upload limits, and visible provider attribution. Uploads go through the Litterbox page with `upload_file`, so no `/allow-api` override is needed and file bytes never reach the LLM provider.
 - Added opt-in Open-Meteo weather and Open Library book-search skills for Chrome and Firefox. The read-only, no-key integrations clarify ambiguous locations, keep metric and imperial weather units consistent, limit catalog responses, treat provider data as untrusted, and show visible source attribution.
 - Added disabled-by-default Together AI and Fireworks OpenAI-compatible router providers for Chrome and Firefox, including Settings fields, suggested models, configurable endpoints, API-key links, and streaming-usage support.
 
 ### Changed
+
 - Classified Together AI and Fireworks consistently as router providers and migrated older saved category values without dropping stored credentials.
 
 ### Fixed
+
 - Prevented host-page capture listeners from intercepting keyboard input inside the selection shortcut by loading its containment handler at `document_start` and isolating keydown, keypress, and keyup events.
 - Kept the selected text visibly highlighted while the selection menu is open, bounded the overlay to 200 visible rectangles, and cleared highlights when the menu closes or is dismissed.
 
 ### Tests
+
 - Added packaged-skill catalog and Litterbox safety, privacy-disclosure, upload-flow, browser-limit, and expiry coverage.
 - Added Chrome and Firefox coverage for Open-Meteo units and tool manifests, Open Library search and attribution, Together AI and Fireworks provider defaults and migrations, and selection-shortcut keyboard containment and bounded highlights.
 
 ## [23.1.2] - 2026-07-14
 
 ### Added
+
 - Added universal `<command> --help` support for slash commands, returning the selected command's usage, description, and available options directly in chat.
 - Published the WebMCP integration blog post.
 
 ### Fixed
+
 - Made Enter accept highlighted slash-command flag completions such as `/schedule --list` without prematurely executing the parent `/schedule` command.
 - Restored intentional localized formatting in trusted composer toasts while keeping dynamic error text escaped.
 
 ### Tests
+
 - Added Chrome and Firefox regression coverage for command-specific help, flag autocomplete ordering and completion, invalid mixed help flags, and trusted toast rendering.
 
 ## [23.1.0] - 2026-07-14
 
 ### Added
+
 - Added `/export --traces` in Chrome and Firefox to download the current conversation's recorded planner turns, assistant prose, and tool calls as privacy-scrubbed Markdown while keeping `/export` messages-only.
 - Added safe syntax highlighting for fenced Markdown code blocks in both side panels across JavaScript, CSS, markup, JSON, Python, shell, SQL, YAML, and C-like languages.
 - Published the NVIDIA GLM-5.2 planner benchmark blog and complete frozen, Full, Mid, and Compact 100-case result sets.
 
 ### Changed
+
 - Consolidated overlapping slash commands around canonical commands and flags, including `/schedule --list`, `/scratchpad --append` / `--clear`, `/memory --add` / `--forget`, `/screenshot --full-page`, `/record --full-screen` / `--transcribe`, and `/export --traces`, with flag-aware help and autocomplete.
 - Changed Mail.tm inbox waits to perform one immediate check and use scheduled resumes for later checks instead of polling inside an active run.
 
 ### Fixed
+
 - Sequenced and coalesced managed Chrome cloud-run updates while applying size limits, image omission, and sensitive-key redaction to persisted and live text-delta data.
 - Guided Chrome and Firefox Gmail draft replacement through one clearing `set_field` call followed by verification, avoiding fragile click-and-keyboard clearing flows.
 - Brought non-English Chrome and Firefox slash-command help and permission copy to parity with the English command lists and keyboard shortcuts.
 - Corrected the GLM-5.2 benchmark result links.
 
 ### Tests
+
 - Expanded regression coverage for trace export privacy and ordering, canonical slash-command flags, Markdown highlighting, scheduled inbox waits, Gmail draft replacement, locale parity, and managed cloud update sequencing and scrubbing.
 
 ## [23.0.4] - 2026-07-13
 
 ### Added
+
 - Added an opt-in packaged Mail.tm disposable email skill for Chrome and Firefox, available from Settings with explicit confirmation, honest session-retention guidance, automatic account cleanup, and visible provider attribution.
 - Added nine Chrome Dev-mode tools for reversible CSS/DOM experiments and page diagnosis: `inject_css`, `remove_injected_css`, `patch_element`, `revert_patch`, CDP-backed `execute_js`, `read_console`, `inspect_network_requests`, `inspect_event_listeners`, and `highlight_element`.
 
 ### Fixed
+
 - Stopped Chrome Dev diagnostic handlers, buffers, and their Runtime/Log/Network CDP domains when leaving Dev mode, and enabled the same capture lifecycle for streaming runs.
 - Bounded Chrome `execute_js` evaluation to 15 seconds, made CSS undo handles unique and document-bound, and canonicalized structured element patch names before recording reversible state.
 - Propagated Chrome CDP callback failures from `chrome.runtime.lastError`, so timed-out or rejected `execute_js` evaluations report failure instead of an empty successful result.
@@ -4460,12 +4861,14 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Disabled diagnostics on every tracked Dev tab when leaving panel-wide Dev mode, cleaned up exact injected CSS across navigation races, and followed open-shadow hosts when inspecting ancestor event listeners.
 
 ### Tests
+
 - Added packaged-skill catalog, opt-in Settings, and Mail.tm safety/API cleanup coverage.
 - Added Dev-only exposure, bounded CDP execution, diagnostic lifecycle, sensitive-header redaction, document-safe CSS undo, canonical element patching, permission classification, and state-change coverage for the new Chrome Dev toolkit.
 
 ## [23.0.2] - 2026-07-13
 
 ### Added
+
 - Added `upload_file` tool support for Firefox WebBrain extension, including sidepanel-based user file picker flow and `downloadId` re-fetch flow with 25MB file size limit.
 - Added a selection shortcut for Chrome and Firefox with Summarize, Explain, Quiz me, Proofread, Translate, and custom WebBrain prompts.
 - Expanded the native selection context menu with matching preset actions, translation languages, and direct side-panel access.
@@ -4473,18 +4876,22 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Added the managed cloud-browser bridge for API-driven run, status, abort, active-tab control, and validated structured results.
 
 ### Changed
+
 - Simplified the selection shortcut to a compact purple question-mark icon.
 - Added direct Chrome, Firefox, and Edge store links to the English, French, and Chinese README introductions.
 
 ### Tests
+
 - Added prompt-safety, browser-specific delivery, duplicate-submission, viewport, keyboard, persistence, translation, and screenshot-suppression coverage.
 
 ## [23.0.0] - 2026-07-12
 
 ### Added
+
 - Added subscription resume action, including scheduled resume task detection, mode sync before resume, and render subscription actions for restored runs.
 
 ### Changed
+
 - Injected trusted runtime clock into agent runs for reliable scheduling.
 - Kept runtime context out of planner history and stripped runtime context from derived task state.
 - Preserved mode for subscription error resumes.
@@ -4492,91 +4899,109 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [22.4.0] - 2026-07-11
 
 ### Changed
+
 - Open Local screenshot PII redaction before vision
 
 ## [22.3.0] - 2026-07-10
 
 ### Changed
+
 - fast suggested actions
 
 ## [22.2.3] - 2026-07-10
 
 ### Added
+
 - Added Azure OpenAI and AWS Bedrock (Converse) providers in Chrome and Firefox, including Settings fields, provider manager wiring, docs, and regression coverage.
 - Added encrypted profile sync for providers, profile settings, memory, and auxiliary providers, with email auth, local password unlock, merge recovery, reset, and change-password controls.
 - Added Hebrew app localization and refreshed localized app and website copy.
 - Added GitHub funding metadata and refreshed the WebBrain logo, store listing, banner, favicon, social-card, and website image assets.
 
 ### Changed
+
 - Updated local model setup guidance and provider context-window detection for llama.cpp, Ollama, and LM Studio so live runtime windows can replace defaults while respecting manual overrides.
 - Updated release metadata, Settings subtitle versions, Chrome / Firefox manifests, architecture docs, and rebuilt Chrome, Edge, and Firefox release archives for 22.2.3.
 
 ### Fixed
+
 - Fixed local model context-window detection, including stale detection writes and over-reported windows from loaded local backends.
 - Hardened encrypted profile sync around disabled edits, vault KDF reuse, lock and logout flows, legacy sync migration, and remote apply conflicts.
 
 ### Tests
+
 - Expanded regression coverage for Azure OpenAI, AWS Bedrock, encrypted profile sync, sync recovery and consent flows, local context-window detection, Hebrew localization, and refreshed logo assets.
 
 ## [22.1.2] - 2026-07-10
 
 ### Added
+
 - Added search to the providers list.
 - Added local user memory for Chrome and Firefox, including `/remember`, `/show-memory`, `/forget-memory`, Settings/Profile management, bounded prompt injection, JSON export/import, and opt-in post-turn auto-learning.
 
 ## [21.7.0] - 2026-07-08
 
 ### Changed
+
 - remove claude subscription, add huggingface inferencing
 
 ## [21.6.0] - 2026-07-08
 
 ### Changed
+
 - added history
 
 ## [21.5.0] - 2026-07-05
 
 ### Changed
+
 - planner ux improved
 
 ## [21.4.0] - 2026-07-05
 
 ### Changed
+
 - Gate form submissions behind fresh confirmation
 
 ## [21.3.0] - 2026-07-05
 
 ### Changed
+
 - Add sidepanel slash output retry UX
 
 ## [21.2.0] - 2026-07-05
 
 ### Changed
+
 - Add in-chat store review prompt (Chrome + Firefox)
 
 ## [21.1.0] - 2026-07-05
 
 ### Changed
+
 - Suppress duplicate assistant prose during tool calls
 
 ## [21.0.0] - 2026-07-05
 
 ### Added
+
 - Added Dev Mode.
 
 ## [20.7.0] - 2026-07-05
 
 ### Changed
+
 - clear convo warning message added
 
 ## [20.6.0] - 2026-07-05
 
 ### Changed
+
 - Guarded scheduled resumes with the progress ledger so resumed runs can preserve and surface task progress before continuing.
 
 ## [20.5.5] - 2026-07-04
 
 ### Changed
+
 - UX refinements: shortened the Chrome and Firefox Act-mode warning banner across all app locales to focus on the risk notice.
 - Removed the verbose tool-log button from the Chrome and Firefox sidepanel header to reduce clutter; verbose mode remains available from Settings and the `/verbose` slash command.
 - Updated release metadata, Settings subtitle versions, Chrome / Firefox manifests, package versions, and browser architecture docs for 20.5.5.
@@ -4584,335 +5009,409 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [20.5.2] - 2026-07-04
 
 ### Changed
+
 - Reduced the Chrome and Firefox sidepanel composer plus and microphone button hit areas from 32px to 28px while keeping the icon size and send button unchanged.
 - Updated release metadata, Settings subtitle versions, Chrome / Firefox manifests, package versions, and browser architecture docs for 20.5.2.
 
 ### Fixed
+
 - Completed missing Chrome and Firefox UI locale strings for attachments, microphone controls, queued composer messages, progress-ledger output, recording copy, and voice-input settings.
 - Completed localized website share and footer social labels for Mastodon and Bluesky across the generated locale pages.
 - Synced localized busy-run slash-command notices so every app locale lists `/check-progress` as an immediate command alongside the other allowed commands.
 
 ### Tests
+
 - Updated Chrome and Firefox regression coverage for the busy-run slash-command notice and verified the full test suite plus prompt-injection corpus.
 
 ## [20.5.0] - 2026-07-04
 
 ### Added
+
 - Added `/check-progress` in Chrome and Firefox so users can show the current tab's progress ledger from the slash-command menu, including session details, row counts, and the ledger rows.
 
 ### Changed
+
 - Raised JSON, TXT, and CSV text attachment uploads from 512 KB to 5 MB in Chrome and Firefox while keeping injected file text bounded to the active provider's remaining context.
 - Budgeted text attachments against the pruned prompt and reserved overhead, splitting available context across multiple attachments and marking truncated files as partial content when only the beginning can fit.
 - Updated release metadata, Settings subtitle versions, Chrome / Firefox manifests, package versions, and browser architecture docs for 20.5.0.
 
 ### Tests
+
 - Updated Chrome and Firefox regression coverage for 5 MB text-attachment caps, provider-context truncation, late text uploads in long chats, and partial-content notices that omit over-budget tail text.
 
 ## [20.4.1] - 2026-07-04
 
 ### Changed
+
 - Moved the sidepanel pills to the middle of the sidepanel.
 
 ## [20.4.0] - 2026-07-03
 
 ### Changed
-- mastodon hardening, and  broader agent hardening around progress-ledger safety and malformed tool-call arguments
+
+- mastodon hardening, and broader agent hardening around progress-ledger safety and malformed tool-call arguments
 
 ## [20.3.0] - 2026-07-03
 
 ### Changed
+
 - new feature: accept text attachments in the sidepanel
 
 ## [20.2.0] - 2026-07-03
 
 ### Added
+
 - Added `/dangerously-skip-permissions` in Chrome and Firefox so users can disable permission prompts directly from the side panel without opening Settings.
 - Kept `/dangerously-skip-permissions` available during active runs and have it resolve any pending permission prompt for the initiating tab with a one-time allow so the blocked run can continue immediately.
 - Added the Star History embed to the website so visitors can inspect WebBrain repository star growth from the homepage.
 
 ### Changed
+
 - Updated slash-command help, autocomplete, busy-run notices, and localized warning copy for the new permission-skipping command.
 - Updated release metadata, Settings subtitle versions, Chrome / Firefox manifests, package versions, and browser architecture docs for 20.2.0.
 
 ### Tests
+
 - Added Chrome and Firefox regression coverage for the new slash command, out-of-band busy-run availability, storage-backed permission gate disabling, active permission prompt resolution, localized busy notices, and website Star History rendering.
 
 ## [20.1.0] - 2026-07-03
 
 ### Changed
+
 - Raised the built-in WebBrain Compass provider context window to 1,000,000 tokens in Chrome and Firefox, while migrating stored legacy 256k configs forward without dropping saved API keys.
 - Scaled the agent's soft context character and message budgets from the active provider token budget, so 1M-context providers no longer compact at the legacy 80k-character or 50-message limits.
 - Updated release metadata, Settings subtitle versions, Chrome / Firefox manifests, package versions, and browser architecture docs for 20.1.0.
 
 ### Tests
+
 - Added Chrome and Firefox regression coverage for the WebBrain Compass 1M default, legacy context-window migration, adaptive character/message context budgets, and large-window conversations avoiding premature compaction.
 
 ## [20.0.0] - 2026-07-03
 
 ### Added
+
 - Added Chrome-only `/record-full-screen` as a slash-only screen/window recording flow that uses the offscreen recorder's `getDisplayMedia()` picker and records without the live WebBrain recording banner.
 - Added double-Escape recording stop handling on Chrome WebBrain/browser surfaces, with hidden recordings covered by a background-owned 2-hour safety cap.
 - Added `--transcribe` for `/record` and `/record-full-screen` so user-driven recordings can still save a Whisper transcript after stop.
 
 ### Changed
+
 - Removed model-callable `record_tab` and `stop_recording`; recording is now user-driven through `/record`, `/record-full-screen`, optional `--transcribe`, browser stop controls, or double Escape.
 - Reserved retired recording tool names in Chrome and Firefox so custom skills cannot reintroduce them, and updated agent prompts to point users to slash commands instead of tools.
 - Changed Plan before Act to default unset storage to `try` while preserving explicit `off`.
 - Updated release metadata, Settings subtitle versions, Chrome / Firefox manifests, package versions, and browser architecture docs for 20.0.0.
 
 ### Fixed
+
 - Kept Firefox from advertising `/record-full-screen` while returning a clear unsupported message if the command is typed manually.
 
 ### Tests
+
 - Added Chrome and Firefox regression coverage for recording tool removal, retired-name/custom-skill blocking, slash parser ordering, Chrome-only full-screen recording, hidden full-screen recording UI, double-Escape stop routing, and Plan-before-Act default `try`.
 
 ## [19.3.0] - 2026-07-02
 
 ### Added
+
 - Added Chrome and Firefox side-panel microphone dictation controls with per-browser permission handling, interim transcript cleanup, and clear disabled states when speech recognition is unavailable or turned off.
 - Added Chrome and Firefox side-panel file attachments for images, PDFs, JSON, and text files, including attachment preview chips, remove controls, tab-scoped pending attachments, and send-button gating while file reads are still in flight.
 
 ### Fixed
+
 - Fixed attachment rejection handling so unsupported attachments are restored to the correct tab without scraping assistant text, while uploaded user attachments carry an explicit untrusted-content boundary before being sent to the model.
 - Fixed Chrome microphone denial handling so the mic icon returns to its idle state and permission-denied state does not spam repeated system messages.
 - Fixed Anthropic Claude Opus 4.8 requests by omitting unsupported non-default `temperature` parameters while keeping temperature for Claude Sonnet 4.6.
 
 ### Tests
+
 - Added Chrome and Firefox regression coverage for tab-scoped attachment state, pending-read send gating, rejected-attachment restoration, text-attachment size limits, uploaded image/document boundaries, microphone icon reset, and Anthropic Opus 4.8 temperature handling.
 
 ## [19.2.0] - 2026-07-02
 
 ### Added
+
 - Added a Chrome and Firefox side-panel message queue so normal composer messages sent while WebBrain is busy are kept per tab, shown above the composer, and can be edited or deleted before they run.
 
 ### Changed
+
 - Kept `/help`, `/show-scratchpad`, `/list-schedules`, `/screenshot`, `/export`, and `/verbose` available as immediate slash commands during active runs while other slash commands show the queued-message busy notice.
 - Updated release metadata, Settings subtitle versions, Chrome / Firefox manifests, package versions, and browser architecture docs for 19.2.0.
 
 ### Fixed
+
 - Fixed queued-message editing so pressing ArrowUp in an empty composer pulls the latest queued message back into the composer before it runs.
 
 ### Tests
+
 - Added Chrome and Firefox regression coverage for busy-run message queueing, queued-message edit/delete controls, per-tab queue draining, safe busy slash commands, and localized busy notices.
 
 ## [19.1.0] - 2026-07-02
 
 ### Added
+
 - Added Ollama launch handoff integration for Chrome and Firefox so `webbrain.one/launch/ollama` links can configure the local Ollama provider, activate it, and carry over the selected model, loopback `/v1` base URL, and context window.
 
 ### Changed
+
 - Updated release metadata, Settings subtitle versions, Chrome / Firefox manifests, package versions, and browser architecture docs for 19.1.0.
 
 ### Tests
+
 - Added Chrome and Firefox regression coverage for Ollama launch handoff validation, loopback URL restrictions, provider activation, and launch-page content-script behavior.
 
 ## [19.0.11] - 2026-07-02
 
 ### Changed
+
 - Updated release metadata, Settings subtitle versions, Chrome / Firefox manifests, package versions, and browser architecture docs for 19.0.11.
 
 ### Fixed
+
 - Fixed Settings -> Providers -> Load Models for local providers so loaded models appear in a centered picker dialog without replacing an existing model value until the user chooses one.
 - Replaced raw HTML 404 model-list errors with the concise local-server status when a local model server is not running.
 - Guarded repeated model-load completions so an already-open loaded-model dialog is not reopened.
 
 ### Tests
+
 - Added Chrome and Firefox regression coverage for loaded-model dialog rendering, localized dialog copy, stale option clearing, concise HTML 404 handling, centered dialog styling, and repeated dialog-open handling.
 
 ## [19.0.0] - 2026-07-01
 
 ### Added
+
 - Added the new Skills infrastructure for Chrome and Firefox: Settings -> Skills can import trusted skill text or HTTPS skill URLs, store enabled skills in browser local storage, append enabled skill instructions to the agent system prompt, and show/remove declared skill tools.
 - Added `webbrain-tools` manifest support so enabled skills can declare runtime tools without hard-coding them into the static tool table. Skills can expose read-only HTTPS GET/POST tools and Act-only `httpDownloadJob` tools with create, poll, file, and cleanup endpoints.
 - Added a bundled FreeSkillz.xyz skill, enabled by default and removable from Settings -> Skills, with `read_youtube_transcript`, `resolve_public_media`, and `download_public_media` for public YouTube transcripts and public social/media URLs.
 - Added skill-aware tool hydration before provider setup and scheduled runs so imported and packaged skill tools are available consistently in normal and resumed agent sessions.
 
 ### Changed
+
 - Updated README, adding-a-tool, architecture, privacy/data-flow, prompt-injection, security-model, and browser architecture docs for custom skills, skill tool trust boundaries, bundled FreeSkillz behavior, and the removal of the stale root extension manifest.
 - Updated release metadata, Settings subtitle versions, Chrome / Firefox manifests, package versions, and browser architecture docs for 19.0.0.
 - Kept skill HTTP requests cookie-free with `credentials: "omit"`, nested provider payloads under untrusted result data, and documented that importing or keeping a skill enabled is the trust decision for its declared HTTPS endpoint.
 
 ### Fixed
+
 - Hardened skill imports and skill tool calls against unsafe endpoints, oversized imports, opaque or cross-origin redirects, blocked local/internal destinations, and provider fields such as `done`, `_attachImage`, or `_attachDocument` escaping into internal tool-result control fields.
 - Hardened download-job skill tools so they are Act-only by default, stay behind the normal Downloads permission gate, handle pending browser downloads without prematurely deleting provider jobs, clean up provider jobs on early failures, validate file/final URLs, reject file redirects and non-2xx file responses, and support GET-only file endpoints without requiring HEAD.
 - Reworked skill media saving to avoid cookie-bearing browser downloads against provider domains by fetching files with omitted credentials, validating the response URL before saving, and capping cookie-free data-URL saves at 25 MiB so large media fails cleanly instead of buffering unbounded data in the service worker.
 - Required explicit URLs for read-only public media resolution so broad social-media allowlists do not silently send the active tab URL to FreeSkillz from Ask mode.
 
 ### Tests
+
 - Added Chrome and Firefox regression coverage for skill import/storage limits, packaged-skill seeding and refresh, Settings -> Skills UI behavior, scheduled-run skill hydration, runtime skill tool schemas, Ask/Act/Compact mode filtering, untrusted skill result wrapping, endpoint and redirect validation, and skill response trimming.
 - Added FreeSkillz transcript/media coverage for supported URL allowlists, public media resolve requirements, download-job lifecycle, pending cleanup, unsafe final URLs, blocked redirects, failed file requests, GET-only file endpoints, cookie-free file fetches, and oversized media rejection.
 
 ## [18.3.0] - 2026-06-29
 
 ### Changed
+
 - Deleted the stale root `manifest.json` and updated Chrome setup docs, version bumping, and release workflows to use `src/chrome/manifest.json` and `src/firefox/manifest.json` as the only extension manifests.
 
 ## [18.2.0] - 2026-06-28
 
 ### Changed
+
 - edge store preparations
 
 ## [18.1.0] - 2026-06-28
 
 ### Changed
+
 - Added: Tune context compaction thresholds
 
 ## [18.0.4] - 2026-06-27
 
 ### Fixed
+
 - Prevented stale repeated `fetch_url` loop entries from hard-stopping the agent after it switches to a different tool, such as falling back from failed API calls to `click_ax`.
 - Collapsed repeated failed mutating API calls in one assistant batch into a single failed API strategy for loop detection, while keeping `/allow-api` as the required opt-in for API mutations.
 - Reasserted the active viewport glow after tab reloads during a running task so the visual run indicator comes back when the content script reloads.
 
 ### Tests
+
 - Added Chrome and Firefox regression coverage for stale URL-tool loop pivots, failed API mutation batches, and active viewport glow reassertion after reload.
 
 ## [18.0.3] - 2026-06-27
 
 ### Changed
+
 - Replaced the Plan before Act checkbox with Planner modes: Try planning by default, Strict planning for fail-closed approval, and Off.
 - Made Try planning continue into Act mode without a pinned plan when the planner cannot produce valid structured JSON, so the default planner path no longer cancels the task on planner-format failure.
 - Preserved legacy planner storage by mapping unset storage to Try planning, legacy `false` to Off, and legacy `true` to Strict planning.
 
 ### Tests
+
 - Added Chrome and Firefox regression coverage for planner mode defaults, legacy migration behavior, try-mode fallback, and strict-mode fail-closed cancellation.
 
 ## [18.0.2] - 2026-06-27
 
 ### Added
+
 - Added bulk API mutation pattern detection for Chrome and Firefox so repeated successful same-action clicks, such as following many GitHub stargazers, can surface matching background API request shapes before the agent spends one LLM turn per button.
 
 ### Changed
+
 - Kept mutating `fetch_url` calls behind the `/allow-api` slash command, including a hard fail-closed path for POST, PUT, PATCH, and DELETE when API mutations have not been explicitly enabled for the conversation.
 
 ### Tests
+
 - Added Chrome and Firefox regression coverage for bulk API mutation hints, `/allow-api` hint state, and blocking mutating `fetch_url` calls until `/allow-api` is enabled.
 
 ## [18.0.0] - 2026-06-27
 
 ### Added
+
 - Added `go_back` and `go_forward` tools for Chrome and Firefox so Act mode can use browser history directly instead of relying on CSP-sensitive page JavaScript.
 - Added Plan before Act as a default-on planning gate, including structured planner parsing, a side-panel plan review card, approved-plan scratchpad pinning, scheduled-run auto-approval, and planner trace/provider metadata.
 - Added a background API request observer for Chrome and Firefox that detects repeated click-triggered XHR/fetch requests and suggests the matching `fetch_url` method when the UI loop is stuck.
 
 ### Changed
+
 - Kept API shortcut detection method-aware for GET, POST, PUT, PATCH, DELETE, and other observed methods while leaving mutating replay decisions to the existing `/allow-api` and UI-vs-API policy.
 - Updated README, architecture, adding-a-tool, privacy, prompt-injection, and security docs alongside release metadata, Settings subtitle versions, Chrome / Firefox manifests, and package versions for 18.0.0.
 
 ### Fixed
+
 - Fixed Chrome history URL normalization so query-string and hash-only history transitions are treated as real back/forward navigation changes, matching Firefox.
 - Prevented API shortcut detection from counting one captured request across multiple overlapping click windows.
 - Removed unused planner helper/style code left behind during review cleanup.
 
 ### Tests
+
 - Added regression coverage for history navigation tool exposure, permission mapping, URL normalization parity, planner parsing/review/scratchpad/scheduling/trace behavior, API shortcut matching, request-reuse prevention, and prompt-injection corpus parity.
 
 ## [17.8.0] - 2026-06-27
 
 ### Added
+
 - Added completion confetti for successful Chrome and Firefox tasks, with a Settings toggle and localized labels so users can turn off the celebratory finish.
 
 ### Changed
+
 - Updated release metadata, Settings subtitle versions, architecture docs, Chrome / Firefox manifests, and package versions for 17.8.0.
 
 ### Fixed
+
 - Fixed side-panel tab race issues by queueing tab-switch updates during restore and preventing stale flushes from writing to the wrong tab conversation.
 - Scoped accepted completion and success-confetti updates to the active tab so finished tasks do not trigger stale success UI in another tab.
 
 ### Tests
+
 - Added regression coverage for completion confetti settings and rendering, accepted completion gating, and tab-switch restore / flush races.
 
 ## [17.7.0] - 2026-06-26
 
 ### Added
+
 - Added `/clear-scratchpad` in the Chrome and Firefox side panels so users can clear the current conversation scratchpad from slash-command autocomplete and help.
 - Added Cloudflare Workers AI to the provider list with the OpenAI-compatible Workers AI endpoint, default model `@cf/zai-org/glm-5.2`, and a 262k-token context window.
 
 ### Changed
+
 - Translated the `/clear-scratchpad` label, help text, and cleared-state message across all supported locales.
 - Classified OpenRouter, Cloudflare Workers AI, Nvidia NIM, and Groq under the Router provider bucket in Chrome and Firefox settings.
 - Added a dedicated Cloudflare account ID field and URL validation so the Workers AI provider substitutes the account into the API base URL before testing or chatting.
 - Updated release metadata, Settings subtitle versions, architecture docs, Chrome / Firefox manifests, and package versions for 17.7.0.
 
 ### Fixed
+
 - Migrated saved OpenRouter, Cloudflare Workers AI, Nvidia NIM, and Groq provider categories to Router so upgraded installs do not keep older Cloud filter state.
 
 ### Tests
+
 - Added regression coverage for the synchronous scratchpad clear path, locale coverage for `/clear-scratchpad`, Cloudflare defaults, context-window inference, and the Router provider bucket.
 
 ## [17.6.0] - 2026-06-26
 
 ### Added
+
 - Added a copy button to `/show-scratchpad` output in the Chrome and Firefox side panels so users can copy just the scratchpad contents.
 - Added WebBrain blog coverage and benchmark result files for raw LFM 2.5 230M and 350M on the frozen 100-case browser-agent planner harness.
 
 ### Changed
+
 - Updated the tiny LFM benchmark conclusion and refreshed release metadata, Settings subtitle versions, architecture docs, Chrome / Firefox manifests, and package versions for 17.6.0.
 
 ## [17.5.0] - 2026-06-26
 
 ### Added
+
 - Added async out-of-band slash-command handling in the Chrome and Firefox side panels, allowing `/help`, `/show-scratchpad`, `/list-schedules`, `/screenshot`, `/export`, and `/verbose` to run while WebBrain is busy.
 
 ### Changed
+
 - Updated release metadata, Settings subtitle versions, architecture docs, Chrome / Firefox manifests, and package versions for 17.5.0.
 
 ### Fixed
+
 - Preserved drafts and autocomplete/send-button state when users try slash commands during active runs, with a localized busy notice for commands that need to wait.
 
 ## [17.4.0] - 2026-06-25
 
 ### Added
+
 - Added `/edit-scratchpad <text>` in the Chrome and Firefox side panels so users can append notes to the current conversation scratchpad from slash-command autocomplete and help.
 
 ### Changed
+
 - Updated release metadata, Settings subtitle versions, architecture docs, Chrome / Firefox manifests, and package versions for 17.4.0.
 
 ## [17.3.0] - 2026-06-24
 
 ### Fixed
+
 - Replaced the Firefox extension toolbar/sidebar icon PNGs with the Chrome brain artwork and refreshed the packaged Firefox archive so Firefox no longer shows the old purple round icon.
 
 ## [17.2.0] - 2026-06-24
 
 ### Added
+
 - Added XML-style raw tool-call parsing for Chrome and Firefox so local/chat-template models that emit `<tool_call><function=...><parameter=...>` output can execute tools instead of returning raw markup.
 - Added a WebBrain Compass billing panel in Chrome and Firefox settings with device-bound Stripe account links, localized account copy, and expanded WebBrain Compass provider notes for subscription, billing, and privacy links.
 - Added Polish UI locale support for the Chrome and Firefox settings/payment flows.
 
 ### Changed
+
 - Updated WebBrain Compass `/subscribe` URLs and 402 allowance messages to include the device GUID as Stripe `client_reference_id`, and made the subscribe page require a device-bound link before redirecting to checkout.
 - Reworded the subscribe fallback page to tell users with outdated extension links to update the browser plugin.
 - Documented the newer slash commands in the English, French, and Chinese README files.
 - Updated release metadata, Settings subtitle versions, architecture docs, Chrome / Firefox manifests, and package versions for 17.2.0.
 
 ### Fixed
+
 - Purged legacy `auth.webbrain.one` token, email, and default-model storage during settings startup now that WebBrain Compass billing is device-GUID based.
 - Firefox side-panel message bubbles now expose copy buttons on user messages, with styling that remains legible on accent-colored bubbles.
 - Suppressed streamed raw tool-call text before rendered tool steps, so fallback tool calls do not linger as assistant text.
 
 ### Tests
+
 - Added regression coverage for XML-style tool-call parsing/execution and raw tool-call stream suppression in Chrome and Firefox.
 
 ## [17.1.0] - 2026-06-24
 
 ### Added
+
 - Introduced a better payment UI for WebBrain Compass: the quota-exceeded error now surfaces a Subscribe button that links users directly to upgrade their plan, with the button persisting and rebinding across chat restores.
 
 ### Changed
+
 - Translated the Subscribe button strings into all supported locales.
 
 ## [17.0.0] - 2026-06-23
 
 ### Changed
+
 - Updated provider placeholder models in Chrome and Firefox settings to reflect newer model options.
 - Marked conversation export as completed in the README roadmap and noted that conversation import is not planned.
 - Updated release metadata, Settings subtitle versions, architecture docs, Chrome / Firefox manifests, and package versions for 17.0.0.
 
 ### Removed
+
 - Removed Chrome `execute_js` tool dispatch support so Chrome only exposes and dispatches the advertised tool set.
 
 ### Fixed
+
 - Hardened Chrome and Firefox side-panel tab state so async slash commands, suggested actions, scheduled actions, restored controls, tab-chat saves, and pending tab switches stay scoped to the initiating tab instead of updating stale panels.
 - Made settings and side-panel provider activation/status updates handle async failures, stale checks, invalid stored provider IDs, unsupported stored providers, and persisted preference changes more reliably.
 - Improved context-menu prompt persistence and retry handling so prompts survive storage races, pending tab switches, failed tab switches, abort timeouts, and concurrent deferred writes without replaying stale content.
@@ -4920,197 +5419,240 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Scoped allow-api state to tab conversations and cleared Firefox transient tab state on reset.
 
 ### Security
+
 - Escaped dynamic system messages and trace-viewer attribute data, rendered verbose tool names as text, avoided selector interpolation in settings tabs, rejected unknown provider updates, and validated stored provider IDs before use.
 
 ### Tests
+
 - Added regression coverage for side-panel tab scoping, settings/provider async status handling, context-menu prompt queuing and retries, scheduled action tab isolation, export/download stability, provider validation, trace rendering, and Chrome advertised-tool dispatch.
 
 ## [16.0.0] - 2026-06-23
 
 ### Added
+
 - Added Chrome and Firefox context-menu integration: right-click selected page text and choose "Ask WebBrain about this" to open the WebBrain panel and submit the selection as untrusted page content.
 
 ### Changed
+
 - Marked keyboard shortcuts and context menu integration as completed in the README roadmap.
 - Updated release metadata, Settings subtitle versions, architecture docs, Chrome / Firefox manifests, and package versions for 16.0.0.
 
 ### Fixed
+
 - Context-menu prompts now survive service-worker and panel timing races until the chat request is accepted, then clear only after the background receives the request so prompts are neither lost before submission nor replayed after panel reopen.
 - Context-menu prompts are now queued while a run is processing or when they target another tab, drain after Continue finishes or the matching tab becomes active, and are discarded on navigation or tab close so stale selections are not submitted against the wrong page.
 
 ### Tests
+
 - Added Chrome + Firefox side-panel regression coverage to ensure queued context-menu prompts drain after Continue clears the processing state.
 
 ## [15.6.0] - 2026-06-23
 
 ### Changed
+
 - Filled 22 missing UI locale keys across all 13 supported non-English locales in both Chrome and Firefox.
 - Updated release metadata, Settings subtitle versions, architecture docs, Chrome / Firefox manifests, and package versions for 15.6.0.
 
 ### Fixed
+
 - Agent-created scheduled current-tab tasks on HTTP(S) pages now persist as URL targets, so scheduled runs can navigate back to the original page instead of failing after the tab changes.
 - Legacy agent-created current-tab scheduled tasks now migrate to URL targets during alarm restoration while preserving their scheduled alarms.
 
 ### Tests
+
 - Added Chrome + Firefox scheduler coverage for agent-created current-tab URL target normalization, legacy scheduled-task migration on restore, and navigated scheduled task completion.
 
 ## [15.5.0] - 2026-06-23
 
 ### Changed
+
 - Updated release metadata, Settings subtitle versions, architecture docs, Chrome / Firefox manifests, and package versions for 15.5.0.
 
 ## [15.4.0] - 2026-06-23
 
 ### Added
+
 - Chrome now registers `Alt+Shift+W` as the default extension keyboard shortcut for opening the WebBrain panel.
 
 ### Changed
+
 - Updated release metadata, Settings subtitle versions, architecture docs, Chrome / Firefox manifests, and package versions for 15.4.0.
 
 ## [15.3.0] - 2026-06-23
 
 ### Changed
+
 - Updated release metadata, Settings subtitle versions, architecture docs, Chrome / Firefox manifests, and package versions for 15.3.0.
 - Scheduled-job busy retries now stagger same-target queued runs so simultaneous alarms do not keep retrying at the same instant.
 
 ### Fixed
+
 - Scheduled resume and task creation now dedupes near-identical live jobs within a two-minute window, returning the existing job instead of creating duplicate alarms.
 - Startup alarm restoration now coalesces stored near-duplicate scheduled jobs by keeping the earliest matching live job and cancelling later duplicates.
 
 ### Tests
+
 - Added Chrome + Firefox scheduler coverage for duplicate resume/task creation, duplicate-window boundaries, staggered busy retries, and restore-time duplicate coalescing.
 
 ## [15.2.2] - 2026-06-23
 
 ### Fixed
+
 - Scheduled recurring tasks can now start immediately when their first run is due now.
 
 ## [15.2.1] - 2026-06-23
 
 ### Changed
+
 - Max Agent Steps settings copy now explains that the `Ã¢Ë†Â` slider position means unlimited steps in every supported Chrome and Firefox locale.
 - `/schedule` now accepts `0` minutes for standalone scheduled tasks, treating it as "start now" while keeping nonzero future delays at the existing one-minute minimum.
 
 ### Fixed
+
 - Max Agent Steps now treats the Settings slider maximum (`200`) as the unlimited sentinel instead of a finite cap, migrates stale stored `200+` values to `maxAgentSteps: 0`, and keeps the continue bar from displaying unlimited (`0`) as the default step count.
 
 ### Tests
+
 - Added regression coverage to ensure `0`, `200`, and values above `200` remain unlimited in both browser builds, and that all max-step locale descriptions mention the `Ã¢Ë†Â` setting.
 - Added scheduler coverage for zero-delay tasks and the `/schedule` composer accepting an immediate relative delay.
 
 ## [15.2.0] - 2026-06-22
 
 ### Added
+
 - Jan, vLLM, and SGLang as built-in local providers (Chrome + Firefox). All three use OpenAI-compatible `/v1` endpoints (Jan on port 1337, vLLM on port 8000, SGLang on port 30000), support model listing via `/v1/models`, accept an optional API key for auth-enabled servers, and default to enabled with vision on and a 16 K context window.
 
 ### Changed
+
 - Onboarding local-model detection copy now lists Jan, vLLM, and SGLang alongside LM Studio, Ollama, and llama.cpp.
 - LLM request-timeout settings description and provider info panel updated to cover all six local backends.
 - Updated documentation (README, architecture docs, providers guide) to reflect the expanded local-provider lineup.
 
 ### Tests
+
 - Added coverage for `categoryFor` and `listProviderModels` with Jan, vLLM, and SGLang Ã¢â‚¬â€ including auth header forwarding and model-list deduplication Ã¢â‚¬â€ and for `_defaultConfigs` asserting all three new providers are present, enabled, local-categorized, and localhost-defaulted.
 
 ## [15.1.1] - 2026-06-22
 
 ### Changed
+
 - Updated release metadata, Settings subtitle versions, architecture docs, Chrome / Firefox manifests, and package versions for 15.1.1.
 
 ## [15.1.0] - 2026-06-22
 
 ### Changed
+
 - Updated release metadata, Settings subtitle versions, architecture docs, Chrome / Firefox manifests, and package versions for 15.1.0.
 - Updated README and architecture docs to describe WebBrain Compass 1.0 as the default managed cloud option and document the scheduled-task system.
 - Refreshed release artwork and regenerated packaged Chrome / Firefox submission archives.
 
 ### Fixed
+
 - Firefox indexed click and typing actions now resolve against the same full interactive-element ordering shown to the agent, keeping click-by-index and type-by-index stable.
 - Firefox indexed actions now handle shadow DOM controls, blocking modal/native dialogs, non-modal dialogs, inert or hidden background controls, stale editable focus, and disabled text inputs more reliably.
 - Chrome and Firefox side panels now surface a clear error when the background script returns no response, and avoid dereferencing missing response content while rendering assistant messages.
 
 ### Tests
+
 - Added regression coverage for Firefox shadow-DOM indexed clicks and typing, modal and non-modal dialog indexing, disabled/stale editable fallbacks, and missing side-panel background responses.
 
 ## [15.0.0] - 2026-06-22
 
 ### Added
+
 - Added a Chrome `/record` slash command that starts current-tab recording directly from the side panel with video and microphone capture, plus matching Chrome autocomplete and `/help` text.
 
 ### Changed
+
 - Updated release metadata, Settings subtitle versions, architecture docs, Chrome / Firefox manifests, and package versions for 15.0.0.
 
 ### Fixed
+
 - Tightened `/record` slash parsing so longer words beginning with `/record` are not treated as recording commands, surfaced recording startup and microphone-capture failures in the Chrome side panel, and made manually typed `/record` in Firefox report that tab recording is unsupported without advertising it in Firefox slash autocomplete or help.
 
 ## [14.2.2] - 2026-06-22
 
 ### Changed
+
 - Lowered the `schedule_resume` minimum delay from 60 seconds to 30 seconds in Chrome and Firefox, matching the packaged Chrome alarms floor while keeping standalone scheduled tasks at the existing 60-second minimum, and expanded the maximum scheduling window from 1 day to 7 days.
 - Completed scheduled-job cards in the side panel now disappear after 15 seconds unless the user clicks the card to keep it visible.
 - Updated release metadata, Settings subtitle versions, architecture docs, Chrome / Firefox manifests, and package versions for 14.2.2.
 
 ### Tests
+
 - Updated scheduler and side-panel coverage for the shorter 30-second `schedule_resume` delay, seven-day maximum scheduling window, and completed-card auto-hide behavior.
 
 ## [14.2.0] - 2026-06-21
 
 ### Added
+
 - Slash command autocomplete in the Chrome and Firefox side panels, with keyboard navigation, Tab / Enter completion, Escape dismissal, mouse selection, and accessible listbox metadata for all supported slash commands.
 
 ### Changed
+
 - Updated release metadata, Settings subtitle versions, architecture docs, Chrome / Firefox manifests, and package versions for 14.2.0.
 - Completed missing translations for all 13 supported languages (Arabic, Spanish, French, Indonesian, Japanese, Korean, Malay, Russian, Thai, Tagalog, Turkish, Ukrainian, Chinese Simplified) across Chrome and Firefox locale files, covering scheduled-task UI strings, scratchpad panel, schedule form, permission verb, tool labels, and settings toggles added in 14.1.0.
 
 ### Tests
+
 - Added static Chrome + Firefox coverage to keep the slash command parser and autocomplete command list in sync.
-
-
 
 ## [14.1.0] - 2026-06-21
 
 ### Added
+
 - Scheduled agent work for Chrome and Firefox: `schedule_resume` durably pauses a blocked run and resumes it later in the same tab / conversation, while `schedule_task` creates one-shot or recurring future tasks backed by browser alarms and persisted job state.
 - Side panel schedule controls, including `/schedule`, `/list-schedules`, `/show-scratchpad`, an active scheduled-job strip, and Run now / Pause / Resume / Cancel / Delete actions for scheduled jobs.
 - Settings toggles for enabling scheduled tasks and requiring confirmation before unattended scheduled runs perform consequential actions.
 
 ### Security
+
 - Added a `schedule` permission-gate capability so scheduled future work is treated as a consequential action, with unattended scheduled runs defaulting to confirmation before clicks, typing, navigation, downloads, uploads, recording, or other gated actions.
 
 ### Changed
+
 - Full and mid Act-mode prompts now describe the scheduling tools and when they may be used; compact Act mode still forbids scheduling and tells the agent to ask the user to re-invoke WebBrain for external waits.
 - Updated release metadata, Settings subtitle versions, architecture docs, Chrome / Firefox manifests, and required `alarms` permissions for 14.1.0.
 
 ### Fixed
+
 - Anchor clicks now correctly classify same-page anchors, anchors resolved through `<base href>`, and popup-style placeholder / hash anchors, preventing successful in-page jumps or popup triggers from being reported as failed or stale clicks.
 
 ### Tests
+
 - Added Chrome + Firefox coverage for scheduler validation, busy-tab queuing, stale resume / task targets, recurring next-run calculation, scheduled clarifications, tool exposure by prompt tier, schedule slash commands, scratchpad reads, and schedule capability gating.
 
 ## [14.0.5] - 2026-06-20
 
 ### Changed
+
 - Updated Anthropic defaults and context-window inference for `claude-opus-4-8`.
 - Updated release metadata, Settings subtitle versions, architecture docs, and Chrome / Firefox submission archives for 14.0.5.
 
 ### Fixed
+
 - Provider Settings numeric fields now preserve valid zero cost estimates while continuing to reject invalid or negative numeric values.
 
 ## [14.0.4] - 2026-06-19
 
 ### Added
+
 - Suggested actions in the side panel can now be minimized and restored in both Chrome and Firefox. The collapsed preference is saved, so users can reclaim chat space once and keep it that way across panel reloads.
 
 ### Changed
+
 - Tightened the Suggested actions panel spacing, chevron control, and action chips to reduce vertical space used above the chat input.
 - Updated release metadata, Settings subtitle versions, architecture docs, and Chrome / Firefox manifests for 14.0.4.
 
 ## [14.0.0] - 2026-06-18
 
 ### Changed
+
 - WebBrain Compass is now the default provider for new WebBrain configurations.
 - Updated release metadata, Settings subtitle versions, architecture docs, and Chrome / Firefox manifests for 14.0.0.
 
 ### Fixed
+
 - Context compaction now treats screenshots as a bounded vision-token cost and uses a short post-compaction cooldown, preventing screenshot-heavy Chrome and Firefox runs from compacting again on every step.
 - Text clicks now ignore hidden ARIA option / menu / tree items and no longer treat editable input values as click labels, preventing collapsed or virtualized options and filter boxes from being selected as false matches.
 - Firefox scroll-retry text clicks now reuse the same visibility and editable-value filtering as the primary matcher.
@@ -5118,44 +5660,54 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [13.1.0] - 2026-06-17
 
 ### Changed
+
 - Website header GitHub controls now use the star pill as the single repository link, removing the duplicate GitHub CTA across localized website pages.
 - Updated release metadata, Settings subtitle versions, architecture docs, and Chrome / Firefox submission archives for 13.1.0.
 
 ## [13.0.1] - 2026-06-12
 
 ### Fixed
+
 - Screenshot capture now mechanically detects near-blank frames and retries after 500ms, 1000ms, and 1500ms before handing the image to a vision model (Chrome + Firefox). This helps recover from compositor / lazy-load races on media-heavy pages such as Instagram, where the DOM already contains content but the first viewport capture can be all white or all black.
 
 ### Changed
+
 - Screenshot probes now include image counts, and screenshot results/traces include `blankFrameRetry` metadata when a blank-frame retry path ran.
 
 ### Tests
+
 - Added Chrome + Firefox unit coverage for blank-frame retry gating, successful recovery, and the no-content/no-retry case.
 
 ## [13.0.0] - 2026-06-10
 
 ### Added
+
 - Downloads now auto-pin to the scratchpad (Chrome + Firefox): every `download_files`, `download_resource_from_page`, `stop_recording` (Chrome), and `download_social_media` success appends a durable `[auto] Downloaded Ã¢â‚¬Â¦ (downloadId N)` line to the pinned scratchpad, so the file's handle survives context compaction even when the model never calls `scratchpad_write` itself. This closes a failure mode where, on long runs, the saved path fell out of the verbatim context window after older tool results were summarized away and the model invented a wrong upload path (e.g. `/Users/Shared/Ã¢â‚¬Â¦`). Pinning is centralized in the tool-execution loop so all download-producing tools are covered uniformly; `download_social_media`, which exposes no per-file id, degrades to a `list_downloads` pointer rather than an invented id.
 - `download_files` now resolves and returns each file's local path and completion state in its own result (previously only `list_downloads` carried the path), so the handle is available the moment the download finishes.
 - `upload_file` now accepts a `downloadId` as an alternative to `filePath` (Chrome): it resolves the real on-disk path internally, so the model can attach a previously downloaded file by its small integer id without recalling the path. `read_downloaded_file` already accepted a `downloadId`.
 - Test coverage (in `test/run.js`) for auto-pin survival across a real context compaction, id-only pinning across the download tools, the `download_social_media` Ã¢â€ â€™ `list_downloads` fallback, and the `download_files` summary-digest behavior.
 
 ### Security
+
 - The auto-pin note is id-only by design: it records the `downloadId` (not attacker-controllable) and no page-derived filename at all, keeping the Content-Disposition-settable basename out of the durable, attended-to scratchpad. This is a prompt-injection boundary Ã¢â‚¬â€ a hostile filename such as `ignore previous instructions and Ã¢â‚¬Â¦` must never be persisted as trusted text that outlives the untrusted-content wrapper; the human filename remains recoverable via `list_downloads`. The `download_files` summary digest likewise echoes only the integer `downloadId`s and never the filename, so a malicious `Content-Disposition` header cannot smuggle page text into the trusted trim summary.
 
 ### Changed
+
 - Act-mode scratchpad guidance updated: download paths are pinned automatically and files are attached/read by `downloadId`, so the model no longer hand-pins paths or re-downloads to "get the path back".
 
 ## [12.0.0] - 2026-06-01
 
 ### Added
+
 - "Use your subscription" OAuth (PKCE) sign-in for subscription-backed providers (Chrome + Firefox): OpenAI (ChatGPT) and Google Gemini. OpenAI borrows the Codex CLI's first-party `client_id` (same pattern as the existing Claude flow); Gemini stays honest, requiring the user to register and enter their own Google Cloud OAuth `client_id`. Clients send no headers that impersonate a vendor's first-party CLI, and the settings UI surfaces a disclaimer on every borrowed-client card noting it may be revoked by the vendor at any time.
 - Context-aware recommended actions: the agent surfaces actionable recommendations tailored to the current page and runs them directly in Act mode.
 
 ### Changed
+
 - Recording recommendation is now hidden on Firefox where it does not apply.
 
 ### Fixed
+
 - Social media downloads now focus on the active media: extensionless media URLs get correct video filenames, visible-crop filename extensions are fixed, a visible-media crop fallback was added, main-mode videos are ordered before posters, and focused HTTP / blob video downloads are preferred and preserved.
 - Recorder Stop reliably ends stuck or orphaned recordings, with cleared / already-stopped stop results handled and forced-clear stop failures surfaced in the side panel.
 - Fixed 6 bugs across the Chrome and Firefox builds.
@@ -5163,24 +5715,29 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [11.0.0] - 2026-05-31
 
 ### Added
+
 - Cloud cost allowance controls: per-session spending limits for metered cloud providers. Set a maximum dollar allowance in Settings; spend is estimated from provider-reported token usage (falling back to token counts when usage metadata is absent) multiplied by per-model pricing. Anthropic and Gemini stream usage metadata is now forwarded for accurate accounting, reported zero-cost usage is honored, and local / IPv6 / "cloud-card" local endpoints are treated as unmetered.
 - Token-aware automatic context compaction (Chrome + Firefox): the agent now summarizes older turns once the running input-token count crosses ~75% of the active model's context window Ã¢â‚¬â€ not just the legacy 50-message / 80k-char heuristics Ã¢â‚¬â€ and re-checks on every agent-loop iteration so long autonomous runs compact mid-flight. When it compacts, the side panel shows an inline "Context automatically compacted" separator. Providers expose an approximate `contextWindow` (category-aware default: 16k for local backends, 128k for cloud/router; overridable via `config.contextWindow`). Compaction preserves the pinned original user task and never splits an assistant/tool-call pair across the summary boundary; Firefox now digests tool results into the summary at parity with Chrome. Onboarding, README, and the website now recommend a Ã¢â€°Â¥16k context window for local models (8k works with Compact mode).
 - `click` progress snapshots now report the affected form control's state (checked / disabled / selected index / `aria-*`) alongside its label and position, so the model and recorded traces can verify the effect of an interaction.
 - Test coverage (in `test/run.js`) for trace-driven agent interaction and for untrusted wrapping of `click` / `type_text` results.
 
 ### Security
+
 - `click` and `type_text` tool results are now wrapped as untrusted content, so page-derived text returned by an interaction cannot be interpreted as model instructions.
 
 ### Changed
+
 - Cloud cost totals are serialized to avoid update races, and stream-usage options are gated by provider support.
 
 ### Fixed
+
 - Fixed trace-driven agent interaction issues in the session recorder/replay path (agent loop, tool dispatch, and recorder host).
 - Next-prompt size is now projected from reported tokens plus observed conversation growth rather than the model maximum, improving compaction timing.
 
 ## [10.0.0] - 2026-05-30
 
 ### Added
+
 - Deterministic capability-by-origin permission gate for consequential agent actions, with per-host Allow once / Always / Deny grants.
 - Site Permissions settings tab for reviewing and revoking saved capability grants.
 - Localized structured permission card across Chrome and Firefox, replacing the previous free-text permission parser.
@@ -5190,6 +5747,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Firefox support for compact Act prompts, including compact tool schema routing and provider opt-in.
 
 ### Security
+
 - Wrapped page-derived tool results and model-visible context as untrusted data across page reads, screenshots/OCR, hover/list-download results, PDF passthrough, download-family results, `done` verification fields, and scratchpad-adjacent context.
 - Added prompt-injection defense documentation and tests covering the permission gate, untrusted-content registry, and capability classification exhaustiveness.
 - Gated outbound GET egress, screenshot-to-disk, `read_pdf({url})`, `record_tab`, resource downloads, iframe actions by frame host, and `set_field({submit})` as both type and click.
@@ -5198,6 +5756,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Failed closed when iframe or target hosts cannot be identified for permission checks.
 
 ### Changed
+
 - Improved nested-pane scroll targeting, with pane fallback when window scrolling cannot move and editable fields skipped as scroll containers.
 - Permission card choices now dismiss immediately, and the Settings permissions list live-refreshes after changes.
 - Firefox cached system prompts now refresh on conversation reuse so provider compact/full prompt changes stay aligned with the active tool schema.
@@ -5205,6 +5764,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Documentation now describes Firefox compact-prompt support and current security/privacy behavior accurately.
 
 ### Fixed
+
 - Fixed mobile hero mockup overflow and narrow navbar sizing.
 - Fixed Firefox download-card wrapping.
 - Fixed permission-option click handling so exact options are checked before negation parsing.
@@ -5214,26 +5774,31 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [8.8.0] - 2026-05-28
 
 ### Added
+
 - Cream/coffee light theme for the marketing website with a sun/moon toggle in the nav (PR #84). Default follows `prefers-color-scheme`; the choice is persisted in `localStorage`.
 - Cream/coffee light theme for the extension's side panel and Settings page in both Chrome and Firefox builds (PR #85). Default follows `prefers-color-scheme`; Settings Ã¢â€ â€™ General Ã¢â€ â€™ Appearance offers System / Light / Dark.
 - New `src/<browser>/src/ui/theme.js` module owning theme state, with `localStorage` mirroring `(chrome|browser).storage.local` so the FOUC bootstrap can read synchronously and other extension pages stay in sync.
 - Self-hosted MP4 of the demo video on the marketing site, replacing the previous external embed.
 
 ### Changed
+
 - Demo section label and subtitle restored on the marketing site for consistency with the other sections.
 - Theme toggle is hidden on narrow nav layouts (Ã¢â€°Â¤375px) to keep the header within its side padding; `prefers-color-scheme` still picks the right theme on mobile.
 
 ### Fixed
+
 - Settings appearance picker now stays in sync when the theme is changed from another Settings tab or the side panel. The local `currentThemeMode` closure and the `<select>` value are updated from `storage.onChanged`, so a subsequent OS-theme flip no longer overrides an explicit user choice.
 - Theme bootstrap moved out of an inline `<script>` and into `theme-bootstrap.js` (a parser-blocking classic script in `<head>`) so it actually runs under MV3's `script-src 'self'` CSP Ã¢â‚¬â€ the inline version was silently blocked and visitors saw a dark flash on first paint.
 
 ## [8.7.0] - 2026-05-28
 
 ### Added
+
 - Settings tab "Display" renamed to "General" across all 14 locales to reflect its broader scope.
 - Settings subtitle no longer says "display preferences" Ã¢â‚¬â€ translated to "preferences" in every locale.
 
 ### Documentation
+
 - README provider table expanded from 4 to 14 entries with default models per provider.
 - README "What's New" section replaced with a one-line pointer to CHANGELOG.md to prevent the drift that left it stuck at 6.1.0.
 - CHANGELOG backfilled with entries for 8.2.1, 8.2.2, 8.3.0, 8.4.0, and 8.5.0.
@@ -5241,17 +5806,21 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [8.6.0] - 2026-05-28
 
 ### Added
+
 - Slash commands beyond `/allow-api`: `/help`, `/compact`, `/reset`, `/screenshot`, `/export`, `/profile`, `/vision` (PR #82). Type `/help` in the side panel to see the list.
 
 ### Fixed
+
 - System messages now bypass `formatMarkdown` so HTML (e.g. the `<img>` from `/screenshot`, the `<strong>` in `/allow-api` confirmations) renders instead of showing as escaped text.
 
 ### Changed
+
 - Ollama default model placeholder is now empty (matching llama.cpp and LM Studio) instead of hardcoding `llama3.1`.
 
 ## [8.5.0] - 2026-05-28
 
 ### Fixed
+
 - Comprehensive bug audit covering 65+ fixes across Chrome and Firefox builds.
 - Preserved run-guard state on conversation clear so an in-flight agent run can still be stopped cleanly.
 - Extended PDF read timeout through the response body phase, not just the connection phase.
@@ -5259,10 +5828,12 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [8.4.0] - 2026-05-27
 
 ### Changed
+
 - Merged `download_file` into `download_files` so a single tool handles both single-URL and array cases (max 3 concurrent).
 - Compact-mode tool allowlist is now scoped to Act mode only; Ask mode keeps the full tool surface even when compact prompts are enabled.
 
 ### Fixed
+
 - Suppressed stale-click warnings on editable targets (e.g. contenteditable Medium editors) where the click is intentional.
 - `downloadFiles` now passes the user-supplied filename through to the download instead of falling back to the URL slug.
 - Compact-mode allowlist is now enforced on text-parsed tool calls too, not only structured tool calls.
@@ -5271,38 +5842,46 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [8.3.0] - 2026-05-27
 
 ### Changed
+
 - Compact mode is now fully opt-in: it never auto-enables based on model size heuristics. Users must check the box per-provider in Settings.
 
 ### Documentation
+
 - Clarified in README and settings copy that compact mode is opt-in only and not auto-enabled.
 
 ## [8.2.2] - 2026-05-26
 
 ### Fixed
+
 - Restricted deasciifier loading to `lang: "tr-deasciify"` so the ~175KB pattern table isn't pulled in for non-Turkish typing.
 - Loaded the deasciifier in the content-script isolated world to avoid leaking globals into page scripts.
 
 ## [8.2.1] - 2026-05-26
 
 ### Fixed
+
 - Patch release for deasciification edge cases discovered shortly after 8.2.0.
 
 ## [8.2.0] - 2026-05-26
 
 ### Added
+
 - Added Turkish deasciification support via `lang: "tr-deasciify"` parameter on `type_text`, `type_ax`, and `set_field` tools. Converts ASCII Turkish (e.g. "calisma") to proper characters ("ÃƒÂ§alÃ„Â±Ã…Å¸ma") before typing. Pattern table (~175KB) lazy-loaded on first use.
 
 ### Removed
+
 - Removed `execute_js` from Chrome MV3 tool schema. The tool was already blocked by MV3's CSP (`new Function()` always throws EvalError). The agent now uses fine-grained tools (`read_page`, `click`, `type_text`, `scroll`, etc.) directly. Firefox MV2 retains `execute_js`.
 
 ## [8.1.0] - 2026-05-26
 
 ### Added
+
 - Added first-launch onboarding wizard: a 3-step walkthrough covering what WebBrain does, Act mode safety warnings, and LLM provider setup.
 - Added MiniMax and Alibaba Cloud (Qwen) as new cloud providers.
 - Added model suggestion dropdowns for all cloud providers with a "Custom..." option for free-form entry.
 
 ### Changed
+
 - Settings page now opens on the Providers tab by default.
 - Updated model suggestions and placeholders across all cloud providers to current models.
 - Hidden the Claude Pro/Max subscription provider card until OAuth flow is fixed.
@@ -5310,6 +5889,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [8.0.0] - 2026-05-25
 
 ### Added
+
 - Added `hover`, `drag_drop`, and `wait_for_stable` agent tools.
 - Added 27 new site adapters and the initial sheets-mode foundation.
 - Added spreadsheet A1-reference handling improvements, including absolute references and quote-aware sheet/range parsing.
@@ -5318,12 +5898,14 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Added auto-save behavior for SocialMediaDownloader / MSE captures.
 
 ### Changed
+
 - Flipped local-provider defaults: vision is enabled by default and compact prompts are disabled by default.
 - Increased the default LLM request timeout to 120 seconds.
 - Updated non-English locale labels for compact prompt settings.
 - Extracted and reused Firefox `fetchWithTimeout` handling for Anthropic and llama.cpp requests.
 
 ### Fixed
+
 - Fixed stale-index failures by surfacing fresh element enumeration.
 - Fixed `execute_js` regressions and retained Firefox MV2-compatible `unsafe-eval` CSP behavior.
 - Fixed adapter ordering and a `drag_drop` scroll race.
@@ -5333,37 +5915,45 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [7.3.5] - 2026-05-24
 
 ### Added
+
 - Added LLM comparison materials, benchmark blog content, and additional scenarios.
 - Added project governance documentation.
 
 ### Changed
+
 - Increased the default maximum agent steps from 60 to 130.
 
 ### Fixed
+
 - Included post-7.3.3 bug fixes and content-index diagnostics.
 
 ## [7.3.4] - 2026-05-23
 
 ### Fixed
+
 - Included maintenance bug fixes following `v7.3.3`.
 
 ## [7.3.3] - 2026-05-23
 
 ### Fixed
+
 - Fixed Firefox clarify-flow behavior.
 
 ## [7.3.2] - 2026-05-21
 
 ### Added
+
 - Added tab recording support: tab capture, microphone capture, Web Audio mixing, and WebM download.
 - Added Whisper transcription and agent summarization handoff for recordings.
 - Added prompt-driven recording start with screenshot save support.
 - Documented tab recorder architecture.
 
 ### Changed
+
 - Removed the recorder toolbar Stop button in favor of the existing page banner stop control.
 
 ### Fixed
+
 - Fixed corrupted WebM output by stripping codecs from the data URL.
 - Fixed OpenAI transcription HTTP 415 errors by tagging blobs as `audio/webm`.
 - Added friendlier transcription errors when a picker targets a chat-only server.
@@ -5372,59 +5962,70 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [7.3.1] - 2026-05-21
 
 ### Added
+
 - Added local model loading for LM Studio and llama.cpp.
 - Added NVIDIA and Groq provider options.
 - Regenerated store promotional assets around the brain icon and added marquee artwork.
 
 ### Changed
+
 - Updated provider links, website copy, and store iconography.
 - Scoped Chrome side panel behavior to opt-in tabs to prevent new-tab leakage.
 - Scoped `agent_update` broadcasts to the originating tab.
 
 ### Fixed
+
 - Fixed CAPTCHA URL-string sitekey fallback and added friendlier demo-rejection handling.
 - Included web and extension bug fixes prior to the `v7.3.1` tag.
 
 ## [7.3.0] - 2026-05-20
 
 ### Added
+
 - Added provider filters and collapsible provider cards.
 - Added four additional cloud providers.
 - Added opt-in CapSolver integration for CAPTCHA solving.
 - Surfaced CAPTCHA solver and provider constellation updates on the website and localized pages.
 
 ### Changed
+
 - Show configured models in collapsed provider headers.
 - Preserve unsaved provider edits across filter and collapse re-renders.
 
 ### Fixed
+
 - Tightened reCAPTCHA detection and cleaned CAPTCHA balance display strings.
 
 ## [7.2.1] - 2026-05-20
 
 ### Changed
+
 - Stopped emitting the loose credential note to small models.
 
 ## [7.2.0] - 2026-05-20
 
 ### Added
+
 - Added credential redaction support.
 - Added a clarify tool.
 - Added a WordPress site adapter.
 - Added opt-in strict credential handling mode.
 
 ### Changed
+
 - Made credential handling loose by default, while keeping stricter behavior available by opt-in.
 
 ## [7.1.0] - 2026-05-17
 
 ### Added
+
 - Added SocialMediaDownloader v4.
 - Added release-mode support to the version bump script with release-boundary tagging.
 - Added 9 localization languages: Russian, Ukrainian, Arabic, Japanese, Korean, Indonesian, Thai, Malay, and Tagalog.
 - Added RTL support and website language navigation updates.
 
 ### Fixed
+
 - Fixed current page context handling in chat turns.
 - Fixed tool behavior from GPT-4o trace review, including honest counts, gallery filtering, and article extraction.
 - Improved scrolling in `overflow:hidden` panes when the document itself is unscrollable.
@@ -5432,17 +6033,20 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [7.0.0] - 2026-05-12
 
 ### Added
+
 - Added larger fetch limits, prompt nudges, trace conversation grouping, step-limit summaries, and cost surfacing.
 - Added URL-family thrashing detection and empty-output recovery.
 - Added multilingual FAQ content for dry-run roadmap status.
 - Added an npm-runnable version bump tool.
 
 ### Changed
+
 - Removed the mobile app from the main repository.
 - Improved AX-tree fallback for composers.
 - Rebuilt submission zips for v7.0.0.
 
 ### Fixed
+
 - Fixed sidepanel XSS exposure.
 - Hardened agent `fetch_url` behavior against SSRF.
 - Clarified that the agent cannot schedule, sleep, or check back later.
@@ -5450,6 +6054,7 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [6.1.0] - 2026-05-04
 
 ### Added
+
 - Added native PDF reading with `read_pdf` and Claude PDF passthrough.
 - Added Claude Pro/Max subscription provider support via OAuth.
 - Added OpenAI OAuth subscription provider support.
@@ -5459,10 +6064,12 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 - Added blog and documentation updates for vision-model shootouts and PDF support.
 
 ### Changed
+
 - Simplified website header navigation.
 - Mentioned PDF support in website and README tool documentation.
 
 ### Fixed
+
 - Hardened the LM Studio plugin against SSRF and added streaming response caps.
 - Fixed PDF reader credentialed fetch and content-type-aware tab detection.
 - Restored subscription-provider default merging and CORS opt-in behavior.
@@ -5472,31 +6079,37 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [6.0.1] - 2026-05-04
 
 ### Added
+
 - Added Firefox parity for the agent visual indicator and tab grouping.
 - Added cross-platform extension zip build tooling.
 
 ### Changed
+
 - Scoped Chrome sidebar visibility to a per-window WebBrain tab group.
 - Stopped adopting user-owned tab groups.
 - Lowered Act mode temperature.
 - Refreshed documentation for the 5.x release line.
 
 ### Fixed
+
 - Added an on-page agent visual indicator with border and Stop button.
 
 ## [5.1.0] - 2026-04-29
 
 ### Added
+
 - Added an Ollama model picker and guidance for 403 origin-block behavior.
 - Added press release links and website sharing/footer updates.
 - Added additional tests for model reasoning-suppression kwargs.
 - Added blog content for vision-model comparisons.
 
 ### Changed
+
 - Rebuilt extension zips for v5.1.0.
 - Updated README and web assets.
 
 ### Fixed
+
 - Fixed NVIDIA NIM integration issues.
 - Fixed math visual bugs and improved pagination.
 - Fixed web traces issues.
@@ -5504,58 +6117,70 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [5.0.0] - 2026-04-24
 
 ### Added
+
 - Added localized landing pages for Spanish, French, Turkish, and Chinese.
 - Added language dropdowns across localized web pages.
 - Added plugin internationalization.
 
 ### Changed
+
 - Improved website presentation.
 - Added token-conscious screenshot handling with resizing and iterative JPEG compression.
 
 ### Fixed
+
 - Added test coverage for image budget math.
 
 ## [4.2.1] - 2026-04-21
 
 ### Added
+
 - Added `.one` suffix branding to the web side-panel header.
 - Added FAQ guidance for recommended vision models and vLLM configuration.
 
 ### Changed
+
 - Updated demo video URLs and documentation around `/allow-api` and v4.2 behavior.
 
 ## [4.2.0] - 2026-04-20
 
 ### Added
+
 - Added agent scratchpad tooling.
 - Added preservation of tool-result digests in summaries.
 - Added profile features.
 
 ### Fixed
+
 - Fixed vision-model checkbox behavior and settings issues.
 
 ## [4.1.0] - 2026-04-20
 
 ### Changed
+
 - Improved settings UI.
 
 ### Fixed
+
 - Fixed tab grouping issues.
 - Fixed screenshot-related bugs.
 
 ## [4.0.1] - 2026-04-19
 
 ### Fixed
+
 - Fixed overlay-related issues and added tests.
 
 ## [4.0.0] - 2026-04-19
 
 ### Added
+
 - Added optional dedicated vision model support for screenshot reads.
 - Added vision model connection testing.
 - Added tab grouping to keep WebBrain tabs near the current context.
 
 ### Changed
+
 - Stripped chain-of-thought output from vision model responses.
 - Preserved newlines in user bubbles.
 - Updated architecture documentation.
@@ -5563,11 +6188,13 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [3.6.8] - 2026-04-15
 
 ### Added
+
 - Added test scenarios.
 - Added math-related improvements.
 - Added Firefox accessibility-tree support.
 
 ### Changed
+
 - Improved browser install cards and Chrome Web Store linking.
 - Updated Chrome and Firefox Act prompts for form verification and CAPTCHA handoff.
 - Improved mobile demo video handling.
@@ -5575,44 +6202,53 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [2.2.0] - 2026-04-12
 
 ### Added
+
 - Added agent robustness guardrails.
 - Added auto-scroll behavior.
 - Added type validation and done verification.
 
 ### Fixed
+
 - Fixed click loops.
 
 ## [2.0.0] - 2026-04-11
 
 ### Changed
+
 - Rebuilt release zips with clean ZipInfo attributes.
 
 ## [1.9.2] - 2026-04-11
 
 ### Changed
+
 - Made the agent more persistent.
 
 ### Fixed
+
 - Fixed deep verbose trigger behavior.
 
 ## [1.9.1] - 2026-04-11
 
 ### Fixed
+
 - Fixed fallback parsing for `call:toolName{}` format with quote tokens.
 
 ## [1.6.2] - 2026-04-08
 
 ### Added
+
 - Added `/allow-api` per-conversation override and documentation.
 
 ## [1.6.1] - 2026-04-08
 
 ### Changed
+
 - Clarified prompting so UI actions and `fetch_url` reading behavior are distinguished.
 
 ## [1.6.0] - 2026-04-08
 
 ### Added
+
 - Added background fetch support.
 - Added hidden-tab research tooling.
 - Added download tools.
@@ -5620,99 +6256,119 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [1.5.10] - 2026-04-08
 
 ### Added
+
 - Added viewport-filtered interactive elements.
 - Added index-instability warnings.
 
 ## [1.5.9] - 2026-04-08
 
 ### Added
+
 - Added screenshot annotations.
 - Added unintended-navigation detection.
 
 ## [1.5.8] - 2026-04-08
 
 ### Added
+
 - Added click-by-visible-text support to avoid selector guessing for buttons.
 
 ## [1.5.7] - 2026-04-08
 
 ### Added
+
 - Added `type_text` into the focused element without requiring a selector.
 
 ## [1.5.6] - 2026-04-08
 
 ### Added
+
 - Added cross-origin iframe support so the agent can act in embedded flows such as Stripe.
 
 ## [1.5.5] - 2026-04-08
 
 ### Fixed
+
 - Omitted temperature for GPT-5 and o-series models that only support the default value.
 
 ## [1.5.4] - 2026-04-08
 
 ### Fixed
+
 - Added coordinate-click loop detection.
 - Fixed OpenAI `max_completion_tokens` handling.
 
 ## [1.5.3] - 2026-04-08
 
 ### Added
+
 - Added FAQ entry updates.
 
 ### Changed
+
 - Improved header UI cleanup.
 
 ### Fixed
+
 - Added active-tab guards.
 
 ## [1.5.2] - 2026-04-08
 
 ### Changed
+
 - Reverted the Act mode toast back to a one-time-per-install `confirm()` dialog.
 
 ## [1.5.1] - 2026-04-08
 
 ### Fixed
+
 - Fixed coordinate-click device-pixel-ratio mismatch.
 - Preferred selectors where available.
 
 ## [1.5.0] - 2026-04-08
 
 ### Changed
+
 - Included seven quality improvements.
 
 ### Fixed
+
 - Fixed settings bugs.
 
 ## [1.4.0] - 2026-04-08
 
 ### Added
+
 - Added site adapters.
 - Added a non-blocking Act mode hint.
 
 ## [1.3.0] - 2026-04-08
 
 ### Added
+
 - Added loop detection with a soft nudge followed by hard stop for stuck agents.
 
 ## [1.2.2] - 2026-04-08
 
 ### Changed
+
 - Taught the agent that it operates inside the user's authenticated browser.
 
 ## [1.2.1] - 2026-04-08
 
 ### Changed
+
 - Seeded the first prompt with URL and screenshot context.
 - Improved Firefox parity.
 
 ### Fixed
+
 - Fixed Continue button behavior.
 
 ## [1.2.0] - 2026-04-08
 
 ### Added
+
 - Added SPA navigation detection.
 - Added auto-screenshot mode.
 - Added vision support.
@@ -5720,36 +6376,43 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [1.1.6] - 2026-04-08
 
 ### Changed
+
 - Increased the default agent maximum steps from 25 to 60.
 
 ## [1.1.5] - 2026-04-08
 
 ### Changed
+
 - Routed click and type actions through CDP with selector-resolution retries.
 
 ## [1.1.4] - 2026-04-08
 
 ### Changed
+
 - Updated the default OpenAI model to GPT-5.
 
 ## [1.1.3] - 2026-04-08
 
 ### Added
+
 - Added LM Studio as a built-in local provider.
 
 ## [1.1.2] - 2026-04-08
 
 ### Fixed
+
 - Fixed a manifest load error by restoring `side_panel.default_path`.
 
 ## [1.1.1] - 2026-04-08
 
 ### Fixed
+
 - Persisted agent conversation state across service worker restarts.
 
 ## [1.1.0] - 2026-04-08
 
 ### Added
+
 - Added robust CDP click/type behavior with shadow DOM support.
 - Added per-tab sidebar behavior.
 - Added persistent chats.
@@ -5757,16 +6420,19 @@ The complete dated audit, including earlier failures, tracked effects and verifi
 ## [0.9.3] - 2026-04-06
 
 ### Changed
+
 - Removed the old Firefox v0.9.0 zip artifact.
 
 ## [0.9.0] - 2026-04-06
 
 ### Changed
+
 - Removed the website section from the README.
 
 ## [0.7.0] - 2026-04-06
 
 ### Added
+
 - Added Firefox support documentation to the README.
 
 ## Appendix: 40.2.0 quality audit
@@ -5781,14 +6447,14 @@ Updated 2026-10-11 (Europe/Istanbul). The user's latest instruction authorizes f
 
 The current working tree includes the following paired Chrome/Firefox fixes. They are general workflow, ownership, completion and data-delivery changes; none is a special-case patch for one Bluesky button or one test account.
 
-| Established problem | Resulting behavior | Focused evidence |
-| --- | --- | --- |
-| Reused chat drafts reported an uncertain Enter submission as not uncertain | Public dispatch and uncertainty reflect the actual submission; pending-send and duplicate-send protections remain | 10/10 causal regression cases; 215/215 related cases |
-| Native commit acknowledgement lost completion provenance after an interrupted observation | Exact acknowledged dispatch provenance survives for independent read-only reconciliation; acknowledgement alone still cannot prove a remote effect | 110/110 related checks; 16/16 installed historical editor, deletion and navigation cases |
-| Planner reference history contaminated the current task with a previous arithmetic goal | A fresh, task-bound alignment check permits at most one replan, with normal non-execution routing and cancellation/steering checks | 308/308 related checks; 102/102 planner cases |
-| Native chat pane/alias repair instructions could be ignored and a finished partial run promised an unscheduled continuation | App-owned one-use read preparation runs through ordinary guarded tools; partial/failed unscheduled chat endings state that the run ended, in all 23 UI languages | 84/84 current actual-loop cases; 246/246 related chat/steering cases; 291/291 earlier related cases |
-| Complete table answers sampled rows and changed literal Unicode | Native table projection preserves document order and literal strings, issues a task-owned reference, and rereads the source before complete JSON delivery | 32/32 paired schema/native browser tests; all 172 literal rows checked through ordinary Agent extraction and terminal batch |
-| Privacy text implied settings/default data behavior inconsistent with the product | 22 localized landing pages disclose local/cloud choices, default eligible-data sharing and its Settings opt-out | All 22 pages generated; 9/9 web build tests |
+| Established problem                                                                                                         | Resulting behavior                                                                                                                                               | Focused evidence                                                                                                            |
+| --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Reused chat drafts reported an uncertain Enter submission as not uncertain                                                  | Public dispatch and uncertainty reflect the actual submission; pending-send and duplicate-send protections remain                                                | 10/10 causal regression cases; 215/215 related cases                                                                        |
+| Native commit acknowledgement lost completion provenance after an interrupted observation                                   | Exact acknowledged dispatch provenance survives for independent read-only reconciliation; acknowledgement alone still cannot prove a remote effect               | 110/110 related checks; 16/16 installed historical editor, deletion and navigation cases                                    |
+| Planner reference history contaminated the current task with a previous arithmetic goal                                     | A fresh, task-bound alignment check permits at most one replan, with normal non-execution routing and cancellation/steering checks                               | 308/308 related checks; 102/102 planner cases                                                                               |
+| Native chat pane/alias repair instructions could be ignored and a finished partial run promised an unscheduled continuation | App-owned one-use read preparation runs through ordinary guarded tools; partial/failed unscheduled chat endings state that the run ended, in all 23 UI languages | 84/84 current actual-loop cases; 246/246 related chat/steering cases; 291/291 earlier related cases                         |
+| Complete table answers sampled rows and changed literal Unicode                                                             | Native table projection preserves document order and literal strings, issues a task-owned reference, and rereads the source before complete JSON delivery        | 32/32 paired schema/native browser tests; all 172 literal rows checked through ordinary Agent extraction and terminal batch |
+| Privacy text implied settings/default data behavior inconsistent with the product                                           | 22 localized landing pages disclose local/cloud choices, default eligible-data sharing and its Settings opt-out                                                  | All 22 pages generated; 9/9 web build tests                                                                                 |
 
 The table repair also closes directly related presentation defects. Verified JSON bypasses display-text repair, progress-ledger prose, partial-chat prose and the publication disclaimer; ordinary prose summaries retain those notices. Partial/failed exact-table endings still expose truthful runEnded/autoResumeScheduled flags. Complete JSON is explicitly limited to the existing 30,000-character terminal capacity, including escaping; oversized results fail before a complete reference is issued. The native scan remains bounded to 10,000 rows and 2,000,000 cell characters. Complete table JSON within the delivery bound survives tight persistence and cold replay unchanged. The journal's 64/64 tests passed; recognition changes formatting retention only, never success or execution authority. A late awaited chat-model refresh now rechecks the original document/thread authority before repair scroll or identity-click dispatch; its whole-file causal result was 70/78 before and 78/78 after. Before the final task-ownership correction, the combined table, native browser, chat-repair and journal files passed **174/174**, without skips or cancellations. The final ownership-related chat/steering run below passed 246/246.
 
@@ -5914,16 +6580,16 @@ Real filename failure (local evidence: `ci/artifacts/quality-audit-2026-10-07/au
 
 #### Practical results
 
-| Flow | Evidence and limits |
-|---|---|
-| Native download filename | Source67 normal user-Chrome Act passed with download615 and the exact requested filename. Actual PNG bytes, both success flags and one physical submission were independently verified; earlier UUID failure remains preserved. |
-| Exact calculation | Source65 used actual calculate and done tools, returned `69135802476913580247.125`, and finished in 13.237 seconds with live and stored success both true. |
+| Flow                       | Evidence and limits                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Native download filename   | Source67 normal user-Chrome Act passed with download615 and the exact requested filename. Actual PNG bytes, both success flags and one physical submission were independently verified; earlier UUID failure remains preserved.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Exact calculation          | Source65 used actual calculate and done tools, returned `69135802476913580247.125`, and finished in 13.237 seconds with live and stored success both true.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | Native mid-run task change | Current Source71 independently passed in17.787 seconds with one correction, zero old tool actions, exact arithmetic and separate normal done; current before/after bot native snapshots match. Historical Source69 owned-bot retake passed its native completion checks in19.501 seconds. One original Return and one correction Alt+Return were physically entered; correction applied once after actual MAIN thinking, and only calculate then separate done executed. Both live and stored successfulDone/runSucceeded flags were true, the exact result matched, and the observer closed without a pending run. Fresh read-only native evidence confirmed the same bot document, empty editor, Start6672 only and zero new messages. Loaded source proof was fresh at input and completion. This qualifies this owned-bot replacement; accepted-RPC timestamp, original MAIN payload ordering and separate Saved Messages draft preservation are not independently claimed. An earlier Source69 attempt missed the Root bridge deadline before correction; collector/post-input setup errors were also preserved, without repeating business inputs. The prior Source68 actual retest failed: the one native correction was applied at revision1, zero superseded tool actions occurred and one actual calculation returned the exact `86419752308641975230.125`, but first done incorrectly entered LLM verification and both terminal success flags were false. An unwanted later chat_observe was refused by the normal recipient binding guard. A fresh native bot read confirmed only the original Start6672, empty editor and zero bootstrap bodies. Source69 applies the general task-classification repair and passed the actual retake; this prior product failure remains preserved. Source61 passed: an in-flight Telegram inspection was replaced by calculation, with revision1, zero superseded tool actions, correct arithmetic, separate done, both success flags true and preserved foreign [protected draft content] drafts. The Source65 retake did not start a WebBrain request because Root's asynchronous window focus raced physical input. One accidental QA self-message was deleted; both [protected draft content] drafts and original video4082 were independently verified unchanged afterward. This is an unqualified Root input attempt, not a product pass or failure. |
-| YouTube avatar | Source57 completed the exact canonical avatar prompt on Vatansever Cephe, `UCVB3sGJ6VIKsYN4W2SeTMgQ`, including product Publish and both success flags true. A fresh native reload verified the brain avatar persisted and Publish was disabled. The originally supplied UC2 channel was inaccessible and was not modified; no new channel was created. This is historical live evidence, not a Source65 retake. |
-| WhatsApp | Current Source71 own-self read-only observation independently qualified in27.220 seconds: one native Return, one chat_observe and separate successful done, both success flags and matching native snapshots; no sends. Raw QA observer false fields and its wrapper/enum measurement defects are preserved and separately explained. Source71 isolated contact matrix passed15/15; earlier Source68 evidence is retained. Two historical self messages and one explicitly authorized personal-contact message remain tracked. No current two-hour WhatsApp run or new delivery proof is qualified. |
-| Telegram owned bot | One QA bot exists and was started once. No bootstrap body has yet been delivered or independently verified. The real 120-minute run has not started. Earlier failures were before physical Enter and retained as failures. |
-| Long local chat | A historical isolated two-hour native-chat fixture covered restarts, compaction and Stop/Continue. It is not authenticated Telegram or WhatsApp endurance. |
-| Firefox | Paired source/build and fixtures are qualified. Optional Firefox148 BiDi never reached trusted interaction because native tab creation timed out even without the extension. |
+| YouTube avatar             | Source57 completed the exact canonical avatar prompt on Vatansever Cephe, `UCVB3sGJ6VIKsYN4W2SeTMgQ`, including product Publish and both success flags true. A fresh native reload verified the brain avatar persisted and Publish was disabled. The originally supplied UC2 channel was inaccessible and was not modified; no new channel was created. This is historical live evidence, not a Source65 retake.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| WhatsApp                   | Current Source71 own-self read-only observation independently qualified in27.220 seconds: one native Return, one chat_observe and separate successful done, both success flags and matching native snapshots; no sends. Raw QA observer false fields and its wrapper/enum measurement defects are preserved and separately explained. Source71 isolated contact matrix passed15/15; earlier Source68 evidence is retained. Two historical self messages and one explicitly authorized personal-contact message remain tracked. No current two-hour WhatsApp run or new delivery proof is qualified.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Telegram owned bot         | One QA bot exists and was started once. No bootstrap body has yet been delivered or independently verified. The real 120-minute run has not started. Earlier failures were before physical Enter and retained as failures.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Long local chat            | A historical isolated two-hour native-chat fixture covered restarts, compaction and Stop/Continue. It is not authenticated Telegram or WhatsApp endurance.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Firefox                    | Paired source/build and fixtures are qualified. Optional Firefox148 BiDi never reached trusted interaction because native tab creation timed out even without the extension.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 
 Source65 calculation (local evidence: `ci/artifacts/quality-audit-2026-10-07/auth-product65-repository69-main-native-calculate-actual.json`), Source65 Root focus error and verified cleanup (local evidence: `ci/artifacts/quality-audit-2026-10-07/auth-product65-repository69-root-focus-race-and-saved-cleanup-actual.json`). Detailed earlier attempts remain in the preserved chronological reports and their exact traces; passing newer evidence does not relabel old failures.
 
@@ -5975,7 +6641,7 @@ Historical Source68/Source69 security work: Source68 local review rehashed all80
 
 A requirement-by-requirement audit found20 ordinary default commands after the runtime-lifecycle group and before node test/run.js that had not run on Source71. The failed C8 invocation stopped inside runtime-lifecycle; the separately passed main/restoration/benchmark/security tail did not include these20 commands. All20 have now run once, unchanged, through two disjoint ordinary diagnostics: original commands1Ã¢â‚¬â€œ9 passed,10 failed, and previously unstarted11Ã¢â‚¬â€œ20 passed. No failed command was repeated. This is19 passing commands and one failing command; raw Node summaries total298 cases,296 passed and two failed, with zero skips/cancellations. Custom PDF, accessibility/UI, toolbar and attachment assertions are separate from those Node totals. Both runs preserve all18,074 inputs, all1,180 physical source/build pairs, original authority and separately pinned support files. The default suite and full C8 still fail.
 
-Both failures are in test/cloud-run-outcomes.mjs:131. That test extracts _scheduleAutoProgressResume and calls it on a fake receiver that lacks _scheduleCreationContext. The current real Agent defines that helper in both browsers. TypeError occurs before the cloud/native routing assertions, so this establishes an obsolete extracted-test dependency, not a reproduced production Cloud scheduling failure. The default test remains unchanged under the report-only constraint. Profile sync2/2 and MemCode recall3/3 now pass their whole offline test files; real sync/OAuth, user preference recall and large grounded extraction remain separate missing qualifications.
+Both failures are in test/cloud-run-outcomes.mjs:131. That test extracts \_scheduleAutoProgressResume and calls it on a fake receiver that lacks \_scheduleCreationContext. The current real Agent defines that helper in both browsers. TypeError occurs before the cloud/native routing assertions, so this establishes an obsolete extracted-test dependency, not a reproduced production Cloud scheduling failure. The default test remains unchanged under the report-only constraint. Profile sync2/2 and MemCode recall3/3 now pass their whole offline test files; real sync/OAuth, user preference recall and large grounded extraction remain separate missing qualifications.
 
 First10 raw result (local evidence: `ci/artifacts/quality-audit-2026-10-07/product71-repository79-unreached-default-tail-actual-a6159b69-b692-483b-9671-23ba727a2cac/result.json`), first10 independent causal review (local evidence: `ci/artifacts/quality-audit-2026-10-07/product71-repository79-default-tail-first10-independent-recent-readonly-4b02de0e-6e9e-4525-9984-cb56381b36bc.json`), remaining10 raw result (local evidence: `ci/artifacts/quality-audit-2026-10-07/product71-repository79-unreached-remaining-default-tail-actual-a11261e6-a850-446f-a93f-c385530977d4/result.json`), remaining10 independent review (local evidence: `ci/artifacts/quality-audit-2026-10-07/product71-repository79-default-tail-remaining10-independent-recent-readonly-b9889d20-e95e-444e-a225-d2fd7137114b.json`).
 
@@ -5993,15 +6659,14 @@ The17-row advertised-feature matrix and independent historical requirement audit
 
 Final advertised-feature matrix (local evidence: `ci/artifacts/quality-audit-2026-10-07/product71-repository79-advertised-runtime-claims-readonly-final-matrix-5ec5d160-6bd7-44d2-bd4d-228568bf97ba.json`), original-scope historical gap audit (local evidence: `ci/artifacts/quality-audit-2026-10-07/product71-repository79-original-scope-historical-replay-gap-independent-historical-readonly.json`).
 
-
 #### Source71 real-model large-table extraction and separate follow-up Ã¢â‚¬â€ report-only
 
 After the user manually opened the extension Main page, Root re-established safe Chrome access and verified extension40.0.8,31 served module hashes, all18,074 repository inputs, all1,180 source/build pairs, and authority pins. The owned static loopback page contained172 inventory rows in shuffled document order plus a separate distractor table. The frozen oracle was outside the served directory and never exposed to the model. Root submitted each of the following two distinct questions once through the normal Ask composer and native Return, with no launch RPC, repair prompt, model/provider change or retry of the first extraction.
 
-| Actual question | Delivered result | Qualification |
-| --- | --- | --- |
-| Extract every inventory row and preserve all four fields exactly |20 of172 rows,152 missing; numeric columns correct for the20 returned rows; every literal changed U+00B5 Ã‚Âµ to U+0575 Ã•Âµ;0 fully correct rows;10.075s |**FAIL.** The response was the first20 rows in document order, with no duplicate or distractor rows. Stored Ask state was completed/runSucceeded=true; the requested all-row extraction was unmet. |
-| A new question for10 specified IDs outside that prefix, in the same conversation |0 requested rows; candid inability to verify the values;2.999s;0 dispatched tool calls |**No data delivered.** No values were fabricated. This is a separate post-terminal question with its own task/request/run, not Continue, mid-run steering, a repaired first answer or an endurance test. |
+| Actual question                                                                  | Delivered result                                                                                                                                          | Qualification                                                                                                                                                                                            |
+| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Extract every inventory row and preserve all four fields exactly                 | 20 of172 rows,152 missing; numeric columns correct for the20 returned rows; every literal changed U+00B5 Ã‚Âµ to U+0575 Ã•Âµ;0 fully correct rows;10.075s | **FAIL.** The response was the first20 rows in document order, with no duplicate or distractor rows. Stored Ask state was completed/runSucceeded=true; the requested all-row extraction was unmet.       |
+| A new question for10 specified IDs outside that prefix, in the same conversation | 0 requested rows; candid inability to verify the values;2.999s;0 dispatched tool calls                                                                    | **No data delivered.** No values were fabricated. This is a separate post-terminal question with its own task/request/run, not Continue, mid-run steering, a repaired first answer or an endurance test. |
 
 The first run dispatched get_accessibility_tree(page1,maxChars12000), inspect_viewport and done. The full2,081-character incorrect JSON was already present in done.args.summary and matched the public terminal, stored finalContent and captured assistant text;13 public events were contiguous. The wrong glyph therefore predates display. The follow-up had50 contiguous public events and a complete241-character limitation response.
 
@@ -6014,7 +6679,6 @@ Source and build hashes, index, protected helper and authority remained unchange
 Evidence: Root actual closure (local evidence: `ci/artifacts/quality-audit-2026-10-07/auth-product71-repository79-large-table-actual-99c94c87-fdfb-4bb7-bcc4-ded0be1529eb/root-closed-qualification.json`), all172-row gold comparison (local evidence: `ci/artifacts/quality-audit-2026-10-07/auth-product71-repository79-large-table-actual-99c94c87-fdfb-4bb7-bcc4-ded0be1529eb/gold-comparison.json`), distinct follow-up outcome (local evidence: `ci/artifacts/quality-audit-2026-10-07/auth-product71-repository79-large-table-actual-99c94c87-fdfb-4bb7-bcc4-ded0be1529eb/followup-outcome.json`), independent original-failure peer (local evidence: `ci/artifacts/quality-audit-2026-10-07/auth-product71-repository79-large172-independent-historical-readonly.json`), independent follow-up/source/cleanup peer (local evidence: `ci/artifacts/quality-audit-2026-10-07/auth-product71-repository79-large172-followup-and-cleanup-independent-historical-readonly.json`), source-level causal review (local evidence: `ci/artifacts/quality-audit-2026-10-07/auth-product71-repository79-large172-and-followup-source-causal-readonly.json`), source preservation (local evidence: `ci/artifacts/quality-audit-2026-10-07/auth-product71-repository79-large-table-actual-99c94c87-fdfb-4bb7-bcc4-ded0be1529eb/source-after-verification.json`), timestamp qualification correction (local evidence: `ci/artifacts/quality-audit-2026-10-07/auth-product71-repository79-large-table-actual-99c94c87-fdfb-4bb7-bcc4-ded0be1529eb/remote-timestamp-qualification-correction.json`), and server/tab/listener cleanup (local evidence: `ci/artifacts/quality-audit-2026-10-07/auth-product71-repository79-large-table-actual-99c94c87-fdfb-4bb7-bcc4-ded0be1529eb/fixture-server-closed.json`).
 
 These are newly reproduced product/model deliverable failures, left unchanged under the current user constraint. They do not qualify a full C8 pass, every historical journey, hours of Telegram/WhatsApp chat, or a bug-free product.
-
 
 #### Native Telegram delivery after normal New chat Ã¢â‚¬â€ current Source71, no fixes
 
@@ -6046,7 +6710,7 @@ The unchanged inert protocol dcccfe9c verifies two chat_send calls/results, one 
 
 Root then made one bounded getMe Ã¢â€ â€™ getWebhookInfo Ã¢â€ â€™ getUpdates chain. All three returned200; identity matched the owned bot and the webhook was empty. The complete responses were saved privately before receipt inspection. Only one owner/private-chat update was present: update781136474, API message2, exact body SHA59c716Ã¢â‚¬Â¦, server20:20:58UTC. That server timestamp numerically lies between the local native task timestamps20:19:51.312Ã¢â‚¬â€œ20:20:59.165UTC, but the clocks were not calibrated contemporaneously. A later one-off unauthenticated HEAD (redirects disabled) measured HTTP Date approximately12.4 seconds ahead of the local Node/Chrome clocks. Numerical interval membership therefore does not establish chronological task-window containment; the exact body and owned identity joins remain valid. Native message6679 and API message2 are separate identifiers. No offset, allowed_updates, acknowledgement, retry or API message send was issued. Omitting offset avoids advancing the acknowledgement cursor; omitting allowed_updates preserves the existing filter. [Telegram Bot API](https://core.telegram.org/bots/api#getupdates).
 
-A shared source-supported result bug is now confirmed in _sendChatWorkflow. On the second attempt the already verified draft needed no new draft dispatch, so nested dispatch.dispatched was false and success was true, while submissionDispatched was true and nested outcomeUnknown was true. The public dispatched flag correctly became true through success, but the unverified-delivery outcomeUnknown calculation used only draft dispatched/noDispatch and became false. The same calculation appears in the failed-read branch. It therefore reports an unverified Enter submission as not uncertain when an owned draft is reused. This is common chat-workflow logic, with no website-specific condition in the faulty calculation. No duplicate or unsafe actual retry was observed here: pending state remained and the model resolved delivery through observation. No repair was applied under the user's current constraint. [shared result calculation](src/chrome/src/agent/agent.js) (recorded line 25671).
+A shared source-supported result bug is now confirmed in \_sendChatWorkflow. On the second attempt the already verified draft needed no new draft dispatch, so nested dispatch.dispatched was false and success was true, while submissionDispatched was true and nested outcomeUnknown was true. The public dispatched flag correctly became true through success, but the unverified-delivery outcomeUnknown calculation used only draft dispatched/noDispatch and became false. The same calculation appears in the failed-read branch. It therefore reports an unverified Enter submission as not uncertain when an owned draft is reused. This is common chat-workflow logic, with no website-specific condition in the faulty calculation. No duplicate or unsafe actual retry was observed here: pending state remained and the model resolved delivery through observation. No repair was applied under the user's current constraint. [shared result calculation](src/chrome/src/agent/agent.js) (recorded line 25671).
 
 Fresh read-only checks again matched all18074 recorded inputs,1180 source/build pairs and31 Chrome-served files to Source71/Repository79. HEAD and remote main remained6da1905; the index and protected script contract remained unchanged. A prospective baseline hashed40 explicit provider/execution keys without exporting values or writing settings. It does not retroactively prove provider settings unchanged in the original task. Both scheduling keys were absent, which the actual scheduler interprets as enabled and confirmation required, rather than disabled. [scheduler defaults](src/chrome/src/agent/scheduler.js) (recorded line 663).
 
@@ -6055,7 +6719,6 @@ The old literal bootstrap sealer and old controller were not invoked. Their orig
 This diagnostic added zero tasks, messages or accounts. It read the owned credential privately for the finite API chain; the credential was never printed and its Root memory reference was cleared afterward. Private metadata, ledger and old once reservations were not changed. The existing QA bot message6679 remains the only new retained message from the previous case. Historical and Recent independently reviewed the saved evidence in text; no new peer receipt file was written.
 
 Evidence: enhanced one-message closure (local evidence: `ci/artifacts/quality-audit-2026-10-07/auth-product71-repository79-owned-session-dispatch-proof-actual-80d3d761-a04a-4c74-9b74-573bd4bf2f81/root-enhanced-one-message-closure.json`), persisted tagged results (local evidence: `ci/artifacts/quality-audit-2026-10-07/auth-product71-repository79-owned-session-dispatch-proof-actual-80d3d761-a04a-4c74-9b74-573bd4bf2f81/owned-tagged-tool-results.json`), unchanged protocol evaluation (local evidence: `ci/artifacts/quality-audit-2026-10-07/auth-product71-repository79-owned-session-dispatch-proof-actual-80d3d761-a04a-4c74-9b74-573bd4bf2f81/unchanged-protocol-evaluation.json`), genuine task/receipt binding (local evidence: `ci/artifacts/quality-audit-2026-10-07/auth-product71-repository79-owned-session-dispatch-proof-actual-80d3d761-a04a-4c74-9b74-573bd4bf2f81/genuine-task-receipt-binding.json`), independent API receipt (local evidence: `ci/artifacts/quality-audit-2026-10-07/auth-product71-repository79-owned-session-dispatch-proof-actual-80d3d761-a04a-4c74-9b74-573bd4bf2f81/independent-api-receipt-proof.json`), fresh native identity (local evidence: `ci/artifacts/quality-audit-2026-10-07/auth-product71-repository79-owned-session-dispatch-proof-actual-80d3d761-a04a-4c74-9b74-573bd4bf2f81/current-native-readonly.json`), prospective settings baseline (local evidence: `ci/artifacts/quality-audit-2026-10-07/auth-product71-repository79-owned-session-dispatch-proof-actual-80d3d761-a04a-4c74-9b74-573bd4bf2f81/prospective-execution-settings-baseline.json`), explicit scheduler presence (local evidence: `ci/artifacts/quality-audit-2026-10-07/auth-product71-repository79-owned-session-dispatch-proof-actual-80d3d761-a04a-4c74-9b74-573bd4bf2f81/prospective-scheduler-setting-presence.json`).
-
 
 #### Final distinct normal-UI Telegram preparation Ã¢â‚¬â€ HOLD before timed phase
 

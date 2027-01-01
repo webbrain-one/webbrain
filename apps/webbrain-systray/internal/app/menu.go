@@ -234,6 +234,30 @@ func voiceItems(s Snapshot, act MenuActions, enable func() error, disable func()
 	}}, settings}
 }
 
+func developerItems(s Snapshot, act MenuActions, action func(string) error) []tray.Item {
+	ide := s.DeveloperIDE
+	if !ide.Available || !ide.Enabled {
+		return nil
+	}
+	openSettings := func() { act.OpenPanel("settings") }
+	switch ide.Phase {
+	case "installing", "starting", "stopping", "error":
+		return []tray.Item{{Title: i18n.T("ide_" + ide.Phase), OnClick: openSettings}}
+	}
+	run := func(op string) func() {
+		return func() {
+			if err := action(op); err != nil {
+				openSettings()
+			}
+		}
+	}
+	items := []tray.Item{{Title: "Developer IDE", Tooltip: "Pi Web", OnClick: run("open")}}
+	if ide.Phase == "running" {
+		items = append(items, tray.Item{Title: i18n.T("ide_stop"), OnClick: run("stop")})
+	}
+	return items
+}
+
 // Menu renders the tray menu from the current panel state.
 func (a *App) Menu(act MenuActions) []tray.Item {
 	s := a.Snapshot()
@@ -242,6 +266,39 @@ func (a *App) Menu(act MenuActions) []tray.Item {
 		status = i18n.T("running")
 	}
 	items := []tray.Item{{Title: "WebBrain Companion — " + status, Disabled: true, Secondary: true}}
+	items = append(items, a.managementItems(act, s)...)
+	items = append(items, tray.Item{Separator: true})
+	items = append(items, accountItems(act, s)...)
+	if len(s.Accounts) == 0 {
+		items = append(items, tray.Item{Title: i18n.T("add"), OnClick: func() { act.OpenPanel("add") }})
+	}
+	items = append(items, compassItem(act, s))
+	items = append(items, developerItems(s, act, a.IDE.Action)...)
+	items = append(items, tray.Item{Separator: true})
+	items = append(items, a.updateItems(s)...)
+	return append(items,
+		tray.Item{Title: i18n.T("open_panel"), OnClick: func() { act.OpenPanel("") }},
+		tray.Item{Title: i18n.T("quit"), OnClick: act.Quit},
+	)
+}
+
+func (a *App) updateItems(s Snapshot) []tray.Item {
+	var items []tray.Item
+	if u := s.Update; u.Latest != "" && u.Supported {
+		switch u.State {
+		case "downloading":
+			items = append(items, tray.Item{Title: fmt.Sprintf(i18n.T("update_downloading"), u.Latest), Disabled: true})
+		case "installing":
+			items = append(items, tray.Item{Title: fmt.Sprintf(i18n.T("update_installing"), u.Latest), Disabled: true})
+		default:
+			items = append(items, tray.Item{Title: fmt.Sprintf(i18n.T("update_now"), u.Latest), OnClick: a.InstallUpdate})
+		}
+	}
+	return items
+}
+
+func (a *App) managementItems(act MenuActions, s Snapshot) []tray.Item {
+	var items []tray.Item
 	items = append(items, voiceItems(s, act, a.enableVoice, a.disableVoice)...)
 	if s.Running {
 		url := s.BaseURL + "/v1"
@@ -255,8 +312,11 @@ func (a *App) Menu(act MenuActions) []tray.Item {
 		}
 		items = append(items, tray.Item{Title: fmt.Sprintf(i18n.T("voice_fallback"), provider), Secondary: true, Disabled: true})
 	}
-	items = append(items, tray.Item{Separator: true})
+	return items
+}
 
+func accountItems(act MenuActions, s Snapshot) []tray.Item {
+	var items []tray.Item
 	shared := sharedNames(s.Accounts)
 	for _, acc := range s.Accounts {
 		view := "account:" + acc.Name
@@ -268,23 +328,5 @@ func (a *App) Menu(act MenuActions) []tray.Item {
 			}
 		}
 	}
-	if len(s.Accounts) == 0 {
-		items = append(items, tray.Item{Title: i18n.T("add"), OnClick: func() { act.OpenPanel("add") }})
-	}
-	items = append(items, compassItem(act, s))
-	items = append(items, tray.Item{Separator: true})
-	if u := s.Update; u.Latest != "" && u.Supported {
-		switch u.State {
-		case "downloading":
-			items = append(items, tray.Item{Title: fmt.Sprintf(i18n.T("update_downloading"), u.Latest), Disabled: true})
-		case "installing":
-			items = append(items, tray.Item{Title: fmt.Sprintf(i18n.T("update_installing"), u.Latest), Disabled: true})
-		default:
-			items = append(items, tray.Item{Title: fmt.Sprintf(i18n.T("update_now"), u.Latest), OnClick: a.InstallUpdate})
-		}
-	}
-	return append(items,
-		tray.Item{Title: i18n.T("open_panel"), OnClick: func() { act.OpenPanel("") }},
-		tray.Item{Title: i18n.T("quit"), OnClick: act.Quit},
-	)
+	return items
 }

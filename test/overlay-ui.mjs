@@ -217,6 +217,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         storage: { local: { get: async () => ({ inPageOverlayEnabled: enabled }) } },
         runtime: {
           id: 'test-extension',
+          getURL: file => `chrome-extension://test-extension/${file}`,
           ...(build === 'firefox' ? { getBrowserInfo: async () => ({ name: 'Firefox' }) } : {}),
           onMessage: { addListener(fn) { window.onOverlayMessage = fn; } },
           sendMessage: async msg => msg.type === 'WB_OVERLAY_GET_STATE'
@@ -287,7 +288,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await page.evaluate(() => {
       window.sent = [];
       window.prefs = {
-        model: 'local', models: [{ id: 'local', label: 'Ollama', model: 'Qwen' }, { id: 'alt', label: 'Other', model: 'Example' }],
+        model: 'local', models: [{ id: 'local', label: 'Ollama', model: 'Qwen', icon: 'ollama.svg' }, { id: 'alt', label: 'Other', model: 'Example', icon: 'openrouter.svg' }],
         theme: 'system', blur: 'medium', profile: true, vision: true, verbose: false, permissionGate: true,
       };
       window.browser.runtime.sendMessage = async message => {
@@ -420,10 +421,15 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await submit('/model');
     assert.equal(await stage(), 'bar');
     assert.match((await field('.wb-model-results')).text, /Qwen/);
+    const iconSrc = selector => page.evaluate(selector =>
+      window.overlayRoot.querySelector(selector)?.querySelector('img')?.getAttribute('src') || '', selector);
     await page.keyboard.insertText('other');
     assert.doesNotMatch((await field('.wb-model-results')).text, /Qwen/);
+    assert.equal(await iconSrc('.wb-model-option'), 'chrome-extension://test-extension/icons/providers/openrouter.svg',
+      'model rows carry the provider mark, as in the panel picker');
     await press('Enter');
     assert.equal((await field('.wb-bar-shell .wb-model-btn')).text, 'Example');
+    assert.equal(await iconSrc('.wb-bar-shell .wb-model-btn'), 'chrome-extension://test-extension/icons/providers/openrouter.svg');
     assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getMode()), 'auto');
     await page.keyboard.insertText('Keep my draft');
     await choose('.wb-bar-utilities .wb-settings-btn');
@@ -436,16 +442,42 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await submit('/settings');
     assert.equal(await stage(), 'overlay');
     assert.match((await field('.wb-settings-drawer')).text, /Quick settings.*Example/);
+    assert.equal(await iconSrc('[data-setting="model"]'), 'chrome-extension://test-extension/icons/providers/openrouter.svg');
     await choose('[data-setting="vision"]');
     assert.equal(await page.evaluate(() => window.prefs.vision), false);
     await choose('[data-setting="model"]');
     await choose('.wb-model-option');
     assert.equal((await field('.wb-followup-row .wb-model-btn')).text, 'Qwen');
+    assert.equal(await iconSrc('.wb-followup-row .wb-model-btn'), 'chrome-extension://test-extension/icons/providers/ollama.svg');
     await choose('.wb-header-actions .wb-settings-btn');
     await choose('[data-setting="all"]');
     assert.deepEqual((await messages('WB_OVERLAY_SETTINGS')).at(-1).change, { key: 'open', value: 'settings' });
     assert.deepEqual(await messages('WB_OVERLAY_RUN'), []);
     assert.deepEqual(await messages('WB_OVERLAY_OPEN_SIDEPANEL'), []);
+    assert.deepEqual(errors, []);
+  });
+
+  test(`${build}: answers carry Copy and Share under the answer, with Share on the latest one`, async t => {
+    const { page, press, submit, focus, choose, body, stage, errors } = await openInlineChat(t);
+    const rowButtons = () => page.evaluate(() => [...window.overlayRoot.querySelectorAll('.wb-turn-block')]
+      .map(block => [...block.querySelectorAll('.wb-answer-actions button')].map(button => button.textContent)));
+    await submit('Compare the two plans');
+    await page.evaluate(() => window.finish({ ok: true, content: 'Plan A is cheaper over a year.' }));
+    await page.clock.runFor(60);
+    assert.equal(await stage(), 'overlay');
+    assert.deepEqual(await rowButtons(), [['Copy', 'Share']],
+      'an answer needs its own Copy and Share under it, not only in the card header');
+    await choose('.wb-turn-block .wb-answer-actions .wb-answer-action:last-child');
+    assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.isShareViewOpen()), true);
+    assert.match(await body(), /Share this response/);
+    await press('Escape');
+    assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.isShareViewOpen()), false);
+    await focus('.wb-followup-row input[type=text]');
+    await submit('Which one covers dental?');
+    await page.evaluate(() => window.finish({ ok: true, content: 'Plan B covers dental.' }));
+    await page.clock.runFor(60);
+    assert.deepEqual(await rowButtons(), [['Copy'], ['Copy', 'Share']],
+      'older answers keep Copy, while Share follows the latest answer');
     assert.deepEqual(errors, []);
   });
 
@@ -624,6 +656,34 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     assert.deepEqual(errors, []);
   });
 
+  test(`${build}: floating paper excerpts remain visible on restore when an answer omits page numbers`, async t => {
+    const url = 'https://arxiv.org/pdf/1706.03762v7';
+    const evidencePages = [{ page: 1, label: 'abstract' }, { page: 8, label: 'results table' },
+      { page: 8, label: 'results prose' }, { page: 0, label: 'method' }, { page: 2, label: '<img>' }];
+    const sources = [{ url, evidencePages }, { url: 'javascript:alert(1)', evidencePages }];
+    const turn = { requestId: 'first', question: '/paper', answer: 'The table and the prose differ.', sources };
+    const { page, errors } = await createOverlayPage(t, true, {
+      openOverlay: true, requestId: turn.requestId, question: turn.question, lastAnswer: turn.answer, turns: [turn],
+    });
+    await page.clock.runFor(32);
+    const result = await page.evaluate(() => {
+      const root = window.overlayRoot;
+      const excerpts = root.querySelector('.wb-paper-excerpts');
+      return {
+        visible: !!excerpts?.getClientRects().length,
+        links: [...excerpts.querySelectorAll('a')].map(a => [a.textContent, a.href, a.rel, a.target]),
+        sources: [...root.querySelectorAll('details.wb-research-sources a')].map(a => a.href),
+      };
+    });
+    assert.equal(result.visible, true);
+    assert.deepEqual(result.links, [
+      ['abstract p. 1', url + '#page=1', 'noopener noreferrer', '_blank'],
+      ['results table, results prose p. 8', url + '#page=8', 'noopener noreferrer', '_blank'],
+    ]);
+    assert.deepEqual(result.sources, [url]);
+    assert.deepEqual(errors, []);
+  });
+
   test(`${build}: floating research fills missing DOI links from OpenAlex without counting them as full text`, async t => {
     const { page, errors, submit, body } = await openInlineChat(t);
     await submit('/lit vision transformers');
@@ -641,6 +701,22 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     assert.doesNotMatch(await body(), /Public sources opened|Unexpected record/);
     const links = await page.evaluate(() => Array.from(window.overlayRoot.querySelectorAll('.wb-turn-block a'), a => a.href));
     assert.deepEqual(links, [cited, doi]);
+    assert.deepEqual(errors, []);
+  });
+
+  test(`${build}: floating chat adds Crossref links for plain DOI text and skips already linked records`, async t => {
+    const { page, errors, submit, body } = await openInlineChat(t);
+    await submit('/lit self supervised speech recognition');
+    const work = { url: 'https://doi.org/10.5220/0012396300003654', title: 'Speech recognition', index: 'Crossref', access: 'metadata-only' };
+    const cited = 'https://doi.org/10.1109/Access.2022.3225198';
+    const sources = [work, { ...work, url: cited }, { ...work, url: 'https://openalex.org/W123' },
+      { ...work, url: 'https://doi.org/10.1109/extra', access: 'abstract-only' }];
+    const content = 'Speech recognition – DOI 10.5220/0012396300003654 and [other work](' + cited + ')';
+    await page.evaluate(reply => window.finish(reply), { ok: true, content, sources });
+    await page.clock.runFor(32);
+    assert.match(await body(), /Crossref references \(1\)/);
+    assert.doesNotMatch(await body(), /OpenAlex references|Public sources opened/);
+    assert.deepEqual(await page.evaluate(() => [...window.overlayRoot.querySelectorAll('.wb-research-sources a')].map(a => a.href)), [work.url]);
     assert.deepEqual(errors, []);
   });
 
@@ -1799,6 +1875,7 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
           button.querySelector('svg') && button.getAttribute('aria-label')),
         question: dialog.querySelector('.wb-turn-question')?.textContent,
         answer: dialog.querySelector('.wb-turn-answer')?.textContent,
+        answerActions: [...dialog.querySelectorAll('.wb-answer-actions button')].map(button => button.textContent),
         sendIcon: !!dialog.querySelector('.wb-followup-send svg'),
         hints: !!dialog.querySelector('.wb-followup-hints'),
       };
@@ -1806,6 +1883,7 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
       actions: ['Copy', 'Share', 'New chat', 'Quick settings', 'Side panel', 'Close'],
       question: 'Summarize the announcement',
       answer: 'First answer: WordPress plugin launched.',
+      answerActions: ['Copy', 'Share'],
       sendIcon: true,
       hints: false,
     });

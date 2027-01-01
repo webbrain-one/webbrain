@@ -10,6 +10,7 @@ import (
 	"io/fs"
 	"net/http"
 	"net/url"
+	"runtime"
 	"strings"
 	"time"
 
@@ -180,6 +181,29 @@ func (a *App) routes(e *gin.Engine) {
 	api := e.Group("/companion/api", a.guardPanel)
 	a.speechRoutes(e, api)
 	a.voiceRoutes(e, api)
+	if runtime.GOOS == "linux" && !a.Headless {
+		a.linuxTrayRoutes(api)
+	}
+	// The IDE may run commands with the user's privileges. Only expose fixed
+	// actions to the local authenticated panel. No package, URL or command
+	// arguments can be supplied by the caller.
+	for _, action := range []string{"enable", "disable", "open", "stop"} {
+		api.POST("/developer-ide/"+action, func(c *gin.Context) {
+			if a.Headless || !a.IDE.Status().Available {
+				fail(c, http.StatusConflict, errors.New("Developer IDE requires the desktop app"))
+				return
+			}
+			if c.Request.ContentLength != 0 {
+				fail(c, http.StatusBadRequest, errors.New("expected an empty request"))
+				return
+			}
+			if err := a.IDE.Action(action); err != nil {
+				fail(c, http.StatusConflict, err)
+				return
+			}
+			c.JSON(http.StatusOK, gin.H{"ok": true})
+		})
+	}
 	api.GET("/state", func(c *gin.Context) { c.JSON(http.StatusOK, a.Snapshot()) })
 	api.GET("/events", func(c *gin.Context) {
 		ch, done := a.Subscribe()

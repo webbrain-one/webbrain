@@ -62,6 +62,7 @@
         <span class="ob-step-dot active"></span>
         <span class="ob-step-dot"></span>
         <span class="ob-step-dot"></span>
+        <span class="ob-step-dot" hidden></span>
       </div>
 
       <!-- Step 1: Welcome -->
@@ -139,6 +140,44 @@
           <li data-i18n="ob.tokens.option_openai"></li>
           <li data-i18n="ob.tokens.option_other"></li>
         </ul>
+      </div>
+
+      <!-- Step 4: Optional on-device models. The downloads are background-owned,
+           so dismissing the wizard never interrupts them. The visual model runs
+           in the offscreen host, so the Firefox copy of this step omits that card. -->
+      <div class="ob-step" data-step="3" id="ob-models" hidden>
+        <div class="ob-icon ob-icon-models">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </div>
+        <h2 id="ob-models-title" data-i18n="ob.models.title"></h2>
+        <p class="ob-body" data-i18n="ob.models.body"></p>
+        <div class="ob-model-card" id="ob-model-d1">
+          <div class="ob-model-card-head">
+            <span class="ob-model-card-title" data-i18n="ob.models.d1_title"></span>
+            <button class="ob-model-button" id="ob-model-d1-button" type="button" aria-describedby="ob-model-d1-status ob-model-d1-note">
+              <span id="ob-model-d1-label"></span>
+            </button>
+          </div>
+          <div class="ob-model-progress" id="ob-model-d1-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Decision model download" data-i18n-aria-label="install.local_model.progress_label" hidden><i></i></div>
+          <p class="ob-model-status" id="ob-model-d1-status" aria-live="polite"></p>
+          <p class="ob-note" id="ob-model-d1-note" data-i18n="ob.models.d1_note"></p>
+        </div>
+        <div class="ob-model-card" id="ob-model-vision">
+          <div class="ob-model-card-head">
+            <span class="ob-model-card-title" data-i18n="ob.models.vision_title"></span>
+            <button class="ob-model-button" id="ob-model-vision-button" type="button" aria-describedby="ob-model-vision-status ob-model-vision-note">
+              <span id="ob-model-vision-label"></span>
+            </button>
+          </div>
+          <div class="ob-model-progress" id="ob-model-vision-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Visual model download" data-i18n-aria-label="install.local_model.progress_label" hidden><i></i></div>
+          <p class="ob-model-status" id="ob-model-vision-status" aria-live="polite"></p>
+          <p class="ob-note" id="ob-model-vision-note" data-i18n="ob.models.vision_note"></p>
+        </div>
+        <p class="ob-note" data-i18n="ob.models.background_note"></p>
       </div>
     </div>
     <div class="ob-actions">

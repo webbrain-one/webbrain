@@ -44,6 +44,10 @@
       "en": "Docs",
       "ar": "التوثيق"
     },
+    "nav.os": {
+      "en": "Murshid OS",
+      "ar": "Murshid OS"
+    },
     "nav.github": {
       "en": "Murshid on GitHub",
       "ar": "Murshid على GitHub"
@@ -472,6 +476,10 @@
       "en": "For Arc users",
       "ar": "لمستخدمي <span lang=\"en\">Arc</span>"
     },
+    "footer.os": {
+      "en": "Murshid OS",
+      "ar": "Murshid OS"
+    },
     "footer.docs": {
       "en": "Docs &amp; MCP",
       "ar": "التوثيق و <span lang=\"en\">MCP</span>"
@@ -481,8 +489,8 @@
       "ar": "الخصوصية"
     },
     "footer.credits": {
-      "en": "GPL-3.0-or-later · Fonts under the SIL Open Font License · <span>Pictures after public-domain works: Osman Hamdi Bey's <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) and <i>Public Scribe</i> (1910); a Mevlevi dervish of the Vanmour series (1700–37); and photographs of Mevlevi dervishes in Constantinople, about 1870–1910, one by Sébah &amp; Joaillier. The dervish and the photographs are in the Rijksmuseum. Privacy illustration: AI-stylized after <i>Dame Turque</i>, via Open Culture.</span>",
-      "ar": "<bdi>GPL-3.0-or-later</bdi> · الخطوط بموجب رخصة SIL Open Font License · <span>الصور مأخوذة عن أعمال في الملك العام: لوحات عثمان حمدي بك <i>عالِم دين إسلامي</i> (1902) و<i>مروّض السلاحف</i> (1906) و<i>كاتب العرائض</i> (1910)؛ ودرويش مولوي من سلسلة فانمور (1700–1737)؛ وصور فوتوغرافية لدراويش مولويين في القسطنطينية نحو 1870–1910، إحداها لاستوديو Sébah &amp; Joaillier. الدرويش والصور محفوظة في متحف رايكس (Rijksmuseum). رسم الخصوصية: معالَج بالذكاء الاصطناعي عن <i>Dame Turque</i>، عبر Open Culture.</span>"
+      "en": "GPL-3.0-or-later · Fonts under the SIL Open Font License · <span>Pictures after public-domain works: Osman Hamdi Bey's <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) and <i>Public Scribe</i> (1910); a Mevlevi dervish of the Vanmour series (1700–37); and photographs of Mevlevi dervishes in Constantinople, about 1870–1910, one by Sébah &amp; Joaillier. The dervish and the photographs are in the Rijksmuseum. Privacy illustration: Osman Hamdi Bey's <i>Young Woman Reading</i>, via Artvee.</span>",
+      "ar": "<bdi>GPL-3.0-or-later</bdi> · الخطوط بموجب رخصة SIL Open Font License · <span>الصور مأخوذة عن أعمال في الملك العام: لوحات عثمان حمدي بك <i>عالِم دين إسلامي</i> (1902) و<i>مروّض السلاحف</i> (1906) و<i>كاتب العرائض</i> (1910)؛ ودرويش مولوي من سلسلة فانمور (1700–1737)؛ وصور فوتوغرافية لدراويش مولويين في القسطنطينية نحو 1870–1910، إحداها لاستوديو Sébah &amp; Joaillier. الدرويش والصور محفوظة في متحف رايكس (Rijksmuseum). رسم الخصوصية: <i>Young Woman Reading</i> · Artvee</span>"
     },
     "arc.meta.title": {
       "en": "Murshid for Arc users — Spaces, Command Bar &amp; Boosts, open source",

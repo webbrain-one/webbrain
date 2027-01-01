@@ -43,6 +43,10 @@
       "en": "Docs",
       "az": "Sənədlər"
     },
+    "nav.os": {
+      "en": "Murshid OS",
+      "az": "Murshid OS"
+    },
     "nav.github": {
       "en": "Murshid on GitHub",
       "az": "GitHub-da Murshid"
@@ -471,6 +475,10 @@
       "en": "For Arc users",
       "az": "Arc istifadəçiləri üçün"
     },
+    "footer.os": {
+      "en": "Murshid OS",
+      "az": "Murshid OS"
+    },
     "footer.docs": {
       "en": "Docs &amp; MCP",
       "az": "Sənədlər və MCP"
@@ -480,8 +488,8 @@
       "az": "Məxfilik"
     },
     "footer.credits": {
-      "en": "GPL-3.0-or-later · Fonts under the SIL Open Font License · <span>Pictures after public-domain works: Osman Hamdi Bey's <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) and <i>Public Scribe</i> (1910); a Mevlevi dervish of the Vanmour series (1700–37); and photographs of Mevlevi dervishes in Constantinople, about 1870–1910, one by Sébah &amp; Joaillier. The dervish and the photographs are in the Rijksmuseum. Privacy illustration: AI-stylized after <i>Dame Turque</i>, via Open Culture.</span>",
-      "az": "GPL-3.0-or-later · Şriftlər SIL Open Font License altındadır · <span>Şəkillər ictimai mülkiyyətdə olan əsərlərdən uyğunlaşdırılıb: Osman Hamdi Beyin <i>İslam İlahiyatçısı</i> (1902), <i>Təpəgöz Tərbiyəçisi</i> (1906) və <i>Arzuhalçı</i> (1910) tabloları; Vanmour seriyasından bir Mevlevi dervişi (1700–37); 1870–1910-cu illər ətrafında Konstantinopolda çəkilmiş, birinin müəllifi Sébah &amp; Joaillier olan Mevlevi dervişi fotoları. Derviş və fotolar Rijksmuseum-dadır. Məxfilik illüstrasiyası: Open Culture vasitəsilə, <i>Dame Turque</i>-dən süni intellektlə stilə salınıb.</span>"
+      "en": "GPL-3.0-or-later · Fonts under the SIL Open Font License · <span>Pictures after public-domain works: Osman Hamdi Bey's <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) and <i>Public Scribe</i> (1910); a Mevlevi dervish of the Vanmour series (1700–37); and photographs of Mevlevi dervishes in Constantinople, about 1870–1910, one by Sébah &amp; Joaillier. The dervish and the photographs are in the Rijksmuseum. Privacy illustration: Osman Hamdi Bey's <i>Young Woman Reading</i>, via Artvee.</span>",
+      "az": "GPL-3.0-or-later · Şriftlər SIL Open Font License altındadır · <span>Şəkillər ictimai mülkiyyətdə olan əsərlərdən uyğunlaşdırılıb: Osman Hamdi Beyin <i>İslam İlahiyatçısı</i> (1902), <i>Təpəgöz Tərbiyəçisi</i> (1906) və <i>Arzuhalçı</i> (1910) tabloları; Vanmour seriyasından bir Mevlevi dervişi (1700–37); 1870–1910-cu illər ətrafında Konstantinopolda çəkilmiş, birinin müəllifi Sébah &amp; Joaillier olan Mevlevi dervişi fotoları. Derviş və fotolar Rijksmuseum-dadır. Məxfilik illüstrasiyası: Artvee vasitəsilə, <i>Young Woman Reading</i>-dən süni intellektlə stilə salınıb.</span>"
     },
     "arc.meta.title": {
       "en": "Murshid for Arc users — Spaces, Command Bar &amp; Boosts, open source",

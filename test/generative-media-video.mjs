@@ -1034,6 +1034,51 @@ for (const build of ['chrome', 'firefox']) {
     assert.deepEqual([...polls.values()], [5, 5], 'five reads of the request, then five of its retry');
   });
 
+  test(`${build}: OpenRouter, Comfy Router and Atlas Cloud clips survive passing failures of their reads too`, async () => {
+    const mp4 = body => new Response(body, { headers: { 'Content-Type': 'video/mp4' } });
+    const atlas = { calls: { submits: [] }, fetchImpl: async (url, init = {}) => {
+      if (init.method === 'POST') return json({ data: { id: `job-${atlas.calls.submits.push(JSON.parse(init.body)) - 1}` } });
+      if (url.startsWith('https://cdn.atlas.example/')) return mp4(fixtures['h264-aac-1']);
+      return url.includes('/prediction/') ? json({ data: { status: 'completed', outputs: ['https://cdn.atlas.example/clip.mp4'] } }) : json({}, 404);
+    } };
+    // Each provider with its settings, then the addresses of a job's status and
+    // result; Atlas Cloud's status carries the result.
+    for (const [api, settings, status, result] of [
+      [videoApi({ entry: grok }), config, /\/videos\/job-(\d+)$/, /\/videos\/job-(\d+)\/content/],
+      [comfyRouterApi({ model: rayTwo.id, schema: rayTwo.schema }), { provider: 'comfyrouter', apiKey: 'comfy-key', videoModel: rayTwo.id }, /\/req-(\d+)\/status$/, /\/req-(\d+)$/],
+      [atlas, { provider: 'atlascloud', apiKey: 'atlas-key' }, /\/prediction\/job-(\d+)$/, /$^/],
+    ]) {
+      const { submits, cancels = [] } = api.calls;
+      const run = answer => media.runMediaGeneration({ prompt: 'Story', video: { scenes: scenes(3, 5), estimated_duration: 15 }, config: settings,
+        pollIntervalMs: 1, retryDelayMs: 1, fetchImpl: async (url, init = {}) => answer(url) ?? api.fetchImpl(url, init) });
+      const failed = new Set();
+      const first = key => !failed.has(key) && !!failed.add(key);
+      const made = await run(url => {
+        if (status.exec(url)?.[1] === '0' && first('status')) return json({ message: 'Bad gateway' }, 503);
+        if (status.exec(url)?.[1] === '1' && first('network')) throw new TypeError('Failed to fetch');
+        if (result.exec(url)?.[1] !== '2') return undefined;
+        if (first('result')) return json({ message: 'Bad gateway' }, 502);
+        // The next answer breaks off while it is read.
+        return first('body') ? mp4(new ReadableStream({ start: stream => stream.error(new TypeError('network error')) })) : undefined;
+      });
+      assert.equal(made.clips.length, 3);
+      assert.equal(submits.length, 3, `${settings.provider}: no clip is generated again`);
+      assert.deepEqual(cancels, [], 'no running request is given up');
+      assert.equal(failed.size, api === atlas ? 2 : 4, 'every failure happened');
+      // A refused read ends the clip at once; one that keeps failing does after five, and the clip's one retry follows.
+      for (const [code, reads] of [[403, [1]], [503, [5, 5]]]) {
+        const polls = new Map();
+        await assert.rejects(run(url => {
+          const job = status.exec(url)?.[1];
+          if (!job || !submits[job].prompt.endsWith('Scene idea 1')) return undefined;
+          polls.set(job, (polls.get(job) || 0) + 1);
+          return json({ message: 'Not now' }, code);
+        }), new RegExp(`^Error: Clip 1 of 3 failed: .* status failed \\(HTTP ${code}\\)`));
+        assert.deepEqual([...polls.values()], reads, `${settings.provider}: reads after HTTP ${code}`);
+      }
+    }
+  });
+
   test(`${build}: a failed video keeps its finished clips, and the retry generates only the rest`, async () => {
     // fal.ai reports a scene the model refuses when its result is read.
     const refusing = api => async (url, init = {}) => {

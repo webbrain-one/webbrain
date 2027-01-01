@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "WebBrain",
-  "version": "58.3.0",
+  "version": "58.4.3",
   "description": "Open-source AI browser agent — chat with pages, automate tasks, multi-provider LLM support.",
   "permissions": [
     "activeTab",
@@ -158,6 +158,7 @@
   },
   "web_accessible_resources": [
     "icons/icon128.png",
+    "icons/providers/*",
     "src/content/autoconsent-runtime.js",
     "vendor/autoconsent/autoconsent.esm.js",
     "vendor/pdfjs/index.mjs",

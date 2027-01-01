@@ -43,6 +43,10 @@
       "en": "Docs",
       "ka": "დოკუმენტაცია"
     },
+    "nav.os": {
+      "en": "Murshid OS",
+      "ka": "Murshid OS"
+    },
     "nav.github": {
       "en": "Murshid on GitHub",
       "ka": "Murshid GitHub-ზე"
@@ -471,6 +475,10 @@
       "en": "For Arc users",
       "ka": "Arc-ის მომხმარებლებისთვის"
     },
+    "footer.os": {
+      "en": "Murshid OS",
+      "ka": "Murshid OS"
+    },
     "footer.docs": {
       "en": "Docs &amp; MCP",
       "ka": "დოკუმენტაცია &amp; MCP"
@@ -480,8 +488,8 @@
       "ka": "კონფიდენციალურობა"
     },
     "footer.credits": {
-      "en": "GPL-3.0-or-later · Fonts under the SIL Open Font License · <span>Pictures after public-domain works: Osman Hamdi Bey's <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) and <i>Public Scribe</i> (1910); a Mevlevi dervish of the Vanmour series (1700–37); and photographs of Mevlevi dervishes in Constantinople, about 1870–1910, one by Sébah &amp; Joaillier. The dervish and the photographs are in the Rijksmuseum. Privacy illustration: AI-stylized after <i>Dame Turque</i>, via Open Culture.</span>",
-      "ka": "GPL-3.0-or-later · შრიფტები SIL Open Font License-ით · <span>სურათები საზოგადოების საკუთრებაში არსებული ნამუშევრების მიხედვით: Osman Hamdi Bey-ის <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) და <i>Public Scribe</i> (1910); მევლველი დერვიში Vanmour-ის სერიიდან (1700–37); და მევლველი დერვიშების ფოტოგრაფიები კონსტანტინოპოლში, დაახლოებით 1870–1910, ერთი Sébah &amp; Joaillier-ის. დერვიში და ფოტოგრაფიები Rijksmuseum-შია. კონფიდენციალურობის ილუსტრაცია: AI-სტილიზებული <i>Dame Turque</i>-ის მიხედვით, Open Culture-ის საშუალებით.</span>"
+      "en": "GPL-3.0-or-later · Fonts under the SIL Open Font License · <span>Pictures after public-domain works: Osman Hamdi Bey's <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) and <i>Public Scribe</i> (1910); a Mevlevi dervish of the Vanmour series (1700–37); and photographs of Mevlevi dervishes in Constantinople, about 1870–1910, one by Sébah &amp; Joaillier. The dervish and the photographs are in the Rijksmuseum. Privacy illustration: Osman Hamdi Bey's <i>Young Woman Reading</i>, via Artvee.</span>",
+      "ka": "GPL-3.0-or-later · შრიფტები SIL Open Font License-ით · <span>სურათები საზოგადოების საკუთრებაში არსებული ნამუშევრების მიხედვით: Osman Hamdi Bey-ის <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) და <i>Public Scribe</i> (1910); მევლველი დერვიში Vanmour-ის სერიიდან (1700–37); და მევლველი დერვიშების ფოტოგრაფიები კონსტანტინოპოლში, დაახლოებით 1870–1910, ერთი Sébah &amp; Joaillier-ის. დერვიში და ფოტოგრაფიები Rijksmuseum-შია. კონფიდენციალურობის ილუსტრაცია: <i>Young Woman Reading</i> · Artvee</span>"
     },
     "arc.meta.title": {
       "en": "Murshid for Arc users — Spaces, Command Bar &amp; Boosts, open source",

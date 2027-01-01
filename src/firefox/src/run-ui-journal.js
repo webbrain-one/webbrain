@@ -1,4 +1,5 @@
-import { openAlexReferences } from './network/literature-records.js';
+import { literatureReferences } from './network/literature-records.js';
+import { validatedEvidencePages } from './agent/paper-evidence.js';
 
 export const RUN_UI_EVENT_LIMIT = 256;
 export const RUN_UI_TEXT_DELTA_PERSIST_DELAY_MS = 200;
@@ -134,13 +135,15 @@ export function compactRunUiData(type, data) {
       && data.result?.success === true && Number.isSafeInteger(data.result.totalPages)
       && Number.isSafeInteger(data.evidencePage) && data.evidencePage > 0 && data.evidencePage <= data.result.totalPages;
     const result = compactRunUiToolResult(data.result, data.name);
-    if (located) result.totalPages = data.result.totalPages;
-    const references = data.name === 'fetch_url' ? openAlexReferences(data.result, data.openAlex) : [];
+    const evidencePages = validatedEvidencePages(data);
+    if (located || evidencePages.length) result.totalPages = data.result.totalPages;
+    const references = data.name === 'fetch_url' ? literatureReferences(data) : {};
     return {
       name: data.name,
       ...(data.parallel === true && data.callId ? { parallel: true, callId: data.callId } : {}),
       ...(located ? { evidencePage: data.evidencePage } : {}),
-      ...(references.length ? { openAlex: references } : {}),
+      ...(evidencePages.length ? { evidencePages } : {}),
+      ...references,
       result,
     };
   }

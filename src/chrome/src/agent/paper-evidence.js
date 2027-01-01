@@ -98,6 +98,22 @@ function findClaim(pages, focus) {
   return best;
 }
 
+// A prose passage can mention several papers. Highlight only an unambiguous
+// sentence containing the chosen citation, leaving the wider context intact.
+function citedSentence(claim) {
+  if (claim.header || typeof Intl.Segmenter !== 'function') return '';
+  const marker = '[' + claim.number + ']';
+  const text = claim.row.text;
+  if (text.indexOf(marker) !== text.lastIndexOf(marker)) return '';
+  const sentences = new Intl.Segmenter(undefined, { granularity: 'sentence' });
+  for (const { segment } of sentences.segment(text)) {
+    if (!segment.includes(marker)) continue;
+    if (segment.length > 500 || segment.match(BRACKET)?.length !== 1) return '';
+    return segment.trim();
+  }
+  return '';
+}
+
 function benchmarkScope(page, claim) {
   const method = claim.row.text.match(/^([\p{L}][\p{L}\d.+-]*)\s+\[/u)?.[1];
   const header = claim.header.text;
@@ -207,16 +223,36 @@ function possibleDiscrepancies(excerpts) {
   return pairs;
 }
 
+const SUMMARY_SECTIONS = [
+  ['abstract', /\babstract\b/i, 0, 1000],
+  ['method', /\b(?:methods?|model architecture|methodology|approach)\s+[A-Z]/i, 40, 700],
+  ['results table', /\btable\s+\d+[.:]\s(?=.{0,800}\d+\.\d+\s+\d+\.\d+)/i, 50, 1200],
+  ['results prose', /\b(?:results|experiments)\s+\d+/i, 80, 1400],
+  ['discussion', /\b(?:limitations?|drawbacks?|disadvantages?|could be restricted|we leave|we plan to investigate)\b/i, 320, 570],
+  ['conclusion', /\bconclusions?\s+/i, 50, 800],
+];
+
+// Keep only locations measured by the reader. These events can be replayed
+// and compacted again, so never retain the excerpt text or an arbitrary label.
+export function validatedEvidencePages(data) {
+  const { name, result, evidencePages } = data || {};
+  if ((name !== 'read_pdf' && name !== 'read_page') || result?.success !== true
+      || result.error || Number(result.status) >= 400 || !Number.isSafeInteger(result.totalPages)
+      || !Array.isArray(evidencePages)) return [];
+  const pages = [];
+  for (const entry of evidencePages.slice(0, SUMMARY_SECTIONS.length)) {
+    const { page, label } = entry || {};
+    if (!Number.isSafeInteger(page) || page < 1 || page > result.totalPages
+        || !SUMMARY_SECTIONS.some(([kind]) => kind === label)
+        || pages.some(p => p.label === label)) continue;
+    pages.push({ page, label });
+  }
+  return pages;
+}
+
 function summaryPassages(pages) {
   const result = [];
-  for (const [label, pattern, before, after] of [
-    ['abstract', /\babstract\b/i, 0, 1000],
-    ['method', /\b(?:methods?|model architecture|methodology|approach)\s+[A-Z]/i, 40, 700],
-    ['results table', /\btable\s+\d+[.:]\s(?=.{0,800}\d+\.\d+\s+\d+\.\d+)/i, 50, 1200],
-    ['results prose', /\b(?:results|experiments)\s+\d+/i, 80, 1400],
-    ['discussion', /\b(?:limitations?|drawbacks?|disadvantages?|could be restricted|we leave|we plan to investigate)\b/i, 320, 570],
-    ['conclusion', /\bconclusions?\s+/i, 50, 800],
-  ]) {
+  for (const [label, pattern, before, after] of SUMMARY_SECTIONS) {
     const page = pages.find(p => pattern.test(p.text));
     if (page) result.push({ label, ...passage(page, page.text.search(pattern), before, after) });
   }
@@ -249,7 +285,10 @@ export function createPaperReader(url, action) {
       const source = !!claim;
       const pdf = source ? 'https://arxiv.org/pdf/' + claim.reference.id : primary;
       const view = {
-        success: true, url: pdf, totalPages: raw.totalPages, access: 'PDF excerpts only',
+        success: true, url: pdf, access: 'partial (PDF excerpts only)',
+        // A summary covers selected passages even if the reader scanned all
+        // pages. Keep the document length on the raw result for UI validation.
+        ...(verify ? { totalPages: raw.totalPages } : {}),
         identity: passage(pages[0], 0, 0, 450),
       };
       if (raw.hasMore) {
@@ -267,6 +306,11 @@ export function createPaperReader(url, action) {
           delete view.possibleDiscrepancies;
           pairs.pop();
         }
+        // A first-to-last range would imply coverage of pages we skipped.
+        // Give the model a literal citation without displacing any evidence.
+        const locations = view.excerpts.map(e => e.label + ' p. ' + e.page);
+        view.sourceLine = pdf + ' — ' + view.access + ', ' + locations.join(', ');
+        if (JSON.stringify(view).length > MAX_PROJECTION_CHARS) delete view.sourceLine;
       } else if (!source) {
         claim = findClaim(pages, focus);
         if (!claim) return raw;
@@ -299,6 +343,13 @@ export function createPaperReader(url, action) {
           .map(p => ({ ...p, pageUrl: pdf + '#page=' + p.page }));
         if (!view.candidatePassages.length) return raw;
         view.currentPaper = { url: primary, bibliographyPage: claim.reference.page, tableHeading: claim.columns, claimContext: claim.row };
+      }
+      if (verify && !focus) {
+        const sentence = citedSentence(claim);
+        if (sentence) {
+          view.citedSentence = sentence;
+          if (JSON.stringify(view).length > MAX_PROJECTION_CHARS) delete view.citedSentence;
+        }
       }
       if (JSON.stringify(view).length > MAX_PROJECTION_CHARS) return raw;
       this.ready = !verify || source;

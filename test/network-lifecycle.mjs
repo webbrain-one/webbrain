@@ -143,6 +143,61 @@ for (const { browser, network, lifecycle, providers, bedrock } of suites) {
     assert.equal(source.response.body.locked, false);
   });
 
+  // Hand-written legacy bytes: TextEncoder only writes UTF-8.
+  const arabic = [0xe3, 0xd1, 0xcd, 0xc8, 0xc7]; // windows-1256, مرحبا
+  const russian = [0xcf, 0xf0, 0xe8, 0xe2, 0xe5, 0xf2]; // windows-1251, Привет
+  const japanese = [0x93, 0xfa, 0x96, 0x7b, 0x8c, 0xea]; // Shift_JIS, 日本語
+  const iso2022 = [0x1b, 0x24, 0x42, 0x46, 0x7c, 0x4b, 0x5c, 0x1b, 0x28, 0x42]; // ISO-2022-JP, 日本
+  const utf8 = [...encoder.encode('مرحبا')];
+  const page = (declaration, bytes) => [...encoder.encode(`${declaration}<p>`), ...bytes, ...encoder.encode('</p>')];
+  for (const [name, contentType, bytes, expected] of [
+    ['Content-Type charset', 'text/html; charset=windows-1256', page('', arabic), 'مرحبا'],
+    ['quoted Content-Type charset', 'text/html; Charset="Shift_JIS"', page('', japanese), '日本語'],
+    ['meta charset', 'text/html', page('<meta charset="windows-1251">', russian), 'Привет'],
+    ['meta http-equiv', 'text/html', page('<meta http-equiv="Content-Type" content="text/html; charset=windows-1256">', arabic), 'مرحبا'],
+    ['meta after the first 1024 bytes', 'text/html', page(`<!--${' '.repeat(2000)}--><meta charset=windows-1256>`, arabic), 'مرحبا'],
+    ['XML declaration', 'application/rss+xml', page('<?xml version="1.0" encoding="windows-1251"?>', russian), 'Привет'],
+    ['charset of ASCII bytes', 'text/html; charset=iso-2022-jp', page('', iso2022), '日本'],
+    ['plain text', 'text/plain; charset=windows-1251', russian, 'Привет'],
+    ['JSON', 'application/json; charset=windows-1251', [0x22, ...russian, 0x22], 'Привет'],
+    ['UTF-16 byte order mark', 'text/plain', [0xff, 0xfe, 0x2d, 0x06, 0x31, 0x06], 'حر'],
+    ['header before meta', 'text/html; charset=windows-1251', page('<meta charset="windows-1256">', russian), 'Привет'],
+    ['unknown header label', 'text/html; charset=none', page('<meta charset="windows-1256">', arabic), 'مرحبا'],
+    ['UTF-8 declared as something else', 'text/html; charset=iso-8859-1', page('<meta charset="gbk">', utf8), 'مرحبا'],
+    ['UTF-8 with a stale UTF-16 meta', 'text/html', page('<meta charset="utf-16">', utf8), 'مرحبا'],
+    ['UTF-8 with a byte order mark', 'text/html; charset=windows-1256', [0xef, 0xbb, 0xbf, ...page('', utf8)], 'مرحبا'],
+    ['no declaration', 'text/html', page('', russian), '\ufffd'],
+  ]) {
+    test(`${browser}: fetch_url and read_page_source decode by charset: ${name}`, async () => {
+      // One byte per chunk, so every multi-byte character is split.
+      const respond = () => new Response(new ReadableStream({
+        start(controller) {
+          for (const byte of bytes) controller.enqueue(Uint8Array.of(byte));
+          controller.close();
+        },
+      }), { headers: { 'content-type': contentType } });
+      globalThis.fetch = async () => respond();
+      const read = await network.fetchUrl('https://public.example/page');
+      assert.equal(read.success, true);
+      assert.ok((read.text ?? read.json).includes(expected), read.text ?? read.json);
+      const source = await network.readPageSource('https://public.example/page');
+      assert.ok(source.text.includes(expected), source.text);
+    });
+  }
+
+  test(`${browser}: provider responses stay UTF-8 whatever they declare`, async () => {
+    const response = new Response(Uint8Array.from(russian), { headers: { 'content-type': 'text/plain; charset=windows-1251' } });
+    const { text } = await lifecycle.readResponseText(response);
+    assert.equal(text, new TextDecoder().decode(Uint8Array.from(russian)));
+  });
+
+  test(`${browser}: a legacy character cut at the end of a byte window is left out`, () => {
+    const bytes = Uint8Array.from(page('<meta charset="shift_jis">', japanese)).subarray(0, -5);
+    assert.ok(lifecycle.decodeDocumentText(bytes, 'text/html', { stream: true }).endsWith('<p>日本'));
+    const cutUtf8 = Uint8Array.from(utf8).subarray(0, -1);
+    assert.equal(lifecycle.decodeDocumentText(cutUtf8, 'text/plain; charset=windows-1256', { stream: true }), 'مرحب');
+  });
+
   test(`${browser}: fetch_url rejects an oversized body before formatting`, async () => {
     const source = openResponse('x'.repeat(8 * 1024 * 1024 + 1), 'application/json');
     globalThis.fetch = async () => source.response;

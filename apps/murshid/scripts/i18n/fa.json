@@ -44,6 +44,10 @@
       "en": "Docs",
       "fa": "مستندات"
     },
+    "nav.os": {
+      "en": "Murshid OS",
+      "fa": "Murshid OS"
+    },
     "nav.github": {
       "en": "Murshid on GitHub",
       "fa": "Murshid در GitHub"
@@ -472,6 +476,10 @@
       "en": "For Arc users",
       "fa": "برای کاربران <span lang=\"en\">Arc</span>"
     },
+    "footer.os": {
+      "en": "Murshid OS",
+      "fa": "Murshid OS"
+    },
     "footer.docs": {
       "en": "Docs &amp; MCP",
       "fa": "مستندات و <span lang=\"en\">MCP</span>"
@@ -481,8 +489,8 @@
       "fa": "حریم خصوصی"
     },
     "footer.credits": {
-      "en": "GPL-3.0-or-later · Fonts under the SIL Open Font License · <span>Pictures after public-domain works: Osman Hamdi Bey's <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) and <i>Public Scribe</i> (1910); a Mevlevi dervish of the Vanmour series (1700–37); and photographs of Mevlevi dervishes in Constantinople, about 1870–1910, one by Sébah &amp; Joaillier. The dervish and the photographs are in the Rijksmuseum. Privacy illustration: AI-stylized after <i>Dame Turque</i>, via Open Culture.</span>",
-      "fa": "<bdi>GPL-3.0-or-later</bdi> · قلم‌ها تحت مجوز SIL Open Font License · <span>تصاویر بر اساس آثاری در مالکیت عمومی: نقاشی‌های عثمان حمدی بیگ، <i>عالم دینی</i> (۱۹۰۲)، <i>مربی لاک‌پشت‌ها</i> (۱۹۰۶) و <i>عریضه‌نویس</i> (۱۹۱۰)؛ درویشی مولوی از مجموعهٔ وانمور (۱۷۰۰–۱۷۳۷)؛ و عکس‌هایی از درویشان مولوی در قسطنطنیه، حدود ۱۸۷۰–۱۹۱۰، که یکی از آن‌ها کار Sébah &amp; Joaillier است. درویش و عکس‌ها در Rijksmuseum نگهداری می‌شوند. تصویر حریم خصوصی: بازپردازی‌شده با هوش مصنوعی از روی <i>Dame Turque</i>، از طریق Open Culture.</span>"
+      "en": "GPL-3.0-or-later · Fonts under the SIL Open Font License · <span>Pictures after public-domain works: Osman Hamdi Bey's <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) and <i>Public Scribe</i> (1910); a Mevlevi dervish of the Vanmour series (1700–37); and photographs of Mevlevi dervishes in Constantinople, about 1870–1910, one by Sébah &amp; Joaillier. The dervish and the photographs are in the Rijksmuseum. Privacy illustration: Osman Hamdi Bey's <i>Young Woman Reading</i>, via Artvee.</span>",
+      "fa": "<bdi>GPL-3.0-or-later</bdi> · قلم‌ها تحت مجوز SIL Open Font License · <span>تصاویر بر اساس آثاری در مالکیت عمومی: نقاشی‌های عثمان حمدی بیگ، <i>عالم دینی</i> (۱۹۰۲)، <i>مربی لاک‌پشت‌ها</i> (۱۹۰۶) و <i>عریضه‌نویس</i> (۱۹۱۰)؛ درویشی مولوی از مجموعهٔ وانمور (۱۷۰۰–۱۷۳۷)؛ و عکس‌هایی از درویشان مولوی در قسطنطنیه، حدود ۱۸۷۰–۱۹۱۰، که یکی از آن‌ها کار Sébah &amp; Joaillier است. درویش و عکس‌ها در Rijksmuseum نگهداری می‌شوند. تصویر حریم خصوصی: <i>Young Woman Reading</i> · Artvee</span>"
     },
     "arc.meta.title": {
       "en": "Murshid for Arc users — Spaces, Command Bar &amp; Boosts, open source",

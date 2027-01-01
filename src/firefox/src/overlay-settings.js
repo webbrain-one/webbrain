@@ -2,6 +2,7 @@ import { PERMISSION_GATE_SESSION_OFF_KEY } from './agent/permission-gate.js';
 import { visionProviderKind } from './providers/vision-capabilities.js';
 import { baseModelNameSniffedVision, isOpenRouterLingVisionModel } from './providers/provider-compatibility.js';
 import { DEFAULT_MODE, THEME_MODES } from './ui/theme.js';
+import { providerIconFile } from './ui/provider-icons.js';
 
 const BLUR_LEVELS = ['off', 'light', 'medium'];
 const PREFERENCES = ['verboseMode', 'profileEnabled', 'inPageOverlayBlur', 'themeMode', 'askBeforeConsequentialActions'];
@@ -9,16 +10,22 @@ const invalid = () => ({ ok: false, error: 'Invalid settings change.' });
 
 // Match the panel's provider picker. Each configured copy has its own runtime
 // ID even when several entries use the same underlying model or provider.
+// The logo belongs to the provider definition a copy was made from, the same
+// rule providerDefinitionId() uses in Settings.
+function providerBrandId(id, config) {
+  return String(config?.sourceProviderId || config?.duplicateOf || id || '');
+}
+
 function modelOptions(providers) {
   const models = [
-    { id: 'webbrain_cloud', label: 'Compass Light', model: '' },
-    { id: 'webbrain_cloud_max', label: 'Compass', model: '' },
+    { id: 'webbrain_cloud', label: 'Compass Light', model: '', icon: providerIconFile('webbrain_cloud') },
+    { id: 'webbrain_cloud_max', label: 'Compass', model: '', icon: providerIconFile('webbrain_cloud_max') },
   ];
   for (const [id, config] of Object.entries(providers)) {
     if (id === 'webbrain_cloud' || id === 'webbrain_cloud_max' || config?.configured !== true) continue;
     const label = typeof config.label === 'string' ? config.label.trim() : '';
     const model = typeof config.model === 'string' ? config.model.trim() : '';
-    models.push({ id, label: label || id, model });
+    models.push({ id, label: label || id, model, icon: providerIconFile(providerBrandId(id, config)) });
   }
   return models;
 }

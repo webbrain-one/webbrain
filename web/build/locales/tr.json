@@ -337,6 +337,8 @@
   "faq.category.models": "Modeller ve yerel kurulum",
   "faq.category.browsers": "Tarayıcılar ve günlük kullanım",
   "faq.category.safety": "Güvenlik ve gizlilik",
+  "faq.why_install_webbrain.q": "ChatGPT zaten tarayıcıda iş yapabiliyorsa neden WebBrain kurayım?",
+  "faq.why_install_webbrain.a_html": "WebBrain, oturum açtığınız sekmelerde çalışır. Örneğin, bir e-postayı okurken yan panelden önerilen toplantı saatlerini takviminizle karşılaştırmasını ve bir yanıt taslağı hazırlamasını isteyebilirsiniz. Adımları izleyebilir, WebBrain’i dilediğiniz an durdurabilir ve taslağı aynı yazışmada gözden geçirip kendiniz gönderebilirsiniz. <a href=\"/blog/tr/why-install-webbrain-if-you-use-chatgpt\">Örneği inceleyin</a>",
   "faq.alt_claude.q": "WebBrain, Claude'un tarayıcı eklentisine ücretsiz bir alternatif mi?",
   "faq.alt_claude.a_html": "Evet. WebBrain benzer AI tarayıcı ajan yetenekleri sunar — sayfa okuma, veri çıkarma, düğmelere tıklama, form doldurma ve çok adımlı iş akışlarını otomatikleştirme. Claude Pro aboneliği gerektiren ve yalnızca Anthropic modelleriyle çalışan tescilli Claude eklentisinin aksine WebBrain tamamen ücretsiz, açık kaynaklı (GPL-3.0-or-later lisansı) ve makinende tamamen çalışan yerel modeller de dahil olmak üzere birden çok LLM sağlayıcısını destekler.",
   "faq.cloud_subscription.q": "WebBrain Compass aboneliği ne kadar?",

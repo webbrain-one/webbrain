@@ -1,4 +1,5 @@
 import { formatBibliography, selectionSourceUrl } from './saved-selections.js';
+import { validatedEvidencePages } from '../agent/paper-evidence.js';
 
 // The model reports what the evidence means. This independent list only
 // records public links from successful reads, never links found in prose.
@@ -83,16 +84,19 @@ export function recordResearchRead(state, event, data, literature = false) {
   if (event !== 'tool_result') return;
   const row = researchSource(data.result, state.pending.get(id), data.name);
   state.pending.delete(id);
+  const crossref = Array.isArray(data.crossref);
+  const records = crossref ? data.crossref : data.openAlex;
   if (literature && data.name === 'fetch_url' && data.result?.success === true && !data.result.error
-      && Array.isArray(data.openAlex)) {
+      && (data.result.status == null || data.result.status === 200) && Array.isArray(records)) {
     const added = [];
-    for (const work of data.openAlex.slice(0, 10)) {
+    for (const work of records.slice(0, 10)) {
       if (state.rows.length >= 40) break;
       if (!['abstract-only', 'metadata-only'].includes(work?.access)) continue;
       const url = publicResearchUrl(work.url);
-      if (!/^https:\/\/(?:doi\.org\/10\.\d{4,9}\/[-._;()/:a-z0-9]+|openalex\.org\/W\d+)$/i.test(url)
+      if (crossref && (work.access !== 'metadata-only' || url !== work.url || !url.startsWith('https://doi.org/'))) continue;
+      if (!/^https:\/\/(?:doi\.org\/10\.\d{4,9}\/[-._;()/:a-z0-9]{1,256}|openalex\.org\/W\d+)$/i.test(url)
           || state.rows.some(item => item.url.toLowerCase() === url.toLowerCase())) continue;
-      const reference = { url, title: work.title, access: work.access };
+      const reference = { url, title: work.title, access: work.access, ...(crossref ? { index: 'Crossref' } : {}) };
       state.rows.push(reference);
       added.push(reference);
     }
@@ -102,10 +106,12 @@ export function recordResearchRead(state, event, data, literature = false) {
   const page = data.evidencePage;
   const located = (data.name === 'read_pdf' || data.name === 'read_page')
     && Number.isInteger(page) && page >= 1 && page <= data.result.totalPages;
+  const evidencePages = literature ? [] : validatedEvidencePages(data);
   const existing = state.rows.find(item => !item.access && item.url.split('#')[0] === row.url);
-  if (existing && (!located || existing.url.includes('#'))) return;
+  if (existing && (existing.url.includes('#') || existing.evidencePages || (!located && !evidencePages.length))) return;
   if (!existing && state.rows.length >= 40) return;
-  if (located) row.url += '#page=' + page;
+  if (evidencePages.length) (existing || row).evidencePages = evidencePages;
+  else if (located) row.url += '#page=' + page;
   if (existing) existing.url = row.url;
   else state.rows.push(row);
   return [existing || row];
@@ -121,13 +127,36 @@ export function trackResearchRead(assistant, event, data, t) {
   for (const row of rows) appendResearchSource(content, row, t);
 }
 
+// Keep page jumps visible outside the collapsible bibliography, which should
+// still copy just one entry per paper even when several excerpts share a page.
+function appendExcerptLinks(details, row) {
+  const pages = new Map();
+  for (const { page, label } of row.evidencePages) {
+    if (!pages.has(page)) pages.set(page, []);
+    pages.get(page).push(label);
+  }
+  const line = document.createElement('div');
+  line.className = 'research-sources paper-excerpts';
+  line.textContent = 'PDF excerpts';
+  for (const [page, labels] of pages) {
+    const link = document.createElement('a');
+    link.href = row.url + '#page=' + page;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = labels.join(', ') + ' p. ' + page;
+    line.append(' · ', link);
+  }
+  details.before(line);
+}
+
 function appendResearchSource(content, row, t) {
-  const kind = row.access ? '.openalex' : ':not(.openalex)';
+  const index = row.access ? (row.index === 'Crossref' ? 'Crossref' : 'OpenAlex') : '';
+  const kind = index ? '.' + index.toLowerCase() : ':not(.openalex,.crossref)';
   let details = content.querySelector('details.research-sources' + kind);
   if (!details) {
     details = document.createElement('details');
     details.className = 'research-sources';
-    if (row.access) details.classList.add('openalex');
+    if (index) details.classList.add(index.toLowerCase());
     details.append(document.createElement('summary'), document.createElement('ol'));
     for (const style of ['markdown', 'bibtex']) {
       const button = document.createElement('button');
@@ -143,6 +172,9 @@ function appendResearchSource(content, row, t) {
   const existing = [...list.querySelectorAll('a')].find(a => a.href.split('#')[0] === href.split('#')[0]);
   if (existing?.hash) return;
   if (!existing && list.childElementCount >= 40) return;
+  if (row.evidencePages && ![...content.querySelectorAll('.paper-excerpts a')].some(a => a.href.split('#')[0] === href)) {
+    appendExcerptLinks(details, row);
+  }
   if (existing) {
     existing.href = href;
     existing.textContent = href.replace(/^https?:\/\//, '');
@@ -160,7 +192,7 @@ function appendResearchSource(content, row, t) {
   item.append(link);
   if (row.access) item.append(' (' + row.access + ')');
   list.append(item);
-  const label = row.access ? 'OpenAlex' : t('sp.research.sources');
+  const label = index || t('sp.research.sources');
   details.querySelector('summary').textContent = label + ' (' + list.childElementCount + ')';
 }
 

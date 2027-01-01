@@ -241,9 +241,21 @@
       testing: "Deciding…",
       testResult: "Answer {choice} with {p}% confidence in {ms} ms.",
       settings: "Settings",
+      advanced: "Advanced",
+      installHermes: "Install Hermes…",
+      installHermesHint: "Follow the installation guide to see your local Hermes agents in the tray menu.",
       showAllUsage: "Show all model usage on the main panel",
       startLogin: "Start at login",
       language: "Language",
+      ideTitle: "Developer IDE",
+      ideEnable: "Enable Pi Web",
+      ideSetup: "Installs Pi Web for your account (about 600 MB) and adds it to the tray menu. Companion downloads a private copy of Node.js and npm if needed.",
+      ideModels: "Models sync automatically under the WebBrain Companion provider. New chats use Compass by default when available.",
+      ideAccess: "A separate profile keeps your personal Pi settings and sessions unchanged. The agent can read and edit files and run commands. Other apps on this computer can reach Pi Web while it runs.",
+      ideTray: "Open Developer IDE from the tray menu. Turning it off keeps Pi Web installed and preserves its profile and sessions.",
+      ideStarting: "Starting Pi Web…",
+      ideOpen: "Open in browser",
+      ideError: "Pi Web is unavailable.",
       compassServeTitle: "WebBrain Compass",
       compassServe: "Serve WebBrain Compass to apps on this computer",
       compassServeHelp: "Adds compass and compass-max to the local endpoint, so a coding agent can use your weekly allowance. This computer only.",
@@ -280,6 +292,24 @@
       updPage: "Download page",
       quit: "Quit WebBrain Companion",
       quitConfirm: "WebBrain loses access to your subscriptions until you open the companion again.",
+      trayInstall: "GNOME needs AppIndicator to show the Companion menu. GNOME will ask you to confirm the installation.",
+      trayEnable: "AppIndicator is installed but inactive. Enable it to show the Companion menu in GNOME.",
+      trayUnzip: "Installation failed. Install the unzip package with your system software manager, then try again.",
+      trayManual: "GNOME isn’t showing the tray. Check AppIndicator in Extensions. You can always reopen Companion from your apps.",
+      trayExtension: "AppIndicator on GNOME Extensions",
+      trayInstallBtn: "Install AppIndicator",
+      trayEnableBtn: "Enable AppIndicator",
+      trayCheck: "Check again",
+      trayWaiting: "Waiting for GNOME…",
+      trayReady: "The Companion menu is available.",
+      agentTitle: "Create a Hermes agent",
+      agentHint: "Uses your current Hermes sign-in. Start with a lowercase letter or number. You can also use - and _.",
+      agentName: "Agent name",
+      agentCreate: "Create agent",
+      agentBusy: "Creating agent…",
+      agentFailed: "Couldn’t create this agent. Check the name and your Hermes installation.",
+      agentCreated: "Agent created. The tray menu will update automatically.",
+      ideLinux: "Open Pi Web from the tray menu. Turning it off keeps Pi Web installed and preserves its profile and sessions.",
       trayHidden: "macOS is hiding the WebBrain Companion icon because the menu bar is full. You can always come back here by opening WebBrain Companion again. To make room, hide menu bar icons you don't use in System Settings, Menu Bar.",
       translocated: "WebBrain Companion is running from a temporary copy that macOS made because the app wasn't moved to Applications. Quit it, move it to your Applications folder and open it from there; starting at login needs that.",
       pickTitle: "Add a subscription",
@@ -535,9 +565,21 @@
       testing: "Karar veriliyor…",
       testResult: "Yanıt {choice}, %{p} güvenle, {ms} ms.",
       settings: "Ayarlar",
+      advanced: "Gelişmiş",
+      installHermes: "Hermes’i kur…",
+      installHermesHint: "Yerel botlarınızı menüde görmek için Hermes kurulum kılavuzunu izleyin.",
       showAllUsage: "Ana panelde tüm model kullanımlarını göster",
       startLogin: "Oturum açılınca başlat",
       language: "Dil",
+      ideTitle: "Developer IDE",
+      ideEnable: "Pi Web’i etkinleştir",
+      ideSetup: "Pi Web bu hesaba kurulur (yaklaşık 600 MB) ve sistem tepsisi menüsüne eklenir. Gerekirse Companion kendi Node.js ve npm kopyasını indirir.",
+      ideModels: "Modeller WebBrain Companion sağlayıcısı altında otomatik olarak eşitlenir. Compass kullanılabiliyorsa yeni sohbetlerde varsayılan model olur.",
+      ideAccess: "Pi Web ayrı bir profil kullanır. Kişisel Pi ayarların ve oturumların değişmez. Ajan dosyaları okuyup düzenleyebilir ve komut çalıştırabilir. Pi Web açıkken bu bilgisayardaki diğer uygulamalar da ona erişebilir.",
+      ideTray: "Developer IDE’yi sistem tepsisi menüsünden açabilirsin. Bu ayarı kapattığında Pi Web kurulu kalır, profili ve oturumları korunur.",
+      ideStarting: "Pi Web başlatılıyor…",
+      ideOpen: "Tarayıcıda aç",
+      ideError: "Pi Web kullanılamıyor.",
       compassServeTitle: "WebBrain Compass",
       compassServe: "WebBrain Compass'ı bu bilgisayardaki uygulamalara sun",
       compassServeHelp: "Yerel uç noktaya compass ve compass-max ekler; bir kodlama ajanı haftalık kotanı kullanabilir. Yalnızca bu bilgisayar.",
@@ -574,6 +616,24 @@
       updPage: "İndirme sayfası",
       quit: "WebBrain Companion'dan çık",
       quitConfirm: "Yeniden açana kadar WebBrain aboneliklerine erişemez.",
+      trayInstall: "GNOME’da Companion menüsünü göstermek için AppIndicator gerekiyor. GNOME kurulumu onaylamanı isteyecek.",
+      trayEnable: "AppIndicator kurulu ama kapalı. GNOME’da Companion menüsünü görmek için etkinleştir.",
+      trayUnzip: "Kurulum başarısız oldu. Sisteminin paket yöneticisinden unzip paketini kurup tekrar dene.",
+      trayManual: "GNOME sistem tepsisini göstermiyor. Uzantılar’da AppIndicator’ı kontrol et. Companion’ı uygulamalardan tekrar açabilirsin.",
+      trayExtension: "GNOME Uzantıları’nda AppIndicator",
+      trayInstallBtn: "AppIndicator’ı kur",
+      trayEnableBtn: "AppIndicator’ı etkinleştir",
+      trayCheck: "Tekrar kontrol et",
+      trayWaiting: "GNOME bekleniyor…",
+      trayReady: "Companion menüsü hazır.",
+      agentTitle: "Hermes botu oluştur",
+      agentHint: "Mevcut Hermes oturumunu kullanır. Küçük harf veya rakamla başla. - ve _ kullanabilirsin.",
+      agentName: "Bot adı",
+      agentCreate: "Bot oluştur",
+      agentBusy: "Bot oluşturuluyor…",
+      agentFailed: "Bot oluşturulamadı. Adı ve Hermes kurulumunu kontrol et.",
+      agentCreated: "Bot oluşturuldu. Tepsi menüsü kendiliğinden güncellenecek.",
+      ideLinux: "Pi Web’i sistem tepsisi menüsünden açabilirsin. Kapattığında Pi Web kurulu kalır, profili ve oturumları korunur.",
       trayHidden: "Menü çubuğu dolu olduğu için macOS, WebBrain Companion simgesini gizliyor. Bu panele her zaman WebBrain Companion'ı yeniden açarak dönebilirsin. Yer açmak için kullanmadığın simgeleri Sistem Ayarları, Menü Çubuğu bölümünden gizle.",
       translocated: "WebBrain Companion, Uygulamalar klasörüne taşınmadığı için macOS'un oluşturduğu geçici bir kopyadan çalışıyor. Uygulamadan çık, Uygulamalar klasörüne taşı ve oradan aç; oturum açılınca başlatma için bu gerekli.",
       pickTitle: "Abonelik ekle",
@@ -611,6 +671,15 @@
   // Install steps, machine and runtime descriptions arrive from the companion in
   // English; Turkish gets a translation.
   const STEP_TR = [
+    [/^Developer IDE needs Node\.js 22\.19 or later and npm$/, () => "Developer IDE için Node.js 22.19 veya üzeri ve npm gerekir."],
+    [/^Could not install Pi Web$/, () => "Pi Web kurulamadı."],
+    [/^Could not sync Companion models with Pi Web$/, () => "Companion modelleri Pi Web ile eşitlenemedi."],
+    [/^Could not start Pi Web$/, () => "Pi Web başlatılamadı."],
+    [/^Could not open the browser$/, () => "Tarayıcı açılamadı."],
+    [/^Pi Web stopped unexpectedly$/, () => "Pi Web beklenmedik şekilde durdu."],
+    [/^Could not save Developer IDE settings$/, () => "Developer IDE ayarları kaydedilemedi."],
+    [/^Developer IDE is busy$/, () => "Developer IDE meşgul."],
+    [/^Enable Developer IDE first$/, () => "Önce Developer IDE’yi etkinleştir."],
     [/^Verifying (.+)$/, (m) => `${goText(m[1])} doğrulanıyor`],
     [/^(Bonsai .+) weights \((.+)\)$/, (m) => `${m[1]} ağırlıkları (${m[2]})`],
     [/^Vision projector \((.+)\)$/, (m) => `Görsel projektör (${m[1]})`],
@@ -755,6 +824,8 @@
     portDraft: null,   // a port typed in Settings but not applied yet
     welcomedLocal: false,
     compassBusy: false,
+    ideBusy: false,
+    trayState: "", trayBusy: false, agentBusy: false,
   };
 
   async function api(method, path, body) {
@@ -874,10 +945,31 @@
     </header>`;
   }
 
+  async function checkTray(action = "") {
+    if (!state?.gnome_tray || ui.trayBusy) return;
+    ui.trayBusy = true;
+    if (action) render();
+    try {
+      const result = action ? await api("POST", "/tray/gnome/" + action) : await api("GET", "/tray/gnome");
+      ui.trayState = result.state;
+      if (action && result.state === "ready") toast(t("trayReady"));
+    } catch (_) { ui.trayState = "manual"; }
+    finally { ui.trayBusy = false; render(); }
+  }
+
   function banners() {
     const list = [];
     if (state.notice) list.push(esc(state.notice));
     if (state.translocated) list.push(t("translocated"));
+    if (state.gnome_tray && ui.trayState && ui.trayState !== "ready") {
+      const manual = ui.trayState === "manual", install = ui.trayState === "install" || ui.trayState === "unzip";
+      const copy = t(ui.trayState === "unzip" ? "trayUnzip" : manual ? "trayManual" : install ? "trayInstall" : "trayEnable");
+      const label = t(manual ? "trayCheck" : install ? "trayInstallBtn" : "trayEnableBtn");
+      list.push(copy + `<span class="tray-actions">
+        <button class="btn small" data-act="tray-setup" ${ui.trayBusy ? "disabled" : ""}>${ui.trayBusy ? t("trayWaiting") : label}</button>
+        ${manual ? `<button class="btn small quiet" data-act="tray-guide">${t("trayExtension")}</button>` : ""}
+        </span>`);
+    }
     if (state.tray_hidden) list.push(t("trayHidden"));
     if (ui.portNote) list.push(esc(ui.portNote));
     return list.map((x) => `<p class="notice">${x}</p>`).join("");
@@ -1654,6 +1746,42 @@
       </div>`;
   }
 
+  function developerIDE(ide) {
+    if (!ide?.available) return "";
+    const { phase, enabled, version } = ide;
+    const status = { installing: "phase_installing", starting: "ideStarting", ready: "ready", running: "running", stopping: "stopping" }[phase];
+    const installed = ["ready", "starting", "running", "stopping"].includes(phase);
+    const canOpen = enabled && (phase === "ready" || phase === "running");
+    const button = (act, label, cls = "") => actButton(["ide-" + act, t(label), ui.ideBusy], cls);
+    return `<section id="developer-ide" aria-labelledby="ide-heading">
+      <h4 id="ide-heading">${t("ideTitle")}</h4>
+      <div class="opts">
+        <label class="toggle"><input type="checkbox" data-change="developer-ide" aria-describedby="ide-help ide-models ide-access"
+          ${enabled ? "checked" : ""} ${ui.ideBusy || phase === "stopping" ? "disabled" : ""}>${t("ideEnable")}</label>
+        <p class="sheet-note" id="ide-help">${t(installed ? (state.os === "linux" ? "ideLinux" : "ideTray") : "ideSetup")}</p>
+        <p class="sheet-note" id="ide-models">${t("ideModels")}</p>
+        <p class="sheet-note" id="ide-access">${t("ideAccess")}</p>
+        ${phase === "error" || ide.error ? `<div class="error-box" role="alert">${esc(goText(ide.error) || t("ideError"))}</div>` : ""}
+        ${status || phase === "error" ? `<div class="ide-actions">
+          ${status ? `<span class="status-text" role="status"><span class="dot ${canOpen ? "on" : "busy"}"></span>${t(status)}${canOpen && version ? " · " + esc(version) : ""}</span>` : ""}
+          ${phase === "installing" ? button("disable", "cancel") : ""}
+          ${phase === "error" ? button("enable", "retry") : ""}
+          ${canOpen ? button("open", "ideOpen", "primary") : ""}
+          ${phase === "running" ? button("stop", "stop") : ""}
+        </div>` : ""}
+      </div>
+    </section>`;
+  }
+
+  async function changeIDE(action) {
+    if (ui.ideBusy || !state.developer_ide?.available) return;
+    ui.ideBusy = true;
+    renderSheet();
+    try { await api("POST", "/developer-ide/" + action); }
+    catch (e) { toast(goText(e.message)); }
+    finally { ui.ideBusy = false; renderSheet(); }
+  }
+
   function settingsSheet() {
     const s = state;
     const compassTier = s.compass && s.compass.tier ? s.compass.tier : "";
@@ -1677,6 +1805,7 @@
         <label class="toggle"><input type="checkbox" data-change="show-all-usage" ${s.show_all_usage ? "checked" : ""}>${t("showAllUsage")}</label>
         <label class="setting"><span>${t("language")}</span><select data-change="language"><option value="en" ${lang === "en" ? "selected" : ""}>English</option><option value="tr" ${lang === "tr" ? "selected" : ""}>Türkçe</option></select></label>
       </div>
+      ${developerIDE(s.developer_ide)}
       <h4>${t("otherDevices")}</h4>
       <div class="opts">
         <label class="toggle"><input type="checkbox" data-change="network" ${s.network ? "checked" : ""}>${t("networkToggle")}</label>
@@ -1698,6 +1827,13 @@
         ${ui.showModels && models.length ? `<ul class="chips">${models.map((m) => `<li><button data-act="copy" data-text="${esc(m)}" title="${t("copy")}">${esc(m)}</button></li>`).join("")}</ul>` : ""}
       </div>
       ${updateSection(s)}
+      ${s.show_hermes_install ? `<details class="advanced" data-key="advanced" ${ui.sheet.advanced ? "open" : ""}>
+        <summary id="settings-advanced">${t("advanced")}</summary>
+        <div class="opts">
+          <p class="sheet-note">${t("installHermesHint")}</p>
+          <div><button class="btn small" data-act="install-hermes">${t("installHermes")}</button></div>
+        </div>
+      </details>` : ""}
       <div class="sheet-foot">
         <button class="link" data-act="logs">${t("logFile")}</button>
         <span>${esc(t("version", { v: s.version }))}</span>
@@ -1780,6 +1916,15 @@
       case "local": html = localSheet(); break;
       case "speech": html = speechSheet(); break;
       case "decision": html = decisionSheet(); break;
+      case "hermes-create":
+        html = sheetHead(t("agentTitle"), t("agentHint")) + `
+          <label for="agent-name">${t("agentName")}</label>
+          <input id="agent-name" type="text" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false"
+            value="${esc(s.draft || "")}" ${ui.agentBusy ? "disabled" : ""}>
+          ${s.error ? `<p class="error-box" role="alert">${t("agentFailed")}</p>` : ""}
+          <div class="sheet-actions"><button class="btn primary" data-act="agent-create" ${ui.agentBusy ? "disabled" : ""}>
+          ${t(ui.agentBusy ? "agentBusy" : "agentCreate")}</button></div>`;
+        break;
       case "settings": html = settingsSheet(); break;
       default: html = addSheet(s);
     }
@@ -1869,6 +2014,8 @@
         setTimeout(() => { ui.compassBusy = false; reRender(); }, 15000);
         break;
       case "settings": openSheet({ view: "settings" }, "btn-settings"); break;
+      case "ide-enable": case "ide-disable": case "ide-open": case "ide-stop":
+        await changeIDE(act.slice(4)); break;
       case "pick": startLogin(el.dataset.id); break;
       case "scrim":
       case "sheet-close": closeSheet(); break;
@@ -2006,6 +2153,27 @@
         break;
       }
       case "logs": run(api("POST", "/open", { target: "logs" })); break;
+      case "tray-setup": checkTray(ui.trayState === "manual" ? "" : ui.trayState === "enable" ? "enable" : "install"); break;
+      case "tray-guide": run(api("POST", "/open", { target: "url", url: "https://extensions.gnome.org/extension/615/appindicator-support/" })); break;
+      case "agent-create": {
+        const sheet = ui.sheet;
+        if (ui.agentBusy || sheet?.view !== "hermes-create") return;
+        const input = document.getElementById("agent-name");
+        const name = input.value;
+        input.blur();
+        if (!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(name) || name === "default") {
+          sheet.error = true; render(); document.getElementById("agent-name").focus(); return;
+        }
+        ui.agentBusy = true; sheet.error = false; render();
+        try {
+          await api("POST", "/hermes/create", { name });
+          if (ui.sheet === sheet) closeSheet();
+          toast(t("agentCreated"));
+        } catch (_) { sheet.error = true; }
+        finally { ui.agentBusy = false; render(); }
+        break;
+      }
+      case "install-hermes": run(api("POST", "/open", { target: "url", url: "https://hermesagent.com/docs/getting-started/installation" })); break;
       case "update-check": run(api("POST", "/update/check")); break;
       case "update-install": run(api("POST", "/update/install")); break;
       case "update-page": run(api("POST", "/open", { target: "url", url: (state.update && state.update.page) || "https://github.com/webbrain-one/webbrain/releases" })); break;
@@ -2029,6 +2197,7 @@
     const v = el.type === "checkbox" ? el.checked : el.value;
     switch (el.dataset.change) {
       case "autostart": run(api("PATCH", "/settings", { autostart: v })); break;
+      case "developer-ide": changeIDE(v ? "enable" : "disable"); break;
       case "network": run(api("PATCH", "/settings", { network: v })); break;
       case "serve-compass": run(api("PATCH", "/settings", { serve_compass: v })); break;
       case "auto-update": run(api("PATCH", "/settings", { auto_update: v })); break;
@@ -2078,6 +2247,7 @@
     if (!(d instanceof HTMLDetailsElement) || !d.dataset.key || !ui.sheet) return;
     if (d.dataset.key === "paste") ui.sheet.paste = d.open;
     if (d.dataset.key === "sheet-more") ui.sheet.more = d.open;
+    if (d.dataset.key === "advanced") ui.sheet.advanced = d.open;
   }, true);
 
   document.addEventListener("focusout", () => { if (pending) { pending = false; setTimeout(render, 0); } });
@@ -2090,10 +2260,12 @@
       $sheet.querySelector('[data-act="live-start"]').disabled = true;
     }
     if (ev.target.id === "live-edit" && ui.sheet?.edit) ui.sheet.edit.text = ev.target.value;
+    if (ev.target.id === "agent-name" && ui.sheet) ui.sheet.draft = ev.target.value;
     if (ev.target.id === "paste-url" && ui.sheet) ui.sheet.pasteValue = ev.target.value;
     if (ev.target.id === "port-input") ui.portDraft = ev.target.value; // kept across live updates
   });
   document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter" && ev.target.id === "agent-name") { ev.preventDefault(); document.querySelector('[data-act="agent-create"]').click(); return; }
     if (ev.key === "Enter" && ev.target.id === "port-input") { ev.preventDefault(); document.querySelector('[data-act="port"]').click(); return; }
     if (ev.key !== "Escape") return;
     if (ui.confirm) { ui.confirm = null; reRender(); }
@@ -2140,7 +2312,8 @@
     $app.innerHTML = `<header class="top"><img src="static/logo-64.png" alt="" width="34" height="34"><h1>WebBrain Companion</h1></header><p class="empty">${msg}</p>`;
   };
   function openView(view) {
-    if (view === "voice-models") openSheet({ view: "speech" }, "row-speech");
+    if (view === "hermes-create" && state.os === "linux") openSheet({ view }, "btn-settings");
+    else if (view === "voice-models") openSheet({ view: "speech" }, "row-speech");
     else if (view === "add") openSheet({ view: "pick" }, "btn-add");
     else if (view === "settings") openSheet({ view: "settings" }, "btn-settings");
     else if (view === "compass") openSheet({ view: "compass" }, "row-compass");
@@ -2179,6 +2352,8 @@
   api("GET", "/state").then((s) => {
     applyState(s);
     openView(pendingView);
+    checkTray();
+    window.addEventListener("focus", () => { if (ui.trayState && ui.trayState !== "unzip") checkTray(); });
     listen();
   }).catch((e) => fallback(`${esc(e.message)}. ${t("tokenMissing")}`));
   setInterval(() => { if (state) render(); }, 30000); // keep countdowns fresh

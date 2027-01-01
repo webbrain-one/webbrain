@@ -43,6 +43,10 @@
       "en": "Docs",
       "ro": "Documentație"
     },
+    "nav.os": {
+      "en": "Murshid OS",
+      "ro": "Murshid OS"
+    },
     "nav.github": {
       "en": "Murshid on GitHub",
       "ro": "Murshid pe GitHub"
@@ -471,6 +475,10 @@
       "en": "For Arc users",
       "ro": "Pentru utilizatorii de Arc"
     },
+    "footer.os": {
+      "en": "Murshid OS",
+      "ro": "Murshid OS"
+    },
     "footer.docs": {
       "en": "Docs &amp; MCP",
       "ro": "Documentație &amp; MCP"
@@ -480,8 +488,8 @@
       "ro": "Confidențialitate"
     },
     "footer.credits": {
-      "en": "GPL-3.0-or-later · Fonts under the SIL Open Font License · <span>Pictures after public-domain works: Osman Hamdi Bey's <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) and <i>Public Scribe</i> (1910); a Mevlevi dervish of the Vanmour series (1700–37); and photographs of Mevlevi dervishes in Constantinople, about 1870–1910, one by Sébah &amp; Joaillier. The dervish and the photographs are in the Rijksmuseum. Privacy illustration: AI-stylized after <i>Dame Turque</i>, via Open Culture.</span>",
-      "ro": "GPL-3.0-or-later · Fonturile sub Licența SIL Open Font · <span>Imaginile după opere din domeniul public: <i>Teolog islamic</i> (1902), <i>Educatorul de țestoase</i> (1906) și <i>Copiștar public</i> (1910) de Osman Hamdi Bey; un dervish mevlevi din seria Vanmour (1700–37); și fotografii cu dervishi mevlevi în Constantinopol, c. 1870–1910, una semnată Sébah &amp; Joaillier. Dervishul și fotografiile se află la Rijksmuseum. Ilustrația despre confidențialitate: stilizată cu AI după <i>Dame Turque</i>, prin Open Culture.</span>"
+      "en": "GPL-3.0-or-later · Fonts under the SIL Open Font License · <span>Pictures after public-domain works: Osman Hamdi Bey's <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) and <i>Public Scribe</i> (1910); a Mevlevi dervish of the Vanmour series (1700–37); and photographs of Mevlevi dervishes in Constantinople, about 1870–1910, one by Sébah &amp; Joaillier. The dervish and the photographs are in the Rijksmuseum. Privacy illustration: Osman Hamdi Bey's <i>Young Woman Reading</i>, via Artvee.</span>",
+      "ro": "GPL-3.0-or-later · Fonturile sub Licența SIL Open Font · <span>Imaginile după opere din domeniul public: <i>Teolog islamic</i> (1902), <i>Educatorul de țestoase</i> (1906) și <i>Copiștar public</i> (1910) de Osman Hamdi Bey; un dervish mevlevi din seria Vanmour (1700–37); și fotografii cu dervishi mevlevi în Constantinopol, c. 1870–1910, una semnată Sébah &amp; Joaillier. Dervishul și fotografiile se află la Rijksmuseum. Ilustrația despre confidențialitate: <i>Young Woman Reading</i> · Artvee</span>"
     },
     "arc.meta.title": {
       "en": "Murshid for Arc users — Spaces, Command Bar &amp; Boosts, open source",

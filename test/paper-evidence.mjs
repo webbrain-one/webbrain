@@ -32,6 +32,28 @@ for (const build of ['chrome', 'firefox']) {
   const { Agent } = await import(new URL('agent/agent.js', base));
   const { compactRunUiData } = await import(new URL('run-ui-journal.js', base));
 
+  test(build + ' journal retains only the measured excerpt labels and pages through repeated compaction', () => {
+    const reader = createPaperReader(tabUrl, { id: 'summarize-paper' });
+    const result = pdf(['Abstract secret passage', 'Methods We tested a classifier.', 'Conclusion secret results.'], 4);
+    const { excerpts } = reader.project('read_pdf', result);
+    const compact = data => compactRunUiData('tool_result', data);
+    const event = { name: 'read_pdf', result, evidencePages: excerpts };
+    const slim = compact(event);
+    assert.deepEqual(slim, {
+      name: 'read_pdf', result: { success: true, totalPages: 6 },
+      evidencePages: [{ page: 4, label: 'abstract' }, { page: 5, label: 'method' }, { page: 6, label: 'conclusion' }],
+    });
+    assert.deepEqual(compact(slim), slim);
+    for (const change of [{ name: 'fetch_url' }, { result: { ...result, success: false } },
+      { result: { ...result, status: 404 } }, { result: { ...result, error: 'denied' } },
+      { result: { ...result, totalPages: undefined } }, { evidencePages: [
+        null, { label: 'abstract', page: 0 }, { label: 'abstract', page: '1' },
+        { label: 'method', page: 7 }, { label: 'secret passage', page: 2 },
+      ] }]) {
+      assert.equal(compact({ ...event, ...change }).evidencePages, undefined);
+    }
+  });
+
   test(build + ' journal keeps a measured PDF page through replay without storing PDF text', () => {
     const event = { name: 'read_pdf', result: paper, evidencePage: 3 };
     const slim = compactRunUiData('tool_result', event);
@@ -68,6 +90,21 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(second.candidatePassages[0].pageUrl, citedUrl + '#page=3');
     assert.doesNotMatch(JSON.stringify(second), /secret|supported|verdict/i);
     assert.equal(reader.nextUrl, '');
+  });
+
+  test(build + ' highlights the cited claim in prose without discarding other context', () => {
+    const sentence = 'The Raven method [42] outperformed Finch on recall.';
+    const text = 'Our method uses Breeze [9]. ' + sentence + ' We compare our method with Gale [7].';
+    const input = pdf([text, reference]);
+    const reader = createPaperReader(tabUrl, { id: 'paper-verify' });
+    const first = reader.project('read_pdf', input);
+    assert.equal(first.citedSentence, sentence);
+    assert.equal(first.claimContext.text, text);
+    assert.equal(reader.project('read_pdf', source).citedSentence, sentence);
+    const ambiguous = createPaperReader(tabUrl, { id: 'paper-verify' });
+    assert.equal(ambiguous.project('read_pdf', pdf([text + ' ' + sentence, reference])).citedSentence, undefined);
+    const selected = createPaperReader(tabUrl, { id: 'paper-verify', focus: 'Raven [42]' });
+    assert.equal(selected.project('read_pdf', input).citedSentence, undefined);
   });
 
   test(build + ' uses the selection or a cited claim, and preserves direct-reader page numbers', () => {
@@ -181,6 +218,9 @@ for (const build of ['chrome', 'firefox']) {
       'Limitations We could not collect more data.', 'Conclusion We report an initial estimate.']);
     const result = reader.project('read_pdf', input);
     assert.equal(reader.ready, true);
+    assert.equal(result.access, 'partial (PDF excerpts only)');
+    assert.equal('totalPages' in result, false);
+    assert.equal(input.totalPages, 5);
     assert.ok(result.excerpts.some(p => p.page === 3 && p.text.includes('12.14')));
     assert.ok(result.excerpts.some(p => p.page === 4 && p.text.includes('could not')));
     assert.ok(result.excerpts.every(p => input.pages[p.page - 1].includes(p.text)));
@@ -202,6 +242,13 @@ for (const build of ['chrome', 'firefox']) {
       { label: 'results prose', page: 5, text: input.pages[2] },
     ]);
     assert.equal(result.possibleDiscrepancies, undefined);
+  });
+
+  test(build + ' summary cites only excerpt locations with the normalized version URL', () => {
+    const reader = createPaperReader(tabUrl, { id: 'summarize-paper' });
+    const input = pdf(['Abstract We measured recall.', 'No selected passage.', 'Conclusion We need more data.']);
+    const result = reader.project('read_pdf', input);
+    assert.equal(result.sourceLine, pdfUrl + ' — partial (PDF excerpts only), abstract p. 1, conclusion p. 3');
   });
 
   test(build + ' summary pairs differing measurements as evidence without deciding the verdict', () => {

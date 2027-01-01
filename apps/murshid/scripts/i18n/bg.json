@@ -43,6 +43,10 @@
       "en": "Docs",
       "bg": "Документация"
     },
+    "nav.os": {
+      "en": "Murshid OS",
+      "bg": "Murshid OS"
+    },
     "nav.github": {
       "en": "Murshid on GitHub",
       "bg": "Murshid в GitHub"
@@ -471,6 +475,10 @@
       "en": "For Arc users",
       "bg": "За потребителите на Arc"
     },
+    "footer.os": {
+      "en": "Murshid OS",
+      "bg": "Murshid OS"
+    },
     "footer.docs": {
       "en": "Docs &amp; MCP",
       "bg": "Документация &amp; MCP"
@@ -480,8 +488,8 @@
       "bg": "Поверителност"
     },
     "footer.credits": {
-      "en": "GPL-3.0-or-later · Fonts under the SIL Open Font License · <span>Pictures after public-domain works: Osman Hamdi Bey's <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) and <i>Public Scribe</i> (1910); a Mevlevi dervish of the Vanmour series (1700–37); and photographs of Mevlevi dervishes in Constantinople, about 1870–1910, one by Sébah &amp; Joaillier. The dervish and the photographs are in the Rijksmuseum. Privacy illustration: AI-stylized after <i>Dame Turque</i>, via Open Culture.</span>",
-      "bg": "GPL-3.0-or-later · Шрифтове по лиценза SIL Open Font License · <span>Изображения по мотиви на произведения в общественото достояние: <i>Ислямски богослов</i> (1902), <i>Укротителят на костенурки</i> (1906) и <i>Публичен писар</i> (1910) на Осман Хамди бей; дервиш-мевлеви от серията Ванмур (1700–37); и фотографии на мевлеви дервиши в Константинопол, около 1870–1910 г., една от ателието Sébah &amp; Joaillier. Дервишът и фотографиите са в Рейксмузея. Илюстрация за поверителност: AI стилизация по <i>Dame Turque</i>, чрез Open Culture.</span>"
+      "en": "GPL-3.0-or-later · Fonts under the SIL Open Font License · <span>Pictures after public-domain works: Osman Hamdi Bey's <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) and <i>Public Scribe</i> (1910); a Mevlevi dervish of the Vanmour series (1700–37); and photographs of Mevlevi dervishes in Constantinople, about 1870–1910, one by Sébah &amp; Joaillier. The dervish and the photographs are in the Rijksmuseum. Privacy illustration: Osman Hamdi Bey's <i>Young Woman Reading</i>, via Artvee.</span>",
+      "bg": "GPL-3.0-or-later · Шрифтове по лиценза SIL Open Font License · <span>Изображения по мотиви на произведения в общественото достояние: <i>Ислямски богослов</i> (1902), <i>Укротителят на костенурки</i> (1906) и <i>Публичен писар</i> (1910) на Осман Хамди бей; дервиш-мевлеви от серията Ванмур (1700–37); и фотографии на мевлеви дервиши в Константинопол, около 1870–1910 г., една от ателието Sébah &amp; Joaillier. Дервишът и фотографиите са в Рейксмузея. Илюстрация за поверителност: <i>Young Woman Reading</i> · Artvee</span>"
     },
     "arc.meta.title": {
       "en": "Murshid for Arc users — Spaces, Command Bar &amp; Boosts, open source",
