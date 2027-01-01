@@ -72,6 +72,7 @@ type App struct {
 	logins    map[string]*login
 	notice    string
 	quotaBusy bool
+	hermes    hermesState
 
 	subsMu sync.Mutex
 	subs   map[chan struct{}]struct{}

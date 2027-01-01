@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Murshid OS — a minimal live Linux with Murshid, Hermes and Pi</title>
-<meta name="description" content="Murshid OS is a minimal Linux distribution that boots straight into the Murshid browser on Salik Desktop, with Hermes, Pi, Pi Web and WebBrain Companion ready. Live only, built for developers, open source.">
+<meta name="description" content="Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.">
 <meta name="theme-color" content="#e2aa3a">
 <script>
   try {
@@ -15,7 +15,7 @@
   } catch {}
 </script>
 <meta property="og:title" content="Murshid OS — a minimal live Linux that boots into the guide">
-<meta property="og:description" content="A minimal Linux that comes with the Murshid browser on Salik Desktop, plus Hermes, Pi, Pi Web and WebBrain Companion. Live only. Built for developers.">
+<meta property="og:description" content="Try Murshid OS 0.2.3 from USB or in UTM. Choose a model or subscription for Hermes and Pi Web, or install the developer preview on an Intel or AMD PC.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murshid">
 <meta property="og:url" content="https://murshid.one/os/">
@@ -52,7 +52,7 @@
   <a class="brand" href="../" aria-label="Murshid home">
     <img src="../art/murshid-icon.svg" alt="" width="34" height="34">
     <span lang="en">Murshid</span>
-    <span class="badge" title="Murshid OS is a development preview">OS 0.1</span>
+    <span class="badge" title="Murshid OS is a development preview">OS 0.2.3</span>
   </a>
   <div class="nav-end">
     <a class="nav-link" href="../arc/">For Arc users</a>
@@ -90,9 +90,9 @@
   <div class="hero-grain" aria-hidden="true"><svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
   <div class="hero-rays" aria-hidden="true"></div>
   <div class="subhero-inner">
-    <p class="eyebrow">Murshid OS 0.1 · live image</p>
+    <p class="eyebrow">Murshid OS 0.2.3 · live image</p>
     <h1 id="os-hero-title">A minimal Linux that boots straight into <em>the guide.</em></h1>
-    <p class="lede">Murshid OS is a small live Linux distribution. It starts into the <strong>Murshid browser</strong> on <strong>Salik Desktop</strong>, with <strong>Hermes</strong>, <strong>Pi</strong>, <strong>Pi Web</strong> and <strong>WebBrain Companion</strong> ready to use. A web-first system like Chrome OS, but with <strong>WebBrain</strong> built in. <strong>Live only</strong>: nothing is installed, and nothing stays after shutdown.</p>
+    <p class="lede">Murshid OS opens the <strong>Murshid browser</strong> on <strong>Salik Desktop</strong>. Choose a language, set your keyboard and connect <strong>Hermes</strong> and <strong>Pi Web</strong> to your AI plan or a local model through <strong>WebBrain Companion</strong>.</p>
     <div class="cta">
       <a class="button" href="#download"><span>Download Murshid OS</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="#inside">What is inside</a>
@@ -112,25 +112,25 @@
 
 <section class="get" id="download" aria-labelledby="download-title">
   <header class="section-head center">
-    <p class="eyebrow">Murshid OS 0.1 · developer preview</p>
+    <p class="eyebrow">Murshid OS 0.2.3 · developer preview</p>
     <h2 id="download-title">Download <em>Murshid OS.</em></h2>
-    <p>Each image includes the Murshid 0.3.0 browser preview and WebBrain 58.4.0. Save your work elsewhere before shutting down. Each boot starts a fresh session.</p>
+    <p>Try it from USB or in a virtual machine. Live sessions keep changes in memory, so save your work elsewhere before shutdown. On an Intel or AMD PC, you can also install to disk.</p>
   </header>
   <div class="platforms">
     <article class="platform">
       <h3>Intel &amp; AMD</h3>
-      <p>Write the ISO to a USB drive and boot your PC from it.</p>
+      <p>Write the ISO to a USB drive and boot from it. This erases the USB drive.</p>
       <div class="downloads">
-        <a class="button crimson" href="../os/download/murshid-os-0.1-amd64.iso" download>PC ISO · 1.17 GB</a>
+        <a class="button crimson" href="../os/download/murshid-os-0.2.3-amd64.iso" download>PC ISO · 1.66 GB</a>
       </div>
-      <p class="fine">Writing the image erases the USB drive. Physical USB boot and Secure Boot are untested.</p>
-      <p class="fine"><a href="../os/download/murshid-os-0.1-amd64.utm.zip" download>UTM for x86-64 · 1.17 GB</a></p>
+      <p class="fine">For a live session, choose Fast USB boot. If it fails, try Compatibility mode.</p>
+      <p class="fine"><a href="../os/download/murshid-os-0.2.3-amd64.utm.zip" download>UTM for x86-64 · 1.66 GB</a></p>
     </article>
     <article class="platform">
       <h3>Apple Silicon</h3>
       <p>On an M-series Mac, unzip the file and open it in <a href="https://mac.getutm.app/">UTM</a>.</p>
       <div class="downloads">
-        <a class="button crimson" href="../os/download/murshid-os-0.1-arm64-fast.utm.zip" download>UTM Fast · 1.11 GB</a>
+        <a class="button crimson" href="../os/download/murshid-os-0.2.3-arm64-fast.utm.zip" download>UTM Fast · 1.21 GB</a>
       </div>
       <p class="fine">The Fast image boots straight into Linux with 6 GB of memory allocated to the virtual machine.</p>
     </article>
@@ -138,26 +138,26 @@
       <h3>ARM64 UEFI</h3>
       <p>Boot a virtual machine from the ISO with UEFI enabled.</p>
       <div class="downloads">
-        <a class="button crimson" href="../os/download/murshid-os-0.1-arm64.iso" download>ARM64 ISO · 1.16 GB</a>
+        <a class="button crimson" href="../os/download/murshid-os-0.2.3-arm64.iso" download>ARM64 ISO · 1.26 GB</a>
       </div>
       <p class="fine">For UTM, you can also download a virtual machine with this ISO already attached.</p>
-      <p class="fine"><a href="../os/download/murshid-os-0.1-arm64.utm.zip" download>UTM for ARM64 UEFI · 1.16 GB</a></p>
+      <p class="fine"><a href="../os/download/murshid-os-0.2.3-arm64.utm.zip" download>UTM for ARM64 UEFI · 1.26 GB</a></p>
     </article>
   </div>
-  <p class="checksums"><a href="../os/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/murshid-one/os">Murshid OS on GitHub</a></p>
+  <p class="checksums"><a href="../os/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/murshid-one/os/releases/tag/v0.2.3">Release notes and downloads on GitHub</a></p>
 </section>
 
 <section class="compare-section" aria-labelledby="look-title">
   <header class="section-head">
     <p class="eyebrow">A look inside</p>
     <h2 id="look-title">One session.<br><em>Four tools, one window.</em></h2>
-    <p>Everything opens in Murshid tabs. No setup wizard, no package manager, no installer screens. The system starts with the work already at hand.</p>
+    <p>Welcome opens first. Set up your AI here or skip straight to browsing. Click <strong>Murshid OS</strong> in the top left to reopen Welcome in a new tab.</p>
   </header>
 
   <div class="compare-grid">
     <article class="compare-card">
       <h3>Hermes agent</h3>
-      <p>Hermes 1.1.2 starts with the desktop and serves its workspace on <code>127.0.0.1:9120</code>: sessions, bots, group chats and scheduled jobs, ready in one tab.</p>
+      <p>Open <strong>Hermes</strong> on the top bar. Choose <strong>Use this computer’s AI</strong> or sign in to Hermes. Switch agents in the same tab.</p>
       <figure class="compare-shot">
         <picture>
           <img src="../art/os/hermes.png" width="1280" height="800" loading="lazy" decoding="async" alt="Hermes workspace inside the Murshid browser: the Dev Team group thread with Researcher, Builder and Reviewer at work, next to the bots list.">
@@ -167,7 +167,7 @@
 
     <article class="compare-card accent">
       <h3>Pi &amp; Pi Web</h3>
-      <p>Pi 1.12.0 and Pi Web 0.26.1 come preinstalled. Run <code>pi</code> in the terminal or open <strong>Developer IDE</strong> from the Companion menu.</p>
+      <p>Pi 1.12.0 and Pi Web 0.26.1 come preinstalled. Run <code>pi</code> in the terminal or click <strong>Pi Web</strong> on the top bar. Open project folders in Thunar.</p>
       <figure class="compare-shot">
         <picture>
           <img src="../art/os/pi-web.png" width="1280" height="800" loading="lazy" decoding="async" alt="Pi Web open in a Murshid tab on Murshid OS, showing the Get Started screen with a starter project, an empty project and Open folder.">
@@ -220,7 +220,7 @@
     <article class="card">
       <p class="num">03 · Agent</p>
       <h3>Hermes 1.1.2</h3>
-      <p class="card-text">Hermes starts in parallel with the desktop. Its workspace listens only on the machine’s <code>127.0.0.1</code>, and the first tab opens on it with sessions, bots and group chats.</p>
+      <p class="card-text">When you choose this computer’s AI with an unconfigured default profile, new agents inherit the selected model. Profiles with their own provider keep their settings.</p>
     </article>
 
     <article class="card">
@@ -238,7 +238,7 @@
     <article class="card">
       <p class="num">06 · Local &amp; offline</p>
       <h3>Download a model, work offline</h3>
-      <p class="card-text">Pick a local model that fits your machine, such as <bdi>Bonsai 2 27B</bdi>, from the Companion and install it with a few clicks. Then ask, summarize and code with no network at all. The session still clears on shutdown.</p>
+      <p class="card-text">Pick a local model that fits your machine, such as <bdi>Bonsai 2 27B</bdi>, from the Companion and install it with a few clicks. Then ask, summarize and code with no network at all. In a live session, shut down only after saving your work elsewhere.</p>
     </article>
   </div>
 </section>
@@ -306,12 +306,12 @@
         <tr>
           <td>Open Hermes</td>
           <td><kbd>Alt</kbd> + <kbd>H</kbd></td>
-          <td>Opens the default Hermes tab again. The top bar has a <strong>Hermes</strong> button too.</td>
+          <td>You can also select <strong>Hermes</strong> on the top bar.</td>
         </tr>
         <tr>
           <td>Open terminal</td>
           <td><kbd>Alt</kbd> + <kbd>T</kbd></td>
-          <td>The terminal floats over the browser. Run <code>exit</code> to close it and return focus.</td>
+          <td>Restore a minimized terminal from its icon on the top bar.</td>
         </tr>
         <tr>
           <td>New browser window</td>
@@ -321,17 +321,32 @@
         <tr>
           <td>Show the desktop</td>
           <td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>B</kbd></td>
-          <td>Minimizes other windows. The top-left <strong>Murshid OS</strong> logo does the same.</td>
+          <td>You can also right-click <strong>Murshid OS</strong> in the top left.</td>
         </tr>
         <tr>
-          <td>Developer IDE</td>
-          <td>Companion menu</td>
-          <td>Right-click the pink Companion icon, then choose <strong>Developer IDE</strong> to open Pi Web in a tab.</td>
+          <td>Open Pi Web</td>
+          <td><kbd>Alt</kbd> + <kbd>P</kbd></td>
+          <td>Opens the coding workspace in a browser tab.</td>
+        </tr>
+        <tr>
+          <td>Open files</td>
+          <td><kbd>Super</kbd> + <kbd>E</kbd></td>
+          <td>Opens your home folder in Thunar.</td>
+        </tr>
+        <tr>
+          <td>Switch keyboard layout</td>
+          <td><kbd>Super</kbd> + <kbd>Space</kbd></td>
+          <td>Cycles through layouts you have used. Choose more from the top bar.</td>
+        </tr>
+        <tr>
+          <td>Show shortcuts</td>
+          <td><kbd>Super</kbd> + <kbd>K</kbd></td>
+          <td>Press Esc to close the guide. Super is the Windows key on most PC keyboards.</td>
         </tr>
         <tr>
           <td>Switch agent profile</td>
           <td>Companion menu</td>
-          <td>Right-click Companion, then pick a profile under <strong>Hermes agents</strong>.</td>
+          <td>Left-click the pink Companion icon, then pick a profile under <strong>Hermes agents</strong>.</td>
         </tr>
       </tbody>
     </table>
@@ -340,8 +355,8 @@
 
 <section class="honest-grid" aria-label="Built for developers">
   <article class="honest-box">
-    <h3>Opinionated today</h3>
-    <p>Murshid OS makes one choice for you: a browser, an agent and a coding tool, booted in seconds. It ships for developers first, and the defaults are tuned for that work.</p>
+    <h3>Install on an x64 PC</h3>
+    <p>Back up the target disk. Boot the USB drive and choose <strong>Install Murshid OS to disk</strong> on Welcome. Check the disk model and capacity before confirming. <strong>Erase disk deletes all data on that disk.</strong></p>
   </article>
   <article class="honest-box">
     <h3>Opening up next</h3>
@@ -349,7 +364,7 @@
   </article>
   <article class="honest-box">
     <h3>Contribute</h3>
-    <p>The project’s GitHub home is <a href="https://github.com/murshid-one/os">murshid-one/os</a>. The repository is coming soon.</p>
+    <p>Browse the <a href="https://github.com/murshid-one/os/tree/v0.2.3">0.2.3 source code</a> or <a href="https://github.com/murshid-one/os/issues">report an issue on GitHub</a>.</p>
   </article>
   <article class="honest-box">
     <h3>Two architectures</h3>
@@ -357,7 +372,7 @@
   </article>
   <article class="honest-box">
     <h3>Honest limits</h3>
-    <p>This is a 0.1 preview. Physical USB hardware and Secure Boot are not yet tested. A full shutdown clears the session, so export work you want to keep.</p>
+    <p>The x64 installer is experimental and uses unencrypted ext4. Secure Boot and dual boot are untested. Live session files and sign-ins do not transfer to the installed system.</p>
   </article>
   <article class="honest-box">
     <h3>Try it</h3>

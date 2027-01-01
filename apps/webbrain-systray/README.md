@@ -52,11 +52,10 @@ bar (macOS), notification area (Windows) or status tray (Linux). Opening the
 app by hand, also while it already runs, shows its panel; starting at login
 does not.
 
-The tray menu holds the status, the address (click to copy), one line per
-subscription, the WebBrain Compass row and *Open panel*. The panel is a single
-page with the address, your subscriptions, WebBrain Compass and the two local
-models; click a row for its details (every usage window, model options), or
-**Settings** for start at login,
+The tray menu shows status, the address (click to copy), subscriptions,
+WebBrain Compass and a shortcut to the panel.
+The panel shows the address, your subscriptions, WebBrain Compass and the two
+local models. Click a row for details or **Settings** for start at login,
 language, network access, the port, the log file and *Quit*.
 
 The panel is the companion's own window: Microsoft Edge WebView2 (built into
@@ -78,6 +77,36 @@ the default browser.
 `--headless` runs the proxy and APIs without a tray icon, `--background` starts
 without opening the panel (used at login), `--version` prints the version and
 `--update` installs the newest version over this copy.
+
+## Linux tray
+
+Click the Companion icon to open the desktop’s native menu. It groups local
+models, subscriptions and optional Hermes agents. Pi Web appears when enabled
+in Settings. The desktop controls the mouse buttons and menu appearance.
+
+On GNOME, open Companion normally. If no tray host is running, the panel
+offers to enable an installed AppIndicator extension or request the
+[GNOME Extensions installation](https://extensions.gnome.org/extension/615/appindicator-support/).
+Confirm the download in GNOME. Minimal distributions may need the `unzip`
+package. If extensions are restricted, you can still open the panel by
+running `webbrain-companion` again. KDE Plasma needs no GNOME extension.
+
+### Local Hermes agents
+
+If Hermes is missing, the tray hides the entire section. Open **Settings →
+Advanced → Install Hermes…** in the Companion panel for the installation guide.
+
+With the [Hermes CLI](https://hermesagent.com/docs/getting-started/installation)
+installed, open the tray menu to see your local profiles and whether each
+gateway is running. A running gateway can be idle. Select a profile to open
+its Webapp in your browser. Companion runs `hermes -p <profile> webapp`.
+Hermes handles sign-in and can start the gateway or build the Webapp on first
+use. Older versions without this command show an update guide.
+
+Companion checks `hermes profile list` on startup, after changes in
+`~/.hermes/profiles` and once a minute. Select **Refresh** to check now.
+**Create agent** uses your current Hermes account and skips shell aliases.
+The tray checks run only on interactive Linux desktops.
 
 ## Updates
 

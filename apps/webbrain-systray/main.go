@@ -15,6 +15,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"syscall"
@@ -311,7 +312,14 @@ func main() {
 		return
 	}
 
-	tray.SetOnTap(func() { open("") })
+	actions := app.MenuActions{OpenPanel: open, Quit: tray.Quit}
+	menu := func() []tray.Item { return a.Menu(actions) }
+	if runtime.GOOS == "linux" {
+		// Without a tap override fyne exports ItemIsMenu for the native tray host.
+		menu = func() []tray.Item { return a.LinuxMenu(actions) }
+	} else {
+		tray.SetOnTap(func() { open("") })
+	}
 	panelwin.QuitApp = tray.Quit
 	a.OnChange = tray.Refresh
 	go func() {
@@ -325,10 +333,11 @@ func main() {
 	tray.Run(tray.Options{
 		Icon:    tray.Icon{Template: icons.Template, PNG: icons.PNG, ICO: icons.ICO},
 		Tooltip: tooltip,
-		Menu: func() []tray.Item {
-			return a.Menu(app.MenuActions{OpenPanel: open, Quit: tray.Quit})
-		},
+		Menu:    menu,
 		OnReady: func() {
+			if runtime.GOOS == "linux" {
+				go a.WatchHermes()
+			}
 			// Opening the app by hand shows the panel (the icon can be hidden in a
 			// full menu bar or the Windows overflow area); starting at login
 			// (--background) stays quiet.
