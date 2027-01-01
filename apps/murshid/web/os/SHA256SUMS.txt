@@ -1,0 +1,5 @@
+38d7ddd3d10adfbfb3a3f2cc60765ec131298bb6e972d2c06a2e627510378431  murshid-os-0.1-amd64.iso
+dae3f5f134ef261c7ceb2dec79622a49094acabae6fe0f151f03034070e7aca5  murshid-os-0.1-arm64.iso
+c1829fffaad251894495c5916c99b86ac3ce0b8bb1f76c899640ad0c6897bad6  murshid-os-0.1-amd64.utm.zip
+783eb32f55ffe3148fba6e388ef601c75226befaefbb01d48e593969179c638d  murshid-os-0.1-arm64-fast.utm.zip
+e5d0855c4154fd1e1841ebe9bba2869bd6723927c3fc5821748ecaa0072d3c84  murshid-os-0.1-arm64.utm.zip

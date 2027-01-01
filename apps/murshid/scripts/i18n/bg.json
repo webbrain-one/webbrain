@@ -43,6 +43,10 @@
       "en": "Docs",
       "bg": "Документация"
     },
+    "nav.os": {
+      "en": "Murshid OS",
+      "bg": "Murshid OS"
+    },
     "nav.github": {
       "en": "Murshid on GitHub",
       "bg": "Murshid в GitHub"
@@ -470,6 +474,10 @@
     "footer.arc": {
       "en": "For Arc users",
       "bg": "За потребителите на Arc"
+    },
+    "footer.os": {
+      "en": "Murshid OS",
+      "bg": "Murshid OS"
     },
     "footer.docs": {
       "en": "Docs &amp; MCP",
