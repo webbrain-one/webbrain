@@ -265,6 +265,14 @@ dispatches allowlisted operations for the sender's tab. A destructive command
 requires a short-lived confirmation tied to that document, command and run.
 Command results stay out of the agent transcript and public shares.
 
+The floating UI handles the user's Escape shortcut at window capture. It lets
+scripted Escape events through to the page. Both native input paths also
+produce trusted key events. Chrome's CDP client marks its Escape keydown and
+keyup with `DOM_KEY_LOCATION_RIGHT`, a location the physical Escape key does
+not use. The recording shortcut ignores that marker too. On Firefox the page
+monitor checks the Companion's single-use marker against the prepared Escape
+operation. Neither path disables the user's shortcut for a time interval.
+
 `overlay-settings.js` projects the provider list into display names, model
 names and IDs. The overlay can request a specific preference change or open
 a known settings destination. `overlay-actions.js` binds inline approval of

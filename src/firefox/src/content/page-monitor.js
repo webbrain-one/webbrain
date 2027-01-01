@@ -439,6 +439,10 @@
       try {
         const data = JSON.parse(marker);
         const op = operations.get(data.operationId);
+        // Float checks Escape at window capture, before the document listener.
+        // A pending marker for typing or another key cannot own a user's Stop.
+        if (nativeMarkerOnly && event.type === 'keydown'
+            && (!op?.bidiEscape || op.finished || op.until < Date.now())) return null;
         const markerTarget = op && (markerNode === op.target || markerNode === op.focusTarget);
         const nextSequence = Number.isSafeInteger(data.sequence) && data.sequence === (op?.nativeSequence || 0) + 1;
         const allowedEvent = data.kind === 'input'
@@ -4741,6 +4745,11 @@
   navigationApi?.addEventListener('navigateerror', onNavigateError, true);
   navigationApi?.addEventListener('currententrychange', onCurrentEntryChange, true);
   window.__wbPageMonitor = { beginContentAction, beforeLocalDispatch, withLocalPreparation, withLocalDispatch, captureLocalInputObservation, dispatch: params => dispatch(params), activatePreparedDispatch, withPreparedDispatch, registerDecoration, isReadonlyPreparationDecoration, currentIdentityPreparationCapture, recordFileInventory,
+    consumeBidiEscape(event) {
+      return active && event.isTrusted && event.type === 'keydown' && event.key === 'Escape'
+        && !event.repeat && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey
+        && !!expected('input', elementFor(event), event, true);
+    },
     get active() { return active; },
     get disposed() { return disposed; },
     dispose() {

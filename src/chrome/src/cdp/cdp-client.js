@@ -921,6 +921,13 @@ export class CDPClient {
    * Send a CDP command and get the result.
    */
   async sendCommand(tabId, method, params = {}, sessionId = '', { beforeSend = null } = {}) {
+    // CDP key events are trusted. Escape has no physical right-hand variant,
+    // so mark both halves of our Escape with DOM_KEY_LOCATION_RIGHT. Float and
+    // the recording shortcut can then pass this exact key through, even if
+    // the user presses Escape while a command is in flight.
+    if (method === 'Input.dispatchKeyEvent' && params.key === 'Escape') {
+      params = { ...params, code: 'Escape', location: 2 };
+    }
     try {
       await this._beforeCommand(tabId, method, params, sessionId);
       // Last synchronous point before the command can reach the page. Callers

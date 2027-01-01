@@ -349,6 +349,39 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     return { page, send, errors, press, submit, focus, choose, messages, body, stage };
   }
 
+  test(`${build}: content-script Escape reaches the page, but a user Escape stops an inline run`, async t => {
+    const { page, send, errors, press, submit, messages, stage } = await openInlineChat(t);
+    await submit('/act close the menu');
+    const [{ requestId }] = await messages('WB_OVERLAY_RUN');
+    assert.equal(await stage(), 'thinking');
+    await send('WB_OVERLAY_TOGGLE');
+    assert.equal(await stage(), 'overlay');
+    await page.evaluate(() => {
+      window.chrome = window.browser;
+      window.contentListeners = [];
+      browser.runtime.onMessage.addListener = fn => contentListeners.push(fn);
+      window.pageEscapes = [];
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') pageEscapes.push(e.isTrusted);
+      });
+    });
+    await page.addScriptTag({ path: path.join(root, 'src', build, 'src/content/content.js') });
+    await page.focus('#draft');
+    const result = await page.evaluate(() => {
+      let reply;
+      const msg = { target: 'content', action: 'press_keys', params: { key: 'Escape', repeat: 2 } };
+      for (const fn of contentListeners) fn(msg, {}, value => { reply = value; });
+      return reply;
+    });
+    assert.equal(result?.success, true);
+    assert.deepEqual(await page.evaluate(() => pageEscapes), [false, false]);
+    assert.deepEqual(await messages('WB_OVERLAY_ABORT'), []);
+    await press('Escape');
+    assert.deepEqual(await messages('WB_OVERLAY_ABORT'), [{ type: 'WB_OVERLAY_ABORT', requestId }]);
+    assert.deepEqual(await page.evaluate(() => pageEscapes), [false, false]);
+    assert.deepEqual(errors, []);
+  });
+
   test(`${build}: commands, reviews and errors stay out of the side panel`, async t => {
     const { page, send, errors, press, submit, choose, messages, body, stage } = await openInlineChat(t);
     // Keep discovery in sync when the side panel adds a command.

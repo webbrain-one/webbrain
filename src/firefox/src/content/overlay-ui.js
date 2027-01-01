@@ -6367,6 +6367,10 @@
       if (stage === 'idle' || !host) return;
       const inSurface = e.composedPath?.().includes(host);
       if (evtType === 'keydown' && e.key === 'Escape') {
+        // Let page shortcuts run for synthetic events and for WebBrain's
+        // trusted CDP / BiDi input. Never suppress the next user key by time.
+        if (!e.isTrusted || (e.code === 'Escape' && e.location === KeyboardEvent.DOM_KEY_LOCATION_RIGHT)
+            || window.__wbPageMonitor?.consumeBidiEscape?.(e)) return;
         e.preventDefault();
         e.stopImmediatePropagation();
         voiceShortcutHeld = false;
