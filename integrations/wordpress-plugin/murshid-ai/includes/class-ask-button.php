@@ -2,7 +2,7 @@
 /**
  * Optional "Ask about this page" Gutenberg block and [webbrain_ask] shortcode.
  *
- * @package WebBrain_AI_Assistant
+ * @package Murshid_AI
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Registers the Ask Button block and shortcode using WebBrain's documented data-webbrain-ask API.
  */
-class WebBrain_AI_Assistant_Ask_Button {
+class Murshid_AI_Ask_Button {
 
 	/**
 	 * Style handle shared by block and shortcode.
@@ -24,16 +24,16 @@ class WebBrain_AI_Assistant_Ask_Button {
 	/**
 	 * Embed service.
 	 *
-	 * @var WebBrain_AI_Assistant_Embed
+	 * @var Murshid_AI_Embed
 	 */
 	private $embed;
 
 	/**
 	 * Constructor.
 	 *
-	 * @param WebBrain_AI_Assistant_Embed $embed Embed loader instance.
+	 * @param Murshid_AI_Embed $embed Embed loader instance.
 	 */
-	public function __construct( WebBrain_AI_Assistant_Embed $embed ) {
+	public function __construct( Murshid_AI_Embed $embed ) {
 		$this->embed = $embed;
 	}
 
@@ -54,12 +54,12 @@ class WebBrain_AI_Assistant_Ask_Button {
 	public function register_block_and_shortcode() {
 		wp_register_style(
 			self::STYLE_HANDLE,
-			WEBBRAIN_AI_ASSISTANT_URL . 'blocks/ask-button/style.css',
+			MURSHID_AI_URL . 'blocks/ask-button/style.css',
 			array(),
-			WEBBRAIN_AI_ASSISTANT_VERSION
+			MURSHID_AI_VERSION
 		);
 
-		$block_dir = WEBBRAIN_AI_ASSISTANT_DIR . 'blocks/ask-button';
+		$block_dir = MURSHID_AI_DIR . 'blocks/ask-button';
 		if ( file_exists( $block_dir . '/block.json' ) ) {
 			register_block_type(
 				$block_dir,
@@ -69,6 +69,8 @@ class WebBrain_AI_Assistant_Ask_Button {
 			);
 		}
 
+		add_shortcode( 'murshid_ask', array( $this, 'render_shortcode' ) );
+		// Preserve previously published shortcode content.
 		add_shortcode( 'webbrain_ask', array( $this, 'render_shortcode' ) );
 	}
 
@@ -145,10 +147,10 @@ class WebBrain_AI_Assistant_Ask_Button {
 		$question = trim( sanitize_textarea_field( $question ) );
 
 		if ( '' === $label ) {
-			$label = __( 'Ask about this page', 'webbrain-ai-assistant-for-websites' );
+			$label = __( 'Ask about this page', 'murshid-ai' );
 		}
 		if ( '' === $question ) {
-			$question = __( 'Summarize this page and explain its key points.', 'webbrain-ai-assistant-for-websites' );
+			$question = __( 'Summarize this page and explain its key points.', 'murshid-ai' );
 		}
 
 		$classes = array( 'webbrain-ask-button' );

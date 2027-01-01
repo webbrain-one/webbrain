@@ -156,12 +156,12 @@
 		gatePanel = document.createElement( 'div' );
 		gatePanel.className = 'webbrain-consent-gate-panel';
 		gatePanel.setAttribute( 'role', 'dialog' );
-		gatePanel.setAttribute( 'aria-label', strings.title || 'Load WebBrain AI Assistant?' );
+		gatePanel.setAttribute( 'aria-label', strings.title || 'Load Murshid AI?' );
 		gatePanel.hidden = true;
 
 		var title = document.createElement( 'h2' );
 		title.className = 'webbrain-consent-gate-title';
-		title.textContent = strings.title || 'Load WebBrain AI Assistant?';
+		title.textContent = strings.title || 'Load Murshid AI?';
 
 		var text = document.createElement( 'p' );
 		text.className = 'webbrain-consent-gate-text';

@@ -5,7 +5,7 @@ const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { runInNewContext } = require('node:vm');
 
-const source = readFileSync(join(__dirname, '../webbrain-ai-assistant-for-websites/assets/js/consent-gate.js'), 'utf8');
+const source = readFileSync(join(process.env.MURSHID_AI_TEST_PLUGIN_DIR || join(__dirname, '../murshid-ai'), 'assets/js/consent-gate.js'), 'utf8');
 const url = 'https://sites.webbrain.one/embed.js';
 function fixture({ type, fallback, allowed, saved = {}, siteId = 'site_test', category = 'preferences', wpError = false } = {}) {
   const requests = [], nodes = [], events = {};
