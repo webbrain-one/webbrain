@@ -2,7 +2,7 @@
 	'use strict';
 
 	function initSettingsInteractions() {
-		var radios = document.querySelectorAll( 'input[name="webbrain_ai_assistant_settings[targeting_mode]"]' );
+		var radios = document.querySelectorAll( 'input[name="murshid_ai_settings[targeting_mode]"]' );
 		var pagesWrap = document.getElementById( 'webbrain-selected-pages-wrap' );
 		var pagesRow = pagesWrap ? pagesWrap.closest( 'tr' ) : null;
 
@@ -11,7 +11,7 @@
 				return;
 			}
 			var selected = document.querySelector(
-				'input[name="webbrain_ai_assistant_settings[targeting_mode]"]:checked'
+				'input[name="murshid_ai_settings[targeting_mode]"]:checked'
 			);
 			var show = ! selected || selected.value === 'selected';
 			pagesWrap.classList.toggle( 'is-hidden', ! show );

@@ -1,3 +1,27 @@
+# Release Checklist — Murshid AI – AI Assistant for Websites v1.0.2
+
+Candidate for the existing pending WordPress.org submission; requested permalink `murshid-ai` (not yet assigned). This is a WordPress-only rename, not a rebrand of the hosted WebBrain service or browser.
+
+- Build with `scripts/build-zip.sh`; archive root `murshid-ai/`, main file `murshid-ai.php`, stable version 1.0.2 and text domain `murshid-ai`. Test the actual extracted archive before submitting.
+- Run PHP lint, `msgfmt --check --check-format` on the POT, Plugin Check and PHP/Node regressions. Tests can read the exact extracted plugin with the `MURSHID_AI_TEST_PLUGIN_DIR` environment variable.
+- Fresh activation must leave the plugin off. With the old verified 1.0.1 ZIP installed, configure a synthetic Site ID, opt-in, targeting and visitor consent. Confirm activation refuses the old active plugin, then deactivate (never uninstall) the old path and activate the new one. Verify settings are copied exactly once, existing block/shortcode render, no duplicate embed, and no external script while the visitor gate is required. Check opt-in, denial, withdrawal/reload and disabled behavior. On Multisite verify each site's settings before deleting old files.
+- Preserve the original 1.0.1 release and checksum. Refresh old directory screenshots before publishing. Any renamed release or article updates must refer to a verified downloadable artifact, not an unpublished release.
+- Only after authorization: replace the ZIP on the **existing pending submission** and reply to the Plugins Team with requested slug `murshid-ai`; disclose hosted WebBrain service and legacy block, shortcode, filter, and consent storage compatibility. Do not imply approval or upload completion. Do not create a duplicate entry or modify Picment.
+
+### Candidate verification (2026-12-31)
+
+- Exact ZIP built at `dist/murshid-ai-1.0.2.zip`, SHA-256 `d8a22f598a31962125e676243fc4f86a2bc56cb1a70186b3210c1ce952e02523`; archive integrity passed (35,153 bytes). PHP syntax checks passed on all five extracted PHP files. WP-CLI-generated POT matches the new domain; `msgfmt` format check passed with only normal untranslated-template header warnings.
+- Official Plugin Check 2.2.0 static checks on extracted plugin: **no errors found** (legacy public filter explicitly documented and preserved). Local PHP regressions: five consent assertions, ten migration assertions; Node: eight consent tests, all on the extracted artifact.
+- Isolated WordPress 7.2 / SQLite: verified the exact public 1.0.1 ZIP (SHA-256 `6428c5325752024b98f24104c690d48b1cc579fc08a67ccfb738fc22d58d5b42`); initial new activation disabled; old active conflict refused; deactivated old and activated new; all synthetic settings copied exactly. One active integration. Existing saved block and shortcode plus new shortcode rendered. Actual frontend HTML had one local consent gate and no external script; direct-mode HTML had one external script and same Site ID; disabled page contained no gate, embed or Ask button.
+- Fresh headless Chromium on the same extracted WordPress fixture: no embed request before consent, Not now blocks, synthetic click blocked, trusted click loads exactly once, saved grant works on reload, withdrawal clears the grant and next reload blocks. External URLs were intercepted (embed stubbed, all others aborted); no actual hosted AI requests. CMP opt-in/opt-out paths checked with the Node mock suite; real CMP browser integration and live Multisite migration weren't exercised in this run. Multisite isolation/legacy network-active detection covered by PHP regression.
+- Pending: directory reviewer slug assignment, uploaded package acceptance, refreshed screenshots, separately approved release and launch-page updates.
+
+---
+
+## Historical 1.0.1 checklist
+
+The following records the previous candidate and historical test outcomes, not current 1.0.2 verification. Preserve original artifacts.
+
 # Release Checklist — WebBrain – AI Assistant for Websites v1.0.1
 
 **Scope:** Package the visitor-consent fix already merged in [#3557](https://github.com/webbrain-one/webbrain/pull/3557). No Picment change.

@@ -3,22 +3,22 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-PLUGIN_DIR="$ROOT_DIR/webbrain-ai-assistant-for-websites"
+PLUGIN_DIR="$ROOT_DIR/murshid-ai"
 DIST_DIR="$ROOT_DIR/dist"
 
-VERSION="$(grep -E '^ \* Version:' "$PLUGIN_DIR/webbrain-ai-assistant-for-websites.php" | head -n 1 | awk '{print $3}')"
+VERSION="$(grep -E '^ \* Version:' "$PLUGIN_DIR/murshid-ai.php" | head -n 1 | awk '{print $3}')"
 if [[ -z "$VERSION" ]]; then
-	echo "Error: Could not read plugin version from webbrain-ai-assistant-for-websites.php" >&2
+	echo "Error: Could not read plugin version from murshid-ai.php" >&2
 	exit 1
 fi
 
-OUT_ZIP="$DIST_DIR/webbrain-ai-assistant-for-websites-${VERSION}.zip"
+OUT_ZIP="$DIST_DIR/murshid-ai-${VERSION}.zip"
 mkdir -p "$DIST_DIR"
 rm -f "$OUT_ZIP"
 
 (
 	cd "$ROOT_DIR"
-	zip -r -X "$OUT_ZIP" webbrain-ai-assistant-for-websites -x "*/.DS_Store" "*/.git*" "*.map"
+	zip -r -X "$OUT_ZIP" murshid-ai -x "*/.DS_Store" "*/.git*" "*.map"
 )
 
 echo "Built: $OUT_ZIP"

@@ -1,12 +1,12 @@
 <?php
 // Isolated regression: php integrations/wordpress-plugin/tests/consent-gate.php
 define( 'ABSPATH', '/synthetic/' );
-define( 'WEBBRAIN_AI_ASSISTANT_EMBED_URL', 'https://sites.webbrain.one/embed.js' );
-define( 'WEBBRAIN_AI_ASSISTANT_URL', 'https://example.test/wp-content/plugins/webbrain/' );
-define( 'WEBBRAIN_AI_ASSISTANT_VERSION', '1.0.1' );
-define( 'WEBBRAIN_AI_ASSISTANT_PRIVACY_URL', 'https://www.webbrain.one/privacy' );
+define( 'MURSHID_AI_EMBED_URL', 'https://sites.webbrain.one/embed.js' );
+define( 'MURSHID_AI_URL', 'https://example.test/wp-content/plugins/webbrain/' );
+define( 'MURSHID_AI_VERSION', '1.0.2' );
+define( 'MURSHID_AI_PRIVACY_URL', 'https://www.webbrain.one/privacy' );
 
-class WebBrain_AI_Assistant_Settings {
+class Murshid_AI_Settings {
     public $settings;
     public function get_settings() { return $this->settings; }
 }
@@ -26,13 +26,14 @@ function wp_script_is( $handle, $status ) { return 'wp-consent-api' === $handle 
 function wp_enqueue_style( ...$args ) {}
 function wp_add_inline_script( ...$args ) {}
 
-require __DIR__ . '/../webbrain-ai-assistant-for-websites/includes/class-embed.php';
-class SyntheticEmbed extends WebBrain_AI_Assistant_Embed {
+$plugin_dir = getenv( 'MURSHID_AI_TEST_PLUGIN_DIR' ) ?: __DIR__ . '/../murshid-ai';
+require $plugin_dir . '/includes/class-embed.php';
+class SyntheticEmbed extends Murshid_AI_Embed {
     public $should_load = true;
     public function should_load_embed() { return $this->should_load; }
     public function has_existing_embed_script() { return false; }
 }
-$settings = new WebBrain_AI_Assistant_Settings();
+$settings = new Murshid_AI_Settings();
 $settings->settings = array(
     'require_visitor_consent' => true,
     'site_id' => 'site_synthetic',
@@ -47,17 +48,17 @@ function check( $value, $message ) {
 function reset_scripts() {
     $GLOBALS['registered'] = array();
     $GLOBALS['enqueued'] = array();
-    WebBrain_AI_Assistant_Embed::reset_request_state();
+    Murshid_AI_Embed::reset_request_state();
 }
 reset_scripts();
 $embed->maybe_enqueue_embed();
-check( isset( $GLOBALS['enqueued'][WebBrain_AI_Assistant_Embed::GATE_SCRIPT_HANDLE] ), 'Required consent must enqueue the local gate.' );
-check( ! isset( $GLOBALS['enqueued'][WebBrain_AI_Assistant_Embed::SCRIPT_HANDLE] ), 'Required consent must never emit the external script in HTML.' );
-check( $GLOBALS['dependencies'][WebBrain_AI_Assistant_Embed::GATE_SCRIPT_HANDLE] === array( 'wp-consent-api' ), 'A registered consent API must initialize before the local gate.' );
+check( isset( $GLOBALS['enqueued'][Murshid_AI_Embed::GATE_SCRIPT_HANDLE] ), 'Required consent must enqueue the local gate.' );
+check( ! isset( $GLOBALS['enqueued'][Murshid_AI_Embed::SCRIPT_HANDLE] ), 'Required consent must never emit the external script in HTML.' );
+check( $GLOBALS['dependencies'][Murshid_AI_Embed::GATE_SCRIPT_HANDLE] === array( 'wp-consent-api' ), 'A registered consent API must initialize before the local gate.' );
 reset_scripts();
 $settings->settings['require_visitor_consent'] = false;
 $embed->maybe_enqueue_embed();
-check( $GLOBALS['enqueued'][WebBrain_AI_Assistant_Embed::SCRIPT_HANDLE] === WEBBRAIN_AI_ASSISTANT_EMBED_URL, 'Consent gate disabled: preserve standard embed.' );
+check( $GLOBALS['enqueued'][Murshid_AI_Embed::SCRIPT_HANDLE] === MURSHID_AI_EMBED_URL, 'Consent gate disabled: preserve standard embed.' );
 reset_scripts();
 $embed->should_load = false;
 $embed->maybe_enqueue_embed();
