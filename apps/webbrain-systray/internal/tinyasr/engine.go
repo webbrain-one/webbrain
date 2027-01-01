@@ -17,6 +17,7 @@ type decoder interface {
 	identify(context.Context, []byte) (string, float32, error)
 	loadModel(context.Context, []byte) error
 	decode(context.Context, []byte, string) (string, error)
+	openLive(context.Context, string) (liveSession, error)
 	close()
 }
 
@@ -183,19 +184,27 @@ func (e *Engine) Transcribe(ctx context.Context, wav []byte, language string, re
 		}
 	}
 	pair := models.Languages[language]
-	if e.file != pair[0] {
-		data, loadErr := load(ctx, pair[0], report)
-		if loadErr != nil {
-			return "", loadErr
-		}
-		if err = e.active.loadModel(ctx, data); err != nil {
-			return "", err
-		}
-		e.file = pair[0]
+	if err = e.selectPack(ctx, pair[0], report); err != nil {
+		return "", err
 	}
 	text, err = e.active.decode(ctx, pcm, pair[1])
 	if err == nil && text == "" {
 		err = ErrSilence
 	}
 	return text, err
+}
+
+func (e *Engine) selectPack(ctx context.Context, file string, report func(download.Progress)) error {
+	if e.file == file {
+		return nil
+	}
+	data, err := load(ctx, file, report)
+	if err != nil {
+		return err
+	}
+	if err = e.active.loadModel(ctx, data); err != nil {
+		return err
+	}
+	e.file = file
+	return nil
 }

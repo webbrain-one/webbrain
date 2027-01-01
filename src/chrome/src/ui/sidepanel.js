@@ -16668,17 +16668,17 @@ const dictation = micBtn && inputEl && installDictation({
     || (await sendToBackground('get_providers'))?.providers?.webbrain_cloud?.deviceGuid,
   askPermission: openMicPermissionPopup,
 });
-const voiceComposerFree = () => !isProcessing && !isConversationClearInProgress()
+const voiceComposerFree = () => voiceInputSettingEnabled && !isProcessing && !isConversationClearInProgress()
   && !isListening && !micBtn?.classList.contains('listening') && !inputEl.value.trim()
   && currentTabId === renderedTabId && !getPendingAttachmentsForTab(undefined, { create: false }).length;
 if (!isStandaloneWindow && !isTabChat) installVoiceReview({
   api: chrome, t, tabId: () => currentTabId, available: voiceComposerFree,
-  approve: async (tabId, mode, text) => {
-    if (mode === 'act' && !await ensureActMode({ switchMode: false })) return;
-    if (document.hidden || tabId !== currentTabId || !voiceComposerFree()) return;
+  canAct: () => ensureActMode({ switchMode: false }),
+  approve: (tabId, mode, text) => {
+    if (document.hidden || tabId !== currentTabId || !voiceComposerFree()) return false;
     inputEl.value = text;
     handleInput();
-    await sendMessage({ __mode: mode });
+    return sendMessage({ __mode: mode });
   },
 });
 const SpeechRecognitionImpl = window.SpeechRecognition || window.webkitSpeechRecognition;

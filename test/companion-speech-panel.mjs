@@ -28,6 +28,8 @@ async function openPanel(t, language = 'en') {
       speech: { download_bytes: 583000000, cuda_available: true, cuda_bytes: 735571214 },
     };
     window.posts = [];
+    window.livePosts = [];
+    window.liveReads = 0;
     window.EventSource = class extends EventTarget {
       constructor() {
         super();
@@ -40,6 +42,11 @@ async function openPanel(t, language = 'en') {
     window.fetch = async (path, options) => {
       if (options.headers['X-Companion-Key'] !== 'fixture') throw Error('missing panel key');
       if (path === '/companion/api/state' && options.method === 'GET') return Response.json(snapshot);
+      if (path === '/companion/api/voice/live/state' && options.method === 'GET') {
+        liveReads++;
+        return Response.json(window.live || { id: '' });
+      }
+      if (path.startsWith('/companion/api/voice/live/')) livePosts.push([path, JSON.parse(options.body)]);
       posts.push([options.method, path]);
       return window.failure ? Response.json({ error: failure }, { status: 409 }) : Response.json({});
     };
@@ -54,6 +61,115 @@ async function openPanel(t, language = 'en') {
     posts: () => page.evaluate(() => posts),
   };
 }
+
+test('Live Voice needs a fresh opt-in for the selected engine, language and local port on macOS', async t => {
+  const { page, sheet, button, posts } = await openPanel(t, 'tr');
+  const setup = button('Canlı Ses’i ayarla');
+  assert.equal(await setup.count(), 0);
+  await page.evaluate(() => {
+    snapshot.os = 'darwin';
+    snapshot.voice = { available: true, enabled: true, phase: 'ready', model: '' };
+    updateSpeech({ engine: 'tinyasr' });
+  });
+  await setup.click();
+  const start = button('Dinlemeyi başlat');
+  assert.ok(await start.isDisabled());
+  assert.match(await sheet.innerText(), /kısayolunu kapatın/);
+  await page.evaluate(() => { snapshot.voice.enabled = false; updateSpeech({}); });
+  assert.ok(await start.isDisabled());
+  assert.match(await sheet.innerText(), /WebBrain Compass’ı kaydedin/);
+  await page.evaluate(() => { snapshot.voice.model = 'compass'; updateSpeech({}); });
+  const consent = sheet.getByRole('checkbox');
+  await consent.check();
+  assert.ok(await start.isEnabled());
+  await sheet.getByLabel('Ses motoru').selectOption('mini');
+  assert.ok(await start.isDisabled());
+  assert.match(await sheet.innerText(), /127\.0\.0\.1/);
+  await consent.check();
+  await sheet.getByRole('spinbutton').fill('8511');
+  assert.ok(await start.isDisabled());
+  assert.deepEqual(await posts(), []);
+  await consent.check();
+  await start.click();
+  assert.deepEqual(await page.evaluate(() => livePosts), [
+    ['/companion/api/voice/live/start', { mode: 'mini', port: 8511, language: 'tr', consent: true }],
+  ]);
+  assert.ok(await start.isDisabled());
+  assert.ok(await sheet.evaluate(el => el.scrollWidth <= el.clientWidth));
+});
+
+test('Live Voice exposes session text only in the active sheet and binds approval to a reviewed job ID', async t => {
+  const { page, sheet, button } = await openPanel(t);
+  await page.evaluate(() => {
+    snapshot.os = 'darwin';
+    snapshot.voice = { available: true, model: 'compass' };
+    updateSpeech({ engine: 'tinyasr' });
+  });
+  await button('Set up Live Voice').click();
+  assert.match(await sheet.innerText(), /up to three recent exchanges/);
+  await sheet.getByRole('checkbox').check();
+  await button('Start listening').click();
+  await page.evaluate(() => {
+    window.live = {
+      id: 'session', mode: 'tiny', language: 'en', paused: false, heard: 'What time is it?', partial: '',
+      points: ['<img src=x>', 'Notes'], reply: 'The clock says <b>three</b>.', current: { id: 1, text: 'First' },
+      pending: [{ id: 8, text: 'Second', review: false }, { id: 9, text: 'Third', review: true }],
+    };
+    Object.assign(snapshot.voice, { live: true, enabled: true, phase: 'listening' });
+    updateSpeech({});
+  });
+  await button('Approve').waitFor();
+  assert.match(await sheet.innerText(), /What time is it\?/);
+  assert.match(await sheet.innerText(), /<b>three<\/b>/);
+  assert.match(await sheet.innerText(), /Checklist milk and eggs.*Chart March 2 and April 4/);
+  assert.match(await sheet.innerText(), /Approving a task pauses the queue/);
+  assert.equal(await sheet.locator('#live-points li').count(), 2);
+  assert.equal(await sheet.locator('img, b').count(), 0);
+  assert.ok(await sheet.evaluate(el => el.scrollWidth <= el.clientWidth));
+  await button('Pause').click();
+  await page.evaluate(() => { live.paused = true; });
+  await button('Resume').click();
+  await button('Move first').click();
+  await button('Edit').last().click();
+  const draft = sheet.getByRole('textbox');
+  await draft.fill('Changed');
+  await page.evaluate(() => { live.partial = 'A partial utterance'; });
+  await sheet.getByText(/A partial utterance/).waitFor();
+  assert.equal(await draft.inputValue(), 'Changed');
+  await button('Save for review').click();
+  await page.evaluate(() => { live.pending[1] = { id: 10, text: 'Changed', review: true }; });
+  await sheet.getByText('Changed', { exact: true }).waitFor();
+  await button('Approve').click();
+  await page.evaluate(() => { live.pending[1].review = false; live.paused = true; });
+  await button('Approve').waitFor({ state: 'detached' });
+  assert.ok(await button('Resume').isVisible());
+  assert.match(await sheet.innerText(), /Return to the target window/);
+  await button('Remove').first().click();
+  await button('Stop and clear').click();
+  await button('End session').click();
+  const calls = await page.evaluate(() => livePosts);
+  assert.deepEqual(calls.shift(), ['/companion/api/voice/live/start', { mode: 'tiny', port: 8000, language: 'en', consent: true }]);
+  assert.deepEqual(calls, [
+    { action: 'pause' }, { action: 'resume' }, { action: 'first', job: 9 },
+    { action: 'edit', job: 9, text: 'Changed' }, { action: 'approve', job: 10 },
+    { action: 'drop', job: 8 }, { action: 'stop' }, { action: 'end' },
+  ].map(body => ['/companion/api/voice/live/control', { id: 'session', ...body }]));
+  await page.keyboard.press('Escape');
+  await sheet.waitFor({ state: 'hidden' });
+  const reads = await page.evaluate(() => liveReads);
+  await page.waitForTimeout(450);
+  assert.equal(await page.evaluate(() => liveReads), reads);
+  assert.doesNotMatch(await page.locator('body').innerText(), /partial utterance|Changed|<b>three/);
+  await page.locator('#row-speech').click();
+  await button('End session').waitFor();
+  await page.evaluate(() => {
+    Object.assign(snapshot.voice, { live: false, enabled: false, phase: '' });
+    updateSpeech({});
+  });
+  await button('Set up Live Voice').click();
+  assert.ok(await button('Start listening').isDisabled());
+  assert.doesNotMatch(await sheet.innerText(), /partial utterance|Changed/);
+});
 
 test('Turkish panel translates speech setup, shortcut and command errors and escapes unknown messages', async t => {
   const { page, sheet, update, button } = await openPanel(t, 'tr');

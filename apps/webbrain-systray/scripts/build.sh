@@ -114,6 +114,18 @@ if [ -n "$workers" ]; then
   go run "$makefat" "$helper" "$workers/darwin-arm64/tinyasr-worker" "$workers/darwin-amd64/tinyasr-worker"
   sign_macos_binary "$helper"
 fi
+audio="$APP/Contents/Frameworks/LiveAudio.dylib"
+if [[ -n "$workers" && -s "$workers/darwin-arm64/LiveAudio.dylib" ]]; then
+  mkdir -p "$(dirname "$audio")"
+  cp "$workers/darwin-arm64/LiveAudio.dylib" "$audio"
+elif [[ "$(uname)" == Darwin ]]; then
+  mkdir -p "$(dirname "$audio")"
+  bash packaging/macos/build-live.sh "$audio"
+elif [[ -n "$workers" ]]; then
+  echo "Missing universal macOS LiveAudio.dylib" >&2
+  exit 1
+fi
+if [[ -s "$audio" ]]; then sign_macos_binary "$audio"; fi
 sed "s/__VERSION__/$VERSION/g" packaging/macos/Info.plist > "$APP/Contents/Info.plist"
 cp assets/icons/app.icns "$APP/Contents/Resources/app.icns"
 cp packaging/macos/dictation.zsh "$APP/Contents/Resources/dictation.zsh"

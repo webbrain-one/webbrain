@@ -76,6 +76,7 @@ func (n Native) TranscribeCommand(ctx context.Context, wav []byte) (string, erro
 type tinyEngine interface {
 	Prepare(context.Context, func(download.Progress)) error
 	Transcribe(context.Context, []byte, string, func(download.Progress)) (string, error)
+	Live(context.Context, string, <-chan []byte, func(), func(tinyasr.LiveText), func(download.Progress)) error
 	HasFiles() bool
 	Remove() error
 }
@@ -92,10 +93,37 @@ type tinyPreparation struct {
 func (m *Manager) runTiny(ctx context.Context, wav []byte) (string, error) {
 	ctx, cancel := context.WithTimeout(ctx, tinyTimeout)
 	defer cancel()
+	return m.withTiny(ctx, wav == nil, func(ctx context.Context) (string, error) {
+		if wav == nil {
+			return "", m.tiny.Prepare(ctx, m.report)
+		}
+		return m.tiny.Transcribe(ctx, wav, "auto", m.report)
+	})
+}
+
+type LiveText = tinyasr.LiveText
+
+// LiveTiny reserves the same local engine as dictation for one fixed language.
+// The caller owns the session lifetime. Both callbacks run synchronously, so
+// they must not wait for the recognizer or for downstream work to complete.
+// Closing frames stops input without promoting a partial to a command.
+func (m *Manager) LiveTiny(ctx context.Context, language string, frames <-chan []byte, ready func(), emit func(LiveText)) error {
+	if frames == nil || emit == nil {
+		return ErrInvalid
+	}
+	_, err := m.withTiny(ctx, false, func(ctx context.Context) (string, error) {
+		return "", m.tiny.Live(ctx, language, frames, ready, emit, m.report)
+	})
+	return err
+}
+
+func (m *Manager) withTiny(ctx context.Context, preparing bool, run func(context.Context) (string, error)) (string, error) {
+	ctx, cancel := context.WithCancel(ctx)
+	defer cancel()
 	stop := context.AfterFunc(m.parent, cancel)
 	defer stop()
 	m.mu.Lock()
-	if pending := m.tinyPreparing; wav != nil && pending != nil {
+	if pending := m.tinyPreparing; !preparing && pending != nil {
 		m.mu.Unlock()
 		select {
 		case <-ctx.Done():
@@ -119,19 +147,13 @@ func (m *Manager) runTiny(ctx context.Context, wav []byte) (string, error) {
 	m.tinyCancel = cancel
 	m.progress = download.Progress{}
 	m.tinyError = ""
-	if wav == nil {
+	if preparing {
 		m.tinyPreparing = &tinyPreparation{done: make(chan struct{})}
 	}
 	m.mu.Unlock()
 	m.changed()
 
-	var text string
-	var err error
-	if wav == nil {
-		err = m.tiny.Prepare(ctx, m.report)
-	} else {
-		text, err = m.tiny.Transcribe(ctx, wav, "auto", m.report)
-	}
+	text, err := run(ctx)
 
 	m.mu.Lock()
 	if ctx.Err() != nil {
