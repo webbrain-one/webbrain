@@ -67,6 +67,8 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape' || e.repeat) return;
+      // The agent's CDP Escape must neither arm nor stop a recording.
+      if (e.code === 'Escape' && e.location === KeyboardEvent.DOM_KEY_LOCATION_RIGHT) return;
       if (!recordingActive || !e.isTrusted) {
         recordingEscapeAt = 0;
         return;

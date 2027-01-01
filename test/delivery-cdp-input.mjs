@@ -133,6 +133,55 @@ async function realChromium(body, { contentScripts = true } = {}) {
   };
 }
 
+test('[real DOM] press_keys: agent Escape dismisses a page menu without stopping Float or recording', async () => {
+  const fixture = await realChromium('<button id="tag">#video</button><div role="menu">See #video posts</div>');
+  const { page } = fixture;
+  try {
+    await page.evaluate(() => {
+      window.stops = [];
+      window.keys = [];
+      browser.runtime.sendMessage = async message => {
+        if (message.type === 'WB_OVERLAY_GET_STATE') return { ok: true, running: true, requestId: 'act', mode: 'act' };
+        if (message.type === 'WB_OVERLAY_ABORT' || message.action === 'stop_tab_recording') stops.push(message);
+        return { ok: true };
+      };
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        keys.push([event.code, event.keyCode, event.isTrusted, event.defaultPrevented]);
+        document.querySelector('[role=menu]').hidden = true;
+      });
+    });
+    await page.addScriptTag({ path: 'src/chrome/src/content/overlay-ui.js' });
+    const stage = () => page.evaluate(() => window.__webbrainOverlayUi.getStage());
+    assert.equal(await stage(), 'thinking');
+    await page.focus('#tag');
+    await page.evaluate(() => qaMessage({ target: 'content', action: 'recording_state', active: true }));
+    const agent = newAgent();
+    for (const hidden of [false, true]) {
+      await page.evaluate(() => { document.querySelector('[role=menu]').hidden = false; });
+      if (hidden) await page.evaluate(() => qaMessage({ type: 'WB_HIDE_FOR_TOOL_USE' }));
+      const result = await agent.executeTool(17, 'press_keys', { key: 'Escape' });
+      assert.equal(result.method, 'cdp-key');
+      assert.deepEqual(await page.evaluate(() => keys.splice(0)), [['Escape', 27, true, false]]);
+      assert.equal(await page.locator('[role=menu]').isHidden(), true);
+      assert.equal(await stage(), 'thinking');
+      assert.deepEqual(await page.evaluate(() => stops), []);
+    }
+    // Send a normal Escape before the next agent key is even acknowledged.
+    fixture.hooks.after = async (method, params) => {
+      if (method === 'Input.dispatchKeyEvent' && params.type === 'keyDown') await page.keyboard.press('Escape');
+    };
+    await agent.executeTool(17, 'press_keys', { key: 'Escape' });
+    assert.deepEqual(await page.evaluate(() => stops), [{ type: 'WB_OVERLAY_ABORT', requestId: 'act' }]);
+    assert.deepEqual(await page.evaluate(() => keys), [['Escape', 27, true, false]]);
+    await page.evaluate(() => qaMessage({ type: 'WB_OVERLAY_DISMISS' }));
+    await page.keyboard.press('Escape');
+    assert.equal(await page.evaluate(() => stops.length), 1);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.evaluate(() => stops.at(-1).reason), 'double_escape');
+  } finally { await fixture.close(); }
+});
+
 test('[real DOM] press_keys: a lost keyDown acknowledgement after the first key is never replayed synthetically', async () => {
   const fixture = await realChromium(keysHtml);
   try {

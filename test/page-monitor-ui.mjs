@@ -724,6 +724,57 @@ test('Firefox native preparation keeps same-target user edits and sends no stale
   }
 });
 
+test('Firefox Float accepts only the current BiDi Escape marker, never another key or a replay', async t => {
+  const { FirefoxBidiClient } = await import('../src/firefox/src/bidi/client.js');
+  const { pageFeedbackMethods: methods } = await import('../src/firefox/src/agent/page-feedback.js');
+  const tab = 962;
+  const host = { ...methods, isRunning: () => true, _checkAbort: () => false };
+  await host._beginPageFeedbackRun(tab, 'interactive');
+  t.after(() => host._finishPageFeedbackRun(tab));
+  const { browser, page } = await fixture(firefox, 'firefox', { runToken: host._pageFeedbackRuns.get(tab).token });
+  t.after(() => browser.close());
+  await page.evaluate(() => {
+    const send = browser.runtime.sendMessage;
+    window.aborts = [];
+    window.escapes = [];
+    browser.runtime.sendMessage = async msg => {
+      if (msg.type === 'WB_OVERLAY_GET_STATE') return { ok: true, running: true, requestId: 'act', mode: 'act' };
+      if (msg.type === 'WB_OVERLAY_ABORT') aborts.push(msg.requestId);
+      return send(msg);
+    };
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') escapes.push(e.isTrusted); });
+  });
+  await page.addScriptTag({ content: read('firefox', 'content/overlay-ui.js') });
+  await page.focus('#field');
+  const client = new FirefoxBidiClient({ tabs: { sendMessage: (_tab, message) => page.evaluate(msg => {
+    deliver(msg.action, msg.params);
+    return lastMonitorResponse;
+  }, message) } });
+  client.runs.set(tab, { runId: crypto.randomUUID(), bound: true });
+  client.request = async (_command, { payload }) => payload.pageFeedbackGuard;
+  const mark = marker => page.locator('#field').evaluate((field, value) => field.setAttribute('data-webbrain-native-action', value), marker);
+  const state = () => page.evaluate(() => [escapes, aborts]);
+  const guard = await client.perform(tab, 'key', { key: 'Escape', repeat: 2 });
+  for (const sequence of [1, 2]) {
+    await mark(createNativeActionMarker(guard, 'input', sequence));
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#field').getAttribute('data-webbrain-native-action'), null);
+  }
+  assert.deepEqual(await state(), [[true, true], []]);
+  await mark(createNativeActionMarker(guard, 'input', 2));
+  await page.keyboard.press('Escape');
+  assert.deepEqual(await state(), [[true, true], ['act']]);
+  await page.evaluate(() => {
+    for (const fn of messageListeners) fn({ type: 'WB_OVERLAY_DISMISS' }, {}, () => {});
+    for (const fn of messageListeners) fn({ type: 'WB_OVERLAY_RESUME', requestId: 'next' }, {}, () => {});
+  });
+  await page.focus('#field');
+  const other = await client.perform(tab, 'key', { key: 'Enter' });
+  await mark(createNativeActionMarker(other, 'input', 1));
+  await page.keyboard.press('Escape');
+  assert.deepEqual(await state(), [[true, true], ['act', 'next']]);
+});
+
 test('Firefox repeated native Tab marks the deeply focused control across shadow boundaries', async () => {
   const { page, browser } = await fixture(firefox, 'firefox');
   const savedChrome = globalThis.chrome, savedBrowser = globalThis.browser;
