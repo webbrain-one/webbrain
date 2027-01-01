@@ -225,6 +225,7 @@ func TestLiveRoutingAndTargetSnapshot(t *testing.T) {
 		"Open Calculator.":                                           "open", "Hesap makinesini aç.": "open", "previous tab": "prev_tab",
 		"Act find flights": "act", "sor bunu özetle": "ask", "open Notes then send a message": "interpret",
 		"What does a black hole look like?": "dialogue", "Do not open Calculator": "dialogue",
+		"Summarize this": "interpret", "Read this.": "interpret", "Please read this": "interpret",
 		"click the second one": "desktop", "please check Notifications": "desktop", "select Sound": "desktop",
 	} {
 		if got := liveDestination(liveJob{Text: text}).Type; got != want {

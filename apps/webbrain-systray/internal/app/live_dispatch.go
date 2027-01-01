@@ -16,7 +16,7 @@ import (
 var (
 	// Natural imperatives use the existing restricted action classifier.
 	// Ordinary conversation gets a text-only response with no execution path.
-	liveImperative    = regexp.MustCompile(`(?i)^(?:(?:please|can you|could you|would you|lütfen) )?(?:open|switch|launch|go to|visit|navigate|scroll|search|find|look up|summarize this|read this|fill|send|write|move|copy|paste|close|create|download|book|show me|turn on|turn off|start|ara|bul|aç) `)
+	liveImperative    = regexp.MustCompile(`(?i)^(?:(?:please|can you|could you|would you|lütfen) )?(?:(?:summarize this|read this)(?:[.!?]*$| )|(?:open|switch|launch|go to|visit|navigate|scroll|search|find|look up|fill|send|write|move|copy|paste|close|create|download|book|show me|turn on|turn off|start|ara|bul|aç) )`)
 	liveTurkishAction = regexp.MustCompile(`(?i) (?:aç|kapat|geç|ara|bul|özetle|kaydır|göster|kopyala|yapıştır|gönder|indir|oluştur|yaz|başlat)(?:(?:[aeıiuü]r|y?[ae]bilir) m[ıiuü]s[ıiuü]n(?:[ıiuü]z)?)?(?:[.!?]*$|,? (?:ve|sonra) )`)
 	liveSeparator     = regexp.MustCompile(`(?i),? (?:and then|then|ve sonra|sonra) `)
 )
