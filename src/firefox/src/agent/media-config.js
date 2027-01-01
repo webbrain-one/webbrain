@@ -15,6 +15,7 @@ export const MEDIA_PROVIDERS = Object.freeze({
   yir: { label: 'Yir', model: 'alibaba/z-image-turbo', videoModel: 'google/veo-3.1-lite-generate-001', keyPlaceholder: 'YIR_API_KEY', docs: 'https://yir.ai/docs' },
   atlascloud: { label: 'Atlas Cloud', model: 'black-forest-labs/flux-3/text-to-image', videoModel: 'xai/grok-imagine-video-v1.5-lite/text-to-video', keyPlaceholder: 'apikey-…', docs: 'https://www.atlascloud.ai/docs' },
   studiorouter: { label: 'Studio Router', model: 'muse-image-2', videoModel: 'muse-video-2', keyPlaceholder: 'sr_live_…', docs: 'https://studiorouter.com/docs' },
+  loopling: { label: 'loopling', model: 'nano-banana-3', videoModel: 'happywan', keyPlaceholder: 'lpl_…', docs: 'https://loopling.ai/developers/keys' },
   comfyui: { label: 'ComfyUI (localhost)', baseUrl: 'http://127.0.0.1:8188', docs: 'https://docs.comfy.org/development/comfyui-server/comms_routes' },
 });
 
@@ -188,6 +189,7 @@ export function mediaPermissionUrl(config) {
     case 'yir': return 'https://gateway.yir.ai';
     case 'atlascloud': return 'https://api.atlascloud.ai';
     case 'studiorouter': return 'https://api.studiorouter.com';
+    case 'loopling': return 'https://loopling.ai';
     case 'comfyui': return comfyBaseUrl(config?.baseUrl);
     default: return '';
   }

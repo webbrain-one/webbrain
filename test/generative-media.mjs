@@ -15,6 +15,20 @@ const studioRouterModel = type => ({
   ] }],
 });
 
+// The fields of loopling's model list (GET /v1/models) WebBrain reads, with one
+// model (magi-2) and one resolution (happywan's 1080p) closed for the tests.
+const looplingVideoModel = (id, resolutions, min, max, more = {}) => ({ id, type: 'video', available: true,
+  availability: { resolutions: Object.fromEntries(resolutions.map(size => [size, true])) },
+  constraints: { resolutions, aspect_ratios: ['16:9', '9:16', 'adaptive'], duration_seconds: { min, max } }, ...more });
+const looplingModels = { object: 'list', data: [
+  looplingVideoModel('happywan', ['480p', '720p', '1080p'], 2, 45, { availability: { resolutions: { '480p': true, '720p': true, '1080p': false } } }),
+  looplingVideoModel('kling-4.5', ['480p', '1080p'], 3, 45),
+  looplingVideoModel('magi-2', ['1080p'], 4, 30, { available: false }),
+  { id: 'nano-banana-3', type: 'image', available: true, constraints: { sizes: ['1K', '2K'] } },
+] };
+const looplingId = { image: 'img_0b9f6c1e-5d3a-4c1b-9d57-2f1f4f0f7a10', video: 'vgen_7c1d9e52-3b8f-4a60-9e2d-5f0a1c6b8d34' };
+const looplingError = (status, type, code, message, extra = {}) => json({ error: { type, code, message, request_id: 'req_1', ...extra } }, status);
+
 for (const build of ['chrome', 'firefox']) {
   const media = await import(`../src/${build}/src/agent/generative-media.js`);
   const legacyMedia = await import(`../src/${build}/src/agent/fal-media.js`);
@@ -57,7 +71,7 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(config.mediaProvider({ apiKey: 'k', model: 'fal-ai/flux/schnell' }), 'fal');
     assert.equal(config.isImageGenConfigured({ apiKey: 'k', model: 'fal-ai/flux/schnell' }), true);
     assert.equal(config.isImageGenConfigured({ provider: 'other', apiKey: 'k', model: 'x' }), false);
-    for (const [provider, host] of [['fal', 'queue.fal.run'], ['openrouter', 'openrouter.ai'], ['comfyrouter', 'api.comfy.org'], ['yir', 'gateway.yir.ai'], ['atlascloud', 'api.atlascloud.ai'], ['studiorouter', 'api.studiorouter.com'], ['comfyui', '127.0.0.1']]) {
+    for (const [provider, host] of [['fal', 'queue.fal.run'], ['openrouter', 'openrouter.ai'], ['comfyrouter', 'api.comfy.org'], ['yir', 'gateway.yir.ai'], ['atlascloud', 'api.atlascloud.ai'], ['studiorouter', 'api.studiorouter.com'], ['loopling', 'loopling.ai'], ['comfyui', '127.0.0.1']]) {
       assert.equal(gate.hostForCapability(gate.Capability.NETWORK, { _generativeMediaUrl: config.mediaPermissionUrl({ provider }) }, 'evil.example', 'generate_image'), host);
     }
     assert.equal(gate.hostForCapability(gate.Capability.NETWORK, { url: 'https://evil.example', provider: 'fal' }, 'example.com', 'generate_image'), '');
@@ -589,6 +603,113 @@ for (const build of ['chrome', 'firefox']) {
     await assert.rejects(studioRouterRun(studioRouter(() => studioRouterJobReply('queued', { id: '../balance' })).fetchImpl), /invalid job ID/);
   });
 
+  // Answers the model list itself; `reply` answers the authenticated requests.
+  const loopling = (reply, calls = []) => ({ calls, fetchImpl: async (url, init = {}) => {
+    assert.equal(init.credentials, 'omit');
+    if (url === 'https://loopling.ai/v1/models') {
+      assert.equal(init.headers.Authorization, undefined, 'the public model list is read without the key');
+      return json(looplingModels);
+    }
+    if (url.startsWith('https://cdn.example/')) { assert.equal(init.headers, undefined, 'no key is sent with a download'); return new Response('', { status: 404 }); }
+    assert.equal(init.redirect, 'error');
+    assert.equal(init.headers.Authorization, 'Bearer test');
+    const call = { request: `${init.method || 'GET'} ${url.replace('https://loopling.ai/v1/', '')}`, key: init.headers['Idempotency-Key'], body: init.body && JSON.parse(init.body) };
+    calls.push(call);
+    return reply(calls.length, call);
+  } });
+  const looplingRun = (fetchImpl, { config, ...options } = {}) => media.runMediaGeneration({ config: { provider: 'loopling', apiKey: 'test', ...config },
+    media: 'video', prompt: 'cup', pollIntervalMs: 1, retryDelayMs: 1, fetchImpl, ...options });
+  const looplingReply = (status, extra = {}, kind = 'video') => json({ id: looplingId[kind], object: `${kind}.generation`, status, ...extra }, status === 'queued' ? 202 : 200);
+
+  test(`${build}: loopling repeats an unclear submission with the same key and reads a generation through failed reads`, async () => {
+    for (const [kind, path] of [['image', 'images/generations'], ['video', 'video/generations']]) {
+      const { calls, fetchImpl } = loopling(n => {
+        if (n === 1) throw new TypeError('Failed to fetch');
+        if (n === 2) return new Response('<html>Bad gateway</html>', { status: 502 });
+        if (n === 3) return looplingError(409, 'invalid_request_error', 'idempotency_conflict', 'Send it again in a moment.');
+        if (n === 4) return looplingReply('queued', {}, kind);
+        if (n < 10) return n % 2 ? looplingError(500, 'server_error', 'internal_error', 'Something failed.') : new Response('<html></html>', { status: 200 });
+        return n === 10 ? looplingReply('running', {}, kind) : looplingReply('succeeded', { [kind]: { url: `https://cdn.example/cup.${kind}` } }, kind);
+      });
+      const result = await looplingRun(fetchImpl, { media: kind });
+      assert.equal(result.url, `https://cdn.example/cup.${kind}`);
+      assert.deepEqual(calls.map(call => call.request), [...Array(4).fill(`POST ${path}`), ...Array(7).fill(`GET ${path}/${looplingId[kind]}`)]);
+      assert.match(calls[0].key, /^[\da-f-]{36}$/);
+      assert.equal(new Set(calls.slice(0, 4).map(call => call.key)).size, 1, 'one key per clip');
+      assert.deepEqual(calls[0].body, kind === 'video'
+        ? { model: 'happywan', prompt: 'cup', duration: 5, metadata: { client: 'webbrain' } }
+        : { model: 'nano-banana-3', prompt: 'cup', metadata: { client: 'webbrain' } });
+    }
+  });
+
+  test(`${build}: loopling checks a request against the model list before submitting`, async () => {
+    const { calls, fetchImpl } = loopling(() => looplingReply('succeeded', { video: { url: 'https://cdn.example/a.mp4' } }));
+    for (const [options, message] of [
+      [{ video: { duration: 1 } }, /does not make 1 s clips/],
+      [{ video: { duration: 46 } }, /clips of up to 45 s/],
+      [{ video: { resolution: '1080p' } }, /does not support resolution "1080p"\. Supported: 480p, 720p/],
+      [{ video: { aspect_ratio: 'adaptive' } }, /does not support aspect_ratio "adaptive"/],
+      [{ config: { videoModel: 'magi-2' } }, /does not offer magi-2 for videos/],
+      [{ config: { model: 'happywan' }, media: 'image' }, /does not offer happywan for images/],
+    ]) await assert.rejects(looplingRun(fetchImpl, options), message);
+    assert.equal(calls.length, 0);
+    // A model without 720p, the API's default, gets a resolution it has.
+    await looplingRun(fetchImpl, { config: { videoModel: 'kling-4.5' } });
+    await looplingRun(fetchImpl, { config: { videoModel: 'kling-4.5' }, video: { duration: 45, resolution: '1080P', aspect_ratio: '9:16' } });
+    assert.deepEqual(calls.map(({ body }) => [body.duration, body.resolution, body.aspect_ratio]), [[5, '480p', undefined], [45, '1080p', '9:16']]);
+    // A list that cannot be read stops nothing: loopling checks the request itself.
+    await looplingRun(async (url, init) => (url.endsWith('/v1/models') ? json({}, 503) : fetchImpl(url, init)), { video: { duration: 1 } });
+    assert.equal(calls[2].body.duration, 1);
+  });
+
+  test(`${build}: loopling never submits a clip again once its generation may exist`, async () => {
+    const scenes = { scenes: [{ prompt: 'one', duration: 4 }], estimated_duration: 4 };
+    // How often each key was submitted.
+    const submits = async (reply, message, options) => {
+      const { calls, fetchImpl } = loopling(reply);
+      await assert.rejects(looplingRun(fetchImpl, { video: scenes, ...options }), message);
+      const keys = calls.filter(call => call.request === 'POST video/generations').map(call => call.key);
+      return [...new Set(keys)].map(key => keys.filter(item => item === key).length);
+    };
+    const failed = error => (_n, { key }) => (key ? looplingReply('queued') : looplingReply('failed', { error }));
+    // The answer to the submission never arrives.
+    assert.deepEqual(await submits(() => { throw new TypeError('Failed to fetch'); }, /Failed to fetch\. The loopling video may still finish and be charged/), [4]);
+    // The deadline passes while the video is being made.
+    assert.deepEqual(await submits(() => looplingReply('running'), /timed out\. loopling video vgen_7c1d9e52-\S+ may still finish and be charged/, { timeoutMs: 30 }), [1]);
+    // The key no longer reads it.
+    assert.deepEqual(await submits((_n, { key }) => (key ? looplingReply('queued') : looplingError(401, 'authentication_error', 'invalid_api_key', 'Unknown key.')), /Unknown key\. loopling video vgen_\S+ may still finish/), [1]);
+    // The finished clip cannot be downloaded.
+    assert.deepEqual(await submits(() => looplingReply('succeeded', { video: { url: 'https://cdn.example/a.mp4' } }), /The finished clip is loopling video vgen_7c1d9e52-\S+, at https:\/\/cdn\.example\/a\.mp4/), [1]);
+    // loopling turned the request down, or the video ended without a clip: neither is charged.
+    assert.deepEqual(await submits(() => looplingError(402, 'insufficient_ink_error', 'insufficient_ink', 'Add funds.'), /submit failed \(HTTP 402\): Add funds\.$/), [1]);
+    assert.deepEqual(await submits(failed({ message: 'Refused by the content check.', retryable: false }), /video failed: Refused by the content check\. \(vgen_\S+\)$/), [1]);
+    // Only a failure that can pass gets the clip's one retry, with a new key and after the wait loopling asks for.
+    const started = Date.now();
+    assert.deepEqual(await submits(failed({ message: 'The model was at capacity.', retryable: true, retry_after_seconds: 0.1 }), /at capacity\. \(vgen_\S+\)$/), [1, 1]);
+    assert.ok(Date.now() - started > 90, 'the retry waits');
+    assert.deepEqual(await submits(() => looplingError(502, 'provider_error', 'provider_error', 'Refused.', { retryable: false }), /HTTP 502\): Refused\.$/), [1]);
+    assert.deepEqual(await submits(() => looplingError(503, 'provider_error', 'provider_unavailable', 'Busy.', { retryable: true }), /HTTP 503\): Busy\.$/), [1, 1]);
+  });
+
+  test(`${build}: a loopling video is waited for until its own deadline, and Stop cancels it`, async () => {
+    // The deadline is read each time, and a minute is added to it.
+    const running = seconds => looplingReply('running', { estimated_seconds: 0.2, deadline_at: new Date(Date.now() + seconds * 1000).toISOString() });
+    const late = loopling(n => (n < 8 ? running(-59) : looplingReply('succeeded', { video: { url: 'https://cdn.example/a.mp4' } })));
+    const started = Date.now();
+    assert.equal((await looplingRun(late.fetchImpl, { timeoutMs: 40 })).url, 'https://cdn.example/a.mp4');
+    assert.ok(Date.now() - started > 100, 'reads come a tenth of the estimate apart, past the client deadline');
+    await assert.rejects(looplingRun(loopling(() => running(-61)).fetchImpl, { timeoutMs: 40 }), /timed out/);
+    for (const [kind, cancelled] of [['video', [`POST video/generations/${looplingId.video}/cancel`]], ['image', []]]) {
+      const controller = new AbortController();
+      const stop = new DOMException('Stopped.', 'AbortError');
+      const { calls, fetchImpl } = loopling(n => { if (n === 2) controller.abort(stop); return looplingReply('running', {}, kind); });
+      await assert.rejects(looplingRun(fetchImpl, { media: kind, signal: controller.signal }), error => error === stop);
+      assert.deepEqual(calls.slice(2).map(call => call.request), cancelled);
+    }
+    await assert.rejects(looplingRun(loopling(() => looplingReply('succeeded', { video: { url: 'http://localhost/x' } })).fetchImpl), /has no media URL/);
+    await assert.rejects(looplingRun(loopling(() => looplingReply('queued', { id: '../me' })).fetchImpl), /invalid generation ID/);
+  });
+
   test(`${build}: Atlas Cloud polls its own prediction path and returns the hosted media`, async () => {
     const calls = [];
     const result = await media.runMediaGeneration({ prompt: 'an apple', config: { provider: 'atlascloud', apiKey: 'atlas-key', model: 'black-forest-labs/flux-3/text-to-image' }, pollIntervalMs: 1, fetchImpl: async (url, init) => {
@@ -772,6 +893,7 @@ for (const build of ['chrome', 'firefox']) {
           ['black-forest-labs/flux-3/text-to-image', 'xai/grok-imagine-video-v1.5-lite/text-to-video']],
         ['studiorouter', { apiKey: 'k' }, [json({ balance_usd: 5 }), json(studioRouterModel('image')), json(studioRouterModel('video'))],
           ['balance', 'models/muse-image-2', 'models/muse-video-2'].map(path => `https://api.studiorouter.com/v1/${path}`), ['muse-image-2', 'muse-video-2']],
+        ['loopling', { apiKey: 'k' }, [json({ object: 'account' }), json(looplingModels)], ['https://loopling.ai/v1/me', 'https://loopling.ai/v1/models'], ['nano-banana-3', 'happywan']],
         ['comfyui', { workflow }, [json({ system: {}, devices: [] })], ['http://127.0.0.1:8188/system_stats'], [undefined, undefined]],
       ]) {
         selected = { provider, ...values }; const calls = [];
@@ -784,6 +906,10 @@ for (const build of ['chrome', 'firefox']) {
       selected = { provider: 'comfyrouter', apiKey: 'k', model: 'bfl/flux-2-pro', videoModel: 'luma/ray-2' };
       const comfyResponses = [json({ id: 'bfl/flux-2-pro' }), json({ id: 'other/model' })];
       assert.match((await legacyMedia.testImageGenProvider(async () => comfyResponses.shift())).error, /did not confirm luma\/ray-2/);
+      // loopling's list must offer the video model too.
+      selected = { provider: 'loopling', apiKey: 'k', videoModel: 'magi-2' };
+      const looplingResponses = [json({ object: 'account' }), json(looplingModels)];
+      assert.match((await legacyMedia.testImageGenProvider(async () => looplingResponses.shift())).error, /does not offer magi-2 for videos/);
       // A video model setting that names an image model is caught before any video is made.
       selected = { provider: 'openrouter', apiKey: 'k', model: 'image-model', videoModel: 'image-model' };
       const swapped = [json({ data: {} }), json({ data: [{ id: 'image-model' }] }), json({ data: [] })];

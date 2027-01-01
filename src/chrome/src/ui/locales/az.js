@@ -70,6 +70,7 @@ export default {
   "st.imagegen.hint.yir": "Yir şlüzünün API açarını daxil edin. Standart modellər üçün model ID-lərini boş saxlayın. WebBrain müddəti və təsvir ölçüsünü yalnız standart video modeli üçün yoxlayır. Bağlantı sınağı media yaratmadan modelləri sadalayır.",
   "st.imagegen.hint.atlascloud": "Atlas Cloud API açarı daxil edin. Boş qalan model göstəriləni istifadə edir. Bağlantını sına media yaratmadan açarı yoxlayır.",
   "st.imagegen.hint.studiorouter": "Studio Router API açarı daxil edin. Model sahəsi boşdursa, göstərilən model istifadə olunur. WebBrain yaratmazdan əvvəl klipin müddətini, tərəflər nisbətini və təsvir ölçüsünü kataloqdakı video modeli ilə tutuşdurur. Bağlantı sınağı media yaratmadan açarı və hər iki modeli yoxlayır.",
+  "st.imagegen.hint.loopling": "loopling API açarı daxil edin. Model sahəsi boşdursa, göstərilən model istifadə olunur. WebBrain yaratmazdan əvvəl klipin müddətini, tərəflər nisbətini və təsvir ölçüsünü loopling-in model siyahısı ilə tutuşdurur. Bağlantı sınağı media yaratmadan açarı və hər iki modeli yoxlayır.",
   "st.imagegen.hint.comfyui": "ComfyUI-ni yerli olaraq başladın, hər iş axınını API formatında ixrac edin və müsbət sorğu mətnini {{prompt}} ilə əvəz edin. Save Image və ya media çıxışı qovşağı əlavə edin. Video iş axını yoxdursa, video sorğuları şəkil iş axınından istifadə edir. API açarı lazım deyil. Bağlantı sınağı yerli serveri yoxlayır. İş axınları yalnız media yaratmağı istədikdə işləyir.",
   "st.imagegen.output": "Yaradılmış media",
   "st.imagegen.save_output": "Yaradılmış medianı saxla",
