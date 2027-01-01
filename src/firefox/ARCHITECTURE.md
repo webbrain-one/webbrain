@@ -1,6 +1,6 @@
 # WebBrain Firefox Extension — Architecture
 
-> Version 58.4.1 · Manifest V2 · Background Page
+> Version 58.4.3 · Manifest V2 · Background Page
 
 ## How Firefox Differs from Chrome
 
