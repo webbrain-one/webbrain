@@ -548,11 +548,11 @@ times the standard rate.
 
 ### Extended provider catalog
 
-WebBrain also ships 136 disabled-by-default provider cards. Most are sourced
+WebBrain also ships 137 disabled-by-default provider cards. Most are sourced
 from the OpenCode provider catalog snapshot at commit
 `62e4641235d7847dadc60da37cca8a023dd54fc1`; provider-specific additions use
 their official API documentation. Together with the original cards,
-Settings → Models → LLM lists **172 built-in providers on Chromium** and **171
+Settings → Models → LLM lists **173 built-in providers on Chromium** and **172
 on Firefox**. The difference is the Chromium-only in-browser WebGPU runtime.
 
 **Inception (`inception`):** The [direct Mercury API and dashboard](https://docs.inceptionlabs.ai/support/wind-down) remain available through December 28, 2026. After that, `https://api.inceptionlabs.ai/v1` will stop serving requests. Save any needed records from the dashboard before the shutdown. WebBrain does not change saved provider settings or custom endpoints automatically.
@@ -578,6 +578,7 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 | `maple`, `strata` |
 | `bf16`, `bitcoin-com-ai`, `dagon`, `experientiallabs`, `heabsy`, `lebrel`, `lutheos`, `lyber`, `martllm`, `nodecode`, `notholy`, `openuncensored`, `phala`, `redpill`, `refuseless`, `routerhub`, `scrokroad`, `silkcompute`, `uncensoredai`, `uncensoredlabs`, `uncensoredllm`, `unlid`, `unquant`, `unrestrictable`, `unrestricted-sh` |
 | `morse` |
+| `builditomi` |
 
 Most use the OpenAI-compatible Chat Completions contract and bearer API keys.
 The exceptions are:
@@ -1296,6 +1297,26 @@ context and, when enabled, screenshots leave the browser and are sent to
 TrustedRouter and the company running the model. Requests also carry
 `X-Title: WebBrain`, one of the two headers WebBrain sends to OpenRouter. See
 the [privacy policy](https://trustedrouter.com/privacy).
+
+#### BuildItOmi (Arka API)
+
+[BuildItOmi](https://builditomi.com) makes the Arka models and serves them
+directly at `https://api.builditomi.com/v1`, with a Bearer key from the
+[keys page](https://arka.builditomi.com/keys). The card defaults to
+`arka-1.3-max`, a multimodal model with a 262,144-token context window and up
+to 65,536 output tokens; `GET https://api.builditomi.com/v1/models` returns the
+live list. It costs $0.10 per million input tokens and $0.40 per million output
+tokens, which is also the card's cost estimate. See the
+[pricing page](https://arka.builditomi.com/billing) and the
+[API docs](https://arka.builditomi.com/docs).
+
+In WebBrain, open **Settings → Models → LLM → BuildItOmi (Arka API)**, paste
+your API key, keep the default model, then click **Test Connection**. Ask
+streaming, tool calls and screenshots use the existing OpenAI-compatible path.
+
+This is an **opt-in cloud provider**, not local inference. Prompts, page
+context and, when enabled, screenshots leave the browser and are sent to
+BuildItOmi. See the [privacy policy](https://builditomi.com/privacy).
 
 #### Private and Uncensored providers
 
