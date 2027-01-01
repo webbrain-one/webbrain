@@ -6,8 +6,13 @@
       "permanent": false
     },
     {
+      "source": "/os/download/murshid-os-0.2.3-:file",
+      "destination": "https://github.com/murshid-one/os/releases/download/v0.2.3/murshid-os-0.2.3-:file",
+      "permanent": false
+    },
+    {
       "source": "/os/download/:file",
-      "destination": "https://github.com/murshid-one/os/releases/download/v0.2.3/:file",
+      "destination": "https://github.com/murshid-one/os/releases/download/v0.2.4/:file",
       "permanent": false
     }
   ],
