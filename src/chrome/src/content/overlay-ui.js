@@ -1072,7 +1072,7 @@
       }
       .wb-command-dock {
         --wb-control-radius: 10px;
-        --wb-utilities-width: 140px;
+        --wb-utilities-width: 126px;
         position: absolute;
         left: 50%;
         bottom: 24px;
@@ -1326,15 +1326,16 @@
       .wb-bar-row {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 5px;
       }
       .wb-bar-utilities {
         display: flex;
         align-items: center;
         flex: none;
         width: var(--wb-utilities-width);
-        justify-content: space-between;
-        padding: 6px 10px;
+        justify-content: center;
+        gap: 4px;
+        padding: 5px 8px;
         border: 1px solid var(--wb-border);
         border-radius: 17px;
         background: var(--wb-surface);
@@ -1363,9 +1364,9 @@
         position: relative;
         display: flex;
         align-items: center;
-        gap: 8px;
-        min-height: 52px;
-        padding: 7px 8px 7px 13px;
+        gap: 5px;
+        min-height: 46px;
+        padding: 6px 7px 6px 12px;
         border-radius: 18px;
         background: var(--wb-surface);
         backdrop-filter: blur(28px) saturate(1.75);
@@ -1418,9 +1419,9 @@
         background: transparent;
         color: var(--wb-ink-dim);
         font-family: inherit;
-        font-size: 13px;
+        font-size: 12.5px;
         line-height: 1.15;
-        padding: 6px 9px;
+        padding: 5px 8px;
         border-radius: 8px;
         cursor: pointer;
         transition: background 0.15s ease, color 0.15s ease;
@@ -1438,15 +1439,19 @@
       .wb-bar-input-tools {
         display: inline-flex;
         align-items: center;
-        gap: 4px;
+        gap: 2px;
       }
       .wb-bar-input-tools::before {
         content: '';
-        height: 20px;
+        height: 18px;
         width: 1px;
-        margin-inline: 4px;
+        margin-inline: 3px;
         background: var(--wb-border);
       }
+      .wb-bar-input-tools .wb-icon-btn { width: 28px; height: 28px; border-radius: 8px; }
+      .wb-bar-input-tools .wb-model-btn { height: 28px; padding: 0 6px; gap: 4px; font-size: 12.5px; }
+      .wb-bar-input-tools .wb-model-btn span { max-width: 104px; }
+      .wb-bar-shell .wb-send-btn { width: 34px; height: 34px; border-radius: 10px; }
       .wb-icon-btn {
         height: 32px;
         width: 32px;
@@ -1624,28 +1629,28 @@
       }
       .wb-mode-select select {
         appearance: none;
-        padding-inline: 11px 28px;
-        height: 33px;
+        padding-inline: 10px 26px;
+        height: 30px;
         background: var(--wb-surface-subtle);
         color: var(--wb-ink);
         border: 1px solid var(--wb-border);
         border-radius: var(--wb-control-radius);
         font-family: inherit;
-        font-size: 13px;
+        font-size: 12.5px;
         cursor: pointer;
       }
       .wb-mode-select svg {
         position: absolute;
-        inset-inline-end: 8px;
+        inset-inline-end: 7px;
         pointer-events: none;
         color: var(--wb-ink-dim);
       }
       @media ${COMPACT_BAR} {
         .wb-bar-shell {
           display: grid;
-          grid-template-columns: 28px minmax(0, 1fr) auto 38px;
-          gap: 8px;
-          padding: 9px 10px 10px 12px;
+          grid-template-columns: 26px minmax(0, 1fr) auto 34px;
+          gap: 5px;
+          padding: 7px 8px 8px 11px;
         }
         .wb-bar-shell > :is(.wb-starter-row, .wb-attach-row, .wb-dictation-bar) {
           grid-column: 1 / -1;
@@ -2288,6 +2293,9 @@
       .wb-model-option[aria-pressed="true"] { background: var(--wb-accent-soft); }
       .wb-model-provider { margin-left: auto; font-size: 12px; max-width: 42%; color: var(--wb-ink-muted); }
       .wb-model-check { color: var(--wb-accent-bright); width: 15px; flex-shrink: 0; }
+      .wb-model-icon { width: 17px; height: 17px; flex-shrink: 0; border-radius: 4px; object-fit: contain; }
+      .wb-model-btn .wb-model-icon { width: 15px; height: 15px; }
+      .wb-setting .wb-model-icon { width: 16px; height: 16px; }
       .wb-model-results p, .wb-options-error { padding: 8px; font-size: 13px; color: var(--wb-ink-dim); }
       .wb-options-error { background: var(--wb-surface-subtle); border-left: 2px solid #d97706; }
       .wb-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
@@ -2318,7 +2326,8 @@
         .wb-settings-drawer { flex-basis: 100%; border-left: none; }
       }
       @media (max-width: 480px) {
-        .wb-bar-input-tools .wb-icon-btn, .wb-followup-row .wb-icon-btn { width: 26px; }
+        .wb-bar-input-tools .wb-icon-btn { width: 26px; }
+        .wb-followup-row .wb-icon-btn { width: 23px; }
         .wb-bar-input-tools .wb-model-btn, .wb-followup-row .wb-model-btn { padding-inline: 4px; }
         .wb-followup-row .wb-send-btn { margin-left: auto; }
         .wb-bar-input-tools .wb-model-btn span { max-width: 53px; }
@@ -2470,8 +2479,8 @@
         position: relative;
         display: flex;
         align-items: center;
-        gap: 7px;
-        padding: 5px 6px 5px 14px;
+        gap: 3px;
+        padding: 4px 4px 4px 12px;
         border-radius: 16px;
         background: var(--wb-surface-solid);
         border: 1px solid var(--wb-border);
@@ -2568,11 +2577,15 @@
         font-weight: 500;
         color: var(--wb-ink-muted);
       }
+      .wb-followup-row .wb-icon-btn { width: 27px; height: 27px; border-radius: 8px; }
+      .wb-followup-row .wb-model-btn { height: 27px; padding: 0 6px; gap: 4px; font-size: 12.5px; }
+      .wb-followup-row .wb-model-btn span { max-width: 96px; }
+      .wb-followup-row .wb-mode-dropdown-btn { height: 27px; gap: 4px; padding: 0 7px; font-size: 12.5px; }
       .wb-followup-send {
-        height: 34px;
-        width: 42px;
+        height: 29px;
+        width: 34px;
         padding: 0;
-        border-radius: 10px;
+        border-radius: 9px;
         box-shadow: none;
       }
       .wb-followup-send.is-stop {
@@ -2608,6 +2621,31 @@
       .wb-research-sources a { color: inherit; text-decoration: underline; }
       .wb-turn-answer > :first-child { margin-top: 0; }
       .wb-turn-answer > :last-child { margin-bottom: 0; }
+      .wb-answer-actions {
+        display: flex;
+        gap: 6px;
+        margin-top: 7px;
+      }
+      .wb-answer-action {
+        border: 1px solid var(--wb-border);
+        border-radius: 7px;
+        background: transparent;
+        color: var(--wb-ink-muted);
+        font: 500 11.5px/1 inherit;
+        padding: 5px 11px;
+        cursor: pointer;
+      }
+      .wb-answer-action:hover {
+        color: var(--wb-ink);
+        background: var(--wb-surface-hover);
+        border-color: var(--wb-border-strong);
+      }
+      .wb-answer-action.is-copied { color: #2f9e44; border-color: #2f9e44; }
+      .wb-answer-action[aria-pressed="true"] {
+        color: var(--wb-accent-bright);
+        background: var(--wb-accent-soft);
+        border-color: transparent;
+      }
       .wb-turn-answer + .wb-error-banner,
       .wb-turn-answer + .wb-recovery,
       .wb-turn-block + .wb-prompt-card { margin-top: 12px; }
@@ -2640,8 +2678,9 @@
         .wb-header-actions .wb-close { margin-left: 9px; }
         .wb-overlay-body { padding: 15px 12px; }
         .wb-overlay-footer { padding: 6px 10px 12px; }
-        .wb-followup-row { gap: 4px; padding-left: 9px; }
-        .wb-followup-send { width: 34px; }
+        .wb-followup-row { gap: 2px; padding-left: 9px; }
+        .wb-followup-row .wb-icon-btn { width: 25px; }
+        .wb-followup-send { width: 30px; }
       }
       @media (max-width: 420px) {
         .wb-followup-row { flex-wrap: wrap; }
@@ -2680,6 +2719,22 @@
     path.setAttribute('d', WB_MARK_PATH);
     svg.appendChild(path);
     return svg;
+  }
+
+  // Provider marks come from the picker payload as a bare file name. The
+  // overlay is a content script, so it resolves the extension URL itself and
+  // only for a plain name under icons/providers/.
+  function providerIconEl(file, className) {
+    if (typeof file !== 'string' || !/^[a-z0-9][a-z0-9_.-]*\.(?:png|svg)$/i.test(file)) return null;
+    if (typeof api?.runtime?.getURL !== 'function') return null;
+    const img = document.createElement('img');
+    img.className = className;
+    img.src = api.runtime.getURL('icons/providers/' + file);
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    img.decoding = 'async';
+    img.draggable = false;
+    return img;
   }
 
   const SHARE_DESTINATIONS = Object.freeze([
@@ -3605,7 +3660,7 @@
     button.setAttribute('aria-haspopup', 'dialog');
     button.setAttribute('aria-expanded', 'false');
     if (model) {
-      button.append(element('span', '', 'Model'), makeIconSvg(13, [['path', { d: 'M6 9l6 6 6-6' }]]));
+      button.append(element('span', 'wb-model-label', 'Model'), makeIconSvg(13, [['path', { d: 'M6 9l6 6 6-6' }]]));
     } else {
       button.append(makeIconSvg(17, [
         ['path', { d: 'M10 2h4l.6 2.5 2 .9 2.2-1.2 2.9 4-1.7 1.9v3.8l1.7 1.9-2.9 4-2.2-1.2-2 .9L14 22h-4l-.6-2.5-2-.9-2.2 1.2-2.9-4L4 14v-4L2.3 8.2l2.9-4 2.2 1.2 2-.9z' }],
@@ -3649,6 +3704,18 @@
     return selected?.model || selected?.label || 'Model';
   }
 
+  // The composer chip names the model and shows its provider mark, like the
+  // panel's picker button. Unknown providers stay text-only.
+  function paintModelTrigger(btn) {
+    const selected = quickSettings?.models.find(entry => entry.id === quickSettings.model);
+    const label = currentModelLabel();
+    const icon = providerIconEl(selected?.icon, 'wb-model-icon');
+    btn.querySelector('.wb-model-icon')?.remove();
+    if (icon) btn.prepend(icon);
+    btn.querySelector('.wb-model-label').textContent = label;
+    btn.title = 'Choose model · ' + label;
+  }
+
   async function loadQuickSettings(change) {
     if (changingSettings) return;
     const version = ++settingsVersion;
@@ -3672,11 +3739,7 @@
     }
     if (change?.key === 'open') return closeOptions(true);
     quickSettings = result.settings;
-    const label = currentModelLabel();
-    for (const btn of [ui.barModel, ui.chatModel]) {
-      btn.firstChild.textContent = label;
-      btn.title = 'Choose model · ' + label;
-    }
+    for (const btn of [ui.barModel, ui.chatModel]) paintModelTrigger(btn);
     themePreference = ['light', 'dark'].includes(quickSettings.theme) ? quickSettings.theme : 'auto';
     inPageOverlayBlur = quickSettings.blur || 'medium';
     rootEl.setAttribute('data-bar-blur', inPageOverlayBlur);
@@ -3753,11 +3816,13 @@
       const renderMatches = () => {
         results.replaceChildren();
         const query = search.value.trim().toLowerCase();
-        for (const { id, model, label } of quickSettings.models) {
+        for (const { id, model, label, icon } of quickSettings.models) {
           if (!(model + ' ' + label).toLowerCase().includes(query)) continue;
           const selected = quickSettings.model === id;
           const option = control([model, label].filter(Boolean).join(' · '), 'wb-model-option', () => change('model', id));
           option.setAttribute('aria-pressed', String(selected));
+          const mark = providerIconEl(icon, 'wb-model-icon');
+          if (mark) option.append(mark);
           option.append(element('span', 'wb-model-check', selected ? '✓' : ''),
             element('span', 'wb-model-name', model || label), element('span', 'wb-model-provider', model ? label : ''));
           results.append(option);
@@ -3773,6 +3838,8 @@
     }
 
     const model = row('Model', 'model', () => openOptions('model'));
+    const modelIcon = providerIconEl(quickSettings.models.find(entry => entry.id === quickSettings.model)?.icon, 'wb-model-icon');
+    if (modelIcon) model.append(modelIcon);
     model.append(element('span', 'wb-setting-value', currentModelLabel() + '  ›'));
     for (const [key, label, choices] of [
       ['theme', 'Theme', ['system', 'light', 'dark']],
@@ -5658,13 +5725,14 @@
   function appendResearchSources(parent, sources) {
     if (!Array.isArray(sources) || !sources.length) return;
     const list = document.createElement('ol');
-    const references = document.createElement('ol');
+    const openAlex = document.createElement('ol');
+    const crossref = document.createElement('ol');
     const linked = new Set();
     for (const a of parent.querySelectorAll('.wb-turn-answer a')) {
       const href = a.href.toLowerCase();
       linked.add(href);
       // A model can abbreviate a DOI in the link label while keeping the
-      // correct target. Only repair identifier labels backed by OpenAlex.
+      // correct target. Only repair labels backed by a retrieved record.
       const label = a.textContent.trim();
       if (!/^10\.\d{4,9}\/\S+$/i.test(label) || !href.startsWith('https://doi.org/')
           || href === 'https://doi.org/' + label.toLowerCase()) continue;
@@ -5677,10 +5745,13 @@
       try { url = new URL(row.url); } catch { continue; }
       if (url.username || url.password || url.port) continue;
       const item = document.createElement('li');
+      let destination = list;
       if (row.access) {
         if (!['abstract-only', 'metadata-only'].includes(row.access)
-            || !/^https:\/\/(?:doi\.org\/10\.\d{4,9}\/[-._;()/:a-z0-9]+|openalex\.org\/W\d+)$/i.test(url.href)
+            || !/^https:\/\/(?:doi\.org\/10\.\d{4,9}\/[-._;()/:a-z0-9]{1,256}|openalex\.org\/W\d+)$/i.test(url.href)
             || linked.has(url.href.toLowerCase())) continue;
+        if (row.index === 'Crossref' && (row.access !== 'metadata-only' || url.href !== row.url || url.hostname !== 'doi.org')) continue;
+        destination = row.index === 'Crossref' ? crossref : openAlex;
         linked.add(url.href.toLowerCase());
         if (row.title) item.append(row.title + ' — ');
       }
@@ -5689,14 +5760,53 @@
         appendExcerptLinks(parent, url, row.evidencePages);
       }
       if (row.access) item.append(' (' + row.access + ')');
-      (row.access ? references : list).appendChild(item);
+      destination.appendChild(item);
     }
-    for (const [items, label] of [[references, 'OpenAlex references'], [list, 'Public sources opened']]) {
+    for (const [items, label] of [[openAlex, 'OpenAlex references'], [crossref, 'Crossref references'], [list, 'Public sources opened']]) {
       if (!items.childElementCount) continue;
       const details = element('details', 'wb-research-sources');
       details.append(element('summary', '', label + ' (' + items.childElementCount + ')'), items);
       parent.appendChild(details);
     }
+  }
+
+  const copyRestoreTimers = new WeakMap();
+
+  // Copy and Share sit under the answer, as in the panel. The header icons act
+  // on the whole conversation; these act on one turn.
+  function appendAnswerActions(block, turn, isLastTurn) {
+    const text = String(turn.answer || '').trim();
+    if (!text || turn.command || turn.recovery) return;
+    const row = element('div', 'wb-answer-actions');
+    const copy = element('button', 'wb-answer-action', 'Copy');
+    copy.type = 'button';
+    copy.title = 'Copy this answer';
+    copy.addEventListener('click', event => {
+      if (!event.isTrusted || !copy.isConnected || stage !== 'overlay') return;
+      void navigator.clipboard?.writeText(text).then(() => {
+        clearTimeout(copyRestoreTimers.get(copy));
+        copy.textContent = 'Copied';
+        copy.classList.add('is-copied');
+        copyRestoreTimers.set(copy, setTimeout(() => {
+          copy.textContent = 'Copy';
+          copy.classList.remove('is-copied');
+        }, 1400));
+      }).catch(() => {});
+    });
+    row.append(copy);
+    if (isLastTurn && !activeRequestId && !pendingCommand) {
+      const share = element('button', 'wb-answer-action', 'Share');
+      share.type = 'button';
+      share.title = 'Create an unlisted share link for this response';
+      share.setAttribute('aria-pressed', String(shareViewOpen));
+      share.addEventListener('click', event => {
+        if (!event.isTrusted || !share.isConnected || stage !== 'overlay') return;
+        shareViewOpen = !shareViewOpen;
+        renderOverlayContent();
+      });
+      row.append(share);
+    }
+    block.append(row);
   }
 
   function renderOverlayContent({ scrollToBottom = false } = {}) {
@@ -5772,6 +5882,7 @@
         }
         if (ansEl.hasChildNodes()) block.appendChild(ansEl);
         appendResearchSources(block, t.sources);
+        appendAnswerActions(block, t, i === turnsToRender.length - 1);
         appendRecovery(block, t);
         if (t.command) appendCommandControls(block, t);
         if (t.error) {

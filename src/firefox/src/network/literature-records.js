@@ -65,9 +65,16 @@ function workInfo(work, targetAuthor, limit) {
 
 function literatureRequest(requestUrl, responseUrl) {
   const url = new URL(requestUrl);
-  if (url.origin !== 'https://api.openalex.org' || url.username || url.password
-      || (responseUrl && new URL(responseUrl).href !== url.href)) return null;
+  if (url.username || url.password || (responseUrl && new URL(responseUrl).href !== url.href)) return null;
   const fields = url.searchParams.get('select')?.split(',');
+  if (url.origin === 'https://api.crossref.org') {
+    const required = ['DOI', 'title', 'author', 'URL', 'published'];
+    if (url.pathname !== '/works' || (!url.searchParams.get('query.bibliographic') && !url.searchParams.get('query.author'))
+        || fields?.length !== required.length || !required.every(key => fields.includes(key))) return null;
+    const author = url.searchParams.get('query.author')?.trim() || '';
+    return { crossref: true, author };
+  }
+  if (url.origin !== 'https://api.openalex.org') return null;
   const withAbstract = fields?.includes('abstract_inverted_index');
   const required = (withAbstract ? ABSTRACT_FIELDS : LITERATURE_FIELDS).split(',');
   if (fields?.length !== required.length || !required.every(key => fields.includes(key))) return null;
@@ -77,9 +84,54 @@ function literatureRequest(requestUrl, responseUrl) {
   return { single, target, withAbstract };
 }
 
+function crossrefName(author) {
+  return [author?.given, author?.family].filter(part => typeof part === 'string').join(' ')
+    || (typeof author?.name === 'string' ? author.name : null);
+}
+
+// Compare names ignoring case, punctuation and word order so a query like
+// "Han, Kai" still matches a byline written as "Kai Han".
+function nameKey(name) {
+  if (typeof name !== 'string') return '';
+  return name.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+    .split(' ').filter(Boolean).sort().join(' ');
+}
+
+// Crossref author affiliations can split a five-work fallback across windows.
+// Keep the citation fields together and derive the link only from the DOI.
+function crossrefRecords(data, targetAuthor) {
+  const items = data?.message?.items;
+  if (data?.status !== 'ok' || data['message-type'] !== 'work-list' || !Array.isArray(items)
+      || !items.length || items.length > 10) return null;
+  const wanted = nameKey(targetAuthor);
+  const results = items.map(item => {
+    const byline = Array.isArray(item?.author) ? item.author : [];
+    const authors = byline.slice(0, 2).map(author => ({ name: crossrefName(author) }));
+    const year = item?.published?.['date-parts']?.[0]?.[0];
+    const doi = typeof item?.DOI === 'string' ? 'https://doi.org/' + item.DOI : '';
+    const row = {
+      title: Array.isArray(item?.title) && typeof item.title[0] === 'string' ? item.title[0] : null,
+      publication_year: Number.isInteger(year) ? year : null,
+      authors, ...(byline.length > authors.length ? { more_authors: byline.length - authors.length } : {}),
+      doi: doiUrl.test(doi) && new URL(doi).href === doi ? doi : null,
+      access: 'metadata-only',
+    };
+    // An author search may match a contributor far down the byline. Preserve
+    // their identity without promoting them to lead author.
+    if (wanted && !authors.some(author => nameKey(author.name) === wanted)) {
+      const match = byline.find(author => nameKey(crossrefName(author)) === wanted);
+      if (match) row.matched_author = { name: crossrefName(match) };
+    }
+    return row;
+  });
+  const count = data.message['total-results'];
+  return { index: 'Crossref', metadata_only: true, ...(Number.isSafeInteger(count) ? { count } : {}), results };
+}
+
 export function literatureRecords(data, requestUrl, responseUrl) {
   const request = literatureRequest(requestUrl, responseUrl);
   if (!request) return null;
+  if (request.crossref) return responseUrl ? crossrefRecords(data, request.author) : null;
   const { single, target, withAbstract } = request;
   if (single && data?.id !== 'https://openalex.org/' + single) return null;
   const works = single ? [data] : data?.results;
@@ -117,28 +169,44 @@ function reference(row) {
   return [{ url: row.url, title, access: row.access }];
 }
 
-// Only the opt-in OpenAlex view above has authors and an access label. Keep
-// its identifiers outside the answer, without retaining the query, abstract
-// or an unverified full-text link. A partial fetch window is not a record.
-export function openAlexReferences(result, saved) {
-  if (result?.success !== true || result.error) return [];
+function bibliography(rows, crossref) {
+  const sources = rows.slice(0, 10).flatMap(reference);
+  if (crossref) {
+    const refs = sources.filter(row => row.access === 'metadata-only' && doiUrl.test(row.url));
+    return refs.length ? { crossref: refs } : {};
+  }
+  return sources.length ? { openAlex: sources } : {};
+}
+
+// Only the opt-in views above have these shapes. Keep their identifiers
+// outside the answer, without retaining the query, abstract or an unverified
+// full-text link. A partial fetch window is not a record.
+export function literatureReferences({ result, openAlex, crossref }) {
+  if (result?.success !== true || result.error) return {};
   // Persisting the journal compacts already compacted events a second time.
-  if (Array.isArray(saved) && Object.keys(result).length === 1) return saved.slice(0, 10).flatMap(reference);
+  if (Object.keys(result).length === 1) {
+    if (Array.isArray(openAlex)) return bibliography(openAlex, false);
+    if (Array.isArray(crossref)) return bibliography(crossref, true);
+  }
   if (result.status !== 200 || result.offset !== 0
       || result.truncated || result.hasMore || typeof result.json !== 'string'
-      || result.json.length !== result.originalLength || typeof result.url !== 'string') return [];
+      || result.json.length !== result.originalLength || typeof result.url !== 'string') return {};
   try {
     const request = literatureRequest(result.url);
-    if (!request) return [];
+    if (!request) return {};
     const data = JSON.parse(result.json);
     const rows = data?.results;
-    if (!Array.isArray(rows) || rows.length > 10 || (!request.withAbstract && data.metadata_only !== true)) return [];
-    if (request.single && (rows.length !== 1 || rows[0]?.id !== 'https://openalex.org/' + request.single)) return [];
-    return rows.flatMap(row => {
-      if (typeof row?.id !== 'string' || !workUrl.test(row.id) || !Array.isArray(row.authors)) return [];
+    if (!Array.isArray(rows) || rows.length > 10 || (!request.withAbstract && data.metadata_only !== true)) return {};
+    if (request.crossref && data.index !== 'Crossref') return {};
+    if (request.single && (rows.length !== 1 || rows[0]?.id !== 'https://openalex.org/' + request.single)) return {};
+    const refs = rows.flatMap(row => {
+      if (!Array.isArray(row?.authors)) return [];
+      if (request.crossref) return [{ url: row.doi, title: row.title, access: row.access }];
+      if (typeof row.id !== 'string' || !workUrl.test(row.id)) return [];
       const access = request.withAbstract ? row.access : 'metadata-only';
       const url = typeof row.doi === 'string' && doiUrl.test(row.doi) ? row.doi : row.id;
-      return reference({ url, title: row.title, access });
+      return [{ url, title: row.title, access }];
     });
-  } catch { return []; }
+    return bibliography(refs, request.crossref);
+  } catch { return {}; }
 }

@@ -84,16 +84,19 @@ export function recordResearchRead(state, event, data, literature = false) {
   if (event !== 'tool_result') return;
   const row = researchSource(data.result, state.pending.get(id), data.name);
   state.pending.delete(id);
+  const crossref = Array.isArray(data.crossref);
+  const records = crossref ? data.crossref : data.openAlex;
   if (literature && data.name === 'fetch_url' && data.result?.success === true && !data.result.error
-      && Array.isArray(data.openAlex)) {
+      && (data.result.status == null || data.result.status === 200) && Array.isArray(records)) {
     const added = [];
-    for (const work of data.openAlex.slice(0, 10)) {
+    for (const work of records.slice(0, 10)) {
       if (state.rows.length >= 40) break;
       if (!['abstract-only', 'metadata-only'].includes(work?.access)) continue;
       const url = publicResearchUrl(work.url);
-      if (!/^https:\/\/(?:doi\.org\/10\.\d{4,9}\/[-._;()/:a-z0-9]+|openalex\.org\/W\d+)$/i.test(url)
+      if (crossref && (work.access !== 'metadata-only' || url !== work.url || !url.startsWith('https://doi.org/'))) continue;
+      if (!/^https:\/\/(?:doi\.org\/10\.\d{4,9}\/[-._;()/:a-z0-9]{1,256}|openalex\.org\/W\d+)$/i.test(url)
           || state.rows.some(item => item.url.toLowerCase() === url.toLowerCase())) continue;
-      const reference = { url, title: work.title, access: work.access };
+      const reference = { url, title: work.title, access: work.access, ...(crossref ? { index: 'Crossref' } : {}) };
       state.rows.push(reference);
       added.push(reference);
     }
@@ -147,12 +150,13 @@ function appendExcerptLinks(details, row) {
 }
 
 function appendResearchSource(content, row, t) {
-  const kind = row.access ? '.openalex' : ':not(.openalex)';
+  const index = row.access ? (row.index === 'Crossref' ? 'Crossref' : 'OpenAlex') : '';
+  const kind = index ? '.' + index.toLowerCase() : ':not(.openalex,.crossref)';
   let details = content.querySelector('details.research-sources' + kind);
   if (!details) {
     details = document.createElement('details');
     details.className = 'research-sources';
-    if (row.access) details.classList.add('openalex');
+    if (index) details.classList.add(index.toLowerCase());
     details.append(document.createElement('summary'), document.createElement('ol'));
     for (const style of ['markdown', 'bibtex']) {
       const button = document.createElement('button');
@@ -188,7 +192,7 @@ function appendResearchSource(content, row, t) {
   item.append(link);
   if (row.access) item.append(' (' + row.access + ')');
   list.append(item);
-  const label = row.access ? 'OpenAlex' : t('sp.research.sources');
+  const label = index || t('sp.research.sources');
   details.querySelector('summary').textContent = label + ' (' + list.childElementCount + ')';
 }
 

@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OCC-4B architecture coverage - WebBrain Blog</title>
+  <meta name="description" content="OCC AI released OCC-4B on November 28, 2026: a Qwen3.5-4B fine-tune trained for multi-turn tool use and iterative search. BrowseComp-Plus jumps from 11.30 to 45.13. Apache 2.0, official GGUF from 2.6 GB, runs anywhere Qwen3.5-4B runs.">
+  <meta name="keywords" content="OCC-4B, OCC AI, Optimal Cognitive Core, agentic model, function calling, Qwen3.5-4B, iterative search, local LLM">
+  <meta property="og:title" content="OCC-4B: the 4.6B agentic fine-tune that 4x&#39;s its base model&#39;s search score">
+  <meta property="og:description" content="Architecture, vendor-reported agentic benchmarks, quant sizes, engine support, and local-hardware fit for OCC AI&#39;s Qwen3.5-4B agentic fine-tune under Apache 2.0.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/occ-4b">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OCC-4B: 4.6B agentic model, 2.6 GB GGUF, 4x search lift">
+  <meta name="twitter:description" content="OCC AI open-sources OCC-4B: a Qwen3.5-4B fine-tune for multi-turn tool use and iterative search. Apache 2.0, GGUF from 2.6 GB, subagent orchestration preview.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/occ-4b">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/occ-4b">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/occ-4b">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "OCC-4B: a 4.6B agentic fine-tune that quadruples its base model's search score",
+  "description": "OCC AI released OCC-4B on November 28, 2026: a Qwen3.5-4B fine-tune trained for multi-turn tool use and iterative search. BrowseComp-Plus jumps from 11.30 to 45.13. Apache 2.0, official GGUF from 2.6 GB, runs anywhere Qwen3.5-4B runs.",
+  "inLanguage": "en-US",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-12-31",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/occ-4b"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/docs/">Docs</a>
+        <a href="/blog" aria-current="page">Blog</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="az">Azərbaycanca</option><option value="el">Ελληνικά</option><option value="ku">Kurdî</option><option value="bg">Български</option><option value="ro">Română</option><option value="ka">ქართული</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light / dark theme" title="Toggle light / dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">December 31, 2026 &middot; 7 min read &middot; <a href="/blog">&larr; All posts</a></div>
+    <h1>OCC-4B: a 4.6B agentic fine-tune that quadruples its base model&#39;s search score</h1>
+    <p class="lede"><strong>A 4.6B model just quadrupled its own base model&#39;s deep-research score.</strong> <a href="https://huggingface.co/occ-ai/OCC-4B" target="_blank" rel="noopener">OCC-4B</a>, from the Optimal Cognitive Core group (OCC AI), landed on Hugging Face on November 28, 2026 under Apache 2.0. It is a fine-tune of <a href="https://huggingface.co/Qwen/Qwen3.5-4B" target="_blank" rel="noopener">Qwen3.5-4B</a> trained specifically for multi-turn tool use and iterative search - and on the vendor&#39;s five-run averages it takes BrowseComp-Plus from 11.30 (base) to 45.13, a 4x lift, while TRuST goes from 5.60 to 32.10. The model keeps the exact architecture and chat template of Qwen3.5-4B, so it runs anywhere that model runs - and the official GGUF starts at 2.6 GB, which means it fits every card in a consumer stack with room to spare.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/qwen-3-5" aria-label="Posts tagged Qwen 3.5"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.5</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/gguf" aria-label="Posts tagged GGUF">GGUF</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/llama-cpp" aria-label="Posts tagged llama.cpp">llama.cpp</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/agent" aria-label="Posts tagged Agent">Agent</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/function-calling" aria-label="Posts tagged Function Calling">Function Calling</a></li>
+    </ul>
+<p>This is the counter-programming to the big MoE releases: not more parameters, but a small dense model sharpened on one axis - long-horizon agentic work - and shipped with day-0 engine support.</p>
+<h2 id="what-occ4b-is">What OCC-4B is</h2>
+<p>OCC AI describes OCC-4B as its &quot;first general-purpose agentic model&quot;, built for long-running assistant tasks that combine user interaction and tool use. Three capabilities define it:</p>
+<ul><li><strong>Agentic training.</strong> Fine-tuned for agentic tasks, with two modes: instruct (default, recommended) and thinking (enabled via <code>enable_thinking: true</code> in the chat template).</li><li><strong>Native function calling.</strong> The model calls tools across multiple turns as the conversation unfolds. vLLM and SGLang ship it with the <code>qwen3_coder</code> tool-call parser and <code>qwen3</code> reasoning parser out of the box.</li><li><strong>Iterative search.</strong> It answers questions by searching across sources in a loop - each finding guides the next query, and evidence gets connected along the way. The vendor&#39;s long-horizon search tests give every model three browser-style tools: <code>search</code> (retrieve snippets), <code>open</code> (read pages), <code>find</code> (locate text within a page), similar to OpenResearcher.</li></ul>
+<p>There is also a <strong>subagent orchestration preview</strong>: OCC-4B can run several copies of itself in parallel as a manager-and-subagents pattern. The manager gets only three tools (<code>new</code>, <code>send</code>, <code>wait</code>); each subagent gets the same search tools as a single agent. On the vendor&#39;s numbers this is where the model gets interesting for agent builders - BrowseComp-Plus goes from 45.13 (single agent) to 62.41 (OCC-4B manager + OCC-4B subagents), and TRuST from 32.10 to 41.91.</p>
+<h2 id="the-architecture-qwen3-54b-unchanged">The architecture: Qwen3.5-4B, unchanged</h2>
+<p>The single most important architectural fact: <strong>OCC-4B did not change the architecture.</strong> It is <code>Qwen3_5ForConditionalGeneration</code>, the same config as Qwen3.5-4B, and only the language model was fine-tuned - the vision components are inherited unchanged. From <code>config.json</code>:</p>
+<div class="table-wrap"><table><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td>Total parameters</td><td>4.66B (BF16)</td></tr><tr><td>Layers</td><td>32 = 24 linear attention + 8 full attention (hybrid, <code>full_attention_interval: 4</code>)</td></tr><tr><td>Attention</td><td>GQA, 16 query heads / 4 KV heads, head dim 256, attention output gate</td></tr><tr><td>Hidden size</td><td>2560, intermediate 9216, tied embeddings</td></tr><tr><td>Vocabulary</td><td>248,320</td></tr><tr><td>Context</td><td>262,144 tokens (256K)</td></tr><tr><td>Vision</td><td>24-layer encoder, hidden 1024, projected to 2560 (image + video input, text output)</td></tr><tr><td>License</td><td>Apache 2.0 (base Qwen3.5-4B is also Apache 2.0)</td></tr></tbody></table></div>
+<p>So this is the same hybrid linear-attention backbone we have covered in the <a href="/blog/sensenova-decision-4b/">SenseNova-Decision-4B</a> post - 3:1 linear-to-full attention ratio, gated linear attention with conv kernel 4 - but as a full generative chat model trained for tool use instead of a decision head. The 256K context and the vision tower come free from the base.</p>
+<h2 id="the-numbers-search-up-4x-instruction-following-flat">The numbers: search up 4x, instruction following flat</h2>
+<p>All scores below are the vendor&#39;s own five-run averages (seeds 0-4) from the model card - there is no independent reproduction yet. The instruct-mode table is the honest one to read:</p>
+<div class="table-wrap"><table><thead><tr><th>Benchmark (Instruct)</th><th>OCC-4B</th><th>Qwen3.5-4B (base)</th><th>Qwen3.8-27B</th></tr></thead><tbody><tr><td>BrowseComp-Plus</td><td><strong>45.13</strong></td><td>11.30</td><td>40.00</td></tr><tr><td>TRuST</td><td><strong>32.10</strong></td><td>5.60</td><td>34.90</td></tr><tr><td>BFCL V4 Memory</td><td><strong>51.78</strong></td><td>33.89</td><td>55.14</td></tr><tr><td>BFCL V4 Multi-Turn</td><td>50.53</td><td>42.63</td><td>59.15</td></tr><tr><td>BFCL V4 Web Search</td><td>43.80</td><td>24.00</td><td>48.00</td></tr><tr><td>Workplace Assistant</td><td>75.30</td><td>60.11</td><td>86.31</td></tr><tr><td>GAIA-2 (3 splits)</td><td>35.63</td><td>25.00</td><td>35.71</td></tr><tr><td>τ²-bench</td><td>73.34</td><td>69.37</td><td>65.16</td></tr><tr><td>IFBench</td><td>33.27</td><td>33.53</td><td>42.00</td></tr></tbody></table></div>
+<p>Read the top three rows first: the fine-tune bought search and memory, exactly what it was trained for. BrowseComp-Plus 45.13 beats even Qwen3.8-27B&#39;s 40.00 at a sixth of the size, and BFCL V4 Memory (51.78 vs 33.89) is the largest relative jump in the table.</p>
+<p>Now the honest caveats. <strong>IFBench is flat</strong> - 33.27 instruct vs the base&#39;s 33.53, far behind Gemma 4 31B&#39;s 54.20. The agentic training bought search and tool use, not obedience to format constraints. And Workplace Assistant (75.30) and ToolSandbox (55.01) still sit below the larger comparisons. Third-party tracker slm.expert makes the same point: &quot;first general-purpose agentic model&quot; oversells a model that is strongest on one axis.</p>
+<p>Thinking mode lifts the agentic scores further - τ²-bench 80.94, BrowseComp-Plus 47.35, BFCL V4 Memory 58.80, IFBench 63.40 (vs 35.33 base) - but at the cost of extra tokens and latency, and GAIA-2 actually drops to 31.08.</p>
+<p>One more detail worth knowing: the vendor documents sampling parameters per mode (instruct: temp 0.7 / top<em>p 0.8 / top</em>k 20; thinking: temp 0.6 / top<em>p 0.95 / top</em>k 20) and even discloses a scorer quirk - Qwen3.8-27B fails τ²-bench trajectories on a lowercase/uppercase transfer-phrase mismatch, so its score is reported with lowercase transfers counted as valid. That level of evaluation transparency is rarer than it should be.</p>
+<h2 id="quants-and-hardware-fit-everything-fits-everywhere">Quants and hardware fit: everything fits, everywhere</h2>
+<p>The <a href="https://huggingface.co/occ-ai/OCC-4B-GGUF" target="_blank" rel="noopener">official GGUF repo</a> (published November 26, <code>library_name: llama.cpp</code>) ships the full ladder plus a shared vision projector:</p>
+<div class="table-wrap"><table><thead><tr><th>Variant</th><th>Size</th></tr></thead><tbody><tr><td>IQ4_XS</td><td>2.59 GB</td></tr><tr><td>Q4_0</td><td>2.61 GB</td></tr><tr><td>Q4<em>K</em>M</td><td>2.78 GB</td></tr><tr><td>Q5<em>K</em>M</td><td>3.16 GB</td></tr><tr><td>Q6_K</td><td>3.56 GB</td></tr><tr><td>Q8_0</td><td>4.61 GB</td></tr><tr><td>BF16 / F16</td><td>8.67 GB</td></tr><tr><td>mmproj (vision, F16, shared by all variants)</td><td>0.67 GB</td></tr></tbody></table></div>
+<p>For a 16 GB card, Q8<em>0 + mmproj is about 5.3 GB - a third of the card, leaving most of the VRAM for KV cache at 256K context. On a 32 GB card (Intel Arc Pro B70) even BF16 + mmproj (~9.3 GB) fits with enormous headroom. IQ4</em>XS was quantized directly from BF16 without an importance matrix. There is also an <a href="https://huggingface.co/occ-ai/OCC-4B-ONNX" target="_blank" rel="noopener">ONNX release</a> for edge runtimes.</p>
+<p>A llama.cpp serve command from the GGUF repo:</p>
+<pre><code class="language-sh">llama-server --offline -m OCC-4B-IQ4_XS.gguf \
+  --mmproj mmproj-OCC-4B-F16.gguf --jinja --reasoning off \
+  --host 127.0.0.1 --port 8080</code></pre>
+<h2 id="engine-support-no-traps-day0-everywhere">Engine support: no traps, day-0 everywhere</h2>
+<p>Because the architecture and chat template are untouched Qwen3.5-4B, OCC-4B &quot;runs anywhere Qwen3.5-4B runs&quot; - the vendor&#39;s own words. Concretely:</p>
+<ul><li><strong>llama.cpp</strong> via the official GGUF (text + image via mmproj); the embedded template defaults to instruct mode, thinking is a flag.</li><li><strong>vLLM</strong> and <strong>SGLang</strong> with <code>--reasoning-parser qwen3 --tool-call-parser qwen3_coder</code>, OpenAI-compatible endpoints, 256K context. vLLM even has a <code>--language-model-only</code> flag to skip the vision encoder and free memory for KV cache.</li><li><strong>Transformers</strong> natively (<code>AutoModelForImageTextToText</code>), no custom code required.</li></ul>
+<p>This is the opposite of the decision-model trap we hit with some recent releases: no custom architecture, no fork needed, no waiting for engine PRs.</p>
+<p><strong>OpenRouter:</strong> not listed - we checked the full models API and there is no OCC-4B entry, so local or self-hosted is the only way to run it for now.</p>
+<h2 id="why-it-matters-for-webbrain">Why it matters for WebBrain</h2>
+<p>WebBrain&#39;s planner and browser-agent loops live or die on three things: reliable function calling, multi-turn state, and search discipline. OCC-4B is a rare small model trained on exactly that combination, and its subagent orchestration preview mirrors the manager/subagent patterns WebBrain already uses - the vendor shows the pattern working with the same model in both roles, which is a cheap way to parallelize research tasks.</p>
+<p>Concretely, the fit:</p>
+<ul><li><strong>Planner/agent candidate at 4B scale.</strong> 2.6-4.6 GB means it can coexist with a larger model on the same card stack - a fast tool-calling executor next to a heavyweight reasoner, instead of either/or.</li><li><strong>Search-heavy tasks.</strong> The BrowseComp-Plus and TRuST jumps are directly relevant to research-style browser automation, where the model must loop search → open → find without losing the thread.</li><li><strong>Honest limits.</strong> At 4B, complex multi-step tool chains still depend on harness and prompt design (third-party coverage makes this point), and instruct-mode instruction following is no better than the base - if your pipeline leans on strict output formats, thinking mode (IFBench 63.40) or a bigger model is the fallback.</li></ul>
+<p>The group behind it is the same Optimal Cognitive Core that published the OCC-RAG line (arXiv:2606.00683), and the <a href="https://github.com/optimal-cognitive-core/OCC" target="_blank" rel="noopener">GitHub repo</a> carries a technical report PDF - though the model is young (16 stars at the time of writing) and ecosystem traction is still thin.</p>
+<h2 id="bottom-line">Bottom line</h2>
+<p>OCC-4B is what a focused agentic fine-tune looks like in December 2026: no architecture games, no MoE complexity - a Qwen3.5-4B backbone, agentic training on search and tool use, official GGUF from 2.6 GB, day-0 llama.cpp/vLLM/SGLang support, Apache 2.0. The search scores (4x base on BrowseComp-Plus, 62.41 with subagents) are the headline; the flat IFBench and the vendor-only benchmarks are the asterisk. For anyone running local agent stacks, a 4 GB model that quadruples its base&#39;s research score deserves a slot in the test matrix.</p>
+<p><em>All benchmark numbers are OCC AI&#39;s own five-run averages from the model card; no independent reproduction exists yet. Architecture and quant sizes verified against the HF repo and <code>config.json</code> on December 31, 2026.</em></p>
+
+    <div class="author-box">
+      Written by <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. WebBrain is GPL-3.0-or-later and open on <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">On a mission to make the web smarter.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. Built by <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> &amp; <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">contributors</a>.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/">Browser extension</a>
+      <details class="wb-footer-usecases">
+        <summary>Use cases<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/" lang="en" dir="ltr">Put a support email into action</a>
+          <a href="/ai-coupon-finder/" lang="en" dir="ltr">Find coupon codes in one click</a>
+          <a href="/ai-grocery-shopping/" lang="en" dir="ltr">Turn a meal idea into a grocery cart</a>
+          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
+          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
+          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
+          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
+          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
+          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
+        </div>
+      </details>
+        <a href="/websites/">For websites</a>
+        <a href="/desktop/">Desktop</a>
+        <a href="/research/">Research</a>
+        <a href="/docs/">Docs</a>
+        <a href="/docs/faq/">FAQ</a>
+        <a href="/blog/">Blog</a>
+        <a href="/ambassadors/">Ambassadors</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">Report Bug</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 License</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">Press</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass Subscription</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="WebBrain on Bluesky" title="WebBrain on Bluesky" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="WebBrain on Discord" title="WebBrain on Discord" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain on Hugging Face" title="WebBrain on Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>Select language</span>
+      <a href="/blog/occ-4b" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de" hreflang="de" lang="de">Deutsch</a>
+      <a href="/az/" hreflang="az" lang="az">Azərbaycanca</a>
+      <a href="/el/" hreflang="el" lang="el">Ελληνικά</a>
+      <a href="/ku/" hreflang="ku" lang="ku">Kurdî</a>
+      <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+      <a href="/ka/" hreflang="ka" lang="ka">ქართული</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/occ-4b","hi":"/blog/hi","es":"/blog/es","fr":"/blog/fr","tr":"/blog/tr","zh":"/blog/zh","ru":"/blog/ru","uk":"/blog/uk","ar":"/blog/ar","ja":"/blog/ja","ko":"/blog/ko","id":"/blog/id","th":"/blog/th","ms":"/blog/ms","tl":"/blog/tl","he":"/blog/he","pt":"/blog/pt","vi":"/blog/vi","bn":"/blog/bn","fa":"/blog/fa","nl":"/blog/nl","de":"/blog/de","az":"/az/","el":"/el/","ku":"/ku/","bg":"/bg/","ro":"/ro/","ka":"/ka/"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

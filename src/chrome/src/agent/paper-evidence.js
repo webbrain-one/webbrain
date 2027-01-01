@@ -98,6 +98,22 @@ function findClaim(pages, focus) {
   return best;
 }
 
+// A prose passage can mention several papers. Highlight only an unambiguous
+// sentence containing the chosen citation, leaving the wider context intact.
+function citedSentence(claim) {
+  if (claim.header || typeof Intl.Segmenter !== 'function') return '';
+  const marker = '[' + claim.number + ']';
+  const text = claim.row.text;
+  if (text.indexOf(marker) !== text.lastIndexOf(marker)) return '';
+  const sentences = new Intl.Segmenter(undefined, { granularity: 'sentence' });
+  for (const { segment } of sentences.segment(text)) {
+    if (!segment.includes(marker)) continue;
+    if (segment.length > 500 || segment.match(BRACKET)?.length !== 1) return '';
+    return segment.trim();
+  }
+  return '';
+}
+
 function benchmarkScope(page, claim) {
   const method = claim.row.text.match(/^([\p{L}][\p{L}\d.+-]*)\s+\[/u)?.[1];
   const header = claim.header.text;
@@ -290,6 +306,11 @@ export function createPaperReader(url, action) {
           delete view.possibleDiscrepancies;
           pairs.pop();
         }
+        // A first-to-last range would imply coverage of pages we skipped.
+        // Give the model a literal citation without displacing any evidence.
+        const locations = view.excerpts.map(e => e.label + ' p. ' + e.page);
+        view.sourceLine = pdf + ' — ' + view.access + ', ' + locations.join(', ');
+        if (JSON.stringify(view).length > MAX_PROJECTION_CHARS) delete view.sourceLine;
       } else if (!source) {
         claim = findClaim(pages, focus);
         if (!claim) return raw;
@@ -322,6 +343,13 @@ export function createPaperReader(url, action) {
           .map(p => ({ ...p, pageUrl: pdf + '#page=' + p.page }));
         if (!view.candidatePassages.length) return raw;
         view.currentPaper = { url: primary, bibliographyPage: claim.reference.page, tableHeading: claim.columns, claimContext: claim.row };
+      }
+      if (verify && !focus) {
+        const sentence = citedSentence(claim);
+        if (sentence) {
+          view.citedSentence = sentence;
+          if (JSON.stringify(view).length > MAX_PROJECTION_CHARS) delete view.citedSentence;
+        }
       }
       if (JSON.stringify(view).length > MAX_PROJECTION_CHARS) return raw;
       this.ready = !verify || source;

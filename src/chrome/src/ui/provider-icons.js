@@ -54,8 +54,14 @@ export const PROVIDER_ICON_FILES = {
   xindu: 'xindu.png',
 };
 
+// File name only, for callers that resolve the path themselves (the in-page
+// overlay is a content script and must build its own extension URL).
+export function providerIconFile(id) {
+  return PROVIDER_ICON_FILES[id] || '';
+}
+
 export function providerIconUrl(id) {
-  const file = PROVIDER_ICON_FILES[id];
+  const file = providerIconFile(id);
   if (!file) return '';
   try {
     if (typeof chrome !== 'undefined' && chrome.runtime?.getURL) {
