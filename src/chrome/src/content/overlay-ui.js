@@ -1072,7 +1072,7 @@
       }
       .wb-command-dock {
         --wb-control-radius: 10px;
-        --wb-utilities-width: 140px;
+        --wb-utilities-width: 126px;
         position: absolute;
         left: 50%;
         bottom: 24px;
@@ -1326,15 +1326,16 @@
       .wb-bar-row {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 5px;
       }
       .wb-bar-utilities {
         display: flex;
         align-items: center;
         flex: none;
         width: var(--wb-utilities-width);
-        justify-content: space-between;
-        padding: 6px 10px;
+        justify-content: center;
+        gap: 4px;
+        padding: 5px 8px;
         border: 1px solid var(--wb-border);
         border-radius: 17px;
         background: var(--wb-surface);
@@ -1363,9 +1364,9 @@
         position: relative;
         display: flex;
         align-items: center;
-        gap: 8px;
-        min-height: 52px;
-        padding: 7px 8px 7px 13px;
+        gap: 5px;
+        min-height: 46px;
+        padding: 6px 7px 6px 12px;
         border-radius: 18px;
         background: var(--wb-surface);
         backdrop-filter: blur(28px) saturate(1.75);
@@ -1418,9 +1419,9 @@
         background: transparent;
         color: var(--wb-ink-dim);
         font-family: inherit;
-        font-size: 13px;
+        font-size: 12.5px;
         line-height: 1.15;
-        padding: 6px 9px;
+        padding: 5px 8px;
         border-radius: 8px;
         cursor: pointer;
         transition: background 0.15s ease, color 0.15s ease;
@@ -1438,15 +1439,19 @@
       .wb-bar-input-tools {
         display: inline-flex;
         align-items: center;
-        gap: 4px;
+        gap: 2px;
       }
       .wb-bar-input-tools::before {
         content: '';
-        height: 20px;
+        height: 18px;
         width: 1px;
-        margin-inline: 4px;
+        margin-inline: 3px;
         background: var(--wb-border);
       }
+      .wb-bar-input-tools .wb-icon-btn { width: 28px; height: 28px; border-radius: 8px; }
+      .wb-bar-input-tools .wb-model-btn { height: 28px; padding: 0 6px; gap: 4px; font-size: 12.5px; }
+      .wb-bar-input-tools .wb-model-btn span { max-width: 104px; }
+      .wb-bar-shell .wb-send-btn { width: 34px; height: 34px; border-radius: 10px; }
       .wb-icon-btn {
         height: 32px;
         width: 32px;
@@ -1624,28 +1629,28 @@
       }
       .wb-mode-select select {
         appearance: none;
-        padding-inline: 11px 28px;
-        height: 33px;
+        padding-inline: 10px 26px;
+        height: 30px;
         background: var(--wb-surface-subtle);
         color: var(--wb-ink);
         border: 1px solid var(--wb-border);
         border-radius: var(--wb-control-radius);
         font-family: inherit;
-        font-size: 13px;
+        font-size: 12.5px;
         cursor: pointer;
       }
       .wb-mode-select svg {
         position: absolute;
-        inset-inline-end: 8px;
+        inset-inline-end: 7px;
         pointer-events: none;
         color: var(--wb-ink-dim);
       }
       @media ${COMPACT_BAR} {
         .wb-bar-shell {
           display: grid;
-          grid-template-columns: 28px minmax(0, 1fr) auto 38px;
-          gap: 8px;
-          padding: 9px 10px 10px 12px;
+          grid-template-columns: 26px minmax(0, 1fr) auto 34px;
+          gap: 5px;
+          padding: 7px 8px 8px 11px;
         }
         .wb-bar-shell > :is(.wb-starter-row, .wb-attach-row, .wb-dictation-bar) {
           grid-column: 1 / -1;
@@ -2321,7 +2326,8 @@
         .wb-settings-drawer { flex-basis: 100%; border-left: none; }
       }
       @media (max-width: 480px) {
-        .wb-bar-input-tools .wb-icon-btn, .wb-followup-row .wb-icon-btn { width: 26px; }
+        .wb-bar-input-tools .wb-icon-btn { width: 26px; }
+        .wb-followup-row .wb-icon-btn { width: 23px; }
         .wb-bar-input-tools .wb-model-btn, .wb-followup-row .wb-model-btn { padding-inline: 4px; }
         .wb-followup-row .wb-send-btn { margin-left: auto; }
         .wb-bar-input-tools .wb-model-btn span { max-width: 53px; }
@@ -2473,8 +2479,8 @@
         position: relative;
         display: flex;
         align-items: center;
-        gap: 7px;
-        padding: 5px 6px 5px 14px;
+        gap: 3px;
+        padding: 4px 4px 4px 12px;
         border-radius: 16px;
         background: var(--wb-surface-solid);
         border: 1px solid var(--wb-border);
@@ -2571,11 +2577,15 @@
         font-weight: 500;
         color: var(--wb-ink-muted);
       }
+      .wb-followup-row .wb-icon-btn { width: 27px; height: 27px; border-radius: 8px; }
+      .wb-followup-row .wb-model-btn { height: 27px; padding: 0 6px; gap: 4px; font-size: 12.5px; }
+      .wb-followup-row .wb-model-btn span { max-width: 96px; }
+      .wb-followup-row .wb-mode-dropdown-btn { height: 27px; gap: 4px; padding: 0 7px; font-size: 12.5px; }
       .wb-followup-send {
-        height: 34px;
-        width: 42px;
+        height: 29px;
+        width: 34px;
         padding: 0;
-        border-radius: 10px;
+        border-radius: 9px;
         box-shadow: none;
       }
       .wb-followup-send.is-stop {
@@ -2668,8 +2678,9 @@
         .wb-header-actions .wb-close { margin-left: 9px; }
         .wb-overlay-body { padding: 15px 12px; }
         .wb-overlay-footer { padding: 6px 10px 12px; }
-        .wb-followup-row { gap: 4px; padding-left: 9px; }
-        .wb-followup-send { width: 34px; }
+        .wb-followup-row { gap: 2px; padding-left: 9px; }
+        .wb-followup-row .wb-icon-btn { width: 25px; }
+        .wb-followup-send { width: 30px; }
       }
       @media (max-width: 420px) {
         .wb-followup-row { flex-wrap: wrap; }
