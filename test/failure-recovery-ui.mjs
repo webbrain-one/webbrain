@@ -428,10 +428,19 @@ for (const build of ['chrome', 'firefox']) {
     const loop = { stage: 'browser_interaction', code: 'interaction_loop', message: en['sp.recovery.code.interaction_loop'] };
     assert.equal(failureRecoveryMessage(loop, key => en[key]), loop.message);
     assert.equal(failureRecoveryMessage(loop, key => fr[key]), fr['sp.recovery.code.interaction_loop']);
+    const emptyResponse = { stage: 'response_generation', code: 'empty_response', message: en['sp.recovery.code.empty_response'] };
+    assert.equal(failureRecoveryMessage(emptyResponse, key => en[key]), en['sp.recovery.code.empty_response']);
+    assert.equal(failureRecoveryMessage(emptyResponse, key => fr[key]), fr['sp.recovery.code.empty_response']);
     // Any other message from the agent is kept as sent.
     assert.equal(failureRecoveryMessage({ stage: 'model', message: 'Quota reached.' }, key => fr[key]), 'Quota reached.');
-    assert.match(interactionStopNotice('fr-FR', 'stopped', 'Stopped: loop'), /^Arr\u00eat\u00e9/);
-    for (const locale of ['en', 'de', 'constructor', undefined]) assert.equal(interactionStopNotice(locale, 'stopped', 'Stopped: loop'), 'Stopped: loop');
+    // Only the generic loop-stop template is localized; specific loop messages keep their detail.
+    const genericStop = "Stopped: I detected I was looping on the same call to read_page without making progress after multiple warnings. Please tell me what's blocking, give me a different instruction, or take a look at the page yourself.";
+    assert.match(interactionStopNotice('fr-FR', 'stopped', genericStop), /^Arr\u00eat\u00e9/);
+    const specificStop = 'Stopped: I called read_page 10 times, but this run does not offer it, so nothing was run. Please give a different instruction.';
+    assert.equal(interactionStopNotice('fr-FR', 'stopped', specificStop), specificStop);
+    for (const locale of ['en', 'de', 'constructor', undefined]) assert.equal(interactionStopNotice(locale, 'stopped', genericStop), genericStop);
+    assert.match(interactionStopNotice('fr', 'ask_partial', 'Partial answer recovered after two invalid final responses.'), /^Réponse partielle/);
+    assert.equal(interactionStopNotice('en', 'ask_partial', 'Partial answer recovered after two invalid final responses.'), 'Partial answer recovered after two invalid final responses.');
     // The agent sends the same fixed English text the panel translates.
     const agent = read(build, 'src/agent/agent.js');
     for (const code of ['interaction_loop', 'context_window_exceeded', 'empty_response']) assert.ok(agent.includes(en[`sp.recovery.code.${code}`]), code);

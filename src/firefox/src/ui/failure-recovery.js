@@ -4,6 +4,7 @@ const MESSAGE_KEYS = {
   'browser_interaction/interaction_loop': 'sp.recovery.code.interaction_loop',
   'model/context_window_exceeded': 'sp.recovery.code.context_window_exceeded',
   'model/empty_response': 'sp.recovery.code.empty_response',
+  'response_generation/empty_response': 'sp.recovery.code.empty_response',
 };
 
 export function failureRecoveryMessage(data = {}, t) {

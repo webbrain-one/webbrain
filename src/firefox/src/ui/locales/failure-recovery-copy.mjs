@@ -53,10 +53,20 @@ const stopCopy = Object.freeze({
   fr: {
     stopped: 'Arrêté : je répétais la même étape sans avancer. Dites-moi ce qui bloque, donnez-moi une autre consigne ou regardez la page vous-même.',
     recovered: 'Je n’ai pas pu terminer l’action dans le navigateur, car je répétais la même interaction. Le résultat ci-dessous n’existe que dans cette conversation : ne supposez pas qu’il a été enregistré ou envoyé.',
+    ask_partial: 'Réponse partielle récupérée après deux réponses finales invalides.',
+    ask_failed: 'Le modèle a renvoyé une réponse finale invalide deux fois. Je n’ai pas pu récupérer de réponse exploitable.',
   },
 });
 
+// Only the generic loop-stop template is localized. Specific loop messages
+// name the exact loop and its guidance, so they stay as sent in every language.
+const GENERIC_LOOP_STOP = /^Stopped: I detected I was looping on .+ without making progress after multiple warnings\. Please tell me what's blocking, give me a different instruction, or take a look at the page yourself\.$/;
+const ASK_FAILED_STOP = /^The model returned an invalid final answer twice\. I could not recover a usable answer\.$/;
+
 export function interactionStopNotice(locale, kind, english) {
+  if (kind === 'stopped' && !GENERIC_LOOP_STOP.test(String(english || ''))) return english;
+  if (kind === 'ask_failed' && !ASK_FAILED_STOP.test(String(english || ''))) return english;
   const language = String(locale || 'en').replace(/_/g, '-').toLowerCase().split('-')[0];
-  return Object.hasOwn(stopCopy, language) ? stopCopy[language][kind] : english;
+  if (!Object.hasOwn(stopCopy, language) || !Object.hasOwn(stopCopy[language], kind)) return english;
+  return stopCopy[language][kind];
 }

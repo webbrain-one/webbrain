@@ -8300,7 +8300,7 @@ export class Agent extends LoopDetector {
       ? { url: feedbackRun.url, documentToken: feedbackRun.frames.get(0).token,
         documentId: feedbackRun.documents.get(0)?.id || '' } : null;
     const descriptor = { recoveryId, stage: details.stage || 'model',
-      code: details.code || 'request_failed', message: String(details.message || 'The task could not finish.').slice(0,2000),
+      code: details.code || 'request_failed', message: String(details.message || '').slice(0,2000),
       retryMode: details.stage === 'publication_audit' ? 'publication_without_audit'
         : monitoringPage ? 'action_monitoring_relaxed' : 'resume',
       retryLabel: 'Retry', giveUpLabel: 'Give up',
@@ -28034,7 +28034,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       if (gate.failureRecovery || gate.requestKind === 'failed') {
         this._offerFailureRecovery(tabId, gate.failureRecovery || {
           stage: 'plan_alignment', code: gate.reason || 'planning_failed',
-          message: gate.message || 'Failed during planning. No actions were started.',
+          message: gate.message,
         }, onUpdate);
       }
       messages.push(this._plannerTerminalAssistantMessage(
@@ -30982,7 +30982,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     if (this._hasPendingSteering(tabId)) return { content: '', status: 'steering_superseded' };
     if (!finalResponse) {
       status = 'empty_output';
-      finalResponse = 'Failed while generating the response. The model returned no usable text. You can retry from the current state.';
+      finalResponse = 'Failed while getting a usable model response. The model returned no answer after a recovery attempt.';
       recoveryDetails = { stage: 'response_generation', code: 'empty_response', message: finalResponse };
     }
     if (recoveryDetails && !quotaFailure) this._offerFailureRecovery(tabId, recoveryDetails, onUpdate);
@@ -31028,18 +31028,21 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     // Recovery is an awaited model generation too. A correction received
     // during it supersedes this result before UI, history, or persistence.
     if (this._hasPendingSteering(tabId)) return { content: '', status: 'steering_superseded' };
+    const stopLocale = this.responseLanguagePolicies.get(tabId)?.framing_locale || runOptions?.locale;
     if (reason === 'ask_done_arguments') {
       // Salvage is display-only. No valid done was accepted or verified.
       recovered = this._redactKnownCredentials(tabId, recovered);
       const status = recovered ? 'partial' : 'failed';
-      const content = recovered ? 'Partial answer recovered after two invalid final responses.\n\n' + recovered : stopMessage;
+      const content = recovered
+        ? [interactionStopNotice(stopLocale, 'ask_partial',
+          'Partial answer recovered after two invalid final responses.'), '', recovered].join('\n')
+        : interactionStopNotice(stopLocale, 'ask_failed', stopMessage);
       messages.push({ role: 'assistant', content });
       onUpdate('text', { content, replace: true });
       onUpdate('run_status', { status, reason, message: content });
       this._persist(tabId);
       return { content, status };
     }
-    const stopLocale = this.responseLanguagePolicies.get(tabId)?.framing_locale || runOptions?.locale;
     const finalResponse = recovered
       ? [
         interactionStopNotice(stopLocale, 'recovered',
