@@ -15854,6 +15854,13 @@ function socialRead(routes, description, evidence) {
   };
 }
 
+// Trace 1798803997422: a Gmail draft reached 52 steps and ended partial because
+// the model read the account's pre-filled signature ("--" plus a link) as a body
+// that did not match what it was asked to write, and never wrote the body at all.
+// Every mail composer starts with that block, so the same rule is shared wording
+// across the mail adapters instead of a per-site guess.
+const MAIL_SIGNATURE_BLOCK_NOTE = `- A new message body is pre-filled with the account's saved signature (the block below the writing area, usually a "--" line with a name, phone number or links). Write the requested text above it; that block, or a quoted original message in a reply, is expected draft content, never a wrong body, never a blocker, and never a reason to leave the draft unwritten.`;
+
 const ADAPTERS = [
   // ─── Code & Dev Tools ─────────────────────────────────────────────────
   {
@@ -16158,7 +16165,8 @@ const ADAPTERS = [
     matches: (url) => /^https?:\/\/mail\.yahoo\.com(?:\/|$)/.test(url),
     notes: `
 - Yahoo Mail groups related messages into conversations by default, but users can disable that setting. Determine whether the opened item is a conversation before replying.
-- Yahoo does not expose a documented Gmail-style expand-all action. Before drafting a reply or forward, inspect every message in the conversation, opening collapsed message headers individually when needed, and read from oldest to newest. Do not infer the earlier discussion from only the newest message or list preview.`,
+- Yahoo does not expose a documented Gmail-style expand-all action. Before drafting a reply or forward, inspect every message in the conversation, opening collapsed message headers individually when needed, and read from oldest to newest. Do not infer the earlier discussion from only the newest message or list preview.
+${MAIL_SIGNATURE_BLOCK_NOTE}`,
   },
   {
     name: 'proton-mail',
@@ -16166,7 +16174,8 @@ const ADAPTERS = [
     matches: (url) => /^https?:\/\/mail\.(?:proton\.me|protonmail\.com)(?:\/|$)/.test(url),
     notes: `
 - Proton Mail's Conversation grouping setting is optional, so first determine whether the opened item contains one message or a grouped conversation.
-- Before drafting a reply or forward to a grouped conversation, inspect every message card, expanding collapsed cards individually when needed, and read from oldest to newest. Do not assume there is a single expand-all control or that the newest visible card contains the full context.`,
+- Before drafting a reply or forward to a grouped conversation, inspect every message card, expanding collapsed cards individually when needed, and read from oldest to newest. Do not assume there is a single expand-all control or that the newest visible card contains the full context.
+${MAIL_SIGNATURE_BLOCK_NOTE}`,
   },
   {
     name: 'fastmail',
@@ -16175,7 +16184,8 @@ const ADAPTERS = [
     notes: `
 - Fastmail groups replies into conversations when conversation grouping is enabled.
 - Before drafting a reply or forward, use Shift+E to expand all collapsed messages in the conversation, then read them from oldest to newest. If a particular message still hides quoted material needed for context, focus that message and use its quote toggle; do not infer the thread from only the last message.
-- A reply targets everyone in the conversation by default unless the user's settings differ. Use the individual message's Actions > Reply to sender when the user intends to answer only that sender.`,
+- A reply targets everyone in the conversation by default unless the user's settings differ. Use the individual message's Actions > Reply to sender when the user intends to answer only that sender.
+${MAIL_SIGNATURE_BLOCK_NOTE}`,
   },
   {
     name: 'zoho-mail',
@@ -16183,7 +16193,8 @@ const ADAPTERS = [
     matches: (url) => /^https?:\/\/mail\.zoho\.(?:com|eu|in|com\.au|jp|ca|com\.cn|sa)(?:\/|$)/.test(url),
     notes: `
 - Zoho Mail can group messages as conversations globally or per folder. The conversation summary stacks the thread in the preview, but normally only the unread or selected message is fully open.
-- Before drafting a reply or forward, open the whole conversation from its summary/conversation control, expand and read every message from oldest to newest, and do not treat the one automatically opened message as the complete thread. In Sent or non-conversation views, use the "Preview whole conversation"/conversation control when available.`,
+- Before drafting a reply or forward, open the whole conversation from its summary/conversation control, expand and read every message from oldest to newest, and do not treat the one automatically opened message as the complete thread. In Sent or non-conversation views, use the "Preview whole conversation"/conversation control when available.
+${MAIL_SIGNATURE_BLOCK_NOTE}`,
   },
   {
     name: 'yandex-mail',
@@ -16191,7 +16202,8 @@ const ADAPTERS = [
     matches: (url) => /^https?:\/\/mail\.yandex\.(?:com|ru)(?:\/|$)/.test(url),
     notes: `
 - Yandex Mail groups messages into threads only when "Group messages by threads" is enabled.
-- Before drafting a reply or forward to a grouped thread, click the subject to expand its message list, open every message row, and read the messages from oldest to newest. Do not answer from only the currently selected message.`,
+- Before drafting a reply or forward to a grouped thread, click the subject to expand its message list, open every message row, and read the messages from oldest to newest. Do not answer from only the currently selected message.
+${MAIL_SIGNATURE_BLOCK_NOTE}`,
   },
   {
     name: 'google-docs',
@@ -17481,7 +17493,8 @@ const ADAPTERS = [
 - Folder tree on the left collapses; expand the relevant folder before clicking conversations inside.
 - Calendar integration: New > Calendar event (not Email) opens the event composer.
 - Hotmail accounts use this same Outlook web interface. Before drafting a reply or forward, check whether messages are grouped. If grouped, expand the selected conversation and read every message from oldest to newest; if shown individually, inspect the related messages one by one instead of hunting for a nonexistent expand control. The reply composer's "Show message history" control is not a substitute for reading the conversation first.
-- Reply / Reply all / Forward buttons live at the top of the reading pane AND inline at the bottom of the most recent message; either works.`,
+- Reply / Reply all / Forward buttons live at the top of the reading pane AND inline at the bottom of the most recent message; either works.
+${MAIL_SIGNATURE_BLOCK_NOTE}`,
   },
   {
     name: 'google-sheets',
@@ -18160,6 +18173,15 @@ const GITHUB_PULL_NOTES = `
 - Prefer the panel's scroll hint over paging through comments. Avoid redundant API requests, especially after a rate limit. Verify the requested change on this PR. Mention visible failures or pending checks without extra reads. Look up a SHA or full report only on request or when needed to verify a condition.
 - Delete a source branch only on explicit request after confirming the merged PR and its head. Verify deletion for that branch.`;
 
+// Gmail keeps a compose window in the hash (?compose=, ?draft=, component=reply),
+// so its compose-only traps are gated on that route instead of costing every
+// inbox turn: the body starts with the account's signature, and Compose opens a
+// second draft when one is already open (trace 1798803997422).
+const GMAIL_COMPOSE_ROUTE_RE = /(?:[?&](?:compose|draft)=|component=reply)/i;
+const GMAIL_COMPOSE_NOTES = `
+${MAIL_SIGNATURE_BLOCK_NOTE}
+- Do not click Compose while a compose window is already open: it opens a second empty draft, and the recipient and subject typed into the first one are lost.`;
+
 /**
  * Find the first adapter matching the given URL.
  */
@@ -18173,6 +18195,9 @@ export function getActiveAdapter(url) {
 - Read the active conversation with chat_observe. It covers mounted messages only. For a group membership task, open the chat header and inspect the full member list before leaving the chat. Verify handles from profile links. Ignore inbox suggestions and quoted authors. Track each requested account and return to the list after each profile until all are accounted for or a concrete blocker remains.
 - If chat_observe and the visible accessibility tree miss the conversation, use the current screenshot or call inspect_viewport once when available before reporting a blocker. Never infer account handles from display names.
 ${a.notes}` };
+      }
+      if (a.name === 'gmail' && GMAIL_COMPOSE_ROUTE_RE.test(url)) {
+        return { ...a, guidanceVariant: 'compose', notes: `${a.notes.trim()}\n${GMAIL_COMPOSE_NOTES}` };
       }
       if (a.name === 'github' && /^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+\/?(?:[?#]|$)/.test(url)) {
         return { ...a, guidanceVariant: 'pull', notes: GITHUB_PULL_NOTES };
