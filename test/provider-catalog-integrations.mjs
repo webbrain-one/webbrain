@@ -242,6 +242,25 @@ for (const browser of ['chrome', 'firefox']) {
   );
   assert.ok(providerIconUrl('trustedrouter').endsWith('/trustedrouter.svg'));
 
+  const oaklm = ADDITIONAL_PROVIDER_DEFAULTS.oaklm;
+  assert.equal(oaklm.type, 'openai', `${browser}: OakLM must use the OpenAI-compatible adapter`);
+  assert.equal(oaklm.category, 'router');
+  assert.equal(oaklm.baseUrl, 'https://api.oaklm.com/v1', `${browser}: OakLM endpoint changed`);
+  assert.equal(oaklm.model, 'deepseek-v4.1-flash-1214');
+  assert.equal(oaklm.contextWindow, 1000000);
+  assert.equal(oaklm.enabled, false);
+  assert.equal(oaklm.apiKey, '');
+  assert.equal(oaklm.supportsVision, true);
+  assert.equal(oaklm.supportsTools, true);
+  assert.equal(oaklm.supportsAskStreaming, true);
+  assert.equal(oaklm.supportsStreamUsageOptions, false);
+  assert.equal(oaklm.apiKeyUrl, 'https://oaklm.com/#keys');
+  assert.deepEqual(
+    ADDITIONAL_PROVIDER_UI.oaklm.suggestions,
+    ['deepseek-v4.1-flash-1214', 'glm-5.4', 'kimi-k3.1-pro', 'kimi-k3.2-flash'],
+  );
+  assert.ok(providerIconUrl('oaklm').endsWith('/oaklm.svg'));
+
   const quicksilverpro = ADDITIONAL_PROVIDER_DEFAULTS.quicksilverpro;
   assert.equal(quicksilverpro.type, 'openai', `${browser}: QuickSilver Pro must use the OpenAI-compatible adapter`);
   assert.equal(quicksilverpro.category, 'router');
@@ -697,6 +716,20 @@ for (const browser of ['chrome', 'firefox']) {
       assert.equal(providers.providers.get('trustedrouter').supportsVision, vision, `${browser}: resolve TrustedRouter vision for ${model}`);
     }
     await providers.updateProvider('trustedrouter', { model: trustedrouterCard.model });
+    const oaklmCard = providers.providers.get('oaklm');
+    assert.equal(oaklmCard.supportsVision, false, `${browser}: OakLM's default model keeps vision off`);
+    for (const [model, vision] of [
+      [oaklmCard.model, false],
+      ['deepseek-v4-pro-0813', false],
+      ['glm-5.3', false],
+      ['glm-5.4', true],
+      ['kimi-k3.1-pro', true],
+      ['kimi-k3.2-flash', false],
+    ]) {
+      await providers.updateProvider('oaklm', { apiKey: 'synthetic-oaklm-key', model });
+      assert.equal(providers.providers.get('oaklm').supportsVision, vision, `${browser}: resolve OakLM vision for ${model}`);
+    }
+    await providers.updateProvider('oaklm', { model: oaklmCard.model });
     const quicksilverproCard = providers.providers.get('quicksilverpro');
     assert.equal(quicksilverproCard.supportsVision, false, `${browser}: QuickSilver Pro's default model keeps vision off`);
     for (const [model, vision] of [
@@ -1094,6 +1127,26 @@ for (const browser of ['chrome', 'firefox']) {
     }
     assert.equal(trustedrouterRequests.at(-1).stream, true);
     assert.equal(trustedrouterChunks.join(''), 'Ready');
+
+    await providers.updateProvider('oaklm', { apiKey: 'synthetic-oaklm-key' });
+    const oaklmProvider = providers.providers.get('oaklm');
+    const oaklmRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://api.oaklm.com/v1/chat/completions');
+      assert.equal(new Headers(options.headers).get('Authorization'), 'Bearer synthetic-oaklm-key');
+      const body = JSON.parse(options.body);
+      oaklmRequests.push(body);
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    const oaklmProbe = await providers.testProvider('oaklm');
+    assert.equal(oaklmProbe.ok, true, `${browser}: OakLM connection probe must succeed`);
+    assert.equal(oaklmRequests.at(-1).model, 'deepseek-v4.1-flash-1214');
+    assert.equal(oaklmRequests.at(-1).max_tokens, 48);
+    const oaklmResult = await oaklmProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(oaklmRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(oaklmRequests.at(-1).tools, [morseTool]);
+    assert.deepEqual(oaklmResult.toolCalls, [morseToolCall]);
 
     await providers.updateProvider('quicksilverpro', { apiKey: 'synthetic-quicksilverpro-key' });
     const quicksilverproProvider = providers.providers.get('quicksilverpro');

@@ -8,6 +8,7 @@ This changelog was generated from the repository Git history and release tags. V
 
 ### Added
 
+- New provider card in Settings → Models → LLM: **OakLM** (`https://api.oaklm.com/v1`), an OpenAI-compatible gateway. It defaults to `deepseek-v4.1-flash-1214`. WebBrain skips screenshots for the default model and sends them to `glm-5.4` and `kimi-k3.1-pro`. Settings → Models → LLM now lists 176 built-in providers on Chromium and 175 on Firefox. Chrome and Firefox.
 - New provider card in Settings → Models → LLM: **AI API (aiapi.network)** (`https://api.aiapi.network/v1`), an OpenAI-compatible gateway. It defaults to `glm-5.3-flash` with 1,048,576 tokens of context, screenshots, tool calls and Ask streaming. WebBrain skips screenshots for the text-only `deepseek-v4-flash`, `deepseek-v4-pro` and `glm-5.3`. Settings → Models → LLM now lists 175 built-in providers on Chromium and 174 on Firefox. Chrome and Firefox.
 
 ### Changed
