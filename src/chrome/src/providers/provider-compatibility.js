@@ -248,6 +248,8 @@ export function isOpenRouterLingVisionModel(model) {
 // text upstream even when the card's vision switch is on, so image parts must
 // not be attached to them.
 const TEXT_ONLY_ROUTER_MODELS = new Map([
+  // Text-only in AI API's public model list (https://aiapi.network/models.json).
+  ['aiapi-network', new Set(['deepseek-v4-flash', 'deepseek-v4-pro', 'glm-5.3'])],
   ['bf16', new Set(['zai-org/glm-5.3-uncensored'])],
   // deepseek-v4-1-flash-1214 accepts images but misreads the short code in the
   // vision connection test. The others are text-only models.

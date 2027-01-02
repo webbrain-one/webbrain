@@ -550,11 +550,11 @@ times the standard rate.
 
 ### Extended provider catalog
 
-WebBrain also ships 138 disabled-by-default provider cards. Most are sourced
+WebBrain also ships 139 disabled-by-default provider cards. Most are sourced
 from the OpenCode provider catalog snapshot at commit
 `62e4641235d7847dadc60da37cca8a023dd54fc1`; provider-specific additions use
 their official API documentation. Together with the original cards,
-Settings → Models → LLM lists **174 built-in providers on Chromium** and **173
+Settings → Models → LLM lists **175 built-in providers on Chromium** and **174
 on Firefox**. The difference is the Chromium-only in-browser WebGPU runtime.
 
 **Inception (`inception`):** The [direct Mercury API and dashboard](https://docs.inceptionlabs.ai/support/wind-down) remain available through December 28, 2026. After that, `https://api.inceptionlabs.ai/v1` will stop serving requests. Save any needed records from the dashboard before the shutdown. WebBrain does not change saved provider settings or custom endpoints automatically.
@@ -581,6 +581,7 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 | `bf16`, `bitcoin-com-ai`, `dagon`, `experientiallabs`, `heabsy`, `lebrel`, `lutheos`, `lyber`, `martllm`, `nodecode`, `notholy`, `openuncensored`, `phala`, `redpill`, `refuseless`, `routerhub`, `scrokroad`, `silkcompute`, `uncensoredai`, `uncensoredlabs`, `uncensoredllm`, `unlid`, `unquant`, `unrestrictable`, `unrestricted-sh` |
 | `morse` |
 | `builditomi` |
+| `aiapi-network` |
 
 Most use the OpenAI-compatible Chat Completions contract and bearer API keys.
 The exceptions are:
@@ -1352,6 +1353,35 @@ This is an **opt-in cloud provider**, not local inference. Prompts, page
 context and, when enabled, screenshots leave the browser and are sent to
 QuickSilver Pro and the service that runs the model. See the
 [privacy policy](https://quicksilverpro.io/privacy/).
+
+#### AI API (aiapi.network)
+
+[AI API (aiapi.network)](https://aiapi.network) is an OpenAI-compatible gateway
+for GLM, GPT, Claude, Gemini, Kimi and other models behind one endpoint,
+`https://api.aiapi.network/v1`, with a Bearer key from the
+[keys page](https://aiapi.network/keys). Model IDs have no vendor prefix
+(`glm-5.3-flash`, `glm-5.4`, `gpt-6.1-terra` and others);
+`GET https://api.aiapi.network/v1/models` with a key returns the live list, and
+the [model list](https://aiapi.network/pricing.md) shows IDs and prices without
+one. Usage is billed per token from prepaid credit.
+
+In WebBrain, open **Settings → Models → LLM → AI API (aiapi.network)**, paste
+your API key, keep the default `glm-5.3-flash` model (1,048,576 tokens of
+context), then click **Test Connection**. Ask streaming and tool calls use the
+existing OpenAI-compatible path.
+
+The card's vision switch is on, and the three suggested models take images.
+WebBrain skips screenshots for `deepseek-v4-flash`, `deepseek-v4-pro` and
+`glm-5.3`, which are text-only.
+
+The default model reasons before it answers, so the card probes with 256 output
+tokens instead of 5. Prices differ per model, so the card ships without a cost
+estimate; enter the rates from the model list if you want one.
+
+This is an **opt-in cloud provider**, not local inference. Prompts, page
+context and, when enabled, screenshots leave the browser and are sent to
+AI API and on to independent AI providers, which run the models or pass requests on. See the
+[privacy policy](https://aiapi.network/privacy).
 
 #### Private and Uncensored providers
 
