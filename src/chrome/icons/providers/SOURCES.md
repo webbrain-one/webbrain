@@ -68,6 +68,7 @@ Most brand marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons)
 | flatkey | Flatkey official logo mark (flatkey.ai/flatkey-mark.svg) |
 | trustedrouter | TrustedRouter official logo mark (trustedrouter.com/static/favicon.svg) |
 | quicksilverpro | QuickSilver Pro official logo mark (the inline SVG favicon on quicksilverpro.io) |
+| oaklm | OakLM official logo mark (the SVG favicon on oaklm.com) |
 | aiapi-network | [AI API (aiapi.network) icon](https://aiapi.network/brand/icon.svg) |
 | voight | [Voight official mark](https://voight.xyz/assets/voight-mark.svg) (black, white in dark mode) |
 | haryai | HaryAI official logo mark (haryai.com/brand/mark.svg) |

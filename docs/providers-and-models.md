@@ -550,11 +550,11 @@ times the standard rate.
 
 ### Extended provider catalog
 
-WebBrain also ships 139 disabled-by-default provider cards. Most are sourced
+WebBrain also ships 140 disabled-by-default provider cards. Most are sourced
 from the OpenCode provider catalog snapshot at commit
 `62e4641235d7847dadc60da37cca8a023dd54fc1`; provider-specific additions use
 their official API documentation. Together with the original cards,
-Settings → Models → LLM lists **175 built-in providers on Chromium** and **174
+Settings → Models → LLM lists **176 built-in providers on Chromium** and **175
 on Firefox**. The difference is the Chromium-only in-browser WebGPU runtime.
 
 **Inception (`inception`):** The [direct Mercury API and dashboard](https://docs.inceptionlabs.ai/support/wind-down) remain available through December 28, 2026. After that, `https://api.inceptionlabs.ai/v1` will stop serving requests. Save any needed records from the dashboard before the shutdown. WebBrain does not change saved provider settings or custom endpoints automatically.
@@ -569,7 +569,7 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `api-route`, `302ai`, `abacus`, `abliteration`, `aihubmix`, `alibaba-coding-plan`, `alibaba-coding-plan-cn`, `atlara`, `atlascloud`, `azure-cognitive-services`, `bailing`, `baseten`, `berget`, `cerebras`, `cheaperinference`, `chutes`, `clarifai`, `cloudferro-sherlock`, `cohere`, `colibri`, `cortecs`, `deepinfra`, `digitalocean`, `dinference`, `drun`, `evroc`, `fastrouter`, `flatkey`, `friendli` |
 | `freebuff2api`, `gmicloud`, `google-vertex`, `google-vertex-anthropic`, `greenpt`, `haryai`, `helicone`, `hopscotch`, `iflowcn`, `impact-relay`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `kunavo`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`       |
-| `nano-gpt`, `nearai`, `nebius`, `niceai`, `nova`, `novita-ai`, `ollama-cloud`, `opencode`, `opencode-go`, `opper`, `orcarouter`, `ovhcloud`, `perplexity`, `perplexity-agent`, `poe`, `pollinations`, `privatemode-ai`, `qihang-ai`, `qiniu-ai`, `quicksilverpro`, `requesty`, `runcrate`, `scaleway`, `siliconflow`, `siliconflow-cn`, `stackit`        |
+| `nano-gpt`, `nearai`, `nebius`, `niceai`, `nova`, `novita-ai`, `oaklm`, `ollama-cloud`, `opencode`, `opencode-go`, `opper`, `orcarouter`, `ovhcloud`, `perplexity`, `perplexity-agent`, `poe`, `pollinations`, `privatemode-ai`, `qihang-ai`, `qiniu-ai`, `quicksilverpro`, `requesty`, `runcrate`, `scaleway`, `siliconflow`, `siliconflow-cn`, `stackit`        |
 | `stepfun`, `straitly`, `submodel`, `synthetic`, `tencent-coding-plan`, `trustedrouter`, `upstage`, `v0`, `venice`, `vercel`, `vivgrid`, `voight`, `vultr`, `wandb`, `worldrouter`, `xiaomi`, `xindu`, `zai-coding-plan`, `zenmux`, `zhipuai`, `zhipuai-coding-plan`                                                                                                        |
 | `cloudgpu`                                                                                                                                                                                                                                                                                                                     |
 | `standardcompute`                                                                                                                                                                                                                                                                                                              |
@@ -1320,6 +1320,39 @@ streaming, tool calls and screenshots use the existing OpenAI-compatible path.
 This is an **opt-in cloud provider**, not local inference. Prompts, page
 context and, when enabled, screenshots leave the browser and are sent to
 BuildItOmi. See the [privacy policy](https://builditomi.com/privacy).
+
+#### OakLM
+
+[OakLM](https://oaklm.com) is an OpenAI-compatible gateway for DeepSeek, GLM,
+Kimi, Gemini, Qwen and other models behind one endpoint,
+`https://api.oaklm.com/v1`, with a Bearer key from the
+[console](https://oaklm.com/#keys). Model IDs have no vendor prefix
+(`deepseek-v4.1-flash-1214`, `glm-5.4`, `kimi-k3.1-pro`, `kimi-k3.2-flash` and
+others). The [model list](https://oaklm.com/models) shows IDs, windows and prices
+without a key, and `GET https://api.oaklm.com/v1/models` returns the live list
+with one. Usage is paid per token from a prepaid balance or a 30-day plan.
+
+In WebBrain, open **Settings → Models → LLM → OakLM**, paste your API key, keep
+the default `deepseek-v4.1-flash-1214` model (1,000,000 tokens of context), then
+click **Test Connection**. Ask streaming and tool calls use the existing
+OpenAI-compatible path.
+
+The card's vision switch is on, and `glm-5.4` and `kimi-k3.1-pro` receive
+screenshots. Pick one of them when a task depends on what the page looks like, or
+use one as the dedicated vision model. The default model and `kimi-k3.2-flash`
+accept images but misread the short code in the vision connection test, so
+WebBrain skips screenshots for them. It also skips them for `glm-5.3` and
+`deepseek-v4-pro-0813`, which are text-only.
+
+The default model reasons before it answers, so the card probes with 48 output
+tokens instead of 5. Prices differ per model, so the card ships without a cost
+estimate; enter the rates from the model list if you want one.
+
+This is an **opt-in cloud provider**, not local inference. Prompts, page context
+and, when enabled, screenshots leave the browser and are sent to OakLM and the
+service that runs the model. Independent resellers may process requests for some
+models, including the default model when its usual providers are unavailable. They
+could read what you send. See the [privacy policy](https://oaklm.com/privacy).
 
 #### QuickSilver Pro
 
