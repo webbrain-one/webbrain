@@ -1195,7 +1195,7 @@ async function main() {
   await syncLanguageFlagAssets();
   await syncProviderIconAssets();
   // Keep the published Companion download page in sync with the standalone app.
-  await cp(path.join(ROOT, '..', 'apps', 'webbrain-systray', 'web'), path.join(ROOT, 'companion'), {
+  await cp(path.join(ROOT, '..', 'apps', 'companion', 'web'), path.join(ROOT, 'companion'), {
     recursive: true,
     force: true,
     filter: (source) => !['build.py', 'README.md', 'tools', 'locales', '__pycache__'].includes(path.basename(source)),

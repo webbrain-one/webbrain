@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { chromium } from 'playwright';
 
 const base = 'http://127.0.0.1:8327/companion/';
-const assets = 'apps/webbrain-systray/internal/panel/assets/';
+const assets = 'apps/companion/internal/panel/assets/';
 
 // Run the actual embedded settings panel with a synthetic state stream. No
 // packages are installed and no IDE is launched by these tests.

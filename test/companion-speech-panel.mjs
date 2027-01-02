@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { chromium } from 'playwright';
 
 const base = 'http://127.0.0.1:8327/companion/';
-const panel = 'apps/webbrain-systray/internal/panel/assets/';
+const panel = 'apps/companion/internal/panel/assets/';
 const installFailure = 'Whisper CUDA installation failed. Check your connection and available storage';
 
 // Serve only the embedded panel assets. The API and live state are simulated,

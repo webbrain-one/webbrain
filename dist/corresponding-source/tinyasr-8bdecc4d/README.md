@@ -26,4 +26,4 @@ inside the extension. Its SHA-256 is
 The upstream source archive has SHA-256
 `f019490f85e36ef8c57b545c957ff714f61ab5510cd09f89980a691d1930102c`.
 The same Rust library is used by the native Companion worker. See
-`apps/webbrain-systray/tinyasr-worker/README.md` in the WebBrain repository.
+`apps/companion/tinyasr-worker/README.md` in the WebBrain repository.

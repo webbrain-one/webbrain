@@ -360,7 +360,7 @@ test/           Node test suite, LLM scenario benchmarks, security corpora
 browser. Chromium runs interactive tabs. [Blood Browser](https://github.com/murshid-one/browser/blob/main/docs/engines.md)
 renders snapshots on demand and reads approved sites in the background.
 You can let WebBrain use your Chromium session per site.
-See also [WebBrain Companion](apps/webbrain-systray/README.md).
+See also [WebBrain Companion](apps/companion/README.md).
 
 Nearly all agent code is shared between the two builds. See
 [architecture](docs/architecture.md#chrome-vs-firefox-key-differences) for where

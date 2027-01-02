@@ -5,7 +5,7 @@ on:
     paths:
       - ".github/workflows/website-check.yml"
       - "web/build/**"
-      - "apps/webbrain-systray/web/**"
+      - "apps/companion/web/**"
       - "web/desktop/murshid.webp"
       - "web/assets/**"
       - "src/chrome/icons/flags/**"
@@ -16,7 +16,7 @@ on:
     paths:
       - ".github/workflows/website-check.yml"
       - "web/build/**"
-      - "apps/webbrain-systray/web/**"
+      - "apps/companion/web/**"
       - "web/desktop/murshid.webp"
       - "web/assets/**"
       - "src/chrome/icons/flags/**"

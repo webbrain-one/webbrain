@@ -15,7 +15,7 @@ test('TinyASR packages identical trusted code and 75 language routes', async () 
     assert.deepEqual(file('src/firefox/src/tinyasr/' + name), file('src/chrome/src/tinyasr/' + name));
   }
   const wasm = file('src/chrome/src/tinyasr/runtime.wasm');
-  const root = 'apps/webbrain-systray/internal/tinyasr/';
+  const root = 'apps/companion/internal/tinyasr/';
   assert.deepEqual(wasm, file(root + 'runtime.wasm'));
   assert.deepEqual(models, JSON.parse(file(root + 'models.json')));
   const { instance, module } = await WebAssembly.instantiate(wasm, { env: { now: () => performance.now() } });

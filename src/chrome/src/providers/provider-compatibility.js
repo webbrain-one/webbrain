@@ -798,7 +798,7 @@ export function plannerRequestBody(config = {}, {
       // lowest level where it cannot, and dropped for a model without
       // thinking, so no upstream receives a value it rejects. Companion
       // declares that its local Bonsai model can turn thinking off too
-      // (webbrain-systray internal/core/proxy.go), so it receives "none".
+      // (companion internal/core/proxy.go), so it receives "none".
       body.reasoning_effort = 'none';
     } else if (preset === 'openrouter') {
       body.reasoning = { enabled: false };
