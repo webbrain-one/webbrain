@@ -532,7 +532,7 @@ resolved-address check has these limits:
 - When `research_url` uses a hidden tab, it checks only the top-level document. Frames and
   subresources that page loads follow the browser's own private-network
   rules; the tool does not return their content.
-- [Murshid's optional Blood Browser route](../apps/murshid/docs/engines.md)
+- [Murshid's optional Blood Browser route](https://github.com/murshid-one/browser/blob/main/docs/engines.md)
   requires an approved HTTPS site. Murshid checks public DNS answers before
   dispatch. This does not pin the address. Guest reads run outside Chromium's
   `webRequest` hooks, can execute page code and restrict Blood to one origin.
