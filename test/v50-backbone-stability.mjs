@@ -624,6 +624,10 @@ for (const build of ['chrome', 'firefox']) {
     const twice = [...failures, ...failures];
     assert.deepEqual(agent._stage2EscalationGuidance(1, null, tools, twice, true).tools.map(t => t.function.name).includes('chat_observe'), false);
     assert.equal(agent._stage2EscalationGuidance(1, null, tools, twice, true).hint, '');
+    // Read-only Ask has no typing tool, and chat_observe is dropped there too.
+    const readOnly = ['read_page', 'chat_observe', 'done'].map(toolDef);
+    assert.equal(agent._stage2EscalationGuidance(1, null, readOnly, failures, true).tools, readOnly);
+    assert.deepEqual(agent._stage2EscalationGuidance(1, null, readOnly, twice, true).tools.map(t => t.function.name), ['read_page', 'done']);
     // No typing tool: nothing to compose with, nothing narrowed.
     const noTyping = ['click_ax', 'schedule_task'].map(toolDef);
     assert.equal(agent._stage2EscalationGuidance(1, esc, noTyping, [], true).tools, noTyping);

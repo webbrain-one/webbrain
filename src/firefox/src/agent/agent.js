@@ -10667,7 +10667,7 @@ export class Agent extends LoopDetector {
     const hasTypingTool = Array.isArray(tools)
       && tools.some(t => ['type_text', 'set_field', 'type_ax'].includes(t?.function?.name));
     let chatRootFailures = 0;
-    if (hasTypingTool && Array.isArray(messages)) {
+    if (Array.isArray(messages)) {
       const floor = Math.max(0, messages.length - 16);
       for (let i = messages.length - 1; i >= floor; i--) {
         const m = messages[i];
@@ -10710,7 +10710,7 @@ export class Agent extends LoopDetector {
         });
         if (filtered.length > 0) nextTools = filtered;
       }
-    } else if (modifiableTools && chatRootFailures >= 2 && Array.isArray(nextTools) && hasTypingTool) {
+    } else if (modifiableTools && chatRootFailures >= 2 && Array.isArray(nextTools)) {
       const filtered = nextTools.filter(t => t?.function?.name !== 'chat_observe');
       if (filtered.length > 0) nextTools = filtered;
     }
