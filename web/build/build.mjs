@@ -1200,9 +1200,9 @@ async function main() {
     force: true,
     filter: (source) => !['build.py', 'README.md', 'tools', 'locales', '__pycache__'].includes(path.basename(source)),
   });
-  await mkdir(path.join(ROOT, 'desktop'), { recursive: true });
-  await cp(path.join(ROOT, '..', 'apps', 'murshid', 'web', 'art', 'screenshot', 'murshid-webbrain-1x.webp'),
-    path.join(ROOT, 'desktop', 'murshid.webp'));
+  // Murshid is maintained separately. Keep the checked-in website screenshot
+  // so builds remain reproducible without checking out the browser repository.
+  await readFile(path.join(ROOT, 'desktop', 'murshid.webp'));
 
   // Load English first so others can fall back for missing keys.
   const en = JSON.parse(await readFile(path.join(LOCALES_DIR, 'en.json'), 'utf8'));

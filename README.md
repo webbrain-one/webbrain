@@ -350,14 +350,14 @@ configuration. Bug reports and feature requests belong in
 src/chrome/     Manifest V3 build — service worker, chrome.scripting, sidePanel
 src/firefox/    Manifest V2 build — background page, executeScript, sidebar_action
 docs/           Design and reference docs (en, zh-CN, fr)
-apps/           Murshid browser and WebBrain Companion desktop app
+apps/           WebBrain Companion desktop app
 integrations/   MCP, LM Studio, Safari, embed widget, DeepSeek Harness, Omarchy
 web/            Landing site and docs site
 test/           Node test suite, LLM scenario benchmarks, security corpora
 ```
 
-[Murshid](apps/murshid/README.md#run-it) is a dual-engine, AI-native desktop
-browser. Chromium runs interactive tabs. [Blood Browser](apps/murshid/docs/engines.md)
+[Murshid](https://github.com/murshid-one/browser) (now maintained in its own repository) is a dual-engine, AI-native desktop
+browser. Chromium runs interactive tabs. [Blood Browser](https://github.com/murshid-one/browser/blob/main/docs/engines.md)
 renders snapshots on demand and reads approved sites in the background.
 You can let WebBrain use your Chromium session per site.
 See also [WebBrain Companion](apps/webbrain-systray/README.md).
