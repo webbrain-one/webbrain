@@ -6,6 +6,10 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Added
+
+- New provider card in Settings → Models → LLM: **AI API (aiapi.network)** (`https://api.aiapi.network/v1`), an OpenAI-compatible gateway. It defaults to `glm-5.3-flash` with 1,048,576 tokens of context, screenshots, tool calls and Ask streaming. WebBrain skips screenshots for the text-only `deepseek-v4-flash`, `deepseek-v4-pro` and `glm-5.3`. Settings → Models → LLM now lists 175 built-in providers on Chromium and 174 on Firefox. Chrome and Firefox.
+
 ### Changed
 
 - The **TrustedRouter** card now defaults to `z-ai/glm-5.3-flash`, a low-cost model that reads screenshots, and suggests `trustedrouter/confidential` for private pages or data. It is no longer listed under **Private**, because that is only true for some of its models. Chrome and Firefox.

@@ -261,6 +261,25 @@ for (const browser of ['chrome', 'firefox']) {
   );
   assert.ok(providerIconUrl('quicksilverpro').endsWith('/quicksilverpro.svg'));
 
+  const aiapiNetwork = ADDITIONAL_PROVIDER_DEFAULTS['aiapi-network'];
+  assert.equal(aiapiNetwork.type, 'openai', `${browser}: AI API must use the OpenAI-compatible adapter`);
+  assert.equal(aiapiNetwork.category, 'router');
+  assert.equal(aiapiNetwork.baseUrl, 'https://api.aiapi.network/v1', `${browser}: AI API endpoint changed`);
+  assert.equal(aiapiNetwork.model, 'glm-5.3-flash');
+  assert.equal(aiapiNetwork.contextWindow, 1048576);
+  assert.equal(aiapiNetwork.enabled, false);
+  assert.equal(aiapiNetwork.apiKey, '');
+  assert.equal(aiapiNetwork.supportsVision, true);
+  assert.equal(aiapiNetwork.supportsTools, true);
+  assert.equal(aiapiNetwork.supportsAskStreaming, true);
+  assert.equal(aiapiNetwork.supportsStreamUsageOptions, false);
+  assert.equal(aiapiNetwork.apiKeyUrl, 'https://aiapi.network/keys');
+  assert.deepEqual(
+    ADDITIONAL_PROVIDER_UI['aiapi-network'].suggestions,
+    ['glm-5.3-flash', 'glm-5.4', 'gpt-6.1-terra'],
+  );
+  assert.ok(providerIconUrl('aiapi-network').endsWith('/aiapi-network.svg'));
+
   const voight = ADDITIONAL_PROVIDER_DEFAULTS.voight;
   assert.equal(voight.type, 'openai', `${browser}: Voight must use the OpenAI-compatible adapter`);
   assert.equal(voight.category, 'router');
@@ -694,6 +713,20 @@ for (const browser of ['chrome', 'firefox']) {
       assert.equal(providers.providers.get('quicksilverpro').supportsVision, vision, `${browser}: resolve QuickSilver Pro vision for ${model}`);
     }
     await providers.updateProvider('quicksilverpro', { model: quicksilverproCard.model });
+    const aiapiNetworkCard = providers.providers.get('aiapi-network');
+    assert.equal(aiapiNetworkCard.supportsVision, true, `${browser}: AI API's default model supports images`);
+    for (const [model, vision] of [
+      [aiapiNetworkCard.model, true],
+      ['deepseek-v4-flash', false],
+      ['deepseek-v4-pro', false],
+      ['glm-5.3', false],
+      ['glm-5.4', true],
+      ['gpt-6.1-terra', true],
+    ]) {
+      await providers.updateProvider('aiapi-network', { apiKey: 'synthetic-aiapi-network-key', model });
+      assert.equal(providers.providers.get('aiapi-network').supportsVision, vision, `${browser}: resolve AI API vision for ${model}`);
+    }
+    await providers.updateProvider('aiapi-network', { model: aiapiNetworkCard.model });
     const voightCard = providers.providers.get('voight');
     assert.equal(voightCard.supportsVision, true, `${browser}: Voight's default model supports images`);
     for (const [model, vision] of [
@@ -1081,6 +1114,26 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(quicksilverproRequests.at(-1).tool_choice, 'auto');
     assert.deepEqual(quicksilverproRequests.at(-1).tools, [morseTool]);
     assert.deepEqual(quicksilverproResult.toolCalls, [morseToolCall]);
+
+    await providers.updateProvider('aiapi-network', { apiKey: 'synthetic-aiapi-network-key' });
+    const aiapiNetworkProvider = providers.providers.get('aiapi-network');
+    const aiapiNetworkRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://api.aiapi.network/v1/chat/completions');
+      assert.equal(new Headers(options.headers).get('Authorization'), 'Bearer synthetic-aiapi-network-key');
+      const body = JSON.parse(options.body);
+      aiapiNetworkRequests.push(body);
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    const aiapiNetworkProbe = await providers.testProvider('aiapi-network');
+    assert.equal(aiapiNetworkProbe.ok, true, `${browser}: AI API connection probe must succeed`);
+    assert.equal(aiapiNetworkRequests.at(-1).model, 'glm-5.3-flash');
+    assert.equal(aiapiNetworkRequests.at(-1).max_tokens, 256);
+    const aiapiNetworkResult = await aiapiNetworkProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(aiapiNetworkRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(aiapiNetworkRequests.at(-1).tools, [morseTool]);
+    assert.deepEqual(aiapiNetworkResult.toolCalls, [morseToolCall]);
 
     await providers.updateProvider('voight', { apiKey: 'synthetic-voight-key' });
     const voightProvider = providers.providers.get('voight');
