@@ -6,6 +6,10 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Changed
+
+- The **TrustedRouter** card now defaults to `z-ai/glm-5.3-flash`, a low-cost model that reads screenshots, and suggests `trustedrouter/confidential` for private pages or data. It is no longer listed under **Private**, because that is only true for some of its models. Chrome and Firefox.
+
 ## [59.0.0] - 2027-01-01
 
 ### Added

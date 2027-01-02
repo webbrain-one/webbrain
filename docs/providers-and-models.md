@@ -1273,26 +1273,26 @@ returns the live list without a key, and the
 [models page](https://trustedrouter.com/models) shows prices.
 
 In WebBrain, open **Settings → Models → LLM → TrustedRouter**, paste your API
-key, keep the default `trustedrouter/zdr` model, then click **Test
-Connection**. Ask streaming and tool calls use the existing OpenAI-compatible
+key, keep the default `z-ai/glm-5.3-flash` model, then click
+**Test Connection**. Ask streaming and tool calls use the existing OpenAI-compatible
 path.
 
 The model you pick decides what the company running it may keep:
 
-- `trustedrouter/zdr` (default) only uses providers whose policy is zero data
-  retention.
-- `trustedrouter/e2e` only uses providers that run the model in confidential
-  hardware, with end-to-end encryption to them.
-- `trustedrouter/auto` and named models such as `z-ai/glm-5.3-flash` can use any
-  provider that serves them, and that provider's own retention terms apply.
+- Named models such as `z-ai/glm-5.3-flash` (default), and `trustedrouter/auto`, can
+  use any provider that serves them, and that provider's own retention terms apply.
+- `trustedrouter/confidential` is the one to choose for private pages or data. It only
+  uses providers that run the model in confidential hardware, with end-to-end
+  encryption to them. It usually costs more than the default. If no such provider is
+  available, the request fails instead of going to another one.
 
-The first two try DeepSeek V4.1 Flash first and fall back to other models, so the
-price per token varies and the card ships without a cost estimate. WebBrain skips
-screenshots for both, and for `deepseek/deepseek-v4.1-flash-1214`, the same as for
-this model on Flatkey, HaryAI and Scrokroad. For tasks that need screenshots,
-choose `z-ai/glm-5.3-flash`, `moonshotai/kimi-k3.1-pro` or
-`anthropic/claude-haiku-5.5`, or set a dedicated vision model. The card probes
-with 48 output tokens instead of 5, because DeepSeek reasons before it answers.
+The default is a low-cost model that reads screenshots. The price depends on which
+provider serves the request, so the card ships without a cost estimate.
+`trustedrouter/confidential` tries DeepSeek V4.1 Flash first and falls back to other
+models. WebBrain skips screenshots for it, and for
+`deepseek/deepseek-v4.1-flash-1214`, the same as for this model on Flatkey, HaryAI
+and Scrokroad; set a dedicated vision model if you need them there. The card probes
+with 48 output tokens instead of 5, because these models reason before they answer.
 
 This is an **opt-in cloud provider**, not local inference. Prompts, page
 context and, when enabled, screenshots leave the browser and are sent to
@@ -1363,7 +1363,7 @@ plus **Private** and **Uncensored** capability traits in Settings → Models →
   `localai`, `gpt4all`, `unsloth`, `webgpu`, `strata`) as well as hardware-attested TEE,
   encrypted proxy, and explicit zero-data-retention / no-logs endpoints
   (`privatemode-ai`, `maple`, `nearai`, `venice`, `phala`, `redpill`, `dagon`,
-  `lebrel`, `trustedrouter`, `unrestricted-sh`, `lutheos`, `lyber`, `silkcompute`,
+  `lebrel`, `unrestricted-sh`, `lutheos`, `lyber`, `silkcompute`,
   `experientiallabs`, `heabsy`, `morse`, `nodecode`, `notholy`, `bf16`).
 - **Uncensored** covers abliterated / low-refusal providers and gateways,
   including existing cards (`abliteration`, `nano-gpt`, `nearai`, `venice`) and
