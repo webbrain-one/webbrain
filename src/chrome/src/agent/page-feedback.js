@@ -1760,13 +1760,18 @@ export const pageFeedbackMethods = {
             if (includePullRequest && capture.pullRequest?.reviewPaths === true) {
               state.prGuidance = '[PR draft review] Some file paths in this editor are absent from the currently rendered change list, which may be partial. Before submitting verify generated claims against the actual diff or use a brief summary of observed changes. Preserve user-supplied text and templates.';
             }
-            const { xPercent, yPercent } = capture.focusedEditor || {};
+            const { xPercent, yPercent, singleLine } = capture.focusedEditor || {};
             if (screen?.keyframe?.url === url && !screen.observationFailed && !screen.forceKeyframe
                 && state.actionBinding.focusedTargetAvailable
                 && [xPercent, yPercent].every(n => Number.isInteger(n) && n >= 0 && n <= 100)) {
-              const cue = '[BROWSER STATE: A text editor is already focused. '
+              // An autofocused filename or title can sit directly above the editor.
+              // Describe the native control without exposing its label or value.
+              const cue = (singleLine === true
+                ? '[BROWSER STATE: A single-line input is focused. '
+                : '[BROWSER STATE: A text editor is already focused. ')
                 + `Its center is ${xPercent}% from the left and ${yPercent}% from the top of the full viewport. `
-                + 'If that is the intended field, call type_text directly.]';
+                + (singleLine === true ? 'For multiline text, click the intended editor first.]'
+                  : 'If that is the intended field, call type_text directly.]');
               messages.push(this._ownedFeedbackMessage(run, cue, 'vision_focused_editor'));
               if (includePullRequest && capture.pullRequest?.emptyEditor === true) {
                 state.emptyPrEditor = true;

@@ -237,7 +237,12 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       const el = window.overlayRoot.activeElement;
       return el?.getAttribute('aria-label') || el?.textContent || el?.className;
     });
-    return { page, send, errors, press, focused };
+    const click = async selector => {
+      // Let Playwright wait for the real CSS transition, independent of page.clock.
+      const el = await page.evaluateHandle(s => window.overlayRoot.querySelector(s), selector);
+      await el.asElement().click({ timeout: 3000 });
+    };
+    return { page, send, errors, press, focused, click };
   }
 
   test(`${build}: a reloaded Float preserves the unsent draft and hands it off once`, async t => {
@@ -282,7 +287,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
   });
 
   async function openInlineChat(t) {
-    const { page, send, errors, press } = await createOverlayPage(t, true);
+    const { page, send, errors, press, click } = await createOverlayPage(t, true);
     await send('WB_OVERLAY_DISMISS');
     await send('WB_OVERLAY_CLEARED');
     await page.evaluate(() => {
@@ -346,8 +351,83 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     const messages = type => page.evaluate(type => window.sent.filter(msg => msg.type === type), type);
     const body = () => page.evaluate(() => window.__webbrainOverlayUi.getOverlayBodyText());
     const stage = () => page.evaluate(() => window.__webbrainOverlayUi.getStage());
-    return { page, send, errors, press, submit, focus, choose, messages, body, stage };
+    return { page, send, errors, press, click, submit, focus, choose, messages, body, stage };
   }
+
+  for (const modal of ['focus trap', 'native dialog']) {
+    test(`${build}: Last answer accepts a follow-up over a page ${modal}`, async t => {
+      const { page, send, errors, press, click, submit, messages, stage } = await openInlineChat(t);
+      await submit('/act prepare a file');
+      await page.evaluate(modal => {
+        const dialog = document.createElement('dialog');
+        const message = document.createElement('input');
+        message.value = 'Commit message';
+        dialog.append(message);
+        document.body.append(dialog);
+        if (modal === 'native dialog') dialog.showModal();
+        else {
+          dialog.show();
+          const containFocus = e => {
+            if (dialog.open && !dialog.contains(e.target)) message.focus();
+          };
+          document.addEventListener('focus', containFocus, true);
+          document.addEventListener('focusin', containFocus, true);
+        }
+        message.focus();
+      }, modal);
+      await page.evaluate(() => window.finish({ ok: true, content: 'Check the path.' }));
+      await page.clock.runFor(32);
+      assert.equal(await stage(), 'overlay');
+      assert.equal(await page.evaluate(() => window.overlayRoot.activeElement?.placeholder), 'Ask a follow-up or instruct WebBrain…');
+      await press('Escape');
+      await send('WB_OVERLAY_TOGGLE');
+      await page.clock.runFor(32);
+      assert.equal(await stage(), 'bar');
+      assert.equal(await page.evaluate(() => window.overlayRoot.activeElement?.className), 'wb-bar-input');
+      await click('.is-resume');
+      assert.equal(await stage(), 'overlay');
+      await click('.wb-followup-row input');
+      await page.keyboard.type('Check the file name');
+      assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getFollowupInputValue()), 'Check the file name');
+      await press('Enter');
+      assert.equal((await messages('WB_OVERLAY_RUN'))[1]?.text, 'Check the file name');
+      assert.equal(await page.locator('dialog input').inputValue(), 'Commit message');
+      assert.equal(await page.locator('dialog').isVisible(), true);
+      await page.evaluate(() => document.querySelector('dialog').remove());
+      await page.waitForFunction(() => window.overlayRoot.host.isConnected);
+      assert.deepEqual(errors, []);
+    });
+  }
+
+  test(`${build}: View chat keeps Stop available until the side panel takes over`, async t => {
+    const { page, errors, click, submit, messages, stage } = await openInlineChat(t);
+    await submit('/act check the page');
+    await page.focus('#draft');
+    await page.evaluate(() => {
+      const original = browser.runtime.sendMessage;
+      browser.runtime.sendMessage = async msg => {
+        if (msg.type !== 'WB_OVERLAY_OPEN_SIDEPANEL') return original(msg);
+        window.sent.push(msg);
+        return new Promise(resolve => { window.opened = resolve; });
+      };
+    });
+    await click('.wb-thinking-handoff');
+    assert.equal(await stage(), 'thinking');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'draft');
+    assert.equal(await page.evaluate(() => window.__wbOverlayOwnsStopButton), true);
+    await page.evaluate(() => window.__webbrainOverlayUi.clickThinkingStatus());
+    assert.equal((await messages('WB_OVERLAY_OPEN_SIDEPANEL')).length, 1);
+    await page.evaluate(() => window.opened({ ok: false, manualRequired: true }));
+    assert.equal(await stage(), 'thinking');
+    assert.match(await page.evaluate(() => window.overlayRoot.querySelector('.wb-thinking-handoff').textContent), /toolbar/);
+    await click('.wb-thinking-handoff');
+    await page.evaluate(() => window.opened({ ok: true }));
+    assert.equal(await stage(), 'idle');
+    assert.deepEqual((await messages('WB_OVERLAY_OPEN_SIDEPANEL')).map(msg => msg.handoff), [true, true]);
+    assert.deepEqual(await messages('WB_OVERLAY_ABORT'), []);
+    assert.equal((await messages('WB_OVERLAY_RUN')).length, 1);
+    assert.deepEqual(errors, []);
+  });
 
   test(`${build}: content-script Escape reaches the page, but a user Escape stops an inline run`, async t => {
     const { page, send, errors, press, submit, messages, stage } = await openInlineChat(t);
@@ -957,7 +1037,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
   });
 
   test(`${build}: compact bar keeps one panel, the draft and the selected mode across resizes`, async t => {
-    const { page, send, errors, press, focused } = await createOverlayPage(t, true);
+    const { page, send, errors, press, focused, click } = await createOverlayPage(t, true);
     const resize = async width => {
       await page.setViewportSize({ width, height: 600 });
       // Media query change events run on the browser's rendering clock.
@@ -968,14 +1048,6 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       }, width, { timeout: 3000 });
     };
     const visible = selector => page.evaluate(s => !!window.overlayRoot.querySelector(s)?.offsetWidth, selector);
-    const click = async selector => {
-      const [x, y] = await page.evaluate(s => {
-        const rect = window.overlayRoot.querySelector(s).getBoundingClientRect();
-        return [rect.x + rect.width / 2, rect.y + rect.height / 2];
-      }, selector);
-      await page.mouse.click(x, y);
-    };
-
     await send('WB_OVERLAY_DISMISS');
     await resize(507);
     await send('WB_OVERLAY_TOGGLE');
@@ -1619,7 +1691,7 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
     assert.equal(keyLeak, 0, 'Typing in overlay input must not trigger host-page keydown listeners');
     await scrollPage.close();
 
-    // 4. Inspect the live run in the overlay, then explicitly hand it to the Side Panel.
+    // 4. View chat hands the live run straight to the Side Panel.
     const createLongRunPage = async () => {
       const p = await browser.newPage({ viewport: { width: 1280, height: 800 } });
       await p.setContent(`
@@ -1743,9 +1815,7 @@ test('overlay-ui adapts to host page light/dark theme, isolates Shadow DOM, and 
 
     const openPanelFromRun = async page => {
       await page.evaluate(() => window.__webbrainOverlayUi.clickThinkingStatus());
-      assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getStage()), 'overlay');
-      assert.equal(await page.evaluate(() => window.__wbSent.some(m => m.type === 'WB_OVERLAY_OPEN_SIDEPANEL')), false);
-      await page.evaluate(() => window.__webbrainOverlayUi.clickSidePanelButton());
+      assert.equal(await page.evaluate(() => window.__webbrainOverlayUi.getStage()), 'idle');
     };
     await openPanelFromRun(runPage);
     await runPage.waitForTimeout(40);
@@ -2474,6 +2544,79 @@ test('background offscreen dictation scopes stop/cancel to owning tab and notifi
   assert.equal(offscreenActiveTab, 404);
   await tabRemoved(404);
   assert.equal(offscreenActiveTab, null, 'closing the owner tab must release the microphone after restart');
+});
+
+function sidePanelHandoffHandler(file, dependencies) {
+  const bg = readFileSync(file, 'utf8');
+  return new Function(...Object.keys(dependencies), `
+    return function(msg, sender, sendResponse) {
+      ${bg.slice(bg.indexOf("if (msg.type === 'WB_OVERLAY_OPEN_SIDEPANEL')"), bg.indexOf("if (msg.type === 'WB_OVERLAY_CREATE_SHARE')"))}
+    };
+  `)(...Object.values(dependencies));
+}
+
+test('Firefox checks the sidebar and ignores late results after Stop or a new request', async () => {
+  const state = { requestId: 'running', turns: [] };
+  const active = new Set([5]), messages = [];
+  let visible = false;
+  const listener = sidePanelHandoffHandler(firefoxBgPath, {
+    browser: { runtime: { sendMessage: async m => messages.push(m) }, sidebarAction: { isOpen: async () => visible } },
+    overlayStateByTab: new Map([[5, state]]), activeOverlayTabs: active,
+  });
+  const open = () => listener({ type: 'WB_OVERLAY_OPEN_SIDEPANEL', handoff: true }, { tab: { id: 5, windowId: 7 }, frameId: 0 });
+  assert.equal((await open()).manualRequired, true);
+  visible = true;
+  const stopped = open();
+  state.aborted = true;
+  assert.equal((await stopped).cancelled, true);
+  state.aborted = false;
+  const stale = open();
+  state.requestId = 'next';
+  assert.equal((await stale).cancelled, true);
+  assert.deepEqual(messages, []);
+  assert.equal(active.has(5), true);
+  assert.equal((await open()).ok, true);
+  assert.equal(active.has(5), false);
+  assert.equal(messages.length, 1);
+});
+
+test('Chrome keeps ownership of a live floating run until the side panel opens', async () => {
+  const state = { requestId: 'running', turns: [{ requestId: 'running', question: 'Check the page' }] };
+  const active = new Set([5]), messages = [];
+  let visible = false, opens = 0, settle;
+  const listener = sidePanelHandoffHandler(chromeBgPath, {
+    chrome: { runtime: { sendMessage: async m => messages.push(m) } },
+    overlayStateByTab: new Map([[5, state]]), activeOverlayTabs: active,
+    sidePanelPresence: { isVisibleInWindow: () => visible },
+    openSidePanelSynchronously: () => new Promise((resolve, reject) => {
+      opens++;
+      settle = { resolve, reject };
+    }),
+  });
+  const open = () => new Promise(resolve => listener({ type: 'WB_OVERLAY_OPEN_SIDEPANEL', handoff: true },
+    { tab: { id: 5, windowId: 7 }, frameId: 0 }, resolve));
+  const first = open();
+  assert.equal(opens, 1);
+  assert.equal(active.has(5), true);
+  settle.reject(Error('Cannot open panel'));
+  assert.equal((await first).ok, false);
+  assert.equal(active.has(5), true);
+  assert.deepEqual(messages, []);
+  const stale = open();
+  state.aborted = true;
+  settle.resolve();
+  assert.equal((await stale).cancelled, true);
+  assert.deepEqual(messages, []);
+  state.aborted = false;
+  const second = open();
+  settle.resolve();
+  assert.equal((await second).ok, true);
+  assert.equal(active.has(5), false);
+  assert.equal(state.handedOffToSidePanel, true);
+  assert.equal(messages[0].overlayTurns[0].requestId, 'running');
+  visible = true;
+  assert.equal((await open()).ok, true);
+  assert.equal(opens, 3, 'an already visible panel should not be reopened');
 });
 
 test('Chrome waits for an explicit side panel click and reviews each dictation handoff once', async () => {

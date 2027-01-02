@@ -24,7 +24,13 @@ Use `/lit vision transformers` to search from either input without sharing
 the active page with the search. Remove attachments before running a
 research command. In a selection-only chat, start a new chat first.
 
-During a task, click **View chat** to see the conversation. You can use
+During a task, **View chat** opens the conversation in the side panel and
+keeps the page visible. If Firefox asks, click WebBrain in the toolbar to
+open the sidebar. Closing the panel while the task runs brings back the
+floating status and Stop button. After a task, **Last answer** reopens the
+conversation on the page so you can ask a follow-up.
+
+You can use
 `/progress`, `/scratchpad`, `/memory`, `/schedule --list`, `/workflow`,
 `/teach` or `/help` without interrupting the task. A pending question stays
 open. Answer it in the card, review or edit a proposed plan, or choose a

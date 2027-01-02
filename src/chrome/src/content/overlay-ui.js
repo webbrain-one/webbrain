@@ -2782,8 +2782,15 @@
 
   function showHostLayer() {
     if (!host) return;
+    // A popover paints above a native modal, but everything outside the
+    // modal is still inert. Keep the same closed root and its drafts.
+    const modal = document.activeElement?.closest('dialog:modal') || document.querySelector('dialog:modal');
+    const parent = modal || document.documentElement;
+    if (host.parentElement !== parent) {
+      stopHostAttachObserver();
+      parent.appendChild(host);
+    }
     startHostAttachObserver();
-    if (!host.isConnected) (document.documentElement || document.body)?.appendChild(host);
     host.style.setProperty('visibility', hiddenForToolUse ? 'hidden' : 'visible', 'important');
     host.style.setProperty('display', 'block', 'important');
     if (typeof host.showPopover === 'function') {
@@ -2803,6 +2810,11 @@
     }
     host.style.setProperty('display', 'none', 'important');
     if (!ui) host.remove();
+    else if (host.parentElement !== document.documentElement) document.documentElement.appendChild(host);
+  }
+
+  function syncPageDialog(event) {
+    if (event.target instanceof HTMLDialogElement && hostLayerNeeded() && !contextExpired()) showHostLayer();
   }
 
   function startHostAttachObserver() {
@@ -2816,13 +2828,20 @@
       }
       if (host && !host.isConnected && hostLayerNeeded()) showHostLayer();
     });
-    hostAttachObserver.observe(document.documentElement, { childList: true });
+    // A page can remove a whole dialog without closing it first.
+    for (let node = host.parentElement; node; node = node.parentElement) {
+      hostAttachObserver.observe(node, { childList: true });
+    }
+    document.addEventListener('toggle', syncPageDialog, true);
+    document.addEventListener('close', syncPageDialog, true);
   }
 
   function stopHostAttachObserver() {
     if (hostAttachObserver) {
       hostAttachObserver.disconnect();
       hostAttachObserver = null;
+      document.removeEventListener('toggle', syncPageDialog, true);
+      document.removeEventListener('close', syncPageDialog, true);
     }
   }
 
@@ -2900,13 +2919,18 @@
       ...(commandText ? { commandText, autoSubmit } : {}),
       ...(!commandText && draftText ? { draftText } : {}),
     };
+    // Only disable View chat while opening. Stop must still work.
+    const viewChat = stage === 'thinking' ? ui.thinkingMainBtn : null;
+    if (viewChat) viewChat.disabled = true;
     sendBg(payload).then((res) => {
+      if (viewChat) viewChat.disabled = false;
+      if (res?.cancelled || (activeRequestId && activeRequestId !== req)) return;
       // The panel received only the original snapshot. Leave later edits in place.
       if (voiceDraft && (voiceDrafts.get(draftInput) !== voiceDraft
           || draftInput !== activeDraftInput() || draftInput.value !== draftText)) return;
       if (!res?.ok) {
         if (commandText && draftInput && !draftInput.value) draftInput.value = commandText;
-        if (res?.manualRequired) showSidebarGestureHint();
+        if (res?.manualRequired || stage === 'thinking') showSidebarGestureHint();
         else if (activeDraftInput()) {
           const text = contextExpired() || /extension context invalidated/i.test(res?.error || '')
             ? 'WebBrain restarted. Reopen Float from the toolbar and try again.'
@@ -4535,7 +4559,7 @@
     const thinkingMainBtn = document.createElement('button');
     thinkingMainBtn.type = 'button';
     thinkingMainBtn.className = 'wb-thinking-main';
-    thinkingMainBtn.title = 'View the conversation';
+    thinkingMainBtn.title = 'View chat in the side panel';
     thinkingMainBtn.setAttribute('aria-label', thinkingMainBtn.title);
 
     const brainCanvas = document.createElement('canvas');
@@ -4823,7 +4847,9 @@
     const openSidePanel = () => handOffToSidePanel();
     sidepanelBtn.addEventListener('click', openSidePanel);
     pinBtn.addEventListener('click', openSidePanel);
-    thinkingMainBtn.addEventListener('click', showActiveConversation);
+    // A pointer click here must not blur a page field the agent is typing into.
+    thinkingMainBtn.addEventListener('mousedown', e => e.preventDefault());
+    thinkingMainBtn.addEventListener('click', openSidePanel);
     barCloseBtn.addEventListener('click', () => setStage('idle'));
 
     shadow.addEventListener('pointerdown', (e) => {
@@ -6320,6 +6346,15 @@
     if (stage !== 'bar' && stage !== 'overlay') setStage('bar');
     void toggleVoiceDictation();
     return true;
+  }
+
+  // Page dialogs often return focus to the form on document capture.
+  // Isolate only the overlay's editable controls, leaving page focus alone.
+  for (const type of ['focus', 'focusin']) {
+    window.addEventListener(type, event => {
+      if (host && event.target === host && stage !== 'idle' && !contextExpired()
+          && shadow.activeElement?.matches('input:not([readonly]), textarea')) event.stopImmediatePropagation();
+    }, true);
   }
 
   // Unified Ctrl+Shift+Space voice shortcut (works on every normal webpage;

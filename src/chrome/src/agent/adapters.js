@@ -18173,6 +18173,13 @@ const GITHUB_PULL_NOTES = `
 - Prefer the panel's scroll hint over paging through comments. Avoid redundant API requests, especially after a rate limit. Verify the requested change on this PR. Mention visible failures or pending checks without extra reads. Look up a SHA or full report only on request or when needed to verify a condition.
 - Delete a source branch only on explicit request after confirming the merged PR and its head. Verify deletion for that branch.`;
 
+const GITHUB_ORG_PROFILE_NOTE = '- For a public organization profile, use profile/README.md inside the .github repository. A root README.md describes the repository only.';
+const GITHUB_FILE_CHECK = '- Verify the path and complete editor text before "Commit changes". Check the saved file at the new /commit/<sha>.';
+const GITHUB_NEW_FILE_NOTES = `
+- "File name" often starts focused, even with a prefilled path. Check the breadcrumb and filename together. Click the CodeMirror editor under Edit before typing file contents.
+- If file contents landed in "File name" or GitHub reports a malformed path, dismiss any commit dialog and repair the path and editor before retrying.
+${GITHUB_FILE_CHECK}`;
+
 // Gmail keeps a compose window in the hash (?compose=, ?draft=, component=reply),
 // so its compose-only traps are gated on that route instead of costing every
 // inbox turn: the body starts with the account's signature, and Compose opens a
@@ -18204,6 +18211,17 @@ ${a.notes}` };
       }
       if (a.name === 'github' && /^https:\/\/github\.com\/[^/]+\/[^/]+\/pulls\/?(?:[?#]|$)/.test(url)) {
         return { ...a, guidanceVariant: 'pulls', notes: GITHUB_LIST_NOTES };
+      }
+      if (a.name === 'github') {
+        const [, owner, repo, view, ref] = new URL(url).pathname.split('/');
+        const profileRepo = repo?.toLowerCase() === '.github';
+        if (owner && repo && view === 'new' && ref) {
+          return { ...a, guidanceVariant: profileRepo ? 'new-profile-file' : 'new-file',
+            notes: profileRepo ? GITHUB_ORG_PROFILE_NOTE + GITHUB_NEW_FILE_NOTES : GITHUB_NEW_FILE_NOTES };
+        }
+        if (profileRepo && (!view || ['blob', 'edit', 'tree'].includes(view))) {
+          return { ...a, guidanceVariant: 'profile-repo', notes: GITHUB_ORG_PROFILE_NOTE + '\n' + GITHUB_FILE_CHECK };
+        }
       }
       return a;
     } catch (e) { /* malformed URL or broken matcher — skip */ }

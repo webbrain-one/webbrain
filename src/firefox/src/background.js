@@ -2519,11 +2519,13 @@ browser.runtime.onMessage.addListener((msg, sender) => {
   if (msg.type === 'WB_OVERLAY_OPEN_SIDEPANEL') {
     const tabId = sender?.tab?.id;
     if (!tabId || sender.frameId !== 0) return Promise.resolve({ ok: false });
+    const requestAtClick = overlayStateByTab.get(tabId)?.requestId;
     const openPromise = browser.sidebarAction?.isOpen?.({ windowId: sender.tab.windowId });
     if (!openPromise) return Promise.resolve({ ok: false, error: 'Open WebBrain from the toolbar.' });
     return openPromise.then((open) => {
-      if (!open) return { ok: false, manualRequired: true };
       let st = overlayStateByTab.get(tabId);
+      if (st?.requestId !== requestAtClick || (msg.handoff && st?.aborted)) return { ok: false, cancelled: true };
+      if (!open) return { ok: false, manualRequired: true };
       if (!st) {
         st = { turns: [] };
         overlayStateByTab.set(tabId, st);
