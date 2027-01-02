@@ -3,12 +3,11 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import webbrain from '../web/middleware.js';
-import murshid from '../apps/murshid/web/middleware.ts';
 
 const countries = {
-  ar: 'EG', az: 'AZ', bn: 'BD', de: 'DE', el: 'GR', es: 'MX', fa: 'IR', fr: 'FR',
-  he: 'IL', hi: 'IN', id: 'ID', ja: 'JP', ko: 'KR', ms: 'MY', nl: 'NL', pt: 'BR',
-  ru: 'RU', th: 'TH', tl: 'PH', tr: 'TR', uk: 'UA', vi: 'VN', zh: 'CN',
+  ar: 'EG', az: 'AZ', bg: 'BG', bn: 'BD', de: 'DE', el: 'GR', es: 'MX', fa: 'IR', fr: 'FR',
+  he: 'IL', hi: 'IN', id: 'ID', ja: 'JP', ka: 'GE', ko: 'KR', ms: 'MY', nl: 'NL', pt: 'BR',
+  ro: 'RO', ru: 'RU', th: 'TH', tl: 'PH', tr: 'TR', uk: 'UA', vi: 'VN', zh: 'CN',
 };
 
 function request(path, country = 'TR', headers = {}, method = 'GET') {
@@ -18,7 +17,7 @@ function request(path, country = 'TR', headers = {}, method = 'GET') {
   } });
 }
 
-for (const [site, handle] of [['web', webbrain], ['apps/murshid/web', murshid]]) {
+for (const [site, handle] of [['web', webbrain]]) {
   const root = new URL('../' + site + '/', import.meta.url);
   test(site + ' preserves direct visits, English selection and explicit locales', () => {
     for (const relation of ['none', 'same-site', 'same-origin', '']) {
@@ -34,7 +33,8 @@ for (const [site, handle] of [['web', webbrain], ['apps/murshid/web', murshid]])
 
   test(site + ' redirects only to existing translations, preserving query and avoiding loops', () => {
     const locales = readdirSync(root).filter(name => /^[a-z]{2}$/.test(name));
-    for (const locale of locales) assert.ok(countries[locale], locale);
+    // Kurdish has an explicit language selector but no country exclusively mapped to it.
+    for (const locale of locales) assert.ok(countries[locale] || locale === 'ku', locale);
     const paths = ['/'];
     if (handle === webbrain) {
       paths.push('/desktop/', '/companion/', '/docs/');
@@ -72,25 +72,3 @@ for (const [site, handle] of [['web', webbrain], ['apps/murshid/web', murshid]])
     }
   });
 }
-
-test('Murshid reports only downloads and update checks', async t => {
-  const previous = process.env.MURSHID_DOWNLOAD_EVENT_SECRET;
-  process.env.MURSHID_DOWNLOAD_EVENT_SECRET = 'fixture';
-  t.after(() => {
-    if (previous === undefined) delete process.env.MURSHID_DOWNLOAD_EVENT_SECRET;
-    else process.env.MURSHID_DOWNLOAD_EVENT_SECRET = previous;
-  });
-  const events = [];
-  t.mock.method(globalThis, 'fetch', async (_, options) => {
-    events.push(JSON.parse(options.body).path);
-    return new Response(null);
-  });
-  const pending = [];
-  const context = { waitUntil: p => pending.push(p) };
-  const paths = ['/download/installer.exe', '/updates/stable.json'];
-  for (const path of paths) assert.equal(murshid(request(path), context), undefined);
-  murshid(request('/'), context);
-  murshid(request('/index'), context);
-  await Promise.all(pending);
-  assert.deepEqual(events, paths);
-});

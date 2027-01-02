@@ -635,16 +635,15 @@ test("discovery reads current browser metadata only and discards stale or malfor
   await assert.rejects(inspect(), /Connection changed/);
 });
 
-test("two Murshid profile configs route simultaneous MCP runs to separate paired extensions", { timeout: 15000 }, async (t) => {
-  const { mkdtempSync, rmSync } = await import("node:fs");
+test("two profile configs route simultaneous MCP runs to separate paired extensions", { timeout: 15000 }, async (t) => {
+  const { mkdtempSync, mkdirSync, readFileSync, rmSync } = await import("node:fs");
   const { createServer } = await import("node:net");
   const { tmpdir } = await import("node:os");
   const { join } = await import("node:path");
   const { fileURLToPath } = await import("node:url");
   const { Client } = await import("@modelcontextprotocol/sdk/client/index.js");
   const { StdioClientTransport } = await import("@modelcontextprotocol/sdk/client/stdio.js");
-  const { default: { webBrainConfig, webBrainKey } } = await import("../../../apps/murshid/app/profile-mcp.js");
-  const root = mkdtempSync(join(tmpdir(), "murshid-bridge-"));
+  const root = mkdtempSync(join(tmpdir(), "webbrain-profile-bridge-"));
   const clients = [];
   t.after(async () => {
     await Promise.all(clients.map(client => client.close()));
@@ -659,8 +658,16 @@ test("two Murshid profile configs route simultaneous MCP runs to separate paired
     probe.close();
     await once(probe, "close");
 
-    const context = { profile: { id, port }, userData: join(root, id) };
-    const { env } = JSON.parse(webBrainConfig(context)).mcpServers["webbrain-" + id];
+    // A separately managed browser can supply this public bridge configuration.
+    const profileDir = join(root, id);
+    mkdirSync(profileDir);
+    const keyFile = join(profileDir, "webbrain-bridge-key");
+    const env = {
+      WEBBRAIN_BRIDGE_PORT: String(port),
+      WEBBRAIN_BRIDGE_PATH: "/extension",
+      WEBBRAIN_BRIDGE_KEY: "",
+      WEBBRAIN_BRIDGE_KEY_FILE: keyFile,
+    };
     // Invoke the local build instead of downloading a package from npm.
     const transport = new StdioClientTransport({
       command: process.execPath,
@@ -668,10 +675,10 @@ test("two Murshid profile configs route simultaneous MCP runs to separate paired
       env: { ...process.env, ...env },
       stderr: "pipe",
     });
-    const client = new Client({ name: "murshid-" + id, version: "1.0.0" });
+    const client = new Client({ name: "profile-" + id, version: "1.0.0" });
     clients.push(client);
     await client.connect(transport);
-    const key = webBrainKey(context); // The server created its key first.
+    const key = readFileSync(keyFile, "utf8").trim(); // The server created its key first.
     const url = `ws://127.0.0.1:${port}/extension`;
     const socket = fakeExtension(url, ({ payload }) => ({
       ok: true, result: { runId: id, status: "running", task: payload.task },

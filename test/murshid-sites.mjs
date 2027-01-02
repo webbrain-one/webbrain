@@ -2,7 +2,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { collectSites, decodeSites, encodeSites, siteFlow, MAX_BYTES } from '../src/chrome/src/ui/murshid-sites.js';
 import { copy } from '../src/chrome/src/ui/locales/murshid-copy.mjs';
-import murshid from '../apps/murshid/app/i18n.js';
 
 const sample = 'https://accounts.example.org';
 const list = sites => JSON.stringify({ format: 'webbrain-sites/1', sites });
@@ -61,8 +60,10 @@ test('phone sign-in opens only a fixed first-party page, with no Chrome authoriz
   }
 });
 
-test('handoff copy covers both sides in each supported language', () => {
-  assert.deepEqual(Object.keys(copy).sort(), [...murshid.SUPPORTED].sort());
+test('handoff copy covers every supported handoff language', () => {
+  // Public handoff copy contract, independent of the separately maintained browser.
+  const supported = ['en', 'tr', 'ar', 'fa', 'hi', 'az', 'he', 'el', 'ru', 'uk', 'ku', 'bg', 'ro', 'ka'];
+  assert.deepEqual(Object.keys(copy).sort(), supported.sort());
   for (const [locale, dict] of Object.entries(copy)) {
     assert.deepEqual(Object.keys(dict).sort(), Object.keys(copy.en).sort(), locale);
     for (const s of Object.values(dict)) assert.ok(s?.trim(), locale);
