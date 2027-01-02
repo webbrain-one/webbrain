@@ -46,7 +46,7 @@ injecting Mastodon guidance more broadly.
 ### Injection Timing
 
 - **First turn**: the adapter's `notes` are appended to the first user message in `_enrichUserMessageWithCurrentPage()`.
-- **Mid-conversation navigation** uses `_maybeReinjectAdapter()` to refresh guidance when either the site or its `guidanceVariant` changes. GitHub uses separate guidance for a repository’s PR list and a PR conversation. Query changes within the same view keep the current guidance. Skills retain the site name `github` across both views. Gmail adds compose-only notes on its compose routes (`?compose=`, `?draft=`, `component=reply`), where the body starts with the account's signature and Compose can open a second draft; ordinary Gmail list and thread views keep their own notes.
+- **Mid-conversation navigation** uses `_maybeReinjectAdapter()` to refresh guidance when either the site or its `guidanceVariant` changes. GitHub has separate guidance for PR lists, PR conversations, new files and organization profile READMEs in the `.github` repository. Query changes within the same view keep the current guidance. Skills retain the site name `github` across these views. Gmail adds compose-only notes on its compose routes (`?compose=`, `?draft=`, `component=reply`), where the body starts with the account's signature and Compose can open a second draft. Ordinary Gmail list and thread views keep their own notes.
 
 Every matched adapter also emits one content-free `adapter_match` trace note per
 adapter revision in a run. It contains only `adapter`, `revision`, and

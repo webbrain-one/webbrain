@@ -4845,6 +4845,45 @@ test('chrome target blank redirect ignores browser new-tab placeholders', async 
 
 console.log('\nadapters');
 
+test('GitHub new file guidance separates the path from contents after navigation from an organization', async () => {
+  const savedChrome = globalThis.chrome, savedBrowser = globalThis.browser;
+  const org = 'https://github.com/example';
+  const repo = org + '/.github';
+  try {
+    let url;
+    globalThis.chrome = globalThis.browser = { tabs: { get: async () => ({ url }) } };
+    for (const [Agent, lookup] of [[AgentCh, getActiveAdapter], [AgentFx, getActiveAdapterFx]]) {
+      const agent = new Agent({ getActive: () => ({ promptTier: 'full' }) });
+      agent.useSiteAdapters = true;
+      agent._visionRunState = () => ({ active: true });
+      agent._queueAdapterMatchTrace = () => {};
+      const messages = [];
+      url = org;
+      assert.equal(await agent._maybeReinjectAdapter(12, messages), true);
+      for (url of [repo + '/new/main?org_profile_readme=1', repo + '/edit/main/README.md', repo + '/new/main/profile/README.md']) {
+        assert.equal(await agent._maybeReinjectAdapter(12, messages), true, url);
+        const notes = messages.at(-1).content;
+        assert.match(notes, /profile\/README\.md inside the \.github repository/);
+        assert.equal(lookup(url).workflow, lookup(org).workflow);
+        if (url.includes('/new/')) {
+          assert.match(notes, /"File name".*focused.*Click the CodeMirror editor/);
+          assert.match(notes, /malformed path.*repair the path/);
+          assert.doesNotMatch(notes, /Generate release notes/);
+        }
+        assert.equal(await agent._maybeReinjectAdapter(12, messages), false);
+      }
+      const ordinary = lookup(org + '/project/new/main');
+      assert.match(ordinary.notes, /File name/);
+      assert.doesNotMatch(ordinary.notes, /profile\/README/);
+      assert.equal(lookup(org + '/project/issues/new').notes, lookup(org).notes);
+      assert.equal(lookup(org + '/project?target=/.github/new/main').notes, lookup(org).notes);
+    }
+  } finally {
+    globalThis.chrome = savedChrome;
+    globalThis.browser = savedBrowser;
+  }
+});
+
 test('GitHub PR guidance checks the current target without turning every merge into an audit', () => {
   for (const lookup of [getActiveAdapter, getActiveAdapterFx]) {
     const url = 'https://github.com/example/project/pull/724';

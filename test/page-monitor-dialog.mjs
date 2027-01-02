@@ -98,6 +98,16 @@ for (const build of ['chrome', 'firefox']) {
       assert.equal(await page.evaluate(() => document.activeElement.isContentEditable), true);
       assert.equal((await observe()).focusedEditor, undefined, 'A button inside the editing host inherits contenteditable');
       await page.locator('#editor button').evaluate(button => button.remove());
+      await page.evaluate(() => {
+        const filename = document.createElement('input');
+        filename.setAttribute('aria-label', 'File name');
+        filename.value = 'private.md';
+        document.querySelector('#composer').prepend(filename);
+        filename.focus();
+      });
+      const filename = (await observe()).focusedEditor;
+      assert.equal(filename.singleLine, true);
+      assert.deepEqual(Object.keys(filename).sort(), ['singleLine', 'xPercent', 'yPercent']);
       await page.locator('#editor').focus();
       const snapshot = await observe();
       const rect = await page.locator('#editor').boundingBox();

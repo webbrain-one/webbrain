@@ -3482,8 +3482,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       sendResponse({ ok: false, error: 'Shorten the draft to 12,000 characters or fewer to review it in the side panel.' });
       return false;
     }
+    const requestAtClick = overlayStateByTab.get(tabId)?.requestId;
     const deliver = () => {
       let st = overlayStateByTab.get(tabId);
+      // Stop or a new run can win the race with sidePanel.open().
+      if (st?.requestId !== requestAtClick || (msg.handoff && st?.aborted)) {
+        sendResponse({ ok: false, cancelled: true });
+        return;
+      }
       if (!st) {
         st = { turns: [] };
         overlayStateByTab.set(tabId, st);
@@ -3541,15 +3547,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       }).catch(() => {});
       sendResponse({ ok: true });
     };
-    if (reviewDictation) {
-      // Chrome needs the user gesture synchronously. Reopening a visible panel
-      // can tear down its existing composer and consent dialog.
-      if (!sidePanelPresence.isVisibleInWindow(sender.tab.windowId)) {
-        openSidePanelSynchronously(sender.tab).then(deliver, () => sendResponse({ ok: false }));
-        return true;
-      }
-    } else {
-      openSidePanelSynchronously(sender.tab);
+    // Start opening within the click gesture. Keep the in-page Stop control
+    // until Chrome accepts, and never reopen an already visible panel.
+    if (!sidePanelPresence.isVisibleInWindow(sender.tab.windowId)) {
+      openSidePanelSynchronously(sender.tab).then(deliver, () => sendResponse({ ok: false }));
+      return true;
     }
     deliver();
     return false;
