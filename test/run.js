@@ -121454,8 +121454,8 @@ test('plan before act: try is default while explicit off is preserved', () => {
     'src/firefox/src/ui/settings.html',
   ]) {
     const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
-    assert.match(html, /<select id="select-plan-before-act-mode">\s*<option value="try"/, `${file} should render try as the first/default option`);
-    assert.match(html, /<select id="select-plan-review-mode">\s*<option value="confidence"/, `${file} should render confidence review as the first/default option`);
+    assert.match(html, /<select id="select-plan-before-act-mode"[^>]*>\s*<option value="try"/, `${file} should render try as the first/default option`);
+    assert.match(html, /<select id="select-plan-review-mode"[^>]*>\s*<option value="confidence"/, `${file} should render confidence review as the first/default option`);
     assert.match(html, /id="range-plan-review-confidence"/, `${file} should expose the confidence threshold slider`);
     assert.match(html, /id="range-plan-review-confidence"[^>]*value="75"/, `${file} should render the 75% default threshold`);
   }

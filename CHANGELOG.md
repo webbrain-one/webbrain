@@ -14,6 +14,10 @@ This changelog was generated from the repository Git history and release tags. V
 
 - The **TrustedRouter** card now defaults to `z-ai/glm-5.3-flash`, a low-cost model that reads screenshots, and suggests `trustedrouter/confidential` for private pages or data. It is no longer listed under **Private**, because that is only true for some of its models. Chrome and Firefox.
 
+### Fixed
+
+- Settings now styles every menu and names every field: dropdowns share one consistent look, selects, text fields and range controls get accessible names, and the French search placeholder is shorter so it fits. Chrome and Firefox.
+
 ## [59.0.0] - 2027-01-01
 
 ### Added

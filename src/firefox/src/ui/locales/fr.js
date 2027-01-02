@@ -1079,7 +1079,7 @@ export default {
   'sp.slash.busy_only_oob': 'Les messages sont mis en file d\'attente pendant que WebBrain est occupé. Seuls /help, /progress, /btw, /scratchpad, /memory, /schedule --list, /watch, /dangerously-skip-permissions, /screenshot, /export, /export --traces et /verbose peuvent s\'exécuter immédiatement comme commandes slash.',
   'tool.go_back': 'Revenir en arrière',
   'tool.go_forward': 'Aller en avant',
-  'st.display.search.placeholder': 'Rechercher dans les paramètres',
+  'st.display.search.placeholder': 'Rechercher un réglage',
   'st.display.search.empty': 'Aucun paramètre correspondant.',
   'st.display.advanced': 'Avancé',
   ...getApocalypseModeCopy('fr'),
