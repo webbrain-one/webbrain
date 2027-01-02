@@ -47,7 +47,7 @@ def sync():
         records.append('  "' + section + '": {\n' + ',\n'.join(entries) + '\n  }')
     text = '{\n' + ',\n'.join(records) + '\n}'
     runtime = blob("web/tinyasr.wasm")
-    native = ROOT / "apps/webbrain-systray/internal/tinyasr"
+    native = ROOT / "apps/companion/internal/tinyasr"
     (native / "runtime.wasm").write_bytes(runtime)
     (native / "models.json").write_text(text + "\n", encoding="utf-8")
     for browser in ["chrome", "firefox"]:

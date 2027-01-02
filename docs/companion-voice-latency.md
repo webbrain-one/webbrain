@@ -20,20 +20,20 @@ positions (15.36 seconds of context) instead of 1,500 (30 seconds).
 This reduces the encoder's work while retaining the complete recording and
 automatic language detection. Empty or looping output gets one full-window
 retry. Longer commands keep the full window. Browser dictation uses
-[separate window sizes](../apps/webbrain-systray/README.md#offline-dictation).
+[separate window sizes](../apps/companion/README.md#offline-dictation).
 
 In a separate test alternating the old and new workers, **mean warm
 transcription time fell from 765 ms to 390 ms** across 15 trials per
 build. Both sides of the Compass comparison below already include this
-[Whisper optimization](../apps/webbrain-systray/internal/speech/worker_darwin_arm64.go).
+[Whisper optimization](../apps/companion/internal/speech/worker_darwin_arm64.go).
 
 ### 2. Overlap connection setup with transcription
 
 Previously, Companion waited for the transcript before starting DNS, TCP
-and TLS. Now [the command handler](../apps/webbrain-systray/internal/app/voice.go)
+and TLS. Now [the command handler](../apps/companion/internal/app/voice.go)
 checks that the recording contains speech, the selected language model
 is Compass and the device ID is valid. When all three checks pass, it starts
-a [single TLS connection](../apps/webbrain-systray/internal/desktop/compass_preconnect.go)
+a [single TLS connection](../apps/companion/internal/desktop/compass_preconnect.go)
 in parallel with Whisper.
 
 The handshake exposes the network address to Cloud. It sends no audio,
@@ -53,7 +53,7 @@ For Compass intent requests, Cloud asks `gpt-6-luna` for a single code
 such as `N` for the next tab, or `O:Notes` to open an app. Cloud validates
 the entire reply and expands it into the existing JSON, such as
 `{"action":"next_tab"}`. An unknown code or invalid app name fails
-validation. [Companion validates the JSON again](../apps/webbrain-systray/internal/desktop/intent.go).
+validation. [Companion validates the JSON again](../apps/companion/internal/desktop/intent.go).
 Custom models and screenshot-based desktop actions retain their JSON protocols.
 
 In a separate Cloud test with fresh connections and 16 requests per
@@ -106,6 +106,6 @@ To check routing, cancellation, fallback and the transcription window
 without making paid model calls, run the Go tests from the repository root.
 
 ```sh
-cd apps/webbrain-systray
+cd apps/companion
 CGO_ENABLED=0 go test ./internal/app ./internal/desktop ./internal/speech
 ```

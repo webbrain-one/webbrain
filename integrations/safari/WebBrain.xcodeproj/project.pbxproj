@@ -95,7 +95,7 @@
 		E90B15E332C9F42A343AC0B2 /* app.icns */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = image.icns;
-			path = "../../apps/webbrain-systray/assets/icons/app.icns";
+			path = "../../apps/companion/assets/icons/app.icns";
 			sourceTree = "<group>";
 		};
 		0DD5A4BB4E872EA014252756 /* WebBrain.app */ = {
