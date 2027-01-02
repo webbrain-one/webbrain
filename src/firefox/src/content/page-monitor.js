@@ -2587,7 +2587,10 @@
       const viewport = window.visualViewport;
       const x = (rect.left + rect.width / 2 - (viewport?.offsetLeft || 0)) / (viewport?.width || innerWidth);
       const y = (rect.top + rect.height / 2 - (viewport?.offsetTop || 0)) / (viewport?.height || innerHeight);
-      if (x >= 0 && x <= 1 && y >= 0 && y <= 1) focusedEditor = { xPercent: Math.round(100 * x), yPercent: Math.round(100 * y) };
+      if (x >= 0 && x <= 1 && y >= 0 && y <= 1) {
+        focusedEditor = { xPercent: Math.round(100 * x), yPercent: Math.round(100 * y) };
+        if (focusTarget.tagName === 'INPUT') focusedEditor.singleLine = true;
+      }
     }
     const pr = !relaxedGrantToken && pullRequestEditor(params, focusTarget, focusedEditor);
     let pullPanel;

@@ -507,7 +507,7 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
       const tab = nextTab++;
       const cues = [];
       const ctx = runAgent((step, messages) => {
-        cues.push(messages.map(textOf).filter(text => text.includes('A text editor is already focused')));
+        cues.push(messages.map(textOf).filter(text => /A text editor is already focused|A single-line input is focused/.test(text)));
         if (step < 3) return { toolCalls: [call('take_screenshot', {})] };
         if (step === 3) return { toolCalls: [call('click_at', { x: 300, y: 200 })] };
         return { content: 'Finished.' };
@@ -525,7 +525,7 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
         return {
           ready: true, runToken: message.params.runToken, documentToken: 'content-1', snapshotToken: 'snapshot-' + captures,
           targetCount: 1, focusedTargetAvailable: true,
-          focusedEditor: { xPercent: 32, yPercent: 40, label: 'PRIVATE EDITOR' },
+          focusedEditor: { xPercent: 32, yPercent: 40, singleLine: captures === 3, label: 'PRIVATE EDITOR' },
           page: { success: true, url: PAGE, pageContent: 'PRIVATE EDITOR' },
         };
       });
@@ -533,6 +533,8 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
       try { await runLoop(ctx.agent, tab, streaming); } finally { restore(); }
       assert.deepEqual(cues.slice(0, 4).map(matches => matches.length), [1, 0, 1, 0]);
       assert.match(cues[0][0], /32% from the left and 40% from the top.*call type_text directly/);
+      assert.match(cues[2][0], /single-line input.*32% from the left and 40% from the top.*multiline text.*click the intended editor/);
+      assert.doesNotMatch(cues[2][0], /call type_text directly/);
       assert.ok(ctx.requests[3].tools.includes('upload_file') && !ctx.requests[3].tools.includes('click_at'),
         'The first AX handoff must drop the previous Vision cue even when it cannot capture a replacement tree');
       assert.ok(ctx.requests.every(request => !request.messages.some(message => textOf(message).includes('PRIVATE EDITOR'))));
