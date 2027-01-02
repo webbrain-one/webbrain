@@ -189,6 +189,8 @@ h2:first-of-type { margin-top: 0; }
   font: inherit;
   font-size: 13px;
   outline: none;
+  overflow: hidden;
+  white-space: nowrap;
   text-overflow: ellipsis;
 }
 .settings-search input:focus {
