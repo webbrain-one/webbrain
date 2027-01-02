@@ -8311,7 +8311,7 @@ function bindPlannerGiveUpButton(button) {
     const status = document.createElement('div');
     status.className = 'failure-recovery-status';
     status.setAttribute('role', 'status');
-    status.textContent = 'Stopped. No actions were started.';
+    status.textContent = t('sp.recovery.stopped_unstarted');
     actions.after(status);
     schedulePersist();
   });
@@ -8373,7 +8373,7 @@ function renderPlannerRequestFailure(assistantEl, data, retryPayload = null) {
   const giveUpButton = document.createElement('button');
   giveUpButton.type = 'button';
   giveUpButton.className = 'planner-request-failure-action planner-request-failure-giveup-btn';
-  giveUpButton.textContent = 'Give up';
+  giveUpButton.textContent = t('sp.recovery.give_up');
   bindPlannerGiveUpButton(giveUpButton);
   actions.appendChild(giveUpButton);
 
@@ -8468,7 +8468,7 @@ function bindFailureRecoveryCard(card) {
       card.dataset.recoveryBusy = 'true';
       card.setAttribute('aria-busy', 'true');
       const status = card.querySelector('.failure-recovery-status');
-      status.textContent = choice === 'retry' ? 'Retrying…' : 'Stopping…';
+      status.textContent = choice === 'retry' ? t('sp.recovery.retrying') : t('sp.recovery.stopping');
       syncFailureRecoveryButtons();
       try {
         if (choice === 'retry') {
@@ -8480,17 +8480,17 @@ function bindFailureRecoveryCard(card) {
             onFailureRecoveryAccepted: () => {
               card.dataset.recoveryChosen = 'true';
               card.removeAttribute('aria-busy');
-              status.textContent = 'Retry requested.';
+              status.textContent = t('sp.recovery.retry_requested');
               schedulePersist();
             },
           });
-          if (!accepted) throw new Error('Retry could not start. Try again when the current task has stopped.');
+          if (!accepted) throw new Error(t('sp.recovery.retry_failed'));
         } else {
           const result = await sendToBackground('failure_recovery_response', { tabId, recoveryId, choice });
-          if (!result?.ok) throw new Error(result?.error || 'This recovery option is no longer available.');
+          if (!result?.ok) throw new Error(result?.error || t('sp.recovery.unavailable'));
         }
         card.dataset.recoveryChosen = 'true';
-        status.textContent = choice === 'retry' ? 'Retry requested.' : 'Stopped. Your prepared work was kept.';
+        status.textContent = choice === 'retry' ? t('sp.recovery.retry_requested') : t('sp.recovery.stopped_kept');
       } catch (error) {
         status.textContent = formatErrorMessage(error);
       } finally {
@@ -8514,7 +8514,7 @@ function renderFailureRecoveryCard(assistantEl, data, { tabId = currentTabId, re
     syncFailureRecoveryButtons();
     return true;
   }
-  const card = createFailureRecoveryCard(data, { retryLabel: t('sp.retry') });
+  const card = createFailureRecoveryCard(data, { t });
   if (!card) return false;
   card.dataset.tabId = String(tabId);
   card.dataset.runRequestId = String(requestId);
@@ -8539,7 +8539,7 @@ function reconcileFailureRecoveryCards(tabId, pending, assistantEl = currentAssi
     if (card.dataset.recoveryCurrent === 'false') {
       // Billing notices contain diagnostics only and have no retry status.
       const status = card.querySelector('.failure-recovery-status');
-      if (status) status.textContent = 'This recovery option is no longer available.';
+      if (status) status.textContent = t('sp.recovery.unavailable');
     }
   }
   if (currentId) renderFailureRecoveryCard(assistantEl, pending, { tabId, requestId });

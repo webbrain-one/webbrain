@@ -215,6 +215,7 @@ import { guardAdvisory, guardEntry, guardOutcome, isHardGuardClass, withGuardAdv
 import { UNVERIFIED_STEP_CONTENT_LIMIT, UNVERIFIED_STEP_PROMPT_KIND, clipUnverifiedStepContent, normalizeUnverifiedStepConfirmation } from './unverified-step.js';
 import { leanSkipsGuard, normalizeLeanModeSetting, resolveLeanMode } from './lean-mode.js';
 import { askReadBarrierNotice } from '../ui/locales/ask-read-barrier-copy.mjs';
+import { interactionStopNotice } from '../ui/locales/failure-recovery-copy.mjs';
 import { RESPONSE_CUT_OFF_NOTICE, cutOffPartialFromError, emptyOutputFailureMessage, modelOutputDiagnostics, outputLimitedAnswer, outputLimitNotice, outputWasCutOff } from './model-output-diagnostics.js';
 import { stepLimitUserMessage, terminalGuardUserMessage } from './terminal-messages.js';
 import { buildCustomSkillsPrompt, buildSkillLoaderDefinition, buildSkillToolDefinitions, buildSkillToolRegistry, getEligibleCustomSkills, getEligibleSkillCatalog, normalizeCustomSkills } from './skills.js';
@@ -8299,7 +8300,7 @@ export class Agent extends LoopDetector {
       ? { url: feedbackRun.url, documentToken: feedbackRun.frames.get(0).token,
         documentId: feedbackRun.documents.get(0)?.id || '' } : null;
     const descriptor = { recoveryId, stage: details.stage || 'model',
-      code: details.code || 'request_failed', message: String(details.message || 'The task could not finish.').slice(0,2000),
+      code: details.code || 'request_failed', message: String(details.message || '').slice(0,2000),
       retryMode: details.stage === 'publication_audit' ? 'publication_without_audit'
         : monitoringPage ? 'action_monitoring_relaxed' : 'resume',
       retryLabel: 'Retry', giveUpLabel: 'Give up',
@@ -28033,7 +28034,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       if (gate.failureRecovery || gate.requestKind === 'failed') {
         this._offerFailureRecovery(tabId, gate.failureRecovery || {
           stage: 'plan_alignment', code: gate.reason || 'planning_failed',
-          message: gate.message || 'Failed during planning. No actions were started.',
+          message: gate.message,
         }, onUpdate);
       }
       messages.push(this._plannerTerminalAssistantMessage(
@@ -30981,7 +30982,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     if (this._hasPendingSteering(tabId)) return { content: '', status: 'steering_superseded' };
     if (!finalResponse) {
       status = 'empty_output';
-      finalResponse = 'Failed while generating the response. The model returned no usable text. You can retry from the current state.';
+      finalResponse = 'Failed while getting a usable model response. The model returned no answer after a recovery attempt.';
       recoveryDetails = { stage: 'response_generation', code: 'empty_response', message: finalResponse };
     }
     if (recoveryDetails && !quotaFailure) this._offerFailureRecovery(tabId, recoveryDetails, onUpdate);
@@ -31027,11 +31028,15 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     // Recovery is an awaited model generation too. A correction received
     // during it supersedes this result before UI, history, or persistence.
     if (this._hasPendingSteering(tabId)) return { content: '', status: 'steering_superseded' };
+    const stopLocale = this.responseLanguagePolicies.get(tabId)?.framing_locale || runOptions?.locale;
     if (reason === 'ask_done_arguments') {
       // Salvage is display-only. No valid done was accepted or verified.
       recovered = this._redactKnownCredentials(tabId, recovered);
       const status = recovered ? 'partial' : 'failed';
-      const content = recovered ? 'Partial answer recovered after two invalid final responses.\n\n' + recovered : stopMessage;
+      const content = recovered
+        ? [interactionStopNotice(stopLocale, 'ask_partial',
+          'Partial answer recovered after two invalid final responses.'), '', recovered].join('\n')
+        : interactionStopNotice(stopLocale, 'ask_failed', stopMessage);
       messages.push({ role: 'assistant', content });
       onUpdate('text', { content, replace: true });
       onUpdate('run_status', { status, reason, message: content });
@@ -31040,11 +31045,12 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     }
     const finalResponse = recovered
       ? [
-        'I could not complete the browser action because it became stuck repeating an interaction. The recovered result below is chat-only; do not assume it was saved, submitted, or sent.',
+        interactionStopNotice(stopLocale, 'recovered',
+          'I could not complete the browser action because it became stuck repeating an interaction. The recovered result below is chat-only; do not assume it was saved, submitted, or sent.'),
         '',
         recovered,
       ].join('\n')
-      : stopMessage;
+      : interactionStopNotice(stopLocale, 'stopped', stopMessage);
     messages.push({ role: 'assistant', content: finalResponse });
     onUpdate('text', { content: finalResponse, replace: true });
     if (runOptions?.cloudRun !== true) this._offerFailureRecovery(tabId, {
